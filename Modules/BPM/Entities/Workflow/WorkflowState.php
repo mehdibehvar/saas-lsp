@@ -1,0 +1,60 @@
+<?php
+
+namespace Modules\BPM\Entities\Workflow;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Carbon;
+use Modules\BPM\Enums\WorkflowStatePositionStatusType;
+
+/**
+ * @property-read int $id
+ * @property-read int $process_id
+ * @property-read string $name_en
+ * @property-read string $name_fa
+ * @property-read string $color
+ * @property-read string $icon
+ * @property-read string $css_classes
+ * @property-read int position_status
+ * @property-read Carbon $created_at
+ * @property-read Carbon $updated_at
+ * */
+class WorkflowState extends Model
+{
+    use HasFactory;
+
+    public $table = 'bpm_workflow_states';
+
+    protected $casts = [
+        'position_status' => WorkflowStatePositionStatusType::class,
+    ];
+
+    protected static function newFactory()
+    {
+    }
+
+    public function start(): void
+    {
+        $this->attributes['position_status'] = WorkflowStatePositionStatusType::START;
+    }
+
+    public function middle(): void
+    {
+        $this->attributes['position_status'] = WorkflowStatePositionStatusType::MIDDLE;
+    }
+
+    public function finalFailed(): void
+    {
+        $this->attributes['position_status'] = WorkflowStatePositionStatusType::FINAL_FAILED;
+    }
+
+    public function finalSuccess(): void
+    {
+        $this->attributes['position_status'] = WorkflowStatePositionStatusType::FINAL_SUCCESS;
+    }
+
+    public function final(): void
+    {
+        $this->attributes['position_status'] = WorkflowStatePositionStatusType::FINAL_CLOSED;
+    }
+}
