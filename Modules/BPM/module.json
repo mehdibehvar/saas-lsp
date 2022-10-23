@@ -1,0 +1,11 @@
+{
+    "name": "BPM",
+    "alias": "bpm",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\BPM\\Providers\\BPMServiceProvider"
+    ],
+    "files": []
+}
