@@ -7,7 +7,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 
-class CheckTasksIfWon
+class CheckTasksIfWon implements ShouldQueue
 {
     /**
      * Create the event listener.

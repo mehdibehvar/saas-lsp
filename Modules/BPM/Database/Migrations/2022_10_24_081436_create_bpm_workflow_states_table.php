@@ -24,7 +24,6 @@ return new class extends Migration
             $table->unsignedInteger('position_status');
             $table->json('allowed_owners')->nullable();
             $table->boolean('is_active')->default(true);
-            $table->dateTime('is_active')->nullable();
             $table->timestamps();
         });
     }

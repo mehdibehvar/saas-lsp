@@ -117,7 +117,7 @@ class WorkflowController extends Controller
     public function newTaskAction(Request $request)
     {
         self::authorize();
-        $actionType = $request->get('actionType') ? ActionType::from_value($request->get('actionType')) : '';
+        $actionType = $request->get('actionType') ? ActionType::from($request->get('actionType')) : '';
         $product_id = $request->get('product_ids')[0] ?? null;
         $creator = AuthService::user();
         $owner = $request->get('owner');
@@ -240,7 +240,7 @@ class WorkflowController extends Controller
         $action = Action::new($task, $actionType, $owner->ID, $result, Carbon::parse($next_action_date));
         $action->save();
         if (!$need_tracking) {
-            $task->fail(FailureReason::from_string($failure_reason));
+            $task->fail(FailureReason::from($failure_reason));
         }
 
         $task->owner_id = $refer_to;
@@ -372,7 +372,7 @@ class WorkflowController extends Controller
             $owner_id = $owner_ids[($oi++) % count($owner_ids)];  // cycle into owners
             $task = Task::new(
                 $consult,
-                Source::MASS_CREATION(),
+                Source::MASS_CREATION,
                 AuthService::user_id(),
                 $owner_id,
                 $product->id,

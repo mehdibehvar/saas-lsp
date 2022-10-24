@@ -2,14 +2,12 @@
 
 namespace Modules\BPM\Http\Controllers\Workflow\Front;
 
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Enums\ActionType;
-use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\TaskPriority;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
@@ -18,7 +16,7 @@ class WorkflowController extends Controller
 {
     public function formLinks(Request $request)
     {
-        $user = AuthService::user();
+        $user = auth()->user();
         if (!$user->is_team_member())
             die('You must be a team member & logged in ...');
 
@@ -31,7 +29,6 @@ class WorkflowController extends Controller
 
     public function form(Request $request)
     {
-
         $expert_products = Product::getOnSaleProducts(ProductType::EXPERT_COURSE());
         $user = AuthService::user();
         $owner_ids = User::getCrmUsers('ids');
@@ -40,7 +37,7 @@ class WorkflowController extends Controller
         $workflow = $request->get('w', $saleWorkflow->id);// used to be g
         $owner = $request->get('o');
         try {
-            $referer = ActionType::from_value($request->get('r'))->toPersian();
+            $referer = ActionType::from($request->get('r'))->toPersian();
         } catch (\Exception $e) {
             $referer = null;
         }
