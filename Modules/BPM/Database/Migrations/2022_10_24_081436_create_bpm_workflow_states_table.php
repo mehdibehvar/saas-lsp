@@ -15,7 +15,16 @@ return new class extends Migration
     {
         Schema::create('bpm_workflow_states', function (Blueprint $table) {
             $table->id();
-
+            $table->unsignedInteger('workflow_id');
+            $table->string('name_en');
+            $table->string('name_fa');
+            $table->string('color');
+            $table->string('icon');
+            $table->string('css_classes');
+            $table->unsignedInteger('position_status');
+            $table->json('allowed_owners')->nullable();
+            $table->boolean('is_active')->default(true);
+            $table->dateTime('is_active')->nullable();
             $table->timestamps();
         });
     }

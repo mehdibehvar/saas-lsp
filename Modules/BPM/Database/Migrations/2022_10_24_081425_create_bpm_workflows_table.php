@@ -15,7 +15,12 @@ return new class extends Migration
     {
         Schema::create('bpm_workflows', function (Blueprint $table) {
             $table->id();
-
+            $table->string('name_en');
+            $table->string('name_fa');
+            $table->json('properties')->nullable();
+            $table->json('allowed_roles')->nullable();
+            $table->json('allowed_initiators')->nullable();
+            $table->unsignedInteger('created_by');
             $table->timestamps();
         });
     }
