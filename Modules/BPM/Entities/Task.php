@@ -4,6 +4,9 @@ namespace Modules\BPM\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
@@ -107,9 +110,9 @@ class Task extends Model
     public function close(?FailureReason $failure_reason = null)
     {
         $this->workflow_state_id = $this->workflow->states()
-            ->where('position_status', PositionStatusType::FINAL_FAILED())
+            ->where('position_status', WorkflowStatePositionStatusType::FINAL_FAILED)
             ->first()->id;
-        $this->workflow_final_status = PositionStatusType::FINAL_FAILED();
+        $this->workflow_final_status = WorkflowStatePositionStatusType::FINAL_FAILED;
 
         $this->failure_reason = $failure_reason;
         $this->next_action_date = null;
@@ -118,8 +121,8 @@ class Task extends Model
     public function fail(?FailureReason $failure_reason = null)
     {
         $workflowState = $this->workflow->states()
-            ->where('position_status', PositionStatusType::FINAL_FAILED())
-            ->orWhere('position_status', PositionStatusType::FINAL_CLOSED())
+            ->where('position_status', WorkflowStatePositionStatusType::FINAL_FAILED)
+            ->orWhere('position_status', WorkflowStatePositionStatusType::FINAL_CLOSED)
             ->first();
         $this->workflow_state_id = $workflowState->id;
 //        $this->workflow_final_status = PositionStatusType::FINAL_FAILED();
@@ -131,9 +134,9 @@ class Task extends Model
     public function succeed()
     {
         $this->workflow_state_id = $this->workflow->states()
-            ->where('position_status', PositionStatusType::FINAL_SUCCESS())
+            ->where('position_status', WorkflowStatePositionStatusType::FINAL_SUCCESS)
             ->first()->id;
-        $this->workflow_final_status = PositionStatusType::FINAL_SUCCESS();
+        $this->workflow_final_status = WorkflowStatePositionStatusType::FINAL_SUCCESS;
     }
 
     public function changeStateTo(WorkflowState $workflowState)
@@ -141,7 +144,7 @@ class Task extends Model
         if (!in_array($workflowState->id, $this->workflow->states()->pluck('id')->toArray())) {
             throw new \InvalidArgumentException('Invalid workflow state');
         }
-        if(in_array($workflowState->position_status, [PositionStatusType::FINAL_SUCCESS(), PositionStatusType::FINAL_FAILED(), PositionStatusType::FINAL_CLOSED()])){
+        if(in_array($workflowState->position_status, [WorkflowStatePositionStatusType::FINAL_SUCCESS, WorkflowStatePositionStatusType::FINAL_FAILED, WorkflowStatePositionStatusType::FINAL_CLOSED])){
             $this->workflow_final_status = $workflowState->id;
         }
         $this->workflow_state_id = $workflowState->id;
@@ -170,8 +173,8 @@ class Task extends Model
         $this->seconds_to_win = Carbon::now()->diffInSeconds($this->created_at);
         $this->count_actions_to_win = count($this->actions);
         $this->paid_at = $enrollment->created_at;
-        $this->workflow_state_id = $this->workflow->states()->where('position_status', PositionStatusType::FINAL_SUCCESS())->first()->id;
-        $this->workflow_final_status = PositionStatusType::FINAL_SUCCESS()->get_value();
+        $this->workflow_state_id = $this->workflow->states()->where('position_status', WorkflowStatePositionStatusType::FINAL_SUCCESS)->first()->id;
+        $this->workflow_final_status = WorkflowStatePositionStatusType::FINAL_SUCCESS;
     }
 
     public static function recommendProperNextActionDate($daysDelay = 0)
@@ -211,9 +214,9 @@ class Task extends Model
             // TODO:: which status ???
             $taskCounts[$caller_id] = Task::where('owner_id', $caller_id)
                 ->whereIn('workflow_state_id', [
-                    $workflowStates->where('position_status', PositionStatusType::START())->first(),
+                    $workflowStates->where('position_status', WorkflowStatePositionStatusType::START)->first(),
                     $workflowStates->where('position_status',
-                        $workflowStates->where('position_status', PositionStatusType::MIDDLE())->first()->position_status
+                        $workflowStates->where('position_status', WorkflowStatePositionStatusType::MIDDLE)->first()->position_status
                     )->first(),
                 ])
                 ->where('next_action_date', '<', Carbon::now()->addHours($hours))->count();
