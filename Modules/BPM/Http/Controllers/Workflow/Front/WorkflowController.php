@@ -2,6 +2,8 @@
 
 namespace Modules\BPM\Http\Controllers\Workflow\Front;
 
+use App\Adapters\UserAdapter;
+use App\Models\User;
 use App\Services\ResponseFactory\ResponseFactory;
 use App\Services\ResponseFactory\ResponseWebFactory;
 use Illuminate\Http\Request;
@@ -17,6 +19,10 @@ use Symfony\Component\HttpFoundation\Response;
 
 class WorkflowController extends Controller
 {
+    public function __construct(private User $user)
+    {
+    }
+
     public function formLinks(Request $request)
     {
         $user = auth()->user();
@@ -32,9 +38,9 @@ class WorkflowController extends Controller
 
     public function form(Request $request)
     {
-        $expert_products = Product::getOnSaleProducts(ProductType::EXPERT_COURSE());
-        $user = AuthService::user();
-        $owner_ids = User::getCrmUsers('ids');
+        $expert_products = Product::getOnSaleProducts(ProductType::EXPERT_COURSE);
+        $user = UserAdapter::authenticatedUser();
+        $owner_ids = $this->user::getCrmUsers('ids');
         $product = Product::find($request->get('p'));
         $saleWorkflow = Workflow::sale();
         $workflow = $request->get('w', $saleWorkflow->id);// used to be g
