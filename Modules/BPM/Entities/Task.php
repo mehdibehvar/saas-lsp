@@ -27,7 +27,7 @@ use SebastianBergmann\CodeCoverage\Report\Xml\Source;
  * @property-read   int|null full_name
  * @property-read   string mobile
  * @property-read   int income
- * @property-read   int cart_id
+ * @property   int cart_id
  * @property-read   string|null email
  * @property        int|null satisfaction_rate
  * @property        Carbon last_action_date

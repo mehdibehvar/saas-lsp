@@ -13,6 +13,4 @@ enum Source: string
     case COURSE_ENROLLMENT = 'ثبت نام دوره';
     case COURSE_COMPLETION = 'تکمیل دوره';
     case MASS_CREATION = 'ایجاد انبوه از پنل';
-
-    
 }
