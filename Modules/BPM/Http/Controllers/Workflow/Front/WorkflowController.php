@@ -2,6 +2,8 @@
 
 namespace Modules\BPM\Http\Controllers\Workflow\Front;
 
+use App\Services\ResponseFactory\ResponseFactory;
+use App\Services\ResponseFactory\ResponseWebFactory;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
@@ -11,6 +13,7 @@ use Modules\BPM\Enums\ActionType;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\TaskPriority;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use Symfony\Component\HttpFoundation\Response;
 
 class WorkflowController extends Controller
 {
@@ -18,13 +21,13 @@ class WorkflowController extends Controller
     {
         $user = auth()->user();
         if (!$user->is_team_member())
-            die('You must be a team member & logged in ...');
+            return redirect()->back(Response::HTTP_FORBIDDEN)->withErrors(['msg' => 'You must be a team member & logged in ...']);
 
-        $products = Product::getOnSaleProducts(ProductType::EXPERT_COURSE());
+        $products = Product::getOnSaleProducts(ProductType::EXPERT_COURSE);
         $referers = ActionType::list();
         $owners = User::findByRole('crm_manager', 'crm_member', 'call_center');
         $saleWorkflow = Workflow::find(1);
-        return ResponseFactory::view('front.pages.forms.links', compact('products', 'referers', 'owners', 'user', 'saleWorkflow'));
+        return ResponseFactory::theme('front.pages.forms.links', compact('products', 'referers', 'owners', 'user', 'saleWorkflow'));
     }
 
     public function form(Request $request)
