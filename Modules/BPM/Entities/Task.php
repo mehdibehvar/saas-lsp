@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
+use Modules\BPM\DTOs\NewTaskDTO;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\FailureReason;
@@ -69,20 +70,20 @@ class Task extends Model
         'workflow_final_status' => WorkflowStatePositionStatusType::class,
     ];
 
-    public static function new(Workflow $workflow, Source $source, int $creator_id, int $owner_id, int $product_id, UserInfo $userInfo, WorkflowState $workflowState = null): self
+    public static function new(NewTaskDTO $newTaskDTO): self
     {
         $newTask = new self;
-        $newTask->workflow_id = $workflow->id;
-        $newTask->source = $source;
-        $newTask->owner_id = $owner_id;
-        $newTask->creator_id = $creator_id;
-        $newTask->product_id = $product_id;
-        $newTask->user_id = $userInfo->user_id;
-        $newTask->email = $userInfo->email;
-        $newTask->mobile = $userInfo->mobile;
-        $newTask->full_name = $userInfo->fullName;
-        if (!is_null($workflowState)) {
-            $newTask->workflow_state_id = $workflowState->id;
+        $newTask->workflow_id = $newTaskDTO->getWorkflow()->id;
+        $newTask->source = $newTaskDTO->getSource();
+        $newTask->owner_id = $newTaskDTO->getSource();
+        $newTask->creator_id = $newTaskDTO->getCreatorId();
+        $newTask->product_id = $newTaskDTO->getProductId();
+        $newTask->user_id = $newTaskDTO->getUserInfo()->user_id;
+        $newTask->email = $newTaskDTO->getUserInfo()->email;
+        $newTask->mobile = $newTaskDTO->getUserInfo()->mobile;
+        $newTask->full_name = $newTaskDTO->getUserInfo()->fullName;
+        if (!is_null($newTaskDTO->getWorkflowState())) {
+            $newTask->workflow_state_id = $newTaskDTO->getWorkflowState()->id;
         }
 
         return $newTask;

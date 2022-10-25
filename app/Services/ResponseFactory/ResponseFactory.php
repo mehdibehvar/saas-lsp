@@ -4,14 +4,13 @@ namespace App\Services\ResponseFactory;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
-use Symfony\Component\HttpFoundation\Response;
 
 class ResponseFactory
 {
-    public function json(Response $status, string $msg = '', array $data = [], array $headers = []): JsonResponse
+    public function json(string $msg, int $status, array $data = [], array $headers = []): JsonResponse
     {
         return response()->json(
-            ['data' => $data, 'msg' => $msg],
+            ['success' => $status == 200, 'message' => $msg, 'data' => $data],
             $status,
             $headers,
         );
