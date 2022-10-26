@@ -1,8 +1,8 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers\Workflow\Panel;
+namespace Modules\BPM\Http\Controllers\Web\Workflow\Panel;
 
-use Illuminate\Contracts\Support\Renderable;
+use App\Adapters\UserAdapter;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
@@ -16,6 +16,22 @@ use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\TaskPriority;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use Modules\BPM\Http\Controllers\Workflow\Panel\AuthService;
+use Modules\BPM\Http\Controllers\Workflow\Panel\Enrollment;
+use Modules\BPM\Http\Controllers\Workflow\Panel\Pagination;
+use Modules\BPM\Http\Controllers\Workflow\Panel\PaymentPlan;
+use Modules\BPM\Http\Controllers\Workflow\Panel\Product;
+use Modules\BPM\Http\Controllers\Workflow\Panel\ResponseFactory;
+use Modules\BPM\Http\Controllers\Workflow\Panel\User;
+use Modules\BPM\Http\Controllers\Workflow\Panel\UserRequest;
+use Modules\BPM\Http\Controllers\Workflow\Panel\UserRequestType;
+use Modules\BPM\Http\Controllers\Workflow\Panel\Validation;
+use function Modules\BPM\Http\Controllers\Workflow\Panel\authorize;
+use function Modules\BPM\Http\Controllers\Workflow\Panel\mb_strlen;
+use function Modules\BPM\Http\Controllers\Workflow\Panel\strContains;
+use function Modules\BPM\Http\Controllers\Workflow\Panel\to_english;
+use function Modules\BPM\Http\Controllers\Workflow\Panel\to_persian;
+use function Modules\BPM\Http\Controllers\Workflow\Panel\to_persian_date;
 
 class WorkflowController extends Controller
 {
@@ -31,7 +47,7 @@ class WorkflowController extends Controller
         self::authorize();
         $showAll = ($request->get('all') == 1);
         $pagesize = 20;
-        $currentUser = AuthService::user();
+        $currentUser = UserAdapter::authenticatedUser();
         $orderby = $showAll ? 'created_at' : 'next_action_date';
         if ($request->get('orderby'))
             $orderby = $request->get('orderby');

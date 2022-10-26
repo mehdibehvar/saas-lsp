@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Http\Requests\Workflow\Front;
+namespace Modules\BPM\Http\Requests\Web\Workflow\Front;
 
 use Illuminate\Foundation\Http\FormRequest;
 

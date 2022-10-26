@@ -1,10 +1,9 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers\Workflow\Front;
+namespace Modules\BPM\Http\Controllers\Web\Workflow\Front;
 
 use App\Adapters\UserAdapter;
 use App\Services\ResponseFactory\ResponseFactory;
-use App\Services\Validation\Validation;
 use App\Utilities\Lang;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -17,11 +16,12 @@ use Modules\BPM\Enums\ActionType;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\TaskPriority;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
-use Modules\BPM\Http\Requests\Workflow\Front\StoreRequest;
+use Modules\BPM\Http\Requests\Web\Workflow\Front\StoreRequest;
 use Modules\Product\Entities\Product;
 use Modules\Product\Enums\ProductType;
 use Modules\User\Entities\User;
 use Symfony\Component\HttpFoundation\Response;
+use function Modules\BPM\Http\Controllers\Workflow\Front\str_contains;
 
 class WorkflowController extends Controller
 {
