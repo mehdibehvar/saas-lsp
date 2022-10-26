@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers\Web\Workflow\Panel;
+namespace Modules\BPM\Http\Controllers\Web\Workflow\Dashboard;
 
 use App\Adapters\UserAdapter;
 use Illuminate\Http\Request;

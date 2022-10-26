@@ -1,5 +1,6 @@
 {
     "User": true,
     "BPM": true,
-    "Product": true
+    "Product": true,
+    "CMS": true
 }
