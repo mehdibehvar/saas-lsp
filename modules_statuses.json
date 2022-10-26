@@ -11,5 +11,7 @@
     "BI": true,
     "SalesFlow": true,
     "Support": true,
-    "Notification": true
+    "Notification": true,
+    "Setting": true,
+    "Tracking": true
 }
