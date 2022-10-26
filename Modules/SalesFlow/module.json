@@ -1,0 +1,11 @@
+{
+    "name": "SalesFlow",
+    "alias": "salesflow",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\SalesFlow\\Providers\\SalesFlowServiceProvider"
+    ],
+    "files": []
+}

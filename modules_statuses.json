@@ -2,5 +2,13 @@
     "User": true,
     "BPM": true,
     "Product": true,
-    "CMS": true
+    "CMS": true,
+    "LMS": true,
+    "Gamification": true,
+    "HR": true,
+    "Marketing": true,
+    "Accounting": true,
+    "BI": true,
+    "SalesFlow": true,
+    "Support": true
 }
