@@ -6,6 +6,8 @@ use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\User\Entities\User;
+use Modules\User\Http\Requests\API\V1\ChangePasswordRequest;
+use Modules\User\Http\Requests\API\V1\VerifyMobileRequest;
 
 class UsersController extends Controller
 {
@@ -14,24 +16,18 @@ class UsersController extends Controller
 //        authorize(['manage_users','manage_orders','use_crm']);
     }
 
-    public function verifyMobile(Request $request)
+    public function verifyMobile(VerifyMobileRequest $request)
     {
         self::authorize();
 
         $user = User::find(intval($request->request->get('user_id')));
         $mobile_number = $request->request->get('mobile_number');
 
-        if (!empty($mobile_number) && !Validation::is_valid_mobile(ltrim($mobile_number, '+')))
-            return ResponseFactory::json(['success' => false, 'message' => 'شماره موبایل وارد شده معتبر نمی باشد'], 400);
-
-        if (!$user)
-            return ResponseFactory::json(['success' => false, 'message' => 'کاربر نامعتبر است'], 400);
-
         $user->verifyMobileNumber($mobile_number);
         return ResponseFactory::json(['success' => true, 'message' => 'شماره موبایل کاربر با موفقیت فعال شد.']);
     }
 
-    public function changePassword(Request $request): Response
+    public function changePassword(Request $request)
     {
         self::authorize();
 
@@ -52,7 +48,7 @@ class UsersController extends Controller
         return ResponseFactory::json(['success' => true, 'message' => 'با موفقیت انجام شد']);
     }
 
-    public function changeEmail(Request $request): Response
+    public function changeEmail(ChangePasswordRequest $request)
     {
         self::authorize();
 
@@ -60,10 +56,7 @@ class UsersController extends Controller
         $newEmail = $request->request->get('email');
         $check = $request->request->get('check');
 
-        if (!Validation::is_valid_email($newEmail))
-            return ResponseFactory::json(['success' => false, 'message' => 'ایمیل وارد شده نامعتبر است'], 400);
-
-        if (email_exists($newEmail))
+        if (User::findByEmail($newEmail))
             return ResponseFactory::json(['success' => false, 'message' => 'قبلا کاربری با این ایمیل در سایت وجود داشته است و امکان تغیر به این ایمیل وجود ندارد'], 400);
 
         if (!$check)

@@ -95,6 +95,11 @@ class User extends Model
         return self::where('user_login', $username)->first();
     }
 
+    public static function findByEmail(string $email): ?User
+    {
+        return self::where('email', $email)->first();
+    }
+
     public static function get_usermetas($user_id)
     {
         $metas = new \stdClass();

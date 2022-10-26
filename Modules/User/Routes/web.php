@@ -4,7 +4,9 @@ use Illuminate\Support\Facades\Route;
 use Modules\User\Http\Controllers\Web\UserRequestsController;
 use Modules\User\Http\Controllers\Web\UsersController;
 
-
+Route::get('user/user', function (){
+    dd('Amir Salehi');
+});
 Route::get('app/users',[UsersController::class,'list']);
 //Route::get('cart/login', [LoginController::class, 'showForm'])->addMiddleware(new Guest());
 Route::get('app/requests', [UserRequestsController::class, 'list']);
