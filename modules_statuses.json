@@ -10,5 +10,6 @@
     "Accounting": true,
     "BI": true,
     "SalesFlow": true,
-    "Support": true
+    "Support": true,
+    "Notification": true
 }
