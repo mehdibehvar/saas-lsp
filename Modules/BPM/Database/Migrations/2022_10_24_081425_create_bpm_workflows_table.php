@@ -1,0 +1,37 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('bpm_workflows', function (Blueprint $table) {
+            $table->id();
+            $table->string('name_en');
+            $table->string('name_fa');
+            $table->json('properties')->nullable();
+            $table->json('allowed_roles')->nullable();
+            $table->json('allowed_initiators')->nullable();
+            $table->unsignedInteger('created_by');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('bpm_workflows');
+    }
+};
