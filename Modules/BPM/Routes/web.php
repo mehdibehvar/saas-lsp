@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\BPM\Http\Controllers\Web\Workflow\Front\WorkflowController as FrontWorkflowController;
-use Modules\BPM\Http\Controllers\Web\Workflow\Panel\WorkflowController as PanelWorkflowController;
+use Modules\BPM\Http\Controllers\Web\Workflow\Dashboard\WorkflowController as PanelWorkflowController;
 
 Route::prefix('form')->group(function (){
     Route::get('links', [FrontWorkflowController::class, 'formLinks']);

@@ -1,5 +1,17 @@
 {
     "User": true,
     "BPM": true,
-    "Product": true
+    "Product": true,
+    "CMS": true,
+    "LMS": true,
+    "Gamification": true,
+    "HR": true,
+    "Marketing": true,
+    "Accounting": true,
+    "BI": true,
+    "SalesFlow": true,
+    "Support": true,
+    "Notification": true,
+    "Setting": true,
+    "Tracking": true
 }
