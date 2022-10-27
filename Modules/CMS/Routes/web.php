@@ -11,6 +11,7 @@
 |
 */
 
-Route::prefix('cms')->group(function() {
+Route::prefix('cms')->group(function () {
+    Route::get('/', 'CMSController@index');
     Route::get('/', 'CMSController@index');
 });
