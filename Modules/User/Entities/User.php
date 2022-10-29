@@ -100,6 +100,11 @@ class User extends Model
         return self::where('email', $email)->first();
     }
 
+    public static function findByMobile(string $mobile): ?User
+    {
+        return self::where('mobile', $mobile)->first();
+    }
+
     public static function get_usermetas($user_id)
     {
         $metas = new \stdClass();
