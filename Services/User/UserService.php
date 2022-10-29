@@ -3,6 +3,7 @@
 namespace Services\User;
 
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Modules\User\Entities\User;
 use Services\User\AuthService\AuthDTO;
@@ -15,6 +16,7 @@ class UserService
     private Login $login;
     private Registration $registration;
     private Hash $hash;
+    private AuthDTO $authDTO;
 
     public function __construct()
     {
@@ -23,17 +25,27 @@ class UserService
         $this->hash = new Hash();
     }
 
-    public function login(AuthDTO $authDTO): User
+    public function login(AuthDTO $authDTO = null): User
     {
-        return $this->login->handle($authDTO);
+        return $this->login->handle($authDTO ?? $this->authDTO);
     }
 
     /**
      * @throws UserExistsException
      */
-    public function register(AuthDTO $authDTO): User
+    public function register(AuthDTO $authDTO = null): User
     {
-        return $this->registration->handle($authDTO);
+        return $this->registration->handle($authDTO ?? $this->authDTO);
+    }
+
+    public function extractRegisterDataFromRequest(Request $request): self
+    {
+        $authDTO = new AuthDTO();
+        $authDTO->email = $request->get('email');
+        $authDTO->mobile = $request->get('mobile');
+        $authDTO->fullName = $request->get('fullname');
+
+        return $this;
     }
 
     public function can(string $permission, User $user = null): bool
@@ -44,5 +56,10 @@ class UserService
     public function generatePassword(int $length = 8): string
     {
         return $this->hash::make(str_random($length));
+    }
+
+    public function getAuthDTO(): AuthDTO
+    {
+        return $this->authDTO;
     }
 }

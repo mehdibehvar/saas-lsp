@@ -3,7 +3,6 @@
 namespace Modules\User\Http\Controllers\API\V1;
 
 use App\Utilities\ResponseFactory;
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\Entities\Task;
@@ -18,7 +17,9 @@ use Symfony\Component\HttpFoundation\Response;
 
 class UsersController extends Controller
 {
-    public function __construct(private UserService $authService, private NotificationService $notificationService, private Task $task)
+    public function __construct(private readonly UserService         $authService,
+                                private readonly NotificationService $notificationService,
+                                private readonly Task                $task)
     {
     }
 
@@ -34,13 +35,10 @@ class UsersController extends Controller
         $sendInfos = $request->get('send-infos');
 
         if (!$check)
-            return ResponseFactory::json('برای ایجاد اکانت باید با ایشان هماهنگ کنید.', 403);
+            return ResponseFactory::json('برای ایجاد اکانت باید با ایشان هماهنگ کنید.', Response::HTTP_FORBIDDEN);
 
-        $authDTO = new AuthDTO();
-        $authDTO->mobile = $request->get('mobile');
-        $authDTO->fullName = $request->get('fullname');
-        $authDTO->email = $request->get('email');
-        $user = $this->authService->register($authDTO);
+        $user = $this->authService->extractRegisterDataFromRequest($request)->register();
+        $authDTO = $this->authService->getAuthDTO();
         $user->verifyMobileNumber($authDTO->getMobile());
 
         $this->task::find($task_id)->assignUserId($user->id);
@@ -52,23 +50,25 @@ class UsersController extends Controller
                 $user->password
             ], 'auth-info');
         }
-        $copyText = "<textarea class='uita'>سلام دوست عزیز\nبرای ورود به سون لرن از ایمیل و پسورد زیر استفاده کنید\n$user->user_email\n$user->password\n\nhttps://7Learn.com</textarea>";
+
+        $copyText = "<textarea class='uita'>سلام دوست عزیز\nبرای ورود به سون لرن از ایمیل و پسورد زیر استفاده کنید\n$user->email\n$user->password\n\nhttps://7Learn.com</textarea>";
         return ResponseFactory::json("ثبت نام ایشان انجام شد.<br>در واتساپ یا تلگرام متن زیر را برای ایشان ارسال نمایید:<br>$copyText", Response::HTTP_OK);
     }
+
     public function verifyMobile(VerifyMobileRequest $request)
     {
-        self::authorize();
+//        self::authorize();
 
         $user = User::find(intval($request->request->get('user_id')));
         $mobile_number = $request->request->get('mobile_number');
 
         $user->verifyMobileNumber($mobile_number);
-        return ResponseFactory::json(['success' => true, 'message' => 'شماره موبایل کاربر با موفقیت فعال شد.']);
+        return ResponseFactory::json('شماره موبایل کاربر با موفقیت فعال شد.', Response::HTTP_OK);
     }
 
     public function changePassword(Request $request)
     {
-        self::authorize();
+//        self::authorize();
 
         $user = User::find(intval($request->request->get('user_id')));
         $newPassword = $request->request->get('password');
