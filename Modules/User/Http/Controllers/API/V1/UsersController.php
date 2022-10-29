@@ -70,7 +70,7 @@ class UsersController extends Controller
     }
 
 
-    public function setRoles(Request $request): Response
+    public function setRoles(Request $request)
     {
         authorize(['administrator']);
 

@@ -179,9 +179,8 @@ class User extends Model
 
     public function verifyMobileNumber(string $mobile_number)
     {
-        $user_id = $this->getKey();
-        update_user_meta($user_id, 'u_mobile', $mobile_number);
-        delete_transient("u-{$user_id}-mobile-verification");
+        $this->mobile = $mobile_number;
+        $this->save();
     }
 
     public function set_roles(array $new_roles)
