@@ -5,16 +5,11 @@ namespace Modules\User\Http\Controllers\Web;
 use App\Utilities\ResponseFactory;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\BPM\Entities\Task;
 use Modules\User\Entities\User;
-use Modules\User\Http\Requests\Web\CreateNewRequest;
-use Services\Notification\NotificationService;
-use Services\User\AuthService\AuthDTO;
-use Services\User\UserService;
 
 class UsersController extends Controller
 {
-    public function __construct(private UserService $authService, private NotificationService $notificationService, private Task $task)
+    public function __construct()
     {
     }
 
@@ -65,47 +60,5 @@ class UsersController extends Controller
         })->values()->toArray();
         $current_user = AuthWeb::user();
         return ResponseFactory::view('app.customers.users.index', compact('users', 'roles', 'paginator', 'current_user'));
-    }
-
-    public function createNewUser(CreateNewRequest $request)
-    {
-        $task_id = $request->get('task_id');
-        $email = $request->get('email');
-        $mobile = $request->get('mobile');
-        $check = $request->get('check', 0);
-        $sendInfos = $request->get('send-infos');
-
-        if (!$check)
-            return ResponseFactory::json('برای ایجاد اکانت باید با ایشان هماهنگ کنید.', 403);
-
-        if (User::findByEmail($email))
-            return ResponseFactory::json('یک کاربر با این ایمیل در سایت وجود دارد.', 403);
-
-        if (User::findByMobile($mobile))
-            return ResponseFactory::json('یک کاربر با این موبایل در سایت وجود دارد.', 403);
-
-
-        $authDTO = new AuthDTO();
-        $authDTO->mobile = $mobile;
-        $authDTO->fullName = $request->get('fullname');
-        $authDTO->email = $email;
-
-        $user = $this->authService->register($authDTO);
-        $user->verifyMobileNumber($mobile);
-
-        $task = $this->task::find($task_id);
-        $task->user_id = $user->ID;
-        $task->save();
-
-        if ($sendInfos) {
-            $sentSMS = $this->notificationService->sendSMS($mobile, [
-                $user->firstname,
-                $user->user_email,
-                $user->password
-            ], 'auth-info');
-//            SmsService::queueInstantly($mobile, 'auth-info', [$user->firstname, $user->user_email, $password]);
-        }
-        $copyText = "<textarea class='uita'>سلام دوست عزیز\nبرای ورود به سون لرن از ایمیل و پسورد زیر استفاده کنید\n$user->user_email\n$password\n\nhttps://7Learn.com</textarea>";
-        return ResponseFactory::ajax("ثبت نام ایشان انجام شد.<br>در واتساپ یا تلگرام متن زیر را برای ایشان ارسال نمایید:<br>$copyText", 200);
     }
 }

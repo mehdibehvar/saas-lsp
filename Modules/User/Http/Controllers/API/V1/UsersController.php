@@ -2,20 +2,59 @@
 
 namespace Modules\User\Http\Controllers\API\V1;
 
+use App\Utilities\ResponseFactory;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\BPM\Entities\Task;
 use Modules\User\Entities\User;
 use Modules\User\Http\Requests\API\V1\ChangePasswordRequest;
 use Modules\User\Http\Requests\API\V1\VerifyMobileRequest;
+use Modules\User\Http\Requests\Web\CreateNewRequest;
+use Services\Notification\NotificationService;
+use Services\User\AuthService\AuthDTO;
+use Services\User\UserService;
+use Symfony\Component\HttpFoundation\Response;
 
 class UsersController extends Controller
 {
+    public function __construct(private UserService $authService, private NotificationService $notificationService, private Task $task)
+    {
+    }
+
     private static function authorize()
     {
 //        authorize(['manage_users','manage_orders','use_crm']);
     }
 
+    public function create(CreateNewRequest $request)
+    {
+        $task_id = $request->get('task_id');
+        $check = $request->get('check', 0);
+        $sendInfos = $request->get('send-infos');
+
+        if (!$check)
+            return ResponseFactory::json('برای ایجاد اکانت باید با ایشان هماهنگ کنید.', 403);
+
+        $authDTO = new AuthDTO();
+        $authDTO->mobile = $request->get('mobile');
+        $authDTO->fullName = $request->get('fullname');
+        $authDTO->email = $request->get('email');
+        $user = $this->authService->register($authDTO);
+        $user->verifyMobileNumber($authDTO->getMobile());
+
+        $this->task::find($task_id)->assignUserId($user->id);
+
+        if ($sendInfos) {
+            $sentSMS = $this->notificationService->sendSMS($authDTO->getMobile(), [
+                $user->firstname,
+                $user->email,
+                $user->password
+            ], 'auth-info');
+        }
+        $copyText = "<textarea class='uita'>سلام دوست عزیز\nبرای ورود به سون لرن از ایمیل و پسورد زیر استفاده کنید\n$user->user_email\n$user->password\n\nhttps://7Learn.com</textarea>";
+        return ResponseFactory::json("ثبت نام ایشان انجام شد.<br>در واتساپ یا تلگرام متن زیر را برای ایشان ارسال نمایید:<br>$copyText", Response::HTTP_OK);
+    }
     public function verifyMobile(VerifyMobileRequest $request)
     {
         self::authorize();
@@ -68,7 +107,6 @@ class UsersController extends Controller
 
         return ResponseFactory::json(['success' => true, 'message' => 'با موفقیت انجام شد']);
     }
-
 
     public function setRoles(Request $request)
     {

@@ -16,8 +16,8 @@ class CreateNewRequest extends FormRequest
         return [
             'task_id' => 'required|numeric|exists:tasks,id',
             'fullname' => 'required|string|fullName',
-            'email' => 'required|email',
-            'mobile' => 'required|mobile',
+            'email' => 'required|email|exists:users,email',
+            'mobile' => 'required|mobile|exists:users,mobile',
             'check' => 'required|numeric|in:0,1',
             'send-infos' => 'required',
             'mobile-verified' => 'required'

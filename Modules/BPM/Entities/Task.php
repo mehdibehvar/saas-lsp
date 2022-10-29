@@ -240,6 +240,12 @@ class Task extends Model
         return $this->user_id;
     }
 
+    public function assignUserId(int $userId)
+    {
+        $this->user_id = $userId;
+        $this->save();
+    }
+
     /*Relations*/
     public function workflow(): BelongsTo
     {
