@@ -2,6 +2,7 @@
 
 namespace Services\User\AuthService;
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Notification;
 use Modules\User\Entities\User;
 use Services\User\Exceptions\UserExistsException;
@@ -28,5 +29,15 @@ class Registration implements Authentication
         ]);
 
         return $this->user;
+    }
+
+    public function extractRegisterDataFromRequest(Request $request): AuthDTO
+    {
+        $authDTO = new AuthDTO();
+        $authDTO->email = $request->get('email');
+        $authDTO->mobile = $request->get('mobile');
+        $authDTO->fullName = $request->get('fullname');
+
+        return $authDTO;
     }
 }

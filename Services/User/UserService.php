@@ -40,10 +40,7 @@ class UserService
 
     public function extractRegisterDataFromRequest(Request $request): self
     {
-        $authDTO = new AuthDTO();
-        $authDTO->email = $request->get('email');
-        $authDTO->mobile = $request->get('mobile');
-        $authDTO->fullName = $request->get('fullname');
+        $this->authDTO = $this->registration->extractRegisterDataFromRequest($request);
 
         return $this;
     }
