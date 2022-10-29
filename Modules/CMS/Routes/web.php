@@ -13,5 +13,10 @@
 
 Route::prefix('cms')->group(function () {
     Route::get('/', 'CMSController@index');
-    Route::get('/', 'CMSController@index');
+    Route::get('create-term', function () {
+        dd(config('cms.name_fa'));
+        $count = request()->input('count') ?? 1;
+        $result = \Modules\CMS\Entities\Term::factory()->count($count)->create();
+        dump($result);
+    });
 });
