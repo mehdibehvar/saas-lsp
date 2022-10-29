@@ -1,6 +1,6 @@
 <?php
 
-namespace Services\User\Authentication;
+namespace Services\User\AuthService;
 
 use Illuminate\Support\Facades\Notification;
 use Modules\User\Entities\User;

@@ -8,12 +8,13 @@ use Illuminate\Routing\Controller;
 use Modules\BPM\Entities\Task;
 use Modules\User\Entities\User;
 use Modules\User\Http\Requests\Web\CreateNewRequest;
-use Services\User\Authentication\AuthDTO;
+use Services\Notification\NotificationService;
+use Services\User\AuthService\AuthDTO;
 use Services\User\UserService;
 
 class UsersController extends Controller
 {
-    public function __construct(private UserService $authService, private Task $task)
+    public function __construct(private UserService $authService, private NotificationService $notificationService, private Task $task)
     {
     }
 
@@ -97,7 +98,11 @@ class UsersController extends Controller
         $task->save();
 
         if ($sendInfos) {
-            $this->authService->
+            $sentSMS = $this->notificationService->sendSMS($mobile, [
+                $user->firstname,
+                $user->user_email,
+                $user->password
+            ], 'auth-info');
 //            SmsService::queueInstantly($mobile, 'auth-info', [$user->firstname, $user->user_email, $password]);
         }
         $copyText = "<textarea class='uita'>سلام دوست عزیز\nبرای ورود به سون لرن از ایمیل و پسورد زیر استفاده کنید\n$user->user_email\n$password\n\nhttps://7Learn.com</textarea>";

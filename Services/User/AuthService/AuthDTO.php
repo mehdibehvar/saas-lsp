@@ -1,6 +1,6 @@
 <?php
 
-namespace Services\User\Authentication;
+namespace Services\User\AuthService;
 
 class AuthDTO
 {

@@ -11,7 +11,7 @@ use Modules\User\Entities\User;
 use Modules\User\Entities\UserRequest;
 use Modules\User\Enums\UserRequestStatus;
 use Modules\User\Enums\UserRequestType;
-use Services\User\Authentication\AuthService;
+use Services\User\AuthService\AuthService;
 
 class UserRequestsController extends Controller
 {

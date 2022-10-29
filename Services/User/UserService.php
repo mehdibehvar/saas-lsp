@@ -5,10 +5,9 @@ namespace Services\User;
 
 use Illuminate\Support\Facades\Hash;
 use Modules\User\Entities\User;
-use Services\User\Authentication\AuthDTO;
-use Services\User\Authentication\Authentication;
-use Services\User\Authentication\Login;
-use Services\User\Authentication\Registration;
+use Services\User\AuthService\AuthDTO;
+use Services\User\AuthService\Login;
+use Services\User\AuthService\Registration;
 use Services\User\Exceptions\UserExistsException;
 
 class UserService
@@ -37,9 +36,9 @@ class UserService
         return $this->registration->handle($authDTO);
     }
 
-    public function can(string $permission, User $user = null)
+    public function can(string $permission, User $user = null): bool
     {
-
+        return true;
     }
 
     public function generatePassword(int $length = 8): string
