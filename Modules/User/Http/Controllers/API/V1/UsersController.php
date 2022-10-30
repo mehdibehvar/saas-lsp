@@ -7,18 +7,21 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\Entities\Task;
 use Modules\User\Entities\User;
+use Modules\User\Http\Requests\API\V1\ChangeEmailRequest;
 use Modules\User\Http\Requests\API\V1\ChangePasswordRequest;
+use Modules\User\Http\Requests\API\V1\SetRolesRequest;
 use Modules\User\Http\Requests\API\V1\VerifyMobileRequest;
 use Modules\User\Http\Requests\Web\CreateNewRequest;
 use Services\Notification\NotificationService;
-use Services\User\AuthService\AuthDTO;
 use Services\User\UserService;
+use Services\Validation\ValidationService;
 use Symfony\Component\HttpFoundation\Response;
 
 class UsersController extends Controller
 {
     public function __construct(private readonly UserService         $authService,
                                 private readonly NotificationService $notificationService,
+                                private readonly ValidationService   $validationService,
                                 private readonly Task                $task)
     {
     }
@@ -58,75 +61,56 @@ class UsersController extends Controller
     public function verifyMobile(VerifyMobileRequest $request)
     {
 //        self::authorize();
+        $user = User::find(intval($request->get('user_id')));
+        $mobileNumber = $request->get('mobile_number');
 
-        $user = User::find(intval($request->request->get('user_id')));
-        $mobile_number = $request->request->get('mobile_number');
-
-        $user->verifyMobileNumber($mobile_number);
+        $user->verifyMobileNumber($mobileNumber);
         return ResponseFactory::json('شماره موبایل کاربر با موفقیت فعال شد.', Response::HTTP_OK);
     }
 
-    public function changePassword(Request $request)
+    public function changePassword(ChangePasswordRequest $request)
     {
 //        self::authorize();
-
-        $user = User::find(intval($request->request->get('user_id')));
-        $newPassword = $request->request->get('password');
+        $user = User::find($request->get('user_id'));
+        $newPassword = $request->get('password');
         $check = $request->request->get('check');
 
-        if (!Validation::is_strong_password($newPassword))
-            return ResponseFactory::json(['success' => false, 'message' => 'رمز انتخابی ضعیف است. (باید حداقل 8 حرف و شامل حروف و اعداد باشد)'], 400);
-
         if (!$check)
-            return ResponseFactory::json(['success' => false, 'message' => 'تیک اطمینان انجام عملیات را نزده اید'], 400);
+            return ResponseFactory::json('تیک اطمینان انجام عملیات را نزده اید', Response::HTTP_FORBIDDEN);
 
 
-        wp_set_password($newPassword, $user->ID);
-        AuthService::delete_activation_key($user->ID);
+        $user->updatePassword($newPassword);
+//        AuthService::delete_activation_key($user->ID);
 
-        return ResponseFactory::json(['success' => true, 'message' => 'با موفقیت انجام شد']);
+        return ResponseFactory::json('با موفقیت انجام شد', Response::HTTP_OK);
     }
 
-    public function changeEmail(ChangePasswordRequest $request)
+    public function changeEmail(ChangeEmailRequest $request)
     {
-        self::authorize();
-
-        $user = User::find(intval($request->request->get('user_id')));
-        $newEmail = $request->request->get('email');
-        $check = $request->request->get('check');
-
-        if (User::findByEmail($newEmail))
-            return ResponseFactory::json(['success' => false, 'message' => 'قبلا کاربری با این ایمیل در سایت وجود داشته است و امکان تغیر به این ایمیل وجود ندارد'], 400);
+//        self::authorize();
+        $user = User::find(intval($request->get('user_id')));
+        $newEmail = $request->get('email');
+        $check = $request->get('check');
 
         if (!$check)
-            return ResponseFactory::json(['success' => false, 'message' => 'تیک اطمینان انجام عملیات را نزده اید'], 400);
+            return ResponseFactory::json('تیک اطمینان انجام عملیات را نزده اید', Response::HTTP_FORBIDDEN);
 
+        $user->updateEmail($newEmail);
+//        AuthService::delete_activation_key($user->ID);
 
-        wp_update_user(['ID' => $user->ID, 'user_email' => esc_attr($newEmail)]);
-        AuthService::delete_activation_key($user->ID);
-
-        return ResponseFactory::json(['success' => true, 'message' => 'با موفقیت انجام شد']);
+        return ResponseFactory::json('با موفقیت انجام شد', Response::HTTP_OK);
     }
 
-    public function setRoles(Request $request)
+    public function setRoles(SetRolesRequest $request)
     {
-        authorize(['administrator']);
-
-        $user = User::find(intval($request->request->get('user_id')));
-        $new_roles = (array)$request->request->get('roles');
-        if (!$user)
-            return ResponseFactory::json(['success' => false, 'message' => 'کاربر معتبر نیست.'], 400);
+//        authorize(['administrator']);
+        $user = User::find($request->get('user_id'));
+        $new_roles = (array)$request->get('roles');
 
         if (empty($new_roles))
-            return ResponseFactory::json(['success' => false, 'message' => 'حداقل یک نقش کاربری انتخاب نمایید'], 400);
-
-        # prevent administrator role changes
-        // $is_prevented = in_array('administrator',$user->roles) || in_array('administrator',$new_roles);
-        // if($is_prevented)
-        //     return  ResponseFactory::json(['success' => false,'message' => 'تغیرات نقش administrator از این فرم، امکانپذیر نیست'],400);
+            return ResponseFactory::json('حداقل یک نقش کاربری انتخاب نمایید', Response::HTTP_NOT_ACCEPTABLE);
 
         $user->set_roles($new_roles);
-        return ResponseFactory::json(['success' => true, 'message' => 'نقش های کاربری با موفقیت تغیر یافت']);
-
+        return ResponseFactory::json('نقش های کاربری با موفقیت تغیر یافت', Response::HTTP_OK);
     }
 }

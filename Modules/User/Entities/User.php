@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Hash;
 use Modules\Product\Entities\Product;
 
 /**
@@ -50,6 +51,18 @@ class User extends Model
     public function assessments(): HasMany
     {
         return $this->hasMany(Assessment::class);
+    }
+
+    public function updatePassword(string $newPassword)
+    {
+        $this->password = Hash::make($newPassword);
+        $this->save();
+    }
+
+    public function updateEmail(string $email)
+    {
+        $this->email = $email;
+        $this->save();
     }
 
     public function utm_log()

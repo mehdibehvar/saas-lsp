@@ -3,6 +3,7 @@
 namespace App\Services\Validation;
 
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rules\Password;
 
 class Validation
 {
