@@ -4,6 +4,7 @@ namespace Services\User;
 
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Modules\User\Entities\User;
 use Services\User\AuthService\AuthDTO;
@@ -53,6 +54,11 @@ class UserService
     public function generatePassword(int $length = 8): string
     {
         return $this->hash::make(str_random($length));
+    }
+
+    public function user(string $guard = null)
+    {
+        return Auth::user($guard);
     }
 
     public function getAuthDTO(): AuthDTO
