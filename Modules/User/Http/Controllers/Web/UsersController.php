@@ -15,46 +15,32 @@ class UsersController extends Controller
 
     private static function authorize()
     {
-        authorize(['manage_users', 'manage_orders', 'use_crm']);
+//        authorize(['manage_users', 'manage_orders', 'use_crm']);
     }
 
     public function list(Request $request)
     {
-        self::authorize();
-        global $wp_roles;
-        $page = $request->query->has('page') ? intval($request->get('page')) : 1;
-        $page_size = 10;
-        $offset = ($page - 1) * $page_size;
-        $search_keyword = sanitize_text_field($request->get('s'));
-        $selected_role = sanitize_text_field($request->get('role'));
-        $users_query = User::with('enrollments.product', 'utm_log');
+//        self::authorize();
+//        global $wp_roles;
+        $pageSize = 10;
+        $selectedRole = $request->get('role');
+        $searchKeyword = $request->get('s');
+        $usersQuery = User::with('enrollments.product', 'utm_log');
 
         if (!empty($selected_role)) {
-            $users_query->orWhereIn('ID', function (Builder $builder) use ($selected_role) {
-                $builder->from('usermeta')
-                    ->select('user_id')
-                    ->where('meta_key', 'lo7l_capabilities')
-                    ->where('meta_value', 'like', '%' . $selected_role . '%');
-            });
-        } elseif (is_numeric($search_keyword) && strlen($search_keyword) < 8) {
-            $users_query->where('ID', $search_keyword);
+            $usersQuery->whereJsonContains('roles', [$selected_role]);
+        } elseif (is_numeric($searchKeyword) && strlen($searchKeyword) < 8) {
+            $usersQuery->where('id', $searchKeyword);
 
-        } elseif (!empty($search_keyword)) {
-            $users_query
-                ->Where('user_email', 'like', '%' . $search_keyword . '%')
-                ->orWhere('display_name', 'like', '%' . $search_keyword . '%')
-                ->orWhereIn('ID', function (Builder $builder) use ($search_keyword) {
-                    $builder->from('usermeta')
-                        ->select('user_id')
-                        ->where('meta_key', 'u_mobile')
-                        ->where('meta_value', 'like', '%' . $search_keyword . '%');
-                });
+        } elseif (!empty($searchKeyword)) {
+            $usersQuery
+                ->Where('email', 'like', "%$searchKeyword%")
+                ->orWhere('display_name', 'like', "%$searchKeyword%")
+                ->orWhere('mobile', 'like', "%$searchKeyword%");
         }
-        $users_query->latest('user_registered');
+        $usersQuery->latest('user_registered');
 
-        $paginator = new Pagination($users_query->count(), $page_size, $page);
-        $users_query->take($page_size)->offset($offset);
-        $users = $users_query->get();
+        $users = $usersQuery->paginate($pageSize);
         $roles = collect($wp_roles->role_names)->map(function ($item, $key) {
             return ['id' => $key, 'name' => $item];
         })->values()->toArray();
