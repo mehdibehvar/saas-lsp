@@ -14,6 +14,7 @@ use Services\User\Exceptions\UserExistsException;
 
 class UserService
 {
+    private User $userEntity;
     private Login $login;
     private Registration $registration;
     private Hash $hash;
@@ -24,6 +25,7 @@ class UserService
         $this->login = new Login();
         $this->registration = new Registration();
         $this->hash = new Hash();
+        $this->userEntity = new User();
     }
 
     public function login(AuthDTO $authDTO = null): User
@@ -54,6 +56,13 @@ class UserService
     public function generatePassword(int $length = 8): string
     {
         return $this->hash::make(str_random($length));
+    }
+
+    public function deleteActivationKey(int $userId)
+    {
+        return User::find($userId)->update(
+            'activation_key', ''
+        );
     }
 
     public function user(string $guard = null)

@@ -19,7 +19,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class UsersController extends Controller
 {
-    public function __construct(private readonly UserService         $authService,
+    public function __construct(private readonly UserService         $userService,
                                 private readonly NotificationService $notificationService,
                                 private readonly ValidationService   $validationService,
                                 private readonly Task                $task)
@@ -40,8 +40,8 @@ class UsersController extends Controller
         if (!$check)
             return ResponseFactory::json('برای ایجاد اکانت باید با ایشان هماهنگ کنید.', Response::HTTP_FORBIDDEN);
 
-        $user = $this->authService->extractRegisterDataFromRequest($request)->register();
-        $authDTO = $this->authService->getAuthDTO();
+        $user = $this->userService->extractRegisterDataFromRequest($request)->register();
+        $authDTO = $this->userService->getAuthDTO();
         $user->verifyMobileNumber($authDTO->getMobile());
 
         $this->task::find($task_id)->assignUserId($user->id);
@@ -80,7 +80,7 @@ class UsersController extends Controller
 
 
         $user->updatePassword($newPassword);
-//        AuthService::delete_activation_key($user->ID);
+        $this->userService->deleteActivationKey($user->id);
 
         return ResponseFactory::json('با موفقیت انجام شد', Response::HTTP_OK);
     }
@@ -96,7 +96,7 @@ class UsersController extends Controller
             return ResponseFactory::json('تیک اطمینان انجام عملیات را نزده اید', Response::HTTP_FORBIDDEN);
 
         $user->updateEmail($newEmail);
-//        AuthService::delete_activation_key($user->ID);
+        $this->userService->deleteActivationKey($user->id);
 
         return ResponseFactory::json('با موفقیت انجام شد', Response::HTTP_OK);
     }
@@ -110,7 +110,7 @@ class UsersController extends Controller
         if (empty($new_roles))
             return ResponseFactory::json('حداقل یک نقش کاربری انتخاب نمایید', Response::HTTP_NOT_ACCEPTABLE);
 
-        $user->set_roles($new_roles);
+        $user->setRoles($new_roles);
         return ResponseFactory::json('نقش های کاربری با موفقیت تغیر یافت', Response::HTTP_OK);
     }
 }
