@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Hash;
 use Modules\User\Entities\User;
 use Services\User\AuthService\AuthDTO;
 use Services\User\AuthService\Login;
+use Services\User\AuthService\OTPCodeGenerator;
 use Services\User\AuthService\Registration;
 use Services\User\Exceptions\UserExistsException;
 
@@ -19,6 +20,7 @@ class UserService
     private Registration $registration;
     private Hash $hash;
     private AuthDTO $authDTO;
+    private OTPCodeGenerator $otpCodeGenerator;
 
     public function __construct()
     {
@@ -26,6 +28,7 @@ class UserService
         $this->registration = new Registration();
         $this->hash = new Hash();
         $this->userEntity = new User();
+        $this->otpCodeGenerator = new OTPCodeGenerator();
     }
 
     public function login(AuthDTO $authDTO = null): User
@@ -73,5 +76,10 @@ class UserService
     public function getAuthDTO(): AuthDTO
     {
         return $this->authDTO;
+    }
+
+    public function generateOTP(): string
+    {
+        return $this->otpCodeGenerator->generate();
     }
 }

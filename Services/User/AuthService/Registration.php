@@ -3,7 +3,6 @@
 namespace Services\User\AuthService;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Notification;
 use Modules\User\Entities\User;
 use Services\User\Exceptions\UserExistsException;
 
@@ -20,7 +19,7 @@ class Registration implements Authentication
 
     public function handle(AuthDTO $authDTO): User
     {
-        if ($this->userModel::findByMobile($authDTO->getMobile())) {
+        if ($this->findUserByMobileOrEmail($authDTO)) {
             throw new UserExistsException();
         }
 
@@ -39,5 +38,22 @@ class Registration implements Authentication
         $authDTO->fullName = $request->get('fullname');
 
         return $authDTO;
+    }
+
+    private function findUserByMobileOrEmail(AuthDTO $authDTO): bool
+    {
+        if (!empty($authDTO->getMobile())) {
+            if ($this->userModel::findByMobile($authDTO->getMobile())) {
+                return true;
+            }
+        }
+
+        if (!empty($authDTO->getEmail())) {
+            if ($this->userModel::findByEmail($authDTO->getEmail())) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
