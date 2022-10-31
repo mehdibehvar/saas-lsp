@@ -1,6 +1,6 @@
 <?php
 
-namespace Services\User\AuthService\OTPBase\Handlers;
+namespace Services\User\AuthService\OTPBased\Handlers;
 
 class OTPCodeGenerator
 {

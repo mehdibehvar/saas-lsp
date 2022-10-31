@@ -1,6 +1,6 @@
 <?php
 
-namespace Services\User\AuthService\OTPBase\Handlers;
+namespace Services\User\AuthService\OTPBased\Handlers;
 
 use App\Utilities\ResponseFactory;
 use Illuminate\Http\Request;
@@ -11,7 +11,11 @@ use Services\User\Exceptions\UserExistsException;
 class Registration implements Method
 {
 
-    public function handle(Request $request)
+    public function __construct(private Request $request)
+    {
+    }
+
+    public function handle()
     {
         $input = $request->has('mobile') ? 'mobile' : 'email';
 

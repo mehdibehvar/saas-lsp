@@ -4,8 +4,8 @@ namespace Modules\User\Enums;
 
 enum AuthenticationMethods: string
 {
-    case OtpBase = 'otp_base';
-    case PasswordBase = 'password_base';
+    case OtpBase = 'OTPBased';
+    case PasswordBase = 'PasswordBased';
 
     public function toPersian(): string
     {
