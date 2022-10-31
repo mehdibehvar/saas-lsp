@@ -23,21 +23,29 @@ class AuthenticationController extends Controller
 
     public function register(Request $request)
     {
-        dd($this->authentication->register($request)->handle());
+        $response = $this->authentication->register($request)->handle();
+
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode());
     }
 
     public function login(Request $request)
     {
-        dd($this->authentication->verifyOtp($request)->handle());
+        $response = $this->authentication->login($request)->handle();
+
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode());
     }
 
     public function verifyOTP(Request $request)
     {
-        dd($this->authentication->verifyOtp($request)->handle());
+        $response = $this->authentication->verifyOtp($request)->handle();
+
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode());
     }
 
     public function sendOTP(Request $request)
     {
-        dd($this->authentication->sendOtp($request)->handle());
+        $response = $this->authentication->sendOtp($request)->handle();
+
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode());
     }
 }
