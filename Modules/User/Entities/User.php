@@ -2,21 +2,42 @@
 
 namespace Modules\User\Entities;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Modules\Product\Entities\Product;
+use Modules\User\Enums\Status;
 
 /**
- * @property-read int ID
- * @property-read string user_login
- * @property-read string user_nicename
- * @property-read string user_email
- * @property-read string user_url
+ * @property-read int id
+ * @property-read string email
+ * @property-read string password
+ * @property-read string mobile
+ * @property-read string slug
+ * @property-read string hash
+ * @property-read string real_name
  * @property-read string display_name
- * @property-read \Illuminate\Support\Carbon user_registered
+ * @property-read Role[] roles
+ * @property-read Status status
+ * @property-read PersonaAnswer persona_answer
+ * @property-read array persona_IDs
+ * @property-read int wallet_balance
+ * @property-read string gender
+ * @property-read Carbon birth_date
+ * @property-read int city
+ * @property-read string activation_key
+ * @property-read Meta $meta
+ * @property-read int payment_count
+ * @property-read int payment_sum
+ * @property-read int payment_avg
+ * @property-read Carbon last_payment_at
+ * @property-read Carbon last_enrollment_at
+ * @property-read Carbon last_login_at
+ * @property-read Carbon created_at_fa
+ * @property-read Carbon created_at
+ * @property-read Carbon updated_at
  *
  * relations
  * @property-read \App\Modules\Sale\Cart\Cart[]|\Illuminate\Database\Eloquent\Collection carts
@@ -25,16 +46,17 @@ use Modules\Product\Entities\Product;
  *
  * accessor
  * @property-read int total_spent
- * @property-read string mobile
  * @property-read string aff_id
  * @property-read string avatar
  */
 class User extends Model
 {
     use HasFactory;
+
     public const SYSTEM_ID = 7;
     public $timestamps = false;
-    protected $primaryKey = 'ID';
+    protected $guarded = [];
+    protected $primaryKey = 'id';
     protected $dates = [
         'user_registered'
     ];
@@ -139,6 +161,47 @@ class User extends Model
         return $metas;
     }
 
+    public function setOTPAttribute(int $otp)
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        $meta['otp'] = $otp;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function setOTPExpiresAtAttribute(Carbon $otpExpiresAt)
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        $meta['otp_expires_at'] = $otpExpiresAt->format('Y-m-d h:i:s');
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function setMobileVerifiedAttribute(bool $verified)
+    {
+        $meta = $this->getMetaAsArray();
+        $meta['mobile_verified'] = $verified;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function getOTPAttribute()
+    {
+        return $this->getMetaAsArray()['otp'] ?? '';
+    }
+
+    public function getOTPExpiresAtAttribute(): Carbon
+    {
+        return Carbon::parse($this->getMetaAsArray()['otp_expires_at']);
+    }
+
+    public function mobileVerified(): bool
+    {
+        return $this->getMetaAsArray()['mobile_verified'] ?? false;
+    }
+
     public function getTotalSpentAttribute(): int
     {
         return 0;
@@ -209,7 +272,6 @@ class User extends Model
         }
     }
 
-
     public function coins(): HasMany
     {
         return $this->hasMany(Coin::class, 'owner_id');
@@ -277,5 +339,10 @@ class User extends Model
     public function set_meta($key, $value)
     {
         return update_user_meta($this->ID, $key, $value);
+    }
+
+    private function getMetaAsArray(): array
+    {
+        return json_decode($this->attributes['meta'] ?? '', true) ?? [];
     }
 }

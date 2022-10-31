@@ -7,11 +7,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Modules\User\Entities\User;
+use Modules\User\Enums\AuthenticationMethods;
 use Services\User\AuthService\AuthDTO;
 use Services\User\AuthService\Login;
-use Services\User\AuthService\OTPCodeGenerator;
+use Services\User\AuthService\OTPBase\Handlers\OTPCodeGenerator;
 use Services\User\AuthService\Registration;
-use Services\User\Exceptions\UserExistsException;
 
 class UserService
 {
@@ -21,9 +21,11 @@ class UserService
     private Hash $hash;
     private AuthDTO $authDTO;
     private OTPCodeGenerator $otpCodeGenerator;
+    private AuthenticationMethods $authenticationMethod;
 
-    public function __construct()
+    public function __construct(AuthenticationMethods $authenticationMethod)
     {
+        $this->authenticationMethod = $authenticationMethod;
         $this->login = new Login();
         $this->registration = new Registration();
         $this->hash = new Hash();
@@ -36,9 +38,6 @@ class UserService
         return $this->login->handle($authDTO ?? $this->authDTO);
     }
 
-    /**
-     * @throws UserExistsException
-     */
     public function register(AuthDTO $authDTO = null): User
     {
         return $this->registration->handle($authDTO ?? $this->authDTO);
@@ -56,11 +55,6 @@ class UserService
         return true;
     }
 
-    public function generatePassword(int $length = 8): string
-    {
-        return $this->hash::make(str_random($length));
-    }
-
     public function deleteActivationKey(int $userId)
     {
         return User::find($userId)->update(
@@ -76,10 +70,5 @@ class UserService
     public function getAuthDTO(): AuthDTO
     {
         return $this->authDTO;
-    }
-
-    public function generateOTP(): string
-    {
-        return $this->otpCodeGenerator->generate();
     }
 }

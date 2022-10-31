@@ -13,4 +13,5 @@ Route::get('mobile-fixer', [UsersController::class, 'fixMobile']);
 
 Route::prefix('auth')->group(function () {
     Route::get('register', [AuthenticationController::class, 'register']);
+    Route::get('verify-otp', [AuthenticationController::class, 'verifyOTP']);
 });
