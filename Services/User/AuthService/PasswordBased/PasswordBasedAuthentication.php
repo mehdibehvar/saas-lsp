@@ -4,17 +4,18 @@ namespace Services\User\AuthService\PasswordBased;
 
 use Illuminate\Http\Request;
 use Services\User\AuthService\Authentication;
+use Services\User\AuthService\Method;
 use Services\User\AuthService\PasswordBased\Handlers\Login;
 use Services\User\AuthService\PasswordBased\Handlers\Registration;
 
 class PasswordBasedAuthentication implements Authentication
 {
-    public function login(Request $request)
+    public function login(Request $request): Method
     {
         return new Login($request);
     }
 
-    public function register(Request $request)
+    public function register(Request $request): Method
     {
         return new Registration($request);
     }

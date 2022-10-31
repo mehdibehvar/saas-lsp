@@ -4,6 +4,7 @@ namespace Services\User\AuthService\OTPBased;
 
 use Illuminate\Http\Request;
 use Services\User\AuthService\Authentication;
+use Services\User\AuthService\Method;
 use Services\User\AuthService\OTPBased\Handlers\Login;
 use Services\User\AuthService\OTPBased\Handlers\Registration;
 use Services\User\AuthService\OTPBased\Handlers\SendOTP;
@@ -12,22 +13,22 @@ use Services\User\AuthService\TwoFactor;
 
 class OTPBasedAuthentication implements Authentication, TwoFactor
 {
-    public function login(Request $request)
+    public function login(Request $request): Method
     {
         return new Login($request);
     }
 
-    public function register(Request $request)
+    public function register(Request $request): Method
     {
         return new Registration($request);
     }
 
-    public function verifyOtp(Request $request)
+    public function verifyOtp(Request $request): Method
     {
         return new VerifyOTP($request);
     }
 
-    public function sendOtp(Request $request)
+    public function sendOtp(Request $request): Method
     {
         return new SendOTP($request);
     }

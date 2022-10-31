@@ -7,7 +7,7 @@ use Modules\User\Entities\User;
 
 interface Authentication
 {
-    public function login(Request $request);
+    public function login(Request $request): Method;
 
-    public function register(Request $request);
+    public function register(Request $request): Method;
 }

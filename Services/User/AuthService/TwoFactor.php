@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 
 interface TwoFactor
 {
-    public function verifyOtp(Request $request);
+    public function verifyOtp(Request $request): Method;
 
-    public function sendOtp(Request $request);
+    public function sendOtp(Request $request): Method;
 }

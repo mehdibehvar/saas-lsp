@@ -6,34 +6,39 @@ use App\Utilities\ResponseFactory;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\User\Enums\AuthenticationMethods;
-use Modules\User\Http\Requests\Web\Authentication\RegisterRequest;
-use Modules\User\Http\Requests\Web\Authentication\SendOTPRequest;
-use Modules\User\Http\Requests\Web\Authentication\VerifyOTPRequest;
 use Services\Notification\NotificationService;
 use Services\User\UserService;
 
 class AuthenticationController extends Controller
 {
     private $authentication;
+    private $authenticationMethod;
 
     public function __construct(private readonly UserService         $userService,
                                 private readonly NotificationService $notificationService)
     {
-        $this->authentication = (new UserService(AuthenticationMethods::OtpBase))->authentication();
+        $this->authenticationMethod = AuthenticationMethods::from(config('user.authentication_method'));
+        $this->authentication = (new UserService($this->authenticationMethod))->authentication();
     }
 
-    public function register(RegisterRequest $request)
+    public function register(Request $request)
     {
-
+        dd($this->authentication->register($request)->handle());
     }
 
-    public function verifyOTP(VerifyOTPRequest $request)
-    {
 
+    public function login(Request $request)
+    {
+        dd($this->authentication->verifyOtp($request)->handle());
     }
 
-    public function sendOTP(SendOTPRequest $request)
+    public function verifyOTP(Request $request)
     {
+        dd($this->authentication->verifyOtp($request)->handle());
+    }
 
+    public function sendOTP(Request $request)
+    {
+        dd($this->authentication->sendOtp($request)->handle());
     }
 }
