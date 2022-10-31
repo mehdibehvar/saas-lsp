@@ -4,54 +4,45 @@ namespace Services\User\AuthService\OTPBased\Handlers;
 
 use App\Utilities\ResponseFactory;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
+use Modules\User\Entities\User;
 use Services\User\AuthService\Method;
 use Services\User\Exceptions\UserExistsException;
 
 class Registration implements Method
 {
+    private User $userModel;
 
     public function __construct(private Request $request)
     {
+        $this->userModel = new User();
     }
 
     public function handle()
     {
-//        $input = $request->has('mobile') ? 'mobile' : 'email';
-//
-//        $authDTO = new AuthDTO();
-//        $authDTO->{$input} = $request->get($input);
-//        $authDTO->password = $this->userService->generatePassword();
-//        $user = $this->createUser($authDTO);
-//
-//        $otp = $this->userService->generateOTP();
-//        $user->otp = $otp;
-//        $user->otp_expires_at = Carbon::now()->addMinutes(2);
-//        $user->save();
-//
-//        $this->handleOTPSender($otp, $input);
-//
-//        return ResponseFactory::json('کد احراز هویت برای شما ارسال گردید');
+        $data = $this->validateData();
+        return $this->createUser($data);
     }
 
-    private function createUser()
+    private function createUser(array $data)
     {
-        if ($this->findUserByMobileOrEmail($authDTO)) {
+        if ($this->checkUserExists($data)) {
             throw new UserExistsException();
         }
 
-        $this->user = $this->userModel::create([
-            'mobile' => $authDTO->getMobile(),
-            'password' => $authDTO->getPassword(),
-            'slug'=> 'test',
-            'real_name' => 'test',
-            'display_name' => 'test',
-            'persona_ids' => '{}',
-            'wallet_balance' => 0,
-            'hash' => 'testtesttest',
-            'status' => 0,
-        ]);
+        return $this->userModel::create($data);
+    }
 
-        return $this->user;
+    private function validateData(): array
+    {
+        return $this->request->validate([
+            'mobile' => 'nullable|mobile',
+            'email' => 'required_without:mobile|email',
+        ]);
+    }
+
+    private function checkUserExists(array $data): bool
+    {
+        return $this->userModel::where('mobile', $data['mobile'])
+            ->orWhere('email', $data['email'])->count();
     }
 }

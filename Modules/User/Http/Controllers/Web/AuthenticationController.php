@@ -26,7 +26,6 @@ class AuthenticationController extends Controller
         dd($this->authentication->register($request)->handle());
     }
 
-
     public function login(Request $request)
     {
         dd($this->authentication->verifyOtp($request)->handle());
