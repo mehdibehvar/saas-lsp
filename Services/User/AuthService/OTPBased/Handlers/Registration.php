@@ -3,8 +3,10 @@
 namespace Services\User\AuthService\OTPBased\Handlers;
 
 use App\Utilities\ResponseFactory;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Modules\User\Entities\User;
+use Services\Notification\NotificationService;
 use Services\User\AuthService\Method;
 use Services\User\AuthService\Response;
 use Services\User\Exceptions\UserExistsException;
@@ -13,16 +15,20 @@ use Symfony\Component\HttpFoundation\Response as StatusCode;
 class Registration implements Method
 {
     private User $userModel;
+    private OTPCodeGenerator $otpCodeGenerator;
 
-    public function __construct(private Request $request)
+    public function __construct(private Request $request, private NotificationService $notificationService)
     {
         $this->userModel = new User();
+        $this->otpCodeGenerator = new OTPCodeGenerator();
     }
 
     public function handle()
     {
         $data = $this->validateData();
         $user = $this->createUser($data);
+        $otp = $this->setOTPForUser($user);
+        $this->notificationService->sendSMS($data['mobile'], ['otp' => $otp], 'authentication');
 
         return new Response('کد احراز هویت برای شما ارسال شد', StatusCode::HTTP_OK, ['data' => $user]);
     }
@@ -59,5 +65,15 @@ class Registration implements Method
     {
         return $this->userModel::where('mobile', $data['mobile'] ?? '')
             ->orWhere('email', $data['email'] ?? '')->count();
+    }
+
+    private function setOTPForUser(User $user): string
+    {
+        $otp = $this->otpCodeGenerator->generate();
+        $user->otp = $otp;
+        $user->otp_expires_at = Carbon::now()->addMinutes(2);
+        $user->save();
+
+        return $otp;
     }
 }

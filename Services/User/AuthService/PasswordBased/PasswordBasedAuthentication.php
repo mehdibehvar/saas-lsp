@@ -3,6 +3,7 @@
 namespace Services\User\AuthService\PasswordBased;
 
 use Illuminate\Http\Request;
+use Services\Notification\NotificationService;
 use Services\User\AuthService\Authentication;
 use Services\User\AuthService\Method;
 use Services\User\AuthService\PasswordBased\Handlers\Login;
@@ -15,8 +16,8 @@ class PasswordBasedAuthentication implements Authentication
         return new Login($request);
     }
 
-    public function register(Request $request): Method
+    public function register(Request $request, NotificationService $notificationService): Method
     {
-        return new Registration($request);
+        return new Registration($request, $notificationService);
     }
 }

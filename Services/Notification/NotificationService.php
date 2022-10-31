@@ -16,13 +16,11 @@ class NotificationService
         $this->sms = new SMS();
     }
 
-    public function sendSMS(string $mobile, array $data = [], string $queue = null): bool
+    public function sendSMS(string $mobile, array $data = [], string $queue = null)
     {
-        return true;
     }
 
-    public function sendEmail(string $email, array $data = [], string $queue = null): bool
+    public function sendEmail(string $email, array $data = [], string $queue = null)
     {
-        return true;
     }
 }

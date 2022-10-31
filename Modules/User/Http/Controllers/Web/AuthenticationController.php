@@ -13,17 +13,16 @@ class AuthenticationController extends Controller
 {
     private $authentication;
     private $authenticationMethod;
-
-    public function __construct(private readonly UserService         $userService,
-                                private readonly NotificationService $notificationService)
+    public function __construct(private readonly NotificationService $notificationService)
     {
         $this->authenticationMethod = AuthenticationMethods::from(config('user.authentication_method'));
         $this->authentication = (new UserService($this->authenticationMethod))->authentication();
+
     }
 
     public function register(Request $request)
     {
-        $response = $this->authentication->register($request)->handle();
+        $response = $this->authentication->register($request, $this->notificationService)->handle();
 
         return ResponseFactory::json($response->getMsg(), $response->getStatusCode());
     }

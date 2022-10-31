@@ -3,6 +3,7 @@
 namespace Services\User\AuthService\OTPBased;
 
 use Illuminate\Http\Request;
+use Services\Notification\NotificationService;
 use Services\User\AuthService\Authentication;
 use Services\User\AuthService\Method;
 use Services\User\AuthService\OTPBased\Handlers\Login;
@@ -18,9 +19,9 @@ class OTPBasedAuthentication implements Authentication, TwoFactor
         return new Login($request);
     }
 
-    public function register(Request $request): Method
+    public function register(Request $request, NotificationService $notificationService): Method
     {
-        return new Registration($request);
+        return new Registration($request, $notificationService);
     }
 
     public function verifyOtp(Request $request): Method
