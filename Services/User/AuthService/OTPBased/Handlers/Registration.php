@@ -9,6 +9,7 @@ use Services\Notification\NotificationService;
 use Services\Notification\NotificationServiceType;
 use Services\User\AuthService\Method;
 use Services\User\AuthService\Response;
+use Services\User\AuthService\SetOTPInUserMeta;
 use Services\User\Exceptions\UserExistsException;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 

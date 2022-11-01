@@ -1,9 +1,10 @@
 <?php
 
-namespace Services\User\AuthService\OTPBased\Handlers;
+namespace Services\User\AuthService;
 
 use Carbon\Carbon;
 use Modules\User\Entities\User;
+use Services\User\AuthService\OTPBased\Handlers\OTPCodeGenerator;
 
 trait SetOTPInUserMeta
 {

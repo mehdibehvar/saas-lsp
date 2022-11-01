@@ -51,7 +51,7 @@ class AuthenticationController extends Controller
 
     public function sendOTP(Request $request)
     {
-        $response = $this->authentication->sendOtp($request)->handle();
+        $response = $this->authentication->sendOtp($request, $this->notificationService)->handle();
 
         return ResponseFactory::json($response->getMsg(), $response->getStatusCode());
     }

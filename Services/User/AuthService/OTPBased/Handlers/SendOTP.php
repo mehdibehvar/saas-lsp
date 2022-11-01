@@ -4,11 +4,11 @@ namespace Services\User\AuthService\OTPBased\Handlers;
 
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Modules\User\Entities\User;
 use Services\Notification\NotificationService;
 use Services\Notification\NotificationServiceType;
 use Services\User\AuthService\Method;
 use Services\User\AuthService\Response;
+use Services\User\AuthService\SetOTPInUserMeta;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 
 class SendOTP extends Method
