@@ -2,7 +2,7 @@
 
 namespace Services\User\AuthService;
 
-use Carbon\Carbon;
+use Illuminate\Support\Carbon;
 use Modules\User\Entities\User;
 use Services\User\AuthService\OTPBased\Handlers\OTPCodeGenerator;
 

@@ -6,7 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Modules\User\Entities\User;
-use Services\Notification\NotificationService;
+use Services\Notification\Notification;
 use Services\Notification\NotificationServiceType;
 use Services\User\AuthService\Method;
 use Services\User\AuthService\OTPBased\Handlers\OTPCodeGenerator;
@@ -23,7 +23,7 @@ class Registration extends Method
     private OTPCodeGenerator $otpCodeGenerator;
     private string $notificationQueueName;
 
-    public function __construct(private Request $request, private NotificationService $notificationService)
+    public function __construct(private Request $request, private Notification $notificationService)
     {
         $this->userModel = new User();
         $this->notificationQueueName = 'authentication';
@@ -40,7 +40,7 @@ class Registration extends Method
         $otp = $this->setOTPForUser($user, $this->otpCodeGenerator, Carbon::now()->addMinutes(2));
         $channel = $this->getUserNotificationChannelFromData($data);
         $this->notificationService
-            ->setNotificationType(NotificationServiceType::from(ucfirst($channel['key'])))
+            ->setNotificationType(NotificationServiceType::from(ucfirst($channel['key']))->value)
             ->send($channel['value'], ['otp' => $otp], $this->notificationQueueName);
 
         return new Response('اطلاعات شما ثبت شد', StatusCode::HTTP_OK, []);

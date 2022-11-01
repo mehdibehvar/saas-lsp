@@ -5,14 +5,14 @@ namespace Services\User\AuthService\PasswordBased\Handlers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Services\Notification\NotificationService;
+use Services\Notification\Notification;
 use Services\User\AuthService\Method;
 use Services\User\AuthService\Response;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 
 class Login extends Method
 {
-    public function __construct(private Request $request, private NotificationService $notificationService)
+    public function __construct(private Request $request, private Notification $notificationService)
     {
     }
 

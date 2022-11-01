@@ -4,7 +4,7 @@ namespace Services\User\AuthService\OTPBased\Handlers;
 
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Services\Notification\NotificationService;
+use Services\Notification\Notification;
 use Services\Notification\NotificationServiceType;
 use Services\User\AuthService\Method;
 use Services\User\AuthService\Response;
@@ -18,7 +18,7 @@ class SendOTP extends Method
     private OTPCodeGenerator $otpCodeGenerator;
     private string $notificationQueueName;
 
-    public function __construct(private Request $request, private NotificationService $notificationService)
+    public function __construct(private Request $request, private Notification $notificationService)
     {
         $this->otpCodeGenerator = new OTPCodeGenerator();
         $this->notificationQueueName = 'authentication';
@@ -32,7 +32,7 @@ class SendOTP extends Method
         $otp = $this->setOTPForUser($user, $this->otpCodeGenerator, Carbon::now()->addMinutes(2));
         $channel = $this->getUserNotificationChannelFromData($data);
         $this->notificationService
-            ->setNotificationType(NotificationServiceType::from(ucfirst($channel['key'])))
+            ->setNotificationType(NotificationServiceType::from(ucfirst($channel['key']))->value)
             ->send($channel['value'], ['otp' => $otp], $this->notificationQueueName);
 
         return new Response('کد احراز هویت ارسال شد', StatusCode::HTTP_OK, []);

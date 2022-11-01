@@ -2,11 +2,13 @@
 
 namespace Modules\User\Entities;
 
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
+use Laravel\Sanctum\HasApiTokens;
 use Modules\Product\Entities\Product;
 use Modules\User\Enums\Status;
 
@@ -49,9 +51,10 @@ use Modules\User\Enums\Status;
  * @property-read string aff_id
  * @property-read string avatar
  */
-class User extends Model
+class User extends Authenticatable
 {
     use HasFactory;
+    use HasApiTokens, HasFactory, Notifiable;
 
     public const SYSTEM_ID = 7;
     public $timestamps = false;

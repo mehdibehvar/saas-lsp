@@ -3,7 +3,7 @@
 namespace Services\User\AuthService\OTPBased;
 
 use Illuminate\Http\Request;
-use Services\Notification\NotificationService;
+use Services\Notification\Notification;
 use Services\User\AuthService\Authentication;
 use Services\User\AuthService\Method;
 use Services\User\AuthService\OTPBased\Handlers\Login;
@@ -15,12 +15,12 @@ use Services\User\AuthService\TwoFactor;
 
 class OTPBasedAuthentication implements Authentication, TwoFactor
 {
-    public function login(Request $request, NotificationService $notificationService): Method
+    public function login(Request $request, Notification $notificationService): Method
     {
         return new Login($request, $notificationService);
     }
 
-    public function register(Request $request, NotificationService $notificationService): Method
+    public function register(Request $request, Notification $notificationService): Method
     {
         return new Registration($request, $notificationService);
     }
@@ -30,7 +30,7 @@ class OTPBasedAuthentication implements Authentication, TwoFactor
         return new VerifyOTP($request);
     }
 
-    public function sendOtp(Request $request, NotificationService $notificationService): Method
+    public function sendOtp(Request $request, Notification $notificationService): Method
     {
         return new SendOTP($request, $notificationService);
     }

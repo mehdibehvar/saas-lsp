@@ -2,10 +2,11 @@
 
 namespace Services\User\AuthService\OTPBased\Handlers;
 
-use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 use Modules\User\Entities\User;
-use Services\Notification\NotificationService;
+use Services\Notification\Notification;
 use Services\Notification\NotificationServiceType;
 use Services\User\AuthService\Method;
 use Services\User\AuthService\Response;
@@ -21,7 +22,7 @@ class Registration extends Method
     private OTPCodeGenerator $otpCodeGenerator;
     private string $notificationQueueName;
 
-    public function __construct(private Request $request, private NotificationService $notificationService)
+    public function __construct(private Request $request, private Notification $notificationService)
     {
         $this->userModel = new User();
         $this->otpCodeGenerator = new OTPCodeGenerator();
@@ -35,7 +36,7 @@ class Registration extends Method
         $otp = $this->setOTPForUser($user, $this->otpCodeGenerator, Carbon::now()->addMinutes(2));
         $channel = $this->getUserNotificationChannelFromData($data);
         $this->notificationService
-            ->setNotificationType(NotificationServiceType::from(ucfirst($channel['key'])))
+            ->setNotificationType(NotificationServiceType::from(ucfirst($channel['key']))->value)
             ->send($channel['value'], ['otp' => $otp], $this->notificationQueueName);
 
         return new Response('کد احراز هویت برای شما ارسال شد', StatusCode::HTTP_OK, ['data' => $user]);
@@ -50,6 +51,7 @@ class Registration extends Method
         return $this->userModel::create([
             'mobile' => $data['mobile'],
             'email' => $data['email'] ?? null,
+            'code' => Str::random(6),
         ]);
     }
 

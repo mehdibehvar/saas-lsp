@@ -5,7 +5,9 @@ namespace Modules\User\Http\Controllers\Web;
 use App\Utilities\ResponseFactory;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Modules\User\Enums\AuthenticationMethods;
+use Services\Notification\Notification;
 use Services\Notification\NotificationService;
 use Services\User\AuthService\Authentication;
 use Services\User\UserService;
@@ -15,7 +17,7 @@ class AuthenticationController extends Controller
     private Authentication $authentication;
     private $authenticationMethod;
 
-    public function __construct(private readonly NotificationService $notificationService)
+    public function __construct(private readonly Notification $notificationService)
     {
         $this->authenticationMethod = AuthenticationMethods::from(config('user.authentication_method'));
         $this->authentication = (new UserService($this->authenticationMethod))->authentication();
