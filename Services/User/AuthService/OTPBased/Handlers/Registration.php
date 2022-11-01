@@ -3,12 +3,11 @@
 namespace Services\User\AuthService\OTPBased\Handlers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Modules\User\Entities\User;
 use Services\Notification\Notification;
-use Services\Notification\NotificationServiceType;
 use Services\User\AuthService\Method;
+use Services\User\AuthService\OTPCodeGenerator;
 use Services\User\AuthService\Response;
 use Services\User\AuthService\SetOTPInUserMeta;
 use Services\User\Exceptions\UserExistsException;

@@ -35,7 +35,7 @@ class Login extends Method
     protected function validateData(): array
     {
         return $this->request->validate([
-            'mobile' => 'required|mobile',
+            'email' => 'required|email',
             'password' => 'required|string',
         ]);
     }

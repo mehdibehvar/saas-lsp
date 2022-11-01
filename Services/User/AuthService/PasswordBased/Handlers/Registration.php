@@ -3,13 +3,11 @@
 namespace Services\User\AuthService\PasswordBased\Handlers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Modules\User\Entities\User;
 use Services\Notification\Notification;
-use Services\Notification\NotificationServiceType;
 use Services\User\AuthService\Method;
-use Services\User\AuthService\OTPBased\Handlers\OTPCodeGenerator;
+use Services\User\AuthService\OTPCodeGenerator;
 use Services\User\AuthService\Response;
 use Services\User\AuthService\SetOTPInUserMeta;
 use Services\User\Exceptions\UserExistsException;
@@ -32,6 +30,7 @@ class Registration extends Method
     public function handle()
     {
         $data = $this->validateData();
+        dd('sadsad');
         if ($this->findUser($data)) {
             throw new UserExistsException();
         }
@@ -58,7 +57,7 @@ class Registration extends Method
     protected function validateData(): array
     {
         return $this->request->validate([
-            'display_name' => 'required|string|max:255',
+            'display_name' => 'required|string|min:2|max:255',
             'email' => 'required|email',
             'password' => 'required|string',
             'password_confirmation' => 'required|confirmed',

@@ -5,7 +5,6 @@ namespace Services\User\AuthService;
 use Illuminate\Support\Carbon;
 use Modules\User\Entities\User;
 use Services\Notification\NotificationServiceType;
-use Services\User\AuthService\OTPBased\Handlers\OTPCodeGenerator;
 
 trait SetOTPInUserMeta
 {
