@@ -5,7 +5,7 @@ namespace Services\Notification;
 
 class NotificationService implements Notification
 {
-    public function __construct(private NotificationServiceType $notificationServiceType)
+    public function __construct(private NotificationServiceType|null $notificationServiceType)
     {
 
     }
@@ -13,6 +13,13 @@ class NotificationService implements Notification
     public function send(string|array $via, array $data = [], string $queue = null)
     {
         return $this->findProvider()->send($via, $data, $queue);
+    }
+
+    public function setNotificationType(NotificationServiceType $notificationServiceType): self
+    {
+        $this->notificationServiceType = $notificationServiceType;
+
+        return $this;
     }
 
     private function findProvider(): Notification

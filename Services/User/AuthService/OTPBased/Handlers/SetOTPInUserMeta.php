@@ -16,4 +16,10 @@ trait SetOTPInUserMeta
 
         return $otp;
     }
+
+    public function getUserNotificationChannelFromData(array $data): array
+    {
+        return isset($data['mobile']) ? ['key' => 'sms', 'value' => $data['mobile']]
+            : ['key' => 'email', 'value' => $data['email']];
+    }
 }

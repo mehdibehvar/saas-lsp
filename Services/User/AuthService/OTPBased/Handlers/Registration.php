@@ -7,6 +7,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Modules\User\Entities\User;
 use Services\Notification\NotificationService;
+use Services\Notification\NotificationServiceType;
 use Services\User\AuthService\Method;
 use Services\User\AuthService\Response;
 use Services\User\Exceptions\UserExistsException;
@@ -18,11 +19,13 @@ class Registration extends Method
 
     private User $userModel;
     private OTPCodeGenerator $otpCodeGenerator;
+    private string $notificationQueueName;
 
     public function __construct(private Request $request, private NotificationService $notificationService)
     {
         $this->userModel = new User();
         $this->otpCodeGenerator = new OTPCodeGenerator();
+        $this->notificationQueueName = 'authentication';
     }
 
     public function handle()
@@ -30,7 +33,10 @@ class Registration extends Method
         $data = $this->validateData();
         $user = $this->createUser($data);
         $otp = $this->setOTPForUser($user, $this->otpCodeGenerator, Carbon::now()->addMinutes(2));
-        $this->notificationService->sendSMS($data['mobile'], ['otp' => $otp], 'authentication');
+        $channel = $this->getUserNotificationChannelFromData($data);
+        $this->notificationService
+            ->setNotificationType(NotificationServiceType::from(ucfirst($channel['key'])))
+            ->send($channel['value'], ['otp' => $otp], $this->notificationQueueName);
 
         return new Response('کد احراز هویت برای شما ارسال شد', StatusCode::HTTP_OK, ['data' => $user]);
     }
