@@ -2,8 +2,8 @@
 
 namespace Services\User\AuthService\PasswordBased\Handlers;
 
-use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Modules\User\Entities\User;
 use Services\Notification\Notification;
@@ -53,8 +53,8 @@ class Registration extends Method
         }
 
         return $this->userModel::create([
-            'mobile' => $data['mobile'],
-            'email' => $data['email'] ?? null,
+            'display_name' => $data['display_name'],
+            'email' => $data['email'],
             'password' => Hash::make($data['password']),
         ]);
     }
@@ -63,8 +63,7 @@ class Registration extends Method
     {
         return $this->request->validate([
             'display_name' => 'required|string|max:255',
-            'mobile' => 'required|mobile',
-            'email' => 'required_without:mobile|email',
+            'email' => 'required|email',
             'password' => 'required|string',
             'password_confirmation' => 'required|confirmed',
         ]);

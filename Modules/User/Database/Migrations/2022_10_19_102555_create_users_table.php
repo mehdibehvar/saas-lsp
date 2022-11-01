@@ -16,7 +16,7 @@ return new class extends Migration {
             $table->id();
             $table->string('email')->unique()->nullable();
             $table->string('password', 128)->nullable();
-            $table->string('mobile', 16)->unique();
+            $table->string('mobile', 16)->unique()->nullable();
             $table->string('slug')->nullable()->unique();
             $table->string('code', 32)->unique();
             $table->string('real_name')->nullable();
