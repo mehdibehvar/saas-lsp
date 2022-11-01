@@ -33,11 +33,7 @@ class Registration extends Method
     {
         $data = $this->validateData();
         $user = $this->createUser($data);
-        $otp = $this->setOTPForUser($user, $this->otpCodeGenerator, Carbon::now()->addMinutes(2));
-        $channel = $this->getUserNotificationChannelFromData($data);
-        $this->notificationService
-            ->setNotificationType(NotificationServiceType::from(ucfirst($channel['key']))->value)
-            ->send($channel['value'], ['otp' => $otp], $this->notificationQueueName);
+        $this->setOTPForUserAndSendNotification($user, $data);
 
         return new Response('کد احراز هویت برای شما ارسال شد', StatusCode::HTTP_OK, ['data' => $user]);
     }
