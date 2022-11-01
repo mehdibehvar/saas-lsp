@@ -12,6 +12,8 @@ Route::post('app/create-new-user',[UsersController::class,'createNewUser']);
 Route::get('mobile-fixer', [UsersController::class, 'fixMobile']);
 
 Route::prefix('auth')->group(function () {
+    Route::get('login', [AuthenticationController::class, 'login']);
     Route::get('register', [AuthenticationController::class, 'register']);
     Route::get('verify-otp', [AuthenticationController::class, 'verifyOTP']);
+    Route::get('send-otp', [AuthenticationController::class, 'sendOTP']);
 });

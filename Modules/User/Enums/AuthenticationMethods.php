@@ -4,14 +4,16 @@ namespace Modules\User\Enums;
 
 enum AuthenticationMethods: string
 {
-    case OtpBase = 'OTPBased';
-    case PasswordBase = 'PasswordBased';
+    case OtpBased = 'OTPBased';
+    case PasswordBased = 'PasswordBased';
+    case SocialBased = 'SocialBased';
 
     public function toPersian(): string
     {
         return match ($this) {
-            AuthenticationMethods::OtpBase => 'بر پایه ی OTP',
-            AuthenticationMethods::PasswordBase => 'بر پایه ی رمز عبور',
+            AuthenticationMethods::OtpBased => 'بر پایه ی OTP',
+            AuthenticationMethods::PasswordBased => 'بر پایه ی رمز عبور',
+            AuthenticationMethods::SocialBased => 'بر پایه اپلیکیشن های بیرونی',
         };
     }
 }

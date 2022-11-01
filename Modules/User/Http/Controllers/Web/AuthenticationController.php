@@ -17,7 +17,6 @@ class AuthenticationController extends Controller
     {
         $this->authenticationMethod = AuthenticationMethods::from(config('user.authentication_method'));
         $this->authentication = (new UserService($this->authenticationMethod))->authentication();
-
     }
 
     public function register(Request $request)
@@ -29,7 +28,7 @@ class AuthenticationController extends Controller
 
     public function login(Request $request)
     {
-        $response = $this->authentication->login($request)->handle();
+        $response = $this->authentication->login($request, $this->notificationService)->handle();
 
         return ResponseFactory::json($response->getMsg(), $response->getStatusCode());
     }

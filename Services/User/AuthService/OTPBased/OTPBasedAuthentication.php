@@ -14,9 +14,9 @@ use Services\User\AuthService\TwoFactor;
 
 class OTPBasedAuthentication implements Authentication, TwoFactor
 {
-    public function login(Request $request): Method
+    public function login(Request $request, NotificationService $notificationService): Method
     {
-        return new Login($request);
+        return new Login($request, $notificationService);
     }
 
     public function register(Request $request, NotificationService $notificationService): Method
@@ -29,8 +29,8 @@ class OTPBasedAuthentication implements Authentication, TwoFactor
         return new VerifyOTP($request);
     }
 
-    public function sendOtp(Request $request): Method
+    public function sendOtp(Request $request, NotificationService $notificationService): Method
     {
-        return new SendOTP($request);
+        return new SendOTP($request, $notificationService);
     }
 }
