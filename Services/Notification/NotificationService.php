@@ -2,25 +2,26 @@
 
 namespace Services\Notification;
 
-use Services\Notification\Email\Email;
-use Services\Notification\SMS\SMS;
 
-class NotificationService
+class NotificationService implements Notification
 {
-    private SMS $sms;
-    private Email $email;
-
-    public function __construct()
+    public function __construct(private NotificationServiceType $notificationServiceType)
     {
-        $this->email = new Email();
-        $this->sms = new SMS();
+
     }
 
-    public function sendSMS(string $mobile, array $data = [], string $queue = null)
+    public function send(string|array $via, array $data = [], string $queue = null)
     {
+        return $this->findProvider()->send($via, $data, $queue);
     }
 
-    public function sendEmail(string $email, array $data = [], string $queue = null)
+    private function findProvider(): Notification
     {
+        $notificationProvider = "Services\\Notification\\{$this->notificationServiceType->value}\\{$this->notificationServiceType->value}";
+        if (!class_exists($notificationProvider)) {
+            throw new \InvalidArgumentException('Notification Service does not exist');
+        }
+
+        return new $notificationProvider;
     }
 }
