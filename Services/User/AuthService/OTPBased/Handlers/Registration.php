@@ -47,16 +47,8 @@ class Registration extends Method
         }
 
         return $this->userModel::create([
-            'mobile' => $data['mobile'] ?? '28374632',
-            'email' => $data['email'] ?? 'asdasd',
-            'password' => '11111',
-            'slug' => '11111',
-            'hash' => '11111',
-            'real_name' => '11111',
-            'display_name' => '11111',
-            'status' => 1,
-            'persona_ids' => '{}',
-            'wallet_balance' => 0,
+            'mobile' => $data['mobile'],
+            'email' => $data['email'] ?? null,
         ]);
     }
 

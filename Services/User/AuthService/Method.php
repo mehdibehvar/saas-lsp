@@ -2,7 +2,6 @@
 
 namespace Services\User\AuthService;
 
-use Illuminate\Http\Request;
 use Modules\User\Entities\User;
 
 abstract class Method

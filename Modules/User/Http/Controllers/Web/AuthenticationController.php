@@ -7,12 +7,14 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\User\Enums\AuthenticationMethods;
 use Services\Notification\NotificationService;
+use Services\User\AuthService\Authentication;
 use Services\User\UserService;
 
 class AuthenticationController extends Controller
 {
-    private $authentication;
+    private Authentication $authentication;
     private $authenticationMethod;
+
     public function __construct(private readonly NotificationService $notificationService)
     {
         $this->authenticationMethod = AuthenticationMethods::from(config('user.authentication_method'));
@@ -29,6 +31,13 @@ class AuthenticationController extends Controller
     public function login(Request $request)
     {
         $response = $this->authentication->login($request, $this->notificationService)->handle();
+
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode());
+    }
+
+    public function logout(Request $request)
+    {
+        $response = $this->authentication->logout()->handle();
 
         return ResponseFactory::json($response->getMsg(), $response->getStatusCode());
     }

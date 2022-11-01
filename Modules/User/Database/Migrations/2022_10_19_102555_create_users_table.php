@@ -15,17 +15,20 @@ return new class extends Migration {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('email')->unique()->nullable();
-            $table->string('password', 128);
+            $table->string('password', 128)->nullable();
             $table->string('mobile', 16)->unique();
-            $table->string('slug');
-            $table->string('hash', 32)->unique();
-            $table->string('real_name');
-            $table->string('display_name');
+            $table->string('slug')->nullable()->unique();
+            $table->string('code', 32)->unique();
+            $table->string('real_name')->nullable();
+            $table->string('display_name')->nullable();
             $table->json('rules')->nullable();
-            $table->tinyInteger('status');
+            $table->boolean('is_blocked')->default(0);
+            $table->enum('funnel_status', ['awarded', 'interested', 'desired', 'buyer'])->default('awarded');
+            $table->json('funnel_meta')->nullable();
+            $table->json('badges')->nullable();
             $table->json('persona_answers')->nullable();
-            $table->json('persona_ids');
-            $table->unsignedBigInteger('wallet_balance');
+            $table->json('persona_ids')->nullable();
+            $table->unsignedBigInteger('wallet_balance')->default(0);
             $table->enum('gender', ['m', 'f', 'n'])->nullable();
             $table->date('birth_date')->nullable();
             $table->unsignedSmallInteger('city')->nullable();
