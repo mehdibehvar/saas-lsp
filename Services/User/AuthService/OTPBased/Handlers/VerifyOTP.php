@@ -4,18 +4,15 @@ namespace Services\User\AuthService\OTPBased\Handlers;
 
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Modules\User\Entities\User;
+use Illuminate\Support\Facades\Auth;
 use Services\User\AuthService\Method;
 use Services\User\AuthService\Response;
-use Symfony\Component\HttpFoundation\Response as Status;
+use Symfony\Component\HttpFoundation\Response as StatusCode;
 
 class VerifyOTP extends Method
 {
-    private User $userModel;
-
     public function __construct(private Request $request)
     {
-        $this->userModel = new User();
     }
 
     public function handle()
@@ -34,7 +31,9 @@ class VerifyOTP extends Method
             throw new \InvalidArgumentException('کد احراز هویت نادرست است');
         }
 
-        return new Response('', Status::HTTP_OK, []);
+        Auth::loginUsingId($user->id);
+
+        return new Response('', StatusCode::HTTP_OK, []);
     }
 
     protected function validateData(): array

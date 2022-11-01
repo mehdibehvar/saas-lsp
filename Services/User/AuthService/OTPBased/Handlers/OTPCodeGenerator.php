@@ -2,8 +2,6 @@
 
 namespace Services\User\AuthService\OTPBased\Handlers;
 
-use Illuminate\Support\Str;
-
 class OTPCodeGenerator
 {
     public function generate(): int

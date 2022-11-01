@@ -2,7 +2,6 @@
 
 namespace Services\User\AuthService\OTPBased\Handlers;
 
-use App\Utilities\ResponseFactory;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Modules\User\Entities\User;

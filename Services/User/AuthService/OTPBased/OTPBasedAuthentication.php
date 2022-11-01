@@ -7,6 +7,7 @@ use Services\Notification\NotificationService;
 use Services\User\AuthService\Authentication;
 use Services\User\AuthService\Method;
 use Services\User\AuthService\OTPBased\Handlers\Login;
+use Services\User\AuthService\OTPBased\Handlers\Logout;
 use Services\User\AuthService\OTPBased\Handlers\Registration;
 use Services\User\AuthService\OTPBased\Handlers\SendOTP;
 use Services\User\AuthService\OTPBased\Handlers\VerifyOTP;
@@ -32,5 +33,10 @@ class OTPBasedAuthentication implements Authentication, TwoFactor
     public function sendOtp(Request $request, NotificationService $notificationService): Method
     {
         return new SendOTP($request, $notificationService);
+    }
+
+    public function logout(): Method
+    {
+        return new Logout();
     }
 }

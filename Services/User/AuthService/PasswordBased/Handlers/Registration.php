@@ -16,4 +16,9 @@ class Registration extends Method
     {
 
     }
+
+    protected function validateData(): array
+    {
+        // TODO: Implement validateData() method.
+    }
 }
