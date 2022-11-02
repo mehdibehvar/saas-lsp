@@ -31,7 +31,6 @@ class Registration extends Method
 
     public function handle()
     {
-
         $data = $this->validateData();
         if ($this->findUser($data)) {
             throw new UserExistsException();
