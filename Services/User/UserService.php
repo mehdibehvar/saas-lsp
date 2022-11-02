@@ -10,11 +10,17 @@ use Modules\User\Enums\AuthenticationMethods;
 
 class UserService
 {
-    private User $userEntity;
+    private AuthenticationMethods $authenticationMethod = AuthenticationMethods::OtpBased;
 
-    public function __construct(private AuthenticationMethods $authenticationMethod = AuthenticationMethods::OtpBase)
+    public function __construct()
     {
-        $this->userEntity = new User();
+    }
+
+    public function setAuthenticationMethod(AuthenticationMethods $authenticationMethods): self
+    {
+        $this->authenticationMethod = $authenticationMethods;
+
+        return $this;
     }
 
     public function authentication()

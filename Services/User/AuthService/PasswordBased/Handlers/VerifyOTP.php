@@ -34,6 +34,9 @@ class VerifyOTP extends Method
 
         Auth::loginUsingId($user->id);
 
+        $user->otp_expires_at = Carbon::now()->subSecond();
+        $user->save();
+
         return new Response('', StatusCode::HTTP_OK, []);
     }
 

@@ -19,7 +19,7 @@ class AuthenticationController extends Controller
     public function __construct(private readonly Notification $notificationService)
     {
         $this->authenticationMethod = AuthenticationMethods::from(config('user.authentication_method'));
-        $this->authentication = (new UserService($this->authenticationMethod))->authentication();
+        $this->authentication = (new UserService())->setAuthenticationMethod($this->authenticationMethod)->authentication();
     }
 
     public function register(Request $request)
