@@ -2,7 +2,6 @@
 
 namespace Modules\BPM\Http\Controllers\Web\Workflow\Dashboard;
 
-use App\Adapters\UserAdapter;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
@@ -26,6 +25,7 @@ use Modules\BPM\Http\Controllers\Workflow\Panel\User;
 use Modules\BPM\Http\Controllers\Workflow\Panel\UserRequest;
 use Modules\BPM\Http\Controllers\Workflow\Panel\UserRequestType;
 use Modules\BPM\Http\Controllers\Workflow\Panel\Validation;
+use Services\User\UserAdapter;
 use function Modules\BPM\Http\Controllers\Workflow\Panel\authorize;
 use function Modules\BPM\Http\Controllers\Workflow\Panel\mb_strlen;
 use function Modules\BPM\Http\Controllers\Workflow\Panel\strContains;
