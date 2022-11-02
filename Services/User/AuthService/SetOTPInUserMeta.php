@@ -24,9 +24,9 @@ trait SetOTPInUserMeta
             : ['key' => 'email', 'value' => $data['email']];
     }
 
-    public function setOTPForUserAndSendNotification(User $user, array $data): void
+    public function setOTPForUserAndSendNotification(User $user, array $data, OTPCodeGenerator $otpCodeGenerator): void
     {
-        $otp = $this->setOTPForUser($user, $this->otpCodeGenerator, Carbon::now()->addMinutes(2));
+        $otp = $this->setOTPForUser($user, $otpCodeGenerator, Carbon::now()->addMinutes(2));
         $channel = $this->getUserNotificationChannelFromData($data);
         $this->notificationService
             ->setNotificationType(NotificationServiceType::from(ucfirst($channel['key']))->value)

@@ -8,7 +8,6 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Modules\User\Enums\AuthenticationMethods;
 use Services\Notification\Notification;
-use Services\Notification\NotificationService;
 use Services\User\AuthService\Authentication;
 use Services\User\UserService;
 

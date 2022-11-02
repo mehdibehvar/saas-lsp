@@ -32,7 +32,7 @@ class Registration extends Method
     {
         $data = $this->validateData();
         $user = $this->createUser($data);
-        $this->setOTPForUserAndSendNotification($user, $data);
+        $this->setOTPForUserAndSendNotification($user, $data, $this->otpCodeGenerator);
 
         return new Response('کد احراز هویت برای شما ارسال شد', StatusCode::HTTP_OK, ['data' => $user]);
     }

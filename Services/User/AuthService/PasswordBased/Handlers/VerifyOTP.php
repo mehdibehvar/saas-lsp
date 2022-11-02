@@ -5,6 +5,7 @@ namespace Services\User\AuthService\PasswordBased\Handlers;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Modules\User\Entities\User;
 use Services\User\AuthService\Method;
 use Services\User\AuthService\Response;
 use Symfony\Component\HttpFoundation\Response as StatusCode;

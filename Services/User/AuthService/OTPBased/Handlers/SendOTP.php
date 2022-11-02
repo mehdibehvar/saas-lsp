@@ -28,7 +28,7 @@ class SendOTP extends Method
         $data = $this->validateData();
         $user = $this->findUser($data);
 
-        $this->setOTPForUserAndSendNotification($user, $data);
+        $this->setOTPForUserAndSendNotification($user, $data, $this->otpCodeGenerator);
 
         return new Response('کد احراز هویت ارسال شد', StatusCode::HTTP_OK, []);
     }

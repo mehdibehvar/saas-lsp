@@ -20,6 +20,7 @@ class Login extends Method
     public function __construct(private Request $request, private Notification $notificationService)
     {
         $this->notificationQueueName = 'authentication';
+        $this->otpCodeGenerator = new OTPCodeGenerator();
     }
 
     public function handle()
@@ -30,7 +31,7 @@ class Login extends Method
             throw new \InvalidArgumentException('کاربر یافت نشد');
         }
 
-        $this->setOTPForUserAndSendNotification($user, $data);
+        $this->setOTPForUserAndSendNotification($user, $data, $this->otpCodeGenerator);
 
         return new Response('کد احراز هویت ارسال شد', StatusCode::HTTP_OK, []);
     }
