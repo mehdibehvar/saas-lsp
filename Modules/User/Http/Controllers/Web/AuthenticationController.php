@@ -37,28 +37,28 @@ class AuthenticationController extends Controller
     {
         $response = $this->authentication->login($request, $this->notificationService)->handle();
 
-        return ResponseFactory::json($response->getMsg(), $response->getStatusCode());
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     public function logout(Request $request)
     {
         $response = $this->authentication->logout()->handle();
 
-        return ResponseFactory::json($response->getMsg(), $response->getStatusCode());
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     public function verifyOTP(Request $request)
     {
         $response = $this->authentication->verifyOtp($request)->handle();
 
-        return ResponseFactory::json($response->getMsg(), $response->getStatusCode());
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     public function sendOTP(Request $request)
     {
         $response = $this->authentication->sendOtp($request, $this->notificationService)->handle();
 
-        return ResponseFactory::json($response->getMsg(), $response->getStatusCode());
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     public function redirect(Request $request)
@@ -70,21 +70,21 @@ class AuthenticationController extends Controller
     {
         $githubUser = Socialite::driver('github')->user();
         $response = $this->handleSocialCallback($request, $githubUser);
-        return ResponseFactory::json($response->getMsg(), $response->getStatusCode());
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     public function googleCallback(Request $request)
     {
         $googleUser = Socialite::driver('google')->user();
         $response = $this->handleSocialCallback($request, $googleUser);
-        return ResponseFactory::json($response->getMsg(), $response->getStatusCode());
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     public function linkedinCallback(Request $request)
     {
         $linkedinUser = Socialite::driver('linkedin')->user();
         $response = $this->handleSocialCallback($request, $linkedinUser);
-        return ResponseFactory::json($response->getMsg(), $response->getStatusCode());
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     private function handleSocialCallback(Request $request, \Laravel\Socialite\Contracts\User $user): Response

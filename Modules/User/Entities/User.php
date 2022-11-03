@@ -254,9 +254,8 @@ class User extends Authenticatable
 
         $permissions = [];
         foreach ($roles as $role) {
-            $permissions[] = Role::where('name', $role)->first()->permissions;
+            $permissions += Role::where('name', $role)->first()->permissions;
         }
-
         return $permissions;
     }
 
@@ -269,14 +268,18 @@ class User extends Authenticatable
     public function setRoles(array $newRoles)
     {
         $roles = $this->roles;
-        foreach ($newRoles as $role)
-        {
-            if(!in_array($role, $roles)){
+        foreach ($newRoles as $role) {
+            if (!Role::where('name', $role)->first()) {
+                throw new \Exception('نقش کاربری وجود ندارد');
+            }
+            if (!in_array($role, $roles)) {
                 $roles[] = $role;
             }
         }
 
         $this->attributes['roles'] = json_encode($roles);
+
+        return $this;
     }
 
     public function coins(): HasMany
