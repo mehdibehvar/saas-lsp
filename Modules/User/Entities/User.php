@@ -21,7 +21,7 @@ use Modules\User\Enums\FunnelStatus;
  * @property-read string code
  * @property-read string real_name
  * @property-read string display_name
- * @property-read Role[] roles
+ * @property-read array roles
  * @property-read boolean is_blocked
  * @property-read FunnelStatus funnel_status
  * @property-read FunnelMeta funnel_meta
@@ -50,6 +50,7 @@ use Modules\User\Enums\FunnelStatus;
  * @property-read \Illuminate\Database\Eloquent\Collection|\App\Modules\Enrollment\Enrollment[] $enrollments
  *
  * accessor
+ * @property-read array permissions
  * @property-read int total_spent
  * @property-read string aff_id
  * @property-read string avatar
@@ -265,17 +266,17 @@ class User extends Authenticatable
         $this->save();
     }
 
-    public function setRoles(array $new_roles)
+    public function setRoles(array $newRoles)
     {
-        $user = new \WP_User($this->getKey());
-        $wp_roles = array_keys(wp_roles()->role_names);
-        foreach ($wp_roles as $wp_role) {
-            if (in_array($wp_role, $new_roles)) {
-                $user->add_role($wp_role);
-                continue;
+        $roles = $this->roles;
+        foreach ($newRoles as $role)
+        {
+            if(!in_array($role, $roles)){
+                $roles[] = $role;
             }
-            $user->remove_role($wp_role);
         }
+
+        $this->attributes['roles'] = json_encode($roles);
     }
 
     public function coins(): HasMany

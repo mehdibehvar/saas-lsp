@@ -32,6 +32,9 @@ class Registration extends Method
     public function handle()
     {
         $data = $this->validateData();
+        if(isset($data['errors'])){
+            return new Response('خطا', StatusCode::HTTP_UNPROCESSABLE_ENTITY, $data['errors']);
+        }
         if ($this->findUser($data)) {
             throw new UserExistsException();
         }
@@ -58,10 +61,16 @@ class Registration extends Method
 
     protected function validateData(): array
     {
-        return $this->request->validate([
-            'display_name' => 'required|string|min:2|max:255',
-            'email' => 'required|email',
-            'password' => 'required|confirmed',
-        ]);
+        try {
+            return $this->request->validate([
+                'display_name' => 'required|string|min:2|max:255',
+                'email' => 'required|email',
+                'password' => 'required|confirmed',
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $exception) {
+            return [
+                'errors' => $exception->errors(),
+            ];
+        }
     }
 }

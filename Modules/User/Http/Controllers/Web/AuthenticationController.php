@@ -30,7 +30,7 @@ class AuthenticationController extends Controller
     {
         $response = $this->authentication->register($request, $this->notificationService)->handle();
 
-        return ResponseFactory::json($response->getMsg(), $response->getStatusCode());
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     public function login(Request $request)

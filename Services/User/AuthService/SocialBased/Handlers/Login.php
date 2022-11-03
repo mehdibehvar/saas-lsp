@@ -19,6 +19,9 @@ class Login extends Method
     public function handle()
     {
         $data = $this->validateData();
+        if(isset($data['errors'])){
+            return new Response('خطا', StatusCode::HTTP_UNPROCESSABLE_ENTITY, $data['errors']);
+        }
         $user = $this->findUser($data);
         if (!$user) {
             throw new \InvalidArgumentException('کاربر یافت نشد');
@@ -31,9 +34,15 @@ class Login extends Method
 
     protected function validateData(): array
     {
-        return $this->request->validate([
-            'name' => 'nullable|string',
-            'email' => 'required|email',
-        ]);
+        try {
+            return $this->request->validate([
+                'name' => 'nullable|string',
+                'email' => 'required|email',
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $exception) {
+            return [
+                'errors' => $exception->errors(),
+            ];
+        }
     }
 }
