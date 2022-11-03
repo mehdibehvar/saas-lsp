@@ -21,7 +21,7 @@ return new class extends Migration {
             $table->string('code', 32)->unique();
             $table->string('real_name')->nullable();
             $table->string('display_name')->nullable();
-            $table->json('rules')->nullable();
+            $table->json('roles')->nullable();
             $table->boolean('is_blocked')->default(0);
             $table->enum('funnel_status', ['awarded', 'interested', 'desired', 'buyer'])->default('awarded');
             $table->json('funnel_meta')->nullable();

@@ -17,4 +17,9 @@ Route::prefix('auth')->group(function () {
     Route::get('verify-otp', [AuthenticationController::class, 'verifyOTP'])->middleware('guest');
     Route::get('send-otp', [AuthenticationController::class, 'sendOTP'])->middleware('guest');
     Route::get('logout', [AuthenticationController::class, 'logout'])->middleware('auth');
+
+    Route::get('redirect', [AuthenticationController::class, 'redirect'])->middleware('guest');
+    Route::get('google-callback', [AuthenticationController::class, 'googleCallback'])->middleware('guest');
+    Route::get('github-callback', [AuthenticationController::class, 'githubCallback'])->middleware('guest');
+    Route::get('linkedin-callback', [AuthenticationController::class, 'linkedinCallback'])->middleware('guest');
 });

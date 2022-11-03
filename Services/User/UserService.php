@@ -2,8 +2,6 @@
 
 namespace Services\User;
 
-
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Modules\User\Entities\User;
 use Modules\User\Enums\AuthenticationMethods;
@@ -26,15 +24,15 @@ class UserService
     public function authentication()
     {
         $authService = "Services\\User\\AuthService\\{$this->authenticationMethod->value}\\{$this->authenticationMethod->value}Authentication";
-        if(!class_exists($authService)){
+        if (!class_exists($authService)) {
             throw new \InvalidArgumentException('Authentication service does not exist');
         }
         return new $authService;
     }
 
-    public function can(string $permission, User $user = null): bool
+    public function can(array|string $permission, User $user = null, string $guard = null): bool
     {
-        return true;
+        return can($permission, $user, $guard);
     }
 
     public function deleteActivationKey(int $userId)

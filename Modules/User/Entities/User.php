@@ -10,7 +10,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\HasApiTokens;
 use Modules\Product\Entities\Product;
-use Modules\User\Enums\Status;
+use Modules\User\Enums\FunnelStatus;
 
 /**
  * @property-read int id
@@ -18,11 +18,14 @@ use Modules\User\Enums\Status;
  * @property-read string password
  * @property-read string mobile
  * @property-read string slug
- * @property-read string hash
+ * @property-read string code
  * @property-read string real_name
  * @property-read string display_name
- * @property-read Role[] roles
- * @property-read Status status
+ * @property-read array roles
+ * @property-read boolean is_blocked
+ * @property-read FunnelStatus funnel_status
+ * @property-read FunnelMeta funnel_meta
+ * @property-read Badge badges
  * @property-read PersonaAnswer persona_answer
  * @property-read array persona_IDs
  * @property-read int wallet_balance
@@ -47,6 +50,7 @@ use Modules\User\Enums\Status;
  * @property-read \Illuminate\Database\Eloquent\Collection|\App\Modules\Enrollment\Enrollment[] $enrollments
  *
  * accessor
+ * @property-read array permissions
  * @property-read int total_spent
  * @property-read string aff_id
  * @property-read string avatar
@@ -210,16 +214,6 @@ class User extends Authenticatable
         return 0;
     }
 
-    public function getMobileAttribute(): string
-    {
-        return get_user_meta($this->getKey(), 'u_mobile', true);
-    }
-
-    public function getSlugAttribute(): string
-    {
-        return get_user_meta($this->getKey(), 'u_slug', true);
-    }
-
     public function getFirstNameAttribute(): string
     {
         return firstname($this->display_name);
@@ -246,14 +240,23 @@ class User extends Authenticatable
 
     public function getRolesAttribute(): array
     {
-        $user_meta = get_userdata($this->getKey());
-        return $user_meta->roles;
-
+        return json_decode($this->attributes['roles'] ?? '', true) ?? [];
     }
 
     public function hasRole(string $role): bool
     {
-        return in_array($role, (array)$this->roles);
+        return in_array($role, $this->roles);
+    }
+
+    public function getPermissionsAttribute(): array
+    {
+        $roles = $this->roles;
+
+        $permissions = [];
+        foreach ($roles as $role) {
+            $permissions += Role::where('name', $role)->first()->permissions;
+        }
+        return $permissions;
     }
 
     public function verifyMobileNumber(string $mobile_number)
@@ -262,17 +265,21 @@ class User extends Authenticatable
         $this->save();
     }
 
-    public function set_roles(array $new_roles)
+    public function setRoles(array $newRoles)
     {
-        $user = new \WP_User($this->getKey());
-        $wp_roles = array_keys(wp_roles()->role_names);
-        foreach ($wp_roles as $wp_role) {
-            if (in_array($wp_role, $new_roles)) {
-                $user->add_role($wp_role);
-                continue;
+        $roles = $this->roles;
+        foreach ($newRoles as $role) {
+            if (!Role::where('name', $role)->first()) {
+                throw new \Exception('نقش کاربری وجود ندارد');
             }
-            $user->remove_role($wp_role);
+            if (!in_array($role, $roles)) {
+                $roles[] = $role;
+            }
         }
+
+        $this->attributes['roles'] = json_encode($roles);
+
+        return $this;
     }
 
     public function coins(): HasMany

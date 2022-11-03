@@ -31,6 +31,9 @@ class Registration extends Method
     public function handle()
     {
         $data = $this->validateData();
+        if(isset($data['errors'])){
+            return new Response('خطا', StatusCode::HTTP_UNPROCESSABLE_ENTITY, $data['errors']);
+        }
         $user = $this->createUser($data);
         $this->setOTPForUserAndSendNotification($user, $data, $this->otpCodeGenerator);
 
@@ -52,9 +55,15 @@ class Registration extends Method
 
     protected function validateData(): array
     {
-        return $this->request->validate([
-            'mobile' => 'nullable|mobile',
-            'email' => 'required_without:mobile|email',
-        ]);
+        try {
+            return $this->request->validate([
+                'mobile' => 'nullable|mobile',
+                'email' => 'required_without:mobile|email',
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $exception) {
+            return [
+                'errors' => $exception->errors(),
+            ];
+        }
     }
 }

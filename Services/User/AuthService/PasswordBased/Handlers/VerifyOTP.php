@@ -2,10 +2,9 @@
 
 namespace Services\User\AuthService\PasswordBased\Handlers;
 
-use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
-use Modules\User\Entities\User;
 use Services\User\AuthService\Method;
 use Services\User\AuthService\Response;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
@@ -19,6 +18,9 @@ class VerifyOTP extends Method
     public function handle()
     {
         $data = $this->validateData();
+        if(isset($data['errors'])){
+            return new Response('خطا', StatusCode::HTTP_UNPROCESSABLE_ENTITY, $data['errors']);
+        }
         $user = $this->findUser($data);
         if (!$user) {
             throw new \InvalidArgumentException('کاربر یافت نشد');
@@ -42,9 +44,15 @@ class VerifyOTP extends Method
 
     protected function validateData(): array
     {
-        return $this->request->validate([
-            'email' => 'required|email',
-            'otp' => 'required|numeric',
-        ]);
+        try {
+            return $this->request->validate([
+                'email' => 'required|email',
+                'otp' => 'required|numeric',
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $exception) {
+            return [
+                'errors' => $exception->errors(),
+            ];
+        }
     }
 }
