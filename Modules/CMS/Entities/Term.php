@@ -19,7 +19,7 @@ class Term extends Model
         'media',
         'meta',
         'is_tech',
-        'parent',
+        'parent_id',
     ];
 
     protected static function newFactory()
