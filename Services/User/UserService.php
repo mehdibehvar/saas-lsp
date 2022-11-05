@@ -35,6 +35,13 @@ class UserService
         return can($permission, $user, $guard);
     }
 
+    public function canWithForbiddenPage(array|string $permission, User $user = null, string $guard = null): void
+    {
+        if (!$this->can($permission, $user, $guard)) {
+            abort(403);
+        }
+    }
+
     public function deleteActivationKey(int $userId)
     {
         return User::find($userId)->update(

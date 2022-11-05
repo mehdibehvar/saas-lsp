@@ -20,16 +20,10 @@ class UserRequestsController extends Controller
     public function __construct(private readonly UserService $userService,
                                 private readonly Lang        $lang)
     {
+        $this->userService->canWithForbiddenPage(['marketing_agent', 'marketing_manager']);
     }
-
-    private static function authorize()
-    {
-//        authorize(['marketing_agent', 'marketing_manager']);
-    }
-
     public function list(Request $request)
     {
-//        self::authorize();
         $searchKeyword = $this->lang::toEnglish($request->get('s'));
 
         $userRequests = null;
@@ -50,7 +44,6 @@ class UserRequestsController extends Controller
 
     public function addAndVerify(Request $request)
     {
-        self::authorize();
         $user_id = $request->get('user_id', [null])[0];
         $plan_id = $request->get('plan_id', [null])[0];
         $type_value = $request->get('type', [null])[0];
