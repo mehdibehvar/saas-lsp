@@ -34,7 +34,7 @@ class TermFactory extends Factory
             'media' => null,
             'meta' => null,
             'is_tech' => $this->faker->boolean(),
-            'parent' => 0,
+            'parent_id' => null,
         ];
     }
 }
