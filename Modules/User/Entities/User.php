@@ -259,10 +259,22 @@ class User extends Authenticatable
         return $permissions;
     }
 
-    public function verifyMobileNumber(string $mobile_number)
+    public function verifyEmail()
     {
-        $this->mobile = $mobile_number;
-        $this->save();
+        $meta = $this->getMetaAsArray();
+        $meta['email_verified'] = true;
+        $this->attributes['meta'] = json_encode($meta);
+
+        return $this;
+    }
+
+    public function verifyMobile()
+    {
+        $meta = $this->getMetaAsArray();
+        $meta['mobile_verified'] = true;
+        $this->attributes['meta'] = json_encode($meta);
+
+        return $this;
     }
 
     public function setRoles(array $newRoles)

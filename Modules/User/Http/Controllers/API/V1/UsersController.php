@@ -7,28 +7,29 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\Entities\Task;
 use Modules\User\Entities\User;
+use Modules\User\Enums\AuthenticationMethods;
 use Modules\User\Http\Requests\API\V1\ChangeEmailRequest;
 use Modules\User\Http\Requests\API\V1\ChangePasswordRequest;
 use Modules\User\Http\Requests\API\V1\SetRolesRequest;
 use Modules\User\Http\Requests\API\V1\VerifyMobileRequest;
 use Modules\User\Http\Requests\Web\CreateNewRequest;
-use Services\Notification\NotificationService;
+use Services\Notification\Notification;
+use Services\Notification\NotificationServiceType;
 use Services\User\UserService;
-use Services\Validation\ValidationService;
 use Symfony\Component\HttpFoundation\Response;
 
 class UsersController extends Controller
 {
-    public function __construct(private readonly UserService         $userService,
-                                private readonly NotificationService $notificationService,
-                                private readonly ValidationService   $validationService,
-                                private readonly Task                $task)
-    {
-    }
+    private $authentication;
+    private AuthenticationMethods $authenticationMethod;
 
-    private static function authorize()
+    public function __construct(private readonly UserService  $userService,
+                                private readonly Notification $notificationService,
+                                private readonly Task         $task)
     {
-//        authorize(['manage_users','manage_orders','use_crm']);
+        $this->userService->canWithForbiddenPage(['manage_users', 'manage_orders', 'use_crm']);
+        $this->authenticationMethod = AuthenticationMethods::from(config('user.authentication_method'));
+        $this->authentication = $this->userService->setAuthenticationMethod($this->authenticationMethod)->authentication();
     }
 
     public function create(CreateNewRequest $request)
@@ -40,14 +41,18 @@ class UsersController extends Controller
         if (!$check)
             return ResponseFactory::json('برای ایجاد اکانت باید با ایشان هماهنگ کنید.', Response::HTTP_FORBIDDEN);
 
-        $user = $this->userService->extractRegisterDataFromRequest($request)->register();
-        $authDTO = $this->userService->getAuthDTO();
-        $user->verifyMobileNumber($authDTO->getMobile());
-
+        $userData = [
+            'mobile' => $request->get('mobile'),
+            'fullname' => $request->get('fullname'),
+            'email' => $request->get('email'),
+        ];
+        $user = $this->userService->registerUserWithCustomData($userData);
+        $user->verifyMobile()->save();
         $this->task::find($task_id)->assignUserId($user->id);
 
         if ($sendInfos) {
-            $sentSMS = $this->notificationService->sendSMS($authDTO->getMobile(), [
+            $this->notificationService->setNotificationType(NotificationServiceType::Sms->value);
+            $sentSMS = $this->notificationService->send($userData['mobile'], [
                 $user->firstname,
                 $user->email,
                 $user->password
@@ -60,17 +65,16 @@ class UsersController extends Controller
 
     public function verifyMobile(VerifyMobileRequest $request)
     {
-//        self::authorize();
         $user = User::find(intval($request->get('user_id')));
-        $mobileNumber = $request->get('mobile_number');
-
-        $user->verifyMobileNumber($mobileNumber);
+        if ($user->mobile != $request->get('mobile')) {
+            return ResponseFactory::json('شماره موبایل برای این کاربر نیست', Response::HTTP_FORBIDDEN);
+        }
+        $user->verifyMobile()->save();
         return ResponseFactory::json('شماره موبایل کاربر با موفقیت فعال شد.', Response::HTTP_OK);
     }
 
     public function changePassword(ChangePasswordRequest $request)
     {
-//        self::authorize();
         $user = User::find($request->get('user_id'));
         $newPassword = $request->get('password');
         $check = $request->request->get('check');
@@ -87,7 +91,6 @@ class UsersController extends Controller
 
     public function changeEmail(ChangeEmailRequest $request)
     {
-//        self::authorize();
         $user = User::find(intval($request->get('user_id')));
         $newEmail = $request->get('email');
         $check = $request->get('check');
@@ -103,14 +106,13 @@ class UsersController extends Controller
 
     public function setRoles(SetRolesRequest $request)
     {
-//        authorize(['administrator']);
         $user = User::find($request->get('user_id'));
-        $new_roles = (array)$request->get('roles');
+        $newRoles = (array)$request->get('roles');
 
-        if (empty($new_roles))
+        if (empty($newRoles))
             return ResponseFactory::json('حداقل یک نقش کاربری انتخاب نمایید', Response::HTTP_NOT_ACCEPTABLE);
 
-        $user->setRoles($new_roles);
+        $user->setRoles($newRoles);
         return ResponseFactory::json('نقش های کاربری با موفقیت تغیر یافت', Response::HTTP_OK);
     }
 }

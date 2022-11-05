@@ -39,7 +39,7 @@ class Registration extends Method
         }
 
         $user = $this->createUser($data);
-
+        $user->verifyEmail();
         Auth::loginUsingId($user->id);
 
         return new Response('کد احراز هویت برای شما ارسال شد', StatusCode::HTTP_OK, []);

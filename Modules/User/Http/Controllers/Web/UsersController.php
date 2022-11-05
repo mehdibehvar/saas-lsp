@@ -13,16 +13,11 @@ class UsersController extends Controller
 {
     public function __construct(private readonly UserService $userService)
     {
-    }
-
-    private static function authorize()
-    {
-//        authorize(['manage_users', 'manage_orders', 'use_crm']);
+        $this->userService->canWithForbiddenPage(['manage_users', 'manage_orders', 'use_crm']);
     }
 
     public function list(Request $request)
     {
-//        self::authorize();
         $pageSize = 10;
         $selectedRole = $request->get('role');
         $searchKeyword = $request->get('s');

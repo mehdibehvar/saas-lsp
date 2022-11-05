@@ -10,10 +10,6 @@ class UserService
 {
     private AuthenticationMethods $authenticationMethod = AuthenticationMethods::OtpBased;
 
-    public function __construct()
-    {
-    }
-
     public function setAuthenticationMethod(AuthenticationMethods $authenticationMethods): self
     {
         $this->authenticationMethod = $authenticationMethods;
@@ -28,6 +24,11 @@ class UserService
             throw new \InvalidArgumentException('Authentication service does not exist');
         }
         return new $authService;
+    }
+
+    public function registerUserWithCustomData(array $data): ?User
+    {
+        return User::create($data);
     }
 
     public function can(array|string $permission, User $user = null, string $guard = null): bool
