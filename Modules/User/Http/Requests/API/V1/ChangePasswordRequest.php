@@ -3,6 +3,7 @@
 namespace Modules\User\Http\Requests\API\V1;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\Password;
 
 class ChangePasswordRequest extends FormRequest
 {
@@ -14,9 +15,14 @@ class ChangePasswordRequest extends FormRequest
     public function rules()
     {
         return [
-            'user_id' => 'required|numeric|exists:users,id',
-            'email' => 'required|email',
-            'check'=> 'required|numeric|in:0,1'
+            'user_id' => 'required|numeric',
+            'password' => [
+                'required',
+                Password::min(8)
+                    ->letters()
+                    ->numbers(),
+            ],
+            'check' => 'required|numeric|in:0,1',
         ];
     }
 

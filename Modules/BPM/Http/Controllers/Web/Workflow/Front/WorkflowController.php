@@ -2,7 +2,6 @@
 
 namespace Modules\BPM\Http\Controllers\Web\Workflow\Front;
 
-use App\Adapters\UserAdapter;
 use App\Services\ResponseFactory\ResponseFactory;
 use App\Utilities\Lang;
 use Illuminate\Http\Request;
@@ -20,6 +19,7 @@ use Modules\BPM\Http\Requests\Web\Workflow\Front\StoreRequest;
 use Modules\Product\Entities\Product;
 use Modules\Product\Enums\ProductType;
 use Modules\User\Entities\User;
+use Services\User\UserAdapter;
 use Symfony\Component\HttpFoundation\Response;
 use function Modules\BPM\Http\Controllers\Workflow\Front\str_contains;
 

@@ -2,20 +2,47 @@
 
 namespace Modules\User\Entities;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Hash;
+use Laravel\Sanctum\HasApiTokens;
 use Modules\Product\Entities\Product;
+use Modules\User\Enums\FunnelStatus;
 
 /**
- * @property-read int ID
- * @property-read string user_login
- * @property-read string user_nicename
- * @property-read string user_email
- * @property-read string user_url
+ * @property-read int id
+ * @property-read string email
+ * @property-read string password
+ * @property-read string mobile
+ * @property-read string slug
+ * @property-read string code
+ * @property-read string real_name
  * @property-read string display_name
- * @property-read \Illuminate\Support\Carbon user_registered
+ * @property-read array roles
+ * @property-read boolean is_blocked
+ * @property-read FunnelStatus funnel_status
+ * @property-read FunnelMeta funnel_meta
+ * @property-read Badge badges
+ * @property-read PersonaAnswer persona_answer
+ * @property-read array persona_IDs
+ * @property-read int wallet_balance
+ * @property-read string gender
+ * @property-read Carbon birth_date
+ * @property-read int city
+ * @property-read string activation_key
+ * @property-read Meta $meta
+ * @property-read int payment_count
+ * @property-read int payment_sum
+ * @property-read int payment_avg
+ * @property-read Carbon last_payment_at
+ * @property-read Carbon last_enrollment_at
+ * @property-read Carbon last_login_at
+ * @property-read Carbon created_at_fa
+ * @property-read Carbon created_at
+ * @property-read Carbon updated_at
  *
  * relations
  * @property-read \App\Modules\Sale\Cart\Cart[]|\Illuminate\Database\Eloquent\Collection carts
@@ -23,17 +50,20 @@ use Modules\Product\Entities\Product;
  * @property-read \Illuminate\Database\Eloquent\Collection|\App\Modules\Enrollment\Enrollment[] $enrollments
  *
  * accessor
+ * @property-read array permissions
  * @property-read int total_spent
- * @property-read string mobile
  * @property-read string aff_id
  * @property-read string avatar
  */
-class User extends Model
+class User extends Authenticatable
 {
     use HasFactory;
+    use HasApiTokens, HasFactory, Notifiable;
+
     public const SYSTEM_ID = 7;
     public $timestamps = false;
-    protected $primaryKey = 'ID';
+    protected $guarded = [];
+    protected $primaryKey = 'id';
     protected $dates = [
         'user_registered'
     ];
@@ -50,6 +80,18 @@ class User extends Model
     public function assessments(): HasMany
     {
         return $this->hasMany(Assessment::class);
+    }
+
+    public function updatePassword(string $newPassword)
+    {
+        $this->password = Hash::make($newPassword);
+        $this->save();
+    }
+
+    public function updateEmail(string $email)
+    {
+        $this->email = $email;
+        $this->save();
     }
 
     public function utm_log()
@@ -100,6 +142,11 @@ class User extends Model
         return self::where('email', $email)->first();
     }
 
+    public static function findByMobile(string $mobile): ?User
+    {
+        return self::where('mobile', $mobile)->first();
+    }
+
     public static function get_usermetas($user_id)
     {
         $metas = new \stdClass();
@@ -121,19 +168,50 @@ class User extends Model
         return $metas;
     }
 
+    public function setOTPAttribute(int $otp)
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        $meta['otp'] = $otp;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function setOTPExpiresAtAttribute(Carbon $otpExpiresAt)
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        $meta['otp_expires_at'] = $otpExpiresAt->format('Y-m-d h:i:s');
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function setMobileVerifiedAttribute(bool $verified)
+    {
+        $meta = $this->getMetaAsArray();
+        $meta['mobile_verified'] = $verified;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function getOTPAttribute()
+    {
+        return $this->getMetaAsArray()['otp'] ?? '';
+    }
+
+    public function getOTPExpiresAtAttribute(): Carbon
+    {
+        return Carbon::parse($this->getMetaAsArray()['otp_expires_at']);
+    }
+
+    public function mobileVerified(): bool
+    {
+        return $this->getMetaAsArray()['mobile_verified'] ?? false;
+    }
+
     public function getTotalSpentAttribute(): int
     {
         return 0;
-    }
-
-    public function getMobileAttribute(): string
-    {
-        return get_user_meta($this->getKey(), 'u_mobile', true);
-    }
-
-    public function getSlugAttribute(): string
-    {
-        return get_user_meta($this->getKey(), 'u_slug', true);
     }
 
     public function getFirstNameAttribute(): string
@@ -162,36 +240,47 @@ class User extends Model
 
     public function getRolesAttribute(): array
     {
-        $user_meta = get_userdata($this->getKey());
-        return $user_meta->roles;
-
+        return json_decode($this->attributes['roles'] ?? '', true) ?? [];
     }
 
     public function hasRole(string $role): bool
     {
-        return in_array($role, (array)$this->roles);
+        return in_array($role, $this->roles);
+    }
+
+    public function getPermissionsAttribute(): array
+    {
+        $roles = $this->roles;
+
+        $permissions = [];
+        foreach ($roles as $role) {
+            $permissions += Role::where('name', $role)->first()->permissions;
+        }
+        return $permissions;
     }
 
     public function verifyMobileNumber(string $mobile_number)
     {
-        $user_id = $this->getKey();
-        update_user_meta($user_id, 'u_mobile', $mobile_number);
-        delete_transient("u-{$user_id}-mobile-verification");
+        $this->mobile = $mobile_number;
+        $this->save();
     }
 
-    public function set_roles(array $new_roles)
+    public function setRoles(array $newRoles)
     {
-        $user = new \WP_User($this->getKey());
-        $wp_roles = array_keys(wp_roles()->role_names);
-        foreach ($wp_roles as $wp_role) {
-            if (in_array($wp_role, $new_roles)) {
-                $user->add_role($wp_role);
-                continue;
+        $roles = $this->roles;
+        foreach ($newRoles as $role) {
+            if (!Role::where('name', $role)->first()) {
+                throw new \Exception('نقش کاربری وجود ندارد');
             }
-            $user->remove_role($wp_role);
+            if (!in_array($role, $roles)) {
+                $roles[] = $role;
+            }
         }
-    }
 
+        $this->attributes['roles'] = json_encode($roles);
+
+        return $this;
+    }
 
     public function coins(): HasMany
     {
@@ -260,5 +349,10 @@ class User extends Model
     public function set_meta($key, $value)
     {
         return update_user_meta($this->ID, $key, $value);
+    }
+
+    private function getMetaAsArray(): array
+    {
+        return json_decode($this->attributes['meta'] ?? '', true) ?? [];
     }
 }
