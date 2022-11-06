@@ -37,7 +37,7 @@ class UsersController extends Controller
 
         $users = $usersQuery->paginate($pageSize);
         $roles = Role::all()->pluck('name')->toArray();
-        $current_user = $this->userService->user();
-        return ResponseFactory::theme('app.customers.users.index', compact('users', 'roles', 'paginator', 'current_user'));
+        $currentUser = $this->userService->user();
+        return ResponseFactory::theme('app.customers.users.index', compact('users', 'roles', 'currentUser'));
     }
 }
