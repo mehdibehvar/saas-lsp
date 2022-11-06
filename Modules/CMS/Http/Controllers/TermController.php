@@ -7,6 +7,7 @@ use Illuminate\Routing\Controller;
 use Modules\CMS\Entities\Term;
 use Modules\CMS\Enums\TermType;
 use Modules\CMS\Http\Requests\StoreCategoryRequest;
+use Modules\CMS\Http\Requests\UpdateCategoryRequest;
 
 class TermController extends Controller
 {
@@ -20,8 +21,25 @@ class TermController extends Controller
     {
         $data = $request->all();
         $data['is_tech'] = (bool)$request->input('is_tech') ?? false;
+        $data['meta'] = json_encode([]); // TODO complete this later
         $result = Term::create($data);
         dump($result->toArray());
         return 'Term (category) created successfully!';
+    }
+
+    public function edit(Term $category)
+    {
+        $category->type == TermType::Category->value ?: abort(404, 'دسته بندی انتخاب شده پیدا نشد!');
+        $categories = Term::select(['id', 'name_fa', 'name_en'])->where('type', TermType::Category)->where('id', '!=', $category->id)->get();
+        return view('cms::category-edit', compact('categories', 'category'));
+    }
+
+    public function update(UpdateCategoryRequest $request, Term $category)
+    {
+        $category->type == TermType::Category->value ?: abort(404, 'دسته بندی انتخاب شده پیدا نشد!');
+        $data = $request->all();
+        $data['is_tech'] = (bool)$request->input('is_tech') ?? false;
+        $category->update($data);
+        return redirect()->route('cms.categories.edit', $category->id)->with('success', 'دسته بندی با موفقیت آپدیت شد!');
     }
 }
