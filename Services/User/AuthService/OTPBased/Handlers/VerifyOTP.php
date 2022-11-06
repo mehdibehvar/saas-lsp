@@ -18,7 +18,7 @@ class VerifyOTP extends Method
     public function handle()
     {
         $data = $this->validateData();
-        if(isset($data['errors'])){
+        if (isset($data['errors'])) {
             return new Response('خطا', StatusCode::HTTP_UNPROCESSABLE_ENTITY, $data['errors']);
         }
         $user = $this->findUser($data);
@@ -36,6 +36,10 @@ class VerifyOTP extends Method
 
         Auth::loginUsingId($user->id);
         $user->otp_expires_at = Carbon::now()->subSecond();
+        if (!is_null($data['mobile']))
+            $user->verifyMobile();
+        else
+            $user->verifyEmail();
         $user->save();
 
         return new Response('', StatusCode::HTTP_OK, []);
