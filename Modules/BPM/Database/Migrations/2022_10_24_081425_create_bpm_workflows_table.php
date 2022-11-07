@@ -20,6 +20,8 @@ return new class extends Migration
             $table->json('properties')->nullable();
             $table->json('allowed_roles')->nullable();
             $table->json('allowed_initiators')->nullable();
+            $table->json('vars')->nullable();
+            $table->json('reports')->nullable();
             $table->unsignedInteger('created_by');
             $table->timestamps();
         });
