@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\CMS\Http\Requests;
+namespace Modules\CMS\Http\Requests\Web;
 
 
 use Illuminate\Validation\Rule;

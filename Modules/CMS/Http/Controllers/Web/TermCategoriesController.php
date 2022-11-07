@@ -1,19 +1,18 @@
 <?php
 
-namespace Modules\CMS\Http\Controllers;
+namespace Modules\CMS\Http\Controllers\Web;
 
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Routing\Controller;
 use Modules\CMS\Entities\Term;
 use Modules\CMS\Enums\TermType;
-use Modules\CMS\Http\Requests\StoreCategoryRequest;
-use Modules\CMS\Http\Requests\UpdateCategoryRequest;
+use Modules\CMS\Http\Requests\Web\StoreCategoryRequest;
+use Modules\CMS\Http\Requests\Web\UpdateCategoryRequest;
 
-class TermController extends Controller
+class TermCategoriesController extends Controller
 {
     public function create()
     {
-        $categories = Term::select(['id', 'name_fa', 'name_en'])->where('type', TermType::Category)->get();
+        $categories = Term::select(['id', 'name_fa', 'name_en'])->where('type', TermType::Category->value)->get();
         return view('cms::category-create', compact('categories'));
     }
 
@@ -30,7 +29,7 @@ class TermController extends Controller
     public function edit(Term $category)
     {
         $category->type == TermType::Category->value ?: abort(404, 'دسته بندی انتخاب شده پیدا نشد!');
-        $categories = Term::select(['id', 'name_fa', 'name_en'])->where('type', TermType::Category)->where('id', '!=', $category->id)->get();
+        $categories = Term::select(['id', 'name_fa', 'name_en'])->where('type', TermType::Category->value)->where('id', '!=', $category->id)->get();
         return view('cms::category-edit', compact('categories', 'category'));
     }
 

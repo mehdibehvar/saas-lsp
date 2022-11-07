@@ -1,10 +1,9 @@
 <?php
 
-namespace Modules\CMS\Http\Requests;
+namespace Modules\CMS\Http\Requests\Web;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use Modules\CMS\Entities\Term;
 use Modules\CMS\Enums\TermType;
 
 class StoreCategoryRequest extends FormRequest
@@ -18,13 +17,13 @@ class StoreCategoryRequest extends FormRequest
     {
         return [
             'slug' => ['required', 'alpha_dash', Rule::unique('terms')->where('type', TermType::Category->value)],
-            'name_en' => ['required', 'min:2'],
-            'name_fa' => ['required', 'min:2'],
-            'related_keywords' => ['nullable'],
-            'content' => ['required'],
-            'media' => ['nullable'],
-            'meta' => ['nullable'],
-            'is_tech' => ['nullable'],
+            'name_en' => 'required|min:2',
+            'name_fa' => 'required|min:2',
+            'related_keywords' => 'nullable',
+            'content' => 'required',
+            'media' => 'nullable',
+            'meta' => 'nullable',
+            'is_tech' => 'nullable',
             'parent_id' => ['nullable', Rule::exists('terms', 'id')->where('type', TermType::Category->value)],
         ];
     }

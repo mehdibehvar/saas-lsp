@@ -9,18 +9,7 @@ class Term extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'type',
-        'slug',
-        'name_en',
-        'name_fa',
-        'related_keywords',
-        'content',
-        'media',
-        'meta',
-        'is_tech',
-        'parent_id',
-    ];
+    protected $guarded = [];
 
     protected static function newFactory()
     {

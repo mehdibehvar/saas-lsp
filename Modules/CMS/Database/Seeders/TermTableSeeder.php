@@ -16,7 +16,7 @@ class TermTableSeeder extends Seeder
     {
         \Modules\CMS\Entities\Term::factory(3)->create();
 
-        for ($i = 1; $i <= 4; $i++) {
+        foreach (range(0, 4) as $i) {
             $term = \Modules\CMS\Entities\Term::factory()->create();
             \Modules\CMS\Entities\Term::factory(rand(2, 10))->create(['parent_id' => $term->id, 'type' => $term->type]);
         }
