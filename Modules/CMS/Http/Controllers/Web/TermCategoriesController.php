@@ -10,6 +10,12 @@ use Modules\CMS\Http\Requests\Web\UpdateCategoryRequest;
 
 class TermCategoriesController extends Controller
 {
+    public function index()
+    {
+        $categories = Term::where('type', TermType::Category->value)->get();
+        return dd($categories->toArray());
+    }
+
     public function create()
     {
         $categories = Term::select(['id', 'name_fa', 'name_en'])->where('type', TermType::Category->value)->get();
@@ -40,5 +46,12 @@ class TermCategoriesController extends Controller
         $data['is_tech'] = (bool)$request->input('is_tech') ?? false;
         $category->update($data);
         return redirect()->route('cms.categories.edit', $category->id)->with('success', 'دسته بندی با موفقیت آپدیت شد!');
+    }
+
+    public function destroy(Term $category)
+    {
+        $category->type == TermType::Category->value ?: abort(404, 'دسته بندی انتخاب شده پیدا نشد!');
+        $category->delete();
+        return redirect()->route('cms.categories.index')->with('success', 'دسته بندی با موفقیت حذف شد!');
     }
 }
