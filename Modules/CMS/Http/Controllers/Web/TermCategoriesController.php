@@ -10,6 +10,8 @@ use Modules\CMS\Http\Requests\Web\UpdateCategoryRequest;
 
 class TermCategoriesController extends Controller
 {
+    private array $children = [];
+
     public function index()
     {
         $categories = Term::where('type', TermType::Category->value)->get();
@@ -52,7 +54,23 @@ class TermCategoriesController extends Controller
     public function destroy(Term $category)
     {
         $category->type == TermType::Category->value ?: abort(404, 'دسته بندی انتخاب شده پیدا نشد!');
+        if (request()->input('deleteChildren') == 'true') {
+            $this->findAllChildren($category->id);
+            Term::whereIn('id', $this->children)->delete();
+        } else {
+            Term::where('type', TermType::Category->value)->where('parent_id', $category->id)->update(['parent_id' => null]);
+        }
+
         $category->delete();
         return redirect()->route('cms.categories.index')->with('success', 'دسته بندی با موفقیت حذف شد!');
+    }
+
+    public function findAllChildren(int $id)
+    {
+        $children = Term::select('id')->where('type', TermType::Category->value)->where('parent_id', $id)->get();
+        foreach ($children as $child) {
+            $this->children[] = $child->id;
+            $this->findAllChildren($child->id);
+        }
     }
 }
