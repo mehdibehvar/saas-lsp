@@ -10,6 +10,8 @@ use Modules\CMS\Http\Requests\Web\UpdateTagRequest;
 
 class TermTagsController extends Controller
 {
+    private array $children = [];
+
     public function index()
     {
         $tags = Term::where('type', TermType::Tag->value)->get();
@@ -52,7 +54,24 @@ class TermTagsController extends Controller
     public function destroy(Term $tag)
     {
         $tag->type == TermType::Tag->value ?: abort(404, 'تگ انتخاب شده پیدا نشد!');
+
+        if (request()->input('deleteChildren') == 'true') {
+            $this->findAllChildren($tag->id);
+            Term::whereIn('id', $this->children)->delete();
+        } else {
+            Term::where('type', TermType::Tag->value)->where('parent_id', $tag->id)->update(['parent_id' => null]);
+        }
+
         $tag->delete();
         return redirect()->route('cms.tags.index')->with('success', 'تگ با موفقیت حذف شد!');
+    }
+
+    public function findAllChildren(int $id)
+    {
+        $children = Term::select('id')->where('type', TermType::Tag->value)->where('parent_id', $id)->get();
+        foreach ($children as $child) {
+            $this->children[] = $child->id;
+            $this->findAllChildren($child->id);
+        }
     }
 }
