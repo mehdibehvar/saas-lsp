@@ -10,10 +10,6 @@ class UserService
 {
     private AuthenticationMethods $authenticationMethod = AuthenticationMethods::OtpBased;
 
-    public function __construct()
-    {
-    }
-
     public function setAuthenticationMethod(AuthenticationMethods $authenticationMethods): self
     {
         $this->authenticationMethod = $authenticationMethods;
@@ -30,9 +26,21 @@ class UserService
         return new $authService;
     }
 
+    public function registerUserWithCustomData(array $data): ?User
+    {
+        return User::create($data);
+    }
+
     public function can(array|string $permission, User $user = null, string $guard = null): bool
     {
         return can($permission, $user, $guard);
+    }
+
+    public function canWithForbiddenPage(array|string $permission, User $user = null, string $guard = null): void
+    {
+        if (!$this->can($permission, $user, $guard)) {
+            abort(403);
+        }
     }
 
     public function deleteActivationKey(int $userId)

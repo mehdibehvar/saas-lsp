@@ -5,11 +5,10 @@ use Modules\User\Http\Controllers\Web\AuthenticationController;
 use Modules\User\Http\Controllers\Web\UserRequestsController;
 use Modules\User\Http\Controllers\Web\UsersController;
 
-Route::get('app/users', [UsersController::class, 'list']);
-Route::get('app/requests', [UserRequestsController::class, 'list']);
-Route::post('app/request/add-and-verify', [UserRequestsController::class, 'addAndVerify']);
-Route::post('app/create-new-user', [UsersController::class, 'createNewUser']);
-Route::get('mobile-fixer', [UsersController::class, 'fixMobile']);
+Route::prefix('app')->group(function () {
+    Route::get('users', [UsersController::class, 'list']);
+    Route::get('requests', [UserRequestsController::class, 'list']);
+});
 
 Route::prefix('auth')->group(function () {
     Route::get('login', [AuthenticationController::class, 'login'])->middleware('guest');

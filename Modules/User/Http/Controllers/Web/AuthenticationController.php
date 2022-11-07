@@ -16,12 +16,11 @@ use Services\User\UserService;
 class AuthenticationController extends Controller
 {
     private Authentication $authentication;
-    private UserService $userService;
     private $authenticationMethod;
 
-    public function __construct(private readonly Notification $notificationService)
+    public function __construct(private readonly Notification $notificationService,
+                                private readonly UserService $userService)
     {
-        $this->userService = new UserService();
         $this->authenticationMethod = AuthenticationMethods::from(config('user.authentication_method'));
         $this->authentication = $this->userService->setAuthenticationMethod($this->authenticationMethod)->authentication();
     }

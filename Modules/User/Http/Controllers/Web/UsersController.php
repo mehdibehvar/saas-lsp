@@ -13,16 +13,11 @@ class UsersController extends Controller
 {
     public function __construct(private readonly UserService $userService)
     {
-    }
-
-    private static function authorize()
-    {
-//        authorize(['manage_users', 'manage_orders', 'use_crm']);
+        $this->userService->canWithForbiddenPage(['manage_users', 'manage_orders', 'use_crm']);
     }
 
     public function list(Request $request)
     {
-//        self::authorize();
         $pageSize = 10;
         $selectedRole = $request->get('role');
         $searchKeyword = $request->get('s');
@@ -42,7 +37,7 @@ class UsersController extends Controller
 
         $users = $usersQuery->paginate($pageSize);
         $roles = Role::all()->pluck('name')->toArray();
-        $current_user = $this->userService->user();
-        return ResponseFactory::theme('app.customers.users.index', compact('users', 'roles', 'paginator', 'current_user'));
+        $currentUser = $this->userService->user();
+        return ResponseFactory::theme('app.customers.users.index', compact('users', 'roles', 'currentUser'));
     }
 }
