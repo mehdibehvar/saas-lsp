@@ -6,6 +6,7 @@ use Illuminate\Routing\Controller;
 use Modules\CMS\Entities\Term;
 use Modules\CMS\Enums\TermType;
 use Modules\CMS\Http\Requests\Web\StoreTagRequest;
+use Modules\CMS\Http\Requests\Web\UpdateTagRequest;
 
 class TermTagsController extends Controller
 {
@@ -30,5 +31,28 @@ class TermTagsController extends Controller
         $result = Term::create($data);
         dump($result->toArray());
         return 'Term (tag) created successfully!';
+    }
+
+    public function edit(Term $tag)
+    {
+        $tag->type == TermType::Tag->value ?: abort(404, 'تگ انتخاب شده پیدا نشد!');
+        $tags = Term::select(['id', 'name_fa', 'name_en'])->where('type', TermType::Tag->value)->where('id', '!=', $tag->id)->get();
+        return view('cms::tag-edit', compact('tags', 'tag'));
+    }
+
+    public function update(UpdateTagRequest $request, Term $tag)
+    {
+        $tag->type == TermType::Tag->value ?: abort(404, 'تگ انتخاب شده پیدا نشد!');
+        $data = $request->all();
+        $data['is_tech'] = (bool)$request->input('is_tech') ?? false;
+        $tag->update($data);
+        return redirect()->route('cms.tags.edit', $tag->id)->with('success', 'تگ با موفقیت آپدیت شد!');
+    }
+
+    public function destroy(Term $tag)
+    {
+        $tag->type == TermType::Tag->value ?: abort(404, 'تگ انتخاب شده پیدا نشد!');
+        $tag->delete();
+        return redirect()->route('cms.tags.index')->with('success', 'تگ با موفقیت حذف شد!');
     }
 }
