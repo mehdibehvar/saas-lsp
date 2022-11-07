@@ -27,6 +27,7 @@ class TermCategoriesController extends Controller
         $data = $request->all();
         $data['is_tech'] = (bool)$request->input('is_tech') ?? false;
         $data['meta'] = json_encode([]); // TODO complete this later
+        $data['type'] = TermType::Category->value;
         $result = Term::create($data);
         dump($result->toArray());
         return 'Term (category) created successfully!';
