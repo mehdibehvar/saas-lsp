@@ -165,6 +165,11 @@ class User extends Authenticatable
     }
 
     /*Methods*/
+    public function can($abilities, $arguments = [])
+    {
+        return in_array($abilities, $this->permissions);
+    }
+
     public function updatePassword(string $newPassword)
     {
         $this->password = Hash::make($newPassword);
@@ -354,16 +359,6 @@ class User extends Authenticatable
         foreach ($users as $u)
             $ids[] = $u->ID;
         return $ids;
-    }
-
-    public function get_meta($key)
-    {
-        return get_user_meta($this->ID, $key, true);
-    }
-
-    public function set_meta($key, $value)
-    {
-        return update_user_meta($this->ID, $key, $value);
     }
 
     private function getMetaAsArray(): array
