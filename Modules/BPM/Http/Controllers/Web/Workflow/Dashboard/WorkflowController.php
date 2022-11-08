@@ -23,7 +23,7 @@ class WorkflowController extends Controller
 
     public function __construct(private UserService $userService)
     {
-        $this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
+//        $this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
     }
 
     public function myTasks(Request $request)

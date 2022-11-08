@@ -144,7 +144,7 @@ class Task extends Model
         if (!in_array($workflowState->id, $this->workflow->states()->pluck('id')->toArray())) {
             throw new \InvalidArgumentException('Invalid workflow state');
         }
-        if(in_array($workflowState->position_status, [WorkflowStatePositionStatusType::FINAL_SUCCESS, WorkflowStatePositionStatusType::FINAL_FAILED, WorkflowStatePositionStatusType::FINAL_CLOSED])){
+        if (in_array($workflowState->position_status, [WorkflowStatePositionStatusType::FINAL_SUCCESS, WorkflowStatePositionStatusType::FINAL_FAILED, WorkflowStatePositionStatusType::FINAL_CLOSED])) {
             $this->workflow_final_status = $workflowState->id;
         }
         $this->workflow_state_id = $workflowState->id;
@@ -243,6 +243,12 @@ class Task extends Model
     {
         $this->user_id = $userId;
         $this->save();
+    }
+
+    /*Accessors*/
+    public function getVarsAttribute()
+    {
+        return json_decode($this->attributes['vars'] ?? '', true) ?? [];
     }
 
     /*Relations*/

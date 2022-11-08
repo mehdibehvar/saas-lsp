@@ -28,7 +28,7 @@ class AuthenticationController extends Controller
     public function register(Request $request)
     {
         $response = $this->authentication->register($request, $this->notificationService)->handle();
-
+//        $this->userService->user()->can();
         return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
