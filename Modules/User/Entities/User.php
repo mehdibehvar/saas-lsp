@@ -119,12 +119,12 @@ class User extends Authenticatable
     }
 
     /*Relations*/
-    public function products(): HasMany
+    public function products()
     {
         return $this->hasMany(Product::class, 'teacher_id');
     }
 
-    public function assessments(): HasMany
+    public function assessments()
     {
         return $this->hasMany(Assessment::class);
     }
@@ -134,32 +134,32 @@ class User extends Authenticatable
         return $this->hasOne(UtmLog::class, 'entity_id')->where('entity', 'user');
     }
 
-    public function carts(): HasMany
+    public function carts()
     {
         return $this->hasMany(Cart::class);
     }
 
-    public function enrollments(): HasMany
+    public function enrollments()
     {
         return $this->hasMany(Enrollment::class, 'user_id', 'ID');
     }
 
-    public function notes(): HasMany
+    public function notes()
     {
         return $this->hasMany(Note::class, 'user_id');
     }
 
-    public function coins(): HasMany
+    public function coins()
     {
         return $this->hasMany(Coin::class, 'owner_id');
     }
 
-    public function coinWithdraws(): HasMany
+    public function coinWithdraws()
     {
         return $this->hasMany(CoinWithdraw::class, 'user_id');
     }
 
-    public function mentors(): HasMany
+    public function mentors()
     {
         return $this->hasMany(Mentor::class, 'user_id');
     }
@@ -338,7 +338,7 @@ class User extends Authenticatable
         return self::whereIn('ID', $ids)->get();
     }
 
-    public static function getCrmUsers($return_type = 'object') // object|ids
+    public static function getCrmUsers($return_type = 'object')
     {
         $users = User::findByRole(
             'administrator',
