@@ -12,15 +12,19 @@ enum PostType: string
 
     public function toPersian(): string
     {
-        return match($this){
+        return match ($this) {
+            PostType::Post => 'پست',
+            PostType::Page => 'برگه',
+            PostType::Video => 'ویدیو',
             PostType::Podcast => 'پادکست',
+            PostType::Qa => 'سوالات متداول',
         };
     }
 
     public static function list(): array
     {
         $list = [];
-        foreach (PostType::cases() as $case){
+        foreach (PostType::cases() as $case) {
             $list[$case->value] = $case->toPersian();
         }
 

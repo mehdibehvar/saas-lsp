@@ -1,11 +1,9 @@
 <?php
 
-namespace Modules\CMS\Http\Controllers;
+namespace Modules\CMS\Http\Controllers\Web;
 
-use App\Models\User;
-use Illuminate\Contracts\Support\Renderable;
-use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\User\Entities\User;
 
 class CMSController extends Controller
 {
