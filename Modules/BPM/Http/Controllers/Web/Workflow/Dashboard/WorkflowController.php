@@ -15,39 +15,22 @@ use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\TaskPriority;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
-use Modules\BPM\Http\Controllers\Workflow\Panel\AuthService;
-use Modules\BPM\Http\Controllers\Workflow\Panel\Enrollment;
-use Modules\BPM\Http\Controllers\Workflow\Panel\Pagination;
-use Modules\BPM\Http\Controllers\Workflow\Panel\PaymentPlan;
-use Modules\BPM\Http\Controllers\Workflow\Panel\Product;
-use Modules\BPM\Http\Controllers\Workflow\Panel\ResponseFactory;
-use Modules\BPM\Http\Controllers\Workflow\Panel\User;
-use Modules\BPM\Http\Controllers\Workflow\Panel\UserRequest;
-use Modules\BPM\Http\Controllers\Workflow\Panel\UserRequestType;
-use Modules\BPM\Http\Controllers\Workflow\Panel\Validation;
-use Services\User\UserAdapter;
-use function Modules\BPM\Http\Controllers\Workflow\Panel\authorize;
-use function Modules\BPM\Http\Controllers\Workflow\Panel\mb_strlen;
-use function Modules\BPM\Http\Controllers\Workflow\Panel\strContains;
-use function Modules\BPM\Http\Controllers\Workflow\Panel\to_english;
-use function Modules\BPM\Http\Controllers\Workflow\Panel\to_persian;
-use function Modules\BPM\Http\Controllers\Workflow\Panel\to_persian_date;
+use Services\User\UserService;
 
 class WorkflowController extends Controller
 {
     private const PER_PAGE = 15;
 
-    private static function authorize()
+    public function __construct(private UserService $userService)
     {
-        authorize(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
+        $this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
     }
 
     public function myTasks(Request $request)
     {
-        self::authorize();
         $showAll = ($request->get('all') == 1);
         $pagesize = 20;
-        $currentUser = UserAdapter::authenticatedUser();
+        $currentUser = $this->userService->user();
         $orderby = $showAll ? 'created_at' : 'next_action_date';
         if ($request->get('orderby'))
             $orderby = $request->get('orderby');
@@ -132,7 +115,6 @@ class WorkflowController extends Controller
 
     public function newTaskAction(Request $request)
     {
-        self::authorize();
         $actionType = $request->get('actionType') ? ActionType::from($request->get('actionType')) : '';
         $product_id = $request->get('product_ids')[0] ?? null;
         $creator = AuthService::user();
@@ -203,7 +185,6 @@ class WorkflowController extends Controller
 
     public function newAction(Request $request, $task_id)
     {
-        self::authorize();
         $actionType = ActionType::from($request->get('actionType'));
         $owner = AuthService::user();
         $result = $request->get('result');
@@ -297,7 +278,6 @@ class WorkflowController extends Controller
 
     public function transferTasks(Request $request)
     {
-        self::authorize();
         $from_owner = $request->get('from_owner');
         $to_owner = $request->get('to_owner');
         $start_date = $request->get('start_date');
@@ -350,7 +330,6 @@ class WorkflowController extends Controller
 
     public function createConsultTasks(Request $request)
     {
-        self::authorize();
         $product = Product::find($request->get('product_id'));
         $start_date = $request->get('start_date');
         $end_date = $request->get('end_date');
@@ -409,7 +388,6 @@ class WorkflowController extends Controller
 
     public function createSalesTasks(Request $request)
     {
-        self::authorize();
         $source_product = Product::find($request->get('src_product_id'));
         $target_product = Product::find($request->get('dst_product_id'));
         $owner_ids = $request->get('owner_ids');
@@ -460,7 +438,6 @@ class WorkflowController extends Controller
 
     public function edit(Request $request, $task_id)
     {
-        self::authorize();
         $task = Task::find($task_id);
 
         $owner = $request->get('owner');
