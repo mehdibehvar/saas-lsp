@@ -187,7 +187,7 @@ class User extends Authenticatable
         return $this->getMetaAsArray()['mobile_verified'] ?? false;
     }
 
-    public function hasRole(string $role): bool
+    public function hasRole(string|array $role): bool
     {
         return in_array($role, $this->roles);
     }
