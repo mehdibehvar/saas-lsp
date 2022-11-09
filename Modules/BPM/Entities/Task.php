@@ -2,6 +2,7 @@
 
 namespace Modules\BPM\Entities;
 
+use App\Utilities\DateTime;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -159,7 +160,7 @@ class Task extends Model
         $rand_hour = rand(10, 17);
         $rand_min = rand(10, 59);
         $this->next_action_date = Carbon::parse(date("Y-m-d $rand_hour:$rand_min:00"))->addDays(1);
-        $fa_date = to_persian_date($enrollment->created_at, '%d %B، H:i');
+        $fa_date = DateTime::toPersianDate($enrollment->created_at, '%d %B، H:i');
     }
 
     public function won($enrollment)

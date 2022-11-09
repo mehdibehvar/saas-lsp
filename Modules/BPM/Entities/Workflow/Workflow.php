@@ -28,6 +28,7 @@ class Workflow extends Model
 
     }
 
+    /*Realtions*/
     public function states(): HasMany
     {
         return $this->hasMany(WorkflowState::class);
@@ -36,6 +37,18 @@ class Workflow extends Model
     public static function sale()
     {
         return self::find(1);
+    }
+
+    /*Functions*/
+    public function addVar(array $data)
+    {
+        $vars = json_decode($this->attributes['vars'] ?? '', true) ?? [];
+
+        $vars[] = $data;
+
+        $this->attributes['vars'] = json_encode($vars);
+
+        return $this;
     }
 
     /*Accessors*/
@@ -49,5 +62,10 @@ class Workflow extends Model
     public function getIsSaleAttribute(): bool
     {
         return json_decode($this->attributes['properties'] ?? '', true)['is_sale'] ?? false;
+    }
+
+    public function getVarsAttribute()
+    {
+        return json_decode($this->attributes['vars'] ?? '', true) ?? [];
     }
 }
