@@ -22,6 +22,7 @@ Route::prefix('app/bpm/workflow')->group(function () {
         Route::post('transfer-tasks', [PanelTasksController::class, 'transferTasks']);
         Route::post('create-consult-tasks', [PanelTasksController::class, 'createConsultTasks']);
         Route::post('create-sales-tasks', [PanelTasksController::class, 'createSalesTasks']);
+        Route::post('{task}/save-vars', [PanelTasksController::class, 'saveVars'])->name('bpm.workflow.tasks.vars.save');
     });
 
     Route::prefix('vars')->group(function () {

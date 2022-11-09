@@ -5,6 +5,7 @@ namespace Modules\BPM\Http\Controllers\Web\Workflow\Dashboard;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
+use Modules\BPM\DTOs\VarsValueObject;
 use Modules\BPM\Entities\Action;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\UserInfo;
@@ -408,8 +409,21 @@ class TasksController extends Controller
         return ResponseFactory::ajax('ویرایش شد');
     }
 
-    public function saveVars(Request $request)
+    public function saveVars(Request $request, Task $task)
     {
+        $workflowVars = $task->workflow->vars;
+        $values = $request->except(['_method', '_token']);
 
+        $validation = VarsValueObject::fromTask($workflowVars);
+
+        foreach ($values as $validationRule => $value) {
+            if (!$validation->matchesValidation($validationRule, $value)) {
+                return $validation->errors();
+            }
+
+            $task->addVar($validationRule, $value);
+        }
+
+        return $task->save();
     }
 }

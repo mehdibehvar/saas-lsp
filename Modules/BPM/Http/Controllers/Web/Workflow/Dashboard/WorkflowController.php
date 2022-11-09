@@ -18,23 +18,24 @@ class WorkflowController extends Controller
 
     public function createVars(CreateVarsRequest $request, Workflow $workflow)
     {
-        $validation = new VarsValueObject($request->get('validation'));
+        $validation = VarsValueObject::fromWorkflow($request->all());
         if ($validation->hasErrors()) {
             return $validation->errors();
         }
 
         return $workflow->addVar([
             'type' => $request->get('type'),
+            'type_html_input' => $validation->getTypeForHtml(),
             'name' => $request->get('name'),
             'name_fa' => $request->get('name_fa'),
-            'validation' => $validation->validated(),
+            'validation' => $validation->validatedValidation(),
             'description' => $request->get('description'),
         ])->save();
     }
 
     public function getVars(Request $request, Workflow $workflow)
     {
-        return $workflow->vars;
+        return view('bpm::vars', compact('workflow'));
     }
 
 }

@@ -246,6 +246,14 @@ class Task extends Model
         $this->save();
     }
 
+    public function addVar(string $name, string $value)
+    {
+        $vars = json_decode($this->attributes['vars'] ?? '', true) ?? [];
+        $vars += ['name' => $name, 'value' => $value];
+        $this->attributes['vars'] = json_encode($vars);
+        return $this;
+    }
+
     /*Accessors*/
     public function getVarsAttribute()
     {

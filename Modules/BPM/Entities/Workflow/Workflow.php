@@ -44,7 +44,7 @@ class Workflow extends Model
     {
         $vars = json_decode($this->attributes['vars'] ?? '', true) ?? [];
 
-        $vars[] = $data;
+        $vars[$data['name']] = $data;
 
         $this->attributes['vars'] = json_encode($vars);
 
