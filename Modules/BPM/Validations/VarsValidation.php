@@ -3,8 +3,9 @@
 namespace Modules\BPM\Validations;
 
 use Illuminate\Support\Facades\Validator;
+use Services\Validation\Validation;
 
-class VarsValidation
+class VarsValidation implements Validation
 {
     private string $validation = '';
     private array $vars = [];
@@ -58,6 +59,16 @@ class VarsValidation
     public function errors(): array
     {
         return $this->errors;
+    }
+
+    public function get(string $key): mixed
+    {
+        return $this->vars[$key] ?? null;
+    }
+
+    public function all(): array
+    {
+        return $this->vars;
     }
 
     public function validation(): string
