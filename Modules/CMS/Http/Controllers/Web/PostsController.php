@@ -17,7 +17,7 @@ class PostsController extends Controller
     public function index()
     {
         // TODO add comments
-        $posts = Post::select(['id', 'title', 'slug', 'author', 'status', 'seo', 'created_at'])->latest()->get();
+        $posts = Post::select(['id', 'title', 'slug', 'author', 'status', 'seo', 'created_at'])->where('status', '!=', PostStatus::Trash->value)->latest()->get();
         return view('cms::posts-index', compact('posts'));
     }
 
@@ -75,5 +75,13 @@ class PostsController extends Controller
 
         $post->update($data);
         return $post->toArray();
+    }
+
+    public function destroy(Post $post)
+    {
+        $post->update([
+            'status' => PostStatus::Trash->value
+        ]);
+        return redirect()->route('cms.posts.index')->with('success', 'پست با موفقیت به زباله‌دان اضافه شد.');
     }
 }
