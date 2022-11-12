@@ -77,16 +77,6 @@ class VarsValidation
         ])->fails();
     }
 
-    public function getTypeForHtml(): string
-    {
-        return match ($this->vars['type']) {
-            'string' => 'text',
-            'int' => 'numeric',
-            'boolean' => 'radio',
-            'datetime', 'float' => 'string',
-        };
-    }
-
     private function isValidValidationItem(string $item): bool
     {
         $itemSeparatedInKeyAndValue = explode(':', $item);
