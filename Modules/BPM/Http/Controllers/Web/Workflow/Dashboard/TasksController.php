@@ -5,7 +5,6 @@ namespace Modules\BPM\Http\Controllers\Web\Workflow\Dashboard;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
-use Modules\BPM\DTOs\VarsValueObject;
 use Modules\BPM\Entities\Action;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\UserInfo;
@@ -16,6 +15,7 @@ use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\TaskPriority;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use Modules\BPM\Validations\VarsValidation;
 use Services\User\UserService;
 
 class TasksController extends Controller
@@ -412,16 +412,16 @@ class TasksController extends Controller
     public function saveVars(Request $request, Task $task)
     {
         $workflowVars = $task->workflow->vars;
-        $values = $request->except(['_method', '_token']);
+        $submittedVars = $request->except(['_method', '_token']);
 
-        $validation = VarsValueObject::fromTask($workflowVars);
+        $vars = VarsValidation::fromWorkflowVars($workflowVars);
 
-        foreach ($values as $validationRule => $value) {
-            if (!$validation->matchesValidation($validationRule, $value)) {
-                return $validation->errors();
+        foreach ($submittedVars as $varName => $varValue) {
+            if (!$vars->matchesValidation($varName, $varValue)) {
+                return $vars->errors();
             }
 
-            $task->addVar($validationRule, $value);
+            $task->addVar($varValue, $varValue);
         }
 
         return $task->save();

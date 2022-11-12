@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\BPM\DTOs;
+namespace Modules\BPM\Validations;
 
 use Illuminate\Support\Facades\Validator;
 
-class VarsValueObject
+class VarsValidation
 {
     private string $validation = '';
     private array $vars = [];
@@ -21,7 +21,7 @@ class VarsValueObject
         'datetime',
     ];
 
-    public static function fromWorkflow(array $vars): self
+    public static function fromWorkflowVars(array $vars): self
     {
         $varsValueObject = new self();
         $varsValueObject->vars = $vars;
@@ -30,7 +30,7 @@ class VarsValueObject
         return $varsValueObject;
     }
 
-    public static function fromTask(array $vars): self
+    public static function fromRequest(array $vars): self
     {
         $varsValueObject = new self();
         $varsValueObject->vars = $vars;
@@ -60,7 +60,7 @@ class VarsValueObject
         return $this->errors;
     }
 
-    public function validatedValidation(): string
+    public function validation(): string
     {
         return $this->validation;
     }
