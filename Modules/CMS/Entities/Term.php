@@ -15,4 +15,9 @@ class Term extends Model
     {
         return \Modules\CMS\Database\factories\TermFactory::new();
     }
+
+    public function posts()
+    {
+        return $this->morphedByMany(Post::class, 'termmable');
+    }
 }

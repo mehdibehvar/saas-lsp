@@ -15,4 +15,9 @@ class Post extends Model
     {
         return \Modules\CMS\Database\factories\PostFactory::new();
     }
+
+    public function terms()
+    {
+        return $this->morphToMany(Term::class, 'termmable');
+    }
 }

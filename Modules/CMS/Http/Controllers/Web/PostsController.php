@@ -8,11 +8,13 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Modules\CMS\Entities\Post;
 use Modules\CMS\Enums\PostStatus;
+use Modules\CMS\Enums\TermType;
 use Modules\CMS\Http\Requests\Web\StorePostRequest;
 use Modules\CMS\Http\Requests\Web\UpdatePostRequest;
 
 class PostsController extends Controller
 {
+    private array $terms = [];
 
     public function index()
     {
@@ -34,8 +36,10 @@ class PostsController extends Controller
     {
         $data = $request->all();
         $data['persona_ids'] = json_encode(['1', '2']);
-        $result = Post::create($data);
-        return $result->toArray();
+        $post = Post::create($data);
+        $this->prepareTerms(TermType::Category, $request->category);
+        $post->terms()->sync($this->terms);
+        return $post->toArray();
     }
 
     public function edit(Post $post)
@@ -74,6 +78,12 @@ class PostsController extends Controller
         $data['status'] = PostStatus::Pending->value; // TODO change post status with user permission
 
         $post->update($data);
+
+        $this->prepareTerms(TermType::Category, [17, 18, 19, 20]); // Category Sample
+        $this->prepareTerms(TermType::Tag, [13, 14, 15, 16]); // Tag Sample
+
+        $post->terms()->sync($this->terms);
+
         return $post->toArray();
     }
 
@@ -83,5 +93,15 @@ class PostsController extends Controller
             'status' => PostStatus::Trash->value
         ]);
         return redirect()->route('cms.posts.index')->with('success', 'پست با موفقیت به زباله‌دان اضافه شد.');
+    }
+
+    public function prepareTerms(TermType $type, array $terms): void
+    {
+        foreach ($terms as $term) {
+            $this->terms[] = [
+                'term_id' => $term,
+                'term_type' => $type->value
+            ];
+        }
     }
 }
