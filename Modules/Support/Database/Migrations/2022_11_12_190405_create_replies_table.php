@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('replies_table', function (Blueprint $table) {
+        Schema::create('replies', function (Blueprint $table) {
             $table->id();
 
             $table->unsignedBigInteger('replier_id');
@@ -30,7 +30,7 @@ return new class extends Migration
 
             $table->text('content');
             $table->unsignedTinyInteger('is_verified')->default(0);
-            $table->unsignedTinyInteger('rate');
+            $table->unsignedTinyInteger('rate')->nullable();
             $table->integer('votes_sum')->default(0);
 
             $table->timestamp('replied_at')->nullable();
@@ -46,6 +46,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('replies_table');
+        Schema::dropIfExists('replies');
     }
 };
