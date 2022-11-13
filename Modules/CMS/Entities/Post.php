@@ -18,6 +18,6 @@ class Post extends Model
 
     public function terms()
     {
-        return $this->morphToMany(Term::class, 'termmable');
+        return $this->morphToMany(Term::class, 'entity', 'termmables');
     }
 }

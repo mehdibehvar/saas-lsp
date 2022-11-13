@@ -14,8 +14,8 @@ return new class extends Migration {
     {
         Schema::create('termmables', function (Blueprint $table) {
             $table->id();
-            $table->integer('termmable_id');
-            $table->string('termmable_type', 64);
+            $table->integer('entity_id');
+            $table->string('entity_type', 64);
             $table->integer('term_id');
             $table->enum('term_type', ['category', 'tag'])->nullable();
             $table->dateTime('created_at')->useCurrent();
