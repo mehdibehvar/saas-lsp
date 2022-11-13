@@ -20,4 +20,9 @@ class Post extends Model
     {
         return $this->morphToMany(Term::class, 'entity', 'termmables');
     }
+
+    public function comments()
+    {
+        return $this->morphMany(Comment::class, 'entity');
+    }
 }

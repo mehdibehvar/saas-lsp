@@ -30,7 +30,7 @@ class PostFactory extends Factory
         return [
             'slug' => Str::slug($name_en),
             'type' => $this->faker->randomElement(PostType::cases())->value,
-            'author' => rand(1, 20), // (User::factory()->create())->id, TODO Complete this after user module
+            'author_id' => rand(1, 20), // (User::factory()->create())->id, TODO Complete this after user module
             'title' => $name_fa,
             'content' => $faker_fa->realText(800),
             'thumbnail' => '/post-thumbnail.jpg',

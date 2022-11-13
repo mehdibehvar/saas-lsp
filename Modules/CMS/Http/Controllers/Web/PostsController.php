@@ -19,7 +19,7 @@ class PostsController extends Controller
     public function index()
     {
         // TODO add comments
-        $posts = Post::select(['id', 'title', 'slug', 'author', 'status', 'seo', 'created_at'])->where('status', '!=', PostStatus::Trash->value)->latest()->get();
+        $posts = Post::select(['id', 'title', 'slug', 'author_id', 'status', 'seo', 'created_at'])->where('status', '!=', PostStatus::Trash->value)->latest()->get();
         return view('cms::posts-index', compact('posts'));
     }
 

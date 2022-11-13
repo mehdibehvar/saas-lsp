@@ -16,7 +16,7 @@ return new class extends Migration {
             $table->id();
             $table->string('slug', 512)->unique();
             $table->enum('type', ['post', 'page', 'video', 'podcast', 'qa']);
-            $table->integer('author');
+            $table->bigInteger('author_id');
             $table->string('title', 2048);
             $table->longText('content')->nullable();
             $table->string('thumbnail', 512)->nullable();
