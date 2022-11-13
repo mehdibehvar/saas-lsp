@@ -1,13 +1,16 @@
 <?php
 
-namespace Modules\BPM\Validations;
+namespace Modules\BPM\Validations\Tasks;
 
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Validator;
+use Modules\BPM\Enums\ActionType;
 use Services\Validation\Validation;
 
 class NewTaskActionValidation implements Validation
 {
     private array $requestData = [];
+    private array $errors = [];
 
     public static function fromRequest(array $data)
     {
@@ -16,7 +19,7 @@ class NewTaskActionValidation implements Validation
         return $newTaskActionValidation;
     }
 
-    public function hasErrors()
+    public function hasErrors(): bool
     {
         $validation = Validator::make($this->requestData, [
             'actionType' => 'nullable|string',
@@ -30,33 +33,40 @@ class NewTaskActionValidation implements Validation
             'next_action_date' => 'required_without:need_tracking|datetime',
             'failure_reason' => 'required|string',
         ]);
-        $actionType = $request->get('actionType') ? ActionType::from($request->get('actionType')) : '';
-        $product_id = $request->get('product_ids')[0] ?? null;
 
-        if (!$actionType instanceof ActionType)
-            return ResponseFactory::ajax('شروع تماس نامعتبر است', 403);
-
-        if ($oldTask instanceof Task)
-            return ResponseFactory::ajax("قبلا یک تسک مشابه ({$oldTask->full_name}:{$oldTask->product->title_short}) در سیستم ثبت شده و {$oldTask->owner->display_name} پیگیرشه. باهاش هماهنگ باش", 403);
-
-        if ($need_tracking) {
-            if (Carbon::now()->gt(Carbon::parse($next_action_date)))
-                return ResponseFactory::ajax('تاریخ پیگیری بعدی در گذشته تنظیم شده است', 403);
+        if ($validation->fails()) {
+            $this->errors += $validation->errors()->all();
+            return true;
         }
+
+        $actionType = $this->requestData['actionType'] ? ActionType::from($this->requestData['actionType']) : '';
+        if (!$actionType instanceof ActionType) {
+            $this->errors += ['شروع تماس نامعتبر است'];
+            return true;
+        }
+
+        if ($this->requestData['need_tracking']) {
+            if (Carbon::now()->gt(Carbon::parse($this->requestData['next_action_date']))) {
+                $this->errors += ['تاریخ پیگیری بعدی در گذشته تنظیم شده است'];
+                return true;
+            }
+        }
+
+        return false;
     }
 
-    public function errors()
+    public function errors(): array
     {
-        // TODO: Implement errors() method.
+        return $this->errors;
     }
 
     public function get(string $key): mixed
     {
-        // TODO: Implement get() method.
+        return $this->requestData[$key] ?? null;
     }
 
     public function all(): array
     {
-        // TODO: Implement all() method.
+        return $this->requestData;
     }
 }

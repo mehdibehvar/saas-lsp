@@ -2,7 +2,6 @@
 
 namespace Modules\BPM\Http\Controllers\Web\Workflow\Dashboard;
 
-use App\Utilities\Lang;
 use App\Utilities\ResponseFactory;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -18,7 +17,8 @@ use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\TaskPriority;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
-use Modules\BPM\Validations\NewTaskActionValidation;
+use Modules\BPM\Validations\Tasks\EditTasksValidation;
+use Modules\BPM\Validations\Tasks\NewTaskActionValidation;
 use Modules\BPM\Validations\VarsValidation;
 use Services\User\UserService;
 
@@ -119,7 +119,9 @@ class TasksController extends Controller
     public function newTaskAction(Request $request)
     {
         $newTaskActionValidation = NewTaskActionValidation::fromRequest($request->all());
-
+        if ($newTaskActionValidation->hasErrors()) {
+            return $newTaskActionValidation->errors();
+        }
         $creator = $this->userService->user();
         $userinfo = new UserInfo($newTaskActionValidation->get('fullname'), $newTaskActionValidation->get('mobile'), $newTaskActionValidation->get('email'));
         $actionType = $newTaskActionValidation->get('actionType') ? ActionType::from($request->get('actionType')) : '';
@@ -329,31 +331,14 @@ class TasksController extends Controller
         return ResponseFactory::ajax('حذف شد');
     }
 
-    public function edit(Request $request, $task_id)
+    public function edit(Request $request, Task $task)
     {
-        $task = Task::find($task_id);
-
-        $owner = $request->get('owner');
-        $fullname = $request->get('fullname');
-        $mobile = to_english($request->get('mobile'));
-        $email = to_english($request->get('email'));
-        $priority = TaskPriority::from($request->get('priority'));
-        $description = $request->get('description');
-        $next_action_date = $request->get('next_action_date');
-
-        if (!is_numeric($owner))
-            return ResponseFactory::ajax('مسئول تسک معتبر نیست', 403);
-
-        if (!Validation::is_valid_mobile($mobile))
-            return ResponseFactory::ajax('موبایل نامعتبر است', 403);
-
-        if (mb_strlen($description) < 10)
-            return ResponseFactory::ajax('توضیحات باید حداقل 10 حرف باشد.', 403);
-
-        if ($next_action_date && !Validation::is_valid_date($next_action_date))
-            return ResponseFactory::ajax('تاریخ پیگیری بعدی وارد شده نامعتبر است', 403);
-        if ($next_action_date && Carbon::now()->gt(Carbon::parse($next_action_date)))
-            return ResponseFactory::ajax('تاریخ پیگیری بعدی در گذشته تنظیم شده است', 403);
+        $editTasksValidation = new EditTasksValidation();
+        if ($editTasksValidation->hasErrors()) {
+            return $editTasksValidation->errors();
+        }
+        $mobile = $editTasksValidation->get('mobile');
+        $email = $editTasksValidation->get('email');
 
         // prevent duplication on edit
         if ($task->mobile != $mobile || $task->email != $email) {
@@ -364,22 +349,22 @@ class TasksController extends Controller
                     $query->orWhere('email', $email);
                 })->first();
             if ($oldTask instanceof Task)
-                return ResponseFactory::ajax("قبلا تسکی با موبایل یا ایمیل مشابه در سیستم ثبت شده و {$oldTask->owner->display_name} پیگیرشه. باهاش هماهنگ باش.", 403);
+                return ResponseFactory::json("قبلا تسکی با موبایل یا ایمیل مشابه در سیستم ثبت شده و {$oldTask->owner->display_name} پیگیرشه. باهاش هماهنگ باش.", 403);
         }
 
-        $task->owner_id = $owner;
-        $task->full_name = $fullname;
-        $task->priority = $priority;
+        $task->owner_id = $editTasksValidation->get('owner');
+        $task->full_name = $editTasksValidation->get('fullname');
+        $task->priority = $editTasksValidation->get('priority');
         $task->mobile = $mobile;
         $task->email = $email;
-        $task->description = $description;
-        $task->next_action_date = Carbon::parse($next_action_date);
+        $task->description = $editTasksValidation->get('description');
+        $task->next_action_date = Carbon::parse($editTasksValidation->get('next_action_date'));
         $task->save();
 
         // TODO: Must Delete
         // ActionLog::save_visit_log(null,"TaskEdit {$mobile}|{$email} by-" . AuthService::user_id());
 
-        return ResponseFactory::ajax('ویرایش شد');
+        return ResponseFactory::json('ویرایش شد');
     }
 
     public function saveVars(Request $request, Task $task)
