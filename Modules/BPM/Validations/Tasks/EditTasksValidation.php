@@ -11,6 +11,13 @@ class EditTasksValidation implements Validation
     private array $requestedData = [];
     private array $errors = [];
 
+    public static function fromRequest(array $data): self
+    {
+        $editTasksValidation = new self();
+        $editTasksValidation->requestedData = $data;
+        return $editTasksValidation;
+    }
+
     public function hasErrors(): bool
     {
         $validation = Validator::make($this->requestedData, [

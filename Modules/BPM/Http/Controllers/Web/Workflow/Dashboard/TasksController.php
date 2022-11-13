@@ -2,6 +2,7 @@
 
 namespace Modules\BPM\Http\Controllers\Web\Workflow\Dashboard;
 
+use App\Utilities\DateTime;
 use App\Utilities\ResponseFactory;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -15,16 +16,19 @@ use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\ActionType;
 use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\Source;
-use Modules\BPM\Enums\TaskPriority;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use Modules\BPM\Validations\Tasks\CreateConsultTasksValidation;
+use Modules\BPM\Validations\Tasks\CreateSaleTasksValidation;
 use Modules\BPM\Validations\Tasks\EditTasksValidation;
 use Modules\BPM\Validations\Tasks\NewTaskActionValidation;
+use Modules\BPM\Validations\Tasks\TransferTasksValidation;
 use Modules\BPM\Validations\VarsValidation;
+use Modules\Product\Entities\Product;
 use Services\User\UserService;
 
 class TasksController extends Controller
 {
-    public function __construct(private UserService $userService)
+    public function __construct(private UserService $userService, private Enrollment $enrollment, private Product $product)
     {
 //        $this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
     }
@@ -159,181 +163,162 @@ class TasksController extends Controller
 
     public function transferTasks(Request $request)
     {
-        $from_owner = $request->get('from_owner');
-        $to_owner = $request->get('to_owner');
-        $start_date = $request->get('start_date');
-        $end_date = $request->get('end_date');
-        $workflow = $request->get('workflow', 0);
-        $check = $request->get('check', 0);
+        $transferTasksValidation = TransferTasksValidation::fromRequest($request->all());
+        if ($transferTasksValidation->hasErrors()) {
+            return $transferTasksValidation->errors();
+        }
 
-        if (empty($from_owner) || empty($to_owner))
-            return ResponseFactory::json(['success' => false, 'message' => 'کاربر مبدا و مقصد هر دو باید مشخص شوند.'], 400);
-
-        if (!Validation::is_valid_date($start_date) || !Validation::is_valid_date($end_date))
-            return ResponseFactory::json(['success' => false, 'message' => 'هر دو تاریخ شروع و پایان بررسی باید معتبر باشند'], 400);
-
-        if (!$check)
-            return ResponseFactory::json(['success' => false, 'message' => 'تیک تایید انتقال را نزده اید'], 400);
+        $workflow = $transferTasksValidation->get('workflow');
+        $fromOwner = $transferTasksValidation->get('from_owner');
+        $startDate = $transferTasksValidation->get('start_date');
+        $endDate = $transferTasksValidation->get('end_date');
+        $toOwner = $transferTasksValidation->get('to_owner');
 
         if ($workflow == 'all') {
             $sale = Workflow::find(1);
             $saleStartStatusPosition = WorkflowState::where('workflow_id', $sale->id)->where('position_status', WorkflowStatePositionStatusType::START)->pluck('id')->toArray();
             $saleMiddleStatusPosition = WorkflowState::where('workflow_id', $sale->id)->where('position_status', WorkflowStatePositionStatusType::MIDDLE)->pluck('id')->toArray();
             $saleTasks = Task::where('workflow_id', $sale->id)->whereIn('workflow_state_id', array_merge($saleStartStatusPosition, $saleMiddleStatusPosition))
-                ->where('owner_id', $from_owner)->where('next_action_date', '>', $start_date)->where('next_action_date', '<=', $end_date)->get();
+                ->where('owner_id', $fromOwner)->where('next_action_date', '>', $startDate)->where('next_action_date', '<=', $endDate)->get();
 
             $nonSaleStatusPositions = WorkflowState::where('workflow_id', '!=', $sale->id)->where('position_status', WorkflowStatePositionStatusType::START)->pluck('id')->toArray();
             $otherTasks = Task::where('workflow_id', '!=', $sale->id)->whereIn('workflow_state_id', $nonSaleStatusPositions)
-                ->where('owner_id', $from_owner)->where('next_action_date', '>', $start_date)->where('next_action_date', '<=', $end_date)->get();
+                ->where('owner_id', $fromOwner)->where('next_action_date', '>', $startDate)->where('next_action_date', '<=', $endDate)->get();
             $tasks = $saleTasks->concat($otherTasks);
         } else {
             $positionStatuses = WorkflowState::whereIn('position_status', [WorkflowStatePositionStatusType::START, WorkflowStatePositionStatusType::MIDDLE])->pluck('id')->toArray();
 
             $tasks = Task::where('workflow_id', Workflow::find($workflow)->id)
                 ->whereIn('workflow_state_id', $positionStatuses)
-                ->where('owner_id', $from_owner)
-                ->where('next_action_date', '>', $start_date)->where('next_action_date', '<=', $end_date)->get();
+                ->where('owner_id', $fromOwner)
+                ->where('next_action_date', '>', $startDate)->where('next_action_date', '<=', $endDate)->get();
         }
 
         foreach ($tasks as $task) {
-            if ($to_owner == 'callcenters') {
+            if ($toOwner == 'callcenters') {
                 $new_owner_id = Task::recommendProperOwnerId();
             } else {
-                $new_owner_id = $to_owner;
+                $new_owner_id = $toOwner;
             }
             $task->owner_id = $new_owner_id;
             $task->save();
         }
 
 
-        return ResponseFactory::ajax($tasks->count() . " تسک منتقل شد ");
+        return ResponseFactory::json($tasks->count() . " تسک منتقل شد ");
     }
 
     public function createConsultTasks(Request $request)
     {
-        $product = Product::find($request->get('product_id'));
-        $start_date = $request->get('start_date');
-        $end_date = $request->get('end_date');
-        $owner_ids = $request->get('owner_ids');
-        $min_progress = $request->get('min_progress');
-        $check = $request->get('check', 0);
-
-        if (!($product instanceof Product))
-            return ResponseFactory::json(['success' => false, 'message' => 'دوره مشخص نشده است'], 400);
-
-        if (!Validation::is_valid_date($start_date) || !Validation::is_valid_date($end_date))
-            return ResponseFactory::json(['success' => false, 'message' => 'هر دو تاریخ شروع و پایان بررسی باید معتبر باشند'], 400);
-
-        if (empty($owner_ids))
-            return ResponseFactory::json(['success' => false, 'message' => 'افراد صاحب تسک را مشخص نکرده اید'], 400);
-
-        if (!$check)
-            return ResponseFactory::json(['success' => false, 'message' => 'تیک تایید را نزده اید'], 400);
-
-        $enrollments = Enrollment::where('product_id', $product->id)->whereNull('refunded_at')
-            ->where('created_at', '>', $start_date)->where('created_at', '<=', $end_date)->get();
+        $createConsultTasksValidation = CreateConsultTasksValidation::fromRequest($request->all());
+        if ($createConsultTasksValidation->hasErrors()) {
+            return $createConsultTasksValidation->errors();
+        }
+        $product = $this->product::find($createConsultTasksValidation->get('product_id'));
+        $ownerIds = $createConsultTasksValidation->get('owner_ids');
+        $enrollments = $this->enrollment::where('product_id', $product->id)->whereNull('refunded_at')
+            ->where('created_at', '>', $createConsultTasksValidation->get('start_date'))->where('created_at', '<=', $createConsultTasksValidation->get('end_date'))->get();
         $count = 0;
 
-        $days = ceil((count($enrollments) / count($owner_ids)) / 30);
+        $days = ceil((count($enrollments) / count($ownerIds)) / 30);
         $oi = 0;
 
         $consult = Workflow::find(5);
         $startWorkflowState = $consult->states()->where('position_status', WorkflowStatePositionStatusType::START)->first();
         foreach ($enrollments as $e) {
-            if ($e->progress_percent < $min_progress)
+            if ($e->progress_percent < $createConsultTasksValidation->get('min_progress'))
                 continue;
             $userinfo = UserInfo::fromUser($e->user_id);
-            if (Task::alreadyExists($product->id, $userinfo, $consult) || !Validation::is_valid_mobile($e->user->mobile))
+//            || !Validation::is_valid_mobile($e->user->mobile)
+            if (Task::alreadyExists($product->id, $userinfo, $consult))
                 continue;
-            $owner_id = $owner_ids[($oi++) % count($owner_ids)];  // cycle into owners
-            $task = Task::new(
-                $consult,
-                Source::MASS_CREATION,
-                AuthService::user_id(),
-                $owner_id,
-                $product->id,
-                $userinfo,
-                $startWorkflowState
-            );
+            $owner_id = $ownerIds[($oi++) % count($ownerIds)];  // cycle into owners
+
+            $newTaskDTO = new NewTaskDTO();
+            $newTaskDTO->workflow = $consult;
+            $newTaskDTO->source = Source::MASS_CREATION;
+            $newTaskDTO->creatorId = $this->userService->user()->id;
+            $newTaskDTO->owner = $owner_id;
+            $newTaskDTO->productId = $product->id;
+            $newTaskDTO->userInfo = $userinfo;
+            $newTaskDTO->workflowState = $startWorkflowState;
+            $task = Task::new($newTaskDTO);
+
             $rand_hour = rand(10, 17);
             $rand_min = rand(10, 59);
             $task->next_action_date = Carbon::parse(date("Y-m-d $rand_hour:$rand_min:00"))->addDays(rand(1, $days));
-            $fa_date = to_persian_date($e->created_at, '%d %B، H:i');
+            $fa_date = Datetime::toPersianDate($e->created_at, '%d %B، H:i');
             $task->description = "مشاوره دوره الفبا (ثبت نام در $fa_date)";
             $task->save();
             $count++;
         }
 
-        return ResponseFactory::ajax("$count تسک مشاوره برای دوره $product->title_short ایجاد شد ");
+        return ResponseFactory::json("$count تسک مشاوره برای دوره $product->title_short ایجاد شد ");
     }
 
     public function createSalesTasks(Request $request)
     {
-        $source_product = Product::find($request->get('src_product_id'));
-        $target_product = Product::find($request->get('dst_product_id'));
-        $owner_ids = $request->get('owner_ids');
-        $check = $request->get('check', 0);
-
-        if (!($source_product instanceof Product) || !($target_product instanceof Product))
-            return ResponseFactory::json(['success' => false, 'message' => 'دوره های مبدا و مقصد مشخص نشده است'], 400);
-
-        if (empty($owner_ids))
-            return ResponseFactory::json(['success' => false, 'message' => 'افراد صاحب تسک را مشخص نکرده اید'], 400);
-
-        if (!$check)
-            return ResponseFactory::json(['success' => false, 'message' => 'تیک تایید را نزده اید'], 400);
-
-        $enrollments = Enrollment::where('product_id', $source_product->id)->whereNull('refunded_at')->get();
+        $createSaleTasksValidation = CreateSaleTasksValidation::fromRequest($request->all());
+        if ($createSaleTasksValidation->hasErrors()) {
+            return $createSaleTasksValidation->errors();
+        }
+        $ownerIds = $createSaleTasksValidation->get('owner_ids');
+        $sourceProduct = $this->product::find($createSaleTasksValidation->get('src_product_id'));
+        $targetProduct = $this->product::find($createSaleTasksValidation->get('dst_product_id'));
+        $enrollments = $this->enrollment::where('product_id', $sourceProduct->id)->whereNull('refunded_at')->get();
         $count = 0;
 
-        $days = ceil((count($enrollments) / count($owner_ids)) / 30);
+        $days = ceil((count($enrollments) / count($ownerIds)) / 30);
         $oi = 0;
         $sale = Workflow::find(1);
         $startWorkflowState = $sale->states()->where('position_status', WorkflowStatePositionStatusType::START)->first();
         foreach ($enrollments as $e) {
             $userinfo = UserInfo::fromUser($e->user_id);
-            if (!Validation::is_valid_mobile($e->user->mobile) || Task::alreadyExists($target_product->id, $userinfo, $sale))
+//            !Validation::is_valid_mobile($e->user->mobile) ||
+            if (Task::alreadyExists($targetProduct->id, $userinfo, $sale))
                 continue;
 
-            $owner_id = $owner_ids[($oi++) % count($owner_ids)];  // cycle into owners
-            $task = Task::new(
-                $sale,
-                Source::MASS_CREATION(),
-                AuthService::user_id(),
-                $owner_id,
-                $target_product->id,
-                $userinfo,
-                $startWorkflowState
-            );
+            $owner_id = $ownerIds[($oi++) % count($ownerIds)];  // cycle into owners
+
+            $newTaskDTO = new NewTaskDTO();
+            $newTaskDTO->workflow = $sale;
+            $newTaskDTO->source = Source::MASS_CREATION;
+            $newTaskDTO->creatorId = $this->userService->user()->id;
+            $newTaskDTO->owner = $owner_id;
+            $newTaskDTO->productId = $createSaleTasksValidation->get('dst_product_id');
+            $newTaskDTO->userInfo = $userinfo;
+            $newTaskDTO->workflowState = $startWorkflowState;
+            $task = Task::new($newTaskDTO);
+
             $rand_hour = rand(10, 17);
             $rand_min = rand(10, 59);
             $task->next_action_date = Carbon::parse(date("Y-m-d $rand_hour:$rand_min:00"))->addDays(rand(1, $days));
-            $fa_date = to_persian_date($e->created_at);
-            $task->description = "پیشنهاد خرید دوره $target_product->title_short به دانشجویان $source_product->title_short ($e->progress_percent% دیده)<br>$fa_date ، $source_product->title_short رو خریده.";
+            $fa_date = Datetime::toPersianDate($e->created_at, 'Y-m-d');
+            $task->description = "پیشنهاد خرید دوره $targetProduct->title_short به دانشجویان $sourceProduct->title_short ($e->progress_percent% دیده)<br>$fa_date ، $sourceProduct->title_short رو خریده.";
             $task->save();
             $count++;
         }
 
-        return ResponseFactory::ajax("$count تسک فروش برای دوره $target_product->title_short ایجاد شد ");
+        return ResponseFactory::ajax("$count تسک فروش برای دوره $targetProduct->title_short ایجاد شد ");
     }
 
     public function delete(Request $request, $task_id)
     {
-        authorize(['administrator', 'marketing_agent', 'marketing_manager']);
+        $this->userService->canWithForbiddenPage(['administrator', 'marketing_agent', 'marketing_manager']);
 
         $check = $request->get('check', 0);
         if (!$check)
-            return ResponseFactory::json(['success' => false, 'message' => 'تیک تایید را بزنید'], 400);
+            return ResponseFactory::json('تیک تایید را بزنید', 400);
 
         $task = Task::find($task_id);
         $task->delete();
 
-        return ResponseFactory::ajax('حذف شد');
+        return ResponseFactory::json('حذف شد');
     }
 
     public function edit(Request $request, Task $task)
     {
-        $editTasksValidation = new EditTasksValidation();
+        $editTasksValidation = EditTasksValidation::fromRequest($request->all());
         if ($editTasksValidation->hasErrors()) {
             return $editTasksValidation->errors();
         }
