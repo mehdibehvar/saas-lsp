@@ -2,9 +2,12 @@
 
 namespace Modules\BPM\Http\Controllers\Web\Workflow\Dashboard;
 
+use App\Utilities\Lang;
+use App\Utilities\ResponseFactory;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
+use Modules\BPM\DTOs\NewTaskDTO;
 use Modules\BPM\Entities\Action;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\UserInfo;
@@ -15,6 +18,7 @@ use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\TaskPriority;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use Modules\BPM\Validations\NewTaskActionValidation;
 use Modules\BPM\Validations\VarsValidation;
 use Services\User\UserService;
 
@@ -50,10 +54,10 @@ class TasksController extends Controller
         if ($showAll) {
             // show all my tasks
             if (!$isManager)
-                $query->where('owner_id', $currentUser->ID);
+                $query->where('owner_id', $currentUser->id);
         } else {
             // just show open tasks here ...
-            $query->where('owner_id', $currentUser->ID)->whereNull('workflow_final_status');
+            $query->where('owner_id', $currentUser->id)->whereNull('workflow_final_status');
         }
 
         # workflow & state filter
@@ -104,7 +108,7 @@ class TasksController extends Controller
         $paginator = new Pagination($tasks->total(), $pagesize, $request->query->get('page') ?? 1);
         $crmUsers = User::getCrmUsers();
         $sources = Task::select('source')->distinct()->pluck('source')->toArray();
-        $owners = User::whereIn('ID', Task::select('owner_id')->distinct()->pluck('owner_id')->toArray())->get();
+        $owners = User::whereIn('id', Task::select('owner_id')->distinct()->pluck('owner_id')->toArray())->get();
         $products = Product::courses()->get();
 
         $workflows = Workflow::all();
@@ -114,72 +118,41 @@ class TasksController extends Controller
 
     public function newTaskAction(Request $request)
     {
-        $actionType = $request->get('actionType') ? ActionType::from($request->get('actionType')) : '';
-        $product_id = $request->get('product_ids')[0] ?? null;
-        $creator = AuthService::user();
-        $owner = $request->get('owner');
-        $fullname = $request->get('fullname');
-        $mobile = to_english($request->get('mobile'));
-        $email = to_english($request->get('email'));
-        $result = $request->get('result');
-        $need_tracking = $request->get('need_tracking');
-        $next_action_date = $request->get('next_action_date');
-        $failure_reason = $request->get('failure_reason');
+        $newTaskActionValidation = NewTaskActionValidation::fromRequest($request->all());
 
-        if (!Validation::is_valid_mobile($mobile))
-            return ResponseFactory::ajax('شماره همراه نامعتبر', 422);
-
-        if (!$actionType instanceof ActionType)
-            return ResponseFactory::ajax('شروع تماس نامعتبر است', 403);
-
-        if (!$product_id)
-            return ResponseFactory::ajax('دوره معتبر نیست', 403);
-
-        if (!is_numeric($owner))
-            return ResponseFactory::ajax('مسئول تسک معتبر نیست', 403);
-
-        if (!Validation::is_valid_mobile($mobile))
-            return ResponseFactory::ajax('موبایل نامعتبر است', 403);
-
-        $userinfo = new UserInfo($fullname, $mobile, $email);
+        $creator = $this->userService->user();
+        $userinfo = new UserInfo($newTaskActionValidation->get('fullname'), $newTaskActionValidation->get('mobile'), $newTaskActionValidation->get('email'));
+        $actionType = $newTaskActionValidation->get('actionType') ? ActionType::from($request->get('actionType')) : '';
+        $productId = $newTaskActionValidation->get('product_ids')[0] ?? null;
         $saleWorkflow = Workflow::sale();
-        $oldTask = Task::alreadyExists($product_id, $userinfo, $saleWorkflow);
+        $oldTask = Task::alreadyExists($newTaskActionValidation->get('product_id'), $userinfo, $saleWorkflow);
         if ($oldTask instanceof Task)
-            return ResponseFactory::ajax("قبلا یک تسک مشابه ({$oldTask->full_name}:{$oldTask->product->title_short}) در سیستم ثبت شده و {$oldTask->owner->display_name} پیگیرشه. باهاش هماهنگ باش", 403);
+            return ResponseFactory::json("قبلا یک تسک مشابه ({$oldTask->full_name}:{$oldTask->product->title_short}) در سیستم ثبت شده و {$oldTask->owner->display_name} پیگیرشه. باهاش هماهنگ باش", 403);
 
-        if (mb_strlen($result) < 10)
-            return ResponseFactory::ajax('توضیحات باید حداقل 10 حرف باشد.', 403);
 
-        if (is_null($need_tracking))
-            return ResponseFactory::ajax('وضعیت پیگیری بعدی را مشخص نکرده اید', 403);
-
-        if ($need_tracking) {
-            if (!Validation::is_valid_date($next_action_date))
-                return ResponseFactory::ajax('تاریخ پیگیری بعدی وارد شده نامعتبر است', 403);
-            if (Carbon::now()->gt(Carbon::parse($next_action_date)))
-                return ResponseFactory::ajax('تاریخ پیگیری بعدی در گذشته تنظیم شده است', 403);
-        } else {
-            if (!$failure_reason)
-                return ResponseFactory::ajax('دلیل پایان مذاکره معتبر نیست', 403);
-        }
-
-        $task = Task::new(
-            $saleWorkflow, Source::MANUAL, $creator->ID, $owner, $product_id, $userinfo,
-            $saleWorkflow->states()->where('position_status', WorkflowStatePositionStatusType::START)->first());
+        $newTaskDTO = new NewTaskDTO();
+        $newTaskDTO->workflow = $saleWorkflow;
+        $newTaskDTO->source = Source::MANUAL;
+        $newTaskDTO->creatorId = $creator->id;
+        $newTaskDTO->owner = $newTaskActionValidation->get('owner');
+        $newTaskDTO->productId = $productId;
+        $newTaskDTO->userInfo = $userinfo;
+        $newTaskDTO->workflowState = $saleWorkflow->states()->where('position_status', WorkflowStatePositionStatusType::START)->first();
+        $task = Task::new($newTaskDTO);
 
         $task->description = 'ثبت دستی (ورودی ' . $actionType->toPersian() . ') توسط ' . $creator->display_name;
-        if (!$need_tracking) {
-            $task->fail(FailureReason::from($failure_reason));
+        if (!$newTaskActionValidation->get('need_tracking')) {
+            $task->fail(FailureReason::from($newTaskActionValidation->get('failure_reason')));
         }
         $task->save();
 
-        $action = Action::new($task, $actionType, $creator->ID, $result, Carbon::parse($next_action_date));
+        $action = Action::new($task, $actionType, $creator->id, $newTaskActionValidation->get('result'), Carbon::parse($newTaskActionValidation->get('next_action_date')));
         $action->save();
 
         // TODO: Must Delete
         // ActionLog::save_visit_log(null,"Task{$task->id}Creation {$mobile}|{$email} by-" . AuthService::user_id());
 
-        return ResponseFactory::ajax('ثبت شد');
+        return ResponseFactory::json('ثبت شد');
     }
 
     public function transferTasks(Request $request)
