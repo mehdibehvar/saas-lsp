@@ -24,100 +24,57 @@ use Modules\BPM\Validations\Tasks\NewTaskActionValidation;
 use Modules\BPM\Validations\Tasks\TransferTasksValidation;
 use Modules\BPM\Validations\VarsValidation;
 use Modules\Product\Entities\Product;
+use Modules\User\Entities\User;
 use Services\User\UserService;
 
 class TasksController extends Controller
 {
-    public function __construct(private UserService $userService, private Enrollment $enrollment, private Product $product)
+    public function __construct(private UserService $userService, private Enrollment $enrollment, private Product $product, private User $user)
     {
 //        $this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
     }
 
     public function myTasks(Request $request)
     {
+        $taskSearch = new TaskSearch();
         $showAll = ($request->get('all') == 1);
-        $pagesize = 20;
         $currentUser = $this->userService->user();
-        $orderby = $showAll ? 'created_at' : 'next_action_date';
+        $orderBy = $showAll ? 'created_at' : 'next_action_date';
         if ($request->get('orderby'))
-            $orderby = $request->get('orderby');
-
-        if ($orderby == 'next_action_date') {
-            $query = Task::query()->orderBy('priority', 'asc')->orderBy($orderby, 'asc');
-        } elseif ($orderby == 'left_next_action_date') {
-            $notInFailedAndClosed = WorkflowState::whereIn('position_status', [WorkflowStatePositionStatusType::FINAL_FAILED, WorkflowStatePositionStatusType::FINAL_CLOSED, WorkflowStatePositionStatusType::FINAL_SUCCESS])->pluck('id')->toArray();
-            $query = Task::query()
-                ->whereNotIn('workflow_state_id', $notInFailedAndClosed)
-                ->orderBy('next_action_date', 'asc')->orderBy('priority', 'desc');
-        } else {
-            $query = Task::query()->orderBy($orderby, 'desc');
-        }
-
+            $orderBy = $request->get('orderby');
 
         $isManager = $currentUser->hasRole(['administrator', 'marketing_manager', 'marketing_agent', 'education_manager']);
-        if ($showAll) {
-            // show all my tasks
-            if (!$isManager)
-                $query->where('owner_id', $currentUser->id);
-        } else {
-            // just show open tasks here ...
-            $query->where('owner_id', $currentUser->id)->whereNull('workflow_final_status');
-        }
 
         # workflow & state filter
-        if (strContains($request->get('workflow_state') ?? '', ':')) {
+        if (str_contains($request->get('workflow_state') ?? '', ':')) {
             [$workflowId, $workflowStateId] = explode(':', $request->get('workflow_state'));
-            $query->where('workflow_id', $workflowId)->where('workflow_state_id', $workflowStateId);
+            $taskSearch->workflow($workflowId)->workflowState($workflowStateId);
         }
 
-        # search
-        $keyword = $request->get('s');
-        if ($keyword) {
-            $query->where(function ($query) use ($keyword) {
-                $query->orWhere('mobile', 'like', "%$keyword%")
-                    ->orWhere('email', 'like', "%$keyword%")
-                    ->orWhere('full_name', 'like', "%$keyword%")
-                    ->orWhere('user_id', $keyword)
-                    ->orWhere('description', 'like', "%$keyword%");
-            });
-        }
+        $taskSearch->user($currentUser)
+            ->orderBy($orderBy)
+            ->showTasks($showAll, $isManager)
+            ->search($request->get('s'))
+            ->product($request->get('product_id'))
+            ->failureReason($request->get('failure_reason'))
+            ->source($request->get('source'))
+            ->owner($request->get('owner'), $isManager);
 
-        # product
-        $product_id = $request->get('product_id');
-        if ($product_id)
-            $query->where('product_id', $product_id);
-
-        # failure reason
-        $failure_reason = $request->get('failure_reason');
-        if ($failure_reason)
-            $query->where('failure_reason', FailureReason::from($failure_reason));
-
-        # source filter
-        if ($request->get('source'))
-            $query->where('source', $request->get('source'));
-
-        # owner filter
-        if ($request->get('owner') && $isManager)
-            $query->where('owner_id', $request->get('owner'));
-
-        $clonedQuery = clone $query;
-        $tasks = $query->paginate(self::PER_PAGE);
-
+        $clonedQuery = $taskSearch->cloneQuery();
+        $tasks = $taskSearch->paginate(20);
         $saleWorkflow = Workflow::find(1);
         $wonTasksStat = $clonedQuery->selectRaw('count(*) total,sum(income) sumIncome')
             ->where('workflow_id', $saleWorkflow->id)
             ->where('workflow_state_id', $saleWorkflow->states()->where('position_status', WorkflowStatePositionStatusType::FINAL_SUCCESS)->first()->id)
             ->first();
 
-        $paginator = new Pagination($tasks->total(), $pagesize, $request->query->get('page') ?? 1);
-        $crmUsers = User::getCrmUsers();
+        $crmUsers = $this->user::getCrmUsers();
         $sources = Task::select('source')->distinct()->pluck('source')->toArray();
-        $owners = User::whereIn('id', Task::select('owner_id')->distinct()->pluck('owner_id')->toArray())->get();
+        $owners = $this->user::whereIn('id', Task::select('owner_id')->distinct()->pluck('owner_id')->toArray())->get();
         $products = Product::courses()->get();
-
         $workflows = Workflow::all();
 
-        return ResponseFactory::view('app.customers.workflow.my-tasks.index', compact('tasks', 'wonTasksStat', 'products', 'paginator', 'crmUsers', 'sources', 'owners', 'workflows'));
+        return ResponseFactory::theme('app.customers.workflow.my-tasks.index', compact('tasks', 'wonTasksStat', 'products', 'crmUsers', 'sources', 'owners', 'workflows'));
     }
 
     public function newTaskAction(Request $request)
