@@ -3,19 +3,21 @@
 namespace Modules\BPM\Entities;
 
 use App\Utilities\DateTime;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 use Modules\BPM\DTOs\NewTaskDTO;
+use Modules\BPM\DTOs\UserInfo;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\SuccessProbability;
 use Modules\BPM\Enums\TaskPriority;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use Modules\User\Entities\User;
 use SebastianBergmann\CodeCoverage\Report\Xml\Source;
 
 /**
@@ -26,11 +28,11 @@ use SebastianBergmann\CodeCoverage\Report\Xml\Source;
  * @property   int|null product_id
  * @property   TaskPriority priority
  * @property-read   int|null user_id
- * @property-read   int|null full_name
- * @property-read   string mobile
+ * @property   int|null full_name
+ * @property   string mobile
  * @property-read   int income
  * @property   int cart_id
- * @property-read   string|null email
+ * @property   string|null email
  * @property        int|null satisfaction_rate
  * @property        Carbon last_action_date
  * @property        Carbon next_action_date
@@ -78,10 +80,10 @@ class Task extends Model
         $newTask->owner_id = $newTaskDTO->getSource();
         $newTask->creator_id = $newTaskDTO->getCreatorId();
         $newTask->product_id = $newTaskDTO->getProductId();
-        $newTask->user_id = $newTaskDTO->getUserInfo()->user_id;
-        $newTask->email = $newTaskDTO->getUserInfo()->email;
-        $newTask->mobile = $newTaskDTO->getUserInfo()->mobile;
-        $newTask->full_name = $newTaskDTO->getUserInfo()->fullName;
+        $newTask->user_id = $newTaskDTO->getUser()->id;
+        $newTask->email = $newTaskDTO->getUser()->email;
+        $newTask->mobile = $newTaskDTO->getUser()->mobile;
+        $newTask->full_name = $newTaskDTO->getUser()->real_name;
         if (!is_null($newTaskDTO->getWorkflowState())) {
             $newTask->workflow_state_id = $newTaskDTO->getWorkflowState()->id;
         }
@@ -90,22 +92,33 @@ class Task extends Model
     }
 
     /*Functions*/
-    public static function alreadyExists($product_id, UserInfo $userinfo, Workflow $workflow = null)
+    public static function alreadyExists($product_id, User $user, Workflow $workflow = null)
     {
         if (is_null($workflow))
             $workflow = Workflow::find(1);
 
         $task = self::where('workflow_id', $workflow->id)
             ->where('product_id', $product_id)
-            ->where(function ($query) use ($userinfo) {
-                if ($userinfo->user_id)
-                    $query->orWhere('user_id', $userinfo->user_id);
-                if ($userinfo->mobile)
-                    $query->orWhere('mobile', $userinfo->mobile);
-                if ($userinfo->email)
-                    $query->orWhere('email', $userinfo->email);
+            ->where(function ($query) use ($user) {
+                $query->orWhere('user_id', $user->id);
+                $query->orWhere('mobile', $user->mobile);
+                $query->orWhere('email', $user->email);
             })->first();
         return ($task instanceof Task) ? $task : false;
+    }
+
+    public static function findOldTask(Task $task, string $mobile, string $email): self|null
+    {
+        if ($task->mobile == $mobile || $task->email == $email) {
+            return null;
+        }
+
+        return self::where('id', '!=', $task->id)
+            ->where('product_id', $task->product_id)
+            ->where(function ($query) use ($mobile, $email) {
+                $query->orWhere('mobile', $mobile);
+                $query->orWhere('email', $email);
+            })->first();
     }
 
     public function close(?FailureReason $failure_reason = null)

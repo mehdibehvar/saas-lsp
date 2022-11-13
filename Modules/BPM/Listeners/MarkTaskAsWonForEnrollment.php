@@ -2,10 +2,8 @@
 
 namespace Modules\BPM\Listeners;
 
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Contracts\Queue\ShouldQueue;
+use Modules\BPM\DTOs\UserInfo;
 use Modules\BPM\Entities\Task;
-use Modules\BPM\Entities\UserInfo;
 use Modules\BPM\Entities\Workflow\Workflow;
 
 class MarkTaskAsWonForEnrollment
