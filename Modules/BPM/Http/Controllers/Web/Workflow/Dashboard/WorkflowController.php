@@ -13,11 +13,12 @@ class WorkflowController extends Controller
 {
     public function __construct(private UserService $userService)
     {
-//        $this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
     }
 
     public function createVars(CreateVarsRequest $request, Workflow $workflow)
     {
+        $this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
+
         $vars = VarsValidation::fromRequest($request->all());
         if ($vars->hasErrors()) {
             return $vars->errors();
