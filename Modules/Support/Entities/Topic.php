@@ -3,6 +3,7 @@
 namespace Modules\Support\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Http\UploadedFile;
 use Modules\Support\Enums\Subject;
 use Modules\Support\Enums\TopicStatus;
@@ -12,7 +13,7 @@ use Services\User\UserService;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Modeles\Support\Exceptions\ReplyException;
+use Modules\Support\Exceptions\ReplyException;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -62,6 +63,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read Product $product
  * @property-read ProductItem $productItem
  * @property-read User|null $latestReplier
+ *
+ * TODO: causes method.
  */
 class Topic extends Model
 {
@@ -128,7 +131,7 @@ class Topic extends Model
         //return $this->belongsTo(\App\Modules\Product\Models\Product\Product::class);
     }
 
-    public function item()
+    public function item(): MorphTo
     {
         return $this->morphTo('model');
     }

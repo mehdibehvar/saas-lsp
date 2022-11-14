@@ -10,8 +10,8 @@ namespace Modules\Support\Entities;
 
 use Exception;
 use Illuminate\Http\UploadedFile;
-use Modeles\Support\Exceptions\ReplyException;
-use Modeles\Support\Exceptions\ReplyVerificationException;
+use Modules\Support\Exceptions\ReplyException;
+use Modules\Support\Exceptions\ReplyVerificationException;
 use Modules\Support\Entities\Casts\Rate;
 use Modules\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
@@ -38,6 +38,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * relations
  * @property Topic $topic
  * @property-read User $replier
+ *
+ * TODO: causes method.
  */
 class Reply extends Model
 {
@@ -71,7 +73,7 @@ class Reply extends Model
             $reply->attachments()->save($attachment);
         }
 
-        $reply->causes('topic.replied', $reply);
+        //$reply->causes('topic.replied', $reply);
 
         return $reply;
     }
@@ -98,7 +100,9 @@ class Reply extends Model
             throw ReplyVerificationException::alreadyVerified();
         }
         $this->is_verified = true;
-        $this->causes('reply.verified', $this);
+
+        //$this->causes('reply.verified', $this);
+
         return $this;
     }
 
