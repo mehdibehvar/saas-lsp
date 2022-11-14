@@ -31,7 +31,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read int $id
  * @property-read int $creator_id
  * @property-read int $category_id
- * @property-read Subject $subject
+ * @property Subject $subject
  * @property-read string $title
  * @property-read string $content
  * @property-read int $product_id

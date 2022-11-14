@@ -3,7 +3,6 @@
 namespace Modules\Support\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Modules\Support\Entities\Reply;
 use Modules\Support\Entities\Topic;
 use Services\User\UserService;

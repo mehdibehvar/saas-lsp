@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\Support\Http\Controllers\OpenTopicController;
+use Modules\Support\Http\Controllers\TopicController;
 use Modules\Support\Http\Controllers\SingleTopicController;
 use Modules\Support\Http\Controllers\TopicListingController;
 
@@ -25,9 +25,10 @@ Route::prefix('app')->group(function () {
     Route::get('topics/delete/{id}/{reply_id}', [SingleTopicController::class, 'deleteReply'])
         ->name('support.reply.delete');
 
+    Route::post('product-items/{id}/topics', [TopicController::class, 'open']);
+    Route::post('topic/{id}/edit', [TopicController::class, 'edit']);
+
     Route::post('topics/{id}/replies', [ReplyToTopicController::class, 'execute']);
-    Route::post('topic/{id}/edit', [OpenTopicController::class, 'edit']);
-    Route::post('product-items/{id}/topics', [OpenTopicController::class, 'execute']);
 });
 
 // Replies routes
