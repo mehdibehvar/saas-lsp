@@ -1,9 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\Support\Http\Controllers\RateReplyController;
 use Modules\Support\Http\Controllers\TopicController;
 use Modules\Support\Http\Controllers\SingleTopicController;
 use Modules\Support\Http\Controllers\TopicListingController;
+use Modules\Support\Http\Controllers\VerifyReplyController;
 
 // Topic routes
 Route::prefix('app')->group(function () {
@@ -32,6 +34,8 @@ Route::prefix('app')->group(function () {
 });
 
 // Replies routes
-Route::post('app/replies/{id}/rate', [RateReplyController::class, 'execute']);
-Route::post('app/replies/{id}/verify', [VerifyReplyController::class, 'execute']);
-Route::post('app/reply/{id}/edit', [ReplyToTopicController::class, 'edit']);
+Route::prefix('app')->group(function () {
+    Route::post('replies/{id}/rate', [RateReplyController::class, 'execute']);
+    Route::post('replies/{id}/verify', [VerifyReplyController::class, 'execute']);
+    Route::post('reply/{id}/edit', [ReplyToTopicController::class, 'edit']);
+});
