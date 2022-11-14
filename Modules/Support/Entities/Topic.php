@@ -151,6 +151,14 @@ class Topic extends Model
         return $this;
     }
 
+    public function toggleSubject(): self
+    {
+        $this->subject = ($this->subject == Subject::TIP) ? Subject::QUESTION : Subject::TIP;
+        $this->save();
+
+        return $this;
+    }
+
     public function addViews(): self
     {
         $this->views++;

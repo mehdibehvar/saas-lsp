@@ -1,6 +1,6 @@
 <?php
 
-namespace Modeles\Support\Exceptions;
+namespace Modules\Support\Exceptions;
 
 // TODO: Find class App\Core\Exception\BusinessRuleException; => replace Exception
 use Exception;
