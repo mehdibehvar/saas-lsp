@@ -47,7 +47,7 @@ use SebastianBergmann\CodeCoverage\Report\Xml\Source;
  * @property        int enrollment_id
  *
  * relations
- * @property-read  Action[] actions
+ * @property-read  SubTask[] actions
  * @property-read  User creator
  * @property-read  User owner
  * @property-read  Product|null product
@@ -292,7 +292,7 @@ class Task extends Model
 
     public function actions(): HasMany
     {
-        return $this->hasMany(Action::class, 'crm_task_id');
+        return $this->hasMany(SubTask::class, 'crm_task_id');
     }
 
     public function creator(): BelongsTo

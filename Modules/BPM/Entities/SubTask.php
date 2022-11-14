@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 use Modules\BPM\Enums\ActionType;
 
-class Action extends Model
+//TODO: Rename to subtask
+class SubTask extends Model
 {
     use HasFactory;
 
@@ -24,7 +25,7 @@ class Action extends Model
 
     }
 
-    public static function new( $task, ActionType $actionType,int $owner_id,string $result,?Carbon $nextActionDate): Action
+    public static function new( $task, ActionType $actionType,int $owner_id,string $result,?Carbon $nextActionDate): SubTask
     {
         $action = new self;
         $action->crm_task_id = $task->getKey();

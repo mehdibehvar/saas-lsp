@@ -1,24 +1,14 @@
 <?php
 
-namespace Modules\BPM\Validations\Tasks;
+namespace Modules\BPM\Validators\Tasks;
 
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Validator;
 use Modules\BPM\Enums\ActionType;
-use Services\Validation\Validation;
+use Services\Contracts\RequestValidator;
 
-class NewTaskActionValidation implements Validation
+class NewTaskActionValidator extends RequestValidator
 {
-    private array $requestData = [];
-    private array $errors = [];
-
-    public static function fromRequest(array $data)
-    {
-        $newTaskActionValidation = new self();
-        $newTaskActionValidation->requestData = $data;
-        return $newTaskActionValidation;
-    }
-
     public function hasErrors(): bool
     {
         $validation = Validator::make($this->requestData, [
@@ -53,20 +43,5 @@ class NewTaskActionValidation implements Validation
         }
 
         return false;
-    }
-
-    public function errors(): array
-    {
-        return $this->errors;
-    }
-
-    public function get(string $key): mixed
-    {
-        return $this->requestData[$key] ?? null;
-    }
-
-    public function all(): array
-    {
-        return $this->requestData;
     }
 }

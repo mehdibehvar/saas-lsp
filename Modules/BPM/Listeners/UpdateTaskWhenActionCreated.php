@@ -4,7 +4,7 @@ namespace Modules\BPM\Listeners;
 
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Modules\BPM\Entities\Action;
+use Modules\BPM\Entities\SubTask;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 
 class UpdateTaskWhenActionCreated
@@ -14,7 +14,7 @@ class UpdateTaskWhenActionCreated
      *
      * @return void
      */
-    public function __construct(private Action $action)
+    public function __construct(private SubTask $action)
     {
         //
     }

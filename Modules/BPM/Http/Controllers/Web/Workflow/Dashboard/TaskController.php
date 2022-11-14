@@ -9,7 +9,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
 use Modules\BPM\DTOs\NewTaskDTO;
 use Modules\BPM\DTOs\UserInfo;
-use Modules\BPM\Entities\Action;
+use Modules\BPM\Entities\SubTask;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
@@ -17,17 +17,18 @@ use Modules\BPM\Enums\ActionType;
 use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
-use Modules\BPM\Validations\Tasks\CreateConsultTasksValidation;
-use Modules\BPM\Validations\Tasks\CreateSaleTasksValidation;
-use Modules\BPM\Validations\Tasks\EditTasksValidation;
-use Modules\BPM\Validations\Tasks\NewTaskActionValidation;
-use Modules\BPM\Validations\Tasks\TransferTasksValidation;
-use Modules\BPM\Validations\VarsValidation;
+use Modules\BPM\Http\Filters\TasksFilter;
+use Modules\BPM\Validators\Tasks\CreateConsultTasksValidator;
+use Modules\BPM\Validators\Tasks\CreateSaleTasksValidator;
+use Modules\BPM\Validators\Tasks\EditTasksValidator;
+use Modules\BPM\Validators\Tasks\NewTaskActionValidator;
+use Modules\BPM\Validators\Tasks\TransferTasksValidator;
+use Modules\BPM\Validators\VarValidator;
 use Modules\Product\Entities\Product;
 use Modules\User\Entities\User;
 use Services\User\UserService;
 
-class TasksController extends Controller
+class TaskController extends Controller
 {
     public function __construct(private UserService $userService, private Enrollment $enrollment, private Product $product, private User $user)
     {
@@ -36,7 +37,7 @@ class TasksController extends Controller
 
     public function myTasks(Request $request)
     {
-        $taskSearch = new TaskSearch();
+        $tasksFilter = new TasksFilter();
 
         $showAll = ($request->get('all') == 1);
         $currentUser = $this->userService->user();
@@ -49,10 +50,10 @@ class TasksController extends Controller
         # workflow & state filter
         if (str_contains($request->get('workflow_state') ?? '', ':')) {
             [$workflowId, $workflowStateId] = explode(':', $request->get('workflow_state'));
-            $taskSearch->workflow($workflowId)->workflowState($workflowStateId);
+            $tasksFilter->workflow($workflowId)->workflowState($workflowStateId);
         }
 
-        $taskSearch->user($currentUser)
+        $tasksFilter->user($currentUser)
             ->orderBy($orderBy)
             ->showTasks($showAll, $isManager)
             ->search($request->get('s'))
@@ -61,8 +62,8 @@ class TasksController extends Controller
             ->source($request->get('source'))
             ->owner($request->get('owner'), $isManager);
 
-        $clonedQuery = $taskSearch->cloneQuery();
-        $tasks = $taskSearch->paginate(20);
+        $clonedQuery = $tasksFilter->cloneQuery();
+        $tasks = $tasksFilter->paginate(20);
         $saleWorkflow = Workflow::find(1);
         $wonTasksStat = $clonedQuery->selectRaw('count(*) total,sum(income) sumIncome')
             ->where('workflow_id', $saleWorkflow->id)
@@ -80,7 +81,7 @@ class TasksController extends Controller
 
     public function newTaskAction(Request $request)
     {
-        $newTaskActionValidation = NewTaskActionValidation::fromRequest($request->all());
+        $newTaskActionValidation = NewTaskActionValidator::fromRequest($request->all());
         if ($newTaskActionValidation->hasErrors()) {
             return $newTaskActionValidation->errors();
         }
@@ -111,7 +112,7 @@ class TasksController extends Controller
         }
         $task->save();
 
-        $action = Action::new($task, $actionType, $creator->id, $newTaskActionValidation->get('result'), Carbon::parse($newTaskActionValidation->get('next_action_date')));
+        $action = SubTask::new($task, $actionType, $creator->id, $newTaskActionValidation->get('result'), Carbon::parse($newTaskActionValidation->get('next_action_date')));
         $action->save();
 
         // TODO: Must Delete
@@ -122,7 +123,7 @@ class TasksController extends Controller
 
     public function transferTasks(Request $request)
     {
-        $transferTasksValidation = TransferTasksValidation::fromRequest($request->all());
+        $transferTasksValidation = TransferTasksValidator::fromRequest($request->all());
         if ($transferTasksValidation->hasErrors()) {
             return $transferTasksValidation->errors();
         }
@@ -167,102 +168,6 @@ class TasksController extends Controller
         return ResponseFactory::json($tasks->count() . " تسک منتقل شد ");
     }
 
-    public function createConsultTasks(Request $request)
-    {
-        $createConsultTasksValidation = CreateConsultTasksValidation::fromRequest($request->all());
-        if ($createConsultTasksValidation->hasErrors()) {
-            return $createConsultTasksValidation->errors();
-        }
-
-        $product = $this->product::find($createConsultTasksValidation->get('product_id'));
-        $ownerIds = $createConsultTasksValidation->get('owner_ids');
-        $enrollments = $this->enrollment::where('product_id', $product->id)->whereNull('refunded_at')
-            ->where('created_at', '>', $createConsultTasksValidation->get('start_date'))->where('created_at', '<=', $createConsultTasksValidation->get('end_date'))->get();
-        $consult = Workflow::find(5);
-        $startWorkflowState = $consult->states()->where('position_status', WorkflowStatePositionStatusType::START)->first();
-
-        $consultTaskCount = 0;
-        $days = ceil((count($enrollments) / count($ownerIds)) / 30);
-        $oi = 0;
-        foreach ($enrollments as $e) {
-            if ($e->progress_percent < $createConsultTasksValidation->get('min_progress')) {
-                continue;
-            }
-
-            $user = User::find($e->user_id);
-            if (Task::alreadyExists($product->id, $user, $consult))
-                continue;
-            $owner_id = $ownerIds[($oi++) % count($ownerIds)];  // cycle into owners
-
-            $newTaskDTO = new NewTaskDTO();
-            $newTaskDTO->workflow = $consult;
-            $newTaskDTO->source = Source::MASS_CREATION;
-            $newTaskDTO->creatorId = $this->userService->user()->id;
-            $newTaskDTO->owner = $owner_id;
-            $newTaskDTO->productId = $product->id;
-            $newTaskDTO->user = $user;
-            $newTaskDTO->workflowState = $startWorkflowState;
-            $task = Task::new($newTaskDTO);
-
-            $rand_hour = rand(10, 17);
-            $rand_min = rand(10, 59);
-            $task->next_action_date = Carbon::parse(date("Y-m-d $rand_hour:$rand_min:00"))->addDays(rand(1, $days));
-            $fa_date = Datetime::toPersianDate($e->created_at, '%d %B، H:i');
-            $task->description = "مشاوره دوره الفبا (ثبت نام در $fa_date)";
-            $task->save();
-            $consultTaskCount++;
-        }
-
-        return ResponseFactory::json("$consultTaskCount تسک مشاوره برای دوره $product->title_short ایجاد شد ");
-    }
-
-    public function createSalesTasks(Request $request)
-    {
-        $createSaleTasksValidation = CreateSaleTasksValidation::fromRequest($request->all());
-        if ($createSaleTasksValidation->hasErrors()) {
-            return $createSaleTasksValidation->errors();
-        }
-
-        $ownerIds = $createSaleTasksValidation->get('owner_ids');
-        $sourceProduct = $this->product::find($createSaleTasksValidation->get('src_product_id'));
-        $targetProduct = $this->product::find($createSaleTasksValidation->get('dst_product_id'));
-        $enrollments = $this->enrollment::where('product_id', $sourceProduct->id)->whereNull('refunded_at')->get();
-        $sale = Workflow::find(1);
-        $startWorkflowState = $sale->states()->where('position_status', WorkflowStatePositionStatusType::START)->first();
-
-        $days = ceil((count($enrollments) / count($ownerIds)) / 30);
-        $oi = 0;
-        $createdTaskCount = 0;
-        foreach ($enrollments as $enrollment) {
-            $user = User::find($enrollment->user_id);
-            if (Task::alreadyExists($targetProduct->id, $user, $sale)) {
-                continue;
-            }
-
-            $owner_id = $ownerIds[($oi++) % count($ownerIds)];  // cycle into owners
-
-            $newTaskDTO = new NewTaskDTO();
-            $newTaskDTO->workflow = $sale;
-            $newTaskDTO->source = Source::MASS_CREATION;
-            $newTaskDTO->creatorId = $this->userService->user()->id;
-            $newTaskDTO->owner = $owner_id;
-            $newTaskDTO->productId = $createSaleTasksValidation->get('dst_product_id');
-            $newTaskDTO->user = $user;
-            $newTaskDTO->workflowState = $startWorkflowState;
-            $task = Task::new($newTaskDTO);
-
-            $rand_hour = rand(10, 17);
-            $rand_min = rand(10, 59);
-            $task->next_action_date = Carbon::parse(date("Y-m-d $rand_hour:$rand_min:00"))->addDays(rand(1, $days));
-            $fa_date = Datetime::toPersianDate($enrollment->created_at, 'Y-m-d');
-            $task->description = "پیشنهاد خرید دوره $targetProduct->title_short به دانشجویان $sourceProduct->title_short ($enrollment->progress_percent% دیده)<br>$fa_date ، $sourceProduct->title_short رو خریده.";
-            $task->save();
-            $createdTaskCount++;
-        }
-
-        return ResponseFactory::json("$createdTaskCount تسک فروش برای دوره $targetProduct->title_short ایجاد شد ");
-    }
-
     public function delete(Request $request, Task $task)
     {
         $this->userService->canWithForbiddenPage(['administrator', 'marketing_agent', 'marketing_manager']);
@@ -279,7 +184,7 @@ class TasksController extends Controller
 
     public function edit(Request $request, Task $task)
     {
-        $editTasksValidation = EditTasksValidation::fromRequest($request->all());
+        $editTasksValidation = EditTasksValidator::fromRequest($request->all());
         if ($editTasksValidation->hasErrors()) {
             return $editTasksValidation->errors();
         }
@@ -311,14 +216,14 @@ class TasksController extends Controller
         $workflowVars = $task->workflow->vars;
         $submittedVars = $request->except(['_method', '_token']);
 
-        $vars = VarsValidation::fromWorkflowVars($workflowVars);
+        $vars = VarValidator::fromWorkflowVars($workflowVars);
 
         foreach ($submittedVars as $varName => $varValue) {
             if (!$vars->matchesValidation($varName, $varValue)) {
                 return $vars->errors();
             }
 
-            $task->addVar($varValue, $varValue);
+            $task->addVar($varName, $varValue);
         }
 
         return $task->save();

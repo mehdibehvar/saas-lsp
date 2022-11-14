@@ -1,15 +1,13 @@
 <?php
 
-namespace Modules\BPM\Validations;
+namespace Modules\BPM\Validators;
 
 use Illuminate\Support\Facades\Validator;
-use Services\Validation\Validation;
+use Services\Contracts\RequestValidator;
 
-class VarsValidation implements Validation
+class VarValidator extends RequestValidator
 {
     private string $validation = '';
-    private array $vars = [];
-    private array $errors = [];
     private array $validValidationItems = [
         'required',
         'in',
@@ -25,16 +23,9 @@ class VarsValidation implements Validation
     public static function fromWorkflowVars(array $vars): self
     {
         $varsValueObject = new self();
-        $varsValueObject->vars = $vars;
+        $varsValueObject->requestData = $vars;
         $varsValueObject->validation = $vars['validation'];
 
-        return $varsValueObject;
-    }
-
-    public static function fromRequest(array $vars): self
-    {
-        $varsValueObject = new self();
-        $varsValueObject->vars = $vars;
         return $varsValueObject;
     }
 
@@ -56,21 +47,6 @@ class VarsValidation implements Validation
         return false;
     }
 
-    public function errors(): array
-    {
-        return $this->errors;
-    }
-
-    public function get(string $key): mixed
-    {
-        return $this->vars[$key] ?? null;
-    }
-
-    public function all(): array
-    {
-        return $this->vars;
-    }
-
     public function validation(): string
     {
         return $this->validation;
@@ -78,13 +54,13 @@ class VarsValidation implements Validation
 
     public function matchesValidation(string $rule, mixed $value): bool
     {
-        if (!array_key_exists($rule, $this->vars)) {
+        if (!array_key_exists($rule, $this->requestData)) {
             $this->errors += ['متغیر وجود ندارد'];
             return false;
         }
 
         return Validator::make([$rule => $value], [
-            $rule => $this->vars[$rule]['validation'],
+            $rule => $this->requestData[$rule]['validation'],
         ])->fails();
     }
 

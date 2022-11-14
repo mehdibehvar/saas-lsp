@@ -8,16 +8,16 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
 use Modules\BPM\DTOs\UserInfo;
-use Modules\BPM\Entities\Action;
+use Modules\BPM\Entities\SubTask;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Enums\ActionType;
 use Modules\BPM\Enums\FailureReason;
-use Modules\BPM\Validations\ActionsValidation;
+use Modules\BPM\Validators\ActionsValidator;
 use Modules\User\Entities\User;
 use Services\User\UserService;
 
-class ActionsController extends Controller
+class ActionController extends Controller
 {
     public function __construct(private UserService $userService, private User $user)
     {
@@ -25,7 +25,7 @@ class ActionsController extends Controller
 
     public function create(Request $request, Task $task)
     {
-        $actionsValidation = ActionsValidation::fromRequest($request->all());
+        $actionsValidation = ActionsValidator::fromRequest($request->all());
         if ($actionsValidation->hasErrors()) {
             return $actionsValidation->errors();
         }
@@ -43,7 +43,7 @@ class ActionsController extends Controller
                 return ResponseFactory::json("قبلا یک تسک مشابه ({$oldTask->full_name}:{$oldTask->product->title_short}) در سیستم ثبت شده و {$oldTask->owner->display_name} پیگیرشه. بهش بگو و بعدش این تسک رو ببند.", 403);
         }
 
-        $action = Action::new(
+        $action = SubTask::new(
             $task,
             ActionType::from($actionsValidation->get('actionType')),
             $owner->id,

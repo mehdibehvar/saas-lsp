@@ -1,26 +1,16 @@
 <?php
 
-namespace Modules\BPM\Validations\Tasks;
+namespace Modules\BPM\Validators\Tasks;
 
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Validator;
-use Services\Validation\Validation;
+use Services\Contracts\RequestValidator;
 
-class EditTasksValidation implements Validation
+class EditTasksValidator extends RequestValidator
 {
-    private array $requestedData = [];
-    private array $errors = [];
-
-    public static function fromRequest(array $data): self
-    {
-        $editTasksValidation = new self();
-        $editTasksValidation->requestedData = $data;
-        return $editTasksValidation;
-    }
-
     public function hasErrors(): bool
     {
-        $validation = Validator::make($this->requestedData, [
+        $validation = Validator::make($this->requestData, [
             'owner' => 'required|numeric',
             'fullname' => 'required|fullname',
             'mobile' => 'required|mobile',
@@ -41,20 +31,5 @@ class EditTasksValidation implements Validation
         }
 
         return false;
-    }
-
-    public function errors(): array
-    {
-        return $this->errors;
-    }
-
-    public function get(string $key): mixed
-    {
-        return $this->requestedData[$key] ?? null;
-    }
-
-    public function all(): array
-    {
-        return $this->requestedData;
     }
 }

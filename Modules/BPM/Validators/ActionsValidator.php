@@ -1,26 +1,15 @@
 <?php
 
-namespace Modules\BPM\Validations;
+namespace Modules\BPM\Validators;
 
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Validator;
 use Modules\BPM\Enums\ActionType;
 use Modules\BPM\Enums\TaskPriority;
-use Services\Validation\Validation;
+use Services\Contracts\RequestValidator;
 
-class ActionsValidation implements Validation
+class ActionsValidator extends RequestValidator
 {
-    private array $requestData = [];
-    private array $errors = [];
-
-    public static function fromRequest(array $requestData): self
-    {
-        $actionsValidation = new self();
-        $actionsValidation->requestData = $requestData;
-
-        return $actionsValidation;
-    }
-
     public function hasErrors(): bool
     {
         $validation = Validator::make($this->requestData, [
@@ -59,20 +48,5 @@ class ActionsValidation implements Validation
         }
 
         return false;
-    }
-
-    public function errors(): array
-    {
-        return $this->errors;
-    }
-
-    public function get(string $key): mixed
-    {
-        return $this->requestData[$key] ?? null;
-    }
-
-    public function all(): array
-    {
-        return $this->requestData;
     }
 }

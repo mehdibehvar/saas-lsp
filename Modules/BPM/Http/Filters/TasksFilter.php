@@ -1,22 +1,21 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers\Web\Workflow\Dashboard;
+namespace Modules\BPM\Http\Filters;
 
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\User\Entities\User;
+use Services\Contracts\EntityFilter;
 
-class TaskSearch
+class TasksFilter extends EntityFilter
 {
-    private Task $task;
     private User $user;
-    private $query;
 
     public function __construct()
     {
-        $this->task = new Task();
+        $this->query = Task::query();
     }
 
     public function user(User $user): self
@@ -26,32 +25,32 @@ class TaskSearch
         return $this;
     }
 
-    public function orderBy(string $orderBy): self
+    public function orderBy($column, $direction = 'asc'): self
     {
-        if ($orderBy == 'next_action_date') {
-            $this->query = Task::query()
-                ->orderBy('priority', 'asc')
-                ->orderBy($orderBy, 'asc');
+        if ($column == 'next_action_date') {
+            $this->query
+                ->orderBy('priority', $direction)
+                ->orderBy($column, $direction);
 
             return $this;
         }
 
-        if ($orderBy == 'left_next_action_date') {
+        if ($column == 'left_next_action_date') {
             $notInFailedAndClosed = WorkflowState::whereIn('position_status', [
                 WorkflowStatePositionStatusType::FINAL_FAILED,
                 WorkflowStatePositionStatusType::FINAL_CLOSED,
                 WorkflowStatePositionStatusType::FINAL_SUCCESS
             ])->pluck('id')->toArray();
 
-            $this->query = Task::query()
+            $this->query
                 ->whereNotIn('workflow_state_id', $notInFailedAndClosed)
-                ->orderBy('next_action_date', 'asc')
+                ->orderBy('next_action_date', $direction)
                 ->orderBy('priority', 'desc');
 
             return $this;
         }
 
-        $this->query = Task::query()->orderBy($orderBy, 'desc');
+        $this->query->orderBy($column, 'desc');
         return $this;
     }
 
@@ -142,21 +141,6 @@ class TaskSearch
         return $this;
     }
 
-    public function get()
-    {
-        return $this->query->get();
-    }
-
-    public function paginate(int $page)
-    {
-        return $this->query::paginate($page);
-    }
-
-    public function cloneQuery()
-    {
-        return clone $this->query;
-    }
-
     private function showAllTasks(): void
     {
         $this->query->where('owner_id', $this->user->id);
@@ -166,5 +150,4 @@ class TaskSearch
     {
         $this->query->where('owner_id', $this->user->id)->whereNull('workflow_final_status');
     }
-
 }
