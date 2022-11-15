@@ -27,6 +27,6 @@ Route::prefix('app/bpm/workflow')->group(function () {
 
     Route::prefix('vars')->group(function () {
         Route::get('{workflow}', [PanelWorkflowController::class, 'getVars']);
-        Route::post('{workflow}/create', [PanelWorkflowController::class, 'createVars']);
+        Route::post('{workflow}/create', [PanelWorkflowController::class, 'createVar']);
     });
 });
