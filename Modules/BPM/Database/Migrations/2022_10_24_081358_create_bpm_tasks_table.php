@@ -21,11 +21,12 @@ return new class extends Migration
             $table->unsignedInteger('workflow_state_id');
             $table->unsignedTinyInteger('workflow_final_status')->nullable();
             $table->string('source')->nullable();
-            $table->unsignedInteger('enrollment_id')->nullable();
-            $table->unsignedInteger('product_id')->nullable();
+            $table->string('entity_type');
+            $table->unsignedBigInteger('entity_id');
             $table->unsignedTinyInteger('priority')->default(2);
             $table->unsignedTinyInteger('success_probability')->nullable();
-            $table->unsignedInteger('cart_id')->nullable();
+            $table->json('meta')->nullable();
+            $table->json('vars')->nullable();
             $table->unsignedInteger('user_id')->nullable();
             $table->string('full_name', 128)->nullable();
             $table->string('mobile', 16);
@@ -34,11 +35,7 @@ return new class extends Migration
             $table->string('final_type')->nullable();
             $table->dateTime('finalized_at')->nullable();
             $table->string('failure_reason')->nullable();
-            $table->unsignedBigInteger('income')->nullable();
-            $table->unsignedTinyInteger('satisfaction_rate')->nullable();
             $table->unsignedInteger('awareness_method')->nullable();
-            $table->unsignedInteger('seconds_to_win')->nullable();
-            $table->unsignedInteger('count_actions_to_win')->nullable();
             $table->dateTime('last_action_date')->nullable();
             $table->dateTime('next_action_date')->nullable();
             $table->dateTime('paid_at')->nullable();
