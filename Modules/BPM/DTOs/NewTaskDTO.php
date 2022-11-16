@@ -2,10 +2,10 @@
 
 namespace Modules\BPM\DTOs;
 
-use Modules\BPM\Entities\UserInfo;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\Source;
+use Modules\User\Entities\User;
 
 class NewTaskDTO
 {
@@ -14,7 +14,7 @@ class NewTaskDTO
     public int $creatorId;
     public array $owner;
     public int $productId;
-    public UserInfo $userInfo;
+    public User $user;
     public WorkflowState $workflowState;
 
     public function getWorkflow(): Workflow
@@ -42,9 +42,9 @@ class NewTaskDTO
         return $this->productId;
     }
 
-    public function getUserInfo(): UserInfo
+    public function getUser(): User
     {
-        return $this->userInfo;
+        return $this->user;
     }
 
     public function getWorkflowState(): WorkflowState

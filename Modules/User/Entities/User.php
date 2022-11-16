@@ -72,66 +72,6 @@ class User extends Authenticatable
     {
     }
 
-    public function products(): HasMany
-    {
-        return $this->hasMany(Product::class, 'teacher_id');
-    }
-
-    public function assessments(): HasMany
-    {
-        return $this->hasMany(Assessment::class);
-    }
-
-    public function updatePassword(string $newPassword)
-    {
-        $this->password = Hash::make($newPassword);
-        $this->save();
-    }
-
-    public function updateEmail(string $email)
-    {
-        $this->email = $email;
-        $this->save();
-    }
-
-    public function utm_log()
-    {
-        return $this->hasOne(UtmLog::class, 'entity_id')->where('entity', 'user');
-    }
-
-    public function getResumeUrlAttribute()
-    {
-        if ($this->hasRole('teacher'))
-            return site_url("teacher/{$this->user_login}");
-        elseif ($this->hasRole('mentor'))
-            return site_url("mentor/{$this->user_login}");
-        else
-            return site_url("cv/{$this->user_login}");
-    }
-
-    public function getAvatarAttribute()
-    {
-        $custom_avatar = $this->get_meta('u_avatar');
-        if (Validation::is_valid_url($custom_avatar))
-            return $custom_avatar;
-        return get_avatar_url($this->user_email);
-    }
-
-    public function carts(): HasMany
-    {
-        return $this->hasMany(Cart::class);
-    }
-
-    public function enrollments(): HasMany
-    {
-        return $this->hasMany(Enrollment::class, 'user_id', 'ID');
-    }
-
-    public function notes(): HasMany
-    {
-        return $this->hasMany(Note::class, 'user_id');
-    }
-
     public static function findByUsername(string $username): ?User
     {
         return self::where('user_login', $username)->first();
@@ -166,6 +106,132 @@ class User extends Authenticatable
             }
         }
         return $metas;
+    }
+
+    public static function system(): User
+    {
+        return self::find(0);
+    }
+
+    public static function findByRole(...$roles)
+    {
+        return get_users(['role__in' => $roles]);
+    }
+
+    /*Relations*/
+    public function products()
+    {
+        return $this->hasMany(Product::class, 'teacher_id');
+    }
+
+    public function assessments()
+    {
+        return $this->hasMany(Assessment::class);
+    }
+
+    public function utm_log()
+    {
+        return $this->hasOne(UtmLog::class, 'entity_id')->where('entity', 'user');
+    }
+
+    public function carts()
+    {
+        return $this->hasMany(Cart::class);
+    }
+
+    public function enrollments()
+    {
+        return $this->hasMany(Enrollment::class, 'user_id', 'ID');
+    }
+
+    public function notes()
+    {
+        return $this->hasMany(Note::class, 'user_id');
+    }
+
+    public function coins()
+    {
+        return $this->hasMany(Coin::class, 'owner_id');
+    }
+
+    public function coinWithdraws()
+    {
+        return $this->hasMany(CoinWithdraw::class, 'user_id');
+    }
+
+    public function mentors()
+    {
+        return $this->hasMany(Mentor::class, 'user_id');
+    }
+
+    /*Methods*/
+    public function can($abilities, $arguments = [])
+    {
+        return in_array($abilities, $this->permissions);
+    }
+
+    public function updatePassword(string $newPassword)
+    {
+        $this->password = Hash::make($newPassword);
+        $this->save();
+    }
+
+    public function updateEmail(string $email)
+    {
+        $this->email = $email;
+        $this->save();
+    }
+
+    public function mobileVerified(): bool
+    {
+        return $this->getMetaAsArray()['mobile_verified'] ?? false;
+    }
+
+    public function hasRole(string|array $role): bool
+    {
+        return in_array($role, $this->roles);
+    }
+
+    public function verifyEmail()
+    {
+        $meta = $this->getMetaAsArray();
+        $meta['email_verified'] = true;
+        $this->attributes['meta'] = json_encode($meta);
+
+        return $this;
+    }
+
+    public function verifyMobile()
+    {
+        $meta = $this->getMetaAsArray();
+        $meta['mobile_verified'] = true;
+        $this->attributes['meta'] = json_encode($meta);
+
+        return $this;
+    }
+
+    public function daysFromRegisterDate(): int
+    {
+        return Carbon::now()->diffInDays($this->user_registered);
+    }
+
+    /*Accessors*/
+    public function getResumeUrlAttribute()
+    {
+        if ($this->hasRole('teacher'))
+            return site_url("teacher/{$this->user_login}");
+        elseif ($this->hasRole('mentor'))
+            return site_url("mentor/{$this->user_login}");
+        else
+            return site_url("cv/{$this->user_login}");
+    }
+
+    public function getAvatarAttribute()
+    {
+        $custom_avatar = $this->get_meta('u_avatar');
+        if (Validation::is_valid_url($custom_avatar))
+            return $custom_avatar;
+        return get_avatar_url($this->user_email);
     }
 
     public function setOTPAttribute(int $otp)
@@ -204,11 +270,6 @@ class User extends Authenticatable
         return Carbon::parse($this->getMetaAsArray()['otp_expires_at']);
     }
 
-    public function mobileVerified(): bool
-    {
-        return $this->getMetaAsArray()['mobile_verified'] ?? false;
-    }
-
     public function getTotalSpentAttribute(): int
     {
         return 0;
@@ -243,11 +304,6 @@ class User extends Authenticatable
         return json_decode($this->attributes['roles'] ?? '', true) ?? [];
     }
 
-    public function hasRole(string $role): bool
-    {
-        return in_array($role, $this->roles);
-    }
-
     public function getPermissionsAttribute(): array
     {
         $roles = $this->roles;
@@ -257,24 +313,6 @@ class User extends Authenticatable
             $permissions += Role::where('name', $role)->first()->permissions;
         }
         return $permissions;
-    }
-
-    public function verifyEmail()
-    {
-        $meta = $this->getMetaAsArray();
-        $meta['email_verified'] = true;
-        $this->attributes['meta'] = json_encode($meta);
-
-        return $this;
-    }
-
-    public function verifyMobile()
-    {
-        $meta = $this->getMetaAsArray();
-        $meta['mobile_verified'] = true;
-        $this->attributes['meta'] = json_encode($meta);
-
-        return $this;
     }
 
     public function setRoles(array $newRoles)
@@ -294,31 +332,6 @@ class User extends Authenticatable
         return $this;
     }
 
-    public function coins(): HasMany
-    {
-        return $this->hasMany(Coin::class, 'owner_id');
-    }
-
-    public function coinWithdraws(): HasMany
-    {
-        return $this->hasMany(CoinWithdraw::class, 'user_id');
-    }
-
-    public static function system(): User
-    {
-        return self::find(0);
-    }
-
-    public function daysFromRegisterDate(): int
-    {
-        return Carbon::now()->diffInDays($this->user_registered);
-    }
-
-    public function mentors(): HasMany
-    {
-        return $this->hasMany(Mentor::class, 'user_id');
-    }
-
     public static function getTeachers($params = [])
     {
         $args = array_merge($params, ['role__in' => ['teacher']]); // 'search_columns'=>['user_login','user_email','display_name']
@@ -330,7 +343,7 @@ class User extends Authenticatable
         return self::whereIn('ID', $ids)->get();
     }
 
-    public static function getCrmUsers($return_type = 'object') // object|ids
+    public static function getCrmUsers($return_type = 'object')
     {
         $users = User::findByRole(
             'administrator',
@@ -346,21 +359,6 @@ class User extends Authenticatable
         foreach ($users as $u)
             $ids[] = $u->ID;
         return $ids;
-    }
-
-    public function get_meta($key)
-    {
-        return get_user_meta($this->ID, $key, true);
-    }
-
-    public static function findByRole(...$roles)
-    {
-        return get_users(['role__in' => $roles]);
-    }
-
-    public function set_meta($key, $value)
-    {
-        return update_user_meta($this->ID, $key, $value);
     }
 
     private function getMetaAsArray(): array
