@@ -2,7 +2,9 @@
 
 namespace Modules\Support\Http\Controllers;
 
+use Modules\Core\Enums\AttachmentType;
 use Illuminate\Http\Request;
+use Modules\Core\Entities\Attachment;
 use Modules\Support\Entities\Topic;
 use Modules\Support\Http\Requests\EditTopicRequest;
 use Modules\Support\Http\Requests\OpenTopicRequest;
@@ -41,7 +43,7 @@ class TopicController
         }
         $topic->save();
 
-        /* FlashMessage::success('با موفقیت ثبت شد');
+        /*FlashMessage::success('با موفقیت ثبت شد');
         return ResponseFactory::json([
             'success' => true,
             'message' => 'سوال با موفقیت ایجاد شد'
@@ -88,8 +90,8 @@ class TopicController
                 'url' => $rawAttachment->uri,
                 'size' => intval($rawAttachment->size),
                 'duration' => intval($rawAttachment->duration),
-                'type' => AttachmentType::ATTACHMENT(),
-                'created_by' => current_user()->ID
+                'type' => AttachmentType::ATTACHMENT,
+                'created_by' => auth()->id(),
             ]);
         }
         return null;

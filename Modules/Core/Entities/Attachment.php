@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Core\Entities\Attachment;
+namespace Modules\Core\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -53,7 +53,7 @@ class Attachment extends Model
         return gmdate("H:i:s", $this->duration);
     }
 
-/*    public function product_items(): MorphToMany
+    /*    public function product_items(): MorphToMany
     {
         return $this->morphedByMany(ProductItem::class, 'entity', 'entity_has_attachment');
     }*/

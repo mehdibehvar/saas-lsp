@@ -2,7 +2,7 @@
 
 namespace Modules\Core\Traits;
 
-use Modules\Core\Entities\Attachment\Attachment;
+use Modules\Core\Entities\Attachment;
 
 trait HasAttachment
 {

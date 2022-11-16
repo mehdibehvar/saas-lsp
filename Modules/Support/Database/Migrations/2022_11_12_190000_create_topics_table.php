@@ -29,12 +29,12 @@ return new class extends Migration
             $table->text('content');
             $table->unsignedInteger('product_id');
 
-            $table->string('model_type', 191);
-            $table->unsignedBigInteger('model_id');
+            $table->string('entity_type', 191);
+            $table->unsignedBigInteger('entity_id');
             $table->index([
-                               'model_type',
-                               'model_id',
-                           ], 'topic_model_type_model_id_index');
+                               'entity_type',
+                               'entity_id',
+                           ], 'topic_entity_type_entity_id_index');
 
             $table->unsignedTinyInteger('status');
             $table->unsignedInteger('second')->nullable();

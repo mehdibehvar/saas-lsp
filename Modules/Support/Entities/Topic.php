@@ -104,8 +104,8 @@ class Topic extends Model
         $topic->content = $content;
         $topic->category_id = 2;
         $topic->product_id = 2;
-        $topic->model_type = \get_class($item);
-        $topic->model_id = $item->getKey();
+        $topic->entity_type = \get_class($item);
+        $topic->entity_id = $item->getKey();
         $topic->status = TopicStatus::OPENED;
         $topic->is_anonymous = $isAnonymous;
         $topic->second = null;

@@ -5,7 +5,7 @@ namespace Modules\Support\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Modules\Support\Entities\Topic;
-use Modules\Support\Entities\Mentor;
+use Modules\Core\Entities\Mentor;
 use Illuminate\Database\Eloquent\Builder;
 use Modules\Support\Enums\TopicStatus;
 use Services\User\UserService;
