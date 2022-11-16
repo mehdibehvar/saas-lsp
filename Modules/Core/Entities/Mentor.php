@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Support\Entities;
+namespace Modules\Core\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -8,8 +8,8 @@ use Modules\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\Support\Exceptions\MentorshipException;
-use Modules\Support\Enums\Level;
+use Modules\Core\Exceptions\MentorshipException;
+use Modules\Core\Enums\Level;
 
 /**
  * @property int id
@@ -33,6 +33,14 @@ class Mentor extends Model
     protected $connection = 'default';
 
     protected $guarded = [];
+
+    protected $fillable = [
+        'user_id',
+        'entity_type',
+        'entity_id',
+        'level',
+        'is_assistant',
+    ];
 
     protected $casts = [
         'level' => Level::class,

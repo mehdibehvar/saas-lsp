@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Support\Enums;
+namespace Modules\Core\Enums;
 
 enum Level: int
 {

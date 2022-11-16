@@ -22,12 +22,12 @@ return new class extends Migration
                 ->references('id')
                 ->onDelete('cascade');
 
-            $table->string('model_type', 191);
-            $table->unsignedBigInteger('model_id');
+            $table->string('entity_type', 191);
+            $table->unsignedBigInteger('entity_id');
             $table->index([
-                              'model_type',
-                              'model_id',
-                          ], 'mentor_model_type_model_id_index');
+                              'entity_type',
+                              'entity_id',
+                          ], 'mentor_entity_type_entity_id_index');
 
             $table->unsignedTinyInteger('level');
             $table->unsignedTinyInteger('is_assistant')->default(0);
