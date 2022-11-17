@@ -59,8 +59,14 @@ class WorkflowState extends Model
         $this->attributes['position_status'] = WorkflowStatePositionStatusType::FINAL_CLOSED;
     }
 
-    public function addAction(array $newAction)
+    public function addAction(array $newAction): self
     {
+        $actions = json_decode($this->attributes['actions'] ?? '', true) ?? [];
 
+        $actions += $newAction;
+
+        $this->attributes['actions'] = json_encode($actions);
+
+        return $this;
     }
 }

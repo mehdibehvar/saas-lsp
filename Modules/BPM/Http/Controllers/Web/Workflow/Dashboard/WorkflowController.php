@@ -9,6 +9,7 @@ use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\ActionType;
 use Modules\BPM\Enums\EventType;
 use Modules\BPM\Validators\VarValidator;
+use Modules\BPM\Validators\Workflow\CreateActionVlidator;
 use Services\User\UserService;
 
 class WorkflowController extends Controller
@@ -20,23 +21,21 @@ class WorkflowController extends Controller
 
     public function createAction(Request $request, WorkflowState $workflowState)
     {
-        $eventType = EventType::tryFrom($request->get('eventType'));
-        if (!$eventType) {
-            return false;
+        $createActionValidator = CreateActionVlidator::fromRequest($request->all());
+        if($createActionValidator->hasErrors()){
+            return $createActionValidator->errors();
         }
 
-        $actionType = ActionType::tryFrom($request->get('actionType'));
-        if (!$actionType) {
-            return false;
-        }
+        $actionValidatedData = $createActionValidator->all();
 
         $newAction = [
-            'event' => $eventType,
-            'action' => $actionType,
-            'template' => '',
-            'sendTo' => 1,
+            'event' => $actionValidatedData['event'],
+            'action' => $actionValidatedData['action'],
+            'template' => $actionValidatedData['template'],
+            'sendTo' => $actionValidatedData['sendTo'],
         ];
-        $workflowState->addAction($newAction);
+
+        return $workflowState->addAction($newAction)->save();
     }
 
     public function createVar(Request $request, Workflow $workflow)

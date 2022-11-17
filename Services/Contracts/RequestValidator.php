@@ -2,10 +2,18 @@
 
 namespace Services\Contracts;
 
+use Illuminate\Support\Facades\Validator;
+
 abstract class RequestValidator
 {
     protected array $requestData = [];
     protected array $errors = [];
+
+    protected Validator $validator;
+    public function __construct()
+    {
+        $this->validator = new Validator();
+    }
 
     abstract public function hasErrors(): bool;
 
