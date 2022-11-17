@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Modules\BPM\Http\Controllers\Web\Workflow\Front\WorkflowController as FrontWorkflowController;
 use Modules\BPM\Http\Controllers\Web\Workflow\Dashboard\WorkflowController as PanelWorkflowController;
 use Modules\BPM\Http\Controllers\Web\Workflow\Dashboard\TaskController as PanelTasksController;
-use Modules\BPM\Http\Controllers\Web\Workflow\Dashboard\ActionController as PanelActionsController;
+use Modules\BPM\Http\Controllers\Web\Workflow\Dashboard\SubTaskController as PanelSubTaskController;
 
 Route::prefix('form')->group(function () {
     Route::get('links', [FrontWorkflowController::class, 'formLinks']);
@@ -15,9 +15,9 @@ Route::prefix('form')->group(function () {
 Route::prefix('app/bpm/workflow')->group(function () {
     Route::prefix('tasks')->group(function () {
         Route::get('', [PanelTasksController::class, 'myTasks']);
-        Route::post('new-task-action', [PanelTasksController::class, 'newTaskAction']);
+        Route::post('new-task-action', [PanelTasksController::class, 'newSubTask']);
         Route::post('{task}/edit', [PanelTasksController::class, 'edit']);
-        Route::post('{task}/new-action', [PanelActionsController::class, 'newAction']);
+        Route::post('{task}/new-action', [PanelSubTaskController::class, 'create']);
         Route::post('{task}/delete', [PanelTasksController::class, 'delete']);
         Route::post('transfer-tasks', [PanelTasksController::class, 'transferTasks']);
         Route::post('create-consult-tasks', [PanelTasksController::class, 'createConsultTasks']);

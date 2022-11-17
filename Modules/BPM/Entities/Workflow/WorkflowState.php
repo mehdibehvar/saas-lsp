@@ -16,8 +16,9 @@ use Modules\BPM\Enums\WorkflowStatePositionStatusType;
  * @property-read string $icon
  * @property-read string $css_classes
  * @property-read int position_status
- * @property-read Carbon $created_at
- * @property-read Carbon $updated_at
+ * @property-read Carbon created_at
+ * @property-read Carbon updated_at
+ * @property-read Actions actions
  * */
 class WorkflowState extends Model
 {
@@ -56,5 +57,10 @@ class WorkflowState extends Model
     public function final(): void
     {
         $this->attributes['position_status'] = WorkflowStatePositionStatusType::FINAL_CLOSED;
+    }
+
+    public function addAction(array $newAction)
+    {
+
     }
 }
