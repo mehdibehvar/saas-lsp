@@ -4,7 +4,8 @@ namespace Modules\BPM\Validators\Tasks;
 
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Validator;
-use Modules\BPM\Enums\ActionType;
+use Modules\BPM\DTOs\NewSubTaskDTO;
+use Modules\BPM\Enums\SubTaskType;
 use Services\Contracts\RequestValidator;
 
 class NewTaskActionValidator extends RequestValidator
@@ -29,8 +30,8 @@ class NewTaskActionValidator extends RequestValidator
             return true;
         }
 
-        $actionType = $this->requestData['actionType'] ? ActionType::from($this->requestData['actionType']) : '';
-        if (!$actionType instanceof ActionType) {
+        $subtaskType = $this->requestData['actionType'] ? SubTaskType::from($this->requestData['actionType']) : '';
+        if (!$subtaskType instanceof SubTaskType) {
             $this->errors += ['شروع تماس نامعتبر است'];
             return true;
         }
@@ -43,5 +44,10 @@ class NewTaskActionValidator extends RequestValidator
         }
 
         return false;
+    }
+
+    public function allAsDTO(): NewSubTaskDTO
+    {
+        return NewSubTaskDTO::fromRequest($this->requestData);
     }
 }

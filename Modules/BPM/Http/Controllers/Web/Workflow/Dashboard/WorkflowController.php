@@ -5,7 +5,6 @@ namespace Modules\BPM\Http\Controllers\Web\Workflow\Dashboard;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Http\Requests\Web\Workflow\Dashboard\CreateVarsRequest;
 use Modules\BPM\Validators\VarValidator;
 use Services\User\UserService;
 
@@ -21,7 +20,7 @@ class WorkflowController extends Controller
 
     }
 
-    public function createVar(CreateVarsRequest $request, Workflow $workflow)
+    public function createVar(Request $request, Workflow $workflow)
     {
         $var = VarValidator::fromRequest($request->all());
         if ($var->hasErrors()) {

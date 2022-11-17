@@ -6,6 +6,7 @@ use App\Utilities\ResponseFactory;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
+use Modules\BPM\DTOs\NewSubTaskDTO;
 use Modules\BPM\DTOs\NewTaskDTO;
 use Modules\BPM\DTOs\UserInfo;
 use Modules\BPM\Entities\SubTask;
@@ -76,19 +77,21 @@ class TaskController extends Controller
         return ResponseFactory::theme('app.customers.workflow.my-tasks.index', compact('tasks', 'wonTasksStat', 'products', 'crmUsers', 'sources', 'owners', 'workflows'));
     }
 
-    public function newTaskAction(Request $request)
+    public function newSubTask(Request $request)
     {
-        $newTaskActionValidation = NewTaskActionValidator::fromRequest($request->all());
-        if ($newTaskActionValidation->hasErrors()) {
-            return $newTaskActionValidation->errors();
+        $newSubTaskValidator = NewTaskActionValidator::fromRequest($request->all());
+        if ($newSubTaskValidator->hasErrors()) {
+            return $newSubTaskValidator->errors();
         }
+        /** @var NewSubTaskDTO $newSubTaskDTO*/
+        $newSubTaskDTO = $newSubTaskValidator->allAsDTO();
 
         $creator = $this->userService->user();
-        $userinfo = new UserInfo($newTaskActionValidation->get('fullname'), $newTaskActionValidation->get('mobile'), $newTaskActionValidation->get('email'));
-        $actionType = $newTaskActionValidation->get('actionType') ? SubTaskType::from($request->get('actionType')) : '';
-        $productId = $newTaskActionValidation->get('product_ids')[0] ?? null;
+        $userinfo = new UserInfo($newSubTaskDTO->getFullName(), $newSubTaskDTO->getMobile(), $newSubTaskDTO->getEmail());
+        $actionType = $newSubTaskDTO->getSubTaskType();
+        $productId = $newSubTaskDTO->getProductIDs()[0] ?? null;
         $saleWorkflow = Workflow::sale();
-        $oldTask = Task::alreadyExists($newTaskActionValidation->get('product_id'), $userinfo, $saleWorkflow);
+        $oldTask = Task::alreadyExists($productId, $userinfo, $saleWorkflow);
         if ($oldTask instanceof Task)
             return ResponseFactory::json("قبلا یک تسک مشابه ({$oldTask->full_name}:{$oldTask->product->title_short}) در سیستم ثبت شده و {$oldTask->owner->display_name} پیگیرشه. باهاش هماهنگ باش", 403);
 
@@ -97,19 +100,19 @@ class TaskController extends Controller
         $newTaskDTO->workflow = $saleWorkflow;
         $newTaskDTO->source = Source::MANUAL;
         $newTaskDTO->creatorId = $creator->id;
-        $newTaskDTO->owner = $newTaskActionValidation->get('owner');
+        $newTaskDTO->owner = $newSubTaskDTO->getOwner();
         $newTaskDTO->productId = $productId;
         $newTaskDTO->userInfo = $userinfo;
         $newTaskDTO->workflowState = $saleWorkflow->states()->where('position_status', WorkflowStatePositionStatusType::START)->first();
         $task = Task::new($newTaskDTO);
 
         $task->description = 'ثبت دستی (ورودی ' . $actionType->toPersian() . ') توسط ' . $creator->display_name;
-        if (!$newTaskActionValidation->get('need_tracking')) {
-            $task->fail(FailureReason::from($newTaskActionValidation->get('failure_reason')));
+        if (!$newSubTaskDTO->needTracking()) {
+            $task->fail(FailureReason::from($newSubTaskDTO->getFailureReason()));
         }
         $task->save();
 
-        $action = SubTask::new($task, $actionType, $creator->id, $newTaskActionValidation->get('result'), Carbon::parse($newTaskActionValidation->get('next_action_date')));
+        $action = SubTask::new($task, $actionType, $creator->id, $newSubTaskDTO->getResult(), $newSubTaskDTO->getNextActionDate());
         $action->save();
 
         // TODO: Must Delete
