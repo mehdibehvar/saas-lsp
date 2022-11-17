@@ -2,7 +2,6 @@
 
 namespace Modules\CMS\Http\Controllers\Web;
 
-use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -12,7 +11,7 @@ use Modules\CMS\Enums\TermType;
 use Modules\CMS\Http\Requests\Web\StorePostRequest;
 use Modules\CMS\Http\Requests\Web\UpdatePostRequest;
 
-class PostsController extends Controller
+class PostController extends Controller
 {
     private array $terms = [];
 
@@ -20,6 +19,7 @@ class PostsController extends Controller
     {
         // TODO add comments
         $posts = Post::select(['id', 'title', 'slug', 'author_id', 'status', 'seo', 'created_at'])->where('status', '!=', PostStatus::Trash->value)->latest()->get();
+
         return view('cms::posts-index', compact('posts'));
     }
 
@@ -39,6 +39,7 @@ class PostsController extends Controller
         $post = Post::create($data);
         $this->prepareTerms(TermType::Category, $request->category);
         $post->terms()->sync($this->terms);
+
         return $post->toArray();
     }
 
@@ -57,17 +58,17 @@ class PostsController extends Controller
             'title',
             'slug',
             'type',
-            'content'
+            'content',
         ]);
 
         if ($request->has('thumbnail')) {
-            $thumbnailPath = Storage::disk('uploads')->putFileAs('', $request->file('thumbnail'), $request->input('slug') . '-thumbnail.' . $request->file('thumbnail')->getClientOriginalExtension());
+            $thumbnailPath = Storage::disk('uploads')->putFileAs('', $request->file('thumbnail'), $request->input('slug').'-thumbnail.'.$request->file('thumbnail')->getClientOriginalExtension());
             $thumbnailUrl = Storage::disk('uploads')->url($thumbnailPath);
             $data['thumbnail'] = $thumbnailUrl;
         }
 
         if ($request->has('media')) {
-            $mediaPath = Storage::disk('uploads')->putFileAs('', $request->file('media'), Str::slug($request->input('media_name')) . '.' . $request->file('media')->getClientOriginalExtension());
+            $mediaPath = Storage::disk('uploads')->putFileAs('', $request->file('media'), Str::slug($request->input('media_name')).'.'.$request->file('media')->getClientOriginalExtension());
             $mediaUrl = Storage::disk('uploads')->url($mediaPath);
             $data['media'] = json_encode([
                 'url' => $mediaUrl,
@@ -90,8 +91,9 @@ class PostsController extends Controller
     public function destroy(Post $post)
     {
         $post->update([
-            'status' => PostStatus::Trash->value
+            'status' => PostStatus::Trash->value,
         ]);
+
         return redirect()->route('cms.posts.index')->with('success', 'پست با موفقیت به زباله‌دان اضافه شد.');
     }
 
@@ -100,7 +102,7 @@ class PostsController extends Controller
         foreach ($terms as $term) {
             $this->terms[] = [
                 'term_id' => $term,
-                'term_type' => $type->value
+                'term_type' => $type->value,
             ];
         }
     }

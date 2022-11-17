@@ -22,7 +22,7 @@ class StorePostRequest extends FormRequest
             // 'persona_ids' => 'required', // TODO add exists rule after marketing module
             'type' => ['required', Rule::in($validPostsTypes)],
             'deadline' => 'required|date|after_or_equal:today',
-            'author' => 'required', // TODO add exists rule after user module
+            'author_id' => 'required', // TODO add exists rule after user module
             'note' => 'required',
             // 'category', // TODO complete after make relation
         ];
