@@ -7,8 +7,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 use Modules\BPM\Enums\ActionType;
+use Modules\User\Entities\User;
 
-//TODO: Rename to subtask
 class SubTask extends Model
 {
     use HasFactory;

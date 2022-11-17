@@ -17,6 +17,7 @@ use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\SuccessProbability;
 use Modules\BPM\Enums\TaskPriority;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use Modules\Product\Entities\Product;
 use Modules\User\Entities\User;
 use SebastianBergmann\CodeCoverage\Report\Xml\Source;
 

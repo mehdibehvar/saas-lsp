@@ -2,7 +2,7 @@
 
 namespace Modules\BPM\Entities\Workflow;
 
-final class Listeners
+final class Actions
 {
 
 }
