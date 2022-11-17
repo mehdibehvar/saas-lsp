@@ -5,6 +5,9 @@ namespace Modules\BPM\Http\Controllers\Web\Workflow\Dashboard;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\Entities\Workflow\Workflow;
+use Modules\BPM\Entities\Workflow\WorkflowState;
+use Modules\BPM\Enums\ActionType;
+use Modules\BPM\Enums\EventType;
 use Modules\BPM\Validators\VarValidator;
 use Services\User\UserService;
 
@@ -15,9 +18,25 @@ class WorkflowController extends Controller
         //$this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
     }
 
-    public function createAction()
+    public function createAction(Request $request, WorkflowState $workflowState)
     {
+        $eventType = EventType::tryFrom($request->get('eventType'));
+        if (!$eventType) {
+            return false;
+        }
 
+        $actionType = ActionType::tryFrom($request->get('actionType'));
+        if (!$actionType) {
+            return false;
+        }
+
+        $newAction = [
+            'event' => $eventType,
+            'action' => $actionType,
+            'template' => '',
+            'sendTo' => 1,
+        ];
+        $workflowState->addAction($newAction);
     }
 
     public function createVar(Request $request, Workflow $workflow)

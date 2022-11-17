@@ -2,7 +2,7 @@
 
 namespace Modules\BPM\Enums;
 
-enum ActionType
+enum ActionType: string
 {
 
 }
