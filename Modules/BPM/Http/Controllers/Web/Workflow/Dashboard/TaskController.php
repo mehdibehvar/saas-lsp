@@ -2,7 +2,6 @@
 
 namespace Modules\BPM\Http\Controllers\Web\Workflow\Dashboard;
 
-use App\Utilities\DateTime;
 use App\Utilities\ResponseFactory;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -13,13 +12,11 @@ use Modules\BPM\Entities\SubTask;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
-use Modules\BPM\Enums\ActionType;
+use Modules\BPM\Enums\SubTaskType;
 use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Http\Filters\TasksFilter;
-use Modules\BPM\Validators\Tasks\CreateConsultTasksValidator;
-use Modules\BPM\Validators\Tasks\CreateSaleTasksValidator;
 use Modules\BPM\Validators\Tasks\EditTasksValidator;
 use Modules\BPM\Validators\Tasks\NewTaskActionValidator;
 use Modules\BPM\Validators\Tasks\TransferTasksValidator;
@@ -88,7 +85,7 @@ class TaskController extends Controller
 
         $creator = $this->userService->user();
         $userinfo = new UserInfo($newTaskActionValidation->get('fullname'), $newTaskActionValidation->get('mobile'), $newTaskActionValidation->get('email'));
-        $actionType = $newTaskActionValidation->get('actionType') ? ActionType::from($request->get('actionType')) : '';
+        $actionType = $newTaskActionValidation->get('actionType') ? SubTaskType::from($request->get('actionType')) : '';
         $productId = $newTaskActionValidation->get('product_ids')[0] ?? null;
         $saleWorkflow = Workflow::sale();
         $oldTask = Task::alreadyExists($newTaskActionValidation->get('product_id'), $userinfo, $saleWorkflow);
