@@ -15,6 +15,7 @@ return new class extends Migration
     {
         Schema::create('bpm_workflows', function (Blueprint $table) {
             $table->id();
+            $table->enum('type', ['sale', 'process', 'work', 'automation', 'general'])->default('general');
             $table->string('name_en');
             $table->string('name_fa');
             $table->json('properties')->nullable();

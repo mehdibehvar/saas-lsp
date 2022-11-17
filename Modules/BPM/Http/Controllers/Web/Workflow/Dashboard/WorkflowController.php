@@ -4,7 +4,6 @@ namespace Modules\BPM\Http\Controllers\Web\Workflow\Dashboard;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Auth;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Http\Requests\Web\Workflow\Dashboard\CreateVarsRequest;
 use Modules\BPM\Validators\VarValidator;
@@ -14,7 +13,12 @@ class WorkflowController extends Controller
 {
     public function __construct(private UserService $userService)
     {
-        //        $this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
+        //$this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
+    }
+
+    public function createAction()
+    {
+
     }
 
     public function createVar(CreateVarsRequest $request, Workflow $workflow)
