@@ -4,6 +4,7 @@ namespace Modules\Core\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Modules\Core\Enums\AttachmentType;
 
@@ -42,6 +43,33 @@ class Attachment extends Model
     protected $casts = [
         'type' => AttachmentType::class,
     ];
+
+    // Find App\Services\Attachment\Exceptions\UnableToUploadException class.
+    public static function new(?UploadedFile $attachment, $title, $currentUserId, $folder = null, $fileName = null)
+    {
+        if (! $attachment) {
+            return;
+        }
+        if (! $fileName) {
+            $fileName = time() . "." . $attachment->getClientOriginalExtension();
+        }
+        $baseFolder = now()->format('Y/m/d');
+        $path = $folder ? "$folder/$baseFolder/$fileName" : "$baseFolder/$fileName";
+        $uri = $attachment->store($path);
+
+        $file = Storage::path($path);
+        $getID3 = new \getID3;
+        $analyze = $getID3->analyze($file);
+
+        return new Attachment([
+                                  'title' => $title,
+                                  'url' => $uri,
+                                  'size' => $attachment->getSize(),
+                                  'duration' => $analyze['playtime_seconds'] ?? null,
+                                  'type' => AttachmentType::ATTACHMENT,
+                                  'created_by' => $currentUserId,
+                              ]);
+    }
 
     public function is_main_video(): bool
     {

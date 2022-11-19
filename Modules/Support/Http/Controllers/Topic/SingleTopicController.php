@@ -1,9 +1,8 @@
 <?php
 
-namespace Modules\Support\Http\Controllers;
+namespace Modules\Support\Http\Controllers\Topic;
 
 use Illuminate\Http\RedirectResponse;
-use Modules\Support\Entities\Reply;
 use Modules\Support\Entities\Topic;
 use Services\User\UserService;
 
@@ -84,42 +83,6 @@ class SingleTopicController
 
         return redirect()->route('support')
             ->with('success', "تاپیک $topic->title حذف شد.");
-    }
-
-    public function deleteReply($id, $replyId): RedirectResponse
-    {
-        $user = UserService::user();
-        $topic = Topic::query()->find($id);
-
-        if (! $topic) {
-            //FlashMessage::warning('تاپیک مربوطه موجود نیست و یا اینکه حذف شده است');
-            //return ResponseFactory::redirect('/app/support');
-
-            return redirect()->route('support.all')
-                ->withErrors('تاپیک مربوطه موجود نیست و یا اینکه حذف شده است.');
-        }
-
-        $reply = Reply::query()
-            ->where('topic_id', '=', $topic->getKey())
-            ->find($replyId);
-
-        if (! $reply) {
-            //FlashMessage::warning('تاپیک مربوطه موجود نیست و یا اینکه حذف شده است');
-            //return ResponseFactory::redirect('/app/support');
-
-            return $this->topicNotFound();
-        }
-
-        // $user->is('administrator','support_manager','super_mentor') && isset($_GET['delete']) && $_GET['delete'] == $id
-        if (! $this->canManage($user)) {
-            abort(403);
-        }
-
-        $reply->delete();
-        //FlashMessage::warning("رپلای حذف شد.");
-        //return ResponseFactory::redirect(Url::get_current_url(1));
-
-        return back()->with('success', 'رپلای حذف شد.');
     }
 
     private function topicNotFound(): RedirectResponse

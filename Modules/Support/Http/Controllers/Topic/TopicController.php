@@ -1,7 +1,8 @@
 <?php
 
-namespace Modules\Support\Http\Controllers;
+namespace Modules\Support\Http\Controllers\Topic;
 
+use App\Utilities\ResponseFactory;
 use Modules\Core\Enums\AttachmentType;
 use Illuminate\Http\Request;
 use Modules\Core\Entities\Attachment;
@@ -34,8 +35,8 @@ class TopicController
         $content = $request->get('content');
         $isAnonymous = $request->has('is_anonymous') && $request->get('is_anonymous') === 'true';
 
-        //$attachment = $this->fetchAttachment($request);
-        $topic = Topic::new($user, $title, $content, $productItem, $isAnonymous, $request->file('attachment'));
+        $attachment = $this->fetchAttachment($request);
+        $topic = Topic::new($user, $title, $content, $productItem, $isAnonymous, $attachment);
 
         $topic->subject = Subject::QUESTION;
         if ($subject == Subject::TIP) {
@@ -43,15 +44,8 @@ class TopicController
         }
         $topic->save();
 
-        /*FlashMessage::success('با موفقیت ثبت شد');
-        return ResponseFactory::json([
-            'success' => true,
-            'message' => 'سوال با موفقیت ایجاد شد'
-        ]);*/
-        return response()->json([
-                                    'success' => true,
-                                    'message' => 'سوال با موفقیت ایجاد شد',
-                                ]);
+        /*FlashMessage::success('با موفقیت ثبت شد');*/
+        return ResponseFactory::json('سوال با موفقیت ایجاد شد');
     }
 
     public function edit(EditTopicRequest $request, int $topic_id): JsonResponse
@@ -77,8 +71,7 @@ class TopicController
 
         $topic->save();
 
-        //return ResponseFactory::json(['success' => true, 'message' => 'ذخیره شد. کمی صبر کنید ...'], 200);
-        return response()->json(['success' => true, 'message' => 'ذخیره شد. کمی صبر کنید ...'], 200);
+        return ResponseFactory::json('ذخیره شد. کمی صبر کنید ...');
     }
 
     private function fetchAttachment(Request $request): ?Attachment

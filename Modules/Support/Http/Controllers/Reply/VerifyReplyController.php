@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Support\Http\Controllers;
+namespace Modules\Support\Http\Controllers\Reply;
 
 use Modules\Support\Entities\Reply;
 use Services\User\UserService;
@@ -11,11 +11,8 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 
 class VerifyReplyController
 {
-    public function execute(int $id): JsonResponse
+    public function verify(int $id): JsonResponse
     {
-        /**
-         * @var Reply $reply
-         */
         $reply = Reply::query()->findOrFail($id);
         $user = UserService::user();
 
@@ -25,7 +22,6 @@ class VerifyReplyController
         }
         $reply->verify()->save();
 
-        //return ResponseFactory::json(['success' => true, 'message' => 'عملیات با موفقیت انجام شد!',]);
-        return response()->json(['success' => true, 'message' => 'عملیات با موفقیت انجام شد!',]);
+        return ResponseFactory::json('عملیات با موفقیت انجام شد!');
     }
 }

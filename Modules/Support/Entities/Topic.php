@@ -4,7 +4,8 @@ namespace Modules\Support\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Illuminate\Http\UploadedFile;
+use Modules\Core\Entities\Attachment;
+use Modules\Core\Traits\HasAttachment;
 use Modules\Support\Enums\Subject;
 use Modules\Support\Enums\TopicStatus;
 use Modules\User\Entities\User;
@@ -18,7 +19,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 // TODO: Find App\Services\User\ExtendedWpUser class.
-// TODO: Find App\Modules\Product\Models\Attachment\Attachment class.
 // TODO: Find App\Modules\Product\Models\Product\ProductItem class.
 // TODO: Find App\Modules\Product\Models\Product\Product class.
 // TODO: Find App\Modules\Product\Models\Category\Term class.
@@ -68,9 +68,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Topic extends Model
 {
-    use SoftDeletes;
-
-    //TODO: use HasAttachment;
+    use SoftDeletes, HasAttachment;
 
     public const MAX_HOURS_TO_EDIT = 24;
 
@@ -88,10 +86,7 @@ class Topic extends Model
 
     public $timestamps = false;
 
-    /**
-     * TODO: Replace UploadedFile with App\Modules\Product\Models\Attachment\Attachment
-     */
-    public static function new(User $user, string $title, string $content, Model $item, bool $isAnonymous, ?UploadedFile $attachment = null): self
+    public static function new(User $user, string $title, string $content, Model $item, bool $isAnonymous, ?Attachment $attachment = null): self
     {
         $topic = new self;
 
@@ -111,8 +106,9 @@ class Topic extends Model
         $topic->second = null;
         $topic->subject = Subject::QUESTION;
         $topic->created_at = Carbon::now();
-        if ($attachment instanceof UploadedFile) {
-            $topic->save();
+        $topic->save();
+
+        if ($attachment instanceof Attachment) {
             $topic->attachments()->save($attachment);
         }
 
@@ -228,9 +224,8 @@ class Topic extends Model
     /**
      * @throws ReplyException
      *
-     * TODO: Replace UploadedFile with App\Modules\Product\Models\Attachment\Attachment
      */
-    public function reply(User $replier, string $content, ?UploadedFile $attachment = null): Reply
+    public function reply(User $replier, string $content, ?Attachment $attachment = null): Reply
     {
         return Reply::new($this, $replier, $content, $attachment);
     }
@@ -297,7 +292,8 @@ class Topic extends Model
         return $user->id == $this->creator_id;
     }
 
-    public function canEditBy(ExtendedWpUser $user): bool
+    // TODO: Find App\Services\User\ExtendedWpUser class.
+    public function canEditBy(User $user): bool
     {
         $userIsTeacherOrMentor = $user->hasRole('teacher') || $user->hasRole('mentor');
 

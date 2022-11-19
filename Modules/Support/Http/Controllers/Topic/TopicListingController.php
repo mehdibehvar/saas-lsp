@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Support\Http\Controllers;
+namespace Modules\Support\Http\Controllers\Topic;
 
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
@@ -22,13 +22,7 @@ class TopicListingController
 
     private const RAW_ORDERBY_TEAM = 'GREATEST(created_at,ifnull(last_replied_at, "0000-00-00 00:00:00")) DESC';
 
-    public function delete(Request $request, $topic_id)
-    {
-        // TODO: authorize Topics.
-        // authorize(['administrator']);
-    }
-
-    public function execute(Request $request)
+    public function list(Request $request)
     {
         $pagesize = 30;
         $user = UserService::user();
