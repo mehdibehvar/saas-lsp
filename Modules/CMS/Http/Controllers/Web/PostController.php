@@ -62,18 +62,11 @@ class PostController extends Controller
         ]);
 
         if ($request->has('thumbnail')) {
-            $thumbnailPath = Storage::disk('uploads')->putFileAs('', $request->file('thumbnail'), $request->input('slug').'-thumbnail.'.$request->file('thumbnail')->getClientOriginalExtension());
-            $thumbnailUrl = Storage::disk('uploads')->url($thumbnailPath);
-            $data['thumbnail'] = $thumbnailUrl;
+            $data['thumbnail'] = $this->uploadPostThumbnail($request->file('thumbnail'), $request->input('slug'));
         }
 
         if ($request->has('media')) {
-            $mediaPath = Storage::disk('uploads')->putFileAs('', $request->file('media'), Str::slug($request->input('media_name')).'.'.$request->file('media')->getClientOriginalExtension());
-            $mediaUrl = Storage::disk('uploads')->url($mediaPath);
-            $data['media'] = json_encode([
-                'url' => $mediaUrl,
-                'name' => $request->media_name,
-            ]);
+            $data['media'] = $this->uploadPostMedia($request->file('media'), $request->input('media_name'));
         }
 
         $data['status'] = PostStatus::Pending->value; // TODO change post status with user permission
@@ -105,5 +98,22 @@ class PostController extends Controller
                 'term_type' => $type->value,
             ];
         }
+    }
+
+    private function uploadPostMedia($mediaFile, string $mediaName)
+    {
+        $mediaPath = Storage::disk('uploads')->putFileAs('', $mediaFile, Str::slug($mediaName) . '.' . $mediaFile->getClientOriginalExtension());
+        $mediaUrl = Storage::disk('uploads')->url($mediaPath);
+        return json_encode([
+            'url' => $mediaUrl,
+            'name' => $mediaName,
+        ]);
+    }
+
+    private function uploadPostThumbnail($thumbnail, string $slug = null)
+    {
+        $thumbnailPrefix = $slug ?? Str::random(12);
+        $thumbnailPath = Storage::disk('uploads')->putFileAs('', $thumbnail, $thumbnailPrefix . '-thumbnail.' . $thumbnail->getClientOriginalExtension());
+        return Storage::disk('uploads')->url($thumbnailPath);
     }
 }
