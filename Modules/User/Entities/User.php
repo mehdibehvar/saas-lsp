@@ -20,7 +20,7 @@ use Modules\User\Enums\FunnelStatus;
  * @property-read string slug
  * @property-read string code
  * @property-read string real_name
- * @property-read string display_name
+ * @property string display_name
  * @property-read array roles
  * @property-read boolean is_blocked
  * @property-read FunnelStatus funnel_status
