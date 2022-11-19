@@ -39,25 +39,45 @@ class Attachment extends Model
         if (! $attachment) {
             return;
         }
-        if (! $fileName) {
-            $fileName = time() . "." . $attachment->getClientOriginalExtension();
-        }
-        $baseFolder = now()->format('Y/m/d');
-        $path = $folder ? "$folder/$baseFolder/$fileName" : "$baseFolder/$fileName";
-        $uri = $attachment->store($path);
+        $fileName = self::generateFileName($attachment, $fileName);
+        $path = self::generateFilePath($fileName, $folder);
 
-        $file = Storage::path($path);
-        $getID3 = new \getID3;
-        $analyze = $getID3->analyze($file);
+        // store attachment file.
+        $uri = $attachment->store($path);
 
         return new Attachment([
                                   'title' => $title,
                                   'url' => $uri,
                                   'size' => $attachment->getSize(),
-                                  'duration' => $analyze['playtime_seconds'] ?? null,
+                                  'duration' => self::getVideoDuration($path),
                                   'type' => AttachmentType::ATTACHMENT,
                                   'created_by' => $currentUserId,
                               ]);
+    }
+
+    private static function generateFileName(UploadedFile $attachment, $fileName): string
+    {
+        if ($fileName) {
+            return $fileName;
+        }
+
+        return time().".".$attachment->getClientOriginalExtension();
+    }
+
+    private static function generateFilePath(string $fileName, $folder): string
+    {
+        $baseFolder = now()->format('Y/m/d');
+
+        return $folder ? "$folder/$baseFolder/$fileName" : "$baseFolder/$fileName";
+    }
+
+    private static function getVideoDuration(string $path)
+    {
+        $file = Storage::path($path);
+        $getID3 = new \getID3;
+        $analyze = $getID3->analyze($file);
+
+        return $analyze['playtime_seconds'] ?? null;
     }
 
     public function is_main_video(): bool
@@ -174,5 +194,4 @@ class Attachment extends Model
     {
         return env('HOST_DL_UPLOAD_URL').$this->url;
     }
-
 }
