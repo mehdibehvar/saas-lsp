@@ -12,3 +12,17 @@ if (!function_exists('can')) {
         return in_array($permission, auth($guard)->user()->permissions);
     }
 }
+
+if (!function_exists('dashboard')) {
+    function dashboard($file = null, $data = [], $mergeData = [])
+    {
+        return view(sprintf("dashboard.%s", $file), $data, $mergeData);
+    }
+}
+
+if (!function_exists('theme')) {
+    function theme($file = null, $data = [], $mergeData = [])
+    {
+        return view(sprintf("front.%s", $file), $data, $mergeData);
+    }
+}
