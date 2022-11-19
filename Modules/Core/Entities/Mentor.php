@@ -4,6 +4,7 @@ namespace Modules\Core\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Modules\Core\Events\MentorAssigned;
 use Modules\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
@@ -61,6 +62,7 @@ class Mentor extends Model
         $mentor->level = $level;
         $mentor->is_assistant = $is_assistant;
 
+        event(new MentorAssigned($mentor));
         //$mentor->causes('mentor.assigned', $mentor);
 
         return $mentor;

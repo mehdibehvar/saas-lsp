@@ -8,6 +8,7 @@ use Modules\Core\Entities\Attachment;
 use Modules\Core\Traits\HasAttachment;
 use Modules\Support\Enums\Subject;
 use Modules\Support\Enums\TopicStatus;
+use Modules\Support\Events\TopicOpened;
 use Modules\User\Entities\User;
 use Illuminate\Support\Carbon;
 use Services\User\UserService;
@@ -112,6 +113,7 @@ class Topic extends Model
             $topic->attachments()->save($attachment);
         }
 
+        event(new TopicOpened($topic, $user));
         //$topic->causes('topic.opened', $topic);
 
         return $topic;

@@ -10,6 +10,8 @@ namespace Modules\Support\Entities;
 
 use Exception;
 use Illuminate\Http\UploadedFile;
+use Modules\Support\Events\TopicReplied;
+use Modules\Support\Events\TopicVerified;
 use Modules\Support\Exceptions\ReplyException;
 use Modules\Support\Exceptions\ReplyVerificationException;
 use Modules\Support\Entities\Casts\Rate;
@@ -73,6 +75,7 @@ class Reply extends Model
             $reply->attachments()->save($attachment);
         }
 
+        event(new TopicReplied($reply, $replier));
         //$reply->causes('topic.replied', $reply);
 
         return $reply;
@@ -102,6 +105,7 @@ class Reply extends Model
         $this->is_verified = true;
 
         //$this->causes('reply.verified', $this);
+        event(new TopicVerified($this, $this->replier));
 
         return $this;
     }
