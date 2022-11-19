@@ -11,12 +11,14 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 use Modules\BPM\DTOs\NewTaskDTO;
 use Modules\BPM\DTOs\UserInfo;
+use Modules\BPM\Entities\Workflow\Actions;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\SuccessProbability;
 use Modules\BPM\Enums\TaskPriority;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use Modules\BPM\Listeners\ActionDispatcher;
 use Modules\Product\Entities\Product;
 use Modules\User\Entities\User;
 use SebastianBergmann\CodeCoverage\Report\Xml\Source;
@@ -144,6 +146,8 @@ class Task extends Model
         $this->workflow_final_status = $workflowState->position_status;
         $this->failure_reason = $failure_reason;
         $this->next_action_date = null;
+
+        ActionDispatcher::run($this);
     }
 
     public function succeed()

@@ -69,4 +69,16 @@ class WorkflowState extends Model
 
         return $this;
     }
+
+    public function getActionsAttribute(): array
+    {
+        $actionsAsArray = json_decode($this->attributes['actions'] ?? '', true) ?? [];
+
+        $actions = [];
+        foreach ($actionsAsArray as $action) {
+            $actions[] = new Actions($action);
+        }
+
+        return $actions;
+    }
 }
