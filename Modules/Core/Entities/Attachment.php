@@ -29,17 +29,6 @@ class Attachment extends Model
 
     protected $guarded = ['id'];
 
-    protected $fillable = [
-        'title',
-        'item_spot_id',
-        'item_kavimo_id',
-        'url',
-        'size',
-        'duration',
-        'type',
-        'created_by',
-    ];
-
     protected $casts = [
         'type' => AttachmentType::class,
     ];
