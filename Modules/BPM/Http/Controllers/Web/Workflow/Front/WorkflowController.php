@@ -8,8 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
 use Modules\BPM\DTOs\NewTaskDTO;
+use Modules\BPM\DTOs\UserInfo;
 use Modules\BPM\Entities\Task;
-use Modules\BPM\Entities\UserInfo;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Enums\ActionType;
 use Modules\BPM\Enums\Source;
@@ -20,17 +20,18 @@ use Modules\Product\Entities\Product;
 use Modules\Product\Enums\ProductType;
 use Modules\User\Entities\User;
 use Services\User\UserAdapter;
+use Services\User\UserService;
 use Symfony\Component\HttpFoundation\Response;
 use function Modules\BPM\Http\Controllers\Workflow\Front\str_contains;
 
 class WorkflowController extends Controller
 {
-    public function __construct(private User $user, private Product $product)
+    public function __construct(private UserService $userService,private User $user, private Product $product)
     {}
 
     public function formLinks(Request $request)
     {
-        $user = UserAdapter::authenticatedUser();
+        $user =$this->userService->user();
         if (!$user->is_team_member())
             return redirect()->back(Response::HTTP_FORBIDDEN)->withErrors(['msg' => 'You must be a team member & logged in ...']);
 
@@ -44,7 +45,7 @@ class WorkflowController extends Controller
     public function form(Request $request)
     {
         $expert_products = $this->product::getOnSaleProducts(ProductType::EXPERT_COURSE);
-        $user = UserAdapter::authenticatedUser();
+        $user = $this->userService->user();
         $ownerIds = $this->user::getCrmUsers('ids');
         $product = $this->product::find($request->get('p'));
         $saleWorkflow = Workflow::find(1);
