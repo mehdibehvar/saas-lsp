@@ -4,6 +4,7 @@ namespace Modules\Core\Http\Controllers;
 
 use App\Core\Http\ResponseFactory;
 use Illuminate\Http\Request;
+use Modules\Core\Http\Filters\MentorshipFilter;
 use Modules\Core\Entities\Mentor;
 use Modules\Core\Enums\Level;
 use Modules\Product\Entities\Product;
@@ -21,18 +22,8 @@ class MentorshipController
     public function index(Request $request)
     {
         self::authorize();
-
-        $query = Mentor::query();
-        if ($request->query->has('s') && ($s = $request->query->get('s'))) {
-            $query->whereIn(
-                'user_id',
-                User::query()
-                    ->where('display_name', 'LIKE', "%$s%")
-                    ->orWhere('user_email', 'LIKE', "%$s%")
-                    ->pluck('ID')
-            );
-        }
-        $mentors = $query->get();
+        $mentors = (new MentorshipFilter)
+            ->search($request->get('s'));
 
         dump($mentors);
         //return ResponseFactory::view('app.education.mentors.index', compact('mentors'));
