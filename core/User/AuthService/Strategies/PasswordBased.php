@@ -41,6 +41,9 @@ class PasswordBased implements AuthBasic, WithOtp
         return Response::send('شما با موفقیت لاگین شدید', StatusCode::HTTP_OK);
     }
 
+    /**
+     * @throws UserApplicationException
+     */
     public function register(Request $request): Response
     {
         $registerValidator = RegisterValidator::fromRequest($request->all());
@@ -54,15 +57,24 @@ class PasswordBased implements AuthBasic, WithOtp
             throw UserApplicationException::userExists();
         }
 
-        $user = $this->createUser($data);
-        $this->setOTPForUserAndSendNotification($user, $data, $this->otpCodeGenerator);
+        $user = User::create([
+            'display_name' => $registerValidator->get('display_name'),
+            'email' => $registerValidator->get('email'),
+            'password' => Hash::make($registerValidator->get('password')),
+        ]);
 
-        return new Response('کد احراز هویت برای شما ارسال شد', StatusCode::HTTP_OK, []);
+        $otp = $this->setOtpForUser($user);
+
+        $this->sendOtp($user, $otp);
+
+        return Response::send('کد احراز هویت برای شما ارسال شد', StatusCode::HTTP_OK, []);
     }
 
     public function logout(): Response
     {
-        // TODO: Implement logout() method.
+        Auth::logout();
+
+        return Response::send('با موفقیت خارج شدید', StatusCode::HTTP_OK);
     }
 
     public function send(Request $request): Response
