@@ -4,7 +4,7 @@ namespace Core\User\AuthService;
 
 use Illuminate\Http\Request;
 
-class AuthService implements AuthBasic, WithOtp
+class AuthService extends AuthBasic implements WithOtp
 {
     public function __construct(private AuthType $authType)
     {
