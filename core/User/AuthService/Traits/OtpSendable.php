@@ -26,11 +26,6 @@ trait OtpSendable
         $notificationService->send($via, ['otp' => $otp]);
     }
 
-    public function verifyOtp()
-    {
-
-    }
-
     public function setOtpForUser(User $user): int|string
     {
         $otp = OtpGenerator::generateNumber();

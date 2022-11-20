@@ -24,12 +24,7 @@ class Social implements AuthBasic
             ]);
         }
 
-        $user = $this->findUser($loginValidator->all());
-        if (!$user) {
-            throw UserApplicationException::userDoesNotExist();
-        }
-
-        Auth::loginUsingId($user->id);
+        Authenticator::validatedData($loginValidator->all())->login();
 
         return Response::send('', StatusCode::HTTP_OK, []);
     }
@@ -43,23 +38,9 @@ class Social implements AuthBasic
             ]);
         }
 
-        if ($this->findUser($registerValidator->all())) {
-            throw UserApplicationException::userExists();
-        }
+        Authenticator::validatedData($registerValidator->all())->register()->verifyEmail()->login();
 
-        $userRegistrationData = [];
-        if (!is_null($registerValidator->get('name'))) {
-            $userRegistrationData['mobile'] = $registerValidator->get('mobile');
-        } else {
-            $userRegistrationData['email'] = $registerValidator->get('email');
-        }
-
-        $user = User::create($userRegistrationData);
-
-        $user->verifyEmail();
-        Auth::loginUsingId($user->id);
-
-        return Response::send('کد احراز هویت برای شما ارسال شد', StatusCode::HTTP_OK, []);
+        return Response::send('', StatusCode::HTTP_OK, []);
     }
 
     public function logout(): Response
@@ -67,11 +48,5 @@ class Social implements AuthBasic
         Auth::logout();
 
         return Response::send('', StatusCode::HTTP_OK, []);
-    }
-
-    private function findUser(array $data): ?User
-    {
-        return User::where('mobile', $data['mobile'] ?? '')
-            ->orWhere('email', $data['email'] ?? '')->first();
     }
 }

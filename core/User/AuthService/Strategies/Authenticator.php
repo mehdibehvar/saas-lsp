@@ -1,0 +1,137 @@
+<?php
+
+namespace Core\User\AuthService;
+
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Modules\User\Entities\User;
+use Services\Notification\NotificationService;
+use Services\Notification\NotificationServiceType;
+use Services\User\Exceptions\UserApplicationException;
+
+class Authenticator
+{
+    private bool $twoFactor = false;
+    private bool $cookieBased = true;
+    private array $validatedData;
+    private User $user;
+
+    public function jwtBased(): self
+    {
+        $this->cookieBased = false;
+
+        return $this;
+    }
+
+    public static function validatedData(array $data): self
+    {
+        $authenticator = new self();
+        $authenticator->validatedData = $data;
+        $authenticator->user = $authenticator->findUser();
+        return $authenticator;
+    }
+
+    public function login(): self
+    {
+        if (!$this->user) {
+            throw UserApplicationException::userDoesNotExist();
+        }
+
+        Auth::loginUsingId($this->user->id);
+
+        return $this;
+    }
+
+    public function register(): self
+    {
+        $userRegistrationData = [];
+        if (!is_null($this->validatedData['mobile'])) {
+            $userRegistrationData = ['mobile' => $this->validatedData['mobile']];
+        } else if (!is_null($this->validatedData['email'])) {
+            $userRegistrationData = ['email' => $this->validatedData['email']];
+        } else if (!is_null($this->validatedData['display_name'])) {
+            $userRegistrationData = ['display_name' => $this->validatedData['display_name']];
+        } else if (!is_null($this->validatedData['password'])) {
+            $userRegistrationData = ['password' => Hash::make($this->validatedData['password'])];
+        } else if (!is_null($this->validatedData['name'])) {
+            $userRegistrationData = ['display_name' => $this->validatedData['name']];
+        }
+
+        $this->user = User::create($userRegistrationData);
+
+        return $this;
+    }
+
+    public function verifyOtp(): self
+    {
+        if ($this->user->otp_expires_at->lt(Carbon::now())) {
+            throw UserApplicationException::otpHasExpired();
+        }
+
+        if ($this->user->otp != $this->validatedData['otp']) {
+            throw UserApplicationException::otpIsIncorrect();
+        }
+
+        $this->user->otp_expires_at = Carbon::now()->subSecond();
+        $this->user->save();
+
+        return $this;
+    }
+
+    public function verifyEmail(): self
+    {
+        $this->user->verifyEmail()->save();
+
+        return $this;
+    }
+
+    public function verifyMobile(): self
+    {
+        $this->user->verifyMobile()->save();
+
+        return $this;
+    }
+
+    public function passwordMatches(): self
+    {
+        if (!Hash::check($this->validatedData['password'], $this->user->password)) {
+            throw UserApplicationException::mobileOrPasswordIsIncorrect();
+        }
+
+        return $this;
+    }
+
+    public function sendOtpNotification(): void
+    {
+        $this->twoFactor = true;
+
+        $notificationService = new NotificationService();
+
+        if (!is_null($this->user->email)) {
+            $via = $this->user->email;
+            $notificationService->setNotificationType(NotificationServiceType::Email->value);
+        } else {
+            $via = $this->user->mobile;
+            $notificationService->setNotificationType(NotificationServiceType::Sms->value);
+        }
+
+        $notificationService->send($via, ['otp' => $this->setOtpForUserEntity()]);
+    }
+
+    private function setOtpForUserEntity(): string|int
+    {
+        $otp = OtpGenerator::generateNumber();
+        $this->user->otp = $otp;
+        $this->user->otp_expires_at = Carbon::now()->addMinutes(2);
+        $this->user->save();
+
+        return $otp;
+    }
+
+    private function findUser()
+    {
+        return User::where('mobile', $this->requestValidator->get('mobile'))
+            ->orWhere('email', $this->requestValidator->get('email'))->first();
+    }
+}

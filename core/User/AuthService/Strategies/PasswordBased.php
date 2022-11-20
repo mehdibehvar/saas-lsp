@@ -30,16 +30,7 @@ class PasswordBased implements AuthBasic, WithOtp
             ]);
         }
 
-        $user = $this->findUser($loginValidator->all());
-        if (!$user) {
-            throw UserApplicationException::userDoesNotExist();
-        }
-
-        if (!Hash::check($loginValidator->get('password'), $user->password)) {
-            throw UserApplicationException::mobileOrPasswordIsIncorrect();
-        }
-
-        Auth::loginUsingId($user->id);
+        Authenticator::validatedData($loginValidator->all())->passwordMatches()->login();
 
         return Response::send('شما با موفقیت لاگین شدید', StatusCode::HTTP_OK);
     }
@@ -56,19 +47,7 @@ class PasswordBased implements AuthBasic, WithOtp
             ]);
         }
 
-        if ($this->findUser($registerValidator->all())) {
-            throw UserApplicationException::userExists();
-        }
-
-        $user = User::create([
-            'display_name' => $registerValidator->get('display_name'),
-            'email' => $registerValidator->get('email'),
-            'password' => Hash::make($registerValidator->get('password')),
-        ]);
-
-        $otp = $this->setOtpForUser($user);
-
-        $this->sendOtp($user, $otp);
+        Authenticator::validatedData($registerValidator->all())->register()->sendOtpNotification();
 
         return Response::send('کد احراز هویت برای شما ارسال شد', StatusCode::HTTP_OK, []);
     }
@@ -92,14 +71,7 @@ class PasswordBased implements AuthBasic, WithOtp
             ]);
         }
 
-        $user = $this->findUser($sendOtpValidator->all());
-        if (!$user) {
-            throw UserApplicationException::userDoesNotExist();
-        }
-
-        $otp = $this->setOtpForUser($user);
-
-        $this->sendOtp($user, $otp);
+        Authenticator::validatedData($sendOtpValidator->all())->sendOtpNotification();
 
         return Response::send('کد احراز هویت ارسال شد', StatusCode::HTTP_OK);
     }
@@ -116,31 +88,8 @@ class PasswordBased implements AuthBasic, WithOtp
             ]);
         }
 
-        $user = $this->findUser($verifyOtpValidator->all());
-        if (!$user) {
-            throw UserApplicationException::userDoesNotExist();
-        }
-
-        if ($user->otp_expires_at->lt(Carbon::now())) {
-            throw UserApplicationException::otpHasExpired();
-        }
-
-        if ($user->otp != $verifyOtpValidator->get('otp')) {
-            throw UserApplicationException::otpIsIncorrect();
-        }
-
-        Auth::loginUsingId($user->id);
-
-        $user->otp_expires_at = Carbon::now()->subSecond();
-        $user->verifyEmail();
-        $user->save();
+        Authenticator::validatedData($verifyOtpValidator->all())->verifyOtp()->verifyEmail()->login();
 
         return Response::send('', StatusCode::HTTP_OK, []);
-    }
-
-    private function findUser(array $data): ?User
-    {
-        return User::where('mobile', $data['mobile'] ?? '')
-            ->orWhere('email', $data['email'] ?? '')->first();
     }
 }
