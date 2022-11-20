@@ -10,7 +10,7 @@ use Modules\User\Entities\User;
 use Services\User\Exceptions\UserApplicationException;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 
-class Social implements AuthBasic
+class Social extends AuthBasic
 {
     /**
      * @throws UserApplicationException
@@ -39,13 +39,6 @@ class Social implements AuthBasic
         }
 
         Authenticator::validatedData($registerValidator->all())->register()->verifyEmail()->login();
-
-        return Response::send('', StatusCode::HTTP_OK, []);
-    }
-
-    public function logout(): Response
-    {
-        Auth::logout();
 
         return Response::send('', StatusCode::HTTP_OK, []);
     }

@@ -14,10 +14,8 @@ use Modules\User\Entities\User;
 use Services\User\Exceptions\UserApplicationException;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 
-class PasswordBased implements AuthBasic, WithOtp
+class PasswordBased extends AuthBasic implements WithOtp
 {
-    use OtpSendable;
-
     /**
      * @throws UserApplicationException
      */
@@ -50,13 +48,6 @@ class PasswordBased implements AuthBasic, WithOtp
         Authenticator::validatedData($registerValidator->all())->register()->sendOtpNotification();
 
         return Response::send('کد احراز هویت برای شما ارسال شد', StatusCode::HTTP_OK, []);
-    }
-
-    public function logout(): Response
-    {
-        Auth::logout();
-
-        return Response::send('با موفقیت خارج شدید', StatusCode::HTTP_OK);
     }
 
     /**

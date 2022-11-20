@@ -15,14 +15,7 @@ class Authenticator
     private bool $twoFactor = false;
     private bool $cookieBased = true;
     private array $validatedData;
-    private User $user;
-
-    public function jwtBased(): self
-    {
-        $this->cookieBased = false;
-
-        return $this;
-    }
+    private ?User $user;
 
     public static function validatedData(array $data): self
     {
@@ -45,6 +38,10 @@ class Authenticator
 
     public function register(): self
     {
+        if ($this->user) {
+            throw UserApplicationException::userExists();
+        }
+
         $userRegistrationData = [];
         if (!is_null($this->validatedData['mobile'])) {
             $userRegistrationData = ['mobile' => $this->validatedData['mobile']];
@@ -63,8 +60,19 @@ class Authenticator
         return $this;
     }
 
+    public function jwtBased(): self
+    {
+        $this->cookieBased = false;
+
+        return $this;
+    }
+
     public function verifyOtp(): self
     {
+        if (!$this->user) {
+            throw UserApplicationException::userDoesNotExist();
+        }
+
         if ($this->user->otp_expires_at->lt(Carbon::now())) {
             throw UserApplicationException::otpHasExpired();
         }
@@ -104,6 +112,10 @@ class Authenticator
 
     public function sendOtpNotification(): void
     {
+        if (!$this->user) {
+            throw UserApplicationException::userDoesNotExist();
+        }
+
         $this->twoFactor = true;
 
         $notificationService = new NotificationService();

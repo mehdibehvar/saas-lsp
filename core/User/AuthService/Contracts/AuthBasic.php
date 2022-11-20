@@ -4,12 +4,19 @@ namespace Core\User\AuthService;
 
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Response as StatusCode;
 
-interface AuthBasic
+abstract class AuthBasic
 {
-    public function login(Request $request): Response;
+    abstract public function login(Request $request): Response;
 
-    public function register(Request $request): Response;
+    abstract public function register(Request $request): Response;
 
-    public function logout(): Response;
+    public function logout(): Response
+    {
+        Auth::logout();
+
+        return Response::send('با موفقیت خارج شدید', StatusCode::HTTP_OK);
+    }
 }
