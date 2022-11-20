@@ -4,7 +4,10 @@ namespace Core\User\AuthService;
 
 use Core\User\AuthService\Validators\PasswordBased\LoginValidator;
 use Core\User\AuthService\Validators\PasswordBased\RegisterValidator;
+use Core\User\AuthService\Validators\PasswordBased\SendOtpValidator;
+use Core\User\AuthService\Validators\PasswordBased\VerifyOtpValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Modules\User\Entities\User;
@@ -77,14 +80,62 @@ class PasswordBased implements AuthBasic, WithOtp
         return Response::send('با موفقیت خارج شدید', StatusCode::HTTP_OK);
     }
 
+    /**
+     * @throws UserApplicationException
+     */
     public function send(Request $request): Response
     {
-        // TODO: Implement send() method.
+        $sendOtpValidator = SendOtpValidator::fromRequest($request->all());
+        if ($sendOtpValidator->hasErrors()) {
+            return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
+                'errors' => $sendOtpValidator->errors(),
+            ]);
+        }
+
+        $user = $this->findUser($sendOtpValidator->all());
+        if (!$user) {
+            throw UserApplicationException::userDoesNotExist();
+        }
+
+        $otp = $this->setOtpForUser($user);
+
+        $this->sendOtp($user, $otp);
+
+        return Response::send('کد احراز هویت ارسال شد', StatusCode::HTTP_OK);
     }
 
+    /**
+     * @throws UserApplicationException
+     */
     public function verify(Request $request): Response
     {
-        // TODO: Implement verify() method.
+        $verifyOtpValidator = VerifyOtpValidator::fromRequest($request->all());
+        if ($verifyOtpValidator->hasErrors()) {
+            return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
+                'errors' => $verifyOtpValidator->errors(),
+            ]);
+        }
+
+        $user = $this->findUser($verifyOtpValidator->all());
+        if (!$user) {
+            throw UserApplicationException::userDoesNotExist();
+        }
+
+        if ($user->otp_expires_at->lt(Carbon::now())) {
+            throw UserApplicationException::otpHasExpired();
+        }
+
+        if ($user->otp != $verifyOtpValidator->get('otp')) {
+            throw UserApplicationException::otpIsIncorrect();
+        }
+
+        Auth::loginUsingId($user->id);
+
+        $user->otp_expires_at = Carbon::now()->subSecond();
+        $user->verifyEmail();
+        $user->save();
+
+        return Response::send('', StatusCode::HTTP_OK, []);
     }
 
     private function findUser(array $data): ?User
