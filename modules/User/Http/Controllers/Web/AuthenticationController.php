@@ -10,7 +10,7 @@ use Modules\User\Enums\AuthenticationMethods;
 use Services\Notification\Notification;
 use Services\User\AuthService\Authentication;
 use Services\User\AuthService\Response;
-use Services\User\Exceptions\UserExistsException;
+use Services\User\Exceptions\UserApplicationException;
 use Services\User\UserService;
 
 class AuthenticationController extends Controller
@@ -95,7 +95,7 @@ class AuthenticationController extends Controller
 
         try {
             $response = $authentication->register($request, $this->notificationService)->handle();
-        } catch (UserExistsException $exception) {
+        } catch (UserApplicationException $exception) {
             $response = $authentication->login($request, $this->notificationService)->handle();
         }
 

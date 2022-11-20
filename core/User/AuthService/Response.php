@@ -1,13 +1,25 @@
 <?php
 
-namespace Services\User\AuthService;
+namespace Core\User\AuthService;
 
-use Modules\User\Entities\User;
+use Symfony\Component\HttpFoundation\Response as StatusCode;
 
 class Response
 {
-    public function __construct(private string $msg, private int $statusCode, private array $data)
+    private string $msg;
+    private array $data = [];
+    private bool $isSuccessful;
+    private int $statusCode;
+
+    public static function send(string $msg, int $statusCode, array $data = []): self
     {
+        $response = new self();
+        $response->msg = $msg;
+        $response->statusCode = $statusCode;
+        $response->isSuccessful = $statusCode == StatusCode::HTTP_OK;
+        $response->data = $data;
+
+        return $response;
     }
 
     public function getMsg(): string
@@ -15,13 +27,18 @@ class Response
         return $this->msg;
     }
 
-    public function getStatusCode(): int
-    {
-        return $this->statusCode;
-    }
-
     public function getData(): array
     {
         return $this->data;
+    }
+
+    public function isSuccessful(): bool
+    {
+        return $this->isSuccessful;
+    }
+
+    public function getStatusCode(): StatusCode
+    {
+        return $this->statusCode;
     }
 }
