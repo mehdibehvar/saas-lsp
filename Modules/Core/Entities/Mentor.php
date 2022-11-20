@@ -76,7 +76,7 @@ class Mentor extends Model
     // Replaced product relation with item
     public function item(): MorphTo
     {
-        return $this->morphTo('model');
+        return $this->morphTo('entity');
     }
 
     public static function isUserMentoringProduct(User $user, Model $item): bool
