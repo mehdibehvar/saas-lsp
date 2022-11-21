@@ -5,10 +5,11 @@ namespace Core\User\AuthService\Strategies;
 use Core\Notification\NotificationService;
 use Core\Notification\NotificationServiceType;
 use Core\User\AuthService\Utilities\OtpGenerator;
-use Core\User\Exceptions\UserApplicationException;
+use Core\User\Exceptions\Business\UserApplicationException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Modules\User\Entities\User;
 
 class Authenticator
@@ -44,17 +45,19 @@ class Authenticator
         }
 
         $userRegistrationData = [];
-        if (!is_null($this->validatedData['mobile'])) {
+        if (!is_null($this->validatedData['mobile'] ?? null)) {
             $userRegistrationData = ['mobile' => $this->validatedData['mobile']];
-        } else if (!is_null($this->validatedData['email'])) {
+        } else if (!is_null($this->validatedData['email'] ?? null)) {
             $userRegistrationData = ['email' => $this->validatedData['email']];
-        } else if (!is_null($this->validatedData['display_name'])) {
+        } else if (!is_null($this->validatedData['display_name'] ?? null)) {
             $userRegistrationData = ['display_name' => $this->validatedData['display_name']];
-        } else if (!is_null($this->validatedData['password'])) {
+        } else if (!is_null($this->validatedData['password'] ?? null)) {
             $userRegistrationData = ['password' => Hash::make($this->validatedData['password'])];
-        } else if (!is_null($this->validatedData['name'])) {
+        } else if (!is_null($this->validatedData['name'] ?? null)) {
             $userRegistrationData = ['display_name' => $this->validatedData['name']];
         }
+
+        $userRegistrationData['code'] = Str::random(6);
 
         $this->user = User::create($userRegistrationData);
 
@@ -144,7 +147,7 @@ class Authenticator
 
     private function findUser()
     {
-        return User::where('mobile', $this->requestValidator->get('mobile'))
-            ->orWhere('email', $this->requestValidator->get('email'))->first();
+        return User::where('mobile', $this->validatedData['mobile'] ?? '')
+            ->orWhere('email', $this->validatedData['email'] ?? '')->first();
     }
 }

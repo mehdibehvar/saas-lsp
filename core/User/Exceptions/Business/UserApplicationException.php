@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\User\Exceptions;
+namespace Core\User\Exceptions\Business;
 
 use Core\Contracts\BusinessException;
 

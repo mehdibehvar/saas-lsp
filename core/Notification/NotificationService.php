@@ -2,7 +2,6 @@
 
 namespace Core\Notification;
 
-
 class NotificationService implements Notification
 {
     public function __construct(private string|null $notificationServiceType = null)
@@ -23,7 +22,7 @@ class NotificationService implements Notification
 
     private function findProvider(): Notification
     {
-        $notificationProvider = "Services\\Notification\\{$this->notificationServiceType}\\{$this->notificationServiceType}";
+        $notificationProvider = "Core\\Notification\\{$this->notificationServiceType}\\{$this->notificationServiceType}";
         if (!class_exists($notificationProvider)) {
             throw new \InvalidArgumentException('Notification Service does not exist');
         }

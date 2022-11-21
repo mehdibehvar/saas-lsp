@@ -6,15 +6,12 @@ use Core\User\AuthService\Contracts\AuthBasic;
 use Core\User\AuthService\Utilities\Response;
 use Core\User\AuthService\Validators\OtpBased\LoginValidator;
 use Core\User\AuthService\Validators\SocialBased\RegisterValidator;
-use Core\User\Exceptions\UserApplicationException;
+use Core\User\Exceptions\Business\UserApplicationException;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 
 class SocialBased extends AuthBasic
 {
-    /**
-     * @throws UserApplicationException
-     */
     public function login(Request $request): Response
     {
         $loginValidator = LoginValidator::fromRequest($request->all());
@@ -24,7 +21,13 @@ class SocialBased extends AuthBasic
             ]);
         }
 
-        Authenticator::validatedData($loginValidator->all())->login();
+        try {
+            Authenticator::validatedData($loginValidator->all())->login();
+        } catch (UserApplicationException $exception) {
+            return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
+                'errors' => [$exception->getMessage()],
+            ]);
+        }
 
         return Response::send('', StatusCode::HTTP_OK, []);
     }
@@ -38,7 +41,13 @@ class SocialBased extends AuthBasic
             ]);
         }
 
-        Authenticator::validatedData($registerValidator->all())->register()->verifyEmail()->login();
+        try {
+            Authenticator::validatedData($registerValidator->all())->register()->verifyEmail()->login();
+        } catch (UserApplicationException $exception) {
+            return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
+                'errors' => [$exception->getMessage()],
+            ]);
+        }
 
         return Response::send('', StatusCode::HTTP_OK, []);
     }
