@@ -1,5 +1,4 @@
-<?php include_once '../_helpers.php';?>
-
+<?php app_view('_helpers.php') ?>
 <!doctype html>
 <html dir="rtl" lang="fa">
 <head>

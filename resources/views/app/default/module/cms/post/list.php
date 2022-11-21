@@ -1,9 +1,9 @@
-<?php include_once '../../../layout/header.php'; ?>
+<?php include_once '../../../layout/header.php' ?>
 <body class="dash-base sidebar-expanded">
-<?php include_once '../../../layout/quickbar.php'; ?>
+<?php include_once '../../../layout/quickbar.php' ?>
 <div class="dash-screen">
-    <?php include_once '_navbar-dashboard.php'; ?>
-    <?php include_once '_sidebar.php'; ?>
+    <?php include_once '../../../layout/navbar-dashboard.php'; ?>
+    <?php include_once '../../../layout/sidebar.php'; ?>
     <div class="dash-content p-stable">
         <section class="parent">
             <section class="transparent">
@@ -781,8 +781,8 @@
     </div>
 </div>
 <?php include_once '../../../layout/footer.php'; ?>
-<?php include_once app_asset_url('scripts/magic-suggest.php') ?>
-<?php include_once app_asset_url('scripts/date-picker.php') ?>
-<?php include_once app_asset_url('scripts/chartjs.php')?>
+<?php include_once '../../../scripts/magic-suggest.php'; ?>
+<?php include_once '../../../scripts/date-picker.php'; ?>
+<?php include_once '../../../scripts/chartjs.php'; ?>
 </body>
 </html>
