@@ -1,6 +1,6 @@
 <?php
 
-namespace Services\Notification;
+namespace Core\Notification;
 
 enum NotificationServiceType: string
 {

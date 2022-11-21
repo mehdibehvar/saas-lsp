@@ -2,12 +2,12 @@
 
 namespace Modules\User\Providers;
 
+use Core\Notification\Notification;
+use Core\Notification\NotificationService;
+use Core\User\UserService;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
 use Modules\BPM\Entities\Task;
-use Services\Notification\Notification;
-use Services\Notification\NotificationService;
-use Services\User\UserService;
 
 class UserServiceProvider extends ServiceProvider
 {

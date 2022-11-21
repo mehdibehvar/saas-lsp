@@ -1,29 +1,26 @@
 <?php
 
-namespace Services\User;
+namespace Core\User;
 
+use Core\User\AuthService\AuthService;
+use Core\User\Enums\AuthType;
 use Illuminate\Support\Facades\Auth;
 use Modules\User\Entities\User;
-use Modules\User\Enums\AuthenticationMethods;
 
 class UserService
 {
-    private AuthenticationMethods $authenticationMethod = AuthenticationMethods::OtpBased;
+    private AuthType $authType = AuthType::OtpBased;
 
-    public function setAuthenticationMethod(AuthenticationMethods $authenticationMethods): self
+    public function setAuthenticationMethod(AuthType $authType): self
     {
-        $this->authenticationMethod = $authenticationMethods;
+        $this->authType = $authType;
 
         return $this;
     }
 
-    public function authentication()
+    public function authentication(): AuthService
     {
-        $authService = "Services\\User\\AuthService\\{$this->authenticationMethod->value}\\{$this->authenticationMethod->value}Authentication";
-        if (!class_exists($authService)) {
-            throw new \InvalidArgumentException('Authentication service does not exist');
-        }
-        return new $authService;
+        return new AuthService($this->authType);
     }
 
     public function registerUserWithCustomData(array $data): ?User

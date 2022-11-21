@@ -1,6 +1,6 @@
 <?php
 
-namespace Services\Contracts;
+namespace Core\Contracts;
 
 use Illuminate\Support\Facades\Validator;
 

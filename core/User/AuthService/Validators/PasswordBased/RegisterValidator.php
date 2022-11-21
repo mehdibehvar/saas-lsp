@@ -2,7 +2,7 @@
 
 namespace Core\User\AuthService\Validators\PasswordBased;
 
-use Services\Contracts\RequestValidator;
+use Core\Contracts\RequestValidator;
 
 class RegisterValidator extends RequestValidator
 {

@@ -1,8 +1,8 @@
 <?php
 
-namespace Core\User\AuthService;
+namespace Core\User\AuthService\Contracts;
 
-
+use Core\User\AuthService\Utilities\Response;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response as StatusCode;

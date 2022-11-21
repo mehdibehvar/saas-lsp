@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Core\Services\Notification;
+namespace Core\Notification;
 
 class NotificationHelper
 {

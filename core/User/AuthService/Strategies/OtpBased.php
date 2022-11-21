@@ -6,11 +6,8 @@ use Core\User\AuthService\Validators\OtpBased\LoginValidator;
 use Core\User\AuthService\Validators\OtpBased\RegisterValidator;
 use Core\User\AuthService\Validators\OtpBased\SendOtpValidator;
 use Core\User\AuthService\Validators\OtpBased\VerifyOtpValidator;
+use Core\User\Exceptions\UserApplicationException;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Auth;
-use Modules\User\Entities\User;
-use Services\User\Exceptions\UserApplicationException;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 
 class OtpBased extends AuthBasic implements WithOtp

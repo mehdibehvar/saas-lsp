@@ -4,13 +4,11 @@ namespace Core\User\AuthService;
 
 use Core\User\AuthService\Validators\OtpBased\LoginValidator;
 use Core\User\AuthService\Validators\SocialBased\RegisterValidator;
+use Core\User\Exceptions\UserApplicationException;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Modules\User\Entities\User;
-use Services\User\Exceptions\UserApplicationException;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 
-class Social extends AuthBasic
+class SocialBased extends AuthBasic
 {
     /**
      * @throws UserApplicationException

@@ -1,8 +1,8 @@
 <?php
 
-namespace Services\Notification\Sms;
+namespace Core\Notification\Sms;
 
-use Services\Notification\Notification;
+use Core\Notification\Notification;
 
 class Sms implements Notification
 {

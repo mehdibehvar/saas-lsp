@@ -1,6 +1,6 @@
 <?php
 
-namespace Services\Contracts;
+namespace Core\Contracts;
 
 abstract class BusinessException extends \Exception
 {

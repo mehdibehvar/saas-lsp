@@ -2,6 +2,10 @@
 
 namespace Core\User\AuthService;
 
+use Core\User\AuthService\Contracts\AuthBasic;
+use Core\User\AuthService\Contracts\WithOtp;
+use Core\User\AuthService\Utilities\Response;
+use Core\User\Enums\AuthType;
 use Illuminate\Http\Request;
 
 class AuthService extends AuthBasic implements WithOtp

@@ -1,8 +1,8 @@
 <?php
 
-namespace Services\Notification\Email;
+namespace Core\Notification\Email;
 
-use Services\Notification\Notification;
+use Core\Notification\Notification;
 
 class Email implements Notification
 {

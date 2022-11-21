@@ -2,13 +2,13 @@
 
 namespace Core\User\AuthService;
 
+use Core\Notification\NotificationService;
+use Core\Notification\NotificationServiceType;
+use Core\User\Exceptions\UserApplicationException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Modules\User\Entities\User;
-use Services\Notification\NotificationService;
-use Services\Notification\NotificationServiceType;
-use Services\User\Exceptions\UserApplicationException;
 
 class Authenticator
 {

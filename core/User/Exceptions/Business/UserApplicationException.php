@@ -1,8 +1,8 @@
 <?php
 
-namespace Services\User\Exceptions;
+namespace Core\User\Exceptions;
 
-use Services\Contracts\BusinessException;
+use Core\Contracts\BusinessException;
 
 class UserApplicationException extends BusinessException
 {

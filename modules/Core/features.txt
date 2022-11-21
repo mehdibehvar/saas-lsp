@@ -1,8 +1,0 @@
-1 - User
-    - Persona
-2 - Attachments
-3 - Mentors
-5 - Monitoring
-6 - Reviews
-7 - Comments
-8 - Categories

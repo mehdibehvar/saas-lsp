@@ -6,12 +6,8 @@ use Core\User\AuthService\Validators\PasswordBased\LoginValidator;
 use Core\User\AuthService\Validators\PasswordBased\RegisterValidator;
 use Core\User\AuthService\Validators\PasswordBased\SendOtpValidator;
 use Core\User\AuthService\Validators\PasswordBased\VerifyOtpValidator;
+use Core\User\Exceptions\UserApplicationException;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
-use Modules\User\Entities\User;
-use Services\User\Exceptions\UserApplicationException;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 
 class PasswordBased extends AuthBasic implements WithOtp

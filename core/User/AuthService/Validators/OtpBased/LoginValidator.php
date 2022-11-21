@@ -2,11 +2,10 @@
 
 namespace Core\User\AuthService\Validators\OtpBased;
 
-use Services\Contracts\RequestValidator;
+use Core\Contracts\RequestValidator;
 
 class LoginValidator extends RequestValidator
 {
-
     public function hasErrors(): bool
     {
         $validator = $this->validator::make($this->requestData, [

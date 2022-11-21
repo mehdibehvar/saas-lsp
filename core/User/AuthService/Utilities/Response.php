@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\User\AuthService;
+namespace Core\User\AuthService\Utilities;
 
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 
@@ -37,7 +37,7 @@ class Response
         return $this->isSuccessful;
     }
 
-    public function getStatusCode(): StatusCode
+    public function getStatusCode(): int
     {
         return $this->statusCode;
     }
