@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\User\AuthService;
+namespace Core\User\AuthService\Utilities;
 
 class OtpGenerator
 {

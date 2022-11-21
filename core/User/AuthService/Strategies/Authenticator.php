@@ -1,9 +1,10 @@
 <?php
 
-namespace Core\User\AuthService;
+namespace Core\User\AuthService\Strategies;
 
 use Core\Notification\NotificationService;
 use Core\Notification\NotificationServiceType;
+use Core\User\AuthService\Utilities\OtpGenerator;
 use Core\User\Exceptions\UserApplicationException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;

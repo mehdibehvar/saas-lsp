@@ -25,7 +25,6 @@ class AuthenticationController extends Controller
 
     public function register(Request $request)
     {
-        dd('asdjaskd');
         $response = $this->authentication->register($request);
 
         return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());

@@ -1,7 +1,10 @@
 <?php
 
-namespace Core\User\AuthService;
+namespace Core\User\AuthService\Strategies;
 
+use Core\User\AuthService\Contracts\AuthBasic;
+use Core\User\AuthService\Contracts\WithOtp;
+use Core\User\AuthService\Utilities\Response;
 use Core\User\AuthService\Validators\OtpBased\LoginValidator;
 use Core\User\AuthService\Validators\OtpBased\RegisterValidator;
 use Core\User\AuthService\Validators\OtpBased\SendOtpValidator;

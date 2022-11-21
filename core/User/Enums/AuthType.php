@@ -2,9 +2,9 @@
 
 namespace Core\User\Enums;
 
-use Core\User\AuthService\OtpBased;
-use Core\User\AuthService\PasswordBased;
-use Core\User\AuthService\SocialBased;
+use Core\User\AuthService\Strategies\OtpBased;
+use Core\User\AuthService\Strategies\PasswordBased;
+use Core\User\AuthService\Strategies\SocialBased;
 
 enum AuthType: string
 {

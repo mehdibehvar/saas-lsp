@@ -16,26 +16,26 @@ class AuthService extends AuthBasic implements WithOtp
 
     public function login(Request $request): Response
     {
-        return (new $this->authType->toClass())->login($request);
+        return (new ($this->authType->toClass()))->login($request);
     }
 
     public function register(Request $request): Response
     {
-        return (new $this->authType->toClass())->register($request);
+        return (new ($this->authType->toClass()))->register($request);
     }
 
     public function logout(): Response
     {
-        return (new $this->authType->toClass())->logout();
+        return (new ($this->authType->toClass()))->logout();
     }
 
     public function send(Request $request): Response
     {
-        return (new $this->authType->toClass())->send($request);
+        return (new ($this->authType->toClass()))->send($request);
     }
 
     public function verify(Request $request): Response
     {
-        return (new $this->authType->toClass())->verify($request);
+        return (new ($this->authType->toClass()))->verify($request);
     }
 }
