@@ -24,6 +24,7 @@ Route::prefix('auth')->group(function () {
 });
 
 Route::get('test', function () {
+
 //    return front_view('index');
 
 //    return front_asset_url('milad.jpg');
