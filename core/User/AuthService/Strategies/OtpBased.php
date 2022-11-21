@@ -25,7 +25,13 @@ class OtpBased extends AuthBasic implements WithOtp
         }
 
         try {
-            Authenticator::validatedData($loginValidator->all())->sendOtpNotification();
+            $authenticator = Authenticator::validatedData($loginValidator->all());
+            $user = $authenticator->findUser();
+            if ($user and !$user->otpExpired()) {
+                throw UserApplicationException::otpHasSent();
+            }
+
+            $authenticator->sendOtpNotification();
         } catch (UserApplicationException $exception) {
             return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
                 'errors' => [$exception->getMessage()],
@@ -45,7 +51,16 @@ class OtpBased extends AuthBasic implements WithOtp
         }
 
         try {
-            Authenticator::validatedData($registerValidator->all())->register()->sendOtpNotification();
+            $authenticator = Authenticator::validatedData($registerValidator->all());
+            $user = $authenticator->findUser();
+
+            if ($user and $user->otpExpired()) {
+                $authenticator->sendOtpNotification();
+            } else if ($registerValidator->checkMobileIsUnique() and $registerValidator->checkEmailIsUnique()) {
+                $authenticator->register()->sendOtpNotification();
+            } else {
+                throw UserApplicationException::mobileOrEmailAlreadyExists();
+            }
         } catch (UserApplicationException $exception) {
             return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
                 'errors' => [$exception->getMessage()],
@@ -65,7 +80,13 @@ class OtpBased extends AuthBasic implements WithOtp
         }
 
         try {
-            Authenticator::validatedData($sendOtpValidator->all())->sendOtpNotification();
+            $authenticator = Authenticator::validatedData($sendOtpValidator->all());
+            $user = $authenticator->findUser();
+            if ($user and !$user->otpExpired()) {
+                throw UserApplicationException::otpHasSent();
+            }
+
+            $authenticator->sendOtpNotification();
         } catch (UserApplicationException $exception) {
             return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
                 'errors' => [$exception->getMessage()],

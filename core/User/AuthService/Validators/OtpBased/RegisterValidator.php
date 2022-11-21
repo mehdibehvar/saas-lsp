@@ -3,14 +3,15 @@
 namespace Core\User\AuthService\Validators\OtpBased;
 
 use Core\Contracts\RequestValidator;
+use Modules\User\Entities\User;
 
 class RegisterValidator extends RequestValidator
 {
     public function hasErrors(): bool
     {
         $validator = $this->validator::make($this->requestData, [
-            'mobile' => 'nullable|mobile|unique:users,mobile',
-            'email' => 'required_without:mobile|email|unique:users,email',
+            'mobile' => 'nullable|mobile',
+            'email' => 'required_without:mobile|email',
         ]);
 
         if ($validator->fails()) {
@@ -19,5 +20,15 @@ class RegisterValidator extends RequestValidator
         }
 
         return false;
+    }
+
+    public function checkMobileIsUnique(): bool
+    {
+        return User::findByMobile($this->requestData['mobile'] ?? '') == null;
+    }
+
+    public function checkEmailIsUnique(): bool
+    {
+        return User::findByEmail($this->requestData['email'] ?? '') == null;
     }
 }
