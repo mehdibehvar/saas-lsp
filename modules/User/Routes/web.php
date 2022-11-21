@@ -22,3 +22,17 @@ Route::prefix('auth')->group(function () {
     Route::get('github-callback', [AuthenticationController::class, 'githubCallback'])->middleware('guest');
     Route::get('linkedin-callback', [AuthenticationController::class, 'linkedinCallback'])->middleware('guest');
 });
+
+Route::get('test', function () {
+//    return front_view('index');
+
+//    return front_asset_url('milad.jpg');
+
+//    return site_url('users');
+
+//    return app_view('module.bpm.reports');
+
+//    return app_asset_url('users');
+
+//    return app_url('users');
+});
