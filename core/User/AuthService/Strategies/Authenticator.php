@@ -115,7 +115,7 @@ class Authenticator
 
     public function checkEmailVerified(): self
     {
-        if (!$this->user->mobileVerified()) {
+        if (!$this->user->emailVerified()) {
             throw UserApplicationException::emailIsNotVerified();
         }
 
@@ -152,6 +152,12 @@ class Authenticator
         $notificationService->send($via, ['otp' => $this->setOtpForUserEntity()]);
     }
 
+    public function findUser()
+    {
+        return User::where('mobile', $this->validatedData['mobile'] ?? '')
+            ->orWhere('email', $this->validatedData['email'] ?? '')->first();
+    }
+
     private function setOtpForUserEntity(): string|int
     {
         $otp = OtpGenerator::generateNumber();
@@ -160,11 +166,5 @@ class Authenticator
         $this->user->save();
 
         return $otp;
-    }
-
-    private function findUser()
-    {
-        return User::where('mobile', $this->validatedData['mobile'] ?? '')
-            ->orWhere('email', $this->validatedData['email'] ?? '')->first();
     }
 }

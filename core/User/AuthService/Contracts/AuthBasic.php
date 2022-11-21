@@ -15,6 +15,10 @@ abstract class AuthBasic
 
     public function logout(): Response
     {
+        if(!Auth::check()){
+            return Response::send('با موفقیت خارج شدید', StatusCode::HTTP_OK);
+        }
+
         Auth::logout();
 
         return Response::send('با موفقیت خارج شدید', StatusCode::HTTP_OK);
