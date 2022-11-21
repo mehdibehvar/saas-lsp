@@ -32,7 +32,7 @@ Route::get('test', function () {
 
 //    return app_view('module.bpm.reports');
 
-//    return app_asset_url('users');
+//    return app_asset_url('milad.jpg');
 
 //    return app_url('users');
 });
