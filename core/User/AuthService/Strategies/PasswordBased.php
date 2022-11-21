@@ -25,7 +25,7 @@ class PasswordBased extends AuthBasic implements WithOtp
         }
 
         try {
-            Authenticator::validatedData($loginValidator->all())->passwordMatches()->login();
+            Authenticator::validatedData($loginValidator->all())->checkEmailVerified()->passwordMatches()->login();
         } catch (UserApplicationException $exception) {
             return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
                 'errors' => [$exception->getMessage()],

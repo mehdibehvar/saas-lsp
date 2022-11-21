@@ -46,15 +46,23 @@ class Authenticator
 
         $userRegistrationData = [];
         if (!is_null($this->validatedData['mobile'] ?? null)) {
-            $userRegistrationData = ['mobile' => $this->validatedData['mobile']];
-        } else if (!is_null($this->validatedData['email'] ?? null)) {
-            $userRegistrationData = ['email' => $this->validatedData['email']];
-        } else if (!is_null($this->validatedData['display_name'] ?? null)) {
-            $userRegistrationData = ['display_name' => $this->validatedData['display_name']];
-        } else if (!is_null($this->validatedData['password'] ?? null)) {
-            $userRegistrationData = ['password' => Hash::make($this->validatedData['password'])];
-        } else if (!is_null($this->validatedData['name'] ?? null)) {
-            $userRegistrationData = ['display_name' => $this->validatedData['name']];
+            $userRegistrationData['mobile'] = $this->validatedData['mobile'];
+        }
+
+        if (!is_null($this->validatedData['email'] ?? null)) {
+            $userRegistrationData['email'] = $this->validatedData['email'];
+        }
+
+        if (!is_null($this->validatedData['display_name'] ?? null)) {
+            $userRegistrationData['display_name'] = $this->validatedData['display_name'];
+        }
+
+        if (!is_null($this->validatedData['password'] ?? null)) {
+            $userRegistrationData['password'] = Hash::make($this->validatedData['password']);
+        }
+
+        if (!is_null($this->validatedData['name'] ?? null)) {
+            $userRegistrationData['display_name'] = $this->validatedData['name'];
         }
 
         $userRegistrationData['code'] = Str::random(6);
@@ -101,6 +109,15 @@ class Authenticator
     public function verifyMobile(): self
     {
         $this->user->verifyMobile()->save();
+
+        return $this;
+    }
+
+    public function checkEmailVerified(): self
+    {
+        if (!$this->user->mobileVerified()) {
+            throw UserApplicationException::emailIsNotVerified();
+        }
 
         return $this;
     }
