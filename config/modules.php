@@ -14,7 +14,7 @@ return [
     |
     */
 
-    'namespace' => 'Modules',
+    'namespace' => 'modules',
 
     /*
     |--------------------------------------------------------------------------
@@ -63,7 +63,7 @@ return [
     'paths' => [
         /*
         |--------------------------------------------------------------------------
-        | Modules path
+        | modules path
         |--------------------------------------------------------------------------
         |
         | This path used for save the generated module. This path also will be added
@@ -71,10 +71,10 @@ return [
         |
         */
 
-        'modules' => base_path('Modules'),
+        'modules' => base_path('modules'),
         /*
         |--------------------------------------------------------------------------
-        | Modules assets path
+        | modules assets path
         |--------------------------------------------------------------------------
         |
         | Here you may update the modules assets path.
@@ -119,7 +119,7 @@ return [
             'test-feature' => ['path' => 'Tests/Feature', 'generate' => true],
             'repository' => ['path' => 'Repositories', 'generate' => false],
             'event' => ['path' => 'Events', 'generate' => false],
-            'listener' => ['path' => 'Listeners', 'generate' => false],
+            'listener' => ['path' => 'Actions', 'generate' => false],
             'policies' => ['path' => 'Policies', 'generate' => false],
             'rules' => ['path' => 'Rules', 'generate' => false],
             'jobs' => ['path' => 'Jobs', 'generate' => false],

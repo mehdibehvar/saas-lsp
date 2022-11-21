@@ -32,8 +32,8 @@
         ],
         "psr-4": {
             "App\\": "app/",
-            "Modules\\": "Modules/",
-            "Services\\": "Services/",
+            "Modules\\": "modules/",
+            "Core\\": "core/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
         }
