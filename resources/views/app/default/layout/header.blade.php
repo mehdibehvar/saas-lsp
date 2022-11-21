@@ -1,4 +1,4 @@
-{{--@include('app.default.helpers')--}}
+@include('app.default.helpers')
 <!doctype html>
 <html dir="rtl" lang="fa">
 <head>
