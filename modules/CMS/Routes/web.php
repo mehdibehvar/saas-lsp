@@ -14,7 +14,7 @@
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('cms')->name('cms.')->group(function () {
-    Route::get('/test', function () {
-        return app_view('module.core.file-manager.list');
+    Route::get('/post/list', function () {
+        return app_view('module.cms.post.list');
     });
 });
