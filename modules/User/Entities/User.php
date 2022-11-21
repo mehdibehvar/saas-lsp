@@ -20,7 +20,7 @@ use Modules\User\Enums\FunnelStatus;
  * @property-read string slug
  * @property-read string code
  * @property-read string real_name
- * @property-read string display_name
+ * @property string display_name
  * @property-read array roles
  * @property-read boolean is_blocked
  * @property-read FunnelStatus funnel_status
@@ -187,6 +187,11 @@ class User extends Authenticatable
         return $this->getMetaAsArray()['mobile_verified'] ?? false;
     }
 
+    public function emailVerified(): bool
+    {
+        return $this->getMetaAsArray()['email_verified'] ?? false;
+    }
+
     public function hasRole(string|array $role): bool
     {
         return in_array($role, $this->roles);
@@ -213,6 +218,15 @@ class User extends Authenticatable
     public function daysFromRegisterDate(): int
     {
         return Carbon::now()->diffInDays($this->user_registered);
+    }
+
+    public function otpExpired(): bool
+    {
+        $otpExpiresAt = $this->getMetaAsArray()['otp_expires_at'] ?? null;
+        if (is_null($otpExpiresAt)) {
+            return true;
+        }
+        return Carbon::parse($this->getMetaAsArray()['otp_expires_at'])->lt(Carbon::now());
     }
 
     /*Accessors*/

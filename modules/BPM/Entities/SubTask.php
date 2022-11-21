@@ -6,9 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
-use Modules\BPM\Enums\ActionType;
+use Modules\BPM\Enums\SubTaskType;
+use Modules\User\Entities\User;
 
-//TODO: Rename to subtask
 class SubTask extends Model
 {
     use HasFactory;
@@ -16,7 +16,7 @@ class SubTask extends Model
     protected $dates = ['next_action_date'];
     protected $table = 'bpm_actions';
     protected $casts = [
-        'type' => ActionType::class,
+        'type' => SubTaskType::class,
         'is_done' => 'boolean',
     ];
 
@@ -25,11 +25,11 @@ class SubTask extends Model
 
     }
 
-    public static function new( $task, ActionType $actionType,int $owner_id,string $result,?Carbon $nextActionDate): SubTask
+    public static function new( $task, SubTaskType $subTaskType,int $owner_id,string $result,?Carbon $nextActionDate): SubTask
     {
         $action = new self;
         $action->crm_task_id = $task->getKey();
-        $action->type = $actionType;
+        $action->type = $subTaskType;
         $action->owner_id = $owner_id;
         $action->result = $result;
         $action->next_action_date = $nextActionDate;

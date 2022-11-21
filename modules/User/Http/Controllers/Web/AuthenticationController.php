@@ -3,59 +3,57 @@
 namespace Modules\User\Http\Controllers\Web;
 
 use App\Utilities\ResponseFactory;
+use Core\User\AuthService\AuthService;
+use Core\User\AuthService\Utilities\Response;
+use Core\User\Enums\AuthType;
+use Core\User\Exceptions\Business\UserApplicationException;
+use Core\User\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Laravel\Socialite\Facades\Socialite;
-use Modules\User\Enums\AuthenticationMethods;
-use Services\Notification\Notification;
-use Services\User\AuthService\Authentication;
-use Services\User\AuthService\Response;
-use Services\User\Exceptions\UserExistsException;
-use Services\User\UserService;
 
 class AuthenticationController extends Controller
 {
-    private Authentication $authentication;
-    private $authenticationMethod;
+    private AuthService $authentication;
+    private AuthType $authenticationMethod;
 
-    public function __construct(private readonly Notification $notificationService,
-                                private readonly UserService $userService)
+    public function __construct(private readonly UserService $userService)
     {
-        $this->authenticationMethod = AuthenticationMethods::from(config('user.authentication_method'));
+        $this->authenticationMethod = AuthType::from(config('user.authentication_method'));
         $this->authentication = $this->userService->setAuthenticationMethod($this->authenticationMethod)->authentication();
     }
 
     public function register(Request $request)
     {
-        $response = $this->authentication->register($request, $this->notificationService)->handle();
+        $response = $this->authentication->register($request);
 
         return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     public function login(Request $request)
     {
-        $response = $this->authentication->login($request, $this->notificationService)->handle();
+        $response = $this->authentication->login($request);
 
         return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     public function logout(Request $request)
     {
-        $response = $this->authentication->logout()->handle();
+        $response = $this->authentication->logout();
 
         return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     public function verifyOTP(Request $request)
     {
-        $response = $this->authentication->verifyOtp($request)->handle();
+        $response = $this->authentication->verify($request);
 
         return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     public function sendOTP(Request $request)
     {
-        $response = $this->authentication->sendOtp($request, $this->notificationService)->handle();
+        $response = $this->authentication->send($request);
 
         return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
@@ -88,15 +86,17 @@ class AuthenticationController extends Controller
 
     private function handleSocialCallback(Request $request, \Laravel\Socialite\Contracts\User $user): Response
     {
-        $authentication = $this->userService->setAuthenticationMethod(AuthenticationMethods::SocialBased)->authentication();
+        $authentication = $this->userService->setAuthenticationMethod(AuthType::SocialBased)->authentication();
 
-        $request->request->add(['email' => $user->getEmail()]);
-        $request->request->add(['name' => $user->getName()]);
+        $request->request->add([
+            'email' => $user->getEmail(),
+            'name' => $user->getName(),
+        ]);
 
         try {
-            $response = $authentication->register($request, $this->notificationService)->handle();
-        } catch (UserExistsException $exception) {
-            $response = $authentication->login($request, $this->notificationService)->handle();
+            $response = $authentication->register($request);
+        } catch (UserApplicationException $exception) {
+            $response = $authentication->login($request);
         }
 
         return $response;

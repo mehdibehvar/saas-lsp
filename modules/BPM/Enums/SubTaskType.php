@@ -2,7 +2,7 @@
 
 namespace Modules\BPM\Enums;
 
-enum ActionType: int
+enum SubTaskType: int
 {
     case CALL = 1;
     case SMS = 2;
@@ -16,14 +16,14 @@ enum ActionType: int
     public static function list(): array
     {
         return [
-            ActionType::CALL->value => 'تماس',
-            ActionType::SMS->value => 'پیامک',
-            ActionType::MEETING->value => 'جلسه',
-            ActionType::INSTAGRAM->value => 'اینستاگرام',
-            ActionType::WHATSAPP->value => 'واتساپ',
-            ActionType::TELEGRAM->value => 'تلگرام',
-            ActionType::LINKEDIN->value => 'لینکدین',
-            ActionType::ONSITE->value => 'سایت',
+            self::CALL->value => 'تماس',
+            self::SMS->value => 'پیامک',
+            self::MEETING->value => 'جلسه',
+            self::INSTAGRAM->value => 'اینستاگرام',
+            self::WHATSAPP->value => 'واتساپ',
+            self::TELEGRAM->value => 'تلگرام',
+            self::LINKEDIN->value => 'لینکدین',
+            self::ONSITE->value => 'سایت',
         ];
     }
 

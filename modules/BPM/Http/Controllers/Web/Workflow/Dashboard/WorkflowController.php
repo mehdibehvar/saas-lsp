@@ -4,20 +4,41 @@ namespace Modules\BPM\Http\Controllers\Web\Workflow\Dashboard;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Auth;
 use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Http\Requests\Web\Workflow\Dashboard\CreateVarsRequest;
+use Modules\BPM\Entities\Workflow\WorkflowState;
+use Modules\BPM\Enums\ActionType;
+use Modules\BPM\Enums\EventType;
 use Modules\BPM\Validators\VarValidator;
+use Modules\BPM\Validators\Workflow\CreateActionVlidator;
 use Services\User\UserService;
 
 class WorkflowController extends Controller
 {
     public function __construct(private UserService $userService)
     {
-        //        $this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
+        //$this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
     }
 
-    public function createVar(CreateVarsRequest $request, Workflow $workflow)
+    public function createAction(Request $request, WorkflowState $workflowState)
+    {
+        $createActionValidator = CreateActionVlidator::fromRequest($request->all());
+        if($createActionValidator->hasErrors()){
+            return $createActionValidator->errors();
+        }
+
+        $actionValidatedData = $createActionValidator->all();
+
+        $newAction = [
+            'event' => $actionValidatedData['event'],
+            'action' => $actionValidatedData['action'],
+            'template' => $actionValidatedData['template'],
+            'sendTo' => $actionValidatedData['sendTo'],
+        ];
+
+        return $workflowState->addAction($newAction)->save();
+    }
+
+    public function createVar(Request $request, Workflow $workflow)
     {
         $var = VarValidator::fromRequest($request->all());
         if ($var->hasErrors()) {
