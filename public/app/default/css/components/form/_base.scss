@@ -159,7 +159,7 @@ input{
     }
   }
   &[type='checkbox']{
-    background-image: url("../../img/dashboard/form_checkbox.svg") !important;
+    background-image: url("../img/form_checkbox.svg") !important;
     background-size: 0;
     &:checked{
       background-size: 100%;
@@ -167,18 +167,18 @@ input{
   }
   &[type='radio']{
     border-radius: 50%;
-    background-image: url("../../img/dashboard/form_radio.svg") !important;
+    background-image: url("../img/form_radio.svg") !important;
   }
   &.switch{
     width: 32px;
-    background-image: url("../../img/dashboard/form_switch.svg") !important;
+    background-image: url("../img/form_switch.svg") !important;
     background-size: contain !important;
     border-radius: 8px;
     transition: all .15s cubic-bezier(0.4,0,0.2,1);
     background-position: left center;
     &:checked{
       background-position: right center;
-      background-image: url("../../img/dashboard/form_switch_active.svg") !important;
+      background-image: url("../img/form_switch_active.svg") !important;
     }
   }
 }
@@ -232,7 +232,7 @@ select{
   background-position-x: 18px;
   background-position-y: 21px;
   appearance:none;
-  background-image: url("../../img/dashboard/form_triangle.svg");
+  background-image: url("../img/form_triangle.svg");
   &.sm{
     background-size: 12px 6px;
     background-position-y: 19px;
@@ -323,7 +323,7 @@ textarea{
       height: 20px;
       border: solid 1px var(--secondary-30);
       background-size: 0;
-      background-image: url("../../img/dashboard/form_checkbox.svg") !important;
+      background-image: url("../img/form_checkbox.svg") !important;
       transition: all .15s cubic-bezier(0.4,0,0.2,1);
       background-repeat: no-repeat;
       background-position: center;

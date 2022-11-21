@@ -26,7 +26,7 @@
         </div>
     </div>
     <div class="btn-circle dropdown user left">
-        <img src="<?=ASSETS_URL()?>img/demo/avatar/6.png" alt="" class="avatar">
+        <img src="<?=app_asset_url('img/demo/avatar/6.png')?>" alt="" class="avatar">
         <div class="menu lg">
             <a href="<?=site_url()?>views/dashboard/me/profile" class="header">
                 <img class="avatar xxl d-none d-md-flex" src="<?=ASSETS_URL()?>img/demo/avatar/6.png" alt="">

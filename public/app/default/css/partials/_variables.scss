@@ -16,6 +16,6 @@
   --sidebar-width: 240px;
   @include colors;
 }
-$logo: "../../img/dashboard/logo.svg";
-$logo-en: "../../img/dashboard/logo-en.svg";
+$logo: "../img/logo.svg";
+$logo-en: "../img/logo-en.svg";
 $logo-base: #{$logo};

@@ -1,5 +1,5 @@
-<link  href="<?= app_asset_url('js/dashboard/plugins/datepicker/datepicker.css') ?>"  rel="stylesheet"/>
-<script src="<?= app_asset_url('js/dashboard/plugins/datepicker/datepicker.js') ?>"></script>
+<link  href="<?= app_asset_url('js/plugins/datepicker/datepicker.css') ?>"  rel="stylesheet"/>
+<script src="<?= app_asset_url('js/plugins/datepicker/datepicker.js') ?>"></script>
 <?php $date_format = $date_format ?? "YYYY-0M-0D" ?>
 
 <script>
