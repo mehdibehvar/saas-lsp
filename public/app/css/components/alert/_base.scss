@@ -1,0 +1,30 @@
+.alert{
+  position: relative;
+  padding: 12px 16px;
+  border-radius: 4px;
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  gap: var(--gutter);
+  background: var(--primary);
+  color: white;
+  @include typography('fs','');
+  @include typography('fw','');
+  line-height: 24px;
+  .icon{
+    font-size: 24px;
+  }
+  .action-start{
+    margin-left: -4px;
+    margin-right: auto;
+  }
+  button, .btn{
+    line-height: 16px !important;
+    border: none;
+    --bg-hover: rgba(255,255,255,.8);
+    --bg-focus: rgba(255,255,255,.65);
+  }
+}
+a.c-alert:hover{
+  opacity: .75;
+}

@@ -1,0 +1,164 @@
+.progress{
+  position: relative;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--secondary-15);
+  color: white;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  --bg: var(--primary);
+  > * {
+    border-radius: 0 8px 8px 0;
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: var(--bg);
+    color: white;
+    font-size: 10px;
+    line-height: 10px;
+    font-weight: 500;
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width .6s;
+  }
+  &.lg{
+    height: 24px;
+    border-radius: 12px;
+    > * {
+      border-radius: 0 12px 12px 0;
+      font-size: 14px;
+      line-height: 14px;
+      font-weight: 700;
+      padding-top: 2px;
+    }
+  }
+  &-circle{
+    width: 64px;
+    flex-shrink: 0;
+    circle{
+      transform: rotate(-90deg);
+      transform-origin: center;
+      stroke-width: 2;
+      &.bg{
+        fill: none;
+        stroke: var(--secondary-7);
+      }
+      &.percent{
+        fill: none;
+        stroke: var(--success);
+        stroke-dasharray: 50 50;
+        stroke-linecap: round;
+        -webkit-box-shadow: inset 0 1px 2px rgba(0,0,0,.1);
+        box-shadow: inset 0 1px 2px rgba(0,0,0,.1);
+      }
+    }
+    text{
+      font-size: 5px;
+      font-weight: 900;
+      text-anchor: middle;
+      fill: #555;
+    }
+    &.sm{
+      width: 48px;
+    }
+    &.xs{
+      width: 32px;
+    }
+  }
+}
+.workflow-states{
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  align-items: center;
+  --icon: "\ebad";
+  > * {
+    font-size: 15px;
+    line-height: 24px;
+    font-weight: 600;
+    background: var(--theme);
+    padding: calc(var(--gutter) / 2) calc(var(--gutter) * 1.25);
+    margin-right: calc(var(--gutter) * -1);
+    position: relative;
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--gutter) / 2);
+  }
+  i{
+    position: relative;
+    z-index: 2;
+    font-size: var(--gutter);
+    width: calc(var(--gutter) * 1.25);
+    height: calc(var(--gutter) * 1.25);
+    color: var(--secondary-30);
+    background: white;
+    border-radius: 50%;
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    left: calc((var(--gutter) * 1.875) / 2 * -1);
+  }
+  .add{
+    margin-top: var(--gutter);
+    justify-content: center;
+    background: white !important;
+    border: solid 1px var(--success) !important;
+    color: var(--success) !important;
+    > * {
+      color: var(--success) !important;
+    }
+    &:hover{
+      background: var(--success) !important;
+      color: white !important;
+      > * {
+        color: white !important;
+      }
+    }
+  }
+  &:not(.vertical){
+    > *:not(:first-child) {
+      border-right: solid 2px rgba(255,255,255,.5);
+    }
+    > *:first-child {
+      border-bottom-right-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+    > *:last-child{
+      border-top-left-radius: 40px;
+      border-bottom-left-radius: 40px;
+      .icon {
+        display: none;
+      }
+    }
+  }
+  &.vertical{
+    flex-direction: column;
+    width: 100%;
+    align-items: stretch;
+    gap: 4px;
+    > * {
+      padding: calc(var(--gutter) * .75) calc(var(--gutter) * 1.25);
+      gap: var(--gutter);
+    }
+    i {
+      font-size: calc(var(--gutter) * 1.25);
+      color: var(--secondary);
+      background: transparent;
+      left: inherit;
+    }
+    &.tabs{
+      > *{
+        cursor: pointer;
+        background: var(--secondary-3);
+        &.active,&:hover{
+          background: var(--theme);
+        }
+      }
+    }
+  }
+}

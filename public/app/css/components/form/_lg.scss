@@ -1,0 +1,25 @@
+select, input:not(input[type="radio"],input[type="checkbox"],.ms-ctn .ms-sel-ctn input), textarea, .input-group > *{
+  font-size: 14px !important;
+  line-height: 40px !important;
+}
+.input,select,.input-group,input:not(input[type="radio"],input[type="checkbox"],.ms-ctn .ms-sel-ctn input){
+  height: 40px;
+}
+select{
+  background-size: 12px 6px;
+  background-position-y: 19px;
+}
+label{
+  font-size: 14px;
+}
+.input{
+  label{
+    font-size: 14px;
+    line-height: 40px;
+    top: 0;
+  }
+  textarea{
+    font-size: 14px;
+    line-height: 25px !important;
+  }
+}
