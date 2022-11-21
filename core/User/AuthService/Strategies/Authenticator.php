@@ -158,6 +158,24 @@ class Authenticator
             ->orWhere('email', $this->validatedData['email'] ?? '')->first();
     }
 
+    public function latestOtpMustNotBeExpired(): self
+    {
+        if ($this->user and !$this->user->otpExpired()) {
+            throw UserApplicationException::otpHasSent();
+        }
+
+        return $this;
+    }
+
+    public function emailMustNotBeVerified(): self
+    {
+        if ($this->user and $this->user->emailVerified()) {
+            throw UserApplicationException::emailIsAlreadyVerified();
+        }
+
+        return $this;
+    }
+
     private function setOtpForUserEntity(): string|int
     {
         $otp = OtpGenerator::generateNumber();

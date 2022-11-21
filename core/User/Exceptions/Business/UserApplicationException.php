@@ -6,13 +6,15 @@ use Core\Contracts\BusinessException;
 
 class UserApplicationException extends BusinessException
 {
-    public const USER_DOES_NOT_EXIST = 'کاربری وجود ندارد.';
     public const MOBILE_OR_PASSWORD_IS_INCORRECT = 'رمز عبور یا شماره موبایل اشتباه است';
     public const EMAIL_OR_PASSWORD_IS_INCORRECT = 'رمز عبور یا ایمیل اشتباه است';
+    public const EMAIL_IS_NOT_VERIFIED = 'ایمیل احراز هویت نشده است';
+    public const EMAIL_IS_ALREADY_VERIFIED = 'ایمیل احراز هویت شده است';
     public const USER_EXISTS = 'کاربر وجود دارد';
+    public const USER_DOES_NOT_EXIST = 'کاربری وجود ندارد.';
     public const OTP_HAS_EXPIRED = 'کد احراز هویت منقضی شده است';
     public const OTP_IS_INCORRECT = 'کد احراز هویت نادرست است';
-    public const EMAIL_IS_NOT_VERIFIED = 'ایمیل احراز هویت نشده است';
+    public const OTP_HAS_SENT = 'کد احراز هویت ارسال شده است';
 
     public static function userDoesNotExist(): self
     {
@@ -34,6 +36,16 @@ class UserApplicationException extends BusinessException
         return new self(self::EMAIL_OR_PASSWORD_IS_INCORRECT);
     }
 
+    public static function emailIsNotVerified(): self
+    {
+        return new self(self::EMAIL_IS_NOT_VERIFIED);
+    }
+
+    public static function emailIsAlreadyVerified(): self
+    {
+        return new self(self::EMAIL_IS_ALREADY_VERIFIED);
+    }
+
     public static function otpHasExpired(): self
     {
         return new self(self::OTP_HAS_EXPIRED);
@@ -44,8 +56,8 @@ class UserApplicationException extends BusinessException
         return new self(self::OTP_IS_INCORRECT);
     }
 
-    public static function emailIsNotVerified(): self
+    public static function otpHasSent(): self
     {
-        return new self(self::EMAIL_IS_NOT_VERIFIED);
+        return new self(self::OTP_HAS_SENT);
     }
 }
