@@ -1,6 +1,5 @@
-<!-- Docs: http://nicolasbize.com/magicsuggest/doc.html -->
-<link href="<?= ASSETS_URL() ?>js/dashboard/plugins/magic-suggest/magicsuggest-min.css" rel="stylesheet">
-<script src="<?= ASSETS_URL() ?>js/dashboard/plugins/magic-suggest/magicsuggest-min.js"></script>
+<link  href="<?= app_asset_url('js/dashboard/plugins/magic-suggest/magicsuggest-min.css') ?>"  rel="stylesheet"/>
+<script src="<?= app_asset_url('js/dashboard/plugins/magic-suggest/magicsuggest-min.js') ?>"></script>
 <script>
     $('.select-js').magicSuggest({
         placeholder: 'متن خود را وارد کنید'
