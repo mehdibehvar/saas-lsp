@@ -5,7 +5,7 @@
     </div>
 
     @foreach(routes() as $parents => $parent)
-        <div class="accordion <?=Request::url() === 'your url here' ?>"><!-- expanded -->
+        <div class="accordion"><!-- expanded -->
             <div class="label"><?= $parents ?></div>
             @foreach($parent as $childs)
                 <a href="<?=$childs['url'] ?>"><i class="icon <?=$childs['icon'] ?>"></i>

@@ -11,13 +11,7 @@
                     </div>
                 </div>
 
-                <div class="item py-0 me-auto search-box-parent">
-                    <div class="input-group sm search-box start">
-                        <button class="close-btn btn sm si-cross-r"></button>
-                        <input class="sm" type="text" name="" placeholder="جستجو کنید...">
-                        <button class="search-btn sm si-search-r"></button>
-                    </div>
-                </div>
+                @include('app.default.components.general.search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
             </div>
             <div class="content">
                 <div class="row row-fix-m pb-1 pb-md-4 align-items-center">

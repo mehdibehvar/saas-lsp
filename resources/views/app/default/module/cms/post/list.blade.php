@@ -22,14 +22,7 @@
                         <span class="title">تقویم محتوا</span>
                     </div>
                 </a>
-
-                <div class="item py-0 me-auto search-box-parent">
-                    <div class="input-group sm search-box start">
-                        <button class="close-btn btn sm si-cross-r"></button>
-                        <input class="sm" type="text" name="" placeholder="جستجو کنید...">
-                        <button class="search-btn sm si-search-r"></button>
-                    </div>
-                </div>
+                @include('app.default.components.general.search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
             </div>
             <!--مقالات-->
             <div class="content tab-content active">
