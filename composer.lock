@@ -12,7 +12,7 @@
             "dist": {
                 "type": "path",
                 "url": "./core",
-                "reference": "d53653abc825138ac45aebb6749556ddbc9afecd"
+                "reference": "daa94c82e8212f878384e035f44d5a1f21334812"
             },
             "require": {
                 "laravel/framework": "^9.19",
@@ -28,7 +28,7 @@
             },
             "autoload": {
                 "psr-4": {
-                    "Core\\": "src/"
+                    "Core\\": "./"
                 }
             },
             "transport-options": {

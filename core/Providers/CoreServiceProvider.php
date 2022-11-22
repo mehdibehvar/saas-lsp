@@ -9,6 +9,6 @@ class CoreServiceProvider extends ServiceProvider
     public function boot()
     {
         $root = base_path('core');
-        $this->loadMigrationsFrom("$root/database/migrations");
+        $this->loadMigrationsFrom("$root/Database/Migrations");
     }
 }
