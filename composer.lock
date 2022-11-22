@@ -12,11 +12,12 @@
             "dist": {
                 "type": "path",
                 "url": "./core",
-                "reference": "daa94c82e8212f878384e035f44d5a1f21334812"
+                "reference": "123ca9400f8cca65a1075c5968777cfc3adada53"
             },
             "require": {
                 "laravel/framework": "^9.19",
-                "php": "^8.1.0"
+                "php": "^8.1.0",
+                "whichbrowser/parser": "^2.1"
             },
             "type": "library",
             "extra": {
@@ -28,7 +29,7 @@
             },
             "autoload": {
                 "psr-4": {
-                    "Core\\": "./"
+                    "Core\\": ""
                 }
             },
             "transport-options": {
