@@ -1,5 +1,5 @@
-<link  href="<?= app_asset_url('js/dashboard/plugins/magic-suggest/magicsuggest-min.css') ?>"  rel="stylesheet"/>
-<script src="<?= app_asset_url('js/dashboard/plugins/magic-suggest/magicsuggest-min.js') ?>"></script>
+<link  href="<?= app_asset_url('js/plugins/magic-suggest/magicsuggest-min.css') ?>"  rel="stylesheet"/>
+<script src="<?= app_asset_url('js/plugins/magic-suggest/magicsuggest-min.js') ?>"></script>
 <script>
     $('.select-js').magicSuggest({
         placeholder: 'متن خود را وارد کنید'

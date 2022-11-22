@@ -21,11 +21,14 @@ Route::prefix('lms')->group(function () {
             return app_view('module.lms.product.list');
         })->name('lms-product-list');
         Route::get('add', function () {
-            return app_view('module.lms.product.form-add');
+            return app_view('module.lms.product.form-add-edit');
         })->name('lms-product-add');
         Route::get('{id}/edit', function () {
-            return app_view('module.lms.product.form-edit');
+            return app_view('module.lms.product.form-add-edit');
         })->name('lms-product-edit');
+        Route::get('{id}/editor', function () {
+            return app_view('module.lms.product.product-editor');
+        })->name('lms-product-editor');
     });
     Route::get('reports', function () {
         return app_view('module.lms.reports');

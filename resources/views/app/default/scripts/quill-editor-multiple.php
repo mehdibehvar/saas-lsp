@@ -1,11 +1,11 @@
 <!-- Multiple quill editor in one page -->
 <?php include_once 'highlight.php' ?>
-<link href="<?=ASSETS_URL()?>js/dashboard/plugins/quill/quill.snow.css" rel="stylesheet">
-<script src="<?=ASSETS_URL()?>js/dashboard/plugins/quill/quill.min.js"></script>
+<link href="<?=app_asset_url('js/plugins/quill/quill.snow.css')?>" rel="stylesheet">
+<script src="<?=app_asset_url('js/plugins/quill/quill.min.js')?>"></script>
 
 <!-- image uploader module -->
-<link href="<?=ASSETS_URL()?>js/dashboard/plugins/quill/quill.imageUploader.min.css" rel="stylesheet">
-<script src="<?=ASSETS_URL()?>js/dashboard/plugins/quill/quill.imageUploader.min.js"></script>
+<link href="<?=app_asset_url('js/plugins/quill/quill.imageUploader.min.css')?>" rel="stylesheet">
+<script src="<?=app_asset_url('js/plugins/quill/quill.imageUploader.min.js')?>"></script>
 
 
 <script>

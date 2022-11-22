@@ -1,5 +1,5 @@
-<link  href="<?=ASSETS_URL()?>js/plugins/highlight/highlight.css"  rel="stylesheet"/>
-<script src="<?=ASSETS_URL()?>js/plugins/highlight/highlight.min.js"></script>
+<link  href="<?=app_asset_url('js/plugins/highlight/highlight.css')?>"  rel="stylesheet"/>
+<script src="<?=app_asset_url('js/plugins/highlight/highlight.min.js')?>"></script>
 
 <script>
     document.addEventListener('DOMContentLoaded', (event) => {
