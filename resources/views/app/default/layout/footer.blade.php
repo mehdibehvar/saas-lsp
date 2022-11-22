@@ -1,4 +1,5 @@
-<script src="<?=app_asset_url('js/jquery.min.js') ?>"></script>
-<script src="<?=app_asset_url('js/dashboard.js') ?>"></script>
+@include('app.default.scripts.jquery')
+@include('app.default.scripts.dashboard')
 @include('app.default.scripts.tooltip')
+@yield('footer')
 

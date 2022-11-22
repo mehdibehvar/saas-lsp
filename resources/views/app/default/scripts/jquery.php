@@ -1,1 +1,1 @@
-<script src="<?=ASSETS_URL()?>js/jquery3.2.1.min.js"></script>
+<script src="<?=app_asset_url('js/jquery.min.js') ?>"></script>

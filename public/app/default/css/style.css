@@ -11157,10 +11157,10 @@ a.badge {
       margin-left: 32px; }
     .list-row > .content .status {
       position: absolute;
-      right: -4px;
-      width: 8px;
+      right: 0;
+      width: 4px;
       height: calc(100% - 32px);
-      border-radius: 2px; }
+      border-radius: 2px 0 0 2px; }
     .list-row > .content > *:last-child {
       margin-left: 0; }
   .list-row > .footer {

@@ -1,0 +1,67 @@
+<div class="list-row type-text post approved hover-action">
+    <div class="content">
+        <input type="checkbox" name="" class="ms-4">
+        <div class="list-col flex-grow-1">
+            <a href="#" class="title sm fw-600 text-primary-dark"><?= FAKER('article') ?></a>
+            <div class="options ha-show">
+                <a href="#">ویرایش</a>
+                <a class="text-danger-dark" href="#">زباله‌دان</a>
+                <a href="#">پیش‌نمایش</a>
+            </div>
+        </div>
+        <div class="list-col sm">
+            <a href="#" class="subtitle text-primary-dark">
+                <?= FAKER('full_name') ?>
+            </a>
+            <span class="subtitle t-subtitle sm">
+                                    <?= FAKER('date') ?>
+                                </span>
+        </div>
+        <div class="list-col sm">
+            <a href="#" class="subtitle text-primary-dark">
+                <?= FAKER('cat_fa') ?>
+            </a>
+        </div>
+        <div class="list-col sm">
+            <span class="subtitle">پیش‌نویس</span>
+        </div>
+        <div class="list-col xs align-items-center">
+            <?=rand(1,100) % 2 == 0 ? '-' : '<a href="#" class="badge-message">'.PERSIAN_NUMBER(rand(1,100)).'</a>' ?>
+        </div>
+        <div class="list-col xs ms-0 align-items-end">
+            <div class="row-icon btn-circle sm dropdown left ha-show" title="سئو">
+                <i class="si-info"></i>
+                <div class="menu lg">
+                    <div class="subtitle truncate pb-0">
+                        <i class="si-chart-line"></i>
+                        جزئیات سئو:
+                    </div>
+                    <div class="separator"></div>
+                    <span>
+                                    <span>کلمه کلیدی:</span>
+                                    <span class="subtitle lh-1">تنظیم نشده</span>
+                                </span>
+                    <span>
+                                    <span>طرحواره:</span>
+                                    <span class="subtitle lh-1">مقاله</span>
+                                </span>
+                    <span>
+                                    <span>پیوندها:</span>
+                                    <span class="subtitle lh-1 ps-2">
+                                        <i class="sm si-link-2-r"></i>
+                                        ۱۲
+                                    </span>
+                                    <span class="subtitle lh-1 ps-2">
+                                        <i class="sm si-arrow-top-right-r"></i>
+                                        ۱۲
+                                    </span>
+                                    <span class="subtitle lh-1">
+                                        <i class="sm si-arrow-bottom-left-r"></i>
+                                        ۱۲
+                                    </span>
+                                </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -404,7 +404,7 @@ function FAKER($random)
     return $array[$random][array_rand($array[$random], 1)];
 }
 
-function Routes()
+function routes()
 {
     return array(
         "داشبورد (هسته)" => array(
@@ -420,15 +420,15 @@ function Routes()
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => "views/dashboard/setting"]
         ),
         "وبلاگ" => array(
-            ["icon" => "", "title" => "مقالات", "url" => "views/dashboard/cms/post"],
-            ["icon" => "", "title" => "برگه ها", "url" => "views/dashboard/cms/pages"],
-            ["icon" => "", "title" => "قلاب ها", "url" => "views/dashboard/cms/hooks"],
-            ["icon" => "", "title" => "نظرات", "url" => "views/dashboard/cms/comment"],
-            ["icon" => "", "title" => "گزارشات", "url" => "views/dashboard/cms/reports"],
-            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => "views/dashboard/setting"]
+            ["icon" => "", "title" => "مقالات", "url" => route('cms-post-list')],
+            ["icon" => "", "title" => "برگه ها", "url" => route('cms-post-list')],
+            ["icon" => "", "title" => "قلاب ها", "url" => route('cms-post-list')],
+            ["icon" => "", "title" => "نظرات", "url" => route('cms-comment')],
+            ["icon" => "", "title" => "گزارشات", "url" => route('cms-reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('cms-setting')]
         ),
         "آموزش" => array(
-            ["icon" => "", "title" => "محصولات", "url" => "views/dashboard/products/all-products.php"],
+            ["icon" => "", "title" => "محصولات", "url" => route('lms-product-list')],
             ["icon" => "", "title" => "دانشجویان", "url" => "views/dashboard/customers/enrollments"],
             ["icon" => "", "title" => "تمرینات", "url" => "views/dashboard/lms/practice"],
             ["icon" => "", "title" => "آزمون ها", "url" => "views/dashboard/lms/tests"],
@@ -437,7 +437,8 @@ function Routes()
             ["icon" => "", "title" => "کنترل کیفیت", "url" => "views/dashboard/lms/qc"],
             ["icon" => "", "title" => "ریویوها", "url" => "views/dashboard/education/reviews"],
             ["icon" => "", "title" => "مدارک", "url" => "views/dashboard/lms/documents"],
-            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => "views/dashboard/setting"],
+            ["icon" => "", "title" => "گزارشات", "url" => route('lms-reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('lms-setting')],
         ),
         "پشتیبانی" => array(
             ["icon" => "", "title" => "تاپیک ها", "url" => "views/dashboard/support"],
