@@ -4,12 +4,12 @@ namespace Core\Mentor\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Modules\Core\Events\MentorAssigned;
+use Core\Mentor\Events\MentorAssigned;
 use Modules\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\Core\Exceptions\MentorshipException;
+use Core\Mentor\Exceptions\MentorshipException;
 use Core\Mentor\Enums\Level;
 
 /**

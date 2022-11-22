@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Traits;
+namespace Core\Attachment\Traits;
 
 use Modules\Core\Entities\Attachment;
 

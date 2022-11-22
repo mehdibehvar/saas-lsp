@@ -6,7 +6,7 @@ use Core\Contracts\HasAttachment as HasAttachmentContract;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Modules\Core\Entities\Attachment;
-use Core\Traits\HasAttachment;
+use Core\Attachment\Traits\HasAttachment;
 use Modules\Product\Entities\Product;
 use Modules\Support\Enums\Subject;
 use Modules\Support\Enums\TopicStatus;
