@@ -6,7 +6,7 @@ use Modules\BPM\Enums\ActionType;
 use Modules\BPM\Enums\EventType;
 use Services\Contracts\RequestValidator;
 
-class CreateActionVlidator extends RequestValidator
+class CreateActionValidator extends RequestValidator
 {
 	public function hasErrors(): bool
     {
