@@ -5,6 +5,7 @@
     @include('app.default.layout.navbar')
     @include('app.default.layout.sidebar')
     @yield('content')
+    @yield('modals')
 </div>
 @include('app.default.layout.footer')
 </body>

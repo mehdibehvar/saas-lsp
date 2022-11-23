@@ -29,7 +29,6 @@
 @endsection
 @section('footer')
     @include('app.default.scripts.magic-suggest')
-    @include('app.default.scripts.date-picker')
     <script>
         $('.select-js-header').magicSuggest({
             placeholder: 'تایپ کنید...',

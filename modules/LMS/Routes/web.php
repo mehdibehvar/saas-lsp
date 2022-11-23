@@ -33,6 +33,30 @@ Route::prefix('lms')->group(function () {
             return app_view('module.lms.product.product-payment-plans');
         })->name('lms-product-payment-plans');
     });
+    Route::get('enrollments', function () {
+        return app_view('module.lms.enrollments.list');
+    })->name('lms-enrollments');
+    Route::get('katas', function () {
+        return app_view('module.lms.katas');
+    })->name('lms-katas');
+    Route::get('quizzes', function () {
+        return app_view('module.lms.quizzes');
+    })->name('lms-quizzes');
+    Route::get('teachers', function () {
+        return app_view('module.lms.teachers.list');
+    })->name('lms-teachers');
+    Route::get('mentors', function () {
+        return app_view('module.lms.mentors.list');
+    })->name('lms-mentors');
+    Route::get('qc', function () {
+        return app_view('module.lms.qc');
+    })->name('lms-qc');
+    Route::get('reviews', function () {
+        return app_view('module.lms.reviews.list');
+    })->name('lms-reviews');
+    Route::get('documents', function () {
+        return app_view('module.lms.documents');
+    })->name('lms-documents');
     Route::get('reports', function () {
         return app_view('module.lms.reports');
     })->name('lms-reports');

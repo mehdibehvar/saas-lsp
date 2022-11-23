@@ -362,6 +362,8 @@
             </div>
         </section>
     </div>
+@endsection
+@section('modals')
     @include('app.default.module.lms.product.partials._product-editor-modal-add-chapter')
     @include('app.default.module.lms.product.partials._product-editor-modal-add-head')
     @include('app.default.module.lms.product.partials._product-editor-modal-attachments')

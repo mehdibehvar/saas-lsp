@@ -8,6 +8,21 @@ use Modules\Support\Http\Controllers\Topic\SingleTopicController;
 use Modules\Support\Http\Controllers\Topic\TopicListingController;
 use Modules\Support\Http\Controllers\Reply\VerifyReplyController;
 
+Route::prefix('support')->group(function () {
+    Route::get('/', function () {
+        return app_view('module.support.list');
+    })->name('support');
+    Route::get('/topic/{id}', function () {
+        return app_view('module.support.topic');
+    })->name('support-topic');
+    Route::get('reports', function () {
+        return app_view('module.support.reports');
+    })->name('support-reports');
+    Route::get('setting', function () {
+        return app_view('module.support.setting');
+    })->name('support-setting');
+});
+
 // Topic routes
 Route::prefix('app')->group(function () {
     Route::get('support', [TopicListingController::class, 'list'])
