@@ -12,9 +12,7 @@ use Illuminate\Http\Request;
 
 class CreatePersonaController
 {
-    public function __construct(
-        private UserService $userService
-    ) {
+    public function __construct(private UserService $userService) {
     }
 
     public function store(Request $request)
@@ -32,7 +30,7 @@ class CreatePersonaController
             $persona->description = $personaValidator->get('description');
             $persona->is_active = $personaValidator->get('is_active');
 
-            $image = Attachment::new($personaValidator->get('image'), $persona->name, $user->id);
+            $image = Attachment::new($personaValidator->get('image'), $persona->name, $user->id)->save();
             $persona->attachments()->sync($image);
             $persona->image = $image->url;
             // [AnswersShape(['int' => "array|string", '21' => [1,2], '34' => "descriptive text"])]

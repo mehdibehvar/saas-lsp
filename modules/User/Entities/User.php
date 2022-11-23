@@ -60,8 +60,6 @@ class User extends Authenticatable
 {
     use HasFactory;
     use HasApiTokens, HasFactory, Notifiable;
-    // for tests
-    use MockableModel;
 
     public const SYSTEM_ID = 7;
     public $timestamps = false;

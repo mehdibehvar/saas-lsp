@@ -22,6 +22,6 @@ Route::prefix('app/personas')->group(function () {
 
     Route::post('delete/{id}', [DeletePersonaController::class, 'delete'])
         ->name('persona.delete');
-    Route::post('delete/multiple', [DeletePersonaController::class, 'multipleDelete'])
-        ->name('persona.delete.multiple');
+    Route::post('bulk/delete', [DeletePersonaController::class, 'bulkDelete'])
+        ->name('persona.bulkDelete');
 });
