@@ -29,6 +29,9 @@ Route::prefix('lms')->group(function () {
         Route::get('{id}/editor', function () {
             return app_view('module.lms.product.product-editor');
         })->name('lms-product-editor');
+        Route::get('{id}/payment_plans', function () {
+            return app_view('module.lms.product.product-payment-plans');
+        })->name('lms-product-payment-plans');
     });
     Route::get('reports', function () {
         return app_view('module.lms.reports');

@@ -362,10 +362,17 @@
             </div>
         </section>
     </div>
+    @include('app.default.module.lms.product.partials._product-editor-modal-add-chapter')
+    @include('app.default.module.lms.product.partials._product-editor-modal-add-head')
+    @include('app.default.module.lms.product.partials._product-editor-modal-attachments')
+    @include('app.default.module.lms.product.partials._product-editor-modal-delete-chapter')
+    @include('app.default.module.lms.product.partials._product-editor-modal-edit-chapter')
+    @include('app.default.module.lms.product.partials._product-editor-modal-edit-video')
+    @include('app.default.module.lms.product.partials._product-editor-modal-kata')
 @endsection
 @section('footer')
-    @include('app.default/scripts/magic-suggest')
-    @include('app.default/scripts/quill-editor-multiple')
+    @include('app.default.scripts.magic-suggest')
+    @include('app.default.scripts.quill-editor-multiple')
     <script>
         $('.select-js-add').magicSuggest({
             placeholder: 'انتخاب کنید ...',

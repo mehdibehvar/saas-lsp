@@ -293,6 +293,6 @@
     @include('app.default.module.cms.post.partials.post-delete-modal')
 @endsection
 @section('footer')
-    @include('app.default/scripts/magic-suggest')
-    @include('app.default/scripts/date-picker')
+    @include('app.default.scripts.magic-suggest')
+    @include('app.default.scripts.date-picker')
 @endsection

@@ -104,8 +104,8 @@
     </div>
 @endsection
 @section('footer')
-    @include('app.default/scripts/magic-suggest')
-    @include('app.default/scripts/date-picker')
+    @include('app.default.scripts.magic-suggest')
+    @include('app.default.scripts.date-picker')
     <script>
         $('.select-js-category').magicSuggest({
             placeholder: 'انتخاب کنید ...',
