@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
+use Imanghafoori\EloquentMockery\MockableModel;
 use Laravel\Sanctum\HasApiTokens;
 use Modules\Product\Entities\Product;
 use Modules\User\Enums\FunnelStatus;
@@ -26,7 +27,7 @@ use Modules\User\Enums\FunnelStatus;
  * @property-read FunnelStatus funnel_status
  * @property-read FunnelMeta funnel_meta
  * @property-read Badge badges
- * @property-read PersonaAnswer persona_answer
+ * @property-read PersonaAnswer user_answer
  * @property-read array persona_IDs
  * @property-read int wallet_balance
  * @property-read string gender
@@ -59,6 +60,8 @@ class User extends Authenticatable
 {
     use HasFactory;
     use HasApiTokens, HasFactory, Notifiable;
+    // for tests
+    use MockableModel;
 
     public const SYSTEM_ID = 7;
     public $timestamps = false;

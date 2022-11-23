@@ -33,7 +33,14 @@ class Attachment extends Model
     ];
 
     // Find App\Services\Attachment\Exceptions\UnableToUploadException class.
-    public static function new(?UploadedFile $attachment, $title, $currentUserId, $folder = null, $fileName = null)
+    public static function new(
+        ?UploadedFile $attachment,
+        $title,
+        $currentUserId,
+        $type = AttachmentType::ATTACHMENT,
+        $folder = null,
+        $fileName = null
+    )
     {
         if (! $attachment) {
             return;
@@ -49,7 +56,7 @@ class Attachment extends Model
                                   'url' => $uri,
                                   'size' => $attachment->getSize(),
                                   'duration' => self::getVideoDuration($path),
-                                  'type' => AttachmentType::ATTACHMENT,
+                                  'type' => $type,
                                   'created_by' => $currentUserId,
                               ]);
     }
