@@ -8,9 +8,9 @@ use App\Services\Authentication\Enums\AuthType;
 use App\Services\Authentication\Utilities\Response;
 use Illuminate\Http\Request;
 
-class AuthService extends AuthBasic implements WithOtp
+class AuthenticationService extends AuthBasic implements WithOtp
 {
-    public function __construct(private AuthType $authType)
+    public function __construct(private ?AuthType $authType = null)
     {
     }
 
@@ -37,5 +37,10 @@ class AuthService extends AuthBasic implements WithOtp
     public function verify(Request $request): Response
     {
         return (new ($this->authType->toClass()))->verify($request);
+    }
+
+    public function setAuthType(AuthType $authType): void
+    {
+        $this->authType = $authType;
     }
 }

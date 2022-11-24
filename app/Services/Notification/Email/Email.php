@@ -3,8 +3,8 @@
 namespace App\Services\Notification\Email;
 
 use App\Services\Notification\Notification;
+use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Collection;
-use Modules\User\Entities\User;
 use Illuminate\Notifications\Notification as LaravelNotification;
 use Illuminate\Support\Facades\Notification as NotificationFacade;
 

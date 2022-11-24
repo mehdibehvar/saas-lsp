@@ -285,7 +285,7 @@ class Topic extends Model
     // TODO: check permissions for topics.
     private function canOpenTopic(ProductItem $productItem, User $user): bool
     {
-        //return AuthService::isAdminUser() || Enrollment::haveAlreadyEnrolled($productItem->product, $user);
+        //return AuthenticationService::isAdminUser() || Enrollment::haveAlreadyEnrolled($productItem->product, $user);
         return false;
     }
 

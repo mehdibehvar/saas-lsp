@@ -2,6 +2,7 @@
 
 namespace Core\User\Http\Controllers\Web;
 
+use App\Services\Access\AccessService;
 use App\Utilities\Lang;
 use App\Utilities\ResponseFactory;
 use Core\User\Entities\User;
@@ -14,15 +15,15 @@ class UserRequestsController extends Controller
 {
     const PER_PAGE = 20;
 
-    public function __construct(private readonly UserService $userService,
-                                private readonly Lang        $lang)
+    public function __construct(private readonly AccessService $accessService)
     {
-        $this->userService->canWithForbiddenPage(['marketing_agent', 'marketing_manager']);
     }
 
     public function list(ListRequest $request)
     {
-        $searchKeyword = $this->lang::toEnglish($request->get('s'));
+        $this->accessService->hasRole(['marketing_agent', 'marketing_manager']);
+
+        $searchKeyword = Lang::toEnglish($request->get('s'));
 
         $userRequests = null;
         if (!empty($searchKeyword) and strlen($searchKeyword) >= 1) {

@@ -3,12 +3,13 @@
 namespace App\Services\Notification\Sms;
 
 use App\Services\Notification\Notification;
+use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Collection;
-use Modules\User\Entities\User;
+use \Illuminate\Notifications\Notification as LaravelNotification;
 
 class Sms implements Notification
 {
-    public function send(User|Collection $via, array $data = [], string $queue = null)
+    public function send(User|Collection $via, LaravelNotification $notification, string $queue = null)
     {
         // TODO: Implement send() method.
     }

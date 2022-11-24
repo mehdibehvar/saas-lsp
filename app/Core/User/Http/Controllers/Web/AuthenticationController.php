@@ -2,6 +2,7 @@
 
 namespace Core\User\Http\Controllers\Web;
 
+use App\Services\Authentication\AuthenticationService;
 use App\Services\Authentication\Enums\AuthType;
 use App\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Services\Authentication\Utilities\Response;
@@ -12,45 +13,42 @@ use Laravel\Socialite\Facades\Socialite;
 
 class AuthenticationController extends Controller
 {
-    private AuthType $authenticationMethod;
-
-    public function __construct(private readonly UserService $userService)
+    public function __construct(private readonly AuthenticationService $authenticationService)
     {
-        $this->authenticationMethod = AuthType::from(config('user.authentication_method'));
-        $this->authentication = $this->userService->setAuthenticationMethod($this->authenticationMethod)->authentication();
+        $this->authenticationService->setAuthType(AuthType::from(config('authentication_method')));
     }
 
     public function register(Request $request)
     {
-        $response = $this->authentication->register($request);
+        $response = $this->authenticationService->register($request);
 
         return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     public function login(Request $request)
     {
-        $response = $this->authentication->login($request);
+        $response = $this->authenticationService->login($request);
 
         return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     public function logout(Request $request)
     {
-        $response = $this->authentication->logout();
+        $response = $this->authenticationService->logout();
 
         return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     public function verifyOTP(Request $request)
     {
-        $response = $this->authentication->verify($request);
+        $response = $this->authenticationService->verify($request);
 
         return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     public function sendOTP(Request $request)
     {
-        $response = $this->authentication->send($request);
+        $response = $this->authenticationService->send($request);
 
         return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
@@ -83,7 +81,7 @@ class AuthenticationController extends Controller
 
     private function handleSocialCallback(Request $request, \Laravel\Socialite\Contracts\User $user): Response
     {
-        $authentication = $this->userService->setAuthenticationMethod(AuthType::SocialBased)->authentication();
+        $this->authenticationService->setAuthType(AuthType::SocialBased);
 
         $request->request->add([
             'email' => $user->getEmail(),
@@ -91,9 +89,9 @@ class AuthenticationController extends Controller
         ]);
 
         try {
-            $response = $authentication->register($request);
+            $response = $this->authenticationService->register($request);
         } catch (UserApplicationException $exception) {
-            $response = $authentication->login($request);
+            $response = $this->authenticationService->login($request);
         }
 
         return $response;
