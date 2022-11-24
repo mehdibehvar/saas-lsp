@@ -15,7 +15,7 @@
             <div class="content">
                 <div class="row row-fix-m pb-4 align-items-center">
                     <div class="col-lg-2 col-sm-3 col-6">
-                        <a href="add.php" class="btn-success sm w-100">
+                        <a href="{{ route('core-persona-add') }}" class="btn-success sm w-100">
                             <i class="si-plus-r"></i>
                             افزودن
                         </a>
