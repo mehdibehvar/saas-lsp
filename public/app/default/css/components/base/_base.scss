@@ -122,7 +122,7 @@
     }
   }
   &-sidebar{
-    height: calc(100vh - 64px);
+    height: calc(100vh - var(--navbar-height));
     padding: 8px 12px 32px 16px;
     z-index: 6;
     transition: padding-right .15s cubic-bezier(0.4,0,0.2,1), padding-left .15s cubic-bezier(0.4,0,0.2,1), opacity .15s cubic-bezier(0.4,0,0.2,1), width .15s cubic-bezier(0.4,0,0.2,1);

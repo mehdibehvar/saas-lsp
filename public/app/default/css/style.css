@@ -10021,7 +10021,7 @@ body {
   --border: transparent;
   --border-hover: white; }
 .dash-sidebar {
-  height: calc(100vh - 64px);
+  height: calc(100vh - var(--navbar-height));
   padding: 8px 12px 32px 16px;
   z-index: 6;
   transition: padding-right 0.15s cubic-bezier(0.4, 0, 0.2, 1), padding-left 0.15s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1), width 0.15s cubic-bezier(0.4, 0, 0.2, 1);
@@ -10418,13 +10418,13 @@ a.c-alert:hover {
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  gap: var(--gutter);
+  gap: calc(var(--gutter) / 2);
   flex-grow: 1;
   padding: calc(var(--gutter) * 3) calc(var(--gutter) * 2); }
   .screen-alert .icon {
     font-size: calc(var(--gutter) * 7);
     color: var(--secondary-50);
-    margin-bottom: calc(var(--gutter) * 2); }
+    margin-bottom: calc(var(--gutter) * 1); }
   .screen-alert .title {
     font-size: calc(var(--gutter) * 4);
     font-weight: 900;
