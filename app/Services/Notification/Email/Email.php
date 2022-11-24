@@ -1,8 +1,8 @@
 <?php
 
-namespace Core\Notification\Email;
+namespace App\Services\Notification\Email;
 
-use Core\Notification\Notification;
+use App\Services\Notification\Notification;
 use Illuminate\Database\Eloquent\Collection;
 use Modules\User\Entities\User;
 use Illuminate\Notifications\Notification as LaravelNotification;

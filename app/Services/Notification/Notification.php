@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Notification;
+namespace App\Services\Notification;
 
 use Illuminate\Database\Eloquent\Collection;
 use Modules\User\Entities\User;
