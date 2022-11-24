@@ -1,8 +1,8 @@
 <?php
 
+use Core\User\Http\Controllers\API\V1\UserRequestsController;
+use Core\User\Http\Controllers\API\V1\UsersController;
 use Illuminate\Support\Facades\Route;
-use Modules\User\Http\Controllers\API\V1\UserRequestsController;
-use Modules\User\Http\Controllers\API\V1\UsersController;
 
 Route::prefix('users')->group(function () {
     Route::post('verify/mobile', [UsersController::class, 'verifyMobile']);

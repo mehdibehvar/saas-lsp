@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\User\Entities;
+namespace Core\User\Entities;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,7 +10,6 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\HasApiTokens;
 use Modules\Product\Entities\Product;
-use Modules\User\Enums\FunnelStatus;
 
 /**
  * @property-read int id

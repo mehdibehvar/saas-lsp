@@ -1,9 +1,9 @@
 <?php
 
+use Core\User\Http\Controllers\Web\AuthenticationController;
+use Core\User\Http\Controllers\Web\UserRequestsController;
+use Core\User\Http\Controllers\Web\UsersController;
 use Illuminate\Support\Facades\Route;
-use Modules\User\Http\Controllers\Web\AuthenticationController;
-use Modules\User\Http\Controllers\Web\UserRequestsController;
-use Modules\User\Http\Controllers\Web\UsersController;
 
 Route::prefix('app')->group(function () {
     Route::get('users', [UsersController::class, 'list']);

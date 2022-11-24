@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\User\Events;
+namespace Core\User\Events;
 
 use Illuminate\Queue\SerializesModels;
 

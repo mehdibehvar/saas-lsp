@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\User\Entities;
+namespace Core\User\Entities;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;

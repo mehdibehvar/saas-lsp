@@ -1,17 +1,12 @@
 <?php
 
-namespace Modules\User\Http\Controllers\Web;
+namespace Core\User\Http\Controllers\Web;
 
 use App\Utilities\ResponseFactory;
-use Core\Notification\Notification;
-use Core\Notification\NotificationService;
-use Core\Notification\NotificationServiceType;
+use Core\User\Entities\Role;
+use Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\User\Entities\Role;
-use Modules\User\Entities\User;
-use modules\User\Notifications\UserRegistrationEmailNotification;
-use Services\User\UserService;
 
 class UsersController extends Controller
 {
@@ -43,12 +38,5 @@ class UsersController extends Controller
         $roles = Role::all()->pluck('name')->toArray();
         $currentUser = $this->userService->user();
         return ResponseFactory::theme('app.customers.users.index', compact('users', 'roles', 'currentUser'));
-    }
-
-    public function test()
-    {
-        $notification = new NotificationService();
-        $notification->setNotificationType(NotificationServiceType::Email->value);
-        $notification->send(User::first(), (new UserRegistrationEmailNotification([])));
     }
 }

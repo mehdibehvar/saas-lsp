@@ -1,10 +1,7 @@
 <?php
 
-namespace Modules\User\Providers;
+namespace Core\User\Providers;
 
-use Core\Notification\Notification;
-use Core\Notification\NotificationService;
-use Core\User\UserService;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
 use Modules\BPM\Entities\Task;

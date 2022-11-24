@@ -1,20 +1,17 @@
 <?php
 
-namespace Modules\User\Http\Controllers\Web;
+namespace Core\User\Http\Controllers\Web;
 
+use App\Services\Authentication\Enums\AuthType;
+use App\Services\Authentication\Exceptions\Business\UserApplicationException;
+use App\Services\Authentication\Utilities\Response;
 use App\Utilities\ResponseFactory;
-use Core\User\AuthService\AuthService;
-use Core\User\AuthService\Utilities\Response;
-use Core\User\Enums\AuthType;
-use Core\User\Exceptions\UserApplicationException;
-use Core\User\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Laravel\Socialite\Facades\Socialite;
 
 class AuthenticationController extends Controller
 {
-    private AuthService $authentication;
     private AuthType $authenticationMethod;
 
     public function __construct(private readonly UserService $userService)

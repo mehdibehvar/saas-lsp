@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\User\Entities;
+namespace Core\User\Entities;
 
 final class FunnelMeta
 {

@@ -1,18 +1,14 @@
 <?php
 
-namespace Modules\User\Http\Controllers\Web;
+namespace Core\User\Http\Controllers\Web;
 
 use App\Utilities\Lang;
 use App\Utilities\ResponseFactory;
+use Core\User\Entities\User;
+use Core\User\Entities\UserRequest;
+use Core\User\Http\Requests\Web\UserRequest\ListRequest;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Carbon;
-use Modules\User\Entities\User;
-use Modules\User\Entities\UserRequest;
-use Modules\User\Enums\UserRequestStatus;
-use Modules\User\Enums\UserRequestType;
-use Modules\User\Http\Requests\Web\UserRequest\ListRequest;
-use Services\User\UserService;
 
 class UserRequestsController extends Controller
 {
