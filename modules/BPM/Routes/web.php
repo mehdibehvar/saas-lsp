@@ -41,10 +41,10 @@ Route::prefix('bpm')->group(function () {
             return app_view('module.bpm.workflow.list');
         })->name('bpm-workflow-list');
         Route::get('/add', function () {
-            return app_view('module.bpm.workflow.add');
+            return app_view('module.bpm.workflow.form-add');
         })->name('bpm-workflow-add');
         Route::get('/{id}/edit', function () {
-            return app_view('module.bpm.workflow.edit');
+            return app_view('module.bpm.workflow.form-edit');
         })->name('bpm-workflow-edit');
     });
     Route::get('reports', function () {

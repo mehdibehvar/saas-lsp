@@ -1,0 +1,41 @@
+<div class="list-row-simple collapse collapsed m-0">
+    <input type="hidden" name="type" value="category">
+    <div class="row align-items-center">
+        <div class="col-md-3 col-sm-6">
+            <div class="input">
+                <input type="text" name="name_fa">
+                <label>نام فارسی</label>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="input">
+                <input type="text" name="name_en" class="ltr">
+                <label>نام انگلیسی</label>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="input">
+                <input type="text" name="slug" class="ltr">
+                <label>slug</label>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <select name="parent" id="">
+                <option value="">دسته مادر</option>
+                <option value="">کودک و نوجوان</option>
+            </select>
+        </div>
+        <div class="col-md-6 col-12">
+            <div class="input textarea">
+                <textarea name="content" id=""></textarea>
+                <label>توضیحات دسته بندی</label>
+            </div>
+        </div>
+        <div class="col-md-3 col-7">
+            <label><input class="switch" type="checkbox" name="is_tech"> تکنولوژی هست</label>
+        </div>
+        <div class="col-md-3 col-5">
+            <button class="w-100 btn-success" type="submit">افزودن</button>
+        </div>
+    </div>
+</div>
