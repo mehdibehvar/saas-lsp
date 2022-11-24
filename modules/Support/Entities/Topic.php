@@ -215,7 +215,7 @@ class Topic extends Model implements HasAttachmentContract
         return to_persian_date(max($this->created_at, $this->last_replied_at));
     }
 
-    public function attachment_payload(): array
+    public function attachmentPayload(): array
     {
         return [
 

@@ -4,7 +4,7 @@ namespace Core\Contracts;
 
 interface HasAttachment
 {
-    public function attachment_payload(): array;
+    public function attachmentPayload(): array;
 
     public function attachments();
 }

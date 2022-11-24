@@ -31,15 +31,7 @@ class Mentor extends Model
 {
     protected $connection = 'default';
 
-    protected $guarded = [];
-
-    protected $fillable = [
-        'user_id',
-        'entity_type',
-        'entity_id',
-        'level',
-        'is_assistant',
-    ];
+    protected $guarded = ['id'];
 
     protected $casts = [
         'level' => Level::class,
