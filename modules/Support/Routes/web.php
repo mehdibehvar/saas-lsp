@@ -10,11 +10,11 @@ use Modules\Support\Http\Controllers\Reply\VerifyReplyController;
 
 Route::prefix('support')->group(function () {
     Route::get('/', function () {
-        return app_view('module.support.list');
+        return app_view('module.support.topic.list');
     })->name('support');
     Route::get('/topic/{id}', function () {
-        return app_view('module.support.topic');
-    })->name('support-topic');
+        return app_view('module.support.topic.single');
+    })->name('support-single');
     Route::get('reports', function () {
         return app_view('module.support.reports');
     })->name('support-reports');
@@ -24,33 +24,33 @@ Route::prefix('support')->group(function () {
 });
 
 // Topic routes
-Route::prefix('app')->group(function () {
-    Route::get('support', [TopicListingController::class, 'list'])
-        ->name('support');
-
-    Route::get('support/all', [TopicListingController::class, 'all'])
-        ->name('support.all');
-
-    Route::get('topics/{id}', [SingleTopicController::class, 'single'])
-        ->name('support.single');
-
-    Route::get('topics/toggle/{id}', [SingleTopicController::class, 'toggleSubject'])
-        ->name('support.toggleSubject');
-
-    Route::get('topics/delete/{id}', [SingleTopicController::class, 'delete'])
-        ->name('support.delete');
-
-    Route::post('product-items/{id}/topics', [TopicController::class, 'open']);
-    Route::post('topic/{id}/edit', [TopicController::class, 'edit']);
-});
+//Route::prefix('app')->group(function () {
+//    Route::get('support', [TopicListingController::class, 'list'])
+//        ->name('support');
+//
+//    Route::get('support/all', [TopicListingController::class, 'all'])
+//        ->name('support.all');
+//
+//    Route::get('topics/{id}', [SingleTopicController::class, 'single'])
+//        ->name('support.single');
+//
+//    Route::get('topics/toggle/{id}', [SingleTopicController::class, 'toggleSubject'])
+//        ->name('support.toggleSubject');
+//
+//    Route::get('topics/delete/{id}', [SingleTopicController::class, 'delete'])
+//        ->name('support.delete');
+//
+//    Route::post('product-items/{id}/topics', [TopicController::class, 'open']);
+//    Route::post('topic/{id}/edit', [TopicController::class, 'edit']);
+//});
 
 // Replies routes
-Route::prefix('app')->group(function () {
-    Route::post('topics/{id}/replies', [ReplyToTopicController::class, 'reply']);
-    Route::post('reply/{id}/edit', [ReplyToTopicController::class, 'edit']);
-    Route::post('topics/delete/{id}/{reply_id}', [ReplyToTopicController::class, 'deleteReply'])
-        ->name('support.reply.delete');
-
-    Route::post('replies/{id}/rate', [RateReplyController::class, 'rate']);
-    Route::post('replies/{id}/verify', [VerifyReplyController::class, 'verify']);
-});
+//Route::prefix('app')->group(function () {
+//    Route::post('topics/{id}/replies', [ReplyToTopicController::class, 'reply']);
+//    Route::post('reply/{id}/edit', [ReplyToTopicController::class, 'edit']);
+//    Route::post('topics/delete/{id}/{reply_id}', [ReplyToTopicController::class, 'deleteReply'])
+//        ->name('support.reply.delete');
+//
+//    Route::post('replies/{id}/rate', [RateReplyController::class, 'rate']);
+//    Route::post('replies/{id}/verify', [VerifyReplyController::class, 'verify']);
+//});

@@ -442,27 +442,27 @@ function routes()
         ),
         "پشتیبانی" => array(
             ["icon" => "", "title" => "تاپیک ها", "url" => route('support')],
-            ["icon" => "", "title" => "گزارشات", "url" => "views/dashboard/support/reports"],
-            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => "views/dashboard/support/setting"]
+            ["icon" => "", "title" => "گزارشات", "url" => route('support-reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('support-setting')]
         ),
         "مارکتینگ" => array(
-            ["icon" => "", "title" => "کد تخفیف", "url" => "views/dashboard/customers/coupons"],
-            ["icon" => "", "title" => "کمپین ها", "url" => "views/dashboard/marketing/campaign"],
-            ["icon" => "", "title" => "پیج بیلدر", "url" => "views/dashboard/marketing/page-builder"],
-            ["icon" => "", "title" => "مدیریت بنرها", "url" => "views/dashboard/marketing/banners"],
-            ["icon" => "", "title" => "باشگاه مشتریان", "url" => "views/dashboard/marketing/club"],
-            ["icon" => "", "title" => "اتومیشن", "url" => "views/dashboard/marketing/automation"],
-            ["icon" => "", "title" => "لینک پرداخت مستقیم", "url" => "views/dashboard/marketing/direct-payment-link"],
-            ["icon" => "", "title" => "اطلاع رسانی", "url" => "views/dashboard/marketing/notification"],
-            ["icon" => "", "title" => "گزارشات", "url" => "views/dashboard/marketing/reports"],
-            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => "views/dashboard/marketing/setting"]
+            ["icon" => "", "title" => "کد تخفیف", "url" => route('marketing-coupons')],
+            ["icon" => "", "title" => "کمپین ها", "url" => route('marketing-campaign')],
+            ["icon" => "", "title" => "پیج بیلدر", "url" => route('marketing-page-builder')],
+            ["icon" => "", "title" => "مدیریت بنرها", "url" => route('marketing-banners')],
+            ["icon" => "", "title" => "باشگاه مشتریان", "url" => route('marketing-customer-club')],
+            ["icon" => "", "title" => "اتومیشن", "url" => route('marketing-automation')],
+            ["icon" => "", "title" => "لینک پرداخت مستقیم", "url" => ''],
+            ["icon" => "", "title" => "اطلاع رسانی", "url" => route('marketing-message-sender')],
+            ["icon" => "", "title" => "گزارشات", "url" => route('marketing-reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('marketing-setting')]
         ),
         "سفارش‌ها" => array(
-            ["icon" => "", "title" => "سبدهای خرید", "url" => "views/dashboard/baskets"],
-            ["icon" => "", "title" => "سفارشات", "url" => "views/dashboard/customers/carts"],
-            ["icon" => "", "title" => "پراداخت ها", "url" => "views/dashboard/orders/payments"],
-            ["icon" => "", "title" => "فاکتورها", "url" => "views/dashboard/orders/factors"],
-            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => "views/dashboard/orders/setting"]
+            ["icon" => "", "title" => "سبدهای خرید", "url" => route('salesflow-baskets')],
+            ["icon" => "", "title" => "سفارشات", "url" => route('salesflow-carts')],
+            ["icon" => "", "title" => "پراداخت ها", "url" => route('salesflow-payments')],
+            ["icon" => "", "title" => "گزارشات", "url" => route('salesflow-reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('salesflow-setting')]
         ),
         "مالی و حسابداری" => array(
             ["icon" => "", "title" => "حقوق کارکنان", "url" => "views/dashboard/accounting/Staff_salaries"],
