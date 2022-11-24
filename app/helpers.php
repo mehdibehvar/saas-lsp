@@ -408,9 +408,9 @@ function routes()
 {
     return array(
         "داشبورد (هسته)" => array(
-            ["icon" => "si-user-r", "title" => "کاربران", "url" => "views/dashboard/customers/users"],
-            ["icon" => "si-shield-r", "title" => "نقش ها", "url" => "views/dashboard/management/roles"],
-            ["icon" => "", "title" => "دسته بندی ها", "url" => "views/dashboard/cms/category"],
+            ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core-users-list')],
+            ["icon" => "si-shield-r", "title" => "نقش ها", "url" => route('core-roles-list')],
+            ["icon" => "si-folder-r", "title" => "دسته بندی ها", "url" => route('core-term')],
             ["icon" => "si-folder-r", "title" => "فایل منیجر", "url" => "views/dashboard/cms/media"],
             ["icon" => "si-webcam-r", "title" => "جلسات (رویدادها)", "url" => "views/dashboard/education/events"],
             ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => "views/dashboard/cms/persona"],

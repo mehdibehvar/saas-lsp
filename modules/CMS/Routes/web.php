@@ -35,3 +35,27 @@ Route::prefix('cms')->group(function () {
         return app_view('module.cms.setting');
     })->name('cms-setting');
 });
+
+
+Route::prefix('core')->group(function () {
+    Route::get('users', function () {
+        return app_view('module.core.users.list');
+    })->name('core-users-list');
+    Route::prefix('roles')->group(function () {
+        Route::get('/', function () {
+            return app_view('module.core.roles.list');
+        })->name('core-roles-list');
+        Route::get('{id}/edit', function () {
+            return app_view('module.core.roles.form-edit');
+        })->name('core-roles-edit');
+    });
+    Route::get('term', function () {
+        return app_view('module.core.term.base');
+    })->name('core-term');
+    Route::get('terms', function () {
+        return app_view('module.core.category');
+    })->name('core-category-list');
+    Route::get('setting', function () {
+        return app_view('module.core.setting');
+    })->name('core-setting');
+});
