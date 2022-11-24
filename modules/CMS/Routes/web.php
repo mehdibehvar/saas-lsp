@@ -18,10 +18,10 @@ Route::prefix('cms')->group(function () {
         Route::get('list', function () {
             return app_view('module.cms.post.list');
         })->name('cms-post-list');
-        Route::get('list/add', function () {
+        Route::get('add', function () {
             return app_view('module.cms.post.form-add');
         })->name('cms-post-add');
-        Route::get('list/{id}/edit', function () {
+        Route::get('{id}/edit', function () {
             return app_view('module.cms.post.form-edit');
         })->name('cms-post-edit');
     });
