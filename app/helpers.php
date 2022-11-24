@@ -414,9 +414,9 @@ function routes()
             ["icon" => "si-folder-r", "title" => "فایل منیجر", "url" => route('core-file-manager')],
             ["icon" => "si-webcam-r", "title" => "جلسات (رویدادها)", "url" => route('core-events-list')],
             ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core-persona-list')],
-            ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => "views/dashboard/core/action_log"],
-            ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => "views/dashboard/core/link_shorter"],
-            ["icon" => "si-calendar-dates-r", "title" => "تقویم کاری", "url" => "views/dashboard/core/work_calendar"],
+            ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => route('core-persona-action-log')],
+            ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core-persona-link-shorter')],
+            ["icon" => "si-calendar-dates-r", "title" => "تقویم کاری", route('core-persona-work-calendar')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core-reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core-setting')]
         ),

@@ -58,7 +58,6 @@ Route::prefix('core')->group(function () {
     Route::get('events', function () {
         return app_view('module.core.events.list');
     })->name('core-events-list');
-
     Route::prefix('persona')->group(function () {
         Route::get('list', function () {
             return app_view('module.core.persona.list');
@@ -70,7 +69,9 @@ Route::prefix('core')->group(function () {
             return app_view('module.core.persona.form-edit');
         })->name('core-persona-edit');
     });
-
+    Route::get('reports', function () {
+        return app_view('module.core.reports');
+    })->name('core-reports');
     Route::get('reports', function () {
         return app_view('module.core.reports');
     })->name('core-reports');
