@@ -3,7 +3,7 @@
 namespace Core\Persona\Http\Controllers\Persona;
 
 use Core\Persona\Entities\Persona;
-use Core\Persona\PersonaUtility;
+use Core\Persona\Entities\PersonaRepo;
 use Core\Persona\Validators\PersonaValidator;
 use Core\User\UserService;
 use Illuminate\Http\Request;
@@ -32,7 +32,10 @@ class EditPersonaController
         $persona = Persona::query()->findOrFail($id);
         $user = $this->userService->user();
         $data = $personaValidator->only(['name', 'description', 'is_active', 'image', 'answers']);
-        $persona = PersonaUtility::storePersona($persona, $data, $user->id);
+        $persona = PersonaRepo::store($persona, $data, $user->id);
+        if (! $persona) {
+            dd('مشکلی رخ داده است، لطفا دوباره تلاش کنید.');
+        }
 
         dd($persona);
     }

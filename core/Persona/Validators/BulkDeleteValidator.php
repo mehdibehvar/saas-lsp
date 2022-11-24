@@ -5,7 +5,7 @@ namespace Core\Persona\Validators;
 use Core\Contracts\RequestValidator;
 use Illuminate\Support\Facades\Validator;
 
-class BulkDeletePersonaValidator extends RequestValidator
+class BulkDeleteValidator extends RequestValidator
 {
 
     public function hasErrors(): bool

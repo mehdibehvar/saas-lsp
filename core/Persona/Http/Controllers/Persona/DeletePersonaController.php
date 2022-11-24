@@ -3,7 +3,7 @@
 namespace Core\Persona\Http\Controllers\Persona;
 
 use Core\Persona\Entities\Persona;
-use Core\Persona\Validators\BulkDeletePersonaValidator;
+use Core\Persona\Validators\BulkDeleteValidator;
 use Exception;
 use Illuminate\Http\Request;
 
@@ -27,7 +27,7 @@ class DeletePersonaController
     {
         // TODO: authorize
         $ids = $request->get('ids');
-        $personaValidator = BulkDeletePersonaValidator::fromRequest($request->all());
+        $personaValidator = BulkDeleteValidator::fromRequest($request->all());
         if ($personaValidator->hasErrors()) {
             return $personaValidator->errors();
         }

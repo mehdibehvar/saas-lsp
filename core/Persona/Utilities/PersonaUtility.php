@@ -1,9 +1,7 @@
 <?php
 
-namespace Core\Persona;
+namespace Core\Persona\Utilities;
 
-use Core\Attachment\Entities\Attachment;
-use Core\Persona\Entities\Persona;
 use Core\Persona\Entities\UserQuestion;
 use Core\Persona\Entities\ValueObjects\PersonaAnswers as PersonaAnswersValueObject;
 
@@ -35,24 +33,4 @@ class PersonaUtility
         return $personaAnswers;
     }
 
-    public static function storePersona(Persona $persona, array $data, $userId): Persona
-    {
-        try {
-            $persona->name = $data['name'];
-            $persona->description = $data['description'];
-            $persona->is_active = $data['is_active'];
-
-            if (($image = Attachment::new($data['image'], $persona->name, $userId)->save())) {
-                $persona->attachments()->sync($image);
-                $persona->image = $image->url;
-            }
-            // [AnswersShape(['int' => "array|string", '21' => [1,2], '34' => "descriptive text"])]
-            $persona->persona_answers = PersonaUtility::parsePersonaAnswers($data['answers']);
-            $persona->save();
-        } catch (Exception $e) {
-            dd('مشکلی رخ داده است، لطفا دوباره تلاش کنید.');
-        }
-
-        return $persona;
-    }
 }

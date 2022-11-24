@@ -2,6 +2,7 @@
 
 namespace Core\Persona\Entities;
 
+use Core\Persona\Entities\Casts\QuestionOptions;
 use Core\Persona\Enums\UserQuestionCategory;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
@@ -19,6 +20,7 @@ class UserQuestion extends Model
 
     protected $casts = [
         'category' => UserQuestionCategory::class,
+        'options' => QuestionOptions::class,
         'is_descriptive' => 'boolean',
     ];
 
@@ -32,15 +34,5 @@ class UserQuestion extends Model
     public function isDescriptive(): bool
     {
         return (bool) $this->is_descriptive;
-    }
-
-    public function setOptionsAttribute($value)
-    {
-        $this->attributes['options'] = json_encode($value);
-    }
-
-    public function getOptionsAttribute()
-    {
-        return json_decode($this->getAttribute('options'), true);
     }
 }
