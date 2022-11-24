@@ -1,0 +1,25 @@
+<?php
+
+namespace Core\Notification\Email;
+
+use Core\Notification\Notification;
+use Illuminate\Database\Eloquent\Collection;
+use Modules\User\Entities\User;
+use Illuminate\Notifications\Notification as LaravelNotification;
+use Illuminate\Support\Facades\Notification as NotificationFacade;
+
+class Email implements Notification
+{
+    private string $queueName = 'email-notification';
+    private NotificationFacade $notification;
+
+    public function __construct()
+    {
+        $this->notification = new NotificationFacade();
+    }
+
+    public function send(User|Collection $via, LaravelNotification $notification, string $queue = null)
+    {
+        $this->notification::send($via, $notification);
+    }
+}

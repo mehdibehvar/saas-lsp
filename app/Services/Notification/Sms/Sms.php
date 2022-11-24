@@ -1,0 +1,15 @@
+<?php
+
+namespace Core\Notification\Sms;
+
+use Core\Notification\Notification;
+use Illuminate\Database\Eloquent\Collection;
+use Modules\User\Entities\User;
+
+class Sms implements Notification
+{
+    public function send(User|Collection $via, array $data = [], string $queue = null)
+    {
+        // TODO: Implement send() method.
+    }
+}

@@ -10,7 +10,7 @@
     "repositories": [
         {
             "type": "path",
-            "url": "./core"
+            "url": "app/core"
         }
     ],
     "require": {
@@ -42,7 +42,7 @@
         ],
         "psr-4": {
             "App\\": "app/",
-            "Modules\\": "modules/",
+            "Modules\\": "app/Modules/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
         }
