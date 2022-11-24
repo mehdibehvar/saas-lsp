@@ -100,3 +100,19 @@ Route::prefix('okb')->group(function () {
         return app_view('module.okb.setting');
     })->name('okb-setting');
 });
+Route::prefix('me')->group(function () {
+    Route::get('profile', function () {
+        return app_view('module.me.profile.index');
+    })->name('me-profile');
+    Route::get('enrollments', function () {
+        return app_view('module.me.enrollments.list');
+    })->name('me-enrollments');
+    Route::prefix('enrollments')->group(function () {
+        Route::get('/', function () {
+            return app_view('module.me.enrollments.list');
+        })->name('me-enrollments-list');
+        Route::get('/{id}/screen', function () {
+            return app_view('module.me.enrollments.screen');
+        })->name('me-enrollments-screen');
+    });
+});

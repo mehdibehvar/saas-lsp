@@ -13,7 +13,7 @@
             <i class="icon si-dashboard"></i>
             داشبورد
         </a>
-        <a href="">
+        <a href="{{ route('me-profile') }}">
             <i class="icon si-user"></i>
             پروفایل / ویرایش
         </a>
@@ -21,7 +21,7 @@
             <i class="icon si-chart-bar"></i>
             وظایف من
         </a>
-        <a href="">
+        <a href="{{ route('me-enrollments-list') }}">
             <i class="icon si-video-queue"></i>
             دوره‌های من
         </a>
