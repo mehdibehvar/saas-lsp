@@ -1,13 +1,9 @@
 @extends('app.default.layout.base')
-@section('title', 'سبدهای خرید')
+@section('title', 'گزارشات')
 @section('content')
-    <div class="dash-content">
+    <div class="dash-content p-stable">
         <section>
-            <div class="content">
-                <h1>کار نشده</h1>
-            </div>
+            <?=SCREEN_ALERT('si-plug-slash-r','۴۰۴','صفحه مورد نظر یافت نشد') ?>
         </section>
     </div>
-@endsection
-@section('footer')
 @endsection
