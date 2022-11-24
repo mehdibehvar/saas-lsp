@@ -411,13 +411,14 @@ function routes()
             ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core-users-list')],
             ["icon" => "si-shield-r", "title" => "نقش ها", "url" => route('core-roles-list')],
             ["icon" => "si-folder-r", "title" => "دسته بندی ها", "url" => route('core-term')],
-            ["icon" => "si-folder-r", "title" => "فایل منیجر", "url" => "views/dashboard/cms/media"],
-            ["icon" => "si-webcam-r", "title" => "جلسات (رویدادها)", "url" => "views/dashboard/education/events"],
+            ["icon" => "si-folder-r", "title" => "فایل منیجر", "url" => route('core-file-manager')],
+            ["icon" => "si-webcam-r", "title" => "جلسات (رویدادها)", "url" => route('core-events-list')],
             ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => "views/dashboard/cms/persona"],
             ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => "views/dashboard/core/action_log"],
             ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => "views/dashboard/core/link_shorter"],
             ["icon" => "si-calendar-dates-r", "title" => "تقویم کاری", "url" => "views/dashboard/core/work_calendar"],
-            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => "views/dashboard/setting"]
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core-reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core-setting')]
         ),
         "وبلاگ" => array(
             ["icon" => "", "title" => "مقالات", "url" => route('cms-post-list')],

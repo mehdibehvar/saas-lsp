@@ -52,9 +52,28 @@ Route::prefix('core')->group(function () {
     Route::get('term', function () {
         return app_view('module.core.term.base');
     })->name('core-term');
-    Route::get('terms', function () {
-        return app_view('module.core.category');
-    })->name('core-category-list');
+    Route::get('file-manager', function () {
+        return app_view('module.core.file-manager.list');
+    })->name('core-file-manager');
+    Route::get('events', function () {
+        return app_view('module.core.events.list');
+    })->name('core-events-list');
+
+    Route::prefix('persona')->group(function () {
+        Route::get('list', function () {
+            return app_view('module.core.persona.list');
+        })->name('core-persona-list');
+        Route::get('add', function () {
+            return app_view('module.core.persona.form-add');
+        })->name('core-persona-add');
+        Route::get('{id}/edit', function () {
+            return app_view('module.core.persona.form-edit');
+        })->name('core-persona-edit');
+    });
+
+    Route::get('reports', function () {
+        return app_view('module.core.reports');
+    })->name('core-reports');
     Route::get('setting', function () {
         return app_view('module.core.setting');
     })->name('core-setting');
