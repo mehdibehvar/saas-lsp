@@ -1,5 +1,5 @@
 @extends('app.default.layout.base')
-@section('title', 'لیست مقالات')
+@section('title', 'مقالات')
 @section('content')
     <div class="dash-content">
         <section>
@@ -144,15 +144,7 @@
                 </div>
                 <div class="row row-fix-m">
                     <div class="col-12 pt-4">
-                        <div class="pagination">
-                            <span><?= PERSIAN_NUMBER(rand(100, 300)) . ' مورد' ?></span>
-                            <a href="#" class="si-chevrons-right-r"></a>
-                            <a href="#" class="si-chevron-right-r"></a>
-                            <input type="text" value="<?= PERSIAN_NUMBER(rand(1, 5)) ?>">
-                            <span><?= 'از ' . PERSIAN_NUMBER(rand(7, 35)) ?></span>
-                            <a href="#" class="si-chevron-left-r"></a>
-                            <a href="#" class="si-chevrons-left-r"></a>
-                        </div>
+                        @include('app.default.components.general.pagination')
                     </div>
                 </div>
             </div>
@@ -290,6 +282,8 @@
             </div>
         </section>
     </div>
+@endsection
+@section('modal')
     @include('app.default.module.cms.post.partials.post-delete-modal')
 @endsection
 @section('footer')

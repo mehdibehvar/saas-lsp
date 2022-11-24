@@ -534,3 +534,12 @@ function COLOR_MAKER_LIGHT()
 {
     return "hsl(" . rand(0, 359) . ",50%,87%)";
 }
+
+function SCREEN_ALERT($icon, $title, $text)
+{
+    return '<div class="screen-alert">
+                <i class="'.$icon.' icon"></i>
+                <h1 class="title">'.$title.'</h1>
+                <p class="text">'.$text.'</p>
+            </div>';
+}
