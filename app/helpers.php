@@ -414,9 +414,9 @@ function routes()
             ["icon" => "si-folder-r", "title" => "فایل منیجر", "url" => route('core-file-manager')],
             ["icon" => "si-webcam-r", "title" => "جلسات (رویدادها)", "url" => route('core-events-list')],
             ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core-persona-list')],
-            ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => route('core-persona-action-log')],
-            ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core-persona-link-shorter')],
-            ["icon" => "si-calendar-dates-r", "title" => "تقویم کاری", route('core-persona-work-calendar')],
+            ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => route('core-action-log')],
+            ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core-link-shorter')],
+            ["icon" => "si-calendar-dates-r", "title" => "تقویم کاری", "url" => route('core-work-calendar')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core-reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core-setting')]
         ),
@@ -472,9 +472,9 @@ function routes()
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('accounting-setting')]
         ),
         "پایگاه دانش سازمان" => array(
-            ["icon" => "", "title" => "پایگاه دانش", "url" => "kbo"],
-            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => "kbo/reports"],
-            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => "kbo/setting"]
+            ["icon" => "", "title" => "پایگاه دانش", "url" => route('okb')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('okb-reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('okb-setting')]
         ),
         "منابع انسانی" => array(
             ["icon" => "", "title" => "چارت سازمانی", "url" => route('hr-organizational-chart')],

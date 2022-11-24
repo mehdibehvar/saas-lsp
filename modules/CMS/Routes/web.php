@@ -72,10 +72,31 @@ Route::prefix('core')->group(function () {
     Route::get('reports', function () {
         return app_view('module.core.reports');
     })->name('core-reports');
+    Route::get('action-log', function () {
+        return app_view('module.core.action-log');
+    })->name('core-action-log');
+    Route::get('link-shorter', function () {
+        return app_view('module.core.link-shorter');
+    })->name('core-link-shorter');
+    Route::get('work-calendar', function () {
+        return app_view('module.core.work-calendar');
+    })->name('core-work-calendar');
     Route::get('reports', function () {
         return app_view('module.core.reports');
     })->name('core-reports');
     Route::get('setting', function () {
         return app_view('module.core.setting');
     })->name('core-setting');
+});
+
+Route::prefix('okb')->group(function () {
+    Route::get('/', function () {
+        return app_view('module.okb.list');
+    })->name('okb');
+    Route::get('reports', function () {
+        return app_view('module.okb.reports');
+    })->name('okb-reports');
+    Route::get('setting', function () {
+        return app_view('module.okb.setting');
+    })->name('okb-setting');
 });
