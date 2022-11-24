@@ -115,4 +115,7 @@ Route::prefix('me')->group(function () {
             return app_view('module.me.enrollments.screen');
         })->name('me-enrollments-screen');
     });
+    Route::get('income', function () {
+        return app_view('module.me.income.list');
+    })->name('me-income');
 });

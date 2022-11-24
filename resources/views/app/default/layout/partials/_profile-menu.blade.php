@@ -31,7 +31,7 @@
             <i class="icon si-invoice"></i>
             فاکتورهای مالی
         </a>
-        <a href="">
+        <a href="{{ route('me-income') }}">
             <i class="icon si-chart-column"></i>
             درآمدهای من
         </a>
