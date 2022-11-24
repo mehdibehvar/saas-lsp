@@ -4,14 +4,13 @@ namespace Modules\User\Entities;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
-use Imanghafoori\EloquentMockery\MockableModel;
 use Laravel\Sanctum\HasApiTokens;
 use Modules\Product\Entities\Product;
 use Modules\User\Enums\FunnelStatus;
+use Modules\User\Entities\Casts\UserAnswers;
 
 /**
  * @property-read int id
@@ -27,8 +26,8 @@ use Modules\User\Enums\FunnelStatus;
  * @property-read FunnelStatus funnel_status
  * @property-read FunnelMeta funnel_meta
  * @property-read Badge badges
- * @property-read PersonaAnswer user_answer
- * @property-read array persona_IDs
+ * @property UserAnswers $user_answer
+ * @property array $persona_match
  * @property-read int wallet_balance
  * @property-read string gender
  * @property-read Carbon birth_date
@@ -67,6 +66,10 @@ class User extends Authenticatable
     protected $primaryKey = 'id';
     protected $dates = [
         'user_registered'
+    ];
+
+    protected $casts = [
+        'user_answer' => UserAnswers::class,
     ];
 
     protected static function newFactory()

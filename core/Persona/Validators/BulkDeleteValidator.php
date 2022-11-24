@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\Validator;
 
 class BulkDeleteValidator extends RequestValidator
 {
-
     public function hasErrors(): bool
     {
         $validation = Validator::make($this->requestData, [

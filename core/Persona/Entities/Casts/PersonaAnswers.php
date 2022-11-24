@@ -2,7 +2,7 @@
 
 namespace Core\Persona\Entities\Casts;
 
-use Core\Persona\Entities\ValueObjects\PersonaAnswers as PersonaAnswersValueObject;
+use Modules\User\Entities\ValueObjects\UserAnswers as PersonaAnswersValueObject;
 use http\Exception\InvalidArgumentException;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 
@@ -14,9 +14,7 @@ class PersonaAnswers implements CastsAttributes
 
         return new PersonaAnswersValueObject(
             $persona_answers['persona']['answers'] ?? null,
-            $persona_answers['persona']['match_percent'] ?? null,
             $persona_answers['mbti']['answers'] ?? null,
-            $persona_answers['mbti']['match_percent'] ?? null,
         );
     }
 
@@ -29,11 +27,9 @@ class PersonaAnswers implements CastsAttributes
         return json_encode([
                                'persona' => [
                                    'answers' => $value->personaAnswers,
-                                   'match_percent' => $value->personaMatchPercent,
                                ],
                                'mbti' => [
                                    'answers' => $value->mbtiAnswers,
-                                   'match_percent' => $value->mbtiMatchPercent,
                                ],
                            ], JSON_UNESCAPED_UNICODE);
     }

@@ -4,7 +4,6 @@ namespace Core\Persona\Http\Controllers\Persona;
 
 use Core\Persona\Entities\Persona;
 use Core\Persona\Entities\PersonaRepo;
-use Core\Persona\Utilities\PersonaUtility;
 use Core\Persona\Validators\PersonaValidator;
 use Core\User\UserService;
 use Illuminate\Http\Request;

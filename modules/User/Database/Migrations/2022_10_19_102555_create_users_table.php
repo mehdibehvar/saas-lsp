@@ -27,7 +27,7 @@ return new class extends Migration {
             $table->json('funnel_meta')->nullable();
             $table->json('badges')->nullable();
             $table->json('user_answers')->nullable();
-            $table->json('persona_ids')->nullable();
+            $table->json('persona_match')->nullable();
             $table->unsignedBigInteger('wallet_balance')->default(0);
             $table->enum('gender', ['m', 'f', 'n'])->nullable();
             $table->date('birth_date')->nullable();

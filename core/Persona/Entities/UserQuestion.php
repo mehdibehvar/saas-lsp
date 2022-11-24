@@ -31,6 +31,27 @@ class UserQuestion extends Model
             ->get();
     }
 
+    public static function getMbtiQuestions(): Collection|array
+    {
+        return self::query()
+            ->where('category', '=', UserQuestionCategory::MBTI)
+            ->get();
+    }
+
+    public static function getCountPersonaQuestions(): int
+    {
+        return self::query()
+            ->where('category', '=', UserQuestionCategory::PERSONA)
+            ->count();
+    }
+
+    public static function getCountMbtiQuestions(): int
+    {
+        return self::query()
+            ->where('category', '=', UserQuestionCategory::MBTI)
+            ->count();
+    }
+
     public function isDescriptive(): bool
     {
         return (bool) $this->is_descriptive;

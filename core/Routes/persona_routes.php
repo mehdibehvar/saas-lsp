@@ -1,6 +1,7 @@
 <?php
 
 use Core\Persona\Http\Controllers\Persona\CreatePersonaController;
+use Core\Persona\Http\Controllers\PersonaQuizController;
 use Core\Persona\Http\Controllers\UserQuestions\CreateUserQuestionController;
 use Core\Persona\Http\Controllers\Persona\DeletePersonaController;
 use Core\Persona\Http\Controllers\UserQuestions\DeleteUserQuestionController;
@@ -48,4 +49,11 @@ Route::prefix('app/questions')->group(function () {
         ->name('persona.delete');
     Route::post('bulk/delete', [DeletePersonaController::class, 'bulkDelete'])
         ->name('persona.bulkDelete');
+});
+
+Route::prefix('app/quizzes')->group(function () {
+    Route::get('persona', [PersonaQuizController::class, 'show'])
+        ->name('quiz.participate');
+    Route::post('persona', [PersonaQuizController::class, 'store'])
+        ->name('quiz.participate');
 });
