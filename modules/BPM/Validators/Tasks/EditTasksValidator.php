@@ -4,7 +4,7 @@ namespace Modules\BPM\Validators\Tasks;
 
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Validator;
-use Services\Contracts\EntityValidator;
+use Core\Contracts\EntityValidator;
 
 class EditTasksValidator extends EntityValidator
 {

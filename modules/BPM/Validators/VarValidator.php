@@ -3,7 +3,7 @@
 namespace Modules\BPM\Validators;
 
 use Illuminate\Support\Facades\Validator;
-use Services\Contracts\EntityValidator;
+use Core\Contracts\EntityValidator;
 
 class VarValidator extends EntityValidator
 {

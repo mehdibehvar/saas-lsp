@@ -6,7 +6,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Validator;
 use Modules\BPM\DTOs\NewSubTaskDTO;
 use Modules\BPM\Enums\SubTaskType;
-use Services\Contracts\EntityValidator;
+use Core\Contracts\EntityValidator;
 
 class NewTaskActionValidator extends EntityValidator
 {

@@ -4,7 +4,7 @@ namespace Modules\BPM\Validators\Workflow;
 
 use Modules\BPM\Enums\ActionType;
 use Modules\BPM\Enums\EventType;
-use Services\Contracts\EntityValidator;
+use Core\Contracts\EntityValidator;
 
 class CreateActionVlidator extends EntityValidator
 {
