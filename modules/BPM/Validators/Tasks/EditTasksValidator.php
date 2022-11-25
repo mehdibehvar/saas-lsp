@@ -4,9 +4,9 @@ namespace Modules\BPM\Validators\Tasks;
 
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Validator;
-use Services\Contracts\RequestValidator;
+use Services\Contracts\EntityValidator;
 
-class EditTasksValidator extends RequestValidator
+class EditTasksValidator extends EntityValidator
 {
     public function hasErrors(): bool
     {

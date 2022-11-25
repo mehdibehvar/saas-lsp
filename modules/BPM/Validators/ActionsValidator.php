@@ -6,9 +6,9 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Validator;
 use Modules\BPM\Enums\ActionType;
 use Modules\BPM\Enums\TaskPriority;
-use Services\Contracts\RequestValidator;
+use Services\Contracts\EntityValidator;
 
-class ActionsValidator extends RequestValidator
+class ActionsValidator extends EntityValidator
 {
     public function hasErrors(): bool
     {

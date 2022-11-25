@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Core\Services\Attachment;
+namespace Core\Attachment;
 
 class AttachmentHelper
 {

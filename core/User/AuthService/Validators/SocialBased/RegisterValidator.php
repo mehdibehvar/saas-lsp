@@ -2,9 +2,9 @@
 
 namespace Core\User\AuthService\Validators\SocialBased;
 
-use Core\Contracts\RequestValidator;
+use Core\Contracts\EntityValidator;
 
-class RegisterValidator extends RequestValidator
+class RegisterValidator extends EntityValidator
 {
     public function hasErrors(): bool
     {

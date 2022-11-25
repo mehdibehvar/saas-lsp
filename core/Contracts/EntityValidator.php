@@ -1,0 +1,90 @@
+<?php
+
+namespace Core\Contracts;
+
+use Core\Contracts\Exceptions\ValidateException;
+use Illuminate\Support\Facades\Validator;
+
+abstract class EntityValidator
+{
+    protected array $requestData = [];
+
+    protected array $errors = [];
+
+    protected Validator $validator;
+
+    public function __construct()
+    {
+        $this->validator = new Validator;
+    }
+
+    abstract public function rules(): array;
+
+    public static function validateOrFail($data)
+    {
+        $validator = new static;
+        $validator->requestData = $data;
+
+        $validation = $validator->validator::make($validator->requestData, $validator->rules(), $validator->messages(), $validator->attributes());
+        $validator->errors += $validation->errors()->all();
+
+        if ($validation->fails() || $validator->hasCustomError()) {
+            $validator->failValidation();
+        }
+
+        return $validator;
+    }
+
+    public function hasCustomError(): bool
+    {
+        return false;
+    }
+
+    public function messages(): array
+    {
+        return [];
+    }
+
+    public function attributes(): array
+    {
+        return [];
+    }
+
+    public function setError($errorMessage)
+    {
+        $this->errors[] = $errorMessage;
+    }
+
+    public function all(): array
+    {
+        return $this->requestData;
+    }
+
+    public function get(string $key): mixed
+    {
+        return $this->requestData[$key] ?? null;
+    }
+
+    public function only(array $keys): array
+    {
+        $data = [];
+
+        foreach ($this->requestData as $key => $value) {
+            if (in_array($key, $keys)) {
+                $data[$key] = $value;
+            }
+        }
+
+        return $data;
+    }
+
+    public function errors(): array
+    {
+        return $this->errors;
+    }
+
+    public function failValidation(): void
+    {
+        throw new ValidateException($this->errors());
+    }
+}

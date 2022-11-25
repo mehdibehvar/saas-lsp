@@ -3,9 +3,9 @@
 namespace Modules\BPM\Validators;
 
 use Illuminate\Support\Facades\Validator;
-use Services\Contracts\RequestValidator;
+use Services\Contracts\EntityValidator;
 
-class VarValidator extends RequestValidator
+class VarValidator extends EntityValidator
 {
     private string $validation = '';
     private array $validValidationItems = [
