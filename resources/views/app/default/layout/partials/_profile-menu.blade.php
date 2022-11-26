@@ -11,7 +11,7 @@
             </div>
         </a>
         <div class="separator"></div>
-        <a href="{{ route('bi-subscriber') }}">
+        <a href="{{ route('dashboard-subscriber') }}">
             <i class="icon si-dashboard"></i>
             داشبورد
         </a>
