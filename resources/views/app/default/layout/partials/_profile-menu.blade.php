@@ -19,7 +19,7 @@
             <i class="icon si-chart-bar"></i>
             وظایف من
         </a>
-        <a href="{{ route('me-enrollments-list') }}">
+        <a href="{{ route('me-enrollment-list') }}">
             <i class="icon si-video-queue"></i>
             دوره‌های من
         </a>
@@ -31,7 +31,7 @@
             <i class="icon si-invoice"></i>
             فاکتورهای مالی
         </a>
-        <a href="{{ route('me-income') }}">
+        <a href="{{ route('me-income-list') }}">
             <i class="icon si-chart-column"></i>
             درآمدهای من
         </a>

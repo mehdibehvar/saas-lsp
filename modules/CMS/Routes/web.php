@@ -137,20 +137,21 @@ Route::prefix('okb')->group(function () {
 
 Route::prefix('me')->group(function () {
     Route::get('profile', function () {
-        return app_view('module.me.profile.index');
+        return app_view('module.me.profile.base');
     })->name('me-profile');
-    Route::get('enrollments', function () {
-        return app_view('module.me.enrollments.list');
-    })->name('me-enrollments');
-    Route::prefix('enrollments')->group(function () {
-        Route::get('/', function () {
-            return app_view('module.me.enrollments.list');
-        })->name('me-enrollments-list');
-        Route::get('/{id}/screen', function () {
-            return app_view('module.me.enrollments.screen');
-        })->name('me-enrollments-screen');
-    });
-    Route::get('income', function () {
+});
+
+Route::prefix('me/enrollment')->group(function () {
+    Route::get('list', function () {
+        return app_view('module.me.enrollment.list');
+    })->name('me-enrollment-list');
+    Route::get('/{id}/screen', function () {
+        return app_view('module.me.enrollment.screen');
+    })->name('me-enrollment-screen');
+});
+
+Route::prefix('me/income')->group(function () {
+    Route::get('list', function () {
         return app_view('module.me.income.list');
-    })->name('me-income');
+    })->name('me-income-list');
 });

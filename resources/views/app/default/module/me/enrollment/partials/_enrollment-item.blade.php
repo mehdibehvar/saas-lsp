@@ -1,5 +1,5 @@
 <div class="col-xl-4 col-md-6">
-    <a href="product.php" class="card-course" style="--theme: <?=COLOR_MAKER() ?>">
+    <a href="{{ route('me-enrollment-screen', rand(1,100)) }}" class="card-course" style="--theme: <?=COLOR_MAKER() ?>">
                             <span class="text">
                                 <span class="title lg"><?=FAKER('course') ?></span>
                             <small class="subtitle"><?='مدرس: '.FAKER('full_name') ?></small>

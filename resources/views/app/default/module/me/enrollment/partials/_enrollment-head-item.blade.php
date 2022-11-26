@@ -1,4 +1,4 @@
-<a href="#" class="flex-wrap">
+<a href="{{ route('me-enrollment-screen', rand(1,100)) }}" class="flex-wrap">
     <i class="icon si-play-circle-r"></i>
     <span><?=FAKER('lesson')?></span>
     <span class="info w-100 w-lg-fit">
