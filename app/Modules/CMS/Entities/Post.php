@@ -2,8 +2,9 @@
 
 namespace Modules\CMS\Entities;
 
-use Illuminate\Database\Eloquent\Model;
+use Core\Term\Entities\Term;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Post extends Model
 {

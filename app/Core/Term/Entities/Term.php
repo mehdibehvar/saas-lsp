@@ -1,9 +1,10 @@
 <?php
 
-namespace Modules\CMS\Entities;
+namespace Core\Term\Entities;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Modules\CMS\Entities\Post;
 
 class Term extends Model
 {
@@ -13,7 +14,7 @@ class Term extends Model
 
     protected static function newFactory()
     {
-        return \Modules\CMS\Database\factories\TermFactory::new();
+        return \Core\Database\factories\TermFactory::new();
     }
 
     public function posts()

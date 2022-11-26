@@ -4,9 +4,8 @@ namespace Modules\CMS\Database\Seeders;
 
 ini_set('memory_limit', '-1');
 
-use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
-use Modules\User\Entities\User;
+use Illuminate\Database\Seeder;
 
 class CMSDatabaseSeeder extends Seeder
 {
@@ -20,7 +19,6 @@ class CMSDatabaseSeeder extends Seeder
         Model::unguard();
 
         $this->call([
-            TermTableSeeder::class,
             PostTableSeeder::class,
         ]);
     }

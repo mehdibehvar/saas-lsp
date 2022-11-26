@@ -1,12 +1,12 @@
 <?php
 
-namespace Modules\CMS\Http\Controllers\Web;
+namespace Core\Term\Http\Controllers\Web;
 
+use Core\Term\Entities\Term;
+use Core\Term\Enums\TermType;
+use Core\Term\Http\Requests\Web\StoreTagRequest;
+use Core\Term\Http\Requests\Web\UpdateTagRequest;
 use Illuminate\Routing\Controller;
-use Modules\CMS\Entities\Term;
-use Modules\CMS\Enums\TermType;
-use Modules\CMS\Http\Requests\Web\StoreTagRequest;
-use Modules\CMS\Http\Requests\Web\UpdateTagRequest;
 
 class TermTagsController extends Controller
 {

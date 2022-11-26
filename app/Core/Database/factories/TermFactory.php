@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\CMS\Database\factories;
+namespace Core\Database\factories;
 
+use Core\Term\Enums\TermType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
-use Modules\CMS\Enums\TermType;
 
 class TermFactory extends Factory
 {
@@ -13,7 +13,7 @@ class TermFactory extends Factory
      *
      * @var string
      */
-    protected $model = \Modules\CMS\Entities\Term::class;
+    protected $model = \Core\Term\Entities\Term::class;
 
     /**
      * Define the model's default state.

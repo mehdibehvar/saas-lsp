@@ -37,6 +37,7 @@ class RouteServiceProvider extends ServiceProvider
                 ->group(base_path('routes/web.php'));
 
             $this->registerUserCoreRoutes();
+            $this->registerTermCoreRoutes();
         });
     }
 
@@ -59,5 +60,11 @@ class RouteServiceProvider extends ServiceProvider
 
         Route::middleware('api')
             ->group(app_path('Core/User/Routes/api/v1.php'));
+    }
+
+    private function registerTermCoreRoutes()
+    {
+        Route::middleware('web')
+            ->group(app_path('Core/Term/Routes/web.php'));
     }
 }

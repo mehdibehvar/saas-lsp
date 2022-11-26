@@ -1,12 +1,12 @@
 <?php
 
-namespace Modules\CMS\Http\Controllers\Web;
+namespace Core\Term\Http\Controllers\Web;
 
+use Core\Term\Entities\Term;
+use Core\Term\Enums\TermType;
+use Core\Term\Http\Requests\Web\StoreCategoryRequest;
+use Core\Term\Http\Requests\Web\UpdateCategoryRequest;
 use Illuminate\Routing\Controller;
-use Modules\CMS\Entities\Term;
-use Modules\CMS\Enums\TermType;
-use Modules\CMS\Http\Requests\Web\StoreCategoryRequest;
-use Modules\CMS\Http\Requests\Web\UpdateCategoryRequest;
 
 class TermCategoriesController extends Controller
 {

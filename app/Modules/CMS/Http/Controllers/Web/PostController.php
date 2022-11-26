@@ -2,12 +2,12 @@
 
 namespace Modules\CMS\Http\Controllers\Web;
 
+use Core\Term\Enums\TermType;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Modules\CMS\Entities\Post;
 use Modules\CMS\Enums\PostStatus;
-use Modules\CMS\Enums\TermType;
 use Modules\CMS\Http\Requests\Web\StorePostRequest;
 use Modules\CMS\Http\Requests\Web\UpdatePostRequest;
 

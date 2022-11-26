@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\CMS\Http\Requests\Web;
+namespace Core\Term\Http\Requests\Web;
 
+use Core\Term\Enums\TermType;
 use Illuminate\Validation\Rule;
-use Modules\CMS\Enums\TermType;
 
 class StoreTagRequest extends StoreCategoryRequest
 {
