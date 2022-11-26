@@ -709,6 +709,6 @@
 </div>
 @endsection
 @section('footer')
-@include('app-script::magic-suggest')
-@include('app-script::date-picker')
+@include('AppScript::magic-suggest')
+@include('AppScript::date-picker')
 @endsection

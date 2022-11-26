@@ -16,7 +16,7 @@
                         <span class="title">برچسب‌ها</span>
                     </div>
                 </a>
-                @include('app-component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
+                @include('AppComponent::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
             </div>
             @relativeInclude('list-categories')
             @relativeInclude('list-tags')

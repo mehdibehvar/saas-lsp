@@ -53,7 +53,7 @@
     </div>
 @endsection
 @section('footer')
-    @include('app-script::magic-suggest')
+    @include('AppScript::magic-suggest')
     <script>
         $('.select-js-can-create-tasks').magicSuggest({
             placeholder: 'افراد مورد نظر را انتخاب کنید ...',

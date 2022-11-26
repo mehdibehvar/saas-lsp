@@ -1,5 +1,5 @@
 <!-- Multiple quill editor in one page -->
-@include('app-script::highlight')
+@include('AppScript::highlight')
 <link href="<?=app_asset_url('js/plugins/quill/quill.snow.css')?>" rel="stylesheet">
 <script src="<?=app_asset_url('js/plugins/quill/quill.min.js')?>"></script>
 

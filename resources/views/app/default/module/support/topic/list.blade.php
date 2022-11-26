@@ -4,7 +4,7 @@
     <div class="dash-content">
         <section>
             <div class="header row">
-                @include('app-component::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-sm-1 col-2','input_class' => ''])
+                @include('AppComponent::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-sm-1 col-2','input_class' => ''])
                 <div class="col-10 ltr d-flex d-sm-none">
                     <button class="btn-circle sm si-filter-2 filter-btn"></button>
                 </div>
@@ -36,7 +36,7 @@
     </div>
 @endsection
 @section('footer')
-    @include('app-script::magic-suggest')
+    @include('AppScript::magic-suggest')
     <script>
         $('.select-js-filter').magicSuggest({
             placeholder: 'فیلتر دوره',

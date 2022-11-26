@@ -4,7 +4,7 @@
     <div class="dash-content">
         <section>
             <div class="header row">
-                @include('app-component::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-3','input_class' => ''])
+                @include('AppComponent::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-3','input_class' => ''])
                 <div class="col-9 d-flex d-lg-none me-auto ltr">
                     <button class="btn-circle sm si-filter-2 filter-btn"></button>
                 </div>
@@ -62,7 +62,7 @@
                                 <small class="title"><?=FAKER('date') ?></small>
                             </div>
                         </div>
-                        @include('app-component::progress-circle', ['percent' => '25'])
+                        @include('AppComponent::progress-circle', ['percent' => '25'])
                         <span class="title text-success d-none d-md-flex">فعال</span>
                         <a href="" class="row-icon btn-circle sm si-user-arrow-right" title="<?='ورود به اکانت '.FAKER('full_name') ?>"></a>
                         <a href="" class="row-icon active btn-circle sm si-info"></a>
@@ -209,7 +209,7 @@
     @relativeInclude('partials._modal-add-free-registration')
 @endsection
 @section('footer')
-    @include('app-script::magic-suggest')
+    @include('AppScript::magic-suggest')
     <script>
         $('.select-js-course-header').magicSuggest({
             placeholder: 'دوره‌ها...',

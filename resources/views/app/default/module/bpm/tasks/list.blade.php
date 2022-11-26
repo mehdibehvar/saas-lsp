@@ -4,7 +4,7 @@
     <div class="dash-content">
         <section>
             <div class="header row align-items-start">
-                @include('app-component::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-sm-1 col-2','input_class' => ''])
+                @include('AppComponent::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-sm-1 col-2','input_class' => ''])
                 <div class="col-2 d-flex d-xl-none">
                     <button class="btn-circle sm si-filter-2 filter-btn"></button>
                 </div>
@@ -519,8 +519,8 @@
     @relativeInclude('partials._modal-add-task')
 @endsection
 @section('footer')
-    @include('app-script::date-picker')
-    @include('app-script::magic-suggest')
+    @include('AppScript::date-picker')
+    @include('AppScript::magic-suggest')
     <script>
         $('.select-js-new-task-modal-course').magicSuggest({
             placeholder: 'انتخاب کنید ...',

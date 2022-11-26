@@ -281,7 +281,7 @@
     </div>
 @endsection
 @section('footer')
-    @include('app-script::magic-suggest')
+    @include('AppScript::magic-suggest')
     <script>
         $('.select-js-filter').magicSuggest({
             placeholder: 'انتخاب نقش کاربری...',

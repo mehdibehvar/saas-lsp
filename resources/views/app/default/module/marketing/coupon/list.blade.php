@@ -4,7 +4,7 @@
     <div class="dash-content">
         <section>
             <div class="header row">
-                @include('app-component::search-box', ['parent_class' => 'col-xxl-3 col-sm-4 col-8','input_class' => ''])
+                @include('AppComponent::search-box', ['parent_class' => 'col-xxl-3 col-sm-4 col-8','input_class' => ''])
                 <div class="col-4 ltr me-auto">
                     <a href="" class="btn-circle sm si-plus-square"></a>
                 </div>
@@ -87,8 +87,8 @@
     @relativeInclude('partials._modal-add-coupon')
 @endsection
 @section('footer')
-    @include('app-script::date-picker')
-    @include('app-script::magic-suggest')
+    @include('AppScript::date-picker')
+    @include('AppScript::magic-suggest')
     <script>
         $('.select-js-courses').magicSuggest({
             placeholder: 'انتخاب کنید ...',

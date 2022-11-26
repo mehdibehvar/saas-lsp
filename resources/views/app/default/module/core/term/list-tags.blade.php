@@ -19,7 +19,7 @@
             <button class="w-100 btn-outline-danger sm">اجرا</button>
         </div>
         <div class="col-xxl-7 col-lg-6 d-none d-lg-flex">
-            @include('app-component::mini-pagination')
+            @include('AppComponent::mini-pagination')
         </div>
     </div>
     @relativeInclude('partials._form-add-tag')
@@ -52,7 +52,7 @@
     </div>
     <div class="row row-fix-m">
         <div class="col-12 pt-4">
-            @include('app-component::pagination')
+            @include('AppComponent::pagination')
         </div>
     </div>
 </div>

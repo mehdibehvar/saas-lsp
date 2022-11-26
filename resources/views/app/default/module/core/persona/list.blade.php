@@ -10,7 +10,7 @@
                         <span class="title">پرسونا</span>
                     </div>
                 </div>
-                @include('app-component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
+                @include('AppComponent::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
             </div>
             <div class="content">
                 <div class="row row-fix-m pb-4 align-items-center">
@@ -33,7 +33,7 @@
                         <button class="w-100 btn-outline-danger sm">اجرا</button>
                     </div>
                     <div class="col-xl-7 col-lg-6 d-none d-lg-flex">
-                        @include('app-component::mini-pagination')
+                        @include('AppComponent::mini-pagination')
                     </div>
                 </div>
                 <div class="row mx-0">
@@ -46,7 +46,7 @@
                 </div>
                 <div class="row row-fix-m">
                     <div class="col-12 pt-4">
-                        @include('app-component::pagination')
+                        @include('AppComponent::pagination')
                     </div>
                 </div>
             </div>

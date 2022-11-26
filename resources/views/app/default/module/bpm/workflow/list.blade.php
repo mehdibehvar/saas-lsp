@@ -11,7 +11,7 @@
                         <span class="d-none d-sm-inline position-relative end-neg-4">فرآیند جدید</span>
                     </a>
                 </div>
-                @include('app-component::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-2','input_class' => ''])
+                @include('AppComponent::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-2','input_class' => ''])
             </div>
             <div class="content">
                 @for($i=1;$i<=4;$i++)
