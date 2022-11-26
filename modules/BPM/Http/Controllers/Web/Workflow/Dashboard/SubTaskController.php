@@ -25,10 +25,7 @@ class SubTaskController extends Controller
 
     public function create(Request $request, Task $task)
     {
-        $actionsValidator = ActionsValidator::fromRequest($request->all());
-        if ($actionsValidator->hasErrors()) {
-            return $actionsValidator->errors();
-        }
+        $actionsValidator = ActionsValidator::validateOrFail($request->all());
 
         $owner = $this->userService->user();
         $workflow = Workflow::find($actionsValidator->get('workflow'));
