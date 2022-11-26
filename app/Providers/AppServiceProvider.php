@@ -2,7 +2,7 @@
 
 namespace App\Providers;
 
-use App\Services\Validation\Validation;
+use App\Services\Authentication\CustomRequestValidation;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -24,6 +24,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        (new Validation())->extendValidation();
+        (new CustomRequestValidation())->extendValidation();
     }
 }
