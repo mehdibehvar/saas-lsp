@@ -3,9 +3,9 @@
 namespace Modules\BPM\Validators\Tasks;
 
 use Illuminate\Support\Facades\Validator;
-use Services\Contracts\RequestValidator;
+use Core\Contracts\EntityValidator;
 
-class CreateConsultTasksValidator extends RequestValidator
+class CreateConsultTasksValidator extends EntityValidator
 {
     public function hasErrors(): bool
     {

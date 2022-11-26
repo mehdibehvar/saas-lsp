@@ -2,9 +2,9 @@
 
 namespace App\Services\Authentication\Validators\OtpBased;
 
-use Core\Contracts\RequestValidator;
+use Core\Contracts\EntityValidator;
 
-class VerifyOtpValidator extends RequestValidator
+class VerifyOtpValidator extends EntityValidator
 {
 
     public function hasErrors(): bool

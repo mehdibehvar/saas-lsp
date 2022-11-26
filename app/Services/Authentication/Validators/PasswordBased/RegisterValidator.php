@@ -2,9 +2,9 @@
 
 namespace App\Services\Authentication\Validators\PasswordBased;
 
-use Core\Contracts\RequestValidator;
+use Core\Contracts\EntityValidator;
 
-class RegisterValidator extends RequestValidator
+class RegisterValidator extends EntityValidator
 {
     public function hasErrors(): bool
     {
