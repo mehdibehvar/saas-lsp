@@ -2,28 +2,14 @@
 
 namespace Core\Persona\Http\Controllers\UserQuestions;
 
-use Core\Persona\Entities\Persona;
 use Core\Persona\Entities\UserQuestion;
 use Core\Persona\Utilities\UserQuestionUtility;
 use Core\Persona\Validators\UserQuestionValidator;
-use Core\User\UserService;
 use Illuminate\Http\Request;
 
-class EditUserQuestionController
+class StoreUserQuestionController
 {
-    public function __construct(private UserService $userService)
-    {
-    }
-
-    public function editForm(Request $request, $id)
-    {
-        // TODO: authorize
-        $persona = Persona::query()->findOrFail($id);
-
-        dd($persona);
-    }
-
-    public function update(Request $request, $id)
+    public function store(Request $request)
     {
         // TODO: authorize
         $questionValidator = UserQuestionValidator::fromRequest($request->all());
@@ -31,7 +17,7 @@ class EditUserQuestionController
             return $questionValidator->errors();
         }
 
-        $question = UserQuestion::query()->findOrFail($id);
+        $question = ($id = $request->route('id')) ? new UserQuestion : UserQuestion::query()->findOrFail($id);
         $question->category = $questionValidator->get('category');
         $question->question = $questionValidator->get('question');
         $question->is_descriptive = $questionValidator->get('is_descriptive');
