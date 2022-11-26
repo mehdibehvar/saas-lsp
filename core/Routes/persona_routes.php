@@ -1,12 +1,10 @@
 <?php
 
-use Core\Persona\Http\Controllers\Persona\CreatePersonaController;
+use Core\Persona\Http\Controllers\Persona\StorePersonaController;
 use Core\Persona\Http\Controllers\PersonaQuizController;
 use Core\Persona\Http\Controllers\UserQuestions\CreateUserQuestionController;
 use Core\Persona\Http\Controllers\Persona\DeletePersonaController;
 use Core\Persona\Http\Controllers\UserQuestions\DeleteUserQuestionController;
-use Core\Persona\Http\Controllers\Persona\EditPersonaController;
-use Core\Persona\Http\Controllers\UserQuestions\EditUserQuestionController;
 use Core\Persona\Http\Controllers\Persona\PersonasController;
 use Core\Persona\Http\Controllers\UserQuestions\UserQuestionsController;
 use Illuminate\Support\Facades\Route;
@@ -17,12 +15,12 @@ Route::prefix('app/personas')->group(function () {
 
     Route::view('create', 'Core::persona.create')
         ->name('persona.create');
-    Route::post('create', [CreatePersonaController::class, 'store'])
+    Route::post('create', [StorePersonaController::class, 'store'])
         ->name('persona.store');
 
     Route::get('edit/{id}', [EditPersonaController::class, 'editForm'])
         ->name('persona.edit');
-    Route::post('update/{id}', [EditPersonaController::class, 'update'])
+    Route::post('update/{id}', [StorePersonaController::class, 'store'])
         ->name('persona.update');
 
     Route::post('delete/{id}', [DeletePersonaController::class, 'delete'])
@@ -40,7 +38,7 @@ Route::prefix('app/questions')->group(function () {
     Route::post('create', [CreateUserQuestionController::class, 'store'])
         ->name('persona.store');
 
-    Route::get('edit/{id}', [EditUserQuestionController::class, 'editForm'])
+    Route::get('edit/{id}', [PersonasController::class, 'editForm'])
         ->name('persona.edit');
     Route::post('update/{id}', [EditPersonaController::class, 'update'])
         ->name('persona.update');

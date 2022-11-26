@@ -6,15 +6,10 @@ use Core\Attachment\Entities\Attachment;
 use Core\Persona\Entities\Persona;
 use Core\Persona\Utilities\PersonaUtility;
 use Core\Persona\Validators\PersonaValidator;
-use Core\User\UserService;
 use Illuminate\Http\Request;
 
-class CreatePersonaController
+class StorePersonaController
 {
-    public function __construct(private UserService $userService)
-    {
-    }
-
     public function store(Request $request)
     {
         // TODO: authorize
@@ -22,9 +17,10 @@ class CreatePersonaController
         if ($personaValidator->hasErrors()) {
             return $personaValidator->errors();
         }
-
         $user = $this->userService->user();
-        $persona = new Persona;
+
+        $persona = ($id = $request->route('id')) ? new Persona : Persona::query()->findOrFail($id);
+
         $persona->name = $personaValidator->get('name');
         $persona->description = $personaValidator->get('description');
         $persona->is_active = $personaValidator->get('is_active');
@@ -38,5 +34,6 @@ class CreatePersonaController
         $persona->save();
 
         dd($persona);
+
     }
 }
