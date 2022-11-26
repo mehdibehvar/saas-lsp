@@ -26,10 +26,7 @@ class EditUserQuestionController
     public function update(Request $request, $id)
     {
         // TODO: authorize
-        $questionValidator = UserQuestionValidator::fromRequest($request->all());
-        if ($questionValidator->hasErrors()) {
-            return $questionValidator->errors();
-        }
+        $questionValidator = UserQuestionValidator::validateOrFail($request->all());
 
         $question = UserQuestion::query()->findOrFail($id);
         $question->category = $questionValidator->get('category');

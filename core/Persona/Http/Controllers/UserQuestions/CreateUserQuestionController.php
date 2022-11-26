@@ -12,10 +12,7 @@ class CreateUserQuestionController
     public function store(Request $request)
     {
         // TODO: authorize
-        $questionValidator = UserQuestionValidator::fromRequest($request->all());
-        if ($questionValidator->hasErrors()) {
-            return $questionValidator->errors();
-        }
+        $questionValidator = UserQuestionValidator::validateOrFail($request->all());
 
         $question = new UserQuestion;
         $question->category = $questionValidator->get('category');

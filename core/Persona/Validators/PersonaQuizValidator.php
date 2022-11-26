@@ -2,24 +2,15 @@
 
 namespace Core\Persona\Validators;
 
-use Core\Contracts\RequestValidator;
-use Illuminate\Support\Facades\Validator;
+use Core\Contracts\EntityValidator;
 
-class PersonaQuizValidator extends RequestValidator
+class PersonaQuizValidator extends EntityValidator
 {
-    public function hasErrors(): bool
+    public function rules(): array
     {
-        $validation = Validator::make($this->requestData, [
+        return [
             'answers' => 'required|array',
-            'answers.*' => 'numeric|string'
-        ]);
-
-        if ($validation->fails()) {
-            $this->errors += $validation->errors()->all();
-
-            return $validation->fails();
-        }
-
-        return false;
+            'answers.*' => 'numeric|string',
+        ];
     }
 }

@@ -18,10 +18,7 @@ class CreatePersonaController
     public function store(Request $request)
     {
         // TODO: authorize
-        $personaValidator = PersonaValidator::fromRequest($request->all());
-        if ($personaValidator->hasErrors()) {
-            return $personaValidator->errors();
-        }
+        $personaValidator = PersonaValidator::validateOrFail($request->all());
 
         $user = $this->userService->user();
         $persona = new Persona;

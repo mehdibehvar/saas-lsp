@@ -21,14 +21,10 @@ class DeletePersonaController
     public function bulkDelete(Request $request)
     {
         // TODO: authorize
-        $ids = $request->get('ids');
-        $personaValidator = BulkDeleteValidator::fromRequest($request->all());
-        if ($personaValidator->hasErrors()) {
-            return $personaValidator->errors();
-        }
+        $personaValidator = BulkDeleteValidator::validateOrFail($request->all());
 
         Persona::query()
-            ->whereIn('id', $ids)
+            ->whereIn('id', $personaValidator->get('ids'))
             ->delete();
 
         dd('پرسونا های مورد نظر حذف شدند.');

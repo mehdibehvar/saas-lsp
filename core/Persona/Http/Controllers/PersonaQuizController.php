@@ -25,10 +25,8 @@ class PersonaQuizController
     public function store(Request $request)
     {
         // TODO: authorize
-        $quizValidator = PersonaQuizValidator::fromRequest($request->all());
-        if ($quizValidator->hasErrors()) {
-            return $quizValidator->errors();
-        }
+        $quizValidator = PersonaQuizValidator::validateOrFail($request->all());
+
         $user = $this->userService->user();
         $user->user_answer = PersonaUtility::parseUserAnswers($quizValidator->get('answers'), $user->user_answer);
         $user->save();

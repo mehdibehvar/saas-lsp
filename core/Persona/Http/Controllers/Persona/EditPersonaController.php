@@ -26,10 +26,8 @@ class EditPersonaController
     public function update(Request $request, $id)
     {
         // TODO: authorize
-        $personaValidator = PersonaValidator::fromRequest($request->all());
-        if ($personaValidator->hasErrors()) {
-            return $personaValidator->errors();
-        }
+        $personaValidator = PersonaValidator::validateOrFail($request->all());
+
         $user = $this->userService->user();
         $persona = Persona::query()->findOrFail($id);
         $persona->name = $personaValidator->get('name');

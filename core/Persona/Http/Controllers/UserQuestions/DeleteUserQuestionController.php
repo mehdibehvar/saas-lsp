@@ -20,13 +20,10 @@ class DeleteUserQuestionController
     public function bulkDelete(Request $request)
     {
         // TODO: authorize
-        $bulkValidator = BulkDeleteValidator::fromRequest($request->all());
-        if ($bulkValidator->hasErrors()) {
-            return $bulkValidator->errors();
-        }
-        $ids = $bulkValidator->get('ids');
+        $bulkValidator = BulkDeleteValidator::validateOrFail($request->all());
+
         UserQuestion::query()
-            ->whereIn('id', $ids)
+            ->whereIn('id', $bulkValidator->get('ids'))
             ->delete();
 
         dd('پرسونا های مورد نظر حذف شدند.');
