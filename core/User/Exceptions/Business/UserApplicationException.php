@@ -2,7 +2,7 @@
 
 namespace Core\User\Exceptions\Business;
 
-use Core\Contracts\BusinessException;
+use Core\Contracts\Exceptions\BusinessException;
 
 class UserApplicationException extends BusinessException
 {

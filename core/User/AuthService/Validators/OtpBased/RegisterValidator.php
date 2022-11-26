@@ -2,10 +2,10 @@
 
 namespace Core\User\AuthService\Validators\OtpBased;
 
-use Core\Contracts\RequestValidator;
+use Core\Contracts\EntityValidator;
 use Modules\User\Entities\User;
 
-class RegisterValidator extends RequestValidator
+class RegisterValidator extends EntityValidator
 {
     public function hasErrors(): bool
     {

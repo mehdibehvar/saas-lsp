@@ -4,9 +4,9 @@ namespace Modules\BPM\Validators\Workflow;
 
 use Modules\BPM\Enums\ActionType;
 use Modules\BPM\Enums\EventType;
-use Services\Contracts\RequestValidator;
+use Core\Contracts\EntityValidator;
 
-class CreateActionValidator extends RequestValidator
+class CreateActionVlidator extends EntityValidator
 {
 	public function hasErrors(): bool
     {

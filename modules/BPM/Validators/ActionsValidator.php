@@ -2,17 +2,16 @@
 
 namespace Modules\BPM\Validators;
 
+use Core\Contracts\EntityValidator;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Validator;
 use Modules\BPM\Enums\ActionType;
 use Modules\BPM\Enums\TaskPriority;
-use Services\Contracts\RequestValidator;
 
-class ActionsValidator extends RequestValidator
+class ActionsValidator extends EntityValidator
 {
-    public function hasErrors(): bool
+    public function rules(): array
     {
-        $validation = Validator::make($this->requestData, [
+        return [
             'result' => 'required|min:10',
             'need_tracking' => 'nullable|datetime',
             'failure_reason' => 'required_without:need_tracking',
@@ -23,26 +22,27 @@ class ActionsValidator extends RequestValidator
             'priority' => 'required',
             'product_id' => 'required|exists:products,id',
             'actionType' => 'required',
-        ]);
+        ];
+    }
 
-        if ($validation->fails()) {
-            $this->errors += $validation->errors()->all();
-            return $validation->fails();
-        }
+    public function hasCustomError(): bool
+    {
+        if (! ActionType::tryFrom($this->requestData['actionType']) instanceof ActionType) {
+            $this->setError('');
 
-        if (!ActionType::tryFrom($this->requestData['actionType']) instanceof ActionType) {
-            $this->errors += [];
             return true;
         }
 
-        if (!TaskPriority::tryFrom($this->requestData['priority']) instanceof TaskPriority) {
-            $this->errors += [];
+        if (! TaskPriority::tryFrom($this->requestData['priority']) instanceof TaskPriority) {
+            $this->setError('');
+
             return true;
         }
 
         if ($this->requestData['need_tracking']) {
             if (Carbon::now()->gt(Carbon::parse($this->requestData['next_action_date']))) {
-                $this->errors += [];
+                $this->setError('');
+
                 return true;
             }
         }

@@ -86,7 +86,7 @@ class Attachment extends Model
         return $analyze['playtime_seconds'] ?? null;
     }
 
-    public function is_main_video(): bool
+    public function isMainVideo(): bool
     {
         return $this->type->is(AttachmentType::MAIN_VIDEO);
     }
