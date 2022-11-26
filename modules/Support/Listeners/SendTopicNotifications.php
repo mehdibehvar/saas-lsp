@@ -2,7 +2,7 @@
 
 namespace Modules\Support\Listeners;
 
-use Modules\Core\Entities\Mentor;
+use Core\Mentor\Entities\Mentor;
 use Modules\Support\Entities\Topic;
 use Modules\Support\Enums\Subject;
 use Modules\Support\Events\TopicOpened;
