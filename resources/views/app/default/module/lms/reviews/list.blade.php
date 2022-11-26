@@ -4,7 +4,7 @@
     <div class="dash-content">
         <section>
             <div class="header row">
-                @include('app.default.components.general.search-box', ['parent_class' => 'col-lg-3 col-md-5 col-8','input_class' => ''])
+                @include('app.default.components.search-box', ['parent_class' => 'col-lg-3 col-md-5 col-8','input_class' => ''])
                 <div class="col-xl-2 col-md-3 col-4 me-auto">
                     <a href="#" class="btn-success sm w-100 float-start">
                         <i class="si-plus-r icon"></i>ثبت

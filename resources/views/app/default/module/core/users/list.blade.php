@@ -20,7 +20,7 @@
                         <option value=""><?=FAKER('role')?></option>
                     </select>
                 </div>
-                @include('app.default.components.general.search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-2','input_class' => 'start'])
+                @include('app.default.components.search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-2','input_class' => 'start'])
             </div>
             <div class="content">
                 <div class="list-row active">

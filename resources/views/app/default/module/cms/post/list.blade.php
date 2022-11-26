@@ -22,7 +22,7 @@
                         <span class="title">تقویم محتوا</span>
                     </div>
                 </a>
-                @include('app.default.components.general.search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
+                @include('app.default.components.search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
             </div>
             <!--مقالات-->
             <div class="content tab-content active">
@@ -56,7 +56,7 @@
                         </div>
                     </div>
                     <div class="col-xxl-4 d-none d-xxl-flex">
-                        @include('app.default.components.general.mini-pagination')
+                        @include('app.default.components.mini-pagination')
                     </div>
                     <div class="col-xl-2 col-lg-3 col-sm-4 col-6">
                         <a href="{{route('cms-post-add')}}" class="btn-success sm w-100">
@@ -144,7 +144,7 @@
                 </div>
                 <div class="row row-fix-m">
                     <div class="col-12 pt-4">
-                        @include('app.default.components.general.pagination')
+                        @include('app.default.components.pagination')
                     </div>
                 </div>
             </div>
@@ -276,7 +276,7 @@
                 </div>
                 <div class="row row-fix-m">
                     <div class="col-12 pt-4">
-                        @include('app.default.components.general.pagination')
+                        @include('app.default.components.pagination')
                     </div>
                 </div>
             </div>

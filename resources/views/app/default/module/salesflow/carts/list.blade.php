@@ -4,7 +4,7 @@
     <div class="dash-content">
         <section>
             <div class="header row">
-                @include('app.default.components.general.search-box', ['parent_class' => 'col-xxl-3 col-sm-4 col-6','input_class' => ''])
+                @include('app.default.components.search-box', ['parent_class' => 'col-xxl-3 col-sm-4 col-6','input_class' => ''])
                 <div class="col-xxl-2 col-sm-4 col-6">
                     <select name="" id="" class="select-js-filter">
                         <option value="">همه سفارش ها</option>

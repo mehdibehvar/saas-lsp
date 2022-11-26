@@ -4,7 +4,7 @@
     <div class="dash-content">
         <section>
             <div class="header row">
-                @include('app.default.components.general.search-box', ['parent_class' => 'col-lg-3 col-sm-5 col-12','input_class' => ''])
+                @include('app.default.components.search-box', ['parent_class' => 'col-lg-3 col-sm-5 col-12','input_class' => ''])
             </div>
             <div class="content">
                 <div class="list-row active">

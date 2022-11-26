@@ -19,7 +19,7 @@
             <button class="w-100 btn-outline-danger sm">اجرا</button>
         </div>
         <div class="col-xxl-7 col-lg-6 d-none d-lg-flex">
-            @include('app.default.components.general.mini-pagination')
+            @include('app.default.components.mini-pagination')
         </div>
     </div>
     @relativeInclude('partials._form-add-category')
@@ -52,7 +52,7 @@
     </div>
     <div class="row row-fix-m">
         <div class="col-12 pt-4">
-            @include('app.default.components.general.pagination')
+            @include('app.default.components.pagination')
         </div>
     </div>
 </div>

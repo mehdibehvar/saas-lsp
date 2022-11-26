@@ -4,7 +4,7 @@
     <div class="dash-content">
         <section>
             <div class="header row">
-                @include('app.default.components.general.search-box', ['parent_class' => 'col-lg-3 col-sm-5 col-10','input_class' => ''])
+                @include('app.default.components.search-box', ['parent_class' => 'col-lg-3 col-sm-5 col-10','input_class' => ''])
                 <div class="col-2 ltr me-auto">
                     <a href="" class="btn-circle sm si-plus-square"></a>
                 </div>
