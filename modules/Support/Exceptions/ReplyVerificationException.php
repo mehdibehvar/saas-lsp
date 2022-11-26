@@ -2,10 +2,9 @@
 
 namespace Modules\Support\Exceptions;
 
-// TODO: Find class App\Core\Exception\BusinessRuleException; => replace Exception
-use Exception;
+use Core\Contracts\BusinessException;
 
-class ReplyVerificationException extends Exception
+class ReplyVerificationException extends BusinessException
 {
     private const ALREADY_VERIFIED = 'این تایپ قبلا پاسخ تایید شده داشته';
 

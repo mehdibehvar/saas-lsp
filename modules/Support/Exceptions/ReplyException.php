@@ -2,10 +2,9 @@
 
 namespace Modules\Support\Exceptions;
 
-// TODO: Find class App\Core\Exception\BusinessRuleException; => replace Exception
-use Exception;
+use Core\Contracts\BusinessException;
 
-class ReplyException extends Exception
+class ReplyException extends BusinessException
 {
     private const CANNOT_BE_ANSWERED = 'به این تاپیک نمیتوان پاسخی داد';
 
