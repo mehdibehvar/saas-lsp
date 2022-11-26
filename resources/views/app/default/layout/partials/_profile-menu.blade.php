@@ -15,7 +15,7 @@
             <i class="icon si-dashboard"></i>
             داشبورد
         </a>
-        <a href="{{ route('bpm-tasks') }}">
+        <a href="{{ route('bpm-task-list') }}">
             <i class="icon si-chart-bar"></i>
             وظایف من
         </a>

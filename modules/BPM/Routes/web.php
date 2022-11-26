@@ -32,21 +32,25 @@ use Modules\BPM\Http\Controllers\Web\Workflow\Dashboard\SubTaskController as Pan
 //});
 
 
+Route::prefix('bpm/task')->group(function () {
+    Route::get('list', function () {
+        return app_view('module.bpm.task.list');
+    })->name('bpm-task-list');
+});
+
+Route::prefix('bpm/workflow')->group(function () {
+    Route::get('/list', function () {
+        return app_view('module.bpm.workflow.list');
+    })->name('bpm-workflow-list');
+    Route::get('/add', function () {
+        return app_view('module.bpm.workflow.form-add');
+    })->name('bpm-workflow-add');
+    Route::get('/{id}/edit', function () {
+        return app_view('module.bpm.workflow.form-edit');
+    })->name('bpm-workflow-edit');
+});
+
 Route::prefix('bpm')->group(function () {
-    Route::get('tasks', function () {
-        return app_view('module.bpm.tasks.list');
-    })->name('bpm-tasks');
-    Route::prefix('workflow')->group(function () {
-        Route::get('/list', function () {
-            return app_view('module.bpm.workflow.list');
-        })->name('bpm-workflow-list');
-        Route::get('/add', function () {
-            return app_view('module.bpm.workflow.form-add');
-        })->name('bpm-workflow-add');
-        Route::get('/{id}/edit', function () {
-            return app_view('module.bpm.workflow.form-edit');
-        })->name('bpm-workflow-edit');
-    });
     Route::get('reports', function () {
         return app_view('module.bpm.reports');
     })->name('bpm-reports');

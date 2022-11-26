@@ -408,15 +408,15 @@ function routes()
 {
     return array(
         "داشبورد (هسته)" => array(
-            ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core-users-list')],
-            ["icon" => "si-shield-r", "title" => "نقش ها", "url" => route('core-roles-list')],
-            ["icon" => "si-folder-r", "title" => "دسته بندی ها", "url" => route('core-term')],
-            ["icon" => "si-folder-r", "title" => "فایل منیجر", "url" => route('core-file-manager')],
-            ["icon" => "si-webcam-r", "title" => "جلسات (رویدادها)", "url" => route('core-events-list')],
+            ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core-user-list')],
+            ["icon" => "si-shield-r", "title" => "نقش ها", "url" => route('core-role-list')],
+            ["icon" => "si-folder-r", "title" => "دسته بندی ها", "url" => route('core-term-list')],
+            ["icon" => "si-folder-r", "title" => "فایل منیجر", "url" => route('core-file-manager-list')],
+            ["icon" => "si-webcam-r", "title" => "جلسات (رویدادها)", "url" => route('core-event-list')],
             ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core-persona-list')],
-            ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => route('core-action-log')],
-            ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core-link-shorter')],
-            ["icon" => "si-calendar-dates-r", "title" => "تقویم کاری", "url" => route('core-work-calendar')],
+            ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => route('core-action-log-list')],
+            ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core-link-shorter-list')],
+            ["icon" => "si-calendar-dates-r", "title" => "تقویم کاری", "url" => route('core-work-calendar-list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core-reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core-setting')]
         ),
@@ -424,7 +424,7 @@ function routes()
             ["icon" => "", "title" => "مقالات", "url" => route('cms-post-list')],
             ["icon" => "", "title" => "برگه ها", "url" => route('cms-post-list')],
             ["icon" => "", "title" => "قلاب ها", "url" => route('cms-post-list')],
-            ["icon" => "", "title" => "نظرات", "url" => route('cms-comment')],
+            ["icon" => "", "title" => "نظرات", "url" => route('cms-comment-list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('cms-reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('cms-setting')]
         ),
@@ -466,13 +466,13 @@ function routes()
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('salesflow-setting')]
         ),
         "مالی و حسابداری" => array(
-            ["icon" => "", "title" => "حقوق کارکنان", "url" => route('accounting-staff-salaries')],
-            ["icon" => "", "title" => "لیست تراکنش ها", "url" => route('accounting-transactions')],
+            ["icon" => "", "title" => "حقوق کارکنان", "url" => route('accounting-staff-salaries-list')],
+            ["icon" => "", "title" => "لیست تراکنش ها", "url" => route('accounting-transaction-list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('accounting-reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('accounting-setting')]
         ),
         "پایگاه دانش سازمان" => array(
-            ["icon" => "", "title" => "پایگاه دانش", "url" => route('okb')],
+            ["icon" => "", "title" => "پایگاه دانش", "url" => route('okb-list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('okb-reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('okb-setting')]
         ),
@@ -485,7 +485,7 @@ function routes()
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('hr-setting')]
         ),
         "فرایندها" => array(
-            ["icon" => "si-clipboard-text-r", "title" => "کارهای من", "url" => route('bpm-tasks')],
+            ["icon" => "si-clipboard-text-r", "title" => "کارهای من", "url" => route('bpm-task-list')],
             ["icon" => "si-activity-r", "title" => "فرایندها", "url" => route('bpm-workflow-list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('bpm-reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('bpm-setting')]
