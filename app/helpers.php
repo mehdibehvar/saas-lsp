@@ -442,26 +442,26 @@ function routes()
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('lms-setting')],
         ),
         "پشتیبانی" => array(
-            ["icon" => "", "title" => "تاپیک ها", "url" => route('support')],
+            ["icon" => "", "title" => "تاپیک ها", "url" => route('support-topic-list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('support-reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('support-setting')]
         ),
         "مارکتینگ" => array(
-            ["icon" => "", "title" => "کد تخفیف", "url" => route('marketing-coupons')],
-            ["icon" => "", "title" => "کمپین ها", "url" => route('marketing-campaign')],
-            ["icon" => "", "title" => "پیج بیلدر", "url" => route('marketing-page-builder')],
-            ["icon" => "", "title" => "مدیریت بنرها", "url" => route('marketing-banners')],
-            ["icon" => "", "title" => "باشگاه مشتریان", "url" => route('marketing-customer-club')],
-            ["icon" => "", "title" => "اتومیشن", "url" => route('marketing-automation')],
+            ["icon" => "", "title" => "کد تخفیف", "url" => route('marketing-coupon-list')],
+            ["icon" => "", "title" => "کمپین ها", "url" => route('marketing-campaign-list')],
+            ["icon" => "", "title" => "پیج بیلدر", "url" => route('marketing-page-builder-list')],
+            ["icon" => "", "title" => "مدیریت بنرها", "url" => route('marketing-banner-list')],
+            ["icon" => "", "title" => "باشگاه مشتریان", "url" => route('marketing-customer-club-list')],
+            ["icon" => "", "title" => "اتومیشن", "url" => route('marketing-automation-list')],
             ["icon" => "", "title" => "لینک پرداخت مستقیم", "url" => ''],
-            ["icon" => "", "title" => "اطلاع رسانی", "url" => route('marketing-message-sender')],
+            ["icon" => "", "title" => "اطلاع رسانی", "url" => route('marketing-message-sender-list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('marketing-reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('marketing-setting')]
         ),
         "سفارش‌ها" => array(
-            ["icon" => "", "title" => "سبدهای خرید", "url" => route('salesflow-baskets')],
-            ["icon" => "", "title" => "سفارشات", "url" => route('salesflow-carts')],
-            ["icon" => "", "title" => "پراداخت ها", "url" => route('salesflow-payments')],
+            ["icon" => "", "title" => "سبدهای خرید", "url" => route('salesflow-basket-list')],
+            ["icon" => "", "title" => "سفارشات", "url" => route('salesflow-cart-list')],
+            ["icon" => "", "title" => "پراداخت ها", "url" => route('salesflow-payment-list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('salesflow-reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('salesflow-setting')]
         ),

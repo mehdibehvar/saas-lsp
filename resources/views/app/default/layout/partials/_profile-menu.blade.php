@@ -23,7 +23,7 @@
             <i class="icon si-video-queue"></i>
             دوره‌های من
         </a>
-        <a href="{{ route('support') }}">
+        <a href="{{ route('support-topic-list') }}">
             <i class="icon si-comment-text"></i>
             پشتیبانی
         </a>
