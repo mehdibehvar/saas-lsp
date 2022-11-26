@@ -20,10 +20,10 @@
             <form class="content padding ajax-form" method="post" action="/save">
                 <div class="row pt-0 pt-md-4" style="padding-bottom: 500px">
                     <div class="col-12 padding-x">
-                        @include('app.default.module.bpm.workflow.partials.section-info.base')
-                        @include('app.default.module.bpm.workflow.partials.section-variables.base')
-                        @include('app.default.module.bpm.workflow.partials.section-charts.base')
-                        @include('app.default.module.bpm.workflow.partials.section-steps.base')
+                        @relativeInclude('partials.section-info.base')
+                        @relativeInclude('partials.section-variables.base')
+                        @relativeInclude('partials.section-charts.base')
+                        @relativeInclude('partials.section-steps.base')
                     </div>
                 </div>
             </form>

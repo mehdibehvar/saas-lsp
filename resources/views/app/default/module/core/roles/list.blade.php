@@ -23,7 +23,7 @@
                     </thead>
                     <tbody>
                     @for($i=1;$i<=10;$i++)
-                        @include('app.default.module.core.roles.partials._role-item')
+                        @relativeInclude('partials._role-item')
                     @endfor
                     </tbody>
                 </table>

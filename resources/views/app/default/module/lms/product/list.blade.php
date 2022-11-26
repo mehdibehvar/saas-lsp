@@ -21,7 +21,7 @@
             </div>
             <div class="content">
                 @for($i=1;$i<=9;$i++)
-                    @include('app.default.module.lms.product.partials._product-item')
+                    @relativeInclude('partials._product-item')
                 @endfor
             </div>
         </section>

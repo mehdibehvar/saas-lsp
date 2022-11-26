@@ -90,14 +90,14 @@
                     </div>
                 </div>
                 @for($i=1;$i<=9;$i++)
-                    @include('app.default.module.lms.reviews.partials._review-item')
+                    @relativeInclude('partials._review-item')
                 @endfor
             </div>
         </section>
     </div>
 @endsection
 @section('modals')
-    @include('app.default.module.lms.reviews.partials._modal-add')
+    @relativeInclude('partials._modal-add')
 @endsection
 @section('footer')
     @include('app.default.scripts.magic-suggest')

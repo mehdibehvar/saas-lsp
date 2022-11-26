@@ -107,14 +107,14 @@
                     </div>
                 </div>
                 <?php for($i=1;$i<=9;$i++): ?>
-                @include('app.default.module.lms.mentors.partials._mentor-item')
+                @relativeInclude('partials._mentor-item')
                 <?php endfor; ?>
             </div>
         </section>
     </div>
 @endsection
 @section('modals')
-    @include('app.default.module.lms.mentors.partials._modal-add')
+    @relativeInclude('partials._modal-add')
 @endsection
 @section('footer')
     @include('app.default.scripts.magic-suggest')

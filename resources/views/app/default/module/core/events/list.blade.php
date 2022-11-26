@@ -11,12 +11,12 @@
             </div>
             <div class="content">
                 @for($i=1;$i<=5;$i++)
-                    @include('app.default.module.core.events.partials._event-item')
+                    @relativeInclude('partials._event-item')
                 @endfor
             </div>
         </section>
     </div>
 @endsection
 @section('modal')
-    @include('app.default.module.core.events.partials._modal-add-event')
+    @relativeInclude('partials._modal-add-event')
 @endsection

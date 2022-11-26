@@ -51,7 +51,7 @@
                     </div>
                 </div>
                 <?php for($i=1;$i<=9;$i++): ?>
-                @include('app.default.module.lms.teachers.partials._teacher-item')
+                @relativeInclude('partials._teacher-item')
                 <?php endfor; ?>
             </div>
         </section>

@@ -7,6 +7,6 @@
     </a>
 </div>
 <div class="row justify-content-between pt-4">
-    @include('app.default.module.bpm.workflow.partials.section-steps._steps')
-    @include('app.default.module.bpm.workflow.partials.section-steps._step-tab')
+    @relativeInclude('partials.section-steps._steps')
+    @relativeInclude('partials.section-steps._step-tab')
 </div>

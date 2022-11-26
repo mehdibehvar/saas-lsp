@@ -138,7 +138,7 @@
                             </div>
                         </div>
                         @for($i = 1; $i <= 10; $i++)
-                        @include('app.default.module.cms.post.partials._post-item')
+                        @relativeInclude('partials._post-item')
                         @endfor
                     </div>
                 </div>
@@ -270,7 +270,7 @@
                             </div>
                         </div>
                         @for($i = 1; $i <= 10; $i++)
-                            @include('app.default.module.cms.post.partials._post-item')
+                            @relativeInclude('partials._post-item')
                         @endfor
                     </div>
                 </div>
@@ -284,7 +284,7 @@
     </div>
 @endsection
 @section('modal')
-    @include('app.default.module.cms.post.partials.post-delete-modal')
+    @relativeInclude('partials.post-delete-modal')
 @endsection
 @section('footer')
     @include('app.default.scripts.magic-suggest')

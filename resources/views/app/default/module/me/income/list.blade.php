@@ -49,7 +49,7 @@
                     </div>
                 </div>
                 @for($i=1;$i<=3;$i++)
-                    @include('app.default.module.me.income.partials._income-item')
+                    @relativeInclude('partials._income-item')
                 @endfor
             </div>
         </section>

@@ -22,7 +22,7 @@
             @include('app.default.components.general.mini-pagination')
         </div>
     </div>
-    @include('app.default.module.core.term.partials._form-add-tag')
+    @relativeInclude('partials._form-add-tag')
     <div class="row mx-0">
         <div class="col overflow-x-scroll px-0">
             <div class="list-row head">
@@ -46,7 +46,7 @@
                 </div>
             </div>
             @for ($i = 1; $i <= 10; $i++)
-                @include('app.default.module.core.term.partials._tag-item')
+                @relativeInclude('partials._tag-item')
             @endfor
         </div>
     </div>

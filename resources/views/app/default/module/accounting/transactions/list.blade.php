@@ -108,7 +108,7 @@
                 </div>
                 <div class="content">
                     @for($i = 1; $i <= 10; $i++)
-                        @include('app.default.module.accounting.transactions.partials._transaction-item')
+                        @relativeInclude('partials._transaction-item')
                     @endfor
                 </div>
             </section>

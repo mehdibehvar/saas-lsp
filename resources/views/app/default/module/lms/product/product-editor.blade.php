@@ -364,13 +364,13 @@
     </div>
 @endsection
 @section('modals')
-    @include('app.default.module.lms.product.partials._product-editor-modal-add-chapter')
-    @include('app.default.module.lms.product.partials._product-editor-modal-add-head')
-    @include('app.default.module.lms.product.partials._product-editor-modal-attachments')
-    @include('app.default.module.lms.product.partials._product-editor-modal-delete-chapter')
-    @include('app.default.module.lms.product.partials._product-editor-modal-edit-chapter')
-    @include('app.default.module.lms.product.partials._product-editor-modal-edit-video')
-    @include('app.default.module.lms.product.partials._product-editor-modal-kata')
+    @relativeInclude('partials._product-editor-modal-add-chapter')
+    @relativeInclude('partials._product-editor-modal-add-head')
+    @relativeInclude('partials._product-editor-modal-attachments')
+    @relativeInclude('partials._product-editor-modal-delete-chapter')
+    @relativeInclude('partials._product-editor-modal-edit-chapter')
+    @relativeInclude('partials._product-editor-modal-edit-video')
+    @relativeInclude('partials._product-editor-modal-kata')
 @endsection
 @section('footer')
     @include('app.default.scripts.magic-suggest')

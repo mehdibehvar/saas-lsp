@@ -73,7 +73,7 @@
                     </div>
                 </div>
                 @for($i = 1; $i <= 10; $i++)
-                        @include('app.default.module.cms.comment.partials._comment-item')
+                        @relativeInclude('partials._comment-item')
                 @endfor
                 <div class="row row-fix-m pt-4">
                     <div class="col-lg-3 col-md-4 col-8">

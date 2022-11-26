@@ -15,14 +15,14 @@
                     </button>
                 </div>
             </div>
-            @include('app.default.module.support.topic.partials._single-replay')
-            @include('app.default.module.support.topic.partials._single-timeline')
+            @relativeInclude('partials._single-replay')
+            @relativeInclude('partials._single-timeline')
             <div class="line-separator transparent pe-md-5 me-lg-4 me-md-2" id="form">
                 ارسال پاسخ جدید
             </div>
-            @include('app.default.module.support.topic.partials._single-form-add-replay')
+            @relativeInclude('partials._single-form-add-replay')
         </section>
-        @include('app.default.module.support.topic.partials._single-sticky-section')
+        @relativeInclude('partials._single-sticky-section')
     </div>
 @endsection
 @section('footer')

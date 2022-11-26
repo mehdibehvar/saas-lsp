@@ -182,14 +182,14 @@
                     </div>
                 </div>
                 @for($i=1;$i<=22;$i++)
-                    @include('app.default.module.core.users.partials._user-item')
+                    @relativeInclude('partials._user-item')
                 @endfor
             </div>
         </section>
     </div>
 @endsection
 @section('modal')
-    @include('app.default.module.core.users.partials._modal-add-user')
+    @relativeInclude('partials._modal-add-user')
 @endsection
 @section('footer')
     @include('app.default.scripts.magic-suggest')

@@ -136,14 +136,14 @@
                     </div>
                 </div>
                 @for($i=1;$i<=3;$i++)
-                    @include('app.default.module.salesflow.carts.partials._cart-item')
+                    @relativeInclude('partials._cart-item')
                 @endfor
             </div>
         </section>
     </div>
 @endsection
 @section('modal')
-    @include('app.default.module.salesflow.carts.partials._modal-filter')
+    @relativeInclude('partials._modal-filter')
 @endsection
 @section('footer')
     @include('app.default.scripts.magic-suggest')

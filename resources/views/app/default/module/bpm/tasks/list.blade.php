@@ -509,14 +509,14 @@
                     </div>
                 </div>
                 @for($i=1;$i<=4;$i++)
-                    @include('app.default.module.bpm.tasks.partials._task-item')
+                    @relativeInclude('partials._task-item')
                 @endfor
             </div>
         </section>
     </div>
 @endsection
 @section('modal')
-    @include('app.default.module.bpm.tasks.partials._modal-add-task')
+    @relativeInclude('partials._modal-add-task')
 @endsection
 @section('footer')
     @include('app.default.scripts.date-picker')

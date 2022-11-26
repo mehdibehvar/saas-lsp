@@ -15,7 +15,7 @@
             </div>
             <div class="content">
                 @for($i=1;$i<=4;$i++)
-                    @include('app.default.module.bpm.workflow.partials._workflow-item')
+                    @relativeInclude('partials._workflow-item')
                 @endfor
             </div>
         </section>

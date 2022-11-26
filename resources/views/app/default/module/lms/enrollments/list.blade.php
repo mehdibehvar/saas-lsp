@@ -202,11 +202,11 @@
     </div>
 @endsection
 @section('modals')
-    @include('app.default.module.lms.enrollments.partials._modal-active-gift')
-    @include('app.default.module.lms.enrollments.partials._modal-certificate')
-    @include('app.default.module.lms.enrollments.partials._modal-add-header-registration')
-    @include('app.default.module.lms.enrollments.partials._modal-refund-link')
-    @include('app.default.module.lms.enrollments.partials._modal-add-free-registration')
+    @relativeInclude('partials._modal-active-gift')
+    @relativeInclude('partials._modal-certificate')
+    @relativeInclude('partials._modal-add-header-registration')
+    @relativeInclude('partials._modal-refund-link')
+    @relativeInclude('partials._modal-add-free-registration')
 @endsection
 @section('footer')
     @include('app.default.scripts.magic-suggest')

@@ -77,14 +77,14 @@
                     </div>
                 </div>
                 @for($i=1;$i<=3;$i++)
-                    @include('app.default.module.marketing.coupons.partials._coupon-item')
+                    @relativeInclude('partials._coupon-item')
                 @endfor
             </div>
         </section>
     </div>
 @endsection
 @section('modal')
-    @include('app.default.module.marketing.coupons.partials._modal-add-coupon')
+    @relativeInclude('partials._modal-add-coupon')
 @endsection
 @section('footer')
     @include('app.default.scripts.date-picker')

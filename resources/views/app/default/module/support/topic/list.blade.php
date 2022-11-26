@@ -26,11 +26,11 @@
                 </div>
             </div>
             <div class="content">
-                @include('app.default.module.support.topic.partials._topic-item-1')
-                @include('app.default.module.support.topic.partials._topic-item-2')
-                @include('app.default.module.support.topic.partials._topic-item-3')
-                @include('app.default.module.support.topic.partials._topic-item-4')
-                @include('app.default.module.support.topic.partials._topic-item-5')
+                @relativeInclude('partials._topic-item-1')
+                @relativeInclude('partials._topic-item-2')
+                @relativeInclude('partials._topic-item-3')
+                @relativeInclude('partials._topic-item-4')
+                @relativeInclude('partials._topic-item-5')
             </div>
         </section>
     </div>

@@ -40,7 +40,7 @@
                     <div class="col overflow-x-scroll px-0">
 
                         @for($i=1;$i<=10;$i++)
-                            @include('app.default.module.core.persona.partials._persona-item')
+                            @relativeInclude('partials._persona-item')
                         @endfor
                     </div>
                 </div>

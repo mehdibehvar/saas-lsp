@@ -21,7 +21,7 @@
             <div class="content tab-content active">
                 <div class="row row-lg row-fix-m">
                     @for($i=1;$i<=6;$i++)
-                        @include('app.default.module.me.enrollments.partials._enrollment-item')
+                        @relativeInclude('partials._enrollment-item')
                     @endfor
                 </div>
             </div>
@@ -30,7 +30,7 @@
                     <div class="col-xxl-8">
                         <div class="list lg inline hoverable-list bordered">
                             @for($i=1;$i<=6;$i++)
-                                @include('app.default.module.me.enrollments.partials._enrollment-head-item')
+                                @relativeInclude('partials._enrollment-head-item')
                             @endfor
 
                         </div>

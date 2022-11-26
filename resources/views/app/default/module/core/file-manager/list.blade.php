@@ -54,7 +54,7 @@
                         @include('app.default.components.general.mini-pagination')
                     </div>
                 </div>
-                @include('app.default.module.core.file-manager.partials._form-add-file')
+                @relativeInclude('partials._form-add-file')
                 <div class="row mx-0">
                     <div class="col overflow-x-scroll px-0">
                         <div class="list-row head">
@@ -76,7 +76,7 @@
                             </div>
                         </div>
                         @for ($i = 1; $i <= 10; $i++)
-                            @include('app.default.module.core.file-manager.partials._file-item')
+                            @relativeInclude('partials._file-item')
                         @endfor
                     </div>
                 </div>
