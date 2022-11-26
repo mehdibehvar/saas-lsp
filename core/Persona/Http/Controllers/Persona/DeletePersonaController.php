@@ -13,12 +13,7 @@ class DeletePersonaController
     {
         // TODO: authorize
         $persona = Persona::query()->findOrFail($id);
-
-        try {
-            $persona->delete();
-        } catch (Exception $e) {
-            dd('مشکلی رخ داده است لطفا دوباره تلاش کنید.');
-        }
+        $persona->delete();
 
         dd('پرسونا مورد نظر حذف شد.');
     }
@@ -32,13 +27,9 @@ class DeletePersonaController
             return $personaValidator->errors();
         }
 
-        try {
-            Persona::query()
-                ->whereIn('id', $ids)
-                ->delete();
-        } catch (Exception $e) {
-            dd('مشکلی رخ داده است لطفا دوباره تلاش کنید.');
-        }
+        Persona::query()
+            ->whereIn('id', $ids)
+            ->delete();
 
         dd('پرسونا های مورد نظر حذف شدند.');
     }

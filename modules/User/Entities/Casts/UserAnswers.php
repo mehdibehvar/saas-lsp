@@ -15,7 +15,7 @@ final class UserAnswers implements CastsAttributes
 
         return new UserAnswersValueObject(
             $persona_answers['persona']['answers'] ?? [],
-            $persona_answers['persona']['updated_at'] ?? now()->format('Y-m-d h:i:s'),
+            $persona_answers['persona']['updated_at'] ?? '',
             $persona_answers['persona']['matched_at'] ?? '',
             $persona_answers['persona']['answered_count'] ?? 0,
             $persona_answers['persona']['remained_count'] ?? UserQuestion::getCountPersonaQuestions(),

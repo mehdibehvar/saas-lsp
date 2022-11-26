@@ -3,17 +3,12 @@
 namespace Core\Persona\Http\Controllers\UserQuestions;
 
 use Core\Persona\Entities\UserQuestion;
-use Core\Persona\Entities\UserQuestionRepo;
+use Core\Persona\Utilities\UserQuestionUtility;
 use Core\Persona\Validators\UserQuestionValidator;
-use Core\User\UserService;
 use Illuminate\Http\Request;
 
 class CreateUserQuestionController
 {
-    public function __construct(private UserService $userService)
-    {
-    }
-
     public function store(Request $request)
     {
         // TODO: authorize
@@ -21,13 +16,14 @@ class CreateUserQuestionController
         if ($questionValidator->hasErrors()) {
             return $questionValidator->errors();
         }
-        $user = $this->userService->user();
-        $data = $questionValidator->only(['category', 'question', 'options', 'point', 'is_descriptive']);
+
         $question = new UserQuestion;
-        $question = UserQuestionRepo::store($question, $data, $user->id);
-        if (! $question) {
-            dd('مشکلی رخ داده است، لطفا دوباره تلاش کنید.');
-        }
+        $question->category = $questionValidator->get('category');
+        $question->question = $questionValidator->get('question');
+        $question->is_descriptive = $questionValidator->get('is_descriptive');
+        $question->point = $questionValidator->get('point');
+        $question->options = UserQuestionUtility::parseOptions($questionValidator->get('options'));
+        $question->save();
 
         dd($question);
     }

@@ -3,7 +3,6 @@
 namespace Core\Persona\Http\Controllers;
 
 use Core\Persona\Entities\UserQuestion;
-use Core\Persona\Events\UserParticipatedInPersonaQuiz;
 use Core\Persona\Utilities\PersonaUtility;
 use Core\Persona\Validators\PersonaQuizValidator;
 use Core\User\UserService;
@@ -31,15 +30,8 @@ class PersonaQuizController
             return $quizValidator->errors();
         }
         $user = $this->userService->user();
-
-        try {
-            $user->user_answer = PersonaUtility::parseUserAnswers($quizValidator->get('answers'), $user->user_answer);
-            $user->save();
-        } catch (\Exception $e) {
-            dd('مشکلی رخ داده است، لطفا دوباره تلاش کنید.');
-        }
-
-        event(new UserParticipatedInPersonaQuiz($user));
+        $user->user_answer = PersonaUtility::parseUserAnswers($quizValidator->get('answers'), $user->user_answer);
+        $user->save();
 
         dd('اطلاعات شما با موفقیت ثبت شد.');
     }

@@ -2,8 +2,9 @@
 
 namespace Core\Persona\Http\Controllers\Persona;
 
+use Core\Attachment\Entities\Attachment;
 use Core\Persona\Entities\Persona;
-use Core\Persona\Entities\PersonaRepo;
+use Core\Persona\Utilities\PersonaUtility;
 use Core\Persona\Validators\PersonaValidator;
 use Core\User\UserService;
 use Illuminate\Http\Request;
@@ -21,13 +22,20 @@ class CreatePersonaController
         if ($personaValidator->hasErrors()) {
             return $personaValidator->errors();
         }
+
         $user = $this->userService->user();
-        $data = $personaValidator->only(['name', 'description', 'is_active', 'image', 'answers']);
         $persona = new Persona;
-        $persona = PersonaRepo::store($persona, $data, $user->id);
-        if (! $persona) {
-            dd('مشکلی رخ داده است، لطفا دوباره تلاش کنید.');
+        $persona->name = $personaValidator->get('name');
+        $persona->description = $personaValidator->get('description');
+        $persona->is_active = $personaValidator->get('is_active');
+
+        if (($image = Attachment::new($personaValidator->get('image'), $persona->name, $user->id)->save())) {
+            $persona->attachments()->sync($image);
+            $persona->image = $image->url;
         }
+        // [AnswersShape(['int' => "array|string", '21' => [1,2], '34' => "descriptive text"])]
+        $persona->persona_answers = PersonaUtility::parsePersonaAnswers($personaValidator->get('answer'));
+        $persona->save();
 
         dd($persona);
     }

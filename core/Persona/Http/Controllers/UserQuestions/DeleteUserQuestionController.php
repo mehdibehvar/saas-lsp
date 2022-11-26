@@ -4,7 +4,6 @@ namespace Core\Persona\Http\Controllers\UserQuestions;
 
 use Core\Persona\Entities\UserQuestion;
 use Core\Persona\Validators\BulkDeleteValidator;
-use Exception;
 use Illuminate\Http\Request;
 
 class DeleteUserQuestionController
@@ -13,12 +12,7 @@ class DeleteUserQuestionController
     {
         // TODO: authorize
         $question = UserQuestion::query()->findOrFail($id);
-
-        try {
-            $question->delete();
-        } catch (Exception $e) {
-            dd('مشکلی رخ داده است لطفا دوباره تلاش کنید.');
-        }
+        $question->delete();
 
         dd('پرسونا مورد نظر حذف شد.');
     }
@@ -31,14 +25,9 @@ class DeleteUserQuestionController
             return $bulkValidator->errors();
         }
         $ids = $bulkValidator->get('ids');
-
-        try {
-            UserQuestion::query()
-                ->whereIn('id', $ids)
-                ->delete();
-        } catch (Exception $e) {
-            dd('مشکلی رخ داده است لطفا دوباره تلاش کنید.');
-        }
+        UserQuestion::query()
+            ->whereIn('id', $ids)
+            ->delete();
 
         dd('پرسونا های مورد نظر حذف شدند.');
     }
