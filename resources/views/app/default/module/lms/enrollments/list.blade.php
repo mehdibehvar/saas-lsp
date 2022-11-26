@@ -195,7 +195,7 @@
                     </div>
                 </div>
                 @for($i=1;$i<=22;$i++)
-                    @include('app.default.module.lms.enrollments.partials._enrollment-item')
+                    @relativeInclude('partials._enrollment-item')
                 @endfor
             </div>
         </section>
