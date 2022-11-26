@@ -19,7 +19,7 @@
             <button class="w-100 btn-outline-danger sm">اجرا</button>
         </div>
         <div class="col-xxl-7 col-lg-6 d-none d-lg-flex">
-            @include('app.default.components.mini-pagination')
+            @include('app-component::mini-pagination')
         </div>
     </div>
     @relativeInclude('partials._form-add-tag')

@@ -11,7 +11,7 @@
                     </div>
                 </div>
 
-                @include('app.default.components.search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
+                @include('app-component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
             </div>
             <div class="content">
                 <div class="row row-fix-m pb-1 pb-md-4 align-items-center">
@@ -44,7 +44,7 @@
                         </div>
                     </div>
                     <div class="col-lg-5 me-auto d-none d-lg-flex">
-                        @include('app.default.components.mini-pagination')
+                        @include('app-component::mini-pagination')
                     </div>
                     <div class="col-2 d-flex d-lg-none me-auto ltr">
                         <button class="btn-circle sm si-filter-2 filter-btn"></button>
@@ -86,7 +86,7 @@
                         <button class="w-100 sm btn-outline-danger">اجرا</button>
                     </div>
                     <div class="col-lg-8 col-md-6">
-                        @include('app.default.components.pagination')
+                        @include('app-component::pagination')
                     </div>
                 </div>
             </div>
@@ -94,5 +94,5 @@
     </div>
 @endsection
 @section('footer')
-    @include('app.default.scripts.magic-suggest')
+    @include('app-script::magic-suggest')
 @endsection

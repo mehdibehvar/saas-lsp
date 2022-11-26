@@ -114,9 +114,9 @@
     </div>
 @endsection
 @section('footer')
-    @include('app.default.scripts.date-picker')
-    @include('app.default.scripts.quill-editor-multiple')
-    @include('app.default.scripts.magic-suggest')
+    @include('app-script::date-picker')
+    @include('app-script::quill-editor-multiple')
+    @include('app-script::magic-suggest')
     <script>
         $('.select-js-category').magicSuggest({
             placeholder: 'دسته‌بندی را انتخاب کنید ...',

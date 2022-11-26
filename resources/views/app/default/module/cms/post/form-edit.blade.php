@@ -250,6 +250,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('app.default.scripts.magic-suggest')
-    @include('app.default.scripts.date-picker')
+    @include('app-script::magic-suggest')
+    @include('app-script::date-picker')
 @endsection

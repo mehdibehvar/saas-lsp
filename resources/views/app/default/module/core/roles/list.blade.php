@@ -32,7 +32,7 @@
     </div>
 @endsection
 @section('footer')
-    @include('app.default.scripts.magic-suggest')
+    @include('app-script::magic-suggest')
     <script>
         $('.select-js-filter').magicSuggest({
             placeholder: 'انتخاب نقش کاربری...',

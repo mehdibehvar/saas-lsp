@@ -16,7 +16,7 @@
                         <span class="title">خرید های سرفصلی</span>
                     </div>
                 </a>
-                @include('app.default.components.search-box', ['parent_class' => 'item py-0 ps-3 me-auto','input_class' => ''])
+                @include('app-component::search-box', ['parent_class' => 'item py-0 ps-3 me-auto','input_class' => ''])
             </div>
             <div class="content tab-content active">
                 <div class="row row-lg row-fix-m">

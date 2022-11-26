@@ -10,7 +10,7 @@
                         <span class="title">مدیا</span>
                     </div>
                 </div>
-                @include('app.default.components.search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
+                @include('app-component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
             </div>
             <div class="content tab-content active">
                 <div class="row row-fix-m pb-2 pb-sm-4">
@@ -51,7 +51,7 @@
                         <button class="w-100 sm btn-outline-danger">صافی</button>
                     </div>
                     <div class="col-lg-4 me-auto d-none d-xxl-flex">
-                        @include('app.default.components.mini-pagination')
+                        @include('app-component::mini-pagination')
                     </div>
                 </div>
                 @relativeInclude('partials._form-add-file')
@@ -82,7 +82,7 @@
                 </div>
                 <div class="row row-fix-m">
                     <div class="col-12 pt-4">
-                        @include('app.default.components.pagination')
+                        @include('app-component::pagination')
                     </div>
                 </div>
             </div>

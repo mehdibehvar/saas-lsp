@@ -26,5 +26,5 @@
     </div>
 @endsection
 @section('footer')
-    @include('app.default.scripts.quill-editor-multiple')
+    @include('app-script::quill-editor-multiple')
 @endsection

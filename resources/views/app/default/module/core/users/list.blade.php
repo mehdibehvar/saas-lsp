@@ -20,7 +20,7 @@
                         <option value=""><?=FAKER('role')?></option>
                     </select>
                 </div>
-                @include('app.default.components.search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-2','input_class' => 'start'])
+                @include('app-component::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-2','input_class' => 'start'])
             </div>
             <div class="content">
                 <div class="list-row active">
@@ -192,7 +192,7 @@
     @relativeInclude('partials._modal-add-user')
 @endsection
 @section('footer')
-    @include('app.default.scripts.magic-suggest')
+    @include('app-script::magic-suggest')
     <script>
         $('.select-js-role').magicSuggest({
             placeholder: 'انتخاب نقش‌ها',

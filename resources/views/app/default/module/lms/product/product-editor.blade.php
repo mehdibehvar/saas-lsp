@@ -373,8 +373,8 @@
     @relativeInclude('partials._product-editor-modal-kata')
 @endsection
 @section('footer')
-    @include('app.default.scripts.magic-suggest')
-    @include('app.default.scripts.quill-editor-multiple')
+    @include('app-script::magic-suggest')
+    @include('app-script::quill-editor-multiple')
     <script>
         $('.select-js-add').magicSuggest({
             placeholder: 'انتخاب کنید ...',

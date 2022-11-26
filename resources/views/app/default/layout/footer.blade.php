@@ -1,5 +1,5 @@
-@include('app.default.scripts.jquery')
-@include('app.default.scripts.dashboard')
-@include('app.default.scripts.tooltip')
+@include('app-script::jquery')
+@include('app-script::dashboard')
+@include('app-script::tooltip')
 @yield('footer')
 

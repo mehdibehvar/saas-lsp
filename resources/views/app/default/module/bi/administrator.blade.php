@@ -128,9 +128,9 @@
 </div>
 @endsection
 @section('footer')
-@include('app.default.scripts.magic-suggest')
-@include('app.default.scripts.date-picker')
-@include('app.default.scripts.chartjs')
+@include('app-script::magic-suggest')
+@include('app-script::date-picker')
+@include('app-script::chartjs')
 <script>
     var delayed;
     new Chart(document.getElementById("myChart"), {

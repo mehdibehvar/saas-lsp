@@ -20,7 +20,7 @@
                 <small class="title"><?=FAKER('date') ?></small>
             </div>
         </div>
-        @include('app.default.components.progress-circle', ['percent' => rand(1,100)])
+        @include('app-component::progress-circle', ['percent' => rand(1,100)])
         <span class="title text-success d-none d-md-flex">فعال</span>
         <a href="" class="row-icon btn-circle sm si-user-arrow-right" title="<?='ورود به اکانت '.FAKER('full_name') ?>"></a>
         <a href="" class="row-icon btn-circle sm si-info"></a>
