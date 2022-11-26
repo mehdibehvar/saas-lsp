@@ -3,7 +3,7 @@
 namespace Modules\Support\Http\Filters;
 
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Core\Entities\Mentor;
+use Core\Mentor\Entities\Mentor;
 use Modules\Support\Entities\Topic;
 use Modules\Support\Enums\TopicStatus;
 use Services\Contracts\EntityFilter;

@@ -2,7 +2,9 @@
 
 namespace Core\Contracts;
 
-abstract class BusinessException extends \Exception
+use Exception;
+
+abstract class BusinessException extends Exception
 {
 
 }
