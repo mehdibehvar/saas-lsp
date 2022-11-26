@@ -15,19 +15,31 @@ Route::prefix('hr')->group(function() {
     Route::get('/', 'HRController@index');
 });
 
-Route::prefix('hr')->group(function () {
-    Route::get('organizational-chart', function () {
+Route::prefix('hr/organizational-chart')->group(function () {
+    Route::get('list', function () {
         return app_view('module.accounting.organizational-chart.list');
-    })->name('hr-organizational-chart');
-    Route::get('staff', function () {
-        return app_view('module.hr.staff');
-    })->name('hr-staff');
-    Route::get('recruitment', function () {
-        return app_view('module.hr.recruitment');
-    })->name('hr-recruitment');
-    Route::get('siba', function () {
-        return app_view('module.hr.siba');
-    })->name('hr-siba');
+    })->name('hr-organizational-chart-list');
+});
+
+Route::prefix('hr/staff')->group(function () {
+    Route::get('list', function () {
+        return app_view('module.accounting.staff.list');
+    })->name('hr-staff-list');
+});
+
+Route::prefix('hr/recruitment')->group(function () {
+    Route::get('list', function () {
+        return app_view('module.accounting.recruitment.list');
+    })->name('hr-recruitment-list');
+});
+
+Route::prefix('hr/siba')->group(function () {
+    Route::get('list', function () {
+        return app_view('module.hr.siba.list');
+    })->name('hr-siba-list');
+});
+
+Route::prefix('hr')->group(function () {
     Route::get('reports', function () {
         return app_view('module.hr.reports');
     })->name('hr-reports');
