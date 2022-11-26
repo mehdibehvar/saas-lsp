@@ -16,10 +16,10 @@
                         <span class="title">برچسب‌ها</span>
                     </div>
                 </a>
-                @include('app.default.components.search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
+                @include('app-component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
             </div>
-            @include('app.default.module.core.term.list-categories')
-            @include('app.default.module.core.term.list-tags')
+            @relativeInclude('list-categories')
+            @relativeInclude('list-tags')
         </section>
     </div>
 @endsection

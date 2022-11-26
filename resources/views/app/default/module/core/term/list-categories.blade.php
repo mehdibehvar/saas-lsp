@@ -52,7 +52,7 @@
     </div>
     <div class="row row-fix-m">
         <div class="col-12 pt-4">
-            @include('app.default.components.pagination')
+            @include('app-component::pagination')
         </div>
     </div>
 </div>
