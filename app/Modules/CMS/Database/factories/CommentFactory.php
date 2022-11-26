@@ -5,7 +5,7 @@ namespace Modules\CMS\Database\factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Modules\CMS\Entities\Post;
 use Modules\CMS\Enums\CommentStatus;
-use Modules\User\Entities\User;
+use Core\User\Entities\User;
 
 class CommentFactory extends Factory
 {
