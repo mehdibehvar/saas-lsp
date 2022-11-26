@@ -9,13 +9,11 @@ class UserAnswers
     public function __construct(
         public array $personaAnswers,
         public string $personaUpdatedAt,
-        public string $personaMatchedAt,
         public int $personaAnsweredCount,
         public int $personaRemainedCount,
 
         public array $mbtiAnswers,
         public string $mbtiUpdatedAt,
-        public string $mbtiMatchedAt,
         public int $mbtiAnsweredCount,
         public int $mbtiRemainedCount,
     ) {
@@ -29,12 +27,10 @@ class UserAnswers
         return new self(
             [],
             '',
-            '',
             0,
             $countPersonaQuestion,
 
             [],
-            '',
             '',
             0,
             $countMbtiQuestion);

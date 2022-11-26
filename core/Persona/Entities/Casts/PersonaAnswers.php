@@ -2,7 +2,7 @@
 
 namespace Core\Persona\Entities\Casts;
 
-use Modules\User\Entities\ValueObjects\UserAnswers as PersonaAnswersValueObject;
+use Core\Persona\Entities\ValueObjects\PersonaAnswers as PersonaAnswersValueObject;
 use http\Exception\InvalidArgumentException;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 
@@ -10,11 +10,11 @@ class PersonaAnswers implements CastsAttributes
 {
     public function get($model, $key, $value, $attributes): PersonaAnswersValueObject
     {
-        $persona_answers = json_decode($this->getAttribute('persona_answers'), true);
+        $personaAnswers = json_decode($this->getAttribute('persona_answers'), true);
 
         return new PersonaAnswersValueObject(
-            $persona_answers['persona']['answers'] ?? null,
-            $persona_answers['mbti']['answers'] ?? null,
+            $personaAnswers['persona']['answers'] ?? null,
+            $personaAnswers['mbti']['answers'] ?? null,
         );
     }
 

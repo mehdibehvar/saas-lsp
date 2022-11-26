@@ -3,6 +3,7 @@
 namespace Core\Persona\Utilities;
 
 use Core\Persona\Entities\UserQuestion;
+use Modules\User\Entities\User;
 use Modules\User\Entities\ValueObjects\UserAnswers as UserAnswersValueObject;
 use Core\Persona\Entities\ValueObjects\PersonaAnswers as PersonaAnswersValueObject;
 
@@ -59,5 +60,25 @@ class PersonaUtility
         $userAnswers->personaUpdatedAt = now()->format('Y-m-d h:i:s');
 
         return $userAnswers;
+    }
+
+    public static function calculateMatchPercent(array $userAnswers, array $personaAnswers): int
+    {
+        $countUserAnswer = count($userAnswers);
+        $countMatchAnswer = 0;
+        foreach ($userAnswers as $questionId => $answer) {
+            if (isset($answer['options']) && $answer['options'] == $personaAnswers[$questionId]['options']) {
+                ++$countMatchAnswer;
+            }
+        }
+
+        return $countMatchAnswer == 0 ? 0 : ($countMatchAnswer * 100) / $countUserAnswer;
+    }
+
+    public static function updatePersonaMatch(User $user, int $matchPercent, int $personaId)
+    {
+        $user->persona_match->personaMatch[$personaId] = $matchPercent;
+        $user->persona_match->personaMatchedAt = now()->format('Y-m-d h:i:s');
+        $user->save();
     }
 }

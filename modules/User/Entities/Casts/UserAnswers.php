@@ -11,20 +11,18 @@ final class UserAnswers implements CastsAttributes
 {
     public function get($model, $key, $value, $attributes): UserAnswersValueObject
     {
-        $persona_answers = json_decode($model->getAttribute('persona_answers'), true);
+        $personaAnswers = json_decode($model->getAttribute('persona_answers'), true);
 
         return new UserAnswersValueObject(
-            $persona_answers['persona']['answers'] ?? [],
-            $persona_answers['persona']['updated_at'] ?? '',
-            $persona_answers['persona']['matched_at'] ?? '',
-            $persona_answers['persona']['answered_count'] ?? 0,
-            $persona_answers['persona']['remained_count'] ?? UserQuestion::getCountPersonaQuestions(),
+            $personaAnswers['persona']['answers'] ?? [],
+            $personaAnswers['persona']['updated_at'] ?? '',
+            $personaAnswers['persona']['answered_count'] ?? 0,
+            $personaAnswers['persona']['remained_count'] ?? UserQuestion::getCountPersonaQuestions(),
 
-            $persona_answers['mbti']['answers'] ?? [],
-            $persona_answers['mbti']['updated_at'] ?? '',
-            $persona_answers['mbti']['matched_at'] ?? '',
-            $persona_answers['mbti']['answered_count'] ?? 0,
-            $persona_answers['mbti']['remained_count'] ?? UserQuestion::getCountMbtiQuestions(),
+            $personaAnswers['mbti']['answers'] ?? [],
+            $personaAnswers['mbti']['updated_at'] ?? '',
+            $personaAnswers['mbti']['answered_count'] ?? 0,
+            $personaAnswers['mbti']['remained_count'] ?? UserQuestion::getCountMbtiQuestions(),
         );
     }
 
@@ -38,14 +36,12 @@ final class UserAnswers implements CastsAttributes
                                'persona' => [
                                    'answers' => $value->personaAnswers,
                                    'updated_at' => $value->personaUpdatedAt,
-                                   'matched_at' => $value->personaMatchPercent,
                                    'answered_count' => $value->personaAnsweredCount,
                                    'remained_count' => $value->personaRemainedCount,
                                ],
                                'mbti' => [
                                    'answers' => $value->mbtiAnswers,
                                    'updated_at' => $value->mbtiUpdatedAt,
-                                   'matched_at' => $value->mbtiMatchPercent,
                                    'answered_count' => $value->mbtiAnsweredCount,
                                    'remained_count' => $value->mbtiRemainedCount,
                                ],

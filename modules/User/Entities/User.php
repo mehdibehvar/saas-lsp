@@ -9,6 +9,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\HasApiTokens;
 use Modules\Product\Entities\Product;
+use Modules\User\Entities\Casts\PersonaMatch;
 use Modules\User\Enums\FunnelStatus;
 use Modules\User\Entities\Casts\UserAnswers;
 
@@ -27,7 +28,7 @@ use Modules\User\Entities\Casts\UserAnswers;
  * @property-read FunnelMeta funnel_meta
  * @property-read Badge badges
  * @property UserAnswers $user_answer
- * @property array $persona_match
+ * @property PersonaMatch $persona_match
  * @property-read int wallet_balance
  * @property-read string gender
  * @property-read Carbon birth_date
