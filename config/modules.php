@@ -14,7 +14,7 @@ return [
     |
     */
 
-    'namespace' => 'modules',
+    'namespace' => 'Modules',
 
     /*
     |--------------------------------------------------------------------------
@@ -71,7 +71,7 @@ return [
         |
         */
 
-        'modules' => base_path('modules'),
+        'modules' => base_path('app/Modules'),
         /*
         |--------------------------------------------------------------------------
         | modules assets path
