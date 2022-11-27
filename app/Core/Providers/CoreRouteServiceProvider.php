@@ -14,7 +14,7 @@ class CoreRouteServiceProvider extends ServiceProvider
 
     public function mapWebRoutes()
     {
-        $root = base_path('core');
+        $root = base_path('app/Core');
         Route::middleware('web')
             ->group("$root/Routes/mentor_routes.php");
         Route::middleware('web')

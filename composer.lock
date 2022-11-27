@@ -4,14 +4,14 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c66ade82e961df9d02c7e4dcba9d6599",
+    "content-hash": "f990535143320f9bae14a725dc4018fc",
     "packages": [
         {
             "name": "7learn/core",
             "version": "1.0.0",
             "dist": {
                 "type": "path",
-                "url": "./core",
+                "url": "./app/Core",
                 "reference": "0d873185f9121145485611f7f64c0b948579d47b"
             },
             "require": {
@@ -1038,20 +1038,20 @@
         },
         {
             "name": "hekmatinasser/verta",
-            "version": "v8.1.7",
+            "version": "v8.1.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/hekmatinasser/verta.git",
-                "reference": "59a35bb7b4dcb44d0beb5852435dacadb9e8f6bc"
+                "reference": "e7fb5826643ee4280f6bed55df9d050dc0f47342"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/hekmatinasser/verta/zipball/59a35bb7b4dcb44d0beb5852435dacadb9e8f6bc",
-                "reference": "59a35bb7b4dcb44d0beb5852435dacadb9e8f6bc",
+                "url": "https://api.github.com/repos/hekmatinasser/verta/zipball/e7fb5826643ee4280f6bed55df9d050dc0f47342",
+                "reference": "e7fb5826643ee4280f6bed55df9d050dc0f47342",
                 "shasum": ""
             },
             "require": {
-                "hekmatinasser/jalali": "^8.0",
+                "hekmatinasser/jalali": "^8.1",
                 "illuminate/support": "^8.0|^9.0",
                 "illuminate/validation": "^8.0|^9.0",
                 "php": "^8.0"
@@ -1099,7 +1099,7 @@
             ],
             "support": {
                 "issues": "https://github.com/hekmatinasser/verta/issues",
-                "source": "https://github.com/hekmatinasser/verta/tree/v8.1.7"
+                "source": "https://github.com/hekmatinasser/verta/tree/v8.1.8"
             },
             "funding": [
                 {
@@ -1107,7 +1107,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2022-08-25T18:44:49+00:00"
+            "time": "2022-11-26T18:35:53+00:00"
         },
         {
             "name": "laravel/framework",
@@ -1747,16 +1747,16 @@
         },
         {
             "name": "league/flysystem",
-            "version": "3.10.3",
+            "version": "3.10.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/flysystem.git",
-                "reference": "8013fb046c6a244b2b1b75cc95d732ed6bcdeb8a"
+                "reference": "a7790f3dd1b27af81d380e6b2afa77c16ab7e181"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/flysystem/zipball/8013fb046c6a244b2b1b75cc95d732ed6bcdeb8a",
-                "reference": "8013fb046c6a244b2b1b75cc95d732ed6bcdeb8a",
+                "url": "https://api.github.com/repos/thephpleague/flysystem/zipball/a7790f3dd1b27af81d380e6b2afa77c16ab7e181",
+                "reference": "a7790f3dd1b27af81d380e6b2afa77c16ab7e181",
                 "shasum": ""
             },
             "require": {
@@ -1818,7 +1818,7 @@
             ],
             "support": {
                 "issues": "https://github.com/thephpleague/flysystem/issues",
-                "source": "https://github.com/thephpleague/flysystem/tree/3.10.3"
+                "source": "https://github.com/thephpleague/flysystem/tree/3.10.4"
             },
             "funding": [
                 {
@@ -1834,7 +1834,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2022-11-14T10:42:43+00:00"
+            "time": "2022-11-26T19:48:01+00:00"
         },
         {
             "name": "league/mime-type-detection",
@@ -9002,7 +9002,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.1.0|^8.0"
+        "php": "^8.1.0"
     },
     "platform-dev": [],
     "plugin-api-version": "2.3.0"
