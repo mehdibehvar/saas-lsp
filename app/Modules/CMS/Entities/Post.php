@@ -2,6 +2,7 @@
 
 namespace Modules\CMS\Entities;
 
+use Core\Comment\Entities\Comment;
 use Core\Term\Entities\Term;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

@@ -1,11 +1,11 @@
 <?php
 
-namespace Modules\CMS\Database\factories;
+namespace Core\Database\factories;
 
+use Core\Comment\Enums\CommentStatus;
+use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Modules\CMS\Entities\Post;
-use Modules\CMS\Enums\CommentStatus;
-use Core\User\Entities\User;
 
 class CommentFactory extends Factory
 {
@@ -14,7 +14,7 @@ class CommentFactory extends Factory
      *
      * @var string
      */
-    protected $model = \Modules\CMS\Entities\Comment::class;
+    protected $model = \Core\Comment\Entities\Comment::class;
 
     /**
      * Define the model's default state.

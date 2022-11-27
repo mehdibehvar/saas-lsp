@@ -2,12 +2,11 @@
 
 namespace Modules\CMS\Http\Controllers\Web;
 
-use Illuminate\Contracts\Support\Renderable;
+use Core\Comment\Entities\Comment;
+use Core\Comment\Enums\CommentStatus;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\CMS\Entities\Comment;
 use Modules\CMS\Entities\Post;
-use Modules\CMS\Enums\CommentStatus;
 
 class PostCommentController extends Controller
 {

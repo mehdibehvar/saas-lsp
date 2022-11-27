@@ -2,9 +2,8 @@
 
 namespace Modules\CMS\Database\Seeders;
 
+use Core\Comment\Entities\Comment;
 use Illuminate\Database\Seeder;
-use Illuminate\Database\Eloquent\Model;
-use Modules\CMS\Entities\Comment;
 
 class PostTableSeeder extends Seeder
 {

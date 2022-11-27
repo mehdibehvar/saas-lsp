@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\CMS\Enums;
+namespace Core\Comment\Enums;
 
 enum CommentStatus: string
 {

@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\CMS\Entities;
+namespace Core\Comment\Entities;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Comment extends Model
 {
@@ -13,7 +13,7 @@ class Comment extends Model
 
     protected static function newFactory()
     {
-        return \Modules\CMS\Database\factories\CommentFactory::new();
+        return \Core\Database\factories\CommentFactory::new();
     }
 
     public function commentable()
