@@ -19,5 +19,7 @@ class CoreRouteServiceProvider extends ServiceProvider
             ->group("$root/Routes/mentor_routes.php");
         Route::middleware('web')
             ->group("$root/Routes/persona_routes.php");
+        Route::middleware('web')
+            ->group("$root/Routes/shortlink_routes.php");
     }
 }
