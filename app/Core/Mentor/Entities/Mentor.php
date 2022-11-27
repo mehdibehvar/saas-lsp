@@ -13,15 +13,15 @@ use Core\Mentor\Exceptions\MentorshipException;
 use Core\Mentor\Enums\Level;
 
 /**
- * @property int id
+ * @property int $id
  * @property int $user_id
  * @property int $product_id
  * @property Level $level
- * @property Carbon created_at
- * @property Carbon updated_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * accessor
- * @property int replies_count
+ * @property int $replies_count
  *
  * relations
  * @property User $user
