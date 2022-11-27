@@ -16,6 +16,8 @@ class CoreRouteServiceProvider extends ServiceProvider
     {
         $root = base_path('core');
         Route::middleware('web')
-            ->group("$root/Routes/web.php");
+            ->group("$root/Routes/mentor_routes.php");
+        Route::middleware('web')
+            ->group("$root/Routes/persona_routes.php");
     }
 }

@@ -2,13 +2,14 @@
 
 namespace Core\Attachment\Traits;
 
-use Modules\Core\Entities\Attachment;
+use Core\Attachment\Entities\Attachment;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 trait HasAttachment
 {
-    public function attachments()
+    public function attachments(): MorphToMany
     {
-        return $this->morphToMany(Attachment::class, 'entity');
+        return $this->morphToMany(Attachment::class, 'entity', 'entity_has_attachment');
     }
 
     public function hasAttachment(): bool

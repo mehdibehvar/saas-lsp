@@ -21,9 +21,11 @@ class MentorshipController
 
     public function index(Request $request)
     {
+        $pageSize = 10;
         self::authorize();
         $mentors = (new MentorshipFilter)
-            ->search($request->get('s'));
+            ->search($request->get('s'))
+            ->paginate($pageSize);
 
         dump($mentors);
         //return ResponseFactory::view('app.education.mentors.index', compact('mentors'));
