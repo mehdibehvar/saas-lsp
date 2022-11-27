@@ -6,9 +6,9 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Validator;
 use Modules\BPM\DTOs\NewSubTaskDTO;
 use Modules\BPM\Enums\SubTaskType;
-use Services\Contracts\RequestValidator;
+use Core\Contracts\EntityValidator;
 
-class NewTaskActionValidator extends RequestValidator
+class NewTaskActionValidator extends EntityValidator
 {
     public function hasErrors(): bool
     {

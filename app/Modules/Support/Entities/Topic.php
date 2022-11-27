@@ -2,10 +2,12 @@
 
 namespace Modules\Support\Entities;
 
+use Core\Contracts\HasAttachment as HasAttachmentContract;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Modules\Core\Entities\Attachment;
-use Modules\Core\Traits\HasAttachment;
+use Core\Attachment\Traits\HasAttachment;
+use Modules\Product\Entities\Product;
 use Modules\Support\Enums\Subject;
 use Modules\Support\Enums\TopicStatus;
 use Modules\Support\Events\TopicOpened;
@@ -64,10 +66,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read Product $product
  * @property-read ProductItem $productItem
  * @property-read User|null $latestReplier
- *
- * TODO: causes method.
  */
-class Topic extends Model
+class Topic extends Model implements HasAttachmentContract
 {
     use SoftDeletes, HasAttachment;
 
@@ -114,7 +114,6 @@ class Topic extends Model
         }
 
         event(new TopicOpened($topic, $user));
-        //$topic->causes('topic.opened', $topic);
 
         return $topic;
     }
@@ -124,9 +123,9 @@ class Topic extends Model
         return $this->hasMany(Reply::class, 'topic_id');
     }
 
-    public function product()// : BelongsTo
+    public function product() : BelongsTo
     {
-        //return $this->belongsTo(\App\Modules\Product\Models\Product\Product::class);
+        return $this->belongsTo(Product::class);
     }
 
     public function item(): MorphTo
@@ -216,7 +215,7 @@ class Topic extends Model
         return to_persian_date(max($this->created_at, $this->last_replied_at));
     }
 
-    public function attachment_payload(): array
+    public function attachmentPayload(): array
     {
         return [
 

@@ -125,7 +125,7 @@ class Reply extends Model
         return $this->is_verified;
     }
 
-    public function attachment_payload(): array
+    public function attachmentPayload(): array
     {
         return [
 

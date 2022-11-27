@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
@@ -13,13 +13,15 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('persona_questions', function (Blueprint $table) {
+        Schema::create('user_questions', function (Blueprint $table) {
             $table->id();
-            $table->tinyInteger('category');
-            $table->boolean('is_descriptive');
-            $table->text('question')->nullable();
+
+            $table->enum('category', ['persona', 'mbti']);
+            $table->unsignedTinyInteger('is_descriptive');
+            $table->string('question', 4096)->nullable();
             $table->json('options');
-            $table->enum('importance', ['high', 'medium', 'low'])->default('medium');
+            $table->unsignedTinyInteger('point')->default(1)->comment('Form 0 to 10');
+
             $table->timestamps();
         });
     }
@@ -31,6 +33,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('persona_questions');
+        Schema::dropIfExists('user_questions');
     }
 };

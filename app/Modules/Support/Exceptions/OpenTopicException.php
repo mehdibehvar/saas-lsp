@@ -2,10 +2,9 @@
 
 namespace Modules\Support\Exceptions;
 
-// TODO: Find class App\Core\Exception\BusinessRuleException; => replace Exception
-use Exception;
+use Core\Contracts\BusinessException;
 
-class OpenTopicException extends Exception
+class OpenTopicException extends BusinessException
 {
     public const UNAUTHORIZED = 'رای ثبت سوال در یک دوره باید اشتراک آن را داشته باشید';
 
