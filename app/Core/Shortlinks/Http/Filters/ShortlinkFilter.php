@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Persona\Http\Filters;
+namespace Core\Shortlinks\Http\Filters;
 
 use Core\Contracts\EntityFilter;
 use Core\Shortlinks\Entities\Shortlink;
@@ -16,8 +16,9 @@ class ShortlinkFilter extends EntityFilter
     public function search(string $searchKey = null): static
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
-            $query->where('name', 'LIKE', "%$searchKey%")
-                ->orWhere('description', 'LIKE', "%$searchKey%");
+            $query->where('id', 'LIKE', "%$searchKey%")
+                ->orWhere('url', 'LIKE', "%$searchKey%")
+                ->orWhere('short_url', 'LIKE', "%$searchKey%");
         });
 
         return $this;

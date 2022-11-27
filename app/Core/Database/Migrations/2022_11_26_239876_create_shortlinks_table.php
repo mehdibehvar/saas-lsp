@@ -20,8 +20,8 @@ return new class extends Migration
             $table->string('short_url', 255);
             $table->unsignedInteger('domain_id')->nullable();
 
-            $table->string('entity_type');
-            $table->unsignedBigInteger('entity_id');
+            $table->string('entity_type')->nullable();
+            $table->unsignedBigInteger('entity_id')->nullable();
 
             $table->unsignedInteger('clicks')->default(0);
             $table->unsignedBigInteger('created_by')->nullable();

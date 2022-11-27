@@ -95,6 +95,10 @@ class Link extends ShortenerApi
             throw new ShortenerApiException('مشکلی رخ داده است، دوباره تلاش کنید.');
         }
 
+        if ($response->getStatusCode() !== Response::HTTP_OK) {
+            throw new ShortenerApiException('مشکلی رخ داده است، دوباره تلاش کنید.');
+        }
+        
         return json_decode($response->getBody()->getContents(), true);
     }
 }

@@ -1,5 +1,9 @@
 <?php
 
+use Core\Shortlinks\Http\Controllers\CreateShortlinkController;
+use Core\Shortlinks\Http\Controllers\DeleteShortlinksController;
+use Core\Shortlinks\Http\Controllers\EditShortlinksController;
+use Core\Shortlinks\Http\Controllers\ShortlinksController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('app/shortlinks')->group(function () {

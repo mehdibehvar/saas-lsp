@@ -23,7 +23,7 @@ class Shortlink extends Model
 {
     protected $guarded = [];
 
-    public static function new(Model $entity, $url, int $created_by = null, array $data = []): self
+    public static function new($url, int $created_by = null, array $data = [], Model $entity = null): self
     {
         $data = array_merge(['url' => $url], $data);
         $link = Link::create($data);
@@ -36,7 +36,25 @@ class Shortlink extends Model
         $shortlink->short_url = $linkData['short_url'];
         $shortlink->domain_id = $linkData['domain'];
         $shortlink->created_by = $created_by;
-        $shortlink->entity()->associate($entity);
+        $entity && $shortlink->entity()->associate($entity);
+        $shortlink->save();
+
+        return $shortlink;
+    }
+
+    public static function edit(self $shortlink, $url, array $data = null, Model $entity = null)
+    {
+        $data = array_merge(['url' => $url], $data);
+        Link::update($shortlink->zaya_id, $data);
+        $link = Link::detail($shortlink->zaya_id);
+        $linkData = $link['data'];
+
+        $shortlink->id = $linkData['alias'];
+        $shortlink->zaya_id = $linkData['id'];
+        $shortlink->url = $linkData['url'];
+        $shortlink->short_url = $linkData['short_url'];
+        $shortlink->domain_id = $linkData['domain'];
+        $entity && $shortlink->entity()->associate($entity);
         $shortlink->save();
 
         return $shortlink;

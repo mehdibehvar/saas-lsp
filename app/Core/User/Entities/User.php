@@ -9,9 +9,9 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\HasApiTokens;
 use Modules\Product\Entities\Product;
-use Modules\User\Entities\Casts\PersonaMatch;
+use Core\User\Entities\Casts\PersonaMatch;
 use Modules\User\Enums\FunnelStatus;
-use Modules\User\Entities\Casts\UserAnswers;
+use Core\User\Entities\Casts\UserAnswers;
 
 /**
  * @property-read int id
