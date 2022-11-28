@@ -33,15 +33,7 @@ class Attachment extends Model
     ];
 
     // Find App\Services\Attachment\Exceptions\UnableToUploadException class.
-    public static function new(
-        ?UploadedFile $attachment,
-        $title,
-        $currentUserId,
-        $type = AttachmentType::ATTACHMENT,
-        $folder = null,
-        $fileName = null
-    )
-    {
+    public static function new(?UploadedFile $attachment, $title, $currentUserId, $type = AttachmentType::ATTACHMENT, $folder = null, $fileName = null) {
         if (! $attachment) {
             return;
         }
@@ -51,14 +43,16 @@ class Attachment extends Model
         // store attachment file.
         $uri = $attachment->store($path);
 
-        return new Attachment([
-                                  'title' => $title,
-                                  'url' => $uri,
-                                  'size' => $attachment->getSize(),
-                                  'duration' => self::getVideoDuration($path),
-                                  'type' => $type,
-                                  'created_by' => $currentUserId,
-                              ]);
+        $attachment = new self;
+        $attachment->title = $title;
+        $attachment->url = $uri;
+        $attachment->size = $attachment->getSize();
+        $attachment->duration = self::getVideoDuration($path);
+        $attachment->type = $type;
+        $attachment->created_by = $currentUserId;
+        $attachment->save();
+
+        return $attachment;
     }
 
     private static function generateFileName(UploadedFile $attachment, $fileName): string
@@ -67,7 +61,7 @@ class Attachment extends Model
             return $fileName;
         }
 
-        return time() . "Entities" .$attachment->getClientOriginalExtension();
+        return time()."Entities".$attachment->getClientOriginalExtension();
     }
 
     private static function generateFilePath(string $fileName, $folder): string
@@ -193,11 +187,11 @@ class Attachment extends Model
 
     public function getVideoUrlAttribute(): string
     {
-        return Attachment . phpenv('HOST_DL_UPLOAD_URL');
+        return Attachment.phpenv('HOST_DL_UPLOAD_URL');
     }
 
     public function getUriAttribute(): string
     {
-        return Attachment . phpenv('HOST_DL_UPLOAD_URL');
+        return Attachment.phpenv('HOST_DL_UPLOAD_URL');
     }
 }

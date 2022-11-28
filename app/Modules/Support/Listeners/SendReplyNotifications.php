@@ -5,7 +5,7 @@ namespace Modules\Support\Listeners;
 use App\Utilities\Validation;
 use Modules\Support\Entities\Reply;
 use Modules\Support\Events\TopicReplied;
-use Modules\User\Entities\User;
+use Core\User\Entities\User;
 
 final class SendReplyNotifications
 {

@@ -2,13 +2,13 @@
 
 namespace Modules\Support\Http\Controllers\Reply;
 
+use App\Core\User\Facades\UserService;
 use App\Utilities\ResponseFactory;
+use Core\Attachment\Entities\Attachment;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Modules\Core\Entities\Attachment;
 use Modules\Support\Entities\Reply;
 use Modules\Support\Entities\Topic;
-use Services\User\UserService;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -56,9 +56,6 @@ class ReplyToTopicController
         $topic = Topic::query()->find($id);
 
         if (! $topic) {
-            //FlashMessage::warning('تاپیک مربوطه موجود نیست و یا اینکه حذف شده است');
-            //return ResponseFactory::redirect('/app/support');
-
             return redirect()->route('support.all')
                 ->withErrors('تاپیک مربوطه موجود نیست و یا اینکه حذف شده است.');
         }
@@ -68,20 +65,14 @@ class ReplyToTopicController
             ->find($replyId);
 
         if (! $reply) {
-            //FlashMessage::warning('تاپیک مربوطه موجود نیست و یا اینکه حذف شده است');
-            //return ResponseFactory::redirect('/app/support');
-
             return $this->topicNotFound();
         }
 
-        // $user->is('administrator','support_manager','super_mentor') && isset($_GET['delete']) && $_GET['delete'] == $id
         if (! $this->canManage($user)) {
             abort(403);
         }
 
         $reply->delete();
-        //FlashMessage::warning("رپلای حذف شد.");
-        //return ResponseFactory::redirect(Url::get_current_url(1));
 
         return back()->with('success', 'رپلای حذف شد.');
     }

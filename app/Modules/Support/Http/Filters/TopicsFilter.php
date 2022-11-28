@@ -2,11 +2,11 @@
 
 namespace Modules\Support\Http\Filters;
 
+use Core\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
 use Core\Mentor\Entities\Mentor;
 use Modules\Support\Entities\Topic;
 use Modules\Support\Enums\TopicStatus;
-use Services\Contracts\EntityFilter;
 
 class TopicsFilter extends EntityFilter
 {
@@ -105,5 +105,10 @@ class TopicsFilter extends EntityFilter
         $this->query->orderByRaw(self::RAW_ORDERBY_STUDENTS);
 
         return $this;
+    }
+
+    public function orderBy($column, $direction)
+    {
+        $this->query->orderBy($column, $direction);
     }
 }

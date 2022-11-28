@@ -2,14 +2,12 @@
 
 namespace Modules\Support\Http\Controllers\Reply;
 
+use App\Core\User\Facades\UserService;
 use App\Utilities\ResponseFactory;
 use Illuminate\Http\Request;
 use Modules\Support\Entities\Casts\Rate;
 use Modules\Support\Entities\Reply;
-use Services\User\UserService;
 use Symfony\Component\HttpFoundation\JsonResponse;
-
-// TODO: Find App\Core\Http\Request class.
 
 class RateReplyController
 {

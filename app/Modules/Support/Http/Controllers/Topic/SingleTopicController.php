@@ -2,13 +2,9 @@
 
 namespace Modules\Support\Http\Controllers\Topic;
 
+use App\Core\User\Facades\UserService;
 use Illuminate\Http\RedirectResponse;
 use Modules\Support\Entities\Topic;
-use Services\User\UserService;
-
-// TODO: Find App\Utilities\FlashMessage class.
-// TODO: Find App\Core\Http\ResponseFactory class.
-// TODO: Find App\Utilities\Url class.
 
 class SingleTopicController
 {
@@ -20,9 +16,6 @@ class SingleTopicController
             ->find($id);
 
         if (! $topic) {
-            //FlashMessage::warning('تاپیک مربوطه موجود نیست و یا اینکه حذف شده است');
-            //return ResponseFactory::redirect('/app/support');
-
             return $this->topicNotFound();
         }
 
@@ -33,7 +26,6 @@ class SingleTopicController
         }
 
         dump($topic);
-        //return ResponseFactory::view('app.support.topic.index', ['topic' => $topic]);
     }
 
     public function toggleSubject($id): RedirectResponse
@@ -42,20 +34,14 @@ class SingleTopicController
         $topic = Topic::query()->find($id);
 
         if (! $topic) {
-            //FlashMessage::warning('تاپیک مربوطه موجود نیست و یا اینکه حذف شده است');
-            //return ResponseFactory::redirect('/app/support');
-
             return $this->topicNotFound();
         }
 
-        // $user->is('administrator','support_manager','super_mentor') && isset($_GET['delete']) && $_GET['delete'] == $id
         if (! $this->canManage($user)) {
             abort(403);
         }
 
         $topic->toggleSubject();
-
-        //return ResponseFactory::redirect(Url::get_current_url(1));
 
         return back();
     }
@@ -66,20 +52,14 @@ class SingleTopicController
         $topic = Topic::query()->find($id);
 
         if (! $topic) {
-            //FlashMessage::warning('تاپیک مربوطه موجود نیست و یا اینکه حذف شده است');
-            //return ResponseFactory::redirect('/app/support');
-
             return $this->topicNotFound();
         }
 
-        // $user->is('administrator','support_manager','super_mentor') && isset($_GET['delete']) && $_GET['delete'] == $id
         if (! $this->canManage($user)) {
             abort(403);
         }
 
         $topic->delete();
-        //FlashMessage::warning("تاپیک $topic->title حذف شد.");
-        //return ResponseFactory::redirect('/app/support');
 
         return redirect()->route('support')
             ->with('success', "تاپیک $topic->title حذف شد.");

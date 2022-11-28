@@ -7,13 +7,9 @@ use Modules\Support\Entities\Casts\QuestionStatusCast;
 enum TopicStatus: int
 {
     case OPENED = 1;
-
     case OWNER_REPLIED = 2;
-
     case OTHERS_REPLIED = 3;
-
     case CLOSED = 4;
-
     case RESOLVED = 5;
 
     public function is($value)
