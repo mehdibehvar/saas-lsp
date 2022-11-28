@@ -37,12 +37,10 @@ class TopicListingController
         $pagesize = 100;
         $user = UserService::user();
 
-        // TODO: $entityType
-        $entityType = null;
         $topics = (new TopicsFilter)
             ->status($request->get('status'))
             ->search($request->get('title'))
-            ->entityItem($request->get('product_id'), $entityType)
+            ->entityItem($request->get('entity_id'), $request->get('entity_type'))
             ->orderByStudents()
             ->paginate($pagesize);
 

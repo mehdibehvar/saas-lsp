@@ -76,21 +76,20 @@ class Topic extends Model implements HasAttachmentContract
 
     public $timestamps = false;
 
-    public static function new(User $user, string $title, string $content, Model $item, bool $isAnonymous, ?Attachment $attachment = null): self
+    public static function new(User $user, string $title, string $content, Model $entity, bool $isAnonymous, ?Attachment $attachment = null): self
     {
         $topic = new self;
 
-        # TODO: this code dont check chapter enrollments
-        // if (!$topic->canOpenTopic($item, $user))
-        //     throw OpenTopicException::unauthorized();
+        if (! $topic->canOpenTopic($entity, $user)) {
+            throw OpenTopicException::unauthorized();
+        }
 
         $topic->creator()->associate($user);
+        $topic->entity()->associate($entity);
+
         $topic->title = $title;
         $topic->content = $content;
-        $topic->category_id = 2;
-        $topic->product_id = 2;
-        $topic->entity_type = \get_class($item);
-        $topic->entity_id = $item->getKey();
+        $topic->product_id = $item->product_id;
         $topic->status = TopicStatus::OPENED;
         $topic->is_anonymous = $isAnonymous;
         $topic->second = null;
@@ -112,7 +111,7 @@ class Topic extends Model implements HasAttachmentContract
         return $this->hasMany(Reply::class, 'topic_id');
     }
 
-    public function product() : BelongsTo
+    public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
     }
@@ -182,6 +181,11 @@ class Topic extends Model implements HasAttachmentContract
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'creator_id');
+    }
+
+    public function entity(): MorphTo
+    {
+        return $this->morphTo('entity');
     }
 
     public function last_replier(): BelongsTo
@@ -267,5 +271,11 @@ class Topic extends Model implements HasAttachmentContract
         return $user->hasRole('administrator') ||
             ($this->isOwner() && $userIsTeacherOrMentor) ||
             (($this->isOwner() || $userIsTeacherOrMentor) && $this->created_at->diffInHours(Carbon::now()) < self::MAX_HOURS_TO_EDIT);
+    }
+
+    public function attachmentPayload(): array
+    {
+        // TODO: Implement attachmentPayload() method.
+        return [];
     }
 }

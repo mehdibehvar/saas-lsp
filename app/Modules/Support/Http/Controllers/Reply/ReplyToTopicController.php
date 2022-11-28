@@ -17,15 +17,11 @@ class ReplyToTopicController
     public function reply(Request $request, $topicId): JsonResponse
     {
         $topic = Topic::query()->findOrFail($topicId);
-        $content = $request->request->get('content');
-        if (mb_strlen($content) < 10) {
-            return ResponseFactory::json('پاسخ ارسالی باید حداقل ۱۰ حرف باشد', Response::HTTP_FORBIDDEN);
-        }
-
         $replier = UserService::user();
+
+        $content = $request->get('content');
         $attachment = Attachment::new($request->get('attachment'), 'فایل ضمیمه', $replier->id);
         $reply = $topic->reply($replier, $content, $attachment);
-        $reply->save();
 
         return ResponseFactory::json('پاسخ با موفقیت ثبت شد.', Response::HTTP_OK, compact('reply'));
     }

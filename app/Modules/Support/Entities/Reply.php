@@ -30,8 +30,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * relations
  * @property Topic $topic
  * @property-read User $replier
- *
- * TODO: causes method.
  */
 class Reply extends Model
 {
@@ -80,6 +78,7 @@ class Reply extends Model
             throw ReplyException::connotBeReate();
         }
         $this->rate = $rate;
+        $this->save();
 
         return $this;
     }
@@ -93,6 +92,7 @@ class Reply extends Model
             throw ReplyVerificationException::alreadyVerified();
         }
         $this->is_verified = true;
+        $this->save();
 
         event(new TopicVerified($this, $this->replier));
 

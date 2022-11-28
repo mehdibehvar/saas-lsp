@@ -19,7 +19,7 @@ class RateReplyController
         $rater = UserService::user();
 
         $rate = new Rate($value);
-        $reply->rate($rater, $rate)->save();
+        $reply->rate($rater, $rate);
 
         return ResponseFactory::json('با موفقیت ثبت شد');
     }

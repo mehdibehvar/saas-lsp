@@ -52,10 +52,10 @@ class TopicsFilter extends EntityFilter
         return $this;
     }
 
-    public function entityItem($itemId, $entityType)
+    public function entityItem($entityId, $entityType): self
     {
-        $this->query->when($itemId, function (Builder $query) use ($itemId, $entityType) {
-            $query->where('entity_id', $itemId)
+        $this->query->when($entityId, function (Builder $query) use ($entityId, $entityType) {
+            $query->where('entity_id', $entityId)
                 ->where('entity_type', '=', $entityType);
         });
 

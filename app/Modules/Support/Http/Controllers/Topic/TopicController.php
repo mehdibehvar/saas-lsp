@@ -14,13 +14,13 @@ use Symfony\Component\HttpFoundation\Response;
 
 class TopicController
 {
-    public function open(Request $request, int $productItemId): JsonResponse
+    public function open(Request $request): JsonResponse
     {
         $topicValidator = TopicValidator::validateOrFail($request->all());
-
         $user = UserService::user();
-        //$productItem = ProductItem::find($productItemId);
-        $productItem = null;
+
+        $model = base64_decode($topicValidator->get('entity_type'));
+        $entity = $model::query()->find($topicValidator->get('entity_id'));
 
         $title = $topicValidator->get('title');
         $subject = $topicValidator->get('subject');
@@ -28,7 +28,7 @@ class TopicController
         $isAnonymous = (bool) $topicValidator->get('is_anonymous');
 
         $attachment = Attachment::new($request->get('attachment'), 'فایل ضمیمه', $user->id);
-        $topic = Topic::new($user, $title, $content, $productItem, $isAnonymous, $attachment);
+        $topic = Topic::new($user, $title, $content, $entity, $isAnonymous, $attachment);
 
         $topic->subject = Subject::QUESTION;
         if ($subject == Subject::TIP) {
@@ -39,7 +39,7 @@ class TopicController
         return ResponseFactory::json('سوال با موفقیت ایجاد شد');
     }
 
-    public function edit(Request $request, int $topic_id): JsonResponse
+    public function update(Request $request, int $topic_id): JsonResponse
     {
         $topicValidator = TopicValidator::validateOrFail($request->all());
 

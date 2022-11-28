@@ -18,7 +18,7 @@ class VerifyReplyController
         if (! $reply->topic->creator->is($user)) {
             return ResponseFactory::json('فقط به پاسخ تاپیک های خودتان دسترسی دارید!', Response::HTTP_FORBIDDEN);
         }
-        $reply->verify()->save();
+        $reply->verify();
 
         dd('عملیات با موفقیت انجام شد!');
         //return ResponseFactory::json('عملیات با موفقیت انجام شد!');
