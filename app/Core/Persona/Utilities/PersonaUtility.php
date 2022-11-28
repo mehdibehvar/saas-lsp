@@ -4,7 +4,7 @@ namespace Core\Persona\Utilities;
 
 use Core\Persona\Entities\UserQuestion;
 use Modules\User\Entities\User;
-use Modules\User\Entities\ValueObjects\UserAnswers as UserAnswersValueObject;
+use Core\User\Entities\ValueObjects\UserAnswers as UserAnswersValueObject;
 use Core\Persona\Entities\ValueObjects\PersonaAnswers as PersonaAnswersValueObject;
 
 class PersonaUtility
