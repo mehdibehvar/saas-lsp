@@ -2,6 +2,8 @@
 
 namespace Core\User\Providers;
 
+use App\Services\Notification\Notification;
+use App\Services\Notification\NotificationService;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
 use Modules\BPM\Entities\Task;
@@ -41,9 +43,6 @@ class UserServiceProvider extends ServiceProvider
         $this->app->register(RouteServiceProvider::class);
         $this->app->bind(Notification::class, function ($app) {
             return new NotificationService();
-        });
-        $this->app->bind(UserService::class, function ($app) {
-            return new UserService();
         });
         $this->app->bind(Task::class, function ($app) {
             return new Task();
