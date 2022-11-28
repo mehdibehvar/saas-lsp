@@ -2,19 +2,15 @@
 
 namespace Core\Persona\Http\Controllers\Persona;
 
+use App\Core\User\Facades\UserService;
 use Core\Attachment\Entities\Attachment;
 use Core\Persona\Entities\Persona;
 use Core\Persona\Utilities\PersonaUtility;
 use Core\Persona\Validators\PersonaValidator;
-use Core\User\UserService;
 use Illuminate\Http\Request;
 
 class EditPersonaController
 {
-    public function __construct(private UserService $userService)
-    {
-    }
-
     public function editForm($id)
     {
         // TODO: authorize
@@ -28,7 +24,7 @@ class EditPersonaController
         // TODO: authorize
         $personaValidator = PersonaValidator::validateOrFail($request->all());
 
-        $user = $this->userService->user();
+        $user = UserService::user();
         $persona = Persona::query()->findOrFail($id);
         $persona->name = $personaValidator->get('name');
         $persona->description = $personaValidator->get('description');
