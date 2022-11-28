@@ -32,40 +32,39 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property-read int $id
- * @property-read int $creator_id
- * @property-read int $category_id
+ * @property int $creator_id
  * @property Subject $subject
- * @property-read string $title
- * @property-read string $content
- * @property-read int $product_id
- * @property-read int $product_item_id
- * @property-read TopicStatus $status
- * @property-read int|null $second
- * @property-read int $views
- * @property-read int $votes_sum
- * @property-read int $reply_count
- * @property-read bool $is_anonymous
- * @property-read Carbon|null $updated_at
- * @property-read Carbon|null $deleted_at
- * @property-read int|null $deleted_by
- * @property-read Carbon $created_at
- * @property-read Carbon|null $closed_at
- * @property-read int|null $closed_by
- * @property-read Carbon|null $resolved_at
- * @property-read Carbon|null $resolved_by
- * @property-read Carbon|null $first_replied_at
- * @property-read Carbon|null $first_replied_by
- * @property-read Carbon|null $last_replied_at
- * @property-read Carbon|null $last_replied_by
- * @property-read Carbon|null $creator_last_seen_at
+ * @property string $title
+ * @property string $content
+ * @property int $product_id
+ * @property int $product_item_id
+ * @property TopicStatus $status
+ * @property int|null $second
+ * @property int $views
+ * @property int $votes_sum
+ * @property int $reply_count
+ * @property bool $is_anonymous
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ * @property int|null $deleted_by
+ * @property Carbon $created_at
+ * @property Carbon|null $closed_at
+ * @property int|null $closed_by
+ * @property Carbon|null $resolved_at
+ * @property Carbon|null $resolved_by
+ * @property Carbon|null $first_replied_at
+ * @property Carbon|null $first_replied_by
+ * @property Carbon|null $last_replied_at
+ * @property Carbon|null $last_replied_by
+ * @property Carbon|null $creator_last_seen_at
  *
  * relations
- * @property-read Reply[]|Collection $replies
- * @property-read User $creator
- * @property-read Term $category
- * @property-read Product $product
- * @property-read ProductItem $productItem
- * @property-read User|null $latestReplier
+ * @property Reply[]|Collection $replies
+ * @property User $creator
+ * @property Term $category
+ * @property Product $product
+ * @property ProductItem $productItem
+ * @property User|null $latestReplier
  */
 class Topic extends Model implements HasAttachmentContract
 {
