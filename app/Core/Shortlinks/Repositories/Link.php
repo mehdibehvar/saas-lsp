@@ -100,4 +100,21 @@ class Link extends ShortenerApi
 
         return json_decode($response->getBody()->getContents(), true);
     }
+
+    public function stats(int $id)
+    {
+        try {
+            $response = $this->http->request('GET', "{$this->baseApi}stats/$id", [
+                'headers' => $this->getHeaders(),
+            ]);
+        } catch (Exception | GuzzleException $e) {
+            throw ShortenerApiException::apiConnectionFailed();
+        }
+
+        if ($response->getStatusCode() !== Response::HTTP_OK) {
+            throw ShortenerApiException::apiConnectionFailed();
+        }
+
+        return json_decode($response->getBody()->getContents(), true);
+    }
 }
