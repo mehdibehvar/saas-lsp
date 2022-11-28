@@ -30,7 +30,7 @@ class UserServiceProvider extends ServiceProvider
         $this->registerTranslations();
         $this->registerConfig();
 //        $this->registerViews();
-        $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
+        $this->loadMigrationsFrom(core_path($this->moduleName, 'Database/Migrations'));
     }
 
     /**
@@ -57,10 +57,10 @@ class UserServiceProvider extends ServiceProvider
     protected function registerConfig()
     {
         $this->publishes([
-            module_path($this->moduleName, 'Config/config.php') => config_path($this->moduleNameLower . '.php'),
+            core_path($this->moduleName, 'Config/config.php') => config_path($this->moduleNameLower . '.php'),
         ], 'config');
         $this->mergeConfigFrom(
-            module_path($this->moduleName, 'Config/config.php'), $this->moduleNameLower
+            core_path($this->moduleName, 'Config/config.php'), $this->moduleNameLower
         );
     }
 
@@ -73,7 +73,7 @@ class UserServiceProvider extends ServiceProvider
     {
         $viewPath = resource_path('themes/modules/' . $this->moduleNameLower);
 
-        $sourcePath = module_path($this->moduleName, 'Resources/themes');
+        $sourcePath = core_path($this->moduleName, 'Resources/themes');
 
         $this->publishes([
             $sourcePath => $viewPath
@@ -95,8 +95,8 @@ class UserServiceProvider extends ServiceProvider
             $this->loadTranslationsFrom($langPath, $this->moduleNameLower);
             $this->loadJsonTranslationsFrom($langPath, $this->moduleNameLower);
         } else {
-            $this->loadTranslationsFrom(module_path($this->moduleName, 'Resources/lang'), $this->moduleNameLower);
-            $this->loadJsonTranslationsFrom(module_path($this->moduleName, 'Resources/lang'), $this->moduleNameLower);
+            $this->loadTranslationsFrom(core_path($this->moduleName, 'Resources/lang'), $this->moduleNameLower);
+            $this->loadJsonTranslationsFrom(core_path($this->moduleName, 'Resources/lang'), $this->moduleNameLower);
         }
     }
 

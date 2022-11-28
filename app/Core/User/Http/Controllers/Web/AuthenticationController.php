@@ -15,7 +15,7 @@ class AuthenticationController extends Controller
 {
     public function __construct(private readonly AuthenticationService $authenticationService)
     {
-        $this->authenticationService->setAuthType(AuthType::from(config('authentication_method')));
+        $this->authenticationService->setAuthType(AuthType::from(config('user.authentication_method')));
     }
 
     public function register(Request $request)

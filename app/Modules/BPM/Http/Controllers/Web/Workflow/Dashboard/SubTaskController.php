@@ -2,6 +2,7 @@
 
 namespace Modules\BPM\Http\Controllers\Web\Workflow\Dashboard;
 
+use App\Services\User\UserService;
 use App\Utilities\Lang;
 use App\Utilities\ResponseFactory;
 use Illuminate\Http\Request;
@@ -14,12 +15,10 @@ use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Enums\SubTaskType;
 use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Validators\ActionsValidator;
-use Modules\User\Entities\User;
-use Services\User\UserService;
 
 class SubTaskController extends Controller
 {
-    public function __construct(private UserService $userService, private User $user)
+    public function __construct()
     {
     }
 
@@ -27,7 +26,7 @@ class SubTaskController extends Controller
     {
         $actionsValidator = ActionsValidator::validateOrFail($request->all());
 
-        $owner = $this->userService->user();
+        $owner = UserService::user();
         $workflow = Workflow::find($actionsValidator->get('workflow'));
         $planId = $actionsValidator->get('private_plan');
 
@@ -35,7 +34,6 @@ class SubTaskController extends Controller
         if ($task->product_id != $actionsValidator->get('product_id')) {
             $userinfo = UserInfo::fromTask($task);
             $oldTask = Task::alreadyExists($actionsValidator->get('product_id'), $userinfo, $workflow);
-
             if ($oldTask instanceof Task)
                 return ResponseFactory::json("قبلا یک تسک مشابه ({$oldTask->full_name}:{$oldTask->product->title_short}) در سیستم ثبت شده و {$oldTask->owner->display_name} پیگیرشه. بهش بگو و بعدش این تسک رو ببند.", 403);
         }

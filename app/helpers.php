@@ -12,3 +12,14 @@ if (!function_exists('can')) {
         return in_array($permission, auth($guard)->user()->permissions);
     }
 }
+
+if (!function_exists('core_path')) {
+    function core_path(string $name, string $path = '')
+    {
+        if (is_dir(app_path('Core/' . $name))) {
+            return app_path('Core/' . $name) . ($path ? DIRECTORY_SEPARATOR . $path : $path);
+        }
+
+        return null;
+    }
+}

@@ -2,6 +2,7 @@
 
 namespace Core\User\Http\Controllers\Web;
 
+use App\Services\Access\AccessService;
 use App\Utilities\ResponseFactory;
 use Core\User\Entities\Role;
 use Core\User\Entities\User;
@@ -12,11 +13,12 @@ class UsersController extends Controller
 {
     public function __construct()
     {
-        $this->userService->canWithForbiddenPage(['manage_users', 'manage_orders', 'use_crm']);
     }
 
     public function list(Request $request)
     {
+        AccessService::redirectToForbiddenPageIfDoesNotHaveTheRole(['manage_users', 'manage_orders', 'use_crm']);
+
         $pageSize = 10;
         $selectedRole = $request->get('role');
         $searchKeyword = $request->get('s');

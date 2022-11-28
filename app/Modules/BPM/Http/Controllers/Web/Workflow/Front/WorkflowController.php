@@ -3,7 +3,9 @@
 namespace Modules\BPM\Http\Controllers\Web\Workflow\Front;
 
 use App\Services\ResponseFactory\ResponseFactory;
+use App\Services\User\UserService;
 use App\Utilities\Lang;
+use Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
@@ -18,26 +20,23 @@ use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Http\Requests\Web\Workflow\Front\StoreRequest;
 use Modules\Product\Entities\Product;
 use Modules\Product\Enums\ProductType;
-use Modules\User\Entities\User;
-use Services\User\UserAdapter;
-use Services\User\UserService;
 use Symfony\Component\HttpFoundation\Response;
 use function Modules\BPM\Http\Controllers\Workflow\Front\str_contains;
 
 class WorkflowController extends Controller
 {
-    public function __construct(private UserService $userService,private User $user, private Product $product)
+    public function __construct(private Product $product)
     {}
 
     public function formLinks(Request $request)
     {
-        $user =$this->userService->user();
+        $user = UserService::user();
         if (!$user->is_team_member())
             return redirect()->back(Response::HTTP_FORBIDDEN)->withErrors(['msg' => 'You must be a team member & logged in ...']);
 
         $products = $this->product::getOnSaleProducts(ProductType::EXPERT_COURSE);
         $referrers = ActionType::list();
-        $owners = $this->user::findByRole('crm_manager', 'crm_member', 'call_center');
+        $owners = User::findByRole('crm_manager', 'crm_member', 'call_center');
         $saleWorkflow = Workflow::find(1);
         return ResponseFactory::theme('front.pages.forms.links', compact('products', 'referrers', 'owners', 'user', 'saleWorkflow'));
     }
@@ -45,8 +44,8 @@ class WorkflowController extends Controller
     public function form(Request $request)
     {
         $expert_products = $this->product::getOnSaleProducts(ProductType::EXPERT_COURSE);
-        $user = $this->userService->user();
-        $ownerIds = $this->user::getCrmUsers('ids');
+        $user = UserService::user();
+        $ownerIds = User::getCrmUsers('ids');
         $product = $this->product::find($request->get('p'));
         $saleWorkflow = Workflow::find(1);
         $workflow = $request->get('w', $saleWorkflow->id);

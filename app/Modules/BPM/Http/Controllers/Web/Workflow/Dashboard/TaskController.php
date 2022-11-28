@@ -2,6 +2,7 @@
 
 namespace Modules\BPM\Http\Controllers\Web\Workflow\Dashboard;
 
+use App\Services\User\UserService;
 use App\Utilities\ResponseFactory;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -13,7 +14,6 @@ use Modules\BPM\Entities\SubTask;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
-use Modules\BPM\Enums\SubTaskType;
 use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
@@ -23,12 +23,10 @@ use Modules\BPM\Validators\Tasks\NewTaskActionValidator;
 use Modules\BPM\Validators\Tasks\TransferTasksValidator;
 use Modules\BPM\Validators\VarValidator;
 use Modules\Product\Entities\Product;
-use Modules\User\Entities\User;
-use Services\User\UserService;
 
 class TaskController extends Controller
 {
-    public function __construct(private UserService $userService, private Enrollment $enrollment, private Product $product, private User $user)
+    public function __construct(private Enrollment $enrollment, private Product $product)
     {
 //        $this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
     }
@@ -38,7 +36,7 @@ class TaskController extends Controller
         $tasksFilter = new TasksFilter();
 
         $showAll = ($request->get('all') == 1);
-        $currentUser = $this->userService->user();
+        $currentUser = UserService::user();
         $isManager = $currentUser->hasRole(['administrator', 'marketing_manager', 'marketing_agent', 'education_manager']);
 
         $orderBy = $showAll ? 'created_at' : 'next_action_date';
@@ -86,7 +84,7 @@ class TaskController extends Controller
         /** @var NewSubTaskDTO $newSubTaskDTO*/
         $newSubTaskDTO = $newSubTaskValidator->allAsDTO();
 
-        $creator = $this->userService->user();
+        $creator = UserService::user();
         $userinfo = new UserInfo($newSubTaskDTO->getFullName(), $newSubTaskDTO->getMobile(), $newSubTaskDTO->getEmail());
         $actionType = $newSubTaskDTO->getSubTaskType();
         $productId = $newSubTaskDTO->getProductIDs()[0] ?? null;

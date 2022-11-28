@@ -6,15 +6,12 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
-use Modules\BPM\Enums\ActionType;
-use Modules\BPM\Enums\EventType;
 use Modules\BPM\Validators\VarValidator;
 use Modules\BPM\Validators\Workflow\CreateActionValidator;
-use Services\User\UserService;
 
 class WorkflowController extends Controller
 {
-    public function __construct(private UserService $userService)
+    public function __construct()
     {
         //$this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
     }

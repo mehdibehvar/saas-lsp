@@ -15,13 +15,13 @@ class UserRequestsController extends Controller
 {
     const PER_PAGE = 20;
 
-    public function __construct(private readonly AccessService $accessService)
+    public function __construct()
     {
     }
 
     public function list(ListRequest $request)
     {
-        $this->accessService->hasRole(['marketing_agent', 'marketing_manager']);
+        AccessService::redirectToForbiddenPageIfDoesNotHaveTheRole(['marketing_agent', 'marketing_manager']);
 
         $searchKeyword = Lang::toEnglish($request->get('s'));
 

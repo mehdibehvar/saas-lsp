@@ -13,6 +13,4 @@ class UserService
     {
         return $this->user()->id;
     }
-
-
 }
