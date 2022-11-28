@@ -3,7 +3,6 @@
 namespace Core\Shortlinks\Repositories;
 
 use Core\Contracts\ShortenerApi;
-use Core\Shortlinks\Exceptions\ShortenerInvalidArgumentException;
 use Core\Shortlinks\Exceptions\ShortenerApiException;
 use Exception;
 use GuzzleHttp\Exception\GuzzleException;
@@ -18,11 +17,11 @@ class Link extends ShortenerApi
                 'headers' => $this->getHeaders(),
             ]);
         } catch (Exception | GuzzleException $e) {
-            throw new ShortenerApiException('مشکلی رخ داده است، دوباره تلاش کنید.');
+            throw ShortenerApiException::apiConnectionFailed();
         }
 
         if ($response->getStatusCode() !== Response::HTTP_OK) {
-            throw new ShortenerApiException('مشکلی رخ داده است، دوباره تلاش کنید.');
+            throw ShortenerApiException::apiConnectionFailed();
         }
 
         return json_decode($response->getBody()->getContents(), true);
@@ -31,7 +30,7 @@ class Link extends ShortenerApi
     public function create(array $data)
     {
         if (! isset($data['url'])) {
-            throw new ShortenerInvalidArgumentException('آدرس لینک وارد نشده است.');
+            throw ShortenerApiException::urlNotExsits();
         }
 
         try {
@@ -40,11 +39,11 @@ class Link extends ShortenerApi
                 'form_params' => $data,
             ]);
         } catch (Exception | GuzzleException $e) {
-            throw new ShortenerApiException('مشکلی رخ داده است، دوباره تلاش کنید.');
+            throw ShortenerApiException::apiConnectionFailed();
         }
 
         if ($response->getStatusCode() !== Response::HTTP_OK) {
-            throw new ShortenerApiException('مشکلی رخ داده است، دوباره تلاش کنید.');
+            throw ShortenerApiException::apiConnectionFailed();
         }
 
         return json_decode($response->getBody()->getContents(), true);
@@ -57,11 +56,11 @@ class Link extends ShortenerApi
                 'headers' => $this->getHeaders(),
             ]);
         } catch (Exception | GuzzleException $e) {
-            throw new ShortenerApiException('مشکلی رخ داده است، دوباره تلاش کنید.');
+            throw ShortenerApiException::apiConnectionFailed();
         }
 
         if ($response->getStatusCode() !== Response::HTTP_OK) {
-            throw new ShortenerApiException('مشکلی رخ داده است، دوباره تلاش کنید.');
+            throw ShortenerApiException::apiConnectionFailed();
         }
 
         return json_decode($response->getBody()->getContents(), true);
@@ -75,11 +74,11 @@ class Link extends ShortenerApi
                 'form_params' => $data,
             ]);
         } catch (Exception | GuzzleException $e) {
-            throw new ShortenerApiException('مشکلی رخ داده است، دوباره تلاش کنید.');
+            throw ShortenerApiException::apiConnectionFailed();
         }
 
         if ($response->getStatusCode() !== Response::HTTP_OK) {
-            throw new ShortenerApiException('مشکلی رخ داده است، دوباره تلاش کنید.');
+            throw ShortenerApiException::apiConnectionFailed();
         }
 
         return json_decode($response->getBody()->getContents(), true);
@@ -92,13 +91,13 @@ class Link extends ShortenerApi
                 'headers' => $this->getHeaders(),
             ]);
         } catch (Exception | GuzzleException $e) {
-            throw new ShortenerApiException('مشکلی رخ داده است، دوباره تلاش کنید.');
+            throw ShortenerApiException::apiConnectionFailed();
         }
 
         if ($response->getStatusCode() !== Response::HTTP_OK) {
-            throw new ShortenerApiException('مشکلی رخ داده است، دوباره تلاش کنید.');
+            throw ShortenerApiException::apiConnectionFailed();
         }
-        
+
         return json_decode($response->getBody()->getContents(), true);
     }
 }

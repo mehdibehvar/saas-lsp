@@ -17,11 +17,11 @@ class Domain extends ShortenerApi
                 'headers' => $this->getHeaders(),
             ]);
         } catch (Exception | GuzzleException $e) {
-            throw new ShortenerApiException('مشکلی رخ داده است، دوباره تلاش کنید.');
+            throw ShortenerApiException::apiConnectionFailed();
         }
 
         if ($response->getStatusCode() !== Response::HTTP_OK) {
-            throw new ShortenerApiException('مشکلی رخ داده است، دوباره تلاش کنید.');
+            throw ShortenerApiException::apiConnectionFailed();
         }
 
         return json_decode($response->getBody()->getContents(), true);
@@ -34,11 +34,11 @@ class Domain extends ShortenerApi
                 'headers' => $this->getHeaders(),
             ]);
         } catch (Exception | GuzzleException $e) {
-            throw new ShortenerApiException('مشکلی رخ داده است، دوباره تلاش کنید.');
+            throw ShortenerApiException::apiConnectionFailed();
         }
 
         if ($response->getStatusCode() !== Response::HTTP_OK) {
-            throw new ShortenerApiException('مشکلی رخ داده است، دوباره تلاش کنید.');
+            throw ShortenerApiException::apiConnectionFailed();
         }
 
         return json_decode($response->getBody()->getContents(), true);
