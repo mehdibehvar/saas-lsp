@@ -10,8 +10,7 @@ class CoreServiceProvider extends ServiceProvider
 {
     public function register()
     {
-        $root = base_path('app/Core');
-        $this->mergeConfigFrom("$root/Config/user.php", 'user');
+        $this->mergeConfigFrom(core_path('Config/user.php'), 'user');
 
         $this->app->register(CoreRouteServiceProvider::class);
         $this->app->bind(Notification::class, function ($app) {
@@ -21,9 +20,7 @@ class CoreServiceProvider extends ServiceProvider
 
     public function boot()
     {
-        $root = base_path('app/Core');
-        $this->loadMigrationsFrom("$root/Database/Migrations");
-        $this->loadMigrationsFrom("$root/User/Database/Migrations");
-
+        $this->loadMigrationsFrom(core_path('Database/Migrations'));
+        $this->loadMigrationsFrom(core_path('User/Database/Migrations'));
     }
 }
