@@ -6,7 +6,7 @@ use Core\User\Entities\User;
 use Illuminate\Queue\SerializesModels;
 use Modules\Support\Entities\Topic;
 
-class TopicOpened
+class TopicStored
 {
     use SerializesModels;
 

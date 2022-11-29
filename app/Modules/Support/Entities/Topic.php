@@ -11,7 +11,7 @@ use Core\Attachment\Traits\HasAttachment;
 use Modules\Product\Entities\Product;
 use Modules\Support\Enums\Subject;
 use Modules\Support\Enums\TopicStatus;
-use Modules\Support\Events\TopicOpened;
+use Modules\Support\Events\TopicStored;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -76,36 +76,6 @@ class Topic extends Model implements HasAttachmentContract
 
     public $timestamps = false;
 
-    public static function new(User $user, string $title, string $content, Model $entity, bool $isAnonymous, ?Attachment $attachment = null): self
-    {
-        $topic = new self;
-
-        if (! $topic->canOpenTopic($entity, $user)) {
-            throw OpenTopicException::unauthorized();
-        }
-
-        $topic->creator()->associate($user);
-        $topic->entity()->associate($entity);
-
-        $topic->title = $title;
-        $topic->content = $content;
-        $topic->product_id = $item->product_id;
-        $topic->status = TopicStatus::OPENED;
-        $topic->is_anonymous = $isAnonymous;
-        $topic->second = null;
-        $topic->subject = Subject::QUESTION;
-        $topic->created_at = Carbon::now();
-        $topic->save();
-
-        if ($attachment instanceof Attachment) {
-            $topic->attachments()->save($attachment);
-        }
-
-        event(new TopicOpened($topic, $user));
-
-        return $topic;
-    }
-
     public function replies(): HasMany
     {
         return $this->hasMany(Reply::class, 'topic_id');
@@ -116,9 +86,19 @@ class Topic extends Model implements HasAttachmentContract
         return $this->belongsTo(Product::class);
     }
 
-    public function item(): MorphTo
+    public function creator(): BelongsTo
     {
-        return $this->morphTo('model');
+        return $this->belongsTo(User::class, 'creator_id');
+    }
+
+    public function entity(): MorphTo
+    {
+        return $this->morphTo('entity');
+    }
+
+    public function last_replier(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'last_replied_by');
     }
 
     public function markAsReplied(Reply $reply): self
@@ -176,21 +156,6 @@ class Topic extends Model implements HasAttachmentContract
     public function isClosed(): bool
     {
         return $this->status->is(TopicStatus::CLOSED);
-    }
-
-    public function creator(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'creator_id');
-    }
-
-    public function entity(): MorphTo
-    {
-        return $this->morphTo('entity');
-    }
-
-    public function last_replier(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'last_replied_by');
     }
 
     public function getFormattedCreatedAtAttribute(): string
