@@ -2,7 +2,7 @@
 
 namespace Modules\Support\Providers;
 
-use Modules\Support\Events\TopicOpened;
+use Modules\Support\Events\TopicStored;
 use Modules\Support\Events\TopicReplied;
 use Modules\Support\Events\TopicVerified;
 use Modules\Support\Listeners\MarkQuestionAsResolvedWhenReplyVerified;
@@ -15,7 +15,7 @@ use Illuminate\Foundation\Support\Providers\EventServiceProvider;
 class SupportEventServiceProvider extends EventServiceProvider
 {
     protected $listen = [
-        TopicOpened::class => [SendTopicNotifications::class],
+        TopicStored::class => [SendTopicNotifications::class],
         TopicReplied::class => [MarkTopicAsReplied::class, SendReplyNotifications::class],
         TopicVerified::class => [MarkQuestionAsResolvedWhenReplyVerified::class, SendReplyVerifiedNotifications::class],
     ];

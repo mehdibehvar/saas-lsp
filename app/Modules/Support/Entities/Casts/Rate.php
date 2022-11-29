@@ -2,8 +2,8 @@
 
 namespace Modules\Support\Entities\Casts;
 
-use InvalidArgumentException;
 use Illuminate\Contracts\Database\Eloquent\Castable;
+use Modules\Support\Exceptions\RateException;
 
 class Rate implements Castable
 {
@@ -12,7 +12,7 @@ class Rate implements Castable
     public function __construct(int $rate)
     {
         if ($rate > 5 || $rate < 1) {
-            throw new InvalidArgumentException();
+            throw RateException::invalidRateValue();
         }
         $this->rate = $rate;
     }
