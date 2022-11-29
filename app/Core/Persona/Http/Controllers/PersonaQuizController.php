@@ -2,18 +2,14 @@
 
 namespace Core\Persona\Http\Controllers;
 
+use App\Core\User\Facades\UserService;
 use Core\Persona\Entities\UserQuestion;
 use Core\Persona\Utilities\PersonaUtility;
 use Core\Persona\Validators\PersonaQuizValidator;
-use Core\User\UserService;
 use Illuminate\Http\Request;
 
 class PersonaQuizController
 {
-    public function __construct(private UserService $userService)
-    {
-    }
-
     public function show()
     {
         // TODO: authorize
@@ -27,7 +23,7 @@ class PersonaQuizController
         // TODO: authorize
         $quizValidator = PersonaQuizValidator::validateOrFail($request->all());
 
-        $user = $this->userService->user();
+        $user = UserService::user();
         $user->user_answer = PersonaUtility::parseUserAnswers($quizValidator->get('answers'), $user->user_answer);
         $user->save();
 

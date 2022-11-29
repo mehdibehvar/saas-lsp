@@ -2,12 +2,11 @@
 
 namespace Modules\Support\Http\Controllers\Reply;
 
+use App\Core\User\Facades\UserService;
+use App\Utilities\ResponseFactory;
 use Modules\Support\Entities\Reply;
-use Services\User\UserService;
 use Symfony\Component\HttpFoundation\JsonResponse;
-
-// TODO: Find App\Core\Http\Request class.
-// TODO: Find App\Core\Http\ResponseFactory class.
+use Symfony\Component\HttpFoundation\Response;
 
 class VerifyReplyController
 {
@@ -17,11 +16,11 @@ class VerifyReplyController
         $user = UserService::user();
 
         if (! $reply->topic->creator->is($user)) {
-            //return ResponseFactory::json(['success' => false, 'message' => 'فقط به پاسخ تاپیک های خودتان دسترسی دارید!']);
-            return response()->json(['success' => false, 'message' => 'فقط به پاسخ تاپیک های خودتان دسترسی دارید!']);
+            return ResponseFactory::json('فقط به پاسخ تاپیک های خودتان دسترسی دارید!', Response::HTTP_FORBIDDEN);
         }
-        $reply->verify()->save();
+        $reply->verify();
 
-        return ResponseFactory::json('عملیات با موفقیت انجام شد!');
+        dd('عملیات با موفقیت انجام شد!');
+        //return ResponseFactory::json('عملیات با موفقیت انجام شد!');
     }
 }

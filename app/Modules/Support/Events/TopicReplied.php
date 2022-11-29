@@ -2,9 +2,9 @@
 
 namespace Modules\Support\Events;
 
+use Core\User\Entities\User;
 use Illuminate\Queue\SerializesModels;
 use Modules\Support\Entities\Reply;
-use Modules\User\Entities\User;
 
 class TopicReplied
 {

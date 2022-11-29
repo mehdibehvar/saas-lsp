@@ -8,7 +8,7 @@ use App\Modules\Support\Models\Reply\Reply;
 use App\Services\User\AuthService;
 use App\Utilities\Validation;
 use Modules\Support\Events\TopicVerified;
-use Modules\User\Entities\User;
+use Core\User\Entities\User;
 
 final class SendReplyVerifiedNotifications
 {

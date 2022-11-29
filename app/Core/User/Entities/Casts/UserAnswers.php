@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\User\Entities\Casts;
+namespace Core\User\Entities\Casts;
 
 use Core\Persona\Entities\UserQuestion;
-use Modules\User\Entities\ValueObjects\UserAnswers as UserAnswersValueObject;
+use Core\User\Entities\ValueObjects\UserAnswers as UserAnswersValueObject;
 use http\Exception\InvalidArgumentException;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 
