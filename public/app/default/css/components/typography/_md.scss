@@ -1,0 +1,11 @@
+.t-title{
+  &.lg {
+    font-size: 19px !important;
+    --icon-size: 26px;
+  }
+  &.md {
+    font-size: 16px !important;
+    --icon-size: 20px;
+    line-height: 30px;
+  }
+}

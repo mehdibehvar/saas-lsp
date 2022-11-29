@@ -1,0 +1,98 @@
+table{
+  width: 100%;
+  caption{
+    caption-side: top;
+    text-align: right;
+    padding: 0 24px 12px;
+    color: var(--secondary-70);
+    .caption{
+      display: -webkit-flex;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+  tr{
+    position: relative;
+    > :first-child{
+      padding-right: 24px;
+    }
+    > :last-child{
+      padding-left: 24px;
+    }
+  }
+  td,th,caption{
+    @include typography('fs','');
+    @include typography('lh','45px');
+    @include typography('fw','');
+  }
+  td,th{
+    padding: 0 12px;
+    .avatar{
+      position: relative;
+      top: -1px;
+      margin-left: 8px;
+    }
+  }
+  th{
+    font-weight: 700
+  }
+  thead{
+    tr{
+      border-bottom: solid 1px var(--secondary-3);
+    }
+  }
+  tbody{
+    tr{
+      border-top: solid 1px var(--secondary-3);
+      &:first-of-type{
+        border-top: none;
+      }
+      > :first-child{
+        border-radius: 0 4px 4px 0;
+      }
+      > :last-child{
+        border-radius: 4px 0 0 4px;
+      }
+      &:hover{
+        td,th{
+          background: var(--secondary-2);
+        }
+        &,& + tr{
+          border-top-color: transparent;
+        }
+      }
+    }
+  }
+  .icon{
+    font-size: 24px !important;
+    &.sm{
+      font-size: 20px !important;
+    }
+  }
+  &.item-padding{
+    tbody{
+      td,th{
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+    }
+  }
+  &.flex-align-item-center{
+    --gap: 16px;
+    td,th{
+      display: -webkit-flex;
+      display: flex;
+      align-items: center;
+      gap: var(--gap);
+    }
+    &.sm{
+      --gap: 8px;
+    }
+    &.gap-0{
+      td,th{
+        gap: 0;
+      }
+    }
+  }
+}

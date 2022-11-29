@@ -1,0 +1,141 @@
+@use "../partials/colors";
+[class^="btn-"], [class*=" btn-"], button, .btn {
+  --bg: white;
+  --bg-hover: var(--secondary-3);
+  --bg-focus: var(--secondary-7);
+  --color: var(--secondary-85);
+  --color-hover: var(--secondary);
+  --border: var(--secondary-30);
+  --border-hover: var(--secondary-30);
+  --border-focus: var(--secondary-30);
+  color: var(--color);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  -moz-border-radius: 4px;
+  border-radius: 4px;
+  padding: 4px 16px;
+  @include typography('lh','36px');
+  @include typography('fs','');
+  @include typography('fw','500');
+  width: fit-content;
+  max-width: 100%;
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  vertical-align: middle;
+  cursor: pointer;
+  @include truncate;
+  &:hover{
+    color: var(--color-hover);
+    background: var(--bg-hover);
+    border-color: var(--border-hover);
+    --spinner-color: var(--color-hover);
+  }
+  &:focus,&:active,&.active{
+    color: var(--color-hover);
+    background: var(--bg-focus);
+    border-color: var(--border-focus);
+    --spinner-color: var(--color-hover);
+  }
+  &.icon, i,.icon{
+    font-size: 18px;
+  }
+  &.sm{
+    @include typography('lh','30px');
+    @include typography('fs','14px');
+    @include typography('fw','500');
+
+    &.icon, i,.icon{
+      font-size: 14px;
+    }
+  }
+  &.transparent{
+    --bg: transparent !important;
+    --bg-hover: transparent !important;
+    --bg-focus: transparent !important;
+    --border: transparent !important;
+    --border-hover: transparent !important;
+    --border-focus: transparent !important;
+  }
+}
+.btn{
+  &-circle,&-circle i{
+    font-size: 24px;
+  }
+  &-circle{
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    padding: 0;
+    --bg-hover: var(--secondary-5);
+    --bg-focus: var(--secondary-10);
+    --border: transparent;
+    --border-hover: var(--bg-hover);
+    --border-focus: var(--bg-focus);
+    &.sm,&.sm i{
+      font-size: 20px;
+    }
+    &.sm{
+      width: 40px;
+      height: 40px;
+      margin: 3px;
+    }
+    &.xs,&.xs i{
+      font-size: 18px;
+    }
+    &.xs{
+      width: 32px;
+      height: 32px;
+      margin: 7px;
+    }
+    > img.avatar{
+      width: calc(100% - 8px);
+      height: calc(100% - 8px);
+      margin: 4px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+  }
+  &-rounded{
+    border-radius: 100px;
+  }
+}
+.btn{
+  @each $color-name , $code in $primary-colors {
+    &-#{$color-name}{
+      --border: #{$code};
+      @if $color-name == 'warning'{
+        --color: var(--secondary);
+        --bg: #{$code};
+      }
+      @else{
+        --color: white;
+        --bg: #{$code};
+      }
+      --bg-hover: white;
+      --bg-focus: var(--#{$color-name}-5);
+      --border-hover: #{$code};
+      --border-focus: #{$code};
+      @if $color-name == 'warning'{
+        --color-hover: #3c4043;
+      }
+      @else{
+        --color-hover: #{$code};
+      }
+    }
+    &-outline-#{$color-name}{
+      --bg-hover: var(--#{$color-name}-5);
+      --bg-focus: var(--#{$color-name}-7);
+      --color: var(--#{$color-name}-85);
+      --color-hover: var(--#{$color-name});
+      --border: var(--#{$color-name}-30);
+      --border-hover: var(--#{$color-name}-30);
+      --border-focus: var(--#{$color-name}-30);
+    }
+  }
+}

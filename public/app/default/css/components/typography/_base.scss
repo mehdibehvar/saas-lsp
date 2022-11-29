@@ -1,0 +1,44 @@
+.t{
+  &-title,&-subtitle,&-text{
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    align-items: center;
+  }
+  &-title,&-subtitle{
+    --icon-size: 23px;
+    .icon{
+      font-size: var(--icon-size) !important;
+    }
+  }
+  &-title{
+    font-size: 17px !important;
+    font-weight: 700;
+    @include typography('lh','');
+    gap: 8px;
+    &.md{
+      font-size: 19px !important;
+      gap: 12px;
+      --icon-size: 25px;
+    }
+    &.lg{
+      font-size: 23px !important;
+      font-weight: 800;
+      gap: 12px;
+      --icon-size: 30px;
+    }
+  }
+  &-subtitle{
+    gap: 8px;
+    font-size: 14px !important;
+    @include typography('fw','');
+    line-height: 25px;
+    color: var(--secondary-70);
+    --icon-size: 17px;
+    &.sm{
+      font-size: 12px !important;
+    }
+  }
+  &-text{
+    @include typography('','');
+  }
+}
