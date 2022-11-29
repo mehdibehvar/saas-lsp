@@ -3,7 +3,7 @@
 // Teacher && Mentor routes.
 use Illuminate\Support\Facades\Route;
 use Core\Mentor\Http\Controllers\MentorshipController;
-use Core\Mentor\Http\Controllers\TeachersController;
+use Core\Mentor\Http\Controllers\TeacherController;
 
 Route::prefix('app')->group(function () {
 
@@ -17,6 +17,6 @@ Route::prefix('app')->group(function () {
         Route::post('{id}/update-user-login', [MentorshipController::class,'updateUserLogin']);
     });
 
-    Route::get('teachers', [TeachersController::class,'index']);
-    Route::post('teacher/{id}/update-info', [TeachersController::class,'updateInfo']);
+    Route::get('teachers', [TeacherController::class,'index']);
+    Route::post('teacher/{id}/update-info', [TeacherController::class,'updateInfo']);
 });
