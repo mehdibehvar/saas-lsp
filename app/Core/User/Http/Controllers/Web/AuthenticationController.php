@@ -1,0 +1,99 @@
+<?php
+
+namespace Core\User\Http\Controllers\Web;
+
+use App\Services\Authentication\AuthenticationService;
+use App\Services\Authentication\Enums\AuthType;
+use App\Services\Authentication\Exceptions\Business\UserApplicationException;
+use App\Services\Authentication\Utilities\Response;
+use App\Utilities\ResponseFactory;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Laravel\Socialite\Facades\Socialite;
+
+class AuthenticationController extends Controller
+{
+    public function __construct(private readonly AuthenticationService $authenticationService)
+    {
+        $this->authenticationService->setAuthType(AuthType::from(config('authentication_method')));
+    }
+
+    public function register(Request $request)
+    {
+        $response = $this->authenticationService->register($request);
+
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+    }
+
+    public function login(Request $request)
+    {
+        $response = $this->authenticationService->login($request);
+
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+    }
+
+    public function logout(Request $request)
+    {
+        $response = $this->authenticationService->logout();
+
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+    }
+
+    public function verifyOTP(Request $request)
+    {
+        $response = $this->authenticationService->verify($request);
+
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+    }
+
+    public function sendOTP(Request $request)
+    {
+        $response = $this->authenticationService->send($request);
+
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+    }
+
+    public function redirect(Request $request)
+    {
+        return Socialite::driver($request->get('driver'))->redirect();
+    }
+
+    public function githubCallback(Request $request)
+    {
+        $githubUser = Socialite::driver('github')->user();
+        $response = $this->handleSocialCallback($request, $githubUser);
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+    }
+
+    public function googleCallback(Request $request)
+    {
+        $googleUser = Socialite::driver('google')->user();
+        $response = $this->handleSocialCallback($request, $googleUser);
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+    }
+
+    public function linkedinCallback(Request $request)
+    {
+        $linkedinUser = Socialite::driver('linkedin')->user();
+        $response = $this->handleSocialCallback($request, $linkedinUser);
+        return ResponseFactory::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+    }
+
+    private function handleSocialCallback(Request $request, \Laravel\Socialite\Contracts\User $user): Response
+    {
+        $this->authenticationService->setAuthType(AuthType::SocialBased);
+
+        $request->request->add([
+            'email' => $user->getEmail(),
+            'name' => $user->getName(),
+        ]);
+
+        try {
+            $response = $this->authenticationService->register($request);
+        } catch (UserApplicationException $exception) {
+            $response = $this->authenticationService->login($request);
+        }
+
+        return $response;
+    }
+}
