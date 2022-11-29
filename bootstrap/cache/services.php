@@ -41,7 +41,8 @@
     37 => 'App\\Providers\\AuthServiceProvider',
     38 => 'App\\Providers\\EventServiceProvider',
     39 => 'App\\Providers\\RouteServiceProvider',
-    40 => 'App\\Providers\\BladeServiceProvider',
+    40 => 'App\\Providers\\FacadesServiceProvider',
+    41 => 'App\\Providers\\BladeServiceProvider',
   ),
   'eager' => 
   array (
@@ -69,7 +70,8 @@
     21 => 'App\\Providers\\AuthServiceProvider',
     22 => 'App\\Providers\\EventServiceProvider',
     23 => 'App\\Providers\\RouteServiceProvider',
-    24 => 'App\\Providers\\BladeServiceProvider',
+    24 => 'App\\Providers\\FacadesServiceProvider',
+    25 => 'App\\Providers\\BladeServiceProvider',
   ),
   'deferred' => 
   array (
