@@ -4,6 +4,7 @@ namespace Modules\BPM\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
+use Modules\BPM\Entities\Task;
 
 class BPMServiceProvider extends ServiceProvider
 {
@@ -38,6 +39,9 @@ class BPMServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->register(RouteServiceProvider::class);
+        $this->app->bind(Task::class, function ($app) {
+            return new Task();
+        });
     }
 
     /**

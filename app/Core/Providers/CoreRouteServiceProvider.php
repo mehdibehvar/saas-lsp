@@ -9,17 +9,29 @@ class CoreRouteServiceProvider extends ServiceProvider
 {
     public function map()
     {
+        $this->mapApiRoutes();
+
         $this->mapWebRoutes();
     }
 
     public function mapWebRoutes()
     {
-        $root = base_path('app/Core');
+        $root = base_path('app/Core/Routes');
         Route::middleware('web')
-            ->group("$root/Routes/mentor_routes.php");
+            ->group("$root/mentor_routes.php");
+
         Route::middleware('web')
-            ->group("$root/Routes/persona_routes.php");
+            ->group("$root/persona_routes.php");
+
         Route::middleware('web')
-            ->group("$root/Routes/shortlink_routes.php");
+            ->group("$root/user_routes.php");
+    }
+
+    protected function mapApiRoutes()
+    {
+        $root = base_path('app/Core/Routes');
+        Route::prefix('api/v1')
+            ->middleware('api')
+            ->group("$root/api/v1/user_api_routes.php");
     }
 }
