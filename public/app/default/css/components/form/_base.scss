@@ -1,0 +1,361 @@
+::placeholder {
+  //color: var(--secondary-50)
+}
+input,textarea,select,textarea{
+  outline: none;
+  border: none;
+}
+.input,select,.input-group,textarea,input:not(input[type="radio"],input[type="checkbox"],.ms-ctn .ms-sel-ctn input){
+  width: 100%;
+  border: solid 1px var(--secondary-10);
+  border-radius: 4px;
+  height: 46px;
+  &.sm{
+    height: 40px;
+  }
+}
+.input,.input-group{
+  padding: 0;
+  position: relative;
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  align-items: center;
+  transition: all .3s;
+  outline: solid 1px transparent;
+}
+.input {
+  background: white;
+  gap: 8px;
+  &.textarea{
+    height: inherit;
+    textarea{
+      border: none !important;
+      outline: none !important;
+    }
+  }
+  > *:not([class^="btn-"],button, .btn,input[type='checkbox'],input[type='radio']) {
+    max-width: 100%;
+    text-align: right;
+    flex-grow: 1;
+    background: transparent;
+    border: none !important;
+  }
+  > [class^="btn-"], [class*=" btn-"], button, .btn {
+    margin: 4px;
+    height: calc(100% - 8px);
+  }
+  label{
+    cursor: initial;
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    padding: 0 8px;
+    width: fit-content;
+    transform-origin: bottom right;
+    transition: all .3s cubic-bezier(0.4,0,0.2,1);
+    @include truncate();
+    i,.icon{
+      font-size: 18px;
+    }
+    &:before{
+      content: '';
+      position: absolute;
+      background: white;
+      height: calc(75% + 2px);
+      right: 0;
+      left: 0;
+      bottom: 0;
+      z-index: -1;
+    }
+  }
+  &.focus{
+    border-color: var(--primary);
+    outline-color: var(--primary);
+    label{
+      color: var(--primary);
+    }
+  }
+  &.focus, &.not_empty{
+    label{
+      transform: scale(0.8) translateY(-32px);
+    }
+  }
+  &.not_empty{
+    label{
+      transition: none;
+    }
+  }
+  &.sm{
+    label{
+      font-size: 14px;
+      line-height: 40px;
+      top: 0;
+    }
+    textarea{
+      font-size: 14px;
+      line-height: 25px !important;
+    }
+  }
+  &.ltr{
+    direction: ltr !important;
+    text-align: left !important;
+    label{
+      right: inherit;
+      left: 8px;
+      transform-origin: left;
+    }
+    > * {
+      direction: ltr !important;
+      text-align: left !important;
+    }
+  }
+  input[type='color']{
+    border: none !important;
+    padding: 0 !important;
+    border-radius: 3px !important;
+    overflow: hidden;
+    height: 100% !important;
+  }
+  ::-moz-color-swatch {
+    border-color: transparent;
+  }
+}
+.input > *:not(label),.input-group > *:not([class^="btn-"], [class*=" btn-"],.btn, button), textarea{
+  @include typography('fs','');
+  @include typography('lh','46px');
+  @include typography('fw','');
+  padding: 0 16px;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+}
+input{
+  &[type='checkbox'],&[type='radio']{
+    flex-shrink: 0 !important;
+    flex-grow: 0 !important;
+    padding: 0 !important;
+    border-radius: 4px;
+    width: 16px;
+    height: 16px;
+    background-color: white;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: solid 1px var(--secondary-30);
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    -webkit-print-color-adjust: exact;
+    color-adjust: exact;
+    transition: all .15s cubic-bezier(0.4,0,0.2,1);
+    &:checked{
+      background-color: var(--primary);
+      border-color: var(--primary);
+      & ~ i {
+        color: var(--primary);
+      }
+      & ~ .show-after-check{
+        display: inherit;
+      }
+    }
+  }
+  &[type='checkbox']{
+    background-image: url("../img/form_checkbox.svg") !important;
+    background-size: 0;
+    &:checked{
+      background-size: 100%;
+    }
+  }
+  &[type='radio']{
+    border-radius: 50%;
+    background-image: url("../img/form_radio.svg") !important;
+  }
+  &.switch{
+    width: 32px;
+    background-image: url("../img/form_switch.svg") !important;
+    background-size: contain !important;
+    border-radius: 8px;
+    transition: all .15s cubic-bezier(0.4,0,0.2,1);
+    background-position: left center;
+    &:checked{
+      background-position: right center;
+      background-image: url("../img/form_switch_active.svg") !important;
+    }
+  }
+}
+.show-after-check{
+  display: none;
+}
+label{
+  @include typography('fs','');
+  @include typography('lh','30px');
+  @include typography('fw','');
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  i{
+    font-size: 20px;
+  }
+  &.input{
+    padding: 0 16px;
+    &.focus{
+      border-color: var(--secondary-10);
+      outline-color: transparent;
+    }
+  }
+}
+label[for] {
+  cursor: pointer;
+  &:hover{
+    color: var(--secondary-70);
+  }
+}
+select, input:not(input[type="radio"],input[type="checkbox"],.ms-ctn .ms-sel-ctn input){
+  @include typography('fs','');
+  @include typography('lh','46px');
+  @include typography('fw','');
+  color: var(--secondary);
+  padding: 0 12px;
+  &.sm{
+    font-size: 14px;
+    line-height: 40px;
+  }
+}
+select{
+  padding-left: 40px;
+  background-color: white;
+  -moz-appearance:none;
+  -webkit-appearance:none;
+  background-repeat: no-repeat;
+  background-size: 13px 7px;
+  background-position-x: 18px;
+  background-position-y: 21px;
+  appearance:none;
+  background-image: url("../img/form_triangle.svg");
+  &.sm{
+    background-size: 12px 6px;
+    background-position-y: 19px;
+  }
+}
+textarea{
+  @include typography('lh','35px !important');
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+.input-group{
+  flex-wrap: wrap;
+  align-items: stretch;
+  > * {
+    border: none !important;
+    border-left: solid 1px var(--secondary-5) !important;
+    max-height: 100%;
+    border-radius: 0 !important;
+    &:not(label,input[type="radio"], input[type="checkbox"]), &.full{
+      flex: 1 1 auto;
+      width: 1% !important;
+      min-width: 0;
+    }
+    &.full{
+      max-width: inherit !important;
+    }
+  }
+  select{
+    padding-left: 40px !important;
+  }
+  > label:not([class^="btn-"], [class*=" btn-"], button, .btn) {
+    cursor: initial;
+    min-width: 130px;
+    background: var(--secondary-2);
+  }
+  [class^="btn-"], [class*=" btn-"], button, .btn{
+    max-width: fit-content;
+  }
+  :first-child{
+    border-radius: 0 4px 4px 0 !important;
+  }
+  :last-child{
+    border-left: none !important;
+    border-radius: 4px 0 0 4px !important;
+  }
+}
+.card-checked{
+  padding: 16px 24px 12px 24px;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  > .header{
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  input.hide{
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    cursor: pointer;
+    background-image: none !important;
+    border: solid 1px var(--secondary-10);
+    background: transparent;
+    &:before{
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    &:after{
+      content: '';
+      position: absolute;
+      left: 40px;
+      top: calc(50% - 10px);
+      border-radius: 4px;
+      width: 20px;
+      height: 20px;
+      border: solid 1px var(--secondary-30);
+      background-size: 0;
+      background-image: url("../img/form_checkbox.svg") !important;
+      transition: all .15s cubic-bezier(0.4,0,0.2,1);
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+    &:hover{
+      &:before{
+        background-color: var(--secondary-2);
+      }
+    }
+    &:checked{
+      background-color: transparent;
+      border-color: var(--success);
+      &:before{
+        background-color: var(--success-7);
+      }
+      &:after{
+        border-color: var(--success);
+        background-color: var(--success);
+        background-size: 100%;
+      }
+    }
+  }
+  .title{
+    font-weight: 600;
+    @include typography('fs','');
+    @include typography('lh','');
+  }
+  .text{
+    font-size: 14px;
+    @include typography('fw','');
+    @include typography('lh','');
+    color: var(--secondary-70);
+    width: calc(100% - 80px);
+  }
+}
