@@ -14,7 +14,7 @@ return [
     */
 
     'paths' => [
-        base_path('/themes'),
+        resource_path('views'),
     ],
 
     /*
