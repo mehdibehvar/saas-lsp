@@ -22,7 +22,7 @@ class CreatePersonaController
         $persona->description = $personaValidator->get('description');
         $persona->is_active = $personaValidator->get('is_active');
 
-        if (($image = Attachment::new($personaValidator->get('image'), $persona->name, $user->id)->save())) {
+        if (($image = Attachment::new($personaValidator->get('image'), $persona->name, $user->id))) {
             $persona->attachments()->sync($image);
             $persona->image = $image->url;
         }

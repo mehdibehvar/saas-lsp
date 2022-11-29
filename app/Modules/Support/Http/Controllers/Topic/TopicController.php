@@ -2,41 +2,33 @@
 
 namespace Modules\Support\Http\Controllers\Topic;
 
+use App\Core\User\Facades\UserService;
 use App\Utilities\ResponseFactory;
-use Modules\Core\Enums\AttachmentType;
+use Core\Attachment\Entities\Attachment;
 use Illuminate\Http\Request;
-use Modules\Core\Entities\Attachment;
 use Modules\Support\Entities\Topic;
-use Modules\Support\Http\Requests\EditTopicRequest;
-use Modules\Support\Http\Requests\OpenTopicRequest;
-use Services\User\UserService;
+use Modules\Support\Validators\TopicValidator;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Modules\Support\Enums\Subject;
-
-// TODO: Find App\Core\Http\Request class.
-// TODO: Find App\Core\Http\ResponseFactory class.
-// TODO: Find App\Modules\Product\Models\Product\ProductItem class.
-// TODO: Find App\Modules\Product\Models\Attachment\Attachment class.
-// TODO: Find App\Modules\Product\Models\Attachment\AttachmentType class.
-// TODO: Find App\Utilities\FlashMessage class.
+use Symfony\Component\HttpFoundation\Response;
 
 class TopicController
 {
-    public function open(OpenTopicRequest $request, int $productItemId): JsonResponse
+    public function open(Request $request): JsonResponse
     {
-        //$user = current_user();
+        $topicValidator = TopicValidator::validateOrFail($request->all());
         $user = UserService::user();
 
-        //$productItem = ProductItem::find($productItemId);
-        $productItem = null;
+        $model = base64_decode($topicValidator->get('entity_type'));
+        $entity = $model::query()->find($topicValidator->get('entity_id'));
 
-        $title = $request->get('title');
-        $subject = $request->get('subject');
-        $content = $request->get('content');
-        $isAnonymous = $request->has('is_anonymous') && $request->get('is_anonymous') === 'true';
+        $title = $topicValidator->get('title');
+        $subject = $topicValidator->get('subject');
+        $content = $topicValidator->get('content');
+        $isAnonymous = (bool) $topicValidator->get('is_anonymous');
 
-        $attachment = $this->fetchAttachment($request);
-        $topic = Topic::new($user, $title, $content, $productItem, $isAnonymous, $attachment);
+        $attachment = Attachment::new($request->get('attachment'), 'فایل ضمیمه', $user->id);
+        $topic = Topic::new($user, $title, $content, $entity, $isAnonymous, $attachment);
 
         $topic->subject = Subject::QUESTION;
         if ($subject == Subject::TIP) {
@@ -44,22 +36,22 @@ class TopicController
         }
         $topic->save();
 
-        /*FlashMessage::success('با موفقیت ثبت شد');*/
         return ResponseFactory::json('سوال با موفقیت ایجاد شد');
     }
 
-    public function edit(EditTopicRequest $request, int $topic_id): JsonResponse
+    public function update(Request $request, int $topic_id): JsonResponse
     {
+        $topicValidator = TopicValidator::validateOrFail($request->all());
+
         $topic = Topic::query()->find($topic_id);
         $user = UserService::user();
 
         if (! $topic->canEditBy($user)) {
-            //return ResponseFactory::json(['success' => false, 'message' => 'اجازه ویرایش این محتوا را ندارید'], 403);
-            return response()->json(['success' => false, 'message' => 'اجازه ویرایش این محتوا را ندارید'], 403);
+            return ResponseFactory::json('اجازه ویرایش این محتوا را ندارید', Response::HTTP_FORBIDDEN);
         }
 
-        $title = $request->get('title');
-        $content = $request->get('content');
+        $title = $topicValidator->get('title');
+        $content = $topicValidator->get('content');
 
         if (! is_null($title)) {
             $topic->title = $title;
@@ -72,21 +64,5 @@ class TopicController
         $topic->save();
 
         return ResponseFactory::json('ذخیره شد. کمی صبر کنید ...');
-    }
-
-    private function fetchAttachment(Request $request): ?Attachment
-    {
-        $rawAttachment = json_decode(stripslashes($request->get('attachment')));
-        if ($rawAttachment) {
-            return new Attachment([
-                'title' => 'فایل ضمیمه',
-                'url' => $rawAttachment->uri,
-                'size' => intval($rawAttachment->size),
-                'duration' => intval($rawAttachment->duration),
-                'type' => AttachmentType::ATTACHMENT,
-                'created_by' => auth()->id(),
-            ]);
-        }
-        return null;
     }
 }

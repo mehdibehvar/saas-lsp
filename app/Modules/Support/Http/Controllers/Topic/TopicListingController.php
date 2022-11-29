@@ -2,14 +2,9 @@
 
 namespace Modules\Support\Http\Controllers\Topic;
 
+use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
-use Illuminate\Pagination\Paginator;
 use Modules\Support\Http\Filters\TopicsFilter;
-use Services\User\UserService;
-
-// TODO: Find App\Core\Http\ResponseFactory class.
-// TODO: Find App\Utilities\Pagination; class.
-// TODO: Find App\Modules\Product\Models\Product\Product; class.
 
 class TopicListingController
 {
@@ -23,50 +18,34 @@ class TopicListingController
             ->search($request->get('title'))
             ->product($request->get('product_id'))
             ->creator($user, $request->get('product_id'), $createdByMe);
+
         if ($createdByMe || $user->just_a_subscriber()) {
             $topics->orderByStudents();
         } else {
             $topics->orderByTeam();
         }
-        $topics->orderBy($user, $createdByMe)
+
+        $topics = $topics->orderBy('creator_id', $createdByMe)
             ->paginate($pagesize);
 
-        // if (!$request->has('status'))
-        //     $query->whereIn('status', [TopicStatus::OPENED()->__toString(), TopicStatus::OWNER_REPLIED()->__toString(), TopicStatus::OTHERS_REPLIED()->__toString()]);
-
-        $paginator = new Paginator($topics, $pagesize, $request->get('page') ?? null);
-
-        dump(['topics' => $topics, 'paginator' => $paginator, 'user' => $user, 'list_all' => 0]);
-        //return ResponseFactory::view('app.support.list.index', ['topics' => $topics, 'paginator' => $paginator, 'user' => $user, 'list_all' => 0]);
+        dump(['topics' => $topics, 'user' => $user]);
     }
 
     public function all(Request $request)
     {
         // TODO: authorize Topics.
-        //authorize(['edit_posts']);
         $pagesize = 100;
         $user = UserService::user();
 
-        // TODO: $entityType
-        $entityType = null;
         $topics = (new TopicsFilter)
             ->status($request->get('status'))
             ->search($request->get('title'))
-            ->entityItem($request->get('product_id'), $entityType)
+            ->entityItem($request->get('entity_id'), $request->get('entity_type'))
             ->orderByStudents()
             ->paginate($pagesize);
 
-        // TODO: App\Utilities\Pagination
-        $paginator = new Paginator($topics, $pagesize, $request->get('page') ?? null);
-
-        dump(
-            ['topics' => $topics, 'paginator' => $paginator, 'user' => $user, 'list_all' => 1]
+        dd(
+            ['topics' => $topics, 'user' => $user]
         );
-        /*
-         * TODO: ResponseFactory.
-        return ResponseFactory::view(
-            'app.support.list.index',
-            ['topics' => $topics, 'paginator' => $paginator, 'user' => $user, 'list_all' => 1]
-        );*/
     }
 }
