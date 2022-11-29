@@ -7,7 +7,7 @@ use Modules\User\Entities\User;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
-class TeachersController
+class TeacherController
 {
     private static function authorize()
     {
