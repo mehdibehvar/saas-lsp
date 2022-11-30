@@ -31,6 +31,7 @@ return new class extends Migration {
             $table->dateTime('created_at')->useCurrent();
             $table->dateTime('published_at')->nullable();
             $table->dateTime('updated_at')->useCurrent();
+            $table->softDeletes();
         });
     }
 

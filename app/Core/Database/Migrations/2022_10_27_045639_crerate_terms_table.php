@@ -26,7 +26,7 @@ return new class extends Migration {
             $table->integer('parent_id')->nullable();
             $table->dateTime('created_at')->useCurrent();
             $table->dateTime('updated_at')->useCurrent();
-
+            $table->softDeletes();
             $table->unique(['type', 'slug']);
         });
     }

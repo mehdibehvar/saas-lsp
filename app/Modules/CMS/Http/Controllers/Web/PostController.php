@@ -83,11 +83,9 @@ class PostController extends Controller
 
     public function destroy(Post $post)
     {
-        $post->update([
-            'status' => PostStatus::Trash->value,
-        ]);
+        $post->delete();
 
-        return redirect()->route('cms.posts.index')->with('success', 'پست با موفقیت به زباله‌دان اضافه شد.');
+        return redirect()->route('cms.posts.index')->with('success', 'پست با موفقیت حذف شد.');
     }
 
     public function prepareTerms(TermType $type, array $terms): void

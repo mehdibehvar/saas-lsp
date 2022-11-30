@@ -26,6 +26,7 @@ return new class extends Migration {
             $table->string('ip', 32);
             $table->dateTime('created_at')->useCurrent();
             $table->dateTime('updated_at')->useCurrent();
+            $table->softDeletes();
         });
     }
 

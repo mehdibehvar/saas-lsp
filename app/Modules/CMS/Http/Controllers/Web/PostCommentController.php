@@ -40,7 +40,7 @@ class PostCommentController extends Controller
 
     public function destroy(Comment $comment)
     {
-        $comment->update(['status' => CommentStatus::Trash->value]);
-        return redirect()->route('cms.posts.comments.all')->with('success', 'کامنت با موفقیت به زباله دان افزوده شد!');
+        $comment->delete();
+        return redirect()->route('cms.posts.comments.all')->with('success', 'کامنت با موفقیت حذف شد!');
     }
 }
