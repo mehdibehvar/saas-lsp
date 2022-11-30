@@ -1,19 +1,14 @@
 <?php
 
-namespace Core\Term\Http\Requests\Web;
+namespace Core\Term\Validators;
 
+use Core\Contracts\EntityValidator;
 use Core\Term\Enums\TermType;
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class StoreCategoryRequest extends FormRequest
+class StoreCategoryValidator extends EntityValidator
 {
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array
-     */
-    public function rules()
+    public function rules(): array
     {
         return [
             'slug' => ['required', 'alpha_dash', Rule::unique('terms')->where('type', TermType::Category->value)],
@@ -26,15 +21,5 @@ class StoreCategoryRequest extends FormRequest
             'is_tech' => 'nullable',
             'parent_id' => ['nullable', Rule::exists('terms', 'id')->where('type', TermType::Category->value)],
         ];
-    }
-
-    /**
-     * Determine if the user is authorized to make this request.
-     *
-     * @return bool
-     */
-    public function authorize()
-    {
-        return true;
     }
 }

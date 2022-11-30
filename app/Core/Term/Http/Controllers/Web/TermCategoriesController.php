@@ -4,8 +4,9 @@ namespace Core\Term\Http\Controllers\Web;
 
 use Core\Term\Entities\Term;
 use Core\Term\Enums\TermType;
-use Core\Term\Http\Requests\Web\StoreCategoryRequest;
-use Core\Term\Http\Requests\Web\UpdateCategoryRequest;
+use Core\Term\Validators\UpdateCategoryValidator;
+use Core\Term\Validators\StoreCategoryValidator;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
 class TermCategoriesController extends Controller
@@ -24,15 +25,15 @@ class TermCategoriesController extends Controller
         return view('cms::category-create', compact('categories'));
     }
 
-    public function store(StoreCategoryRequest $request)
+    public function store(Request $request)
     {
-        $data = $request->all();
-        $data['is_tech'] = (bool)$request->input('is_tech') ?? false;
-        $data['meta'] = json_encode([]); // TODO complete this later
-        $data['type'] = TermType::Category->value;
-        $result = Term::create($data);
-        dump($result->toArray());
-        return 'Term (category) created successfully!';
+        // use DTOs after ui
+        $storeCategoryValidator = StoreCategoryValidator::validateOrFail($request->all())->all();
+        $storeCategoryValidator['is_tech'] = (bool)$storeCategoryValidator['is_tech'] ?? false;
+        $storeCategoryValidator['meta'] = json_encode([]); // TODO complete this later
+        $storeCategoryValidator['type'] = TermType::Category->value;
+        $result = Term::create($storeCategoryValidator);
+        return $result->toArray();
     }
 
     public function edit(Term $category)
@@ -42,12 +43,12 @@ class TermCategoriesController extends Controller
         return view('cms::category-edit', compact('categories', 'category'));
     }
 
-    public function update(UpdateCategoryRequest $request, Term $category)
+    public function update(Request $request, Term $category)
     {
         $category->type == TermType::Category->value ?: abort(404, 'دسته بندی انتخاب شده پیدا نشد!');
-        $data = $request->all();
-        $data['is_tech'] = (bool)$request->input('is_tech') ?? false;
-        $category->update($data);
+        $UpdateCategoryValidator = UpdateCategoryValidator::validateOrFail($request->all())->all();
+        $UpdateCategoryValidator['is_tech'] = (bool)$request->input('is_tech') ?? false;
+        $category->update($UpdateCategoryValidator);
         return redirect()->route('cms.categories.edit', $category->id)->with('success', 'دسته بندی با موفقیت آپدیت شد!');
     }
 
