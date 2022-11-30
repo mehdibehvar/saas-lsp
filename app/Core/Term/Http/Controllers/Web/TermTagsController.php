@@ -4,8 +4,9 @@ namespace Core\Term\Http\Controllers\Web;
 
 use Core\Term\Entities\Term;
 use Core\Term\Enums\TermType;
-use Core\Term\Http\Requests\Web\StoreTagRequest;
-use Core\Term\Http\Requests\Web\UpdateTagRequest;
+use Core\Term\Validators\StoreTagValidator;
+use Core\Term\Validators\UpdateTagValidator;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
 class TermTagsController extends Controller
@@ -24,15 +25,14 @@ class TermTagsController extends Controller
         return view('cms::tag-create', compact('tags'));
     }
 
-    public function store(StoreTagRequest $request)
+    public function store(Request $request)
     {
-        $data = $request->all();
-        $data['is_tech'] = (bool)$request->input('is_tech') ?? false;
-        $data['meta'] = json_encode([]); // TODO complete this later
-        $data['type'] = TermType::Tag->value;
-        $result = Term::create($data);
-        dump($result->toArray());
-        return 'Term (tag) created successfully!';
+        $storeTagValidator = StoreTagValidator::validateOrFail($request->all())->all();
+        $storeTagValidator['is_tech'] = (bool)$storeTagValidator['is_tech'] ?? false;
+        $storeTagValidator['meta'] = json_encode([]); // TODO complete this later
+        $storeTagValidator['type'] = TermType::Tag->value;
+        $result = Term::create($storeTagValidator);
+        return $result->toArray();
     }
 
     public function edit(Term $tag)
@@ -42,12 +42,12 @@ class TermTagsController extends Controller
         return view('cms::tag-edit', compact('tags', 'tag'));
     }
 
-    public function update(UpdateTagRequest $request, Term $tag)
+    public function update(Request $request, Term $tag)
     {
         $tag->type == TermType::Tag->value ?: abort(404, 'تگ انتخاب شده پیدا نشد!');
-        $data = $request->all();
-        $data['is_tech'] = (bool)$request->input('is_tech') ?? false;
-        $tag->update($data);
+        $updateTagRequest = UpdateTagValidator::validateOrFail($request->all())->all();
+        $updateTagRequest['is_tech'] = (bool)$request->input('is_tech') ?? false;
+        $tag->update($updateTagRequest);
         return redirect()->route('cms.tags.edit', $tag->id)->with('success', 'تگ با موفقیت آپدیت شد!');
     }
 
