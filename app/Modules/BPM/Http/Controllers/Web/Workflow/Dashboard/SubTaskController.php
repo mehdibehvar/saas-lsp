@@ -5,6 +5,7 @@ namespace Modules\BPM\Http\Controllers\Web\Workflow\Dashboard;
 use App\Services\User\UserService;
 use App\Utilities\Lang;
 use App\Utilities\ResponseFactory;
+use Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
@@ -18,10 +19,6 @@ use Modules\BPM\Validators\ActionsValidator;
 
 class SubTaskController extends Controller
 {
-    public function __construct()
-    {
-    }
-
     public function create(Request $request, Task $task)
     {
         $actionsValidator = ActionsValidator::validateOrFail($request->all());
@@ -58,7 +55,7 @@ class SubTaskController extends Controller
 
         if ($planId) {
             $plan = PaymentPlan::find($planId);
-            $user = $this->user::find($task->user_id);
+            $user = User::find($task->user_id);
             $type = ($plan->installment_count > 1) ? "اقساطی (" . Lang::toPersian($plan->installment_count) . " قسط)" : 'نقدی با تخفیف ویژه';
             $title = "ثبت نام $type در دوره {$plan->product->title_short}";
             $description = 'فعال سازی پلن خصوصی پس از پیگیری در workflow';
