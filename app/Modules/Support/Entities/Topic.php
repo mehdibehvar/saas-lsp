@@ -2,18 +2,17 @@
 
 namespace Modules\Support\Entities;
 
+use Core\Attachment\Entities\Attachment;
 use Core\Contracts\HasAttachment as HasAttachmentContract;
+use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Modules\Core\Entities\Attachment;
 use Core\Attachment\Traits\HasAttachment;
 use Modules\Product\Entities\Product;
 use Modules\Support\Enums\Subject;
 use Modules\Support\Enums\TopicStatus;
-use Modules\Support\Events\TopicOpened;
-use Modules\User\Entities\User;
+use Modules\Support\Events\TopicStored;
 use Illuminate\Support\Carbon;
-use Services\User\UserService;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -21,51 +20,41 @@ use Modules\Support\Exceptions\ReplyException;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-// TODO: Find App\Services\User\ExtendedWpUser class.
-// TODO: Find App\Modules\Product\Models\Product\ProductItem class.
-// TODO: Find App\Modules\Product\Models\Product\Product class.
-// TODO: Find App\Modules\Product\Models\Category\Term class.
-// TODO: Find App\Modules\Product\Models\Attachment\HasAttachment class.
-// TODO: Find App\Modules\Enrollment\Enrollment class.
-// TODO: Find App\Services\Date\DateConverter class.
-// TODO: Find App\Modules\Product\Models\Attachment\Attachmentable contract class.
-
 /**
  * @property-read int $id
- * @property-read int $creator_id
- * @property-read int $category_id
+ * @property int $creator_id
  * @property Subject $subject
- * @property-read string $title
- * @property-read string $content
- * @property-read int $product_id
- * @property-read int $product_item_id
- * @property-read TopicStatus $status
- * @property-read int|null $second
- * @property-read int $views
- * @property-read int $votes_sum
- * @property-read int $reply_count
- * @property-read bool $is_anonymous
- * @property-read Carbon|null $updated_at
- * @property-read Carbon|null $deleted_at
- * @property-read int|null $deleted_by
- * @property-read Carbon $created_at
- * @property-read Carbon|null $closed_at
- * @property-read int|null $closed_by
- * @property-read Carbon|null $resolved_at
- * @property-read Carbon|null $resolved_by
- * @property-read Carbon|null $first_replied_at
- * @property-read Carbon|null $first_replied_by
- * @property-read Carbon|null $last_replied_at
- * @property-read Carbon|null $last_replied_by
- * @property-read Carbon|null $creator_last_seen_at
+ * @property string $title
+ * @property string $content
+ * @property int $product_id
+ * @property int $product_item_id
+ * @property TopicStatus $status
+ * @property int|null $second
+ * @property int $views
+ * @property int $votes_sum
+ * @property int $reply_count
+ * @property bool $is_anonymous
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ * @property int|null $deleted_by
+ * @property Carbon $created_at
+ * @property Carbon|null $closed_at
+ * @property int|null $closed_by
+ * @property Carbon|null $resolved_at
+ * @property Carbon|null $resolved_by
+ * @property Carbon|null $first_replied_at
+ * @property Carbon|null $first_replied_by
+ * @property Carbon|null $last_replied_at
+ * @property Carbon|null $last_replied_by
+ * @property Carbon|null $creator_last_seen_at
  *
  * relations
- * @property-read Reply[]|Collection $replies
- * @property-read User $creator
- * @property-read Term $category
- * @property-read Product $product
- * @property-read ProductItem $productItem
- * @property-read User|null $latestReplier
+ * @property Reply[]|Collection $replies
+ * @property User $creator
+ * @property Term $category
+ * @property Product $product
+ * @property ProductItem $productItem
+ * @property User|null $latestReplier
  */
 class Topic extends Model implements HasAttachmentContract
 {
@@ -87,50 +76,29 @@ class Topic extends Model implements HasAttachmentContract
 
     public $timestamps = false;
 
-    public static function new(User $user, string $title, string $content, Model $item, bool $isAnonymous, ?Attachment $attachment = null): self
-    {
-        $topic = new self;
-
-        # TODO: this code dont check chapter enrollments
-        // if (!$topic->canOpenTopic($item, $user))
-        //     throw OpenTopicException::unauthorized();
-
-        $topic->creator()->associate($user);
-        $topic->title = $title;
-        $topic->content = $content;
-        $topic->category_id = 2;
-        $topic->product_id = 2;
-        $topic->entity_type = \get_class($item);
-        $topic->entity_id = $item->getKey();
-        $topic->status = TopicStatus::OPENED;
-        $topic->is_anonymous = $isAnonymous;
-        $topic->second = null;
-        $topic->subject = Subject::QUESTION;
-        $topic->created_at = Carbon::now();
-        $topic->save();
-
-        if ($attachment instanceof Attachment) {
-            $topic->attachments()->save($attachment);
-        }
-
-        event(new TopicOpened($topic, $user));
-
-        return $topic;
-    }
-
     public function replies(): HasMany
     {
         return $this->hasMany(Reply::class, 'topic_id');
     }
 
-    public function product() : BelongsTo
+    public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
     }
 
-    public function item(): MorphTo
+    public function creator(): BelongsTo
     {
-        return $this->morphTo('model');
+        return $this->belongsTo(User::class, 'creator_id');
+    }
+
+    public function entity(): MorphTo
+    {
+        return $this->morphTo('entity');
+    }
+
+    public function last_replier(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'last_replied_by');
     }
 
     public function markAsReplied(Reply $reply): self
@@ -190,16 +158,6 @@ class Topic extends Model implements HasAttachmentContract
         return $this->status->is(TopicStatus::CLOSED);
     }
 
-    public function creator(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'creator_id');
-    }
-
-    public function last_replier(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'last_replied_by');
-    }
-
     public function getFormattedCreatedAtAttribute(): string
     {
         return to_persian_date($this->created_at);
@@ -213,13 +171,6 @@ class Topic extends Model implements HasAttachmentContract
     public function getFormattedModifiedAtAttribute(): string
     {
         return to_persian_date(max($this->created_at, $this->last_replied_at));
-    }
-
-    public function attachmentPayload(): array
-    {
-        return [
-
-        ];
     }
 
     /**
@@ -261,21 +212,6 @@ class Topic extends Model implements HasAttachmentContract
         return $this->subject == Subject::TIP;
     }
 
-    public function getUriAttribute(): string
-    {
-        return "/app/topics/$this->id";
-    }
-
-    public function getUrlAttribute(): string
-    {
-        return url($this->uri);
-    }
-
-    public function getShortUrlAttribute(): string
-    {
-        return url("t/$this->id");
-    }
-
     public function scopeAskedBy(Builder $query, User $user): Builder
     {
         return $query->where('creator_id', '=', $user->ID);
@@ -293,16 +229,18 @@ class Topic extends Model implements HasAttachmentContract
         return $user->id == $this->creator_id;
     }
 
-    // TODO: Find App\Services\User\ExtendedWpUser class.
     public function canEditBy(User $user): bool
     {
         $userIsTeacherOrMentor = $user->hasRole('teacher') || $user->hasRole('mentor');
 
-        // if ($user->is('administrator', 'copywriter', 'support_manager', 'super_mentor'))
         return $user->hasRole('administrator') ||
-            // if ($this->isOwner() && $user->is('teacher', 'mentor'))
             ($this->isOwner() && $userIsTeacherOrMentor) ||
-            // if (($this->isOwner() || $user->is('teacher', 'mentor')) && $this->created_at->diffInHours(Carbon::now()) < self::MAX_HOURS_TO_EDIT)
             (($this->isOwner() || $userIsTeacherOrMentor) && $this->created_at->diffInHours(Carbon::now()) < self::MAX_HOURS_TO_EDIT);
+    }
+
+    public function attachmentPayload(): array
+    {
+        // TODO: Implement attachmentPayload() method.
+        return [];
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\User\Entities\ValueObjects;
+namespace Core\User\Entities\ValueObjects;
 
 use Core\Persona\Entities\UserQuestion;
 

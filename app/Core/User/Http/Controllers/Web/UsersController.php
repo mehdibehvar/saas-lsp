@@ -10,7 +10,7 @@ use Illuminate\Routing\Controller;
 
 class UsersController extends Controller
 {
-    public function __construct(private readonly UserService $userService)
+    public function __construct()
     {
         $this->userService->canWithForbiddenPage(['manage_users', 'manage_orders', 'use_crm']);
     }

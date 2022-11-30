@@ -1,0 +1,40 @@
+$breakpoints: (
+        'xs':  399.98px,
+        'sm': 575.98px,
+        'md':  767.98px,
+        'lg':  991.98px,
+        'xl':  1199.98px,
+        'xxl':  1399.98px,
+        'xxxl':  1599.98px
+) !default;
+
+/// Mixin to manage responsive breakpoints
+@mixin responsive($breakpoint) {
+  // If the key exists in the map
+  @if map-has-key($breakpoints, $breakpoint) {
+    // Prints a media query based on the value
+    @media (max-width: map-get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  }
+    // If the key doesn't exist in the map
+  @else {
+    @warn "Unfortunately, no value could be retrieved from `#{$breakpoint}`. "
+        + "Available breakpoints are: #{map-keys($breakpoints)}.";
+  }
+}
+/// Mixin to manage responsive breakpoints
+@mixin responsive-min($breakpoint) {
+  // If the key exists in the map
+  @if map-has-key($breakpoints, $breakpoint) {
+    // Prints a media query based on the value
+    @media (min-width: map-get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  }
+    // If the key doesn't exist in the map
+  @else {
+    @warn "Unfortunately, no value could be retrieved from `#{$breakpoint}`. "
+        + "Available breakpoints are: #{map-keys($breakpoints)}.";
+  }
+}

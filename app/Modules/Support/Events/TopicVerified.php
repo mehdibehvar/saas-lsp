@@ -4,7 +4,7 @@ namespace Modules\Support\Events;
 
 use Illuminate\Queue\SerializesModels;
 use Modules\Support\Entities\Reply;
-use Modules\User\Entities\User;
+use Core\User\Entities\User;
 
 class TopicVerified
 {

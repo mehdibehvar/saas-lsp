@@ -35,6 +35,26 @@ abstract class EntityValidator
         return $validator;
     }
 
+    public static function fromRequest($data)
+    {
+        $validator = new static;
+        $validator->requestData = $data;
+
+        return $validator;
+    }
+
+    public function hasErrors(): bool
+    {
+        $validation = $this->validator::make($this->requestData, $this->rules(), $this->messages(), $this->attributes());
+        $this->errors += $validation->errors()->all();
+
+        if ($validation->fails() || $this->hasCustomError()) {
+            return true;
+        }
+
+        return false;
+    }
+
     public function hasCustomError(): bool
     {
         return false;

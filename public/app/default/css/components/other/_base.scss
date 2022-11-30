@@ -1,0 +1,44 @@
+.course-tableau{
+  float: right;
+  width: 100%;
+  a,.item {
+    width: 32px;
+    height: 32px;
+    background: var(--secondary-10);
+    float: left;
+    margin: 0 4px 4px 0;
+    cursor: pointer;
+    transition: all ease-in-out .1s;
+    border: 1px transparent;
+    border-radius: 2px;
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    &:hover{
+      opacity: .5;
+      color: white;
+    }
+    &.completed{
+      background: var(--success);
+    }
+    &.chapter {
+      border: dashed 1px var(--secondary-50);
+      background: transparent;
+    }
+    &.started  {
+      background: var(--primary);
+    }
+  }
+  &.help{
+    float: inherit;
+    width: fit-content;
+    .item{
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      cursor: initial;
+    }
+  }
+}

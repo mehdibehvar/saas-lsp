@@ -5,18 +5,14 @@ namespace Modules\Support\Listeners;
 use Core\Mentor\Entities\Mentor;
 use Modules\Support\Entities\Topic;
 use Modules\Support\Enums\Subject;
-use Modules\Support\Events\TopicOpened;
-use Modules\User\Entities\User;
-
-// TODO: Find App\Core\Notification\Sms\SmsService class.
-// TODO: Find App\Core\Notification\Email\MailService class.
-// TODO: Find App\Utilities\Validation class.
+use Modules\Support\Events\TopicStored;
+use Core\User\Entities\User;
 
 final class SendTopicNotifications
 {
     const DELAY_MINS = 5;
 
-    public static function handle(TopicOpened $event)
+    public static function handle(TopicStored $event)
     {
         $topic = $event->topic;
         $creator = $event->user;
