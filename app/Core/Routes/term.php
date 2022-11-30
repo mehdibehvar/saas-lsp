@@ -12,6 +12,6 @@
 */
 
 Route::prefix('cms')->name('cms.')->group(function () {
-    Route::resource('categories', \Core\Term\Http\Controllers\Web\TermCategoriesController::class)->except('show');
-    Route::resource('tags', \Core\Term\Http\Controllers\Web\TermTagsController::class)->except('show');
+    Route::resource('categories', \Core\Term\Http\Controllers\CategoryController::class)->except('show');
+    Route::resource('tags', \Core\Term\Http\Controllers\TagController::class)->except('show');
 });

@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Term\Http\Controllers\Web;
+namespace Core\Term\Http\Controllers;
 
 use Core\Term\Entities\Term;
 use Core\Term\Enums\TermType;
@@ -9,7 +9,7 @@ use Core\Term\Validators\StoreCategoryValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
-class TermCategoriesController extends Controller
+class CategoryController extends Controller
 {
     private array $children = [];
 
