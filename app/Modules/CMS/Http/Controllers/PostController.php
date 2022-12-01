@@ -2,6 +2,7 @@
 
 namespace Modules\CMS\Http\Controllers;
 
+use App\Modules\CMS\Utilities\UploadPostMedia;
 use Core\Term\Entities\Term;
 use Core\Term\Enums\TermType;
 use Illuminate\Routing\Controller;
@@ -66,11 +67,11 @@ class PostController extends Controller
         ]);
 
         if ($request->has('thumbnail')) {
-            $data['thumbnail'] = $this->uploadPostThumbnail($request->file('thumbnail'), $request->input('slug'));
+            $data['thumbnail'] = UploadPostMedia::uploadPostThumbnail($request->file('thumbnail'), $request->input('slug'));
         }
 
         if ($request->has('media')) {
-            $data['media'] = $this->uploadPostMedia($request->file('media'), $request->input('media_name'));
+            $data['media'] = UploadPostMedia::uploadPostMedia($request->file('media'), $request->input('media_name'));
         }
 
         $data['status'] = PostStatus::Pending->value; // TODO change post status with user permission
@@ -100,22 +101,5 @@ class PostController extends Controller
                 'term_type' => $type->value,
             ];
         }
-    }
-
-    private function uploadPostMedia($mediaFile, string $mediaName)
-    {
-        $mediaPath = Storage::disk('uploads')->putFileAs('', $mediaFile, Str::slug($mediaName) . '.' . $mediaFile->getClientOriginalExtension());
-        $mediaUrl = Storage::disk('uploads')->url($mediaPath);
-        return json_encode([
-            'url' => $mediaUrl,
-            'name' => $mediaName,
-        ]);
-    }
-
-    private function uploadPostThumbnail($thumbnail, string $slug = null)
-    {
-        $thumbnailPrefix = $slug ?? Str::random(12);
-        $thumbnailPath = Storage::disk('uploads')->putFileAs('', $thumbnail, $thumbnailPrefix . '-thumbnail.' . $thumbnail->getClientOriginalExtension());
-        return Storage::disk('uploads')->url($thumbnailPath);
     }
 }
