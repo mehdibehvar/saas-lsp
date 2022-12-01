@@ -1,15 +1,17 @@
 <?php
 
-namespace Modules\CMS\Http\Controllers\Web;
+namespace Modules\CMS\Http\Controllers;
 
+use Core\Term\Entities\Term;
 use Core\Term\Enums\TermType;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Modules\CMS\Entities\Post;
 use Modules\CMS\Enums\PostStatus;
-use Modules\CMS\Http\Requests\Web\StorePostRequest;
-use Modules\CMS\Http\Requests\Web\UpdatePostRequest;
+use Illuminate\Http\Request;
+use Modules\CMS\Validators\StorePostValidator;
+use Modules\CMS\Validators\UpdatePostValidator;
 
 class PostController extends Controller
 {
@@ -32,12 +34,13 @@ class PostController extends Controller
         dd('create post');
     }
 
-    public function store(StorePostRequest $request)
+    public function store(Request $request)
     {
-        $data = $request->all();
-        $data['persona_ids'] = json_encode(['1', '2']);
-        $post = Post::create($data);
-        $this->prepareTerms(TermType::Category, $request->category);
+        $storePostValidator = StorePostValidator::validateOrFail($request->all())->all();
+        $storePostValidator['persona_ids'] = json_encode(['1', '2']);
+        $post = Post::create($storePostValidator);
+        $categories = Term::select('id')->where('type', TermType::Category)->inRandomOrder()->take(2)->get();
+        $this->prepareTerms(TermType::Category, $categories->pluck('id')->toArray()); // TODO Change after ui
         $post->terms()->sync($this->terms);
 
         return $post->toArray();
@@ -47,13 +50,14 @@ class PostController extends Controller
     {
         // TODO add categories list
         // TODO add categories relation selected
-        dd($post->toArray());
+        dd($post->toArray(), $post->terms->toArray());
         // return view of post second faz
     }
 
-    public function update(UpdatePostRequest $request, Post $post)
+    public function update(Request $request, Post $post)
     {
-        // TODO make seo fields into one json structure
+        $updatePostValidators = UpdatePostValidator::validateOrFail($request->all())->all();
+        // TODO use DTOs
         $data = $request->only([
             'title',
             'slug',

@@ -2,15 +2,24 @@
 
 namespace Core\Term\Validators;
 
+use Core\Contracts\EntityValidator;
 use Core\Term\Enums\TermType;
 use Illuminate\Validation\Rule;
 
-class UpdateCategoryValidator extends StoreCategoryValidator
+class UpdateCategoryValidator extends EntityValidator
 {
     public function rules(): array
     {
-        return array_merge(parent::rules(), [
+        return [
             'slug' => ['required', 'alpha_dash', Rule::unique('terms')->where('type', TermType::Category->value)->ignore($this->requestData['id'])],
-        ]);
+            'name_en' => 'required|min:2',
+            'name_fa' => 'required|min:2',
+            'related_keywords' => 'nullable',
+            'content' => 'required',
+            'media' => 'nullable',
+            'meta' => 'nullable',
+            'is_tech' => 'nullable',
+            'parent_id' => ['nullable', Rule::exists('terms', 'id')->where('type', TermType::Category->value)],
+        ];
     }
 }

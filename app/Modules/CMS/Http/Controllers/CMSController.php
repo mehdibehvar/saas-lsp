@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\CMS\Http\Controllers\Web;
+namespace Modules\CMS\Http\Controllers;
 
 use Illuminate\Routing\Controller;
 use Modules\User\Entities\User;

@@ -12,10 +12,10 @@
 */
 
 Route::prefix('cms')->name('cms.')->group(function () {
-    Route::get('/', [\Modules\CMS\Http\Controllers\Web\CMSController::class, 'index']);
-    Route::resource('posts', \Modules\CMS\Http\Controllers\Web\PostController::class)->except('show');
-    Route::resource('posts.comments', \Modules\CMS\Http\Controllers\Web\PostCommentController::class)->shallow()->except(['show', 'create']);
-    Route::get('/posts/comments', [\Modules\CMS\Http\Controllers\Web\PostCommentController::class, 'all'])->name('posts.comments.all');
+    Route::get('/', [\Modules\CMS\Http\Controllers\CMSController::class, 'index']);
+    Route::resource('posts', \Modules\CMS\Http\Controllers\PostController::class)->except('show');
+    Route::resource('posts.comments', \Modules\CMS\Http\Controllers\PostCommentController::class)->shallow()->except(['show', 'create']);
+    Route::get('/posts/comments', [\Modules\CMS\Http\Controllers\PostCommentController::class, 'all'])->name('posts.comments.all');
 });
 
 
