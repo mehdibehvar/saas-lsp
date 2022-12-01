@@ -1,0 +1,10 @@
+{
+    "app": "7learn2022",
+    "laravel": {
+        "phpVersion": "8.1"
+    },
+    "disks": {
+        "name": "7learn2022-disk",
+        "mountTo": "storage"
+    }
+}
