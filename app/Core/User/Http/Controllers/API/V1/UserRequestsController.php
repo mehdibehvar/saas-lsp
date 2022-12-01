@@ -2,6 +2,7 @@
 
 namespace Core\User\Http\Controllers\API\V1;
 
+use App\Core\User\Facades\UserService;
 use App\Utilities\Lang;
 use App\Utilities\ResponseFactory;
 use Core\User\Entities\User;
@@ -12,15 +13,14 @@ use Illuminate\Support\Carbon;
 
 class UserRequestsController extends Controller
 {
-
-    public function __construct(private readonly UserService $userService,
-                                private readonly Lang        $lang)
+    public function __construct(private readonly Lang $lang)
     {
-        $this->userService->canWithForbiddenPage(['marketing_agent', 'marketing_manager']);
     }
 
     public function addAndVerify(Request $request)
     {
+        UserService::forbidIfUserDoesNotThePermissions(['marketing_agent', 'marketing_manager']);
+
         $user_id = $request->get('user_id', [null])[0];
         $plan_id = $request->get('plan_id', [null])[0];
         $type_value = $request->get('type', [null])[0];

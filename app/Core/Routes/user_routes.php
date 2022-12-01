@@ -1,8 +1,8 @@
 <?php
 
-use Core\User\Http\Controllers\Web\AuthenticationController;
-use Core\User\Http\Controllers\Web\UserRequestsController;
-use Core\User\Http\Controllers\Web\UsersController;
+use Core\User\Http\Controllers\AuthenticationController;
+use Core\User\Http\Controllers\UserRequestsController;
+use Core\User\Http\Controllers\UsersController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('app')->group(function () {
@@ -21,19 +21,4 @@ Route::prefix('auth')->group(function () {
     Route::get('google-callback', [AuthenticationController::class, 'googleCallback'])->middleware('guest');
     Route::get('github-callback', [AuthenticationController::class, 'githubCallback'])->middleware('guest');
     Route::get('linkedin-callback', [AuthenticationController::class, 'linkedinCallback'])->middleware('guest');
-});
-
-Route::get('test', function () {
-
-//    return front_view('index');
-
-//    return front_asset_url('milad.jpg');
-
-//    return site_url('users');
-
-//    return app_view('module.bpm.reports');
-
-//    return app_asset_url('milad.jpg');
-
-//    return app_url('users');
 });

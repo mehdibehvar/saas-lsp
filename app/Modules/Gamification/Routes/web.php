@@ -1,18 +1,11 @@
 <?php
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+use Illuminate\Support\Facades\Route;
+use Modules\Gamification\Http\Controllers\GamificationController;
+
 
 Route::prefix('gamification')->group(function() {
-    Route::get('/', 'GamificationController@index');
+    Route::get('/', [GamificationController::class, 'index']);
 });
 
 Route::prefix('gamification/coin')->group(function () {
