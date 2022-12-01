@@ -3,8 +3,10 @@
     "laravel": {
         "phpVersion": "8.1"
     },
-    "disks": {
-        "name": "7learn2022-disk",
-        "mountTo": "storage"
-    }
+    "disks": [
+        {
+            "name": "7learn2022-disk",
+            "mountTo": "storage"
+        }
+    ]
 }
