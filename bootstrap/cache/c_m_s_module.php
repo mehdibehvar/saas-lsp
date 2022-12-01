@@ -1,13 +1,13 @@
 <?php return array (
-  'providers' =>
+  'providers' => 
   array (
-    0 => 'Modules\\CMS\\Providers\\DashboardServiceProvider',
+    0 => 'Modules\\CMS\\Providers\\CMSServiceProvider',
   ),
-  'eager' =>
+  'eager' => 
   array (
-    0 => 'Modules\\CMS\\Providers\\DashboardServiceProvider',
+    0 => 'Modules\\CMS\\Providers\\CMSServiceProvider',
   ),
-  'deferred' =>
+  'deferred' => 
   array (
   ),
 );
