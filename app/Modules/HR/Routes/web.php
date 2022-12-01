@@ -1,9 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\HR\Http\Controllers\HRController;
 
 Route::prefix('hr')->group(function() {
-    Route::get('/', 'HRController@index');
+    Route::get('/', [HRController::class, 'index']);
 });
 
 Route::prefix('hr/organizational-chart')->group(function () {

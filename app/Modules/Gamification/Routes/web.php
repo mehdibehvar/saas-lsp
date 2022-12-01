@@ -1,10 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\Gamification\Http\Controllers\GamificationController;
 
 
 Route::prefix('gamification')->group(function() {
-    Route::get('/', 'GamificationController@index');
+    Route::get('/', [GamificationController::class, 'index']);
 });
 
 Route::prefix('gamification/coin')->group(function () {

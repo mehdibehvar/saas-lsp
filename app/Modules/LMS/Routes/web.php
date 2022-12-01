@@ -1,9 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\LMS\Http\Controllers\LMSController;
 
 Route::prefix('lms')->group(function() {
-    Route::get('/', 'LMSController@index');
+    Route::get('/', [LMSController::class, 'index']);
 });
 
 Route::prefix('lms/product')->group(function () {

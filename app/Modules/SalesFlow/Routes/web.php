@@ -1,10 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\SalesFlow\Http\Controllers\SalesFlowController;
 
 
 Route::prefix('salesflow')->group(function () {
-    Route::get('/', 'SalesFlowController@index');
+    Route::get('/', [SalesFlowController::class, 'index']);
 });
 
 Route::prefix('salesflow/basket')->group(function () {
