@@ -1,9 +1,11 @@
 <?php
 
-use Illuminate\Routing\Route;
+use Illuminate\Support\Facades\Route;
+
+use Modules\Accounting\Http\Controllers\AccountingController;
 
 Route::prefix('accounting')->group(function() {
-    Route::get('/', 'AccountingController@index');
+    Route::get('/', [AccountingController::class, 'index']);
 });
 
 Route::prefix('accounting/staff-salaries')->group(function () {

@@ -1,9 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\Dashboard\Http\Controllers\DashboardController;
 
-Route::prefix('bi')->group(function() {
-    Route::get('/', 'BIController@index');
+Route::prefix('dashboard')->group(function() {
+    Route::get('/', [DashboardController::class, 'index']);
 });
 
 Route::prefix('dashboard')->group(function () {

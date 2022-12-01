@@ -1,12 +1,12 @@
 <?php
 
-namespace Modules\BI\Http\Controllers;
+namespace Modules\Dashboard\Http\Controllers;
 
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
-class BIController extends Controller
+class DashboardController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -14,7 +14,7 @@ class BIController extends Controller
      */
     public function index()
     {
-        return view('bi::index');
+        return view('dashboard::index');
     }
 
     /**
@@ -23,7 +23,7 @@ class BIController extends Controller
      */
     public function create()
     {
-        return view('bi::create');
+        return view('dashboard::create');
     }
 
     /**
@@ -43,7 +43,7 @@ class BIController extends Controller
      */
     public function show($id)
     {
-        return view('bi::show');
+        return view('dashboard::show');
     }
 
     /**
@@ -53,7 +53,7 @@ class BIController extends Controller
      */
     public function edit($id)
     {
-        return view('bi::edit');
+        return view('dashboard::edit');
     }
 
     /**
