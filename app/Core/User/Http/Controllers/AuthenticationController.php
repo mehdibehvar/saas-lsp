@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\User\Http\Controllers\Web;
+namespace Core\User\Http\Controllers;
 
 use App\Services\Authentication\AuthenticationService;
 use App\Services\Authentication\Enums\AuthType;

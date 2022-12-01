@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers\Web\Workflow\Front;
+namespace Modules\BPM\Http\Controllers\Workflow\Front;
 
 use App\Services\ResponseFactory\ResponseFactory;
 use App\Services\User\UserService;

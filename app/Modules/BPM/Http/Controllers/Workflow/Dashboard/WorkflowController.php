@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers\Web\Workflow\Dashboard;
+namespace Modules\BPM\Http\Controllers\Workflow\Dashboard;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;

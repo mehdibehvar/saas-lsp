@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers\Web\Workflow\Dashboard;
+namespace Modules\BPM\Http\Controllers\Workflow\Dashboard;
 
 use App\Services\User\UserService;
 use App\Utilities\ResponseFactory;
