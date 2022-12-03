@@ -2,9 +2,9 @@
 
 namespace App\Services\Notification;
 
+use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Notifications\Notification as LaravelNotification;
-use Modules\User\Entities\User;
 
 class NotificationService implements Notification
 {

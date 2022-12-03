@@ -1,18 +1,10 @@
 <?php
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+use Illuminate\Support\Facades\Route;
+use Modules\LMS\Http\Controllers\LMSController;
 
 Route::prefix('lms')->group(function() {
-    Route::get('/', 'LMSController@index');
+    Route::get('/', [LMSController::class, 'index']);
 });
 
 Route::prefix('lms/product')->group(function () {
