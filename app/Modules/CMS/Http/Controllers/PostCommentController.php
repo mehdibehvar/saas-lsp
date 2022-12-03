@@ -1,0 +1,45 @@
+<?php
+
+namespace Modules\CMS\Http\Controllers;
+
+use Core\Comment\Entities\Comment;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Modules\CMS\Entities\Post;
+
+class PostCommentController extends Controller
+{
+
+    public function all()
+    {
+        $comments = Comment::where('entity_type', Post::class)->get();
+        return $comments;
+    }
+
+    public function index(Post $post)
+    {
+        $comments = $post->comments()->get();
+        return $comments->toArray();
+    }
+
+    public function store(Request $request)
+    {
+        //
+    }
+
+    public function edit(Comment $comment)
+    {
+        return $comment;
+    }
+
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    public function destroy(Comment $comment)
+    {
+        $comment->delete();
+        return redirect()->route('cms.posts.comments.all')->with('success', 'کامنت با موفقیت حذف شد!');
+    }
+}

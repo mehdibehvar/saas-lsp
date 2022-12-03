@@ -12,22 +12,21 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::create('terms', function (Blueprint $table) {
+        Schema::create('comments', function (Blueprint $table) {
             $table->id();
-            $table->enum('type', ['category', 'tag']);
-            $table->string('slug', 256);
-            $table->string('name_en', 256);
-            $table->string('name_fa', 512);
-            $table->json('related_keywords')->nullable();
+            $table->integer('entity_id');
+            $table->string('entity_type', 64);
+            $table->bigInteger('author_id')->nullable();
+            $table->string('author_email', 256);
+            $table->string('author_name', 256);
             $table->text('content');
-            $table->json('media')->nullable();
-            $table->json('meta')->nullable();
-            $table->boolean('is_tech')->default(false);
+            $table->json('meta');
+            $table->enum('status', ['pending', 'approved', 'spam', 'trash'])->default('pending');
             $table->integer('parent_id')->nullable();
+            $table->string('ip', 32);
             $table->dateTime('created_at')->useCurrent();
             $table->dateTime('updated_at')->useCurrent();
-
-            $table->unique(['type', 'slug']);
+            $table->softDeletes();
         });
     }
 
@@ -38,6 +37,6 @@ return new class extends Migration {
      */
     public function down()
     {
-        Schema::dropIfExists('terms');
+        Schema::dropIfExists('comments');
     }
 };

@@ -1,7 +1,8 @@
 <?php
 
-namespace Modules\CMS\Database\factories;
+namespace Core\Database\factories;
 
+use Core\Term\Enums\TermType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -12,7 +13,7 @@ class TermFactory extends Factory
      *
      * @var string
      */
-    protected $model = \Modules\CMS\Entities\Term::class;
+    protected $model = \Core\Term\Entities\Term::class;
 
     /**
      * Define the model's default state.
@@ -25,7 +26,7 @@ class TermFactory extends Factory
         $name_en = $this->faker->unique()->name;
         $name_fa = $faker_fa->name;
         return [
-            'type' => $this->faker->randomElement(\Modules\CMS\Enums\TermType::cases())->value,
+            'type' => $this->faker->randomElement(TermType::cases())->value,
             'slug' => Str::slug($name_en),
             'name_en' => $name_en,
             'name_fa' => $name_fa,

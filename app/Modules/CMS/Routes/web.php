@@ -1,6 +1,22 @@
 <?php
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
 
-use Illuminate\Support\Facades\Route;
+Route::prefix('cms')->name('cms.')->group(function () {
+    Route::get('/', [\Modules\CMS\Http\Controllers\CMSController::class, 'index']);
+    Route::resource('posts', \Modules\CMS\Http\Controllers\PostController::class)->except('show');
+    Route::resource('posts.comments', \Modules\CMS\Http\Controllers\PostCommentController::class)->shallow()->except(['show', 'create']);
+    Route::get('/posts/comments', [\Modules\CMS\Http\Controllers\PostCommentController::class, 'all'])->name('posts.comments.all');
+});
+
 
 Route::prefix('cms/post')->group(function () {
     Route::get('list', function () {
@@ -28,7 +44,6 @@ Route::prefix('cms')->group(function () {
         return app_view('module.cms.setting');
     })->name('cms-setting');
 });
-
 
 
 Route::prefix('core/user')->group(function () {
@@ -104,8 +119,6 @@ Route::prefix('core')->group(function () {
 });
 
 
-
-
 Route::prefix('okb')->group(function () {
     Route::get('/', function () {
         return app_view('module.okb.list');
@@ -120,8 +133,6 @@ Route::prefix('okb')->group(function () {
         return app_view('module.okb.setting');
     })->name('okb-setting');
 });
-
-
 
 
 Route::prefix('me')->group(function () {

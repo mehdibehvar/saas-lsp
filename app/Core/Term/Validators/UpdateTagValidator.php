@@ -1,0 +1,25 @@
+<?php
+
+namespace Core\Term\Validators;
+
+use Core\Contracts\EntityValidator;
+use Core\Term\Enums\TermType;
+use Illuminate\Validation\Rule;
+
+class UpdateTagValidator extends EntityValidator
+{
+    public function rules(): array
+    {
+        return [
+            'slug' => ['required', 'alpha_dash', Rule::unique('terms')->where('type', TermType::Tag->value)->ignore($this->requestData['id'])],
+            'name_en' => 'required|min:2',
+            'name_fa' => 'required|min:2',
+            'related_keywords' => 'nullable',
+            'content' => 'required',
+            'media' => 'nullable',
+            'meta' => 'nullable',
+            'is_tech' => 'nullable',
+            'parent_id' => ['nullable', Rule::exists('terms', 'id')->where('type', TermType::Tag->value)],
+        ];
+    }
+}
