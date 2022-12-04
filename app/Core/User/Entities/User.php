@@ -265,24 +265,6 @@ class User extends Authenticatable
     }
 
     /*Accessors*/
-    public function getResumeUrlAttribute()
-    {
-        if ($this->hasRole('teacher'))
-            return site_url("teacher/{$this->user_login}");
-        elseif ($this->hasRole('mentor'))
-            return site_url("mentor/{$this->user_login}");
-        else
-            return site_url("cv/{$this->user_login}");
-    }
-
-    public function getAvatarAttribute()
-    {
-        $custom_avatar = $this->get_meta('u_avatar');
-        if (Validation::is_valid_url($custom_avatar))
-            return $custom_avatar;
-        return get_avatar_url($this->user_email);
-    }
-
     public function setOTPAttribute(int $otp)
     {
         $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
@@ -307,6 +289,41 @@ class User extends Authenticatable
         $meta['mobile_verified'] = $verified;
 
         $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function setRoles(array $newRoles): self
+    {
+        $roles = $this->roles;
+        foreach ($newRoles as $role) {
+            if (!Role::where('name', $role)->first()) {
+                throw RoleApplicationException::roleDoesNotExist();
+            }
+            if (!in_array($role, $roles)) {
+                $roles[] = $role;
+            }
+        }
+
+        $this->attributes['roles'] = json_encode($roles);
+
+        return $this;
+    }
+
+    public function getResumeUrlAttribute()
+    {
+        if ($this->hasRole('teacher'))
+            return site_url("teacher/{$this->user_login}");
+        elseif ($this->hasRole('mentor'))
+            return site_url("mentor/{$this->user_login}");
+        else
+            return site_url("cv/{$this->user_login}");
+    }
+
+    public function getAvatarAttribute()
+    {
+        $custom_avatar = $this->get_meta('u_avatar');
+        if (Validation::is_valid_url($custom_avatar))
+            return $custom_avatar;
+        return get_avatar_url($this->user_email);
     }
 
     public function getOTPAttribute()
@@ -369,23 +386,6 @@ class User extends Authenticatable
         return $permissions;
     }
 
-    public function setRoles(array $newRoles): self
-    {
-        $roles = $this->roles;
-        foreach ($newRoles as $role) {
-            if (!Role::where('name', $role)->first()) {
-                throw RoleApplicationException::roleDoesNotExist();
-            }
-            if (!in_array($role, $roles)) {
-                $roles[] = $role;
-            }
-        }
-
-        $this->attributes['roles'] = json_encode($roles);
-
-        return $this;
-    }
-
     public function getCreatedAtInPersianAttribute(): string
     {
         $createdAtInPersian = verta($this->attributes['created_at']);
@@ -399,5 +399,10 @@ class User extends Authenticatable
     private function getMetaAsArray(): array
     {
         return json_decode($this->attributes['meta'] ?? '', true) ?? [];
+    }
+
+    public function accessors(): Accessors
+    {
+        return new Accessors($this);
     }
 }

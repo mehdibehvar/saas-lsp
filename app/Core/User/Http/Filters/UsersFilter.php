@@ -12,13 +12,6 @@ class UsersFilter extends EntityFilter
         $this->query = User::query();
     }
 
-    public function eagerLoad(array $relations): self
-    {
-        $this->query->with($relations);
-
-        return $this;
-    }
-
     public function role(?array $role): self
     {
         $this->query->whereJsonContains('roles', $role);

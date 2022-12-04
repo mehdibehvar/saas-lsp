@@ -3,7 +3,6 @@
 namespace Core\User\Http\Controllers;
 
 use Core\User\Entities\Role;
-use Core\User\Entities\User;
 use Core\User\Http\Filters\UsersFilter;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
