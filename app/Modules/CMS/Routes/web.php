@@ -30,13 +30,6 @@ Route::prefix('cms')->group(function () {
 });
 
 
-
-Route::prefix('core/user')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.core.user.list');
-    })->name('core-user-list');
-});
-
 Route::prefix('core/role')->group(function () {
     Route::get('list', function () {
         return app_view('module.core.role.list');

@@ -2,6 +2,8 @@
 
 namespace Core\User\Entities;
 
+use App\Utilities\Lang;
+use Core\User\Exceptions\Business\RoleApplicationException;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Notifications\Notifiable;
@@ -58,8 +60,7 @@ use Core\User\Entities\Casts\UserAnswers;
  */
 class User extends Authenticatable
 {
-    use HasFactory;
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasFactory, HasApiTokens, HasFactory, Notifiable;
 
     public const SYSTEM_ID = 7;
     public $timestamps = false;
@@ -123,6 +124,35 @@ class User extends Authenticatable
         return get_users(['role__in' => $roles]);
     }
 
+    public static function getTeachers($params = [])
+    {
+        $args = array_merge($params, ['role__in' => ['teacher']]); // 'search_columns'=>['user_login','user_email','display_name']
+        $wp_teachers = get_users($args);
+        $ids = [];
+        foreach ($wp_teachers as $t)
+            $ids[] = $t->ID;
+
+        return self::whereIn('ID', $ids)->get();
+    }
+
+    public static function getCrmUsers($return_type = 'object')
+    {
+        $users = User::findByRole(
+            'administrator',
+            'crm_manager', 'crm_member', 'education_manager',
+            'marketing_manager', 'marketing_agent', 'marketing_member',
+            'support_manager', 'social_manager', 'teacher'
+        );
+
+        if ($return_type == 'object')
+            return $users;
+
+        $ids = [];
+        foreach ($users as $u)
+            $ids[] = $u->ID;
+        return $ids;
+    }
+
     /*Relations*/
     public function products()
     {
@@ -146,7 +176,7 @@ class User extends Authenticatable
 
     public function enrollments()
     {
-        return $this->hasMany(Enrollment::class, 'user_id', 'ID');
+        return $this->hasMany(Enrollment::class, 'user_id', 'id');
     }
 
     public function notes()
@@ -323,6 +353,11 @@ class User extends Authenticatable
         return json_decode($this->attributes['roles'] ?? '', true) ?? [];
     }
 
+    public function getRolesInStringAttribute(): string
+    {
+        return implode(', ', $this->getRolesAttribute());
+    }
+
     public function getPermissionsAttribute(): array
     {
         $roles = $this->roles;
@@ -334,12 +369,12 @@ class User extends Authenticatable
         return $permissions;
     }
 
-    public function setRoles(array $newRoles)
+    public function setRoles(array $newRoles): self
     {
         $roles = $this->roles;
         foreach ($newRoles as $role) {
             if (!Role::where('name', $role)->first()) {
-                throw new \Exception('نقش کاربری وجود ندارد');
+                throw RoleApplicationException::roleDoesNotExist();
             }
             if (!in_array($role, $roles)) {
                 $roles[] = $role;
@@ -351,33 +386,14 @@ class User extends Authenticatable
         return $this;
     }
 
-    public static function getTeachers($params = [])
+    public function getCreatedAtInPersianAttribute(): string
     {
-        $args = array_merge($params, ['role__in' => ['teacher']]); // 'search_columns'=>['user_login','user_email','display_name']
-        $wp_teachers = get_users($args);
-        $ids = [];
-        foreach ($wp_teachers as $t)
-            $ids[] = $t->ID;
+        $createdAtInPersian = verta($this->attributes['created_at']);
+        $day = Lang::toPersian($createdAtInPersian->format('%d'));
+        $month = $createdAtInPersian->format('%B');
+        $year = Lang::toPersian($createdAtInPersian->format('%Y'));
 
-        return self::whereIn('ID', $ids)->get();
-    }
-
-    public static function getCrmUsers($return_type = 'object')
-    {
-        $users = User::findByRole(
-            'administrator',
-            'crm_manager', 'crm_member', 'education_manager',
-            'marketing_manager', 'marketing_agent', 'marketing_member',
-            'support_manager', 'social_manager', 'teacher'
-        );
-
-        if ($return_type == 'object')
-            return $users;
-
-        $ids = [];
-        foreach ($users as $u)
-            $ids[] = $u->ID;
-        return $ids;
+        return sprintf("%s %s %s", $day, $month, $year);
     }
 
     private function getMetaAsArray(): array

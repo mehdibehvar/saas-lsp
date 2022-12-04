@@ -2,12 +2,12 @@
 
 namespace Modules\BPM\Http\Filters;
 
+use Core\User\Entities\User;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
-use Modules\User\Entities\User;
-use Services\Contracts\EntityFilter;
+use Core\Contracts\EntityFilter;
 
 class TasksFilter extends EntityFilter
 {
