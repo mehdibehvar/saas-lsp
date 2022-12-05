@@ -10,12 +10,6 @@ Route::prefix('core/user')->group(function () {
     Route::get('list', [UserController::class, 'list'])->name('core.user.list');
 });
 
-Route::prefix('core/user')->group(function () {
-    Route::get('list1', function () {
-        return app_view('module.core.user.list');
-    })->name('core.user.list');
-});
-
 Route::prefix('app')->group(function () {
     Route::get('users', [UserController::class, 'list']);
     Route::get('requests', [UserRequestsController::class, 'list']);

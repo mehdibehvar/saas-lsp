@@ -1,0 +1,24 @@
+<?php
+
+namespace Core\Access\Http\Filters;
+
+use Core\Contracts\EntityFilter;
+use Core\Access\Entities\Role;
+
+class RolesFilter extends EntityFilter
+{
+    public function __construct()
+    {
+        $this->query = Role::query();
+    }
+
+    public function search(?string $keyword): self
+    {
+        $this->query
+            ->orWhere('name', 'like', "%{$keyword}%")
+            ->orWhere('name_fa', 'like', "%{$keyword}%")
+            ->orWhereJsonContains('permissions', "%{$keyword}%");
+
+        return $this;
+    }
+}

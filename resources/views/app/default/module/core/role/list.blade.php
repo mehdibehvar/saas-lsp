@@ -22,9 +22,9 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @for($i=1;$i<=10;$i++)
+                    @foreach($roles as $role)
                         @relativeInclude('partials._role-item')
-                    @endfor
+                    @endforeach
                     </tbody>
                 </table>
             </div>

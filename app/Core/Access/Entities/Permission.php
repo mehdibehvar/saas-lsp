@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\User\Entities;
+namespace Core\Access\Entities;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
@@ -17,8 +17,7 @@ class Permission extends Model
     use HasFactory;
 
     public $table = 'user_permissions';
+    public $primaryKey = 'name';
+    public $incrementing = false;
 
-    protected static function newFactory()
-    {
-    }
 }
