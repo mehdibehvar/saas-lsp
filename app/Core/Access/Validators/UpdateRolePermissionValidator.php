@@ -9,7 +9,7 @@ class UpdateRolePermissionValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'permissions[]' => 'required',
+            'permissions' => 'required',
         ];
     }
 }

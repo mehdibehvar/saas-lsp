@@ -14,8 +14,10 @@
             </div>
             <div class="content">
                 <div class="row justify-content-center mx-0">
-                    <form class="col-lg-7 text-center" action="/app/caps/update" data-after-success="refresh"
+                    <form class="col-lg-7 text-center" action="{{ route('core.role.update', $role->name) }}" data-after-success="refresh"
                           method="post" class="ajax-form">
+                        @method('put')
+                        @csrf
                         <input type="hidden" name="role_slug" value="education_manager">
                         <div class="card-info grid text-end">
                             <div class="item lg active w-100">
@@ -40,7 +42,7 @@
                                     <tr>
                                         <td class="py-2">
                                             <label>
-                                                <input class="switch" type="checkbox" name="caps[]"
+                                                <input class="switch" type="checkbox" name="permissions[]"
                                                        value="{{ $permission->name }}" {{ in_array($permission->name, $role->permissions) ? 'checked' :'' }}>
                                             </label>
                                             <span class="text-end lh-1-5">{{ $permission->name_fa }}</span>

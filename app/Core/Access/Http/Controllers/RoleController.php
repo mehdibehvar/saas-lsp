@@ -36,7 +36,7 @@ class RoleController extends Controller
         $permissions = UpdateRolePermissionValidator::validateOrFail($request->all());
 
         try {
-            $role->addPermission($permissions->all())->save();
+            $role->addPermission($permissions->get('permissions'))->save();
         } catch (PermissionApplicationException $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
