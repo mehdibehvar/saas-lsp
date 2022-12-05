@@ -2,7 +2,7 @@
 
 namespace Core\Access\Http\Controllers;
 
-use App\Services\ResponseFactory\ResponseFactory;
+use App\Services\ResponseFactory\JsonResponse;
 use Core\Access\Entities\Permission;
 use Core\Access\Exceptions\Business\PermissionApplicationException;
 use Core\Access\Http\Filters\RolesFilter;
@@ -38,9 +38,9 @@ class RoleController extends Controller
         try {
             $role->addPermission($permissions->all())->save();
         } catch (PermissionApplicationException $exception) {
-            return ResponseFactory::unprocessableEntity($exception->getMessage());
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
-        return ResponseFactory::success('درسترسی ها بروزرسانی شد');
+        return JsonResponse::success('درسترسی ها بروزرسانی شد');
     }
 }
