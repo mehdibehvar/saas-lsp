@@ -25,4 +25,9 @@ class UserController extends Controller
 
         return app_view('module.core.user.list', compact('users', 'roles'));
     }
+
+    public function loginAs()
+    {
+
+    }
 }

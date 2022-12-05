@@ -7,7 +7,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class JsonResponse
 {
-    private static function json(string $msg, int $status, array $data = [], array $headers = []): HttpJsonResponse
+    public static function json(string $msg, int $status, array $data = [], array $headers = []): HttpJsonResponse
     {
         return response()->json(
             ['success' => $status == 200, 'message' => $msg, 'data' => $data],
