@@ -5,9 +5,9 @@
             <img class="avatar xxl d-none d-md-flex" src="<?=app_asset_url('img/demo/avatar/6.png')?>" alt="">
             <div class="text pe-1 p-md-0">
                 <div class="title truncate pt-2">
-                    <?=FAKER('full_name')?>
+                    {{ auth()->user()->real_name }}
                 </div>
-                <div class="subtitle truncate"> <?=FAKER('email')?></div>
+                <div class="subtitle truncate">{{ auth()->user()->email }}</div>
             </div>
         </a>
         <div class="separator"></div>

@@ -1,18 +1,12 @@
 <?php
 
 use Core\User\Http\Controllers\AuthenticationController;
-use Core\User\Http\Controllers\UserRequestsController;
 use Core\User\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 
 Route::prefix('core/user')->group(function () {
     Route::get('list', [UserController::class, 'list'])->name('core.user.list');
-});
-
-Route::prefix('app')->group(function () {
-    Route::get('users', [UserController::class, 'list']);
-    Route::get('requests', [UserRequestsController::class, 'list']);
 });
 
 Route::prefix('auth')->group(function () {
