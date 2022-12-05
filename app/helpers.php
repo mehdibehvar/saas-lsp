@@ -419,7 +419,7 @@ function routes()
     return array(
         "داشبورد (هسته)" => array(
             ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core.user.list')],
-            ["icon" => "si-shield-r", "title" => "نقش ها", "url" => route('core-role-list')],
+            ["icon" => "si-shield-r", "title" => "نقش ها", "url" => route('core.role.list')],
             ["icon" => "si-folder-r", "title" => "دسته بندی ها", "url" => route('core-term-list')],
             ["icon" => "si-folder-r", "title" => "فایل منیجر", "url" => route('core-file-manager-list')],
             ["icon" => "si-webcam-r", "title" => "جلسات (رویدادها)", "url" => route('core-event-list')],

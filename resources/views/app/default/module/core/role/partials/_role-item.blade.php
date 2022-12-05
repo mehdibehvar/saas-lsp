@@ -9,6 +9,6 @@
         @endforeach
     </td>
     <td>
-        <a href="{{ route('core-role-edit', rand(1,100)) }}" title="ویرایش دسترسی‌ها" class="btn-circle sm si-edit-3"></a>
+        <a href="{{ route('core-role-edit', $role->name) }}" title="ویرایش دسترسی‌ها" class="btn-circle sm si-edit-3"></a>
     </td>
 </tr>

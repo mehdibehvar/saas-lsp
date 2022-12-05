@@ -2,12 +2,12 @@
 
 namespace App\Services\ResponseFactory;
 
-use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 class ResponseFactory
 {
-    public function json(string $msg, int $status, array $data = [], array $headers = []): JsonResponse
+    private static function json(string $msg, int $status, array $data = [], array $headers = []): JsonResponse
     {
         return response()->json(
             ['success' => $status == 200, 'message' => $msg, 'data' => $data],
@@ -16,8 +16,38 @@ class ResponseFactory
         );
     }
 
-    public static function theme(string $path, $data = []): View|\Illuminate\Contracts\View\Factory
+    public static function success(string $msg, array $data = [], array $headers = []): JsonResponse
     {
-        return view($path, $data);
+        return self::json($msg, Response::HTTP_OK, $data, $headers);
+    }
+
+    public static function forbidden(string $msg, array $data = [], array $headers = []): JsonResponse
+    {
+        return self::json($msg, Response::HTTP_FORBIDDEN, $data, $headers);
+    }
+
+    public static function notFound(string $msg, array $data = [], array $headers = []): JsonResponse
+    {
+        return self::json($msg, Response::HTTP_NOT_FOUND, $data, $headers);
+    }
+
+    public static function unprocessableEntity(string $msg, array $data = [], array $headers = []): JsonResponse
+    {
+        return self::json($msg, Response::HTTP_UNPROCESSABLE_ENTITY, $data, $headers);
+    }
+
+    public static function badRequest(string $msg, array $data = [], array $headers = []): JsonResponse
+    {
+        return self::json($msg, Response::HTTP_BAD_REQUEST, $data, $headers);
+    }
+
+    public static function notImplemented(string $msg, array $data = [], array $headers = []): JsonResponse
+    {
+        return self::json($msg, Response::HTTP_NOT_IMPLEMENTED, $data, $headers);
+    }
+
+    public static function serviceUnavailable(string $msg, array $data = [], array $headers = []): JsonResponse
+    {
+        return self::json($msg, Response::HTTP_SERVICE_UNAVAILABLE, $data, $headers);
     }
 }

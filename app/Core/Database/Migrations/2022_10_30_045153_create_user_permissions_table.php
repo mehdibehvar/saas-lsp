@@ -4,8 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      *
@@ -16,6 +15,7 @@ return new class extends Migration
         Schema::create('user_permissions', function (Blueprint $table) {
             $table->string('name')->primary();
             $table->string('name_fa');
+            $table->softDeletes();
             $table->timestamps();
         });
     }
