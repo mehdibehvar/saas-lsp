@@ -1,10 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\BPM\Http\Controllers\Web\Workflow\Front\WorkflowController as FrontWorkflowController;
-use Modules\BPM\Http\Controllers\Web\Workflow\Dashboard\WorkflowController as PanelWorkflowController;
-use Modules\BPM\Http\Controllers\Web\Workflow\Dashboard\TaskController as PanelTasksController;
-use Modules\BPM\Http\Controllers\Web\Workflow\Dashboard\SubTaskController as PanelSubTaskController;
+use Modules\BPM\Http\Controllers\Workflow\Front\WorkflowController as FrontWorkflowController;
+use Modules\BPM\Http\Controllers\Workflow\Dashboard\WorkflowController as PanelWorkflowController;
+use Modules\BPM\Http\Controllers\Workflow\Dashboard\TaskController as PanelTasksController;
+use Modules\BPM\Http\Controllers\Workflow\Dashboard\SubTaskController as PanelSubTaskController;
 
 //Route::prefix('form')->group(function () {
 //    Route::get('links', [FrontWorkflowController::class, 'formLinks']);
@@ -34,8 +34,8 @@ use Modules\BPM\Http\Controllers\Web\Workflow\Dashboard\SubTaskController as Pan
 
 Route::prefix('bpm/task')->group(function () {
     Route::get('list', function () {
-        return app_view('module.bpm.tasks.list');
-    })->name('bpm-task-list');
+        return app_view('module.bpm.task.list');
+    })->name('bpm.task.list');
 });
 
 Route::prefix('bpm/workflow')->group(function () {

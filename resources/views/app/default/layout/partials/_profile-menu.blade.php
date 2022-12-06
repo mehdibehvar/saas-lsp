@@ -5,17 +5,17 @@
             <img class="avatar xxl d-none d-md-flex" src="<?=app_asset_url('img/demo/avatar/6.png')?>" alt="">
             <div class="text pe-1 p-md-0">
                 <div class="title truncate pt-2">
-                    <?= FAKER('full_name') ?>
+                    {{ auth()->user()?->real_name }}
                 </div>
-                <div class="subtitle truncate"> <?= FAKER('email') ?></div>
+                <div class="subtitle truncate">{{ auth()->user()?->email }}</div>
             </div>
         </a>
         <div class="separator"></div>
-        <a href="{{ route('dashboard-subscriber') }}">
+        <a href="{{ route('dashboard.subscriber') }}">
             <i class="icon si-dashboard"></i>
             داشبورد
         </a>
-        <a href="{{ route('bpm-task-list') }}">
+        <a href="{{ route('bpm.task.list') }}">
             <i class="icon si-chart-bar"></i>
             وظایف من
         </a>
@@ -23,7 +23,7 @@
             <i class="icon si-video-queue"></i>
             دوره‌های من
         </a>
-        <a href="{{ route('support-topic-list') }}">
+        <a href="{{ route('support.topic.list') }}">
             <i class="icon si-comment-text"></i>
             پشتیبانی
         </a>

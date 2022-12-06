@@ -6,50 +6,51 @@
             <div class="header row">
                 <div class="col-xl-2 col-lg-3 col-4">
                     <a href="#" class="btn-success sm w-100">
-                        <i class="si-plus-r icon"></i>
+                        <i class="si-pl us-r icon"></i>
                         افزودن
                         <span class="d-none d-sm-inline">کاربر جدید</span>
                     </a>
                 </div>
                 <div class="col-xl-2 col-sm-4 col-6">
-                    <select name="" id="" class="select-js-role-header">
-                        <option value=""><?=FAKER('role')?></option>
-                        <option value=""><?=FAKER('role')?></option>
-                        <option value=""><?=FAKER('role')?></option>
-                        <option value=""><?=FAKER('role')?></option>
-                        <option value=""><?=FAKER('role')?></option>
+                    <select name="role" id="" class="select-js-role-header">
+                        @foreach($roles as $role)
+                            <option value="">{{ $role->name_fa }}</option>
+                        @endforeach
                     </select>
                 </div>
                 @include('AppComponent::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-2','input_class' => 'start'])
             </div>
             <div class="content">
+                @foreach($users as $user)
+                {{--                active--}}
                 <div class="list-row active">
                     <div class="content">
                         <div class="scrollable">
-                            <img class="avatar lg" src="<?= app_asset_url('img/demo/avatar').'/'.FAKER('avatar') ?>" alt="<?=FAKER('full_name') ?>">
+                            <img class="avatar lg" src="<?= app_asset_url('img/demo/avatar').'/'.FAKER('avatar') ?>" alt="{{ $user->real_name }}">
                             <div class="list-col">
-                                <span class="title"><?=FAKER('full_name') ?></span>
-                                <small class="subtitle">ثبت نام در <?=FAKER('date') ?></small>
+                                <span class="title">{{ $user->real_name }}</span>
+                                <small class="subtitle">ثبت نام در {{ $user->created_at_in_persian }}</small>
                             </div>
                             <div class="separator"></div>
                             <div class="list-col">
                                 <span class="title">نقش کاربری:</span>
-                                <small class="subtitle"><?=FAKER('role') ?></small>
+                                <small class="subtitle">{{ $user->role_in_string }}</small>
                             </div>
                             <div class="list-col">
-                                <span class="title"><?=FAKER('mobile') ?></span>
-                                <small class="subtitle"><?=FAKER('email') ?></small>
+                                <span class="title">{{ $user->mobile }}</span>
+                                <small class="subtitle">{{ $user->email }}</small>
                             </div>
                             <div class="list-col">
                                 <small class="title">seo</small>
                                 <small class="subtitle">google</small>
                             </div>
                         </div>
-                        <a href="" class="row-icon btn-circle sm si-user-arrow-right" title="<?='ورود به اکانت '.FAKER('full_name') ?>"></a>
+                        <a href="" class="row-icon btn-circle sm si-user-arrow-right" title="ورود به اکانت {{ $user->real_name }}"></a>
                         <a href="" class="row-icon active btn-circle sm si-credit-card"></a>
                         <a href="" class="row-icon btn-circle sm si-shield-check"></a>
                         <a href="" class="row-icon btn-circle sm si-edit-3"></a>
                     </div>
+{{--                    active--}}
                     <div class="footer active">
                         <div class="card-inline table-responsive">
                             <table class="text-center">
@@ -57,11 +58,11 @@
                                     <div class="caption">
                                         لیست خرید های کاربر
                                         <span class="badge-success me-auto">
-                                        <?=FAKER('price') ?>
+                                        {{ $user->payment_sum }}
                                         تومان
                                     </span>
                                         <span class="badge-primary">
-                                        <?=rand(1,4) ?>
+                                        {{ $user->payment_count }}
                                         خرید
                                     </span>
                                     </div>
@@ -78,18 +79,19 @@
                                 </thead>
                                 <tbody class="border-0">
                                 <?php $rand_number = rand(1,4) ?>
-                                <?php for($i=1;$i<=$rand_number;$i++): ?>
+{{--                                $user->enrollments--}}
+                                @foreach( [] as $enrollment)
                                 <tr>
-                                    <td class="text-end"><?=FAKER('course') ?></td>
+                                    <td class="text-end">{{ $enrollment->product->title }}</td>
                                     <td>-</td>
-                                    <td><?=FAKER('date') ?></td>
-                                    <td><?=FAKER('date') ?></td>
+                                    <td>{{ $enrollment->created_at }}</td>
+                                    <td>{{ $enrollment->support_expiration_date }}</td>
                                     <td>-</td>
                                     <td class="text-start fw-700"><?=FAKER('price') ?></td>
                                 </tr>
-                                <?php endfor; ?>
+                                @endforeach
                                 <tr class="text-success">
-                                    <td colspan="4" class="text-end fw-700"> مجموع برای <?=$rand_number?> دوره</td>
+                                    <td colspan="4" class="text-end fw-700"> مجموع برای {{ /*$user->enrollments->count()*/ 0 }} دوره</td>
                                     <td class="fw-700"><?=FAKER('price') ?></td>
                                     <td class="fw-700 text-start"><?=FAKER('price') ?></td>
                                 </tr>
@@ -97,6 +99,7 @@
                             </table>
                         </div>
                     </div>
+{{--                    active--}}
                     <div class="footer active">
                         <div class="card-inline row">
                             <div class="col-xl-2 col-md-3">
@@ -104,9 +107,9 @@
                             </div>
                             <div class="col-xl-3 col-md-4 col-8">
                                 <select name="" id="" class="select-js-role">
-                                    <option value="">نقش ۱</option>
-                                    <option value="">نقش ۲</option>
-                                    <option value="">نقش ۳</option>
+                                    @foreach($roles as $role)
+                                        <option value="{{ $role->name }}" {{ in_array($role->name, $user->roles) ? 'selected' : '' }}>{{ $role->name_fa }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div class="col-xl-1 col-md-2 col-4">
@@ -114,6 +117,7 @@
                             </div>
                         </div>
                     </div>
+{{--                    active--}}
                     <div class="footer active">
                         <div class="card-inline row">
                             <div class="col-xl-2 col-md-3">
@@ -121,7 +125,7 @@
                             </div>
                             <div class="col-xl-3 col-md-4 col-8">
                                 <div class="input">
-                                    <input type="text" name="" class="ltr" value="09121233333">
+                                    <input type="text" name="" class="ltr" value="{{ $user->mobile }}">
                                     <label>شماره موبایل</label>
                                 </div>
                             </div>
@@ -140,7 +144,7 @@
                             </div>
                             <div class="col-xl-3 col-md-4 col-sm-7 col-7">
                                 <div class="input">
-                                    <input type="text" name="" class="ltr" value="<?=FAKER('password')?>">
+                                    <input type="text" name="" class="ltr" value="{{ $user->password }}">
                                     <label>رمز عبور</label>
                                 </div>
                             </div>
@@ -165,7 +169,7 @@
                             </div>
                             <div class="col-xl-3 col-md-4 col-sm-7 col-7">
                                 <div class="input">
-                                    <input type="text" name="" class="ltr" value="<?=FAKER('email')?>">
+                                    <input type="text" name="" class="ltr" value="{{ $user->email }}">
                                     <label>ایمیل</label>
                                 </div>
                             </div>
@@ -181,9 +185,8 @@
                         </div>
                     </div>
                 </div>
-                @for($i=1;$i<=22;$i++)
-                    @relativeInclude('partials._user-item')
-                @endfor
+{{--                    @relativeInclude('partials._user-item')--}}
+                @endforeach
             </div>
         </section>
     </div>

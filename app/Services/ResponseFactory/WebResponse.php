@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Services\ResponseFactory;
+
+use Illuminate\Http\RedirectResponse;
+
+class WebResponse
+{
+    public static function appView($view = null, $data = [], $mergeData = [])
+    {
+        return app_view($view, $data, $mergeData);
+    }
+
+    public static function redirect(string $toRoute, array $with = []): RedirectResponse
+    {
+        return redirect()->route($toRoute)->with($with);
+    }
+
+    public static function redirectSuccess(string $toRoute, string $msg = null): RedirectResponse
+    {
+        return self::redirect($toRoute, ['success' => $msg]);
+    }
+
+    public static function redirectFailed(string $toRoute, string $msg = null): RedirectResponse
+    {
+        return self::redirect($toRoute, ['error' => $msg]);
+    }
+}
