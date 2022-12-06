@@ -7,7 +7,7 @@ use Modules\Support\Http\Controllers\TopicController;
 Route::prefix('support/topic')->group(function () {
     Route::get('list', function () {
         return app_view('module.support.topic.list');
-    })->name('support-topic-list');
+    })->name('support.topic.list');
     Route::get('{id}', function () {
         return app_view('module.support.topic.single');
     })->name('support-topic-single');

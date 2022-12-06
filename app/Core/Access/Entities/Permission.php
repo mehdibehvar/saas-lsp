@@ -1,10 +1,11 @@
 <?php
 
-namespace Core\User\Entities;
+namespace Core\Access\Entities;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property-read string name
@@ -14,11 +15,15 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * */
 class Permission extends Model
 {
+//SoftDeletes
     use HasFactory;
 
     public $table = 'user_permissions';
+    public $primaryKey = 'name';
+    public $incrementing = false;
 
-    protected static function newFactory()
+    public function getRouteKeyName()
     {
+        return 'name';
     }
 }

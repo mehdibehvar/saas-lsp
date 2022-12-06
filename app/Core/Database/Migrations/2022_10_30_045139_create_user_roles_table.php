@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('name')->primary();
             $table->string('name_fa');
             $table->json('permissions')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }

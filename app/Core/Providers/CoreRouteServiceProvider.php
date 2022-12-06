@@ -17,13 +17,16 @@ class CoreRouteServiceProvider extends ServiceProvider
     public function mapWebRoutes()
     {
         Route::middleware('web')
-            ->group(core_path('Routes/mentor_routes.php'));
+            ->group(core_path('Routes/mentor.php'));
 
         Route::middleware('web')
-            ->group(core_path('Routes/persona_routes.php'));
+            ->group(core_path('Routes/persona.php'));
 
         Route::middleware('web')
-            ->group(core_path('Routes/user_routes.php'));
+            ->group(core_path('Routes/user.php'));
+
+        Route::middleware('web')
+            ->group(core_path('Routes/role.php'));
 
         Route::middleware('web')
             ->group(core_path("Routes/term.php"));
@@ -33,6 +36,6 @@ class CoreRouteServiceProvider extends ServiceProvider
     {
         Route::prefix('api/v1')
             ->middleware('api')
-            ->group(core_path('Routes/api/v1/user_api_routes.php'));
+            ->group(core_path('Routes/api/v1/user.php'));
     }
 }
