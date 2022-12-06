@@ -1,7 +1,7 @@
 <div class="btn-circle dropdown user left">
     <img src="<?=app_asset_url('img/demo/avatar/6.png')?>" alt="" class="avatar">
     <div class="menu lg">
-        <a href="{{ route('me-profile') }}" class="header">
+        <a href="{{ route('me.profile') }}" class="header">
             <img class="avatar xxl d-none d-md-flex" src="<?=app_asset_url('img/demo/avatar/6.png')?>" alt="">
             <div class="text pe-1 p-md-0">
                 <div class="title truncate pt-2">
@@ -11,19 +11,19 @@
             </div>
         </a>
         <div class="separator"></div>
-        <a href="{{ route('dashboard-subscriber') }}">
+        <a href="{{ route('dashboard.subscriber') }}">
             <i class="icon si-dashboard"></i>
             داشبورد
         </a>
-        <a href="{{ route('bpm-task-list') }}">
+        <a href="{{ route('bpm.task.list') }}">
             <i class="icon si-chart-bar"></i>
             وظایف من
         </a>
-        <a href="{{ route('me-enrollment-list') }}">
+        <a href="{{ route('me.enrollment.list') }}">
             <i class="icon si-video-queue"></i>
             دوره‌های من
         </a>
-        <a href="{{ route('support-topic-list') }}">
+        <a href="{{ route('support.topic.list') }}">
             <i class="icon si-comment-text"></i>
             پشتیبانی
         </a>
@@ -31,7 +31,7 @@
             <i class="icon si-invoice"></i>
             فاکتورهای مالی
         </a>
-        <a href="{{ route('me-income-list') }}">
+        <a href="{{ route('me.income.list') }}">
             <i class="icon si-chart-column"></i>
             درآمدهای من
         </a>

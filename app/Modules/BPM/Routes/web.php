@@ -35,7 +35,7 @@ use Modules\BPM\Http\Controllers\Workflow\Dashboard\SubTaskController as PanelSu
 Route::prefix('bpm/task')->group(function () {
     Route::get('list', function () {
         return app_view('module.bpm.task.list');
-    })->name('bpm-task-list');
+    })->name('bpm.task.list');
 });
 
 Route::prefix('bpm/workflow')->group(function () {
