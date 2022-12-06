@@ -13,7 +13,6 @@ use Illuminate\Support\Facades\Facade;
  * @method static detail(int $id)
  * @method static update(int $id, array $data)
  * @method static delete(int $id)
- * @method static stats(int $id)
  *
  * @see \Core\Shortlinks\Repositories\Link
  */
