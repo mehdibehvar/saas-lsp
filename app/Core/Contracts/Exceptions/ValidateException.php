@@ -2,9 +2,7 @@
 
 namespace Core\Contracts\Exceptions;
 
-use RuntimeException;
-
-class ValidateException extends RuntimeException
+class ValidateException extends BusinessException
 {
     protected array $errors;
 
