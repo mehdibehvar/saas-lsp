@@ -76,6 +76,11 @@ class Topic extends Model implements HasAttachmentContract
 
     public $timestamps = false;
 
+    public function getRouteKeyName(): string
+    {
+        return 'id';
+    }
+
     public function replies(): HasMany
     {
         return $this->hasMany(Reply::class, 'topic_id');

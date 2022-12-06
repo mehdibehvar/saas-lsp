@@ -55,9 +55,8 @@ class TopicController
             ->orderByStudents()
             ->paginate($pagesize);
 
-        dd(
-            ['topics' => $topics, 'user' => $user]
-        );
+        return view('module.support.topic.list',
+                    compact('topics', 'user'));
     }
 
     public function createOrUpdate(Request $request): JsonResponse
@@ -102,22 +101,17 @@ class TopicController
         return ResponseFactory::json('سوال با موفقیت ذخیره شد');
     }
 
-    public function single($id)
+    public function single(Topic $topic)
     {
         $user = UserService::user();
-        $topic = Topic::query()
-            ->with(['replies', 'replies.attachments', 'attachments'])
-            ->find($id);
-        if (! $topic) {
-            return ResponseFactory::json('تاپیک مربوطه موجود نیست و یا اینکه حذف شده است', Response::HTTP_NOT_FOUND);
-        }
+        $topic->load(['replies', 'replies.attachments', 'attachments']);
 
         $topic->addViews();
         if ($user->id == $topic->creator_id) {
             $topic->updateCreatorLastSeen();
         }
 
-        dump($topic);
+        return view('module.support.topic.single', compact('topic'));
     }
 
     public function toggleSubject($id): RedirectResponse
