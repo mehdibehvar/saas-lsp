@@ -4,6 +4,7 @@ namespace Modules\BPM\Http\Controllers\Workflow\Dashboard;
 
 use App\Services\User\UserService;
 use App\Utilities\ResponseFactory;
+use Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
@@ -66,13 +67,13 @@ class TaskController extends Controller
             ->where('workflow_state_id', $saleWorkflow->states()->where('position_status', WorkflowStatePositionStatusType::FINAL_SUCCESS)->first()->id)
             ->first();
 
-        $crmUsers = $this->user::getCrmUsers();
+        $crmUsers = User::getCrmUsers();
         $sources = Task::select('source')->distinct()->pluck('source')->toArray();
-        $owners = $this->user::whereIn('id', Task::select('owner_id')->distinct()->pluck('owner_id')->toArray())->get();
+        $owners = User::whereIn('id', Task::select('owner_id')->distinct()->pluck('owner_id')->toArray())->get();
         $products = Product::courses()->get();
         $workflows = Workflow::all();
 
-        return ResponseFactory::theme('app.customers.workflow.my-tasks.index', compact('tasks', 'wonTasksStat', 'products', 'crmUsers', 'sources', 'owners', 'workflows'));
+        return Web::theme('app.customers.workflow.my-tasks.index', compact('tasks', 'wonTasksStat', 'products', 'crmUsers', 'sources', 'owners', 'workflows'));
     }
 
     public function newSubTask(Request $request)

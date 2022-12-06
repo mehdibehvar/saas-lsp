@@ -34,7 +34,7 @@ use Modules\BPM\Http\Controllers\Web\Workflow\Dashboard\SubTaskController as Pan
 
 Route::prefix('bpm/task')->group(function () {
     Route::get('list', function () {
-        return app_view('module.bpm.task.list');
+        return app_view('module.bpm.tasks.list');
     })->name('bpm-task-list');
 });
 
