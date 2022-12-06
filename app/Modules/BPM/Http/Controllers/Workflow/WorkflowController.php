@@ -66,7 +66,7 @@ class WorkflowController extends Controller
     public function createAction(Request $request, WorkflowState $workflowState)
     {
         $createActionValidator = CreateActionValidator::fromRequest($request->all());
-        //$this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
+
         $actionValidatedData = $createActionValidator->all();
 
         $newAction = [
@@ -81,24 +81,22 @@ class WorkflowController extends Controller
 
     public function createVar(Request $request, Workflow $workflow)
     {
-        $var = VarValidator::fromRequest($request->all());
-        if ($var->hasErrors()) {
-            return $var->errors();
+        $varValidator = VarValidator::validateOrFail($request->all());
+        if ($varValidator->hasErrors()) {
+            return $varValidator->errors();
         }
 
         return $workflow->addVar([
-            'type' => $var->get('type'),
-            'name' => $var->get('name'),
-            'name_fa' => $var->get('name_fa'),
-            'validation' => $var->validation(),
-            'description' => $var->get('description'),
+            'type' => $varValidator->get('type'),
+            'name_en' => $varValidator->get('name_en'),
+            'name_fa' => $varValidator->get('name_fa'),
+            'validation' => $varValidator->validation(),
+            'description' => $varValidator->get('description'),
         ])->save();
     }
 
     public function getVars(Request $request, Workflow $workflow)
     {
-        $this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
 
-        return view('bpm::vars', compact('workflow'));
     }
 }
