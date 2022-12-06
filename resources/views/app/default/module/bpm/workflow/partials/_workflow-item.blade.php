@@ -20,6 +20,6 @@
         <a href="" class="row-icon btn-circle sm si-user-arrow-right" title="<?='ورود به اکانت '.FAKER('full_name') ?>"></a>
         <a href="" class="row-icon btn-circle sm si-credit-card"></a>
         <a href="" class="row-icon btn-circle sm si-shield-check"></a>
-        <a href="" class="row-icon btn-circle sm si-edit-3"></a>
+        <a href="{{ route('bpm.workflow.edit', $workflow->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
     </div>
 </div>

@@ -22,8 +22,9 @@ class Workflow extends Model
     use HasFactory;
 
     public $table = 'bpm_workflows';
+    protected $guarded = [];
 
-    /*Realtions*/
+    /*Relations*/
     public function states(): HasMany
     {
         return $this->hasMany(WorkflowState::class);
@@ -62,5 +63,15 @@ class Workflow extends Model
     public function getVarsAttribute()
     {
         return json_decode($this->attributes['vars'] ?? '', true) ?? [];
+    }
+
+    public function getAllowedInitiatorsAttribute()
+    {
+        return json_decode($this->attributes['allowed_initiators'] ?? '', true) ?? [];
+    }
+
+    public function getAllowedRolesAttribute()
+    {
+        return json_decode($this->attributes['allowed_roles'] ?? '', true) ?? [];
     }
 }

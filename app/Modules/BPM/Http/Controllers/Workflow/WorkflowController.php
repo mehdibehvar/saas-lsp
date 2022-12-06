@@ -2,7 +2,10 @@
 
 namespace Modules\BPM\Http\Controllers\Workflow;
 
+use App\Core\User\Facades\UserService;
+use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
+use Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\Entities\Workflow\Workflow;
@@ -10,6 +13,7 @@ use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Http\Filters\WorkflowsFilter;
 use Modules\BPM\Validators\VarValidator;
 use Modules\BPM\Validators\Workflow\CreateActionValidator;
+use Modules\BPM\Validators\Workflow\CreateWorkflowValidator;
 
 class WorkflowController extends Controller
 {
@@ -22,6 +26,41 @@ class WorkflowController extends Controller
             ->paginate(config('pagination.default_per_page'));
 
         return WebResponse::appView('module.bpm.workflow.list', compact('workflows'));
+    }
+
+    public function addForm(Request $request)
+    {
+        //TODO: Which roles should be considered as an initiator and roles
+
+        $users = User::all();
+
+        return WebResponse::appView('module.bpm.workflow.form-add', compact('users'));
+    }
+
+    public function save(Request $request)
+    {
+        $createWorkflowValidator = CreateWorkflowValidator::validateOrFail($request->all());
+
+        $createdWorkflow = Workflow::create([
+            'name_fa' => $createWorkflowValidator->get('name_fa'),
+            'name_en' => $createWorkflowValidator->get('name_en'),
+            'allowed_roles' => json_encode($createWorkflowValidator->get('allowed_roles')),
+            'allowed_initiators' => json_encode($createWorkflowValidator->get('allowed_initiators')),
+            'created_by' => UserService::userId(),
+        ]);
+
+        if (!$createdWorkflow) {
+            return JsonResponse::unprocessableEntity('فرایند ایجاد نشد');
+        }
+
+        return JsonResponse::success('فرایند ایجاد شد');
+    }
+
+    public function editForm(Request $request, Workflow $workflow)
+    {
+        $users = User::all();
+
+        return WebResponse::appView('module.bpm.workflow.form-edit', compact('workflow', 'users'));
     }
 
     public function createAction(Request $request, WorkflowState $workflowState)

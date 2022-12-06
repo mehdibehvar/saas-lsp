@@ -11,9 +11,9 @@ class UserService
         return auth($guard)->user();
     }
 
-    public function userId(): int
+    public function userId($guard = null): int
     {
-        return $this->user()->id;
+        return auth($guard)->user()->id;
     }
 
     public function logout(): void

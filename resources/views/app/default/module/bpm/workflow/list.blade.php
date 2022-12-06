@@ -5,7 +5,7 @@
         <section>
             <div class="header row">
                 <div class="col-xl-2 col-lg-3 col-4">
-                    <a href="{{ route('bpm-workflow-add') }}" class="btn-success sm w-100">
+                    <a href="{{ route('bpm.workflow.add-form') }}" class="btn-success sm w-100">
                         <i class="si-plus-r icon"></i>
                         افزودن
                         <span class="d-none d-sm-inline position-relative end-neg-4">فرآیند جدید</span>

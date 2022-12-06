@@ -153,6 +153,12 @@ class User extends Authenticatable
         return $ids;
     }
 
+    /*Scopes*/
+    public function scopeAdmins($query)
+    {
+        return $query->whereJsonContains('roles', 'admin');
+    }
+
     /*Relations*/
     public function products()
     {

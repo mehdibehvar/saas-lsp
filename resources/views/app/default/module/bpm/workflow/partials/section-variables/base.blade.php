@@ -23,7 +23,8 @@
     </div>
 </div>
 @for ($i = 1; $i <= 2; $i++)
-    @relativeInclude('partials.section-variables._variable-item')
+{{--    @relativeInclude('partials.section-variables._variable-item')--}}
+    @relativeInclude('_variable-item')
 @endfor
 <button class="w-100 sm">
     <i class="si-chevron-down-r"></i>

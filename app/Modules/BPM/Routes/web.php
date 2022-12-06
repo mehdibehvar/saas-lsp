@@ -36,21 +36,17 @@ Route::prefix('app/bpm/task')->group(function () {
 });
 
 Route::prefix('app/bpm/workflow')->group(function () {
-    Route::get('list', [WorkflowController::class, 'list'])->name('bpm-workflow-list');
-
-    Route::get('/add', function () {
-        return app_view('module.bpm.workflow.form-add');
-    })->name('bpm-workflow-add');
-    Route::get('/{id}/edit', function () {
-        return app_view('module.bpm.workflow.form-edit');
-    })->name('bpm-workflow-edit');
+    Route::get('list', [WorkflowController::class, 'list'])->name('bpm.workflow.list');
+    Route::get('add', [WorkflowController::class, 'addForm'])->name('bpm.workflow.add-form');
+    Route::post('add', [WorkflowController::class, 'save'])->name('bpm.workflow.save');
+    Route::get('{workflow:id}/edit', [WorkflowController::class, 'editForm'])->name('bpm.workflow.edit');
 });
 
 Route::prefix('app/bpm')->group(function () {
     Route::get('reports', function () {
         return app_view('module.bpm.reports');
-    })->name('bpm-reports');
+    })->name('bpm.reports');
     Route::get('setting', function () {
         return app_view('module.bpm.setting');
-    })->name('bpm-setting');
+    })->name('bpm.setting');
 });
