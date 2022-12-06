@@ -1,28 +1,33 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers\Workflow\Dashboard;
+namespace Modules\BPM\Http\Controllers\Workflow;
 
+use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
+use Modules\BPM\Http\Filters\WorkflowsFilter;
 use Modules\BPM\Validators\VarValidator;
 use Modules\BPM\Validators\Workflow\CreateActionValidator;
 
 class WorkflowController extends Controller
 {
-    public function __construct()
+    public function list(Request $request)
     {
-        //$this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
+        $workflowsFilter = new WorkflowsFilter();
+        $workflows = $workflowsFilter
+            ->with(['states'])
+            ->search($request->get('search-keyword'))
+            ->paginate(config('pagination.default_per_page'));
+
+        return WebResponse::appView('module.bpm.workflow.list', compact('workflows'));
     }
 
     public function createAction(Request $request, WorkflowState $workflowState)
     {
         $createActionValidator = CreateActionValidator::fromRequest($request->all());
-        if($createActionValidator->hasErrors()){
-            return $createActionValidator->errors();
-        }
-
+        //$this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
         $actionValidatedData = $createActionValidator->all();
 
         $newAction = [
@@ -57,5 +62,4 @@ class WorkflowController extends Controller
 
         return view('bpm::vars', compact('workflow'));
     }
-
 }

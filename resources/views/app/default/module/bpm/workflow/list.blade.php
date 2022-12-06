@@ -14,9 +14,9 @@
                 @include('AppComponent::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-2','input_class' => ''])
             </div>
             <div class="content">
-                @for($i=1;$i<=4;$i++)
+                @foreach($workflows as $workflow)
                     @relativeInclude('partials._workflow-item')
-                @endfor
+                @endforeach
             </div>
         </section>
     </div>

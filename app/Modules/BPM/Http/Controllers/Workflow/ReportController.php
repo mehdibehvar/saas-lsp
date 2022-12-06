@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers\Workflow\Dashboard;
+namespace Modules\BPM\Http\Controllers\Workflow;
 
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;

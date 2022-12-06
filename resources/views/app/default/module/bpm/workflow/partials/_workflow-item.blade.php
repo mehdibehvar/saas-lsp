@@ -2,17 +2,18 @@
     <div class="content">
         <div class="scrollable">
             <div class="list-col">
-                <span class="title">فرآیند فروش</span>
-                <small class="subtitle">marketing process</small>
+                <span class="title">{{ $workflow->name_fa }}</span>
+                <small class="subtitle">{{ $workflow->name_en }}</small>
             </div>
             <div class="list-col full">
                 <div class="workflow-states">
-                    <?php for ($ii = 1; $ii <= rand(2,8); $ii++): ?>
-                    <span style="--theme: <?=COLOR_MAKER_LIGHT() ?>">
-                                                <?=FAKER('process')?>
-                                                <i class="icon si-chevron-left-r"></i>
+                    @foreach ($workflow->states as $state)
+                    <span style="--theme: {{ $state->color }}">
+                                                {{ $state->name_fa }}
+{{--                                                <i class="icon si-chevron-left-r"></i>--}}
+                                                <i class="{{ $state->icon }}"></i>
                                             </span>
-                    <?php endfor; ?>
+                    @endforeach
                 </div>
             </div>
         </div>

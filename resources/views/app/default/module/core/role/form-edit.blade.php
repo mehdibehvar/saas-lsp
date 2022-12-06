@@ -14,7 +14,7 @@
             </div>
             <div class="content">
                 <div class="row justify-content-center mx-0">
-                    <form class="col-lg-7 text-center" action="{{ route('core.role.update', $role->name) }}" data-after-success="refresh"
+                    <form class="col-lg-7 text-center" action="{{ route('core.role.update', $role->name_en) }}" data-after-success="refresh"
                           method="post" class="ajax-form">
                         @method('put')
                         @csrf
@@ -24,7 +24,7 @@
                                 <i class="icon si-shield-check"></i>
                                 <div class="text">
                                     <span class="title">{{ $role->name_fa }}</span>
-                                    <span class="subtitle">{{ $role->name }}</span>
+                                    <span class="subtitle">{{ $role->name_en }}</span>
                                 </div>
                             </div>
                         </div>
@@ -43,10 +43,10 @@
                                         <td class="py-2">
                                             <label>
                                                 <input class="switch" type="checkbox" name="permissions[]"
-                                                       value="{{ $permission->name }}" {{ in_array($permission->name, $role->permissions) ? 'checked' :'' }}>
+                                                       value="{{ $permission->name_en }}" {{ in_array($permission->name_en, $role->permissions) ? 'checked' :'' }}>
                                             </label>
                                             <span class="text-end lh-1-5">{{ $permission->name_fa }}</span>
-                                            <span class="me-auto text-secondary-70">{{ $permission->name }}</span>
+                                            <span class="me-auto text-secondary-70">{{ $permission->name_en }}</span>
                                         </td>
                                     </tr>
                                 @endforeach

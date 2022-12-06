@@ -23,11 +23,6 @@ class Workflow extends Model
 
     public $table = 'bpm_workflows';
 
-    protected static function newFactory()
-    {
-
-    }
-
     /*Realtions*/
     public function states(): HasMany
     {

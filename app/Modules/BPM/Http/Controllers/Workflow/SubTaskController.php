@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers\Workflow\Dashboard;
+namespace Modules\BPM\Http\Controllers\Workflow;
 
 use App\Services\User\UserService;
 use App\Utilities\Lang;

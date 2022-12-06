@@ -14,13 +14,13 @@ class UserController extends Controller
     public function list(Request $request)
     {
         $usersFilter = new UsersFilter();
-//        $usersFilter->eagerLoad(['enrollments.product']);
+//        $usersFilter->with(['enrollments.product']);
 
         $paginatePerPage = $request->get('paginate_per_page') ?? config('pagination.default_per_page');
 
         $users = $usersFilter
             ->role($request->get('role'))
-            ->search($request->get('searchKeyword'))
+            ->search($request->get('search-keyword'))
             ->paginate($paginatePerPage);
 
         $roles = Role::all();

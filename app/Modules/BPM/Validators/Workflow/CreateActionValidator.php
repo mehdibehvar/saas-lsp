@@ -6,35 +6,32 @@ use Modules\BPM\Enums\ActionType;
 use Modules\BPM\Enums\EventType;
 use Core\Contracts\EntityValidator;
 
-class CreateActionVlidator extends EntityValidator
+class CreateActionValidator extends EntityValidator
 {
-	public function hasErrors(): bool
+    public function rules(): array
     {
-        $validation = $this->validator::make($this->requestData, [
+        return [
             'event' => 'required',
             'action' => 'required',
-            'template' => 'required|exists:notification_tempaltes,id',
+            'template' => 'required|exists:notification_templates,id',
             'sendTo' => 'required',
-        ]);
+        ];
+    }
 
-        if($validation->fails()){
-            $this->errors += $validation->errors()->all();
-
-            return true;
-        }
-
-        if(!EventType::tryFrom($this->requestData['event'])){
-            $this->errors += ['رویداد به درستی وارد نشده است'];
+    public function hasCustomError(): bool
+    {
+        if (!EventType::tryFrom($this->requestData['event'])) {
+            $this->setError('رویداد به درستی وارد نشده است');
 
             return true;
         }
 
-        if(!ActionType::tryFrom($this->requestData['action'])){
-            $this->errors += ['اقدامک به درستی وارد نشده است'];
+        if (!ActionType::tryFrom($this->requestData['action'])) {
+            $this->setError('اقدامک به درستی وارد نشده است');
 
             return true;
         }
 
         return false;
-	}
+    }
 }
