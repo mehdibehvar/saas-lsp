@@ -28,7 +28,7 @@ class MentorshipController
             ->paginate($pageSize);
 
         dump($mentors);
-        //return ResponseFactory::view('app.education.mentors.index', compact('mentors'));
+        //return JsonResponse::view('app.education.mentors.index', compact('mentors'));
     }
 
     public function changeLevel(Request $request, int $id)
@@ -40,7 +40,7 @@ class MentorshipController
         $mentor->changeLevel($level)->save();
 
         dump("سطح منتور تغییر پیدا کرد.");
-        //return ResponseFactory::ajax("سطح منتور تغییر پیدا کرد.");
+        //return JsonResponse::ajax("سطح منتور تغییر پیدا کرد.");
     }
 
     public function setAssistant(Request $request, int $id)
@@ -58,11 +58,11 @@ class MentorshipController
 
         if ($is_assistant) {
             dd("منتور به دستیار استاد تبدیل شد");
-            //return ResponseFactory::ajax("منتور به دستیار استاد تبدیل شد");
+            //return JsonResponse::ajax("منتور به دستیار استاد تبدیل شد");
         }
 
         dd("دستیاری منتور برداشته شد");
-        //return ResponseFactory::ajax("دستیاری منتور برداشته شد");
+        //return JsonResponse::ajax("دستیاری منتور برداشته شد");
     }
 
     public function delete(Request $request, int $id)
@@ -73,7 +73,7 @@ class MentorshipController
         $mentor->delete();
 
         dd("منتور حذف شد");
-        //return ResponseFactory::ajax("منتور حذف شد");
+        //return JsonResponse::ajax("منتور حذف شد");
     }
 
     public function updateUserLogin(Request $request, int $id): JsonResponse
@@ -86,19 +86,19 @@ class MentorshipController
                 ->count() && ($mentor->user_login != $user_login);
         if ($userLoginAlreadyExists) {
             dd("این نام کاربری قبلا استفاده شده است");
-            //return ResponseFactory::ajax("این نام کاربری قبلا استفاده شده است");
+            //return JsonResponse::ajax("این نام کاربری قبلا استفاده شده است");
         }
 
         if (strlen($user_login) < 5) {
             dd("نام کاربری باید بیشتر از 5 کاراکتر باشد");
-            //return ResponseFactory::ajax("نام کاربری باید بیشتر از 5 کاراکتر باشد");
+            //return JsonResponse::ajax("نام کاربری باید بیشتر از 5 کاراکتر باشد");
         }
 
         $mentor->user_login = $user_login;
         $mentor->save();
 
         dd("ذخیره شد");
-        //return ResponseFactory::ajax("ذخیره شد");
+        //return JsonResponse::ajax("ذخیره شد");
     }
 
     /**
@@ -118,6 +118,6 @@ class MentorshipController
         $mentor->save();
 
         dd("منتور با موفقیت اضافه شد");
-        //return ResponseFactory::ajax("منتور با موفقیت اضافه شد");
+        //return JsonResponse::ajax("منتور با موفقیت اضافه شد");
     }
 }

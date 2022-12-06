@@ -9,6 +9,9 @@
                 </div>
                 <div class="col-lg-3 col-md-5 col-sm-7 col-9">
                     <select name="" id="" class="select-js-filter">
+                        @foreach($roles as $role)
+                            <option value="{{ $role->name }}">{{ $role->name_fa }}</option>
+                        @endforeach
                     </select>
                 </div>
             </div>
@@ -22,9 +25,9 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @for($i=1;$i<=10;$i++)
+                    @foreach($roles as $role)
                         @relativeInclude('partials._role-item')
-                    @endfor
+                    @endforeach
                     </tbody>
                 </table>
             </div>

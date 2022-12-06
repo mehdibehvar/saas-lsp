@@ -452,7 +452,7 @@ function routes()
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('lms-setting')],
         ),
         "پشتیبانی" => array(
-            ["icon" => "", "title" => "تاپیک ها", "url" => route('support-topic-list')],
+            ["icon" => "", "title" => "تاپیک ها", "url" => route('support.topic.list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('support-reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('support-setting')]
         ),
@@ -495,7 +495,7 @@ function routes()
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('hr-setting')]
         ),
         "فرایندها" => array(
-            ["icon" => "si-clipboard-text-r", "title" => "کارهای من", "url" => route('bpm-task-list')],
+            ["icon" => "si-clipboard-text-r", "title" => "کارهای من", "url" => route('bpm.task.list')],
             ["icon" => "si-activity-r", "title" => "فرایندها", "url" => route('bpm-workflow-list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('bpm-reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('bpm-setting')]

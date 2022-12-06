@@ -27,7 +27,7 @@ class TeacherController
         $teachers = User::getTeachers($params);
 
         dd($teachers);
-        //return ResponseFactory::view('app.education.teachers.index', compact('teachers'));
+        //return JsonResponse::view('app.education.teachers.index', compact('teachers'));
     }
 
     public function updateInfo(Request $request, int $teacher_id): JsonResponse
@@ -42,12 +42,12 @@ class TeacherController
                 ->count() && ($teacher->user_login != $user_login);
         if ($userLoginAlreadyExists) {
             dd("این نام کاربری قبلا استفاده شده است");
-            //return ResponseFactory::ajax("این نام کاربری قبلا استفاده شده است");
+            //return JsonResponse::ajax("این نام کاربری قبلا استفاده شده است");
         }
 
         if (mb_strlen($display_name) < 5 || strlen($user_login) < 5) {
             dd("نام فارسی و نام کاربری باید بیشتر از 5 کاراکتر باشد");
-            //return ResponseFactory::ajax("نام فارسی و نام کاربری باید بیشتر از 5 کاراکتر باشد");
+            //return JsonResponse::ajax("نام فارسی و نام کاربری باید بیشتر از 5 کاراکتر باشد");
         }
 
         $teacher->display_name = $display_name;
@@ -55,6 +55,6 @@ class TeacherController
         $teacher->save();
 
         dd("ذخیره شد");
-        //return ResponseFactory::ajax("ذخیره شد");
+        //return JsonResponse::ajax("ذخیره شد");
     }
 }

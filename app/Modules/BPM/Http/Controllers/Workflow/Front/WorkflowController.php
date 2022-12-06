@@ -2,7 +2,7 @@
 
 namespace Modules\BPM\Http\Controllers\Workflow\Front;
 
-use App\Services\ResponseFactory\ResponseFactory;
+use App\Services\ResponseFactory\JsonResponse;
 use App\Services\User\UserService;
 use App\Utilities\Lang;
 use Core\User\Entities\User;
@@ -38,7 +38,7 @@ class WorkflowController extends Controller
         $referrers = ActionType::list();
         $owners = User::findByRole('crm_manager', 'crm_member', 'call_center');
         $saleWorkflow = Workflow::find(1);
-        return ResponseFactory::theme('front.pages.forms.links', compact('products', 'referrers', 'owners', 'user', 'saleWorkflow'));
+        return JsonResponse::theme('front.pages.forms.links', compact('products', 'referrers', 'owners', 'user', 'saleWorkflow'));
     }
 
     public function form(Request $request)
@@ -55,7 +55,7 @@ class WorkflowController extends Controller
         } catch (\Exception $e) {
             $referer = null;
         }
-        return ResponseFactory::theme('front.pages.forms.workflow', compact('product', 'expert_products', 'user', 'ownerIds', 'workflow', 'owner', 'referer'));
+        return JsonResponse::theme('front.pages.forms.workflow', compact('product', 'expert_products', 'user', 'ownerIds', 'workflow', 'owner', 'referer'));
     }
 
     public function store(StoreRequest $request)
@@ -71,17 +71,17 @@ class WorkflowController extends Controller
 
         $source = Source::from($request->get('source'));
         if (!($source instanceof Source))
-            return ResponseFactory::json('منبع ارسال فرم نامعتبر است', Response::HTTP_FORBIDDEN);
+            return JsonResponse::json('منبع ارسال فرم نامعتبر است', Response::HTTP_FORBIDDEN);
 
         if ($owner && !in_array($owner, $this->user::getCrmUsers('ids')))
-            return ResponseFactory::json('مشاور انتخابی معتبر نیست', Response::HTTP_FORBIDDEN);
+            return JsonResponse::json('مشاور انتخابی معتبر نیست', Response::HTTP_FORBIDDEN);
 
         $product = $this->product::find($request->get('product_id'));
         $workflow = Workflow::find($request->get('workflow'));
         $userinfo = new UserInfo($fullname, $mobile, $email);
         $oldTask = Task::alreadyExists($product->id, $userinfo, $workflow);
         if ($oldTask instanceof Task)
-            return ResponseFactory::ajax("شما قبلا یک درخواست برای دوره $product->title_short داده اید.");
+            return JsonResponse::ajax("شما قبلا یک درخواست برای دوره $product->title_short داده اید.");
 
         if (is_null($owner))
             $owner = Task::recommendProperOwnerId();
@@ -119,6 +119,6 @@ class WorkflowController extends Controller
 
         $task->priority = $priority;
         $task->save();
-        return ResponseFactory::json('درخواست شما ثبت شد', Response::HTTP_OK);
+        return JsonResponse::json('درخواست شما ثبت شد', Response::HTTP_OK);
     }
 }
