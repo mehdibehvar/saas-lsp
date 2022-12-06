@@ -2,6 +2,7 @@
 
 namespace App\Exceptions;
 
+use Core\Contracts\Exceptions\ValidateException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Throwable;
 
@@ -46,5 +47,22 @@ class Handler extends ExceptionHandler
         $this->reportable(function (Throwable $e) {
             //
         });
+    }
+
+    public function render($request, Throwable $e)
+    {
+        // Handle Entity Validator exceptions.
+        if ($e instanceof ValidateException) {
+            if ($request->ajax()) {
+                return response()->json([
+                                            'message' => $e->getErrors(),
+                                            'status' => 422,
+                                        ], 422);
+            }
+
+            return back()->withErrors($e->getErrors());
+        }
+
+        return parent::render($request, $e);
     }
 }

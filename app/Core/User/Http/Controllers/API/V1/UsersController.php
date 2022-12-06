@@ -2,6 +2,9 @@
 
 namespace Core\User\Http\Controllers\API\V1;
 
+use App\Core\User\Facades\UserService;
+use App\Services\Authentication\AuthenticationService;
+use App\Services\Authentication\Enums\AuthType;
 use App\Services\Notification\Notification;
 use App\Services\Notification\NotificationServiceType;
 use App\Utilities\ResponseFactory;
@@ -18,20 +21,18 @@ use Symfony\Component\HttpFoundation\Response;
 
 class UsersController extends Controller
 {
-    private $authentication;
-    private AuthenticationMethods $authenticationMethod;
 
-    public function __construct(private readonly UserService  $userService,
-                                private readonly Notification $notificationService,
-                                private readonly Task         $task)
+    public function __construct(private readonly AuthenticationService $authenticationService,
+                                private readonly Notification          $notificationService,
+                                private readonly Task                  $task)
     {
-        $this->userService->canWithForbiddenPage(['manage_users', 'manage_orders', 'use_crm']);
-        $this->authenticationMethod = AuthenticationMethods::from(config('user.authentication_method'));
-        $this->authentication = $this->userService->setAuthenticationMethod($this->authenticationMethod)->authentication();
+        $this->authenticationService->setAuthType(AuthType::from(config('user.authentication_method')));
     }
 
     public function create(CreateNewRequest $request)
     {
+        UserService::forbidIfUserDoesNotThePermissions(['manage_users', 'manage_orders', 'use_crm']);
+
         $task_id = $request->get('task_id');
         $check = $request->get('check', 0);
         $sendInfos = $request->get('send-infos');

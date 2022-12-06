@@ -1,0 +1,140 @@
+<div class="col-lg-9">
+    <div class="row align-items-center padding bg-secondary-3">
+        <div class="col-md-4">
+            <div class="input">
+                <input type="text" name="">
+                <label>نام فارسی</label>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="input ltr">
+                <input type="text" name="">
+                <label>slug</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="input-group">
+                <label class="w-max-content">آیکن</label>
+                <select name="" id=""
+                        class="select-js-process-steps-icon"></select>
+            </div>
+        </div>
+        <div class="col-md-1">
+            <div class="input ltr">
+                <input type="color" name="" class="ltr">
+                <label>color</label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="input-group">
+                <label>موقعیت</label>
+                <select name="" id="" class="select-js-process-steps-position"></select>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="input ltr">
+                <input type="text" name="">
+                <label>css classes</label>
+            </div>
+        </div>
+        <div class="col-md-6">
+
+            <div class="input-group">
+                <label>افراد مجاز</label>
+                <select name="" id="" class="select-js-process-steps-authorized-persons"></select>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label>
+                <input type="checkbox" class="switch">
+                فرایند فعال / غیرفعال باشد
+            </label>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn-primary sm w-100">
+                <i class="si-diskette"></i>
+                ذخیره
+            </button>
+        </div>
+        <div class="col-12">
+            <div class="line-separator">
+                اقدامک‌ها
+                <span class="badge-secondary-light sm me-auto"><?=PERSIAN_NUMBER(rand(1,40)).' مورد'?></span>
+            </div>
+        </div>
+        <div class="list-row-simple collapse collapsed m-0">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <label>ایونت</label>
+                        <select name="" id="" class="select-js-process-steps-event"></select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <label>اقدامک</label>
+                        <select name="" id="" class="select-js-process-steps-step"></select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <label>تمپلیت</label>
+                        <select name="" id="" class="select-js-process-steps-template"></select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <label>ارسال به</label>
+                        <select name="" id="" class="select-js-full">
+                            <option value="1">creator</option>
+                            <option value="2">writer</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 mt-4 mt-md-5">
+            <div class="list-row head">
+                <div class="content align-items-center">
+                    <div class="list-col sm">
+                        <span class="title">ایونت</span>
+                    </div>
+                    <div class="list-col sm">
+                        <span class="title">اقدامک</span>
+                    </div>
+                    <div class="list-col flex-grow-1">
+                        <span class="title">تمپلیت</span>
+                    </div>
+                    <div class="list-col xs">
+                        <span class="title">ارسال به</span>
+                    </div>
+                </div>
+            </div>
+            <?php for ($i = 1; $i <= 2; $i++): ?>
+            <div class="list-row type-text hover-action">
+                <div class="content">
+                    <div class="list-col sm">
+                        <span class="title sm fw-600">پس از ایجاد</span>
+                        <div class="options ha-show">
+                            <a href="#">ویرایش</a>
+                            <a class="text-danger-dark" href="#">زباله‌دان</a>
+                        </div>
+                    </div>
+                    <div class="list-col sm">
+                        <span class="subtitle">ارسال پیامک</span>
+                    </div>
+                    <div class="list-col flex-grow-1">
+                        <span class="subtitle">همکار گرامی %full_name% عزیز، فرایند با موفقیت انجام شد</span>
+                    </div>
+                    <div class="list-col xs">
+                                                        <span class="subtitle">
+                                                            سازنده
+                                                        </span>
+                    </div>
+                </div>
+            </div>
+            <?php endfor; ?>
+        </div>
+    </div>
+</div>

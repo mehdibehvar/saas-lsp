@@ -1,0 +1,1 @@
+<script src="<?= ASSETS_URL() ?>js/dashboard/plugins/editorjs/js.js"></script>

@@ -1,0 +1,30 @@
+.replay {
+  > .content {
+    font-size: 14px;
+    line-height: 35px;
+  }
+  .badge-info{
+    .avatar{
+      width: 28px;
+      height: 28px;
+    }
+    i{
+      width: 16px;
+      height: 16px;
+      left: 18px;
+      font-size: 10px;
+    }
+    .text{
+      gap: 6px;
+    }
+    .title{
+      font-size: 14px;
+    }
+    .subtitle{
+      font-size: 11px;
+    }
+  }
+  &.timeline {
+    margin: var(--gutter) calc(var(--gutter) * 5) 0 0;
+  }
+}

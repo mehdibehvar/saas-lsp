@@ -2,11 +2,11 @@
 
 namespace Modules\Support\Http\Filters;
 
+use Core\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
 use Core\Mentor\Entities\Mentor;
 use Modules\Support\Entities\Topic;
 use Modules\Support\Enums\TopicStatus;
-use Services\Contracts\EntityFilter;
 
 class TopicsFilter extends EntityFilter
 {
@@ -52,10 +52,10 @@ class TopicsFilter extends EntityFilter
         return $this;
     }
 
-    public function entityItem($itemId, $entityType)
+    public function entityItem($entityId, $entityType): self
     {
-        $this->query->when($itemId, function (Builder $query) use ($itemId, $entityType) {
-            $query->where('entity_id', $itemId)
+        $this->query->when($entityId, function (Builder $query) use ($entityId, $entityType) {
+            $query->where('entity_id', $entityId)
                 ->where('entity_type', '=', $entityType);
         });
 
@@ -105,5 +105,10 @@ class TopicsFilter extends EntityFilter
         $this->query->orderByRaw(self::RAW_ORDERBY_STUDENTS);
 
         return $this;
+    }
+
+    public function orderBy($column, $direction)
+    {
+        $this->query->orderBy($column, $direction);
     }
 }

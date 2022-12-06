@@ -35,8 +35,6 @@ class RouteServiceProvider extends ServiceProvider
 
             Route::middleware('web')
                 ->group(base_path('routes/web.php'));
-
-            $this->registerUserCoreRoutes();
         });
     }
 
@@ -50,14 +48,5 @@ class RouteServiceProvider extends ServiceProvider
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
-    }
-
-    private function registerUserCoreRoutes()
-    {
-        Route::middleware('web')
-            ->group(app_path('Core/User/Routes/web.php'));
-
-        Route::middleware('api')
-            ->group(app_path('Core/User/Routes/api/v1.php'));
     }
 }

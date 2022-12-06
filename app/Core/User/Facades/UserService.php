@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Core\User\Facades;
+
+use Core\User\Entities\User;
+use Illuminate\Support\Facades\Facade;
+
+/**
+ * Class UserService.
+ *
+ * @method static user($guard = null)
+ * @method static userId()
+ * @method static can(array|string $permission, User $user = null, string $guard = null)
+ * @method static hasRole(string|array $role)
+ *
+ * @see \App\Services\User\UserService
+ */
+class UserService extends Facade
+{
+    /**
+     * Get the registered name of the component.
+     *
+     * @return string
+     */
+    protected static function getFacadeAccessor()
+    {
+        return 'userService';
+    }
+}

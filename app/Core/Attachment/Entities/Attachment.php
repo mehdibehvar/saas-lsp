@@ -33,14 +33,7 @@ class Attachment extends Model
     ];
 
     // Find App\Services\Attachment\Exceptions\UnableToUploadException class.
-    public static function new(
-        ?UploadedFile $attachment,
-        $title,
-        $currentUserId,
-        $type = AttachmentType::ATTACHMENT,
-        $folder = null,
-        $fileName = null
-    )
+    public static function new(?UploadedFile $attachment, $title, $currentUserId, $type = AttachmentType::ATTACHMENT, $folder = null, $fileName = null)
     {
         if (! $attachment) {
             return;
@@ -51,14 +44,16 @@ class Attachment extends Model
         // store attachment file.
         $uri = $attachment->store($path);
 
-        return new Attachment([
-                                  'title' => $title,
-                                  'url' => $uri,
-                                  'size' => $attachment->getSize(),
-                                  'duration' => self::getVideoDuration($path),
-                                  'type' => $type,
-                                  'created_by' => $currentUserId,
-                              ]);
+        $attachment = new self;
+        $attachment->title = $title;
+        $attachment->url = $uri;
+        $attachment->size = $attachment->getSize();
+        $attachment->duration = self::getVideoDuration($path);
+        $attachment->type = $type;
+        $attachment->created_by = $currentUserId;
+        $attachment->save();
+
+        return $attachment;
     }
 
     private static function generateFileName(UploadedFile $attachment, $fileName): string
@@ -67,7 +62,7 @@ class Attachment extends Model
             return $fileName;
         }
 
-        return time() . "Entities" .$attachment->getClientOriginalExtension();
+        return time()."Entities".$attachment->getClientOriginalExtension();
     }
 
     private static function generateFilePath(string $fileName, $folder): string
@@ -90,11 +85,6 @@ class Attachment extends Model
     {
         return $this->type->is(AttachmentType::MAIN_VIDEO);
     }
-
-    /*public function product_items(): MorphToMany
-    {
-        return $this->morphedByMany(ProductItem::class, 'entity', 'entity_has_attachment');
-    }*/
 
     public function canBePlayed(): bool
     {
@@ -124,49 +114,24 @@ class Attachment extends Model
         return strtolower($fileinfo['extension']);
     }
 
-    public function getIconClassAttribute(): string
-    {
-        if (in_array($this->ext, ['html', 'css', 'js', 'php', 'py'])) {
-            return 'fas fa-file-code';
-        }
-
-        if (in_array($this->ext, ['png', 'gif', 'jpg', 'svg'])) {
-            return 'fas fa-file-image';
-        }
-
-        if (in_array($this->ext, ['zip', 'rar'])) {
-            return 'fas fa-file-archive';
-        }
-
-        $icon = [
-            'pdf' => 'fas fa-file-pdf',
-            'doc' => 'fas fa-file-word',
-            'docx' => 'fas fa-file-word',
-            'ppts' => 'fas fa-file-powerpoint',
-            'ppt' => 'fas fa-file-powerpoint',
-            'pptx' => 'fas fa-file-powerpoint',
-        ][$this->ext];
-
-        return $icon ?? "fas fa-paperclip";
-    }
-
     public function getFormattedSizeAttribute(): string
     {
         if ($this->size < 1024) {
             return "۱ کیلوبایت";
-        } elseif ($this->size < 1024 * 1024) {
+        }
+        if ($this->size < 1024 * 1024) {
             $size = round($this->size / 1024);
 
-            return to_persian("$size کیلوبایت");
-        } elseif ($this->size < 1024 * 1024 * 1024) {
+            return "$size کیلوبایت";
+        }
+        if ($this->size < 1024 * 1024 * 1024) {
             $size = round($this->size / (1024 * 1024), 1);
 
-            return to_persian("$size مگابایت");
-        } else {
-            $size = round($this->size / (1024 * 1024 * 1024), 2);
-
-            return to_persian("$size گیگابایت");
+            return "$size مگابایت";
         }
+        $size = round($this->size / (1024 * 1024 * 1024), 2);
+
+        return "$size گیگابایت";
     }
 
     public function getFormattedDurationAttribute(): string
@@ -176,28 +141,9 @@ class Attachment extends Model
         $minutes = ceil($duration / 60);
 
         if (! $minutes) {
-            return to_persian("$seconds ثانیه");
+            return "$seconds ثانیه";
         }
 
-        return to_persian("$minutes دقیقه");
-    }
-
-    public function getFormattedDuration2Attribute(): string
-    {
-        $duration = $this->duration;
-        $seconds = $duration % 60;
-        $minutes = ceil($duration / 60);
-
-        return to_persian("$minutes:$seconds");
-    }
-
-    public function getVideoUrlAttribute(): string
-    {
-        return Attachment . phpenv('HOST_DL_UPLOAD_URL');
-    }
-
-    public function getUriAttribute(): string
-    {
-        return Attachment . phpenv('HOST_DL_UPLOAD_URL');
+        return "$minutes دقیقه";
     }
 }

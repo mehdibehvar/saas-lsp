@@ -1,7 +1,7 @@
 <?php
 
 if (!function_exists('can')) {
-    function can(string|array $permission, \Modules\User\Entities\User $user = null, string $guard = null): bool
+    function can(string|array $permission, \Core\User\Entities\User $user = null, string $guard = null): bool
     {
         if (!auth($guard)->check() and is_null($user)) {
             throw new InvalidArgumentException('User is not login');
@@ -11,4 +11,546 @@ if (!function_exists('can')) {
         }
         return in_array($permission, auth($guard)->user()->permissions);
     }
+}
+
+if (!function_exists('core_path')) {
+    function core_path(string $name, string $path = '')
+    {
+        if (is_dir(app_path('Core/' . $name)) or is_file(app_path('Core/' . $name))) {
+            return app_path('Core/' . $name) . ($path ? DIRECTORY_SEPARATOR . $path : $path);
+        }
+
+        return null;
+    }
+}
+if (!function_exists('front_view')) {
+    function front_view($view = null, $data = [], $mergeData = [])
+    {
+        return view(sprintf("front.%s.%s", config('theme.front'), $view), $data, $mergeData);
+    }
+}
+
+if (!function_exists('front_asset_url')) {
+    function front_asset_url($path, $secure = null)
+    {
+        return asset(sprintf("front/%s/%s", config('theme.front'), $path), $secure);
+    }
+}
+
+if (!function_exists('site_url')) {
+    function site_url(string $uri)
+    {
+        return url($uri);
+    }
+}
+
+if (!function_exists('app_view')) {
+    function app_view($view = null, $data = [], $mergeData = [])
+    {
+        return view(sprintf("app.%s.%s", config('theme.app'), $view), $data, $mergeData);
+    }
+}
+
+if (!function_exists('app_asset_url')) {
+    function app_asset_url($path, $secure = null)
+    {
+        return asset(sprintf("app/%s/%s", config('theme.app'), $path), $secure);
+    }
+}
+
+if (!function_exists('app_url')) {
+    function app_url(string $uri)
+    {
+        return url(sprintf("%s/%s", 'app', $uri));
+    }
+}
+
+function FAKER($random)
+{
+    $array = array(
+        "course" => array(
+            "متخصص php",
+            "متخصص فلاتر",
+            "متخصص جاوا‌اسکریپت",
+            "متخصص React",
+            "متخصص اندروید",
+            "متخصص طراحی وب",
+            "متخصص UI",
+            "متخصص پایتون توسعه وب",
+            "متخصص علم داده",
+            "متخصص لاراول",
+            "الفبای برنامه نویسی",
+            "متخصص جاوا",
+            "متخصص ASP.NET",
+            "متخصص مهندسی داده و بیگ دیتا",
+        ),
+        "course_icon" => array(
+            "si-android",
+            "si-wordpress-r",
+            "si-codepen",
+            "si-bootstrap",
+            "si-gitlab",
+            "si-apple",
+            "si-dribbble",
+            "si-spotify",
+            "si-dropbox",
+            "si-behance",
+            "si-meta",
+            "si-google",
+            "si-pinterest-circle",
+            "si-paypal",
+            "si-twitter",
+            "si-twitch",
+            "si-tiktok",
+            "si-github",
+            "si-youtube"
+        ),
+        "color" => array(
+            "rgba(51,189,171,1) !important",
+            "rgba(71,74,138,1) !important",
+            "rgba(251,80,59,1) !important",
+            "rgba(249,179,0,1) !important",
+            "rgba(0,116,156,1) !important",
+            "rgba(50,222,132,1) !important",
+            "rgba(228,21,79,1) !important",
+            "rgba(48,105,152,1) !important",
+            "rgb(164, 69, 12) !important",
+            "rgb(89, 89, 89) !important",
+            "rgb(134, 21, 228) !important",
+            "rgb(232, 25, 0) !important",
+            "rgb(151, 25, 96) !important",
+            "rgb(38, 170, 145) !important"
+        ),
+        "price" => array(
+            "۱۲۰۰,۰۰۰",
+            "۹۷۶,۰۰۰",
+            "۲,۳۴۵,۰۰۰",
+            "۹۰,۰۰۰",
+            "۵۴۶,۰۰۰",
+            "۱,۲۳۵,۰۰۰",
+            "۲۱۳,۰۰۰",
+            "۹۵۱,۰۰۰",
+            "۱,۷۶۰,۰۰۰",
+        ),
+        "avatar" => array(
+            "1.png",
+            "2.png",
+            "3.png",
+            "4.png",
+            "5.png",
+            "6.png",
+            "7.png",
+            "8.png",
+            "9.png",
+            "10.png",
+            "11.png",
+            "12.png",
+            "13.png",
+            "14.png",
+            "15.png",
+            "16.png",
+            "17.png",
+            "18.png",
+            "19.png",
+            "20.png",
+            "21.png",
+            "22.png"
+        ),
+        "full_name" => array(
+            "میلاد بسحاق",
+            "لقمان آوند",
+            "امیر صالحی",
+            "سیمین فیاض بخش",
+            "حمیدرضا مالمیر",
+            "زهرا قرائت",
+            "مجید مظاهری",
+            "محمد گازری",
+            "ریحانه یزدانی",
+            "کیوان علی‌محمدی",
+            "فائقه نامور",
+            "پوریا نادری",
+            "حسین شعبانلو",
+            "محسن موحد",
+            "حدیث پناهی"
+        ),
+        "email" => array(
+            "miladboshaghh@gmail.com",
+            "avand.loghman@gmail.com",
+            "siminfayazbakjsh@gmail.com",
+            "mamad.gazori@gmail.com",
+            "hamidreza.malmir@gmail.com",
+            "majidmaz1373@gmail.com",
+            "mamad.gazori78@gmail.com",
+            "zahragharaat@gmail.com",
+            "k1alimohamadi@gmail.com",
+            "hadispanahi@gmail.com",
+            "xrayman@gmail.com",
+            "mohswnjs@gmail.com"
+        ),
+        "mobile" => array(
+            "09168167426",
+            "09129290012",
+            "09173327782",
+            "09132214573",
+            "09367748399",
+            "09912293992",
+            "09210203320",
+            "09377339924",
+            "09153758392",
+            "09176944625",
+            "09122348593",
+            "09190203865",
+            "09392020756"
+        ),
+        "date" => array(
+            "۰۲ اردیبهشت ۱۴۰۱",
+            "۲۴ اردیبهشت ۱۴۰۱",
+            "۲۶ اردیبهشت ۱۴۰۱",
+            "۰۵ خرداد ۱۴۰۱",
+            "۱۱ خرداد ۱۴۰۱",
+            "۱۹ خرداد ۱۴۰۱",
+            "۰۲ تیر ۱۴۰۱",
+            "۱۵ تیر ۱۴۰۱",
+            "۱۷ تیر ۱۴۰۱",
+            "۳۱ تیر ۱۴۰۱",
+            "۰۱ مرداد ۱۴۰۱",
+            "۰۶ مرداد ۱۴۰۱",
+            "۱۲ مرداد ۱۴۰۱",
+            "۱۹ مرداد ۱۴۰۱",
+            "۲۴ مرداد ۱۴۰۱",
+            "۰۳ شهریور ۱۴۰۱",
+            "۰۷ شهریور ۱۴۰۱",
+            "۰۸ شهریور ۱۴۰۱",
+            "۲۴ شهریور ۱۴۰۱"
+        ),
+        "role" => array(
+            "education_manager",
+            "support_manager",
+            "product_editor",
+            "teacher",
+            "super_mentor",
+            "mentor",
+            "marketing_manager",
+            "social_manager",
+            "seo_manager",
+            "marketing_agent",
+            "marketing_member",
+            "copywriter",
+            "contact_editor",
+            "crm_manager",
+            "crm_member",
+            "call_center",
+            "accountant",
+            "graphist",
+            "ceo",
+            "cto",
+            "affiliate"
+        ),
+        "password" => array(
+            "0%8GJ$4AZ70j",
+            "65TK0Y#0IsdJ",
+            "loghman!Z3h45",
+            "milad72#XW%*!S0",
+            "3Pz8X6KgJq^!",
+            "7n806x3ew7nr",
+            "hamidf284gj35",
+            "t379m6102roi"
+        ),
+        "task_type" => array(
+            "فروش",
+            "مشاوره"
+        ),
+        "ip" => array(
+            "162.158.50.101",
+            "162.158.50.542",
+            "162.158.43.122",
+            "162.158.12.323",
+            "162.158.67.1256"
+        ),
+        "coupon_code" => array(
+            "fetr1401",
+            "seven30",
+            "milad45only",
+            "nowruz1401",
+            "loghman-free"
+        ),
+        "question" => array(
+            "دکمه شروع تمرین کجاست؟",
+            "انتقاد نسبت به این دوره",
+            "نشان ندادن زیر منو در زمان hover کردن",
+            "جلوگیری از خواندن آدرس ایمیل توسط ربات های email crawler",
+            "کاهش و افزایش شتاب و سرعت انیمیشن",
+            "اضافه نشدن یک قسمت از ویدئو در هنگام ادیت",
+            "فرق مدیر محصول و مالک محصول چی هست؟",
+            "خطا هنگام ران کردن پروژه"
+        ),
+        "lesson" => array(
+            "آشنایی با اصول و مبانی طراحی",
+            "چیدمان و طرح بندی (Layout)",
+            "سبک های طراحی (Design Trends)",
+            "قوانین تجربه کاربری - گشتالت (UX Principles Gestalt)",
+            "الگوهای اسکن محتوا در صفحه (Scanning Patterns)",
+            "طراحی بر اساس Grid و Layout",
+            "طراحی همزمان و ارسال نظر (Multiplayer & Commenting)",
+            "آشنایی با پروتوتایپ و انواع آن - قسمت دوم",
+            "پروتوتایپ در Adobe XD - قسمت اول",
+            "تعامل و ارتباط با برنامه نویس - قسمت دوم",
+            "کلیدهای میانبر",
+            "ماسک کردن (Mask)",
+            "کامپوننت ها ، Character Style ها و تب Assets",
+            "گریدبندی بر اساس Layout و Square",
+            "پلاگین ها و معرفی آنها (Plugins)",
+            "خروجی گرفتن (Exporting)",
+            "معرفی و آشنایی Wireframe",
+            "آشنایی با وایرفریم ، انواع آن و ابزارهای مورد نیاز",
+            "گردش کاربر (Userflow)"
+        ),
+        "cat_fa" => array(
+            "آموزش",
+            "برنامه نویسی",
+            "اندروید",
+            "پایتون",
+            "کودک و نوجوان",
+            "ایمیل مارکتینگ",
+            "تبلیغات",
+            "بازاریابی محتوایی"
+        ),
+        "cat_en" => array(
+            "tutorials",
+            "programming",
+            "asp net",
+            "html css",
+            "php",
+            "android",
+            "python",
+            "computer games development",
+            "webservice",
+            "digital marketing",
+            "email marketing",
+            "content marketing"
+        ),
+        "cat_slug" => array(
+            "tutorials",
+            "programming",
+            "asp-net",
+            "html-css",
+            "php",
+            "android",
+            "python",
+            "computer-games-development",
+            "webservice",
+            "digital-marketing",
+            "email-marketing",
+            "content-marketing"
+        ),
+        "cat_content" => array(
+            "آموزش زبان های برنامه نویسی",
+            "asp.net|blazor|entity framework|LINQ",
+            "خصوصیات فردی که شخص را قادر می سازد تا به طور موثر و هماهنگ با دیگران تعامل داشته باشد.",
+            "طراحی محصول|product design"
+        ),
+        "article" => array(
+            "چرا میزان نارضایتی کارفرماها از پروژه های نرم افزاری زیاد است؟",
+            "اهمیت تمرکز و داشتن یک سبد برای همه تخم مرغ ها!",
+            "چگونه با افراد حرفه‌ای ارتباط بگیریم؟ 8 نکته مهم از لقمان آوند",
+            "راهنمای جامع شروع برنامه نویسی",
+            " چیست؟ همه چیز درباره جاوا اسکریپت و کاربردهای آن",
+            "فتوشاپ آنلاین | معرفی 3 ابزار کاربردی ویرایش تصاویر",
+            "آموزش سئو : آشنایی با پیش نیازهای یادگیری SEO در سال 2022",
+            "آمیخته بازاریابی چیست؟ نگاهی عمیق به تاکتیک یک کسب‌وکار",
+            "پرسونا مشتری چیست؟ روش‌های جمع‌آوری پرسونای مشتریان",
+            "تحقیقات بازاریابی چیست؟ روشی برای جمع‌آوری اطلاعات بازار و مشتریان",
+            "بازاریابی چابک چیست؟ روش پرسرعت و اثربخش بازاریابی ",
+            "نیچ مارکتینگ چیست؟ هدف گیری گوشۀ بازار",
+            "قیف بازاریابی چیست؟ مدلی برای افزایش فروش سریع",
+            "آنالیز SWOT چیست؟ استراتژی جنگ با رقبای پرقدرت",
+            "هک رشد یا خلق رشد چیست؟ رشد کسب‌وکار بدون خون‌ریزی",
+            "کدام فروشگاه ساز بهتر است؟ ورد پرس تا پرستاشاپ؟",
+            "بازاریابی عصبی یا نورومارکتینگ چیست؟ تحولی در دنیای بازاریابی",
+            "چگونه یک نام دامنه و سرویس ھاست مناسب انتخاب کنیم؟"
+        ),
+        "comment" => array(
+            "درود<br>
+ما به تازگی دوره وردپرس 1401 رو آپدیت کردیم و احتمالا اشتباها دوره دیگه ای رو بررسی کردید، چون مبحث قدیمی نداریم! بخصوص که یکی از نقاط قوت سون لرن وردپرس و php هست.<br>
+درمورد جامعیت که سوال فرمودید، براساس دوره خودمون مقایسه رو انجام میدم تا بتونید بهتر تصمیم گیری کنید:<br>
+سایتی که میفرمایید مباحث بخش مقدمات ورود به دنیای وردپرس/آشنایی با وردپرس و امکانات آن + بخش پلاگین نویسی رو پوشش میده. اما شما برای اینکه به طور رسمی مشغول به کار باشید باید درک خوبی از مفاهیمی مثل api و پایگاه داده داشته باشید و ما این موارد رو توی دوره داریم اما تاجایی که بررسی کردم چنین چیزی در اون دوره نیست. همچنین ما همراه با دوره پشتیبانی و منتورینگ داریم که در اون سایت چنین چیزی پیدا نمیکنید.<br>
+باز میتونید با بخش فروش تماس بگیرید احتمالا براتون شرایطی رو درنظر میگیرند که بتونید هردو دوره رو تست کنید و بهتر تصمیم بگیرید.",
+            "درود<br>
+توصیه میکنم انگلیسی و سرچ کردن در نت رو قوی کنید و یونیتی رو شروع کنید.<br>
+منابع خیلی خوبی در همین مقاله معرفی کردیم که میتونید باهاشون شروع کنید و افراد زیادی در اینترنت هستند که میتونند جواب سوالات تون رو بدهند.<br>
+مدت زمان یادگیری کاملا به خودتون بررسی داره و نمیتونم زمان دقیقی بهتون بدم.",
+            "سلام<br>
+ما در حال حاضر دوره بازی سازی برگزار نمی‌کنیم اما بهتون پیشنهاد می‌کنیم در دوره شرکت کنید و ابتدا با مهارت برنامه نویسی و چیستی و چرایی هایش آشنا بشید بعد وارد حوزه بازی سازی بشید.",
+            "سلام و درود من میخوام آموزش طراحی سایت یاد بگیرم منتاها چون حس کردم آموزش طراحی سایت شما یکم قدیمی هست نیاز داشتم یکم راهنمایی بشم من با جستجوهایی که انجام دادم حس کردم بهترین آموزش طراحی سایت کدنویسی با وردپرس آموزش طراحی کیت است البته فقط به خاطر جامع بودنش حالا اگه کسی در این دوره شرکت کرده ممنون میشم راهنمایی کنه و از استاتید سون لرن هم درخواست کمک می کنم تا بهترین انتخاب رو انجام بدم ممنون از همه دوستان",
+            " با سلام و ممنون  از سایت خوبتون . من میخواستم برنامه ای بنویسم که رویداد هایی که در چهار روز قبل و چهار روز بعد یادداشت شده هستند رو به صورت پیغام به کاربر نمایش بده.این برنامه رو فقط با js , html , css  میتونم بسازم یا نیاز به یک برنامه دیگه ای هم هست ؟",
+            "سلام وقت بخیر<br>
+من دانشجوی رشته برق ترم دوم هستم ولی درواقع به حوزه هوش مصنوعی علاقه دارم در کنار اون به iot هم علاقه مند بودم و میخواستم هر دو رو یاد بگیرم برای همین برق برداشتم و ارشد هم هوش مصنوعی بردارم<br>
+تا الان چیز هایی که بلدم :<br>
+زبان انگلیسی : متوسط به بالا تقریبا<br>
+لینوکس : lpic 1 و از ادیتور vim استفاده میکنم و برای پایتون و سی و سی پلاس پلاس کافیگش کردم<br>
+الگوریتم و فلوچارت : متوسط<br>
+زبان سی و پایتون هم چندبار شروع کردم ولی ناقص ول کردم ولی بیسیکشون رو بلدم<br>
+الان بازم بین دو راهی گیر کردم که کدوم زبان برنامه نویسی رو اول یاد بگیرم<br>
+سی یا پایتون ؟ از طرفی پایتون فیدبک سریع میده و از طرفی سی هم دید خوب و برای embedded system بدرد بخوره الان پیشنهادتون چیه ؟ کدومو یاد بگیرم ؟ غیر از اینا چیا بهتره یاد بگیرم ؟ ممنون میشم راهنمایی کنید",
+            "ممنون از شما بخاطر این همه تلاش و آموزش هاتون",
+            "سلام وقت بخیر من ۲۰ سالمه و دیپلم انسانی دارم و درحال حاضر سربازم و سال دیگه تموم میشه به بازی سازی علاقه دارم خواستم بپرسم چطور و از کجا میتونم<br>
+شروع کنم راهنمایی کنید ممنون میشم",
+            "ممنون از مقاله خوبتون"
+        ),
+        "process" => array(
+            "سرنخ",
+            "درحال مذاکره",
+            "در انتظار پرداخت",
+            "موفق",
+            "ناموفق",
+            "درحال بررسی",
+            "بررسی فرم‌ها",
+            "نظرسنجی",
+            "تحلیل اطلاعات",
+            "بازبینی",
+            "مصاحبه حضوری"
+        ),
+    );
+    return $array[$random][array_rand($array[$random], 1)];
+}
+
+function routes()
+{
+    return array(
+        "داشبورد (هسته)" => array(
+            ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core.user.list')],
+            ["icon" => "si-shield-r", "title" => "نقش ها", "url" => route('core.role.list')],
+            ["icon" => "si-folder-r", "title" => "دسته بندی ها", "url" => route('core.term.list')],
+            ["icon" => "si-folder-r", "title" => "فایل منیجر", "url" => route('core.file.manager.list')],
+            ["icon" => "si-webcam-r", "title" => "جلسات (رویدادها)", "url" => route('core.event.list')],
+            ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core.persona.list')],
+            ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => route('core.action.log.list')],
+            ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core.link.shorter.list')],
+            ["icon" => "si-calendar-dates-r", "title" => "تقویم کاری", "url" => route('core.work.calendar.list')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core.reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting')]
+        ),
+        "وبلاگ" => array(
+            ["icon" => "", "title" => "مقالات", "url" => route('cms.post.list')],
+            ["icon" => "", "title" => "برگه ها", "url" => route('cms.post.list')],
+            ["icon" => "", "title" => "قلاب ها", "url" => route('cms.post.list')],
+            ["icon" => "", "title" => "نظرات", "url" => route('cms.comment.list')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('cms.reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('cms.setting')]
+        ),
+        "آموزش" => array(
+            ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms-product-list')],
+            ["icon" => "si-users-r", "title" => "دانشجویان", "url" => route('lms-enrollment-list')],
+            ["icon" => "", "title" => "تمرینات", "url" => route('lms-kata-list')],
+            ["icon" => "", "title" => "آزمون ها", "url" => route('lms-quiz-list')],
+            ["icon" => "si-users-r", "title" => "مدرسین", "url" => route('lms-teacher-list')],
+            ["icon" => "", "title" => "منتورها", "url" => route('lms-mentor-list')],
+            ["icon" => "", "title" => "کنترل کیفیت", "url" => route('lms-qc-list')],
+            ["icon" => "", "title" => "ریویوها", "url" => route('lms-review-list')],
+            ["icon" => "", "title" => "مدارک", "url" => route('lms-document-list')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('lms-reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('lms-setting')],
+        ),
+        "پشتیبانی" => array(
+            ["icon" => "", "title" => "تاپیک ها", "url" => route('support.topic.list')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('support-reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('support-setting')]
+        ),
+        "مارکتینگ" => array(
+            ["icon" => "", "title" => "کد تخفیف", "url" => route('marketing-coupon-list')],
+            ["icon" => "", "title" => "کمپین ها", "url" => route('marketing-campaign-list')],
+            ["icon" => "", "title" => "پیج بیلدر", "url" => route('marketing-page-builder-list')],
+            ["icon" => "", "title" => "مدیریت بنرها", "url" => route('marketing-banner-list')],
+            ["icon" => "", "title" => "باشگاه مشتریان", "url" => route('marketing-customer-club-list')],
+            ["icon" => "", "title" => "اتومیشن", "url" => route('marketing-automation-list')],
+            ["icon" => "", "title" => "لینک پرداخت مستقیم", "url" => ''],
+            ["icon" => "", "title" => "اطلاع رسانی", "url" => route('marketing-message-sender-list')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('marketing-reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('marketing-setting')]
+        ),
+        "سفارش‌ها" => array(
+            ["icon" => "", "title" => "سبدهای خرید", "url" => route('salesflow-basket-list')],
+            ["icon" => "", "title" => "سفارشات", "url" => route('salesflow-cart-list')],
+            ["icon" => "", "title" => "پراداخت ها", "url" => route('salesflow-payment-list')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('salesflow-reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('salesflow-setting')]
+        ),
+        "مالی و حسابداری" => array(
+            ["icon" => "", "title" => "حقوق کارکنان", "url" => route('accounting-staff-salaries-list')],
+            ["icon" => "", "title" => "لیست تراکنش ها", "url" => route('accounting-transaction-list')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('accounting-reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('accounting-setting')]
+        ),
+        "پایگاه دانش سازمان" => array(
+            ["icon" => "", "title" => "پایگاه دانش", "url" => route('okb.list')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('okb.reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('okb.setting')]
+        ),
+        "منابع انسانی" => array(
+            ["icon" => "", "title" => "چارت سازمانی", "url" => route('hr-organizational-chart-list')],
+            ["icon" => "", "title" => "کارکنان", "url" => route('hr-staff-list')],
+            ["icon" => "", "title" => "پایگاه استخدامی", "url" => route('hr-recruitment-list')],
+            ["icon" => "", "title" => "سیبا", "url" => route('hr-siba-list')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('hr-reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('hr-setting')]
+        ),
+        "فرایندها" => array(
+            ["icon" => "si-clipboard-text-r", "title" => "کارهای من", "url" => route('bpm.task.list')],
+            ["icon" => "si-activity-r", "title" => "فرایندها", "url" => route('bpm-workflow-list')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('bpm-reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('bpm-setting')]
+        ),
+        "گیمیفیکیشن" => array(
+            ["icon" => "", "title" => "سکه‌ها", "url" => route('gamification-coin-list')],
+            ["icon" => "", "title" => "نکته‌ها", "url" => route('gamification-point-list')],
+            ["icon" => "", "title" => "نشان‌ها", "url" => route('gamification-badge-list')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('gamification-reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('gamification-setting')]
+        )
+    );
+}
+
+function PERSIAN_NUMBER($num)
+{
+    $persian_num_array = [
+        '0' => '۰',
+        '1' => '۱',
+        '2' => '۲',
+        '3' => '۳',
+        '4' => '۴',
+        '5' => '۵',
+        '6' => '۶',
+        '7' => '۷',
+        '8' => '۸',
+        '9' => '۹',
+    ];
+    $translated_num = '';
+    $temp_array = [];
+    while ($num > 0) {
+        array_push($temp_array, $num % 10);
+        $num = intval($num / 10);
+    }
+    foreach ($temp_array as $val) {
+        $translated_num .= $persian_num_array[array_pop($temp_array)];
+    }
+    return $translated_num;
+}
+
+function COLOR_MAKER()
+{
+    return '#' . str_pad(dechex(mt_rand(0, 0xFFFFFF)), 6, '0', STR_PAD_LEFT);
+}
+
+function COLOR_MAKER_LIGHT()
+{
+    return "hsl(" . rand(0, 359) . ",50%,87%)";
+}
+
+function SCREEN_ALERT($icon, $title, $text)
+{
+    return '<div class="screen-alert">
+                <i class="' . $icon . ' icon"></i>
+                <h1 class="title">' . $title . '</h1>
+                <p class="text">' . $text . '</p>
+            </div>';
 }

@@ -1,0 +1,222 @@
+@keyframes start {
+    from {
+        transform: scale(.5);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@-webkit-keyframes start {
+    from {
+        -webkit-transform: scale(.5);
+    }
+    to {
+        -webkit-transform: scale(1);
+    }
+}
+
+.pdp-default * {
+    font-family: var(--font);
+}
+
+.rtl {
+    direction: rtl
+}
+
+.pdp-default {
+    overflow: hidden;
+    position: absolute;
+    direction: rtl;
+    color: var(--secondary-70) !important;
+    z-index: 99999;
+    -moz-box-shadow: 0 0 16px 0 rgba(60, 64, 67, 0.2);
+    box-shadow: 0 0 16px 0 rgba(60, 64, 67, 0.2);
+    border-radius: 4px;
+    background: var(--secondary-7);
+}
+
+.pdp-default ::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+    background-color: #F5F5F5;
+}
+
+.pdp-default ::-webkit-scrollbar {
+    width: 15px;
+    background-color: #F5F5F5;
+}
+
+.pdp-default ::-webkit-scrollbar-thumb {
+    background-color: #444444;
+}
+
+.pdp-default ::selection {
+    color: #67cdcc;
+}
+
+.pdp-default .pdp-header {
+    background-color: #ffffff;
+    padding: 2px;
+    font-weight: 700;
+}
+
+.pdp-default .yearSelect {
+    overflow-y: auto;
+    direction: ltr;
+}
+
+.pdp-default .monthSelect li.disableMonth,
+.pdp-default .monthSelect li.disableMonth:hover {
+    color: #bbb;
+    background: #eee;
+    cursor: not-allowed;
+}
+
+.pdp-default .yearSelect,
+.pdp-default .monthSelect {
+    font: normal 12px Tahoma;
+    background: #f9f9f9;
+    border: 1px solid #ccc;
+    list-style: none;
+    position: absolute;
+    padding: 0;
+    width: 99.6%;
+    text-align: center;
+    z-index: 9999;
+    animation: start 0.2s;
+    -webkit-animation: start 0.2s;
+}
+
+.pdp-default .selected {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.pdp-default .yearSelect li,
+.pdp-default .monthSelect li {
+    cursor: default;
+    display: inline-table;
+    text-align: center;
+    border: 1px solid var(--secondary-7);
+}
+
+.pdp-default .yearSelect li:hover,
+.pdp-default .monthSelect li:hover {
+    background: var(--warning);
+    color: #ffffff;
+    border-color: var(--warning);
+}
+
+.pdp-default .nextArrow {
+    right: 0;
+}
+
+.pdp-default .prevArrow {
+    left: 0;
+}
+
+.pdp-default .monthYear {
+    width: 80%;
+    margin: 0 auto;
+    text-align: center;
+    cursor: pointer;
+}
+
+.pdp-default .nextArrow,
+.pdp-default .prevArrow {
+    cursor: pointer;
+    position: absolute;
+    top: 1px;
+    padding: 2px 10px;
+    font-size: 14px;
+}
+
+.pdp-default .nextArrow:hover,
+.pdp-default .prevArrow:hover {
+    color: var(--primary);
+}
+
+.pdp-default .cell {
+    display: inline-block;
+    cursor: default;
+    text-align: center;
+    border-radius: 8px;
+}
+
+
+/* Days of the week */
+
+.pdp-default .dows {
+    background: var(--secondary-50);
+    color: #fff;
+    border-radius: 40px;
+    margin: 4px;
+}
+
+.pdp-default .days {
+    background-color: var(--secondary-7);
+    font: normal 12px Tahoma;
+}
+
+.pdp-default .day {
+    background: white;
+    border: 1px solid var(--secondary-7);
+    cursor: pointer;
+}
+
+.pdp-default .day:hover {
+    color: white;
+    background: var(--secondary-50);
+    border-color: var(--secondary-50);
+}
+
+.pdp-default .selday,
+.pdp-default .selday:hover {
+    background: var(--warning) !important;
+    border-color: var(--warning) !important;
+    color: white;
+}
+
+.pdp-default .friday {
+    color: var(--danger);
+}
+
+.pdp-default .today {
+    color: #fff;
+    background: var(--primary);
+}
+
+.pdp-default .today:hover {
+    color: #fff;
+    background: var(--primary);
+}
+
+.pdp-default .disday,
+.pdp-default .disday:hover {
+    color: #B7B5B5;
+    background: var(--secondary-7);
+    cursor: not-allowed;
+}
+
+.pdp-default .nul {
+    border: 1px solid var(--secondary-7);
+    background: var(--secondary-7);
+}
+
+.pdp-default .pdp-footer {
+    background: var(--secondary-50);
+    font: normal 12px Tahoma;
+    text-align: center;
+    height: 17px;
+    margin: 0 4px 4px;
+    border-radius: 40px;
+}
+
+.pdp-default .pdp-footer .goToday {
+    color: white;
+    text-decoration: none;
+}
+
+.pdp-default .pdp-footer .goToday:hover {
+    opacity: .7;
+}
