@@ -26,7 +26,7 @@ class CoreRouteServiceProvider extends ServiceProvider
             ->group(core_path('Routes/user_routes.php'));
 
         Route::middleware('web')
-            ->group("Routes/term.php");
+            ->group(core_path("Routes/term.php"));
     }
 
     protected function mapApiRoutes()

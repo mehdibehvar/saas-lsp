@@ -1,13 +1,13 @@
 <div class="btn-circle dropdown user left">
     <img src="<?=app_asset_url('img/demo/avatar/6.png')?>" alt="" class="avatar">
     <div class="menu lg">
-        <a href="{{ route('me-profile') }}" class="header">
+        <a href="{{ route('me.profile') }}" class="header">
             <img class="avatar xxl d-none d-md-flex" src="<?=app_asset_url('img/demo/avatar/6.png')?>" alt="">
             <div class="text pe-1 p-md-0">
                 <div class="title truncate pt-2">
-                    <?=FAKER('full_name')?>
+                    <?= FAKER('full_name') ?>
                 </div>
-                <div class="subtitle truncate"> <?=FAKER('email')?></div>
+                <div class="subtitle truncate"> <?= FAKER('email') ?></div>
             </div>
         </a>
         <div class="separator"></div>
@@ -19,7 +19,7 @@
             <i class="icon si-chart-bar"></i>
             وظایف من
         </a>
-        <a href="{{ route('me-enrollment-list') }}">
+        <a href="{{ route('me.enrollment.list') }}">
             <i class="icon si-video-queue"></i>
             دوره‌های من
         </a>
@@ -31,7 +31,7 @@
             <i class="icon si-invoice"></i>
             فاکتورهای مالی
         </a>
-        <a href="{{ route('me-income-list') }}">
+        <a href="{{ route('me.income.list') }}">
             <i class="icon si-chart-column"></i>
             درآمدهای من
         </a>
