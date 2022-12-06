@@ -1,16 +1,30 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\Support\Entities\Topic;
 use Modules\Support\Http\Controllers\ReplyController;
 use Modules\Support\Http\Controllers\TopicController;
 
 Route::prefix('support/topic')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.support.topic.list');
-    })->name('support.topic.list');
-    Route::get('{id}', function () {
-        return app_view('module.support.topic.single');
-    })->name('support-topic-single');
+    Route::get('list', [TopicController::class, 'list'])
+        ->can('viewAny', Topic::class)
+        ->name('support-topic-list');
+
+    Route::get('{topic}', [TopicController::class, 'single'])
+        ->can('view', 'topic')
+        ->name('support-topic-single');
+
+    Route::post('create', [TopicController::class, 'createOrUpdate'])
+        ->can('create', Topic::class)
+        ->name('topics.create');
+
+    Route::post('edit/{topic}', [TopicController::class, 'createOrUpdate'])
+        ->can('update', 'topic')
+        ->name('topics.update');
+
+    Route::post('topics/delete/{topic}', [TopicController::class, 'delete'])
+        ->can('delete', 'topic')
+        ->name('support.delete');
 });
 
 Route::prefix('support')->group(function () {
