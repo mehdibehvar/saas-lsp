@@ -5,7 +5,7 @@
     </td>
     <td class="lh-1-75 px-5" style="white-space: inherit;">
         @foreach($role->permissions as $permission)
-        <span class="badge-secondary-light sm">{{ $permission }}</span>
+            <span class="badge-secondary-light sm">{{ $permission }}</span>
         @endforeach
     </td>
     <td>

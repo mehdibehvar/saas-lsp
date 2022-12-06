@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\CMS\Enums;
+namespace Core\Term\Enums;
 
 enum TermType: string
 {

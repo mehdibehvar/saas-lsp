@@ -420,23 +420,23 @@ function routes()
         "داشبورد (هسته)" => array(
             ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core.user.list')],
             ["icon" => "si-shield-r", "title" => "نقش ها", "url" => route('core.role.list')],
-            ["icon" => "si-folder-r", "title" => "دسته بندی ها", "url" => route('core-term-list')],
-            ["icon" => "si-folder-r", "title" => "فایل منیجر", "url" => route('core-file-manager-list')],
-            ["icon" => "si-webcam-r", "title" => "جلسات (رویدادها)", "url" => route('core-event-list')],
-            ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core-persona-list')],
-            ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => route('core-action-log-list')],
-            ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core-link-shorter-list')],
-            ["icon" => "si-calendar-dates-r", "title" => "تقویم کاری", "url" => route('core-work-calendar-list')],
-            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core-reports')],
-            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core-setting')]
+            ["icon" => "si-folder-r", "title" => "دسته بندی ها", "url" => route('core.term.list')],
+            ["icon" => "si-folder-r", "title" => "فایل منیجر", "url" => route('core.file.manager.list')],
+            ["icon" => "si-webcam-r", "title" => "جلسات (رویدادها)", "url" => route('core.event.list')],
+            ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core.persona.list')],
+            ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => route('core.action.log.list')],
+            ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core.link.shorter.list')],
+            ["icon" => "si-calendar-dates-r", "title" => "تقویم کاری", "url" => route('core.work.calendar.list')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core.reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting')]
         ),
         "وبلاگ" => array(
-            ["icon" => "", "title" => "مقالات", "url" => route('cms-post-list')],
-            ["icon" => "", "title" => "برگه ها", "url" => route('cms-post-list')],
-            ["icon" => "", "title" => "قلاب ها", "url" => route('cms-post-list')],
-            ["icon" => "", "title" => "نظرات", "url" => route('cms-comment-list')],
-            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('cms-reports')],
-            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('cms-setting')]
+            ["icon" => "", "title" => "مقالات", "url" => route('cms.post.list')],
+            ["icon" => "", "title" => "برگه ها", "url" => route('cms.post.list')],
+            ["icon" => "", "title" => "قلاب ها", "url" => route('cms.post.list')],
+            ["icon" => "", "title" => "نظرات", "url" => route('cms.comment.list')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('cms.reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('cms.setting')]
         ),
         "آموزش" => array(
             ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms-product-list')],
@@ -482,9 +482,9 @@ function routes()
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('accounting-setting')]
         ),
         "پایگاه دانش سازمان" => array(
-            ["icon" => "", "title" => "پایگاه دانش", "url" => route('okb-list')],
-            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('okb-reports')],
-            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('okb-setting')]
+            ["icon" => "", "title" => "پایگاه دانش", "url" => route('okb.list')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('okb.reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('okb.setting')]
         ),
         "منابع انسانی" => array(
             ["icon" => "", "title" => "چارت سازمانی", "url" => route('hr-organizational-chart-list')],
@@ -549,8 +549,8 @@ function COLOR_MAKER_LIGHT()
 function SCREEN_ALERT($icon, $title, $text)
 {
     return '<div class="screen-alert">
-                <i class="'.$icon.' icon"></i>
-                <h1 class="title">'.$title.'</h1>
-                <p class="text">'.$text.'</p>
+                <i class="' . $icon . ' icon"></i>
+                <h1 class="title">' . $title . '</h1>
+                <p class="text">' . $text . '</p>
             </div>';
 }

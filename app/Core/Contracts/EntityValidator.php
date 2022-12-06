@@ -20,13 +20,13 @@ abstract class EntityValidator
 
     abstract public function rules(): array;
 
-    public static function validateOrFail($data)
+    public static function validateOrFail($data): static
     {
         $validator = new static;
         $validator->requestData = $data;
 
         $validation = $validator->validator::make($validator->requestData, $validator->rules(), $validator->messages(), $validator->attributes());
-        $validator->errors += $validation->errors()->all();
+        $validator->errors += $validation->errors()->messages();
 
         if ($validation->fails() || $validator->hasCustomError()) {
             $validator->failValidation();
@@ -35,7 +35,7 @@ abstract class EntityValidator
         return $validator;
     }
 
-    public static function fromRequest($data)
+    public static function fromRequest($data): static
     {
         $validator = new static;
         $validator->requestData = $data;
@@ -46,7 +46,7 @@ abstract class EntityValidator
     public function hasErrors(): bool
     {
         $validation = $this->validator::make($this->requestData, $this->rules(), $this->messages(), $this->attributes());
-        $this->errors += $validation->errors()->all();
+        $this->errors += $validation->errors()->messages();
 
         if ($validation->fails() || $this->hasCustomError()) {
             return true;
