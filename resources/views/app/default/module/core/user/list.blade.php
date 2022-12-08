@@ -191,7 +191,7 @@
         </section>
     </div>
 @endsection
-@section('modal')
+@section('modals')
     @relativeInclude('partials._modal-add-user')
 @endsection
 @section('footer')

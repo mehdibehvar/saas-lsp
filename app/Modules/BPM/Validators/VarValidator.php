@@ -31,6 +31,8 @@ class VarValidator extends EntityValidator
 
     public function rules(): array
     {
+        $this->validation = $this->requestData['validation'] ?? null;
+
         return [
             'name_fa' => 'required|min:3',
             'name_en' => 'required|min:3',

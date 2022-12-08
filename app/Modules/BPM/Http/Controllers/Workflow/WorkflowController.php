@@ -2,14 +2,15 @@
 
 namespace Modules\BPM\Http\Controllers\Workflow;
 
+use App\Core\User\Facades\AccessService;
 use App\Core\User\Facades\UserService;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
-use Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
+use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Http\Filters\WorkflowsFilter;
 use Modules\BPM\Validators\VarValidator;
 use Modules\BPM\Validators\Workflow\CreateActionValidator;
@@ -30,11 +31,9 @@ class WorkflowController extends Controller
 
     public function addForm(Request $request)
     {
-        //TODO: Which roles should be considered as an initiator and roles
+        $roles = AccessService::roles();
 
-        $users = User::all();
-
-        return WebResponse::appView('module.bpm.workflow.form-add', compact('users'));
+        return WebResponse::appView('module.bpm.workflow.form-add', compact('roles'));
     }
 
     public function save(Request $request)
@@ -58,9 +57,11 @@ class WorkflowController extends Controller
 
     public function editForm(Request $request, Workflow $workflow)
     {
-        $users = User::all();
+        $roles = AccessService::roles();
 
-        return WebResponse::appView('module.bpm.workflow.form-edit', compact('workflow', 'users'));
+        $workflowStatePositionStatuses = WorkflowStatePositionStatusType::cases();
+
+        return WebResponse::appView('module.bpm.workflow.form-edit', compact('workflow', 'roles', 'workflowStatePositionStatuses'));
     }
 
     public function createAction(Request $request, WorkflowState $workflowState)
@@ -79,20 +80,26 @@ class WorkflowController extends Controller
         return $workflowState->addAction($newAction)->save();
     }
 
-    public function createVar(Request $request, Workflow $workflow)
+    public function addVar(Request $request, Workflow $workflow)
     {
         $varValidator = VarValidator::validateOrFail($request->all());
         if ($varValidator->hasErrors()) {
             return $varValidator->errors();
         }
 
-        return $workflow->addVar([
+        $createdVar = $workflow->addVar([
             'type' => $varValidator->get('type'),
-            'name_en' => $varValidator->get('name_en'),
             'name_fa' => $varValidator->get('name_fa'),
+            'name_en' => $varValidator->get('name_en'),
             'validation' => $varValidator->validation(),
             'description' => $varValidator->get('description'),
         ])->save();
+
+        if (!$createdVar) {
+            return JsonResponse::unprocessableEntity('متغیر ایجاد نشد');
+        }
+
+        return JsonResponse::success('متغیر ایجاد شد');
     }
 
     public function getVars(Request $request, Workflow $workflow)

@@ -1,7 +1,8 @@
 <div class="line-separator mt-xl">
     متغیرهای فرایند
-    <span class="badge-secondary-light sm me-auto"><?= PERSIAN_NUMBER(rand(1, 40)) . ' مورد' ?></span>
+    <span class="badge-secondary-light sm me-auto"><?= $workflow->vars_count_in_persian . ' مورد' ?></span>
 </div>
+@relativeInclude('_form-add-variable')
 <div class="list-row head">
     <div class="content align-items-center">
         <div class="list-col">

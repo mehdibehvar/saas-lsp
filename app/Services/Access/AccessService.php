@@ -2,6 +2,9 @@
 
 namespace App\Services\Access;
 
+use Core\Access\Entities\Permission;
+use Core\Access\Entities\Role;
+
 class AccessService
 {
     public function can(array $abilities, $userGuard = null)
@@ -19,5 +22,18 @@ class AccessService
         if ($this->hasRole($role, $userGuard)) {
             abort(403);
         }
+    }
+
+    public function roles(string $nameEn = null, string $nameFa = null, array $permissions = [])
+    {
+        return Role::whereOr('name_en', 'like', "%$nameEn%")
+            ->orWhere('name_fa', 'like', "%$nameFa%")
+            ->orWhereJsonContains('permissions', $permissions)->get();
+    }
+
+    public function permissions(string $nameEn = null, string $nameFa = null)
+    {
+        return Permission::whereOr('name_en', 'like', "%$nameEn%")
+            ->orWhere('name_fa', 'like', "%$nameFa%")->get();
     }
 }

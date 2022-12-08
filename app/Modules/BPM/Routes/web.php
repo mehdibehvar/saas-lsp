@@ -21,11 +21,6 @@ use Modules\BPM\Http\Controllers\Workflow\WorkflowController;
 //        Route::post('create-sales-tasks', [PanelTasksController::class, 'createSalesTasks']);
 //        Route::post('{task}/save-vars', [PanelTasksController::class, 'saveVars'])->name('bpm.workflow.tasks.vars.save');
 //    });
-//
-//    Route::prefix('vars')->group(function () {
-//        Route::get('{workflow}', [PanelWorkflowController::class, 'getVars']);
-//        Route::post('{workflow}/create', [PanelWorkflowController::class, 'createVar']);
-//    });
 //});
 
 
@@ -40,6 +35,11 @@ Route::prefix('app/bpm/workflow')->group(function () {
     Route::get('add', [WorkflowController::class, 'addForm'])->name('bpm.workflow.add-form');
     Route::post('add', [WorkflowController::class, 'save'])->name('bpm.workflow.save');
     Route::get('{workflow:id}/edit', [WorkflowController::class, 'editForm'])->name('bpm.workflow.edit');
+});
+
+Route::prefix('app/bpm/vars')->group(function () {
+    Route::post('{workflow}/add', [WorkflowController::class, 'addVar'])->name('bpm.workflow.var.save');
+    Route::get('{workflow}', [WorkflowController::class, 'getVars'])->name('');
 });
 
 Route::prefix('app/bpm')->group(function () {

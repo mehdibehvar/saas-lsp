@@ -18,8 +18,8 @@
         <div class="input-group">
             <label>ایجاد کنندگان مجاز</label>
             <select name="allowed_initiators[]" id="" class="select-js-can-create-tasks">
-                @foreach($users as $user)
-                    <option value="{{ $user->id }}" {{ in_array($user->id, $workflow->allowed_initiators) ? 'selected' : ''}}>{{ $user->real_name }}</option>
+                @foreach($roles as $role)
+                    <option value="{{ $role->name_en }}" {{ in_array($role->name_en, $workflow->allowed_initiators) ? 'selected' : ''}}>{{ $role->name_fa }}</option>
                 @endforeach
             </select>
         </div>
@@ -28,8 +28,8 @@
         <div class="input-group">
             <label>مدیران این فرایند</label>
             <select name="allowed_roles[]" id="" class="select-js-can-management-tasks">
-                @foreach($users as $user)
-                    <option value="{{ $user->id }}" {{ in_array($user->id, $workflow->allowed_roles) ? 'selected' : ''}}>{{ $user->real_name }}</option>
+                @foreach($roles as $role)
+                    <option value="{{ $role->name_en }}" {{ in_array($role->name_en, $workflow->allowed_roles) ? 'selected' : ''}}>{{ $role->name_fa }}</option>
                 @endforeach
             </select>
         </div>

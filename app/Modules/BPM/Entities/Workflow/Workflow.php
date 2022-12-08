@@ -2,6 +2,7 @@
 
 namespace Modules\BPM\Entities\Workflow;
 
+use App\Utilities\Lang;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -40,7 +41,7 @@ class Workflow extends Model
     {
         $vars = json_decode($this->attributes['vars'] ?? '', true) ?? [];
 
-        $vars[$data['name']] = $data;
+        $vars[$data['name_en']] = $data;
 
         $this->attributes['vars'] = json_encode($vars);
 
@@ -60,9 +61,14 @@ class Workflow extends Model
         return json_decode($this->attributes['properties'] ?? '', true)['is_sale'] ?? false;
     }
 
-    public function getVarsAttribute()
+    public function getVarsAttribute(): array
     {
         return json_decode($this->attributes['vars'] ?? '', true) ?? [];
+    }
+
+    public function getVarsCountInPersianAttribute()
+    {
+        return Lang::toPersian(count($this->getVarsAttribute()));
     }
 
     public function getAllowedInitiatorsAttribute()

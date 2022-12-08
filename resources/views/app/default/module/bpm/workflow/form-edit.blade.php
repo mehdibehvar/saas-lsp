@@ -17,7 +17,7 @@
                     </button>
                 </div>
             </div>
-            <form class="content padding ajax-form" method="post" action="/save">
+{{--            <form class="content padding ajax-form" method="post" action="/save">--}}
                 <div class="row pt-0 pt-md-4" style="padding-bottom: 500px">
                     <div class="col-12 padding-x">
                         @relativeInclude('partials.section-info.base')
@@ -26,7 +26,7 @@
                         @relativeInclude('partials.section-steps.base')
                     </div>
                 </div>
-            </form>
+{{--            </form>--}}
         </section>
     </div>
 @endsection
