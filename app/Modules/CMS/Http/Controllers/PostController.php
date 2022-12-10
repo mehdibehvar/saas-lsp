@@ -3,12 +3,15 @@
 namespace Modules\CMS\Http\Controllers;
 
 use App\Modules\CMS\Utilities\UploadPostMedia;
+use Core\Persona\Entities\Persona;
 use Core\Term\Entities\Term;
 use Core\Term\Enums\TermType;
+use Core\User\Entities\User;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Modules\CMS\DTOs\CreatePostDTO;
 use Modules\CMS\Entities\Post;
 use Modules\CMS\Enums\PostStatus;
 use Illuminate\Http\Request;
@@ -54,33 +57,37 @@ class PostController extends Controller
         return app_view('module.cms.post.list', compact('posts', 'postsCount', 'pages', 'pagesCount'));
     }
 
-    public function create()
+    public function add()
     {
-        // TODO add personas list
-        // TODO add author role
-        // TODO add categories list
-        // return view('cms::posts-create');
-        dd('create post');
+        $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
+
+        $categories = Term::select(['id', 'name_fa'])->where('type', TermType::Category->value)->latest()->get();
+
+        $authors = User::select(['id', 'display_name'])->latest()->get();
+
+        return app_view('module.cms.post.form-add', compact('personas', 'categories', 'authors'));
     }
 
-    public function store(Request $request)
+    public function create(Request $request)
     {
-        $storePostValidator = StorePostValidator::validateOrFail($request->all())->all();
-        $storePostValidator['persona_ids'] = json_encode(['1', '2']);
-        $post = Post::create($storePostValidator);
-        $categories = Term::select('id')->where('type', TermType::Category)->inRandomOrder()->take(2)->get();
-        $this->prepareTerms(TermType::Category, $categories->pluck('id')->toArray()); // TODO Change after ui
+
+        $storePostValidator = StorePostValidator::validateOrFail($request->all());
+        $createPostDTO = CreatePostDTO::fromRequest($storePostValidator->all());
+
+
+        $post = Post::create($createPostDTO->getCreationData());
+
+        $this->prepareTerms(TermType::Category, $createPostDTO->getCategories());
         $post->terms()->sync($this->terms);
 
-        return $post->toArray();
+        return redirect()->route('cms.post.edit', $post->id)->with('success', 'پست با موفقیت ایجاد شد!');
     }
 
     public function edit(Post $post)
     {
         // TODO add categories list
         // TODO add categories relation selected
-        dd($post->toArray(), $post->terms->toArray());
-        // return view of post second faz
+        return app_view('module.cms.post.form-edit');
     }
 
     public function update(Request $request, Post $post)

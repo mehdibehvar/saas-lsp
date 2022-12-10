@@ -4,7 +4,7 @@
         <div class="list-col flex-grow-1">
             <a href="#" class="title sm fw-600 text-primary-dark">{{ $post->title }}</a>
             <div class="options ha-show">
-                <a href="#">ویرایش</a>
+                <a href="{{ route('cms.post.edit', $post->id) }}">ویرایش</a>
                 <a class="text-danger-dark" href="#">زباله‌دان</a>
                 <a href="#">پیش‌نمایش</a>
             </div>

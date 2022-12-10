@@ -13,7 +13,7 @@ enum PostType: string
     public function toPersian(): string
     {
         return match ($this) {
-            PostType::Post => 'پست',
+            PostType::Post => 'مقاله',
             PostType::Page => 'برگه',
             PostType::Video => 'ویدیو',
             PostType::Podcast => 'پادکست',

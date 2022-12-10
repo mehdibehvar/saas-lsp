@@ -14,12 +14,11 @@ Route::prefix('app/cms/post')->name('cms.post.')->group(function () {
 
     Route::get('list', [\Modules\CMS\Http\Controllers\PostController::class, 'list'])->name('list');
 
-    Route::get('add', function () {
-        return app_view('module.cms.post.form-add');
-    })->name('add');
-    Route::get('{id}/edit', function () {
-        return app_view('module.cms.post.form-edit');
-    })->name('edit');
+    Route::get('add', [\Modules\CMS\Http\Controllers\PostController::class, 'add'])->name('add');
+
+    Route::post('create', [\Modules\CMS\Http\Controllers\PostController::class, 'create'])->name('create');
+
+    Route::get('{post}/edit', [\Modules\CMS\Http\Controllers\PostController::class, 'edit'])->name('edit');
 });
 
 Route::prefix('app/cms/comment')->name('cms.comment.')->group(function () {
