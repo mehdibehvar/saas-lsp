@@ -31,6 +31,12 @@ class TermFilter extends EntityFilter
         return $this;
     }
 
+    public function byType(string $type): static
+    {
+        $this->query->where('type', $type);
+        return $this;
+    }
+
     public function latest(): static
     {
         $this->query->latest();

@@ -45,8 +45,8 @@
                     </div>
                 </div>
             </div>
-            @foreach ($categories as $category)
-                @relativeInclude('partials._category-item', ['categories' => $categories])
+            @foreach ($paginateCategories as $category)
+                @relativeInclude('partials._category-item', ['categories' => $category])
             @endforeach
         </div>
     </div>

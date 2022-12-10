@@ -45,8 +45,8 @@
                     </div>
                 </div>
             </div>
-            @foreach ($tags as $tag)
-                @relativeInclude('partials._tag-item', ['tags' => $tags])
+            @foreach ($paginateTags as $tag)
+                @relativeInclude('partials._tag-item', ['tags' => $tag])
             @endforeach
         </div>
     </div>

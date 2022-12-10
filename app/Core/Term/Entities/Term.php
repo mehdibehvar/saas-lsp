@@ -11,6 +11,7 @@ class Term extends Model
 {
     use HasFactory, SoftDeletes;
 
+    protected $perPage = 20;
     protected $guarded = [];
 
     protected static function newFactory()

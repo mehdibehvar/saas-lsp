@@ -13,27 +13,17 @@ class CategoryController extends Controller
 {
     private array $children = [];
 
-    public function index()
-    {
-        $categories = Term::where('type', TermType::Category->value)->get();
-        return dd($categories->toArray());
-    }
-
-    public function create()
-    {
-        $categories = Term::select(['id', 'name_fa', 'name_en'])->where('type', TermType::Category->value)->get();
-        return view('cms::category-create', compact('categories'));
-    }
-
-    public function store(Request $request)
+    public function create(Request $request)
     {
         // use DTOs after ui
         $storeCategoryValidator = StoreCategoryValidator::validateOrFail($request->all())->all();
-        $storeCategoryValidator['is_tech'] = (bool)$storeCategoryValidator['is_tech'] ?? false;
+        $storeCategoryValidator['is_tech'] = (bool)($storeCategoryValidator['is_tech'] ?? false);
         $storeCategoryValidator['meta'] = json_encode([]); // TODO complete this later
         $storeCategoryValidator['type'] = TermType::Category->value;
         $result = Term::create($storeCategoryValidator);
-        return $result->toArray();
+        return response()->json([
+            'status' => 'ok'
+        ]);
     }
 
     public function edit(Term $category)

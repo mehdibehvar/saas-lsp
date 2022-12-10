@@ -13,26 +13,16 @@ class TagController extends Controller
 {
     private array $children = [];
 
-    public function index()
-    {
-        $tags = Term::where('type', TermType::Tag->value)->get();
-        return dd($tags->toArray());
-    }
-
-    public function create()
-    {
-        $tags = Term::select(['id', 'name_fa', 'name_en'])->where('type', TermType::Tag->value)->get();
-        return view('cms::tag-create', compact('tags'));
-    }
-
-    public function store(Request $request)
+    public function create(Request $request)
     {
         $storeTagValidator = StoreTagValidator::validateOrFail($request->all())->all();
-        $storeTagValidator['is_tech'] = (bool)$storeTagValidator['is_tech'] ?? false;
+        $storeTagValidator['is_tech'] = (bool)($storeTagValidator['is_tech'] ?? false);
         $storeTagValidator['meta'] = json_encode([]); // TODO complete this later
         $storeTagValidator['type'] = TermType::Tag->value;
         $result = Term::create($storeTagValidator);
-        return $result->toArray();
+        return response()->json([
+            'status' => 'ok'
+        ]);
     }
 
     public function edit(Term $tag)
