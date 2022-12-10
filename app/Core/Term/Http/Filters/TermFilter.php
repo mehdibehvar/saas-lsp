@@ -15,7 +15,7 @@ class TermFilter extends EntityFilter
 
     public function search(string $searchKey = null): static
     {
-        $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
+        $this->query->where(function (Builder $query) use ($searchKey) {
             $query->where('name_en', 'LIKE', "%$searchKey%")
                 ->orWhere('name_fa', 'LIKE', "%$searchKey%")
                 ->orWhere('slug', 'LIKE', "%$searchKey%")
