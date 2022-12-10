@@ -31,7 +31,7 @@
                         <div class="list-separator sm responsive">
                             <a class="current" href="{{ route('cms.post.list') }}">
                                 همه
-                                <span>({{ $posts->total() }})</span>
+                                <span>({{ $postsCount->sum() }})</span>
                             </a>
                             <a href="?status=draft">
                                 پیش‌نویس
@@ -159,7 +159,7 @@
                         <div class="list-separator sm responsive">
                             <a class="current" href="{{ route('cms.post.list') }}">
                                 همه
-                                <span>({{ $pages->total() }})</span>
+                                <span>({{ $pagesCount->sum() }})</span>
                             </a>
                             <a href="?status=draft">
                                 پیش‌نویس
