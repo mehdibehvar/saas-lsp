@@ -4,13 +4,13 @@
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
-                <a href="index.php" class="item active">
+                <a href="#" class="item active">
                     <i class="icon si-share"></i>
                     <div class="text">
                         <span class="title">دسته بندی‌ها</span>
                     </div>
                 </a>
-                <a href="chapters.php" class="item">
+                <a href="#" class="item">
                     <i class="icon si-tag-2"></i>
                     <div class="text">
                         <span class="title">برچسب‌ها</span>

@@ -45,9 +45,9 @@
                     </div>
                 </div>
             </div>
-            @for ($i = 1; $i <= 10; $i++)
-                @relativeInclude('partials._tag-item')
-            @endfor
+            @foreach ($tags as $tag)
+                @relativeInclude('partials._tag-item', ['tags' => $tags])
+            @endforeach
         </div>
     </div>
     <div class="row row-fix-m">

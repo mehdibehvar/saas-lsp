@@ -38,12 +38,6 @@ Route::prefix('app/cms')->name('cms.')->group(function () {
 });
 
 
-Route::prefix('app/core/term')->name('core.term.')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.core.term.list');
-    })->name('list');
-});
-
 Route::prefix('app/core/file-manager')->name('core.file.manager.')->group(function () {
     Route::get('list', function () {
         return app_view('module.core.file-manager.list');
