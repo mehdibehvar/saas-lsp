@@ -1,0 +1,66 @@
+<?php
+
+namespace Modules\CMS\Http\Filters;
+
+use Core\Contracts\EntityFilter;
+use Modules\CMS\Entities\Post;
+use Illuminate\Database\Eloquent\Builder;
+
+class PostFilter extends EntityFilter
+{
+    public function __construct()
+    {
+        $this->query = Post::query();
+    }
+
+    public function search(string $searchKey = null): static
+    {
+        $this->query->where(function (Builder $query) use ($searchKey) {
+            $query->where('title', 'LIKE', "%$searchKey%")
+                ->orWhere('slug', 'LIKE', "%$searchKey%")
+                ->orWhere('note', 'LIKE', "%$searchKey%")
+                ->orWhere('content', 'LIKE', "%$searchKey%")
+                ->orWhere('meta', 'LIKE', "%$searchKey%");
+        });
+
+        return $this;
+    }
+
+    public function with(array|string $relations): static
+    {
+        $this->query->with($relations);
+        return $this;
+    }
+
+    public function byType(string $type = null): static
+    {
+        if (!is_null($type))
+            $this->query->where('type', $type);
+        return $this;
+    }
+
+    public function byStatus(string $status = null): static
+    {
+        if (!is_null($status))
+            $this->query->where('status', $status);
+        return $this;
+    }
+
+    public function latest(): static
+    {
+        $this->query->latest();
+        return $this;
+    }
+
+    public function select(string|array $columns = '*'): static
+    {
+        $this->query->select($columns);
+        return $this;
+    }
+
+    public function where(string $column, string $condition, string $target): static
+    {
+        $this->query->where($column, $condition, $target);
+        return $this;
+    }
+}

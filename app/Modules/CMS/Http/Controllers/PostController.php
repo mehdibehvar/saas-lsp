@@ -6,11 +6,14 @@ use App\Modules\CMS\Utilities\UploadPostMedia;
 use Core\Term\Entities\Term;
 use Core\Term\Enums\TermType;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Modules\CMS\Entities\Post;
 use Modules\CMS\Enums\PostStatus;
 use Illuminate\Http\Request;
+use Modules\CMS\Enums\PostType;
+use Modules\CMS\Http\Filters\PostFilter;
 use Modules\CMS\Validators\StorePostValidator;
 use Modules\CMS\Validators\UpdatePostValidator;
 
@@ -18,12 +21,37 @@ class PostController extends Controller
 {
     private array $terms = [];
 
-    public function index()
+    public function list(Request $request)
     {
-        // TODO add comments
-        $posts = Post::select(['id', 'title', 'slug', 'author_id', 'status', 'seo', 'created_at'])->where('status', '!=', PostStatus::Trash->value)->latest()->get();
+        $posts = (new PostFilter)
+            ->select(['id', 'title', 'slug', 'type', 'author_id', 'status', 'seo', 'created_at'])
+            ->where('type', '!=', PostType::Page->value)
+            ->search($request->get('s'))
+            ->byStatus($request->get('status'))
+            ->with(['comments:id,entity_id,entity_type', 'terms:id,name_fa', 'user:id,display_name'])
+            ->latest()
+            ->paginate();
+        $postsCount = Post::groupBy('status')
+            ->where('type', '!=', PostType::Page->value)
+            ->select('status', DB::raw('count(*) as total'))
+            ->get()
+            ->pluck('total', 'status');
 
-        return view('cms::posts-index', compact('posts'));
+        $pages = (new PostFilter)
+            ->select(['id', 'title', 'slug', 'type', 'author_id', 'status', 'seo', 'created_at'])
+            ->where('type', '=', PostType::Page->value)
+            ->search($request->get('s'))
+            ->byStatus($request->get('status'))
+            ->with(['comments:id,entity_id,entity_type', 'terms:id,name_fa', 'user:id,display_name'])
+            ->latest()
+            ->paginate();
+        $pagesCount = Post::groupBy('status')
+            ->where('type', '=', PostType::Page->value)
+            ->select('status', DB::raw('count(*) as total'))
+            ->get()
+            ->pluck('total', 'status');
+
+        return app_view('module.cms.post.list', compact('posts', 'postsCount', 'pages', 'pagesCount'));
     }
 
     public function create()

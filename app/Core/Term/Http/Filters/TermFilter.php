@@ -31,9 +31,10 @@ class TermFilter extends EntityFilter
         return $this;
     }
 
-    public function byType(string $type): static
+    public function byType(string $type = null): static
     {
-        $this->query->where('type', $type);
+        if (!is_null($type))
+            $this->query->where('type', $type);
         return $this;
     }
 

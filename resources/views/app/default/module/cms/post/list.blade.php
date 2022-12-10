@@ -4,19 +4,19 @@
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
-                <a href="index.php" class="item active">
+                <a href="#" class="item active">
                     <i class="icon si-chart-bar"></i>
                     <div class="text">
                         <span class="title">مقالات</span>
                     </div>
                 </a>
-                <a href="chapters.php" class="item">
+                <a href="#" class="item">
                     <i class="icon si-note-text"></i>
                     <div class="text">
                         <span class="title">برگه‌ها</span>
                     </div>
                 </a>
-                <a href="chapters.php" class="item">
+                <a href="#" class="item">
                     <i class="icon si-calendar-note"></i>
                     <div class="text">
                         <span class="title">تقویم محتوا</span>
@@ -29,29 +29,33 @@
                 <div class="row row-fix-m align-items-center pb-4">
                     <div class="col-xxl-8">
                         <div class="list-separator sm responsive">
-                            <a href="?all">
+                            <a class="current" href="{{ route('cms.post.list') }}">
                                 همه
-                                <span><?= ' (' . PERSIAN_NUMBER(rand(10000, 100000)) . ')' ?></span>
+                                <span>({{ $posts->total() }})</span>
                             </a>
-                            <a class="current" href="?draft">
+                            <a href="?status=draft">
                                 پیش‌نویس
-                                <span><?= ' (' . PERSIAN_NUMBER(rand(500, 1000)) . ')' ?></span>
+                                <span>({{ $postsCount['draft'] ?? '۰' }})</span>
                             </a>
-                            <a href="?pending">
+                            <a href="?status=pending">
                                 در انتظار تایید
-                                <span><?= ' (' . PERSIAN_NUMBER(rand(500, 1000)) . ')' ?></span>
+                                <span>({{ $postsCount['pending'] ?? '۰' }})</span>
                             </a>
-                            <a href="?published">
+                            <a href="?status=verified">
+                                تایید شده
+                                <span>({{ $postsCount['verified'] ?? '۰' }})</span>
+                            </a>
+                            <a href="?status=published">
                                 منتشر‌شده
-                                <span><?= ' (' . PERSIAN_NUMBER(rand(500, 1000)) . ')' ?></span>
+                                <span>({{ $postsCount['published'] ?? '۰' }})</span>
                             </a>
-                            <a href="?archived">
+                            <a href="?status=archived">
                                 آرشیو‌شده
-                                <span><?= ' (' . PERSIAN_NUMBER(rand(500, 1000)) . ')' ?></span>
+                                <span>({{ $postsCount['archived'] ?? '۰' }})</span>
                             </a>
-                            <a href="?trash">
+                            <a href="?status=trash">
                                 زباله‌دان
-                                <span><?= ' (' . PERSIAN_NUMBER(rand(500, 1000)) . ')' ?></span>
+                                <span>({{ $postsCount['trash'] ?? '۰' }})</span>
                             </a>
                         </div>
                     </div>
@@ -100,7 +104,7 @@
                     </div>
                     <div class="col-xl-2 col-md-3 col-sm-6 col-9 d-none d-md-flex filter-content">
                         <select name="seo-filter" class="sm">
-                            <option value="" selected="selected">Rank Math</option>
+                            <option value="" selected="selected">امتیاز سئو</option>
                             <option value="great-seo">امتیاز سئو: خوب</option>
                             <option value="good-seo">امتیاز سئو: قبول</option>
                             <option value="bad-seo">امتیاز سئو: بد</option>
@@ -137,9 +141,9 @@
                                 </div>
                             </div>
                         </div>
-                        @for($i = 1; $i <= 10; $i++)
-                            @relativeInclude('partials._post-item')
-                        @endfor
+                        @foreach($posts as $post)
+                            @relativeInclude('partials._post-item', ['post' => $post])
+                        @endforeach
                     </div>
                 </div>
                 <div class="row row-fix-m">
@@ -153,29 +157,33 @@
                 <div class="row row-fix-m align-items-center pb-4">
                     <div class="col-xxl-8">
                         <div class="list-separator sm responsive">
-                            <a href="?all">
+                            <a class="current" href="{{ route('cms.post.list') }}">
                                 همه
-                                <span><?= ' (' . PERSIAN_NUMBER(rand(10000, 100000)) . ')' ?></span>
+                                <span>({{ $pages->total() }})</span>
                             </a>
-                            <a class="current" href="?draft">
+                            <a href="?status=draft">
                                 پیش‌نویس
-                                <span><?= ' (' . PERSIAN_NUMBER(rand(500, 1000)) . ')' ?></span>
+                                <span>({{ $pagesCount['draft'] ?? '۰' }})</span>
                             </a>
-                            <a href="?pending">
+                            <a href="?status=pending">
                                 در انتظار تایید
-                                <span><?= ' (' . PERSIAN_NUMBER(rand(500, 1000)) . ')' ?></span>
+                                <span>({{ $pagesCount['pending'] ?? '۰' }})</span>
                             </a>
-                            <a href="?published">
+                            <a href="?status=verified">
+                                تایید شده
+                                <span>({{ $pagesCount['verified'] ?? '۰' }})</span>
+                            </a>
+                            <a href="?status=published">
                                 منتشر‌شده
-                                <span><?= ' (' . PERSIAN_NUMBER(rand(500, 1000)) . ')' ?></span>
+                                <span>({{ $pagesCount['published'] ?? '۰' }})</span>
                             </a>
-                            <a href="?archived">
+                            <a href="?status=archived">
                                 آرشیو‌شده
-                                <span><?= ' (' . PERSIAN_NUMBER(rand(500, 1000)) . ')' ?></span>
+                                <span>({{ $pagesCount['archived'] ?? '۰' }})</span>
                             </a>
-                            <a href="?trash">
+                            <a href="?status=trash">
                                 زباله‌دان
-                                <span><?= ' (' . PERSIAN_NUMBER(rand(500, 1000)) . ')' ?></span>
+                                <span>({{ $pagesCount['trash'] ?? '۰' }})</span>
                             </a>
                         </div>
                     </div>
@@ -232,7 +240,7 @@
                     </div>
                     <div class="col-xl-2 col-md-3 col-sm-6 col-9 d-none d-md-flex filter-content">
                         <select name="seo-filter" class="sm">
-                            <option value="" selected="selected">Rank Math</option>
+                            <option value="" selected="selected">امتیاز سئو</option>
                             <option value="great-seo">امتیاز سئو: خوب</option>
                             <option value="good-seo">امتیاز سئو: قبول</option>
                             <option value="bad-seo">امتیاز سئو: بد</option>
@@ -269,9 +277,9 @@
                                 </div>
                             </div>
                         </div>
-                        @for($i = 1; $i <= 10; $i++)
-                            @relativeInclude('partials._post-item')
-                        @endfor
+                        @foreach($pages as $page)
+                            @relativeInclude('partials._post-item' , ['post' => $page])
+                        @endforeach
                     </div>
                 </div>
                 <div class="row row-fix-m">

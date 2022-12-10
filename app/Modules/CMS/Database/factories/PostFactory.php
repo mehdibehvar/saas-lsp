@@ -25,8 +25,8 @@ class PostFactory extends Factory
     public function definition()
     {
         $faker_fa = \Faker\Factory::create('fa_IR');
-        $name_en = $this->faker->unique()->name;
-        $name_fa = $faker_fa->name;
+        $name_en = $this->faker->unique()->realText(rand(30, 150));
+        $name_fa = $faker_fa->realText(rand(30, 150));
         return [
             'slug' => Str::slug($name_en),
             'type' => $this->faker->randomElement(PostType::cases())->value,

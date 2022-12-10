@@ -11,9 +11,9 @@ Route::prefix('cms')->name('cms.')->group(function () {
 
 
 Route::prefix('app/cms/post')->name('cms.post.')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.cms.post.list');
-    })->name('list');
+
+    Route::get('list', [\Modules\CMS\Http\Controllers\PostController::class, 'list'])->name('list');
+
     Route::get('add', function () {
         return app_view('module.cms.post.form-add');
     })->name('add');
