@@ -8,13 +8,20 @@ use Illuminate\Notifications\Notification as LaravelNotification;
 
 class NotificationService implements Notification
 {
+    private string $defaultQueue = 'notification';
+
     public function __construct(private string|null $notificationServiceType = null)
     {
     }
 
     public function send(User|Collection $via, LaravelNotification $notification, string $queue = null)
     {
-        return $this->findProvider()->send($via, $notification, $queue);
+        return $this->findProvider()->send($via, $notification, $queue ?? $this->defaultQueue);
+    }
+
+    public function sendViaAllChannels(User|Collection $via, LaravelNotification $notification, string $queue = null)
+    {
+
     }
 
     public function setNotificationType(string $notificationServiceType): self

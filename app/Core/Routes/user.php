@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('app/core/user')->group(function () {
     Route::get('list', [UserController::class, 'list'])->name('core.user.list');
+    Route::post('create', [UserController::class, 'create'])->name('core.user.create');
 });
 
 Route::prefix('auth')->group(function () {

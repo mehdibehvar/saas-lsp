@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Laravel\Sanctum\HasApiTokens;
 use Modules\LMS\Entities\Product;
 use Core\User\Entities\Casts\PersonaMatch;
@@ -85,9 +86,9 @@ class User extends Authenticatable
         return self::where('mobile', $mobile)->first();
     }
 
-    public static function system(): User
+    public static function findByCode(string $code): ?User
     {
-        return self::find(0);
+        return self::where('code', $code)->first();
     }
 
     public static function findByRole(...$roles)
@@ -100,6 +101,11 @@ class User extends Authenticatable
         return self::findByRole('teacher');
     }
 
+    public static function system(): User
+    {
+        return self::find(0);
+    }
+
     public static function getCrmUsers()
     {
         return User::findByRole(
@@ -108,6 +114,20 @@ class User extends Authenticatable
             'marketing_manager', 'marketing_agent', 'marketing_member',
             'support_manager', 'social_manager', 'teacher'
         );
+    }
+
+    public static function generateCode(): string
+    {
+        $randomGeneratedCode = Str::random(6);
+        if (self::findByCode($randomGeneratedCode)) {
+            self::generateCode();
+        }
+        return $randomGeneratedCode;
+    }
+
+    public static function generateRandomPassword(): string
+    {
+        return Str::random(6);
     }
 
     /*Scopes*/

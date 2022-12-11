@@ -17,7 +17,7 @@ class RoleController extends Controller
     {
         $roleFilters = new RolesFilter();
 
-        $roles = $roleFilters->search($request->get('search-keyword'))
+        $roles = $roleFilters->search($request->get('s'))
             ->get();
 
         return app_view('module.core.role.list', compact('roles'));

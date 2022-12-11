@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Services\Access\AccessService;
+use App\Services\Notification\NotificationService;
 use App\Services\Product\ProductService;
 use App\Services\User\UserService;
 use Illuminate\Support\ServiceProvider;
@@ -26,6 +27,10 @@ class FacadesServiceProvider extends ServiceProvider
 
         $this->app->bind('productService', function () {
             return new ProductService();
+        });
+
+        $this->app->bind('notificationService', function () {
+            return new NotificationService();
         });
     }
 

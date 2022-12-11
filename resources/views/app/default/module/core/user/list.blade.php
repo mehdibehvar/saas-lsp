@@ -23,7 +23,7 @@
             <div class="content">
                 @foreach($users as $user)
                 {{--                active--}}
-                <div class="list-row active">
+                <div class="list-row">
                     <div class="content">
                         <div class="scrollable">
                             <img class="avatar lg" src="<?= app_asset_url('img/demo/avatar').'/'.FAKER('avatar') ?>" alt="{{ $user->real_name }}">
@@ -51,7 +51,7 @@
                         <a href="" class="row-icon btn-circle sm si-edit-3"></a>
                     </div>
 {{--                    active--}}
-                    <div class="footer active">
+                    <div class="footer">
                         <div class="card-inline table-responsive">
                             <table class="text-center">
                                 <caption>
@@ -100,7 +100,7 @@
                         </div>
                     </div>
 {{--                    active--}}
-                    <div class="footer active">
+                    <div class="footer">
                         <div class="card-inline row">
                             <div class="col-xl-2 col-md-3">
                                 <span class="card-title">نقش های فعلی</span>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 {{--                    active--}}
-                    <div class="footer active">
+                    <div class="footer">
                         <div class="card-inline row">
                             <div class="col-xl-2 col-md-3">
                                 <span class="card-title"><i class="si-info"></i> تایید شماره موبایل:</span>

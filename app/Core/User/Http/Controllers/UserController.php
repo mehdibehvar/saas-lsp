@@ -2,12 +2,19 @@
 
 namespace Core\User\Http\Controllers;
 
+use App\Core\User\Validators\CreateUserValidator;
+use App\Services\Facades\NotificationService;
+use App\Services\Notification\NotificationServiceType;
+use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use App\Services\User\UserService;
 use Core\Access\Entities\Role;
+use Core\User\Entities\User;
 use Core\User\Http\Filters\UsersFilter;
+use Core\User\Notifications\UserRegistrationEmailNotification;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
@@ -26,6 +33,33 @@ class UserController extends Controller
         $roles = Role::all();
 
         return app_view('module.core.user.list', compact('users', 'roles'));
+    }
+
+    public function create(Request $request)
+    {
+        $createUserValidator = CreateUserValidator::validateOrFail($request->all());
+
+        $generatedRandomPassword = User::generateRandomPassword();
+        $createdUser = User::create([
+            'real_name' => $createUserValidator->get('real_name'),
+            'mobile' => $createUserValidator->get('mobile'),
+            'email' => $createUserValidator->get('email'),
+            'code' => User::generateCode(),
+            'password' => Hash::make($generatedRandomPassword),
+        ]);
+
+        if (!$createdUser) {
+            return JsonResponse::unprocessableEntity('کاربر ایجاد نشد');
+        }
+
+        if ($createUserValidator->get('send_login_info')) {
+            NotificationService::setNotificationType(NotificationServiceType::Sms)->send($createdUser, new UserRegistrationEmailNotification([
+                'email' => $createdUser->email,
+                'password' => $generatedRandomPassword,
+            ]));
+        }
+
+        return JsonResponse::success('کاربر ایجاد شد');
     }
 
     public function loginAsAnotherUser(Request $request)
