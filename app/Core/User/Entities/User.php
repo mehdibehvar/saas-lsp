@@ -3,14 +3,15 @@
 namespace Core\User\Entities;
 
 use App\Utilities\Lang;
-use Core\User\Exceptions\Business\RoleApplicationException;
+use Core\Access\Entities\Role;
+use Core\Access\Exceptions\Business\RoleApplicationException;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\HasApiTokens;
-use Modules\Product\Entities\Product;
+use Modules\LMS\Entities\Product;
 use Core\User\Entities\Casts\PersonaMatch;
 use Modules\User\Enums\FunnelStatus;
 use Core\User\Entities\Casts\UserAnswers;
@@ -74,15 +75,6 @@ class User extends Authenticatable
         'user_answer' => UserAnswers::class,
     ];
 
-    protected static function newFactory()
-    {
-    }
-
-    public static function findByUsername(string $username): ?User
-    {
-        return self::where('user_login', $username)->first();
-    }
-
     public static function findByEmail(string $email): ?User
     {
         return self::where('email', $email)->first();
@@ -93,27 +85,6 @@ class User extends Authenticatable
         return self::where('mobile', $mobile)->first();
     }
 
-    public static function get_usermetas($user_id)
-    {
-        $metas = new \stdClass();
-        if (!$user_id)
-            return $metas;
-        $has_array_values = ['u_experience_items', 'teacher_demo_videos'];
-        foreach (get_user_meta($user_id) as $metakey => $metavalue) {
-            if (in_array($metakey, $has_array_values)) {
-                $value_arr = unserialize($metavalue[0]);
-                if ($value_arr) {
-                    $metas->{$metakey} = delete_empty_values($value_arr);
-                } else {
-                    $metas->{$metakey} = '';
-                }
-            } else {
-                $metas->{$metakey} = $metavalue[0] ?? '';
-            }
-        }
-        return $metas;
-    }
-
     public static function system(): User
     {
         return self::find(0);
@@ -121,36 +92,22 @@ class User extends Authenticatable
 
     public static function findByRole(...$roles)
     {
-        return get_users(['role__in' => $roles]);
+        return User::whereJsonContains('roles', $roles)->get();
     }
 
     public static function getTeachers($params = [])
     {
-        $args = array_merge($params, ['role__in' => ['teacher']]); // 'search_columns'=>['user_login','user_email','display_name']
-        $wp_teachers = get_users($args);
-        $ids = [];
-        foreach ($wp_teachers as $t)
-            $ids[] = $t->ID;
-
-        return self::whereIn('ID', $ids)->get();
+        return self::findByRole('teacher');
     }
 
-    public static function getCrmUsers($return_type = 'object')
+    public static function getCrmUsers()
     {
-        $users = User::findByRole(
+        return User::findByRole(
             'administrator',
             'crm_manager', 'crm_member', 'education_manager',
             'marketing_manager', 'marketing_agent', 'marketing_member',
             'support_manager', 'social_manager', 'teacher'
         );
-
-        if ($return_type == 'object')
-            return $users;
-
-        $ids = [];
-        foreach ($users as $u)
-            $ids[] = $u->ID;
-        return $ids;
     }
 
     /*Scopes*/
@@ -170,7 +127,7 @@ class User extends Authenticatable
         return $this->hasMany(Assessment::class);
     }
 
-    public function utm_log()
+    public function utmLog()
     {
         return $this->hasOne(UtmLog::class, 'entity_id')->where('entity', 'user');
     }
@@ -209,6 +166,11 @@ class User extends Authenticatable
     public function can($abilities, $arguments = [])
     {
         return in_array($abilities, $this->permissions);
+    }
+
+    public function isAManager(): bool
+    {
+        return $this->hasRole(['administrator', 'marketing_manager', 'marketing_agent', 'education_manager']);
     }
 
     public function updatePassword(string $newPassword)
@@ -362,15 +324,6 @@ class User extends Authenticatable
         return get_user_meta($this->getKey(), 'aff_id', true);
     }
 
-    public function getRolesNamesAttribute(): array
-    {
-        global $wp_roles;
-        $user_meta = get_userdata($this->getKey());
-        return array_map(function ($role) use ($wp_roles) {
-            return $wp_roles->role_names[$role];
-        }, $user_meta->roles);
-    }
-
     public function getRolesAttribute(): array
     {
         return json_decode($this->attributes['roles'] ?? '', true) ?? [];
@@ -405,10 +358,5 @@ class User extends Authenticatable
     private function getMetaAsArray(): array
     {
         return json_decode($this->attributes['meta'] ?? '', true) ?? [];
-    }
-
-    public function accessors(): Accessors
-    {
-        return new Accessors($this);
     }
 }

@@ -2,12 +2,13 @@
 
 namespace Modules\BPM\Http\Controllers\Workflow;
 
-use App\Services\User\UserService;
+use App\Core\User\Facades\UserService;
+use App\Services\ResponseFactory\WebResponse;
 use App\Utilities\ResponseFactory;
-use Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
+use Modules\BPM\DTOs\MyTasksDTO;
 use Modules\BPM\DTOs\NewSubTaskDTO;
 use Modules\BPM\DTOs\NewTaskDTO;
 use Modules\BPM\DTOs\UserInfo;
@@ -23,22 +24,20 @@ use Modules\BPM\Validators\Tasks\EditTasksValidator;
 use Modules\BPM\Validators\Tasks\NewTaskActionValidator;
 use Modules\BPM\Validators\Tasks\TransferTasksValidator;
 use Modules\BPM\Validators\VarValidator;
-use Modules\Product\Entities\Product;
 
 class TaskController extends Controller
 {
-    public function __construct(private Enrollment $enrollment, private Product $product)
+    public function __construct()
     {
-//        $this->userService->canWithForbiddenPage(['use_crm', 'manage_orders', 'manage_events', 'teacher', 'mentor']);
     }
 
     public function myTasks(Request $request)
     {
+        $currentUser = UserService::user();
+
         $tasksFilter = new TasksFilter();
 
         $showAll = ($request->get('all') == 1);
-        $currentUser = UserService::user();
-        $isManager = $currentUser->hasRole(['administrator', 'marketing_manager', 'marketing_agent', 'education_manager']);
 
         $orderBy = $showAll ? 'created_at' : 'next_action_date';
         if ($request->get('orderby'))
@@ -52,28 +51,16 @@ class TaskController extends Controller
 
         $tasksFilter->user($currentUser)
             ->orderBy($orderBy)
-            ->showTasks($showAll, $isManager)
+            ->showTasks($showAll, $currentUser->isAManager())
             ->search($request->get('s'))
             ->product($request->get('product_id'))
             ->failureReason($request->get('failure_reason'))
             ->source($request->get('source'))
-            ->owner($request->get('owner'), $isManager);
+            ->owner($request->get('owner'), $currentUser->isAManager());
 
-        $clonedQuery = $tasksFilter->cloneQuery();
-        $tasks = $tasksFilter->paginate(20);
-        $saleWorkflow = Workflow::find(1);
-        $wonTasksStat = $clonedQuery->selectRaw('count(*) total,sum(income) sumIncome')
-            ->where('workflow_id', $saleWorkflow->id)
-            ->where('workflow_state_id', $saleWorkflow->states()->where('position_status', WorkflowStatePositionStatusType::FINAL_SUCCESS)->first()->id)
-            ->first();
+        $myTasksDTO = new MyTasksDTO($tasksFilter);
 
-        $crmUsers = User::getCrmUsers();
-        $sources = Task::select('source')->distinct()->pluck('source')->toArray();
-        $owners = User::whereIn('id', Task::select('owner_id')->distinct()->pluck('owner_id')->toArray())->get();
-        $products = Product::courses()->get();
-        $workflows = Workflow::all();
-
-        return Web::theme('app.customers.workflow.my-tasks.index', compact('tasks', 'wonTasksStat', 'products', 'crmUsers', 'sources', 'owners', 'workflows'));
+        return WebResponse::appView('module.bpm.tasks.list', compact('myTasksDTO'));
     }
 
     public function newSubTask(Request $request)
@@ -82,7 +69,6 @@ class TaskController extends Controller
         if ($newSubTaskValidator->hasErrors()) {
             return $newSubTaskValidator->errors();
         }
-        /** @var NewSubTaskDTO $newSubTaskDTO*/
         $newSubTaskDTO = $newSubTaskValidator->allAsDTO();
 
         $creator = UserService::user();
@@ -169,8 +155,6 @@ class TaskController extends Controller
 
     public function delete(Request $request, Task $task)
     {
-        $this->userService->canWithForbiddenPage(['administrator', 'marketing_agent', 'marketing_manager']);
-
         $check = $request->get('check', 0);
         if (!$check) {
             return ResponseFactory::json('تیک تایید را بزنید', 400);

@@ -5,7 +5,7 @@ namespace Modules\BPM\Validators\Tasks;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Validator;
 use Modules\BPM\DTOs\NewSubTaskDTO;
-use Modules\BPM\Enums\SubTaskType;
+use Modules\BPM\Enums\EntranceChannelType;
 use Core\Contracts\EntityValidator;
 
 class NewTaskActionValidator extends EntityValidator
@@ -30,8 +30,8 @@ class NewTaskActionValidator extends EntityValidator
             return true;
         }
 
-        $subtaskType = $this->requestData['actionType'] ? SubTaskType::from($this->requestData['actionType']) : '';
-        if (!$subtaskType instanceof SubTaskType) {
+        $subtaskType = $this->requestData['actionType'] ? EntranceChannelType::from($this->requestData['actionType']) : '';
+        if (!$subtaskType instanceof EntranceChannelType) {
             $this->errors += ['شروع تماس نامعتبر است'];
             return true;
         }

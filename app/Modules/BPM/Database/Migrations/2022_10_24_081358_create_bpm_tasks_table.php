@@ -27,6 +27,7 @@ return new class extends Migration
             $table->unsignedTinyInteger('success_probability')->nullable();
             $table->json('meta')->nullable();
             $table->json('vars')->nullable();
+            $table->unsignedBigInteger('income')->nullable();
             $table->json('waiting_for')->nullable();
             $table->unsignedInteger('user_id')->nullable();
             $table->string('full_name', 128)->nullable();

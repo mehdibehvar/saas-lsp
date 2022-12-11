@@ -13,7 +13,7 @@ use Modules\BPM\DTOs\UserInfo;
 use Modules\BPM\Entities\SubTask;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Enums\SubTaskType;
+use Modules\BPM\Enums\EntranceChannelType;
 use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Validators\ActionsValidator;
 
@@ -37,7 +37,7 @@ class SubTaskController extends Controller
 
         $action = SubTask::new(
             $task,
-            SubTaskType::from($actionsValidator->get('actionType')),
+            EntranceChannelType::from($actionsValidator->get('actionType')),
             $owner->id,
             $actionsValidator->get('result'),
             Carbon::parse($actionsValidator->get('next_action_date'))

@@ -1,0 +1,102 @@
+<?php
+
+namespace Modules\BPM\DTOs;
+
+use Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Modules\BPM\Entities\Task;
+use Modules\BPM\Entities\Workflow\Workflow;
+use Modules\BPM\Enums\EntranceChannelType;
+use Modules\BPM\Enums\TaskPriority;
+use Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use Modules\BPM\Http\Filters\TasksFilter;
+use Modules\LMS\Facades\ProductService;
+
+class MyTasksDTO
+{
+    private array $taskSources;
+    private Task $wonTasksStatistics;
+    private Collection $crmUsers;
+    private ?Collection $courses;
+    private Collection $workflows;
+    private LengthAwarePaginator $tasks;
+    private Collection $owners;
+
+    public function __construct(private readonly TasksFilter $tasksFilter)
+    {
+        $this->gatherData();
+    }
+
+    public function tasks(): LengthAwarePaginator
+    {
+        return $this->tasks;
+    }
+
+    public function wonTasksStatistics(): Task
+    {
+        return $this->wonTasksStatistics;
+    }
+
+    public function crmUsers(): Collection
+    {
+        return $this->crmUsers;
+    }
+
+    public function taskSources(): array
+    {
+        return $this->taskSources;
+    }
+
+    public function workflows(): Collection
+    {
+        return $this->workflows;
+    }
+
+    public function courses(): ?Collection
+    {
+        return $this->courses;
+    }
+
+    public function owners(): Collection
+    {
+        return $this->owners;
+    }
+
+    public function taskPriorities(): array
+    {
+        return TaskPriority::cases();
+    }
+
+    public function entranceChannels(): array
+    {
+        return EntranceChannelType::cases();
+    }
+
+    private function gatherData(): void
+    {
+        $clonedQuery = $this->tasksFilter->cloneQuery();
+
+        $this->tasks = Task::paginate(20); // $tasksFilter->paginate(20);
+
+        $saleWorkflow = Workflow::find(1);
+
+        $this->wonTasksStatistics = $clonedQuery->selectRaw('count(*) total,sum(income) sumIncome')
+            ->where('workflow_id', $saleWorkflow->id)
+            ->where('workflow_state_id', $saleWorkflow->states()->where('position_status', WorkflowStatePositionStatusType::FINAL_SUCCESS)->first()->id)
+            ->first();
+
+        $this->crmUsers = User::getCrmUsers();
+
+        $this->taskSources = Task::select('source')
+            ->distinct()
+            ->pluck('source')
+            ->toArray();
+
+        $this->owners = User::whereIn('id', Task::select('owner_id')->distinct()->pluck('owner_id')->toArray())->get();
+
+        $this->courses = ProductService::courses();
+
+        $this->workflows = Workflow::all();
+    }
+}

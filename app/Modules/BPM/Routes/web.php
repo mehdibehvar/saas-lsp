@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\BPM\Http\Controllers\Workflow\WorkflowController;
+use Modules\BPM\Http\Controllers\Workflow\TaskController;
 
 //Route::prefix('form')->group(function () {
 //    Route::get('links', [FrontWorkflowController::class, 'formLinks']);
@@ -23,11 +24,8 @@ use Modules\BPM\Http\Controllers\Workflow\WorkflowController;
 //    });
 //});
 
-
-Route::prefix('app/bpm/task')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.bpm.tasks.list');
-    })->name('bpm.task.list');
+Route::prefix('app/bpm/task')->group(function (){
+    Route::get('list', [TaskController::class, 'myTasks'])->name('bpm.task.list');
 });
 
 Route::prefix('app/bpm/workflow')->group(function () {

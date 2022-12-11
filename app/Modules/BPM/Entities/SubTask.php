@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
-use Modules\BPM\Enums\SubTaskType;
+use Modules\BPM\Enums\EntranceChannelType;
 use Modules\User\Entities\User;
 
 class SubTask extends Model
@@ -16,7 +16,7 @@ class SubTask extends Model
     protected $dates = ['next_action_date'];
     protected $table = 'bpm_actions';
     protected $casts = [
-        'type' => SubTaskType::class,
+        'type' => EntranceChannelType::class,
         'is_done' => 'boolean',
     ];
 
@@ -25,7 +25,7 @@ class SubTask extends Model
 
     }
 
-    public static function new( $task, SubTaskType $subTaskType,int $owner_id,string $result,?Carbon $nextActionDate): SubTask
+    public static function new($task, EntranceChannelType $subTaskType, int $owner_id, string $result, ?Carbon $nextActionDate): SubTask
     {
         $action = new self;
         $action->crm_task_id = $task->getKey();

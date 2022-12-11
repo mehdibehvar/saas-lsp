@@ -20,7 +20,7 @@ class UserController extends Controller
 
         $users = $usersFilter
             ->role($request->get('role'))
-            ->search($request->get('search-keyword'))
+            ->search($request->get('s'))
             ->paginate($paginatePerPage);
 
         $roles = Role::all();

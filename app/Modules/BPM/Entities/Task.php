@@ -3,6 +3,7 @@
 namespace Modules\BPM\Entities;
 
 use App\Utilities\DateTime;
+use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -15,13 +16,12 @@ use Modules\BPM\Entities\Workflow\Actions;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\FailureReason;
+use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\SuccessProbability;
 use Modules\BPM\Enums\TaskPriority;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Listeners\ActionDispatcher;
-use Modules\Product\Entities\Product;
-use Modules\User\Entities\User;
-use SebastianBergmann\CodeCoverage\Report\Xml\Source;
+use Modules\LMS\Entities\Product;
 
 /**
  * @property-read   int id
@@ -60,10 +60,6 @@ class Task extends Model
 {
     use HasFactory;
 
-    protected static function newFactory()
-    {
-    }
-
     protected $guarded = [];
     protected $dates = ['last_action_date', 'next_action_date', 'paid_at'];
     public $table = 'bpm_tasks';
@@ -75,6 +71,7 @@ class Task extends Model
         'workflow_final_status' => WorkflowStatePositionStatusType::class,
     ];
 
+    /*Functions*/
     public static function new(NewTaskDTO $newTaskDTO): self
     {
         $newTask = new self;
@@ -94,7 +91,6 @@ class Task extends Model
         return $newTask;
     }
 
-    /*Functions*/
     public static function alreadyExists($product_id, User $user, Workflow $workflow = null)
     {
         if (is_null($workflow))

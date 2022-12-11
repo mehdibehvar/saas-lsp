@@ -3,7 +3,7 @@
 namespace Modules\BPM\DTOs;
 
 use Illuminate\Support\Carbon;
-use Modules\BPM\Enums\SubTaskType;
+use Modules\BPM\Enums\EntranceChannelType;
 
 class NewSubTaskDTO
 {
@@ -11,7 +11,7 @@ class NewSubTaskDTO
     private string $mobile;
     private string $email;
     private array $owner;
-    private SubTaskType|string $subTaskType;
+    private EntranceChannelType|string $subTaskType;
     private array $productIDs;
     private Carbon $nextActionDate;
     private string $result;
@@ -24,7 +24,7 @@ class NewSubTaskDTO
         $newSubTaskDTO->mobile = $data['mobile'];
         $newSubTaskDTO->email = $data['email'];
         $newSubTaskDTO->owner = $data['owner'];
-        $newSubTaskDTO->subTaskType = SubTaskType::tryFrom($data['subTaskType']) ?? '';
+        $newSubTaskDTO->subTaskType = EntranceChannelType::tryFrom($data['subTaskType']) ?? '';
         $newSubTaskDTO->productIDs = $data['productIDs'];
         $newSubTaskDTO->nextActionDate = Carbon::parse($data['new_action_date']);
         $newSubTaskDTO->result = $data['result'];
@@ -48,7 +48,7 @@ class NewSubTaskDTO
         return $this->email;
     }
 
-    public function getSubTaskType(): SubTaskType|string
+    public function getSubTaskType(): EntranceChannelType|string
     {
         return $this->subTaskType;
     }
