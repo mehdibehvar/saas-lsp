@@ -9,7 +9,6 @@ use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Modules\CMS\Enums\PostStatus;
 use Modules\CMS\Enums\PostType;
 
@@ -40,38 +39,30 @@ class Post extends Model
         return $this->belongsTo(User::class, 'author_id');
     }
 
-    public function createdAtInPersian(): Attribute
+    public function getCreatedAtInPersianAttribute(): string
     {
         $createdAtInPersian = verta($this->attributes['created_at']);
         $day = Lang::toPersian($createdAtInPersian->format('%d'));
         $month = $createdAtInPersian->format('%B');
         $year = Lang::toPersian($createdAtInPersian->format('%Y'));
 
-        return Attribute::make(
-            get: fn() => sprintf("%s %s %s", $day, $month, $year)
-        );
+        return sprintf("%s %s %s", $day, $month, $year);
     }
 
-    public function totalComments(): Attribute
+    public function getTotalCommentsAttribute(): string
     {
-        return Attribute::make(
-            get: fn() => Lang::toPersian($this->comments->count())
-        );
+        return Lang::toPersian($this->comments->count());
     }
 
-    public function postStatusInPersian(): Attribute
+    public function getPostStatusInPersianAttribute(): string
     {
         $status = $this->attributes['status'];
-        return Attribute::make(
-            get: fn() => PostStatus::list()[$status]
-        );
+        return PostStatus::list()[$status];
     }
 
-    public function postTypeInPersian(): Attribute
+    public function getPostTypeInPersianAttribute(): string
     {
         $type = $this->attributes['type'];
-        return Attribute::make(
-            get: fn() => PostType::list()[$type]
-        );
+        return PostType::list()[$type];
     }
 }
