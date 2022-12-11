@@ -420,8 +420,8 @@ function routes()
         "داشبورد (هسته)" => array(
             ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core.user.list')],
             ["icon" => "si-shield-r", "title" => "نقش ها", "url" => route('core.role.list')],
-            ["icon" => "si-folder-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category'])],
-            ["icon" => "si-folder-r", "title" => "برچسب ها", "url" => route('core.term.list', ['type' => 'tag'])],
+            ["icon" => "si-share-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category'])],
+            ["icon" => "si-tag-2-r", "title" => "برچسب ها", "url" => route('core.term.list', ['type' => 'tag'])],
             ["icon" => "si-folder-r", "title" => "فایل منیجر", "url" => route('core.file.manager.list')],
             ["icon" => "si-webcam-r", "title" => "جلسات (رویدادها)", "url" => route('core.event.list')],
             ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core.persona.list')],
@@ -432,10 +432,10 @@ function routes()
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting')]
         ),
         "وبلاگ" => array(
-            ["icon" => "", "title" => "مقالات", "url" => route('cms.post.list')],
-            ["icon" => "", "title" => "برگه ها", "url" => route('cms.post.list', ['type' => 'page'])],
-            ["icon" => "", "title" => "تقویم محتوا", "url" => route('cms.post.list', ['type' => 'calendar'])],
-            ["icon" => "", "title" => "نظرات", "url" => route('core.comment.list', ['et' => 'post'])],
+            ["icon" => "si-chart-bar-r", "title" => "مقالات", "url" => route('cms.post.list')],
+            ["icon" => " si-note-text-r", "title" => "برگه ها", "url" => route('cms.post.list', ['type' => 'page'])],
+            ["icon" => "si-calendar-note-r", "title" => "تقویم محتوا", "url" => route('cms.post.list', ['type' => 'calendar'])],
+            ["icon" => "si-comment-text-r", "title" => "نظرات", "url" => route('core.comment.list', ['et' => 'post'])],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('cms.reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('cms.setting')]
         ),

@@ -12,6 +12,8 @@ class CreatePostDTO
     private string $slug;
     private PostType|string $type;
     private array $categories;
+    private array $tags;
+    private array $mainCategory;
     private array $persona_ids;
     private Carbon $deadline;
     private array|string $author_id;
@@ -24,6 +26,8 @@ class CreatePostDTO
         $newCreatePostDTO->slug = $data['slug'];
         $newCreatePostDTO->type = PostType::tryFrom($data['type']) ?? '';
         $newCreatePostDTO->categories = $data['categories'];
+        $newCreatePostDTO->tags = $data['tags'];
+        $newCreatePostDTO->mainCategory = $data['main_category'];
         $newCreatePostDTO->persona_ids = $data['persona_ids'];
         $newCreatePostDTO->deadline = Carbon::parse($data['deadline']);
         $newCreatePostDTO->author_id = $data['author_id'];
@@ -47,6 +51,16 @@ class CreatePostDTO
     public function getCategories(): array
     {
         return $this->categories;
+    }
+
+    public function getTags(): array
+    {
+        return $this->tags;
+    }
+
+    public function getMainCategory(): string
+    {
+        return $this->mainCategory[0];
     }
 
     public function getTitle(): string
@@ -76,7 +90,6 @@ class CreatePostDTO
     {
         return $this->deadline;
     }
-
 
     public function getAuthorId(): array|string
     {

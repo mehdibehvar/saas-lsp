@@ -26,7 +26,7 @@ class Post extends Model
 
     public function terms()
     {
-        return $this->morphToMany(Term::class, 'entity', 'termmables');
+        return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
     }
 
     public function comments()
@@ -64,5 +64,10 @@ class Post extends Model
     {
         $type = $this->attributes['type'];
         return PostType::list()[$type];
+    }
+
+    public function getMainCategoryAttribute()
+    {
+        return $this->terms->where('pivot.is_main', true)->first() ?? null;
     }
 }

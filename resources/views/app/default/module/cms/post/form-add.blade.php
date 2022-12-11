@@ -41,11 +41,33 @@
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
+                                    <label>برچسب ها</label>
+                                    <select name="tags" class="select-js-tag">
+                                        @foreach($tags as $tag)
+                                            <option value="{{ $tag->id }}"
+                                                    @if(!empty(old('tag')) && in_array($tag, old('tag'))) selected="selected" @endif>{{ $tag->name_fa }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="input-group">
                                     <label>دسته‌بندی</label>
                                     <select name="categories" class="select-js-category">
                                         @foreach($categories as $category)
                                             <option value="{{ $category->id }}"
-                                                    @if(!empty(old('category')) && in_array($category,old('category'))) selected="selected" @endif>{{ $category->name_fa }}</option>
+                                                    @if(!empty(old('category')) && in_array($category->id,old('category'))) selected="selected" @endif>{{ $category->name_fa }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="input-group">
+                                    <label>دسته‌بندی اصلی</label>
+                                    <select name="main_category" class="select-js-main-category">
+                                        @foreach($categories as $category)
+                                            <option value="{{ $category->id }}"
+                                                    @if(!empty(old('main_category')) && in_array($category->id,old('main_category'))) selected="selected" @endif>{{ $category->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -115,6 +137,15 @@
             cls: 'select-js w-100',
         });
         $('.select-js-author').magicSuggest({
+            placeholder: 'انتخاب کنید ...',
+            cls: 'select-js w-100',
+            maxSelection: 1
+        });
+        $('.select-js-tag').magicSuggest({
+            placeholder: 'انتخاب کنید ...',
+            cls: 'select-js w-100',
+        });
+        $('.select-js-main-category').magicSuggest({
             placeholder: 'انتخاب کنید ...',
             cls: 'select-js w-100',
             maxSelection: 1

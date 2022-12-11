@@ -17,7 +17,7 @@
         </div>
         <div class="list-col sm">
             <a href="#" class="subtitle text-primary-dark">
-                <?= FAKER('cat_fa') ?>
+                {{ $post->mainCategory->name_fa ?? '-' }}
             </a>
         </div>
         <div class="list-col sm">
