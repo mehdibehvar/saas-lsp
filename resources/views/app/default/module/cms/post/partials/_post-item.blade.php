@@ -25,7 +25,8 @@
         </div>
         <div class="list-col xs align-items-center">
             @if($post->totalComments != '۰')
-                <a href="#" class="badge-message">{{ $post->totalComments }}</a>
+                <a href="{{ route('core.comment.list', ['et' => 'post', 'ei' => $post->id]) }}"
+                   class="badge-message">{{ $post->totalComments }}</a>
             @else
                 -
             @endif

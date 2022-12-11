@@ -21,12 +21,6 @@ Route::prefix('app/cms/post')->name('cms.post.')->group(function () {
     Route::get('{post}/edit', [\Modules\CMS\Http\Controllers\PostController::class, 'edit'])->name('edit');
 });
 
-Route::prefix('app/cms/comment')->name('cms.comment.')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.cms.comment.list');
-    })->name('list');
-});
-
 Route::prefix('app/cms')->name('cms.')->group(function () {
     Route::get('reports', function () {
         return app_view('module.cms.reports');
