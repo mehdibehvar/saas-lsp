@@ -45,7 +45,7 @@
                                 <small class="subtitle">google</small>
                             </div>
                         </div>
-                        <a href="" class="row-icon btn-circle sm si-user-arrow-right" title="ورود به اکانت {{ $user->real_name }}"></a>
+                        <a href="{{ route('core.user.login-as', $user->id) }}" class="row-icon btn-circle sm si-user-arrow-right" title="ورود به اکانت {{ $user->real_name }}"></a>
                         <a href="" class="row-icon active btn-circle sm si-credit-card"></a>
                         <a href="" class="row-icon btn-circle sm si-shield-check"></a>
                         <a href="" class="row-icon btn-circle sm si-edit-3"></a>

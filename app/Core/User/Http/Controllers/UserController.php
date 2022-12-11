@@ -2,16 +2,16 @@
 
 namespace Core\User\Http\Controllers;
 
+use App\Core\User\Facades\UserService;
 use App\Core\User\Validators\CreateUserValidator;
 use App\Services\Facades\NotificationService;
 use App\Services\Notification\NotificationServiceType;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
-use App\Services\User\UserService;
 use Core\Access\Entities\Role;
 use Core\User\Entities\User;
 use Core\User\Http\Filters\UsersFilter;
-use Core\User\Notifications\UserRegistrationEmailNotification;
+use Core\User\Notifications\UserRegistrationSMSNotification;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Hash;
@@ -20,6 +20,7 @@ class UserController extends Controller
 {
     public function list(Request $request)
     {
+//        UserService::loginUsingId(5);
         $usersFilter = new UsersFilter();
 //        $usersFilter->with(['enrollments.product']);
 
@@ -53,7 +54,7 @@ class UserController extends Controller
         }
 
         if ($createUserValidator->get('send_login_info')) {
-            NotificationService::setNotificationType(NotificationServiceType::Sms)->send($createdUser, new UserRegistrationEmailNotification([
+            NotificationService::setNotificationType(NotificationServiceType::Sms)->send($createdUser, new UserRegistrationSMSNotification([
                 'email' => $createdUser->email,
                 'password' => $generatedRandomPassword,
             ]));
@@ -62,23 +63,28 @@ class UserController extends Controller
         return JsonResponse::success('کاربر ایجاد شد');
     }
 
-    public function loginAsAnotherUser(Request $request)
+    public function loginAsAnotherUser(Request $request, User $user)
     {
-        session('current_user', UserService::user()->id);
+        if (!UserService::user()) {
+            return WebResponse::redirectFailed(route('auth.login'));
+        }
+        session()->put('login_as_yourself', UserService::user()->id);
 
         UserService::logout();
 
-        UserService::loginUsingId($request->id);
+        UserService::loginUsingId($user->id);
 
         return WebResponse::redirect('core.user.list');
     }
 
     public function loginAsYourself(Request $request)
     {
-        if (session()->exists('current_user')) {
+        if (session()->has('login_as_yourself')) {
             UserService::logout();
 
-            UserService::loginUsingId($request->id);
+            UserService::loginUsingId(session()->get('login_as_yourself'));
+
+            session()->forget('login_as_yourself');
         }
 
         return WebResponse::redirect('core.user.list');
