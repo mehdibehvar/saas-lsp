@@ -22,7 +22,7 @@
         </div>
         <div class="col-md-6 col-sm-6">
             <div class="input textarea">
-                <textarea name="validation" class="ltr"></textarea>
+                <textarea name="validation" class="ltr" placeholder="required|fullname|numeric|in:1,2|email|mobile|string|datetime"></textarea>
                 <label>نقش های اعتبار سنجی</label>
             </div>
         </div>

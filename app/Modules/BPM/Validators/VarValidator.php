@@ -15,7 +15,6 @@ class VarValidator extends EntityValidator
         'numeric',
         'mobile',
         'fullname',
-        'mobile',
         'string',
         'datetime',
     ];

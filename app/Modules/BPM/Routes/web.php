@@ -35,11 +35,11 @@ Route::prefix('app/bpm/workflow')->group(function () {
     Route::get('add', [WorkflowController::class, 'addForm'])->name('bpm.workflow.add-form');
     Route::post('add', [WorkflowController::class, 'save'])->name('bpm.workflow.save');
     Route::get('{workflow:id}/edit', [WorkflowController::class, 'editForm'])->name('bpm.workflow.edit');
+    Route::post('{workflow:id}/state', [WorkflowController::class, 'saveWorkflowState'])->name('bpm.workflow.state.save');
 });
 
 Route::prefix('app/bpm/vars')->group(function () {
     Route::post('{workflow}/add', [WorkflowController::class, 'addVar'])->name('bpm.workflow.var.save');
-    Route::get('{workflow}', [WorkflowController::class, 'getVars'])->name('');
 });
 
 Route::prefix('app/bpm')->group(function () {

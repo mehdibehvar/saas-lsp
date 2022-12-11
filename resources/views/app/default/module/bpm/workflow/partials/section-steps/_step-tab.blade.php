@@ -1,4 +1,8 @@
-<div class="col-lg-9">
+<form class="col-lg-9" method="post" action="{{ route('bpm.workflow.state.save', $workflow->id) }}">
+ {{--   @csrf
+    @if($errors->any())
+        @dd($errors->all());
+        @endif--}}
     <div class="row align-items-center padding bg-secondary-3">
         <div class="col-md-4">
             <div class="input">
@@ -37,7 +41,7 @@
         </div>
         <div class="col-md-6">
             <div class="input ltr">
-                <input type="text" name="class_classes">
+                <input type="text" name="css_classes">
                 <label>css classes</label>
             </div>
         </div>
@@ -54,7 +58,7 @@
         </div>
         <div class="col-md-4">
             <label>
-                <input type="checkbox" class="switch">
+                <input type="checkbox" name="is_active" class="switch">
                 فرایند فعال / غیرفعال باشد
             </label>
         </div>
@@ -145,4 +149,4 @@
             <?php endfor; ?>
         </div>
     </div>
-</div>
+</form>

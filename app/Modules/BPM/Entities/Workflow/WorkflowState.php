@@ -25,6 +25,7 @@ class WorkflowState extends Model
     use HasFactory;
 
     public $table = 'bpm_workflow_states';
+    protected $guarded = [];
 
     protected $casts = [
         'position_status' => WorkflowStatePositionStatusType::class,

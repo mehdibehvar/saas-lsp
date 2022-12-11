@@ -14,6 +14,7 @@ use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Http\Filters\WorkflowsFilter;
 use Modules\BPM\Validators\VarValidator;
 use Modules\BPM\Validators\Workflow\CreateActionValidator;
+use Modules\BPM\Validators\Workflow\CreateWorkflowStateValidator;
 use Modules\BPM\Validators\Workflow\CreateWorkflowValidator;
 
 class WorkflowController extends Controller
@@ -64,6 +65,28 @@ class WorkflowController extends Controller
         return WebResponse::appView('module.bpm.workflow.form-edit', compact('workflow', 'roles', 'workflowStatePositionStatuses'));
     }
 
+    public function saveWorkflowState(Request $request, Workflow $workflow)
+    {
+        $createWorkflowStateValidator = CreateWorkflowStateValidator::validateOrFail($request->all());
+
+        $createdWorkflowState = $workflow->states()->create([
+            'name_en' => $createWorkflowStateValidator->get('name_en'),
+            'name_fa' => $createWorkflowStateValidator->get('name_fa'),
+            'color' => $createWorkflowStateValidator->get('color'),
+            'icon' => implode(',',$createWorkflowStateValidator->get('icon')),
+            'allowed_owners' => json_encode($createWorkflowStateValidator->get('allowed_roles')),
+            'position_status' => $createWorkflowStateValidator->get('position_status')[0],
+            'css_classes' => $createWorkflowStateValidator->get('css_classes'),
+            'is_active' => $createWorkflowStateValidator->get('is_active') == 'on',
+        ]);
+
+        if(! $createdWorkflowState){
+            return JsonResponse::unprocessableEntity('مرحله فرایند ایجاد نشد');
+        }
+
+        return JsonResponse::success('مرحله فرایند ایجاد شد');
+    }
+
     public function createAction(Request $request, WorkflowState $workflowState)
     {
         $createActionValidator = CreateActionValidator::fromRequest($request->all());
@@ -100,10 +123,5 @@ class WorkflowController extends Controller
         }
 
         return JsonResponse::success('متغیر ایجاد شد');
-    }
-
-    public function getVars(Request $request, Workflow $workflow)
-    {
-
     }
 }
