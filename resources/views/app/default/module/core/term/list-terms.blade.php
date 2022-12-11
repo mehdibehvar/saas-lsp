@@ -22,7 +22,7 @@
             @include('AppComponent::mini-pagination')
         </div>
     </div>
-    @relativeInclude('partials._form-add-category')
+    @relativeInclude('partials._form-add-term')
     <div class="row mx-0">
         <div class="col overflow-x-scroll px-0">
             <div class="list-row head">
@@ -45,8 +45,8 @@
                     </div>
                 </div>
             </div>
-            @foreach ($paginateCategories as $category)
-                @relativeInclude('partials._category-item', ['categories' => $category])
+            @foreach ($paginateTerms as $term)
+                @relativeInclude('partials._term-item', ['term' => $term])
             @endforeach
         </div>
     </div>

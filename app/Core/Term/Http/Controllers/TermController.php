@@ -2,6 +2,7 @@
 
 namespace Core\Term\Http\Controllers;
 
+use App\Core\Term\Validators\CreateTermValidator;
 use Core\Term\Entities\Term;
 use Core\Term\Enums\TermType;
 use Core\Term\Http\Filters\TermFilter;
@@ -12,21 +13,29 @@ class TermController extends Controller
 {
     public function list(Request $request)
     {
-        $paginateCategories = (new TermFilter)
-            ->byType(TermType::Category->value)
+        $paginateTerms = (new TermFilter)
+            ->byType($request->get('type'))
             ->search($request->get('s'))
             ->with(['posts', 'term'])
             ->latest()
             ->paginate();
 
-        $paginateTags = (new TermFilter)
-            ->byType(TermType::Tag->value)
-            ->search($request->get('s'))
-            ->with(['posts', 'term'])
+        $allTerms = (new TermFilter)
+            ->select(['id', 'name_en', 'name_fa', 'type'])
+            ->byType($request->get('type'))
             ->latest()
-            ->paginate();
+            ->get();
 
-        $allTerms = Term::select(['id', 'name_en', 'name_fa', 'type'])->latest()->get();
-        return app_view('module.core.term.list', compact('paginateCategories', 'paginateTags', 'allTerms'));
+        return app_view('module.core.term.list', compact('paginateTerms', 'allTerms'));
+    }
+
+    public function create(Request $request)
+    {
+        $createTermValidator = CreateTermValidator::validateOrFail($request->all())->all();
+        $createTermValidator['is_tech'] = (bool)($createTermValidator['is_tech'] ?? false);
+        $createTermValidator['meta'] = json_encode([]); // TODO complete this later
+
+        $result = Term::create($createTermValidator);
+        return redirect()->route('core.term.list', ['type' => $createTermValidator['type']]);
     }
 }

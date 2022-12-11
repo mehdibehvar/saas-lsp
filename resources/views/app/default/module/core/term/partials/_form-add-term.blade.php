@@ -1,6 +1,6 @@
-<form method="post" action="{{ route('core.tag.create') }}" class="list-row-simple collapse collapsed">
+<form method="post" action="{{ route('core.term.create') }}" class="list-row-simple collapse collapsed">
     @csrf
-    <input type="hidden" name="type" value="tag">
+    <input type="hidden" name="type" value="{{ request()->get('type') ?? ''}}">
     <div class="row align-items-center">
         <div class="col-md-3 col-sm-6">
             <div class="input">
@@ -10,23 +10,23 @@
         </div>
         <div class="col-md-3 col-sm-6">
             <div class="input ltr">
-                <input type="text" name="name_en" class="ltr">
+                <input type="text" name="name_en">
                 <label>english name</label>
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
             <div class="input ltr">
-                <input type="text" name="slug" class="ltr">
+                <input type="text" name="slug">
                 <label>slug</label>
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
             <div class="input-group">
-                <label>تگ</label>
+                <label>انتخاب والد</label>
                 <select name="parent_id" id="">
-                    <option value="">تگ پدر</option>
-                    @foreach($allTerms->where('type','tag') as $tag)
-                        <option value="{{ $tag->id }}">{{ $tag->name_fa }} - {{ $tag->name_en }}</option>
+                    <option value="">پدر</option>
+                    @foreach($allTerms as $term)
+                        <option value="{{ $term->id }}">{{ $term->name_fa }} - {{ $term->name_en }}</option>
                     @endforeach
                 </select>
             </div>
@@ -34,7 +34,7 @@
         <div class="col-md-6 col-12">
             <div class="input textarea">
                 <textarea name="content" id=""></textarea>
-                <label>توضیحات دسته بندی</label>
+                <label>توضیحات</label>
             </div>
         </div>
         <div class="col-md-3 col-7">

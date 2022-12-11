@@ -5,6 +5,8 @@ namespace Modules\CMS\Http\Filters;
 use Core\Contracts\EntityFilter;
 use Modules\CMS\Entities\Post;
 use Illuminate\Database\Eloquent\Builder;
+use Modules\CMS\Enums\PostStatus;
+use Modules\CMS\Enums\PostType;
 
 class PostFilter extends EntityFilter
 {
@@ -34,14 +36,14 @@ class PostFilter extends EntityFilter
 
     public function byType(string $type = null): static
     {
-        if (!is_null($type))
+        if (!is_null($type) and !is_null(PostType::tryFrom($type)))
             $this->query->where('type', $type);
         return $this;
     }
 
     public function byStatus(string $status = null): static
     {
-        if (!is_null($status))
+        if (!is_null($status) and !is_null(PostStatus::tryFrom($status)))
             $this->query->where('status', $status);
         return $this;
     }

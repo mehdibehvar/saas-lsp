@@ -2,7 +2,7 @@
     <div class="content">
         <input type="checkbox" name="" class="ms-4">
         <div class="list-col flex-grow-1">
-            <a href="#" class="title">{{ $tag->name_fa }}</a>
+            <a href="#" class="title">{{ $term->name_fa }}</a>
             <div class="options ha-show">
                 <a href="#">ویرایش</a>
                 <a class="text-danger-dark" href="#">زباله‌دان</a>
@@ -10,16 +10,16 @@
             </div>
         </div>
         <div class="list-col flex-grow-1">
-            <span class="subtitle">{{ $tag->content }}</span>
+            <span class="subtitle">{{ $term->content }}</span>
         </div>
         <div class="list-col md align-items-center">
-            <span class="subtitle">{{ $tag->slug }}</span>
+            <span class="subtitle">{{ $term->slug }}</span>
         </div>
         <div class="list-col sm">
-            <a href="#" class="subtitle">{{ $tag->term->name_fa ?? 'ندارد' }}</a>
+            <a href="#" class="subtitle">{{ $term->term->name_fa ?? 'ندارد' }}</a>
         </div>
         <div class="list-col xs align-items-center">
-            <a href="#" class="badge-message after-none">{{ $tag->posts->count() }}</a>
+            <a href="#" class="badge-message after-none">{{ \App\Utilities\Lang::toPersian($term->posts->count()) }}</a>
         </div>
     </div>
 </div>
