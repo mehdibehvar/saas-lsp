@@ -19,6 +19,4 @@ abstract class ShortenerApi
             'Accept' => 'application/json',
         ];
     }
-
-    abstract public function all();
 }
