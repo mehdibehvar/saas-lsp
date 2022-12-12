@@ -10,7 +10,6 @@ use Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\DTOs\MyTasksDTO;
-use Modules\BPM\DTOs\UserInfo;
 use Modules\BPM\Entities\SubTask;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\Workflow;
@@ -33,11 +32,11 @@ class TaskController extends Controller
 
         $tasksFilter = new TasksFilter();
 
-        $showAll = ($request->get('all') == 1);
+        /*$showAll = ($request->get('all') == 1);
         $orderBy = $showAll ? 'created_at' : 'next_action_date';
 
         if ($request->get('orderby'))
-            $orderBy = $request->get('orderby');
+            $orderBy = $request->get('orderby');*/
 
         # workflow & state filter
         if (str_contains($request->get('workflow_state') ?? '', ':')) {
@@ -46,8 +45,8 @@ class TaskController extends Controller
         }
 
         $tasksFilter->user($currentUser)
-            ->orderBy($orderBy)
-            ->showTasks($showAll, $currentUser->isAManager())
+            ->orderBy('created_at')
+            ->showTasks(true, $currentUser->isAManager())
             ->search($request->get('s'))
             ->product($request->get('product_id'))
             ->failureReason($request->get('failure_reason'))
@@ -65,11 +64,11 @@ class TaskController extends Controller
 
         /** @var User $creator */
         $creator = UserService::user();
-        $user = UserService::findByMobileAndEmail($addSubTaskValidator->get('mobile'), $addSubTaskValidator->get('email'));
+        $user = UserService::find($addSubTaskValidator->get('user_id'));
 
         $entranceChannelType = EntranceChannelType::from($addSubTaskValidator->get('entrance_channel_type'));
         $saleWorkflow = Workflow::sale();
-        $productId = $addSubTaskValidator->get('product_id')[0];
+        $productId = $addSubTaskValidator->get('product_id')[0] ?? 1;
 
         $oldTask = Task::alreadyExists($productId, $user, $saleWorkflow);
         if ($oldTask) {
@@ -81,7 +80,7 @@ class TaskController extends Controller
             Source::Manual,
             $productId,
             $creator->id,
-            $addSubTaskValidator->get('owner_id'),
+            $addSubTaskValidator->get('refer_to'),
             $saleWorkflow,
             $saleWorkflow->states()->where('position_status', WorkflowStatePositionStatusType::START)->first()
         );

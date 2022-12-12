@@ -11,15 +11,13 @@ class NewTaskActionValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'product_id' => 'required',
-            'owner_id' => 'required|numeric',
-            'workflow_id' => 'required|numeric',
+            'user_id' => 'required|numeric|exists:users,id',
+            'product_id' => 'nullable', //TODO: must be required
+            'refer_to' => 'required|numeric',
             'entrance_channel_type' => 'nullable|string',
-            'full_name' => 'required|fullName',
-            'mobile' => 'required|mobile',
-            'email' => 'required|email',
+            'private_plan' => 'nullable',
             'result' => 'required|string|min:10',
-            'need_tracking' => 'nullable|date',
+            'need_tracking' => 'nullable',
             'next_action_date' => 'required_without:need_tracking|datetime',
             'failure_reason' => 'required_without:need_tracking|string',
         ];

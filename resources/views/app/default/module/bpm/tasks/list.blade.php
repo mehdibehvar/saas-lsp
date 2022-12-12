@@ -1,9 +1,9 @@
 @extends('app.default.layout.base')
 @section('title', 'کارهای من')
 @section('content')
-{{--    @if($errors->any())
+    @if($errors->any())
         @dd($errors->all())
-    @endif--}}
+    @endif
     <div class="dash-content">
         <section>
             <div class="header row align-items-start">
@@ -37,9 +37,9 @@
                 </div>
                 <div class="col-12">
                     <div class="list-separator sm responsive">
-                        <span><?= PERSIAN_NUMBER(rand(100, 10000)) . ' تسک' ?></span>
-                        <span><?= PERSIAN_NUMBER(rand(100, 1000)) . ' تسک موفق' ?></span>
-                        <span><?= PERSIAN_NUMBER(rand(1000, 10000)) . ' میلیون تومان مبلغ فروش' ?></span>
+                        <span>{{ $myTasksDTO->tasksCount() }} تسک</span>
+                        <span>{{ $myTasksDTO->wonTasks() }} تسک موفق</span>
+                        <span>{{ $myTasksDTO->wonTasksIncome() }} تومان مبلغ فروش</span>
                         <span><?= PERSIAN_NUMBER(rand(10, 100)) . '٪' . ' نرخ تبدیل' ?></span>
                         <span><?= PERSIAN_NUMBER(rand(1000, 10000)) . ' میلیون تومان میانگین قیمت فروش' ?></span>
                     </div>
@@ -76,7 +76,7 @@
                             </div>
                             <span class="title d-none d-md-flex"
                                   title="آخرین پیگیری: ۳ هفته پیش">{{ $task->workflowState->name_fa }}</span>
-                            <a href="" class="row-icon btn-circle sm si-user-arrow-right"></a>
+                            <a href="{{ route('core.user.login-as', $task->owner_id) }}" class="row-icon btn-circle sm si-user-arrow-right"></a>
                             <a href="" class="row-icon active btn-circle sm si-credit-card">
                                 <span class="badge xs">۱۲</span>
                             </a>
@@ -271,6 +271,7 @@
                                 <div class="row">
                                     <form class="col-xl-8" method="POST" action="{{ route('bpm.sub-task.save') }}">
                                         @csrf
+                                        <input type="hidden" name="user_id" value="{{ $task->user_id }}">
                                         <div class="row">
                                             <div class="col-12">
                                                 <span class="card-text">هنوز مذاکره ای برای این تسک انجام نشده</span>

@@ -33,4 +33,8 @@ class UserService
             ->where('email', $email)->first();
     }
 
+    public function find(int $id): ?User
+    {
+        return User::find($id);
+    }
 }

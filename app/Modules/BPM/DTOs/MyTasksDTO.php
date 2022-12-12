@@ -2,6 +2,7 @@
 
 namespace Modules\BPM\DTOs;
 
+use App\Utilities\Lang;
 use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -33,9 +34,19 @@ class MyTasksDTO
         return $this->tasks;
     }
 
-    public function wonTasksStatistics(): Task
+    public function tasksCount(): string
     {
-        return $this->wonTasksStatistics;
+        return Lang::toPersian(number_format($this->tasks->count()));
+    }
+
+    public function wonTasks(): string
+    {
+        return Lang::toPersian(number_format($this->wonTasksStatistics->total));
+    }
+
+    public function wonTasksIncome(): string
+    {
+        return Lang::toPersian(number_format($this->wonTasksStatistics->sumIncome));
     }
 
     public function crmUsers(): Collection

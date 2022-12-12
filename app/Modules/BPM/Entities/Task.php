@@ -9,10 +9,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
-use Modules\BPM\DTOs\NewTaskDTO;
-use Modules\BPM\DTOs\UserInfo;
-use Modules\BPM\Entities\Workflow\Actions;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\FailureReason;
@@ -58,7 +56,7 @@ use Modules\LMS\Entities\Product;
  */
 class Task extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $guarded = [];
     protected $dates = ['last_action_date', 'next_action_date', 'paid_at'];
@@ -72,12 +70,12 @@ class Task extends Model
     ];
 
     /*Functions*/
-    public static function new(User $user, Source $source, int $productId, int $creatorId, array $owner, Workflow $workflow, WorkflowState $workflowState = null): self
+    public static function new(User $user, Source $source, int $productId, int $creatorId, int $ownerId, Workflow $workflow, WorkflowState $workflowState = null): self
     {
         $newTask = new self;
         $newTask->workflow_id = $workflow->id;
         $newTask->source = $source;
-        $newTask->owner_id = $owner[0];
+        $newTask->owner_id = $ownerId;
         $newTask->creator_id = $creatorId;
         $newTask->product_id = $productId;
         $newTask->user_id = $user->id;

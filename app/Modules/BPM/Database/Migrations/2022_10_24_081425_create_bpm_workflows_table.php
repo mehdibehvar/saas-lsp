@@ -24,6 +24,7 @@ return new class extends Migration
             $table->json('vars')->nullable();
             $table->json('reports')->nullable();
             $table->unsignedInteger('created_by');
+            $table->softDeletes();
             $table->timestamps();
         });
     }
