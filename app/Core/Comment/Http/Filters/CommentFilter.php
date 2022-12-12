@@ -1,0 +1,83 @@
+<?php
+
+namespace Core\Comment\Http\Filters;
+
+use Core\Comment\Entities\Comment;
+use Core\Comment\Enums\CommentStatus;
+use Core\Contracts\EntityFilter;
+use Illuminate\Database\Eloquent\Builder;
+
+class CommentFilter extends EntityFilter
+{
+    public function __construct()
+    {
+        $this->query = Comment::query();
+    }
+
+    public function search(string $searchKey = null): static
+    {
+        if (!is_null($searchKey))
+            $this->query->where(function (Builder $query) use ($searchKey) {
+                $query->where('author_email', 'LIKE', "%$searchKey%")
+                    ->orWhere('author_name', 'LIKE', "%$searchKey%")
+                    ->orWhere('content', 'LIKE', "%$searchKey%")
+                    ->orWhere('ip', 'LIKE', "%$searchKey%")
+                    ->orWhere('meta', 'LIKE', "%$searchKey%");
+            });
+
+        return $this;
+    }
+
+    public function with(array|string $relations): static
+    {
+        $this->query->with($relations);
+        return $this;
+    }
+
+    public function byStatus(string $status = null): static
+    {
+        if (!is_null($status) and !is_null(CommentStatus::tryFrom($status)))
+            $this->query->where('status', $status);
+        return $this;
+    }
+
+    public function byEntityId(string $entityId = null): static
+    {
+        if (!is_null($entityId))
+            $this->query->where('entity_id', $entityId);
+        return $this;
+    }
+
+    public function byEntityType(string $entityType = null): static
+    {
+        if (!is_null($entityType)) {
+            $entityType = ucfirst($entityType);
+            $this->query->where('entity_type', 'LIKE', "%$entityType");
+        }
+        return $this;
+    }
+
+    public function latest(): static
+    {
+        $this->query->latest();
+        return $this;
+    }
+
+    public function select(string|array $columns = '*'): static
+    {
+        $this->query->select($columns);
+        return $this;
+    }
+
+    public function where(string $column, string $condition, string $target): static
+    {
+        $this->query->where($column, $condition, $target);
+        return $this;
+    }
+
+    public function isMine(): static
+    {
+        $this->query->where('author_id', auth()->id());
+        return $this;
+    }
+}

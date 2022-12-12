@@ -17,29 +17,35 @@
                 <div class="row row-fix-m pb-1 pb-md-4 align-items-center">
                     <div class="col-lg-7 col-10">
                         <div class="list-separator sm responsive">
-                            <a href="?all">
+                            <a @if(empty(request()->get('status'))) class="current"
+                               @endif href="{{ route('core.comment.list', ['et' => request()->get('et'), 'ei' => request()->get('ei')]) }}">
                                 همه
-                                <span><?= ' (' . PERSIAN_NUMBER(rand(100000, 1000000)) . ')' ?></span>
+                                <span>({{ $allCommentsCount->sum() }})</span>
                             </a>
-                            <a class="current" href="?mine">
+                            <a @if(request()->get('status') == 'mine') class="current"
+                               @endif  href="{{ request()->fullUrlWithQuery(['status' => 'mine']) }}">
                                 مال من
-                                <span><?= ' (' . PERSIAN_NUMBER(rand(5000, 100000)) . ')' ?></span>
+                                {{--                                <span>({{ $commentsCount['pending'] ?? '0' }})</span>--}}
                             </a>
-                            <a href="?pending">
+                            <a @if(request()->get('status') == 'pending') class="current"
+                               @endif href="{{ request()->fullUrlWithQuery(['status' => 'pending']) }}">
                                 در انتظار تایید
-                                <span><?= ' (' . PERSIAN_NUMBER(rand(5000, 100000)) . ')' ?></span>
+                                <span>({{ $commentsCount['pending'] ?? '0' }})</span>
                             </a>
-                            <a href="?approved">
+                            <a @if(request()->get('status') == 'approved') class="current"
+                               @endif href="{{ request()->fullUrlWithQuery(['status' => 'approved']) }}">
                                 تاییدشده
-                                <span><?= ' (' . PERSIAN_NUMBER(rand(5000, 100000)) . ')' ?></span>
+                                <span>({{ $commentsCount['approved'] ?? '0' }})</span>
                             </a>
-                            <a href="?spam">
+                            <a @if(request()->get('status') == 'spam') class="current"
+                               @endif href="{{ request()->fullUrlWithQuery(['status' => 'spam']) }}">
                                 جفنگ
-                                <span><?= ' (' . PERSIAN_NUMBER(rand(5000, 100000)) . ')' ?></span>
+                                <span>({{ $commentsCount['spam'] ?? '0' }})</span>
                             </a>
-                            <a href="?trash">
+                            <a @if(request()->get('status') == 'trash') class="current"
+                               @endif href="{{ request()->fullUrlWithQuery(['status' => 'trash']) }}">
                                 زباله‌دان
-                                <span><?= ' (' . PERSIAN_NUMBER(rand(5000, 100000)) . ')' ?></span>
+                                <span>({{ $commentsCount['trash'] ?? '0' }})</span>
                             </a>
                         </div>
                     </div>
@@ -72,9 +78,9 @@
                         </div>
                     </div>
                 </div>
-                @for($i = 1; $i <= 10; $i++)
-                        @relativeInclude('partials._comment-item')
-                @endfor
+                @foreach($paginateComments as $comment)
+                    @relativeInclude('partials._comment-item', ['comment' => $comment])
+                @endforeach
                 <div class="row row-fix-m pt-4">
                     <div class="col-lg-3 col-md-4 col-8">
                         <select name="" id="" class="sm">
