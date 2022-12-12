@@ -5,7 +5,7 @@ use Modules\BPM\Http\Controllers\Workflow\WorkflowController;
 use Modules\BPM\Http\Controllers\Workflow\TaskController;
 use Modules\BPM\Http\Controllers\Workflow\ReportController;
 use Modules\BPM\Http\Controllers\SettingController;
-
+use Modules\BPM\Http\Controllers\Workflow\SubTaskController;
 //Route::prefix('form')->group(function () {
 //    Route::get('links', [FrontWorkflowController::class, 'formLinks']);
 //    Route::get('', [FrontWorkflowController::class, 'form']);
@@ -24,7 +24,7 @@ Route::prefix('app/bpm/task')->group(function () {
 });
 
 Route::prefix('app/bpm/sub-task')->group(function () {
-    Route::post('add', [TaskController::class, 'addSubTask'])->name('bpm.sub-task.save');
+    Route::post('add', [SubTaskController::class, 'create'])->name('bpm.sub-task.save');
 });
 
 Route::prefix('app/bpm/workflow')->group(function () {

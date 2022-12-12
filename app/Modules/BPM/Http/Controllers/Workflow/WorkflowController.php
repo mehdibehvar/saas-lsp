@@ -2,7 +2,7 @@
 
 namespace Modules\BPM\Http\Controllers\Workflow;
 
-use App\Core\User\Facades\AccessService;
+use App\Core\Access\Facades\AccessService;
 use App\Core\User\Facades\UserService;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
@@ -12,7 +12,7 @@ use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Http\Filters\WorkflowsFilter;
-use Modules\BPM\Validators\VarValidator;
+use Modules\BPM\Validators\Workflow\VarValidator;
 use Modules\BPM\Validators\Workflow\CreateActionValidator;
 use Modules\BPM\Validators\Workflow\CreateWorkflowStateValidator;
 use Modules\BPM\Validators\Workflow\CreateWorkflowValidator;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Validators;
+namespace Modules\BPM\Validators\Workflow;
 
 use Illuminate\Support\Facades\Validator;
 use Core\Contracts\EntityValidator;

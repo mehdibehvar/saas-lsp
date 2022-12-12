@@ -58,50 +58,6 @@ class TaskController extends Controller
         return WebResponse::appView('module.bpm.tasks.list', compact('myTasksDTO'));
     }
 
-    public function addSubTask(Request $request)
-    {
-        $addSubTaskValidator = NewTaskActionValidator::validateOrFail($request->all());
-
-        /** @var User $creator */
-        $creator = UserService::user();
-        $user = UserService::find($addSubTaskValidator->get('user_id'));
-
-        $entranceChannelType = EntranceChannelType::from($addSubTaskValidator->get('entrance_channel_type'));
-        $saleWorkflow = Workflow::sale();
-        $productId = $addSubTaskValidator->get('product_id')[0] ?? 1;
-
-        $oldTask = Task::alreadyExists($productId, $user, $saleWorkflow);
-        if ($oldTask) {
-            return JsonResponse::forbidden(sprintf("قبلا یک تسک مشابه (%s:%s) در سیستم ثبت شده و (%s) پیگیرشه، باهاش هماهنگ باش.", $oldTask->full_name, $oldTask->product->title_short, $oldTask->owner->display_name));
-        }
-
-        $task = Task::new(
-            $user,
-            Source::Manual,
-            $productId,
-            $creator->id,
-            $addSubTaskValidator->get('refer_to'),
-            $saleWorkflow,
-            $saleWorkflow->states()->where('position_status', WorkflowStatePositionStatusType::START)->first()
-        );
-
-        $task->description = sprintf("ثبت دستی (ورودی %s) توسط %s", $creator->real_name, $entranceChannelType->toPersian());
-        if (!$addSubTaskValidator->get('need_tracking')) {
-            $task->fail(FailureReason::from($addSubTaskValidator->get('failure_reason')));
-        }
-        $task->save();
-
-        SubTask::new(
-            $task,
-            $entranceChannelType,
-            $creator->id,
-            $addSubTaskValidator->get('result'),
-            $addSubTaskValidator->get('next_action_date')
-        )->save();
-
-        return JsonResponse::success('ثبت شد');
-    }
-
     public function transferTasks(Request $request)
     {
         $transferTasksValidation = TransferTasksValidator::fromRequest($request->all());
