@@ -19,6 +19,8 @@ Route::prefix('app/cms/post')->name('cms.post.')->group(function () {
     Route::post('create', [\Modules\CMS\Http\Controllers\PostController::class, 'create'])->name('create');
 
     Route::get('{post}/edit', [\Modules\CMS\Http\Controllers\PostController::class, 'edit'])->name('edit');
+
+    Route::post('{post}/update', [\Modules\CMS\Http\Controllers\PostController::class, 'update'])->name('update');
 });
 
 Route::prefix('app/cms')->name('cms.')->group(function () {

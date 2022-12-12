@@ -21,6 +21,17 @@ enum PostType: string
         };
     }
 
+    public function icon(): string
+    {
+        return match ($this) {
+            PostType::Post => 'si-chart-bar',
+            PostType::Page => 'si-book',
+            PostType::Video => 'si-video-camera',
+            PostType::Podcast => 'si-music-note-2',
+            PostType::Qa => 'si-comment-text',
+        };
+    }
+
     public static function list(): array
     {
         $list = [];

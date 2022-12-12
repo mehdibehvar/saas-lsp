@@ -66,6 +66,17 @@ class Post extends Model
         return PostType::list()[$type];
     }
 
+    public function getDeadlineInPersianAttribute(): string
+    {
+        $deadlineInPersian = verta($this->attributes['deadline']);
+        $day = Lang::toPersian($deadlineInPersian->format('%d'));
+        $month = $deadlineInPersian->format('%B');
+        $year = Lang::toPersian($deadlineInPersian->format('%Y'));
+
+        return sprintf("%s %s %s", $day, $month, $year);
+
+    }
+
     public function getMainCategoryAttribute()
     {
         return $this->terms->where('pivot.is_main', true)->first() ?? null;

@@ -10,6 +10,7 @@ use Core\User\Entities\User;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\CMS\DTOs\CreatePostDTO;
+use Modules\CMS\DTOs\UpdatePostDTO;
 use Modules\CMS\Entities\Post;
 use Modules\CMS\Enums\PostStatus;
 use Illuminate\Http\Request;
@@ -91,43 +92,40 @@ class PostController extends Controller
 
     public function edit(Post $post)
     {
-        // TODO add categories list
-        // TODO add categories relation selected
-        return app_view('module.cms.post.form-edit');
+        $post->load('terms');
+
+        $terms = Term::select(['id', 'name_fa', 'type', 'parent_id'])->latest()->get();
+        $categories = $terms->where('type', TermType::Category->value);
+        $tags = $terms->where('type', TermType::Tag->value);
+
+        return app_view('module.cms.post.form-edit', compact('post', 'categories', 'tags'));
     }
 
     public function update(Request $request, Post $post)
     {
-        $updatePostValidators = UpdatePostValidator::validateOrFail($request->all())->all();
-        // TODO use DTOs
-        $data = $request->only([
-            'title',
-            'slug',
-            'type',
-            'content',
-        ]);
 
-        if ($request->has('thumbnail')) {
-            $data['thumbnail'] = UploadPostMedia::uploadPostThumbnail($request->file('thumbnail'), $request->input('slug'));
-        }
+        $updatePostValidators = UpdatePostValidator::validateOrFail($request->all());
+        $updatePostDTO = UpdatePostDTO::fromRequest($updatePostValidators->all());
 
-        if ($request->has('media')) {
-            $data['media'] = UploadPostMedia::uploadPostMedia($request->file('media'), $request->input('media_name'));
-        }
+//        if ($request->has('thumbnail')) {
+//            $data['thumbnail'] = UploadPostMedia::uploadPostThumbnail($request->file('thumbnail'), $request->input('slug'));
+//        }
 
-        $data['status'] = PostStatus::Pending->value; // TODO change post status with user permission
+//        if ($request->has('media')) {
+//            $data['media'] = UploadPostMedia::uploadPostMedia($request->file('media'), $request->input('media_name'));
+//        }
 
-        $post->update($data);
+        $post->update($updatePostDTO->getUpdateData());
 
-        $this->prepareTerms(TermType::Category, [17, 18, 19, 20]); // Category Sample
-        $this->prepareTerms(TermType::Tag, [13, 14, 15, 16]); // Tag Sample
+        $this->prepareTerms(TermType::Category, $updatePostDTO->getCategories(), $updatePostDTO->getMainCategory());
+        $this->prepareTerms(TermType::Tag, $updatePostDTO->getTags());
 
         $post->terms()->sync($this->terms);
 
-        return $post->toArray();
+        return redirect()->route('cms.post.edit', $post->id)->with('success', 'پست با موفقیت ایجاد شد!');
     }
 
-    public function destroy(Post $post)
+    public function delete(Post $post)
     {
         $post->delete();
 
