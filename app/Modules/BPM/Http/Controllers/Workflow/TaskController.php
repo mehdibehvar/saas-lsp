@@ -3,34 +3,30 @@
 namespace Modules\BPM\Http\Controllers\Workflow;
 
 use App\Core\User\Facades\UserService;
+use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use App\Utilities\ResponseFactory;
+use Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Carbon;
 use Modules\BPM\DTOs\MyTasksDTO;
-use Modules\BPM\DTOs\NewSubTaskDTO;
-use Modules\BPM\DTOs\NewTaskDTO;
 use Modules\BPM\DTOs\UserInfo;
 use Modules\BPM\Entities\SubTask;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
+use Modules\BPM\Enums\EntranceChannelType;
 use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Http\Filters\TasksFilter;
-use Modules\BPM\Validators\Tasks\EditTasksValidator;
 use Modules\BPM\Validators\Tasks\NewTaskActionValidator;
 use Modules\BPM\Validators\Tasks\TransferTasksValidator;
+use Modules\BPM\Validators\Tasks\UpdateTaskValidator;
 use Modules\BPM\Validators\VarValidator;
 
 class TaskController extends Controller
 {
-    public function __construct()
-    {
-    }
-
     public function myTasks(Request $request)
     {
         $currentUser = UserService::user();
@@ -38,8 +34,8 @@ class TaskController extends Controller
         $tasksFilter = new TasksFilter();
 
         $showAll = ($request->get('all') == 1);
-
         $orderBy = $showAll ? 'created_at' : 'next_action_date';
+
         if ($request->get('orderby'))
             $orderBy = $request->get('orderby');
 
@@ -63,47 +59,48 @@ class TaskController extends Controller
         return WebResponse::appView('module.bpm.tasks.list', compact('myTasksDTO'));
     }
 
-    public function newSubTask(Request $request)
+    public function addSubTask(Request $request)
     {
-        $newSubTaskValidator = NewTaskActionValidator::fromRequest($request->all());
-        if ($newSubTaskValidator->hasErrors()) {
-            return $newSubTaskValidator->errors();
-        }
-        $newSubTaskDTO = $newSubTaskValidator->allAsDTO();
+        $addSubTaskValidator = NewTaskActionValidator::validateOrFail($request->all());
 
+        /** @var User $creator */
         $creator = UserService::user();
-        $userinfo = new UserInfo($newSubTaskDTO->getFullName(), $newSubTaskDTO->getMobile(), $newSubTaskDTO->getEmail());
-        $actionType = $newSubTaskDTO->getSubTaskType();
-        $productId = $newSubTaskDTO->getProductIDs()[0] ?? null;
+        $user = UserService::findByMobileAndEmail($addSubTaskValidator->get('mobile'), $addSubTaskValidator->get('email'));
+
+        $entranceChannelType = EntranceChannelType::from($addSubTaskValidator->get('entrance_channel_type'));
         $saleWorkflow = Workflow::sale();
-        $oldTask = Task::alreadyExists($productId, $userinfo, $saleWorkflow);
-        if ($oldTask instanceof Task)
-            return ResponseFactory::json("قبلا یک تسک مشابه ({$oldTask->full_name}:{$oldTask->product->title_short}) در سیستم ثبت شده و {$oldTask->owner->display_name} پیگیرشه. باهاش هماهنگ باش", 403);
+        $productId = $addSubTaskValidator->get('product_id')[0];
 
+        $oldTask = Task::alreadyExists($productId, $user, $saleWorkflow);
+        if ($oldTask) {
+            return JsonResponse::forbidden(sprintf("قبلا یک تسک مشابه (%s:%s) در سیستم ثبت شده و (%s) پیگیرشه، باهاش هماهنگ باش.", $oldTask->full_name, $oldTask->product->title_short, $oldTask->owner->display_name));
+        }
 
-        $newTaskDTO = new NewTaskDTO();
-        $newTaskDTO->workflow = $saleWorkflow;
-        $newTaskDTO->source = Source::MANUAL;
-        $newTaskDTO->creatorId = $creator->id;
-        $newTaskDTO->owner = $newSubTaskDTO->getOwner();
-        $newTaskDTO->productId = $productId;
-        $newTaskDTO->userInfo = $userinfo;
-        $newTaskDTO->workflowState = $saleWorkflow->states()->where('position_status', WorkflowStatePositionStatusType::START)->first();
-        $task = Task::new($newTaskDTO);
+        $task = Task::new(
+            $user,
+            Source::Manual,
+            $productId,
+            $creator->id,
+            $addSubTaskValidator->get('owner_id'),
+            $saleWorkflow,
+            $saleWorkflow->states()->where('position_status', WorkflowStatePositionStatusType::START)->first()
+        );
 
-        $task->description = 'ثبت دستی (ورودی ' . $actionType->toPersian() . ') توسط ' . $creator->display_name;
-        if (!$newSubTaskDTO->needTracking()) {
-            $task->fail(FailureReason::from($newSubTaskDTO->getFailureReason()));
+        $task->description = sprintf("ثبت دستی (ورودی %s) توسط %s", $creator->real_name, $entranceChannelType->toPersian());
+        if (!$addSubTaskValidator->get('need_tracking')) {
+            $task->fail(FailureReason::from($addSubTaskValidator->get('failure_reason')));
         }
         $task->save();
 
-        $action = SubTask::new($task, $actionType, $creator->id, $newSubTaskDTO->getResult(), $newSubTaskDTO->getNextActionDate());
-        $action->save();
+        SubTask::new(
+            $task,
+            $entranceChannelType,
+            $creator->id,
+            $addSubTaskValidator->get('result'),
+            $addSubTaskValidator->get('next_action_date')
+        )->save();
 
-        // TODO: Must Delete
-        // ActionLog::save_visit_log(null,"Task{$task->id}Creation {$mobile}|{$email} by-" . AuthenticationService::user_id());
-
-        return ResponseFactory::json('ثبت شد');
+        return JsonResponse::success('ثبت شد');
     }
 
     public function transferTasks(Request $request)
@@ -165,33 +162,29 @@ class TaskController extends Controller
         return ResponseFactory::json('حذف شد');
     }
 
-    public function edit(Request $request, Task $task)
+    public function update(Request $request, Task $task)
     {
-        $editTasksValidation = EditTasksValidator::fromRequest($request->all());
-        if ($editTasksValidation->hasErrors()) {
-            return $editTasksValidation->errors();
-        }
-        $mobile = $editTasksValidation->get('mobile');
-        $email = $editTasksValidation->get('email');
+        $updateTaskValidator = UpdateTaskValidator::validateOrFail($request->all());
 
-        $oldTask = Task::findOldTask($task, $mobile, $email);
+        $oldTask = Task::findOldTask($task, $updateTaskValidator->get('mobile'), $updateTaskValidator->get('email'));
         if ($oldTask instanceof Task) {
-            return ResponseFactory::json("قبلا تسکی با موبایل یا ایمیل مشابه در سیستم ثبت شده و {$oldTask->owner->display_name} پیگیرشه. باهاش هماهنگ باش.", 403);
+            return JsonResponse::forbidden("قبلا تسکی با موبایل یا ایمیل مشابه در سیستم ثبت شده و {$oldTask->owner->display_name} پیگیرشه. باهاش هماهنگ باش.");
         }
 
-        $task->owner_id = $editTasksValidation->get('owner');
-        $task->full_name = $editTasksValidation->get('fullname');
-        $task->priority = $editTasksValidation->get('priority');
-        $task->mobile = $mobile;
-        $task->email = $email;
-        $task->description = $editTasksValidation->get('description');
-        $task->next_action_date = Carbon::parse($editTasksValidation->get('next_action_date'));
-        $task->save();
+        $updatedTask = $task->update([
+            'owner_id' => $updateTaskValidator->get('owner_id'),
+            'next_action_date' => $updateTaskValidator->get('next_action_date'),
+            'priority' => $updateTaskValidator->get('priority'),
+            'full_name' => $updateTaskValidator->get('full_name'),
+            'mobile' => $updateTaskValidator->get('mobile'),
+            'email' => $updateTaskValidator->get('email'),
+        ]);
 
-        // TODO: Must Delete
-        // ActionLog::save_visit_log(null,"TaskEdit {$mobile}|{$email} by-" . AuthenticationService::user_id());
+        if (!$updatedTask) {
+            return JsonResponse::unprocessableEntity('تسک بروزرسانی نشد');
+        }
 
-        return ResponseFactory::json('ویرایش شد');
+        return JsonResponse::success('تسک بروزرسانی شد');
     }
 
     public function saveVars(Request $request, Task $task)

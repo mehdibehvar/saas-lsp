@@ -108,12 +108,7 @@ class User extends Authenticatable
 
     public static function getCrmUsers()
     {
-        return User::findByRole(
-            'administrator',
-            'crm_manager', 'crm_member', 'education_manager',
-            'marketing_manager', 'marketing_agent', 'marketing_member',
-            'support_manager', 'social_manager', 'teacher'
-        );
+        return User::findByRole('crm_manager', 'crm_member');
     }
 
     public static function generateCode(): string

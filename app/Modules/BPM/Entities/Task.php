@@ -72,38 +72,37 @@ class Task extends Model
     ];
 
     /*Functions*/
-    public static function new(NewTaskDTO $newTaskDTO): self
+    public static function new(User $user, Source $source, int $productId, int $creatorId, array $owner, Workflow $workflow, WorkflowState $workflowState = null): self
     {
         $newTask = new self;
-        $newTask->workflow_id = $newTaskDTO->getWorkflow()->id;
-        $newTask->source = $newTaskDTO->getSource();
-        $newTask->owner_id = $newTaskDTO->getSource();
-        $newTask->creator_id = $newTaskDTO->getCreatorId();
-        $newTask->product_id = $newTaskDTO->getProductId();
-        $newTask->user_id = $newTaskDTO->getUser()->id;
-        $newTask->email = $newTaskDTO->getUser()->email;
-        $newTask->mobile = $newTaskDTO->getUser()->mobile;
-        $newTask->full_name = $newTaskDTO->getUser()->real_name;
-        if (!is_null($newTaskDTO->getWorkflowState())) {
-            $newTask->workflow_state_id = $newTaskDTO->getWorkflowState()->id;
+        $newTask->workflow_id = $workflow->id;
+        $newTask->source = $source;
+        $newTask->owner_id = $owner[0];
+        $newTask->creator_id = $creatorId;
+        $newTask->product_id = $productId;
+        $newTask->user_id = $user->id;
+        $newTask->email = $user->email;
+        $newTask->mobile = $user->mobile;
+        $newTask->full_name = $user->real_name;
+        if (!is_null($workflowState)) {
+            $newTask->workflow_state_id = $workflowState->id;
         }
 
         return $newTask;
     }
 
-    public static function alreadyExists($product_id, User $user, Workflow $workflow = null)
+    public static function alreadyExists($product_id, User $user, Workflow $workflow = null): ?self
     {
         if (is_null($workflow))
             $workflow = Workflow::find(1);
 
-        $task = self::where('workflow_id', $workflow->id)
+        return self::where('workflow_id', $workflow->id)
             ->where('product_id', $product_id)
             ->where(function ($query) use ($user) {
                 $query->orWhere('user_id', $user->id);
                 $query->orWhere('mobile', $user->mobile);
                 $query->orWhere('email', $user->email);
             })->first();
-        return ($task instanceof Task) ? $task : false;
     }
 
     public static function findOldTask(Task $task, string $mobile, string $email): self|null

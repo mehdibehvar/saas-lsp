@@ -8,5 +8,8 @@ use Illuminate\Routing\Controller;
 
 class ReportController extends Controller
 {
-
+    public function index()
+    {
+        return app_view('module.bpm.reports');
+    }
 }

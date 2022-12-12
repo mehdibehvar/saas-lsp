@@ -20,7 +20,6 @@ class UserController extends Controller
 {
     public function list(Request $request)
     {
-//        UserService::loginUsingId(5);
         $usersFilter = new UsersFilter();
 //        $usersFilter->with(['enrollments.product']);
 

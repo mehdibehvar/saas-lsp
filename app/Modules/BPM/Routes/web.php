@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use Modules\BPM\Http\Controllers\Workflow\WorkflowController;
 use Modules\BPM\Http\Controllers\Workflow\TaskController;
+use Modules\BPM\Http\Controllers\Workflow\ReportController;
+use Modules\BPM\Http\Controllers\SettingController;
 
 //Route::prefix('form')->group(function () {
 //    Route::get('links', [FrontWorkflowController::class, 'formLinks']);
@@ -12,20 +14,17 @@ use Modules\BPM\Http\Controllers\Workflow\TaskController;
 //
 //Route::prefix('app/bpm/workflow')->group(function () {
 //    Route::prefix('tasks')->group(function () {
-//        Route::get('', [PanelTasksController::class, 'myTasks']);
-//        Route::post('new-task-action', [PanelTasksController::class, 'newSubTask']);
-//        Route::post('{task}/edit', [PanelTasksController::class, 'edit']);
-//        Route::post('{task}/new-action', [PanelSubTaskController::class, 'create']);
-//        Route::post('{task}/delete', [PanelTasksController::class, 'delete']);
 //        Route::post('transfer-tasks', [PanelTasksController::class, 'transferTasks']);
-//        Route::post('create-consult-tasks', [PanelTasksController::class, 'createConsultTasks']);
-//        Route::post('create-sales-tasks', [PanelTasksController::class, 'createSalesTasks']);
-//        Route::post('{task}/save-vars', [PanelTasksController::class, 'saveVars'])->name('bpm.workflow.tasks.vars.save');
 //    });
 //});
 
-Route::prefix('app/bpm/task')->group(function (){
+Route::prefix('app/bpm/task')->group(function () {
     Route::get('list', [TaskController::class, 'myTasks'])->name('bpm.task.list');
+    Route::post('{task}/update', [TaskController::class, 'update'])->name('bpm.task.update');
+});
+
+Route::prefix('app/bpm/sub-task')->group(function () {
+    Route::post('add', [TaskController::class, 'addSubTask'])->name('bpm.sub-task.save');
 });
 
 Route::prefix('app/bpm/workflow')->group(function () {
@@ -41,10 +40,6 @@ Route::prefix('app/bpm/vars')->group(function () {
 });
 
 Route::prefix('app/bpm')->group(function () {
-    Route::get('reports', function () {
-        return app_view('module.bpm.reports');
-    })->name('bpm.reports');
-    Route::get('setting', function () {
-        return app_view('module.bpm.setting');
-    })->name('bpm.setting');
+    Route::get('reports', [ReportController::class, 'index'])->name('bpm.reports');
+    Route::get('setting', [SettingController::class, 'index'])->name('bpm.setting');
 });
