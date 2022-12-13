@@ -1,26 +1,20 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
-Route::prefix('cms')->name('cms.')->group(function () {
-    Route::get('/', [\Modules\CMS\Http\Controllers\CMSController::class, 'index']);
-    Route::resource('posts', \Modules\CMS\Http\Controllers\PostController::class)->except('show');
-    Route::resource('posts.comments', \Modules\CMS\Http\Controllers\PostCommentController::class)->shallow()->except(['show', 'create']);
-    Route::get('/posts/comments', [\Modules\CMS\Http\Controllers\PostCommentController::class, 'all'])->name('posts.comments.all');
-});
+use Modules\CMS\Http\Controllers\PostController;
 
 
 Route::prefix('app/cms/post')->name('cms.post.')->group(function () {
 
-    Route::get('list', [\Modules\CMS\Http\Controllers\PostController::class, 'list'])->name('list');
+    Route::get('list', [PostController::class, 'list'])->name('list');
 
-    Route::get('add', [\Modules\CMS\Http\Controllers\PostController::class, 'add'])->name('add');
+    Route::get('add', [PostController::class, 'add'])->name('add');
 
-    Route::post('create', [\Modules\CMS\Http\Controllers\PostController::class, 'create'])->name('create');
+    Route::post('create', [PostController::class, 'create'])->name('create');
 
-    Route::get('{post}/edit', [\Modules\CMS\Http\Controllers\PostController::class, 'edit'])->name('edit');
+    Route::get('{post}/edit', [PostController::class, 'edit'])->name('edit');
 
-    Route::post('{post}/update', [\Modules\CMS\Http\Controllers\PostController::class, 'update'])->name('update');
+    Route::post('{post}/update', [PostController::class, 'update'])->name('update');
 });
 
 Route::prefix('app/cms')->name('cms.')->group(function () {

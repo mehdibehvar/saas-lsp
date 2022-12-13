@@ -28,15 +28,11 @@ class PostFilter extends EntityFilter
         return $this;
     }
 
-    public function with(array|string $relations): static
-    {
-        $this->query->with($relations);
-        return $this;
-    }
-
     public function byType(string $type = null): static
     {
-        if (!is_null($type) and !is_null(PostType::tryFrom($type)))
+        if (empty($type) || is_null(\Modules\CMS\Enums\PostType::tryFrom($type)))
+            $this->query->where('type', '!=', PostType::Page->value);
+        else
             $this->query->where('type', $type);
         return $this;
     }
@@ -45,6 +41,8 @@ class PostFilter extends EntityFilter
     {
         if (!is_null($status) and !is_null(PostStatus::tryFrom($status)))
             $this->query->where('status', $status);
+        if ($status != PostStatus::Trash->value)
+            $this->query->where('status', '!=', PostStatus::Trash->value);
         return $this;
     }
 

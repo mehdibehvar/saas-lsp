@@ -2,6 +2,7 @@
 
 namespace Modules\CMS\Entities;
 
+use App\Utilities\DateTime;
 use App\Utilities\Lang;
 use Core\Comment\Entities\Comment;
 use Core\Term\Entities\Term;
@@ -41,12 +42,7 @@ class Post extends Model
 
     public function getCreatedAtInPersianAttribute(): string
     {
-        $createdAtInPersian = verta($this->attributes['created_at']);
-        $day = Lang::toPersian($createdAtInPersian->format('%d'));
-        $month = $createdAtInPersian->format('%B');
-        $year = Lang::toPersian($createdAtInPersian->format('%Y'));
-
-        return sprintf("%s %s %s", $day, $month, $year);
+        return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
     }
 
     public function getTotalCommentsAttribute(): string
@@ -68,13 +64,7 @@ class Post extends Model
 
     public function getDeadlineInPersianAttribute(): string
     {
-        $deadlineInPersian = verta($this->attributes['deadline']);
-        $day = Lang::toPersian($deadlineInPersian->format('%d'));
-        $month = $deadlineInPersian->format('%B');
-        $year = Lang::toPersian($deadlineInPersian->format('%Y'));
-
-        return sprintf("%s %s %s", $day, $month, $year);
-
+        return DateTime::toJalaliWithPersianNumber($this->attributes['deadline']);
     }
 
     public function getMainCategoryAttribute()

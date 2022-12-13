@@ -29,26 +29,18 @@ class PostController extends Controller
             ->select(['id', 'title', 'slug', 'type', 'author_id', 'status', 'seo', 'created_at'])
             ->search($request->get('s'))
             ->byStatus($request->get('status'))
+            ->byType($request->get('type'))
             ->with([
                 'comments:id,entity_id,entity_type',
                 'terms:id,name_fa',
                 'user:id,display_name'
             ])
-            ->latest();
+            ->latest()
+            ->paginate();
 
-        if ($request->get('status') != PostStatus::Trash->value)
-            $posts->where('status', '!=', PostStatus::Trash->value);
-
-        if (empty($request->get('type')) || is_null(\Modules\CMS\Enums\PostType::tryFrom(request()->get('type'))))
-            $posts->where('type', '!=', PostType::Page->value);
-        else
-            $posts->byType($request->get('type'));
-
-        $posts = $posts->paginate();
 
         $postsCount = Post::groupBy('status')->select('status', DB::raw('count(*) as total'));
-
-        if (empty($request->get('type')) || is_null(\Modules\CMS\Enums\PostType::tryFrom(request()->get('type'))))
+        if (empty($request->get('type')) || is_null(\Modules\CMS\Enums\PostType::tryFrom($request->get('type'))))
             $postsCount->where('type', '!=', PostType::Page->value);
         else
             $postsCount->where('type', $request->get('type'));

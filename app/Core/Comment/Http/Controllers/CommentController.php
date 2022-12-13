@@ -21,15 +21,8 @@ class CommentController extends Controller
             ->byEntityType($request->get('et'))
             ->byEntityId($request->get('ei'))
 //            ->with('commentable')
-            ->latest();
-
-        if ($request->get('status') == 'mine')
-            $paginateComments->isMine();
-        if ($request->get('status') != CommentStatus::Trash->value)
-            $paginateComments->where('status', '!=', CommentStatus::Trash->value);
-        if ($request->get('status') != CommentStatus::Spam->value)
-            $paginateComments->where('status', '!=', CommentStatus::Spam->value);
-        $paginateComments = $paginateComments->paginate();
+            ->latest()
+            ->paginate();
 
 
         $commentsCount = Comment::groupBy('status')->select('status', DB::raw('count(*) as total'));

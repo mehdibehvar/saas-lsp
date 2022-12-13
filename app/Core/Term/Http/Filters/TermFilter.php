@@ -26,12 +26,6 @@ class TermFilter extends EntityFilter
         return $this;
     }
 
-    public function with(array|string $relations): static
-    {
-        $this->query->with($relations);
-        return $this;
-    }
-
     public function byType(string $type = null): static
     {
         if (!is_null($type) and !is_null(TermType::tryFrom($type)))

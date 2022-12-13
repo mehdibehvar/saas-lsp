@@ -28,16 +28,17 @@ class CommentFilter extends EntityFilter
         return $this;
     }
 
-    public function with(array|string $relations): static
-    {
-        $this->query->with($relations);
-        return $this;
-    }
-
     public function byStatus(string $status = null): static
     {
         if (!is_null($status) and !is_null(CommentStatus::tryFrom($status)))
             $this->query->where('status', $status);
+        if ($status == 'mine')
+            $this->isMine();
+        if ($status != CommentStatus::Trash->value)
+            $this->query->where('status', '!=', CommentStatus::Trash->value);
+        if ($status != CommentStatus::Spam->value)
+            $this->query->where('status', '!=', CommentStatus::Spam->value);
+
         return $this;
     }
 

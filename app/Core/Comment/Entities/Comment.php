@@ -2,6 +2,7 @@
 
 namespace Core\Comment\Entities;
 
+use App\Utilities\DateTime;
 use App\Utilities\Lang;
 use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -39,11 +40,6 @@ class Comment extends Model
 
     public function getCreatedAtInPersianAttribute(): string
     {
-        $createdAtInPersian = verta($this->attributes['created_at']);
-        $day = Lang::toPersian($createdAtInPersian->format('%d'));
-        $month = $createdAtInPersian->format('%B');
-        $year = Lang::toPersian($createdAtInPersian->format('%Y'));
-
-        return sprintf("%s %s %s", $day, $month, $year);
+        return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
     }
 }
