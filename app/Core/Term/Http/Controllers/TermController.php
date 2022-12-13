@@ -3,6 +3,7 @@
 namespace Core\Term\Http\Controllers;
 
 use App\Core\Term\Validators\CreateTermValidator;
+use App\Services\ResponseFactory\WebResponse;
 use Core\Term\Entities\Term;
 use Core\Term\Enums\TermType;
 use Core\Term\Http\Filters\TermFilter;
@@ -26,7 +27,7 @@ class TermController extends Controller
             ->latest()
             ->get();
 
-        return app_view('module.core.term.list', compact('paginateTerms', 'allTerms'));
+        return WebResponse::appView('module.core.term.list', compact('paginateTerms', 'allTerms'));
     }
 
     public function create(Request $request)
@@ -36,6 +37,6 @@ class TermController extends Controller
         $createTermValidator['meta'] = json_encode([]); // TODO complete this later
 
         $result = Term::create($createTermValidator);
-        return redirect()->route('core.term.list', ['type' => $createTermValidator['type']]);
+        return WebResponse::redirectWithParameter('core.term.list', ['type' => $createTermValidator['type']]);
     }
 }

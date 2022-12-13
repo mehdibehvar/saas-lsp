@@ -2,6 +2,7 @@
 
 namespace Core\Comment\Http\Controllers;
 
+use App\Services\ResponseFactory\WebResponse;
 use Core\Comment\Entities\Comment;
 use Core\Comment\Enums\CommentStatus;
 use Core\Comment\Http\Filters\CommentFilter;
@@ -20,7 +21,7 @@ class CommentController extends Controller
             ->byStatus($request->get('status'))
             ->byEntityType($request->get('et'))
             ->byEntityId($request->get('ei'))
-//            ->with('commentable')
+//            ->with('commentable') //TODO Complete EagerLoading
             ->latest()
             ->paginate();
 
@@ -34,6 +35,6 @@ class CommentController extends Controller
         $allCommentsCount = $commentsCount->where('status', '!=', 'trash')->where('status', '!=', 'spam')->pluck('total', 'status');
         $commentsCount = $commentsCount->pluck('total', 'status');
 
-        return app_view('module.core.comment.list', compact('paginateComments', 'allCommentsCount', 'commentsCount'));
+        return WebResponse::appView('module.core.comment.list', compact('paginateComments', 'allCommentsCount', 'commentsCount'));
     }
 }

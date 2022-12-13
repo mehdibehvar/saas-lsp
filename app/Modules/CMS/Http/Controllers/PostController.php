@@ -3,6 +3,7 @@
 namespace Modules\CMS\Http\Controllers;
 
 use App\Modules\CMS\Utilities\UploadPostMedia;
+use App\Services\ResponseFactory\WebResponse;
 use Core\Persona\Entities\Persona;
 use Core\Term\Entities\Term;
 use Core\Term\Enums\TermType;
@@ -49,7 +50,7 @@ class PostController extends Controller
         $allPostsCount = $postsCount->where('status', '!=', 'trash')->pluck('total', 'status');
         $postsCount = $postsCount->pluck('total', 'status');
 
-        return app_view('module.cms.post.list', compact('posts', 'postsCount', 'allPostsCount'));
+        return WebResponse::appView('module.cms.post.list', compact('posts', 'postsCount', 'allPostsCount'));
     }
 
     public function add()
@@ -63,7 +64,7 @@ class PostController extends Controller
 
         $authors = User::select(['id', 'display_name'])->latest()->get();
 
-        return app_view('module.cms.post.form-add', compact('personas', 'categories', 'tags', 'authors'));
+        return WebResponse::appView('module.cms.post.form-add', compact('personas', 'categories', 'tags', 'authors'));
     }
 
     public function create(Request $request)
@@ -79,7 +80,7 @@ class PostController extends Controller
         $this->prepareTerms(TermType::Tag, $createPostDTO->getTags());
         $post->terms()->sync($this->terms);
 
-        return redirect()->route('cms.post.edit', $post->id)->with('success', 'پست با موفقیت ایجاد شد!');
+        return WebResponse::redirectWithParameter('cms.post.edit', $post->id);
     }
 
     public function edit(Post $post)
@@ -90,7 +91,7 @@ class PostController extends Controller
         $categories = $terms->where('type', TermType::Category->value);
         $tags = $terms->where('type', TermType::Tag->value);
 
-        return app_view('module.cms.post.form-edit', compact('post', 'categories', 'tags'));
+        return WebResponse::appView('module.cms.post.form-edit', compact('post', 'categories', 'tags'));
     }
 
     public function update(Request $request, Post $post)
@@ -114,14 +115,14 @@ class PostController extends Controller
 
         $post->terms()->sync($this->terms);
 
-        return redirect()->route('cms.post.edit', $post->id)->with('success', 'پست با موفقیت ایجاد شد!');
+        return WebResponse::redirectWithParameter('cms.post.edit', $post->id);
     }
 
     public function delete(Post $post)
     {
         $post->delete();
 
-        return redirect()->route('cms.posts.index')->with('success', 'پست با موفقیت حذف شد.');
+        return WebResponse::redirectSuccess('cms.posts.index', 'پست با موفقیت حذف شد.');
     }
 
     public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void

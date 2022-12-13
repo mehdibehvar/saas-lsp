@@ -2,6 +2,7 @@
 
 namespace Core\Comment\Http\Filters;
 
+use App\Core\User\Facades\UserService;
 use Core\Comment\Entities\Comment;
 use Core\Comment\Enums\CommentStatus;
 use Core\Contracts\EntityFilter;
@@ -78,7 +79,7 @@ class CommentFilter extends EntityFilter
 
     public function isMine(): static
     {
-        $this->query->where('author_id', auth()->id());
+        $this->query->where('author_id', UserService::userId());
         return $this;
     }
 }

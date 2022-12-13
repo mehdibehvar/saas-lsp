@@ -16,6 +16,11 @@ class WebResponse
         return redirect()->route($toRoute)->with($with);
     }
 
+    public static function redirectWithParameter(string $toRoute, string|array $parameter = [], array $with = []): RedirectResponse
+    {
+        return redirect()->route($toRoute, $parameter)->with($with);
+    }
+
     public static function redirectSuccess(string $toRoute, string $msg = null): RedirectResponse
     {
         return self::redirect($toRoute, ['success' => $msg]);
