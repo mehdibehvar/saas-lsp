@@ -8,7 +8,7 @@ use Modules\Support\Http\Controllers\TopicController;
 Route::prefix('support/topic')->group(function () {
     Route::get('list', [TopicController::class, 'list'])
         ->can('viewAny', Topic::class)
-        ->name('support-topic-list');
+        ->name('support.topic.list');
 
     Route::get('{topic}', [TopicController::class, 'single'])
         ->can('view', 'topic')

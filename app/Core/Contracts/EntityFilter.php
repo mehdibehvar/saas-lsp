@@ -27,4 +27,10 @@ abstract class EntityFilter
     {
         return clone $this->query;
     }
+
+    public function with(array|string $relations): static
+    {
+        $this->query->with($relations);
+        return $this;
+    }
 }

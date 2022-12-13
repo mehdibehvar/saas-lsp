@@ -11,6 +11,7 @@ class Term extends Model
 {
     use HasFactory, SoftDeletes;
 
+    protected $perPage = 20;
     protected $guarded = [];
 
     protected static function newFactory()
@@ -21,5 +22,17 @@ class Term extends Model
     public function posts()
     {
         return $this->morphedByMany(Post::class, 'entity', 'termmables');
+    }
+
+    // relation for term children
+    public function terms()
+    {
+        return $this->hasMany(Term::class, 'parent_id', 'id');
+    }
+
+    // relation for term parent
+    public function term()
+    {
+        return $this->belongsTo(Term::class, 'parent_id', 'id');
     }
 }

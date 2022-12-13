@@ -1,7 +1,10 @@
 @extends('app.default.layout.base')
 @section('title', 'ویرایش مقاله')
 @section('content')
-    <div class="dash-content p-stable">
+    {{--    <div class="dash-content p-stable">--}}
+    <form action="{{ route('cms.post.update', $post->id) }}" method="post" class="dash-content p-stable">
+        @csrf
+        <input type="hidden" name="id" value="{{ $post->id }}">
         <section class="parent">
             <div class="row d-lg-none">
                 <div class="col-12 d-flex align-items-center">
@@ -21,7 +24,18 @@
                     <span class="title w-100 w-sm-fit">
                         <i class="icon si-edit-3"></i>
                         ویرایش محتوا</span>
-                    <button class="btn-primary sm me-auto mt-2 mt-sm-0 d-none d-lg-inline-flex">
+                    <div class="me-auto mt-2 mt-sm-0 d-none d-lg-inline-flex">
+                        <div class="input-group">
+                            <label>وضعیت مقاله</label>
+                            <select name="status">
+                                @foreach(\Modules\CMS\Enums\PostStatus::cases() as $postStatus)
+                                    <option value="{{ $postStatus->value }}"
+                                            @if($postStatus->value == $post->status) selected="selected" @endif>{{ $postStatus->toPersian() }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn-primary sm me-2 mt-2 mt-sm-0 d-none d-lg-inline-flex">
                         <i class="si-diskette"></i>
                         ذخیره
                     </button>
@@ -35,17 +49,21 @@
                         <div class="col-12">
                             <div class="input-group">
                                 <label>عنوان</label>
-                                <input type="text" name="title" placeholder="عنوان را اینجا بنویسید...">
+                                <input type="text" name="title" placeholder="عنوان را اینجا بنویسید..."
+                                       value="{{ $post->title }}">
                             </div>
                         </div>
                         <div class="col-12">
                             <div class="input-group">
-                                <input class="ltr" type="text" name="title" placeholder="type...">
+                                <input class="ltr" type="text" name="slug" placeholder="type..."
+                                       value="{{ $post->slug }}">
                                 <label class="ltr">slug</label>
                             </div>
                         </div>
                         <div class="col-12 mt-4">
-                            <div class="editor" name="content" style="min-height: 650px"></div>
+                            {{--                            <div class="editor" name="content" style="min-height: 650px"></div>--}}
+                            <textarea name="content" id="" cols="30" rows="10"
+                                      style="min-height: 650px">{{ $post->content }}</textarea>
                         </div>
                     </div>
                 </div>
@@ -106,7 +124,7 @@
                 <div class="content tab-content">
                     <div class="list hoverable-list">
                         @for($i = 1; $i <= 6; $i++)
-                        <a href="#"><i class="si-chart-bar-r icon"></i><?= FAKER('article') ?></a>
+                            <a href="#"><i class="si-chart-bar-r icon"></i><?= FAKER('article') ?></a>
                         @endfor
                     </div>
                 </div>
@@ -128,11 +146,12 @@
             <section style="padding: calc(var(--gutter) * 1.25) calc(var(--gutter) * 1.5) !important;">
                 <div class="row g-0">
                     <div class="col-4">
-                        <span class="t-subtitle fw-700 text-primary">پیش‌نویس</span>
+                        <span
+                            class="t-subtitle fw-700 text-primary">{{ \Modules\CMS\Enums\PostStatus::tryFrom($post->status)->toPersian() }}</span>
                     </div>
                     <div class="col-8 me-auto text-start">
                         <span class="t-subtitle sm">
-                            <?= 'ددلاین: ' . FAKER('date') ?>
+                            ددلاین: {{ $post->deadlineInPersian }}
                         </span>
                     </div>
                 </div>
@@ -143,10 +162,7 @@
                     <button class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"></button>
                 </div>
                 <div class="content collapse-content">
-                    <p class="padding-x t-subtitle lh-1-75"><?= FAKER('article') ?></p>
-                    <p class="padding-x t-subtitle lh-1-75"><?= FAKER('article') ?></p>
-                    <p class="padding-x t-subtitle lh-1-75"><?= FAKER('article') ?></p>
-                    <p class="padding-x t-subtitle lh-1-75"><?= FAKER('article') ?></p>
+                    <p class="padding-x t-subtitle lh-1-75">{{ $post->note }}</p>
                 </div>
             </section>
             <section class="collapse">
@@ -156,31 +172,14 @@
                 </div>
                 <div class="content collapse-content">
                     <div class="list hoverable-list p-sm">
-                        <label>
-                            <input type="radio" name="type" value="post">
-                            مقاله
-                            <i class="icon si-chart-bar me-auto ms-0"></i>
-                        </label>
-                        <label>
-                            <input type="radio" name="type" value="page">
-                            برگه
-                            <i class="icon si-book me-auto ms-0"></i>
-                        </label>
-                        <label>
-                            <input type="radio" name="type" value="video">
-                            ویدیو
-                            <i class="icon si-video-camera me-auto ms-0"></i>
-                        </label>
-                        <label>
-                            <input type="radio" name="type" value="podcast">
-                            پادکست
-                            <i class="icon si-music-note-2 me-auto ms-0"></i>
-                        </label>
-                        <label>
-                            <input type="radio" name="type" value="qa">
-                            سوالات متداول
-                            <i class="icon si-comment-text me-auto ms-0"></i>
-                        </label>
+                        @foreach(\Modules\CMS\Enums\PostType::cases() as $postType)
+                            <label>
+                                <input type="radio" name="type" value="{{ $postType }}"
+                                       @if($postType->value == $post->type) checked="checked" @endif>
+                                {{ $postType->toPersian() }}
+                                <i class="icon {{ $postType->icon() }} me-auto ms-0"></i>
+                            </label>
+                        @endforeach
                     </div>
                 </div>
             </section>
@@ -190,21 +189,17 @@
                     <button class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"></button>
                 </div>
                 <div class="content collapse-content">
-                    <form action="" class="padding-x mb-2 mb-sm-4">
+                    <div action="" class="padding-x mb-2 mb-sm-4">
                         <div class="input-group sm">
                             <input class="sm" type="text" placeholder="جستجو...">
                             <button class="sm si-search-r" type="submit"></button>
                         </div>
-                    </form>
+                    </div>
                     <div class="list hoverable-list p-xs t-sm scrollable" style="max-height: 250px;">
-                        @for($i = 1; $i <= 50; $i++)
-                        <label>
-                            <input type="checkbox" name="category" value="post">
-                                <?= rand(1, 100) % 2 == 0 ? '<span><span class="text-secondary-30">---</span>'.FAKER('cat_fa').'</span>' : '<span class="fw-700">'.FAKER('cat_fa').'</span>' ?>
-                            <input type="radio" name="category_primary" value="" class="me-auto show-after-check"
-                                   title="دسته اصلی">
-                        </label>
-                        @endfor
+                        @relativeInclude('partials._categories-item', [
+                            'categories' => $categories->where('parent_id', null),
+                            'allCategories' => $categories
+                        ])
                     </div>
                 </div>
             </section>
@@ -214,11 +209,13 @@
                     <button class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"></button>
                 </div>
                 <div class="content collapse-content padding-x padding-bottom">
-                    <div class="">
-                        @for($i = 1; $i <= 6; $i++)
-                        <a href="" class="badge-secondary-light sm"><i
-                                class="si-cross-r"></i><?= FAKER('cat_fa') ?></a>
-                        @endfor
+                    <div class="input-group">
+                        <select name="tags" class="select-js-tag">
+                            @foreach($tags as $tag)
+                                <option value="{{ $tag->id }}"
+                                        @if((in_array($tag->id, $post->terms->pluck('id')->all()))) selected="selected" @endif>{{ $tag->name_fa }}</option>
+                            @endforeach
+                        </select>
                     </div>
                 </div>
             </section>
@@ -231,7 +228,7 @@
                     <label class="btn sm w-100" for="file-thumbnail">
                         <i class="si-image-download"></i>
                         قرار دادن به‌عنوان تصویر شاخص
-                        <input type="file" name="file" id="file-thumbnail" class="d-none">
+                        <input type="file" name="thumbnail" id="file-thumbnail" class="d-none">
                     </label>
                     <div class="progress mt-4">
                         <div class="progress-bar" style="--bg:var(--primary);width: 74%">در حال آپلود</div>
@@ -247,9 +244,17 @@
                 می‌توانید سکشن‌های بالا را جابجا کنید
             </span>
         </section>
-    </div>
+    </form>
+    {{--    </div>--}}
 @endsection
 @section('footer')
     @include('AppScript::magic-suggest')
     @include('AppScript::date-picker')
+
+    <script>
+        $('.select-js-tag').magicSuggest({
+            placeholder: 'انتخاب کنید ...',
+            cls: 'select-js w-100',
+        });
+    </script>
 @endsection

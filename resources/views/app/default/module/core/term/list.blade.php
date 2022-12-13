@@ -4,13 +4,15 @@
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
-                <a href="index.php" class="item active">
+                <a href="{{ route('core.term.list', ['type' => 'category']) }}"
+                   class="item @if(request()->get('type') == 'category') active @endif">
                     <i class="icon si-share"></i>
                     <div class="text">
                         <span class="title">دسته بندی‌ها</span>
                     </div>
                 </a>
-                <a href="chapters.php" class="item">
+                <a href="{{ route('core.term.list', ['type' => 'tag']) }}"
+                   class="item @if(request()->get('type') == 'tag') active @endif">
                     <i class="icon si-tag-2"></i>
                     <div class="text">
                         <span class="title">برچسب‌ها</span>
@@ -18,8 +20,7 @@
                 </a>
                 @include('AppComponent::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
             </div>
-            @relativeInclude('list-categories')
-            @relativeInclude('list-tags')
+            @relativeInclude('list-terms')
         </section>
     </div>
 @endsection

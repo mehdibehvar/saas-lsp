@@ -18,6 +18,7 @@ return new class extends Migration {
             $table->string('entity_type', 64);
             $table->integer('term_id');
             $table->enum('term_type', ['category', 'tag'])->nullable();
+            $table->boolean('is_main')->default(false);
             $table->dateTime('created_at')->useCurrent();
             $table->dateTime('updated_at')->useCurrent();
         });

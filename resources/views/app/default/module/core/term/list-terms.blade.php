@@ -1,4 +1,4 @@
-<div class="content tab-content">
+<div class="content tab-content active">
     <div class="row row-fix-m pb-2 pb-sm-4 align-items-center">
         <div class="col-lg-2 col-sm-3 col-6">
             <a href="" class="btn-success sm w-100">
@@ -22,7 +22,7 @@
             @include('AppComponent::mini-pagination')
         </div>
     </div>
-    @relativeInclude('partials._form-add-tag')
+    @relativeInclude('partials._form-add-term')
     <div class="row mx-0">
         <div class="col overflow-x-scroll px-0">
             <div class="list-row head">
@@ -45,9 +45,9 @@
                     </div>
                 </div>
             </div>
-            @for ($i = 1; $i <= 10; $i++)
-                @relativeInclude('partials._tag-item')
-            @endfor
+            @foreach ($paginateTerms as $term)
+                @relativeInclude('partials._term-item', ['term' => $term])
+            @endforeach
         </div>
     </div>
     <div class="row row-fix-m">

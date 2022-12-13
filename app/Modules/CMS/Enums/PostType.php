@@ -13,11 +13,22 @@ enum PostType: string
     public function toPersian(): string
     {
         return match ($this) {
-            PostType::Post => 'پست',
+            PostType::Post => 'مقاله',
             PostType::Page => 'برگه',
             PostType::Video => 'ویدیو',
             PostType::Podcast => 'پادکست',
             PostType::Qa => 'سوالات متداول',
+        };
+    }
+
+    public function icon(): string
+    {
+        return match ($this) {
+            PostType::Post => 'si-chart-bar',
+            PostType::Page => 'si-book',
+            PostType::Video => 'si-video-camera',
+            PostType::Podcast => 'si-music-note-2',
+            PostType::Qa => 'si-comment-text',
         };
     }
 

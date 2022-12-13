@@ -30,6 +30,9 @@ class CoreRouteServiceProvider extends ServiceProvider
 
         Route::middleware('web')
             ->group(core_path('Routes/term.php'));
+
+        Route::middleware('web')
+            ->group(core_path('Routes/comment.php'));
     }
 
     protected function mapApiRoutes()

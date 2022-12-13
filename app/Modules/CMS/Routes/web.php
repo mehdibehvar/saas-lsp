@@ -1,31 +1,20 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
-Route::prefix('cms')->name('cms.')->group(function () {
-    Route::get('/', [\Modules\CMS\Http\Controllers\CMSController::class, 'index']);
-    Route::resource('posts', \Modules\CMS\Http\Controllers\PostController::class)->except('show');
-    Route::resource('posts.comments', \Modules\CMS\Http\Controllers\PostCommentController::class)->shallow()->except(['show', 'create']);
-    Route::get('/posts/comments', [\Modules\CMS\Http\Controllers\PostCommentController::class, 'all'])->name('posts.comments.all');
-});
+use Modules\CMS\Http\Controllers\PostController;
 
 
 Route::prefix('app/cms/post')->name('cms.post.')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.cms.post.list');
-    })->name('list');
-    Route::get('add', function () {
-        return app_view('module.cms.post.form-add');
-    })->name('add');
-    Route::get('{id}/edit', function () {
-        return app_view('module.cms.post.form-edit');
-    })->name('edit');
-});
 
-Route::prefix('app/cms/comment')->name('cms.comment.')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.cms.comment.list');
-    })->name('list');
+    Route::get('list', [PostController::class, 'list'])->name('list');
+
+    Route::get('add', [PostController::class, 'add'])->name('add');
+
+    Route::post('create', [PostController::class, 'create'])->name('create');
+
+    Route::get('{post}/edit', [PostController::class, 'edit'])->name('edit');
+
+    Route::post('{post}/update', [PostController::class, 'update'])->name('update');
 });
 
 Route::prefix('app/cms')->name('cms.')->group(function () {
@@ -37,12 +26,6 @@ Route::prefix('app/cms')->name('cms.')->group(function () {
     })->name('setting');
 });
 
-
-Route::prefix('app/core/term')->name('core.term.')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.core.term.list');
-    })->name('list');
-});
 
 Route::prefix('app/core/file-manager')->name('core.file.manager.')->group(function () {
     Route::get('list', function () {

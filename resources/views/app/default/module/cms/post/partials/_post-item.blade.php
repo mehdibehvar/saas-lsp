@@ -2,31 +2,34 @@
     <div class="content">
         <input type="checkbox" name="" class="ms-4">
         <div class="list-col flex-grow-1">
-            <a href="#" class="title sm fw-600 text-primary-dark"><?= FAKER('article') ?></a>
+            <a href="#" class="title sm fw-600 text-primary-dark">{{ $post->title }}</a>
             <div class="options ha-show">
-                <a href="#">ویرایش</a>
+                <a href="{{ route('cms.post.edit', $post->id) }}">ویرایش</a>
                 <a class="text-danger-dark" href="#">زباله‌دان</a>
                 <a href="#">پیش‌نمایش</a>
             </div>
         </div>
         <div class="list-col sm">
             <a href="#" class="subtitle text-primary-dark">
-                <?= FAKER('full_name') ?>
+                {{ $post->user->display_name }}
             </a>
-            <span class="subtitle t-subtitle sm">
-                                    <?= FAKER('date') ?>
-                                </span>
+            <span class="subtitle t-subtitle sm">{{ $post->createdAtInPersian }}</span>
         </div>
         <div class="list-col sm">
             <a href="#" class="subtitle text-primary-dark">
-                <?= FAKER('cat_fa') ?>
+                {{ $post->mainCategory->name_fa ?? '-' }}
             </a>
         </div>
         <div class="list-col sm">
-            <span class="subtitle">پیش‌نویس</span>
+            <span class="subtitle">{{ $post->postStatusInPersian }}</span>
         </div>
         <div class="list-col xs align-items-center">
-            <?=rand(1,100) % 2 == 0 ? '-' : '<a href="#" class="badge-message">'.PERSIAN_NUMBER(rand(1,100)).'</a>' ?>
+            @if($post->totalComments != '۰')
+                <a href="{{ route('core.comment.list', ['et' => 'post', 'ei' => $post->id]) }}"
+                   class="badge-message" target="_blank">{{ $post->totalComments }}</a>
+            @else
+                -
+            @endif
         </div>
         <div class="list-col xs ms-0 align-items-end">
             <div class="row-icon btn-circle sm dropdown left ha-show" title="سئو">
@@ -43,7 +46,7 @@
                                 </span>
                     <span>
                                     <span>طرحواره:</span>
-                                    <span class="subtitle lh-1">مقاله</span>
+                                    <span class="subtitle lh-1">{{ $post->postTypeInPersian }}</span>
                                 </span>
                     <span>
                                     <span>پیوندها:</span>

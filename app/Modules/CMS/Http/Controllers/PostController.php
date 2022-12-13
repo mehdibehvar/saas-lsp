@@ -3,102 +3,135 @@
 namespace Modules\CMS\Http\Controllers;
 
 use App\Modules\CMS\Utilities\UploadPostMedia;
+use App\Services\ResponseFactory\WebResponse;
+use Core\Persona\Entities\Persona;
 use Core\Term\Entities\Term;
 use Core\Term\Enums\TermType;
+use Core\User\Entities\User;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\DB;
+use Modules\CMS\DTOs\CreatePostDTO;
+use Modules\CMS\DTOs\UpdatePostDTO;
 use Modules\CMS\Entities\Post;
 use Modules\CMS\Enums\PostStatus;
 use Illuminate\Http\Request;
-use Modules\CMS\Validators\StorePostValidator;
+use Modules\CMS\Enums\PostType;
+use Modules\CMS\Http\Filters\PostFilter;
+use Modules\CMS\Validators\CreatePostValidator;
 use Modules\CMS\Validators\UpdatePostValidator;
 
 class PostController extends Controller
 {
     private array $terms = [];
 
-    public function index()
+    public function list(Request $request)
     {
-        // TODO add comments
-        $posts = Post::select(['id', 'title', 'slug', 'author_id', 'status', 'seo', 'created_at'])->where('status', '!=', PostStatus::Trash->value)->latest()->get();
+        $posts = (new PostFilter)
+            ->select(['id', 'title', 'slug', 'type', 'author_id', 'status', 'seo', 'created_at'])
+            ->search($request->get('s'))
+            ->byStatus($request->get('status'))
+            ->byType($request->get('type'))
+            ->with([
+                'comments:id,entity_id,entity_type',
+                'terms:id,name_fa',
+                'user:id,display_name'
+            ])
+            ->latest()
+            ->paginate();
 
-        return view('cms::posts-index', compact('posts'));
+
+        $postsCount = Post::groupBy('status')->select('status', DB::raw('count(*) as total'));
+        if (empty($request->get('type')) || is_null(\Modules\CMS\Enums\PostType::tryFrom($request->get('type'))))
+            $postsCount->where('type', '!=', PostType::Page->value);
+        else
+            $postsCount->where('type', $request->get('type'));
+
+        $postsCount = $postsCount->get();
+        $allPostsCount = $postsCount->where('status', '!=', 'trash')->pluck('total', 'status');
+        $postsCount = $postsCount->pluck('total', 'status');
+
+        return WebResponse::appView('module.cms.post.list', compact('posts', 'postsCount', 'allPostsCount'));
     }
 
-    public function create()
+    public function add()
     {
-        // TODO add personas list
-        // TODO add author role
-        // TODO add categories list
-        // return view('cms::posts-create');
-        dd('create post');
+        $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
+
+        $terms = Term::select(['id', 'name_fa', 'type'])->latest()->get();
+
+        $categories = $terms->where('type', TermType::Category->value);
+        $tags = $terms->where('type', TermType::Tag->value);
+
+        $authors = User::select(['id', 'display_name'])->latest()->get();
+
+        return WebResponse::appView('module.cms.post.form-add', compact('personas', 'categories', 'tags', 'authors'));
     }
 
-    public function store(Request $request)
+    public function create(Request $request)
     {
-        $storePostValidator = StorePostValidator::validateOrFail($request->all())->all();
-        $storePostValidator['persona_ids'] = json_encode(['1', '2']);
-        $post = Post::create($storePostValidator);
-        $categories = Term::select('id')->where('type', TermType::Category)->inRandomOrder()->take(2)->get();
-        $this->prepareTerms(TermType::Category, $categories->pluck('id')->toArray()); // TODO Change after ui
+
+        $storePostValidator = CreatePostValidator::validateOrFail($request->all());
+        $createPostDTO = CreatePostDTO::fromRequest($storePostValidator->all());
+
+
+        $post = Post::create($createPostDTO->getCreationData());
+
+        $this->prepareTerms(TermType::Category, $createPostDTO->getCategories(), $createPostDTO->getMainCategory());
+        $this->prepareTerms(TermType::Tag, $createPostDTO->getTags());
         $post->terms()->sync($this->terms);
 
-        return $post->toArray();
+        return WebResponse::redirectWithParameter('cms.post.edit', $post->id);
     }
 
     public function edit(Post $post)
     {
-        // TODO add categories list
-        // TODO add categories relation selected
-        dd($post->toArray(), $post->terms->toArray());
-        // return view of post second faz
+        $post->load('terms');
+
+        $terms = Term::select(['id', 'name_fa', 'type', 'parent_id'])->latest()->get();
+        $categories = $terms->where('type', TermType::Category->value);
+        $tags = $terms->where('type', TermType::Tag->value);
+
+        return WebResponse::appView('module.cms.post.form-edit', compact('post', 'categories', 'tags'));
     }
 
     public function update(Request $request, Post $post)
     {
-        $updatePostValidators = UpdatePostValidator::validateOrFail($request->all())->all();
-        // TODO use DTOs
-        $data = $request->only([
-            'title',
-            'slug',
-            'type',
-            'content',
-        ]);
 
-        if ($request->has('thumbnail')) {
-            $data['thumbnail'] = UploadPostMedia::uploadPostThumbnail($request->file('thumbnail'), $request->input('slug'));
-        }
+        $updatePostValidators = UpdatePostValidator::validateOrFail($request->all());
+        $updatePostDTO = UpdatePostDTO::fromRequest($updatePostValidators->all());
 
-        if ($request->has('media')) {
-            $data['media'] = UploadPostMedia::uploadPostMedia($request->file('media'), $request->input('media_name'));
-        }
+//        if ($request->has('thumbnail')) {
+//            $data['thumbnail'] = UploadPostMedia::uploadPostThumbnail($request->file('thumbnail'), $request->input('slug'));
+//        }
 
-        $data['status'] = PostStatus::Pending->value; // TODO change post status with user permission
+//        if ($request->has('media')) {
+//            $data['media'] = UploadPostMedia::uploadPostMedia($request->file('media'), $request->input('media_name'));
+//        }
 
-        $post->update($data);
+        $post->update($updatePostDTO->getUpdateData());
 
-        $this->prepareTerms(TermType::Category, [17, 18, 19, 20]); // Category Sample
-        $this->prepareTerms(TermType::Tag, [13, 14, 15, 16]); // Tag Sample
+        $this->prepareTerms(TermType::Category, $updatePostDTO->getCategories(), $updatePostDTO->getMainCategory());
+        $this->prepareTerms(TermType::Tag, $updatePostDTO->getTags());
 
         $post->terms()->sync($this->terms);
 
-        return $post->toArray();
+        return WebResponse::redirectWithParameter('cms.post.edit', $post->id);
     }
 
-    public function destroy(Post $post)
+    public function delete(Post $post)
     {
         $post->delete();
 
-        return redirect()->route('cms.posts.index')->with('success', 'پست با موفقیت حذف شد.');
+        return WebResponse::redirectSuccess('cms.posts.index', 'پست با موفقیت حذف شد.');
     }
 
-    public function prepareTerms(TermType $type, array $terms): void
+    public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void
     {
         foreach ($terms as $term) {
             $this->terms[] = [
                 'term_id' => $term,
                 'term_type' => $type->value,
+                'is_main' => $mainTerm == $term
             ];
         }
     }

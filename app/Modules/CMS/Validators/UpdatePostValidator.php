@@ -20,10 +20,23 @@ class UpdatePostValidator extends EntityValidator
             'thumbnail' => 'nullable|mimes:jpg,jpeg,png|max:20000', // max 20mb filesize
             'media' => 'nullable|mimes:mp3,mp4|max:200000', // max 200mb filesize
             'media_name' => 'required_with:media',
-            // 'category', // TODO complete after make relation
+            'tags' => 'required|exists:terms,id',
+            'categories' => 'required|exists:terms,id',
+            'main_category' => 'required|exists:terms,id',
             // TODO meta data
             // TODO seo keys should be complete
             // TODO properties should be complete
         ];
+    }
+
+    public function hasCustomError(): bool
+    {
+        if (!in_array($this->requestData['main_category'], $this->requestData['categories'])) {
+            $this->setError('دسته بندی اصلی باید در لیست دسته بندی انتخابی باشد!');
+
+            return true;
+        }
+
+        return false;
     }
 }
