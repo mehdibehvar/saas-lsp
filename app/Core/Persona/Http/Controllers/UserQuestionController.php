@@ -2,12 +2,13 @@
 
 namespace Core\Persona\Http\Controllers;
 
-use Core\Persona\Entities\Persona;
 use Core\Persona\Entities\UserQuestion;
+use Core\Persona\Enums\UserQuestionCategory;
 use Core\Persona\Http\Filters\UserQuestionFilter;
 use Core\Persona\Utilities\UserQuestionUtility;
 use Core\Persona\Validators\BulkDeleteValidator;
 use Core\Persona\Validators\UserQuestionValidator;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class UserQuestionController
@@ -18,54 +19,52 @@ class UserQuestionController
         $pageSize = 10;
         $questions = (new UserQuestionFilter)
             ->search($request->get('s'))
-            ->category($request->get('category'))
+            ->category(UserQuestionCategory::PERSONA)
             ->paginate($pageSize);
 
-        dd($questions);
+        return app_view('module.core.user-question.list', compact('questions'));
     }
 
-    public function editForm(Request $request, $id)
+    public function add()
+    {
+        return app_view('module.core.user-question.form');
+    }
+
+    public function edit($id)
     {
         // TODO: authorize
-        $persona = Persona::query()->findOrFail($id);
+        $question = UserQuestion::query()
+            ->findOrFail($id);
 
-        dd($persona);
+        return app_view('module.core.user-question.form', compact('question'));
     }
 
-    public function createOrUpdate(Request $request)
+    public function createOrUpdate(Request $request): RedirectResponse
     {
         // TODO: authorize
         $questionValidator = UserQuestionValidator::validateOrFail($request->all());
 
-        $question = ($id = $request->route('id')) ? new UserQuestion : UserQuestion::query()->findOrFail($id);
+        $question = ($id = $request->route('id')) ? UserQuestion::query()->findOrFail($id): new UserQuestion;
         $question->category = $questionValidator->get('category');
         $question->question = $questionValidator->get('question');
-        $question->is_descriptive = $questionValidator->get('is_descriptive');
+        $question->is_descriptive = $questionValidator->get('is_descriptive') ?? 0;
         $question->point = $questionValidator->get('point');
         $question->options = UserQuestionUtility::parseOptions($questionValidator->get('options'));
         $question->save();
 
-        dd($question);
+        return redirect()
+            ->route('core.question.list')
+            ->with('success', 'سوال با موفقیت ذخیره شد.');
     }
 
-    public function delete($id)
+    public function delete($id): RedirectResponse
     {
         // TODO: authorize
         $question = UserQuestion::query()->findOrFail($id);
         $question->delete();
 
-        dd('پرسونا مورد نظر حذف شد.');
-    }
-
-    public function bulkDelete(Request $request)
-    {
-        // TODO: authorize
-        $bulkValidator = BulkDeleteValidator::validateOrFail($request->all());
-
-        UserQuestion::query()
-            ->whereIn('id', $bulkValidator->get('ids'))
-            ->delete();
-
-        dd('پرسونا های مورد نظر حذف شدند.');
+        return redirect()
+            ->route('core.question.list')
+            ->with('success', 'سوال با موفقیت حذف شد.');
     }
 }

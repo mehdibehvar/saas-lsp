@@ -56,18 +56,6 @@ Route::prefix('app/core/event')->name('core.event.')->group(function () {
     })->name('list');
 });
 
-Route::prefix('app/core/persona')->name('core.persona.')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.core.persona.list');
-    })->name('list');
-    Route::get('add', function () {
-        return app_view('module.core.persona.form-add');
-    })->name('add');
-    Route::get('{id}/edit', function () {
-        return app_view('module.core.persona.form-edit');
-    })->name('edit');
-});
-
 Route::prefix('app/core/action-log')->name('core.action.log.')->group(function () {
     Route::get('list', function () {
         return app_view('module.core.action-log.list');

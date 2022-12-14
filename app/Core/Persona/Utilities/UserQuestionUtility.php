@@ -4,7 +4,7 @@ namespace Core\Persona\Utilities;
 
 class UserQuestionUtility
 {
-    // [OptionsShape(['int' => "string", '1' => "option text"])]
+    // [OptionsShape(['key' => ['text' => "string"], '1' => ['text' => "option text"]])]
     public static function parseOptions(array $options): array
     {
         $data = [];
