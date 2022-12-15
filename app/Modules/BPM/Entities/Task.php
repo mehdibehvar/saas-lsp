@@ -89,13 +89,13 @@ class Task extends Model
         return $newTask;
     }
 
-    public static function alreadyExists($product_id, User $user, Workflow $workflow = null): ?self
+    public static function alreadyExists($productId, User $user, Workflow $workflow = null): ?self
     {
         if (is_null($workflow))
             $workflow = Workflow::find(1);
 
         return self::where('workflow_id', $workflow->id)
-            ->where('product_id', $product_id)
+            ->where('product_id', $productId)
             ->where(function ($query) use ($user) {
                 $query->orWhere('user_id', $user->id);
                 $query->orWhere('mobile', $user->mobile);

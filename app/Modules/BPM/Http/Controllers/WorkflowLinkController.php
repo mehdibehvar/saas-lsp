@@ -9,6 +9,7 @@ use Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
+use Modules\BPM\DTOs\NewWorkflowLinkDTO;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Enums\ActionType;
@@ -55,34 +56,35 @@ class WorkflowLinkController extends Controller
     public function store(StoreRequest $request)
     {
         $createWorkflowLinkValidator = CreateWorkflowLinkValidator::validateOrFail($request->all());
-        $creatorId = $createWorkflowLinkValidator->get('creator') ?? User::SYSTEM_ID;
-        $priority = $createWorkflowLinkValidator->get('priority') ?
-            TaskPriority::from($createWorkflowLinkValidator->get('priority'))->value :
-            TaskPriority::MEDIUM->value;
+        $newWorkflowLinkDTO = NewWorkflowLinkDTO::fromRequest($request->all());
 
-        $product = ProductService::find($createWorkflowLinkValidator->get('product_id'));
-        $workflow = Workflow::find($createWorkflowLinkValidator->get('workflow'));
-        $user = UserService::findByMobileAndEmail($createWorkflowLinkValidator->get('mobile'), $createWorkflowLinkValidator->get('mobile'));
-        $oldTask = Task::alreadyExists($product->id, $user, $workflow);
+        $oldTask = Task::alreadyExists($newWorkflowLinkDTO->getProduct()->id, $newWorkflowLinkDTO->getUser(), $newWorkflowLinkDTO->getWorkflow());
         if (!$oldTask) {
-            return JsonResponse::forbidden("شما قبلا یک درخواست برای دوره $product->title_short داده اید.");
+            return JsonResponse::forbidden("شما قبلا یک درخواست برای این دوره %s داده اید", $newWorkflowLinkDTO->getProduct()->title_short);
         }
 
-        if (is_null($createWorkflowLinkValidator->get('owner'))) {
+        if (!$newWorkflowLinkDTO->getOwnerId()) {
             $owner = Task::recommendProperOwnerId();
         }
 
-        $task = Task::new($user, Source::from($createWorkflowLinkValidator->get('source')), $product->id, $creatorId, $owner, $workflow);
+        $task = Task::new(
+            $newWorkflowLinkDTO->getUser(),
+            Source::from($createWorkflowLinkValidator->get('source')),
+            $newWorkflowLinkDTO->getProduct()->id,
+            $newWorkflowLinkDTO->getCreatorId(),
+            $owner,
+            $newWorkflowLinkDTO->getWorkflow(),
+        );
 
-        if (is_array($createWorkflowLinkValidator->get('description'))) {
-            $task->description = implode("<br>", $createWorkflowLinkValidator->get('description'));
+        if (is_array($newWorkflowLinkDTO->getDescription())) {
+            $task->description = implode("<br>", $newWorkflowLinkDTO->getDescription());
         } else {
-            $task->description = $createWorkflowLinkValidator->get('description');
+            $task->description = $newWorkflowLinkDTO->getDescription();
         }
 
         $task->last_action_date = Carbon::now();
         $task->next_action_date = $this->setNextActionDate($createWorkflowLinkValidator->get('time2call'));
-        $task->priority = $priority;
+        $task->priority = $newWorkflowLinkDTO->getPriority();
         $task->save();
 
         return JsonResponse::success('درخواست شما ثبت شد');
