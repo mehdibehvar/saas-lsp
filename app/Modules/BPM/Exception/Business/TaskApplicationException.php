@@ -1,0 +1,16 @@
+<?php
+
+namespace Modules\BPM\Exception\Business;
+
+use Core\Contracts\Exceptions\BusinessException;
+use Modules\BPM\Entities\Task;
+
+class TaskApplicationException extends BusinessException
+{
+    public const THE_SAME_TASK_ALREADY_EXISTS = "قبلا یک تسک مشابه (%s:%s) در سیستم ثبت شده و (%s) پیگیرشه، باهاش هماهنگ باش.";
+
+    public static function theSameTaskAlreadyExists(Task $task): self
+    {
+        return new self(sprintf(self::THE_SAME_TASK_ALREADY_EXISTS, $task->full_name, $task->product->title_short, $task->owner->display_name));
+    }
+}

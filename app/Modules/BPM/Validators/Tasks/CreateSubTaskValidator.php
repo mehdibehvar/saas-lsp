@@ -15,7 +15,7 @@ class CreateSubTaskValidator extends EntityValidator
             'result' => 'required|min:10',
             'need_tracking' => 'nullable|datetime',
             'failure_reason' => 'required_without:need_tracking',
-            'workflow' => 'required|exists:bpm_workflows,id',
+            'workflow_id' => 'required|exists:bpm_workflows,id',
             'private_plan' => 'required',
             'next_action_date' => 'required|datetime',
             'refer_to' => 'required|numeric',
@@ -27,13 +27,13 @@ class CreateSubTaskValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        if (! ActionType::tryFrom($this->requestData['actionType']) instanceof ActionType) {
+        if (!ActionType::tryFrom($this->requestData['actionType']) instanceof ActionType) {
             $this->setError('');
 
             return true;
         }
 
-        if (! TaskPriority::tryFrom($this->requestData['priority']) instanceof TaskPriority) {
+        if (!TaskPriority::tryFrom($this->requestData['priority']) instanceof TaskPriority) {
             $this->setError('');
 
             return true;
