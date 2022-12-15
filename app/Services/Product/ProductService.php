@@ -11,4 +11,9 @@ class ProductService
 //        return Product::courses()->get();
         return null;
     }
+
+    public function getOnSaleProducts(?string $productType)
+    {
+
+    }
 }
