@@ -9,11 +9,14 @@ use App\Utilities\ResponseFactory;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\DTOs\MyTasksDTO;
+use Modules\BPM\DTOs\TransferTasksDTO;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Http\Filters\TasksFilter;
+use Modules\BPM\Http\Filters\TransferTasksFilter;
+use Modules\BPM\Processors\TransferTasksProcessor;
 use Modules\BPM\Validators\Tasks\TransferTasksValidator;
 use Modules\BPM\Validators\Tasks\UpdateTaskValidator;
 use Modules\BPM\Validators\Workflow\VarValidator;
@@ -23,22 +26,10 @@ class TaskController extends Controller
     public function myTasks(Request $request)
     {
         $currentUser = UserService::user();
-
         $tasksFilter = new TasksFilter();
 
-        /*$showAll = ($request->get('all') == 1);
-        $orderBy = $showAll ? 'created_at' : 'next_action_date';
-
-        if ($request->get('orderby'))
-            $orderBy = $request->get('orderby');*/
-
-        # workflow & state filter
-        if (str_contains($request->get('workflow_state') ?? '', ':')) {
-            [$workflowId, $workflowStateId] = explode(':', $request->get('workflow_state'));
-            $tasksFilter->workflow($workflowId)->workflowState($workflowStateId);
-        }
-
-        $tasksFilter->user($currentUser)
+        $tasksFilter->applyWorkflowAndWorkflowState($request->get('workflow_state'))
+            ->user($currentUser)
             ->orderBy('created_at')
             ->showTasks(true, $currentUser->isAManager())
             ->search($request->get('s'))
@@ -54,49 +45,19 @@ class TaskController extends Controller
 
     public function transferTasks(Request $request)
     {
-        $transferTasksValidation = TransferTasksValidator::fromRequest($request->all());
-        if ($transferTasksValidation->hasErrors()) {
-            return $transferTasksValidation->errors();
+        $transferTasksValidation = TransferTasksValidator::validateOrFail($request->all());
+        $transferTasksDTO = TransferTasksDTO::fromRequest($transferTasksValidation->all());
+
+        try {
+
+            $transferTasksProcessor = new TransferTasksProcessor($transferTasksDTO);
+            $transferTasksProcessor->transfer();
+
+        } catch (\Exception $exception) {
+            return JsonResponse::forbidden($exception->getMessage());
         }
 
-        $workflow = $transferTasksValidation->get('workflow');
-        $fromOwner = $transferTasksValidation->get('from_owner');
-        $startDate = $transferTasksValidation->get('start_date');
-        $endDate = $transferTasksValidation->get('end_date');
-        $toOwner = $transferTasksValidation->get('to_owner');
-
-        if ($workflow == 'all') {
-            $sale = Workflow::find(1);
-            $saleStartStatusPosition = WorkflowState::where('workflow_id', $sale->id)->where('position_status', WorkflowStatePositionStatusType::START)->pluck('id')->toArray();
-            $saleMiddleStatusPosition = WorkflowState::where('workflow_id', $sale->id)->where('position_status', WorkflowStatePositionStatusType::MIDDLE)->pluck('id')->toArray();
-            $saleTasks = Task::where('workflow_id', $sale->id)->whereIn('workflow_state_id', array_merge($saleStartStatusPosition, $saleMiddleStatusPosition))
-                ->where('owner_id', $fromOwner)->where('next_action_date', '>', $startDate)->where('next_action_date', '<=', $endDate)->get();
-
-            $nonSaleStatusPositions = WorkflowState::where('workflow_id', '!=', $sale->id)->where('position_status', WorkflowStatePositionStatusType::START)->pluck('id')->toArray();
-            $otherTasks = Task::where('workflow_id', '!=', $sale->id)->whereIn('workflow_state_id', $nonSaleStatusPositions)
-                ->where('owner_id', $fromOwner)->where('next_action_date', '>', $startDate)->where('next_action_date', '<=', $endDate)->get();
-            $tasks = $saleTasks->concat($otherTasks);
-        } else {
-            $positionStatuses = WorkflowState::whereIn('position_status', [WorkflowStatePositionStatusType::START, WorkflowStatePositionStatusType::MIDDLE])->pluck('id')->toArray();
-
-            $tasks = Task::where('workflow_id', Workflow::find($workflow)->id)
-                ->whereIn('workflow_state_id', $positionStatuses)
-                ->where('owner_id', $fromOwner)
-                ->where('next_action_date', '>', $startDate)->where('next_action_date', '<=', $endDate)->get();
-        }
-
-        foreach ($tasks as $task) {
-            if ($toOwner == 'callcenters') {
-                $new_owner_id = Task::recommendProperOwnerId();
-            } else {
-                $new_owner_id = $toOwner;
-            }
-            $task->owner_id = $new_owner_id;
-            $task->save();
-        }
-
-
-        return ResponseFactory::json($tasks->count() . " تسک منتقل شد ");
+        return JsonResponse::success(sprintf("%s تسک منتقل شد", $transferTasksProcessor->transferredTasksCount()));
     }
 
     public function update(Request $request, Task $task)

@@ -67,6 +67,20 @@ class TasksFilter extends EntityFilter
         return $this;
     }
 
+    public function applyWorkflowAndWorkflowState(?string $workflowAndWorkflowState): self
+    {
+        if (is_null($workflowAndWorkflowState)) {
+            return $this;
+        }
+
+        if (str_contains($workflowAndWorkflowState ?? '', ':')) {
+            [$workflowId, $workflowStateId] = explode(':', $workflowAndWorkflowState);
+            $this->workflow($workflowId)->workflowState($workflowStateId);
+        }
+
+        return $this;
+    }
+
     public function workflow(int $workflow): self
     {
         $this->query->where('workflow_id', $workflow);
