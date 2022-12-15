@@ -15,7 +15,6 @@ class UserQuestionController
 {
     public function list(Request $request)
     {
-        // TODO: authorize
         $pageSize = 10;
         $questions = (new UserQuestionFilter)
             ->search($request->get('s'))
@@ -30,30 +29,25 @@ class UserQuestionController
         return WebResponse::appView('module.core.user-question.form');
     }
 
-    public function edit($id)
+    public function edit(UserQuestion $userQuestion)
     {
-        // TODO: authorize
-        $question = UserQuestion::query()
-            ->findOrFail($id);
-
         return WebResponse::appView(
             'module.core.user-question.form',
-            compact('question')
+            ['question' => $userQuestion]
         );
     }
 
-    public function createOrUpdate(Request $request): RedirectResponse
+    public function createOrUpdate(Request $request, UserQuestion $userQuestion): RedirectResponse
     {
-        // TODO: authorize
         $questionValidator = UserQuestionValidator::validateOrFail($request->all());
 
-        $question = ($id = $request->route('id')) ? UserQuestion::query()->findOrFail($id): new UserQuestion;
-        $question->category = $questionValidator->get('category');
-        $question->question = $questionValidator->get('question');
-        $question->is_descriptive = $questionValidator->get('is_descriptive') ?? 0;
-        $question->point = $questionValidator->get('point');
-        $question->options = UserQuestionUtility::parseOptions($questionValidator->get('options'));
-        $question->save();
+        //$question = $request->route('userQuestion') ?: new UserQuestion;
+        $userQuestion->category = $questionValidator->get('category');
+        $userQuestion->question = $questionValidator->get('question');
+        $userQuestion->is_descriptive = $questionValidator->get('is_descriptive') ?? 0;
+        $userQuestion->point = $questionValidator->get('point');
+        $userQuestion->options = UserQuestionUtility::parseOptions($questionValidator->get('options'));
+        $userQuestion->save();
 
         return WebResponse::redirectSuccess(
             'core.question.list',
@@ -61,11 +55,9 @@ class UserQuestionController
         );
     }
 
-    public function delete($id): RedirectResponse
+    public function delete(UserQuestion $userQuestion): RedirectResponse
     {
-        // TODO: authorize
-        $question = UserQuestion::query()->findOrFail($id);
-        $question->delete();
+        $userQuestion->delete();
 
         return WebResponse::redirectSuccess(
             'core.question.list',
