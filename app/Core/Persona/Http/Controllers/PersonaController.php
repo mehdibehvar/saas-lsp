@@ -3,6 +3,7 @@
 namespace Core\Persona\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
+use App\Services\ResponseFactory\WebResponse;
 use Core\Attachment\Entities\Attachment;
 use Core\Persona\Entities\Persona;
 use Core\Persona\Entities\UserQuestion;
@@ -28,12 +29,15 @@ class PersonaController
             ->where('category', UserQuestionCategory::PERSONA)
             ->count();
 
-        return app_view('module.core.persona.list', compact('personas', 'countPersonaQuestions'));
+        return WebResponse::appView(
+            'module.core.persona.list',
+            compact('personas', 'countPersonaQuestions')
+        );
     }
 
     public function add()
     {
-        return app_view('module.core.persona.form');
+        return WebResponse::appView('module.core.persona.form');
     }
 
     public function edit($id)
@@ -41,7 +45,7 @@ class PersonaController
         // TODO: authorize
         $persona = Persona::query()->findOrFail($id);
 
-        return app_view('module.core.persona.form', compact('persona'));
+        return WebResponse::appView('module.core.persona.form', compact('persona'));
     }
 
     public function createOrUpdate(Request $request): RedirectResponse
@@ -67,8 +71,7 @@ class PersonaController
         $persona->save();
         $image && $persona->attachments()->sync($image);
 
-        return redirect()->route('core.persona.list')
-            ->with('success', 'پرسونا با موفقیت ذخیره شد.');
+        return WebResponse::redirectSuccess('core.persona.list', 'پرسونا با موفقیت ذخیره شد.');
     }
 
     public function showQuiz()
@@ -97,7 +100,6 @@ class PersonaController
         $persona = Persona::query()->findOrFail($id);
         $persona->delete();
 
-        return redirect()->route('core.persona.list')
-            ->with('success', 'پرسونا با موفقیت حذف شد.');
+        return WebResponse::redirectSuccess('core.persona.list', 'پرسونا با موفقیت حذف شد.');
     }
 }

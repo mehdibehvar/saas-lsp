@@ -2,11 +2,11 @@
 
 namespace Core\Persona\Http\Controllers;
 
+use App\Services\ResponseFactory\WebResponse;
 use Core\Persona\Entities\UserQuestion;
 use Core\Persona\Enums\UserQuestionCategory;
 use Core\Persona\Http\Filters\UserQuestionFilter;
 use Core\Persona\Utilities\UserQuestionUtility;
-use Core\Persona\Validators\BulkDeleteValidator;
 use Core\Persona\Validators\UserQuestionValidator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -22,12 +22,12 @@ class UserQuestionController
             ->category(UserQuestionCategory::PERSONA)
             ->paginate($pageSize);
 
-        return app_view('module.core.user-question.list', compact('questions'));
+        return WebResponse::appView('module.core.user-question.list', compact('questions'));
     }
 
     public function add()
     {
-        return app_view('module.core.user-question.form');
+        return WebResponse::appView('module.core.user-question.form');
     }
 
     public function edit($id)
@@ -36,7 +36,10 @@ class UserQuestionController
         $question = UserQuestion::query()
             ->findOrFail($id);
 
-        return app_view('module.core.user-question.form', compact('question'));
+        return WebResponse::appView(
+            'module.core.user-question.form',
+            compact('question')
+        );
     }
 
     public function createOrUpdate(Request $request): RedirectResponse
@@ -52,9 +55,10 @@ class UserQuestionController
         $question->options = UserQuestionUtility::parseOptions($questionValidator->get('options'));
         $question->save();
 
-        return redirect()
-            ->route('core.question.list')
-            ->with('success', 'سوال با موفقیت ذخیره شد.');
+        return WebResponse::redirectSuccess(
+            'core.question.list',
+            'سوال با موفقیت ذخیره شد.'
+        );
     }
 
     public function delete($id): RedirectResponse
@@ -63,8 +67,9 @@ class UserQuestionController
         $question = UserQuestion::query()->findOrFail($id);
         $question->delete();
 
-        return redirect()
-            ->route('core.question.list')
-            ->with('success', 'سوال با موفقیت حذف شد.');
+        return WebResponse::redirectSuccess(
+            'core.question.list',
+            'سوال با موفقیت حذف شد.'
+        );
     }
 }
