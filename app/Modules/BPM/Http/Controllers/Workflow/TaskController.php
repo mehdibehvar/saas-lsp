@@ -6,23 +6,17 @@ use App\Core\User\Facades\UserService;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use App\Utilities\ResponseFactory;
-use Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\DTOs\MyTasksDTO;
-use Modules\BPM\Entities\SubTask;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
-use Modules\BPM\Enums\EntranceChannelType;
-use Modules\BPM\Enums\FailureReason;
-use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Http\Filters\TasksFilter;
-use Modules\BPM\Validators\Tasks\NewTaskActionValidator;
 use Modules\BPM\Validators\Tasks\TransferTasksValidator;
 use Modules\BPM\Validators\Tasks\UpdateTaskValidator;
-use Modules\BPM\Validators\VarValidator;
+use Modules\BPM\Validators\Workflow\VarValidator;
 
 class TaskController extends Controller
 {
@@ -105,18 +99,6 @@ class TaskController extends Controller
         return ResponseFactory::json($tasks->count() . " تسک منتقل شد ");
     }
 
-    public function delete(Request $request, Task $task)
-    {
-        $check = $request->get('check', 0);
-        if (!$check) {
-            return ResponseFactory::json('تیک تایید را بزنید', 400);
-        }
-
-        $task->delete();
-
-        return ResponseFactory::json('حذف شد');
-    }
-
     public function update(Request $request, Task $task)
     {
         $updateTaskValidator = UpdateTaskValidator::validateOrFail($request->all());
@@ -140,6 +122,18 @@ class TaskController extends Controller
         }
 
         return JsonResponse::success('تسک بروزرسانی شد');
+    }
+
+    public function delete(Request $request, Task $task)
+    {
+        $check = $request->get('check', 0);
+        if (!$check) {
+            return ResponseFactory::json('تیک تایید را بزنید', 400);
+        }
+
+        $task->delete();
+
+        return ResponseFactory::json('حذف شد');
     }
 
     public function saveVars(Request $request, Task $task)
