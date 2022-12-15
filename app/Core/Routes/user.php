@@ -12,7 +12,8 @@ Route::prefix('app/core/user')->group(function () {
     Route::get('login-as-yourself', [UserController::class, 'loginAsYourself'])->name('core.user.login-as-yourself');
 });
 
-Route::prefix('auth')->name('auth.')->group(function () {
+Route::prefix('app/core/auth')->name('auth.')->group(function () {
+    Route::get('login', [AuthenticationController::class, 'loginForm'])->name('login.form');
     Route::post('login', [AuthenticationController::class, 'login'])->name('login')->middleware('guest');
     Route::post('register', [AuthenticationController::class, 'register'])->name('register')->middleware('guest');
     Route::post('verify-otp', [AuthenticationController::class, 'verifyOTP'])->name('verify-otp')->middleware('guest');

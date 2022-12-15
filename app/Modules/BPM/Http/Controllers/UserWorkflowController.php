@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers\Workflow\Front;
+namespace Modules\BPM\Http\Controllers;
 
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\User\UserService;
@@ -23,7 +23,7 @@ use Modules\Product\Enums\ProductType;
 use Symfony\Component\HttpFoundation\Response;
 use function Modules\BPM\Http\Controllers\Workflow\Front\str_contains;
 
-class WorkflowController extends Controller
+class UserWorkflowController extends Controller
 {
     public function __construct(private Product $product)
     {}

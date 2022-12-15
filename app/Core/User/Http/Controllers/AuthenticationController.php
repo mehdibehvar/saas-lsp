@@ -32,6 +32,11 @@ class AuthenticationController extends Controller
         return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
+    public function loginForm(Request $request)
+    {
+
+    }
+
     public function logout(Request $request)
     {
         $response = $this->authenticationService->logout();

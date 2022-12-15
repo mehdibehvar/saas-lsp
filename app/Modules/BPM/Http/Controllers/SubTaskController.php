@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers\Workflow;
+namespace Modules\BPM\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
 use App\Services\ResponseFactory\JsonResponse;
