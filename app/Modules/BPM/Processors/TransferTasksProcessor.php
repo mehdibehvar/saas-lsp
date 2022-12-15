@@ -34,11 +34,6 @@ class TransferTasksProcessor
         $this->transferredTasksCount = $tasks->count();
     }
 
-    public function transferredTasksCount(): int
-    {
-        return $this->transferredTasksCount;
-    }
-
     private function getTasks()
     {
         if ($this->transferTasksDTO->workflowContainsAll()) {
@@ -99,5 +94,10 @@ class TransferTasksProcessor
             ->where('next_action_date', '>', $this->transferTasksDTO->getStartDate())
             ->where('next_action_date', '<=', $this->transferTasksDTO->getEndDate())
             ->get();
+    }
+
+    public function transferredTasksCount(): int
+    {
+        return $this->transferredTasksCount;
     }
 }
