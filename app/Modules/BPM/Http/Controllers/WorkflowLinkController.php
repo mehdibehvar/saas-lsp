@@ -14,9 +14,9 @@ use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Enums\ActionType;
 use Modules\BPM\Enums\Source;
-use Modules\BPM\Enums\TaskPriority;
 use Modules\BPM\Http\Requests\Web\Workflow\Front\StoreRequest;
 use Modules\BPM\Validators\Workflow\CreateWorkflowLinkValidator;
+use Modules\LMS\Enums\ProductType;
 use Modules\LMS\Facades\ProductService;
 
 class WorkflowLinkController extends Controller
@@ -28,7 +28,7 @@ class WorkflowLinkController extends Controller
             return WebResponse::redirectForbidden('', 'You must be a team member & logged in ...');
         }
 
-        $products = ProductService::getOnSaleProducts(ProductType::EXPERT_COURSE);
+        $products = ProductService::getOnSaleProducts(ProductType::ExpertCourse);
         $referrers = ActionType::list();
         $owners = User::findByRole('crm_manager', 'crm_member', 'call_center');
         $saleWorkflow = Workflow::find(1);
@@ -38,13 +38,14 @@ class WorkflowLinkController extends Controller
 
     public function form(Request $request)
     {
-        $expertProducts = ProductService::getOnSaleProducts(ProductType::EXPERT_COURSE);
+        $expertProducts = ProductService::getOnSaleProducts(ProductType::ExpertCourse);
         $user = UserService::user();
         $ownerIds = User::getCrmUsers();
         $product = ProductService::find($request->get('p'));
         $saleWorkflow = Workflow::find(1);
         $workflow = $request->get('w', $saleWorkflow->id);
         $owner = $request->get('o');
+
         try {
             $referer = ActionType::from($request->get('r'))->toPersian();
         } catch (\Exception $e) {
