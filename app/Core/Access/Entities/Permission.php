@@ -19,11 +19,11 @@ class Permission extends Model
     use HasFactory;
 
     public $table = 'user_permissions';
-    public $primaryKey = 'name';
+    public $primaryKey = 'name_en';
     public $incrementing = false;
 
     public function getRouteKeyName()
     {
-        return 'name';
+        return 'name_en';
     }
 }

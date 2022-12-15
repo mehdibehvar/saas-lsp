@@ -7,6 +7,6 @@
     </a>
 </div>
 <div class="row justify-content-between pt-4">
-    @relativeInclude('partials.section-steps._steps')
-    @relativeInclude('partials.section-steps._step-tab')
+    @relativeInclude('_steps')
+    @relativeInclude('_step-tab')
 </div>

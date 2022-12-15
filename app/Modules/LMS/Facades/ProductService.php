@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Core\User\Facades;
+namespace Modules\LMS\Facades;
 
 use Illuminate\Support\Facades\Facade;
 
-class AccessService extends Facade
+class ProductService extends Facade
 {
     /**
      * Get the registered name of the component.
@@ -13,6 +13,6 @@ class AccessService extends Facade
      */
     protected static function getFacadeAccessor()
     {
-        return 'accessService';
+        return 'productService';
     }
 }

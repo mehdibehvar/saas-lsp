@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Validators;
+namespace Modules\BPM\Validators\Workflow;
 
 use Illuminate\Support\Facades\Validator;
 use Core\Contracts\EntityValidator;
@@ -15,7 +15,6 @@ class VarValidator extends EntityValidator
         'numeric',
         'mobile',
         'fullname',
-        'mobile',
         'string',
         'datetime',
     ];
@@ -29,17 +28,30 @@ class VarValidator extends EntityValidator
         return $varsValueObject;
     }
 
-    public function hasErrors(): bool
+    public function rules(): array
+    {
+        $this->validation = $this->requestData['validation'] ?? null;
+
+        return [
+            'name_fa' => 'required|min:3',
+            'name_en' => 'required|min:3',
+            'type' => 'required',
+            'validation' => 'required',
+            'description' => 'required',
+        ];
+    }
+
+    public function hasCustomError(): bool
     {
         $validations = explode('|', $this->validation);
         if (empty($validations)) {
-            $this->errors += ['اعتبار سازی خالی می باشد'];
+            $this->setError('اعتبار سازی خالی می باشد');
             return true;
         }
 
         foreach ($validations as $validation) {
             if (!$this->isValidValidationItem($validation)) {
-                $this->errors += ["$validation اشتباه است"];
+                $this->setError("$validation اشتباه است");
                 return true;
             }
         }

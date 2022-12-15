@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('bpm_subtasks', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('owner_id');
-            $table->unsignedBigInteger('crm_task_id');
+            $table->unsignedBigInteger('bpm_task_id');
             $table->tinyInteger('type');
             $table->string('result', 4096)->nullable();
             $table->boolean('is_done')->default(true);
@@ -24,6 +24,7 @@ return new class extends Migration
             $table->unsignedBigInteger('next_workflow_state')->nullable();
             $table->unsignedTinyInteger('satisfaction_rate')->nullable();
             $table->dateTime('next_action_date')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }

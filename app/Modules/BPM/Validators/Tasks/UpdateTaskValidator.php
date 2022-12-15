@@ -1,0 +1,32 @@
+<?php
+
+namespace Modules\BPM\Validators\Tasks;
+
+use Core\Contracts\EntityValidator;
+use Modules\BPM\Enums\TaskPriority;
+
+class UpdateTaskValidator extends EntityValidator
+{
+    public function rules(): array
+    {
+        return [
+            'user_id' => 'required|numeric',
+            'owner_id' => 'required|exists:users,id',
+            'next_action_date' => 'required|date',
+            'priority' => 'required',
+            'full_name' => 'required',
+            'mobile' => 'required|mobile|unique:users,mobile,' . $this->requestData['user_id'],
+            'email' => 'required|email|unique:users,email,' . $this->requestData['user_id'],
+        ];
+    }
+
+    public function hasCustomError(): bool
+    {
+       if(!TaskPriority::tryFrom($this->requestData['priority'])){
+           $this->setError('اولویت انتخاب شده نامعتبر است.');
+           return true;
+       }
+
+       return false;
+    }
+}

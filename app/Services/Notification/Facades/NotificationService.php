@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Services\Facades;
+
+use Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Notifications\Notification as LaravelNotification;
+use Illuminate\Support\Facades\Facade;
+
+/**
+ * Class NotificationService.
+ *
+ * @method static send(User|Collection $via, LaravelNotification $notification, string $queue = null)
+ * @method static setNotificationType(string $notificationServiceType): self
+ * @method static sendViaAllChannels(User|Collection $via, LaravelNotification $notification, string $queue = null)
+ *
+ * @see \App\Services\Notification\NotificationService
+ */
+class NotificationService extends Facade
+{
+    /**
+     * Get the registered name of the component.
+     *
+     * @return string
+     */
+    protected static function getFacadeAccessor()
+    {
+        return 'notificationService';
+    }
+}

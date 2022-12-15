@@ -2,6 +2,7 @@
 
 namespace App\Services\User;
 
+use Core\User\Entities\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 
 class UserService
@@ -11,9 +12,9 @@ class UserService
         return auth($guard)->user();
     }
 
-    public function userId(): int
+    public function userId($guard = null): int
     {
-        return $this->user()->id;
+        return auth($guard)->user()->id;
     }
 
     public function logout(): void
@@ -24,5 +25,16 @@ class UserService
     public function loginUsingId(int $id, string $guard = null): Authenticatable|bool
     {
         return auth($guard)->loginUsingId($id);
+    }
+
+    public function findByMobileAndEmail(string $mobile, string $email): ?User
+    {
+        return User::where('mobile', $mobile)
+            ->where('email', $email)->first();
+    }
+
+    public function find(int $id): ?User
+    {
+        return User::find($id);
     }
 }

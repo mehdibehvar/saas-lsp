@@ -87,13 +87,11 @@ class TasksFilter extends EntityFilter
             return $this;
         }
 
-        $this->query->where(function ($query) use ($keyword) {
-            $query->orWhere('mobile', 'like', "%$keyword%")
-                ->orWhere('email', 'like', "%$keyword%")
-                ->orWhere('full_name', 'like', "%$keyword%")
-                ->orWhere('user_id', $keyword)
-                ->orWhere('description', 'like', "%$keyword%");
-        });
+        $this->query->orWhere('mobile', 'like', "%$keyword%")
+            ->orWhere('email', 'like', "%$keyword%")
+            ->orWhere('full_name', 'like', "%$keyword%")
+            ->orWhere('user_id', $keyword)
+            ->orWhere('description', 'like', "%$keyword%");
 
         return $this;
     }

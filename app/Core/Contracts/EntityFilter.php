@@ -8,9 +8,11 @@ abstract class EntityFilter
 {
     protected Builder $query;
 
-    public function eagerLoad(array $relations)
+    public function with(array $relations): self
     {
         $this->query->with($relations);
+
+        return $this;
     }
 
     public function get($columns = ['*'])

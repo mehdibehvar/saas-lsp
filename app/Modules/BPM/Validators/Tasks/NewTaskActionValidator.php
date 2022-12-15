@@ -3,51 +3,41 @@
 namespace Modules\BPM\Validators\Tasks;
 
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Validator;
-use Modules\BPM\DTOs\NewSubTaskDTO;
-use Modules\BPM\Enums\SubTaskType;
+use Modules\BPM\Enums\EntranceChannelType;
 use Core\Contracts\EntityValidator;
 
 class NewTaskActionValidator extends EntityValidator
 {
-    public function hasErrors(): bool
+    public function rules(): array
     {
-        $validation = Validator::make($this->requestData, [
-            'actionType' => 'nullable|string',
-            'product_ids' => 'required',
-            'owner' => 'required|numeric',
-            'fullname' => 'required|fullname',
-            'mobile' => 'required|mobile',
-            'email' => 'required|email',
+        return [
+            'user_id' => 'required|numeric|exists:users,id',
+            'product_id' => 'nullable', //TODO: must be required
+            'refer_to' => 'required|numeric',
+            'entrance_channel_type' => 'nullable|string',
+            'private_plan' => 'nullable',
             'result' => 'required|string|min:10',
-            'need_tracking' => 'nullable|datetime',
+            'need_tracking' => 'nullable',
             'next_action_date' => 'required_without:need_tracking|datetime',
-            'failure_reason' => 'required|string',
-        ]);
+            'failure_reason' => 'required_without:need_tracking|string',
+        ];
+    }
 
-        if ($validation->fails()) {
-            $this->errors += $validation->errors()->all();
-            return true;
-        }
-
-        $subtaskType = $this->requestData['actionType'] ? SubTaskType::from($this->requestData['actionType']) : '';
-        if (!$subtaskType instanceof SubTaskType) {
-            $this->errors += ['شروع تماس نامعتبر است'];
+    public function hasCustomError(): bool
+    {
+        $subtaskType = $this->requestData['entrance_channel_type'] ? EntranceChannelType::tryFrom($this->requestData['entrance_channel_type']) : '';
+        if (!$subtaskType instanceof EntranceChannelType) {
+            $this->setError('شروع تماس نامعتبر است');
             return true;
         }
 
         if ($this->requestData['need_tracking']) {
             if (Carbon::now()->gt(Carbon::parse($this->requestData['next_action_date']))) {
-                $this->errors += ['تاریخ پیگیری بعدی در گذشته تنظیم شده است'];
+                $this->setError('تاریخ پیگیری بعدی در گذشته تنظیم شده است');
                 return true;
             }
         }
 
         return false;
-    }
-
-    public function allAsDTO(): NewSubTaskDTO
-    {
-        return NewSubTaskDTO::fromRequest($this->requestData);
     }
 }

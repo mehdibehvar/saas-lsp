@@ -2,6 +2,7 @@
 
 namespace Modules\BPM\Entities\Workflow;
 
+use App\Utilities\Lang;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -22,13 +23,9 @@ class Workflow extends Model
     use HasFactory;
 
     public $table = 'bpm_workflows';
+    protected $guarded = [];
 
-    protected static function newFactory()
-    {
-
-    }
-
-    /*Realtions*/
+    /*Relations*/
     public function states(): HasMany
     {
         return $this->hasMany(WorkflowState::class);
@@ -44,7 +41,7 @@ class Workflow extends Model
     {
         $vars = json_decode($this->attributes['vars'] ?? '', true) ?? [];
 
-        $vars[$data['name']] = $data;
+        $vars[$data['name_en']] = $data;
 
         $this->attributes['vars'] = json_encode($vars);
 
@@ -64,8 +61,23 @@ class Workflow extends Model
         return json_decode($this->attributes['properties'] ?? '', true)['is_sale'] ?? false;
     }
 
-    public function getVarsAttribute()
+    public function getVarsAttribute(): array
     {
         return json_decode($this->attributes['vars'] ?? '', true) ?? [];
+    }
+
+    public function getVarsCountInPersianAttribute()
+    {
+        return Lang::toPersian(count($this->getVarsAttribute()));
+    }
+
+    public function getAllowedInitiatorsAttribute()
+    {
+        return json_decode($this->attributes['allowed_initiators'] ?? '', true) ?? [];
+    }
+
+    public function getAllowedRolesAttribute()
+    {
+        return json_decode($this->attributes['allowed_roles'] ?? '', true) ?? [];
     }
 }

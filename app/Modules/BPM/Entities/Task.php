@@ -3,25 +3,23 @@
 namespace Modules\BPM\Entities;
 
 use App\Utilities\DateTime;
+use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
-use Modules\BPM\DTOs\NewTaskDTO;
-use Modules\BPM\DTOs\UserInfo;
-use Modules\BPM\Entities\Workflow\Actions;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\FailureReason;
+use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\SuccessProbability;
 use Modules\BPM\Enums\TaskPriority;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Listeners\ActionDispatcher;
-use Modules\Product\Entities\Product;
-use Modules\User\Entities\User;
-use SebastianBergmann\CodeCoverage\Report\Xml\Source;
+use Modules\LMS\Entities\Product;
 
 /**
  * @property-read   int id
@@ -58,11 +56,7 @@ use SebastianBergmann\CodeCoverage\Report\Xml\Source;
  */
 class Task extends Model
 {
-    use HasFactory;
-
-    protected static function newFactory()
-    {
-    }
+    use HasFactory, SoftDeletes;
 
     protected $guarded = [];
     protected $dates = ['last_action_date', 'next_action_date', 'paid_at'];
@@ -75,39 +69,38 @@ class Task extends Model
         'workflow_final_status' => WorkflowStatePositionStatusType::class,
     ];
 
-    public static function new(NewTaskDTO $newTaskDTO): self
+    /*Functions*/
+    public static function new(User $user, Source $source, int $productId, int $creatorId, int $ownerId, Workflow $workflow, WorkflowState $workflowState = null): self
     {
         $newTask = new self;
-        $newTask->workflow_id = $newTaskDTO->getWorkflow()->id;
-        $newTask->source = $newTaskDTO->getSource();
-        $newTask->owner_id = $newTaskDTO->getSource();
-        $newTask->creator_id = $newTaskDTO->getCreatorId();
-        $newTask->product_id = $newTaskDTO->getProductId();
-        $newTask->user_id = $newTaskDTO->getUser()->id;
-        $newTask->email = $newTaskDTO->getUser()->email;
-        $newTask->mobile = $newTaskDTO->getUser()->mobile;
-        $newTask->full_name = $newTaskDTO->getUser()->real_name;
-        if (!is_null($newTaskDTO->getWorkflowState())) {
-            $newTask->workflow_state_id = $newTaskDTO->getWorkflowState()->id;
+        $newTask->workflow_id = $workflow->id;
+        $newTask->source = $source;
+        $newTask->owner_id = $ownerId;
+        $newTask->creator_id = $creatorId;
+        $newTask->product_id = $productId;
+        $newTask->user_id = $user->id;
+        $newTask->email = $user->email;
+        $newTask->mobile = $user->mobile;
+        $newTask->full_name = $user->real_name;
+        if (!is_null($workflowState)) {
+            $newTask->workflow_state_id = $workflowState->id;
         }
 
         return $newTask;
     }
 
-    /*Functions*/
-    public static function alreadyExists($product_id, User $user, Workflow $workflow = null)
+    public static function alreadyExists($product_id, User $user, Workflow $workflow = null): ?self
     {
         if (is_null($workflow))
             $workflow = Workflow::find(1);
 
-        $task = self::where('workflow_id', $workflow->id)
+        return self::where('workflow_id', $workflow->id)
             ->where('product_id', $product_id)
             ->where(function ($query) use ($user) {
                 $query->orWhere('user_id', $user->id);
                 $query->orWhere('mobile', $user->mobile);
                 $query->orWhere('email', $user->email);
             })->first();
-        return ($task instanceof Task) ? $task : false;
     }
 
     public static function findOldTask(Task $task, string $mobile, string $email): self|null

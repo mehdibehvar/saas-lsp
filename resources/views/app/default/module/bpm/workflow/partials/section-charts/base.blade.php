@@ -2,7 +2,7 @@
     نمودارها و گزارش‌ها
     <span class="badge-secondary-light sm me-auto"><?=PERSIAN_NUMBER(rand(1,40)).' مورد'?></span>
 </div>
-@relativeInclude('partials.section-charts._form-add-chart')
+@relativeInclude('_form-add-chart')
 <div class="list-row head">
     <div class="content align-items-center">
         <div class="list-col">
@@ -27,7 +27,7 @@
     </div>
 </div>
 @for ($i = 1; $i <= 5; $i++)
-    @relativeInclude('partials.section-charts._chart-item')
+    @relativeInclude('_chart-item')
 @endfor
 
 <button class="w-100 sm">

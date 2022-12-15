@@ -1,13 +1,13 @@
 <?php
 
-namespace Modules\BPM\Validators;
+namespace Modules\BPM\Validators\Tasks;
 
 use Core\Contracts\EntityValidator;
 use Illuminate\Support\Carbon;
 use Modules\BPM\Enums\ActionType;
 use Modules\BPM\Enums\TaskPriority;
 
-class ActionsValidator extends EntityValidator
+class CreateSubTaskValidator extends EntityValidator
 {
     public function rules(): array
     {

@@ -4,13 +4,13 @@ namespace Modules\BPM\Enums;
 
 enum Source: string
 {
-    case MANUAL = 'ثبت دستی';
-    case ABANDONED_CART = 'سبد رهاشده';
-    case PRODUCT_PAGE = 'لندینگ دوره';
-    case CAMPAIGN_PAGE = 'لندینگ کمپین';
-    case CONSULT_FORM = 'فرم مشاوره';
-    case LEAD_PAGE = 'ثبت لید';
-    case COURSE_ENROLLMENT = 'ثبت نام دوره';
-    case COURSE_COMPLETION = 'تکمیل دوره';
-    case MASS_CREATION = 'ایجاد انبوه از پنل';
+    case Manual = 'ثبت دستی';
+    case AbandonedCart = 'سبد رهاشده';
+    case ProductPage = 'لندینگ دوره';
+    case CampaignPage = 'لندینگ کمپین';
+    case ConsultForm = 'فرم مشاوره';
+    case LeadPage = 'ثبت لید';
+    case CourseEnrollment = 'ثبت نام دوره';
+    case CourseCompletion = 'تکمیل دوره';
+    case MassCreation = 'ایجاد انبوه از پنل';
 }
