@@ -5,17 +5,14 @@ namespace Modules\BPM\Http\Controllers;
 use App\Core\User\Facades\UserService;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
-use App\Utilities\ResponseFactory;
+use Core\Contracts\Exceptions\BusinessException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\DTOs\MyTasksDTO;
 use Modules\BPM\DTOs\TransferTasksDTO;
 use Modules\BPM\Entities\Task;
-use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Entities\Workflow\WorkflowState;
-use Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use Modules\BPM\Exception\Business\TaskApplicationException;
 use Modules\BPM\Http\Filters\TasksFilter;
-use Modules\BPM\Http\Filters\TransferTasksFilter;
 use Modules\BPM\Processors\TransferTasksProcessor;
 use Modules\BPM\Validators\Tasks\TransferTasksValidator;
 use Modules\BPM\Validators\Tasks\UpdateTaskValidator;
@@ -64,22 +61,27 @@ class TaskController extends Controller
     {
         $updateTaskValidator = UpdateTaskValidator::validateOrFail($request->all());
 
-        $oldTask = Task::findOldTask($task, $updateTaskValidator->get('mobile'), $updateTaskValidator->get('email'));
-        if ($oldTask instanceof Task) {
-            return JsonResponse::forbidden("قبلا تسکی با موبایل یا ایمیل مشابه در سیستم ثبت شده و {$oldTask->owner->display_name} پیگیرشه. باهاش هماهنگ باش.");
-        }
+        try {
+            $oldTask = Task::findOldTask($task, $updateTaskValidator->get('mobile'), $updateTaskValidator->get('email'));
+            if ($oldTask instanceof Task) {
+                throw TaskApplicationException::theSameTaskAlreadyExists($oldTask);
+            }
 
-        $updatedTask = $task->update([
-            'owner_id' => $updateTaskValidator->get('owner_id'),
-            'next_action_date' => $updateTaskValidator->get('next_action_date'),
-            'priority' => $updateTaskValidator->get('priority'),
-            'full_name' => $updateTaskValidator->get('full_name'),
-            'mobile' => $updateTaskValidator->get('mobile'),
-            'email' => $updateTaskValidator->get('email'),
-        ]);
+            $updatedTask = $task->update([
+                'owner_id' => $updateTaskValidator->get('owner_id'),
+                'next_action_date' => $updateTaskValidator->get('next_action_date'),
+                'priority' => $updateTaskValidator->get('priority'),
+                'full_name' => $updateTaskValidator->get('full_name'),
+                'mobile' => $updateTaskValidator->get('mobile'),
+                'email' => $updateTaskValidator->get('email'),
+            ]);
 
-        if (!$updatedTask) {
-            return JsonResponse::unprocessableEntity('تسک بروزرسانی نشد');
+            if (!$updatedTask) {
+                throw TaskApplicationException::couldNotUpdateTheTask();
+            }
+
+        } catch (BusinessException $exception) {
+            return JsonResponse::forbidden($exception);
         }
 
         return JsonResponse::success('تسک بروزرسانی شد');
@@ -87,14 +89,13 @@ class TaskController extends Controller
 
     public function delete(Request $request, Task $task)
     {
-        $check = $request->get('check', 0);
-        if (!$check) {
-            return ResponseFactory::json('تیک تایید را بزنید', 400);
+        if (!$request->get('check', 0)) {
+            return JsonResponse::unprocessableEntity('تیک تایید را بزنید');
         }
 
         $task->delete();
 
-        return ResponseFactory::json('حذف شد');
+        return JsonResponse::success('حذف شد');
     }
 
     public function saveVars(Request $request, Task $task)
@@ -104,14 +105,20 @@ class TaskController extends Controller
 
         $vars = VarValidator::fromWorkflowVars($workflowVars);
 
-        foreach ($submittedVars as $varName => $varValue) {
-            if (!$vars->matchesValidation($varName, $varValue)) {
-                return $vars->errors();
+        try {
+            foreach ($submittedVars as $varName => $varValue) {
+                if (!$vars->matchesValidation($varName, $varValue)) {
+                    return $vars->errors();
+                }
+
+                $task->addVar($varName, $varValue);
             }
 
-            $task->addVar($varName, $varValue);
+            $task->save();
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
-        return $task->save();
+        return JsonResponse::success('متغیرهای اضافه شدند');
     }
 }
