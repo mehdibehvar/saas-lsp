@@ -28,7 +28,6 @@ class SubTaskController extends Controller
         $user = UserService::find($task->user_id);
         $planId = $actionsValidator->get('private_plan');
 
-        # prevent duplicate task
         if ($task->product_id != $actionsValidator->get('product_id')) {
             $oldTask = Task::alreadyExists($actionsValidator->get('product_id'), $user, $workflow);
             if ($oldTask) {
