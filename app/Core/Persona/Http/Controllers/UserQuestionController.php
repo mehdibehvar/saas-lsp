@@ -15,7 +15,7 @@ class UserQuestionController
 {
     public function list(Request $request)
     {
-        $pageSize = 10;
+        $pageSize = $request->get('p') ?? config('pagination.default_per_page');
         $questions = (new UserQuestionFilter)
             ->search($request->get('s'))
             ->category(UserQuestionCategory::PERSONA)
@@ -46,7 +46,8 @@ class UserQuestionController
         $userQuestion->question = $questionValidator->get('question');
         $userQuestion->is_descriptive = $questionValidator->get('is_descriptive') ?? 0;
         $userQuestion->point = $questionValidator->get('point');
-        $userQuestion->options = UserQuestionUtility::parseOptions($questionValidator->get('options'));
+        $userQuestion->options = ! $userQuestion->is_descriptive
+            ? UserQuestionUtility::parseOptions($questionValidator->get('options')) : null;
         $userQuestion->save();
 
         return WebResponse::redirectSuccess(

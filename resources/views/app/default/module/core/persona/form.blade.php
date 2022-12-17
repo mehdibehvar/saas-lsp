@@ -53,17 +53,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('AppScript::date-picker')
     @include('AppScript::quill-editor-multiple')
     @include('AppScript::magic-suggest')
-    <script>
-        $('.select-js-category').magicSuggest({
-            placeholder: 'دسته‌بندی را انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-author').magicSuggest({
-            placeholder: 'نویسنده را انتخاب کنید...',
-            cls: 'select-js w-100'
-        });
-    </script>
 @endsection

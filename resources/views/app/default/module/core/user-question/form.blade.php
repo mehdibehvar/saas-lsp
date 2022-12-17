@@ -4,16 +4,23 @@
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
-                <div class="item active">
-                    <i class="icon si-file-plus"></i>
+                <a href="#" class="item switch-type {{ ! isset($question) || ! $question->is_descriptive ? 'active' : '' }}">
+                    <i class="icon si-elements-2"></i>
                     <div class="text">
-                        <span class="title">{{ isset($question) ? 'ویرایش ' . $question->name : 'افزودن سوال' }}</span>
+                        <span class="title">چندگزینه ای</span>
                     </div>
-                </div>
+                </a>
+                <a href="#" class="item switch-type {{ isset($question) && $question->is_descriptive ? 'active' : '' }}" data-type="descriptive">
+                    <i class="icon si-chart-bar"></i>
+                    <div class="text">
+                        <span class="title">تشریحی</span>
+                    </div>
+                </a>
             </div>
-            <form class="content ajax-form" enctype="multipart/form-data" method="post" action="">
+            <form class="content ajax-form" method="post" action="">
                 @csrf
                 <input type="hidden" name="category" value="{{ \Core\Persona\Enums\UserQuestionCategory::PERSONA->value }}">
+                <input type="hidden" name="is_descriptive" value="{{ ! isset($question) || ! $question->is_descriptive ? 0 : 1  }}">
 
                 <div class="row padding-x pt-lg-5 justify-content-center">
                     <div class="col-xl-7 col-lg-9">
@@ -21,38 +28,66 @@
                             <div class="col-12">
                                 <div class="editor" name="question" id="question" placeholder="متن سوال">{!! $question->question ?? '' !!}</div>
                             </div>
-                            <div class="col-12">
-                                <a href="#" class="mb-2 text-primary fs-13 add-option">افزودن گزینه</a>
-                            </div>
-                            @isset($question->options)
-                                @foreach($question->options as $key => $option)
-                                    <div class="col-12 mt-xxl-4 option">
+                            @if(! isset($question) || ! $question->is_descriptive)
+                                @isset($question->options)
+                                    @foreach($question->options as $key => $option)
+                                        <div class="col-12 option">
+                                            <div class="input">
+                                                <input type="text" name="options[{{ $key }}]" value="{{ $option['text'] ?? '' }}">
+                                                <label>متن گزینه {{ $key }}</label>
+                                                @if(! $question->isActive())
+                                                    <a class="si-trash delete-option" href="#"></a>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                @else
+                                    <div class="col-12 option">
                                         <div class="input">
-                                            <input type="text" name="options[{{ $key }}]" value="{{ $option['text'] ?? '' }}">
-                                            <label>متن گزینه {{ $key }}</label>
+                                            <input type="text" name="options[1]" value="">
+                                            <label>متن گزینه 1</label>
                                             <a class="si-trash delete-option" href="#"></a>
                                         </div>
                                     </div>
-                                @endforeach
-                            @else
-                                <div class="col-12 mt-xxl-4 option">
-                                    <div class="input">
-                                        <input type="text" name="options[1]" value="{{ $question->options[1]['text'] ?? '' }}">
-                                        <label>متن گزینه 1</label>
+                                    <div class="col-12 mt-xxl-4 option">
+                                        <div class="input">
+                                            <input type="text" name="options[2]" value="">
+                                            <label>متن گزینه 2</label>
+                                            <a class="si-trash delete-option" href="#"></a>
+                                        </div>
                                     </div>
-                                </div>
-                            @endisset
+                                    <div class="col-12 mt-xxl-4 option">
+                                        <div class="input">
+                                            <input type="text" name="options[3]" value="">
+                                            <label>متن گزینه 3</label>
+                                            <a class="si-trash delete-option" href="#"></a>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mt-xxl-4 option">
+                                        <div class="input">
+                                            <input type="text" name="options[4]" value="">
+                                            <label>متن گزینه 4</label>
+                                            <a class="si-trash delete-option" href="#"></a>
+                                        </div>
+                                    </div>
+                                @endisset
+                                @if(isset($question) && ! $question->is_active)
+                                    <div class="col-12 mb-4">
+                                        <a href="#" class="mb-2 text-primary fs-13 add-option">افزودن گزینه</a>
+                                    </div>
+                                @endif
+                            @endif
                             <div class="col-12 mt-xxl-4">
                                 <div class="input">
-                                    <input type="text" name="point" value="{{ $question->point ?? '' }}">
+                                    <input type="number" min="1" max="10" name="point" value="{{ $question->point ?? '' }}">
                                     <label>میزان اهمیت سوال (1-10)</label>
                                 </div>
                             </div>
                             <div class="col-sm-8">
                                 <label>
                                     <input class="switch" type="checkbox"
-                                           name="is_descriptive" {{ isset($question) && $question->is_descriptive ? 'checked="checked"' : '' }}>
-                                    آیا سوال تشریحی است؟
+                                           name="is_active" {{ ! isset($question) || $question->is_active ? 'checked="checked"' : '' }}>
+                                    وضعیت فعال / غیرفعال باشد
                                 </label>
                             </div>
                             <div class="col-sm-4">
@@ -71,15 +106,25 @@
     @include('AppScript::quill-editor-multiple')
     @include('AppScript::magic-suggest')
     <script>
-        $(document).on('click', 'input[name=is_descriptive]', function (e) {
-            let wrapper = $('form .option'),
+        $(document).on('click', '.switch-type', function (e) {
+            let switcher = $(this),
+                descriptiveInput = $('input[name=is_descriptive]'),
+                wrapper = $('form .option'),
+                btnAddOption = $('.add-option').parent(),
                 inputs = wrapper.find('input');
 
-            if (e.target.checked) {
+            switcher.parent().find('.active').removeClass('active')
+            switcher.addClass('active');
+
+            if (switcher.data('type') == 'descriptive') {
+                descriptiveInput.val(1);
                 wrapper.addClass('d-none');
+                btnAddOption.addClass('d-none');
                 inputs.attr('disabled', 'disabled');
             } else {
+                descriptiveInput.val(0);
                 wrapper.removeClass('d-none');
+                btnAddOption.removeClass('d-none');
                 inputs.attr('disabled', false);
             }
         });
@@ -94,7 +139,7 @@
 
             ++id;
             html.find('input').attr('name', 'options[' + id + ']');
-            html.find('input').attr('value', '');
+            html.find('input').val('');
             html.find('label').html('متن گزینه ' + id);
 
             lastOption.after(html)

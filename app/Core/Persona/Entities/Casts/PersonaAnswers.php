@@ -10,11 +10,11 @@ class PersonaAnswers implements CastsAttributes
 {
     public function get($model, $key, $value, $attributes): PersonaAnswersValueObject
     {
-        $personaAnswers = json_decode($this->getAttribute('persona_answers'), true);
+        $personaAnswers = json_decode($value, true);
 
         return new PersonaAnswersValueObject(
-            $personaAnswers['persona']['answers'] ?? null,
-            $personaAnswers['mbti']['answers'] ?? null,
+            $personaAnswers['persona']['answers'] ?? [],
+            $personaAnswers['mbti']['answers'] ?? [],
         );
     }
 
