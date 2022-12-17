@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Database\factories;
+namespace Core\Database\Factories;
 
 use Core\Comment\Enums\CommentStatus;
 use Core\User\Entities\User;
