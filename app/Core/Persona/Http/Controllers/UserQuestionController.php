@@ -46,7 +46,8 @@ class UserQuestionController
         $userQuestion->question = $questionValidator->get('question');
         $userQuestion->is_descriptive = $questionValidator->get('is_descriptive') ?? 0;
         $userQuestion->point = $questionValidator->get('point');
-        $userQuestion->options = UserQuestionUtility::parseOptions($questionValidator->get('options'));
+        $userQuestion->options = ! $userQuestion->is_descriptive
+            ? UserQuestionUtility::parseOptions($questionValidator->get('options')) : null;
         $userQuestion->save();
 
         return WebResponse::redirectSuccess(

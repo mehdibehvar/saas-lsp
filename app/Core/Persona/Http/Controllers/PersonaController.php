@@ -43,9 +43,6 @@ class PersonaController
     // TODO: remove default id for guest user. ($user->id ?? 1 => $user->id)
     public function createOrUpdate(Request $request, Persona $persona): RedirectResponse
     {
-        //$user = User::query()->find(1);
-        //Auth::login($user);
-
         $personaValidator = PersonaValidator::validateOrFail($request->all());
         $user = UserService::user();
 
@@ -57,9 +54,6 @@ class PersonaController
         if ($image) {
             $persona->image = $image->url ?? null;
         }
-        // [AnswersShape(['int' => "array|string", '21' => [1,2], '34' => "descriptive text"])]
-        //$persona->persona_answers = PersonaUtility::parsePersonaAnswers($personaValidator->get('answer'));
-
         $persona->save();
         $image && $persona->attachments()->sync($image);
 
@@ -73,21 +67,24 @@ class PersonaController
         return WebResponse::redirectSuccess('core.persona.list', 'پرسونا با موفقیت حذف شد.');
     }
 
-    public function showQuiz()
+    public function showQuiz(Persona $persona)
     {
+        // TODO: authorize
         $questions = UserQuestion::getPersonaQuestions();
+        $answers = $persona->persona_answers->personaAnswers;
 
-        dd($questions);
+        return WebResponse::appView('module.core.persona.quiz', compact('questions', 'persona', 'answers'));
     }
 
-    public function storeQuiz(Request $request)
+    public function storeQuiz(Request $request, Persona $persona): RedirectResponse
     {
+        // TODO: authorize
         $quizValidator = PersonaQuizValidator::validateOrFail($request->all());
 
-        $user = UserService::user();
-        $user->user_answer = PersonaUtility::parseUserAnswers($quizValidator->get('answers'), $user->user_answer);
-        $user->save();
+        // [AnswersShape(['int' => "array|string", '21' => [1,2], '34' => "descriptive text"])]
+        $persona->persona_answers = PersonaUtility::parsePersonaAnswers($quizValidator->get('answers'));
+        $persona->save();
 
-        dd('اطلاعات شما با موفقیت ثبت شد.');
+        return WebResponse::redirectSuccess('core.persona.list', 'اطلاعات شما با موفقیت ثبت شد.');
     }
 }

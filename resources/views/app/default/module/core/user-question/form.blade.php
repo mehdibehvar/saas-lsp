@@ -17,7 +17,7 @@
                     </div>
                 </a>
             </div>
-            <form class="content ajax-form" enctype="multipart/form-data" method="post" action="">
+            <form class="content ajax-form" method="post" action="">
                 @csrf
                 <input type="hidden" name="category" value="{{ \Core\Persona\Enums\UserQuestionCategory::PERSONA->value }}">
                 <input type="hidden" name="is_descriptive" value="{{ ! isset($question) || ! $question->is_descriptive ? 0 : 1  }}">
@@ -31,7 +31,7 @@
                             @if(! isset($question) || ! $question->is_descriptive)
                                 @isset($question->options)
                                     @foreach($question->options as $key => $option)
-                                        <div class="col-12 mt-xxl-4 option">
+                                        <div class="col-12 option">
                                             <div class="input">
                                                 <input type="text" name="options[{{ $key }}]" value="{{ $option['text'] ?? '' }}">
                                                 <label>متن گزینه {{ $key }}</label>
@@ -42,7 +42,7 @@
                                         </div>
                                     @endforeach
                                 @else
-                                    <div class="col-12 mt-xxl-4 option">
+                                    <div class="col-12 option">
                                         <div class="input">
                                             <input type="text" name="options[1]" value="">
                                             <label>متن گزینه 1</label>
@@ -71,9 +71,11 @@
                                         </div>
                                     </div>
                                 @endisset
-                                <div class="col-12 mb-4">
-                                    <a href="#" class="mb-2 text-primary fs-13 add-option">افزودن گزینه</a>
-                                </div>
+                                @if(isset($question) && ! $question->is_active)
+                                    <div class="col-12 mb-4">
+                                        <a href="#" class="mb-2 text-primary fs-13 add-option">افزودن گزینه</a>
+                                    </div>
+                                @endif
                             @endif
                             <div class="col-12 mt-xxl-4">
                                 <div class="input">
