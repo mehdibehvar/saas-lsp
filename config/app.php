@@ -214,7 +214,7 @@ return [
         // 'ExampleClass' => App\Example\ExampleClass::class,
         'Socialite' => Laravel\Socialite\Facades\Socialite::class,
         'UserService' => \App\Core\User\Facades\UserService::class,
-        'AccessService' => \App\Core\User\Facades\AccessService::class,
+        'AccessService' => \App\Core\Access\Facades\AccessService::class,
     ])->toArray(),
 
 ];

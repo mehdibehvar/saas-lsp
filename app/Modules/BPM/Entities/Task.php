@@ -89,13 +89,13 @@ class Task extends Model
         return $newTask;
     }
 
-    public static function alreadyExists($product_id, User $user, Workflow $workflow = null): ?self
+    public static function alreadyExists($productId, User $user, Workflow $workflow = null): ?self
     {
         if (is_null($workflow))
             $workflow = Workflow::find(1);
 
         return self::where('workflow_id', $workflow->id)
-            ->where('product_id', $product_id)
+            ->where('product_id', $productId)
             ->where(function ($query) use ($user) {
                 $query->orWhere('user_id', $user->id);
                 $query->orWhere('mobile', $user->mobile);
@@ -115,6 +115,57 @@ class Task extends Model
                 $query->orWhere('mobile', $mobile);
                 $query->orWhere('email', $email);
             })->first();
+    }
+
+    public static function recommendProperNextActionDate($daysDelay = 0)
+    {
+        $h = Carbon::now()->hour;    // 0...24
+        if ($h < 10) {
+            $date = Carbon::parse(date("Y-m-d " . (rand(10, 17)) . ":00:00"))->addDays($daysDelay);
+        } else if ($h < 16) {
+            $date = Carbon::now()->addMinute(rand(30, 120))->addDays($daysDelay);    // in next 2 hours
+        } else {
+            $addedDays = ($daysDelay <= 1) ? 1 : $daysDelay;
+            $date = Carbon::parse(date("Y-m-d 10:00:00"))->addMinutes(($addedDays) * 24 * 60 + rand(0, 60 * 7)); // tomorrow working days
+        }
+        if ($date->dayOfWeek == Carbon::FRIDAY)
+            $date->addDay();
+        return $date;
+    }
+    # return user with minimum number of open tasks in next 12h
+    public static function recommendProperOwnerId($owner_ids = [], $hours = 12)
+    {
+        if (empty($owner_ids)) {
+            $callers = User::findByRole('call_center');
+        } else {
+            $callers = User::whereIn('ID', $owner_ids)->get();
+        }
+
+        $caller_ids = [];
+        foreach ($callers as $caller)
+            $caller_ids[] = $caller->ID;
+        shuffle($caller_ids);
+        $taskCounts = [];
+        $minValue = 999999;
+        $minUser = null;
+        $workflowStates = Workflow::find(1)->states();
+        foreach ($caller_ids as $caller_id) {
+            // TODO:: which status ???
+            $taskCounts[$caller_id] = Task::where('owner_id', $caller_id)
+                ->whereIn('workflow_state_id', [
+                    $workflowStates->where('position_status', WorkflowStatePositionStatusType::START)->first(),
+                    $workflowStates->where('position_status',
+                        $workflowStates->where('position_status', WorkflowStatePositionStatusType::MIDDLE)->first()->position_status
+                    )->first(),
+                ])
+                ->where('next_action_date', '<', Carbon::now()->addHours($hours))->count();
+
+            if ($taskCounts[$caller_id] < $minValue) {
+                $minValue = $taskCounts[$caller_id];
+                $minUser = $caller_id;
+            }
+        }
+        return $minUser;
     }
 
     public function close(?FailureReason $failure_reason = null)
@@ -189,58 +240,6 @@ class Task extends Model
         $this->workflow_final_status = WorkflowStatePositionStatusType::FINAL_SUCCESS;
     }
 
-    public static function recommendProperNextActionDate($daysDelay = 0)
-    {
-        $h = Carbon::now()->hour;    // 0...24
-        if ($h < 10) {
-            $date = Carbon::parse(date("Y-m-d " . (rand(10, 17)) . ":00:00"))->addDays($daysDelay);
-        } else if ($h < 16) {
-            $date = Carbon::now()->addMinute(rand(30, 120))->addDays($daysDelay);    // in next 2 hours
-        } else {
-            $addedDays = ($daysDelay <= 1) ? 1 : $daysDelay;
-            $date = Carbon::parse(date("Y-m-d 10:00:00"))->addMinutes(($addedDays) * 24 * 60 + rand(0, 60 * 7)); // tomorrow working days
-        }
-        if ($date->dayOfWeek == Carbon::FRIDAY)
-            $date->addDay();
-        return $date;
-    }
-
-    # return user with minimum number of open tasks in next 12h
-    public static function recommendProperOwnerId($owner_ids = [], $hours = 12)
-    {
-        if (empty($owner_ids)) {
-            $callers = User::findByRole('call_center');
-        } else {
-            $callers = User::whereIn('ID', $owner_ids)->get();
-        }
-
-        $caller_ids = [];
-        foreach ($callers as $caller)
-            $caller_ids[] = $caller->ID;
-        shuffle($caller_ids);
-        $taskCounts = [];
-        $minValue = 999999;
-        $minUser = null;
-        $workflowStates = Workflow::find(1)->states();
-        foreach ($caller_ids as $caller_id) {
-            // TODO:: which status ???
-            $taskCounts[$caller_id] = Task::where('owner_id', $caller_id)
-                ->whereIn('workflow_state_id', [
-                    $workflowStates->where('position_status', WorkflowStatePositionStatusType::START)->first(),
-                    $workflowStates->where('position_status',
-                        $workflowStates->where('position_status', WorkflowStatePositionStatusType::MIDDLE)->first()->position_status
-                    )->first(),
-                ])
-                ->where('next_action_date', '<', Carbon::now()->addHours($hours))->count();
-
-            if ($taskCounts[$caller_id] < $minValue) {
-                $minValue = $taskCounts[$caller_id];
-                $minUser = $caller_id;
-            }
-        }
-        return $minUser;
-    }
-
     public function setUserIdIfExists()
     {
         if ($this->user_id)
@@ -263,6 +262,11 @@ class Task extends Model
         $vars += ['name' => $name, 'value' => $value];
         $this->attributes['vars'] = json_encode($vars);
         return $this;
+    }
+
+    public function hasTheSameProduct(int $productId): bool
+    {
+        return $this->product_id == $productId;
     }
 
     /*Accessors*/

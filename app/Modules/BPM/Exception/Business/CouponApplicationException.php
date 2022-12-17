@@ -2,7 +2,7 @@
 
 namespace Modules\BPM\Exception\Business;
 
-use Services\Contracts\BusinessException;
+use Core\Contracts\Exceptions\BusinessException;
 
 class CouponApplicationException extends BusinessException
 {

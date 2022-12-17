@@ -2,6 +2,7 @@
 
 namespace Core\User\Http\Controllers;
 
+use App\Core\User\Facades\UserService;
 use App\Services\Authentication\AuthenticationService;
 use App\Services\Authentication\Enums\AuthType;
 use App\Services\Authentication\Exceptions\Business\UserApplicationException;
@@ -30,6 +31,11 @@ class AuthenticationController extends Controller
         $response = $this->authenticationService->login($request);
 
         return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+    }
+
+    public function loginForm(Request $request)
+    {
+        UserService::loginUsingId(5);
     }
 
     public function logout(Request $request)

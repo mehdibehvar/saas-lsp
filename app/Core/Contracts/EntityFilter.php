@@ -8,7 +8,7 @@ abstract class EntityFilter
 {
     protected Builder $query;
 
-    public function with(array $relations): self
+    public function with(array|string $relations): self
     {
         $this->query->with($relations);
 
@@ -28,11 +28,5 @@ abstract class EntityFilter
     public function cloneQuery()
     {
         return clone $this->query;
-    }
-
-    public function with(array|string $relations): static
-    {
-        $this->query->with($relations);
-        return $this;
     }
 }
