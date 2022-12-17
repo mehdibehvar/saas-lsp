@@ -8,6 +8,7 @@ use App\Services\Authentication\Enums\AuthType;
 use App\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Services\Authentication\Utilities\Response;
 use App\Services\ResponseFactory\JsonResponse;
+use Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Laravel\Socialite\Facades\Socialite;
@@ -35,7 +36,7 @@ class AuthenticationController extends Controller
 
     public function loginForm(Request $request)
     {
-        UserService::loginUsingId(5);
+        UserService::loginUsingId(User::first()->id);
     }
 
     public function logout(Request $request)
