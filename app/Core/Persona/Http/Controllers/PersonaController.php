@@ -7,7 +7,6 @@ use App\Services\ResponseFactory\WebResponse;
 use Core\Attachment\Entities\Attachment;
 use Core\Persona\Entities\Persona;
 use Core\Persona\Entities\UserQuestion;
-use Core\Persona\Enums\UserQuestionCategory;
 use Core\Persona\Http\Filters\PersonaFilter;
 use Core\Persona\Utilities\PersonaUtility;
 use Core\Persona\Validators\PersonaQuizValidator;
@@ -25,13 +24,10 @@ class PersonaController
             ->search($request->get('searchKeyword'))
             ->status($request->get('status'))
             ->paginate($pageSize);
-        $countPersonaQuestions = UserQuestion::query()
-            ->where('category', UserQuestionCategory::PERSONA)
-            ->count();
 
         return WebResponse::appView(
             'module.core.persona.list',
-            compact('personas', 'countPersonaQuestions')
+            compact('personas')
         );
     }
 

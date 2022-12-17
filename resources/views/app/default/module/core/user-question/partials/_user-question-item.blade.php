@@ -6,7 +6,10 @@
                 <span class="subtitle">{!! $question->question !!}</span>
             </div>
         </div>
-        <span class="subtitle d-none d-sm-inline-flex">{{ $question->point }}</span>
+        <div class="subtitle d-none d-sm-inline-flex">
+            <div class="separator d-none d-md-flex {{ $question->is_active ? 'si-shield-check text-success' : 'si-shield' }}"></div>
+            {{ $question->point }}
+        </div>
         <a href="" class="row-icon ha-show btn-circle sm si-trash"></a>
         <a href="{{ route('core.question.edit', $question->id) }}" class="row-icon ha-show btn-circle sm si-edit-3"></a>
     </div>

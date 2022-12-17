@@ -47,12 +47,14 @@ class UserQuestionController
         // TODO: authorize
         $questionValidator = UserQuestionValidator::validateOrFail($request->all());
 
-        $question = ($id = $request->route('id')) ? UserQuestion::query()->findOrFail($id): new UserQuestion;
+        $question = ($id = $request->route('id')) ? UserQuestion::query()->findOrFail($id) : new UserQuestion;
         $question->category = $questionValidator->get('category');
         $question->question = $questionValidator->get('question');
         $question->is_descriptive = $questionValidator->get('is_descriptive') ?? 0;
+        $question->is_active = $questionValidator->get('is_active') ?? 0;
         $question->point = $questionValidator->get('point');
-        $question->options = UserQuestionUtility::parseOptions($questionValidator->get('options'));
+        $question->options = ! $question->is_descriptive
+            ? UserQuestionUtility::parseOptions($questionValidator->get('options')) : null;
         $question->save();
 
         return WebResponse::redirectSuccess(

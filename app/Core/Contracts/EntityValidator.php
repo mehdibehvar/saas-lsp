@@ -105,6 +105,7 @@ abstract class EntityValidator
 
     public function failValidation(): void
     {
+        dd($this->errors());
         throw new ValidateException($this->errors());
     }
 }
