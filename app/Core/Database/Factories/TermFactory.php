@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Database\factories;
+namespace Core\Database\Factories;
 
 use Core\Term\Enums\TermType;
 use Illuminate\Database\Eloquent\Factories\Factory;

@@ -16,7 +16,7 @@ class Term extends Model
 
     protected static function newFactory()
     {
-        return \Core\Database\factories\TermFactory::new();
+        return \Core\Database\Factories\TermFactory::new();
     }
 
     public function posts()
