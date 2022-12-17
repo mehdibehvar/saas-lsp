@@ -7,7 +7,6 @@ use App\Services\ResponseFactory\WebResponse;
 use Core\Attachment\Entities\Attachment;
 use Core\Persona\Entities\Persona;
 use Core\Persona\Entities\UserQuestion;
-use Core\Persona\Enums\UserQuestionCategory;
 use Core\Persona\Http\Filters\PersonaFilter;
 use Core\Persona\Utilities\PersonaUtility;
 use Core\Persona\Validators\PersonaQuizValidator;
@@ -19,18 +18,15 @@ class PersonaController
 {
     public function list(Request $request)
     {
-        $pageSize = 10;
+        $pageSize = $request->get('paginate_per_page') ?? config('pagination.default_per_page');
         $personas = (new PersonaFilter)
             ->search($request->get('searchKeyword'))
             ->status($request->get('status'))
             ->paginate($pageSize);
-        $countPersonaQuestions = UserQuestion::query()
-            ->where('category', UserQuestionCategory::PERSONA)
-            ->count();
 
         return WebResponse::appView(
             'module.core.persona.list',
-            compact('personas', 'countPersonaQuestions')
+            compact('personas')
         );
     }
 
@@ -44,6 +40,7 @@ class PersonaController
         return WebResponse::appView('module.core.persona.form', compact('persona'));
     }
 
+    // TODO: remove default id for guest user. ($user->id ?? 1 => $user->id)
     public function createOrUpdate(Request $request, Persona $persona): RedirectResponse
     {
         //$user = User::query()->find(1);
@@ -56,7 +53,7 @@ class PersonaController
         $persona->name = $personaValidator->get('name');
         $persona->description = $personaValidator->get('description');
         $persona->is_active = $personaValidator->get('is_active') ? 1 : 0;
-        $image = Attachment::new($personaValidator->get('image'), $persona->name, $user->id);
+        $image = Attachment::new($personaValidator->get('image'), $persona->name, $user->id ?? 1);
         if ($image) {
             $persona->image = $image->url ?? null;
         }

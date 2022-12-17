@@ -15,7 +15,7 @@ class UserQuestionController
 {
     public function list(Request $request)
     {
-        $pageSize = 10;
+        $pageSize = $request->get('paginate_per_page') ?? config('pagination.default_per_page');
         $questions = (new UserQuestionFilter)
             ->search($request->get('s'))
             ->category(UserQuestionCategory::PERSONA)

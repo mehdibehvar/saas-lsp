@@ -13,10 +13,7 @@
                 <a href="{{ route('core.question.list') }}" class="item active">
                     <i class="icon si-question"></i>
                     <div class="text">
-                        <span class="title">
-                            لیست سوالات پرسونا
-                            ({{ $questions->count() }} سوال)
-                        </span>
+                        <span class="title">سوالات پرسونا</span>
                     </div>
                 </a>
                 @include('AppComponent::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
@@ -28,6 +25,13 @@
                             <i class="si-plus-r"></i>
                             افزودن سوال
                         </a>
+                    </div>
+                    <div class="col-xl-8 col-md-6 col-sm-4 col-3"></div>
+                    <div class="col-xl-2 col-md-3 col-sm-4 col-3 position-relative">
+                        <div class="position-absolute" style="left: 20px;top: -12px;">
+                            <span class="fs-13">تعداد: </span>
+                            <span class="fs-13 text-success">{{ $questions->count() }}</span>
+                        </div>
                     </div>
                 </div>
                 <div class="list-row head">
