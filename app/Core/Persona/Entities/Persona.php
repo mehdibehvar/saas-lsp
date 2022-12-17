@@ -17,7 +17,7 @@ class Persona extends Model
 {
     use HasAttachment;
 
-    protected $fillable = ['id'];
+    protected $guarded = ['id'];
 
     protected $casts = [
         'is_active' => 'boolean',
@@ -32,5 +32,10 @@ class Persona extends Model
     public function isInactive(): bool
     {
         return ! $this->is_active;
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'id';
     }
 }

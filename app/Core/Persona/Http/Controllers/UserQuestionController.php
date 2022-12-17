@@ -2,70 +2,66 @@
 
 namespace Core\Persona\Http\Controllers;
 
-use Core\Persona\Entities\Persona;
+use App\Services\ResponseFactory\WebResponse;
 use Core\Persona\Entities\UserQuestion;
+use Core\Persona\Enums\UserQuestionCategory;
 use Core\Persona\Http\Filters\UserQuestionFilter;
 use Core\Persona\Utilities\UserQuestionUtility;
-use Core\Persona\Validators\BulkDeleteValidator;
 use Core\Persona\Validators\UserQuestionValidator;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class UserQuestionController
 {
     public function list(Request $request)
     {
-        // TODO: authorize
         $pageSize = 10;
         $questions = (new UserQuestionFilter)
             ->search($request->get('s'))
-            ->category($request->get('category'))
+            ->category(UserQuestionCategory::PERSONA)
             ->paginate($pageSize);
 
-        dd($questions);
+        return WebResponse::appView('module.core.user-question.list', compact('questions'));
     }
 
-    public function editForm(Request $request, $id)
+    public function add()
     {
-        // TODO: authorize
-        $persona = Persona::query()->findOrFail($id);
-
-        dd($persona);
+        return WebResponse::appView('module.core.user-question.form');
     }
 
-    public function createOrUpdate(Request $request)
+    public function edit(UserQuestion $userQuestion)
     {
-        // TODO: authorize
+        return WebResponse::appView(
+            'module.core.user-question.form',
+            ['question' => $userQuestion]
+        );
+    }
+
+    public function createOrUpdate(Request $request, UserQuestion $userQuestion): RedirectResponse
+    {
         $questionValidator = UserQuestionValidator::validateOrFail($request->all());
 
-        $question = ($id = $request->route('id')) ? new UserQuestion : UserQuestion::query()->findOrFail($id);
-        $question->category = $questionValidator->get('category');
-        $question->question = $questionValidator->get('question');
-        $question->is_descriptive = $questionValidator->get('is_descriptive');
-        $question->point = $questionValidator->get('point');
-        $question->options = UserQuestionUtility::parseOptions($questionValidator->get('options'));
-        $question->save();
+        //$question = $request->route('userQuestion') ?: new UserQuestion;
+        $userQuestion->category = $questionValidator->get('category');
+        $userQuestion->question = $questionValidator->get('question');
+        $userQuestion->is_descriptive = $questionValidator->get('is_descriptive') ?? 0;
+        $userQuestion->point = $questionValidator->get('point');
+        $userQuestion->options = UserQuestionUtility::parseOptions($questionValidator->get('options'));
+        $userQuestion->save();
 
-        dd($question);
+        return WebResponse::redirectSuccess(
+            'core.question.list',
+            'سوال با موفقیت ذخیره شد.'
+        );
     }
 
-    public function delete($id)
+    public function delete(UserQuestion $userQuestion): RedirectResponse
     {
-        // TODO: authorize
-        $question = UserQuestion::query()->findOrFail($id);
-        $question->delete();
+        $userQuestion->delete();
 
-        dd('پرسونا مورد نظر حذف شد.');
-    }
-
-    public function bulkDelete(Request $request)
-    {
-        // TODO: authorize
-        $bulkValidator = BulkDeleteValidator::validateOrFail($request->all());
-
-        UserQuestion::query()
-            ->whereIn('id', $bulkValidator->get('ids'))
-            ->delete();
-
-        dd('پرسونا های مورد نظر حذف شدند.');
+        return WebResponse::redirectSuccess(
+            'core.question.list',
+            'سوال با موفقیت حذف شد.'
+        );
     }
 }

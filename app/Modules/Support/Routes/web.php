@@ -12,7 +12,7 @@ Route::prefix('support/topic')->group(function () {
 
     Route::get('{topic}', [TopicController::class, 'single'])
         ->can('view', 'topic')
-        ->name('support-topic-single');
+        ->name('support.topic.single');
 
     Route::post('create', [TopicController::class, 'createOrUpdate'])
         ->can('create', Topic::class)

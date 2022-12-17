@@ -16,7 +16,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class UserQuestion extends Model
 {
-    protected $fillable = ['id'];
+    protected $guarded = ['id'];
 
     protected $casts = [
         'category' => UserQuestionCategory::class,
@@ -50,6 +50,11 @@ class UserQuestion extends Model
         return self::query()
             ->where('category', '=', UserQuestionCategory::MBTI)
             ->count();
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'id';
     }
 
     public function isDescriptive(): bool

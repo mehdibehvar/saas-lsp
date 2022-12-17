@@ -1,47 +1,57 @@
 <?php
 
+use Core\Persona\Entities\Persona;
+use Core\Persona\Entities\UserQuestion;
 use Core\Persona\Http\Controllers\PersonaController;
 use Core\Persona\Http\Controllers\UserQuestionController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('app/personas')->group(function () {
-    Route::get('', [PersonaController::class, 'list'])
-        ->name('personas');
+Route::prefix('app/core/persona')
+    ->name('core.persona.')
+    ->group(function () {
+        Route::get('list', [PersonaController::class, 'list'])
+            ->can('viewAny', Persona::class)
+            ->name('list');
 
-    Route::view('create', 'Core::persona.create')
-        ->name('persona.create');
-    Route::post('create', [PersonaController::class, 'createOrUpdate'])
-        ->name('persona.store');
+        Route::get('add', [PersonaController::class, 'add'])
+            ->can('create', Persona::class)
+            ->name('add');
+        Route::post('add', [PersonaController::class, 'createOrUpdate'])
+            ->can('create', Persona::class);
 
-    Route::get('edit/{id}', [PersonaController::class, 'editForm'])
-        ->name('persona.edit');
-    Route::post('update/{id}', [PersonaController::class, 'createOrUpdate'])
-        ->name('persona.update');
+        Route::get('{persona}/edit', [PersonaController::class, 'edit'])
+            ->can('update', 'persona')
+            ->name('edit');
+        Route::post('{persona}/edit', [PersonaController::class, 'createOrUpdate'])
+            ->can('update', 'persona');
 
-    Route::post('delete/{id}', [PersonaController::class, 'delete'])
-        ->name('persona.delete');
-    Route::post('bulk/delete', [PersonaController::class, 'bulkDelete'])
-        ->name('persona.bulkDelete');
-});
+        Route::post('{persona}/delete', [PersonaController::class, 'delete'])
+            ->can('delete', 'persona')
+            ->name('delete');
+    });
 
-Route::prefix('app/questions')->group(function () {
-    Route::get('', [UserQuestionController::class, 'list'])
-        ->name('personas');
+Route::prefix('app/core/question')
+    ->name('core.question.')
+    ->group(function () {
+    Route::get('list', [UserQuestionController::class, 'list'])
+        ->can('viewAny', UserQuestion::class)
+        ->name('list');
 
-    Route::view('create', 'Core::userQuestion.create')
-        ->name('persona.create');
-    Route::post('create', [UserQuestionController::class, 'createOrUpdate'])
-        ->name('persona.store');
+    Route::get('add', [UserQuestionController::class, 'add'])
+        ->can('create', UserQuestion::class)
+        ->name('add');
+    Route::post('add', [UserQuestionController::class, 'createOrUpdate'])
+        ->can('create', UserQuestion::class);
 
-    Route::get('edit/{id}', [UserQuestionController::class, 'editForm'])
-        ->name('persona.edit');
-    Route::post('update/{id}', [UserQuestionController::class, 'createOrUpdate'])
-        ->name('persona.update');
+    Route::get('{userQuestion}/edit', [UserQuestionController::class, 'edit'])
+        ->can('update', 'userQuestion')
+        ->name('edit');
+    Route::post('{userQuestion}/edit', [UserQuestionController::class, 'createOrUpdate']);
 
-    Route::post('delete/{id}', [UserQuestionController::class, 'delete'])
-        ->name('persona.delete');
+    Route::post('{userQuestion}/delete', [UserQuestionController::class, 'delete'])
+        ->name('delete');
     Route::post('bulk/delete', [UserQuestionController::class, 'bulkDelete'])
-        ->name('persona.bulkDelete');
+        ->name('bulkDelete');
 });
 
 Route::prefix('app/quizzes')->group(function () {

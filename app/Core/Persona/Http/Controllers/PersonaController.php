@@ -3,63 +3,81 @@
 namespace Core\Persona\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
+use App\Services\ResponseFactory\WebResponse;
 use Core\Attachment\Entities\Attachment;
 use Core\Persona\Entities\Persona;
 use Core\Persona\Entities\UserQuestion;
+use Core\Persona\Enums\UserQuestionCategory;
 use Core\Persona\Http\Filters\PersonaFilter;
 use Core\Persona\Utilities\PersonaUtility;
-use Core\Persona\Validators\BulkDeleteValidator;
 use Core\Persona\Validators\PersonaQuizValidator;
 use Core\Persona\Validators\PersonaValidator;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class PersonaController
 {
     public function list(Request $request)
     {
-        // TODO: authorize
         $pageSize = 10;
         $personas = (new PersonaFilter)
-            ->search($request->get('s'))
+            ->search($request->get('searchKeyword'))
             ->status($request->get('status'))
             ->paginate($pageSize);
+        $countPersonaQuestions = UserQuestion::query()
+            ->where('category', UserQuestionCategory::PERSONA)
+            ->count();
 
-        dump($personas);
+        return WebResponse::appView(
+            'module.core.persona.list',
+            compact('personas', 'countPersonaQuestions')
+        );
     }
 
-    public function editForm($id)
+    public function add()
     {
-        // TODO: authorize
-        $persona = Persona::query()->findOrFail($id);
-
-        dd($persona);
+        return WebResponse::appView('module.core.persona.form');
     }
 
-    public function createOrUpdate(Request $request)
+    public function edit(Persona $persona)
     {
-        // TODO: authorize
+        return WebResponse::appView('module.core.persona.form', compact('persona'));
+    }
+
+    public function createOrUpdate(Request $request, Persona $persona): RedirectResponse
+    {
+        //$user = User::query()->find(1);
+        //Auth::login($user);
+
         $personaValidator = PersonaValidator::validateOrFail($request->all());
         $user = UserService::user();
 
-        $persona = ($id = $request->route('id')) ? new Persona : Persona::query()->findOrFail($id);
+        //$persona = $request->route('persona') ?: new Persona;
         $persona->name = $personaValidator->get('name');
         $persona->description = $personaValidator->get('description');
-        $persona->is_active = $personaValidator->get('is_active');
-
-        if (($image = Attachment::new($personaValidator->get('image'), $persona->name, $user->id))) {
-            $persona->attachments()->sync($image);
-            $persona->image = $image->url;
+        $persona->is_active = $personaValidator->get('is_active') ? 1 : 0;
+        $image = Attachment::new($personaValidator->get('image'), $persona->name, $user->id);
+        if ($image) {
+            $persona->image = $image->url ?? null;
         }
         // [AnswersShape(['int' => "array|string", '21' => [1,2], '34' => "descriptive text"])]
-        $persona->persona_answers = PersonaUtility::parsePersonaAnswers($personaValidator->get('answer'));
-        $persona->save();
+        //$persona->persona_answers = PersonaUtility::parsePersonaAnswers($personaValidator->get('answer'));
 
-        dd($persona);
+        $persona->save();
+        $image && $persona->attachments()->sync($image);
+
+        return WebResponse::redirectSuccess('core.persona.list', 'پرسونا با موفقیت ذخیره شد.');
+    }
+
+    public function delete(Persona $persona): RedirectResponse
+    {
+        $persona->delete();
+
+        return WebResponse::redirectSuccess('core.persona.list', 'پرسونا با موفقیت حذف شد.');
     }
 
     public function showQuiz()
     {
-        // TODO: authorize
         $questions = UserQuestion::getPersonaQuestions();
 
         dd($questions);
@@ -67,7 +85,6 @@ class PersonaController
 
     public function storeQuiz(Request $request)
     {
-        // TODO: authorize
         $quizValidator = PersonaQuizValidator::validateOrFail($request->all());
 
         $user = UserService::user();
@@ -75,26 +92,5 @@ class PersonaController
         $user->save();
 
         dd('اطلاعات شما با موفقیت ثبت شد.');
-    }
-
-    public function delete($id)
-    {
-        // TODO: authorize
-        $persona = Persona::query()->findOrFail($id);
-        $persona->delete();
-
-        dd('پرسونا مورد نظر حذف شد.');
-    }
-
-    public function bulkDelete(Request $request)
-    {
-        // TODO: authorize
-        $personaValidator = BulkDeleteValidator::validateOrFail($request->all());
-
-        Persona::query()
-            ->whereIn('id', $personaValidator->get('ids'))
-            ->delete();
-
-        dd('پرسونا های مورد نظر حذف شدند.');
     }
 }

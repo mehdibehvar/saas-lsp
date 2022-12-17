@@ -15,7 +15,9 @@ class PersonaFilter extends EntityFilter
 
     public function status($status): static
     {
-        $this->query->where('is_active', '=', (int) $status);
+        $this->query->when($status, function (Builder $query) use ($status) {
+            $query->where('is_active', '=', (int) $status);
+        });
 
         return $this;
     }
