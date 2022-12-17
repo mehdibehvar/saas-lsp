@@ -18,9 +18,9 @@ class PersonaController
 {
     public function list(Request $request)
     {
-        $pageSize = $request->get('paginate_per_page') ?? config('pagination.default_per_page');
+        $pageSize = $request->get('p') ?? config('pagination.default_per_page');
         $personas = (new PersonaFilter)
-            ->search($request->get('searchKeyword'))
+            ->search($request->get('s'))
             ->status($request->get('status'))
             ->paginate($pageSize);
 
