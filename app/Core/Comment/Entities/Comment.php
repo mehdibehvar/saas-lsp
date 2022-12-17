@@ -18,7 +18,7 @@ class Comment extends Model
 
     protected static function newFactory()
     {
-        return \Core\Database\factories\CommentFactory::new();
+        return \Core\Database\Factories\CommentFactory::new();
     }
 
     public function commentable()
