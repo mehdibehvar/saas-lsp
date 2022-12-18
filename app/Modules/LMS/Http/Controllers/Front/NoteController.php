@@ -8,72 +8,52 @@ use Illuminate\Routing\Controller;
 
 class NoteController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
-    public function index()
+    public function store(Request $request, string $slug, int $item_id):Response
     {
-        return view('lms::index');
+        try {
+            $product = Product::whereSlug($slug)->get();
+            if (!$product)
+                throw CouldNotFindProduct::withSlug($slug);
+
+            if(!Enrollment::exists(AuthService::user_id(),$product->id))
+                throw CouldNotAccessProductItem::causeOfNoEnrollment();
+
+            $product_item = ProductItem::find($item_id);
+            if (!$product_item)
+                throw CouldNotFindProductItem::withId($item_id);
+
+            $note = new Note([
+                'user_id' => AuthService::user_id(),
+                'item_id' => $item_id,
+                'second' => 0,
+                'note' => $request->request->get('note')
+            ]);
+            $note->save();
+            return ResponseFactory::json([
+                'success' => true,
+                'message' => 'یادداشت با موفقیت ثبت شد'
+            ]);
+        } catch (\Exception $exception) {
+            return ResponseFactory::json([
+                'success' => false,
+                'message' => 'در حال حاضر امکان ثبت یادداشت برای این ویدیو امکان پذیر نمی باشد',
+                'en_message' => $exception->getMessage()
+            ], 500);
+        }
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
+    public function remove(Request $request)
     {
-        return view('lms::create');
-    }
+        $user_id = AuthService::user_id();
+        $note = Note::whereUserId($user_id)->whereId(intval($request->request->get('note_id')));
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+        if(!Enrollment::exists($user_id,$note->product->id))
+            throw CouldNotAccessProductItem::causeOfNoEnrollment();
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('lms::show');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('lms::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
+        if (!$note) {
+            return ResponseFactory::json(['success' => false, 'message' => 'امکان حذف کردن این یادداشت جزوه وجود ندارد']);
+        }
+        $note->delete();
+        return ResponseFactory::json(['success' => true, 'message' => 'یادداشت با موفقیت حذف شد']);
     }
 }

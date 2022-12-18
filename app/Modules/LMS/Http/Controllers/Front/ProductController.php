@@ -9,71 +9,84 @@ use Illuminate\Routing\Controller;
 class ProductController extends Controller
 {
     /**
-     * Display a listing of the resource.
-     * @return Renderable
+     * @throws \Exception
      */
-    public function index()
+    public function showProduct(Request $request, string $slug, $item_id = null): Response
     {
-        return view('lms::index');
+        //FIXME fetch first product item and make decision based on that
+        if(is_null($item_id))
+            return $this->showVideoItem($request, $slug, $item_id);
+
+        $productItem = ProductItem::find($item_id);
+
+        //  if($productItem->type->is(ProductItemType::KATA()))
+        //      return  $this->showKataItem($request,$productItem);
+
+        return $this->showVideoItem($request, $slug, $item_id);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
+    private function showVideoItem(Request $request, string $slug, $item_id):Response
     {
-        return view('lms::create');
+// return ResponseFactory::view('app.errors.mm');
+        // if(isAdministrator()){
+        //     return ResponseFactory::view('app.errors.mm');
+        // }
+        $is_product_index = is_null($item_id) ? true : false;
+        $user = AuthService::user();
+        try {
+            // fetch product with product items
+            /** @var Product $product */
+            $product = Product::query()->with(['items' => function ($query) {
+                $query->whereNotNull('published_at');
+            }])->where('slug', $slug)->first();
+            if (!$product) throw CouldNotFindProduct::withSlug($slug);
+            if (!$product->hasNonChapterPublishedItems()) throw CouldNotAccessProductItem::causeOfProductDoesNotHaveAnyItem();
+            /** @var Enrollment $enrollment */
+            $enrollment = Enrollment::findByUserAndProduct($user->ID, $product->id);
+            # set default item to first item
+            if (is_null($item_id)) $item_id = $product->first_item()->id;
+            $product_item = ProductItem::findWithAllData($item_id);
+            if (!$enrollment && !isAdministrator()) {
+                if (ChapterEnrollment::exists($user->ID, $product_item->parent_id)) {
+                    wp_redirect(site_url("/app/chapter/$product_item->parent_id/item/$item_id"));
+                    die();
+                }
+                throw CouldNotAccessProductItem::causeOfNoEnrollment();
+            }
+            if($enrollment && !$product->isAvailableForEnrollment($enrollment))
+            {
+                throw CouldNotAccessProductItem::causeOfProductDoesNotHaveAnyItem();
+            }
+            $darbaan = new DarbaanService();
+            $darbaan->verify($user->ID, $item_id);
+            if ($product_item) UserItem::visited(User::find($user->ID), $product_item, Ip::fromString($request->getClientIp()));
+            $product_item_id = is_null($product_item->equal_to) ? $product_item->id : $product_item->equal_to;
+            $user_item = UserItem::findByItemAndUser($user->ID, $product_item_id);
+            // generate user token for upload files
+            $user_token = UserToken::generate($user->ID);
+            # all chapters and items for listing
+            if ($user->can('manage_options')) {
+                $wizard = EnrollmentWizard::fromUserAndProduct($user->ID, $product);
+            } else {
+                $wizard = EnrollmentWizard::fromEnrollment($enrollment);
+            }
+            $chapters = $wizard->getChaptersWithLogs();
+            $stats = $wizard->getStats();
+            return ResponseFactory::view("app.product.screen.course.index", compact('user', 'product', 'chapters', 'stats', 'product_item', 'user_item', 'user_token', 'enrollment', 'item_id', 'is_product_index'));
+        } catch (CouldNotAccessProductItem $exception) {
+            return ResponseFactory::view('app.errors.access', ['errorMessage' => $exception->getMessage()]);
+        }
     }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
-    public function store(Request $request)
+    private function showKataItem(Request $request,ProductItem $productItem):Response
     {
-        //
-    }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('lms::show');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('lms::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
+        /** @var Question $kata */
+        $kata = Question::query()->where('product_item_id',$productItem->id)->first();
+        if($request->get('start') && is_null($kata->answerForUser(current_user())))
+        {
+            $kata->answer(current_user())->save();
+        }
+        $answer = $kata->answerForUser(current_user());
+        return  ResponseFactory::view('app.assessment.kata.screen',compact('productItem','kata','answer'));
     }
 }

@@ -8,72 +8,40 @@ use Illuminate\Routing\Controller;
 
 class UserItemController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
-    public function index()
+    public function logVisit(Request $request): JsonResponse
     {
-        return view('lms::index');
+        $productItem = ProductItem::findOrFail($request->request->get('item_id'));
+        $productItemId = is_null($productItem->root_item) ? $productItem->getKey() : $productItem->root_item;
+
+        $userItem = UserItem::findByItemAndUser(current_user()->ID, $productItemId);
+        if ($userItem instanceof UserItem)
+            $userItem->incrementVisitCount()->save();
+        return ResponseFactory::ajax($userItem->id);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
+    public function logStart(Request $request): JsonResponse
     {
-        return view('lms::create');
+        $productItem = ProductItem::findOrFail($request->request->get('item_id'));
+        $productItemId = is_null($productItem->root_item) ? $productItem->getKey() : $productItem->root_item;
+
+        $userItem = UserItem::findByItemAndUser(current_user()->ID, $productItemId);
+
+        if ($userItem instanceof UserItem)
+            $userItem->markAsStarted()->save();
+
+        return ResponseFactory::ajax($userItem->id);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
-    public function store(Request $request)
+    public function logComplete(Request $request): JsonResponse
     {
-        //
-    }
+        $productItem = ProductItem::findOrFail($request->request->get('item_id'));
+        $productItemId = is_null($productItem->root_item) ? $productItem->getKey() : $productItem->root_item;
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('lms::show');
-    }
+        $userItem = UserItem::findByItemAndUser(current_user()->ID, $productItemId);
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('lms::edit');
-    }
+        if ($userItem instanceof UserItem)
+            $userItem->markAsCompleted()->save();
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
+        return ResponseFactory::ajax($userItem->id);
     }
 }

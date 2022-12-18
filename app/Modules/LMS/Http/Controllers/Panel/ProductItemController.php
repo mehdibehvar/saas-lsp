@@ -8,72 +8,205 @@ use Illuminate\Routing\Controller;
 
 class ProductItemController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
-    public function index()
+    public function remove(Request $request): Response
     {
-        return view('lms::index');
+        $productItemId = $request->request->get('item_id');
+
+        $product_item = ProductItem::find($productItemId);
+        authorize_teacher($product_item->product,null,0);
+
+        $confirmation_text = $request->request->get('confirmation_text');
+
+        if ($confirmation_text !== 'imsure')
+            return ResponseFactory::json(['success' => false,'message' => 'تیک تاییده حذف را بزنید'],403);
+
+        if (!intval($productItemId))
+            return ResponseFactory::json(['success' => false,'message' => 'جلسه معتبر نیست'],403);
+
+        ProductItem::find($productItemId)->remove();
+        Enrollment::updateMainItemsCount($product_item->product);
+
+        return ResponseFactory::json([ 'success' => true, 'message' => 'جلسه حذف شد' ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
+    public function editProductItem(Request $request, $id):Response
     {
-        return view('lms::create');
+        $product_item = ProductItem::find($id);
+        authorize_teacher($product_item->product);
+
+        if (!$product_item) {
+            ResponseFactory::json([
+                'success' => false,
+                'message' => 'جلسه مورد نظر معتبر نمی باشد'
+            ], 404);
+        }
+        $product_item_data = (object)[
+            'id' => $product_item->id,
+            'title' => $product_item->title,
+            'type' => $product_item->type->key(),
+            'type_str' => $product_item->type_str,
+            'description' => $product_item->description,
+            'is_demo' => (bool)$product_item->is_demo
+        ];
+        return ResponseFactory::view('app.product.editor.partials.modal-edit-item', ['item' => $product_item_data]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
-    public function store(Request $request)
+    public function updateProductItem(Request $request):Response
     {
-        //
+        $product_item = ProductItem::find($request->request->get('item_id'));
+        if (!$product_item) {
+            ResponseFactory::json([
+                'success' => false,
+                'message' => 'جلسه معتبر نمی باشد'
+            ], 404);
+        }
+        authorize_teacher($product_item->product);
+
+        $update_product_item = UpdateProductItemDto::fromRequest($request);
+        $errors = $update_product_item->validate();
+        if(count($errors) > 0)
+        {
+            return  ResponseFactory::json(['success' => false,'errors' => $errors],422);
+        }
+        $product_item->title = sanitize_text_field($update_product_item->title);
+        $product_item->description = $update_product_item->description;
+        $product_item->is_demo = $update_product_item->is_demo;
+        $product_item->save();
+        return ResponseFactory::json([
+            'success' => true,
+            'message' => 'جلسه با موفقیت به روز رسانی شد'
+        ]);
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
+    public function attachmentForm(Request $request, $id):Response
     {
-        return view('lms::show');
+        $product_item = ProductItem::with('attachments')->find($id);
+        if (!$product_item) {
+            return ResponseFactory::json([
+                'success' => false,
+                'message' => 'جلسه معتبر نمی باشد'
+            ], 404);
+        }
+        authorize_teacher($product_item->product);
+
+        $user_token = UserToken::generate(AuthService::user_id(),['role' => 'teacher']);
+        return ResponseFactory::view('app.product.editor.partials.modal-attachments', compact('product_item','user_token'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
+    public function addAttachment(Request $request):Response
     {
-        return view('lms::edit');
+        try {
+            $product_item = ProductItem::with('product')->find($request->request->get('itemId'));
+            if (!$product_item) {
+                throw CouldNotFindProductItem::withId($request->request->get('itemId'));
+            }
+            authorize_teacher($product_item->product);
+
+            $attachment = new Attachment([
+                'title' => $request->request->get('title'),
+                'item_spot_id' => $request->request->get('item_spot_id'),
+                'item_kavimo_id' => $request->request->get('item_kavimo_id'),
+                'url'   => $request->request->get('uri'),
+                'size' => $request->request->get('size'),
+                'duration' => intval( $request->request->get('duration')),
+                'type' => AttachmentType::from_string($request->request->get('type')),
+                'created_by' => AuthService::user_id()
+            ]);
+            $product_item->addAttachment($attachment);
+            return ResponseFactory::json([
+                'success' => true,
+                'message' => 'فایل ضمیمه با موفقیت ذخیره شد',
+            ], 200);
+
+        } catch (Exception $exception) {
+            capture_exception($exception);
+            return ResponseFactory::json([
+                'success' => false,
+                'message' => 'در حال حاضر امکان ذخیره فایل ضمیمه وجود ندارد',
+            ], 500);
+        }
     }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
+    public function removeAttachment(Request $request):Response
     {
-        //
+        $productItemId = $request->request->get('productItemId');
+        $product_item = ProductItem::find($productItemId);
+        if (!$product_item) {
+            return ResponseFactory::json([
+                'success' => false,
+                'message' => 'جلسه معتبر نمی باشد',
+            ]);
+        }
+        authorize_teacher($product_item->product,null,0);
+
+        $attachmentId = $request->request->get('attachmentId');
+        $product_item->removeAttachment($attachmentId);
+        return ResponseFactory::json([
+            'success' => true,
+            'message' => 'فایل ضمیمه با موفقیت حذف شد'
+        ]);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
+    public function toggle(Request $request):Response
     {
-        //
+        try {
+            $product_item_id = $request->request->get('productItemId');
+            $product_item = ProductItem::find($product_item_id);
+            if(!$product_item)
+            {
+                throw CouldNotFindProductItem::withId($product_item_id);
+            }
+
+            authorize_teacher($product_item->product);
+
+            $product_item->togglePublish();
+            return ResponseFactory::json([
+                'success' => true,
+                'message' => sprintf("جلسه %s شد",$product_item->is_published ? "منتشر":"پیش نویس")
+            ]);
+        }catch (ProductItemException $exception)
+        {
+            return ResponseFactory::json([
+                'success' => false,
+                'message' => $exception->getMessage(),
+            ],409);
+        }catch (Exception $exception)
+        {
+            capture_exception($exception);
+            return ResponseFactory::json([
+                'success' => false,
+                'message' => 'در حال حاضر امکان تغییر وضعیت جلسه وجود ندارد',
+            ],500);
+        }
+
+    }
+
+    public function schedule(Request $request):Response
+    {
+        try {
+            $product_item_id = $request->request->get('item');
+            $scheduled_date = $request->request->get('schedule_date');
+            $product_item = ProductItem::find($product_item_id);
+            if(!$product_item)
+            {
+                throw CouldNotFindProductItem::withId($product_item_id);
+            }
+            authorize_teacher($product_item->product);
+
+            $product_item->scheduleFor($scheduled_date);
+            return ResponseFactory::json([
+                'success' => true,
+                'message' => sprintf("زمان بندی برای %s انجام شد",$product_item->present()->persian_schedule_date())
+            ]);
+        }catch (Exception $exception)
+        {
+            capture_exception($exception);
+            return ResponseFactory::json([
+                'success' => true,
+                'message' => $exception->getMessage(),
+                'message_en' => $exception->getMessage(),
+            ],500);
+        }
+
     }
 }

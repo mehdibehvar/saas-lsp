@@ -8,72 +8,54 @@ use Illuminate\Routing\Controller;
 
 class UserController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
-    public function index()
+    private static function authorize()
     {
-        return view('lms::index');
+        authorize(['manage_products','marketing_agent','marketing_manager','manage_orders','use_crm']);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
+    public function teachersList(Request $request): Response
     {
-        return view('lms::create');
+        self::authorize();
+        $users = get_users(['role__in' => ['teacher']]);
+        $teachers = array_map(function ($user) {
+            $userStr = sprintf("%s : %s", $user->data->display_name, $user->data->user_email);
+            return [
+                'id' => $user->ID,
+                'name' => $userStr,
+                'text' => $userStr,
+            ];
+        }, $users);
+        return ResponseFactory::json($teachers);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
-    public function store(Request $request)
+    public function usersList(Request $request): Response
     {
-        //
+        self::authorize();
+        $query = (isset($_GET['query']) && !empty($_GET['query'])) ? $_GET['query'] : '!!!';
+
+        if(strlen($query) < 3)
+            ResponseFactory::json([]);
+
+        $users = self::searchUsers($query);
+        $result = array_map(function ($user) {
+            $userStr = sprintf("%s  :  %s", $user->display_name, $user->user_email);
+            return [
+                'id' => $user->ID,
+                'name' => $userStr,
+                'text' => $userStr,
+                'email' => $user->user_email
+            ];
+        }, $users);
+        return ResponseFactory::json($result);
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
+    private static function searchUsers($query)
     {
-        return view('lms::show');
-    }
+        self::authorize();
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('lms::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
+        global $wpdb;
+        $query = esc_attr($query);
+        $users = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}users WHERE display_name LIKE '%$query%' OR user_email LIKE '%$query%'");
+        return $users;
     }
 }

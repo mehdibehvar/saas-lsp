@@ -8,72 +8,63 @@ use Illuminate\Routing\Controller;
 
 class ProductController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
-    public function index()
+    public function list(Request $request):Response
     {
-        return view('lms::index');
+        $user = AuthService::user();
+        if(!$user->ID)
+            return ResponseFactory::json([]);
+        if($user->can('use_crm','publish_posts')){
+            $products = Product::courses()->get(['id','title as name','title as text']);
+            return ResponseFactory::json($products);
+        }elseif($user->is('teacher','mentor')){
+            $mentor_product_ids = Mentor::where('user_id', $user->ID)->pluck('product_id')->toArray();
+            $teacher_product_ids = Product::where('teacher_id', $user->ID)->orWhere('teacher2_id', $user->ID)->orWhere('teacher3_id', $user->ID)->pluck('id')->toArray();
+            $products = Product::whereIn('id',array_merge($mentor_product_ids,$teacher_product_ids))->get(['id','title as name','title as text']);
+        }elseif($user->is_team_member()){
+            $products = Product::courses()->get(['id','title as name','title as text']);
+        }else{
+            $product_ids = Enrollment::query()->where('user_id', $user->ID)->pluck('product_id')->toArray();
+            $products = Product::query()->whereIn('id', $product_ids)->get(['id','title as name','title as text']);
+        }
+        return ResponseFactory::json($products);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
+    public function chapters(Request $request):Response
     {
-        return view('lms::create');
+        // $user = AuthService::user();
+        // if(!$user->ID)
+        //     return ResponseFactory::json([]);
+        $keyword = (isset($_GET['query']) && !empty($_GET['query'])) ? $_GET['query'] : '!!!';
+        $chapters = ProductItem::where('type',ProductItemType::CHAPTER())->where('title','like',"%$keyword%")->whereNull('root_item')->get(['id','title as name','title as text']);
+        return ResponseFactory::json($chapters);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
-    public function store(Request $request)
+    public function majazi(Request $request):Response
     {
-        //
+        global $wpdb;
+        $keyword = (isset($_GET['query']) && !empty($_GET['query'])) ? $_GET['query'] : '!!!';
+        $courses = $wpdb->get_results("SELECT sid id,title name FROM `lo7l_sl_courses` WHERE title like '%{$keyword}%'",ARRAY_A);
+        return ResponseFactory::json($courses);
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
+    public function plans(Request $request):Response
     {
-        return view('lms::show');
-    }
+        $user = AuthService::user();
+        if(!$user->ID || !$user->is_team_member())
+            return ResponseFactory::json([]);
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('lms::edit');
-    }
+        $keyword = (isset($_GET['query']) && !empty($_GET['query'])) ? $_GET['query'] : '!!!';
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
+        $plans = PaymentPlan::where('is_global',0)->get();
+        $result = [];
+        foreach($plans as $plan){
+            $type = ($plan->installment_count > 1) ? "اقساطی (".to_persian($plan->installment_count)." قسط)" : 'نقدی';
+            $title = "$type: {$plan->product->title_short} " . to_persian_price($plan->finalPrice) ;
+            if(strContains($title,$keyword))
+                $result[] = ['id'=>$plan->id,'name'=>$title,'text'=>$title];
+        }
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
+        return ResponseFactory::json($result);
+
     }
 }
