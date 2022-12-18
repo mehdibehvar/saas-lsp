@@ -32,7 +32,7 @@
                                 </div>
                             </div>
                             <div class="col-12 mt-xxl-4">
-                                <div class="editor" name="description" placeholder="نکات مهم برای نویسنده مقاله">{!! $persona->description ?? '' !!}</div>
+                                <textarea name="description" placeholder="نکات مهم برای نویسنده مقاله">{!! $persona->description ?? '' !!}</textarea>
                             </div>
                             <div class="col-sm-8">
                                 <label>

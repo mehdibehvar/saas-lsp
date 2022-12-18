@@ -49,21 +49,21 @@
                                             <a class="si-trash delete-option" href="#"></a>
                                         </div>
                                     </div>
-                                    <div class="col-12 mt-xxl-4 option">
+                                    <div class="col-12 option">
                                         <div class="input">
                                             <input type="text" name="options[2]" value="">
                                             <label>متن گزینه 2</label>
                                             <a class="si-trash delete-option" href="#"></a>
                                         </div>
                                     </div>
-                                    <div class="col-12 mt-xxl-4 option">
+                                    <div class="col-12 option">
                                         <div class="input">
                                             <input type="text" name="options[3]" value="">
                                             <label>متن گزینه 3</label>
                                             <a class="si-trash delete-option" href="#"></a>
                                         </div>
                                     </div>
-                                    <div class="col-12 mt-xxl-4 option">
+                                    <div class="col-12 option">
                                         <div class="input">
                                             <input type="text" name="options[4]" value="">
                                             <label>متن گزینه 4</label>
@@ -71,13 +71,13 @@
                                         </div>
                                     </div>
                                 @endisset
-                                @if(isset($question) && ! $question->is_active)
+                                @if(! isset($question) || ! $question->is_active)
                                     <div class="col-12 mb-4">
                                         <a href="#" class="mb-2 text-primary fs-13 add-option">افزودن گزینه</a>
                                     </div>
                                 @endif
                             @endif
-                            <div class="col-12 mt-xxl-4">
+                            <div class="col-12">
                                 <div class="input">
                                     <input type="number" min="1" max="10" name="point" value="{{ $question->point ?? '' }}">
                                     <label>میزان اهمیت سوال (1-10)</label>
