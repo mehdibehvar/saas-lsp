@@ -13,10 +13,7 @@
                 <a href="{{ route('core.question.list') }}" class="item">
                     <i class="icon si-question"></i>
                     <div class="text">
-                        <span class="title">
-                            لیست سوالات پرسونا
-                            ({{ $countPersonaQuestions }} سوال)
-                        </span>
+                        <span class="title">سوالات پرسونا</span>
                     </div>
                 </a>
                 @include('AppComponent::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])

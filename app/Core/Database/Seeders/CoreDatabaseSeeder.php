@@ -17,10 +17,11 @@ class CoreDatabaseSeeder extends Seeder
      */
     public function run()
     {
-        Model::unguard();
+//        Model::unguard();
 
         $this->call([
             TermTableSeeder::class,
+            UserSeeder::class,
         ]);
     }
 }

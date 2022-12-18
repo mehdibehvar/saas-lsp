@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers\Workflow;
+namespace Modules\BPM\Http\Controllers;
 
 use App\Core\Access\Facades\AccessService;
 use App\Core\User\Facades\UserService;

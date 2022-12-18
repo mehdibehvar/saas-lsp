@@ -7,22 +7,15 @@ use Core\Contracts\EntityValidator;
 
 class TransferTasksValidator extends EntityValidator
 {
-    public function hasErrors(): bool
+    public function rules(): array
     {
-        $validation = Validator::make($this->requestData, [
+        return [
             'from_owner' => 'required|numeric',
             'to_owner' => 'required|numeric',
             'start_date' => 'required|date',
             'end_date' => 'required|date',
             'workflow' => 'required',
             'check' => 'required|numeric',
-        ]);
-
-        if ($validation->fails()) {
-            $this->errors += $validation->errors()->all();
-            return true;
-        }
-
-        return false;
+        ];
     }
 }

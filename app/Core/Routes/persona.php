@@ -54,9 +54,10 @@ Route::prefix('app/core/question')
         ->name('bulkDelete');
 });
 
-Route::prefix('app/quizzes')->group(function () {
-    Route::get('persona', [PersonaController::class, 'showQuiz'])
-        ->name('quiz.participate');
-    Route::post('persona', [PersonaController::class, 'storeQuiz'])
-        ->name('quiz.participate');
+Route::prefix('app/core/persona')
+    ->name('core.persona.')
+    ->group(function () {
+    Route::get('quiz/{persona}', [PersonaController::class, 'showQuiz'])
+        ->name('quiz');
+    Route::post('quiz/{persona}', [PersonaController::class, 'storeQuiz']);
 });

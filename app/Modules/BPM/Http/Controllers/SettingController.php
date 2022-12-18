@@ -2,14 +2,14 @@
 
 namespace Modules\BPM\Http\Controllers;
 
-use Illuminate\Contracts\Support\Renderable;
+use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
 class SettingController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return app_view('module.bpm.setting');
+        return WebResponse::appView('module.bpm.setting');
     }
 }

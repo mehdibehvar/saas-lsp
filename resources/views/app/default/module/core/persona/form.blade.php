@@ -32,7 +32,7 @@
                                 </div>
                             </div>
                             <div class="col-12 mt-xxl-4">
-                                <div class="editor" name="description" placeholder="نکات مهم برای نویسنده مقاله">{!! $persona->description ?? '' !!}</div>
+                                <textarea name="description" placeholder="نکات مهم برای نویسنده مقاله">{!! $persona->description ?? '' !!}</textarea>
                             </div>
                             <div class="col-sm-8">
                                 <label>
@@ -53,17 +53,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('AppScript::date-picker')
     @include('AppScript::quill-editor-multiple')
     @include('AppScript::magic-suggest')
-    <script>
-        $('.select-js-category').magicSuggest({
-            placeholder: 'دسته‌بندی را انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-author').magicSuggest({
-            placeholder: 'نویسنده را انتخاب کنید...',
-            cls: 'select-js w-100'
-        });
-    </script>
 @endsection

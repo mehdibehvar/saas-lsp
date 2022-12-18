@@ -25,8 +25,11 @@ class TasksFilter extends EntityFilter
         return $this;
     }
 
-    public function orderBy($column, $direction = 'asc'): self
+    public function orderBy($column, $direction = 'asc', bool $all = true): self
     {
+        if(is_null($column)){
+            $column = $all ? 'created_at' : 'next_action_date';
+        }
         if ($column == 'next_action_date') {
             $this->query
                 ->orderBy('priority', $direction)
@@ -51,6 +54,7 @@ class TasksFilter extends EntityFilter
         }
 
         $this->query->orderBy($column, 'desc');
+
         return $this;
     }
 
@@ -63,6 +67,20 @@ class TasksFilter extends EntityFilter
         }
 
         $this->showMyTasks();
+
+        return $this;
+    }
+
+    public function applyWorkflowAndWorkflowState(?string $workflowAndWorkflowState): self
+    {
+        if (is_null($workflowAndWorkflowState)) {
+            return $this;
+        }
+
+        if (str_contains($workflowAndWorkflowState ?? '', ':')) {
+            [$workflowId, $workflowStateId] = explode(':', $workflowAndWorkflowState);
+            $this->workflow($workflowId)->workflowState($workflowStateId);
+        }
 
         return $this;
     }
