@@ -20,7 +20,9 @@ return new class extends Migration
             $table->unsignedTinyInteger('is_descriptive');
             $table->string('question', 4096)->nullable();
             $table->json('options');
-            $table->unsignedTinyInteger('point')->default(1)->comment('Form 0 to 10');
+            $table->unsignedTinyInteger('point')->default(1)
+                ->comment('Form 0 to 10');
+            $table->unsignedTinyInteger('is_active')->default(1);
 
             $table->timestamps();
         });

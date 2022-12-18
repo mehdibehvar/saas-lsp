@@ -28,7 +28,7 @@ class PersonaUtility
                 continue;
             }
 
-            $personaAnswers->personaAnswers[$questionId]["options"] = $answer;
+            $personaAnswers->personaAnswers[$questionId]["options"] = [$answer];
         }
 
         return $personaAnswers;

@@ -5,6 +5,7 @@ namespace Core\User\Entities;
 use App\Utilities\Lang;
 use Core\Access\Entities\Role;
 use Core\Access\Exceptions\Business\RoleApplicationException;
+use Core\Database\Factories\UserFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Notifications\Notifiable;
@@ -75,6 +76,11 @@ class User extends Authenticatable
     protected $casts = [
         'user_answer' => UserAnswers::class,
     ];
+
+    protected static function newFactory()
+    {
+        return UserFactory::new();
+    }
 
     public static function findByEmail(string $email): ?User
     {

@@ -14,9 +14,11 @@ class UserQuestionFilter extends EntityFilter
         $this->query = UserQuestion::query();
     }
 
-    public function category($car): static
+    public function category($cat): static
     {
-        $this->query->where('category', '=', $car);
+        $this->query->when($cat, function (Builder $query) use ($cat) {
+            $query->where('category', '=', $cat);
+        });
 
         return $this;
     }

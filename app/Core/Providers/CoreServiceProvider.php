@@ -2,6 +2,7 @@
 
 namespace Core\Providers;
 
+use App\Core\Providers\CorePoliciesServiceProvider;
 use App\Services\Notification\Notification;
 use App\Services\Notification\NotificationService;
 use Illuminate\Support\ServiceProvider;
@@ -13,6 +14,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(core_path('Config/user.php'), 'user');
 
         $this->app->register(CoreRouteServiceProvider::class);
+        $this->app->register(CorePoliciesServiceProvider::class);
         $this->app->bind(Notification::class, function ($app) {
             return new NotificationService();
         });
