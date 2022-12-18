@@ -95,7 +95,8 @@ class Task extends Model
             $workflow = Workflow::find(1);
 
         return self::where('workflow_id', $workflow->id)
-            ->where('product_id', $productId)
+            ->where('entity_type', 'product')
+            ->where('entity_id', $productId)
             ->where(function ($query) use ($user) {
                 $query->orWhere('user_id', $user->id);
                 $query->orWhere('mobile', $user->mobile);

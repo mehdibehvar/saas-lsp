@@ -8,7 +8,6 @@ use App\Services\ResponseFactory\WebResponse;
 use Core\Contracts\Exceptions\BusinessException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Auth;
 use Modules\BPM\DTOs\MyTasksDTO;
 use Modules\BPM\DTOs\TransferTasksDTO;
 use Modules\BPM\Entities\Task;
@@ -25,10 +24,9 @@ class TaskController extends Controller
     {
         $currentUser = UserService::user();
         $tasksFilter = new TasksFilter();
-
         $tasksFilter->applyWorkflowAndWorkflowState($request->get('workflow_state'))
             ->user($currentUser)
-            ->orderBy('created_at')
+            ->orderBy($request->get('order-by') ?? 'created_at')
             ->showTasks($request->has('all'), $currentUser->isAManager())
             ->search($request->get('s'))
             ->product($request->get('product_id'))

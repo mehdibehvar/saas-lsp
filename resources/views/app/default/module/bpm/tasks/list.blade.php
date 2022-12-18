@@ -1,6 +1,9 @@
 @extends('app.default.layout.base')
 @section('title', 'کارهای من')
 @section('content')
+{{--    @if($errors->any())--}}
+{{--        @dd($errors->all())--}}
+{{--    @endif--}}
     <div class="dash-content">
         <section>
             <div class="header row align-items-start">
@@ -17,7 +20,7 @@
                             </a>
                         </div>
                         <div class="col-xl-2 col-md-4 col-sm-4 col-6">
-                            <a href="#" class="btn sm w-100">تسک‌های امروز</a>
+                            <a href="?order-by=next_action_date" class="btn sm w-100">تسک‌های امروز</a>
                         </div>
                         <div class="col-xl-2 col-md-4 col-sm-4 col-6">
                             <a href="#" class="btn sm w-100">
@@ -239,7 +242,7 @@
                                             <div class="col-12">
                                                 <label>
                                                     <input type="checkbox" name="got_acceptance_to_create_user"
-                                                           value="">
+                                                           value="on">
                                                     با ایشان برای ساخت اکانت کاربری هماهنگ کردم
                                                 </label>
                                             </div>
@@ -266,7 +269,7 @@
                         <div class="footer active">
                             <div class="card-inline">
                                 <div class="row">
-                                    <form class="col-xl-8" method="POST" action="{{ route('bpm.sub-task.save') }}">
+                                    <form class="col-xl-8" method="POST" action="{{ route('bpm.sub-task.save', $task->id) }}">
                                         @csrf
                                         <input type="hidden" name="user_id" value="{{ $task->user_id }}">
                                         <div class="row">
@@ -331,10 +334,10 @@
                                                 <div class="input-group">
                                                     <label>تغیر دوره </label>
                                                     <select name="product_id">
-                                                        @foreach($myTasksDTO->courses() ?? [] as $course)
-                                                            <option
-                                                                value="{{ $course->id }}">{{ $course->title }}</option>
-                                                        @endforeach
+{{--                                                        @foreach($myTasksDTO->courses() ?? [] as $course)--}}
+{{--                                                        <option value="{{ $course->id }}">{{ $course->title }}</option>--}}
+                                                        <option value="1">دوره متخصص PHP</option>
+{{--                                                        @endforeach--}}
                                                     </select>
                                                 </div>
                                             </div>

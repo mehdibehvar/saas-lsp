@@ -10,7 +10,7 @@ class NewSubTaskDTO
 {
     private Workflow $workflow;
     private EntranceChannelType $entranceChannelType;
-    private Carbon $nextActionDate;
+    private ?Carbon $nextActionDate;
 
     private int $productId;
     private int $planId;
@@ -27,12 +27,12 @@ class NewSubTaskDTO
         $newSubTaskDTO->workflow = Workflow::find($data['workflow_id']);
         $newSubTaskDTO->planId = $data['private_plan'];
         $newSubTaskDTO->productId = $data['product_id'];
-        $newSubTaskDTO->entranceChannelType = EntranceChannelType::from($data['actionType']);
+        $newSubTaskDTO->entranceChannelType = EntranceChannelType::from($data['entrance_channel_type']);
         $newSubTaskDTO->result = $data['result'];
-        $newSubTaskDTO->nextActionDate = Carbon::parse($data['next_action_date']);
+        $newSubTaskDTO->nextActionDate = isset($data['next_action_date']) ? Carbon::parse($data['next_action_date']) : null;
         $newSubTaskDTO->referTo = $data['refer_to'];
         $newSubTaskDTO->priority = $data['priority'];
-        $newSubTaskDTO->failureReason = $data['failure_reason'];
+        $newSubTaskDTO->failureReason = $data['failure_reason'] ?? null;
         $newSubTaskDTO->needTracking = $data['need_tracking'];
 
         return $newSubTaskDTO;
@@ -48,7 +48,7 @@ class NewSubTaskDTO
         return $this->entranceChannelType;
     }
 
-    public function getNextActionDate(): Carbon
+    public function getNextActionDate(): ?Carbon
     {
         return $this->nextActionDate;
     }
