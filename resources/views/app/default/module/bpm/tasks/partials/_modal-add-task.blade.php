@@ -1,7 +1,4 @@
-<form class="modal lg show" method="post" action="{{ route('bpm.task.create') }}">
-        @if($errors->any())
-            @dd($errors->all())
-        @endif
+<form class="modal lg" method="post" action="{{ route('bpm.task.create') }}">
     @csrf
     <div class="card">
         <div class="header">
