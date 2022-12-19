@@ -3,6 +3,7 @@
 namespace Modules\BPM\Entities;
 
 use App\Utilities\DateTime;
+use App\Utilities\Lang;
 use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -70,7 +71,7 @@ class Task extends Model
     ];
 
     /*Functions*/
-    public static function new(User $user, Source $source, int $productId, int $creatorId, int $ownerId, Workflow $workflow, WorkflowState $workflowState = null): self
+    public static function new(?User $user, Source $source, int $productId, int $creatorId, int $ownerId, Workflow $workflow, WorkflowState $workflowState = null): self
     {
         $newTask = new self;
         $newTask->workflow_id = $workflow->id;
@@ -133,6 +134,7 @@ class Task extends Model
             $date->addDay();
         return $date;
     }
+
     # return user with minimum number of open tasks in next 12h
     public static function recommendProperOwnerId($owner_ids = [], $hours = 12)
     {
@@ -276,6 +278,16 @@ class Task extends Model
         return json_decode($this->attributes['vars'] ?? '', true) ?? [];
     }
 
+    public function getPriorityInPersianAttribute(): string
+    {
+        return TaskPriority::from($this->attributes['priority'])->toPersian();
+    }
+
+    public function getSubTasksCountInPersianAttribute(): string
+    {
+        return Lang::toPersian($this->subTasks()->count());
+    }
+
     /*Relations*/
     public function workflow(): BelongsTo
     {
@@ -293,9 +305,9 @@ class Task extends Model
         return $this;
     }
 
-    public function actions(): HasMany
+    public function subTasks(): HasMany
     {
-        return $this->hasMany(SubTask::class, 'crm_task_id');
+        return $this->hasMany(SubTask::class, 'bpm_task_id');
     }
 
     public function creator(): BelongsTo

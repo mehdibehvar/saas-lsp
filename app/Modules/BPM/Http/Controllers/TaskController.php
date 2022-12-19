@@ -3,6 +3,8 @@
 namespace Modules\BPM\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
+use App\Modules\BPM\Task\Workflow\PositionStatusType;
+use App\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use Core\Contracts\Exceptions\BusinessException;
@@ -11,9 +13,13 @@ use Illuminate\Routing\Controller;
 use Modules\BPM\DTOs\MyTasksDTO;
 use Modules\BPM\DTOs\TransferTasksDTO;
 use Modules\BPM\Entities\Task;
+use Modules\BPM\Entities\Workflow\Workflow;
+use Modules\BPM\Enums\Source;
+use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Exception\Business\TaskApplicationException;
 use Modules\BPM\Http\Filters\TasksFilter;
 use Modules\BPM\Processors\TransferTasksProcessor;
+use Modules\BPM\Validators\Tasks\CreateTaskValidator;
 use Modules\BPM\Validators\Tasks\TransferTasksValidator;
 use Modules\BPM\Validators\Tasks\UpdateTaskValidator;
 use Modules\BPM\Validators\Workflow\VarValidator;
@@ -37,6 +43,35 @@ class TaskController extends Controller
         $myTasksDTO = new MyTasksDTO($tasksFilter);
 
         return WebResponse::appView('module.bpm.tasks.list', compact('myTasksDTO'));
+    }
+
+    public function create(Request $request)
+    {
+        $createTaskValidator = CreateTaskValidator::validateOrFail($request->all());
+
+        try {
+            $saleWorkflow = Workflow::find(1);
+            $startSalePositionStatus = $saleWorkflow->states()->where('position_status', WorkflowStatePositionStatusType::START->value)->first();
+
+            $creator = UserService::user();
+            $owner = UserService::find($createTaskValidator->get('owner_id'));
+            $user = UserService::findByMobileAndEmail($createTaskValidator->get('mobile'), $createTaskValidator->get('email'));
+            if (!$user) {
+                throw UserApplicationException::userDoesNotExist();
+            }
+
+            $oldTask = Task::alreadyExists($createTaskValidator->get('product_id'), $user, $saleWorkflow);
+            if ($oldTask) {
+                throw TaskApplicationException::theSameTaskAlreadyExists($oldTask);
+            }
+
+            Task::new($user, Source::Manual, $createTaskValidator->get('product_id'), $owner->id, $creator->id, $saleWorkflow, $startSalePositionStatus);
+
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::successfullyCreated('ایجاد شد');
     }
 
     public function transferTasks(Request $request)
