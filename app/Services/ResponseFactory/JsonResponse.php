@@ -16,6 +16,11 @@ class JsonResponse
         );
     }
 
+    public static function successfullyCreated(string $msg, array $data = [], array $headers = []): HttpJsonResponse
+    {
+        return self::json($msg, Response::HTTP_CREATED, $data, $headers);
+    }
+
     public static function success(string $msg, array $data = [], array $headers = []): HttpJsonResponse
     {
         return self::json($msg, Response::HTTP_OK, $data, $headers);

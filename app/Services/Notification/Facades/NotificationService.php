@@ -2,6 +2,7 @@
 
 namespace App\Services\Facades;
 
+use App\Services\Notification\NotificationServiceType;
 use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Notifications\Notification as LaravelNotification;
@@ -11,7 +12,7 @@ use Illuminate\Support\Facades\Facade;
  * Class NotificationService.
  *
  * @method static send(User|Collection $via, LaravelNotification $notification, string $queue = null)
- * @method static setNotificationType(string $notificationServiceType): self
+ * @method static setNotificationType(NotificationServiceType $notificationServiceType): self
  * @method static sendViaAllChannels(User|Collection $via, LaravelNotification $notification, string $queue = null)
  *
  * @see \App\Services\Notification\NotificationService

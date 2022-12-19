@@ -4,6 +4,7 @@ namespace Core\User\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
 use App\Core\User\Validators\CreateUserValidator;
+use App\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Services\Facades\NotificationService;
 use App\Services\Notification\NotificationServiceType;
 use App\Services\ResponseFactory\JsonResponse;
@@ -15,6 +16,7 @@ use Core\User\Notifications\UserRegistrationSMSNotification;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Hash;
+use PHPUnit\Exception;
 
 class UserController extends Controller
 {
@@ -32,31 +34,39 @@ class UserController extends Controller
 
         $roles = Role::all();
 
-        return app_view('module.core.user.list', compact('users', 'roles'));
+        return WebResponse::appView('module.core.user.list', compact('users', 'roles'));
     }
 
     public function create(Request $request)
     {
         $createUserValidator = CreateUserValidator::validateOrFail($request->all());
 
-        $generatedRandomPassword = User::generateRandomPassword();
-        $createdUser = User::create([
-            'real_name' => $createUserValidator->get('real_name'),
-            'mobile' => $createUserValidator->get('mobile'),
-            'email' => $createUserValidator->get('email'),
-            'code' => User::generateCode(),
-            'password' => Hash::make($generatedRandomPassword),
-        ]);
+        try {
+            if ($createUserValidator->get('got_acceptance_to_create_user') != 'on') {
+                return JsonResponse::forbidden('لطفا تیک "با ایشان برای ساخت اکانت کاربری هماهنگ کردم" بزنید');
+            }
 
-        if (!$createdUser) {
-            return JsonResponse::unprocessableEntity('کاربر ایجاد نشد');
-        }
+            $generatedRandomPassword = User::generateRandomPassword();
+            $createdUser = User::create([
+                'real_name' => $createUserValidator->get('real_name'),
+                'mobile' => $createUserValidator->get('mobile'),
+                'email' => $createUserValidator->get('email'),
+                'code' => User::generateCode(),
+                'password' => Hash::make($generatedRandomPassword),
+            ]);
 
-        if ($createUserValidator->get('send_login_info')) {
-            NotificationService::setNotificationType(NotificationServiceType::Sms)->send($createdUser, new UserRegistrationSMSNotification([
-                'email' => $createdUser->email,
-                'password' => $generatedRandomPassword,
-            ]));
+            if (!$createdUser) {
+                return JsonResponse::unprocessableEntity('کاربر ایجاد نشد');
+            }
+
+            if ($createUserValidator->get('send_login_info')) {
+                NotificationService::setNotificationType(NotificationServiceType::Sms)->send($createdUser, new UserRegistrationSMSNotification([
+                    'email' => $createdUser->email,
+                    'password' => $generatedRandomPassword,
+                ]));
+            }
+        } catch (Exception $exception) {
+            return JsonResponse::unprocessableEntity('لطفا مجددا تلاش نمیاید');
         }
 
         return JsonResponse::success('کاربر ایجاد شد');
