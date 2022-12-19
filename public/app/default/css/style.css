@@ -11635,6 +11635,9 @@ textarea {
     color: var(--secondary-70);
     width: calc(100% - 80px); }
 
+input[type='range'] {
+  direction: ltr; }
+
 .list {
   display: -webkit-flex;
   display: flex;

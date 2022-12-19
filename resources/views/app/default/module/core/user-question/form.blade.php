@@ -78,9 +78,14 @@
                                 @endif
                             @endif
                             <div class="col-12">
-                                <div class="input">
-                                    <input type="number" min="1" max="10" name="point" value="{{ $question->point ?? '' }}">
-                                    <label>میزان اهمیت سوال (1-10)</label>
+                                <div class="row align-items-center">
+                                    <div class="col-sm-4">
+                                        <label>میزان اهمیت سوال (1-10)</label>
+                                    </div>
+                                    <div class="col-sm-8 d-inline-flex align-items-center">
+                                        <input type="range" min="1" max="10" name="point" value="{{ $question->point ?? '' }}" oninput="this.nextElementSibling.value = this.value">
+                                        <output class="me-4 fw-700 text-primary">{{ $question->point ?? '-' }}</output>
+                                    </div>
                                 </div>
                             </div>
                             <div class="col-sm-8">

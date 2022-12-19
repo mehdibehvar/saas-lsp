@@ -14,12 +14,15 @@
             <form class="content ajax-form" method="post" action="">
                 @csrf
                 <div class="row padding-x justify-content-center">
-                    <div class="col-12">
+                    <div class="col-lg-8">
                         <div class="row mt-2 align-items-center">
 
                             @foreach($questions as $question)
                                 <div class="col-12 mt-3">
-                                    <div class="question">{{ ++$loop->index }}: {{ strip_tags($question->question) }}</div>
+                                    <div class="question fw-700">
+                                        <span class="badge-message after-none ms-2">{{ PERSIAN_NUMBER(++$loop->index) }}</span>
+                                        {{ strip_tags($question->question) }}
+                                    </div>
                                     @if(! $question->is_descriptive)
                                         @foreach($question->options as $id => $option)
                                             <div class="col-12 mt-2">
@@ -31,7 +34,7 @@
                                             </div>
                                         @endforeach
                                     @else
-                                        <div class="mt-2 col-lg-6 col-md-8 col-12">
+                                        <div class="mt-4 col-12">
                                         <div class="editor" name="answers[{{ $question->id }}]" placeholder="">{!! $answers[$question->id]['text'] ?? null !!}</div>
                                         </div>
                                     @endif
