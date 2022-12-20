@@ -160,13 +160,19 @@ class TaskController extends Controller
 
     public function changeTaskState(Request $request, Task $task, WorkflowState $workflowState)
     {
-        if ($task->isNextState($workflowState)) {
-            $task->deadline->add($workflowState->deadline);
-        } else {
-            $task->deadline->sub($workflowState->deadline);
+        if($workflowState->id == $task->workflow_state_id){
+            return JsonResponse::forbidden('تسک از قبل در این وضعیت میباشد');
         }
 
         $task->changeStateTo($workflowState);
+
+        if ($task->isNextState($workflowState)) {
+            $task->deferDeadline(Carbon::now()->addSeconds($workflowState->deadline));
+        } else {
+            $task->subDeadline(Carbon::now()->subSeconds($workflowState->deadline));
+        }
+
+        $task->save();
 
         return JsonResponse::success(sprintf("وضعیت %s به %s تغییر پیدا کرد.", $task->workflow->name_fa, $workflowState->name_fa));
     }

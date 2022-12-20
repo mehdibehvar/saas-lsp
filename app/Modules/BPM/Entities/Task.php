@@ -41,7 +41,7 @@ use Modules\LMS\Entities\Product;
  * @property        string description
  * @property        WorkflowState workflow_state_id
  * @property        int workflow_final_status
- * @property-read   Carbon $deadline
+ * @property   Carbon $deadline
  * @property-read   Carbon created_at
  * @property-read   Carbon updated_at
  * @property-read   Carbon paid_at
@@ -69,7 +69,6 @@ class Task extends Model
         'failure_reason' => FailureReason::class,
         'success_probability' => SuccessProbability::class,
         'workflow_final_status' => WorkflowStatePositionStatusType::class,
-        'deadline' => Carbon::class,
     ];
 
     public static function new(?User $user, Source $source, int $productId, int $creatorId, int $ownerId, Workflow $workflow, WorkflowState $workflowState = null, Carbon $deadline = null): self
@@ -216,7 +215,7 @@ class Task extends Model
             throw new \InvalidArgumentException('Invalid workflow state');
         }
         if (in_array($workflowState->position_status, [WorkflowStatePositionStatusType::FINAL_SUCCESS, WorkflowStatePositionStatusType::FINAL_FAILED, WorkflowStatePositionStatusType::FINAL_CLOSED])) {
-            $this->workflow_final_status = $workflowState->id;
+            $this->workflow_final_status = $workflowState->position_status;
         }
         $this->workflow_state_id = $workflowState->id;
     }
@@ -279,7 +278,25 @@ class Task extends Model
 
     public function isNextState(WorkflowState $workflowState)
     {
-        return $workflowState->position_status > $this->workflowState->position_status;
+        return $workflowState->position_status->value > $this->workflowState->position_status->value;
+    }
+
+    public function deferDeadline(Carbon $datetime)
+    {
+        if (is_null($this->deadline)) {
+            $this->deadline = Carbon::now()->addSeconds($datetime->secondsUntilEndOfDay());
+        } else {
+            $this->deadline = Carbon::parse($this->attributes['deadline'])->add($datetime);
+        }
+    }
+
+    public function subDeadline(Carbon $datetime)
+    {
+        if (is_null($this->deadline)) {
+            $this->deadline = Carbon::now()->subSeconds($datetime->secondsUntilEndOfDay());
+        } else {
+            $this->deadline = Carbon::parse($this->attributes['deadline'])->sub($datetime);
+        }
     }
 
     /*Accessors*/

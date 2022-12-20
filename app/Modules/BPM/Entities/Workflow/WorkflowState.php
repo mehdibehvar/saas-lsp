@@ -17,7 +17,7 @@ use Modules\BPM\Enums\WorkflowStatePositionStatusType;
  * @property-read string $icon
  * @property-read string $css_classes
  * @property-read int position_status
- * @property-read Carbon $deadline
+ * @property-read int $deadline
  * @property-read Carbon created_at
  * @property-read Carbon updated_at
  * @property-read Actions actions

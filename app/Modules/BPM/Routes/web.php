@@ -12,7 +12,7 @@ Route::prefix('app/bpm/task')->middleware('auth')->group(function () {
     Route::post('create', [TaskController::class, 'create'])->name('bpm.task.create');
     Route::post('{task}/update', [TaskController::class, 'update'])->name('bpm.task.update');
     Route::delete('{task}/delete', [TaskController::class, 'delete'])->name('bpm.task.delete');
-    Route::post('{task}/change-state/{workflowState}', [TaskController::class, 'changeTaskState'])->name('bpm.task.change-state');
+    Route::get('{task}/change-state/{workflowState}', [TaskController::class, 'changeTaskState'])->name('bpm.task.change-state');
 });
 
 Route::prefix('app/bpm/sub-task')->middleware('auth')->group(function () {
