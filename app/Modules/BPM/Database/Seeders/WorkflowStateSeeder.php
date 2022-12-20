@@ -4,8 +4,9 @@ namespace Modules\BPM\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
+use Modules\BPM\Entities\Workflow\WorkflowState;
 
-class WorkflowSeederTableSeeder extends Seeder
+class WorkflowStateSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -14,8 +15,8 @@ class WorkflowSeederTableSeeder extends Seeder
      */
     public function run()
     {
-        Model::unguard();
-
-        // $this->call("OthersTableSeeder");
+        foreach (range(1, 4) as $item) {
+            WorkflowState::factory()->count(4)->create();
+        }
     }
 }

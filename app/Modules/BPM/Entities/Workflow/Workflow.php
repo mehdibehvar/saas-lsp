@@ -3,10 +3,11 @@
 namespace Modules\BPM\Entities\Workflow;
 
 use App\Utilities\Lang;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
+use Modules\BPM\Database\Factories\WorkflowFactory;
 
 /**
  * @property-read int $id
@@ -25,6 +26,10 @@ class Workflow extends Model
     public $table = 'bpm_workflows';
     protected $guarded = [];
 
+    protected static function newFactory()
+    {
+        return WorkflowFactory::new();
+    }
     /*Relations*/
     public function states(): HasMany
     {

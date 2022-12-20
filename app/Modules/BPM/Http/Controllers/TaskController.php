@@ -3,7 +3,6 @@
 namespace Modules\BPM\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
-use App\Modules\BPM\Task\Workflow\PositionStatusType;
 use App\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;

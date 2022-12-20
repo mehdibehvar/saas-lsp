@@ -5,6 +5,7 @@ namespace Modules\BPM\Entities\Workflow;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
+use Modules\BPM\Database\Factories\WorkflowStateFactory;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 
 /**
@@ -33,6 +34,7 @@ class WorkflowState extends Model
 
     protected static function newFactory()
     {
+        return WorkflowStateFactory::new();
     }
 
     public function start(): void
