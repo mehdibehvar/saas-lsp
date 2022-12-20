@@ -22,7 +22,7 @@ return new class extends Migration {
             $table->json('allowed_initiators')->nullable();
             $table->json('vars')->nullable();
             $table->json('reports')->nullable();
-            $table->unsignedBigInteger('deadline')->nullable()->comment('in second');
+            $table->unsignedBigInteger('timeout')->nullable()->comment('in second');
             $table->unsignedInteger('created_by');
             $table->softDeletes();
             $table->timestamps();

@@ -16,8 +16,8 @@
     </div>
     <div class="col-lg-4">
         <div class="input-group">
-            <label>موعد مقرر</label>
-            <input type="text" class="ltr" name="deadline" value="{{ $workflow->deadline }}">
+            <label>حداکثر زمان انجام (ساعت)</label>
+            <input type="text" class="ltr" name="timeout" value="{{ $workflow->timeout_in_hour }}">
         </div>
     </div>
     <div class="col-lg-4">

@@ -42,14 +42,14 @@ class WorkflowController extends Controller
     {
         $createWorkflowValidator = CreateWorkflowValidator::validateOrFail($request->all());
 
-        $deadline = is_null($createWorkflowValidator->get('deadline')) ?: $createWorkflowValidator->get('deadline') * 3600;
+        $timeout = is_null($createWorkflowValidator->get('timeout')) ?: $createWorkflowValidator->get('timeout') * 3600;
         $createdWorkflow = Workflow::create([
             'name_fa' => $createWorkflowValidator->get('name_fa'),
             'name_en' => $createWorkflowValidator->get('name_en'),
             'allowed_roles' => json_encode($createWorkflowValidator->get('allowed_roles')),
             'allowed_initiators' => json_encode($createWorkflowValidator->get('allowed_initiators')),
             'created_by' => UserService::userId(),
-            'deadline' => $deadline,
+            'timeout' => $timeout,
         ]);
 
         if (!$createdWorkflow) {
@@ -72,7 +72,7 @@ class WorkflowController extends Controller
     {
         $createWorkflowStateValidator = CreateWorkflowStateValidator::validateOrFail($request->all());
 
-        $deadline = is_null($createWorkflowStateValidator->get('deadline')) ?: $createWorkflowStateValidator->get('deadline') * 3600;
+        $timeout = is_null($createWorkflowStateValidator->get('timeout')) ?: $createWorkflowStateValidator->get('timeout') * 3600;
         $createdWorkflowState = $workflow->states()->create([
             'name_en' => $createWorkflowStateValidator->get('name_en'),
             'name_fa' => $createWorkflowStateValidator->get('name_fa'),
@@ -82,7 +82,7 @@ class WorkflowController extends Controller
             'position_status' => $createWorkflowStateValidator->get('position_status')[0],
             'css_classes' => $createWorkflowStateValidator->get('css_classes'),
             'is_active' => $createWorkflowStateValidator->get('is_active') == 'on',
-            'deadline' => $deadline,
+            'timeout' => $timeout,
         ]);
 
         if (!$createdWorkflowState) {

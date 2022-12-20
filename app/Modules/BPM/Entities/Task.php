@@ -42,6 +42,7 @@ use Modules\LMS\Entities\Product;
  * @property        WorkflowState workflow_state_id
  * @property        int workflow_final_status
  * @property   Carbon $deadline
+ * @property mixed $current_state_deadline
  * @property-read   Carbon created_at
  * @property-read   Carbon updated_at
  * @property-read   Carbon paid_at
@@ -314,6 +315,7 @@ class Task extends Model
     {
         return Lang::toPersian($this->subTasks()->count());
     }
+
 
     public function getDeadlineInPersianAttribute()
     {

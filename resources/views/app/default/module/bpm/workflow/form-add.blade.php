@@ -33,8 +33,8 @@
                             </div>
                             <div class="col-lg-4">
                                 <div class="input-group">
-                                    <label>موعد مقرر</label>
-                                    <input type="text" class="ltr" placeholder="به ساعت،‌ برای مثال: 2" name="deadline">
+                                    <label>حداکثر زمان انجام (ساعت)</label>
+                                    <input type="text" class="ltr" placeholder="به ساعت،‌ برای مثال: 2" name="timeout">
                                 </div>
                             </div>
                             <div class="col-lg-4">

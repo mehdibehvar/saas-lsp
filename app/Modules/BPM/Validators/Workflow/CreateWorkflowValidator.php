@@ -13,7 +13,7 @@ class CreateWorkflowValidator extends EntityValidator
             'name_en' => 'required|min:3|unique:bpm_workflows,name_en',
             'allowed_roles' => 'required',
             'allowed_initiators' => 'required',
-            'deadline' => 'nullable|numeric',
+            'timeout' => 'nullable|numeric',
         ];
     }
 }

@@ -16,7 +16,7 @@ use Modules\BPM\Database\Factories\WorkflowFactory;
  * @property-read Properties[] $properties
  * @property-read AllowedRoles[] $allowed_roles
  * @property-read int $created_by
- * @property-read Carbon $deadline
+ * @property-read Carbon $timeout
  * @property-read Carbon $created_at
  * @property-read Carbon $updated_at
  * */
@@ -86,5 +86,10 @@ class Workflow extends Model
     public function getAllowedRolesAttribute()
     {
         return json_decode($this->attributes['allowed_roles'] ?? '', true) ?? [];
+    }
+
+    public function getTimeoutInHourAttribute()
+    {
+        return ceil($this->attributes['timeout'] / 3600);
     }
 }

@@ -31,8 +31,8 @@
         </div>
         <div class="col-md-4">
             <div class="input-group">
-                <label>موعد مقرر</label>
-                <input type="text" name="deadline" class="ltr" placeholder="به ساعت،‌ برای مثال: 2">
+                <label>حداکثر زمان انجام (ساعت)</label>
+                <input type="text" name="timout" class="ltr" placeholder="به ساعت،‌ برای مثال: 2">
             </div>
         </div>
         <div class="col-md-4">
