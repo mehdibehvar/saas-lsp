@@ -16,6 +16,7 @@ use Modules\BPM\Database\Factories\WorkflowFactory;
  * @property-read Properties[] $properties
  * @property-read AllowedRoles[] $allowed_roles
  * @property-read int $created_by
+ * @property-read Carbon $deadline
  * @property-read Carbon $created_at
  * @property-read Carbon $updated_at
  * */
@@ -25,11 +26,15 @@ class Workflow extends Model
 
     public $table = 'bpm_workflows';
     protected $guarded = [];
+    protected $casts = [
+        'deadline' => Carbon::class
+    ];
 
     protected static function newFactory()
     {
         return WorkflowFactory::new();
     }
+
     /*Relations*/
     public function states(): HasMany
     {

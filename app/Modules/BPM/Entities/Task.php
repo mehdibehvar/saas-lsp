@@ -41,6 +41,7 @@ use Modules\LMS\Entities\Product;
  * @property        string description
  * @property        WorkflowState workflow_state_id
  * @property        int workflow_final_status
+ * @property-read   Carbon $deadline
  * @property-read   Carbon created_at
  * @property-read   Carbon updated_at
  * @property-read   Carbon paid_at
@@ -68,10 +69,11 @@ class Task extends Model
         'failure_reason' => FailureReason::class,
         'success_probability' => SuccessProbability::class,
         'workflow_final_status' => WorkflowStatePositionStatusType::class,
+        'deadline' => Carbon::class,
     ];
 
     /*Functions*/
-    public static function new(?User $user, Source $source, int $productId, int $creatorId, int $ownerId, Workflow $workflow, WorkflowState $workflowState = null): self
+    public static function new(?User $user, Source $source, int $productId, int $creatorId, int $ownerId, Workflow $workflow, WorkflowState $workflowState = null, Carbon $deadline = null): self
     {
         $newTask = new self;
         $newTask->workflow_id = $workflow->id;
@@ -85,6 +87,9 @@ class Task extends Model
         $newTask->full_name = $user->real_name;
         if (!is_null($workflowState)) {
             $newTask->workflow_state_id = $workflowState->id;
+        }
+        if (!is_null($deadline)) {
+            $newTask->deadline = $deadline;
         }
 
         return $newTask;

@@ -9,10 +9,12 @@ use App\Services\ResponseFactory\WebResponse;
 use Core\Contracts\Exceptions\BusinessException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Carbon;
 use Modules\BPM\DTOs\MyTasksDTO;
 use Modules\BPM\DTOs\TransferTasksDTO;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\Workflow;
+use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Exception\Business\TaskApplicationException;
@@ -64,7 +66,8 @@ class TaskController extends Controller
                 throw TaskApplicationException::theSameTaskAlreadyExists($oldTask);
             }
 
-            Task::new($user, Source::Manual, $createTaskValidator->get('product_id'), $owner->id, $creator->id, $saleWorkflow, $startSalePositionStatus);
+            $deadline = is_null($createTaskValidator->get('deadline')) ?: Carbon::parse($createTaskValidator->get('deadline'));
+            Task::new($user, Source::Manual, $createTaskValidator->get('product_id'), $owner->id, $creator->id, $saleWorkflow, $startSalePositionStatus, $deadline);
 
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
@@ -153,5 +156,16 @@ class TaskController extends Controller
         }
 
         return JsonResponse::success('متغیرهای اضافه شدند');
+    }
+
+    public function changeTaskState(Request $request, Task $task, WorkflowState $workflowState)
+    {
+        if (!is_null($workflowState->deadline)) {
+            $task->created_at->add($workflowState->deadline);
+        }
+
+        $task->changeStateTo($workflowState);
+
+        return JsonResponse::success(sprintf("وضعیت %s به %s تغییر پیدا کرد.", $task->workflow->name_fa, $workflowState->name_fa));
     }
 }

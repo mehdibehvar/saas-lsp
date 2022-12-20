@@ -47,6 +47,7 @@ class WorkflowController extends Controller
             'allowed_roles' => json_encode($createWorkflowValidator->get('allowed_roles')),
             'allowed_initiators' => json_encode($createWorkflowValidator->get('allowed_initiators')),
             'created_by' => UserService::userId(),
+            'deadline' => $createWorkflowValidator->get('deadline'),
         ]);
 
         if (!$createdWorkflow) {
@@ -73,14 +74,14 @@ class WorkflowController extends Controller
             'name_en' => $createWorkflowStateValidator->get('name_en'),
             'name_fa' => $createWorkflowStateValidator->get('name_fa'),
             'color' => $createWorkflowStateValidator->get('color'),
-            'icon' => implode(',',$createWorkflowStateValidator->get('icon')),
+            'icon' => implode(',', $createWorkflowStateValidator->get('icon')),
             'allowed_owners' => json_encode($createWorkflowStateValidator->get('allowed_roles')),
             'position_status' => $createWorkflowStateValidator->get('position_status')[0],
             'css_classes' => $createWorkflowStateValidator->get('css_classes'),
             'is_active' => $createWorkflowStateValidator->get('is_active') == 'on',
         ]);
 
-        if(! $createdWorkflowState){
+        if (!$createdWorkflowState) {
             return JsonResponse::unprocessableEntity('مرحله فرایند ایجاد نشد');
         }
 

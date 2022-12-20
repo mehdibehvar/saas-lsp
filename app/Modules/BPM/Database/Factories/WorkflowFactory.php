@@ -2,6 +2,7 @@
 
 namespace Modules\BPM\Database\Factories;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class WorkflowFactory extends Factory
@@ -30,6 +31,7 @@ class WorkflowFactory extends Factory
             'name_fa' => $nameFa[$selectedItem],
             'name_en' => $nameEn[$selectedItem],
             'created_by' => $this->faker->numberBetween(1, 10),
+            'deadline' => Carbon::now()->addHours(rand(1,24))->second
         ];
     }
 }

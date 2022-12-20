@@ -14,7 +14,13 @@
             <input class="ltr" type="text" name="name_en" value="{{ $workflow->name_en }}">
         </div>
     </div>
-    <div class="col-lg-6">
+    <div class="col-lg-4">
+        <div class="input-group">
+            <label>موعد مقرر</label>
+            <input type="text" class="datepicker ltr" name="deadline" value="{{ $workflow->deadline }}">
+        </div>
+    </div>
+    <div class="col-lg-4">
         <div class="input-group">
             <label>ایجاد کنندگان مجاز</label>
             <select name="allowed_initiators[]" id="" class="select-js-can-create-tasks">
@@ -24,7 +30,7 @@
             </select>
         </div>
     </div>
-    <div class="col-lg-6">
+    <div class="col-lg-4">
         <div class="input-group">
             <label>مدیران این فرایند</label>
             <select name="allowed_roles[]" id="" class="select-js-can-management-tasks">
