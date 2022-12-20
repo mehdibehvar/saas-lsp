@@ -8,6 +8,7 @@ use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Carbon;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
@@ -79,6 +80,7 @@ class WorkflowController extends Controller
             'position_status' => $createWorkflowStateValidator->get('position_status')[0],
             'css_classes' => $createWorkflowStateValidator->get('css_classes'),
             'is_active' => $createWorkflowStateValidator->get('is_active') == 'on',
+            'deadline' => $createWorkflowStateValidator->get('deadline'),
         ]);
 
         if (!$createdWorkflowState) {

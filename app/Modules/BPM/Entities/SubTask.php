@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
+use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\EntranceChannelType;
 
 /**
@@ -20,6 +21,7 @@ use Modules\BPM\Enums\EntranceChannelType;
  * @property-read int $next_workflow_state
  * @property-read int $satisfaction_rate
  * @property-read Carbon $next_action_date
+ * @property-read Carbon $deadline
  * @property-read Carbon $updated_at
  * @property-read Carbon $created_at
  * */
@@ -32,6 +34,7 @@ class SubTask extends Model
     protected $casts = [
         'type' => EntranceChannelType::class,
         'is_done' => 'boolean',
+        'deadline' => Carbon::class,
     ];
 
     protected static function newFactory()

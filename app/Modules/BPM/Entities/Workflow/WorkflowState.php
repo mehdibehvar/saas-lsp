@@ -31,7 +31,6 @@ class WorkflowState extends Model
 
     protected $casts = [
         'position_status' => WorkflowStatePositionStatusType::class,
-        'deadline' => Carbon::class,
     ];
 
     protected static function newFactory()

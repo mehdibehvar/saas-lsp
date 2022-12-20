@@ -34,7 +34,7 @@
                             <div class="col-lg-4">
                                 <div class="input-group">
                                     <label>موعد مقرر</label>
-                                    <input type="text" class="datepicker ltr" name="deadline">
+                                    <input type="text" class="ltr" placeholder="به ساعت،‌ برای مثال: 2" name="deadline">
                                 </div>
                             </div>
                             <div class="col-lg-4">

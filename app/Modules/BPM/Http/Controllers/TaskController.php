@@ -160,8 +160,10 @@ class TaskController extends Controller
 
     public function changeTaskState(Request $request, Task $task, WorkflowState $workflowState)
     {
-        if (!is_null($workflowState->deadline)) {
-            $task->created_at->add($workflowState->deadline);
+        if ($task->isNextState($workflowState)) {
+            $task->deadline->add($workflowState->deadline);
+        } else {
+            $task->deadline->sub($workflowState->deadline);
         }
 
         $task->changeStateTo($workflowState);

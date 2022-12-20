@@ -29,7 +29,13 @@
                 <label>color</label>
             </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-4">
+            <div class="input-group">
+                <label>موعد مقرر</label>
+                <input type="text" name="deadline" class="ltr" placeholder="به ساعت،‌ برای مثال: 2">
+            </div>
+        </div>
+        <div class="col-md-4">
             <div class="input-group">
                 <label>موقعیت</label>
                 <select name="position_status" id="" class="select-js-process-steps-position">
@@ -39,7 +45,7 @@
                 </select>
             </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-4">
             <div class="input ltr">
                 <input type="text" name="css_classes">
                 <label>css classes</label>

@@ -26,9 +26,6 @@ class Workflow extends Model
 
     public $table = 'bpm_workflows';
     protected $guarded = [];
-    protected $casts = [
-        'deadline' => Carbon::class
-    ];
 
     protected static function newFactory()
     {

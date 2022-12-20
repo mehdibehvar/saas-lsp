@@ -72,7 +72,6 @@ class Task extends Model
         'deadline' => Carbon::class,
     ];
 
-    /*Functions*/
     public static function new(?User $user, Source $source, int $productId, int $creatorId, int $ownerId, Workflow $workflow, WorkflowState $workflowState = null, Carbon $deadline = null): self
     {
         $newTask = new self;
@@ -146,7 +145,7 @@ class Task extends Model
         if (empty($owner_ids)) {
             $callers = User::findByRole('call_center');
         } else {
-            $callers = User::whereIn('ID', $owner_ids)->get();
+            $callers = User::whereIn('id', $owner_ids)->get();
         }
 
         $caller_ids = [];
@@ -176,6 +175,7 @@ class Task extends Model
         return $minUser;
     }
 
+    /*Functions*/
     public function close(?FailureReason $failure_reason = null)
     {
         $this->workflow_state_id = $this->workflow->states()
@@ -275,6 +275,11 @@ class Task extends Model
     public function hasTheSameProduct(int $productId): bool
     {
         return $this->product_id == $productId;
+    }
+
+    public function isNextState(WorkflowState $workflowState)
+    {
+        return $workflowState->position_status > $this->workflowState->position_status;
     }
 
     /*Accessors*/
