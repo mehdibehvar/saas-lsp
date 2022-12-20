@@ -315,6 +315,11 @@ class Task extends Model
         return Lang::toPersian($this->subTasks()->count());
     }
 
+    public function getDeadlineInPersianAttribute()
+    {
+        return Lang::toPersian(Carbon::now()->diff(Carbon::parse($this->attributes['deadline']))->format('%H'));
+    }
+
     /*Relations*/
     public function workflow(): BelongsTo
     {

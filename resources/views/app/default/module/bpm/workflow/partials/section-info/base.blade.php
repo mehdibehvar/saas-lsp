@@ -17,7 +17,7 @@
     <div class="col-lg-4">
         <div class="input-group">
             <label>موعد مقرر</label>
-            <input type="text" class="datepicker ltr" name="deadline" value="{{ $workflow->deadline }}">
+            <input type="text" class="ltr" name="deadline" value="{{ $workflow->deadline }}">
         </div>
     </div>
     <div class="col-lg-4">
