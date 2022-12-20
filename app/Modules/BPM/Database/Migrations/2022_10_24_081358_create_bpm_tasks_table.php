@@ -38,6 +38,7 @@ return new class extends Migration
             $table->dateTime('finalized_at')->nullable();
             $table->string('failure_reason')->nullable();
             $table->unsignedInteger('awareness_method')->nullable();
+            $table->dateTime('deadline')->nullable();
             $table->dateTime('last_action_date')->nullable();
             $table->dateTime('next_action_date')->nullable();
             $table->dateTime('paid_at')->nullable();
