@@ -10,7 +10,6 @@ class PersonaQuizValidator extends EntityValidator
     {
         return [
             'answers' => 'required|array',
-            'answers.*' => 'numeric|string',
         ];
     }
 }

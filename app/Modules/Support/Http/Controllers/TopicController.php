@@ -44,7 +44,6 @@ class TopicController
 
     public function all(Request $request)
     {
-        // TODO: authorize Topics.
         $pagesize = 100;
         $user = UserService::user();
 
@@ -116,7 +115,6 @@ class TopicController
 
     public function toggleSubject($id): RedirectResponse
     {
-        // TODO: authorize.
         $topic = Topic::query()->find($id);
         if (! $topic) {
             return ResponseFactory::json('تاپیک مربوطه موجود نیست و یا اینکه حذف شده است', Response::HTTP_NOT_FOUND);
@@ -129,7 +127,6 @@ class TopicController
 
     public function delete($id): RedirectResponse
     {
-        // TODO: authorize.
         $topic = Topic::query()->find($id);
 
         if (! $topic) {

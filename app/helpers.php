@@ -498,9 +498,9 @@ function routes()
         ),
         "فرایندها" => array(
             ["icon" => "si-clipboard-text-r", "title" => "کارهای من", "url" => route('bpm.task.list')],
-            ["icon" => "si-activity-r", "title" => "فرایندها", "url" => route('bpm-workflow-list')],
-            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('bpm-reports')],
-            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('bpm-setting')]
+            ["icon" => "si-activity-r", "title" => "فرایندها", "url" => route('bpm.workflow.list')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('bpm.reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('bpm.setting')]
         ),
         "گیمیفیکیشن" => array(
             ["icon" => "", "title" => "سکه‌ها", "url" => route('gamification-coin-list')],

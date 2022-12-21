@@ -2,12 +2,12 @@
 
 namespace Core\Attachment\Entities;
 
-use Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Core\Attachment\Enums\AttachmentType;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * @property int id
@@ -38,38 +38,28 @@ class Attachment extends Model
         if (! $attachment) {
             return;
         }
-        $fileName = self::generateFileName($attachment, $fileName);
-        $path = self::generateFilePath($fileName, $folder);
+        $path = self::generateFilePath($folder);
 
         // store attachment file.
         $uri = $attachment->store($path);
 
-        $attachment = new self;
-        $attachment->title = $title;
-        $attachment->url = $uri;
-        $attachment->size = $attachment->getSize();
-        $attachment->duration = self::getVideoDuration($path);
-        $attachment->type = $type;
-        $attachment->created_by = $currentUserId;
-        $attachment->save();
+        $attachmentObj = new self;
+        $attachmentObj->title = $title;
+        $attachmentObj->url = $uri;
+        $attachmentObj->size = $attachment->getSize();
+        $attachmentObj->duration = self::getVideoDuration($path);
+        $attachmentObj->type = $type;
+        $attachmentObj->created_by = $currentUserId;
+        $attachmentObj->save();
 
-        return $attachment;
+        return $attachmentObj;
     }
 
-    private static function generateFileName(UploadedFile $attachment, $fileName): string
-    {
-        if ($fileName) {
-            return $fileName;
-        }
-
-        return time()."Entities".$attachment->getClientOriginalExtension();
-    }
-
-    private static function generateFilePath(string $fileName, $folder): string
+    private static function generateFilePath($folder): string
     {
         $baseFolder = now()->format('Y/m/d');
 
-        return $folder ? "$folder/$baseFolder/$fileName" : "$baseFolder/$fileName";
+        return $folder ? "$folder/$baseFolder" : "$baseFolder";
     }
 
     private static function getVideoDuration(string $path)

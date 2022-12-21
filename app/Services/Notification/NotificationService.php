@@ -8,25 +8,32 @@ use Illuminate\Notifications\Notification as LaravelNotification;
 
 class NotificationService implements Notification
 {
-    public function __construct(private string|null $notificationServiceType = null)
+    private string $defaultQueue = 'notification';
+
+    public function __construct(private ?NotificationServiceType $notificationServiceType = null)
     {
     }
 
     public function send(User|Collection $via, LaravelNotification $notification, string $queue = null)
     {
-        return $this->findProvider()->send($via, $notification, $queue);
+        return $this->findProvider()->send($via, $notification, $queue ?? $this->defaultQueue);
     }
 
-    public function setNotificationType(string $notificationServiceType): self
+    public function sendViaAllChannels(User|Collection $via, LaravelNotification $notification, string $queue = null)
     {
-        $this->notificationServiceType = NotificationServiceType::from($notificationServiceType)->value;
+
+    }
+
+    public function setNotificationType(NotificationServiceType $notificationServiceType): self
+    {
+        $this->notificationServiceType = NotificationServiceType::from($notificationServiceType->value);
 
         return $this;
     }
 
     private function findProvider(): Notification
     {
-        $notificationProvider = "Core\\Notification\\{$this->notificationServiceType}\\{$this->notificationServiceType}";
+        $notificationProvider = "Core\\Notification\\{$this->notificationServiceType->value}\\{$this->notificationServiceType->value}";
         if (!class_exists($notificationProvider)) {
             throw new \InvalidArgumentException('Notification Service does not exist');
         }

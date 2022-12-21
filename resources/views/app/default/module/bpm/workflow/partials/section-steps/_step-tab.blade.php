@@ -1,39 +1,53 @@
-<div class="col-lg-9">
+<form class="col-lg-9" method="post" action="{{ route('bpm.workflow.state.save', $workflow->id) }}">
+ {{--   @csrf
+    @if($errors->any())
+        @dd($errors->all());
+        @endif--}}
     <div class="row align-items-center padding bg-secondary-3">
         <div class="col-md-4">
             <div class="input">
-                <input type="text" name="">
+                <input type="text" name="name_fa">
                 <label>نام فارسی</label>
             </div>
         </div>
         <div class="col-md-3">
             <div class="input ltr">
-                <input type="text" name="">
+                <input type="text" name="name_en">
                 <label>slug</label>
             </div>
         </div>
         <div class="col-md-4">
             <div class="input-group">
                 <label class="w-max-content">آیکن</label>
-                <select name="" id=""
+                <select name="icon" id=""
                         class="select-js-process-steps-icon"></select>
             </div>
         </div>
         <div class="col-md-1">
             <div class="input ltr">
-                <input type="color" name="" class="ltr">
+                <input type="color" name="color" class="ltr">
                 <label>color</label>
             </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-4">
             <div class="input-group">
-                <label>موقعیت</label>
-                <select name="" id="" class="select-js-process-steps-position"></select>
+                <label>حداکثر زمان انجام (ساعت)</label>
+                <input type="text" name="timout" class="ltr" placeholder="به ساعت،‌ برای مثال: 2">
             </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-4">
+            <div class="input-group">
+                <label>موقعیت</label>
+                <select name="position_status" id="" class="select-js-process-steps-position">
+                    @foreach($workflowStatePositionStatuses as $positionStatus)
+                        <option value="{{ $positionStatus->value }}">{{ $positionStatus->toPersian() }}</option>
+                    @endforeach
+                </select>
+            </div>
+        </div>
+        <div class="col-md-4">
             <div class="input ltr">
-                <input type="text" name="">
+                <input type="text" name="css_classes">
                 <label>css classes</label>
             </div>
         </div>
@@ -41,12 +55,16 @@
 
             <div class="input-group">
                 <label>افراد مجاز</label>
-                <select name="" id="" class="select-js-process-steps-authorized-persons"></select>
+                <select name="allowed_roles" id="" class="select-js-process-steps-authorized-persons">
+                    @foreach($roles as $role)
+                        <option value="{{ $role->name_en }}">{{ $role->name_fa }}</option>
+                    @endforeach
+                </select>
             </div>
         </div>
         <div class="col-md-4">
             <label>
-                <input type="checkbox" class="switch">
+                <input type="checkbox" name="is_active" class="switch">
                 فرایند فعال / غیرفعال باشد
             </label>
         </div>
@@ -137,4 +155,4 @@
             <?php endfor; ?>
         </div>
     </div>
-</div>
+</form>

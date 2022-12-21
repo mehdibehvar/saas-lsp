@@ -8,20 +8,13 @@ use Core\Contracts\EntityValidator;
 
 class CreateSaleTasksValidator extends EntityValidator
 {
-    public function hasErrors(): bool
+    public function rules(): array
     {
-        $validation = Validator::make($this->requestData, [
+        return [
             'src_product_id' => 'required|numeric|exists:products,id',
             'dst_product_id' => 'required|numeric|exists:products:id',
             'owner_ids' => 'required',
             'check' => 'required|numeric'
-        ]);
-
-        if ($validation->fails()) {
-            $this->errors += $validation->errors()->all();
-            return true;
-        }
-
-        return false;
+        ];
     }
 }

@@ -4,8 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      *
@@ -23,7 +22,9 @@ return new class extends Migration
             $table->json('allowed_initiators')->nullable();
             $table->json('vars')->nullable();
             $table->json('reports')->nullable();
+            $table->unsignedBigInteger('timeout')->nullable()->comment('in second');
             $table->unsignedInteger('created_by');
+            $table->softDeletes();
             $table->timestamps();
         });
     }

@@ -11,7 +11,8 @@
                     </div>
                 </div>
             </div>
-            <form class="content padding ajax-form" method="post" action="/save">
+            <form class="content padding ajax-form" method="post" action="{{ route('bpm.workflow.save') }}">
+                @csrf
                 <div class="row pt-0 pt-md-4">
                     <div class="col-12 padding-x">
                         <div class="row mt-3 align-items-center">
@@ -20,26 +21,40 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="input">
-                                    <input type="text" name="title">
+                                    <input type="text" name="name_fa">
                                     <label>نام فارسی فرایند</label>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="input ltr">
                                     <label>workflow slug</label>
-                                    <input class="ltr" type="text" name="slug">
+                                    <input class="ltr" type="text" name="name_en">
                                 </div>
                             </div>
-                            <div class="col-lg-6">
+                            <div class="col-lg-4">
+                                <div class="input-group">
+                                    <label>حداکثر زمان انجام (ساعت)</label>
+                                    <input type="text" class="ltr" placeholder="به ساعت،‌ برای مثال: 2" name="timeout">
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
                                 <div class="input-group">
                                     <label>ایجاد کنندگان مجاز</label>
-                                    <select name="" id="" class="select-js-can-create-tasks"></select>
+                                    <select name="allowed_initiators[]" id="" class="select-js-can-create-tasks">
+                                        @foreach($roles as $role)
+                                            <option value="{{ $role->name_en }}">{{ $role->name_fa }}</option>
+                                        @endforeach
+                                    </select>
                                 </div>
                             </div>
-                            <div class="col-lg-6">
+                            <div class="col-lg-4">
                                 <div class="input-group">
                                     <label>مدیران این فرایند</label>
-                                    <select name="" id="" class="select-js-can-management-tasks"></select>
+                                    <select name="allowed_roles[]" id="" class="select-js-can-management-tasks">
+                                        @foreach($roles as $role)
+                                            <option value="{{ $role->name_en }}">{{ $role->name_fa }}</option>
+                                        @endforeach
+                                    </select>
                                 </div>
                             </div>
                             <div class="col-12">
@@ -53,6 +68,7 @@
     </div>
 @endsection
 @section('footer')
+    @include('AppScript::date-picker')
     @include('AppScript::magic-suggest')
     <script>
         $('.select-js-can-create-tasks').magicSuggest({

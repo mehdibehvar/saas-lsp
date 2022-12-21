@@ -1,0 +1,15 @@
+<?php
+
+namespace Modules\BPM\Http\Controllers;
+
+use App\Services\ResponseFactory\WebResponse;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+
+class ReportController extends Controller
+{
+    public function index(Request $request)
+    {
+        return WebResponse::appView('module.bpm.reports');
+    }
+}

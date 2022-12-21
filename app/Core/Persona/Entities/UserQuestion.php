@@ -10,18 +10,20 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * @property string $category
  * @property int $is_descriptive Zero or One
+ * @property int $is_active
  * @property string $question
  * @property json $options
  * @property int $point Form 0 to 10
  */
 class UserQuestion extends Model
 {
-    protected $fillable = ['id'];
+    protected $guarded = ['id'];
 
     protected $casts = [
         'category' => UserQuestionCategory::class,
         'options' => QuestionOptions::class,
         'is_descriptive' => 'boolean',
+        'is_active' => 'boolean',
     ];
 
     public static function getPersonaQuestions(): Collection|array
@@ -52,8 +54,18 @@ class UserQuestion extends Model
             ->count();
     }
 
+    public function getRouteKeyName(): string
+    {
+        return 'id';
+    }
+
     public function isDescriptive(): bool
     {
         return (bool) $this->is_descriptive;
+    }
+
+    public function isActive(): bool
+    {
+        return (bool) $this->is_active;
     }
 }

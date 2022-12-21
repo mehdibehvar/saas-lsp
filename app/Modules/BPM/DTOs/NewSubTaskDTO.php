@@ -3,64 +3,81 @@
 namespace Modules\BPM\DTOs;
 
 use Illuminate\Support\Carbon;
-use Modules\BPM\Enums\SubTaskType;
+use Modules\BPM\Entities\Workflow\Workflow;
+use Modules\BPM\Enums\EntranceChannelType;
 
 class NewSubTaskDTO
 {
-    private string $fullName;
-    private string $mobile;
-    private string $email;
-    private array $owner;
-    private SubTaskType|string $subTaskType;
-    private array $productIDs;
-    private Carbon $nextActionDate;
+    private Workflow $workflow;
+    private EntranceChannelType $entranceChannelType;
+    private ?Carbon $nextActionDate;
+    private ?Carbon $deadline;
+
+    private int $productId;
+    private int $planId;
+    private int $referTo;
+    private string $priority;
     private string $result;
+    private ?string $failureReason;
     private bool $needTracking;
-    private string|null $failureReason;
+
     public static function fromRequest(array $data): self
     {
         $newSubTaskDTO = new self();
-        $newSubTaskDTO->fullName = $data['fullname'];
-        $newSubTaskDTO->mobile = $data['mobile'];
-        $newSubTaskDTO->email = $data['email'];
-        $newSubTaskDTO->owner = $data['owner'];
-        $newSubTaskDTO->subTaskType = SubTaskType::tryFrom($data['subTaskType']) ?? '';
-        $newSubTaskDTO->productIDs = $data['productIDs'];
-        $newSubTaskDTO->nextActionDate = Carbon::parse($data['new_action_date']);
+
+        $newSubTaskDTO->workflow = Workflow::find($data['workflow_id']);
+        $newSubTaskDTO->planId = $data['private_plan'];
+        $newSubTaskDTO->productId = $data['product_id'];
+        $newSubTaskDTO->entranceChannelType = EntranceChannelType::from($data['entrance_channel_type']);
         $newSubTaskDTO->result = $data['result'];
-        $newSubTaskDTO->needTracking = $data['needTracking'];
-        $newSubTaskDTO->failureReason = $data['failure_reason'];
+        $newSubTaskDTO->nextActionDate = isset($data['next_action_date']) ? Carbon::parse($data['next_action_date']) : null;
+        $newSubTaskDTO->referTo = $data['refer_to'];
+        $newSubTaskDTO->priority = $data['priority'];
+        $newSubTaskDTO->failureReason = $data['failure_reason'] ?? null;
+        $newSubTaskDTO->needTracking = $data['need_tracking'];
+        $newSubTaskDTO->deadline = isset($data['deadline']) ? Carbon::parse($data['deadline']) : null;
+
         return $newSubTaskDTO;
     }
 
-    public function getFullName(): string
+    public function getWorkflow(): Workflow
     {
-        return $this->fullName;
+        return $this->workflow;
     }
 
-    public function getMobile(): string
+    public function getEntranceChannelType(): EntranceChannelType
     {
-        return $this->mobile;
+        return $this->entranceChannelType;
     }
 
-    public function getEmail(): string
-    {
-        return $this->email;
-    }
-
-    public function getSubTaskType(): SubTaskType|string
-    {
-        return $this->subTaskType;
-    }
-
-    public function getProductIDs(): array
-    {
-        return $this->productIDs;
-    }
-
-    public function getNextActionDate(): Carbon
+    public function getNextActionDate(): ?Carbon
     {
         return $this->nextActionDate;
+    }
+
+    public function getProductId(): int
+    {
+        return $this->productId;
+    }
+
+    public function getPlanId(): int
+    {
+        return $this->planId;
+    }
+
+    public function getReferTo(): int
+    {
+        return $this->referTo;
+    }
+
+    public function getPriority(): string
+    {
+        return $this->priority;
+    }
+
+    public function getDeadline(): ?Carbon
+    {
+        return $this->deadline;
     }
 
     public function getResult(): string
@@ -68,18 +85,13 @@ class NewSubTaskDTO
         return $this->result;
     }
 
-    public function getOwner(): array
-    {
-        return $this->owner;
-    }
-
-    public function needTracking(): bool
-    {
-        return $this->needTracking;
-    }
-
     public function getFailureReason(): ?string
     {
         return $this->failureReason;
+    }
+
+    public function isNeedTracking(): bool
+    {
+        return $this->needTracking;
     }
 }

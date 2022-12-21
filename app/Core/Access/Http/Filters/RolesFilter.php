@@ -15,7 +15,7 @@ class RolesFilter extends EntityFilter
     public function search(?string $keyword): self
     {
         $this->query
-            ->orWhere('name', 'like', "%{$keyword}%")
+            ->orWhere('name_en', 'like', "%{$keyword}%")
             ->orWhere('name_fa', 'like', "%{$keyword}%")
             ->orWhereJsonContains('permissions', "%{$keyword}%");
 

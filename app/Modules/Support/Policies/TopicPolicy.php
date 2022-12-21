@@ -3,34 +3,34 @@
 namespace Modules\Support\Policies;
 
 use Core\User\Entities\User;
-use Illuminate\Auth\Access\Response;
 use Modules\Support\Entities\Topic;
 
+// TODO: develop TopicPolicy.
 class TopicPolicy
 {
-    public function viewAny(User $user): Response
+    public function viewAny(User $user): AccessResponse
     {
-        // return Response::deny('message');
-        return Response::allow();
+        // return AccessResponse::deny('message');
+        return AccessResponse::allow();
     }
 
-    public function view(User $user, Topic $topic): Response
+    public function view(User $user, Topic $topic): AccessResponse
     {
-        return Response::allow();
+        return AccessResponse::allow();
     }
 
-    public function create(User $user): Response
+    public function create(User $user): AccessResponse
     {
-        return Response::allow();
+        return AccessResponse::allow();
     }
 
-    public function update(User $user, Topic $topic): Response
+    public function update(User $user, Topic $topic): AccessResponse
     {
-        return Response::allow();
+        return AccessResponse::allow();
     }
 
-    public function delete(User $user, Topic $topic): Response
+    public function delete(User $user, Topic $topic): AccessResponse
     {
-        return Response::allow();
+        return AccessResponse::allow();
     }
 }

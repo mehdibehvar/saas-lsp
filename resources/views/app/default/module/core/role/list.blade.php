@@ -10,7 +10,7 @@
                 <div class="col-lg-3 col-md-5 col-sm-7 col-9">
                     <select name="" id="" class="select-js-filter">
                         @foreach($roles as $role)
-                            <option value="{{ $role->name }}">{{ $role->name_fa }}</option>
+                            <option value="{{ $role->name_en }}">{{ $role->name_fa }}</option>
                         @endforeach
                     </select>
                 </div>

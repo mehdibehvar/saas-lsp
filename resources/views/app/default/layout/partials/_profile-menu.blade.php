@@ -35,7 +35,13 @@
             <i class="icon si-chart-column"></i>
             درآمدهای من
         </a>
-        <a href="" class="text-danger">
+        @if(session()->has('login_as_yourself'))
+            <a href="{{ route('core.user.login-as-yourself') }}" class="text-danger">
+                <i class="icon si-sign-out text-danger"></i>
+                بازکشت به حساب کابری خود
+            </a>
+        @endif
+        <a href="{{ route('auth.logout') }}" class="text-danger">
             <i class="icon si-sign-out text-danger"></i>
             خروج از سایت
         </a>

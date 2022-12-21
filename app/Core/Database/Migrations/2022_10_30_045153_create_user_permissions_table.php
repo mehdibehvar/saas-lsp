@@ -13,7 +13,7 @@ return new class extends Migration {
     public function up()
     {
         Schema::create('user_permissions', function (Blueprint $table) {
-            $table->string('name')->primary();
+            $table->string('name_en')->primary();
             $table->string('name_fa');
             $table->softDeletes();
             $table->timestamps();

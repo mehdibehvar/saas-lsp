@@ -8,9 +8,11 @@ abstract class EntityFilter
 {
     protected Builder $query;
 
-    public function eagerLoad(array $relations)
+    public function with(array|string $relations): self
     {
         $this->query->with($relations);
+
+        return $this;
     }
 
     public function get($columns = ['*'])
@@ -26,11 +28,5 @@ abstract class EntityFilter
     public function cloneQuery()
     {
         return clone $this->query;
-    }
-
-    public function with(array|string $relations): static
-    {
-        $this->query->with($relations);
-        return $this;
     }
 }

@@ -2,26 +2,29 @@
 
 namespace Core\Persona\Entities\Casts;
 
+use App\Core\Persona\Exceptions\PersonaExceptions;
 use Core\Persona\Entities\ValueObjects\PersonaAnswers as PersonaAnswersValueObject;
-use http\Exception\InvalidArgumentException;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 
 class PersonaAnswers implements CastsAttributes
 {
     public function get($model, $key, $value, $attributes): PersonaAnswersValueObject
     {
-        $personaAnswers = json_decode($this->getAttribute('persona_answers'), true);
+        $personaAnswers = json_decode($value, true);
 
         return new PersonaAnswersValueObject(
-            $personaAnswers['persona']['answers'] ?? null,
-            $personaAnswers['mbti']['answers'] ?? null,
+            $personaAnswers['persona']['answers'] ?? [],
+            $personaAnswers['mbti']['answers'] ?? [],
         );
     }
 
+    /**
+     * @throws \App\Core\Persona\Exceptions\PersonaExceptions
+     */
     public function set($model, $key, $value, $attributes)
     {
         if (! $value instanceof PersonaAnswersValueObject) {
-            throw new InvalidArgumentException('The given value is not an Address instance.');
+            throw PersonaExceptions::invalidArgument();
         }
 
         return json_encode([

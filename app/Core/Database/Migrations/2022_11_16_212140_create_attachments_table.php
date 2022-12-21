@@ -21,7 +21,7 @@ return new class extends Migration
 
             $table->string('url', 100)->nullable();
             $table->unsignedBigInteger('size');
-            $table->unsignedInteger('duration');
+            $table->unsignedInteger('duration')->nullable();
             $table->unsignedTinyInteger('type');
 
             $table->unsignedBigInteger('created_by');

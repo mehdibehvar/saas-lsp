@@ -21,12 +21,12 @@ class Role extends Model
     use HasFactory;
 
     public $table = 'user_roles';
-    public $primaryKey = 'name';
+    public $primaryKey = 'name_en';
     public $incrementing = false;
 
     public function getRouteKeyName()
     {
-        return 'name';
+        return 'name_en';
     }
 
     /**
@@ -34,7 +34,7 @@ class Role extends Model
      */
     public function addPermission(array $permissions): self
     {
-        if (!Permission::whereIn('name', $permissions)->exists()) {
+        if (!Permission::whereIn('name_en', $permissions)->exists()) {
             throw PermissionApplicationException::permissionDoesNotExist();
         }
 

@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('name', 255);
             $table->string('image', 255)->nullable();
             $table->string('description', 2048);
-            $table->json('persona_answers');
+            $table->json('persona_answers')->nullable();
             $table->unsignedTinyInteger('is_active')->default(0);
 
             $table->timestamps();
