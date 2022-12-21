@@ -21,7 +21,7 @@ class CommentController extends Controller
             ->byStatus($request->get('status'))
             ->byEntityType($request->get('et'))
             ->byEntityId($request->get('ei'))
-//            ->with('commentable') //TODO Complete EagerLoading
+            ->with('commentable')
             ->latest()
             ->paginate();
 
