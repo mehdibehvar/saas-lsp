@@ -207,7 +207,7 @@ $class_name:0;
 }
 
 //Positions
-@for $i from 8 through 18 {
+@for $i from 8 through 24 {
   .fs-#{$i} {
     font-size: #{$i}px !important;
   }

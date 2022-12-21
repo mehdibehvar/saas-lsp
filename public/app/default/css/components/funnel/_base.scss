@@ -1,0 +1,100 @@
+.funnel ,.funnel > * {
+    display: -webkit-flex;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.funnel{
+    width: 100%;
+    --funnel-height: 28rem;
+    height: var(--funnel-height);
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+    gap: 6px;
+    &:before, &:after{
+        border-color: #fff;
+        border-style: solid;
+        border-top-color: transparent;
+        box-sizing: border-box;
+        content: "";
+        position: absolute;
+        top: 0;
+    }
+    &:before {
+        border-width: 0 8rem var(--funnel-height) 0;
+        border-right-color: transparent;
+        left: 0;
+    }
+    &:after {
+        border-width: 0 0 var(--funnel-height) 8rem;
+        border-left-color: transparent;
+        right: 0;
+    }
+    > * {
+        padding: 0 1.5rem;
+        height: 25%;
+        --opacity: 1;
+        transition: all ease-in-out .15s;
+        //box-shadow: 0 -50px 20px rgba(0,0,0,.25);
+        &:hover{
+            --opacity: .75;
+        }
+        .title{
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 30px;
+        }
+        .subtitle{
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 25px;
+            opacity: 0.65;
+        }
+        .cta{
+            --color: white;
+            position: absolute;
+            //box-shadow: 0 0 14px rgba(255,255,255,.75);
+            outline: solid 3px white;
+            --bg-hover: var(--bg);
+            --bg-focus: var(--bg);
+            --color-hover: var(--color);
+            --color-focus: var(--color);
+            &:hover{
+                outline-color: rgba(255,255,255,.4);
+            }
+            &:focus{
+                outline-color: rgba(255,255,255,.1);
+            }
+        }
+        &:nth-child(1) {
+            background-color: rgba(148, 165, 178,var(--opacity));
+            .cta{
+                left: 0;
+                --bg: rgb(102, 127, 145);
+            }
+        }
+        &:nth-child(2) {
+            background-color: rgba(195, 169, 246,var(--opacity));
+            .cta{
+                left: 30px;
+                --bg: rgb(149, 121, 204);
+            }
+        }
+        &:nth-child(3) {
+            background-color: rgba(127, 193, 242,var(--opacity));
+            .cta{
+                left: 60px;
+                --bg: rgb(91, 159, 210);
+            }
+        }
+        &:nth-child(4) {
+            background-color: rgba(129, 235, 187,var(--opacity));
+            .cta{
+                left: 90px;
+                --bg: rgb(94, 199, 151);
+            }
+        }
+    }
+}
+

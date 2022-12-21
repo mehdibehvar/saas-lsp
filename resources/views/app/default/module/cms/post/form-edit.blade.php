@@ -96,11 +96,14 @@
                         <button class="btn-outline-primary mb-1"><i class="si-star"></i>OpenGraph</button>
                     </div>
                     {{--عمومی--}}
-                    <div class="tab-content padding-top">
+                    <div class="tab-content active padding-top">
+                        <div class="line-separator first">تگ‌های متا</div>
                         <div class="card padding bg-secondary-3 mb-2">
-                            <div class="input">
-                                <input type="text" name="">
-                                <label>عنوان سئو</label>
+                            <div class="px-0">
+                                <div class="input-group">
+                                    <label>عنوان سئو</label>
+                                    <input type="text" name="">
+                                </div>
                             </div>
                             <span class="t-subtitle align-items-start px-0">این چیزی است که وقتی این نوشته در نتایج جستجو نشان داده می شود، در خط اول ظاهر می شود.</span>
                         </div>
@@ -120,9 +123,11 @@
                             </div>
                         </div>
                         <div class="card padding bg-secondary-3 mb-2">
-                            <div class="input ltr">
-                                <input type="text" name="url">
-                                <label>canonical url</label>
+                            <div class="px-0">
+                                <div class="input-group ltr">
+                                    <label>Canonical Url</label>
+                                    <input type="text" name="url">
+                                </div>
                             </div>
                         </div>
                         <div class="card padding bg-secondary-3 mb-2">
@@ -146,12 +151,14 @@
                         </div>
                     </div>
                     {{--Open Graph--}}
-                    <div class="tab-content active padding-top">
-                        <div class="line-separator first">تنظیمات پایه</div>
+                    <div class="tab-content padding-top">
+                        <div class="line-separator first">فیلدهای عمومی</div>
                         <div class="card padding bg-secondary-3 mb-2">
-                            <div class="input">
-                                <input type="text" name="title">
-                                <label>عنوان صفحه</label>
+                            <div class="px-0">
+                                <div class="input-group">
+                                    <label>عنوان صفحه</label>
+                                    <input type="text" name="title">
+                                </div>
                             </div>
                         </div>
                         <div class="card padding bg-secondary-3 mb-2">
@@ -169,9 +176,11 @@
                             </div>
                         </div>
                         <div class="card padding bg-secondary-3 mb-2">
-                            <div class="input ltr">
-                                <input type="text" name="url">
-                                <label>url</label>
+                            <div class="px-0">
+                                <div class="input-group ltr">
+                                    <label>Url</label>
+                                    <input type="text" name="url">
+                                </div>
                             </div>
                         </div>
                         <div class="card padding bg-secondary-3 mb-2">
@@ -186,38 +195,32 @@
                         </div>
                         <div class="card padding bg-secondary-3 mb-2">
                             <div class="px-0">
-                                <div class="input-group">
+                                <div class="input-group max-w-fit">
                                     <label>زبان محلی که برای آن محتوا نوشتید</label>
                                     <select name="locale" id="">
-                                        <option value="">FA</option>
-                                        <option value="">EN</option>
-                                        <option value="">DE</option>
-                                        <option value="">AR</option>
+                                        <option value="">FA - فارسی</option>
+                                        <option value="">EN - انگلیسی</option>
+                                        <option value="">DE - آلمانی</option>
+                                        <option value="">AR - عربی</option>
                                     </select>
                                 </div>
                             </div>
                             <span class="t-subtitle align-items-start px-0">به عنوان مثال برای زبان فارسی می توان از عبارت رو به رو استفاده کرد fa_IR</span>
                         </div>
-                        <div class="card padding bg-secondary-3 mb-2">
-                            <div class="input">
-                                <input type="text" name="site_name">
-                                <label>نام سایت</label>
-                            </div>
-                        </div>
-                        <div class="line-separator">تنظیمات مقاله</div>
+                        <div class="line-separator">فیلدهای مقاله</div>
                         <div class="card padding bg-secondary-3 mb-2">
                             <div class="px-0">
                                 <div class="row">
                                     <div class="col-xxl-6 col-lg-12 col-md-6">
-                                        <div class="input">
-                                            <input type="text" name="article:published_time" class="datepicker ltr">
+                                        <div class="input-group">
                                             <label>زمان انتشار مقاله</label>
+                                            <input type="text" name="article:published_time" class="datepicker ltr">
                                         </div>
                                     </div>
                                     <div class="col-xxl-6 col-lg-12 col-md-6">
-                                        <div class="input">
-                                            <input type="text" name="article:modified_time" class="datepicker ltr">
+                                        <div class="input-group">
                                             <label>آخرین زمانی که مقاله را تغییر دادیم</label>
+                                            <input type="text" name="article:modified_time" class="datepicker ltr">
                                         </div>
                                     </div>
                                 </div>
@@ -245,14 +248,14 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="line-separator">تنظیمات تصویر</div>
+                        <div class="line-separator">فیلدهای تصویر مقاله</div>
                         <div class="card padding bg-secondary-3 mb-2">
                             <div class="px-0">
                                 <div class="row">
-                                    <div class="col-xxl-4 col-lg-12">
+                                    <div class="col-xl-4 col-lg-12 col-md-4">
                                         <div class="input-group">
                                             <label>فرمت تصویر</label>
-                                            <select name="image:type" id="">
+                                            <select name="image:type" id="" class="ltr">
                                                 <option value="">image/avif</option>
                                                 <option value="">image/jpeg</option>
                                                 <option value="">image/jpg</option>
@@ -262,15 +265,15 @@
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="col-xxl-4 col-lg-12">
+                                    <div class="col-xl-4 col-lg-12 col-md-4">
                                         <div class="input-group">
-                                            <label>تعداد پیکسل ارتفاع تصویر</label>
+                                            <label>ارتفاع تصویر</label>
                                             <input type="number" name="image:height">
                                         </div>
                                     </div>
-                                    <div class="col-xxl-4 col-lg-12">
+                                    <div class="col-xl-4 col-lg-12 col-md-4">
                                         <div class="input-group">
-                                            <label>تعداد پیکسل عرض تصویر</label>
+                                            <label>عرض تصویر</label>
                                             <input type="number" name="image:width">
                                         </div>
                                     </div>
@@ -285,12 +288,14 @@
                         </div>
                     </div>
                     {{--اسکیما--}}
-                    <div class="tab-content active padding-top">
-                        <div class="line-separator first">تنظیمات پایه</div>
+                    <div class="tab-content padding-top">
+                        <div class="line-separator first">فیلدهای عمومی</div>
                         <div class="card padding bg-secondary-3 mb-2">
-                            <div class="input">
-                                <input type="text" name="title">
-                                <label>عنوان صفحه</label>
+                            <div class="px-0">
+                                <div class="input-group">
+                                    <label>عنوان صفحه</label>
+                                    <input type="text" name="title">
+                                </div>
                             </div>
                         </div>
                         <div class="card padding bg-secondary-3 mb-2">
@@ -308,9 +313,11 @@
                             </div>
                         </div>
                         <div class="card padding bg-secondary-3 mb-2">
-                            <div class="input ltr">
-                                <input type="text" name="url">
-                                <label>url</label>
+                            <div class="px-0">
+                                <div class="input-group ltr">
+                                    <label>Url</label>
+                                    <input type="text" name="url">
+                                </div>
                             </div>
                         </div>
                         <div class="card padding bg-secondary-3 mb-2">
@@ -325,38 +332,32 @@
                         </div>
                         <div class="card padding bg-secondary-3 mb-2">
                             <div class="px-0">
-                                <div class="input-group">
+                                <div class="input-group max-w-fit">
                                     <label>زبان محلی که برای آن محتوا نوشتید</label>
                                     <select name="locale" id="">
-                                        <option value="">FA</option>
-                                        <option value="">EN</option>
-                                        <option value="">DE</option>
-                                        <option value="">AR</option>
+                                        <option value="">FA - فارسی</option>
+                                        <option value="">EN - انگلیسی</option>
+                                        <option value="">DE - آلمانی</option>
+                                        <option value="">AR - عربی</option>
                                     </select>
                                 </div>
                             </div>
                             <span class="t-subtitle align-items-start px-0">به عنوان مثال برای زبان فارسی می توان از عبارت رو به رو استفاده کرد fa_IR</span>
                         </div>
-                        <div class="card padding bg-secondary-3 mb-2">
-                            <div class="input">
-                                <input type="text" name="site_name">
-                                <label>نام سایت</label>
-                            </div>
-                        </div>
-                        <div class="line-separator">تنظیمات مقاله</div>
+                        <div class="line-separator">فیلدهای مقاله</div>
                         <div class="card padding bg-secondary-3 mb-2">
                             <div class="px-0">
                                 <div class="row">
                                     <div class="col-xxl-6 col-lg-12 col-md-6">
-                                        <div class="input">
-                                            <input type="text" name="article:published_time" class="datepicker ltr">
+                                        <div class="input-group">
                                             <label>زمان انتشار مقاله</label>
+                                            <input type="text" name="article:published_time" class="datepicker ltr">
                                         </div>
                                     </div>
                                     <div class="col-xxl-6 col-lg-12 col-md-6">
-                                        <div class="input">
-                                            <input type="text" name="article:modified_time" class="datepicker ltr">
+                                        <div class="input-group">
                                             <label>آخرین زمانی که مقاله را تغییر دادیم</label>
+                                            <input type="text" name="article:modified_time" class="datepicker ltr">
                                         </div>
                                     </div>
                                 </div>
@@ -384,14 +385,14 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="line-separator">تنظیمات تصویر</div>
+                        <div class="line-separator">فیلدهای تصویر مقاله</div>
                         <div class="card padding bg-secondary-3 mb-2">
                             <div class="px-0">
                                 <div class="row">
-                                    <div class="col-xxl-4 col-lg-12">
+                                    <div class="col-xl-4 col-lg-12 col-md-4">
                                         <div class="input-group">
                                             <label>فرمت تصویر</label>
-                                            <select name="image:type" id="">
+                                            <select name="image:type" id="" class="ltr">
                                                 <option value="">image/avif</option>
                                                 <option value="">image/jpeg</option>
                                                 <option value="">image/jpg</option>
@@ -401,15 +402,15 @@
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="col-xxl-4 col-lg-12">
+                                    <div class="col-xl-4 col-lg-12 col-md-4">
                                         <div class="input-group">
-                                            <label>تعداد پیکسل ارتفاع تصویر</label>
+                                            <label>ارتفاع تصویر</label>
                                             <input type="number" name="image:height">
                                         </div>
                                     </div>
-                                    <div class="col-xxl-4 col-lg-12">
+                                    <div class="col-xl-4 col-lg-12 col-md-4">
                                         <div class="input-group">
-                                            <label>تعداد پیکسل عرض تصویر</label>
+                                            <label>عرض تصویر</label>
                                             <input type="number" name="image:width">
                                         </div>
                                     </div>
