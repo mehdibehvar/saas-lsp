@@ -1,9 +1,6 @@
 @extends('app.default.layout.base')
 @section('title', 'کارهای من')
 @section('content')
-{{--    @if($errors->any())--}}
-{{--        @dd($errors->all())--}}
-{{--    @endif--}}
     <div class="dash-content">
         <section>
             <div class="header row align-items-start">

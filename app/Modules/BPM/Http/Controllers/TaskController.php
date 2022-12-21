@@ -3,17 +3,18 @@
 namespace Modules\BPM\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
-use App\Modules\BPM\Task\Workflow\PositionStatusType;
 use App\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use Core\Contracts\Exceptions\BusinessException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Carbon;
 use Modules\BPM\DTOs\MyTasksDTO;
 use Modules\BPM\DTOs\TransferTasksDTO;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\Workflow;
+use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Exception\Business\TaskApplicationException;
@@ -65,7 +66,8 @@ class TaskController extends Controller
                 throw TaskApplicationException::theSameTaskAlreadyExists($oldTask);
             }
 
-            Task::new($user, Source::Manual, $createTaskValidator->get('product_id'), $owner->id, $creator->id, $saleWorkflow, $startSalePositionStatus);
+            $deadline = is_null($createTaskValidator->get('deadline')) ?: Carbon::parse($createTaskValidator->get('deadline'));
+            Task::new($user, Source::Manual, $createTaskValidator->get('product_id'), $owner->id, $creator->id, $saleWorkflow, $startSalePositionStatus, $deadline);
 
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
@@ -154,5 +156,25 @@ class TaskController extends Controller
         }
 
         return JsonResponse::success('متغیرهای اضافه شدند');
+    }
+
+    public function changeTaskState(Request $request, Task $task, WorkflowState $workflowState)
+    {
+        if($workflowState->id == $task->workflow_state_id){
+            return JsonResponse::forbidden('تسک از قبل در این وضعیت میباشد');
+        }
+
+        $task->changeStateTo($workflowState);
+
+        if ($task->isNextState($workflowState)) {
+            $task->deferDeadline(Carbon::now()->addSeconds($workflowState->timeout));
+        } else {
+            $task->subDeadline(Carbon::now()->subSeconds($workflowState->timeout));
+        }
+
+        $task->current_state_deadline = $workflowState->timeout;
+        $task->save();
+
+        return JsonResponse::success(sprintf("وضعیت %s به %s تغییر پیدا کرد.", $task->workflow->name_fa, $workflowState->name_fa));
     }
 }

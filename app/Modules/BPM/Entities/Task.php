@@ -41,6 +41,8 @@ use Modules\LMS\Entities\Product;
  * @property        string description
  * @property        WorkflowState workflow_state_id
  * @property        int workflow_final_status
+ * @property   Carbon $deadline
+ * @property mixed $current_state_deadline
  * @property-read   Carbon created_at
  * @property-read   Carbon updated_at
  * @property-read   Carbon paid_at
@@ -70,8 +72,7 @@ class Task extends Model
         'workflow_final_status' => WorkflowStatePositionStatusType::class,
     ];
 
-    /*Functions*/
-    public static function new(?User $user, Source $source, int $productId, int $creatorId, int $ownerId, Workflow $workflow, WorkflowState $workflowState = null): self
+    public static function new(?User $user, Source $source, int $productId, int $creatorId, int $ownerId, Workflow $workflow, WorkflowState $workflowState = null, Carbon $deadline = null): self
     {
         $newTask = new self;
         $newTask->workflow_id = $workflow->id;
@@ -85,6 +86,9 @@ class Task extends Model
         $newTask->full_name = $user->real_name;
         if (!is_null($workflowState)) {
             $newTask->workflow_state_id = $workflowState->id;
+        }
+        if (!is_null($deadline)) {
+            $newTask->deadline = $deadline;
         }
 
         return $newTask;
@@ -141,7 +145,7 @@ class Task extends Model
         if (empty($owner_ids)) {
             $callers = User::findByRole('call_center');
         } else {
-            $callers = User::whereIn('ID', $owner_ids)->get();
+            $callers = User::whereIn('id', $owner_ids)->get();
         }
 
         $caller_ids = [];
@@ -171,6 +175,7 @@ class Task extends Model
         return $minUser;
     }
 
+    /*Functions*/
     public function close(?FailureReason $failure_reason = null)
     {
         $this->workflow_state_id = $this->workflow->states()
@@ -211,7 +216,7 @@ class Task extends Model
             throw new \InvalidArgumentException('Invalid workflow state');
         }
         if (in_array($workflowState->position_status, [WorkflowStatePositionStatusType::FINAL_SUCCESS, WorkflowStatePositionStatusType::FINAL_FAILED, WorkflowStatePositionStatusType::FINAL_CLOSED])) {
-            $this->workflow_final_status = $workflowState->id;
+            $this->workflow_final_status = $workflowState->position_status;
         }
         $this->workflow_state_id = $workflowState->id;
     }
@@ -272,6 +277,29 @@ class Task extends Model
         return $this->product_id == $productId;
     }
 
+    public function isNextState(WorkflowState $workflowState)
+    {
+        return $workflowState->position_status->value > $this->workflowState->position_status->value;
+    }
+
+    public function deferDeadline(Carbon $datetime)
+    {
+        if (is_null($this->deadline)) {
+            $this->deadline = Carbon::now()->addSeconds($datetime->secondsUntilEndOfDay());
+        } else {
+            $this->deadline = Carbon::parse($this->attributes['deadline'])->add($datetime);
+        }
+    }
+
+    public function subDeadline(Carbon $datetime)
+    {
+        if (is_null($this->deadline)) {
+            $this->deadline = Carbon::now()->subSeconds($datetime->secondsUntilEndOfDay());
+        } else {
+            $this->deadline = Carbon::parse($this->attributes['deadline'])->sub($datetime);
+        }
+    }
+
     /*Accessors*/
     public function getVarsAttribute()
     {
@@ -286,6 +314,12 @@ class Task extends Model
     public function getSubTasksCountInPersianAttribute(): string
     {
         return Lang::toPersian($this->subTasks()->count());
+    }
+
+
+    public function getDeadlineInPersianAttribute()
+    {
+        return Lang::toPersian(Carbon::now()->diff(Carbon::parse($this->attributes['deadline']))->format('%H'));
     }
 
     /*Relations*/

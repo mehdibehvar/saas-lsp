@@ -8,6 +8,7 @@ use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Carbon;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
@@ -41,12 +42,14 @@ class WorkflowController extends Controller
     {
         $createWorkflowValidator = CreateWorkflowValidator::validateOrFail($request->all());
 
+        $timeout = is_null($createWorkflowValidator->get('timeout')) ?: $createWorkflowValidator->get('timeout') * 3600;
         $createdWorkflow = Workflow::create([
             'name_fa' => $createWorkflowValidator->get('name_fa'),
             'name_en' => $createWorkflowValidator->get('name_en'),
             'allowed_roles' => json_encode($createWorkflowValidator->get('allowed_roles')),
             'allowed_initiators' => json_encode($createWorkflowValidator->get('allowed_initiators')),
             'created_by' => UserService::userId(),
+            'timeout' => $timeout,
         ]);
 
         if (!$createdWorkflow) {
@@ -69,18 +72,20 @@ class WorkflowController extends Controller
     {
         $createWorkflowStateValidator = CreateWorkflowStateValidator::validateOrFail($request->all());
 
+        $timeout = is_null($createWorkflowStateValidator->get('timeout')) ?: $createWorkflowStateValidator->get('timeout') * 3600;
         $createdWorkflowState = $workflow->states()->create([
             'name_en' => $createWorkflowStateValidator->get('name_en'),
             'name_fa' => $createWorkflowStateValidator->get('name_fa'),
             'color' => $createWorkflowStateValidator->get('color'),
-            'icon' => implode(',',$createWorkflowStateValidator->get('icon')),
+            'icon' => implode(',', $createWorkflowStateValidator->get('icon')),
             'allowed_owners' => json_encode($createWorkflowStateValidator->get('allowed_roles')),
             'position_status' => $createWorkflowStateValidator->get('position_status')[0],
             'css_classes' => $createWorkflowStateValidator->get('css_classes'),
             'is_active' => $createWorkflowStateValidator->get('is_active') == 'on',
+            'timeout' => $timeout,
         ]);
 
-        if(! $createdWorkflowState){
+        if (!$createdWorkflowState) {
             return JsonResponse::unprocessableEntity('مرحله فرایند ایجاد نشد');
         }
 

@@ -25,6 +25,7 @@ return new class extends Migration
             $table->json('allowed_owners')->nullable();
             $table->boolean('is_active')->default(true);
             $table->json('actions')->nullable();
+            $table->unsignedBigInteger('timeout')->nullable()->comment('in second');
             $table->softDeletes();
             $table->timestamps();
         });

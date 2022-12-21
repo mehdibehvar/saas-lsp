@@ -19,6 +19,7 @@ class CreateTaskValidator extends EntityValidator
             'need_tracking' => 'required',
             'next_action_date' => 'required_without:need_tracking',
             'failure_reason' => 'nullable',
+            'deadline' => 'required|date',
         ];
     }
 }

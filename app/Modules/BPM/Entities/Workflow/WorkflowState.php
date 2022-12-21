@@ -5,6 +5,7 @@ namespace Modules\BPM\Entities\Workflow;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
+use Modules\BPM\Database\Factories\WorkflowStateFactory;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 
 /**
@@ -16,6 +17,7 @@ use Modules\BPM\Enums\WorkflowStatePositionStatusType;
  * @property-read string $icon
  * @property-read string $css_classes
  * @property-read int position_status
+ * @property-read int $timeout
  * @property-read Carbon created_at
  * @property-read Carbon updated_at
  * @property-read Actions actions
@@ -33,6 +35,7 @@ class WorkflowState extends Model
 
     protected static function newFactory()
     {
+        return WorkflowStateFactory::new();
     }
 
     public function start(): void

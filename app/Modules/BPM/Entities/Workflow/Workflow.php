@@ -3,10 +3,11 @@
 namespace Modules\BPM\Entities\Workflow;
 
 use App\Utilities\Lang;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
+use Modules\BPM\Database\Factories\WorkflowFactory;
 
 /**
  * @property-read int $id
@@ -15,6 +16,7 @@ use Illuminate\Support\Carbon;
  * @property-read Properties[] $properties
  * @property-read AllowedRoles[] $allowed_roles
  * @property-read int $created_by
+ * @property-read Carbon $timeout
  * @property-read Carbon $created_at
  * @property-read Carbon $updated_at
  * */
@@ -24,6 +26,11 @@ class Workflow extends Model
 
     public $table = 'bpm_workflows';
     protected $guarded = [];
+
+    protected static function newFactory()
+    {
+        return WorkflowFactory::new();
+    }
 
     /*Relations*/
     public function states(): HasMany
@@ -79,5 +86,10 @@ class Workflow extends Model
     public function getAllowedRolesAttribute()
     {
         return json_decode($this->attributes['allowed_roles'] ?? '', true) ?? [];
+    }
+
+    public function getTimeoutInHourAttribute()
+    {
+        return ceil($this->attributes['timeout'] / 3600);
     }
 }

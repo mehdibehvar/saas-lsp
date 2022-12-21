@@ -11,6 +11,7 @@ class NewSubTaskDTO
     private Workflow $workflow;
     private EntranceChannelType $entranceChannelType;
     private ?Carbon $nextActionDate;
+    private ?Carbon $deadline;
 
     private int $productId;
     private int $planId;
@@ -34,6 +35,7 @@ class NewSubTaskDTO
         $newSubTaskDTO->priority = $data['priority'];
         $newSubTaskDTO->failureReason = $data['failure_reason'] ?? null;
         $newSubTaskDTO->needTracking = $data['need_tracking'];
+        $newSubTaskDTO->deadline = isset($data['deadline']) ? Carbon::parse($data['deadline']) : null;
 
         return $newSubTaskDTO;
     }
@@ -71,6 +73,11 @@ class NewSubTaskDTO
     public function getPriority(): string
     {
         return $this->priority;
+    }
+
+    public function getDeadline(): ?Carbon
+    {
+        return $this->deadline;
     }
 
     public function getResult(): string

@@ -23,6 +23,7 @@ class CreateSubTaskValidator extends EntityValidator
             'priority' => 'required',
             'product_id' => 'required', //TODO: Add exists:products,id
             'entrance_channel_type' => 'required',
+            'deadline' => 'nullable|date',
         ];
     }
 
