@@ -12,7 +12,7 @@ use Illuminate\Support\Carbon;
 use Modules\BPM\DTOs\NewWorkflowLinkDTO;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Enums\ActionType;
+use Modules\BPM\Enums\WorkflowStateActionType;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Http\Requests\Web\Workflow\Front\StoreRequest;
 use Modules\BPM\Validators\Workflow\CreateWorkflowLinkValidator;
@@ -29,7 +29,7 @@ class WorkflowLinkController extends Controller
         }
 
         $products = ProductService::getOnSaleProducts(ProductType::ExpertCourse);
-        $referrers = ActionType::list();
+        $referrers = WorkflowStateActionType::list();
         $owners = User::findByRole('crm_manager', 'crm_member', 'call_center');
         $saleWorkflow = Workflow::find(1);
 
@@ -47,7 +47,7 @@ class WorkflowLinkController extends Controller
         $owner = $request->get('o');
 
         try {
-            $referer = ActionType::from($request->get('r'))->toPersian();
+            $referer = WorkflowStateActionType::from($request->get('r'))->toPersian();
         } catch (\Exception $e) {
             $referer = null;
         }

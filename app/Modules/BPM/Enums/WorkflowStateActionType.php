@@ -1,0 +1,23 @@
+<?php
+
+namespace Modules\BPM\Enums;
+
+enum WorkflowStateActionType: int
+{
+    case SendSms = 1;
+    case SendEmail = 2;
+    case MoveToTheNextStep = 3;
+    case MoveToThePreviousStep = 4;
+    case CloseTheTask = 5;
+
+    public function toPersian(): string
+    {
+        return match ($this) {
+            self::SendSms => 'ارسال پیامک',
+            self::SendEmail => 'ارسال ایمیل',
+            self::MoveToTheNextStep => 'انتقال به مرحله ی بعد',
+            self::MoveToThePreviousStep => 'انتقال به مرحله ی قبل',
+            self::CloseTheTask => 'بستن تسک',
+        };
+    }
+}

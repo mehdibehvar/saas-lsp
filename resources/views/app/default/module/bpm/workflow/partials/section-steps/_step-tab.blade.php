@@ -85,27 +85,40 @@
                 <div class="col-md-6">
                     <div class="input-group">
                         <label>ایونت</label>
-                        <select name="" id="" class="select-js-process-steps-event"></select>
+                        <select name="" id="" class="select-js-process-steps-event">
+                            @foreach($workflowStateEventsType as $event)
+                                <option value="{{ $event->value }}">{{ $event->toPersian() }}</option>
+                            @endforeach
+                        </select>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="input-group">
                         <label>اقدامک</label>
-                        <select name="" id="" class="select-js-process-steps-step"></select>
+                        <select name="" id="" class="select-js-process-steps-step">
+                            @foreach($workflowStateActionsType as $action)
+                                <option value="{{ $action->value }}">{{ $action->toPersian() }}</option>
+                            @endforeach
+                        </select>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="input-group">
                         <label>تمپلیت</label>
-                        <select name="" id="" class="select-js-process-steps-template"></select>
+                        <select name="" id="" class="select-js-process-steps-template">
+                            @foreach($workflowStateActionsType as $action)
+                                <option value="{{ $action->value }}">{{ $action->toPersian() }}</option>
+                            @endforeach
+                        </select>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="input-group">
                         <label>ارسال به</label>
                         <select name="" id="" class="select-js-full">
-                            <option value="1">creator</option>
-                            <option value="2">writer</option>
+                            @foreach($workflowStateEventSendTo as $sendTo)
+                                <option value="{{ $sendTo->value }}">{{ $sendTo->toPersian() }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>

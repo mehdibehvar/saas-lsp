@@ -2,7 +2,7 @@
 
 namespace Modules\BPM\Validators\Workflow;
 
-use Modules\BPM\Enums\ActionType;
+use Modules\BPM\Enums\WorkflowStateActionType;
 use Modules\BPM\Enums\EventType;
 use Core\Contracts\EntityValidator;
 
@@ -26,7 +26,7 @@ class CreateActionValidator extends EntityValidator
             return true;
         }
 
-        if (!ActionType::tryFrom($this->requestData['action'])) {
+        if (!WorkflowStateActionType::tryFrom($this->requestData['action'])) {
             $this->setError('اقدامک به درستی وارد نشده است');
 
             return true;
