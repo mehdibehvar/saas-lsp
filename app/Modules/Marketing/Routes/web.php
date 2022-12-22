@@ -57,4 +57,19 @@ Route::prefix('marketing')->group(function () {
     Route::get('setting', function () {
         return app_view('module.marketing.setting');
     })->name('marketing-setting');
+    Route::get('wp-importer', function () {
+        return app_view('module.marketing.wp-importer');
+    })->name('marketing-wp-importer');
+});
+
+Route::prefix('okb')->group(function () {
+    Route::get('list', function () {
+        return app_view('module.okb.list');
+    })->name('okb-list');
+    Route::get('reports', function () {
+        return app_view('module.okb.reports');
+    })->name('okb-reports');
+    Route::get('setting', function () {
+        return app_view('module.okb.setting');
+    })->name('okb-setting');
 });

@@ -23,6 +23,7 @@ if (!function_exists('core_path')) {
         return null;
     }
 }
+
 if (!function_exists('front_view')) {
     function front_view($view = null, $data = [], $mergeData = [])
     {
