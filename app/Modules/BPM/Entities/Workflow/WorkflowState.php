@@ -69,7 +69,7 @@ class WorkflowState extends Model
     {
         $actions = json_decode($this->attributes['actions'] ?? '', true) ?? [];
 
-        $actions += $newAction;
+        $actions[] = $newAction;
 
         $this->attributes['actions'] = json_encode($actions);
 
@@ -79,14 +79,7 @@ class WorkflowState extends Model
     /*Accessors*/
     public function getActionsAttribute(): array
     {
-        $actionsAsArray = json_decode($this->attributes['actions'] ?? '', true) ?? [];
-
-        $actions = [];
-        foreach ($actionsAsArray as $action) {
-            $actions[] = new Actions($action);
-        }
-
-        return $actions;
+        return json_decode($this->attributes['actions'] ?? '', true) ?? [];
     }
 
     public function getActionsCountAttribute(): int
