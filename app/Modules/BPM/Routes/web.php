@@ -28,6 +28,7 @@ Route::prefix('app/bpm/workflow')->middleware('auth')->group(function () {
 });
 
 Route::prefix('app/bpm/workflow-state')->middleware('auth')->group(function () {
+    Route::get('{workflowState:id}', [WorkflowStateController::class, 'show'])->name('bpm.workflow.state.show');
     Route::post('{workflow:id}/state', [WorkflowStateController::class, 'save'])->name('bpm.workflow.state.save');
 });
 

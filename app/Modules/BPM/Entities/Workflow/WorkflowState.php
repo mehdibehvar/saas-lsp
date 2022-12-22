@@ -2,6 +2,7 @@
 
 namespace Modules\BPM\Entities\Workflow;
 
+use App\Utilities\Lang;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
@@ -86,5 +87,15 @@ class WorkflowState extends Model
         }
 
         return $actions;
+    }
+
+    public function getActionsCountAttribute(): int
+    {
+        return count($this->getActionsAttribute());
+    }
+
+    public function getActionsCountInPersianAttribute(): string
+    {
+        return Lang::toPersian($this->getActionsCountAttribute());
     }
 }

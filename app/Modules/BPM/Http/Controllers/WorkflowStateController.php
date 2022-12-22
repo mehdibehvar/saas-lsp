@@ -7,11 +7,20 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
+use Modules\BPM\Transformers\WorkflowStateResource;
 use Modules\BPM\Validators\Workflow\CreateActionValidator;
 use Modules\BPM\Validators\Workflow\CreateWorkflowStateValidator;
 
 class WorkflowStateController extends Controller
 {
+    public function show(Request $request, WorkflowState $workflowState)
+    {
+        return JsonResponse::success('', [
+            'id' => $workflowState->id
+        ]);
+//        return new WorkflowStateResource($workflowState);
+    }
+
     public function save(Request $request, Workflow $workflow)
     {
         $createWorkflowStateValidator = CreateWorkflowStateValidator::validateOrFail($request->all());

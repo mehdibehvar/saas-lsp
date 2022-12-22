@@ -1,8 +1,5 @@
 <form class="col-lg-9" method="post" action="{{ route('bpm.workflow.state.save', $workflow->id) }}">
-    {{--   @csrf
-       @if($errors->any())
-           @dd($errors->all());
-           @endif--}}
+    @csrf
     <div class="row align-items-center padding bg-secondary-3">
         <div class="col-md-4">
             <div class="input">
