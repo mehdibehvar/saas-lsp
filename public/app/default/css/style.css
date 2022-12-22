@@ -4794,6 +4794,9 @@ progress {
 .text-danger-1 {
   color: #fffdfd !important; }
 
+.text-primary-dark {
+  color: var(--primary-dark) !important; }
+
 :root {
   --font: iransansx, tahoma !important;
   --fs: 15px;
@@ -11351,6 +11354,29 @@ table {
       height: 20px;
       margin: 0;
       cursor: initial; }
+
+.avatar-stack {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  flex-direction: row-reverse;
+  padding-left: 10px; }
+  .avatar-stack > * {
+    border: 3px solid white;
+    border-radius: 50% !important;
+    width: 34px !important;
+    height: 34px !important;
+    object-fit: cover;
+    margin-left: -10px;
+    background-color: var(--success);
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: white; }
+    .avatar-stack > *:not(img) {
+      padding: 3px 0 0 1px; }
 
 .t-title, .t-subtitle, .t-text {
   display: -webkit-inline-flex;

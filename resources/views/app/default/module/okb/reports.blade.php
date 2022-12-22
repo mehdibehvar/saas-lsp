@@ -11,8 +11,8 @@
                     </div>
                 </div>
             </div>
-            <div class="content padding">
-                <div class="row pt-0 pt-md-4 pb-4">
+            <div class="content">
+                <div class="row pt-0 pt-md-4">
                     <div class="col-xl-7 col-lg-6 pe-0 pe-md-5">
                         <div class="list-row py-2">
                             <div class="content">
@@ -170,52 +170,190 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-12 py-5 mt-5">
-                        <div class="row">
-                            <div class="col-xl-2 col-md-3 col-sm-4">
-                                <select name="" id="" class="select-js-sm-full">
-                                    <?php for($i=1;$i<=4;$i++): ?>
-                                    <option value=""><?=FAKER('course') ?></option>
-                                    <?php endfor; ?>
-                                </select>
-                            </div>
-                            <div class="col-xl-4 col-md-5 col-sm-8">
-                                <div class="row gap-0">
-                                    <div class="col-4 col-xxl-3">
-                                        <label class="btn sm w-100 justify-content-start">
-                                            <input type="radio" name="" value="">
-                                            روزانه
-                                        </label>
-                                    </div>
-                                    <div class="col-4 col-xxl-3">
-                                        <label class="btn sm w-100 justify-content-start">
-                                            <input type="radio" name="" value="">
-                                            ماهانه
-                                        </label>
-                                    </div>
-                                    <div class="col-4 col-xxl-3">
-                                        <label class="btn sm w-100 justify-content-start">
-                                            <input type="radio" name="" value="">
-                                            سالانه
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-2 col-sm-4 col-6">
+                </div>
+
+
+                <div class="row">
+                    <div class="col-12 padding-x">
+                        <div class="row pt-5 pb-4 mt-5 padding-x">
+                            <div class="col-md-2 col-sm-4 col-6 me-auto">
                                 <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
                             </div>
                             <div class="col-md-2 col-sm-4 col-6">
                                 <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
                             </div>
-                            <div class="col-md-2 col-sm-4 me-auto">
+                            <div class="col-md-2 col-sm-4">
                                 <button class="btn-primary sm w-100">نمایش اطلاعات</button>
                             </div>
                         </div>
                     </div>
-                    <div class="col-12">
-                        <canvas id="myChart" style="height: 400px"></canvas>
+                </div>
+                <div class="list-row head">
+                    <div class="content align-items-center">
+                        <div class="list-col flex-grow-1">
+                            <span class="title">تاپیک</span>
+                        </div>
+                        <div class="list-col md">
+                            <span class="title">نویسنده</span>
+                        </div>
+                        <div class="list-col">
+                            <span class="title">لایک</span>
+                        </div>
+                        <div class="list-col">
+                            <span class="title">تاریخ</span>
+                        </div>
                     </div>
                 </div>
+                @for($i=0;$i<5;$i++)
+                    <div class="list-row type-text">
+                        <div class="content flex-wrap">
+                            <div class="list-col flex-grow-1">
+                                <a href="#" class="title text-primary-dark truncate">
+                                    <i class="si-chart-bar"></i>
+                                    {{ FAKER('question') }}
+                                </a>
+                            </div>
+                            <div class="list-col md">
+                                <span class="title">{{ FAKER('full_name') }}</span>
+                            </div>
+                            <div class="list-col">
+                                        <span class="title">
+                                            <span class="avatar-stack">
+                                                @for($f=0;$f<rand(1,6);$f++)
+                                                    <img class="mt-0" src="{{ app_asset_url('img/demo/avatar/'.FAKER('avatar')) }}" alt="">
+                                                @endfor
+                                                <span>{{ PERSIAN_NUMBER(rand(1,100)) }}</span>
+                                            </span>
+                                        </span>
+                            </div>
+                            <div class="list-col">
+                                <span class="title">{{ FAKER('date') }}</span>
+                            </div>
+                        </div>
+                    </div>
+                @endfor
+
+                <div class="row">
+                    <div class="col-12 padding-x">
+                        <div class="row pt-5 pb-4 mt-5 padding-x">
+                            <div class="col-md-2 col-sm-4 col-6 me-auto">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="list-row head">
+                    <div class="content align-items-center">
+                        <div class="list-col flex-grow-1">
+                            <span class="title">تاپیک</span>
+                        </div>
+                        <div class="list-col md">
+                            <span class="title">نویسنده</span>
+                        </div>
+                        <div class="list-col">
+                            <span class="title">لایک</span>
+                        </div>
+                        <div class="list-col">
+                            <span class="title">تاریخ</span>
+                        </div>
+                    </div>
+                </div>
+                @for($i=0;$i<5;$i++)
+                    <div class="list-row type-text">
+                        <div class="content flex-wrap">
+                            <div class="list-col flex-grow-1">
+                                <a href="#" class="title text-primary-dark truncate">
+                                    <i class="si-chart-bar"></i>
+                                    {{ FAKER('question') }}
+                                </a>
+                            </div>
+                            <div class="list-col md">
+                                <span class="title">{{ FAKER('full_name') }}</span>
+                            </div>
+                            <div class="list-col">
+                                        <span class="title">
+                                            <span class="avatar-stack">
+                                                @for($f=0;$f<rand(1,6);$f++)
+                                                    <img class="mt-0" src="{{ app_asset_url('img/demo/avatar/'.FAKER('avatar')) }}" alt="">
+                                                @endfor
+                                                <span>{{ PERSIAN_NUMBER(rand(1,100)) }}</span>
+                                            </span>
+                                        </span>
+                            </div>
+                            <div class="list-col">
+                                <span class="title">{{ FAKER('date') }}</span>
+                            </div>
+                        </div>
+                    </div>
+                @endfor
+
+                <div class="row">
+                    <div class="col-12 padding-x">
+                        <div class="row pt-5 pb-4 mt-5 padding-x">
+                            <div class="col-md-2 col-sm-4 col-6 me-auto">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="list-row head">
+                    <div class="content align-items-center">
+                        <div class="list-col flex-grow-1">
+                            <span class="title">تاپیک</span>
+                        </div>
+                        <div class="list-col md">
+                            <span class="title">نویسنده</span>
+                        </div>
+                        <div class="list-col">
+                            <span class="title">لایک</span>
+                        </div>
+                        <div class="list-col">
+                            <span class="title">تاریخ</span>
+                        </div>
+                    </div>
+                </div>
+                @for($i=0;$i<5;$i++)
+                    <div class="list-row type-text">
+                        <div class="content flex-wrap">
+                            <div class="list-col flex-grow-1">
+                                <a href="#" class="title text-primary-dark truncate">
+                                    <i class="si-chart-bar"></i>
+                                    {{ FAKER('question') }}
+                                </a>
+                            </div>
+                            <div class="list-col md">
+                                <span class="title">{{ FAKER('full_name') }}</span>
+                            </div>
+                            <div class="list-col">
+                                        <span class="title">
+                                            <span class="avatar-stack">
+                                                @for($f=0;$f<rand(1,6);$f++)
+                                                    <img class="mt-0" src="{{ app_asset_url('img/demo/avatar/'.FAKER('avatar')) }}" alt="">
+                                                @endfor
+                                                <span>{{ PERSIAN_NUMBER(rand(1,100)) }}</span>
+                                            </span>
+                                        </span>
+                            </div>
+                            <div class="list-col">
+                                <span class="title">{{ FAKER('date') }}</span>
+                            </div>
+                        </div>
+                    </div>
+                @endfor
+
+
             </div>
         </section>
     </div>
