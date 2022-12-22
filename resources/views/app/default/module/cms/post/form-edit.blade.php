@@ -91,33 +91,337 @@
                 </div>
                 <div class="content padding-x tab-content active">
                     <div class="header pt-2">
-                        <a href="#" class="btn-outline-primary active mb-1"><i class="si-gear-2"></i> عمومی</a>
-                        <a href="#" class="btn-outline-primary mb-1"><i class="si-briefcase"></i> پیشرفته</a>
-                        <a href="#" class="btn-outline-primary mb-1"><i class="si-star"></i>schema</a>
-                        <a href="#" class="btn-outline-primary mb-1"><i class="si-share"></i> شبکه‌های اجتماعی</a>
+                        <button class="btn-outline-primary active mb-1"><i class="si-gear-2"></i> عمومی</button>
+                        <button class="btn-outline-primary mb-1"><i class="si-briefcase"></i> اسکیما</button>
+                        <button class="btn-outline-primary mb-1"><i class="si-star"></i>OpenGraph</button>
                     </div>
+                    {{--عمومی--}}
                     <div class="tab-content active padding-top">
-
+                        <div class="line-separator first">تگ‌های متا</div>
                         <div class="card padding bg-secondary-3 mb-2">
-                            <div class="input">
-                                <input type="text" name="">
-                                <label>عنوان</label>
+                            <div class="px-0">
+                                <div class="input-group">
+                                    <label>عنوان سئو</label>
+                                    <input type="text" name="">
+                                </div>
                             </div>
                             <span class="t-subtitle align-items-start px-0">این چیزی است که وقتی این نوشته در نتایج جستجو نشان داده می شود، در خط اول ظاهر می شود.</span>
                         </div>
                         <div class="card padding bg-secondary-3 mb-2">
-                            <div class="input">
-                                <input type="text" name="">
-                                <label>پیوندیکتا</label>
-                            </div>
-                            <span class="t-subtitle align-items-start px-0">این URL یونیک این صفحه است که در نتایج جستجو در زیر عنوان نوشته نمایش داده می شود.</span>
-                        </div>
-                        <div class="card padding bg-secondary-3">
-                            <div class="input">
-                                <input type="text" name="">
-                                <label>توضیح</label>
+                            <div class="input textarea">
+                                <textarea name="description"></textarea>
+                                <label>توضیحات سئو</label>
                             </div>
                             <span class="t-subtitle align-items-start px-0">این همان توضیحی است که هنگام نمایش در نتایج جستجو دیده می شود.</span>
+                        </div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="input-group">
+                                    <label>کیووردهای سئو</label>
+                                    <select id="ms-seo-keyboards" name=""></select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="input-group ltr">
+                                    <label>Canonical Url</label>
+                                    <input type="text" name="url">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="row align-items-center">
+                                    <div class="col-xl-4">
+                                        <label>محدودسازی دسترسی Crawler ها</label>
+                                    </div>
+                                    <div class="col-xl-8">
+                                        <label class="ms-4">
+                                            <input class="switch" type="checkbox" name="is_on_sale" id="is_on_sale">
+                                            صفحه noindex شود
+                                        </label>
+                                        <label>
+                                            <input class="switch" type="checkbox" name="is_on_sale" id="is_on_sale">
+                                            صفحه nofollow شود
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{--Open Graph--}}
+                    <div class="tab-content padding-top">
+                        <div class="line-separator first">فیلدهای عمومی</div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="input-group">
+                                    <label>عنوان صفحه</label>
+                                    <input type="text" name="title">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="input textarea">
+                                <textarea name="description"></textarea>
+                                <label>توضیح</label>
+                            </div>
+                        </div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="input-group">
+                                    <label>نوع صفحه</label>
+                                    <select name="type"></select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="input-group ltr">
+                                    <label>Url</label>
+                                    <input type="text" name="url">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="input">
+                                    <label>تصویر شاخص (سایز استاندارد لطفا)</label>
+                                    <input type="text" name="image" class="ltr">
+                                    <a class="btn si-export-r" href="https://7learn.com/uploader/" target="_blank"></a>
+                                </div>
+                            </div>
+                            <span class="t-subtitle align-items-start px-0">به صورت پیش فرض تصویر شاخص هر صفحه است اما شما امکان تغییر تصویر را دارید</span>
+                        </div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="input-group max-w-fit">
+                                    <label>زبان محلی که برای آن محتوا نوشتید</label>
+                                    <select name="locale" id="">
+                                        <option value="">FA - فارسی</option>
+                                        <option value="">EN - انگلیسی</option>
+                                        <option value="">DE - آلمانی</option>
+                                        <option value="">AR - عربی</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <span class="t-subtitle align-items-start px-0">به عنوان مثال برای زبان فارسی می توان از عبارت رو به رو استفاده کرد fa_IR</span>
+                        </div>
+                        <div class="line-separator">فیلدهای مقاله</div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="row">
+                                    <div class="col-xxl-6 col-lg-12 col-md-6">
+                                        <div class="input-group">
+                                            <label>زمان انتشار مقاله</label>
+                                            <input type="text" name="article:published_time" class="datepicker ltr">
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-6 col-lg-12 col-md-6">
+                                        <div class="input-group">
+                                            <label>آخرین زمانی که مقاله را تغییر دادیم</label>
+                                            <input type="text" name="article:modified_time" class="datepicker ltr">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="row">
+                                    <div class="col-xxl-6 col-lg-12 col-md-6">
+                                        <div class="input-group">
+                                            <label>نام نویسنده مقاله</label>
+                                            <select name="article:author" id="">
+                                                <option value="">{{ FAKER('full_name') }}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-6 col-lg-12 col-md-6">
+                                        <div class="input-group">
+                                            <label>نام دسته بندی مقاله</label>
+                                            <select name="article:section" id="">
+                                                <option value="">{{ FAKER('cat_fa') }}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="line-separator">فیلدهای تصویر مقاله</div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="row">
+                                    <div class="col-xl-4 col-lg-12 col-md-4">
+                                        <div class="input-group">
+                                            <label>فرمت تصویر</label>
+                                            <select name="image:type" id="" class="ltr">
+                                                <option value="">image/avif</option>
+                                                <option value="">image/jpeg</option>
+                                                <option value="">image/jpg</option>
+                                                <option value="">image/jfif</option>
+                                                <option value="">image/png</option>
+                                                <option value="">image/svg+xml</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-4 col-lg-12 col-md-4">
+                                        <div class="input-group">
+                                            <label>ارتفاع تصویر</label>
+                                            <input type="number" name="image:height">
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-4 col-lg-12 col-md-4">
+                                        <div class="input-group">
+                                            <label>عرض تصویر</label>
+                                            <input type="number" name="image:width">
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="input textarea">
+                                            <textarea name="image:alt"></textarea>
+                                            <label>توضیحات کوتاه درباره تصویر</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{--اسکیما--}}
+                    <div class="tab-content padding-top">
+                        <div class="line-separator first">فیلدهای عمومی</div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="input-group">
+                                    <label>عنوان صفحه</label>
+                                    <input type="text" name="title">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="input textarea">
+                                <textarea name="description"></textarea>
+                                <label>توضیح</label>
+                            </div>
+                        </div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="input-group">
+                                    <label>نوع صفحه</label>
+                                    <select name="type"></select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="input-group ltr">
+                                    <label>Url</label>
+                                    <input type="text" name="url">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="input">
+                                    <label>تصویر شاخص (سایز استاندارد لطفا)</label>
+                                    <input type="text" name="image" class="ltr">
+                                    <a class="btn si-export-r" href="https://7learn.com/uploader/" target="_blank"></a>
+                                </div>
+                            </div>
+                            <span class="t-subtitle align-items-start px-0">به صورت پیش فرض تصویر شاخص هر صفحه است اما شما امکان تغییر تصویر را دارید</span>
+                        </div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="input-group max-w-fit">
+                                    <label>زبان محلی که برای آن محتوا نوشتید</label>
+                                    <select name="locale" id="">
+                                        <option value="">FA - فارسی</option>
+                                        <option value="">EN - انگلیسی</option>
+                                        <option value="">DE - آلمانی</option>
+                                        <option value="">AR - عربی</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <span class="t-subtitle align-items-start px-0">به عنوان مثال برای زبان فارسی می توان از عبارت رو به رو استفاده کرد fa_IR</span>
+                        </div>
+                        <div class="line-separator">فیلدهای مقاله</div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="row">
+                                    <div class="col-xxl-6 col-lg-12 col-md-6">
+                                        <div class="input-group">
+                                            <label>زمان انتشار مقاله</label>
+                                            <input type="text" name="article:published_time" class="datepicker ltr">
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-6 col-lg-12 col-md-6">
+                                        <div class="input-group">
+                                            <label>آخرین زمانی که مقاله را تغییر دادیم</label>
+                                            <input type="text" name="article:modified_time" class="datepicker ltr">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="row">
+                                    <div class="col-xxl-6 col-lg-12 col-md-6">
+                                        <div class="input-group">
+                                            <label>نام نویسنده مقاله</label>
+                                            <select name="article:author" id="">
+                                                <option value="">{{ FAKER('full_name') }}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-6 col-lg-12 col-md-6">
+                                        <div class="input-group">
+                                            <label>نام دسته بندی مقاله</label>
+                                            <select name="article:section" id="">
+                                                <option value="">{{ FAKER('cat_fa') }}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="line-separator">فیلدهای تصویر مقاله</div>
+                        <div class="card padding bg-secondary-3 mb-2">
+                            <div class="px-0">
+                                <div class="row">
+                                    <div class="col-xl-4 col-lg-12 col-md-4">
+                                        <div class="input-group">
+                                            <label>فرمت تصویر</label>
+                                            <select name="image:type" id="" class="ltr">
+                                                <option value="">image/avif</option>
+                                                <option value="">image/jpeg</option>
+                                                <option value="">image/jpg</option>
+                                                <option value="">image/jfif</option>
+                                                <option value="">image/png</option>
+                                                <option value="">image/svg+xml</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-4 col-lg-12 col-md-4">
+                                        <div class="input-group">
+                                            <label>ارتفاع تصویر</label>
+                                            <input type="number" name="image:height">
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-4 col-lg-12 col-md-4">
+                                        <div class="input-group">
+                                            <label>عرض تصویر</label>
+                                            <input type="number" name="image:width">
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="input textarea">
+                                            <textarea name="image:alt"></textarea>
+                                            <label>توضیحات کوتاه درباره تصویر</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -254,6 +558,10 @@
     <script>
         $('.select-js-tag').magicSuggest({
             placeholder: 'انتخاب کنید ...',
+            cls: 'select-js w-100',
+        });
+        $('#ms-seo-keyboards').magicSuggest({
+            placeholder: 'تایپ کنید ...',
             cls: 'select-js w-100',
         });
     </script>

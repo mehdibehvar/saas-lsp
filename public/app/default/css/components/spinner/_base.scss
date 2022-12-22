@@ -31,6 +31,7 @@
     border: var(--spinner-border) solid transparent;
     border-top-color: var(--spinner-color);
     border-left-color: var(--spinner-color);
+    border-bottom-color: var(--spinner-color);
     animation: spinner .45s linear infinite;
   }
   &.sm {
@@ -45,6 +46,9 @@
   }
   &.gray{
     --spinner-color: var(--secondary-50);
+  }
+  &.success{
+    --spinner-color: var(--success);
   }
 }
 .spinner{
