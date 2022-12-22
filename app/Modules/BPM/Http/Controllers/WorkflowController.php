@@ -3,12 +3,12 @@
 namespace Modules\BPM\Http\Controllers;
 
 use App\Core\Access\Facades\AccessService;
+use App\Core\NotificationTemplate\Entities\NotificationTemplate;
 use App\Core\User\Facades\UserService;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Carbon;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\WorkflowStateActionType;
@@ -71,7 +71,17 @@ class WorkflowController extends Controller
         $workflowStateActionsType = WorkflowStateActionType::cases();
         $workflowStateEventSendTo = WorkflowStateEventSendTo::cases();
 
-        return WebResponse::appView('module.bpm.workflow.form-edit', compact('workflow', 'roles', 'workflowStatePositionStatuses', 'workflowStateEventsType', 'workflowStateActionsType', 'workflowStateEventSendTo'));
+        $notificationTemplates = NotificationTemplate::all();
+
+        return WebResponse::appView('module.bpm.workflow.form-edit', compact(
+                'workflow',
+                'roles',
+                'workflowStatePositionStatuses',
+                'workflowStateEventsType',
+                'workflowStateActionsType',
+                'workflowStateEventSendTo',
+                'notificationTemplates')
+        );
     }
 
     public function createAction(Request $request, WorkflowState $workflowState)

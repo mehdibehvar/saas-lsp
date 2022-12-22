@@ -38,6 +38,7 @@ class WorkflowState extends Model
         return WorkflowStateFactory::new();
     }
 
+    /*Functions*/
     public function start(): void
     {
         $this->attributes['position_status'] = WorkflowStatePositionStatusType::START;
@@ -74,6 +75,7 @@ class WorkflowState extends Model
         return $this;
     }
 
+    /*Accessors*/
     public function getActionsAttribute(): array
     {
         $actionsAsArray = json_decode($this->attributes['actions'] ?? '', true) ?? [];
