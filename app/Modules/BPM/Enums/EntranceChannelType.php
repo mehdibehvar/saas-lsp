@@ -12,6 +12,7 @@ enum EntranceChannelType: int
     case Telegram = 6;
     case Linkedin = 7;
     case Onsite = 8;
+    case Website = 9;
 
     public static function list(): array
     {
@@ -23,7 +24,8 @@ enum EntranceChannelType: int
             self::Whatsapp->value => 'واتساپ',
             self::Telegram->value => 'تلگرام',
             self::Linkedin->value => 'لینکدین',
-            self::Onsite->value => 'سایت',
+            self::Onsite->value => 'حضوری',
+            self::Website->value => 'سایت',
         ];
     }
 
@@ -37,7 +39,8 @@ enum EntranceChannelType: int
             self::Whatsapp => 'واتساپ',
             self::Telegram => 'تلگرام',
             self::Linkedin => 'لینکدین',
-            self::Onsite => 'سایت',
+            self::Onsite => 'حضوری',
+            self::Website => 'سایت',
         };
     }
 

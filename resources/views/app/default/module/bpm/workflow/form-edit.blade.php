@@ -31,6 +31,7 @@
     </div>
 @endsection
 @section('footer')
+{{--    @include('AppScript::date-picker')--}}
     @include('AppScript::magic-suggest')
     <script>
         $('.select-js-can-create-tasks').magicSuggest({

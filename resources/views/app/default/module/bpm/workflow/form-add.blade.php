@@ -31,7 +31,13 @@
                                     <input class="ltr" type="text" name="name_en">
                                 </div>
                             </div>
-                            <div class="col-lg-6">
+                            <div class="col-lg-4">
+                                <div class="input-group">
+                                    <label>حداکثر زمان انجام (ساعت)</label>
+                                    <input type="text" class="ltr" placeholder="به ساعت،‌ برای مثال: 2" name="timeout">
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
                                 <div class="input-group">
                                     <label>ایجاد کنندگان مجاز</label>
                                     <select name="allowed_initiators[]" id="" class="select-js-can-create-tasks">
@@ -41,7 +47,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-lg-6">
+                            <div class="col-lg-4">
                                 <div class="input-group">
                                     <label>مدیران این فرایند</label>
                                     <select name="allowed_roles[]" id="" class="select-js-can-management-tasks">
@@ -62,6 +68,7 @@
     </div>
 @endsection
 @section('footer')
+    @include('AppScript::date-picker')
     @include('AppScript::magic-suggest')
     <script>
         $('.select-js-can-create-tasks').magicSuggest({

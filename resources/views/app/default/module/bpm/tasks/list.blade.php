@@ -17,7 +17,7 @@
                             </a>
                         </div>
                         <div class="col-xl-2 col-md-4 col-sm-4 col-6">
-                            <a href="#" class="btn sm w-100">تسک‌های امروز</a>
+                            <a href="?order-by=next_action_date" class="btn sm w-100">تسک‌های امروز</a>
                         </div>
                         <div class="col-xl-2 col-md-4 col-sm-4 col-6">
                             <a href="#" class="btn sm w-100">
@@ -44,7 +44,8 @@
             </div>
             <div class="content">
                 @foreach($myTasksDTO->tasks() as $task)
-                    <div class="list-row active">
+{{--                    active--}}
+                    <div class="list-row ">
                         <div class="content">
                             <div class="scrollable">
                                 <img class="avatar lg" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
@@ -62,7 +63,7 @@
                                 </div>
                                 <div class="list-col lg">
                                     <span class="title">سبد رها شده <span
-                                            class="badge-primary sm">الویت متوسط</span></span>
+                                            class="badge-primary sm">{{ $task->priority_in_persian }}</span></span>
                                     <small
                                         class="subtitle">{{ 'سبد خرید نقدی با مبلغ ' . $task->income . ' تومان'}}</small>
                                 </div>
@@ -75,14 +76,15 @@
                                   title="آخرین پیگیری: ۳ هفته پیش">{{ $task->workflowState->name_fa }}</span>
                             <a href="{{ route('core.user.login-as', $task->owner_id) }}" class="row-icon btn-circle sm si-user-arrow-right"></a>
                             <a href="" class="row-icon active btn-circle sm si-credit-card">
-                                <span class="badge xs">۱۲</span>
+                                <span class="badge xs">{{ $task->sub_tasks_count_in_persian }}</span>
                             </a>
                             <a href="" class="row-icon btn-circle sm si-edit-3"></a>
                             <a href="" class="row-icon btn-circle sm si-phone">
                                 <span class="badge xs">۱۲</span>
                             </a>
                         </div>
-                        <div class="footer active">
+{{--                        active--}}
+                        <div class="footer ">
                             <div class="card-inline table-responsive">
                                 <table class="text-center">
                                     <caption>
@@ -132,7 +134,8 @@
                                 </table>
                             </div>
                         </div>
-                        <div class="footer active">
+{{--                        active--}}
+                        <div class="footer ">
                             <div class="card-inline">
                                 <div class="row justify-content-around align-items-start">
                                     <form class="col-xl-5 col-md-6" method="post"
@@ -239,7 +242,7 @@
                                             <div class="col-12">
                                                 <label>
                                                     <input type="checkbox" name="got_acceptance_to_create_user"
-                                                           value="">
+                                                           value="on">
                                                     با ایشان برای ساخت اکانت کاربری هماهنگ کردم
                                                 </label>
                                             </div>
@@ -263,10 +266,11 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="footer active">
+{{--                        active--}}
+                        <div class="footer ">
                             <div class="card-inline">
                                 <div class="row">
-                                    <form class="col-xl-8" method="POST" action="{{ route('bpm.sub-task.save') }}">
+                                    <form class="col-xl-8" method="POST" action="{{ route('bpm.sub-task.save', $task->id) }}">
                                         @csrf
                                         <input type="hidden" name="user_id" value="{{ $task->user_id }}">
                                         <div class="row">
@@ -286,7 +290,7 @@
                                                 </label>
                                                 <label class="ms-3" style="color:#555"><input type="radio"
                                                                                               name="entrance_channel_type"
-                                                                                              value="8"> سایت</label>
+                                                                                              value="{{ \Modules\BPM\Enums\EntranceChannelType::Website->value }}">{{ \Modules\BPM\Enums\EntranceChannelType::Website->toPersian()  }}</label>
                                                 <label class="ms-3" style="color:#7e15cb"
                                                        title="جلسه حضوری یا آنلاین"><input type="radio"
                                                                                            name="entrance_channel_type"
@@ -331,10 +335,10 @@
                                                 <div class="input-group">
                                                     <label>تغیر دوره </label>
                                                     <select name="product_id">
-                                                        @foreach($myTasksDTO->courses() ?? [] as $course)
-                                                            <option
-                                                                value="{{ $course->id }}">{{ $course->title }}</option>
-                                                        @endforeach
+{{--                                                        @foreach($myTasksDTO->courses() ?? [] as $course)--}}
+{{--                                                        <option value="{{ $course->id }}">{{ $course->title }}</option>--}}
+                                                        <option value="1">دوره متخصص PHP</option>
+{{--                                                        @endforeach--}}
                                                     </select>
                                                 </div>
                                             </div>
@@ -373,13 +377,15 @@
                                     </form>
                                 </div>
                             </div>
-                            <div class="card-inline flex-row-reverse align-items-center">
+                            <form method="post" action="{{ route('bpm.task.delete', $task->id) }}" class="card-inline flex-row-reverse align-items-center">
+                                @csrf
+                                @method('delete')
                                 <button class="btn-secondary" type="submit">حذف تسک</button>
                                 <label>
                                     <input type="checkbox" name="check">
                                     تایید حذف تسک
                                 </label>
-                            </div>
+                            </form>
                         </div>
                     </div>
 
