@@ -737,7 +737,7 @@
         --theme-border: var(--secondary-30);
         --theme-color: var(--secondary-30);
         --theme-bg: white;
-        --icon: "\ea4c";
+        --icon: "\eadc";
         &:before,&:after{
             position: absolute;
             content: '';
@@ -766,6 +766,7 @@
             content: var(--icon);
             color: var(--theme-color);
             background: var(--theme-bg);
+            font-size: 25px;
         }
         &:first-of-type{
             &:before{
@@ -781,7 +782,7 @@
             --theme-border: var(--success-70);
             --theme-color: var(--success);
             --theme-bg: var(--success-10);
-            --icon: "\ea4a";
+            --icon: "\e961";
         }
     }
 }

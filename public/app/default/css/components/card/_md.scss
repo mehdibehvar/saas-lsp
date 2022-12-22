@@ -1,58 +1,78 @@
 .card {
-  > .header, .footer {
-    font-size: 15px;
-    font-weight: 600;
-    .icon {
-      font-size: 20px;
-    }
-    .subtitle {
-      font-size: 14px;
-      line-height: 28px;
-    }
-  }
-  &-info {
-    .item{
-      padding: 14px 16px;
-      .text{
-        display: none;
-      }
-      &.active{
-        .text{
-          display: flex;
-        }
-      }
-    }
-  }
-}
-.list-row > .content {
-  .separator {
-    font-size: 16px;
-    border-left-width: 2px;
-    height: 16px;
-  }
-  > .icon, .scrollable > .icon{
-    font-size: 24px;
-    &.sm{
-      font-size: 18px;
-    }
-  }
-  .row-icon {
-    margin: 0;
-    width: 32px;
-    height: 32px;
-    font-size: 16px;
+    > .header, .footer {
+        font-size: 15px;
+        font-weight: 600;
 
-    .badge {
-      right: 0;
-      bottom: -2px;
-      width: 16px;
-      height: 16px;
-      padding-top: 5px;
+        .icon {
+            font-size: 20px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            line-height: 28px;
+        }
     }
-  }
-  > .list-col{
-    &.md-fit{
-      width: fit-content;
+    &-info {
+        .item {
+            padding: 14px 16px;
+
+            .text {
+                display: none;
+            }
+
+            &.active {
+                .text {
+                    display: flex;
+                }
+            }
+        }
     }
-  }
+}
+
+.list-row {
+    > .content {
+        .separator {
+            font-size: 16px;
+            border-left-width: 2px;
+            height: 16px;
+        }
+        > .icon, .scrollable > .icon {
+            font-size: 24px;
+
+            &.sm {
+                font-size: 18px;
+            }
+        }
+        .row-icon {
+            margin: 0;
+            width: 32px;
+            height: 32px;
+            font-size: 16px;
+
+            .badge {
+                right: 0;
+                bottom: -2px;
+                width: 16px;
+                height: 16px;
+                padding-top: 5px;
+            }
+        }
+        > .list-col {
+            &.md-fit {
+                width: fit-content;
+            }
+        }
+    }
+    &.timeline {
+        &:after {
+            width: 22px;
+            height: 22px;
+            font-size: 18px;
+            outline-width: 1px;
+        }
+
+        &:before {
+            right: 35px;
+        }
+    }
 }

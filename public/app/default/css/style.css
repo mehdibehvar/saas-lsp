@@ -10464,7 +10464,7 @@ a.badge {
     --theme-border: var(--secondary-30);
     --theme-color: var(--secondary-30);
     --theme-bg: white;
-    --icon: "\ea4c"; }
+    --icon: "\eadc"; }
     .list-row.timeline:before, .list-row.timeline:after {
       position: absolute;
       content: '';
@@ -10490,7 +10490,8 @@ a.badge {
       font-family: 'sl-icon' !important;
       content: var(--icon);
       color: var(--theme-color);
-      background: var(--theme-bg); }
+      background: var(--theme-bg);
+      font-size: 25px; }
     .list-row.timeline:first-of-type:before {
       top: 50%; }
     .list-row.timeline:last-of-type:before {
@@ -10499,7 +10500,7 @@ a.badge {
       --theme-border: var(--success-70);
       --theme-color: var(--success);
       --theme-bg: var(--success-10);
-      --icon: "\ea4a"; }
+      --icon: "\e961"; }
 
 .list-row-simple {
   background: var(--secondary-3);
@@ -11119,6 +11120,7 @@ table {
     border: var(--spinner-border) solid transparent;
     border-top-color: var(--spinner-color);
     border-left-color: var(--spinner-color);
+    border-bottom-color: var(--spinner-color);
     animation: spinner .45s linear infinite; }
   [class^="spinner-"].sm, [class*=" spinner-"].sm {
     --spinner-size: 14px;
@@ -11526,13 +11528,13 @@ table {
     position: absolute;
     top: 0; }
   .funnel:before {
-    border-width: 0 8rem var(--funnel-height) 0;
-    border-right-color: transparent;
-    left: 0; }
-  .funnel:after {
     border-width: 0 0 var(--funnel-height) 8rem;
     border-left-color: transparent;
     right: 0; }
+  .funnel:after {
+    border-width: 0 8rem var(--funnel-height) 0;
+    border-right-color: transparent;
+    left: 0; }
   .funnel > * {
     padding: 0 1.5rem;
     height: 25%;
@@ -11556,30 +11558,35 @@ table {
       --bg-hover: var(--bg);
       --bg-focus: var(--bg);
       --color-hover: var(--color);
-      --color-focus: var(--color); }
+      --color-focus: var(--color);
+      opacity: 0;
+      visibility: hidden; }
       .funnel > * .cta:hover {
         outline-color: rgba(255, 255, 255, 0.4); }
       .funnel > * .cta:focus {
         outline-color: rgba(255, 255, 255, 0.1); }
+    .funnel > *:hover .cta {
+      opacity: 1;
+      visibility: visible; }
     .funnel > *:nth-child(1) {
       background-color: rgba(148, 165, 178, var(--opacity)); }
       .funnel > *:nth-child(1) .cta {
-        left: 0;
+        right: 0;
         --bg: rgb(102, 127, 145); }
     .funnel > *:nth-child(2) {
       background-color: rgba(195, 169, 246, var(--opacity)); }
       .funnel > *:nth-child(2) .cta {
-        left: 30px;
+        right: 30px;
         --bg: rgb(149, 121, 204); }
     .funnel > *:nth-child(3) {
       background-color: rgba(127, 193, 242, var(--opacity)); }
       .funnel > *:nth-child(3) .cta {
-        left: 60px;
+        right: 60px;
         --bg: rgb(91, 159, 210); }
     .funnel > *:nth-child(4) {
       background-color: rgba(129, 235, 187, var(--opacity)); }
       .funnel > *:nth-child(4) .cta {
-        left: 90px;
+        right: 90px;
         --bg: rgb(94, 199, 151); }
 
 .section-cta, .section-cta * {
@@ -11895,7 +11902,21 @@ table {
     --icon-size: 27px; }
   .t-title.md {
     font-size: 17px !important;
-    --icon-size: 22px; } }
+    --icon-size: 22px; }
+
+  .funnel {
+    --funnel-height: 20rem;
+    gap: 2px; }
+    .funnel > * .cta {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(0.8) translateX(4px) translateY(4px); }
+    .funnel > * .title {
+      font-size: 16px;
+      line-height: 25px; }
+    .funnel > * .subtitle {
+      font-size: 14px;
+      line-height: 20px; } }
 @media (max-width: 767.98px) {
   .avatar.lg {
     width: 24px;
@@ -11965,6 +11986,13 @@ table {
       padding-top: 5px; }
   .list-row > .content > .list-col.md-fit {
     width: fit-content; }
+  .list-row.timeline:after {
+    width: 22px;
+    height: 22px;
+    font-size: 18px;
+    outline-width: 1px; }
+  .list-row.timeline:before {
+    right: 35px; }
 
   .dropdown .menu {
     padding: 4px 0;

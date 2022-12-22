@@ -22,14 +22,14 @@
         top: 0;
     }
     &:before {
-        border-width: 0 8rem var(--funnel-height) 0;
-        border-right-color: transparent;
-        left: 0;
-    }
-    &:after {
         border-width: 0 0 var(--funnel-height) 8rem;
         border-left-color: transparent;
         right: 0;
+    }
+    &:after {
+        border-width: 0 8rem var(--funnel-height) 0;
+        border-right-color: transparent;
+        left: 0;
     }
     > * {
         padding: 0 1.5rem;
@@ -60,6 +60,8 @@
             --bg-focus: var(--bg);
             --color-hover: var(--color);
             --color-focus: var(--color);
+            opacity: 0;
+            visibility: hidden;
             &:hover{
                 outline-color: rgba(255,255,255,.4);
             }
@@ -67,31 +69,37 @@
                 outline-color: rgba(255,255,255,.1);
             }
         }
+        &:hover{
+            .cta{
+                opacity: 1;
+                visibility: visible;
+            }
+        }
         &:nth-child(1) {
             background-color: rgba(148, 165, 178,var(--opacity));
             .cta{
-                left: 0;
+                right: 0;
                 --bg: rgb(102, 127, 145);
             }
         }
         &:nth-child(2) {
             background-color: rgba(195, 169, 246,var(--opacity));
             .cta{
-                left: 30px;
+                right: 30px;
                 --bg: rgb(149, 121, 204);
             }
         }
         &:nth-child(3) {
             background-color: rgba(127, 193, 242,var(--opacity));
             .cta{
-                left: 60px;
+                right: 60px;
                 --bg: rgb(91, 159, 210);
             }
         }
         &:nth-child(4) {
             background-color: rgba(129, 235, 187,var(--opacity));
             .cta{
-                left: 90px;
+                right: 90px;
                 --bg: rgb(94, 199, 151);
             }
         }
