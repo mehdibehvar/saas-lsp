@@ -2,9 +2,6 @@
 
 namespace Modules\BPM\Enums;
 
-use Modules\BPM\Jobs\TaskEnteredToTheWorkflowState;
-use Modules\BPM\Jobs\TaskExitsFromTheWorkflowState;
-
 enum WorkflowStateEventType: int
 {
     case WhenTaskEntersToTheCurrentState = 1;
@@ -19,14 +16,6 @@ enum WorkflowStateEventType: int
             self::WhenSubTaskIsCreatedInTheCurrentState => 'ایجاد subtask در این مرحله',
             self::WhenTaskExitsFromTheCurrentState => 'خروج تسک از این مرحله',
             self::WhenWaitForMatches => 'مچ شدن wait for',
-        };
-    }
-
-    public function jobClass()
-    {
-        return match ($this) {
-            self::WhenTaskEntersToTheCurrentState => TaskEnteredToTheWorkflowState::class,
-            self::WhenTaskExitsFromTheCurrentState => TaskExitsFromTheWorkflowState::class,
         };
     }
 }

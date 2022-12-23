@@ -18,9 +18,11 @@ use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\SuccessProbability;
 use Modules\BPM\Enums\TaskPriority;
+use Modules\BPM\Enums\WorkflowStateActionType;
 use Modules\BPM\Enums\WorkflowStateEventType;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Listeners\ActionDispatcher;
+use Modules\BPM\Processors\TaskActionsProcessor;
 use Modules\LMS\Entities\Product;
 
 /**
@@ -315,28 +317,13 @@ class Task extends Model
             ->first();
     }
 
-    public function runExitTaskAction()
+    public function runTaskWorkflowStateActions()
     {
         $actions = $this->workflowState()->first()->actions;
+        $taskActionsProcessor = new TaskActionsProcessor($this);
         foreach ($actions as $action) {
-            if ($action['event'] == WorkflowStateEventType::WhenTaskExitsFromTheCurrentState->value) {
-                $job = new (WorkflowStateEventType::WhenTaskExitsFromTheCurrentState->jobClass())($this);
-
-                $job::dispatch($this);
-            }
-        }
-    }
-
-    public function runEntranceTaskAction()
-    {
-        $actions = $this->workflowState()->first()->actions;
-
-        foreach ($actions as $action) {
-            if ($action['event'] == WorkflowStateEventType::WhenTaskEntersToTheCurrentState->value) {
-                $job = new (WorkflowStateEventType::WhenTaskEntersToTheCurrentState->jobClass())($this);
-
-                $job::dispatch($this);
-            }
+            $methodName = ucfirst(WorkflowStateActionType::from($action['action'])->name);
+            $taskActionsProcessor->{$methodName}($action);
         }
     }
 

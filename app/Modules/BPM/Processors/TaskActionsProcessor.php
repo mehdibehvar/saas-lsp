@@ -3,7 +3,6 @@
 namespace Modules\BPM\Processors;
 
 use App\Core\NotificationTemplate\Entities\NotificationTemplate;
-use Core\User\Entities\User;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Enums\WorkflowStateActionType;
 use Modules\BPM\Notifications\BPMEmailNotification;
@@ -23,7 +22,7 @@ class TaskActionsProcessor
 
         $job = new (WorkflowStateActionType::from($action['action'])->jobClass())($user, $notification);
 
-        $job::dispatch();
+        $job::dispatch($user, $notification);
     }
 
     public function sendEmail(array $action)
@@ -58,9 +57,9 @@ class TaskActionsProcessor
     private function findUser(string $sendTo)
     {
         if ($sendTo == 'owner') {
-            return User::find($this->task->owner);
+            return $this->task->owner;
         } else {
-            return User::find($this->task->creator);
+            return $this->task->creator;
         }
     }
 }

@@ -33,7 +33,7 @@ class NotificationService implements Notification
 
     private function findProvider(): Notification
     {
-        $notificationProvider = "Core\\Notification\\{$this->notificationServiceType->value}\\{$this->notificationServiceType->value}";
+        $notificationProvider = "App\\Services\\Notification\\{$this->notificationServiceType->value}\\{$this->notificationServiceType->value}";
         if (!class_exists($notificationProvider)) {
             throw new \InvalidArgumentException('Notification Service does not exist');
         }

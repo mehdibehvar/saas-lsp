@@ -172,12 +172,14 @@ class TaskController extends Controller
             $task->subDeadline(Carbon::now()->subSeconds($workflowState->timeout));
         }
 
-        $task->runExitTaskAction();
+        //If there is any actions before changing to new workflow state
+        $task->runTaskWorkflowStateActions();
 
         $task->current_state_deadline = $workflowState->timeout;
         $task->save();
 
-        $task->runEntranceTaskAction();
+        //If there is any actions after changing to new workflow state
+        $task->runTaskWorkflowStateActions();
 
         return JsonResponse::success(sprintf("وضعیت %s به %s تغییر پیدا کرد.", $task->workflow->name_fa, $workflowState->name_fa));
     }

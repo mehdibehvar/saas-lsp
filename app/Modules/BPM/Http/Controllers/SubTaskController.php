@@ -47,7 +47,7 @@ class SubTaskController extends Controller
                 $this->applyPaymentPlan($user, $newSubTaskDTO->getPlanId());
             }
 
-            ActionDispatcher::Run($task, WorkflowStateEventType::WhenSubTaskIsCreatedInTheCurrentState);
+            $task->runTaskWorkflowStateActions();
         } catch (BusinessException $exception) {
             return JsonResponse::forbidden($exception->getMessage());
         }

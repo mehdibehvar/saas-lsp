@@ -2,7 +2,7 @@
 
 namespace Modules\BPM\Jobs;
 
-use App\Services\Facades\NotificationService;
+use App\Services\Notification\Facades\NotificationService;
 use App\Services\Notification\NotificationServiceType;
 use Core\User\Entities\User;
 use Illuminate\Bus\Queueable;
@@ -11,7 +11,6 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
-use Modules\BPM\Entities\Task;
 
 //implements ShouldQueue
 class SendSms
