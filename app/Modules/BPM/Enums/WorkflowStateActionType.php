@@ -2,6 +2,7 @@
 
 namespace Modules\BPM\Enums;
 
+use Modules\BPM\Jobs\SendEmail;
 use Modules\BPM\Jobs\SendSms;
 
 enum WorkflowStateActionType: int
@@ -27,6 +28,7 @@ enum WorkflowStateActionType: int
     {
         return match ($this) {
             self::SendSms => SendSms::class,
+            self::SendEmail => SendEmail::class,
         };
     }
 }
