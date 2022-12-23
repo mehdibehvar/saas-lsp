@@ -18,6 +18,7 @@ use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\SuccessProbability;
 use Modules\BPM\Enums\TaskPriority;
+use Modules\BPM\Enums\WorkflowStateEventType;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Listeners\ActionDispatcher;
 use Modules\LMS\Entities\Product;
@@ -297,6 +298,45 @@ class Task extends Model
             $this->deadline = Carbon::now()->subSeconds($datetime->secondsUntilEndOfDay());
         } else {
             $this->deadline = Carbon::parse($this->attributes['deadline'])->sub($datetime);
+        }
+    }
+
+    public function nextWorkflowState(): WorkflowState
+    {
+        return $this->workflow->states()
+            ->where('position_status', '>', $this->workflowState()->first()->position_status)
+            ->first();
+    }
+
+    public function preWorkflowState(): WorkflowState
+    {
+        return $this->workflow->states()
+            ->where('position_status', '<', $this->workflowState()->first()->position_status)
+            ->first();
+    }
+
+    public function runExitTaskAction()
+    {
+        $actions = $this->workflowState()->first()->actions;
+        foreach ($actions as $action) {
+            if ($action['event'] == WorkflowStateEventType::WhenTaskExitsFromTheCurrentState->value) {
+                $job = new (WorkflowStateEventType::WhenTaskExitsFromTheCurrentState->jobClass())($this);
+
+                $job::dispatch($this);
+            }
+        }
+    }
+
+    public function runEntranceTaskAction()
+    {
+        $actions = $this->workflowState()->first()->actions;
+
+        foreach ($actions as $action) {
+            if ($action['event'] == WorkflowStateEventType::WhenTaskEntersToTheCurrentState->value) {
+                $job = new (WorkflowStateEventType::WhenTaskEntersToTheCurrentState->jobClass())($this);
+
+                $job::dispatch($this);
+            }
         }
     }
 

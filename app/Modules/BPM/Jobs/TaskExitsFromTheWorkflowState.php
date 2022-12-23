@@ -2,8 +2,6 @@
 
 namespace Modules\BPM\Jobs;
 
-use App\Core\NotificationTemplate\Entities\NotificationTemplate;
-use Core\User\Entities\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Queue\InteractsWithQueue;
@@ -39,7 +37,8 @@ class TaskExitsFromTheWorkflowState
 
         $taskActionsProcessors = new TaskActionsProcessor($this->task);
         foreach ($actions as $action) {
-            $taskActionsProcessors->{lcfirst(WorkflowStateActionType::from($action['action'])->name)}($action);
+            $methodName = lcfirst(WorkflowStateActionType::from($action['action'])->name);
+            $taskActionsProcessors->{$methodName}($action);
         }
     }
 }

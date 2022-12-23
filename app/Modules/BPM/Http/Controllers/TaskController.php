@@ -16,11 +16,9 @@ use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\Source;
-use Modules\BPM\Enums\WorkflowStateEventType;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Exception\Business\TaskApplicationException;
 use Modules\BPM\Http\Filters\TasksFilter;
-use Modules\BPM\Listeners\ActionDispatcher;
 use Modules\BPM\Processors\TransferTasksProcessor;
 use Modules\BPM\Validators\Tasks\CreateTaskValidator;
 use Modules\BPM\Validators\Tasks\TransferTasksValidator;
@@ -174,38 +172,13 @@ class TaskController extends Controller
             $task->subDeadline(Carbon::now()->subSeconds($workflowState->timeout));
         }
 
-        $this->runExitTaskAction($task);
+        $task->runExitTaskAction();
 
         $task->current_state_deadline = $workflowState->timeout;
         $task->save();
 
-        $this->runEntranceTaskAction($task);
+        $task->runEntranceTaskAction();
 
         return JsonResponse::success(sprintf("وضعیت %s به %s تغییر پیدا کرد.", $task->workflow->name_fa, $workflowState->name_fa));
-    }
-
-    private function runExitTaskAction(Task $task)
-    {
-        $actions = $task->workflowState()->first()->actions;
-        foreach ($actions as $action) {
-            if ($action['event'] == WorkflowStateEventType::WhenTaskExitsFromTheCurrentState->value) {
-                $job = new (WorkflowStateEventType::WhenTaskExitsFromTheCurrentState->jobClass())($task);
-
-                $job::dispatch($task);
-            }
-        }
-    }
-
-    private function runEntranceTaskAction(Task $task)
-    {
-        $actions = $task->workflowState()->first()->actions;
-
-        foreach ($actions as $action) {
-            if ($action['event'] == WorkflowStateEventType::WhenTaskEntersToTheCurrentState->value) {
-                $job = new (WorkflowStateEventType::WhenTaskEntersToTheCurrentState->jobClass());
-
-                $job::dispatch($task);
-            }
-        }
     }
 }

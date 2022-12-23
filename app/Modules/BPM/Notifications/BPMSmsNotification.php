@@ -2,6 +2,8 @@
 
 namespace Modules\BPM\Notifications;
 
+use App\Core\NotificationTemplate\Entities\NotificationTemplate;
+use Core\User\Entities\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -16,7 +18,7 @@ class BPMSmsNotification extends Notification
      *
      * @return void
      */
-    public function __construct()
+    public function __construct(private User $user, NotificationTemplate $notificationTemplate)
     {
         //
     }
