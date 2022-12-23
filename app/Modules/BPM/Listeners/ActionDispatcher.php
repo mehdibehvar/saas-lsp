@@ -3,15 +3,12 @@
 namespace Modules\BPM\Listeners;
 
 use Modules\BPM\Entities\Task;
+use Modules\BPM\Enums\WorkflowStateEventType;
 
 class ActionDispatcher
 {
-    public static function Run(Task $task)
+    public static function Run(Task $task, WorkflowStateEventType $workflowStateEventType)
     {
-        $actions = $task->workflowState()->first()->actions;
-        foreach ($actions as $action)
-        {
-            $action->dispatch();
-        }
+        (new ($workflowStateEventType->jobClass()))::dispatch($task);
     }
 }

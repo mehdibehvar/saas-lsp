@@ -14,7 +14,9 @@ use Modules\BPM\DTOs\NewSubTaskDTO;
 use Modules\BPM\Entities\SubTask;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Enums\FailureReason;
+use Modules\BPM\Enums\WorkflowStateEventType;
 use Modules\BPM\Exception\Business\TaskApplicationException;
+use Modules\BPM\Listeners\ActionDispatcher;
 use Modules\BPM\Validators\Tasks\CreateSubTaskValidator;
 
 class SubTaskController extends Controller
@@ -45,6 +47,7 @@ class SubTaskController extends Controller
                 $this->applyPaymentPlan($user, $newSubTaskDTO->getPlanId());
             }
 
+            ActionDispatcher::Run($task, WorkflowStateEventType::WhenSubTaskIsCreatedInTheCurrentState);
         } catch (BusinessException $exception) {
             return JsonResponse::forbidden($exception->getMessage());
         }
