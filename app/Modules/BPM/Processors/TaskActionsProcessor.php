@@ -7,7 +7,7 @@ use Core\User\Entities\User;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Enums\WorkflowStateActionType;
 
-class TaskActionsProcessors
+class TaskActionsProcessor
 {
     public function __construct(private Task $task)
     {

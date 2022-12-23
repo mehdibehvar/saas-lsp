@@ -11,7 +11,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Enums\WorkflowStateActionType;
-use Modules\BPM\Processors\TaskActionsProcessors;
+use Modules\BPM\Processors\TaskActionsProcessor;
 
 //implements ShouldQueue
 class TaskExitsFromTheWorkflowState
@@ -37,7 +37,7 @@ class TaskExitsFromTheWorkflowState
     {
         $actions = $this->task->workflowState()->first()->actions;
 
-        $taskActionsProcessors = new TaskActionsProcessors($this->task);
+        $taskActionsProcessors = new TaskActionsProcessor($this->task);
         foreach ($actions as $action) {
             $taskActionsProcessors->{lcfirst(WorkflowStateActionType::from($action['action'])->name)}($action);
         }
