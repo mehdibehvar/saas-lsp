@@ -1,8 +1,6 @@
 <form class="col-lg-9" method="post" action="{{ route('bpm.workflow.state.save', $workflow->id) }}">
- {{--   @csrf
-    @if($errors->any())
-        @dd($errors->all());
-        @endif--}}
+    @csrf
+    @if($errors->any()) @dd($errors->all()) @endif
     <div class="row align-items-center padding bg-secondary-3">
         <div class="col-md-4">
             <div class="input">
@@ -77,7 +75,7 @@
         <div class="col-12">
             <div class="line-separator">
                 اقدامک‌ها
-                <span class="badge-secondary-light sm me-auto"><?=PERSIAN_NUMBER(rand(1,40)).' مورد'?></span>
+                <span class="badge-secondary-light sm me-auto">{{ $workflow->states_actions_count_in_persian }} مورد</span>
             </div>
         </div>
         <div class="list-row-simple collapse collapsed m-0">
@@ -85,27 +83,40 @@
                 <div class="col-md-6">
                     <div class="input-group">
                         <label>ایونت</label>
-                        <select name="" id="" class="select-js-process-steps-event"></select>
+                        <select name="event" id="" class="select-js-process-steps-event">
+                            @foreach($workflowStateEventsType as $event)
+                                <option value="{{ $event->value }}">{{ $event->toPersian() }}</option>
+                            @endforeach
+                        </select>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="input-group">
                         <label>اقدامک</label>
-                        <select name="" id="" class="select-js-process-steps-step"></select>
+                        <select name="action" id="" class="select-js-process-steps-step">
+                            @foreach($workflowStateActionsType as $action)
+                                <option value="{{ $action->value }}">{{ $action->toPersian() }}</option>
+                            @endforeach
+                        </select>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="input-group">
                         <label>تمپلیت</label>
-                        <select name="" id="" class="select-js-process-steps-template"></select>
+                        <select name="template" id="" class="select-js-process-steps-template">
+                            @foreach($notificationTemplates as $template)
+                                <option value="{{ $template->id }}">{{ $template->event_fa }}</option>
+                            @endforeach
+                        </select>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="input-group">
                         <label>ارسال به</label>
-                        <select name="" id="" class="select-js-full">
-                            <option value="1">creator</option>
-                            <option value="2">writer</option>
+                        <select name="send-to" id="" class="select-js-full">
+                            @foreach($workflowStateEventSendTo as $sendTo)
+                                <option value="{{ $sendTo->value }}">{{ $sendTo->toPersian() }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
@@ -129,7 +140,9 @@
                     </div>
                 </div>
             </div>
-            <?php for ($i = 1; $i <= 2; $i++): ?>
+            <?php for ($i = 1;
+                       $i <= 2;
+                       $i++): ?>
             <div class="list-row type-text hover-action">
                 <div class="content">
                     <div class="list-col sm">
