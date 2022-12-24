@@ -10887,10 +10887,13 @@ textarea {
 input[type='range'] {
   direction: ltr; }
 
-.color-check {
+input[type='radio'].color-check {
   height: 46px !important;
   width: 46px !important;
-  background: var(--bg); }
+  background: var(--bg) !important;
+  border-color: var(--bg) !important;
+  border-radius: 4px !important;
+  background-image: none !important; }
 
 .list {
   display: -webkit-flex;
