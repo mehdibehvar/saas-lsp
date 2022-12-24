@@ -485,9 +485,9 @@ function routes()
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('accounting-setting')]
         ),
         "پایگاه دانش سازمان" => array(
-            ["icon" => "", "title" => "پایگاه دانش", "url" => route('okb.list')],
-            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('okb.reports')],
-            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('okb.setting')]
+            ["icon" => "", "title" => "پایگاه دانش", "url" => route('okb-topic-list')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('okb-reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('okb-setting')]
         ),
         "منابع انسانی" => array(
             ["icon" => "", "title" => "چارت سازمانی", "url" => route('hr-organizational-chart-list')],

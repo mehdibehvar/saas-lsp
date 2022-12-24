@@ -1,0 +1,30 @@
+@extends('app.default.layout.base')
+@section('title', 'پشتیبانی | '.FAKER('question'))
+@section('content')
+    <div class="dash-content p-stable">
+        <section class="parent pb-5">
+            <div class="row d-lg-none">
+                <div class="col-12 d-inline-flex justify-content-between">
+                    <a href="#form" class="btn-primary">
+                        ارسال دیدگاه
+                        <i class="si-arrow-corner-ccw-lb-r"></i>
+                    </a>
+                    <button class="drawer-section-btn" style="border-color: white">
+                        سایدبار
+                        <i class="si-menu-r"></i>
+                    </button>
+                </div>
+            </div>
+            @relativeInclude('partials._single-replay')
+            @relativeInclude('partials._single-timeline')
+            <div class="line-separator transparent pe-md-5 me-lg-4 me-md-2" id="form">
+                ارسال دیدگاه
+            </div>
+            @relativeInclude('partials._single-form-add-replay')
+        </section>
+        @relativeInclude('partials._single-sticky-section')
+    </div>
+@endsection
+@section('footer')
+    @include('AppScript::quill-editor-multiple')
+@endsection
