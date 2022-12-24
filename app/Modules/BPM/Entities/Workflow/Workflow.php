@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Modules\BPM\Database\Factories\WorkflowFactory;
-use Modules\BPM\Processors\ReportGenerator;
 
 /**
  * @property-read int $id
@@ -110,13 +109,6 @@ class Workflow extends Model
 
     public function getReportsAttribute(): array
     {
-        $reportsAsArray = json_decode($this->attributes['reports'], true);
-
-        $reports = [];
-        foreach ($reportsAsArray as $report) {
-            $reports[] = new ReportGenerator($report);
-        }
-
-        return $reports;
+        return json_decode($this->attributes['reports'], true);
     }
 }

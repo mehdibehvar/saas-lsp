@@ -1,31 +1,26 @@
 <?php
 
-namespace Modules\BPM\Processors;
+namespace Modules\BPM\Services\ReportGenerator;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 
-class ReportGenerator
+class ReportData
 {
     public function __construct(private array $reportData)
     {
     }
 
-    public function generate()
+    public function type()
     {
-        dd($this->buildData());
+        return $this->reportData['type'];
     }
 
-    public function labels(): array
-    {
-        return [];
-    }
-
-    private function buildData()
+    public function buildData()
     {
         $query = $this->entity();
 
-        $query->select($this->fields(), DB::raw("{$this->reportData['function']}(*)"));
+        $query->select($this->fields(), DB::raw("{$this->reportData['function']}({$this->groupBy()})"));
 
         return $query->get()->groupBy(function ($data) {
             if ($this->reportData['value_grouping'] == 'daily') {
@@ -44,13 +39,8 @@ class ReportGenerator
                 return \Carbon\Carbon::parse($data->created_at)->format('Y');
             }
         })->groupBy(function ($data) {
-            return $this->reportData['group_by'];
+            return $this->groupBy();
         });
-    }
-
-    private function type()
-    {
-        return $this->reportData['type'];
     }
 
     private function entity(): Builder

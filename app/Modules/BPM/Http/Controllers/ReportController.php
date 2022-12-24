@@ -6,7 +6,7 @@ use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Processors\ReportGenerator;
+use Modules\BPM\Services\ReportGenerator\Charts\Bar;
 use Modules\BPM\Validators\Workflow\CreateReportValidator;
 
 class ReportController extends Controller
@@ -23,10 +23,9 @@ class ReportController extends Controller
 
     public function getReport(Request $request, Workflow $workflow)
     {
-
-        /** @var ReportGenerator $report*/
         $report = $workflow->reports;
 
-        dd($report[0]->generate());
+        $barChart = Bar::reportData($report[0]);
+        dd($barChart->chartData());
     }
 }
