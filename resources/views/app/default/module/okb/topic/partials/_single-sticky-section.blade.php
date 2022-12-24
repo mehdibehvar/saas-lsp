@@ -16,7 +16,7 @@
                 </div>
             </div>
         </section>
-        <section class="mt-4">
+        <section>
             <div class="header">
                 <span class="title text-secondary-50">لیست تاپیک‌های مرتبط</span>
             </div>
