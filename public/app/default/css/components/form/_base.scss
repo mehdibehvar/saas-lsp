@@ -363,7 +363,7 @@ input[type='range']{
     direction: ltr;
 }
 .color-check{
-    height: 46px;
-    width: 46px;
+    height: 46px !important;
+    width: 46px !important;
     background: var(--bg);
 }
