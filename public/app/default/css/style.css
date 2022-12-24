@@ -10887,6 +10887,11 @@ textarea {
 input[type='range'] {
   direction: ltr; }
 
+.color-check {
+  height: 46px;
+  width: 46px;
+  background: var(--bg); }
+
 .list {
   display: -webkit-flex;
   display: flex;

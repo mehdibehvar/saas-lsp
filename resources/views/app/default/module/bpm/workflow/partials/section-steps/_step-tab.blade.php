@@ -8,7 +8,7 @@
                 <label>نام فارسی</label>
             </div>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="input ltr">
                 <input type="text" name="name_en">
                 <label>slug</label>
@@ -21,11 +21,8 @@
                         class="select-js-process-steps-icon"></select>
             </div>
         </div>
-        <div class="col-md-1">
-            <div class="input ltr">
-                <input type="color" name="color" class="ltr">
-                <label>color</label>
-            </div>
+        <div class="col-12">
+            <input type="radio" name="color" class="color-check" value="#000000" style="--bg: #000000">
         </div>
         <div class="col-md-4">
             <div class="input-group">
