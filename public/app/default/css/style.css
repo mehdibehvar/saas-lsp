@@ -10893,7 +10893,13 @@ input[type='radio'].color-check {
   background: var(--bg) !important;
   border-color: var(--bg) !important;
   border-radius: 4px !important;
-  background-image: none !important; }
+  background-size: 0;
+  background-image: url("../img/form_checkbox.svg") !important;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  background-repeat: no-repeat;
+  background-position: center; }
+  input[type='radio'].color-check:checked {
+    background-size: 100%; }
 
 .list {
   display: -webkit-flex;
