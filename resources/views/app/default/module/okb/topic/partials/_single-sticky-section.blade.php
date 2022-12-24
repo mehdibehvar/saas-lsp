@@ -1,5 +1,6 @@
 <section class="md h-fit transparent drawer-section">
     <section class="transparent sticky-top drawer-section">
+        <a href="#form" class="btn-primary w-100 d-none d-lg-inline-flex">ارسال پاسخ جدید</a>
         <section class="padding">
             <div class="section-cta">
                 <div class="footer">
@@ -15,7 +16,6 @@
                 </div>
             </div>
         </section>
-        <a href="#form" class="btn-primary w-100 d-none d-lg-inline-flex">ارسال نظر</a>
         <section class="mt-4">
             <div class="header">
                 <span class="title">

@@ -6,7 +6,7 @@
             <div class="row d-lg-none">
                 <div class="col-12 d-inline-flex justify-content-between">
                     <a href="#form" class="btn-primary">
-                        ارسال دیدگاه
+                        ارسال پاسخ جدید
                         <i class="si-arrow-corner-ccw-lb-r"></i>
                     </a>
                     <button class="drawer-section-btn" style="border-color: white">
@@ -18,7 +18,7 @@
             @relativeInclude('partials._single-replay')
             @relativeInclude('partials._single-timeline')
             <div class="line-separator transparent pe-md-5 me-lg-4 me-md-2" id="form">
-                ارسال دیدگاه
+                ارسال پاسخ جدید
             </div>
             @relativeInclude('partials._single-form-add-replay')
         </section>
