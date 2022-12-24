@@ -54,17 +54,14 @@ $('.collapse-btn').click(function (){
 
 
 //Like Button
-let i = 1;
 $('.like-btn').click(function (){
-    let countNum = $(this).find('.count');
+    let message = $(this).find('.message');
     let bubble = $(this).find('.bubble');
 
-    countNum.addClass("count-motion");
+    message.addClass("message-motion");
     bubble.addClass("bubble-motion");
-    i++;
-    countNum.text(i);
     setTimeout(() => {
-        countNum.removeClass("count-motion");
+        message.removeClass("message-motion");
         bubble.removeClass("bubble-motion");
     }, 800);
 });

@@ -120,7 +120,7 @@ $pink: #f65c8a;
             transform: scale(0.6);
         }
     }
-    .count {
+    .message {
         position: absolute;
         font-size: 14px;
         font-weight: 700;
@@ -131,9 +131,12 @@ $pink: #f65c8a;
         line-height: 12px;
         transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         z-index: -1;
+        width: max-content;
+        transform: scale(.4);
+        overflow: hidden;
     }
-    .count-motion {
-        transform: translatey(calc((100% + 14px) * -1));
+    .message-motion {
+        transform: scale(1) translatey(calc((100% + 14px) * -1));
     }
     .bubble {
         opacity: 1;

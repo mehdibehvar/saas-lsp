@@ -11419,7 +11419,7 @@ table {
     color: #f65c8a; }
   .like-btn:active .icon {
     transform: scale(0.6); }
-  .like-btn .count {
+  .like-btn .message {
     position: absolute;
     font-size: 14px;
     font-weight: 700;
@@ -11429,9 +11429,12 @@ table {
     border-radius: 24px;
     line-height: 12px;
     transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    z-index: -1; }
-  .like-btn .count-motion {
-    transform: translatey(calc((100% + 14px) * -1)); }
+    z-index: -1;
+    width: max-content;
+    transform: scale(0.4);
+    overflow: hidden; }
+  .like-btn .message-motion {
+    transform: scale(1) translatey(calc((100% + 14px) * -1)); }
   .like-btn .bubble {
     opacity: 1;
     z-index: -99;

@@ -12,8 +12,8 @@
         <p>چرا outline از باکس مدل محسوب نمیشه؟</p>
         <p>و اینکه اگه بخوام بوردر دقیقا به طور متقارن ضخامتش بیشتر بشه ینی دقیقا وسط بوردر بیفته رو مرز باکس</p>
         <p>پراپرتی اون رو نتونستم پیدا کنم ممنون میشم برام درموردش بگین</p></div>
-    <div class="row justify-content-between align-items-end">
-        <div class="col-lg-7 d-inline-flex align-items-center">
+    <div class="row justify-content-between align-items-center">
+        <div class="col-xl-7 col-lg-6 col-sm-6 d-inline-flex align-items-center">
             @include('AppComponent::like')
             <div class="avatar-stack me-3">
                 @for($f=0;$f<rand(1,6);$f++)
@@ -22,7 +22,7 @@
                 <span>{{ PERSIAN_NUMBER(rand(1,100)) }}</span>
             </div>
         </div>
-        <div class="col-lg-4 col-sm-5 col-7 me-auto">
+        <div class="col-xl-4 col-lg-6 col-sm-5 col-7 me-auto">
             <div class="badge-info">
                 <div class="avatar">
                     <img class="avatar" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}">

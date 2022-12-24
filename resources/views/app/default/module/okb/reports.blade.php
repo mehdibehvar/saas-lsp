@@ -12,7 +12,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="content">
+                <div class="content padding">
                     <div class="row pt-0 pt-md-4">
                         <div class="col-xl-8 col-lg-7 pe-0 pe-md-5">
                             <div class="list-row py-2">
