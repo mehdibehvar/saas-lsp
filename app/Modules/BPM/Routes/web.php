@@ -6,6 +6,7 @@ use Modules\BPM\Http\Controllers\TaskController;
 use Modules\BPM\Http\Controllers\ReportController;
 use Modules\BPM\Http\Controllers\SettingController;
 use Modules\BPM\Http\Controllers\SubTaskController;
+use Modules\BPM\Http\Controllers\WorkflowStateController;
 
 Route::prefix('app/bpm/task')->middleware('auth')->group(function () {
     Route::get('list', [TaskController::class, 'myTasks'])->name('bpm.task.list');
@@ -24,7 +25,12 @@ Route::prefix('app/bpm/workflow')->middleware('auth')->group(function () {
     Route::get('add', [WorkflowController::class, 'addForm'])->name('bpm.workflow.add-form');
     Route::post('add', [WorkflowController::class, 'save'])->name('bpm.workflow.save');
     Route::get('{workflow:id}/edit', [WorkflowController::class, 'editForm'])->name('bpm.workflow.edit');
-    Route::post('{workflow:id}/state', [WorkflowController::class, 'saveWorkflowState'])->name('bpm.workflow.state.save');
+});
+
+Route::prefix('app/bpm/workflow-state')->middleware('auth')->group(function () {
+    Route::get('{workflowState:id}', [WorkflowStateController::class, 'show'])->name('bpm.workflow.state.show');
+    Route::post('{workflow:id}/state', [WorkflowStateController::class, 'save'])->name('bpm.workflow.state.save');
+    Route::get('{workflowState:id}/add-action', [WorkflowStateController::class, 'addAction'])->name('bpm.workflow.state.action.save');
 });
 
 Route::prefix('app/bpm/vars')->middleware('auth')->group(function () {
