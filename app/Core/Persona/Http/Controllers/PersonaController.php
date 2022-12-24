@@ -52,15 +52,17 @@ class PersonaController
         $persona->name = $personaValidator->get('name');
         $persona->description = $personaValidator->get('description');
         $persona->is_active = $personaValidator->get('is_active') ? 1 : 0;
+        $persona->save();
 
         $fileData = json_decode($personaValidator->get('image'), true);
         $image = Attachment::new($fileData);
         if ($image) {
             $persona->image = $image->url ?? null;
-        }
+            $persona->save();
 
-        $persona->save();
-        $image && $persona->attachments()->sync($image);
+            $persona->attachments()->delete();
+            $persona->attachments()->sync($image);
+        }
 
         return JsonResponse::success('پرسونا با موفقیت ذخیره شد.');
     }
