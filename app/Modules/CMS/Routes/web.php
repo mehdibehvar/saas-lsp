@@ -3,7 +3,6 @@
 use Illuminate\Support\Facades\Route;
 use Modules\CMS\Http\Controllers\PostController;
 
-
 Route::prefix('app/cms/post')->name('cms.post.')->group(function () {
 
     Route::get('list', [PostController::class, 'list'])->name('list');
@@ -24,13 +23,6 @@ Route::prefix('app/cms')->name('cms.')->group(function () {
     Route::get('setting', function () {
         return app_view('module.cms.setting');
     })->name('setting');
-});
-
-
-Route::prefix('app/core/file-manager')->name('core.file.manager.')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.core.file-manager.list');
-    })->name('list');
 });
 
 Route::prefix('app/core/event')->name('core.event.')->group(function () {

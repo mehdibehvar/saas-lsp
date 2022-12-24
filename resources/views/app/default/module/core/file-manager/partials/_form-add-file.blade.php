@@ -1,25 +1,88 @@
-<form method="post" action="" class="list-row-simple collapse collapsed">
+<form method="post" action="{{ route('core.file.manager.add') }}" class="list-row-simple collapse collapsed ajax-form"
+      data-after-success="refresh" enctype="multipart/form-data">
+    @csrf
+    <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
+
     <input type="hidden" name="type" value="category">
     <div class="row align-items-center">
-        <div class="col-lg-8 col-md-6">
+        <div class="col-lg-5 col-md-5 col-6">
             <div class="input">
-                <input type="text" name="">
-                <label>نام فارسی</label>
+                <input type="text" name="title">
+                <label>عنوان</label>
             </div>
         </div>
-        <div class="col-lg-2 col-md-3 col-6">
-            <label class="btn w-100" for="file3">
+        <div class="col-lg-5 col-md-5 col-6">
+            <label class="btn w-100 position-relative" for="file">
                 <i class="si-paperclip-r"></i> پیوست
-                <input type="file" name="file" id="file3" class="d-none">
+                <input type="file" name="file" id="file" class="d-none">
             </label>
         </div>
-        <div class="col-lg-2 col-md-3 col-6">
+        <div class="col-lg-2 col-md-2 col-6">
             <button class="w-100 btn-success" type="submit">شروع آپلود</button>
         </div>
         <div class="col-12">
-            <div class="progress">
-                <div class="progress-bar" style="--bg:var(--primary);width: 74%">در حال آپلود</div>
-            </div>
+            <div class="ajax-response"></div>
         </div>
     </div>
 </form>
+
+<style>
+    .upload-progress {
+        width: 100%;
+        position: absolute;
+        height: 46px;
+        background-color: #fff;
+    }
+
+    .upload-progress .progress-percent {
+        position: absolute;
+        width: 100%;
+        height: 46px;
+        text-align: center;
+        line-height: 46px;
+        z-index: 9;
+    }
+
+    .upload-progress .progress {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 46px;
+    }
+
+</style>
+
+@section('footer')
+    <script src="<?= app_asset_url('js/plugins/just-validate/just-validate.min.js') ?>"></script>
+    <script>
+        const validation = new window.JustValidate('.ajax-form');
+        validation
+            .addField('input[name=title]', [
+                {
+                    rule: 'required',
+                    errorMessage: 'نام پرسونا را وارد کنید.',
+                },
+                {
+                    rule: 'maxLength',
+                    value: 250,
+                    errorMessage: 'نام بسیار طولانی است.',
+                },
+            ])
+            .addField('input[name=image]', [
+                {
+                    rule: 'files',
+                    value: {
+                        files: {
+                            types: ['image/jpeg', 'image/svg+xml', 'image/png', 'image/webp',
+                                'image/gif', 'application/pdf', 'application/octet-stream', 'application/zip'],
+                            // Bytes => 1000B == 1KB
+                            maxSize: 1024 * 1000,
+                            minSize: 1 * 1000,
+                        },
+                    },
+                    errorMessage: 'فایل معتبر نمی باشد.',
+                },
+            ])
+    </script>
+@endsection

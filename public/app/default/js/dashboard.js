@@ -1,5 +1,5 @@
 const $ = window.jQuery || window.$
-const UPLOAD_URL = 'http://188.40.174.181/';
+const UPLOAD_URL = 'http://uploader.localhost/';
 
 $(document).ready(function ($) {
     $(document).on('click', '[data-ajax]', function (e) {
@@ -84,7 +84,7 @@ $(document).ready(function ($) {
         });
         ajaxForm.onFailedFileUpload(function (error) {
             let response = JSON.parse(error.response),
-                msg = error.name+' به دلیل '+'" '+response.message+' "'+' آپلود نشد.';
+                msg = error.name + ' به دلیل ' + '" ' + response.message + ' "' + ' آپلود نشد.';
             ajaxForm.responseWrapper.addClass('text-danger').html(msg)
         });
         ajaxForm.afterFileUpload(function () {
@@ -262,7 +262,7 @@ class Attachment {
     }
 
     appendProgressBar() {
-        const inputFile = this.form.find('input[name='+this.fileName+"]");
+        const inputFile = this.form.find('input[name=' + this.fileName + "]");
         inputFile.after(this.generateProgressBar());
         this.progressBar = this.form.find(`#progress_bar_${this.ID} .progress-bar`);
         this.progressBarPercent = this.form.find(`#progress_bar_percent_${this.ID}`);
@@ -318,9 +318,14 @@ class FileUploader {
     upload(url, file, form, headers = {}) {
         const _this = this;
         this.formData.append('file', file);
-        this.formData.append('api_key', form.find('input[name=api_key]').val());
-        this.formData.append('entity_type', form.find('input[name=entity_type]').val() ?? null);
-        this.formData.append('entity_id', form.find('input[name=entity_id]').val() ?? null);
+        let apiKey = form.find('input[name=api_key]').val() ?? null,
+            entityType = form.find('input[name=entity_type]').val() ?? null,
+            entityId = form.find('input[name=entity_id]').val() ?? null;
+
+        apiKey && this.formData.append('api_key', apiKey);
+        entityType && this.formData.append('entity_type', entityType);
+        entityId && this.formData.append('entity_id', entityId);
+
         this.ajaxRequest = $.ajax({
             url,
             headers,
@@ -365,56 +370,56 @@ const Utils = {
 };
 
 
-$('.sidebar-toggle').click(function (){
-   $('body').toggleClass('sidebar-expanded');
+$('.sidebar-toggle').click(function () {
+    $('body').toggleClass('sidebar-expanded');
 });
 
 const navbar_search = $('.navbar-search');
 const navbar_search_input = $('.navbar-search input');
-$(navbar_search_input).focus(function (){
-   navbar_search.addClass('focus');
+$(navbar_search_input).focus(function () {
+    navbar_search.addClass('focus');
 });
 
 
-$('.dropdown').click(function (){
-   $(this).toggleClass('show');
+$('.dropdown').click(function () {
+    $(this).toggleClass('show');
 });
 
-$('.accordions .accordion .label').click(function (){
-   $(this).closest('.accordion').toggleClass('expanded');
-   $('.accordions .accordion').not($(this).closest('.accordion')).removeClass('expanded');
+$('.accordions .accordion .label').click(function () {
+    $(this).closest('.accordion').toggleClass('expanded');
+    $('.accordions .accordion').not($(this).closest('.accordion')).removeClass('expanded');
 });
-$('.search-box .search-btn').click(function (){
-   $(this).closest('.search-box').addClass('active');
-   $(this).closest('.search-box').find('input').focus();
+$('.search-box .search-btn').click(function () {
+    $(this).closest('.search-box').addClass('active');
+    $(this).closest('.search-box').find('input').focus();
 });
-$('.search-box .close-btn').click(function (){
-   $(this).closest('.search-box').removeClass('active');
+$('.search-box .close-btn').click(function () {
+    $(this).closest('.search-box').removeClass('active');
 });
-$('.filter-btn').click(function (){
-   $('.filter-content').toggleClass('d-none');
+$('.filter-btn').click(function () {
+    $('.filter-content').toggleClass('d-none');
 });
-$('.drawer-section-btn').click(function (){
-   $('.drawer-section').toggleClass('active');
-});
-
-$('.input input,.input textarea').focus(function (){
-   $(this).closest('.input').addClass('focus');
-}).focusout(function (){
-   if ($(this).val() == '') {
-      $(this).closest('.input').removeClass('focus');
-      $(this).closest('.input').removeClass('not_empty');
-   }
-});
-$(document).ready(function(){
-   $('.input input,.input textarea').each(function() {
-      if ($(this).val() != '') {
-         $(this).closest('.input').addClass('not_empty');
-      }
-   });
-
+$('.drawer-section-btn').click(function () {
+    $('.drawer-section').toggleClass('active');
 });
 
-$('.collapse-btn').click(function (){
-   $(this).closest('.collapse').toggleClass('collapsed');
+$('.input input,.input textarea').focus(function () {
+    $(this).closest('.input').addClass('focus');
+}).focusout(function () {
+    if ($(this).val() == '') {
+        $(this).closest('.input').removeClass('focus');
+        $(this).closest('.input').removeClass('not_empty');
+    }
+});
+$(document).ready(function () {
+    $('.input input,.input textarea').each(function () {
+        if ($(this).val() != '') {
+            $(this).closest('.input').addClass('not_empty');
+        }
+    });
+
+});
+
+$('.collapse-btn').click(function () {
+    $(this).closest('.collapse').toggleClass('collapsed');
 });

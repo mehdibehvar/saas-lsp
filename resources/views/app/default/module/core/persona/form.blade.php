@@ -32,7 +32,7 @@
                                 <div class="col-12">
                                     <div class="input-group">
                                         <label>{!! isset($persona->image) ? '<img style="height:60%" src="'.Storage::url($persona->image).'" alt="'.$persona->name.'" />' : 'تصویر' !!}</label>
-                                        <label class="btn primary full" for="file-image">
+                                        <label class="btn primary full position-relative" for="file-image">
                                             <i class="si-user-circle"></i>انتخاب تصویر پروفایل <span class="d-none d-sm-inline-flex"> پرسونا</span>
                                             <input type="file" name="image" id="file-image" class="d-none">
                                         </label>
@@ -65,18 +65,14 @@
         </section>
     </div>
     <style>
-        .input-group label {
-            position: relative;
-        }
-
-        .input-group .upload-progress {
+        .upload-progress {
             width: 100%;
             position: absolute;
             height: 46px;
             background-color: #fff;
         }
 
-        .input-group .upload-progress .progress-percent {
+        .upload-progress .progress-percent {
             position: absolute;
             width: 100%;
             height: 46px;
@@ -85,7 +81,7 @@
             z-index: 9;
         }
 
-        .input-group .upload-progress .progress {
+        .upload-progress .progress {
             position: absolute;
             top: 0;
             left: 0;

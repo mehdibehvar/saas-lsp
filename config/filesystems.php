@@ -41,7 +41,7 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => 'http://188.40.174.181/s/',
+            'url' => 'http://uploader.localhost/s/',
             'visibility' => 'public',
             'throw' => false,
         ],
