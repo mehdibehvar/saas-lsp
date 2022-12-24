@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Facades;
+namespace App\Services\Notification\Facades;
 
 use App\Services\Notification\NotificationServiceType;
 use Core\User\Entities\User;

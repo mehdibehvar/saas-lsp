@@ -4,7 +4,7 @@ namespace Modules\BPM\Validators\Tasks;
 
 use Core\Contracts\EntityValidator;
 use Illuminate\Support\Carbon;
-use Modules\BPM\Enums\ActionType;
+use Modules\BPM\Enums\WorkflowStateActionType;
 use Modules\BPM\Enums\EntranceChannelType;
 use Modules\BPM\Enums\TaskPriority;
 

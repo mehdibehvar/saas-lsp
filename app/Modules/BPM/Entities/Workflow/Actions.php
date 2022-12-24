@@ -14,7 +14,7 @@ final class Actions
         $this->event = $action['event'];
         $this->action = $action['action'];
         $this->template = $action['template'];
-        $this->sendTo = $action['sendTo'];
+        $this->sendTo = $action['send-to'];
     }
 
     public function dispatch(): void

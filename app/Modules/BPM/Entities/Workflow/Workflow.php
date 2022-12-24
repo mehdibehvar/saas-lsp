@@ -92,4 +92,15 @@ class Workflow extends Model
     {
         return ceil($this->attributes['timeout'] / 3600);
     }
+
+    public function getStatesActionsCountInPersianAttribute(): string
+    {
+        $states = $this->states()->get();
+        $allStatesActionsCount = 0;
+        foreach ($states as $state) {
+            $allStatesActionsCount += count($state->actions);
+        }
+
+        return Lang::toPersian($allStatesActionsCount);
+    }
 }
