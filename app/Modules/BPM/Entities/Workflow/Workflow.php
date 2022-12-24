@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Modules\BPM\Database\Factories\WorkflowFactory;
+use Modules\BPM\Processors\ReportGenerator;
 
 /**
  * @property-read int $id
@@ -15,6 +16,9 @@ use Modules\BPM\Database\Factories\WorkflowFactory;
  * @property-read string $name_fa
  * @property-read Properties[] $properties
  * @property-read AllowedRoles[] $allowed_roles
+ * @property-read array $allowed_initiators
+ * @property-read array $var
+ * @property-read array $reports
  * @property-read int $created_by
  * @property-read Carbon $timeout
  * @property-read Carbon $created_at
@@ -102,5 +106,17 @@ class Workflow extends Model
         }
 
         return Lang::toPersian($allStatesActionsCount);
+    }
+
+    public function getReportsAttribute(): array
+    {
+        $reportsAsArray = json_decode($this->attributes['reports'], true);
+
+        $reports = [];
+        foreach ($reportsAsArray as $report) {
+            $reports[] = new ReportGenerator($report);
+        }
+
+        return $reports;
     }
 }
