@@ -18,18 +18,20 @@
         </section>
         <section class="mt-4">
             <div class="header">
-                <span class="title">
-                    لیست تاپیک‌های مرتبط
-                </span>
+                <span class="title text-secondary-50">لیست تاپیک‌های مرتبط</span>
             </div>
-            <div class="list padding-x padding-bottom">
-                @for($i=1;$i < 6; $i++)
-                    <a href="#">
-                        <i class="icon si-chart-bar-r"></i>
-                        <span class="truncate">{{ FAKER('article') }}</span>
-                    </a>
-                @endfor
+            <div class="content">
+                <div class="list hoverable-list p-sm">
+                    @for($i=1;$i < 6; $i++)
+                        <a href="#">
+                            <i class="icon si-chart-bar-r"></i>
+                            <span>{{ FAKER('article') }}</span>
+                        </a>
+                    @endfor
+                </div>
             </div>
         </section>
+
+
     </section>
 </section>
