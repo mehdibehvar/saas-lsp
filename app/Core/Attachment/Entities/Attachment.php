@@ -13,8 +13,8 @@ use Illuminate\Support\Facades\Storage;
  * @property int id
  * @property AttachmentType type
  * @property string title
- * @property string item_spot_id
- * @property string item_kavimo_id
+ * @property string stream_service
+ * @property string stream_id
  * @property string url
  * @property int size
  * @property int duration
@@ -32,24 +32,22 @@ class Attachment extends Model
         'type' => AttachmentType::class,
     ];
 
-    // Find App\Services\Attachment\Exceptions\UnableToUploadException class.
-    public static function new(?UploadedFile $attachment, $title, $currentUserId, $type = AttachmentType::ATTACHMENT, $folder = null, $fileName = null)
+    // TODO: remove default user id.
+    public static function new(?array $attachment)
     {
         if (! $attachment) {
             return;
         }
-        $path = self::generateFilePath($folder);
-
-        // store attachment file.
-        $uri = $attachment->store($path);
-
+        $type = strtoupper($attachment['type']);
         $attachmentObj = new self;
-        $attachmentObj->title = $title;
-        $attachmentObj->url = $uri;
-        $attachmentObj->size = $attachment->getSize();
-        $attachmentObj->duration = self::getVideoDuration($path);
-        $attachmentObj->type = $type;
-        $attachmentObj->created_by = $currentUserId;
+        $attachmentObj->title = $attachment['name'];
+        $attachmentObj->url = $attachment['uri'];
+        $attachmentObj->size = $attachment['size'] ?? 0;
+        $attachmentObj->duration = $attachment['duration'];
+        $attachmentObj->stream_service = $attachment['stream_service'];
+        $attachmentObj->stream_id = $attachment['stream_id'];
+        $attachmentObj->type = AttachmentType::getTypeByName($type);
+        $attachmentObj->created_by = $attachment['user_id'] ?? (auth()->id() ?? 1);
         $attachmentObj->save();
 
         return $attachmentObj;
@@ -60,15 +58,6 @@ class Attachment extends Model
         $baseFolder = now()->format('Y/m/d');
 
         return $folder ? "$folder/$baseFolder" : "$baseFolder";
-    }
-
-    private static function getVideoDuration(string $path)
-    {
-        $file = Storage::path($path);
-        $getID3 = new \getID3;
-        $analyze = $getID3->analyze($file);
-
-        return $analyze['playtime_seconds'] ?? null;
     }
 
     public function isMainVideo(): bool

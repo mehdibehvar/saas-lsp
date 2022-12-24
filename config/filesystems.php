@@ -15,6 +15,8 @@ return [
 
     'default' => env('FILESYSTEM_DISK', 'public'),
 
+    'jwt_secret' => 'LSibA',
+
     /*
     |--------------------------------------------------------------------------
     | Filesystem Disks
@@ -39,7 +41,7 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => env('APP_URL') . '/storage',
+            'url' => 'http://188.40.174.181/s/',
             'visibility' => 'public',
             'throw' => false,
         ],

@@ -11,7 +11,7 @@
                     </div>
                 </div>
             </div>
-            <form class="content ajax-form" method="post" action="">
+            <form class="content" method="post" action="">
                 @csrf
                 <div class="row padding-x">
                     <div class="col-lg-8 pe-lg-5 pe-4">
