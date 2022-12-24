@@ -1,3 +1,4 @@
+@charset "UTF-8";
 html, body {
   width: 100%; }
 
@@ -11380,7 +11381,6 @@ table {
     height: 34px !important;
     object-fit: cover;
     margin-left: -10px;
-    background-color: var(--success);
     display: -webkit-flex;
     display: flex;
     align-items: center;
@@ -11390,15 +11390,16 @@ table {
     font-weight: 600;
     color: white; }
     .avatar-stack > *:not(img) {
-      padding: 3px 8px 0;
-      border-radius: 16px !important;
+      color: #f65c8a;
+      padding: 3px 8px 0 24px;
+      border-radius: 0 !important;
+      border: none;
       width: fit-content !important; }
       .avatar-stack > *:not(img):after {
         position: relative;
-        font-family: 'sl-icon' !important;
-        content: "\ea21";
-        font-size: 18px;
-        margin-top: calc(3px / 2 * -1); }
+        top: 1px;
+        content: "لایک";
+        font-size: 12px; }
 
 .like-btn {
   position: relative;
