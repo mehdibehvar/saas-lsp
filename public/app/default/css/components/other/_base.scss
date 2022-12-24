@@ -60,21 +60,16 @@ $pink: #f65c8a;
         align-items: center;
         justify-content: center;
         gap: 4px;
-        font-size: 14px;
-        font-weight: 600;
+        font-size: 12px;
+        font-weight: 400;
         color: white;
         &:not(img){
-            color: $pink;
-            padding: 3px 8px 0 24px;
+            color: var(--secondary-70);
+            direction: ltr;
+            padding: 5px 8px 0 15px;
             border-radius: 0 !important;
             border: none;
             width: fit-content !important;
-            &:after{
-                position: relative;
-                top: 1px;
-                content: "لایک";
-                font-size: 12px;
-            }
         }
     }
 }

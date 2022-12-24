@@ -15,7 +15,7 @@
                                                 @for($f=0;$f<rand(1,6);$f++)
                                     <img class="mt-0" src="{{ app_asset_url('img/demo/avatar/'.FAKER('avatar')) }}" alt="">
                                 @endfor
-                                                <span>{{ PERSIAN_NUMBER(rand(1,100000)) }}</span>
+                                                <span>{{ rand(1,100000).' Likes' }}</span>
                                             </span>
                         </span>
         <div class="list-col ltr md-fit">
