@@ -44,7 +44,7 @@ class ReportData
         return $foundLabel;
     }
 
-    public function getValueFromVar(string $modelAndColumn)
+    private function getValueFromVar(string $modelAndColumn)
     {
         [$model, $column] = explode('->', $modelAndColumn);
 
@@ -59,8 +59,8 @@ class ReportData
     private function fields(): string
     {
         $fields = explode(',', $this->reportData['field']);
-
         $selectRaw = '';
+
         foreach ($fields as $key => $field) {
             $newField = $this->addFieldWithoutParentheses($fields, $key, $field);
             if (!empty($newField)) {
@@ -90,21 +90,31 @@ class ReportData
 
     private function addFieldWithoutParentheses(array $fields, mixed $key, string $field): string
     {
-        if (array_key_last($fields) == $key and !str_contains($field, ')') or str_contains($field, '(')) {
+        if (str_contains($field, ')') or str_contains($field, '(')) {
+            return '';
+        }
+        if (array_key_last($fields) == $key) {
             return "$field";
         }
-        if (!str_contains($field, ')') or str_contains($field, '(')) {
-            return "$field, ";
-        }
 
-        return '';
+        return "$field, ";
     }
 
     public function addFieldWithParentheses(array $fields, mixed $key, string $field): string
     {
+        if (str_contains($field, ':') and array_key_last($fields) == $key) {
+            [$column, $jsonKey] = explode(':', substr($field, strpos($field, '(') + 1, -1));
+            $aggregateFunction = substr($field, 0, strpos($field, '('));
+            return '' . $aggregateFunction . '(JSON_EXTRACT(' . $column . ', "$.' . $jsonKey . '")) as ' . $jsonKey . '';
+        }
+        if(str_contains($field, ':') and array_key_last($fields) != $key){
+            [$column, $jsonKey] = explode(':', substr($field, strpos($field, '(') + 1, -1));
+            $aggregateFunction = substr($field, 0, strpos($field, '('));
+            return '' . $aggregateFunction . '(JSON_EXTRACT(' . $column . ', "$.' . $jsonKey . '")) as ' . $jsonKey . ', ';
+        }
+
         if (array_key_last($fields) == $key) {
             return sprintf("%s as %s", $field, substr($field, strpos($field, '(') + 1, -1));
-
         } else {
             return sprintf("%s as %s, ", $field, substr($field, strpos($field, '(') + 1, -1));
         }

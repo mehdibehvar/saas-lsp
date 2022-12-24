@@ -12,9 +12,7 @@ class Bar extends Chart
     public function chartData(): array
     {
         $this->chartData = $this->reportData->buildData();
-
-        dd( $this->reportData->labels());
-        return $data;
+        dd($this->chartData);
     }
 
     public function labels(): array
