@@ -23,6 +23,14 @@
         </div>
         <div class="col-12">
             <input type="radio" name="color" class="color-check" value="#000000" style="--bg: #000000">
+            <input type="radio" name="color" class="color-check" value="#000000" style="--bg: #000000">
+            <input type="radio" name="color" class="color-check" value="#000000" style="--bg: #000000">
+            <input type="radio" name="color" class="color-check" value="#000000" style="--bg: #000000">
+            <input type="radio" name="color" class="color-check" value="#000000" style="--bg: #000000">
+            <input type="radio" name="color" class="color-check" value="#000000" style="--bg: #000000">
+            <input type="radio" name="color" class="color-check" value="#000000" style="--bg: #000000">
+            <input type="radio" name="color" class="color-check" value="#000000" style="--bg: #000000">
+            <input type="radio" name="color" class="color-check" value="#000000" style="--bg: #000000">
         </div>
         <div class="col-md-4">
             <div class="input-group">
