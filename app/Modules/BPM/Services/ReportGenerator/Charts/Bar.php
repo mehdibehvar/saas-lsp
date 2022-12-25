@@ -11,9 +11,6 @@ class Bar extends Chart
     {
         $chartData = $this->reportData->buildData();
 
-        return [
-            'data' => $chartData,
-            'labels' => $this->reportData->labels(),
-        ];
+        dd($chartData);
     }
 }
