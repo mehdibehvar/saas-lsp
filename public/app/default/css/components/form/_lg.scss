@@ -27,5 +27,7 @@ input[type='radio'].color-check{
     height: 40px !important;
     width: 40px !important;
     background-position: 9px 10px !important;
-    background-size: 60% !important;
+    &:checked{
+        background-size: 60% !important;
+    }
 }
