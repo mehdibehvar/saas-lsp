@@ -60,10 +60,10 @@
                                 </div>
                                 <img class="lg">
                                 <div class="list-col md">
-                                    <span class="title">بارگذاری‌شده در</span>
+                                    <span class="title">مربوط به</span>
                                 </div>
                                 <div class="list-col align-items-center sm">
-                                    <span class="title">نظرات</span>
+                                    <span class="title">حجم</span>
                                 </div>
                                 <div class="list-col align-items-end">
                                     <span class="title">اطلاعات</span>

@@ -7,8 +7,8 @@
             <img class="lg" src="{{ Storage::url($attachment->url) }}" alt="">
         @endif
         <div class="list-col flex-grow-1">
-            <a href="{{ Storage::url($attachment->url) }}" target="_blank" class="title text-primary-dark">{{ $attachment->title }}</a>
-            <span class="subtitle">{{ ceil($attachment->size / 1000) }}KB</span>
+            {{ $attachment->title }}
+            <span class="subtitle">{{ $attachment->base_name }}</span>
             <div class="options ha-show">
                 <a href="#" class="copy-text" data-value="{{ Storage::url($attachment->url) }}">
                     <i class="si-copy-r"></i>
@@ -22,22 +22,22 @@
         <div class="list-col md">
             @if($persona = $attachment->personas->first())
                 <a href="{{ route('core.persona.edit', $persona->id) }}" class="subtitle text-primary-dark">
-                    <span class="title">{{ $persona->name }}</span>
+                    <span class="title">پرسونا {{ $persona->name }}</span>
                 </a>
             @else
                 <span class="subtitle text-primary-dark">نامشخص</span>
             @endif
         </div>
         <div class="list-col sm align-items-center">
-            {{--            <a href="#" class="subtitle text-primary-dark">--}}
-            {{--                <a href="#" class="badge-message">1</a>--}}
-            {{--            </a>--}}
+            <span class="subtitle">
+                {{ ceil($attachment->size / 1000) }}KB
+                @if($attachment->duration), {{ $attachment->duration }}s @endif
+            </span>
         </div>
         <div class="list-col align-items-end">
-            {{--            <span class="subtitle"><?= FAKER('date') ?></span>--}}
-            <span class="subtitle"><?= verta($attachment->created_at)->format('Y-m-d') ?></span>
+            <span class="subtitle"><?= verta($attachment->created_at)->format('h:i:s Y-m-d') ?></span>
             @if($attachment->creator)
-                <a href="#" class="subtitle text-primary-dark">توسط: {{ $attachment->creator->display_name }}</a>
+                <a href="#" class="subtitle text-primary-dark">{{ $attachment->creator->display_name }}</a>
             @endif
         </div>
     </div>

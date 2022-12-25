@@ -56,7 +56,7 @@ class PersonaController
         $persona->save();
 
         $fileData = json_decode($personaValidator->get('image'), true);
-        $image = Attachment::new($fileData);
+        $image = Attachment::createOrUpdate($fileData, $persona->name);
         if ($image) {
             $persona->image = $image->url ?? null;
             $persona->save();

@@ -76,13 +76,6 @@
                 {
                     rule: 'files',
                     value: {
-                        required: true
-                    },
-                    errorMessage: 'فایل را وارد کنید.',
-                },
-                {
-                    rule: 'files',
-                    value: {
                         files: {
                             types: ['image/jpeg', 'image/svg+xml', 'image/png', 'image/webp',
                                 'image/gif', 'application/pdf', 'application/octet-stream', 'application/zip'],

@@ -38,14 +38,14 @@ class Attachment extends Model
     ];
 
     // TODO: remove default user id.
-    public static function createOrUpdate(?array $data, ?self $attachment = null)
+    public static function createOrUpdate(?array $data, $title, ?self $attachment = null)
     {
         if (! $data) {
             return;
         }
 
         $object = $attachment ?? new self;
-        $object->title = $data['name'];
+        $object->title = $title;
         $object->url = $data['uri'];
         $object->size = $data['size'] ?? 0;
         $object->duration = $data['duration'];
@@ -118,6 +118,11 @@ class Attachment extends Model
     public function getExtAttribute(): string
     {
         return File::extension($this->url);
+    }
+
+    public function getBaseNameAttribute(): string
+    {
+        return basename($this->url);
     }
 
     public function getFormattedSizeAttribute(): string

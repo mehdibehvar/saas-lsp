@@ -84,7 +84,7 @@ class TopicController
         $topic->created_at = now();
         $topic->save();
 
-        $attachment = Attachment::new($request->get('attachment'), 'فایل ضمیمه', $user->id);
+        $attachment = Attachment::createOrUpdate($request->get('attachment'), $topicValidator->get('title'));
         if ($attachment instanceof Attachment) {
             $topic->attachments()->save($attachment);
         }

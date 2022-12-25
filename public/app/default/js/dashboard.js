@@ -80,6 +80,7 @@ $(document).ready(function ($) {
             return false;
         }
         ajaxForm.beforeFilesUpload(function () {
+            ajaxForm.form.find('button[type=submit]').addClass('spinner-left');
             console.log('before files upload');
         });
         ajaxForm.onFailedFileUpload(function (error) {
@@ -91,6 +92,7 @@ $(document).ready(function ($) {
             console.log('after files upload');
         });
         ajaxForm.onSuccess(function (response) {
+            ajaxForm.form.find('button[type=submit]').removeClass('spinner-left');
             ajaxForm.responseWrapper.addClass('text-success').html(response.message)
             switch (ajaxForm.afterSuccessAction) {
                 case 'hide-modal':
@@ -184,7 +186,7 @@ class AjaxForm {
         this.responseWrapper
             .removeClass('text-success')
             .removeClass('text-danger')
-            .html('<span class="spinner-border spinner-border-sm text-primary align-middle"></span>');
+            .html('');
     }
 
     async uploadFiles() {
@@ -226,8 +228,9 @@ class AjaxForm {
             contentType: false,
             success: this.onSuccessHandler,
             error: function (response) {
+                _this.form.find('button[type=submit]').removeClass('spinner-left');
+                _this.responseWrapper.reset();
                 _this.responseWrapper.addClass('text-danger');
-                _this.responseWrapper.html('');
                 Utils.dumpErrors(_this.responseWrapper, response.responseJSON.message)
 
                 if (_this.form.is('[data-echo]') && _this.form.attr('data-echo') === 1) {
