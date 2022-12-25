@@ -16,5 +16,5 @@ abstract class Chart
 
     abstract public function chartData();
 
-    abstract public function labels();
+//    abstract public function labels();
 }

@@ -7,21 +7,13 @@ use Modules\BPM\Services\ReportGenerator\Chart;
 
 class Bar extends Chart
 {
-    private array $chartData = [];
-
     public function chartData(): array
     {
-        $this->chartData = $this->reportData->buildData();
-        dd($this->chartData);
-    }
+        $chartData = $this->reportData->buildData();
 
-    public function labels(): array
-    {
-        $labels = [];
-        foreach ($this->chartData as $data) {
-            $labels[] = Lang::toPersian(verta($data['date'])->format($this->reportData->valueGroupingAsPersianDateFormat()));
-        }
-
-        return $labels;
+        return [
+            'data' => $chartData,
+            'labels' => $this->reportData->labels(),
+        ];
     }
 }

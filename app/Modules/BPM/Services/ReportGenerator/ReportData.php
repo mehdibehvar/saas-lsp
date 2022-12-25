@@ -2,12 +2,13 @@
 
 namespace Modules\BPM\Services\ReportGenerator;
 
-use Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Builder;
+use App\Utilities\Lang;
 use Illuminate\Support\Facades\DB;
 
 class ReportData
 {
+    private array $finialData = [];
+
     public function __construct(private array $reportData)
     {
     }
@@ -22,10 +23,20 @@ class ReportData
         $data = DB::table(app($this->entity())->getTable())
             ->selectRaw($this->fields())
             ->groupBy($this->groupBy())
-            ->get()
-            ->toArray();
+            ->get();
 
-        return json_decode(json_encode($data), true);
+        $data->groupBy(function ($data) {
+            return match ($this->valueGrouping()) {
+                'daily' => \Carbon\Carbon::parse($data->created_at)->format('Y-m-d'),
+                'weekly' => \Carbon\Carbon::parse($data->created_at)->format('W'),
+                'monthly' => \Carbon\Carbon::parse($data->created_at)->format('F'),
+                'yearly' => \Carbon\Carbon::parse($data->created_at)->format('Y'),
+            };
+        });
+
+        $this->finialData = json_decode(json_encode($data), true);
+
+        return $this->flattenMultiDimensionalArray($this->finialData);
     }
 
     public function labels()
@@ -38,10 +49,22 @@ class ReportData
                 [$labelKey, $modelAndColumn] = explode('=', $label);
 
                 $foundLabel[] = $this->getValueFromVar($modelAndColumn);
+            } else {
+                $index = 0;
+                foreach ($this->finialData as $data) {
+                    $foundLabel[$index] = Lang::toPersian(verta($data['created_at'])->format($this->valueGroupingAsPersianDateFormat()));
+                    $index++;
+                }
             }
         }
 
         return $foundLabel;
+    }
+
+
+    private function valueGrouping(): ?string
+    {
+        return $this->reportData['value_grouping'];
     }
 
     private function getValueFromVar(string $modelAndColumn)
@@ -100,14 +123,14 @@ class ReportData
         return "$field, ";
     }
 
-    public function addFieldWithParentheses(array $fields, mixed $key, string $field): string
+    private function addFieldWithParentheses(array $fields, mixed $key, string $field): string
     {
         if (str_contains($field, ':') and array_key_last($fields) == $key) {
             [$column, $jsonKey] = explode(':', substr($field, strpos($field, '(') + 1, -1));
             $aggregateFunction = substr($field, 0, strpos($field, '('));
             return '' . $aggregateFunction . '(JSON_EXTRACT(' . $column . ', "$.' . $jsonKey . '")) as ' . $jsonKey . '';
         }
-        if(str_contains($field, ':') and array_key_last($fields) != $key){
+        if (str_contains($field, ':') and array_key_last($fields) != $key) {
             [$column, $jsonKey] = explode(':', substr($field, strpos($field, '(') + 1, -1));
             $aggregateFunction = substr($field, 0, strpos($field, '('));
             return '' . $aggregateFunction . '(JSON_EXTRACT(' . $column . ', "$.' . $jsonKey . '")) as ' . $jsonKey . ', ';
@@ -118,5 +141,22 @@ class ReportData
         } else {
             return sprintf("%s as %s, ", $field, substr($field, strpos($field, '(') + 1, -1));
         }
+    }
+
+    public function flattenMultiDimensionalArray(array $array): array
+    {
+        $flattenedArray = [];
+        $index = 0;
+        foreach ($array as $anotherArray) {
+            foreach ($anotherArray as $key => $value) {
+                if ($key == 'created_at') {
+                    continue;
+                }
+                $flattenedArray[$index] = $value;
+                $index++;
+            }
+        }
+
+        return $flattenedArray;
     }
 }
