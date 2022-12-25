@@ -18,6 +18,7 @@ class AttachmentController
         $attachments = (new AttachmentFilter)
             ->search($request->get('s'))
             ->type($request->get('type'))
+            ->latest()
             ->paginate($paginatePerPage);
 
         return WebResponse::appView('module.core.file-manager.list', compact('attachments'));
