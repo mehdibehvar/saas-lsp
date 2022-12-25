@@ -21,8 +21,8 @@
                         class="select-js-process-steps-icon"></select>
             </div>
         </div>
-        <div class="col-12 d-inline-flex align-items-center gap-2">
-            <label class="fw-700 ms-4">انتخاب رنگ</label>
+        <div class="col-12">
+            <label class="fw-700 ms-4 position-relative lh-1" style="top: -15px">انتخاب رنگ</label>
             <input type="radio" name="color" class="color-check" value="rgb(255, 255, 255)" style="--bg: rgb(255, 255, 255)">
             <input type="radio" name="color" class="color-check" value="rgb(233, 233, 233)" style="--bg: rgb(233, 233, 233)">
             <input type="radio" name="color" class="color-check" value="rgb(238,205,235)" style="--bg: rgb(238,205,235)">
