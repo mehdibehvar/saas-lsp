@@ -34,7 +34,7 @@
                                         @endforeach
                                     @else
                                         <div class="mt-4 col-12">
-                                        <div class="editor" name="answers[{{ $question->id }}]" placeholder="">{!! $answers[$question->id]['text'] ?? null !!}</div>
+                                            <textarea name="answers[{{ $question->id }}]" id="" cols="25" rows="4">{!! $answers[$question->id]['text'] ?? null !!}</textarea>
                                         </div>
                                     @endif
                                 </div>

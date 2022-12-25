@@ -132,9 +132,8 @@ $(document).ready(function ($) {
                 value = _this.attr('data-value'),
                 tempInput = document.createElement("input");
 
-            tempInput.setAttribute('type', 'hidden');
-            document.body.append(tempInput);
             tempInput.value = value;
+            document.body.querySelector('.dash-screen').append(tempInput);
             tempInput.select();
             document.execCommand("copy");
             tempInput.remove();
