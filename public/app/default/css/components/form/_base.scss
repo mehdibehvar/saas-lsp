@@ -372,9 +372,10 @@ input[type='radio'].color-check{
     background-image: url("../img/form_checkbox_black.svg") !important;
     transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
     background-repeat: no-repeat !important;
-    background-position: 8px 10px !important;
+    background-position: center center !important;
     &:checked{
-        background-size: 30px !important;
+        background-size: 24px !important;
+        background-position: 11px 13px !important;
     }
 }
 
