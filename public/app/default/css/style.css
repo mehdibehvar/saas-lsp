@@ -11978,7 +11978,8 @@ table {
   input[type='radio'].color-check {
     height: 40px !important;
     width: 40px !important;
-    background-position: 6px 8px !important; }
+    background-position: 9px 10px !important;
+    background-size: 60% !important; }
 
   .list > * {
     gap: 0 8px;
