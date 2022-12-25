@@ -2,12 +2,16 @@
 
 namespace Core\Attachment\Entities;
 
+use Core\Persona\Entities\Persona;
+use Core\User\Entities\User;
+use Exception;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Core\Attachment\Enums\AttachmentType;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 
 /**
  * @property int id
@@ -33,24 +37,24 @@ class Attachment extends Model
     ];
 
     // TODO: remove default user id.
-    public static function new(?array $attachment)
+    public static function createOrUpdate(?array $data, ?self $attachment = null)
     {
-        if (! $attachment) {
+        if (! $data) {
             return;
         }
-        $type = strtoupper($attachment['type']);
-        $attachmentObj = new self;
-        $attachmentObj->title = $attachment['name'];
-        $attachmentObj->url = $attachment['uri'];
-        $attachmentObj->size = $attachment['size'] ?? 0;
-        $attachmentObj->duration = $attachment['duration'];
-        $attachmentObj->stream_service = $attachment['stream_service'];
-        $attachmentObj->stream_id = $attachment['stream_id'];
-        $attachmentObj->type = AttachmentType::getTypeByName($type);
-        $attachmentObj->created_by = $attachment['user_id'] ?? (auth()->id() ?? 1);
-        $attachmentObj->save();
 
-        return $attachmentObj;
+        $object = $attachment ?? new self;
+        $object->title = $data['name'];
+        $object->url = $data['uri'];
+        $object->size = $data['size'] ?? 0;
+        $object->duration = $data['duration'];
+        $object->stream_service = $data['stream_service'];
+        $object->stream_id = $data['stream_id'];
+        $object->type = AttachmentType::getTypeByName(strtoupper($data['type']));
+        $object->created_by = $data['user_id'] ?? (auth()->id() ?? 1);
+        $object->save();
+
+        return $object;
     }
 
     private static function generateFilePath($folder): string
@@ -58,6 +62,21 @@ class Attachment extends Model
         $baseFolder = now()->format('Y/m/d');
 
         return $folder ? "$folder/$baseFolder" : "$baseFolder";
+    }
+
+    public function getRouteKeyName()
+    {
+        return 'id';
+    }
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function personas(): MorphToMany
+    {
+        return $this->morphedByMany(Persona::class, 'entity', 'entity_has_attachment');
     }
 
     public function isMainVideo(): bool

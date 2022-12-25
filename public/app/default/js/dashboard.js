@@ -124,6 +124,27 @@ $(document).ready(function ($) {
         ajaxForm.submit();
 
     });
+
+    $(document).on('click', '.copy-text', function (e) {
+        e.preventDefault();
+        try {
+            let _this = $(this),
+                value = _this.attr('data-value'),
+                tempInput = document.createElement("input");
+
+            tempInput.setAttribute('type', 'hidden');
+            document.body.append(tempInput);
+            tempInput.value = value;
+            tempInput.select();
+            document.execCommand("copy");
+            tempInput.remove();
+            _this.addClass("text-success");
+            setTimeout(function () {
+                _this.removeClass("text-success");
+            }, 1000)
+        } catch (e) {
+        }
+    });
 });
 
 class AjaxForm {
@@ -206,7 +227,10 @@ class AjaxForm {
             contentType: false,
             success: this.onSuccessHandler,
             error: function (response) {
-                _this.responseWrapper.addClass('text-danger').html(response.responseJSON.message);
+                _this.responseWrapper.addClass('text-danger');
+                _this.responseWrapper.html('');
+                Utils.dumpErrors(_this.responseWrapper, response.responseJSON.message)
+
                 if (_this.form.is('[data-echo]') && _this.form.attr('data-echo') === 1) {
                     _this.responseWrapper.html("<pre style='direction:ltr;text-align:left;unicode-bidi: embed;'>" + JSON.stringify(response.responseJSON) + '</pre>');
                 }
@@ -366,9 +390,27 @@ const Utils = {
             '(\\#[-a-z\\d_]*)?$', 'i'); // fragment locator
 
         return !!pattern.test(url);
+    },
+    dumpErrors: function (responseWrapper, error) {
+        if (error === undefined || error.message === null) {
+            responseWrapper.html('مشکلی رخ داده است، لطفا مجددا تلاش کنید.');
+        }
+        else if (error.constructor === "text".constructor) {
+            responseWrapper.html(error);
+        }
+        else if (error.constructor === ({}).constructor) {
+            let messages = Object.keys(error).map((key) => [Number(key), error[key]]);
+            messages.forEach(function (message) {
+                Utils.dumpErrors(responseWrapper, message);
+            })
+        }
+        else if (error.constructor === [].constructor) {
+            error.forEach(function (message) {
+                Utils.dumpErrors(responseWrapper, message);
+            })
+        }
     }
 };
-
 
 $('.sidebar-toggle').click(function () {
     $('body').toggleClass('sidebar-expanded');

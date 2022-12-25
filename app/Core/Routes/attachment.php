@@ -10,5 +10,13 @@ Route::prefix('app/core/file-manager')
             ->name('list');
 
         Route::post('add', [AttachmentController::class, 'createOrUpdate'])
-            ->name('add');
+            ->name('store');
+
+        Route::get('{attachment}/edit', [AttachmentController::class, 'edit'])
+            ->name('edit');
+        Route::post('{attachment}/update', [AttachmentController::class, 'createOrUpdate'])
+            ->name('update');
+
+        Route::post('{attachment}/delete', [AttachmentController::class, 'delete'])
+            ->name('delete');
     });

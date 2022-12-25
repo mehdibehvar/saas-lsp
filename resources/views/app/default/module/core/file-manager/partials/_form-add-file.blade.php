@@ -1,13 +1,16 @@
-<form method="post" action="{{ route('core.file.manager.add') }}" class="list-row-simple collapse collapsed ajax-form"
+<form method="post" action="{{ isset($attachment) ? route('core.file.manager.update', $attachment->id) : route('core.file.manager.store') }}"
+      class="list-row-simple collapse collapsed ajax-form pb-3"
       data-after-success="refresh" enctype="multipart/form-data">
     @csrf
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
+    @isset($attachment)
+        <input type="hidden" name="backurl" value="{{ route('core.file.manager.list') }}">
+    @endisset
 
-    <input type="hidden" name="type" value="category">
     <div class="row align-items-center">
         <div class="col-lg-5 col-md-5 col-6">
             <div class="input">
-                <input type="text" name="title">
+                <input type="text" name="title" value="{{ $attachment->title ?? '' }}">
                 <label>عنوان</label>
             </div>
         </div>
@@ -69,7 +72,11 @@
                     errorMessage: 'نام بسیار طولانی است.',
                 },
             ])
-            .addField('input[name=image]', [
+            .addField('input[name=file]', [
+                {
+                    rule: 'required',
+                    errorMessage: 'فایل را وارد کنید.',
+                },
                 {
                     rule: 'files',
                     value: {

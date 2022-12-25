@@ -1,0 +1,35 @@
+<?php
+
+namespace Core\Attachment\Http\Filters;
+
+use Core\Attachment\Entities\Attachment;
+use Core\Contracts\EntityFilter;
+use Illuminate\Database\Eloquent\Builder;
+
+class AttachmentFilter extends EntityFilter
+{
+    public function __construct()
+    {
+        $this->query = Attachment::query()
+            ->with(['personas', 'creator']);
+    }
+
+    public function type($type): static
+    {
+        $this->query->when($type, function (Builder $query) use ($type) {
+            $query->where('type', '=', (int) $type);
+        });
+
+        return $this;
+    }
+
+    public function search(string $searchKey = null): static
+    {
+        $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
+            $query->where('title', 'LIKE', "%$searchKey%")
+                ->orWhere('url', 'LIKE', "%$searchKey%");
+        });
+
+        return $this;
+    }
+}

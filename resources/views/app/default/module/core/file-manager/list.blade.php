@@ -14,11 +14,6 @@
             </div>
             <div class="content tab-content active">
                 <div class="row row-fix-m pb-2 pb-sm-4">
-                    <div class="col-xxl-1 col-md-2 col-sm-3 col-5">
-                        <a href="" class="btn-success sm w-100">
-                            افزودن
-                        </a>
-                    </div>
                     <div class="col-7 d-flex d-md-none me-auto ltr">
                         <button class="btn-circle sm si-filter-2 filter-btn"></button>
                     </div>
@@ -75,9 +70,9 @@
                                 </div>
                             </div>
                         </div>
-                        @for ($i = 1; $i <= 10; $i++)
+                        @foreach($attachments as $attachment)
                             @relativeInclude('partials._file-item')
-                        @endfor
+                        @endforeach
                     </div>
                 </div>
                 <div class="row row-fix-m">
