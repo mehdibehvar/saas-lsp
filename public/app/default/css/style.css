@@ -11320,7 +11320,8 @@ table {
     gap: 4px; }
     .workflow-states.vertical > * {
       padding: calc(var(--gutter) * .75) calc(var(--gutter) * 1.25);
-      gap: var(--gutter); }
+      gap: var(--gutter);
+      margin-right: 0; }
     .workflow-states.vertical i {
       font-size: calc(var(--gutter) * 1.25);
       color: var(--secondary);
