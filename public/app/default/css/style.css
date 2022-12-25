@@ -10894,12 +10894,13 @@ input[type='radio'].color-check {
   border-color: var(--bg) !important;
   border-radius: 4px !important;
   background-size: 0 !important;
-  background-image: url("../img/form_checkbox.svg") !important;
+  background-image: url("../img/form_checkbox_black.svg") !important;
   transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   background-repeat: no-repeat !important;
-  background-position: 8px 10px !important; }
+  background-position: 17px 21px !important; }
   input[type='radio'].color-check:checked {
-    background-size: 30px !important; }
+    background-size: 24px !important;
+    background-position: 11px 13px !important; }
 
 .list {
   display: -webkit-flex;
@@ -11977,9 +11978,10 @@ table {
 
   input[type='radio'].color-check {
     height: 40px !important;
-    width: 40px !important;
-    background-position: 9px 10px !important;
-    background-size: 60% !important; }
+    width: 40px !important; }
+    input[type='radio'].color-check:checked {
+      background-position: 11px 12px !important;
+      background-size: 52% !important; }
 
   .list > * {
     gap: 0 8px;
