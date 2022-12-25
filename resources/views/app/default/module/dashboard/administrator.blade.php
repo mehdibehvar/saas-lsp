@@ -295,7 +295,8 @@
     });
 </script>
 <script>
-    var data = [{
+    var data = @json($charts['scatter']['data'])
+   /* var data = [{
         x: 5,
         y: 4
     }, {
@@ -326,7 +327,7 @@
             x: 6,
             y: 12
 
-        }];
+        }];*/
     new Chart(document.getElementById('myChart3'), {
         type: 'scatter',
         data: {
