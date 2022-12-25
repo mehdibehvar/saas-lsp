@@ -14,7 +14,5 @@ abstract class Chart
         return $chart;
     }
 
-    abstract public function chartData();
-
-//    abstract public function labels();
+    abstract public function build(): array;
 }

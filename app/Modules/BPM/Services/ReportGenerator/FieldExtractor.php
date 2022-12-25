@@ -9,6 +9,10 @@ class FieldExtractor
         $fields = explode(',', $field);
         $selectRaw = '';
 
+        if (!str_contains($field, 'id')) {
+            $selectRaw .= 'id, ';
+        }
+
         foreach ($fields as $key => $field) {
             $newField = $this->addFieldWithoutParentheses($fields, $key, $field);
             if (!empty($newField)) {
