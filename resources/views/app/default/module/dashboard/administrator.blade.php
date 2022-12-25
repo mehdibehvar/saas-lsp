@@ -139,7 +139,8 @@
             labels: @json($pieChart['labels']),
             datasets: [
                 {
-                    backgroundColor: ["#1273EB","#838C95","#FCA120"],
+                    // backgroundColor: ["#1273EB","#838C95","#FCA120"],
+                    backgroundColor: @json($pieChart['colors']),
                     data: @json($pieChart['data'])
                 }
             ]
@@ -205,7 +206,8 @@
             datasets: [
                 {
                     label: "تعداد فروش",
-                    backgroundColor: "#1273EB",
+                    // backgroundColor: "#1273EB",
+                    backgroundColor: @json($barChart['colors']),
                     data: @json($barChart['data'])
                     //borderSkipped: false,
                     //if enable top comment give you 4 corners border radius,

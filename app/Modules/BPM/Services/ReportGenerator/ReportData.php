@@ -35,27 +35,23 @@ class ReportData
         });
         $data = $data->toArray();
 
+        $this->finialData = json_decode(json_encode($data), true);
+
+        return [
+            'labels' => $this->labels($data),
+            'colors' => $this->randomColor(count($data)),
+            'data' => $this->flattenMultiDimensionalArray($this->finialData),
+        ];
+    }
+
+    private function labels($data): array
+    {
         $labels = [];
         foreach ($data as $task) {
             $labels[] = $this->labelGenerator->generateTest((array)$task, $this->reportData['label'], $this->reportData['value_grouping']);
         }
 
-        $this->finialData = json_decode(json_encode($data), true);
-
-        return [
-            'labels' => $labels,
-            'data' => $this->flattenMultiDimensionalArray($this->finialData),
-        ];
-    }
-
-    public function labels()
-    {
-//        return $this->labelGenerator->generate($this->finialData, $this->reportData['label'], $this->reportData['value_grouping']);
-    }
-
-    public function type()
-    {
-        return $this->reportData['type'];
+        return $labels;
     }
 
 
@@ -69,13 +65,12 @@ class ReportData
         return (new $this->reportData['entity'])::class;
     }
 
-
     private function groupBy()
     {
         return $this->reportData['group_by'];
     }
 
-    public function flattenMultiDimensionalArray(array $array): array
+    private function flattenMultiDimensionalArray(array $array): array
     {
         $flattenedArray = [];
         $index = 0;
@@ -90,5 +85,14 @@ class ReportData
         }
 
         return $flattenedArray;
+    }
+
+    private function randomColor(int $count): array
+    {
+        $colors = [];
+        foreach (range(1, $count) as $item) {
+            $colors[] = '#' . str_pad(dechex(mt_rand(0, 0xFFFFFF)), 6, '0', STR_PAD_LEFT);
+        }
+        return $colors;
     }
 }
