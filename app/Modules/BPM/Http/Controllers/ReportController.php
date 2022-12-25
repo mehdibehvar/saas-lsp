@@ -6,7 +6,6 @@ use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Services\ReportGenerator\Chart;
 use Modules\BPM\Services\ReportGenerator\Charts\Bar;
 use Modules\BPM\Services\ReportGenerator\Charts\Pie;
 use Modules\BPM\Validators\Workflow\CreateReportValidator;
@@ -28,7 +27,8 @@ class ReportController extends Controller
         $report = $workflow->reports;
 
         $pieChart = Pie::reportData($report[0])->build();
-//        $barChart =
-        return app_view('module.dashboard.administrator', compact('pieChart'));
+        $barChart = Bar::reportData($report[0])->build();
+
+        return app_view('module.dashboard.administrator', compact('pieChart', 'barChart'));
     }
 }

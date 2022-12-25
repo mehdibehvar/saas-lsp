@@ -201,22 +201,19 @@
     new Chart(document.getElementById("myChart2"), {
         type: 'bar',
         data: {
-            // labels: ["مرداد","شهریور","مهر", "آبان", "آذر", "دی"],
-            labels: @json($pieChart['labels']),
+            labels: @json($barChart['labels']),
             datasets: [
                 {
                     label: "تعداد فروش",
                     backgroundColor: "#1273EB",
-                    // data: [133,221,783,2478,554,578]
-                    data: @json($pieChart['data'])
+                    data: @json($barChart['data'])
                     //borderSkipped: false,
                     //if enable top comment give you 4 corners border radius,
 
                 }, {
                     label: "مبلغ فروش",
                     backgroundColor: "#838C95",
-                    // data: [408,547,675,734,211,2456]
-                    data: @json($pieChart['data'])
+                    data: @json($barChart['data'])
                     //borderSkipped: false,
                     //if enable top comment give you 4 corners border radius
                 },
