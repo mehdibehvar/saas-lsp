@@ -10897,7 +10897,7 @@ input[type='radio'].color-check {
   background-image: url("../img/form_checkbox.svg") !important;
   transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   background-repeat: no-repeat !important;
-  background-position: 8px 9px !important; }
+  background-position: 8px 10px !important; }
   input[type='radio'].color-check:checked {
     background-size: 30px !important; }
 
@@ -11974,6 +11974,11 @@ table {
   .input textarea {
     font-size: 14px;
     line-height: 25px !important; }
+
+  input[type='radio'].color-check {
+    height: 40px !important;
+    width: 40px !important;
+    background-position: 6px 8px !important; }
 
   .list > * {
     gap: 0 8px;
