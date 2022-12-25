@@ -10,7 +10,7 @@ class Bar extends Chart
     public function build(): array
     {
         $data = $this->reportData->buildData();
-        $data['colors'] = $data['colors'][rand(0, count($data['colors']) - 1)];
+        $data['bar']['colors'] = $data['bar']['colors'][rand(0, count($data['bar']['colors']) - 1)];
 
         return $data;
     }

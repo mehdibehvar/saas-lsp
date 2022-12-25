@@ -136,12 +136,11 @@
     new Chart(document.getElementById("myChart"), {
         type: 'doughnut',
         data: {
-            labels: @json($pieChart['labels']),
+            labels: @json($charts['pie']['labels']),
             datasets: [
                 {
-                    // backgroundColor: ["#1273EB","#838C95","#FCA120"],
-                    backgroundColor: @json($pieChart['colors']),
-                    data: @json($pieChart['data'])
+                    backgroundColor: @json($charts['pie']['colors']),
+                    data: @json($charts['pie']['data'])
                 }
             ]
         },
@@ -198,24 +197,26 @@
     });
 </script>
 <script>
+
+
     var delayed;
     new Chart(document.getElementById("myChart2"), {
         type: 'bar',
         data: {
-            labels: @json($barChart['labels']),
+            labels: @json($charts['bar']['labels']),
             datasets: [
                 {
                     label: "تعداد فروش",
                     // backgroundColor: "#1273EB",
-                    backgroundColor: @json($barChart['colors']),
-                    data: @json($barChart['data'])
+                    backgroundColor: @json($charts['bar']['colors']),
+                    data: @json($charts['bar']['data'])
                     //borderSkipped: false,
                     //if enable top comment give you 4 corners border radius,
 
                 }, {
                     label: "مبلغ فروش",
                     backgroundColor: "#838C95",
-                    data: @json($barChart['data'])
+                    data: @json($charts['bar']['data'])
                     //borderSkipped: false,
                     //if enable top comment give you 4 corners border radius
                 },

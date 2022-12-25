@@ -24,11 +24,17 @@ class ReportController extends Controller
 
     public function getReport(Request $request, Workflow $workflow)
     {
-        $report = $workflow->reports;
+        $reports = $workflow->reports;
 
-        $pieChart = Pie::reportData($report[0])->build();
-        $barChart = Bar::reportData($report[0])->build();
+        $charts = [];
 
-        return app_view('module.dashboard.administrator', compact('pieChart', 'barChart'));
+        $baseReportClassNamespace = 'Modules\BPM\Services\ReportGenerator\Charts\\';
+        foreach ($reports as $report) {
+            $chartClass = $baseReportClassNamespace . ucfirst($report['type']);
+            $charts += $chartClass::reportData($report)->build();
+        }
+
+
+        return app_view('module.dashboard.administrator', compact('charts'));
     }
 }

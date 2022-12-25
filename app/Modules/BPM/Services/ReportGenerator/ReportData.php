@@ -38,9 +38,11 @@ class ReportData
         $this->finialData = json_decode(json_encode($data), true);
 
         return [
-            'labels' => $this->labels($data),
-            'colors' => $this->randomColor(count($data)),
-            'data' => $this->flattenMultiDimensionalArray($this->finialData),
+            $this->reportData['type'] => [
+                'labels' => $this->labels($data),
+                'colors' => $this->randomColor(count($data)),
+                'data' => $this->flattenMultiDimensionalArray($this->finialData),
+            ]
         ];
     }
 
