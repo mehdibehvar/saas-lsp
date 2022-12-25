@@ -15,12 +15,7 @@
     <div class="row justify-content-between align-items-center">
         <div class="col-xl-7 col-lg-6 col-sm-6 d-inline-flex align-items-center">
             @include('AppComponent::like')
-            <div class="avatar-stack me-3">
-                <span>{{ rand(1,100000).' Likes' }}</span>
-                                                @for($f=0;$f<rand(1,6);$f++)
-                    <img class="mt-0" src="{{ app_asset_url('img/demo/avatar/'.FAKER('avatar')) }}" alt="">
-                @endfor
-                                            </div>
+            @include('AppComponent::avatar-stack', ['count' => ''])
         </div>
         <div class="col-xl-4 col-lg-6 col-sm-5 col-7 me-auto">
             <div class="badge-info">

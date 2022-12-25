@@ -264,12 +264,7 @@
                                 </div>
                                 <div class="list-col md">
                                         <span class="title">
-                                            <span class="avatar-stack">
-                                                @for($f=0;$f<rand(1,6);$f++)
-                                                    <img class="mt-0" src="{{ app_asset_url('img/demo/avatar/'.FAKER('avatar')) }}" alt="">
-                                                @endfor
-                                                <span>{{ PERSIAN_NUMBER(rand(1,100000)) }}</span>
-                                            </span>
+                                            @include('AppComponent::avatar-stack', ['count' => 'right'])
                                         </span>
                                 </div>
                                 <div class="list-col">
@@ -327,14 +322,9 @@
                                     </a>
                                 </div>
                                 <div class="list-col">
-                                        <span class="title">
-                                            <span class="avatar-stack">
-                                                @for($f=0;$f<rand(1,6);$f++)
-                                                    <img class="mt-0" src="{{ app_asset_url('img/demo/avatar/'.FAKER('avatar')) }}" alt="">
-                                                @endfor
-                                                <span>{{ PERSIAN_NUMBER(rand(1,100)) }}</span>
-                                            </span>
-                                        </span>
+                                    <span class="title">
+                                        @include('AppComponent::avatar-stack', ['count' => 'right'])
+                                    </span>
                                 </div>
                                 <div class="list-col">
                                     <span class="title">{{ FAKER('date') }}</span>
