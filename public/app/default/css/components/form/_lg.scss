@@ -26,10 +26,8 @@ label{
 input[type='radio'].color-check{
     height: 40px !important;
     width: 40px !important;
-    background-size: 18px !important;
-    background-position: 11px 12px !important;
     &:checked{
-        background-position: 11px 11px !important;
+        background-position: 11px 12px !important;
         background-size: 52% !important;
     }
 }
