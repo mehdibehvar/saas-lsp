@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Core\Attachment\Enums\AttachmentType;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 
 /**
  * @property int id
@@ -100,6 +101,15 @@ class Attachment extends Model
         return in_array($this->ext, ['mp4', 'm4v']);
     }
 
+    public function fileIs($ext): bool
+    {
+        if (is_array($ext)) {
+            return in_array($this->ext, $ext);
+        }
+
+        return File::extension($this->url) == $ext;
+    }
+
     public function getHumanReadableDurationAttribute()
     {
         return gmdate("H:i:s", $this->duration);
@@ -107,9 +117,7 @@ class Attachment extends Model
 
     public function getExtAttribute(): string
     {
-        $fileinfo = pathinfo($this->url);
-
-        return strtolower($fileinfo['extension']);
+        return File::extension($this->url);
     }
 
     public function getFormattedSizeAttribute(): string

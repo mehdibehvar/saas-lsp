@@ -16,7 +16,7 @@
             </div>
             <div class="content tab-content active">
                 <p class="ltr fs-13 text-primary mb-3 px-4">
-                    <a href="{{ Storage::url($attachment->url) }}">دانلود فایل کنونی</a>
+                    <a target="_blank" href="{{ Storage::url($attachment->url) }}">دانلود فایل کنونی</a>
                 </p>
                 @relativeInclude('partials._form-add-file')
             </div>
