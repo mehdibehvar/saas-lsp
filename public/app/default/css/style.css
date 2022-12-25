@@ -11290,19 +11290,6 @@ table {
     align-items: center;
     justify-content: center;
     left: calc((var(--gutter) * 1.875) / 2 * -1); }
-  .workflow-states .add {
-    margin-top: var(--gutter);
-    justify-content: center;
-    background: white !important;
-    border: solid 1px var(--success) !important;
-    color: var(--success) !important; }
-    .workflow-states .add > * {
-      color: var(--success) !important; }
-    .workflow-states .add:hover {
-      background: var(--success) !important;
-      color: white !important; }
-      .workflow-states .add:hover > * {
-        color: white !important; }
   .workflow-states:not(.vertical) > *:not(:first-child) {
     border-right: solid 2px rgba(255, 255, 255, 0.5); }
   .workflow-states:not(.vertical) > *:first-child {
@@ -11318,10 +11305,25 @@ table {
     width: 100%;
     align-items: stretch;
     gap: 4px; }
+    .workflow-states.vertical .add {
+      margin-top: var(--gutter);
+      justify-content: center;
+      background: white !important;
+      border: solid 1px var(--success) !important;
+      color: var(--success) !important; }
+      .workflow-states.vertical .add > * {
+        color: var(--success) !important; }
+      .workflow-states.vertical .add:hover {
+        background: var(--success) !important;
+        color: white !important; }
+        .workflow-states.vertical .add:hover > * {
+          color: white !important; }
     .workflow-states.vertical > * {
       padding: calc(var(--gutter) * .75) calc(var(--gutter) * 1.25);
       gap: var(--gutter);
       margin-right: 0; }
+      .workflow-states.vertical > *:first-of-type {
+        margin-top: 0 !important; }
     .workflow-states.vertical i {
       font-size: calc(var(--gutter) * 1.25);
       color: var(--secondary);
