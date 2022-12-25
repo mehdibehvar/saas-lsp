@@ -14,12 +14,14 @@
                 <label>عنوان</label>
             </div>
         </div>
-        <div class="col-lg-5 col-md-5 col-6">
-            <label class="btn w-100 position-relative" for="file">
-                <i class="si-paperclip-r"></i> پیوست
-                <input type="file" name="file" id="file" class="d-none">
-            </label>
-        </div>
+        @if(! isset($attachment))
+            <div class="col-lg-5 col-md-5 col-6">
+                <label class="btn w-100 position-relative" for="file">
+                    <i class="si-paperclip-r"></i> پیوست
+                    <input type="file" name="file" id="file" class="d-none">
+                </label>
+            </div>
+        @endif
         <div class="col-lg-2 col-md-2 col-6">
             <button class="w-100 btn-success" type="submit">شروع آپلود</button>
         </div>
@@ -72,7 +74,12 @@
                     errorMessage: 'نام بسیار طولانی است.',
                 },
             ])
+        @if(! isset($attachment))
             .addField('input[name=file]', [
+                {
+                    rule: 'required',
+                    errorMessage: 'test',
+                },
                 {
                     rule: 'files',
                     value: {
@@ -95,5 +102,6 @@
                     errorMessage: 'اندازه فایل حداکثر می توانید 100KB باشد.',
                 },
             ])
+        @endif
     </script>
 @endsection

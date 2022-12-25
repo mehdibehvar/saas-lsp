@@ -10,7 +10,7 @@ class AttachmentValidator extends EntityValidator
     {
         return [
             'title' => 'required|max:250',
-            'file' => 'required'
+            'file' => request()->routeIs('core.file.manager.store') ? 'required' : 'nullable',
         ];
     }
 }

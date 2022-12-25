@@ -27,8 +27,13 @@ class AttachmentController
     {
         $attachmentValidator = AttachmentValidator::validateOrFail($request->all());
 
-        $fileData = json_decode($attachmentValidator->get('file'), true);
-        Attachment::createOrUpdate($fileData, $attachmentValidator->get('title'), $attachment);
+        if ($request->route('attachment')) {
+            $attachment->title = $attachmentValidator->get('title');
+            $attachment->save();
+        }else {
+            $fileData = json_decode($attachmentValidator->get('file'), true);
+            Attachment::createOrUpdate($fileData, $attachmentValidator->get('title'), $attachment);
+        }
 
         return JsonResponse::success('فایل با موفقیت ذخیره شد.');
     }

@@ -229,7 +229,7 @@ class AjaxForm {
             success: this.onSuccessHandler,
             error: function (response) {
                 _this.form.find('button[type=submit]').removeClass('spinner-left');
-                _this.responseWrapper.reset();
+                _this.reset();
                 _this.responseWrapper.addClass('text-danger');
                 Utils.dumpErrors(_this.responseWrapper, response.responseJSON.message)
 
