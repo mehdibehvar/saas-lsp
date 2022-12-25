@@ -74,7 +74,10 @@
             ])
             .addField('input[name=file]', [
                 {
-                    rule: 'required',
+                    rule: 'files',
+                    value: {
+                        required: true
+                    },
                     errorMessage: 'فایل را وارد کنید.',
                 },
                 {
@@ -83,12 +86,20 @@
                         files: {
                             types: ['image/jpeg', 'image/svg+xml', 'image/png', 'image/webp',
                                 'image/gif', 'application/pdf', 'application/octet-stream', 'application/zip'],
+                        },
+                    },
+                    errorMessage: 'فرمت فایل معتبر نمی باشد.',
+                },
+                {
+                    rule: 'files',
+                    value: {
+                        files: {
                             // Bytes => 1000B == 1KB
                             maxSize: 1024 * 1000,
                             minSize: 1 * 1000,
                         },
                     },
-                    errorMessage: 'فایل معتبر نمی باشد.',
+                    errorMessage: 'اندازه فایل حداکثر می توانید 100KB باشد.',
                 },
             ])
     </script>
