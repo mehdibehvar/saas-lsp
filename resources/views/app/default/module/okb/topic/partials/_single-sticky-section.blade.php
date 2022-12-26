@@ -23,9 +23,12 @@
             <div class="content">
                 <div class="list hoverable-list p-sm">
                     @for($i=1;$i < 6; $i++)
-                        <a href="#">
+                        <a href="#" class="flex-wrap mb-3">
                             <i class="icon si-chart-bar-r"></i>
                             <span>{{ FAKER('article') }}</span>
+                            <span class="info">
+                                @include('AppComponent::avatar-stack', ['count' => 'left', 'class' => 'sm'])
+                            </span>
                         </a>
                     @endfor
                 </div>

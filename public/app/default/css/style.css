@@ -10242,7 +10242,7 @@ a.badge {
       display: -webkit-flex;
       display: flex;
       align-items: center;
-      overflow-x: auto;
+      overflow: auto;
       -ms-overflow-style: none;
       scrollbar-width: none;
       flex: 1 1 auto;
@@ -10503,6 +10503,53 @@ a.badge {
       --theme-color: var(--success);
       --theme-bg: var(--success-10);
       --icon: "\e961"; }
+  .list-row.calendar .scrollable {
+    margin: -10px;
+    padding: 10px; }
+  .list-row.calendar .date {
+    background-color: #ffd978;
+    margin-left: calc(var(--gutter) * 2);
+    width: calc(var(--gutter) * 4);
+    height: calc(var(--gutter) * 4);
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.17), 2px 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+    padding-top: calc(var(--gutter) * .5); }
+    .list-row.calendar .date:before {
+      position: absolute;
+      left: 0;
+      top: 0;
+      content: '';
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: calc(var(--gutter) * 1.5) calc(var(--gutter) * 1.5) 0 0;
+      border-color: #d9b866 transparent transparent transparent; }
+    .list-row.calendar .date .title {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 20px; }
+    .list-row.calendar .date .subtitle {
+      line-height: 14px;
+      font-size: 12px; }
+    .list-row.calendar .date .title, .list-row.calendar .date .subtitle {
+      color: #40361e; }
+    .list-row.calendar .date.done {
+      background-color: #78ffb3; }
+      .list-row.calendar .date.done:before {
+        border-color: #66d998 transparent transparent transparent; }
+      .list-row.calendar .date.done .title, .list-row.calendar .date.done .subtitle {
+        color: #1e402d; }
+    .list-row.calendar .date.deadline {
+      background-color: #ff7878; }
+      .list-row.calendar .date.deadline:before {
+        border-color: #d96666 transparent transparent transparent; }
+      .list-row.calendar .date.deadline .title, .list-row.calendar .date.deadline .subtitle {
+        color: #401e1e; }
 
 .list-row-simple {
   background: var(--secondary-3);
@@ -11376,29 +11423,34 @@ table {
   display: -webkit-inline-flex;
   display: inline-flex;
   flex-direction: row-reverse;
-  padding-left: 10px; }
+  padding-left: 10px;
+  direction: ltr; }
   .avatar-stack > * {
     border: 3px solid white;
     border-radius: 50% !important;
-    width: 34px !important;
-    height: 34px !important;
+    width: 30px !important;
+    height: 30px !important;
     object-fit: cover;
     margin-left: -10px;
     display: -webkit-flex;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 4px;
+    justify-content: center; }
+  .avatar-stack :not(img) {
     font-size: 12px;
     font-weight: 400;
-    color: white; }
-    .avatar-stack > *:not(img) {
-      color: var(--secondary-70);
-      direction: ltr;
-      padding: 5px 15px 0 15px;
-      border-radius: 0 !important;
-      border: none;
-      width: fit-content !important; }
+    color: var(--secondary-70);
+    direction: ltr;
+    padding: 5px 15px 0 15px;
+    border-radius: 0 !important;
+    border: none;
+    width: fit-content !important; }
+  .avatar-stack.sm * {
+    width: 26px !important;
+    height: 26px !important; }
+  .avatar-stack.sm :not(img) {
+    padding: 0 15px;
+    width: fit-content !important; }
 
 .like-btn {
   position: relative;
@@ -11956,6 +12008,13 @@ table {
     margin: 0; }
   .list-row.type-text > .content .options {
     margin-top: 8px; }
+  .list-row.calendar .date .title {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 15px; }
+  .list-row.calendar .date .subtitle {
+    line-height: 12px;
+    font-size: 9px; }
 
   select, input:not(input[type="radio"], input[type="checkbox"], .ms-ctn .ms-sel-ctn input), textarea, .input-group > * {
     font-size: 14px !important;
@@ -12199,6 +12258,12 @@ table {
     gap: 0; }
   .list-row > .footer .card-inline .card-title {
     font-size: 15px; }
+  .list-row.calendar .date .title {
+    font-size: 12px;
+    line-height: 10px; }
+  .list-row.calendar .date .subtitle {
+    line-height: 8px;
+    font-size: 6px; }
 
   .card-checked {
     gap: 4px;

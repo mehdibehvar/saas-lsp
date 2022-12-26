@@ -48,27 +48,36 @@ $pink: #f65c8a;
     display: inline-flex;
     flex-direction: row-reverse;
     padding-left: 10px;
+    direction: ltr;
     > * {
         border: 3px solid white;
         border-radius: 50% !important;
-        width: 34px !important;
-        height: 34px !important;
+        width: 30px !important;
+        height: 30px !important;
         object-fit: cover;
         margin-left: -10px;
         display: -webkit-flex;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
+    }
+    :not(img){
         font-size: 12px;
         font-weight: 400;
-        color: white;
-        &:not(img){
-            color: var(--secondary-70);
-            direction: ltr;
-            padding: 5px 15px 0 15px;
-            border-radius: 0 !important;
-            border: none;
+        color: var(--secondary-70);
+        direction: ltr;
+        padding: 5px 15px 0 15px;
+        border-radius: 0 !important;
+        border: none;
+        width: fit-content !important;
+    }
+    &.sm{
+        * {
+            width: 26px !important;
+            height: 26px !important;
+        }
+        :not(img){
+            padding: 0 15px;
             width: fit-content !important;
         }
     }

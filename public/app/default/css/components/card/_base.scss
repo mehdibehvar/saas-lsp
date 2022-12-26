@@ -382,7 +382,7 @@
             display: -webkit-flex;
             display: flex;
             align-items: center;
-            overflow-x: auto;
+            overflow: auto;
             -ms-overflow-style: none;
             scrollbar-width: none;
             flex: 1 1 auto;
@@ -783,6 +783,70 @@
             --theme-color: var(--success);
             --theme-bg: var(--success-10);
             --icon: "\e961";
+        }
+    }
+    &.calendar{
+        .scrollable{
+            margin: -10px;
+            padding: 10px;
+        }
+        .date{
+            $bg : #ffd978;
+            background-color: $bg;
+            margin-left: calc(var(--gutter) * 2);
+            width: calc(var(--gutter) * 4);
+            height: calc(var(--gutter) * 4);
+            display: -webkit-flex;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            box-shadow: 2px 2px 2px rgba(0,0,0,.17), 2px 2px 4px rgba(0,0,0,.1);
+            position: relative;
+            padding-top: calc(var(--gutter) * .5);
+            &:before{
+                position: absolute;
+                left: 0;
+                top: 0;
+                content: '';
+                width: 0;
+                height: 0;
+                border-style: solid;
+                border-width: calc(var(--gutter) * 1.5) calc(var(--gutter) * 1.5) 0 0;
+                border-color: mix($bg, black, 85%) transparent transparent transparent;
+            }
+            .title{
+                font-size: 22px;
+                font-weight: 700;
+                line-height: 20px;
+            }
+            .subtitle{
+                line-height: 14px;
+                font-size: 12px;
+            }
+            .title,.subtitle{
+                color: mix($bg, black, 25%);
+            }
+            &.done{
+                $bg : #78ffb3;
+                background-color: $bg;
+                &:before{
+                    border-color: mix($bg, black, 85%) transparent transparent transparent;
+                }
+                .title,.subtitle{
+                    color: mix($bg, black, 25%);
+                }
+            }
+            &.deadline{
+                $bg : #ff7878;
+                background-color: $bg;
+                &:before{
+                    border-color: mix($bg, black, 85%) transparent transparent transparent;
+                }
+                .title,.subtitle{
+                    color: mix($bg, black, 25%);
+                }
+            }
         }
     }
 }

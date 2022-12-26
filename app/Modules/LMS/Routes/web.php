@@ -81,3 +81,15 @@ Route::prefix('lms')->group(function () {
         return app_view('module.lms.setting');
     })->name('lms-setting');
 });
+
+Route::prefix('lms/career-path')->group(function () {
+    Route::get('list', function () {
+        return app_view('module.lms.career-path.list');
+    })->name('lms-career-path-list');
+});
+
+Route::prefix('lms/work-calendar')->group(function () {
+    Route::get('/', function () {
+        return app_view('module.lms.work-calendar.list');
+    })->name('lms.work.calendar');
+});

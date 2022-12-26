@@ -264,7 +264,7 @@
                                 </div>
                                 <div class="list-col md">
                                         <span class="title">
-                                            @include('AppComponent::avatar-stack', ['count' => 'right'])
+                                            @include('AppComponent::avatar-stack', ['count' => 'right', 'class' => ''])
                                         </span>
                                 </div>
                                 <div class="list-col">
@@ -323,7 +323,7 @@
                                 </div>
                                 <div class="list-col">
                                     <span class="title">
-                                        @include('AppComponent::avatar-stack', ['count' => 'right'])
+                                        @include('AppComponent::avatar-stack', ['count' => 'right', 'class' => ''])
                                     </span>
                                 </div>
                                 <div class="list-col">

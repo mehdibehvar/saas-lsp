@@ -9,7 +9,7 @@
     <div class="row justify-content-between align-items-end">
         <div class="col-xl-7 col-lg-6 col-sm-6 d-inline-flex align-items-center">
             @include('AppComponent::like')
-            @include('AppComponent::avatar-stack', ['count' => ''])
+            @include('AppComponent::avatar-stack', ['count' => '', 'class' => 'me-3'])
         </div>
         <div class="col-xl-4 col-lg-6 col-sm-5 col-7 me-auto">
             <div class="badge-info">
@@ -36,7 +36,7 @@
     <div class="row justify-content-between align-items-end">
         <div class="col-xl-7 col-lg-6 col-sm-6 d-inline-flex align-items-center">
             @include('AppComponent::like')
-            @include('AppComponent::avatar-stack', ['count' => ''])
+            @include('AppComponent::avatar-stack', ['count' => '', 'class' => 'me-3'])
         </div>
         <div class="col-xl-4 col-lg-6 col-sm-5 col-7 me-auto">
             <div class="badge-info">

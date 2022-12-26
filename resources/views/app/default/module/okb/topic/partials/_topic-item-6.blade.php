@@ -1,4 +1,4 @@
-<a href="{{ route('okb-topic-single', rand(1,100)) }}" class="list-row">
+<a href="{{ route('okb.topic.single', rand(1,100)) }}" class="list-row">
     <div class="content">
         <div class="scrollable">
             <div class="info">
@@ -11,12 +11,7 @@
             </div>
         </div>
         <span class="subtitle d-none d-lg-flex">
-                            <span class="avatar-stack">
-                                                @for($f=0;$f<rand(1,6);$f++)
-                                    <img class="mt-0" src="{{ app_asset_url('img/demo/avatar/'.FAKER('avatar')) }}" alt="">
-                                @endfor
-                                                <span>{{ rand(1,100000).' Likes' }}</span>
-                                            </span>
+                             @include('AppComponent::avatar-stack', ['count' => 'right', 'class' => ''])
                         </span>
         <div class="list-col ltr md-fit">
                             <span class="badge-success-light w-md-100 w-fit">

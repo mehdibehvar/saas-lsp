@@ -62,17 +62,4 @@ Route::prefix('marketing')->group(function () {
     })->name('marketing-wp-importer');
 });
 
-Route::prefix('okb')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.okb.topic.list');
-    })->name('okb-topic-list');
-    Route::get('{id}', function () {
-        return app_view('module.okb.topic.single');
-    })->name('okb-topic-single');
-    Route::get('reports', function () {
-        return app_view('module.okb.reports');
-    })->name('okb-reports');
-    Route::get('setting', function () {
-        return app_view('module.okb.setting');
-    })->name('okb-setting');
-});
+
