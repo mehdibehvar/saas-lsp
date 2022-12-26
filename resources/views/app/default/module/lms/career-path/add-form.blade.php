@@ -64,135 +64,131 @@
                                 <div class="line-separator">مسیر شغلی</div>
                             </div>
                             <div class="col-12">
-                                <div class="row">
-                                    <div class="col-12">
-                                        <div class="card text-pattern success">
-                                            <div class="header">
-                                                <i class="si-star"></i>
-                                                دوره‌های تکنیکال
-                                                <a href="#" class="btn-success sm si-plus-r me-auto"></a>
-                                            </div>
-                                            <div class="">
-                                                @for($ii = 0;$ii<=rand(1,2);$ii++)
-                                                    <div class="list-row active" style="background: transparent">
-                                                        <div class="content overflow-x-scroll">
-                                                            <i class="icon sm si-arrows-move-2-r"></i>
-                                                            <input type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
-                                                            <span class="title lg">{{ FAKER('course').' ('.PERSIAN_NUMBER(rand(1,100)).'جلسه)' }}</span>
-                                                            <a target="_blank" href="add.php" class="row-icon btn-circle sm si-edit-3 me-auto"></a>
-                                                            <a target="_blank" href="" class="row-icon btn-circle sm si-trash-2"></a>
-                                                        </div>
-                                                        <div class="footer active">
-                                                            <div class="card-inline padding-0 table-responsive overflow-x-scroll">
-                                                                <table class="flex-align-item-center gap-0 item-padding">
-                                                                    <tbody>
-                                                                    @for($i=1;$i<rand(2,7);$i++)
-                                                                        <tr>
-                                                                            <td class="hover-action">
-                                                                                <i class="icon si-arrows-move-2-r text-secondary-70"></i>
-                                                                                <input type="checkbox" class="switch mx-sm-4 mx-3">
-                                                                                <span class="fw-600">{{ FAKER('lesson') }}</span>
-                                                                                <a target="_blank" href="#" class="ha-show btn-circle xs si-edit-3 text-warning me-auto"></a>
-                                                                                <a target="_blank" href="#" class="ha-show btn-circle xs si-trash-2 text-danger ms-0"></a>
-                                                                                <span class="badge-success sm me-auto ha-d-none ">{{ PERSIAN_NUMBER(rand(1,100)) }} <i class="si-play-circle"></i></span>
-                                                                            </td>
-
-                                                                        </tr>
-                                                                    @endfor
-                                                                    </tbody>
-                                                                </table>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                @endfor
-                                            </div>
-                                        </div>
+                                <div class="card text-pattern success">
+                                    <div class="header">
+                                        <i class="si-star"></i>
+                                        دوره‌های تکنیکال
+                                        <a href="#" class="btn-success sm si-plus-r me-auto"></a>
                                     </div>
-                                    <div class="col-12">
-                                        <div class="card text-pattern warning">
-                                            <div class="header">
-                                                <i class="si-flag-2"></i>
-                                                مهارت نرم
-                                                <a href="#" class="btn-warning sm si-plus-r me-auto"></a>
-                                            </div>
-                                            <div class="">
-                                                @for($ii = 0;$ii<=rand(1,2);$ii++)
-                                                    <div class="list-row active" style="background: transparent">
-                                                        <div class="content overflow-x-scroll">
-                                                            <i class="icon sm si-arrows-move-2-r"></i>
-                                                            <input type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
-                                                            <span class="title lg">{{ FAKER('course').' ('.PERSIAN_NUMBER(rand(1,100)).'جلسه)' }}</span>
-                                                            <a target="_blank" href="add.php" class="row-icon btn-circle sm si-edit-3 me-auto"></a>
-                                                            <a target="_blank" href="" class="row-icon btn-circle sm si-trash-2"></a>
-                                                        </div>
-                                                        <div class="footer active">
-                                                            <div class="card-inline padding-0 table-responsive overflow-x-scroll">
-                                                                <table class="flex-align-item-center gap-0 item-padding">
-                                                                    <tbody>
-                                                                    @for($i=1;$i<rand(2,7);$i++)
-                                                                        <tr>
-                                                                            <td class="hover-action">
-                                                                                <i class="icon si-arrows-move-2-r text-secondary-70"></i>
-                                                                                <input type="checkbox" class="switch mx-sm-4 mx-3">
-                                                                                <span class="fw-600">{{ FAKER('lesson') }}</span>
-                                                                                <a target="_blank" href="#" class="ha-show btn-circle xs si-edit-3 text-warning me-auto"></a>
-                                                                                <a target="_blank" href="#" class="ha-show btn-circle xs si-trash-2 text-danger ms-0"></a>
-                                                                                <span class="badge-success sm me-auto ha-d-none ">{{ PERSIAN_NUMBER(rand(1,100)) }} <i class="si-play-circle"></i></span>
-                                                                            </td>
+                                    <div class="">
+                                        @for($ii = 0;$ii<=rand(1,2);$ii++)
+                                            <div class="list-row active" style="background: transparent">
+                                                <div class="content overflow-x-scroll">
+                                                    <i class="icon sm si-arrows-move-2-r"></i>
+                                                    <input type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
+                                                    <span class="title lg">{{ FAKER('course').' ('.PERSIAN_NUMBER(rand(1,100)).'جلسه)' }}</span>
+                                                    <a target="_blank" href="add.php" class="row-icon btn-circle sm si-edit-3 me-auto"></a>
+                                                    <a target="_blank" href="" class="row-icon btn-circle sm si-trash-2"></a>
+                                                </div>
+                                                <div class="footer active">
+                                                    <div class="card-inline padding-0 table-responsive overflow-x-scroll">
+                                                        <table class="flex-align-item-center gap-0 item-padding">
+                                                            <tbody>
+                                                            @for($i=1;$i<rand(2,7);$i++)
+                                                                <tr>
+                                                                    <td class="hover-action">
+                                                                        <i class="icon si-arrows-move-2-r text-secondary-70"></i>
+                                                                        <input type="checkbox" class="switch mx-sm-4 mx-3">
+                                                                        <span class="fw-600">{{ FAKER('lesson') }}</span>
+                                                                        <a target="_blank" href="#" class="ha-show btn-circle xs si-edit-3 text-warning me-auto"></a>
+                                                                        <a target="_blank" href="#" class="ha-show btn-circle xs si-trash-2 text-danger ms-0"></a>
+                                                                        <span class="badge-success sm me-auto ha-d-none ">{{ PERSIAN_NUMBER(rand(1,100)) }} <i class="si-play-circle"></i></span>
+                                                                    </td>
 
-                                                                        </tr>
-                                                                    @endfor
-                                                                    </tbody>
-                                                                </table>
-                                                            </div>
-                                                        </div>
+                                                                </tr>
+                                                            @endfor
+                                                            </tbody>
+                                                        </table>
                                                     </div>
-                                                @endfor
+                                                </div>
                                             </div>
-                                        </div>
+                                        @endfor
                                     </div>
-                                    <div class="col-12">
-                                        <div class="card text-pattern danger">
-                                            <div class="header">
-                                                <i class="si-thumbs-up"></i>
-                                                دوره‌های کاربردی
-                                                <a href="#" class="btn-danger sm si-plus-r me-auto"></a>
-                                            </div>
-                                            <div class="">
-                                                @for($ii = 0;$ii<=rand(1,2);$ii++)
-                                                    <div class="list-row active" style="background: transparent">
-                                                        <div class="content overflow-x-scroll">
-                                                            <i class="icon sm si-arrows-move-2-r"></i>
-                                                            <input type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
-                                                            <span class="title lg">{{ FAKER('course').' ('.PERSIAN_NUMBER(rand(1,100)).'جلسه)' }}</span>
-                                                            <a target="_blank" href="add.php" class="row-icon btn-circle sm si-edit-3 me-auto"></a>
-                                                            <a target="_blank" href="" class="row-icon btn-circle sm si-trash-2"></a>
-                                                        </div>
-                                                        <div class="footer active">
-                                                            <div class="card-inline padding-0 table-responsive overflow-x-scroll">
-                                                                <table class="flex-align-item-center gap-0 item-padding">
-                                                                    <tbody>
-                                                                    @for($i=1;$i<rand(2,7);$i++)
-                                                                        <tr>
-                                                                            <td class="hover-action">
-                                                                                <i class="icon si-arrows-move-2-r text-secondary-70"></i>
-                                                                                <input type="checkbox" class="switch mx-sm-4 mx-3">
-                                                                                <span class="fw-600">{{ FAKER('lesson') }}</span>
-                                                                                <a target="_blank" href="#" class="ha-show btn-circle xs si-edit-3 text-warning me-auto"></a>
-                                                                                <a target="_blank" href="#" class="ha-show btn-circle xs si-trash-2 text-danger ms-0"></a>
-                                                                                <span class="badge-success sm me-auto ha-d-none ">{{ PERSIAN_NUMBER(rand(1,100)) }} <i class="si-play-circle"></i></span>
-                                                                            </td>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="card text-pattern warning">
+                                    <div class="header">
+                                        <i class="si-flag-2"></i>
+                                        مهارت نرم
+                                        <a href="#" class="btn-warning sm si-plus-r me-auto"></a>
+                                    </div>
+                                    <div class="">
+                                        @for($ii = 0;$ii<=rand(1,2);$ii++)
+                                            <div class="list-row active" style="background: transparent">
+                                                <div class="content overflow-x-scroll">
+                                                    <i class="icon sm si-arrows-move-2-r"></i>
+                                                    <input type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
+                                                    <span class="title lg">{{ FAKER('course').' ('.PERSIAN_NUMBER(rand(1,100)).'جلسه)' }}</span>
+                                                    <a target="_blank" href="add.php" class="row-icon btn-circle sm si-edit-3 me-auto"></a>
+                                                    <a target="_blank" href="" class="row-icon btn-circle sm si-trash-2"></a>
+                                                </div>
+                                                <div class="footer active">
+                                                    <div class="card-inline padding-0 table-responsive overflow-x-scroll">
+                                                        <table class="flex-align-item-center gap-0 item-padding">
+                                                            <tbody>
+                                                            @for($i=1;$i<rand(2,7);$i++)
+                                                                <tr>
+                                                                    <td class="hover-action">
+                                                                        <i class="icon si-arrows-move-2-r text-secondary-70"></i>
+                                                                        <input type="checkbox" class="switch mx-sm-4 mx-3">
+                                                                        <span class="fw-600">{{ FAKER('lesson') }}</span>
+                                                                        <a target="_blank" href="#" class="ha-show btn-circle xs si-edit-3 text-warning me-auto"></a>
+                                                                        <a target="_blank" href="#" class="ha-show btn-circle xs si-trash-2 text-danger ms-0"></a>
+                                                                        <span class="badge-success sm me-auto ha-d-none ">{{ PERSIAN_NUMBER(rand(1,100)) }} <i class="si-play-circle"></i></span>
+                                                                    </td>
 
-                                                                        </tr>
-                                                                    @endfor
-                                                                    </tbody>
-                                                                </table>
-                                                            </div>
-                                                        </div>
+                                                                </tr>
+                                                            @endfor
+                                                            </tbody>
+                                                        </table>
                                                     </div>
-                                                @endfor
+                                                </div>
                                             </div>
-                                        </div>
+                                        @endfor
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="card text-pattern danger">
+                                    <div class="header">
+                                        <i class="si-thumbs-up"></i>
+                                        دوره‌های کاربردی
+                                        <a href="#" class="btn-danger sm si-plus-r me-auto"></a>
+                                    </div>
+                                    <div class="">
+                                        @for($ii = 0;$ii<=rand(1,2);$ii++)
+                                            <div class="list-row active" style="background: transparent">
+                                                <div class="content overflow-x-scroll">
+                                                    <i class="icon sm si-arrows-move-2-r"></i>
+                                                    <input type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
+                                                    <span class="title lg">{{ FAKER('course').' ('.PERSIAN_NUMBER(rand(1,100)).'جلسه)' }}</span>
+                                                    <a target="_blank" href="add.php" class="row-icon btn-circle sm si-edit-3 me-auto"></a>
+                                                    <a target="_blank" href="" class="row-icon btn-circle sm si-trash-2"></a>
+                                                </div>
+                                                <div class="footer active">
+                                                    <div class="card-inline padding-0 table-responsive overflow-x-scroll">
+                                                        <table class="flex-align-item-center gap-0 item-padding">
+                                                            <tbody>
+                                                            @for($i=1;$i<rand(2,7);$i++)
+                                                                <tr>
+                                                                    <td class="hover-action">
+                                                                        <i class="icon si-arrows-move-2-r text-secondary-70"></i>
+                                                                        <input type="checkbox" class="switch mx-sm-4 mx-3">
+                                                                        <span class="fw-600">{{ FAKER('lesson') }}</span>
+                                                                        <a target="_blank" href="#" class="ha-show btn-circle xs si-edit-3 text-warning me-auto"></a>
+                                                                        <a target="_blank" href="#" class="ha-show btn-circle xs si-trash-2 text-danger ms-0"></a>
+                                                                        <span class="badge-success sm me-auto ha-d-none ">{{ PERSIAN_NUMBER(rand(1,100)) }} <i class="si-play-circle"></i></span>
+                                                                    </td>
+
+                                                                </tr>
+                                                            @endfor
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endfor
                                     </div>
                                 </div>
                             </div>
@@ -250,6 +246,11 @@
                                         <a target="_blank" href="{{ route('lms-product-editor', rand(1,100)) }}" class="row-icon btn-circle sm si-trash"></a>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn-primary px-5 w-100 w-sm-fit float-start">ذخیره مسیر شغلی
+                                    <i class="si-arrow-left-r"></i>
+                                </button>
                             </div>
                         </div>
                     </div>
