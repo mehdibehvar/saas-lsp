@@ -336,6 +336,38 @@
             }
         }
     }
+    &.text-pattern{
+        --opacity: .15;
+        --theme: rgba(var(--bg),var(--opacity));
+        background: var(--theme);
+        > .header{
+            --opacity: .35;
+            background: var(--theme);
+        }
+        > * {
+            position: relative;
+        }
+        .pattern{
+            position: absolute;
+            font-size: 160px;
+            font-weight: 600;
+            padding-top: calc(var(--gutter) * 3);
+            left: calc(var(--gutter) * 3);
+            bottom: calc(var(--gutter) * 3);
+            direction: ltr;
+            --opacity: .025;
+            color: var(--theme);
+        }
+        &.danger{
+            --bg: 255,120,120;
+        }
+        &.success{
+            --bg: 120,255,179;
+        }
+        &.warning{
+            --bg: 255,217,120;
+        }
+    }
 }
 
 .tab-content {
@@ -389,7 +421,8 @@
             width: 1%;
             min-width: 0;
             position: relative;
-
+            margin: -15px;
+            padding: 15px;
             > * {
                 flex-shrink: 0;
             }
@@ -466,6 +499,11 @@
             &.lg {
                 min-width: 320px;
                 max-width: 320px;
+            }
+
+            &.xl {
+                min-width: 500px;
+                max-width: 500px;
             }
 
             &.full {
@@ -785,68 +823,54 @@
             --icon: "\e961";
         }
     }
-    &.calendar{
-        .scrollable{
-            margin: -10px;
-            padding: 10px;
+    .calendar{
+        background: #ffd978;
+        margin-left: calc(var(--gutter) * 2);
+        width: calc(var(--gutter) * 4);
+        height: calc(var(--gutter) * 4);
+        display: -webkit-flex;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        box-shadow: 2px 2px 2px rgba(0,0,0,.17), 2px 2px 4px rgba(0,0,0,.1);
+        position: relative;
+        padding-top: calc(var(--gutter) * .5);
+        &:before, &:after{
+            position: absolute;
+            content: '';
+            left: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-color: rgba(0,0,0,.15) transparent transparent transparent;
         }
-        .date{
-            $bg : #ffd978;
-            background-color: $bg;
-            margin-left: calc(var(--gutter) * 2);
-            width: calc(var(--gutter) * 4);
-            height: calc(var(--gutter) * 4);
-            display: -webkit-flex;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            box-shadow: 2px 2px 2px rgba(0,0,0,.17), 2px 2px 4px rgba(0,0,0,.1);
-            position: relative;
-            padding-top: calc(var(--gutter) * .5);
-            &:before{
-                position: absolute;
-                left: 0;
-                top: 0;
-                content: '';
-                width: 0;
-                height: 0;
-                border-style: solid;
-                border-width: calc(var(--gutter) * 1.5) calc(var(--gutter) * 1.5) 0 0;
-                border-color: mix($bg, black, 85%) transparent transparent transparent;
-            }
-            .title{
-                font-size: 22px;
-                font-weight: 700;
-                line-height: 20px;
-            }
-            .subtitle{
-                line-height: 14px;
-                font-size: 12px;
-            }
-            .title,.subtitle{
-                color: mix($bg, black, 25%);
-            }
-            &.done{
-                $bg : #78ffb3;
-                background-color: $bg;
-                &:before{
-                    border-color: mix($bg, black, 85%) transparent transparent transparent;
-                }
-                .title,.subtitle{
-                    color: mix($bg, black, 25%);
-                }
-            }
-            &.deadline{
-                $bg : #ff7878;
-                background-color: $bg;
-                &:before{
-                    border-color: mix($bg, black, 85%) transparent transparent transparent;
-                }
-                .title,.subtitle{
-                    color: mix($bg, black, 25%);
-                }
-            }
+        &:before{
+            top: 0;
+            border-width: calc(var(--gutter) * 1.5) calc(var(--gutter) * 1.5) 0 0;
+        }
+        &:after{
+            bottom: -10px;
+            border-width: 10px calc(var(--gutter) * 4) 0 0;
+            filter: blur(3px);
+        }
+        .title{
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 20px;
+        }
+        .subtitle{
+            line-height: 14px;
+            font-size: 12px;
+        }
+        .title,.subtitle{
+            color: rgba(0,0,0,.75);
+        }
+        &.done{
+            background: #78ffb3;
+        }
+        &.deadline{
+            background: #ff7878;
         }
     }
 }

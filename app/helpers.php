@@ -453,8 +453,8 @@ function routes()
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('cms.setting')]
         ),
         "آموزش" => array(
-            ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms-product-list')],
-            ["icon" => "si-layers-r", "title" => "مسیر شغلی", "url" => route('lms-career-path-list')],
+            ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms.product.list')],
+            ["icon" => "si-layers-r", "title" => "مسیر شغلی", "url" => route('lms.career.path.list')],
             ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('lms.work.calendar')],
             ["icon" => "si-users-r", "title" => "دانشجویان", "url" => route('lms-enrollment-list')],
             ["icon" => "", "title" => "تمرینات", "url" => route('lms-kata-list')],

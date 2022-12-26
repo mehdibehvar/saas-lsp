@@ -1,10 +1,10 @@
-<div class="list-row calendar">
+<div class="list-row">
     <div class="content">
         <div class="scrollable">
             <?php
                 $array = array("done","deadline","");
                 ?>
-            <div class="date {{ $array[rand(0,2)] }}">
+            <div class="calendar {{ $array[rand(0,2)] }}">
                 <span class="title">{{ PERSIAN_NUMBER(rand(1,30)) }}</span>
                 <small class="subtitle">فروردین</small>
             </div>
