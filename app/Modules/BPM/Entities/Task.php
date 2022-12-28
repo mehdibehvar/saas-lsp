@@ -18,8 +18,11 @@ use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\SuccessProbability;
 use Modules\BPM\Enums\TaskPriority;
+use Modules\BPM\Enums\WorkflowStateActionType;
+use Modules\BPM\Enums\WorkflowStateEventType;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Listeners\ActionDispatcher;
+use Modules\BPM\Processors\TaskActionsProcessor;
 use Modules\LMS\Entities\Product;
 
 /**
@@ -297,6 +300,30 @@ class Task extends Model
             $this->deadline = Carbon::now()->subSeconds($datetime->secondsUntilEndOfDay());
         } else {
             $this->deadline = Carbon::parse($this->attributes['deadline'])->sub($datetime);
+        }
+    }
+
+    public function nextWorkflowState(): WorkflowState
+    {
+        return $this->workflow->states()
+            ->where('position_status', '>', $this->workflowState()->first()->position_status)
+            ->first();
+    }
+
+    public function preWorkflowState(): WorkflowState
+    {
+        return $this->workflow->states()
+            ->where('position_status', '<', $this->workflowState()->first()->position_status)
+            ->first();
+    }
+
+    public function runTaskWorkflowStateActions()
+    {
+        $actions = $this->workflowState()->first()->actions;
+        $taskActionsProcessor = new TaskActionsProcessor($this);
+        foreach ($actions as $action) {
+            $methodName = ucfirst(WorkflowStateActionType::from($action['action'])->name);
+            $taskActionsProcessor->{$methodName}($action);
         }
     }
 
