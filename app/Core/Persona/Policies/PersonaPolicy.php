@@ -4,7 +4,7 @@ namespace App\Core\Persona\Policies;
 
 use App\Services\ResponseFactory\AccessResponse;
 use Core\Persona\Entities\Persona;
-use CoreUser\Entities\User;
+use Core\User\Entities\User;
 
 // TODO: develop PersonaPolicies.
 class PersonaPolicy
