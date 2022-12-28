@@ -103,7 +103,7 @@ class TopicController
         return ResponseFactory::json('سوال با موفقیت ذخیره شد');
     }
 
-    public function single()
+    public function single(Topic $topic)
     {
         return WebResponse::appView('module.support.topic.single');
 
@@ -118,25 +118,15 @@ class TopicController
         return view('module.support.topic.single', compact('topic'));
     }
 
-    public function toggleSubject($id): RedirectResponse
+    public function toggleSubject(Topic $topic): RedirectResponse
     {
-        $topic = Topic::query()->find($id);
-        if (! $topic) {
-            return ResponseFactory::json('تاپیک مربوطه موجود نیست و یا اینکه حذف شده است', Response::HTTP_NOT_FOUND);
-        }
-
         $topic->toggleSubject();
 
         return back();
     }
 
-    public function delete($id): RedirectResponse
+    public function delete(Topic $topic): RedirectResponse
     {
-        $topic = Topic::query()->find($id);
-
-        if (! $topic) {
-            return ResponseFactory::json('تاپیک مربوطه موجود نیست و یا اینکه حذف شده است', Response::HTTP_NOT_FOUND);
-        }
         $topic->delete();
 
         dd("تاپیک $topic->title حذف شد.");
