@@ -10,8 +10,17 @@
             <div class="list-col sm">
                 <span class="title">{{ PERSIAN_NUMBER(rand(1, 20)) . ' دوره' }}</span>
             </div>
-            <div class="list-col sm">
-                <span class="title">{{ PERSIAN_NUMBER(rand(30, 200)) . ' جلسه' }}</span>
+            <div class="separator text" title="" style="--content:'T';--color: var(--primary-70)"></div>
+            <div class="list-col xs">
+                <span class="title">{{ PERSIAN_NUMBER(rand(30, 200)) }}</span>
+            </div>
+            <div class="separator text" title="" style="--content:'S';--color: var(--warning-70)"></div>
+            <div class="list-col xs">
+                <span class="title">{{ PERSIAN_NUMBER(rand(30, 200)) }}</span>
+            </div>
+            <div class="separator text" title="" style="--content:'F';--color: var(--danger-70)"></div>
+            <div class="list-col xs">
+                <span class="title">{{ PERSIAN_NUMBER(rand(30, 200)) }}</span>
             </div>
             <div class="list-col lg">
                 <span class="title">

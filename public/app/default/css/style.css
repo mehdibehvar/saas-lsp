@@ -198,8 +198,10 @@ progress {
   text-overflow: ellipsis;
   white-space: nowrap; }
 
-.hoverable:hover {
-  opacity: .75; }
+.hoverable {
+  cursor: pointer; }
+  .hoverable:hover {
+    opacity: .75; }
 
 .avatar {
   width: 24px;
@@ -5014,6 +5016,9 @@ progress {
 
 .fw-900 {
   font-weight: 900 !important; }
+
+.h-100 {
+  height: 100% !important; }
 
 .w-max-content {
   min-width: max-content !important; }
@@ -10241,6 +10246,7 @@ a.badge {
   width: fit-content; }
 
 .list-row {
+  background: white;
   width: 100%;
   position: relative;
   display: -webkit-flex;
@@ -10354,6 +10360,12 @@ a.badge {
       color: var(--secondary-50);
       border-left: 3px dotted var(--secondary-15);
       height: 24px; }
+      .list-row > .content .separator.text:before {
+        color: var(--color);
+        position: relative;
+        content: var(--content);
+        font-weight: 700;
+        top: -5px; }
     .list-row > .content .info {
       background: var(--secondary-7);
       border-radius: 4px;
@@ -10506,7 +10518,7 @@ a.badge {
       top: 0;
       bottom: 0;
       width: 2px;
-      background: var(--theme-border); }
+      background: var(--secondary-7); }
     .list-row.timeline:after {
       right: 25px;
       width: 30px;
@@ -10528,12 +10540,22 @@ a.badge {
       top: 50%; }
     .list-row.timeline:last-of-type:before {
       bottom: 50%; }
-    .list-row.timeline.imported {
-      --theme-border: var(--success-70);
-      --theme-color: var(--success);
-      --theme-bg: var(--success-10);
+    .list-row.timeline.success {
+      --theme-border: #66d998;
+      --theme-color: #6ce6a1;
+      --theme-bg: #f2fff7;
       --icon: "\e961"; }
-  .list-row .calendar {
+    .list-row.timeline.danger {
+      --theme-border: #d96666;
+      --theme-color: #e66c6c;
+      --theme-bg: #fff2f2;
+      --icon: "\eadc"; }
+    .list-row.timeline.warning {
+      --theme-border: #d9b866;
+      --theme-color: #e6c36c;
+      --theme-bg: #fffbf2;
+      --icon: "\e961"; }
+  .list-row .sticky-note {
     background: #ffd978;
     margin-left: calc(var(--gutter) * 2);
     width: calc(var(--gutter) * 4);
@@ -10545,8 +10567,9 @@ a.badge {
     flex-direction: column;
     box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.17), 2px 2px 4px rgba(0, 0, 0, 0.1);
     position: relative;
-    padding-top: calc(var(--gutter) * .5); }
-    .list-row .calendar:before, .list-row .calendar:after {
+    padding-top: calc(var(--gutter) * .5);
+    transform: rotate(5deg); }
+    .list-row .sticky-note:before, .list-row .sticky-note:after {
       position: absolute;
       content: '';
       left: 0;
@@ -10554,26 +10577,46 @@ a.badge {
       height: 0;
       border-style: solid;
       border-color: rgba(0, 0, 0, 0.15) transparent transparent transparent; }
-    .list-row .calendar:before {
+    .list-row .sticky-note:before {
       top: 0;
       border-width: calc(var(--gutter) * 1.5) calc(var(--gutter) * 1.5) 0 0; }
-    .list-row .calendar:after {
+    .list-row .sticky-note:after {
       bottom: -10px;
       border-width: 10px calc(var(--gutter) * 4) 0 0;
       filter: blur(3px); }
-    .list-row .calendar .title {
+    .list-row .sticky-note .title {
       font-size: 22px;
       font-weight: 700;
       line-height: 20px; }
-    .list-row .calendar .subtitle {
+    .list-row .sticky-note .subtitle {
       line-height: 14px;
       font-size: 12px; }
-    .list-row .calendar .title, .list-row .calendar .subtitle {
+    .list-row .sticky-note .title, .list-row .sticky-note .subtitle {
       color: rgba(0, 0, 0, 0.75); }
-    .list-row .calendar.done {
+    .list-row .sticky-note.success {
       background: #78ffb3; }
-    .list-row .calendar.deadline {
+    .list-row .sticky-note.danger {
       background: #ff7878; }
+  .list-row.sticky-note.timeline {
+    margin-right: 60px !important;
+    width: calc(100% - 60px);
+    padding-right: 0; }
+    .list-row.sticky-note.timeline:before {
+      right: -21px; }
+    .list-row.sticky-note.timeline:not(:first-of-type) {
+      border-top: dashed 1px var(--secondary-15); }
+      .list-row.sticky-note.timeline:not(:first-of-type):before {
+        top: -1px; }
+    .list-row.sticky-note.timeline:after {
+      right: -35px; }
+    .list-row.sticky-note.timeline > .content:before {
+      position: absolute;
+      content: "";
+      right: -10px;
+      top: calc(50% - 1px);
+      height: 1px;
+      width: 40px;
+      border-bottom: solid 1px var(--secondary-10); }
 
 .list-row-simple {
   background: var(--secondary-3);

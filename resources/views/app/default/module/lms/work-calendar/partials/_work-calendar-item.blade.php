@@ -1,10 +1,12 @@
-<div class="list-row">
+<?php
+$array = array("success","danger","warning");
+$array_rand = $array[rand(0,2)];
+?>
+
+<div class="list-row sticky-note timeline {{ $array_rand }}">
     <div class="content">
         <div class="scrollable">
-            <?php
-                $array = array("done","deadline","");
-                ?>
-            <div class="calendar {{ $array[rand(0,2)] }}">
+            <div class="sticky-note {{ $array_rand }}">
                 <span class="title">{{ PERSIAN_NUMBER(rand(1,30)) }}</span>
                 <small class="subtitle">فروردین</small>
             </div>
@@ -12,7 +14,7 @@
                 <span class="title">{{ FAKER('course') }}</span>
                 <small class="subtitle">{{ FAKER('career-path-en') }}</small>
             </div>
-            <div class="separator si-users-r"></div>
+            <div class="separator si-calendar-note-r"></div>
             <div class="list-col lg">
                 <span class="title">
                     @include('AppComponent::avatar-stack', ['count' => '', 'class' => '']) {{ PERSIAN_NUMBER(rand(10, 2000)) . ' مشترک' }}

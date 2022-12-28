@@ -18,17 +18,15 @@
         </section>
         <section>
             <div class="header">
-                <span class="title text-secondary-50">لیست تاپیک‌های مرتبط</span>
+                <span class="title text-secondary-50">تاپیک‌های مرتبط</span>
             </div>
             <div class="content">
-                <div class="list hoverable-list p-sm">
+                <div class="list hoverable-list inline">
                     @for($i=1;$i < 6; $i++)
-                        <a href="#" class="flex-wrap mb-3">
+                        <a href="#">
                             <i class="icon si-chart-bar-r"></i>
-                            <span>{{ FAKER('article') }}</span>
-                            <span class="info">
-                                @include('AppComponent::avatar-stack', ['count' => 'left', 'class' => 'sm'])
-                            </span>
+                            <span class="">{{ FAKER('article') }}
+                            <span class="info ltr">{{ '('.rand(1,1000).' Likes'.')' }}</span></span>
                         </a>
                     @endfor
                 </div>

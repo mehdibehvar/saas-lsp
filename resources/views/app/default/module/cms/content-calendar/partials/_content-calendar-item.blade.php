@@ -4,7 +4,7 @@
             <?php
                 $array = array("done","deadline","");
                 ?>
-            <div class="calendar {{ $array[rand(0,2)] }}">
+            <div class="sticky-note {{ $array[rand(0,2)] }}">
                 <span class="title">{{ PERSIAN_NUMBER(rand(1,30)) }}</span>
                 <small class="subtitle">فروردین</small>
             </div>
