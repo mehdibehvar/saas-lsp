@@ -12077,11 +12077,11 @@ table {
     margin: 0; }
   .list-row.type-text > .content .options {
     margin-top: 8px; }
-  .list-row .calendar .title {
+  .list-row .sticky-note .title {
     font-size: 18px;
     font-weight: 600;
     line-height: 15px; }
-  .list-row .calendar .subtitle {
+  .list-row .sticky-note .subtitle {
     line-height: 12px;
     font-size: 9px; }
 
@@ -12327,10 +12327,10 @@ table {
     gap: 0; }
   .list-row > .footer .card-inline .card-title {
     font-size: 15px; }
-  .list-row .calendar .title {
+  .list-row .sticky-note .title {
     font-size: 12px;
     line-height: 10px; }
-  .list-row .calendar .subtitle {
+  .list-row .sticky-note .subtitle {
     line-height: 8px;
     font-size: 6px; }
 

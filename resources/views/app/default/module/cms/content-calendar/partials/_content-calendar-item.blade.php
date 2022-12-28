@@ -8,7 +8,7 @@
                 <span class="title">{{ PERSIAN_NUMBER(rand(1,30)) }}</span>
                 <small class="subtitle">فروردین</small>
             </div>
-            <div class="list-col flex-grow-1">
+            <div class="list-col flex-grow-1 full">
                 <span class="title">
                     مقاله:
                     <a href="#" class="text-primary-dark">{{ FAKER('article') }}</a>
