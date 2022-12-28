@@ -66,6 +66,13 @@ if (!function_exists('app_url')) {
     }
 }
 
+if (! function_exists('generateJWTToken')) {
+    function generateStorageJWTToken($userId): string
+    {
+        return \App\Services\Jwt\Jwt::generate($userId, config('filesystems.jwt_secret'));
+    }
+}
+
 function FAKER($random)
 {
     $array = array(
