@@ -4,32 +4,32 @@ namespace App\Core\Attachment\Policies;
 
 
 use App\Services\ResponseFactory\AccessResponse;
+use Core\Attachment\Entities\Attachment;
 
 // TODO: develop PersonaPolicies.
-// TODO: remove question mark before User. (?User $user => User $user)
 class AttachmentPolicy
 {
-    public function veiwAny(?User $user): AccessResponse
+    public function viewAny(User $user): AccessResponse
     {
         return AccessResponse::allow();
     }
 
-    public function create(?User $user): AccessResponse
+    public function create(User $user): AccessResponse
     {
         return AccessResponse::allow();
     }
 
-    public function view(?User $user): AccessResponse
+    public function view(User $user, Attachment $attachment): AccessResponse
     {
         return AccessResponse::allow();
     }
 
-    public function update(?User $user): AccessResponse
+    public function update(User $user, Attachment $attachment): AccessResponse
     {
         return AccessResponse::allow();
     }
 
-    public function delete(?User $user): AccessResponse
+    public function delete(User $user, Attachment $attachment): AccessResponse
     {
         return AccessResponse::allow();
     }

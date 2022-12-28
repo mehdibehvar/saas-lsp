@@ -3,6 +3,7 @@
 namespace Modules\Support\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
+use App\Services\ResponseFactory\WebResponse;
 use App\Utilities\ResponseFactory;
 use Core\Attachment\Entities\Attachment;
 use Illuminate\Http\RedirectResponse;
@@ -21,6 +22,8 @@ class TopicController
 {
     public function list(Request $request)
     {
+        return WebResponse::appView('module.support.topic.list');
+
         $pagesize = 30;
         $user = UserService::user();
         $createdByMe = $request->get('created_by_me') === '1';
@@ -100,8 +103,10 @@ class TopicController
         return ResponseFactory::json('سوال با موفقیت ذخیره شد');
     }
 
-    public function single(Topic $topic)
+    public function single()
     {
+        return WebResponse::appView('module.support.topic.single');
+
         $user = UserService::user();
         $topic->load(['replies', 'replies.attachments', 'attachments']);
 
