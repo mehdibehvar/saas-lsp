@@ -358,11 +358,11 @@
             --opacity: .025;
             color: var(--theme);
         }
-        &.danger{
-            --bg: 255,120,120;
+        &.purple{
+            --bg: 158, 120, 255;
         }
-        &.success{
-            --bg: 120,255,179;
+        &.primary{
+            --bg: 120, 224, 255;
         }
         &.warning{
             --bg: 255,217,120;

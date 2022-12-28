@@ -66,7 +66,7 @@
                             <div class="col-12">
                                 <div class="row">
                                     <div class="col-xl-4">
-                                        <div class="card text-pattern success h-100">
+                                        <div class="card text-pattern primary h-100">
                                             <div class="header">
                                                 <i class="si-star"></i>
                                                 دوره‌های تکنیکال
@@ -182,7 +182,7 @@
                                         </div>
                                     </div>
                                     <div class="col-xl-4">
-                                        <div class="card text-pattern danger h-100">
+                                        <div class="card text-pattern purple h-100">
                                             <div class="header">
                                                 <i class="si-thumbs-up"></i>
                                                 دوره‌های کاربردی
