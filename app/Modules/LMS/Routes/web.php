@@ -89,6 +89,9 @@ Route::prefix('lms/career-path')->group(function () {
     Route::get('add', function () {
         return app_view('module.lms.career-path.add-form');
     })->name('lms.career.path.add');
+    Route::get('{id}/edit', function () {
+        return app_view('module.lms.career-path.add-form');
+    })->name('lms.career.path.edit');
 });
 
 Route::prefix('lms/work-calendar')->group(function () {

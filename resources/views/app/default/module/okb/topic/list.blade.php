@@ -8,15 +8,13 @@
                 <div class="col-10 ltr d-flex d-sm-none">
                     <button class="btn-circle sm si-filter-2 filter-btn"></button>
                 </div>
-                <div class="col-lg-2 col-sm-3 col-8 d-none d-sm-inline filter-content">
-                    <select name="courses" class="select-js-filter"></select>
-                </div>
-                <div class="col-sm-2 col-4 d-none d-sm-inline filter-content">
-                    <a href="/app/support/all" class="btn-primary w-100 sm gap-1">
-                        همه <span class="d-none d-md-inline">سوالات</span>
+                <div class="col-xl-2 col-md-3 col-sm-4 d-none d-sm-inline filter-content">
+                    <a href="/" class="btn-success sm w-100 float-start">
+                        <i class="si-plus-r icon"></i>
+                        افزودن تجربه
                     </a>
                 </div>
-                <div class="col-lg-5 col-sm-6 ltr d-none d-sm-inline filter-content">
+                <div class="col-lg-5 col-sm-6 ltr d-none d-sm-inline filter-content me-auto">
                     <a href="" class="btn-circle m-0 sm si-user" title="تاپیک‌های ایجاد شده توسط من"></a>
                     <a href="" class="btn-circle m-0 sm si-check-circle" title="حل شده"></a>
                     <a href="" class="btn-circle m-0 sm si-folder" title="بسته شده"></a>

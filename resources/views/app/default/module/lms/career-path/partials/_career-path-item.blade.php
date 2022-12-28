@@ -33,7 +33,7 @@
                 </span>
             </div>
         </div>
-        <a target="_blank" href="{{ route('lms-product-edit', rand(1,100)) }}"
+        <a target="_blank" href="{{ route('lms.career.path.edit', rand(1,100)) }}"
            class="row-icon btn-circle sm si-edit-3"></a>
     </div>
 </div>
