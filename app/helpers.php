@@ -440,14 +440,15 @@ function routes()
             ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core.persona.list')],
             ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => route('core.action.log.list')],
             ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core.link.shorter.list')],
-            ["icon" => "si-calendar-dates-r", "title" => "تقویم کاری", "url" => route('core.work.calendar.list')],
+            ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar')],
+            ["icon" => "si-calendar-dates-r", "title" => "wp importer", "url" => route('core.wp.importer')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core.reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting')]
         ),
         "وبلاگ" => array(
             ["icon" => "si-chart-bar-r", "title" => "مقالات", "url" => route('cms.post.list')],
             ["icon" => " si-note-text-r", "title" => "برگه ها", "url" => route('cms.post.list', ['type' => 'page'])],
-            ["icon" => "si-calendar-note-r", "title" => "تقویم محتوا", "url" => route('cms.content.calendar')],
+            ["icon" => "si-calendar-note-r", "title" => "تقویم محتوا", "url" => route('cms.content.calendar.list')],
             ["icon" => "si-comment-text-r", "title" => "نظرات", "url" => route('core.comment.list', ['et' => 'post'])],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('cms.reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('cms.setting')]
@@ -455,7 +456,6 @@ function routes()
         "آموزش" => array(
             ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms.product.list')],
             ["icon" => "si-layers-r", "title" => "مسیر شغلی", "url" => route('lms.career.path.list')],
-            ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('lms.work.calendar')],
             ["icon" => "si-users-r", "title" => "دانشجویان", "url" => route('lms-enrollment-list')],
             ["icon" => "", "title" => "تمرینات", "url" => route('lms-kata-list')],
             ["icon" => "", "title" => "آزمون ها", "url" => route('lms-quiz-list')],

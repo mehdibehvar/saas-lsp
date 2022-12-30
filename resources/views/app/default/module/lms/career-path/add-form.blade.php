@@ -76,11 +76,23 @@
                                                     <div class="accordion">
                                                         <div class="label">
                                                             <i class="icon hoverable si-arrows-move-2-r"></i>
+                                                            <span class="truncate fw-700">{{ FAKER('lesson') }}</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="accordion">
+                                                        <div class="label">
+                                                            <i class="icon hoverable si-arrows-move-2-r"></i>
+                                                            <span class="truncate fw-700">{{ FAKER('lesson') }}</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="accordion">
+                                                        <div class="label">
+                                                            <i class="icon hoverable si-arrows-move-2-r"></i>
                                                             <span class="truncate fw-700">{{ FAKER('course') }}</span>
                                                         </div>
                                                         @for($ii = 0;$ii<=rand(1,2);$ii++)
                                                             <div class="px-3 mb-0">
-                                                                <i class="icon hoverable si-arrows-move-2-r"></i>
+                                                                <i class="icon hoverable si-align-right-r"></i>
                                                                 <span class="truncate">{{ FAKER('lesson') }}</span>
                                                             </div>
                                                         @endfor
@@ -92,7 +104,7 @@
                                                         </div>
                                                         @for($ii = 0;$ii<=rand(1,2);$ii++)
                                                             <div class="px-3 mb-0">
-                                                                <i class="icon hoverable si-arrows-move-2-r"></i>
+                                                                <i class="icon hoverable si-align-right-r"></i>
                                                                 <span class="truncate">{{ FAKER('lesson') }}</span>
                                                             </div>
                                                         @endfor
@@ -104,7 +116,7 @@
                                                         </div>
                                                         @for($ii = 0;$ii<=rand(1,2);$ii++)
                                                             <div class="px-3 mb-0">
-                                                                <i class="icon hoverable si-arrows-move-2-r"></i>
+                                                                <i class="icon hoverable si-align-right-r"></i>
                                                                 <span class="truncate">{{ FAKER('lesson') }}</span>
                                                             </div>
                                                         @endfor
@@ -134,11 +146,23 @@
                                                     <div class="accordion">
                                                         <div class="label">
                                                             <i class="icon hoverable si-arrows-move-2-r"></i>
+                                                            <span class="truncate fw-700">{{ FAKER('lesson') }}</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="accordion">
+                                                        <div class="label">
+                                                            <i class="icon hoverable si-arrows-move-2-r"></i>
+                                                            <span class="truncate fw-700">{{ FAKER('lesson') }}</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="accordion">
+                                                        <div class="label">
+                                                            <i class="icon hoverable si-arrows-move-2-r"></i>
                                                             <span class="truncate fw-700">{{ FAKER('course') }}</span>
                                                         </div>
                                                         @for($ii = 0;$ii<=rand(1,2);$ii++)
                                                             <div class="px-3 mb-0">
-                                                                <i class="icon hoverable si-arrows-move-2-r"></i>
+                                                                <i class="icon hoverable si-align-right-r"></i>
                                                                 <span class="truncate">{{ FAKER('lesson') }}</span>
                                                             </div>
                                                         @endfor
@@ -150,7 +174,7 @@
                                                         </div>
                                                         @for($ii = 0;$ii<=rand(1,2);$ii++)
                                                             <div class="px-3 mb-0">
-                                                                <i class="icon hoverable si-arrows-move-2-r"></i>
+                                                                <i class="icon hoverable si-align-right-r"></i>
                                                                 <span class="truncate">{{ FAKER('lesson') }}</span>
                                                             </div>
                                                         @endfor
@@ -162,7 +186,7 @@
                                                         </div>
                                                         @for($ii = 0;$ii<=rand(1,2);$ii++)
                                                             <div class="px-3 mb-0">
-                                                                <i class="icon hoverable si-arrows-move-2-r"></i>
+                                                                <i class="icon hoverable si-align-right-r"></i>
                                                                 <span class="truncate">{{ FAKER('lesson') }}</span>
                                                             </div>
                                                         @endfor
@@ -192,26 +216,14 @@
                                                     <div class="accordion">
                                                         <div class="label">
                                                             <i class="icon hoverable si-arrows-move-2-r"></i>
-                                                            <span class="truncate fw-700">{{ FAKER('course') }}</span>
+                                                            <span class="truncate fw-700">{{ FAKER('lesson') }}</span>
                                                         </div>
-                                                        @for($ii = 0;$ii<=rand(1,2);$ii++)
-                                                            <div class="px-3 mb-0">
-                                                                <i class="icon hoverable si-arrows-move-2-r"></i>
-                                                                <span class="truncate">{{ FAKER('lesson') }}</span>
-                                                            </div>
-                                                        @endfor
                                                     </div>
-                                                    <div class="accordion expanded">
+                                                    <div class="accordion">
                                                         <div class="label">
                                                             <i class="icon hoverable si-arrows-move-2-r"></i>
-                                                            <span class="truncate fw-700">{{ FAKER('course') }}</span>
+                                                            <span class="truncate fw-700">{{ FAKER('lesson') }}</span>
                                                         </div>
-                                                        @for($ii = 0;$ii<=rand(1,2);$ii++)
-                                                            <div class="px-3 mb-0">
-                                                                <i class="icon hoverable si-arrows-move-2-r"></i>
-                                                                <span class="truncate">{{ FAKER('lesson') }}</span>
-                                                            </div>
-                                                        @endfor
                                                     </div>
                                                     <div class="accordion">
                                                         <div class="label">
@@ -220,7 +232,7 @@
                                                         </div>
                                                         @for($ii = 0;$ii<=rand(1,2);$ii++)
                                                             <div class="px-3 mb-0">
-                                                                <i class="icon hoverable si-arrows-move-2-r"></i>
+                                                                <i class="icon hoverable si-align-right-r"></i>
                                                                 <span class="truncate">{{ FAKER('lesson') }}</span>
                                                             </div>
                                                         @endfor

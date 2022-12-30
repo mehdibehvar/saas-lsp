@@ -94,8 +94,3 @@ Route::prefix('lms/career-path')->group(function () {
     })->name('lms.career.path.edit');
 });
 
-Route::prefix('lms/work-calendar')->group(function () {
-    Route::get('/', function () {
-        return app_view('module.lms.work-calendar.list');
-    })->name('lms.work.calendar');
-});

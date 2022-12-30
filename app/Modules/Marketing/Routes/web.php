@@ -57,9 +57,15 @@ Route::prefix('marketing')->group(function () {
     Route::get('setting', function () {
         return app_view('module.marketing.setting');
     })->name('marketing-setting');
+});
+
+Route::prefix('core')->group(function () {
     Route::get('wp-importer', function () {
-        return app_view('module.marketing.wp-importer');
-    })->name('marketing-wp-importer');
+        return app_view('module.core.wp-importer.list');
+    })->name('core.wp.importer');
+    Route::get('work-calendar', function () {
+        return app_view('module.core.work-calendar.list');
+    })->name('core.work.calendar');
 });
 
 

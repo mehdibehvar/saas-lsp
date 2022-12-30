@@ -26,7 +26,7 @@
                         <a href="#">
                             <i class="icon si-chart-bar-r"></i>
                             <span class="">{{ FAKER('article') }}
-                            <span class="info ltr">{{ '('.rand(1,1000).' Likes'.')' }}</span></span>
+                            <span class="info">{{ '('.PERSIAN_NUMBER(rand(1,1000)).' ♥'.')' }}</span></span>
                         </a>
                     @endfor
                 </div>

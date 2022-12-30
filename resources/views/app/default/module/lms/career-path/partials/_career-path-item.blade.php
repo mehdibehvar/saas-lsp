@@ -10,17 +10,21 @@
             <div class="list-col sm">
                 <span class="title">{{ PERSIAN_NUMBER(rand(1, 20)) . ' دوره' }}</span>
             </div>
-            <div class="separator text" title="" style="--content:'F';--color: var(--danger-70)"></div>
-            <div class="list-col xs">
-                <span class="title">{{ PERSIAN_NUMBER(rand(30, 200)) }}</span>
-            </div>
-            <div class="separator text" title="" style="--content:'S';--color: var(--warning-70)"></div>
-            <div class="list-col xs">
-                <span class="title">{{ PERSIAN_NUMBER(rand(30, 200)) }}</span>
-            </div>
-            <div class="separator text" title="" style="--content:'T';--color: var(--primary-70)"></div>
-            <div class="list-col xs">
-                <span class="title">{{ PERSIAN_NUMBER(rand(30, 200)) }}</span>
+            <div class="list-col md">
+                <span class="title">
+                    <span class="btn sm pb-0" style="width: 30%">
+                        {{ PERSIAN_NUMBER(rand(30, 200)) }}
+                        <span class="fw-700 text-primary-70">F</span>
+                    </span>
+                    <span class="btn sm pb-0" style="width: 30%">
+                        {{ PERSIAN_NUMBER(rand(30, 200)) }}
+                        <span class="fw-700 text-warning-70">S</span>
+                    </span>
+                    <span class="btn sm pb-0" style="width: 30%">
+                        {{ PERSIAN_NUMBER(rand(30, 200)) }}
+                        <span class="fw-700" style="color: #9d59f1">T</span>
+                    </span>
+                </span>
             </div>
             <div class="list-col lg">
                 <span class="title">

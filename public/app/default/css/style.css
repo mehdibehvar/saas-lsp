@@ -10234,9 +10234,9 @@ a.badge {
     .card.text-pattern.purple {
       --bg: 158, 120, 255; }
     .card.text-pattern.primary {
-      --bg: 120, 224, 255; }
+      --bg: 120, 194, 255; }
     .card.text-pattern.warning {
-      --bg: 255,217,120; }
+      --bg: 255, 201, 120; }
 
 .tab-content:not(.active) {
   display: none !important; }
@@ -10535,7 +10535,8 @@ a.badge {
       content: var(--icon);
       color: var(--theme-color);
       background: var(--theme-bg);
-      font-size: 25px; }
+      font-size: 32px;
+      padding: 1px; }
     .list-row.timeline:first-of-type:before {
       top: 50%; }
     .list-row.timeline:last-of-type:before {
@@ -12250,10 +12251,12 @@ table {
   .list-row.timeline:after {
     width: 22px;
     height: 22px;
-    font-size: 18px;
+    font-size: 23px;
     outline-width: 1px; }
   .list-row.timeline:before {
     right: 35px; }
+  .list-row.sticky-note.timeline:after {
+    right: -31px; }
 
   .dropdown .menu {
     padding: 4px 0;

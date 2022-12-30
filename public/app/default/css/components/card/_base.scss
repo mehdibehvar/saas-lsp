@@ -362,10 +362,10 @@
             --bg: 158, 120, 255;
         }
         &.primary{
-            --bg: 120, 224, 255;
+            --bg: 120, 194, 255;
         }
         &.warning{
-            --bg: 255,217,120;
+            --bg: 255, 201, 120;
         }
     }
 }
@@ -814,7 +814,8 @@
             content: var(--icon);
             color: var(--theme-color);
             background: var(--theme-bg);
-            font-size: 25px;
+            font-size: 32px;
+            padding: 1px;
         }
         &:first-of-type{
             &:before{

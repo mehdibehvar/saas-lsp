@@ -26,10 +26,10 @@ Route::prefix('app/cms')->name('cms.')->group(function () {
     })->name('setting');
 });
 
-Route::prefix('app/content-calendar')->group(function () {
+Route::prefix('app/cms/content-calendar')->group(function () {
     Route::get('/', function () {
         return app_view('module.cms.content-calendar.list');
-    })->name('cms.content.calendar');
+    })->name('cms.content.calendar.list');
 });
 
 Route::prefix('app/core/file-manager')->name('core.file.manager.')->group(function () {
@@ -53,12 +53,6 @@ Route::prefix('app/core/action-log')->name('core.action.log.')->group(function (
 Route::prefix('app/core/link-shorter')->name('core.link.shorter.')->group(function () {
     Route::get('list', function () {
         return app_view('module.core.link-shorter.list');
-    })->name('list');
-});
-
-Route::prefix('app/core/work-calendar')->name('core.work.calendar.')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.core.work-calendar.list');
     })->name('list');
 });
 
