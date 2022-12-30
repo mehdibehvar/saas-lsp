@@ -49,5 +49,24 @@ $(document).ready(function(){
 });
 
 $('.collapse-btn').click(function (){
-   $(this).closest('.collapse').toggleClass('collapsed');
+    $(this).closest('.collapse').toggleClass('collapsed');
+});
+
+
+//Like Button
+$('.like-btn').click(function (){
+    let likeCounter = $(this).find('.count');
+    let likeCount = likeCounter.data('count');
+    let message = $(this).find('.message');
+    let bubble = $(this).find('.bubble');
+
+    message.addClass("message-motion");
+    bubble.addClass("bubble-motion");
+    likeCount++;
+    likeCounter.data('count', likeCount);
+    likeCounter.text(likeCount);
+    setTimeout(() => {
+        message.removeClass("message-motion");
+        bubble.removeClass("bubble-motion");
+    }, 800);
 });

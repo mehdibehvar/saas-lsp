@@ -1,5 +1,6 @@
 <form class="col-lg-9" method="post" action="{{ route('bpm.workflow.state.save', $workflow->id) }}">
     @csrf
+    @if($errors->any()) @dd($errors->all()) @endif
     <div class="row align-items-center padding bg-secondary-3">
         <div class="col-md-4">
             <div class="input">
@@ -7,7 +8,7 @@
                 <label>نام فارسی</label>
             </div>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="input ltr">
                 <input type="text" name="name_en">
                 <label>slug</label>
@@ -20,11 +21,22 @@
                         class="select-js-process-steps-icon"></select>
             </div>
         </div>
-        <div class="col-md-1">
-            <div class="input ltr">
-                <input type="color" name="color" class="ltr">
-                <label>color</label>
-            </div>
+        <div class="col-12">
+            <label class="fw-700 ms-4 position-relative lh-1" style="top: -15px">انتخاب رنگ</label>
+            <input type="radio" name="color" class="color-check" value="rgb(255, 255, 255)" style="--bg: rgb(255, 255, 255)">
+            <input type="radio" name="color" class="color-check" value="rgb(233, 233, 233)" style="--bg: rgb(233, 233, 233)">
+            <input type="radio" name="color" class="color-check" value="rgb(238,205,235)" style="--bg: rgb(238,205,235)">
+            <input type="radio" name="color" class="color-check" value="rgb(224,205,238)" style="--bg: rgb(224,205,238)">
+            <input type="radio" name="color" class="color-check" value="rgb(209,205,238)" style="--bg: rgb(209,205,238)">
+            <input type="radio" name="color" class="color-check" value="rgb(205,224,238)" style="--bg: rgb(205,224,238)">
+            <input type="radio" name="color" class="color-check" value="rgb(205,224,238)" style="--bg: rgb(205,224,238)">
+            <input type="radio" name="color" class="color-check" value="rgb(226,238,205)" style="--bg: rgb(226,238,205)">
+            <input type="radio" name="color" class="color-check" value="rgb(205,238,222)" style="--bg: rgb(205,238,222)">
+            <input type="radio" name="color" class="color-check" value="rgb(205,238,232)" style="--bg: rgb(205,238,232)">
+            <input type="radio" name="color" class="color-check" value="rgb(241,241,202)" style="--bg: rgb(241,241,202)">
+            <input type="radio" name="color" class="color-check" value="rgb(238,227,205)" style="--bg: rgb(238,227,205)">
+            <input type="radio" name="color" class="color-check" value="rgb(238,207,205)" style="--bg: rgb(238,207,205)">
+            <input type="radio" name="color" class="color-check" value="rgb(241, 188, 188)" style="--bg: rgb(241, 188, 188)">
         </div>
         <div class="col-md-4">
             <div class="input-group">
@@ -82,7 +94,7 @@
                 <div class="col-md-6">
                     <div class="input-group">
                         <label>ایونت</label>
-                        <select name="" id="" class="select-js-process-steps-event">
+                        <select name="event" id="" class="select-js-process-steps-event">
                             @foreach($workflowStateEventsType as $event)
                                 <option value="{{ $event->value }}">{{ $event->toPersian() }}</option>
                             @endforeach
@@ -92,7 +104,7 @@
                 <div class="col-md-6">
                     <div class="input-group">
                         <label>اقدامک</label>
-                        <select name="" id="" class="select-js-process-steps-step">
+                        <select name="action" id="" class="select-js-process-steps-step">
                             @foreach($workflowStateActionsType as $action)
                                 <option value="{{ $action->value }}">{{ $action->toPersian() }}</option>
                             @endforeach
@@ -102,7 +114,7 @@
                 <div class="col-md-6">
                     <div class="input-group">
                         <label>تمپلیت</label>
-                        <select name="" id="" class="select-js-process-steps-template">
+                        <select name="template" id="" class="select-js-process-steps-template">
                             @foreach($notificationTemplates as $template)
                                 <option value="{{ $template->id }}">{{ $template->event_fa }}</option>
                             @endforeach
@@ -112,7 +124,7 @@
                 <div class="col-md-6">
                     <div class="input-group">
                         <label>ارسال به</label>
-                        <select name="" id="" class="select-js-full">
+                        <select name="send-to" id="" class="select-js-full">
                             @foreach($workflowStateEventSendTo as $sendTo)
                                 <option value="{{ $sendTo->value }}">{{ $sendTo->toPersian() }}</option>
                             @endforeach

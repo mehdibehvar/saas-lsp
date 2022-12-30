@@ -2,6 +2,9 @@
 
 namespace Modules\BPM\Enums;
 
+use Modules\BPM\Jobs\SendEmail;
+use Modules\BPM\Jobs\SendSms;
+
 enum WorkflowStateActionType: int
 {
     case SendSms = 1;
@@ -18,6 +21,14 @@ enum WorkflowStateActionType: int
             self::MoveToTheNextStep => 'انتقال به مرحله ی بعد',
             self::MoveToThePreviousStep => 'انتقال به مرحله ی قبل',
             self::CloseTheTask => 'بستن تسک',
+        };
+    }
+
+    public function jobClass()
+    {
+        return match ($this) {
+            self::SendSms => SendSms::class,
+            self::SendEmail => SendEmail::class,
         };
     }
 }

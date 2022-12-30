@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
-use Modules\BPM\Transformers\WorkflowStateResource;
 use Modules\BPM\Validators\Workflow\CreateActionValidator;
 use Modules\BPM\Validators\Workflow\CreateWorkflowStateValidator;
 
@@ -15,10 +14,7 @@ class WorkflowStateController extends Controller
 {
     public function show(Request $request, WorkflowState $workflowState)
     {
-        return JsonResponse::success('', [
-            'id' => $workflowState->id
-        ]);
-//        return new WorkflowStateResource($workflowState);
+        return JsonResponse::success('', $workflowState->toArray());
     }
 
     public function save(Request $request, Workflow $workflow)
@@ -47,10 +43,14 @@ class WorkflowStateController extends Controller
 
     public function addAction(Request $request, WorkflowState $workflowState)
     {
-        $createActionValidator = CreateActionValidator::validateOrFail($request);
+        $createActionValidator = CreateActionValidator::validateOrFail($request->all());
 
-        $workflowState->addAction([
-            '' => '',
-        ]);
+        try {
+            $workflowState->addAction($createActionValidator->all())->save();
+        }catch (\Exception $exception){
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::successfullyCreated('اقدامک ایجاد شد');
     }
 }
