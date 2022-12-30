@@ -24,35 +24,37 @@
         </section>
         @relativeInclude('partials._single-sticky-section')
     </div>
-    <div class="toast-bottom-left active tooltip-parent">
-        <i class="si-check-circle-r"></i>
-        با موفقیت در سون‌لرن لاگین شدی ...
-        <div class="tooltip-top-left danger">سون‌لرن</div>
-    </div>
-    <div class="toast-bottom-right success active tooltip-parent">
-        <i class="si-check-circle-r"></i>
-        عملیات موفقیت آمیز بود
-        <div class="tooltip-top-right">سون‌لرن</div>
-    </div>
-    <div class="toast-bottom danger active tooltip-parent">
-        <i class="si-info-r"></i>
-        عملیات موفقیت آمیز نبود
-        <div class="tooltip-top success">سون‌لرن</div>
-    </div>
-    <div class="toast-top-left active tooltip-parent">
-        <i class="si-check-circle-r"></i>
-        با موفقیت در سون‌لرن لاگین شدی ...
-        <div class="tooltip-bottom-left success">سون‌لرن</div>
-    </div>
-    <div class="toast-top-right success active tooltip-parent">
-        <i class="si-check-circle-r"></i>
-        عملیات موفقیت آمیز بود
-        <div class="tooltip-bottom-right">سون‌لرن</div>
-    </div>
-    <div class="toast-top danger active tooltip-parent">
-        <i class="si-info-r"></i>
-        عملیات موفقیت آمیز نبود
-        <div class="tooltip-bottom">و اینکه اگه بخوام بوردر دقیقا به طور متقارن ضخامتش بیشتر بشه ینی دقیقا وسط بوردر بیفته رو مرز باکس</div>
+    <div class="d-none">
+        <div class="toast-bottom-left active tooltip-parent">
+            <i class="si-check-circle-r"></i>
+            با موفقیت در سون‌لرن لاگین شدی ...
+            <div class="tooltip-top-left danger">سون‌لرن</div>
+        </div>
+        <div class="toast-bottom-right success active tooltip-parent">
+            <i class="si-check-circle-r"></i>
+            عملیات موفقیت آمیز بود
+            <div class="tooltip-top-right">سون‌لرن</div>
+        </div>
+        <div class="toast-bottom danger active tooltip-parent">
+            <i class="si-info-r"></i>
+            عملیات موفقیت آمیز نبود
+            <div class="tooltip-top success">سون‌لرن</div>
+        </div>
+        <div class="toast-top-left active tooltip-parent">
+            <i class="si-check-circle-r"></i>
+            با موفقیت در سون‌لرن لاگین شدی ...
+            <div class="tooltip-bottom-left success">سون‌لرن</div>
+        </div>
+        <div class="toast-top-right lg success active tooltip-parent">
+            <i class="si-check-circle-r"></i>
+            عملیات موفقیت آمیز بود
+            <div class="tooltip-bottom-right">سون‌لرن</div>
+        </div>
+        <div class="toast-top danger active tooltip-parent">
+            <i class="si-info-r"></i>
+            عملیات موفقیت آمیز نبود
+            <div class="tooltip-bottom">و اینکه اگه بخوام بوردر دقیقا به طور متقارن ضخامتش بیشتر بشه ینی دقیقا وسط بوردر بیفته رو مرز باکس</div>
+        </div>
     </div>
 @endsection
 @section('footer')

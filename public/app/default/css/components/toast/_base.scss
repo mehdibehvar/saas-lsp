@@ -1,6 +1,6 @@
 [class^="toast-"], [class*=" toast-"]{
     position: fixed;
-    padding: 8px 24px;
+    padding: 10px 28px;
     border-radius: 4px;
     background: var(--secondary);
     color: white;
@@ -30,6 +30,15 @@
     &.danger{
         background: var(--danger);
         box-shadow: 0 0 44px rgba(251,82,82,.3), 0 0 15px rgba(251,82,82,.3);
+    }
+    &.lg{
+        padding: 14px 32px;
+        line-height: 40px;
+        font-size: 18px;
+        font-weight: 600;
+        i{
+            font-size: 30px;
+        }
     }
 }
 .toast{

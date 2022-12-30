@@ -12,17 +12,19 @@
             </div>
             <div class="list-col md">
                 <span class="title">
-                    <span class="btn sm pb-0" style="width: 30%">
-                        {{ PERSIAN_NUMBER(rand(30, 200)) }}
-                        <span class="fw-700 text-primary-70">F</span>
+                    <span class="input-group w-100">
+                        <span class="btn pt-2" style="max-width: inherit;width: 33.33% !important;">
+                        {{ PERSIAN_NUMBER(rand(2, 10)) }}
+                        <span class="fw-700" style="color: #9d59f1">F</span>
                     </span>
-                    <span class="btn sm pb-0" style="width: 30%">
-                        {{ PERSIAN_NUMBER(rand(30, 200)) }}
+                    <span class="btn pt-2" style="max-width: inherit;width: 33.33% !important;">
+                        {{ PERSIAN_NUMBER(rand(2, 10)) }}
                         <span class="fw-700 text-warning-70">S</span>
                     </span>
-                    <span class="btn sm pb-0" style="width: 30%">
-                        {{ PERSIAN_NUMBER(rand(30, 200)) }}
-                        <span class="fw-700" style="color: #9d59f1">T</span>
+                    <span class="btn pt-2" style="max-width: inherit;width: 33.33% !important;">
+                        {{ PERSIAN_NUMBER(rand(2, 10)) }}
+                        <span class="fw-700 text-primary-70">T</span>
+                    </span>
                     </span>
                 </span>
             </div>
