@@ -67,12 +67,15 @@
         &:after {
             width: 22px;
             height: 22px;
-            font-size: 18px;
+            font-size: 23px;
             outline-width: 1px;
         }
 
         &:before {
             right: 35px;
         }
+    }
+    &.sticky-note.timeline:after {
+        right: -31px;
     }
 }

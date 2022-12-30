@@ -114,3 +114,6 @@ $secondary-colors: (
     color: #{mix($code, white, 1%)} !important;
   }
 }
+.text-primary-dark{
+    color: var(--primary-dark) !important;
+}

@@ -82,8 +82,18 @@
       }
     }
   }
-
   &.type-text > .content .options {
     margin-top: 8px;
   }
+    .sticky-note {
+        .title {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 15px;
+        }
+        .subtitle {
+            line-height: 12px;
+            font-size: 9px;
+        }
+    }
 }
