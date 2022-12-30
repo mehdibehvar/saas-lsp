@@ -1,7 +1,7 @@
 <form class="pb-5 pe-md-5 me-lg-4 me-md-2" action="/app/topics/11266/replies" id="topic-reply-form" method="post">
     <input type="hidden" name="item_id" value="795">
     <input type="hidden" name="product_id" value="13">
-    <div class="editor" name="content"></div>
+    <div id="editorjs" name="content"></div>
     <div class="container-fluid">
         <div class="row align-items-center justify-content-between mt-4">
             <div class="col-lg-2 cil-md-3 col-sm-4 col-6 px-0 ps-2 ps-sm-0">
