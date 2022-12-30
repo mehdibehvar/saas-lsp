@@ -1,0 +1,62 @@
+[class^="toast-"], [class*=" toast-"]{
+    position: fixed;
+    padding: 8px 24px;
+    border-radius: 4px;
+    background: var(--secondary);
+    color: white;
+    z-index: 1000000000000000000;
+    line-height: 36px;
+    font-size: 16px;
+    font-weight: 500;
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 0 44px rgba(0,0,0,.3), 0 0 15px rgba(0,0,0,.3);
+    transition: all .15s;
+    --guid-x: 40px;
+    --guid-y: -100px;
+    i{
+        font-size: 24px;
+    }
+    &.active{
+        --guid-y: 40px;
+    }
+
+    &.success{
+        background: var(--success);
+        box-shadow: 0 0 44px rgba(43,196,138,.3), 0 0 15px rgba(43,196,138,.3);
+    }
+    &.danger{
+        background: var(--danger);
+        box-shadow: 0 0 44px rgba(251,82,82,.3), 0 0 15px rgba(251,82,82,.3);
+    }
+}
+.toast{
+    &-top-right{
+        right: var(--guid-x);
+        top: var(--guid-y);
+    }
+    &-top-left{
+        left: var(--guid-x);
+        top: var(--guid-y);
+    }
+    &-top{
+        top: var(--guid-y);
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    &-bottom-right{
+        right: var(--guid-x);
+        bottom: var(--guid-y);
+    }
+    &-bottom-left{
+        left: var(--guid-x);
+        bottom: var(--guid-y);
+    }
+    &-bottom{
+        bottom: var(--guid-y);
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}

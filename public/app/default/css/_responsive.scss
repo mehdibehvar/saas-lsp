@@ -19,6 +19,7 @@
   @import "components/spinner/xxxl";
   @import "components/table/xxxl";
   @import "components/typography/xxxl";
+  @import "components/toast/xxxl";
 }
 @media (max-width: 1399.98px) {
   //components
@@ -41,6 +42,7 @@
   @import "components/spinner/xxl";
   @import "components/table/xxl";
   @import "components/typography/xxl";
+  @import "components/toast/xxl";
 }
 @media (max-width: 1199.98px) {
   //components
@@ -63,6 +65,7 @@
   @import "components/spinner/xl";
   @import "components/table/xl";
   @import "components/typography/xl";
+  @import "components/toast/xl";
 }
 @media (max-width: 991.98px) {
   //partials
@@ -88,6 +91,7 @@
   @import "components/table/lg";
   @import "components/typography/lg";
     @import "components/funnel/lg";
+    @import "components/toast/lg";
 }
 @media (max-width: 767.98px) {
   //partials
@@ -112,6 +116,7 @@
   @import "components/spinner/md";
   @import "components/table/md";
   @import "components/typography/md";
+  @import "components/toast/md";
 }
 @media (max-width: 575.98px) {
   //partials
@@ -136,6 +141,7 @@
   @import "components/spinner/sm";
   @import "components/table/sm";
   @import "components/typography/sm";
+  @import "components/toast/sm";
   //pages
   @import "custom/support/sm";
 }
@@ -160,4 +166,5 @@
   @import "components/spinner/xs";
   @import "components/table/xs";
   @import "components/typography/xs";
+  @import "components/toast/xs";
 }

@@ -24,6 +24,30 @@
         </section>
         @relativeInclude('partials._single-sticky-section')
     </div>
+    <div class="toast-bottom-left active">
+        <i class="si-check-circle-r"></i>
+        با موفقیت در سون‌لرن لاگین شدی ...
+    </div>
+    <div class="toast-bottom-right success active">
+        <i class="si-check-circle-r"></i>
+        عملیات موفقیت آمیز بود
+    </div>
+    <div class="toast-bottom danger active">
+        <i class="si-info-r"></i>
+        عملیات موفقیت آمیز نبود
+    </div>
+    <div class="toast-top-left active">
+        <i class="si-check-circle-r"></i>
+        با موفقیت در سون‌لرن لاگین شدی ...
+    </div>
+    <div class="toast-top-right success active">
+        <i class="si-check-circle-r"></i>
+        عملیات موفقیت آمیز بود
+    </div>
+    <div class="toast-top danger active">
+        <i class="si-info-r"></i>
+        عملیات موفقیت آمیز نبود
+    </div>
 @endsection
 @section('footer')
     @include('AppScript::editorjs')
