@@ -11893,20 +11893,20 @@ table {
   transform: translateX(-50%); }
 
 .tooltip-parent:hover [class^="tooltip-"], .tooltip-parent:hover [class*=" tooltip-"], [class^="tooltip-"].active, [class*=" tooltip-"].active {
-  --tooltip-y: -44px;
+  --tooltip-y: 100%;
   visibility: visible;
   opacity: 1; }
 
 [class^="tooltip-"]:not(.tooltip-parent), [class*=" tooltip-"]:not(.tooltip-parent) {
   position: absolute;
-  padding: 8px 24px;
+  padding: 8px 16px 10px;
   border-radius: 4px;
   background: var(--secondary);
   color: white;
   z-index: 1000000000000000000;
-  line-height: 36px;
-  font-size: 16px;
-  font-weight: 500;
+  line-height: 26px;
+  font-size: 15px;
+  font-weight: 440;
   display: -webkit-flex;
   display: flex;
   align-items: center;
@@ -11914,9 +11914,11 @@ table {
   box-shadow: 0 0 44px rgba(0, 0, 0, 0.3), 0 0 15px rgba(0, 0, 0, 0.3);
   transition: all ease-in-out .15s;
   --tooltip-x: 0;
-  --tooltip-y: -30px;
+  --tooltip-y: calc(100% - 12px);
   visibility: hidden;
-  opacity: 0; }
+  opacity: 0;
+  width: max-content;
+  max-width: 100%; }
   [class^="tooltip-"]:not(.tooltip-parent) i, [class*=" tooltip-"]:not(.tooltip-parent) i {
     font-size: 24px; }
   [class^="tooltip-"]:not(.tooltip-parent):before, [class*=" tooltip-"]:not(.tooltip-parent):before {
@@ -11943,22 +11945,22 @@ table {
 
 .tooltip-top-right {
   right: var(--tooltip-x);
-  top: var(--tooltip-y); }
+  bottom: var(--tooltip-y); }
 .tooltip-top-left {
   left: var(--tooltip-x);
-  top: var(--tooltip-y); }
+  bottom: var(--tooltip-y); }
 .tooltip-top {
-  top: var(--tooltip-y);
+  bottom: var(--tooltip-y);
   left: 50%;
   transform: translateX(-50%); }
 .tooltip-bottom-right {
   right: var(--tooltip-x);
-  bottom: var(--tooltip-y); }
+  top: var(--tooltip-y); }
 .tooltip-bottom-left {
   left: var(--tooltip-x);
-  bottom: var(--tooltip-y); }
+  top: var(--tooltip-y); }
 .tooltip-bottom {
-  bottom: var(--tooltip-y);
+  top: var(--tooltip-y);
   left: 50%;
   transform: translateX(-50%); }
 .tooltip-bottom:before, .tooltip-bottom-right:before, .tooltip-bottom-left:before {

@@ -52,7 +52,7 @@
     <div class="toast-top danger active tooltip-parent">
         <i class="si-info-r"></i>
         عملیات موفقیت آمیز نبود
-        <div class="tooltip-bottom">سون‌لرن</div>
+        <div class="tooltip-bottom">و اینکه اگه بخوام بوردر دقیقا به طور متقارن ضخامتش بیشتر بشه ینی دقیقا وسط بوردر بیفته رو مرز باکس</div>
     </div>
 @endsection
 @section('footer')
