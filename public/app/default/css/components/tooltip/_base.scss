@@ -1,0 +1,90 @@
+.tooltip-parent:hover [class^="tooltip-"], .tooltip-parent:hover [class*=" tooltip-"],[class^="tooltip-"].active, [class*=" tooltip-"].active {
+    --tooltip-y: -44px;
+    visibility: visible;
+    opacity: 1;
+}
+[class^="tooltip-"]:not(.tooltip-parent), [class*=" tooltip-"]:not(.tooltip-parent){
+    position: absolute;
+    padding: 8px 24px;
+    border-radius: 4px;
+    background: var(--secondary);
+    color: white;
+    z-index: 1000000000000000000;
+    line-height: 36px;
+    font-size: 16px;
+    font-weight: 500;
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 0 44px rgba(0,0,0,.3), 0 0 15px rgba(0,0,0,.3);
+    transition: all ease-in-out .15s;
+    --tooltip-x: 0;
+    --tooltip-y: -30px;
+    visibility: hidden;
+    opacity: 0;
+    i{
+        font-size: 24px;
+    }
+    &:before{
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 10px 10px 0 10px;
+        border-color: var(--secondary) transparent transparent transparent;
+        position: absolute;
+        content: '';
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    &.success{
+        background: var(--success);
+        box-shadow: 0 0 44px rgba(43,196,138,.3), 0 0 15px rgba(43,196,138,.3);
+        &:before{
+            border-color: var(--success) transparent transparent transparent;
+        }
+    }
+    &.danger{
+        background: var(--danger);
+        box-shadow: 0 0 44px rgba(251,82,82,.3), 0 0 15px rgba(251,82,82,.3);
+        &:before{
+            border-color: var(--danger) transparent transparent transparent;
+        }
+    }
+}
+.tooltip{
+    &-top-right{
+        right: var(--tooltip-x);
+        top: var(--tooltip-y);
+    }
+    &-top-left{
+        left: var(--tooltip-x);
+        top: var(--tooltip-y);
+    }
+    &-top{
+        top: var(--tooltip-y);
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    &-bottom-right{
+        right: var(--tooltip-x);
+        bottom: var(--tooltip-y);
+    }
+    &-bottom-left{
+        left: var(--tooltip-x);
+        bottom: var(--tooltip-y);
+    }
+    &-bottom{
+        bottom: var(--tooltip-y);
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    &-bottom,&-bottom-right,&-bottom-left{
+        &:before{
+            bottom: inherit;
+            top: -10px;
+            transform: translateX(-50%) rotate(180deg) !important;
+        }
+    }
+}

@@ -11858,12 +11858,12 @@ table {
   gap: 8px;
   box-shadow: 0 0 44px rgba(0, 0, 0, 0.3), 0 0 15px rgba(0, 0, 0, 0.3);
   transition: all .15s;
-  --guid-x: 40px;
-  --guid-y: -100px; }
+  --toast-x: 40px;
+  --toast-y: -100px; }
   [class^="toast-"] i, [class*=" toast-"] i {
     font-size: 24px; }
   [class^="toast-"].active, [class*=" toast-"].active {
-    --guid-y: 40px; }
+    --toast-y: 40px; }
   [class^="toast-"].success, [class*=" toast-"].success {
     background: var(--success);
     box-shadow: 0 0 44px rgba(43, 196, 138, 0.3), 0 0 15px rgba(43, 196, 138, 0.3); }
@@ -11872,25 +11872,99 @@ table {
     box-shadow: 0 0 44px rgba(251, 82, 82, 0.3), 0 0 15px rgba(251, 82, 82, 0.3); }
 
 .toast-top-right {
-  right: var(--guid-x);
-  top: var(--guid-y); }
+  right: var(--toast-x);
+  top: var(--toast-y); }
 .toast-top-left {
-  left: var(--guid-x);
-  top: var(--guid-y); }
+  left: var(--toast-x);
+  top: var(--toast-y); }
 .toast-top {
-  top: var(--guid-y);
+  top: var(--toast-y);
   left: 50%;
   transform: translateX(-50%); }
 .toast-bottom-right {
-  right: var(--guid-x);
-  bottom: var(--guid-y); }
+  right: var(--toast-x);
+  bottom: var(--toast-y); }
 .toast-bottom-left {
-  left: var(--guid-x);
-  bottom: var(--guid-y); }
+  left: var(--toast-x);
+  bottom: var(--toast-y); }
 .toast-bottom {
-  bottom: var(--guid-y);
+  bottom: var(--toast-y);
   left: 50%;
   transform: translateX(-50%); }
+
+.tooltip-parent:hover [class^="tooltip-"], .tooltip-parent:hover [class*=" tooltip-"], [class^="tooltip-"].active, [class*=" tooltip-"].active {
+  --tooltip-y: -44px;
+  visibility: visible;
+  opacity: 1; }
+
+[class^="tooltip-"]:not(.tooltip-parent), [class*=" tooltip-"]:not(.tooltip-parent) {
+  position: absolute;
+  padding: 8px 24px;
+  border-radius: 4px;
+  background: var(--secondary);
+  color: white;
+  z-index: 1000000000000000000;
+  line-height: 36px;
+  font-size: 16px;
+  font-weight: 500;
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 0 44px rgba(0, 0, 0, 0.3), 0 0 15px rgba(0, 0, 0, 0.3);
+  transition: all ease-in-out .15s;
+  --tooltip-x: 0;
+  --tooltip-y: -30px;
+  visibility: hidden;
+  opacity: 0; }
+  [class^="tooltip-"]:not(.tooltip-parent) i, [class*=" tooltip-"]:not(.tooltip-parent) i {
+    font-size: 24px; }
+  [class^="tooltip-"]:not(.tooltip-parent):before, [class*=" tooltip-"]:not(.tooltip-parent):before {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 10px 10px 0 10px;
+    border-color: var(--secondary) transparent transparent transparent;
+    position: absolute;
+    content: '';
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%); }
+  [class^="tooltip-"]:not(.tooltip-parent).success, [class*=" tooltip-"]:not(.tooltip-parent).success {
+    background: var(--success);
+    box-shadow: 0 0 44px rgba(43, 196, 138, 0.3), 0 0 15px rgba(43, 196, 138, 0.3); }
+    [class^="tooltip-"]:not(.tooltip-parent).success:before, [class*=" tooltip-"]:not(.tooltip-parent).success:before {
+      border-color: var(--success) transparent transparent transparent; }
+  [class^="tooltip-"]:not(.tooltip-parent).danger, [class*=" tooltip-"]:not(.tooltip-parent).danger {
+    background: var(--danger);
+    box-shadow: 0 0 44px rgba(251, 82, 82, 0.3), 0 0 15px rgba(251, 82, 82, 0.3); }
+    [class^="tooltip-"]:not(.tooltip-parent).danger:before, [class*=" tooltip-"]:not(.tooltip-parent).danger:before {
+      border-color: var(--danger) transparent transparent transparent; }
+
+.tooltip-top-right {
+  right: var(--tooltip-x);
+  top: var(--tooltip-y); }
+.tooltip-top-left {
+  left: var(--tooltip-x);
+  top: var(--tooltip-y); }
+.tooltip-top {
+  top: var(--tooltip-y);
+  left: 50%;
+  transform: translateX(-50%); }
+.tooltip-bottom-right {
+  right: var(--tooltip-x);
+  bottom: var(--tooltip-y); }
+.tooltip-bottom-left {
+  left: var(--tooltip-x);
+  bottom: var(--tooltip-y); }
+.tooltip-bottom {
+  bottom: var(--tooltip-y);
+  left: 50%;
+  transform: translateX(-50%); }
+.tooltip-bottom:before, .tooltip-bottom-right:before, .tooltip-bottom-left:before {
+  bottom: inherit;
+  top: -10px;
+  transform: translateX(-50%) rotate(180deg) !important; }
 
 .section-cta, .section-cta * {
   display: -webkit-inline-flex;

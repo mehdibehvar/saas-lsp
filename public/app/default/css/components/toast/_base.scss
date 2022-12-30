@@ -14,13 +14,13 @@
     gap: 8px;
     box-shadow: 0 0 44px rgba(0,0,0,.3), 0 0 15px rgba(0,0,0,.3);
     transition: all .15s;
-    --guid-x: 40px;
-    --guid-y: -100px;
+    --toast-x: 40px;
+    --toast-y: -100px;
     i{
         font-size: 24px;
     }
     &.active{
-        --guid-y: 40px;
+        --toast-y: 40px;
     }
 
     &.success{
@@ -34,28 +34,28 @@
 }
 .toast{
     &-top-right{
-        right: var(--guid-x);
-        top: var(--guid-y);
+        right: var(--toast-x);
+        top: var(--toast-y);
     }
     &-top-left{
-        left: var(--guid-x);
-        top: var(--guid-y);
+        left: var(--toast-x);
+        top: var(--toast-y);
     }
     &-top{
-        top: var(--guid-y);
+        top: var(--toast-y);
         left: 50%;
         transform: translateX(-50%);
     }
     &-bottom-right{
-        right: var(--guid-x);
-        bottom: var(--guid-y);
+        right: var(--toast-x);
+        bottom: var(--toast-y);
     }
     &-bottom-left{
-        left: var(--guid-x);
-        bottom: var(--guid-y);
+        left: var(--toast-x);
+        bottom: var(--toast-y);
     }
     &-bottom{
-        bottom: var(--guid-y);
+        bottom: var(--toast-y);
         left: 50%;
         transform: translateX(-50%);
     }
