@@ -1,11 +1,11 @@
 ::placeholder {
   //color: var(--secondary-50)
 }
-input,textarea,select,textarea{
+input,textarea,select,#editorjs{
   outline: none;
   border: none;
 }
-.input,select,.input-group,textarea,input:not(input[type="radio"],input[type="checkbox"],.ms-ctn .ms-sel-ctn input){
+.input,select,.input-group,textarea,#editorjs,input:not(input[type="radio"],input[type="checkbox"],.ms-ctn .ms-sel-ctn input){
   width: 100%;
   border: solid 1px var(--secondary-10);
   border-radius: 4px;
@@ -120,7 +120,7 @@ input,textarea,select,textarea{
     border-color: transparent;
   }
 }
-.input > *:not(label),.input-group > *:not([class^="btn-"], [class*=" btn-"],.btn, button), textarea{
+.input > *:not(label),.input-group > *:not([class^="btn-"], [class*=" btn-"],.btn, button), textarea,#editorjs{
   @include typography('fs','');
   @include typography('lh','46px');
   @include typography('fw','');
@@ -238,7 +238,7 @@ select{
     background-position-y: 19px;
   }
 }
-textarea{
+textarea,#editorjs{
   @include typography('lh','35px !important');
   padding-top: 12px !important;
   padding-bottom: 12px !important;
@@ -361,4 +361,26 @@ textarea{
 }
 input[type='range']{
     direction: ltr;
+}
+input[type='radio'].color-check{
+    height: 46px !important;
+    width: 46px !important;
+    background: var(--bg) !important;
+    border-color: var(--bg) !important;
+    border-radius: 4px !important;
+    background-size: 0 !important;
+    background-image: url("../img/form_checkbox_black.svg") !important;
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    background-repeat: no-repeat !important;
+    background-position: 17px 21px !important;
+    &:checked{
+        background-size: 24px !important;
+        background-position: 11px 13px !important;
+    }
+}
+#editorjs{
+    background: white;
+    .codex-editor__redactor{
+        padding-bottom: 100px !important;
+    }
 }

@@ -7,6 +7,7 @@
   @include truncate
 }
 %hoverable,.hoverable{
+    cursor: pointer;
   &:hover{
     opacity: .75;
   }

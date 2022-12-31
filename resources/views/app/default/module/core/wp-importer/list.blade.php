@@ -40,7 +40,7 @@
                         </div>
                     </div>
                 </form>
-                <div class="list-row timeline imported">
+                <div class="list-row timeline success">
                     <div class="content">
                         <div class="scrollable">
                             <div class="list-col">
@@ -61,7 +61,7 @@
                         </a>
                     </div>
                 </div>
-                <div class="list-row timeline imported">
+                <div class="list-row timeline success">
                     <div class="content">
                         <div class="scrollable">
                             <div class="list-col">
