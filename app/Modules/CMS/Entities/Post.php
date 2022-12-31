@@ -19,6 +19,9 @@ class Post extends Model
 
     protected $perPage = 20;
     protected $guarded = [];
+    protected $casts = [
+        'seo' => 'array'
+    ];
 
     protected static function newFactory()
     {
