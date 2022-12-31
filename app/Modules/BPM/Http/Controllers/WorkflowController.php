@@ -20,7 +20,6 @@ use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Http\Filters\WorkflowsFilter;
 use Modules\BPM\Validators\Workflow\VarValidator;
 use Modules\BPM\Validators\Workflow\CreateActionValidator;
-use Modules\BPM\Validators\Workflow\CreateWorkflowStateValidator;
 use Modules\BPM\Validators\Workflow\CreateWorkflowValidator;
 
 class WorkflowController extends Controller

@@ -136,11 +136,11 @@
     new Chart(document.getElementById("myChart"), {
         type: 'doughnut',
         data: {
-            labels: @json($charts['pie']['labels']),
+            labels: @json($charts['pie']['labels']?? []),
             datasets: [
                 {
-                    backgroundColor: @json($charts['pie']['colors']),
-                    data: @json($charts['pie']['data'])
+                    backgroundColor: @json($charts['pie']['colors']?? []),
+                    data: @json($charts['pie']['data']?? [])
                 }
             ]
         },
@@ -203,20 +203,20 @@
     new Chart(document.getElementById("myChart2"), {
         type: 'bar',
         data: {
-            labels: @json($charts['bar']['labels']),
+            labels: @json($charts['bar']['labels']?? []),
             datasets: [
                 {
                     label: "تعداد فروش",
                     // backgroundColor: "#1273EB",
-                    backgroundColor: @json($charts['bar']['colors']),
-                    data: @json($charts['bar']['data'])
+                    backgroundColor: @json($charts['bar']['colors']?? []),
+                    data: @json($charts['bar']['data']?? [])
                     //borderSkipped: false,
                     //if enable top comment give you 4 corners border radius,
 
                 }, {
                     label: "مبلغ فروش",
                     backgroundColor: "#838C95",
-                    data: @json($charts['bar']['data'])
+                    data: @json($charts['bar']['data']?? [])
                     //borderSkipped: false,
                     //if enable top comment give you 4 corners border radius
                 },
@@ -295,7 +295,7 @@
     });
 </script>
 <script>
-    var data = @json($charts['scatter']['data'])
+    var data = @json($charts['scatter']['data'] ?? [])
    /* var data = [{
         x: 5,
         y: 4
