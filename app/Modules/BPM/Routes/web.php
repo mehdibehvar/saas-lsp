@@ -26,6 +26,7 @@ Route::prefix('app/bpm/workflow')->middleware('auth')->group(function () {
     Route::post('add', [WorkflowController::class, 'save'])->name('bpm.workflow.save');
     Route::get('{workflow:id}/edit', [WorkflowController::class, 'editForm'])->name('bpm.workflow.edit');
     Route::get('{workflow:id}/report', [ReportController::class, 'getReport'])->name('bpm.workflow.report');
+    Route::post('{workflow:id}/report', [ReportController::class, 'save'])->name('bpm.workflow.report.save');
 });
 
 Route::prefix('app/bpm/workflow-state')->middleware('auth')->group(function () {

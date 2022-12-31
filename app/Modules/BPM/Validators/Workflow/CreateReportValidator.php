@@ -11,12 +11,12 @@ class CreateReportValidator extends EntityValidator
     {
         return [
             'type' => 'required|string',
-            'labels' => 'required',
+            'label' => 'required',
             'entity' => 'required',
             'field' => 'required',
             'function' => 'required',
             'value_grouping' => 'required',
-            'groupby' => 'required',
+            'group_by' => 'required',
         ];
     }
 

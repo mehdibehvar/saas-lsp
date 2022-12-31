@@ -2,12 +2,11 @@
 
 namespace Modules\BPM\Http\Controllers;
 
+use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Services\ReportGenerator\Charts\Bar;
-use Modules\BPM\Services\ReportGenerator\Charts\Pie;
 use Modules\BPM\Validators\Workflow\CreateReportValidator;
 
 class ReportController extends Controller
@@ -17,9 +16,15 @@ class ReportController extends Controller
         return WebResponse::appView('module.bpm.reports');
     }
 
-    public function save(Request $request)
+    public function save(Request $request, Workflow $workflow)
     {
         $createReportValidator = CreateReportValidator::validateOrFail($request->all());
+
+        $reportData = $createReportValidator->except(['_token']);
+
+        $workflow->addReport($reportData)->save();
+
+        return JsonResponse::success('گزارش اضافه شد');
     }
 
     public function getReport(Request $request, Workflow $workflow)

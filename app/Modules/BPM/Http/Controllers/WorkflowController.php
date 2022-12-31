@@ -11,6 +11,8 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
+use Modules\BPM\Enums\ChartEntities;
+use Modules\BPM\Enums\ReportType;
 use Modules\BPM\Enums\WorkflowStateActionType;
 use Modules\BPM\Enums\WorkflowStateEventSendTo;
 use Modules\BPM\Enums\WorkflowStateEventType;
@@ -70,6 +72,8 @@ class WorkflowController extends Controller
         $workflowStateEventsType = WorkflowStateEventType::cases();
         $workflowStateActionsType = WorkflowStateActionType::cases();
         $workflowStateEventSendTo = WorkflowStateEventSendTo::cases();
+        $reportTypes = ReportType::cases();
+        $chartEntities = ChartEntities::cases();
 
         $notificationTemplates = NotificationTemplate::all();
 
@@ -80,7 +84,10 @@ class WorkflowController extends Controller
                 'workflowStateEventsType',
                 'workflowStateActionsType',
                 'workflowStateEventSendTo',
-                'notificationTemplates')
+                'notificationTemplates',
+                'reportTypes',
+                'chartEntities'
+            )
         );
     }
 

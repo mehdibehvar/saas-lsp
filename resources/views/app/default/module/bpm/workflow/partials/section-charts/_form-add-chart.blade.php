@@ -1,9 +1,12 @@
-<form class="list-row-simple collapse collapsed m-0">
+<form class="list-row-simple collapse collapsed m-0" method="post" action="{{ route('bpm.workflow.report.save', $workflow->id) }}">
+    @csrf
     <input type="hidden" name="type" value="category">
     <div class="row align-items-center">
         <div class="col-md-3 col-sm-6">
             <select name="type" id="">
-                <option value="">میله ای</option>
+                @foreach($reportTypes as $type)
+                    <option value="{{ $type->value }}">{{ $type->name }}</option>
+                @endforeach
             </select>
         </div>
         <div class="col-md-3 col-sm-6">
@@ -20,13 +23,15 @@
         </div>
         <div class="col-md-3 col-sm-6">
             <select name="entity" id="">
-                <option value="">کاربران</option>
+                @foreach($chartEntities as $entity)
+                    <option value="{{ $entity->value }}">{{ $entity->toPersian() }}</option>
+                @endforeach
             </select>
         </div>
         <div class="col-md-3 col-sm-6">
             <select name="function" id="">
-                <option value="">شمارش</option>
-                <option value="">جمع</option>
+                <option value="count">شمارش</option>
+                <option value="sum">جمع</option>
             </select>
         </div>
         <div class="col-md-3 col-sm-6">

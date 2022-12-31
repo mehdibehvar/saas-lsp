@@ -58,6 +58,17 @@ class Workflow extends Model
         return $this;
     }
 
+    public function addReport(array $data): self
+    {
+        $reports = $this->reports;
+
+        $reports[] = $data;
+
+        $this->attributes['reports'] = json_encode($reports);
+
+        return $this;
+    }
+
     /*Accessors*/
     public function getPropertiesAttribute(): ?Properties
     {
@@ -109,6 +120,6 @@ class Workflow extends Model
 
     public function getReportsAttribute(): array
     {
-        return json_decode($this->attributes['reports'], true);
+        return json_decode($this->attributes['reports'] ?? '', true) ?? [];
     }
 }

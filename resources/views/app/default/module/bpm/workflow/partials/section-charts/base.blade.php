@@ -29,9 +29,9 @@
         </div>
     </div>
 </div>
-@for ($i = 1; $i <= 5; $i++)
+@foreach ($workflow->reports as $report)
     @relativeInclude('_chart-item')
-@endfor
+@endforeach
 
 <button class="w-100 sm">
     <i class="si-chevron-down-r"></i>
