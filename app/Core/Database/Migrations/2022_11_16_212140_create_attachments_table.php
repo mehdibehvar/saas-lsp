@@ -16,9 +16,8 @@ return new class extends Migration
         Schema::create('attachments', function (Blueprint $table) {
             $table->id();
             $table->string('title', 250);
-            $table->string('item_spot_id', 100)->nullable();
-            $table->string('item_kavimo_id', 100)->nullable();
-
+            $table->string('stream_service', 64)->nullable();
+            $table->string('stream_id', 100)->nullable();
             $table->string('url', 100)->nullable();
             $table->unsignedBigInteger('size');
             $table->unsignedInteger('duration')->nullable();

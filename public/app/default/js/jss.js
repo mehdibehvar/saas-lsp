@@ -1,0 +1,585 @@
+const $ = window.jQuery || window.$
+const UPLOAD_URL = 'http://uploader.localhost/';
+
+$(document).ready(function ($) {
+
+    // Special event - for close model or dropdown.
+    $(document).on('click', 'body', function (e) {
+
+        Utils.closeAllDropdown();
+        // stable
+        if ($(e.target).is('.modal')) {
+            Utils.closeNotStableModals();
+        }
+    });
+    $(document).on('click', '.modal .close', function () {
+        Utils.closeAllModals();
+    });
+    $(document).on('keydown', function (e) {
+        if (e.key === "Escape") {
+            // close in press Escape
+            Utils.closeAllModals();
+        }
+    });
+
+    // Dropdown
+    $(document).on('click', '[data-jsc=dropdown]', function (e) {
+        e.stopPropagation();
+
+        $(this).toggleClass('show');
+    });
+
+    // Request ajax without form
+    $(document).on('click', '[data-jsc=ajax-request]', function (e) {
+        e.preventDefault();
+
+        const tag = $(this),
+            data = JSON.parse(tag.attr('data-ajax')),
+            target = $(data.selector),
+            route = data.route,
+            method = data.method ?? 'post';
+
+
+        if (data.confirm === 1) {
+            if (!confirm('آیا از انجام این مورد مطمئن هستید؟')) {
+                return false;
+            }
+        }
+
+        if (data.action === 'replace') {
+            if (target.length === 0) {
+                alert('سلکتور تنظیم شده ' + data.selector + ' صحیح نمی باشد.')
+                return false
+            }
+            target.css('opacity', 0.5)
+        } else {
+            alert('در حال ارسال ...')
+            tag.css('opacity', 0.5)
+        }
+
+
+        $.ajax({
+            url: route,
+            data: data,
+            method: method,
+            success: function (response) {
+                if (data.action === 'replace') {
+                    target.css('opacity', 1).html(response);
+                    return;
+                }
+                alert(response.message)
+                if (data.action === 'refresh' && response.success) {
+                    setTimeout(function () {
+                        location.reload()
+                    }, 700)
+                }
+                tag.css('opacity', 1)
+            },
+            error: function (response) {
+                target.css('opacity', 1);
+                tag.css('opacity', 1);
+                if (data.action == 'replace') {
+                    alert('خطایی در دریافت و رندر اطلاعات رخ داده است');
+                    return;
+                }
+                alert(response.responseJSON.message);
+            }
+        })
+    });
+
+    // Form ajax
+    $(document).on('submit', '[data-jsc=ajax-form]', function (e) {
+        e.preventDefault();
+        Utils.handleAjaxForm($(this));
+    });
+
+    $(document).on('submit', '[data-jsc=ajax-form-onChange]', function (e) {
+        e.preventDefault();
+        Utils.handleAjaxForm($(this));
+    });
+
+    // Copy text
+    $(document).on('click', '[data-jsc=copy]', function (e) {
+        e.preventDefault();
+        try {
+            let _this = $(this),
+                value = _this.attr('data-value'),
+                tempInput = document.createElement("input");
+
+            tempInput.value = value;
+            document.body.querySelector('.dash-screen').append(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            tempInput.remove();
+            _this.addClass("text-success");
+            setTimeout(function () {
+                _this.removeClass("text-success");
+            }, 1000)
+        } catch (e) {
+        }
+    });
+
+    // Tabs Component
+    $(document).on('click', '[data-jsc=tabs] .item', function () {
+        let parent = $(this).closest("[data-jsc=tabs]");
+        parent.find('.item').removeClass('active');
+        $(this).addClass('active');
+        parent.find(".tab-content").removeClass('active');
+        parent.find(".tab-content:eq(" + $(this).index() + ")").addClass('active');
+    });
+
+    // Modal
+    $(document).on('click', '[data-jsc^=modal]', function (e) {
+        e.stopPropagation();
+
+        Utils.closeAllModals();
+        $("." + $(this).data("jsc")).fadeIn(200).css('display', 'flex');
+    });
+
+    // Footer
+    $(document).on('click', '.list-row [data-jsc^=footer]', function () {
+        let _this = $(this);
+
+        if (_this.is('.active')) {
+            Utils.closeAllFooters();
+        } else {
+            Utils.closeAllFooters();
+            _this.addClass('active').closest(".list-row").addClass('active').find("." + _this.data("jsc")).show();
+        }
+    });
+
+    // Gallery
+    $(document).on('click', '[data-jsc=gallery]', function (e) {
+        let gallery = $(this);
+
+        // when click on thumbnails
+        if ($(e.target).is('.thumbnails .item img')) {
+            let _this = $(e.target);
+
+            GalleryUtils.changeScreen(gallery, _this)
+        }
+
+        // when click on prev
+        if ($(e.target).is('.control .prev')) {
+            let current = gallery.find('.thumbnails .item.active'),
+                _this = current.prev().find('img');
+            if (_this.length == 0) {
+                _this = gallery.find('.thumbnails .item:last-of-type img')
+            }
+
+            GalleryUtils.changeScreen(gallery, _this)
+        }
+
+        // when click on next
+        if ($(e.target).is('.control .next')) {
+            let current = gallery.find('.thumbnails .item.active'),
+                _this = current.next().find('img');
+            if (_this.length == 0) {
+                _this = gallery.find('.thumbnails .item:first-of-type img')
+            }
+
+            GalleryUtils.changeScreen(gallery, _this)
+        }
+    });
+    $('[data-jsc=gallery] .screen').removeClass('spinner-center');
+
+    // Out of Standard
+    $(document).on('click', '.search-box .search-btn', function (e) {
+        let _this = $(this);
+
+        if (window.outerWidth <= 991.98 && ! _this.closest('.search-box').hasClass('active')) {
+            e.preventDefault();
+            _this.closest('.search-box').addClass('active');
+            _this.closest('.search-box').find('input').focus();
+        }
+    });
+
+    $(document).on('click', '.search-box .close-btn', function () {
+        $(this).closest('.search-box').removeClass('active');
+    });
+
+    $(document).on('focus', '.input input, .input textarea', function () {
+        $(this).closest('.input').addClass('focus');
+    });
+
+    $(document).on('focusout', '.input input, .input textarea', function () {
+        let _this = $(this);
+
+        if (_this.val() == '') {
+            _this.closest('.input').removeClass('focus');
+            _this.closest('.input').removeClass('not_empty');
+        }
+    });
+
+    $('.input input, .input textarea').each(function () {
+        let _this = $(this);
+
+        if (_this.val() != '') {
+            _this.closest('.input').addClass('not_empty');
+        }
+    });
+
+    $(document).on('click', '.accordions .accordion .label', function () {
+        let _this = $(this);
+
+        _this.closest('.accordion').toggleClass('expanded');
+        $('.accordions .accordion').not(_this.closest('.accordion')).removeClass('expanded');
+    });
+});
+
+class AjaxForm {
+    constructor(form) {
+        this.form = form;
+        this.responseWrapper = form.find('.ajax-response');
+        this.afterSuccessAction = form.attr('data-after-success');
+        this.beforeFilesUploadHandler = null;
+        this.afterFilesUploadHandler = null;
+        this.onSuccessHandler = null;
+        this.onFailedFileUploadHandler = null;
+    }
+
+    async submit() {
+        this.reset();
+        this.beforeFilesUploadHandler();
+        const uploadedFiles = await this.uploadFiles()
+            .then(null, this.onFailedFileUploadHandler);
+        this.afterFilesUploadHandler();
+        await this.submitToServer(uploadedFiles);
+    }
+
+    selectedFiles() {
+        const matchedFiles = this.form.find('input[type="file"]');
+        const files = {};
+        Object.keys(matchedFiles).forEach(function (key) {
+            if (!isNaN(parseInt(key))) {
+                const inputFiles = matchedFiles[key].files;
+                if (inputFiles.length > 0) {
+                    files[matchedFiles[key].name] = matchedFiles[key].files[0];
+                }
+            }
+        });
+        return files;
+    }
+
+    reset() {
+        this.responseWrapper
+            .removeClass('text-success')
+            .removeClass('text-danger')
+            .html('');
+    }
+
+    async uploadFiles() {
+        const _this = this;
+        const files = this.selectedFiles();
+        if (Object.keys(files).length === 0) {
+            return Promise.all([]);
+        }
+        return Promise.all(Object.keys(files).map(function (fileName) {
+            return new Promise(function (resolve, reject) {
+                const attachment = new Attachment(_this.form, fileName);
+                attachment.onSuccess(function (response) {
+                    resolve({name: fileName, response: JSON.stringify(response.data.data)});
+                });
+                attachment.onError(function (response) {
+                    reject({name: fileName, response: JSON.stringify(response.responseJSON.data)});
+                })
+                attachment.upload(files[fileName]);
+            })
+        }));
+    }
+
+    async submitToServer(files) {
+        const _this = this;
+        const formPayload = new FormData(this.form[0]);
+        if (files === undefined) {
+            return;
+        }
+        Object.values(files).forEach(function (file) {
+            if (formPayload.has(file.name)) {
+                formPayload.set(file.name, file.response);
+            }
+        });
+        $.ajax({
+            url: _this.form.attr('action'),
+            method: _this.form.attr('method'),
+            data: formPayload,
+            processData: false,
+            contentType: false,
+            success: this.onSuccessHandler,
+            error: function (response) {
+                _this.form.find('button[type=submit]').removeClass('spinner-left');
+                _this.reset();
+                _this.responseWrapper.addClass('text-danger');
+                Utils.dumpErrors(_this.responseWrapper, response.responseJSON.message)
+
+                if (_this.form.is('[data-echo]') && _this.form.attr('data-echo') === 1) {
+                    _this.responseWrapper.html("<pre style='direction:ltr;text-align:left;unicode-bidi: embed;'>" + JSON.stringify(response.responseJSON) + '</pre>');
+                }
+            },
+        })
+    }
+
+    onSuccess(callback) {
+        this.onSuccessHandler = callback;
+    }
+
+    onFailedFileUpload(callback) {
+        this.onFailedFileUploadHandler = callback;
+    }
+
+    beforeFilesUpload(callback) {
+        this.beforeFilesUploadHandler = callback;
+    }
+
+    afterFileUpload(callback) {
+        this.afterFilesUploadHandler = callback;
+    }
+}
+
+class Attachment {
+    constructor(form, fileName) {
+        const _this = this;
+        this.form = form;
+        this.fileName = fileName;
+        this.ID = this.generateID();
+        this.uploader = new FileUploader();
+        // this.onStart = this.onStart.bind(this);
+        // this.onFinish = this.onFinish.bind(this);
+        this.onProgress = this.onProgress.bind(this);
+        // this.onSuccess = this.onSuccess.bind(this);
+        // this.onError = this.onError.bind(this);
+        // this.uploader.startHandler = this.onStart;
+        // this.uploader.finishHandler = this.onFinish;
+        this.uploader.progressHandler = this.onProgress;
+        // this.uploader.successHandler = this.onSuccess;
+        // this.uploader.errorHandler = this.onError;
+        this.progressBar = null;
+        this.progressBarPercent = null;
+    }
+
+    generateID() {
+        return (Math.random() + 1).toString(36).substring(5);
+    }
+
+    generateProgressBar() {
+        return `<div class="upload-progress ${this.fileName}"><div id="progress_bar_percent_${this.ID}" class="progress-percent"></div>
+        <div id="progress_bar_${this.ID}"  class="progress"><div class="progress-bar"></div></div></div>`;
+    }
+
+    appendProgressBar() {
+        const inputFile = this.form.find('input[name=' + this.fileName + "]");
+        inputFile.after(this.generateProgressBar());
+        this.progressBar = this.form.find(`#progress_bar_${this.ID} .progress-bar`);
+        this.progressBarPercent = this.form.find(`#progress_bar_percent_${this.ID}`);
+    }
+
+    onStart(callback) {
+        this.uploader.startHandler = callback;
+    }
+
+    onFinish(callback) {
+        this.uploader.finishHandler = callback;
+    }
+
+    onProgress(evt) {
+        if (evt.lengthComputable) {
+            const progress = Math.ceil((evt.loaded / evt.total) * 100)
+            this.updateProgressBar(progress)
+        }
+    }
+
+    onSuccess(callback) {
+        // this.progressBar.text('در حال ذخیره سازی ...')
+        this.uploader.successHandler = callback;
+    }
+
+    onError(callback) {
+        this.uploader.errorHandler = callback;
+    }
+
+    updateProgressBar(progress) {
+        this.progressBar.css('width', `${progress}%`)
+        this.progressBarPercent.text(`${progress}%`);
+    }
+
+    upload(file) {
+        this.appendProgressBar();
+        this.uploader.upload(UPLOAD_URL, file, this.form);
+    }
+
+}
+
+class FileUploader {
+    constructor() {
+        this.formData = new FormData()
+        this.progressHandler = null
+        this.startHandler = null
+        this.finishHandler = null
+        this.successHandler = null
+        this.errorHandler = null
+        this.ajaxRequest = null
+    }
+
+    upload(url, file, form, headers = {}) {
+        const _this = this;
+        this.formData.append('file', file);
+        let apiKey = form.find('input[name=api_key]').val() ?? null,
+            entityType = form.find('input[name=entity_type]').val() ?? null,
+            entityId = form.find('input[name=entity_id]').val() ?? null;
+
+        apiKey && this.formData.append('api_key', apiKey);
+        entityType && this.formData.append('entity_type', entityType);
+        entityId && this.formData.append('entity_id', entityId);
+
+        this.ajaxRequest = $.ajax({
+            url,
+            headers,
+            type: 'POST',
+            data: _this.formData,
+            contentType: false,
+            processData: false,
+            crossDomain: true,
+            beforeSend: function (xhr) {
+                xhr.withCredentials = true
+            },
+            success: this.successHandler,
+            error: this.errorHandler,
+            xhr: function () {
+                const xhr = new window.XMLHttpRequest()
+                if (xhr.upload) {
+                    xhr.upload.addEventListener('progress', _this.progressHandler, false)
+                    xhr.upload.addEventListener('load', _this.finishHandler, false)
+                    xhr.upload.addEventListener('loadstart', _this.startHandler, false)
+                }
+                return xhr
+            }
+        })
+    }
+
+    cancel() {
+        this.ajaxRequest.abort()
+    }
+}
+
+const toggleClass = function (_this, target, className) {
+    _this = $(_this);
+
+    if (target === 'self') {
+        _this.toggleClass(className);
+    } else if (target.includes('closest')) {
+        target = target.replace('closest', '');
+        _this.closest(target).toggleClass(className)
+    } else {
+        $(target).toggleClass(className);
+    }
+};
+
+const Utils = {
+    handleAjaxForm: function (formTag) {
+        const ajaxForm = new AjaxForm(formTag);
+        if (formTag.find('.just-validate-error-field').length > 0) {
+            return false;
+        }
+        ajaxForm.beforeFilesUpload(function () {
+            ajaxForm.form.find('button[type=submit]').addClass('spinner-left');
+            console.log('before files upload');
+        });
+        ajaxForm.onFailedFileUpload(function (error) {
+            let response = JSON.parse(error.response),
+                msg = error.name + ' به دلیل ' + '" ' + response.message + ' "' + ' آپلود نشد.';
+            ajaxForm.responseWrapper.addClass('text-danger').html(msg)
+        });
+        ajaxForm.afterFileUpload(function () {
+            console.log('after files upload');
+        });
+        ajaxForm.onSuccess(function (response) {
+            ajaxForm.form.find('button[type=submit]').removeClass('spinner-left');
+            ajaxForm.responseWrapper.addClass('text-success').html(response.message)
+            switch (ajaxForm.afterSuccessAction) {
+                case 'hide-modal':
+                    setTimeout(function () {
+                        ajaxForm.form.closest('.modal').modal('hide')
+                    }, 1000)
+                    break
+                case 'hide-form':
+                    ajaxForm.form.delay(1000).slideUp(500)
+                    break
+                case 'refresh':
+                    let redirect_to = window.location.href,
+                        customUrl = ajaxForm.form.find('input[name=backurl]').val();
+
+                    if (Utils.isURL(customUrl)) {
+                        redirect_to = customUrl
+                    }
+                    setTimeout(function () {
+                        location.replace(redirect_to);
+                    }, 700)
+                    break
+                case 'reset':
+                    ajaxForm.form.trigger('reset');
+                    ajaxForm.form.find('.ql-editor').html('');
+                    break
+            }
+            if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
+                ajaxForm.responseWrapper.html("<pre style='direction:ltr;text-align:left;unicode-bidi: embed;'>" + JSON.stringify(response) + '</pre>');
+            }
+        });
+        ajaxForm.submit();
+    },
+    isURL: function (url) {
+        let pattern = new RegExp('^(https?:\\/\\/)?' + // protocol
+            '((([a-z\\d]([a-z\\d-]*[a-z\\d])*)\\.)+[a-z]{2,}|' + // domain name
+            '((\\d{1,3}\\.){3}\\d{1,3}))' + // OR ip (v4) address
+            '(\\:\\d+)?(\\/[-a-z\\d%_.~+]*)*' + // port and path
+            '(\\?[;&a-z\\d%_.~+=-]*)?' + // query string
+            '(\\#[-a-z\\d_]*)?$', 'i'); // fragment locator
+
+        return !!pattern.test(url);
+    },
+    dumpErrors: function (responseWrapper, error) {
+        if (error === undefined || error.message === null) {
+            responseWrapper.html('مشکلی رخ داده است، لطفا مجددا تلاش کنید.');
+        } else if (error.constructor === "text".constructor) {
+            responseWrapper.html(error);
+        } else if (error.constructor === ({}).constructor) {
+            let messages = Object.keys(error).map((key) => [Number(key), error[key]]);
+            messages.forEach(function (message) {
+                Utils.dumpErrors(responseWrapper, message);
+            })
+        } else if (error.constructor === [].constructor) {
+            error.forEach(function (message) {
+                Utils.dumpErrors(responseWrapper, message);
+            })
+        }
+    },
+    closeAllModals: function () {
+        $("[data-jsc^=modal]").blur();
+        $('.modal').css('display', 'none');
+    },
+    closeNotStableModals: function () {
+        $("[data-jsc^=modal]").blur();
+        $('.modal:not(.stable)').css('display', 'none');
+    },
+    closeAllFooters: function () {
+        $('.list-row').removeClass('active');
+        $('.list-row .footer').hide().removeClass('active');
+        $(".list-row [data-jsc^=footer]").removeClass('active');
+    },
+    closeAllDropdown: function () {
+        $('.dropdown').removeClass('show')
+    },
+};
+
+const GalleryUtils = {
+    changeScreen: function (gallery, _this) {
+        let screenImg = gallery.find('.cf-media-gallery .screen img');
+
+        screenImg.parent().addClass('spinner-center')
+        screenImg.attr('src', _this.data('img'));
+        gallery.find('.thumbnails .item').removeClass('active');
+        _this.parent().addClass('active');
+    },
+    changedGalleryScreen: function (_this) {
+        $(_this).parent().removeClass('spinner-center')
+    }
+};

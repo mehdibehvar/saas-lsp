@@ -2,19 +2,24 @@
 
 namespace Core\Attachment\Entities;
 
+use Core\Persona\Entities\Persona;
+use Core\User\Entities\User;
+use Exception;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Core\Attachment\Enums\AttachmentType;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 
 /**
  * @property int id
  * @property AttachmentType type
  * @property string title
- * @property string item_spot_id
- * @property string item_kavimo_id
+ * @property string stream_service
+ * @property string stream_id
  * @property string url
  * @property int size
  * @property int duration
@@ -32,27 +37,25 @@ class Attachment extends Model
         'type' => AttachmentType::class,
     ];
 
-    // Find App\Services\Attachment\Exceptions\UnableToUploadException class.
-    public static function new(?UploadedFile $attachment, $title, $currentUserId, $type = AttachmentType::ATTACHMENT, $folder = null, $fileName = null)
+    // TODO: remove default user id.
+    public static function createOrUpdate(?array $data, $title, ?self $attachment = null)
     {
-        if (! $attachment) {
+        if (! $data) {
             return;
         }
-        $path = self::generateFilePath($folder);
 
-        // store attachment file.
-        $uri = $attachment->store($path);
+        $object = $attachment ?? new self;
+        $object->title = $title;
+        $object->url = $data['uri'];
+        $object->size = $data['size'] ?? 0;
+        $object->duration = $data['duration'];
+        $object->stream_service = $data['stream_service'];
+        $object->stream_id = $data['stream_id'];
+        $object->type = AttachmentType::getTypeByName(strtoupper($data['type']));
+        $object->created_by = $data['user_id'] ?? (auth()->id() ?? 1);
+        $object->save();
 
-        $attachmentObj = new self;
-        $attachmentObj->title = $title;
-        $attachmentObj->url = $uri;
-        $attachmentObj->size = $attachment->getSize();
-        $attachmentObj->duration = self::getVideoDuration($path);
-        $attachmentObj->type = $type;
-        $attachmentObj->created_by = $currentUserId;
-        $attachmentObj->save();
-
-        return $attachmentObj;
+        return $object;
     }
 
     private static function generateFilePath($folder): string
@@ -62,13 +65,19 @@ class Attachment extends Model
         return $folder ? "$folder/$baseFolder" : "$baseFolder";
     }
 
-    private static function getVideoDuration(string $path)
+    public function getRouteKeyName()
     {
-        $file = Storage::path($path);
-        $getID3 = new \getID3;
-        $analyze = $getID3->analyze($file);
+        return 'id';
+    }
 
-        return $analyze['playtime_seconds'] ?? null;
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function personas(): MorphToMany
+    {
+        return $this->morphedByMany(Persona::class, 'entity', 'entity_has_attachment');
     }
 
     public function isMainVideo(): bool
@@ -92,6 +101,15 @@ class Attachment extends Model
         return in_array($this->ext, ['mp4', 'm4v']);
     }
 
+    public function fileIs($ext): bool
+    {
+        if (is_array($ext)) {
+            return in_array($this->ext, $ext);
+        }
+
+        return File::extension($this->url) == $ext;
+    }
+
     public function getHumanReadableDurationAttribute()
     {
         return gmdate("H:i:s", $this->duration);
@@ -99,9 +117,12 @@ class Attachment extends Model
 
     public function getExtAttribute(): string
     {
-        $fileinfo = pathinfo($this->url);
+        return File::extension($this->url);
+    }
 
-        return strtolower($fileinfo['extension']);
+    public function getBaseNameAttribute(): string
+    {
+        return basename($this->url);
     }
 
     public function getFormattedSizeAttribute(): string

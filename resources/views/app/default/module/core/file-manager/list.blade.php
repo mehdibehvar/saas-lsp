@@ -14,11 +14,6 @@
             </div>
             <div class="content tab-content active">
                 <div class="row row-fix-m pb-2 pb-sm-4">
-                    <div class="col-xxl-1 col-md-2 col-sm-3 col-5">
-                        <a href="" class="btn-success sm w-100">
-                            افزودن
-                        </a>
-                    </div>
                     <div class="col-7 d-flex d-md-none me-auto ltr">
                         <button class="btn-circle sm si-filter-2 filter-btn"></button>
                     </div>
@@ -65,19 +60,19 @@
                                 </div>
                                 <img class="lg">
                                 <div class="list-col md">
-                                    <span class="title">بارگذاری‌شده در</span>
+                                    <span class="title">مربوط به</span>
                                 </div>
                                 <div class="list-col align-items-center sm">
-                                    <span class="title">نظرات</span>
+                                    <span class="title">حجم</span>
                                 </div>
                                 <div class="list-col align-items-end">
                                     <span class="title">اطلاعات</span>
                                 </div>
                             </div>
                         </div>
-                        @for ($i = 1; $i <= 10; $i++)
+                        @foreach($attachments as $attachment)
                             @relativeInclude('partials._file-item')
-                        @endfor
+                        @endforeach
                     </div>
                 </div>
                 <div class="row row-fix-m">

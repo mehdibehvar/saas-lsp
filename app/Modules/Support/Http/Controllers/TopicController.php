@@ -3,6 +3,7 @@
 namespace Modules\Support\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
+use App\Services\ResponseFactory\WebResponse;
 use App\Utilities\ResponseFactory;
 use Core\Attachment\Entities\Attachment;
 use Illuminate\Http\RedirectResponse;
@@ -21,6 +22,8 @@ class TopicController
 {
     public function list(Request $request)
     {
+        return WebResponse::appView('module.support.topic.list');
+
         $pagesize = 30;
         $user = UserService::user();
         $createdByMe = $request->get('created_by_me') === '1';
@@ -84,7 +87,7 @@ class TopicController
         $topic->created_at = now();
         $topic->save();
 
-        $attachment = Attachment::new($request->get('attachment'), 'فایل ضمیمه', $user->id);
+        $attachment = Attachment::createOrUpdate($request->get('attachment'), $topicValidator->get('title'));
         if ($attachment instanceof Attachment) {
             $topic->attachments()->save($attachment);
         }
@@ -102,6 +105,8 @@ class TopicController
 
     public function single(Topic $topic)
     {
+        return WebResponse::appView('module.support.topic.single');
+
         $user = UserService::user();
         $topic->load(['replies', 'replies.attachments', 'attachments']);
 
@@ -113,25 +118,15 @@ class TopicController
         return view('module.support.topic.single', compact('topic'));
     }
 
-    public function toggleSubject($id): RedirectResponse
+    public function toggleSubject(Topic $topic): RedirectResponse
     {
-        $topic = Topic::query()->find($id);
-        if (! $topic) {
-            return ResponseFactory::json('تاپیک مربوطه موجود نیست و یا اینکه حذف شده است', Response::HTTP_NOT_FOUND);
-        }
-
         $topic->toggleSubject();
 
         return back();
     }
 
-    public function delete($id): RedirectResponse
+    public function delete(Topic $topic): RedirectResponse
     {
-        $topic = Topic::query()->find($id);
-
-        if (! $topic) {
-            return ResponseFactory::json('تاپیک مربوطه موجود نیست و یا اینکه حذف شده است', Response::HTTP_NOT_FOUND);
-        }
         $topic->delete();
 
         dd("تاپیک $topic->title حذف شد.");

@@ -23,7 +23,7 @@ class ReplyController
         $replier = UserService::user();
 
         $topic = Topic::query()->findOrFail($topicId);
-        $attachment = Attachment::new($replyValidator->get('attachment'), 'فایل ضمیمه', $replier->id);
+        $attachment = Attachment::createOrUpdate($replyValidator->get('attachment'), 'فایل ضمیمه پاسخ');
         $reply = $topic->reply($replier, $replyValidator->get('content'), $attachment);
 
         return ResponseFactory::json('پاسخ با موفقیت ثبت شد.', Response::HTTP_OK, compact('reply'));
@@ -36,7 +36,7 @@ class ReplyController
         $replier = UserService::user();
 
         $reply = Reply::query()->find($id);
-        $attachment = Attachment::new($replyValidator->get('attachment'), 'فایل ضمیمه', $replier->id);
+        $attachment = Attachment::createOrUpdate($replyValidator->get('attachment'), 'فایل ضمیمه پاسخ');
         if ($attachment) {
             $reply->attachments()->save($attachment);
         }

@@ -1,4 +1,4 @@
-<div class="col-lg-3">
+<div class="col-lg-3" style="padding-left: calc(var(--bs-gutter-x) * 1.5);">
     <div class="workflow-states vertical tabs">
         @foreach ($workflow->states as $state)
             {{--            {{ 'class="active"' }}--}}

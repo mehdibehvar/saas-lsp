@@ -10,8 +10,6 @@
                 <span class="subtitle">{!! $persona->description !!}</span>
             </div>
         </div>
-        <span class="subtitle" title="<?= PERSIAN_NUMBER(rand(1,40)).' سوال ۴ گزینه‌ای' ?>"><?= PERSIAN_NUMBER(rand(10,40)) ?><i class="si-elements-2"></i></span>
-        <span class="subtitle" title="<?= PERSIAN_NUMBER(rand(1,40)).' سوال تشریحی' ?>"><?= PERSIAN_NUMBER(rand(10,40)) ?><i class="si-chart-bar"></i></span>
         <a href="{{ route('core.persona.quiz', $persona->id) }}" class="row-icon ha-show btn-circle sm si-question" title="سوالات"></a>
         <a href="" class="row-icon ha-show btn-circle sm si-trash"></a>
         <a href="{{ route('core.persona.edit', $persona->id) }}" class="row-icon ha-show btn-circle sm si-edit-3"></a>

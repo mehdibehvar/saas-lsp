@@ -1,0 +1,71 @@
+[class^="toast-"], [class*=" toast-"]{
+    position: fixed;
+    padding: 10px 28px;
+    border-radius: 4px;
+    background: var(--secondary);
+    color: white;
+    z-index: 1000000000000000000;
+    line-height: 36px;
+    font-size: 16px;
+    font-weight: 500;
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 0 44px rgba(0,0,0,.3), 0 0 15px rgba(0,0,0,.3);
+    transition: all .15s;
+    --toast-x: 40px;
+    --toast-y: -100px;
+    i{
+        font-size: 24px;
+    }
+    &.active{
+        --toast-y: 40px;
+    }
+
+    &.success{
+        background: var(--success);
+        box-shadow: 0 0 44px rgba(43,196,138,.3), 0 0 15px rgba(43,196,138,.3);
+    }
+    &.danger{
+        background: var(--danger);
+        box-shadow: 0 0 44px rgba(251,82,82,.3), 0 0 15px rgba(251,82,82,.3);
+    }
+    &.lg{
+        padding: 14px 32px;
+        line-height: 40px;
+        font-size: 18px;
+        font-weight: 600;
+        i{
+            font-size: 30px;
+        }
+    }
+}
+.toast{
+    &-top-right{
+        right: var(--toast-x);
+        top: var(--toast-y);
+    }
+    &-top-left{
+        left: var(--toast-x);
+        top: var(--toast-y);
+    }
+    &-top{
+        top: var(--toast-y);
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    &-bottom-right{
+        right: var(--toast-x);
+        bottom: var(--toast-y);
+    }
+    &-bottom-left{
+        left: var(--toast-x);
+        bottom: var(--toast-y);
+    }
+    &-bottom{
+        bottom: var(--toast-y);
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}

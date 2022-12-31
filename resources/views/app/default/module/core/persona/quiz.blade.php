@@ -11,7 +11,7 @@
                     </div>
                 </div>
             </div>
-            <form class="content ajax-form" method="post" action="">
+            <form class="content" method="post" action="">
                 @csrf
                 <div class="row padding-x">
                     <div class="col-lg-8 pe-lg-5 pe-4">
@@ -34,7 +34,7 @@
                                         @endforeach
                                     @else
                                         <div class="mt-4 col-12">
-                                        <div class="editor" name="answers[{{ $question->id }}]" placeholder="">{!! $answers[$question->id]['text'] ?? null !!}</div>
+                                            <textarea name="answers[{{ $question->id }}]" id="" cols="25" rows="4">{!! $answers[$question->id]['text'] ?? null !!}</textarea>
                                         </div>
                                     @endif
                                 </div>
