@@ -66,8 +66,8 @@ if (!function_exists('app_url')) {
     }
 }
 
-if (! function_exists('generateJWTToken')) {
-    function generateStorageJWTToken($userId): string
+if (! function_exists('generateStorageJWTToken')) {
+    function generateStorageJWTToken($userId)
     {
         return \App\Services\Jwt\Jwt::generate($userId, config('filesystems.jwt_secret'));
     }

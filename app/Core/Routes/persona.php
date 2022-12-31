@@ -17,13 +17,15 @@ Route::prefix('app/core/persona')
             ->can('create', Persona::class)
             ->name('add');
         Route::post('add', [PersonaController::class, 'createOrUpdate'])
-            ->can('create', Persona::class);
+            ->can('create', Persona::class)
+            ->name('store');
 
         Route::get('{persona}/edit', [PersonaController::class, 'edit'])
             ->can('update', 'persona')
             ->name('edit');
         Route::post('{persona}/edit', [PersonaController::class, 'createOrUpdate'])
-            ->can('update', 'persona');
+            ->can('update', 'persona')
+            ->name('update');
 
         Route::post('{persona}/delete', [PersonaController::class, 'delete'])
             ->can('delete', 'persona')

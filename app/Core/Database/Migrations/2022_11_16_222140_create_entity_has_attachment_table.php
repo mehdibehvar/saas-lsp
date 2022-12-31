@@ -19,8 +19,6 @@ return new class extends Migration
             $table->string('entity_type', 191);
 
             $table->primary(['attachment_id', 'entity_id', 'entity_type'], 'attachment_entity');
-
-            $table->timestamps();
         });
     }
 
