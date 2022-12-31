@@ -23,7 +23,7 @@ Route::prefix('app/bpm/sub-task')->middleware('auth')->group(function () {
 Route::prefix('app/bpm/workflow')->middleware('auth')->group(function () {
     Route::get('list', [WorkflowController::class, 'list'])->name('bpm.workflow.list');
     Route::get('add', [WorkflowController::class, 'addForm'])->name('bpm.workflow.add-form');
-    Route::post('add', [WorkflowController::class, 'save'])->name('bpm.workflow.save');
+    Route::match(['put', 'post'],'add', [WorkflowController::class, 'createOrUpdate'])->name('bpm.workflow.save');
     Route::get('{workflow:id}/edit', [WorkflowController::class, 'editForm'])->name('bpm.workflow.edit');
     Route::get('{workflow:id}/report', [ReportController::class, 'getReport'])->name('bpm.workflow.report');
     Route::post('{workflow:id}/report', [ReportController::class, 'save'])->name('bpm.workflow.report.save');
