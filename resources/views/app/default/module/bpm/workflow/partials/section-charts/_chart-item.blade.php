@@ -25,5 +25,8 @@
         <div class="list-col">
             <span class="subtitle">بازه روزانه</span>
         </div>
+        <div class="list-col">
+            <span class="subtitle">بازه روزانه</span>
+        </div>
     </div>
 </div>

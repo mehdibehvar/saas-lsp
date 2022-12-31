@@ -10,19 +10,22 @@
         </div>
         <i class="separator si-chart-pie op-0"></i>
         <div class="list-col">
-            <span class="title">لیبل‌ها</span>
+            <span class="title">فیلد</span>
+        </div>
+        <div class="list-col">
+            <span class="title">برچسب</span>
         </div>
         <div class="list-col">
             <span class="title">موجودیت</span>
         </div>
         <div class="list-col">
-            <span class="title">فیلد</span>
-        </div>
-        <div class="list-col">
             <span class="title">تابع</span>
         </div>
         <div class="list-col">
-            <span class="title">جمع بندی</span>
+            <span class="title">دسته بندی</span>
+        </div>
+        <div class="list-col">
+            <span class="title">گزارش به صورت</span>
         </div>
     </div>
 </div>
