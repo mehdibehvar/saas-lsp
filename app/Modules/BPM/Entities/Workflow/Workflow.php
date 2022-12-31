@@ -15,6 +15,9 @@ use Modules\BPM\Database\Factories\WorkflowFactory;
  * @property-read string $name_fa
  * @property-read Properties[] $properties
  * @property-read AllowedRoles[] $allowed_roles
+ * @property-read array $allowed_initiators
+ * @property-read array $var
+ * @property-read array $reports
  * @property-read int $created_by
  * @property-read Carbon $timeout
  * @property-read Carbon $created_at
@@ -51,6 +54,17 @@ class Workflow extends Model
         $vars[$data['name_en']] = $data;
 
         $this->attributes['vars'] = json_encode($vars);
+
+        return $this;
+    }
+
+    public function addReport(array $data): self
+    {
+        $reports = $this->reports;
+
+        $reports[] = $data;
+
+        $this->attributes['reports'] = json_encode($reports);
 
         return $this;
     }
@@ -103,4 +117,20 @@ class Workflow extends Model
 
         return Lang::toPersian($allStatesActionsCount);
     }
+
+    public function getReportsAttribute(): array
+    {
+        return json_decode($this->attributes['reports'] ?? '', true) ?? [];
+    }
+
+    public function getReportsCountAttribute(): int
+    {
+        return count($this->getReportsAttribute());
+    }
+
+    public function getReportsCountInPersianAttribute(): string
+    {
+        return Lang::toPersian($this->getReportsCountAttribute());
+    }
+
 }
