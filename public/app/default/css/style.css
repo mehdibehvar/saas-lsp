@@ -11975,6 +11975,16 @@ table {
   top: -10px;
   transform: translateX(-50%) rotate(180deg) !important; }
 
+#tree {
+  width: 100%;
+  height: 100%; }
+
+[data-id="search"] input {
+  direction: rtl; }
+
+.chart-menu {
+  text-align: right !important; }
+
 .section-cta, .section-cta * {
   display: -webkit-inline-flex;
   display: inline-flex;
