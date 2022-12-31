@@ -1,6 +1,6 @@
 <div class="line-separator mt-xl">
     نمودارها و گزارش‌ها
-    <span class="badge-secondary-light sm me-auto"><?=PERSIAN_NUMBER(rand(1,40)).' مورد'?></span>
+    <span class="badge-secondary-light sm me-auto">{{ $workflow->reports_count_in_persian }} مورد</span>
 </div>
 @relativeInclude('_form-add-chart')
 <div class="list-row head">

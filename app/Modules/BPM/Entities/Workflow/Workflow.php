@@ -122,4 +122,15 @@ class Workflow extends Model
     {
         return json_decode($this->attributes['reports'] ?? '', true) ?? [];
     }
+
+    public function getReportsCountAttribute(): int
+    {
+        return count($this->getReportsAttribute());
+    }
+
+    public function getReportsCountInPersianAttribute(): string
+    {
+        return Lang::toPersian($this->getReportsCountAttribute());
+    }
+
 }
