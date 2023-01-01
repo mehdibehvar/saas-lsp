@@ -93,6 +93,11 @@ class Task extends Model
         $newTask->full_name = $user->real_name;
         if (!is_null($workflowState)) {
             $newTask->workflow_state_id = $workflowState->id;
+            $newTask->addSwitchStateLog([
+                'source_id' => '',
+                'to_id' => $workflowState->id,
+                'next_state_timeout' => Carbon::now()->addSeconds($workflowState->timeout)->format('Y-m-d H:i:s'),
+            ]);
         }
         if (!is_null($deadline)) {
             $newTask->deadline = $deadline;
@@ -347,15 +352,20 @@ class Task extends Model
     {
         $states = json_decode($this->attributes['switches_log'] ?? '', true) ?? [];
 
-        $secondsToDeadline = Carbon::parse($this->deadline)->diff(Carbon::parse($this->workflowState->timeout));
+        $secondsToDeadline = null;
+        if (isset($states[array_key_last($states)]['datetime'])) {
+            $latestSwitchLogDatetime = Carbon::parse($states[array_key_last($states)]['datetime']);
+            $secondsToDeadline = Carbon::parse($this->deadline)->diffInSeconds($latestSwitchLogDatetime);
+        }
 
         $states['states'][] = [
             'source_id' => $data['source_id'],
             'to_id' => $data['to_id'],
-            'current_deadline' => $this->deadline,
-            'current_state_deadline' => $this->workflowState->deadline,
-            'next_state_deadline' => $data['next_state_deadline'],
-            'seconds_to_deadline' => $secondsToDeadline->s,
+            'current_deadline' => $this->deadline->format('Y-m-d H:i:s'),
+            'current_state_timeout' => $this->workflowState->deadline,
+            'next_state_timeout' => $data['next_state_timeout'],
+            'seconds_to_deadline' => $secondsToDeadline,
+            'datetime' => Carbon::now()->format('Y-m-d H:i:s'),
         ];
 
         $this->attributes['switches_log'] = json_encode($states);

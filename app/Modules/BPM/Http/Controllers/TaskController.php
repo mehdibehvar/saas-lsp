@@ -179,7 +179,7 @@ class TaskController extends Controller
         $task->addSwitchStateLog([
             'source_id' => $task->workflow_state_id,
             'to_id' => $workflowState->id,
-            'next_state_deadline' => Carbon::now()->addSeconds($workflowState->timeout)->format('Y-m-d H:i:s'),
+            'next_state_timeout' => Carbon::now()->addSeconds($workflowState->timeout)->format('Y-m-d H:i:s'),
         ]);
 
         $task->save();
