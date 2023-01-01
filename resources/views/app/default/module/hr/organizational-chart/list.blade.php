@@ -109,13 +109,18 @@
                     svg: {text: "خروجی SVG"}
                 },
                 filterBy: {
-                    full_name: {},
-                    position: {},
+                    position:{},
+                    address:{},
+                    department:{},
+                    contract:{},
                 },
                 tags: {
                     seven_learn: {
                         template: "seven_learn"
                     },
+                    filter: {
+                        template: 'dot'
+                    }
                 },
                 toolbar: {
                     fullScreen: true,
