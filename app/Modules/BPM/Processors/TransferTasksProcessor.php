@@ -2,6 +2,7 @@
 
 namespace Modules\BPM\Processors;
 
+use App\Core\User\Facades\UserService;
 use Modules\BPM\DTOs\TransferTasksDTO;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Entities\Workflow\Workflow;
@@ -27,6 +28,7 @@ class TransferTasksProcessor
                 $newOwnerId = $this->transferTasksDTO->getToOwner();
             }
 
+            $task->addSwitchOwnerLog(UserService::userId(), $task->owner_id, $newOwnerId);
             $task->owner_id = $newOwnerId;
             $task->save();
         }
