@@ -3,16 +3,20 @@
 namespace Core\Persona\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
+use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use Core\Attachment\Entities\Attachment;
 use Core\Persona\Entities\Persona;
 use Core\Persona\Entities\UserQuestion;
+use Core\Persona\Http\Filters\AttachmentFilter;
 use Core\Persona\Http\Filters\PersonaFilter;
 use Core\Persona\Utilities\PersonaUtility;
 use Core\Persona\Validators\PersonaQuizValidator;
 use Core\Persona\Validators\PersonaValidator;
+use Core\User\Entities\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PersonaController
 {
@@ -41,23 +45,27 @@ class PersonaController
     }
 
     // TODO: remove default id for guest user. ($user->id ?? 1 => $user->id)
-    public function createOrUpdate(Request $request, Persona $persona): RedirectResponse
+    public function createOrUpdate(Request $request, Persona $persona)
     {
         $personaValidator = PersonaValidator::validateOrFail($request->all());
-        $user = UserService::user();
 
         //$persona = $request->route('persona') ?: new Persona;
         $persona->name = $personaValidator->get('name');
         $persona->description = $personaValidator->get('description');
         $persona->is_active = $personaValidator->get('is_active') ? 1 : 0;
-        $image = Attachment::new($personaValidator->get('image'), $persona->name, $user->id ?? 1);
+        $persona->save();
+
+        $fileData = json_decode($personaValidator->get('image'), true);
+        $image = Attachment::createOrUpdate($fileData, $persona->name);
         if ($image) {
             $persona->image = $image->url ?? null;
-        }
-        $persona->save();
-        $image && $persona->attachments()->sync($image);
+            $persona->save();
 
-        return WebResponse::redirectSuccess('core.persona.list', 'پرسونا با موفقیت ذخیره شد.');
+            $persona->attachments()->delete();
+            $persona->attachments()->sync($image);
+        }
+
+        return JsonResponse::success('پرسونا با موفقیت ذخیره شد.');
     }
 
     public function delete(Persona $persona): RedirectResponse

@@ -3,7 +3,7 @@
 namespace Core\Shortlinks\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
-use Core\Persona\Http\Filters\PersonaFilter;
+use Core\Persona\Http\Filters\AttachmentFilter;
 use Core\Persona\Validators\BulkDeleteValidator;
 use Core\Shortlinks\Entities\Shortlink;
 use Core\Shortlinks\Facades\Link;
@@ -15,7 +15,7 @@ class ShortlinkController
     public function list(Request $request)
     {
         $pageSize = 10;
-        $personas = (new PersonaFilter)
+        $personas = (new AttachmentFilter)
             ->search($request->get('s'))
             ->paginate($pageSize);
 

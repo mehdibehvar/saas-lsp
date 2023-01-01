@@ -12,6 +12,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Modules\BPM\Database\Factories\TaskFactory;
+use Modules\BPM\Database\Factories\WorkflowFactory;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\FailureReason;
@@ -74,6 +76,11 @@ class Task extends Model
         'success_probability' => SuccessProbability::class,
         'workflow_final_status' => WorkflowStatePositionStatusType::class,
     ];
+
+    protected static function newFactory()
+    {
+        return TaskFactory::new();
+    }
 
     public static function new(?User $user, Source $source, int $productId, int $creatorId, int $ownerId, Workflow $workflow, WorkflowState $workflowState = null, Carbon $deadline = null): self
     {

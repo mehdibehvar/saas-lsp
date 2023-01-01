@@ -136,11 +136,11 @@
     new Chart(document.getElementById("myChart"), {
         type: 'doughnut',
         data: {
-            labels: ["پاسخ داده شده","در انتظار پاسخ","بسته شده"],
+            labels: @json($charts['pie']['labels']?? []),
             datasets: [
                 {
-                    backgroundColor: ["#1273EB","#838C95","#FCA120"],
-                    data: [25,54,21]
+                    backgroundColor: @json($charts['pie']['colors']?? []),
+                    data: @json($charts['pie']['data']?? [])
                 }
             ]
         },
@@ -197,23 +197,26 @@
     });
 </script>
 <script>
+
+
     var delayed;
     new Chart(document.getElementById("myChart2"), {
         type: 'bar',
         data: {
-            labels: ["مرداد","شهریور","مهر", "آبان", "آذر", "دی"],
+            labels: @json($charts['bar']['labels']?? []),
             datasets: [
                 {
                     label: "تعداد فروش",
-                    backgroundColor: "#1273EB",
-                    data: [133,221,783,2478,554,578]
+                    // backgroundColor: "#1273EB",
+                    backgroundColor: @json($charts['bar']['colors']?? []),
+                    data: @json($charts['bar']['data']?? [])
                     //borderSkipped: false,
                     //if enable top comment give you 4 corners border radius,
 
                 }, {
                     label: "مبلغ فروش",
                     backgroundColor: "#838C95",
-                    data: [408,547,675,734,211,2456]
+                    data: @json($charts['bar']['data']?? [])
                     //borderSkipped: false,
                     //if enable top comment give you 4 corners border radius
                 },
@@ -292,7 +295,8 @@
     });
 </script>
 <script>
-    var data = [{
+    var data = @json($charts['scatter']['data'] ?? [])
+   /* var data = [{
         x: 5,
         y: 4
     }, {
@@ -323,7 +327,7 @@
             x: 6,
             y: 12
 
-        }];
+        }];*/
     new Chart(document.getElementById('myChart3'), {
         type: 'scatter',
         data: {
