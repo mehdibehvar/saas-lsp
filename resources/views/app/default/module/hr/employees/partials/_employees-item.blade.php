@@ -7,7 +7,7 @@
                 <small class="subtitle">{{ 'تاریخ ورورد: '.FAKER('date') }}</small>
             </div>
             <div class="list-col">
-                <span class="title">{{ FAKER('employees_position') }}</span>
+                <span class="title">{{ FAKER('employees_position_fa') }}</span>
                 <small class="subtitle"><?=FAKER('employees_contract') ?></small>
             </div>
             <div class="separator si-dollar-circle-r"></div>

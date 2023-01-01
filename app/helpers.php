@@ -254,7 +254,7 @@ function FAKER($random)
             "cto",
             "affiliate"
         ),
-        "employees_position" => array(
+        "employees_position_fa" => array(
             "مدیر مارکتینگ",
             "مدیر منابع انسانی",
             "مدیر سئو",
@@ -273,10 +273,52 @@ function FAKER($random)
             "کارشناس فروش",
             "پشتیبان فنی",
         ),
+        "employees_position_en" => array(
+            "Marketing manager",
+            "Human Resources Manager",
+            "SEO Manager",
+            "User interface designer",
+            "Graphic Designer",
+            "CEO",
+            "founder",
+            "Chief Technology Officer",
+            "Media expert",
+            "Front-end developer",
+            "Backend developer",
+            "social Manager",
+            "Sales Manager",
+            "Digital marketing expert",
+            "technical support team",
+            "Sales Expert",
+            "technical support",
+        ),
+        "department_fa" => array(
+            "آموزش",
+            "فروش",
+            "پشتیبانی",
+            "مارکتینگ",
+            "تولید محتوا",
+        ),
+        "department_en" => array(
+            "Education",
+            "Sale",
+            "Support",
+            "Marketing",
+            "Content production",
+        ),
         "employees_contract" => array(
             "قرارداد رسمی",
             "قرارداد موقت",
             "فریلنسر",
+        ),
+        "competency_question" => array(
+            "بنظر خودتان بزرگ‌ترین نقاط قوت و ضعف‌تان چیست؟",
+            "5 سال آینده خود را در چه موقعیتی می‌بینید؟",
+            "اگر با تصمیمی مخالف باشید آن را چگونه ابراز می‌کنید؟",
+            "بنظر خودتان انسان موفقی هستید؟",
+            "چرا شما را استخدام کنیم؟",
+            "چرا قصد ترک شغل فعلی خود را دارید؟",
+            "دوست دارید محیط کاری شما چگونه باشد؟",
         ),
         "password" => array(
             "0%8GJ$4AZ70j",
@@ -454,6 +496,18 @@ function FAKER($random)
             "ui designer freelancer",
             "android fullStack developer",
         ),
+        "address" => array(
+            "استان تهران، جاده شهرک صنعتی گلگون، خیابان 1 شمالی",
+            "استان تهران، تهران، امیرآباد، مجتمع کوی دانشگاه تهران",
+            "استان خراسان رضوی، مشهد، رده، بلوار طبرسی شمالی، طبرسی شمالی 9، حسینی 3 - عباس زاده 4",
+            "استان خراسان رضوی، مشهد، الهیه، بلوار الهیه",
+            "استان اصفهان، اصفهان، ابن سینا، باغ دردشت، مهر",
+            "استان اصفهان، اصفهان، سید احمدیان، احمد آباد، شهید محمودی، خطیبی نژاد",
+            "استان یزد، یزد، آزاد شهر، فلکه چهارم آزادشهر، بلوار واعظ، خیابان ولایت",
+            "استان یزد، یزد، مهدی آباد، صحرا، معراج",
+            "استان فارس، شیراز، فرگاز، بلوار عدالت جنوبی، عدالت جنوبی 54",
+            "استان فارس، شیراز، احمدی جنوبی - ارتش، بلوار ارتش",
+        ),
     );
     return $array[$random][array_rand($array[$random], 1)];
 }
@@ -535,11 +589,11 @@ function routes()
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('okb.setting')]
         ),
         "منابع انسانی" => array(
-            ["icon" => "", "title" => "چارت سازمانی", "url" => route('hr.organizational.chart.list')],
-            ["icon" => "", "title" => "کارکنان", "url" => route('hr.employees.list')],
-            ["icon" => "", "title" => "دپارتمان‌ها", "url" => route('hr.employees.list')],
-            ["icon" => "", "title" => "پوزیشن‌های شغلی", "url" => route('hr.employees.list')],
-            ["icon" => "", "title" => "مدل شایستگی", "url" => route('hr.employees.list')],
+            ["icon" => "si-share-r", "title" => "چارت سازمانی", "url" => route('hr.organizational.chart.list')],
+            ["icon" => "si-user-r", "title" => "کارکنان", "url" => route('hr.employees.list')],
+            ["icon" => "si-box-r", "title" => "دپارتمان‌ها", "url" => route('hr.department.list')],
+            ["icon" => "si-briefcase-r", "title" => "پوزیشن‌های شغلی", "url" => route('hr.position.list')],
+            ["icon" => "si-award-r", "title" => "مدل شایستگی", "url" => route('hr.competency.list')],
             ["icon" => "", "title" => "پایگاه استخدامی", "url" => route('hr-recruitment-list')],
             ["icon" => "", "title" => "سیبا", "url" => route('hr-siba-list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('hr-reports')],
