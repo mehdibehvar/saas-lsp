@@ -68,9 +68,11 @@ class WorkflowController extends Controller
             $responseMsg = 'فرایند بروزرسانی شد';
         }
 
-        if (!$workflow) {
-            return JsonResponse::unprocessableEntity($responseMsg);
+        foreach ((array)$createWorkflowValidator->get('failure_reason') as $failureReason) {
+            $workflow->addFailureReason($failureReason);
         }
+
+        $workflow->save();
 
         return JsonResponse::success($responseMsg);
     }

@@ -12,7 +12,7 @@ class TaskApplicationException extends BusinessException
 
     public static function theSameTaskAlreadyExists(Task $task): self
     {
-        return new self(sprintf(self::THE_SAME_TASK_ALREADY_EXISTS, $task->full_name, $task->product->title_short, $task->owner->display_name));
+        return new self(sprintf(self::THE_SAME_TASK_ALREADY_EXISTS, $task->full_name, $task->product?->title_short, $task->owner->display_name));
     }
 
     public static function couldNotUpdateTheTask(): self
