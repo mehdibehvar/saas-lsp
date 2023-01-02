@@ -6,6 +6,7 @@ use Modules\Support\Http\Controllers\ReplyController;
 use Modules\Support\Http\Controllers\TopicController;
 
 Route::prefix('app/support/topic')
+    ->middleware('auth')
     ->name('support.topic.')
     ->group(function () {
         Route::get('list', [TopicController::class, 'list'])
