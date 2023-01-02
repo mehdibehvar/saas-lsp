@@ -2,18 +2,16 @@
 
 namespace Modules\LMS\Http\Controllers\Panel;
 
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
 class ProductItemController extends Controller
 {
-    public function remove(Request $request): Response
+    public function remove(Request $request)
     {
         $productItemId = $request->request->get('item_id');
 
         $product_item = ProductItem::find($productItemId);
-        authorize_teacher($product_item->product,null,0);
 
         $confirmation_text = $request->request->get('confirmation_text');
 
@@ -29,10 +27,9 @@ class ProductItemController extends Controller
         return ResponseFactory::json([ 'success' => true, 'message' => 'جلسه حذف شد' ]);
     }
 
-    public function editProductItem(Request $request, $id):Response
+    public function editProductItem(Request $request, $id)
     {
         $product_item = ProductItem::find($id);
-        authorize_teacher($product_item->product);
 
         if (!$product_item) {
             ResponseFactory::json([
@@ -51,7 +48,7 @@ class ProductItemController extends Controller
         return ResponseFactory::view('app.product.editor.partials.modal-edit-item', ['item' => $product_item_data]);
     }
 
-    public function updateProductItem(Request $request):Response
+    public function updateProductItem(Request $request)
     {
         $product_item = ProductItem::find($request->request->get('item_id'));
         if (!$product_item) {
@@ -60,7 +57,6 @@ class ProductItemController extends Controller
                 'message' => 'جلسه معتبر نمی باشد'
             ], 404);
         }
-        authorize_teacher($product_item->product);
 
         $update_product_item = UpdateProductItemDto::fromRequest($request);
         $errors = $update_product_item->validate();
@@ -78,7 +74,7 @@ class ProductItemController extends Controller
         ]);
     }
 
-    public function attachmentForm(Request $request, $id):Response
+    public function attachmentForm(Request $request, $id)
     {
         $product_item = ProductItem::with('attachments')->find($id);
         if (!$product_item) {
@@ -87,20 +83,18 @@ class ProductItemController extends Controller
                 'message' => 'جلسه معتبر نمی باشد'
             ], 404);
         }
-        authorize_teacher($product_item->product);
 
         $user_token = UserToken::generate(AuthService::user_id(),['role' => 'teacher']);
         return ResponseFactory::view('app.product.editor.partials.modal-attachments', compact('product_item','user_token'));
     }
 
-    public function addAttachment(Request $request):Response
+    public function addAttachment(Request $request)
     {
         try {
             $product_item = ProductItem::with('product')->find($request->request->get('itemId'));
             if (!$product_item) {
                 throw CouldNotFindProductItem::withId($request->request->get('itemId'));
             }
-            authorize_teacher($product_item->product);
 
             $attachment = new Attachment([
                 'title' => $request->request->get('title'),
@@ -127,7 +121,7 @@ class ProductItemController extends Controller
         }
     }
 
-    public function removeAttachment(Request $request):Response
+    public function removeAttachment(Request $request)
     {
         $productItemId = $request->request->get('productItemId');
         $product_item = ProductItem::find($productItemId);
@@ -137,7 +131,6 @@ class ProductItemController extends Controller
                 'message' => 'جلسه معتبر نمی باشد',
             ]);
         }
-        authorize_teacher($product_item->product,null,0);
 
         $attachmentId = $request->request->get('attachmentId');
         $product_item->removeAttachment($attachmentId);
@@ -147,7 +140,7 @@ class ProductItemController extends Controller
         ]);
     }
 
-    public function toggle(Request $request):Response
+    public function toggle(Request $request)
     {
         try {
             $product_item_id = $request->request->get('productItemId');
@@ -157,7 +150,6 @@ class ProductItemController extends Controller
                 throw CouldNotFindProductItem::withId($product_item_id);
             }
 
-            authorize_teacher($product_item->product);
 
             $product_item->togglePublish();
             return ResponseFactory::json([
@@ -181,7 +173,7 @@ class ProductItemController extends Controller
 
     }
 
-    public function schedule(Request $request):Response
+    public function schedule(Request $request)
     {
         try {
             $product_item_id = $request->request->get('item');
@@ -191,7 +183,6 @@ class ProductItemController extends Controller
             {
                 throw CouldNotFindProductItem::withId($product_item_id);
             }
-            authorize_teacher($product_item->product);
 
             $product_item->scheduleFor($scheduled_date);
             return ResponseFactory::json([

@@ -10,7 +10,6 @@ class CategoryController extends Controller
 {
     public function list(Request $request)
     {
-        authorize(['manage_products']);
         $categories = Taxonomy::categories()->with('category_item')->get()->map(function ($taxonomy){
             return [
                 'id' => $taxonomy->term_id,

@@ -8,12 +8,8 @@ use Illuminate\Routing\Controller;
 
 class ReviewController extends Controller
 {
-    private static function authorize()
-    {
-        authorize(['manage_options','manage_reviews']);
-    }
 
-    public function list(Request $request): Response
+    public function list(Request $request)
     {
         self::authorize();
 
@@ -25,7 +21,7 @@ class ReviewController extends Controller
         return ResponseFactory::view('app.education.reviews.index', compact('reviews', 'paginator'));
     }
 
-    public function add(Request $request): Response
+    public function add(Request $request)
     {
         self::authorize();
         $user_id = $request->get('user_id',[null])[0];
@@ -60,7 +56,7 @@ class ReviewController extends Controller
         return ResponseFactory::ajax('ریویو ثبت شد');
     }
 
-    public function edit(Request $request,$review_id): Response
+    public function edit(Request $request,$review_id)
     {
         self::authorize();
         $review = Review::find($review_id);

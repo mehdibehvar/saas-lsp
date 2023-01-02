@@ -2,20 +2,13 @@
 
 namespace Modules\LMS\Http\Controllers\Panel;
 
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
 class PaymentPlanController extends Controller
 {
-    private static function authorize()
+    public function list(Request $request, $id)
     {
-        authorize(['manage_products','marketing_manager']);
-    }
-    public function list(Request $request, $id):Response
-    {
-        self::authorize();
-
         $product = Product::find($id);
         if (!$product) {
             throw CouldNotFindProduct::withId($id);
@@ -25,7 +18,6 @@ class PaymentPlanController extends Controller
 
     public function add(Request $request)
     {
-        self::authorize();
         $params = $_POST;
 
         $product = Product::find($params['product_id']);
@@ -56,7 +48,7 @@ class PaymentPlanController extends Controller
         return jsonRespond('افزوده شد');
     }
 
-    public function edit(Request $request, $plan_id):Response
+    public function edit(Request $request, $plan_id)
     {
         self::authorize();
         $params = $_POST;

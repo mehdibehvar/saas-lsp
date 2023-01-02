@@ -2,18 +2,12 @@
 
 namespace Modules\LMS\Http\Controllers\Panel;
 
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
 class ProductControllerController extends Controller
 {
-    private static function authorize()
-    {
-        authorize(['manage_products','marketing_manager','product_editor']);
-    }
-
-    public function list(Request $request): Response
+    public function list(Request $request)
     {
         self::authorize();
         # setup pagination
@@ -38,7 +32,7 @@ class ProductControllerController extends Controller
         return ResponseFactory::view('app.product.all-products', compact('products', 'pagination'));
     }
 
-    public function plans(Request $request, $id):Response
+    public function plans(Request $request, $id)
     {
         self::authorize();
         $product = Product::find($id);
@@ -48,14 +42,14 @@ class ProductControllerController extends Controller
         return ResponseFactory::view('app.product.forms.payment-plans', compact('product'));
     }
 
-    public function add(Request $request):Response
+    public function add(Request $request)
     {
         self::authorize();
         // TODO: specify data for form
         return ResponseFactory::view('app.product.forms.product');
     }
 
-    public function edit(Request $request, $id):Response
+    public function edit(Request $request, $id)
     {
         self::authorize();
         $product = Product::find($id);
@@ -65,7 +59,7 @@ class ProductControllerController extends Controller
         return ResponseFactory::view('app.product.forms.product', compact('product'));
     }
 
-    public function importChapters(Request $request, $product_id): Response
+    public function importChapters(Request $request, $product_id)
     {
         $product = Product::find($product_id);
         $chapter_ids = $request->get('chapters');
@@ -107,9 +101,8 @@ class ProductControllerController extends Controller
         return ResponseFactory::json(['success' => true, 'message' => "end"]);
     }
 
-    public function save(Request $request):Response
+    public function save(Request $request)
     {
-        self::authorize();
 
         try {
             return Transaction::execute(function()use($request){
@@ -171,26 +164,23 @@ class ProductControllerController extends Controller
         }
     }
 
-    public function productItemsEditor(Request $request, string $slug):Response
+    public function productItemsEditor(Request $request, string $slug)
     {
         $product = Product::with('items')->whereSlug($slug)->first();
         if (!$product) {
             throw CouldNotFindProduct::withSlug($slug);
         }
 
-        authorize_teacher($product);
-
         return ResponseFactory::view('app.product.editor.course', compact('product'));
 
     }
 
-    public function addChapter(Request $request, $slug):Response
+    public function addChapter(Request $request, $slug)
     {
         $product = Product::whereSlug($slug)->first();
 
         $orderValue = $product->items->max('order') + 1;
 
-        authorize_teacher($product);
 
         if($request->request->get('type') == ProductItemType::ASSESSMENT()->get_value() and
             ProductItem::where('product_id', $product->id)->whereIn('type', [ProductItemType::ASSESSMENT(), ProductItemType::CONTEST()])->first()){
@@ -225,11 +215,10 @@ class ProductControllerController extends Controller
 
     }
 
-    public function updateOrders(Request $request):Response
+    public function updateOrders(Request $request)
     {
         $product_id = $request->request->get('product_id');
         $product = Product::find($product_id);
-        authorize_teacher($product);
 
         $items_orders = $request->request->get('items');
         $item_id = $request->request->get('item_id');
@@ -255,7 +244,6 @@ class ProductControllerController extends Controller
         if (!$product)
             return ResponseFactory::json(['success' => false, 'message' => 'محصول مورد نظر معتبر نمی باشد'], 422);
 
-        authorize_teacher($product);
 
         $chapter = ProductItem::find($request->request->get('chapter_id'));
         if(in_array($chapter->type, [ProductItemType::CONTEST(), ProductItemType::ASSESSMENT()])){
@@ -301,8 +289,6 @@ class ProductControllerController extends Controller
             $product = Product::find($id);
             if(!$product)
                 throw CouldNotFindProduct::withId($id);
-
-            authorize_teacher($product);
 
 
             $product->remove();

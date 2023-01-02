@@ -2,13 +2,12 @@
 
 namespace Modules\LMS\Http\Controllers\API\V1;
 
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
 class ProductController extends Controller
 {
-    public function list(Request $request):Response
+    public function list(Request $request)
     {
         $user = AuthService::user();
         if(!$user->ID)
@@ -29,17 +28,14 @@ class ProductController extends Controller
         return ResponseFactory::json($products);
     }
 
-    public function chapters(Request $request):Response
+    public function chapters(Request $request)
     {
-        // $user = AuthService::user();
-        // if(!$user->ID)
-        //     return ResponseFactory::json([]);
         $keyword = (isset($_GET['query']) && !empty($_GET['query'])) ? $_GET['query'] : '!!!';
         $chapters = ProductItem::where('type',ProductItemType::CHAPTER())->where('title','like',"%$keyword%")->whereNull('root_item')->get(['id','title as name','title as text']);
         return ResponseFactory::json($chapters);
     }
 
-    public function majazi(Request $request):Response
+    public function majazi(Request $request)
     {
         global $wpdb;
         $keyword = (isset($_GET['query']) && !empty($_GET['query'])) ? $_GET['query'] : '!!!';
@@ -47,7 +43,7 @@ class ProductController extends Controller
         return ResponseFactory::json($courses);
     }
 
-    public function plans(Request $request):Response
+    public function plans(Request $request)
     {
         $user = AuthService::user();
         if(!$user->ID || !$user->is_team_member())

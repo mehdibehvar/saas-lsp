@@ -2,16 +2,12 @@
 
 namespace Modules\LMS\Http\Controllers\Front;
 
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
 class ProductController extends Controller
 {
-    /**
-     * @throws \Exception
-     */
-    public function showProduct(Request $request, string $slug, $item_id = null): Response
+    public function showProduct(Request $request, string $slug, $item_id = null)
     {
         //FIXME fetch first product item and make decision based on that
         if(is_null($item_id))
@@ -25,7 +21,7 @@ class ProductController extends Controller
         return $this->showVideoItem($request, $slug, $item_id);
     }
 
-    private function showVideoItem(Request $request, string $slug, $item_id):Response
+    private function showVideoItem(Request $request, string $slug, $item_id)
     {
 // return ResponseFactory::view('app.errors.mm');
         // if(isAdministrator()){
@@ -78,7 +74,7 @@ class ProductController extends Controller
         }
     }
 
-    private function showKataItem(Request $request,ProductItem $productItem):Response
+    private function showKataItem(Request $request,ProductItem $productItem)
     {
         /** @var Question $kata */
         $kata = Question::query()->where('product_item_id',$productItem->id)->first();

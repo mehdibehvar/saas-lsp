@@ -2,13 +2,12 @@
 
 namespace Modules\LMS\Http\Controllers\Front;
 
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
 class NoteController extends Controller
 {
-    public function store(Request $request, string $slug, int $item_id):Response
+    public function store(Request $request, string $slug, int $item_id)
     {
         try {
             $product = Product::whereSlug($slug)->get();

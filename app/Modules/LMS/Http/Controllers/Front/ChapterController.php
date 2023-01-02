@@ -2,13 +2,12 @@
 
 namespace Modules\LMS\Http\Controllers\Front;
 
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
 class ChapterController extends Controller
 {
-    public function screen(Request $request, string $chapter_id, $item_id = null):Response
+    public function screen(Request $request, string $chapter_id, $item_id = null)
     {
         $user = AuthService::user();
 
