@@ -6,10 +6,10 @@
                 <span class="title">{{ FAKER('employees_position_fa') }}</span>
                 <small class="subtitle">{{ FAKER('employees_position_en') }}</small>
             </div>
-            <div class="separator si-folder-r"></div>
+            <div class="separator"></div>
             <div class="list-col md">
-                <span class="title">{{ FAKER('employees_position_fa') }}</span>
-                <small class="subtitle">{{ FAKER('employees_position_en') }}</small>
+                <span class="title">تیم</span>
+                <small class="subtitle">{{ FAKER('employees_position_fa') }}</small>
             </div>
             <div class="separator si-dollar-circle-r"></div>
             <div class="list-col">
@@ -18,7 +18,7 @@
             </div>
         </div>
         @if(rand(1,2) == 1)
-            <span class="title text-success">استخدام فعال</span>
+            <span class="title text-success">درحال استخدام</span>
         @else
             <span class="title">استخدام غیرفعال</span>
         @endif

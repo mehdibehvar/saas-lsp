@@ -158,8 +158,9 @@
                             </div>
 
 
-                            <div class="col-md-3 col-sm-5 me-auto">
-                                <button type="submit" class="btn-primary w-100">افزودن کارمند
+                            <div class="col-sm-3 me-auto mt-4">
+                                <button type="submit" class="btn-primary w-100">
+                                    ذخیره
                                     <i class="si-arrow-left-r"></i>
                                 </button>
                             </div>

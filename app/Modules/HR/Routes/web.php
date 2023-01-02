@@ -31,22 +31,13 @@ Route::prefix('hr/position')->group(function () {
     })->name('hr.position.add');
 });
 
-Route::prefix('hr/department')->group(function () {
+Route::prefix('hr/team')->group(function () {
     Route::get('list', function () {
-        return app_view('module.hr.department.list');
-    })->name('hr.department.list');
+        return app_view('module.hr.team.list');
+    })->name('hr.team.list');
     Route::get('add', function () {
-        return app_view('module.hr.department.form-add');
-    })->name('hr.department.add');
-});
-
-Route::prefix('hr/competency')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.hr.competency.list');
-    })->name('hr.competency.list');
-    Route::get('add', function () {
-        return app_view('module.hr.competency.form-add');
-    })->name('hr.competency.add');
+        return app_view('module.hr.team.form-add');
+    })->name('hr.team.add');
 });
 
 Route::prefix('hr/recruitment')->group(function () {

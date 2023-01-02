@@ -591,9 +591,8 @@ function routes()
         "منابع انسانی" => array(
             ["icon" => "si-share-r", "title" => "چارت سازمانی", "url" => route('hr.organizational.chart.list')],
             ["icon" => "si-user-r", "title" => "کارکنان", "url" => route('hr.employees.list')],
-            ["icon" => "si-box-r", "title" => "دپارتمان‌ها", "url" => route('hr.department.list')],
+            ["icon" => "si-box-r", "title" => "تیم‌ها", "url" => route('hr.team.list')],
             ["icon" => "si-briefcase-r", "title" => "پوزیشن‌های شغلی", "url" => route('hr.position.list')],
-            ["icon" => "si-award-r", "title" => "مدل شایستگی", "url" => route('hr.competency.list')],
             ["icon" => "", "title" => "پایگاه استخدامی", "url" => route('hr-recruitment-list')],
             ["icon" => "", "title" => "سیبا", "url" => route('hr-siba-list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('hr-reports')],

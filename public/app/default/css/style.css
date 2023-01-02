@@ -12054,6 +12054,18 @@ table {
   height: 100px !important;
   top: 20px !important; }
 
+.boc-toolbar-container {
+  bottom: -10px !important; }
+  .boc-toolbar-container svg {
+    box-shadow: none !important;
+    border: none !important; }
+
+.boc-light .boc-toolbar-container svg > line {
+  display: none !important; }
+
+[data-id="mini-map"] {
+  bottom: 5px !important; }
+
 .section-cta, .section-cta * {
   display: -webkit-inline-flex;
   display: inline-flex;

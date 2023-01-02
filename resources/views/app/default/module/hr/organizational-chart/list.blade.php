@@ -11,7 +11,7 @@
                     </div>
                 </div>
             </div>
-            <div class="content">
+            <div class="content chart-content">
                 <div id="tree"/></div>
         </section>
     </div>
@@ -20,11 +20,17 @@
 @endsection
 @section('footer')
     @include('AppScript::balkan-org-chart')
+    <style id="balkan-org-chart-export-style">
+        .field_0,.field_1{
+            font-family: iransansxv;
+        }
+    </style>
     <script>
         window.onload = function () {
             OrgChart.SEARCH_PLACEHOLDER = "جستجو در میان کارمندان";
-            OrgChart.templates.ula.field_0 = '<text style="font-size: 16px;font-weight: 600;font-family: iransansxv, tahoma !important " fill="#1273EB" x="220" y="50" text-anchor="start">{val}</text>';
-            OrgChart.templates.ula.field_1 = '<text style="font-size: 14px;font-family: iransansxv, tahoma !important " fill="#525e6b" x="220" y="80" text-anchor="start">{val}</text>';
+            OrgChart.templates.ula.defs += '<style >text {font-family: iransansxv;}</style>'
+            OrgChart.templates.ula.field_0 = '<text style="font-size: 16px;font-weight: 600;direction: rtl;text-align: right" fill="#1273EB" x="220" y="50" text-anchor="start" class="field_0">{val}</text>';
+            OrgChart.templates.ula.field_1 = '<text style="font-size: 14px;direction: rtl;text-align: right" fill="#525e6b" x="220" y="80" text-anchor="start" class="field_1">{val}</text>';
             OrgChart.templates.ula.img_0 =
                 '<clipPath id="ulaImg">'
                 + '<circle cx="60" cy="60" r="30"></circle>'
@@ -108,12 +114,6 @@
                     png: {text: "خروجی PNG"},
                     svg: {text: "خروجی SVG"}
                 },
-                filterBy: {
-                    position:{},
-                    address:{},
-                    department:{},
-                    contract:{},
-                },
                 tags: {
                     seven_learn: {
                         template: "seven_learn"
@@ -133,7 +133,7 @@
                 template: "ula",
             });
 
-            chart.load([
+            var nodes = [
                 {
                     id: 1,
                     tags: ["seven_learn"],
@@ -143,7 +143,7 @@
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
+                    img: "https://cdn.balkan.app/shared/1.jpg"
                 },
                 {
                     id: 2,
@@ -155,7 +155,7 @@
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
+                    img: "https://cdn.balkan.app/shared/2.jpg"
                 },
                 {
                     id: 3,
@@ -167,7 +167,7 @@
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
+                    img: "https://cdn.balkan.app/shared/3.jpg"
                 },
                 {
                     id: 4,
@@ -179,7 +179,7 @@
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
+                    img: "https://cdn.balkan.app/shared/4.jpg"
                 },
                 {
                     id: 5,
@@ -191,7 +191,7 @@
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
+                    img: "https://cdn.balkan.app/shared/5.jpg"
                 },
                 {
                     id: 6,
@@ -203,7 +203,7 @@
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
+                    img: "https://cdn.balkan.app/shared/6.jpg"
                 },
                 {
                     id: 7,
@@ -215,7 +215,7 @@
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
+                    img: "https://cdn.balkan.app/shared/7.jpg"
                 },
                 {
                     id: 8,
@@ -227,7 +227,7 @@
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
+                    img: "https://cdn.balkan.app/shared/8.jpg"
                 },
                 {
                     id: 9,
@@ -239,7 +239,7 @@
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
+                    img: "https://cdn.balkan.app/shared/9.jpg"
                 },
                 {
                     id: 10,
@@ -251,7 +251,7 @@
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
+                    img: "https://cdn.balkan.app/shared/10.jpg"
                 },
                 {
                     id: 11,
@@ -263,7 +263,7 @@
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
+                    img: "https://cdn.balkan.app/shared/11.jpg"
                 },
                 {
                     id: 12,
@@ -275,9 +275,19 @@
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
+                    img: "https://cdn.balkan.app/shared/12.jpg"
                 },
-            ])
+            ];
+
+
+            chart.on('exportstart', function(sender, args){
+                args.styles += '<link href="{{ app_asset_url('css/fonts.css') }}" rel="stylesheet">';
+                args.styles += document.getElementById('balkan-org-chart-export-style').outerHTML;
+            });
+            chart.load(nodes);
+
+            let chart_content = $('.chart-content').height();
+            $('.chart-content #tree').css("height",chart_content);
         }
     </script>
 @endsection

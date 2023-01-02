@@ -9,7 +9,7 @@
             <img class="avatar lg" src="<?=app_asset_url('img/demo/avatar').'/'.FAKER('avatar') ?>" alt="">
             <div class="list-col">
                 <span class="title">{{ FAKER('full_name') }}</span>
-                <small class="subtitle">{{ FAKER('employees_position_fa') }}</small>
+                <small class="subtitle">مدیر دپارتمان</small>
             </div>
             <div class="separator si-users-r"></div>
             <div class="list-col">
