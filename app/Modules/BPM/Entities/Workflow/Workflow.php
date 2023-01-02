@@ -76,6 +76,35 @@ class Workflow extends Model
         return $this;
     }
 
+    public function addFailureReason(string $failureReason, int $order = null): self
+    {
+        $failureReasons = $this->getFailureReasonAttribute();
+
+        if (empty($failureReason)) {
+
+            $failureReasons[] = [
+                'id' => 1,
+                'value' => $failureReason,
+                'order' => 1,
+            ];
+
+            $this->attributes['failure_reason'] = json_encode($failureReasons);
+
+            return $this;
+        }
+
+        $latestFailureReason = $failureReasons[array_key_last($failureReasons)];
+        $failureReasons[] = [
+            'id' => $latestFailureReason['id'],
+            'value' => $failureReason,
+            'order' => is_null($order) ? $latestFailureReason['order'] + 1 : $order,
+        ];
+
+        $this->attributes['failure_reason'] = json_encode($failureReasons);
+
+        return $this;
+    }
+
     /*Accessors*/
     public function getPropertiesAttribute(): ?Properties
     {
@@ -138,6 +167,11 @@ class Workflow extends Model
     public function getReportsCountInPersianAttribute(): string
     {
         return Lang::toPersian($this->getReportsCountAttribute());
+    }
+
+    public function getFailureReasonAttribute(): array
+    {
+        return json_decode($this->attributes['failure_reason'] ?? '', true) ?? [];
     }
 
 }

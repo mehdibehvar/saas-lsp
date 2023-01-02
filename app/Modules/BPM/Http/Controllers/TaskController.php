@@ -110,6 +110,7 @@ class TaskController extends Controller
                 'full_name' => $updateTaskValidator->get('full_name'),
                 'mobile' => $updateTaskValidator->get('mobile'),
                 'email' => $updateTaskValidator->get('email'),
+                'description' => $updateTaskValidator->get('description'),
             ]);
 
             if (!$updatedTask) {

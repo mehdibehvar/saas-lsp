@@ -128,7 +128,8 @@ class Task extends Model
         }
 
         return self::where('id', '!=', $task->id)
-            ->where('product_id', $task->product_id)
+            ->where('entity_type', $task->entity_type)
+            ->where('entity_id', $task->entity_id)
             ->where(function ($query) use ($mobile, $email) {
                 $query->orWhere('mobile', $mobile);
                 $query->orWhere('email', $email);
@@ -384,9 +385,14 @@ class Task extends Model
         return TaskPriority::from($this->attributes['priority'])->toPersian();
     }
 
+    public function getSubTasksCountAttribute(): int
+    {
+        return $this->subTasks()->count();
+    }
+
     public function getSubTasksCountInPersianAttribute(): string
     {
-        return Lang::toPersian($this->subTasks()->count());
+        return Lang::toPersian($this->getSubTasksCountAttribute());
     }
 
     public function getDeadlineInPersianAttribute(): string
