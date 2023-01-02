@@ -35,6 +35,13 @@ class Workflow extends Model
         return WorkflowFactory::new();
     }
 
+    public static function findByName(string $nameEn, string $nameFa = null): ?self
+    {
+        return self::where('name_en', $nameEn)
+            ->orWhere('name_fa', $nameFa)
+            ->first();
+    }
+
     /*Relations*/
     public function states(): HasMany
     {
