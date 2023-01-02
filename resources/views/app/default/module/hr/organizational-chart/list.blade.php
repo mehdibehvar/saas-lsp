@@ -11,8 +11,8 @@
                     </div>
                 </div>
             </div>
-            <div class="content chart-content">
-                <div id="tree"/></div>
+            <div class="content chart-content pb-0 overflow-hidden">
+                <div id="balkan-org-chart"/></div>
         </section>
     </div>
 @endsection
@@ -40,7 +40,7 @@
             OrgChart.templates.seven_learn = Object.assign({}, OrgChart.templates.ula);
             OrgChart.templates.seven_learn.node = '<rect x="0" y="0" height="120" width="250" fill="#ffffff" stroke-width="1" stroke="#dadddf"></rect>'+
             '<line x1="0" y1="0" x2="250" y2="0" stroke-width="2" stroke="#1273EB"></line>';
-            var chart = new OrgChart(document.getElementById("tree"), {
+            var chart = new OrgChart(document.getElementById("balkan-org-chart"), {
                 mouseScrool: OrgChart.action.ctrlZoom,
                 scaleInitial: OrgChart.match.boundary,
                 miniMap: true,
@@ -287,7 +287,7 @@
             chart.load(nodes);
 
             let chart_content = $('.chart-content').height();
-            $('.chart-content #tree').css("height",chart_content);
+            $('.chart-content #balkan-org-chart').css("height",chart_content);
         }
     </script>
 @endsection
