@@ -23,11 +23,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * @property-read int $id
  * @property int $creator_id
+ * @property int $category_id
  * @property Subject $subject
  * @property string $title
  * @property string $content
- * @property int $product_id
- * @property int $product_item_id
+ * @property string $entity_type
+ * @property int $entity_id
  * @property TopicStatus $status
  * @property int|null $second
  * @property int $views

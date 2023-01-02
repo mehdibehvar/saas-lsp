@@ -5,35 +5,41 @@ use Modules\Support\Entities\Topic;
 use Modules\Support\Http\Controllers\ReplyController;
 use Modules\Support\Http\Controllers\TopicController;
 
-Route::prefix('support/topic')->group(function () {
-    Route::get('list', [TopicController::class, 'list'])
-        ->can('viewAny', Topic::class)
-        ->name('support.topic.list');
+Route::prefix('app/support/topic')
+    ->name('support.topic.')
+    ->group(function () {
+        Route::get('list', [TopicController::class, 'list'])
+            ->can('viewAny', Topic::class)
+            ->name('list');
 
-    Route::get('{topic}', [TopicController::class, 'single'])
-        ->can('view', 'topic')
-        ->name('support.topic.single');
+        Route::get('{id}/screen', [TopicController::class, 'screen'])
+            //->can('view', 'topic')
+            ->name('screen');
 
-    Route::post('create', [TopicController::class, 'createOrUpdate'])
-        ->can('create', Topic::class)
-        ->name('topics.create');
+        Route::get('add', [TopicController::class, 'add'])
+            ->can('create', Topic::class)
+            ->name('add');
 
-    Route::post('edit/{topic}', [TopicController::class, 'createOrUpdate'])
-        ->can('update', 'topic')
-        ->name('topics.update');
+        Route::post('add', [TopicController::class, 'createOrUpdate'])
+            ->can('create', Topic::class)
+            ->name('store');
 
-    Route::post('topics/delete/{topic}', [TopicController::class, 'delete'])
-        ->can('delete', 'topic')
-        ->name('support.delete');
-});
+        Route::post('edit/{topic}', [TopicController::class, 'createOrUpdate'])
+            ->can('update', 'topic')
+            ->name('update');
 
-Route::prefix('support')->group(function () {
+        Route::post('delete/{topic}', [TopicController::class, 'delete'])
+            ->can('delete', 'topic')
+            ->name('delete');
+    });
+
+Route::prefix('app/support')->group(function () {
     Route::get('reports', function () {
         return app_view('module.support.reports');
-    })->name('support-reports');
+    })->name('support.reports');
     Route::get('setting', function () {
         return app_view('module.support.setting');
-    })->name('support-setting');
+    })->name('support.setting');
 });
 
 

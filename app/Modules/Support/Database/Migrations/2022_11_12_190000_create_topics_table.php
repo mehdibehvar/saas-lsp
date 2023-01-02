@@ -27,7 +27,7 @@ return new class extends Migration
             $table->unsignedTinyInteger('subject');
             $table->string('title', 255);
             $table->text('content');
-            $table->unsignedInteger('product_id');
+            $table->string('attachment', 255)->nullable();
 
             $table->string('entity_type', 191);
             $table->unsignedBigInteger('entity_id');
@@ -45,41 +45,41 @@ return new class extends Migration
             $table->tinyInteger('is_anonymous');
 
             $table->timestamp('closed_at')->nullable();
-            $table->unsignedBigInteger('closed_by');
+            $table->unsignedBigInteger('closed_by')->nullable();
             $table->foreign('closed_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->onDelete('set null');
 
             $table->timestamp('resolved_at')->nullable();
-            $table->unsignedBigInteger('resolved_by');
+            $table->unsignedBigInteger('resolved_by')->nullable();
             $table->foreign('resolved_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->onDelete('set null');
 
             $table->timestamp('first_replied_at')->nullable();
-            $table->unsignedBigInteger('first_replied_by');
+            $table->unsignedBigInteger('first_replied_by')->nullable();
             $table->foreign('first_replied_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->onDelete('set null');
 
             $table->timestamp('last_replied_at')->nullable();
-            $table->unsignedBigInteger('last_replied_by');
+            $table->unsignedBigInteger('last_replied_by')->nullable();
             $table->foreign('last_replied_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->onDelete('set null');
 
             $table->timestamp('creator_last_seen_at')->nullable();
 
             $table->softDeletes();
-            $table->unsignedBigInteger('deleted_by');
+            $table->unsignedBigInteger('deleted_by')->nullable();
             $table->foreign('deleted_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->onDelete('set null');
 
             $table->timestamps();
         });

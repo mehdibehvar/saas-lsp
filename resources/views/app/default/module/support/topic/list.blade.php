@@ -24,6 +24,9 @@
                     <a href="" class="btn-circle m-0 sm si-email" title="پاسخ داده‌شده"></a>
                     <a href="" class="btn-circle m-0 sm si-folder-open" title="باز شده"></a>
                 </div>
+                <div class="col-2">
+                    <a class="btn-success sm w-100" href="{{ route('support.topic.add') }}">افزودن</a>
+                </div>
             </div>
             <div class="content">
                 @relativeInclude('partials._topic-item-1')

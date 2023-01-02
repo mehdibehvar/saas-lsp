@@ -1,4 +1,4 @@
-<a href="{{ route('support.topic.single', rand(1,100)) }}" class="list-row">
+<a href="{{ route('support.topic.screen', rand(1,100)) }}" class="list-row">
     <div class="content">
         <div class="scrollable">
             <div class="info resolved">
