@@ -10234,9 +10234,11 @@ a.badge {
     .card.text-pattern.purple {
       --bg: 158, 120, 255; }
     .card.text-pattern.primary {
-      --bg: 120, 194, 255; }
+      --bg: 104, 180, 246; }
     .card.text-pattern.warning {
-      --bg: 255, 201, 120; }
+      --bg: 236, 182, 105; }
+    .card.text-pattern.success {
+      --bg: 127, 203, 89; }
 
 .tab-content:not(.active) {
   display: none !important; }
@@ -10438,7 +10440,7 @@ a.badge {
   .list-row > .footer {
     display: none;
     gap: 12px;
-    padding: 0 var(--gutter) var(--gutter); }
+    padding: 0 calc(var(--gutter) * 1.5) calc(var(--gutter) * 1.5); }
     .list-row > .footer.active {
       display: -webkit-flex;
       display: flex;

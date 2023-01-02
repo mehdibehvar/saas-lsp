@@ -13,10 +13,10 @@
             </div>
             <form class="content ajax-form" enctype="multipart/form-data" method="post" action="">
                 @csrf
-                <div class="row padding-x pt-lg-5 justify-content-center">
+                <div class="row padding-x pt-lg-5 pt-4 justify-content-center">
                     <div class="col-lg-9">
-                        <div class="row mt-2 mb-3 align-items-center">
-                            <div class="line-separator first">اطلاعات فردی</div>
+                        <div class="row mb-3 align-items-center">
+                            <div class="line-separator mt-0">اطلاعات فردی</div>
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>انتخاب کاربر</label>
@@ -121,42 +121,6 @@
                                     <label>توضیحات ...</label>
                                 </div>
                             </div>
-                            <div class="line-separator">محاسبه میزان شایستگی</div>
-                            <div class="col-12">
-                                <div class="row">
-                                    <div class="col-lg-7">
-                                        <div class="row">
-                                            @for($i=1;$i<=20;$i++)
-                                                <div class="col-12">
-                                                    <span class="question fw-700 fs-20">{{ PERSIAN_NUMBER($i).') '.FAKER('competency_question') }}</span>
-                                                    <div class="col-12 mt-3 mb-4 pb-3">
-                                                        <label class="ms-4 fs-18">
-                                                            <input type="radio" name="" value="">
-                                                            خیلی بد
-                                                        </label>
-                                                        <label class="ms-4 mb-2 fs-18">
-                                                            <input type="radio" name="" value="">
-                                                            بد
-                                                        </label>
-                                                        <label class="ms-4 mb-2 fs-18">
-                                                            <input type="radio" name="" value="">
-                                                            خوب
-                                                        </label>
-                                                        <label class="ms-4 mb-2 fs-18">
-                                                            <input type="radio" name="" value="">
-                                                            عالی
-                                                        </label>
-                                                    </div>
-                                                </div>
-                                            @endfor
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-5">
-                                        <canvas class="sticky-top" id="canvas" style="height: 400px; top: 170px"></canvas>
-                                    </div>
-                                </div>
-                            </div>
-
 
                             <div class="col-sm-3 me-auto mt-4">
                                 <button type="submit" class="btn-primary w-100">
@@ -164,6 +128,180 @@
                                     <i class="si-arrow-left-r"></i>
                                 </button>
                             </div>
+                            <div class="line-separator">محاسبه میزان شایستگی</div>
+                            <div class="col-12">
+                                <div class="row justify-content-between align-items-lg-start align-items-center flex-column-reverse flex-lg-row">
+                                    <div class="col-xl-5 col-lg-6">
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-6">
+                                                <div class="card text-pattern primary h-100">
+                                                    <div class="header">
+                                                        <i class="si-briefcase"></i>
+                                                        مهارت‌های مدیریت
+                                                    </div>
+                                                    <div class="px-0">
+                                                        <ul class="list hoverable-list inline p-xs">
+                                                            <li>
+                                                                <span>مهارت مذاکره</span>
+                                                                <div class="info">
+                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                </div>
+                                                            </li>
+                                                            <li>
+                                                                <span>مهارت فروش</span>
+                                                                <div class="info">
+                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                </div>
+                                                            </li>
+                                                            <li>
+                                                                <span>مهارت برنامه‌نویسی</span>
+                                                                <div class="info">
+                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                </div>
+                                                            </li>
+                                                            <li>
+                                                                <span>مهارت سئو</span>
+                                                                <div class="info">
+                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12 col-sm-6">
+                                                <div class="card text-pattern warning h-100">
+                                                    <div class="header">
+                                                        <i class="si-fire"></i>
+                                                        مهارت‌های سخت
+                                                    </div>
+                                                    <div class="px-0">
+                                                        <ul class="list hoverable-list inline p-xs">
+                                                            <li>
+                                                                <span>مهارت مذاکره</span>
+                                                                <div class="info">
+                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                </div>
+                                                            </li>
+                                                            <li>
+                                                                <span>مهارت فروش</span>
+                                                                <div class="info">
+                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                </div>
+                                                            </li>
+                                                            <li>
+                                                                <span>مهارت برنامه‌نویسی</span>
+                                                                <div class="info">
+                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                </div>
+                                                            </li>
+                                                            <li>
+                                                                <span>مهارت سئو</span>
+                                                                <div class="info">
+                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12 col-sm-6">
+                                                <div class="card text-pattern purple h-100">
+                                                    <div class="header">
+                                                        <i class="si-star"></i>
+                                                        مهارت‌های نرم
+                                                    </div>
+                                                    <div class="px-0">
+                                                        <ul class="list hoverable-list inline p-xs">
+                                                            <li>
+                                                                <span>مهارت مذاکره</span>
+                                                                <div class="info">
+                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                </div>
+                                                            </li>
+                                                            <li>
+                                                                <span>مهارت فروش</span>
+                                                                <div class="info">
+                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                </div>
+                                                            </li>
+                                                            <li>
+                                                                <span>مهارت برنامه‌نویسی</span>
+                                                                <div class="info">
+                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                </div>
+                                                            </li>
+                                                            <li>
+                                                                <span>مهارت سئو</span>
+                                                                <div class="info">
+                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12 col-sm-6">
+                                                <div class="card text-pattern success h-100">
+                                                    <div class="header">
+                                                        <i class="si-emotion-happy"></i>
+                                                        ویژگی‌های شخصیتی
+                                                    </div>
+                                                    <div class="px-0">
+                                                        <ul class="list hoverable-list inline p-xs">
+                                                            <li>
+                                                                <span>مهارت مذاکره</span>
+                                                                <div class="info">
+                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                </div>
+                                                            </li>
+                                                            <li>
+                                                                <span>مهارت فروش</span>
+                                                                <div class="info">
+                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                </div>
+                                                            </li>
+                                                            <li>
+                                                                <span>مهارت برنامه‌نویسی</span>
+                                                                <div class="info">
+                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                </div>
+                                                            </li>
+                                                            <li>
+                                                                <span>مهارت سئو</span>
+                                                                <div class="info">
+                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                </div>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-6 col-lg-6 col-sm-8">
+                                        <canvas class="sticky-top" id="canvas" style="height: 400px; top: 170px"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+
+
                         </div>
                     </div>
                 </div>
@@ -203,7 +341,7 @@
     <script>
         var ctx = $("#canvas");
         var data = {
-            labels: ["مدیریت", "تخصص", "شخصیت", "مهارت"],
+            labels: ["مدیریت", "مهارت سخت", "مهارت نرم", "شخصیت"],
             datasets: [
                 {
                     label: "شایستگی کارمند",

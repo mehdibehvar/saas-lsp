@@ -16,6 +16,11 @@
                 @for($i=1;$i<=22;$i++)
                     @relativeInclude('partials._team-item')
                 @endfor
+                    <div class="row row-fix-m">
+                        <div class="col-12 pt-4">
+                            @include('AppComponent::pagination')
+                        </div>
+                    </div>
             </div>
         </section>
     </div>

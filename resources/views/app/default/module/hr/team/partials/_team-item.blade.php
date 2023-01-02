@@ -18,6 +18,6 @@
             </div>
         </div>
         <a href="" class="row-icon btn-circle sm si-info"></a>
-        <a href="" class="row-icon btn-circle sm si-edit-3"></a>
+        <a href="{{ route('hr.team.edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
     </div>
 </div>

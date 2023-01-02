@@ -362,10 +362,14 @@
             --bg: 158, 120, 255;
         }
         &.primary{
-            --bg: 120, 194, 255;
+            //--bg: rgb(104, 180, 246);
+            --bg: 104, 180, 246;
         }
         &.warning{
-            --bg: 255, 201, 120;
+            --bg: 236, 182, 105;
+        }
+        &.success{
+            --bg: 127, 203, 89;
         }
     }
 }
@@ -670,7 +674,7 @@
     > .footer {
         display: none;
         gap: 12px;
-        padding: 0 var(--gutter) var(--gutter);
+        padding: 0 calc(var(--gutter) * 1.5) calc(var(--gutter) * 1.5);
 
         &.active {
             display: -webkit-flex;

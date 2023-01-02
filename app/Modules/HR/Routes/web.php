@@ -20,6 +20,9 @@ Route::prefix('hr/employees')->group(function () {
     Route::get('add', function () {
         return app_view('module.hr.employees.form-add');
     })->name('hr.employees.add');
+    Route::get('{id}/edit', function () {
+        return app_view('module.hr.employees.form-add');
+    })->name('hr.employees.edit');
 });
 
 Route::prefix('hr/position')->group(function () {
@@ -29,6 +32,9 @@ Route::prefix('hr/position')->group(function () {
     Route::get('add', function () {
         return app_view('module.hr.position.form-add');
     })->name('hr.position.add');
+    Route::get('{id}/edit', function () {
+        return app_view('module.hr.position.form-add');
+    })->name('hr.position.edit');
 });
 
 Route::prefix('hr/team')->group(function () {
@@ -38,6 +44,9 @@ Route::prefix('hr/team')->group(function () {
     Route::get('add', function () {
         return app_view('module.hr.team.form-add');
     })->name('hr.team.add');
+    Route::get('{id}/edit', function () {
+        return app_view('module.hr.team.form-add');
+    })->name('hr.team.edit');
 });
 
 Route::prefix('hr/recruitment')->group(function () {
