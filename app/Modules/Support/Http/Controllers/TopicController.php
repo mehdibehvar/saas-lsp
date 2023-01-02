@@ -3,11 +3,11 @@
 namespace Modules\Support\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
+use App\Modules\Support\Entities\StoreRate;
 use App\Services\ResponseFactory\WebResponse;
 use App\Utilities\ResponseFactory;
 use Core\Attachment\Entities\Attachment;
 use Core\Persona\Entities\Persona;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Modules\Support\Entities\Topic;
 use Modules\Support\Enums\Subject;
@@ -15,7 +15,7 @@ use Modules\Support\Enums\TopicStatus;
 use Modules\Support\Events\TopicStored;
 use Modules\Support\Http\Filters\TopicsFilter;
 use Modules\Support\Validators\TopicValidator;
-use Symfony\Component\HttpFoundation\JsonResponse;
+use App\Services\ResponseFactory\JsonResponse;
 
 class TopicController
 {
@@ -40,12 +40,12 @@ class TopicController
     public function screen(Topic $topic)
     {
         $user = UserService::user();
-        $topic->load(['replies', 'replies.attachments', 'attachments']);
+        $topic->load(['replies', 'replies.replier', 'replies.attachments', 'attachments']);
 
-        /*$topic->addViews();
+        $topic->addViews();
         if ($user->id == $topic->creator_id) {
             $topic->updateCreatorLastSeen();
-        }*/
+        }
 
         return WebResponse::appView('module.support.topic.single', compact('topic'));
     }
@@ -88,13 +88,25 @@ class TopicController
 
         event(new TopicStored($topic, $user));
 
-        return ResponseFactory::json('تاپیک با موفقیت ذخیره شد');
+        return JsonResponse::json('تاپیک با موفقیت ذخیره شد');
     }
 
     public function delete(Topic $topic): JsonResponse
     {
         $topic->delete();
 
-        return ResponseFactory::json("تاپیک $topic->title حذف شد.");
+        return JsonResponse::json("تاپیک $topic->title حذف شد.");
+    }
+
+    public function vote(Topic $topic)
+    {
+        $user = UserService::user();
+        StoreRate::rate($user, $topic);
+        $html = WebResponse::appView(
+            'module.support.topic.partials._single-votes',
+            ['entity' => $topic]
+        )->render();
+
+        return response()->json($html);
     }
 }

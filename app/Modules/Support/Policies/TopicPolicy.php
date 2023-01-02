@@ -34,4 +34,9 @@ class TopicPolicy
     {
         return AccessResponse::allow();
     }
+
+    public function vote(User $user, Topic $topic)
+    {
+        return AccessResponse::allow();
+    }
 }

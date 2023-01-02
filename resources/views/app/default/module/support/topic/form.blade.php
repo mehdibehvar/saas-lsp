@@ -11,14 +11,14 @@
                     </div>
                 </div>
             </div>
-            <form class="content" enctype="multipart/form-data" method="post" data-after-success="refresh"
-                  data-jsc="ajax-form"
+            <form class="content" enctype="multipart/form-data" method="post"
+                  data-after-success="refresh" data-jsc="ajax-form"
                   action="{{ route('support.topic.store') }}">
                 @csrf
                 <input type="hidden" name="backurl" value="{{ route('support.topic.list') }}">
 
                 <div class="row padding-x pt-lg-5 justify-content-center">
-                    <div class="col-xl-7 col-lg-9">
+                    <div class="col-xl-9">
                         <div class="row mt-2 mb-3 align-items-center">
                             <div class="col-lg-6 col-12">
                                 <div class="input">
@@ -31,8 +31,10 @@
                                     <label>موضوع</label>
                                     <select name="subject" id="subject">
                                         <option value="">انتخاب کنید ...</option>
-                                        <option value="{{ \Modules\Support\Enums\Subject::QUESTION->value }}">{{ \Modules\Support\Enums\Subject::QUESTION->name }}</option>
-                                        <option value="{{ \Modules\Support\Enums\Subject::TIP->value }}">{{ \Modules\Support\Enums\Subject::TIP->name }}</option>
+                                        <option
+                                            value="{{ \Modules\Support\Enums\Subject::QUESTION->value }}">{{ \Modules\Support\Enums\Subject::QUESTION->name }}</option>
+                                        <option
+                                            value="{{ \Modules\Support\Enums\Subject::TIP->value }}">{{ \Modules\Support\Enums\Subject::TIP->name }}</option>
                                     </select>
                                 </div>
                             </div>
@@ -46,8 +48,14 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="col-lg-6 col-12">
+                                <label class="btn w-100" for="file3">
+                                    <i class="si-paperclip-r"></i> پیوست
+                                    <input type="file" name="attachment" id="attachment" class="d-none">
+                                </label>
+                            </div>
                             <div class="col-12">
-                                <textarea name="content" rows="6"
+                                <textarea name="content" rows="4"
                                           placeholder="متن تاپیک"></textarea>
                             </div>
                             <div class="col-4">
@@ -64,10 +72,36 @@
             </form>
         </section>
     </div>
+    <style>
+        .upload-progress {
+            width: 100%;
+            position: absolute;
+            height: 46px;
+            background-color: #fff;
+        }
+
+        .upload-progress .progress-percent {
+            position: absolute;
+            width: 100%;
+            height: 46px;
+            text-align: center;
+            line-height: 46px;
+            z-index: 9;
+        }
+
+        .upload-progress .progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 46px;
+        }
+
+    </style>
 @endsection
 
 @section('footer')
     @include('AppScript::quill-editor-multiple')
     @include('AppScript::magic-suggest')
-
+    <script src="{{ app_asset_url('js/jss.js') }}"></script>
 @endsection

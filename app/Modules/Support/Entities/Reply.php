@@ -4,12 +4,12 @@ namespace Modules\Support\Entities;
 
 use Core\Attachment\Entities\Attachment;
 use Core\Attachment\Traits\HasAttachment;
-use Exception;
+use Modules\Support\Entities\Casts\VoteUsersCast;
+use Modules\Support\Entities\ValueObjects\VoteUsersObject;
 use Modules\Support\Events\TopicReplied;
 use Modules\Support\Events\TopicVerified;
 use Modules\Support\Exceptions\ReplyException;
 use Modules\Support\Exceptions\ReplyVerificationException;
-use Modules\Support\Entities\Casts\Rate;
 use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -22,8 +22,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $topic_id
  * @property string content
  * @property bool is_verified
- * @property Rate rate
- * @property-read int $votes_sum
+ * @property int rate
+ * @property int $votes_sum
+ * @property VoteUsersObject $vote_users
  * @property Carbon|null deleted_at
  * @property Carbon replied_at
  *
@@ -37,50 +38,30 @@ class Reply extends Model
 
     public const MAX_HOURS_TO_EDIT = 24;
 
-    public const UPDATED_AT = null;
-
-    public const CREATED_AT = 'replied_at';
-
-    protected $guarded = [];
-
+    protected $guarded = ['id'];
     protected $casts = [
-        'rate' => Rate::class,
+        'vote_users' => VoteUsersCast::class,
     ];
 
-    /**
-     * @throws ReplyException
-     */
     public static function new(Topic $topic, User $replier, string $content, ?Attachment $attachment = null): Reply
     {
-        if (! $topic->canGetReply()) {
-            throw ReplyException::cannotBeAnswered();
-        }
         $reply = new Reply;
+        $reply->content = $content;
         $reply->topic()->associate($topic);
         $reply->replier()->associate($replier);
-        $reply->content = $content;
+        $reply->save();
         if ($attachment) {
             $reply->attachments()->save($attachment);
         }
-        $reply->save();
 
         event(new TopicReplied($reply, $replier));
 
         return $reply;
     }
 
-    /**
-     * @throws Exception
-     */
-    public function rate(User $rater, Rate $rate): Reply
+    public function getRouteKeyName(): string
     {
-        if ($this->topic->creator->isNot($rater)) {
-            throw ReplyException::connotBeReate();
-        }
-        $this->rate = $rate;
-        $this->save();
-
-        return $this;
+        return 'id';
     }
 
     /**
@@ -106,7 +87,7 @@ class Reply extends Model
 
     public function topic(): BelongsTo
     {
-        return $this->belongsTo(Topic::class);
+        return $this->belongsTo(Topic::class, 'topic_id');
     }
 
     public function isVerified(): bool

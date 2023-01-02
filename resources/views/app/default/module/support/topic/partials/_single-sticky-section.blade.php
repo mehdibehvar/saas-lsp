@@ -6,17 +6,17 @@
                     <i class="icon xl si-play-circle"></i>
                     <div class="text">
                         <span class="t-title md">مشاهده جلسه</span>
-                        <span class="subtitle t-text text-secondary-70 truncate"><?=FAKER('lesson') ?></span>
+                        <span class="subtitle t-text text-secondary-70 truncate">{{ $topic->entity->name }}</span>
                     </div>
                 </a>
                 <div class="footer">
                     <div class="text">
                         <i class="icon si-play"></i>
-                        <span class="title">باز شده</span>
+                        <span class="title">{{ $topic->status->toPersian() }}</span>
                     </div>
                     <div class="separator"></div>
                     <div class="text">
-                        <span class="badge-warning sm">۲</span>
+                        <span class="badge-warning sm">{{ $topic->replies->count() }}</span>
                         <span class="title">پاسخ</span>
                     </div>
                 </div>

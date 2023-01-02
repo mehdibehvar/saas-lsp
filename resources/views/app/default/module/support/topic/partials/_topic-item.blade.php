@@ -17,8 +17,9 @@
             </div>
         </div>
         @if($topic->replies->count() > 0)
-            <span class="subtitle d-none d-lg-flex" title="{{ $topic->replies->first()->replier->display_name }}">
-            {{ verta($topic->updated_at)->format('%d %B %Y') }}
+            @php($lastReply = $topic->replies->first())
+            <span class="subtitle d-none d-lg-flex" title="{{ $lastReply->replier->display_name }}">
+            {{ verta($lastReply->created_at)->format('%d %B %Y') }}
             <img class="avatar sm left" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}">
         </span>
         @else

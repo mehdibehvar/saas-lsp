@@ -1,5 +1,5 @@
 @extends('app.default.layout.base')
-@section('title', 'پشتیبانی | '.FAKER('question'))
+@section('title', 'پشتیبانی | '.$topic->title)
 @section('content')
     <div class="dash-content p-stable">
         <section class="parent pb-5">
@@ -16,7 +16,9 @@
                 </div>
             </div>
             @relativeInclude('partials._single-replay')
-            @relativeInclude('partials._single-timeline')
+            @foreach($topic->replies as $reply)
+                @relativeInclude('partials._single-timeline')
+            @endforeach
             <div class="line-separator transparent pe-md-5 me-lg-4 me-md-2" id="form">
                 ارسال پاسخ جدید
             </div>

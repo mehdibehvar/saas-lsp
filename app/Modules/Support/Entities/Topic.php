@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Core\Attachment\Traits\HasAttachment;
 use Modules\Product\Entities\Product;
+use Modules\Support\Entities\Casts\VoteUsersCast;
 use Modules\Support\Enums\Subject;
 use Modules\Support\Enums\TopicStatus;
 use Modules\Support\Events\TopicStored;
@@ -33,6 +34,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int|null $second
  * @property int $views
  * @property int $votes_sum
+ * @property json $vote_users
  * @property int $reply_count
  * @property bool $is_anonymous
  * @property Carbon|null $updated_at
@@ -63,19 +65,18 @@ class Topic extends Model implements HasAttachmentContract
 
     public const MAX_HOURS_TO_EDIT = 24;
 
-    protected $guarded = [];
+    protected $guarded = ['id'];
 
     protected $casts = [
         'status' => TopicStatus::class,
         'is_anonymous' => 'boolean',
         'subject' => Subject::class,
+        'vote_users' => VoteUsersCast::class,
     ];
 
     protected $dates = [
         'closed_at', 'resolved_at', 'first_replied_at', 'last_replied_at',
     ];
-
-    public $timestamps = false;
 
     public function getRouteKeyName(): string
     {
@@ -144,14 +145,6 @@ class Topic extends Model implements HasAttachmentContract
         $this->save();
 
         return $this;
-    }
-
-    public function canGetReply(): bool
-    {
-        $user = UserService::user();
-        $alwaysCan = $user->hasRole('teacher') || $user->hasRole('mentor');
-
-        return $alwaysCan || ($this->status->isNot(TopicStatus::CLOSED) && $this->status->isNot(TopicStatus::RESOLVED));
     }
 
     public function isResolved(): bool

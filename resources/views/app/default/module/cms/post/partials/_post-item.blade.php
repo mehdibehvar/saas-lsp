@@ -32,7 +32,7 @@
             @endif
         </div>
         <div class="list-col xs ms-0 align-items-end">
-            <div data-jsc="dropdown" class="row-icon btn-circle sm dropdown left ha-show" title="سئو">
+            <div  class="row-icon btn-circle sm dropdown left ha-show" title="سئو">
                 <i class="si-info"></i>
                 <div class="menu lg">
                     <div class="subtitle truncate pb-0">

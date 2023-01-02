@@ -616,7 +616,7 @@
                 </div>
                 <div class="row">
                     <div class="col-12 d-inline-flex justify-content-between">
-                        <button data-jsc="dropdown" class="dropdown right bottom course-tableau help">
+                        <button  class="dropdown right bottom course-tableau help">
                             <i class="si-question"></i>
                             راهنما
                             <span class="menu">

@@ -1,4 +1,4 @@
-<div class="btn-circle dropdown user left" data-jsc="dropdown">
+<div class="btn-circle dropdown user left" >
     <img src="<?=app_asset_url('img/demo/avatar/6.png')?>" alt="" class="avatar">
     <div class="menu lg">
         <a href="{{ route('me.profile') }}" class="header">
