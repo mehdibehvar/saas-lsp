@@ -76,7 +76,7 @@ class Workflow extends Model
         return $this;
     }
 
-    public function addFailureReason(string $failureReason, int $order = null): self
+    public function addFailureReason(string $failureReason, int $order = null)
     {
         $failureReasons = $this->getFailureReasonAttribute();
 
@@ -90,10 +90,11 @@ class Workflow extends Model
 
             $this->attributes['failure_reason'] = json_encode($failureReasons);
 
-            return $this;
+            return;
         }
 
         $latestFailureReason = $failureReasons[array_key_last($failureReasons)];
+
         $failureReasons[] = [
             'id' => $latestFailureReason['id'],
             'value' => $failureReason,
@@ -101,8 +102,6 @@ class Workflow extends Model
         ];
 
         $this->attributes['failure_reason'] = json_encode($failureReasons);
-
-        return $this;
     }
 
     /*Accessors*/
