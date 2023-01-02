@@ -19,31 +19,19 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 
 class TopicController
 {
-    public function all(Request $request)
-    {
-        $pagesize = 100;
-        $user = UserService::user();
-
-        $topics = (new TopicsFilter)
-            ->status($request->get('status'))
-            ->search($request->get('title'))
-            ->entityItem($request->get('entity_id'), $request->get('entity_type'))
-            ->orderByStudents()
-            ->paginate($pagesize);
-
-        return view('module.support.topic.list',
-                    compact('topics', 'user'));
-    }
-
     public function list(Request $request)
     {
         $user = UserService::user();
         $topics = (new TopicsFilter)
             ->status($request->get('status'))
             ->search($request->get('s'))
-            ->creator($user)
-            ->orderByTeam()
-            ->orderBy('creator_id', 'DESC')
+            ->orderByTeam();
+
+        if ($request->get('me') == 1) {
+            $topics = $topics->creator($user);
+        }
+
+        $topics = $topics->orderBy('creator_id', 'DESC')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
         return WebResponse::appView('module.support.topic.list', compact('topics'));
@@ -103,7 +91,7 @@ class TopicController
         return ResponseFactory::json('تاپیک با موفقیت ذخیره شد');
     }
 
-    public function delete(Topic $topic): RedirectResponse
+    public function delete(Topic $topic): JsonResponse
     {
         $topic->delete();
 

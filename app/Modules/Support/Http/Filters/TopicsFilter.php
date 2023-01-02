@@ -18,7 +18,8 @@ class TopicsFilter extends EntityFilter
 
     public function __construct()
     {
-        $this->query = Topic::query();
+        $this->query = Topic::query()
+            ->with(['creator', 'replies', 'replies.replier', 'attachments']);
     }
 
     public function status($status): self
@@ -43,14 +44,14 @@ class TopicsFilter extends EntityFilter
         return $this;
     }
 
-/*    public function product($productId): self
-    {
-        $this->query->when($productId, function (Builder $query) use ($productId) {
-            $query->where('product_id', $productId);
-        });
+    /*    public function product($productId): self
+        {
+            $this->query->when($productId, function (Builder $query) use ($productId) {
+                $query->where('product_id', $productId);
+            });
 
-        return $this;
-    }*/
+            return $this;
+        }*/
 
     public function entityItem($entityId, $entityType): self
     {

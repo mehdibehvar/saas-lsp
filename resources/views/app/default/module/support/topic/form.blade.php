@@ -47,7 +47,7 @@
                                 </div>
                             </div>
                             <div class="col-12">
-                                <textarea name="content"
+                                <textarea name="content" rows="6"
                                           placeholder="متن تاپیک"></textarea>
                             </div>
                             <div class="col-4">

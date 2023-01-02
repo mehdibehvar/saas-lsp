@@ -12,8 +12,8 @@ Route::prefix('app/support/topic')
             ->can('viewAny', Topic::class)
             ->name('list');
 
-        Route::get('{id}/screen', [TopicController::class, 'screen'])
-            //->can('view', 'topic')
+        Route::get('{topic}/screen', [TopicController::class, 'screen'])
+            ->can('view', 'topic')
             ->name('screen');
 
         Route::get('add', [TopicController::class, 'add'])
