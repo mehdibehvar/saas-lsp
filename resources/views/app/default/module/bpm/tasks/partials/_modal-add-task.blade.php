@@ -1,4 +1,5 @@
-<div class="modal lg">
+<form class="modal lg" method="post" action="{{ route('bpm.task.create') }}">
+    @csrf
     <div class="card">
         <div class="header">
             <i class="icon si-plus-square"></i>
@@ -8,83 +9,58 @@
         <div>
             <div class="row">
                 <div class="col-12">
-                    <label class="ms-5">شروع تماس:</label>
-                    <label class="ms-3" style="color:#08b147"><input type="radio" name="actionType" value="5"> واتساپ</label>
-                    <label class="ms-3" style="color:#e40c73"><input type="radio" name="actionType" value="4"> اینستاگرام</label>
-                    <label class="ms-3" style="color:#0ca2e4"><input type="radio" name="actionType" value="6"> تلگرام</label>
-                    <label class="ms-3" style="color:#2a568c"><input type="radio" name="actionType" value="7"> لینکدین</label>
-                    <label class="ms-3" style="color:#333333"><input type="radio" name="actionType" value="1"> تلفن</label>
-                    <label style="color:#555"><input type="radio" name="actionType" value="8"> سایت سون لرن</label>
+                    <label class="ms-5">کانال پیگیری:</label>
+                    <label class="ms-3" style="color:#333333"><input type="radio"
+                                                                     name="entrance_channel_type"
+                                                                     value="{{ \Modules\BPM\Enums\EntranceChannelType::Call->value }}"
+                                                                     checked="">{{ \Modules\BPM\Enums\EntranceChannelType::Call->toPersian() }}
+                    </label>
+                    <label class="ms-3" style="color:#08b147"><input type="radio"
+                                                                     name="entrance_channel_type"
+                                                                     value="{{ \Modules\BPM\Enums\EntranceChannelType::Whatsapp->value }}">{{ \Modules\BPM\Enums\EntranceChannelType::Whatsapp->toPersian() }}
+                    </label>
+                    <label class="ms-3" style="color:#555"><input type="radio"
+                                                                  name="entrance_channel_type"
+                                                                  value="{{ \Modules\BPM\Enums\EntranceChannelType::Website->value }}">{{ \Modules\BPM\Enums\EntranceChannelType::Website->toPersian()  }}</label>
+                    <label class="ms-3" style="color:#7e15cb"
+                           title="جلسه حضوری یا آنلاین"><input type="radio"
+                                                               name="entrance_channel_type"
+                                                               value="{{ \Modules\BPM\Enums\EntranceChannelType::Meeting->value }}"> {{ \Modules\BPM\Enums\EntranceChannelType::Meeting->toPersian() }}
+                    </label>
+                    <label class="ms-3" style="color:#e40c73"><input type="radio"
+                                                                     name="entrance_channel_type"
+                                                                     value="{{ \Modules\BPM\Enums\EntranceChannelType::Instagram->value }}">
+                        {{ \Modules\BPM\Enums\EntranceChannelType::Instagram->toPersian() }}
+                    </label>
+                    <label style="color:#0ca2e4"><input type="radio"
+                                                        name="entrance_channel_type"
+                                                        value="{{ \Modules\BPM\Enums\EntranceChannelType::Telegram->value }}">{{ \Modules\BPM\Enums\EntranceChannelType::Telegram->toPersian() }}
+                    </label>
                 </div>
                 <div class="col-md-6">
                     <div class="input-group">
                         <label>دوره</label>
-                        <select name="" class="select-js-new-task-modal-course">
-                            <option value=""><?=FAKER('course') ?></option>
-                            <option value=""><?=FAKER('course') ?></option>
-                            <option value=""><?=FAKER('course') ?></option>
-                            <option value=""><?=FAKER('course') ?></option>
+                        <select name="product_id">
+                            {{--                                                        @foreach($myTasksDTO->courses() ?? [] as $course)--}}
+                            {{--                                                        <option value="{{ $course->id }}">{{ $course->title }}</option>--}}
+                            <option value="1">دوره متخصص PHP</option>
+                            {{--                                                        @endforeach--}}
                         </select>
                     </div>
                 </div>
                 <div class="col-sm-6">
                     <div class="input-group">
                         <label class="min-w-fit">مسئول پیگیری:</label>
-                        <select name="owner">
-                            <option value="101635">علی تحقیقی</option>
-                            <option value="84018">سیدعلیرضا جعفری</option>
-                            <option value="72793">امیر صالحی</option>
-                            <option value="89844">آرش فروغی</option>
-                            <option value="106634">فرزان</option>
-                            <option value="76535">فائقه نامور</option>
-                            <option value="84483">حدیث پناهی</option>
-                            <option value="98914">حامد نعیمایی</option>
-                            <option value="66212">حمیدرضا مالمیر</option>
-                            <option value="87235">حسین رمضان پور</option>
-                            <option value="2710">کیوان علی محمدی</option>
-                            <option value="5510">لقمان آوند</option>
-                            <option value="49225">مجید زادگی</option>
-                            <option value="105756">ملیکه احقاقی</option>
-                            <option value="106340">مسیح امید</option>
-                            <option value="100427">مسعود آقایی</option>
-                            <option value="58869">مسعود کاویانی</option>
-                            <option value="6184">مهرداد دادخواه</option>
-                            <option value="12988">مهرداد سامی</option>
-                            <option value="103128">مهرسا شرع الاسلام</option>
-                            <option value="105866">مهدی کریمی</option>
-                            <option value="23500" selected="">میلاد بسحاق</option>
-                            <option value="40674">میلاد میرزایی</option>
-                            <option value="81863">محمد گازری</option>
-                            <option value="99500">محمد هوشدار</option>
-                            <option value="99492">محمد نوروزی</option>
-                            <option value="71370">محسن موحد</option>
-                            <option value="85994">Mohsen Zamani</option>
-                            <option value="63902">مجتبی سوری</option>
-                            <option value="100153">محمدرضا بحری</option>
-                            <option value="76570">نازنین کریمی مقدم</option>
-                            <option value="106955">محمدرضا نظیف</option>
-                            <option value="99027">نیایش ملکی</option>
-                            <option value="99644">پورشاد شاددل</option>
-                            <option value="72475">پوریا محمدرضایی</option>
-                            <option value="74120">ریحانه یزدانی</option>
-                            <option value="94734">سیدمحمدجواد تقوی</option>
-                            <option value="98911">سعید جنتی</option>
-                            <option value="44716">سعید شاهینی</option>
-                            <option value="107171">سینا تهرانی</option>
-                            <option value="105754">سالار سیدی</option>
-                            <option value="82452">سپهر نامدار</option>
-                            <option value="98915">محمدرضا میرزایی</option>
-                            <option value="85686">سیمین فیاض بخش</option>
-                            <option value="105296">سروش کاویانی</option>
-                            <option value="105894">طاده الکسانی</option>
-                            <option value="6917">وحید صالحی</option>
-                            <option value="21">زهرا قرائت</option>
+                        <select name="owner_id">
+                           @foreach($myTasksDTO->crmUsers() as $user)
+                                <option value="{{ $user->id }}">{{ $user->real_name }}</option>
+                           @endforeach
                         </select>
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <div class="input">
-                        <input type="text" name="fullname">
+                        <input type="text" name="full_name">
                         <label>نام کاربر</label>
                     </div>
                 </div>
@@ -96,7 +72,7 @@
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <div class="input">
-                        <input type="text" name="email ltr">
+                        <input type="text" name="email" class="ltr">
                         <label>ایمیل</label>
                     </div>
                 </div>
@@ -139,4 +115,4 @@
             <button class="btn-primary px-5 me-auto">انجام</button>
         </div>
     </div>
-</div>
+</form>

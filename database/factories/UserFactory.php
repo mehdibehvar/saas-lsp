@@ -22,6 +22,7 @@ class UserFactory extends Factory
         return [
             'real_name' => $fakerFa->name,
             'display_name' => $fakerFa->name,
+            'code' => rand(111111, 999999),
             'email' => $this->faker->email,
             'password' => $this->faker->password,
         ];
@@ -34,7 +35,7 @@ class UserFactory extends Factory
      */
     public function unverified()
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn(array $attributes) => [
             'email_verified_at' => null,
         ]);
     }

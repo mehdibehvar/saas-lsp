@@ -17,6 +17,7 @@ class CreateWorkflowStateValidator extends EntityValidator
             'position_status' => 'required|array',
             'css_classes' => 'required',
             'is_active' => 'nullable|in:on',
-       ];
+            'timeout' => 'nullable|numeric',
+        ];
     }
 }

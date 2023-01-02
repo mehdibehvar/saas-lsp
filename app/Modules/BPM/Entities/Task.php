@@ -3,6 +3,7 @@
 namespace Modules\BPM\Entities;
 
 use App\Utilities\DateTime;
+use App\Utilities\Lang;
 use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,41 +12,45 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Modules\BPM\Database\Factories\TaskFactory;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
 use Modules\BPM\Enums\FailureReason;
 use Modules\BPM\Enums\Source;
 use Modules\BPM\Enums\SuccessProbability;
 use Modules\BPM\Enums\TaskPriority;
+use Modules\BPM\Enums\WorkflowStateActionType;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
-use Modules\BPM\Listeners\ActionDispatcher;
+use Modules\BPM\Processors\TaskActionsProcessor;
 use Modules\LMS\Entities\Product;
 
 /**
- * @property-read   int id
- * @property-read   int creator_id
- * @property   int owner_id
- * @property   Workflow $workflow
- * @property   int|null product_id
- * @property   TaskPriority priority
- * @property-read   int|null user_id
- * @property   int|null full_name
- * @property   string mobile
- * @property-read   int income
- * @property   int cart_id
- * @property   string|null email
- * @property        int|null satisfaction_rate
- * @property        Carbon last_action_date
- * @property        Carbon next_action_date
- * @property        string description
- * @property        WorkflowState workflow_state_id
- * @property        int workflow_final_status
- * @property-read   Carbon created_at
- * @property-read   Carbon updated_at
- * @property-read   Carbon paid_at
- * @property        Carbon seconds_to_win
- * @property        int count_actions_to_win
- * @property        int enrollment_id
+ * @property-read int id
+ * @property-read int creator_id
+ * @property int owner_id
+ * @property Workflow $workflow
+ * @property int|null product_id
+ * @property TaskPriority priority
+ * @property-read int|null user_id
+ * @property int|null full_name
+ * @property string mobile
+ * @property-read int income
+ * @property int cart_id
+ * @property string|null email
+ * @property int|null satisfaction_rate
+ * @property Carbon last_action_date
+ * @property Carbon next_action_date
+ * @property string description
+ * @property WorkflowState workflow_state_id
+ * @property int workflow_final_status
+ * @property Carbon $deadline
+ * @property mixed $current_state_deadline
+ * @property-read Carbon created_at
+ * @property-read Carbon updated_at
+ * @property-read Carbon paid_at
+ * @property Carbon seconds_to_win
+ * @property int count_actions_to_win
+ * @property int enrollment_id
  *
  * relations
  * @property-read  SubTask[] actions
@@ -69,8 +74,12 @@ class Task extends Model
         'workflow_final_status' => WorkflowStatePositionStatusType::class,
     ];
 
-    /*Functions*/
-    public static function new(User $user, Source $source, int $productId, int $creatorId, int $ownerId, Workflow $workflow, WorkflowState $workflowState = null): self
+    protected static function newFactory()
+    {
+        return TaskFactory::new();
+    }
+
+    public static function new(?User $user, Source $source, int $productId, int $creatorId, int $ownerId, Workflow $workflow, WorkflowState $workflowState = null, Carbon $deadline = null): self
     {
         $newTask = new self;
         $newTask->workflow_id = $workflow->id;
@@ -84,6 +93,14 @@ class Task extends Model
         $newTask->full_name = $user->real_name;
         if (!is_null($workflowState)) {
             $newTask->workflow_state_id = $workflowState->id;
+            $newTask->addSwitchStateLog([
+                'source_id' => '',
+                'to_id' => $workflowState->id,
+                'next_state_timeout' => Carbon::now()->addSeconds($workflowState->timeout)->format('Y-m-d H:i:s'),
+            ]);
+        }
+        if (!is_null($deadline)) {
+            $newTask->deadline = $deadline;
         }
 
         return $newTask;
@@ -95,7 +112,8 @@ class Task extends Model
             $workflow = Workflow::find(1);
 
         return self::where('workflow_id', $workflow->id)
-            ->where('product_id', $productId)
+            ->where('entity_type', 'product')
+            ->where('entity_id', $productId)
             ->where(function ($query) use ($user) {
                 $query->orWhere('user_id', $user->id);
                 $query->orWhere('mobile', $user->mobile);
@@ -110,7 +128,8 @@ class Task extends Model
         }
 
         return self::where('id', '!=', $task->id)
-            ->where('product_id', $task->product_id)
+            ->where('entity_type', $task->entity_type)
+            ->where('entity_id', $task->entity_id)
             ->where(function ($query) use ($mobile, $email) {
                 $query->orWhere('mobile', $mobile);
                 $query->orWhere('email', $email);
@@ -132,13 +151,14 @@ class Task extends Model
             $date->addDay();
         return $date;
     }
+
     # return user with minimum number of open tasks in next 12h
     public static function recommendProperOwnerId($owner_ids = [], $hours = 12)
     {
         if (empty($owner_ids)) {
             $callers = User::findByRole('call_center');
         } else {
-            $callers = User::whereIn('ID', $owner_ids)->get();
+            $callers = User::whereIn('id', $owner_ids)->get();
         }
 
         $caller_ids = [];
@@ -168,6 +188,7 @@ class Task extends Model
         return $minUser;
     }
 
+    /*Functions*/
     public function close(?FailureReason $failure_reason = null)
     {
         $this->workflow_state_id = $this->workflow->states()
@@ -186,12 +207,9 @@ class Task extends Model
             ->orWhere('position_status', WorkflowStatePositionStatusType::FINAL_CLOSED)
             ->first();
         $this->workflow_state_id = $workflowState->id;
-//        $this->workflow_final_status = PositionStatusType::FINAL_FAILED();
         $this->workflow_final_status = $workflowState->position_status;
         $this->failure_reason = $failure_reason;
         $this->next_action_date = null;
-
-        ActionDispatcher::run($this);
     }
 
     public function succeed()
@@ -208,7 +226,7 @@ class Task extends Model
             throw new \InvalidArgumentException('Invalid workflow state');
         }
         if (in_array($workflowState->position_status, [WorkflowStatePositionStatusType::FINAL_SUCCESS, WorkflowStatePositionStatusType::FINAL_FAILED, WorkflowStatePositionStatusType::FINAL_CLOSED])) {
-            $this->workflow_final_status = $workflowState->id;
+            $this->workflow_final_status = $workflowState->position_status;
         }
         $this->workflow_state_id = $workflowState->id;
     }
@@ -269,10 +287,117 @@ class Task extends Model
         return $this->product_id == $productId;
     }
 
+    public function isNextState(WorkflowState $workflowState)
+    {
+        return $workflowState->position_status->value > $this->workflowState->position_status->value;
+    }
+
+    public function deferDeadline(Carbon $datetime)
+    {
+        if (is_null($this->deadline)) {
+            $this->deadline = Carbon::now()->addSeconds($datetime->secondsUntilEndOfDay());
+        } else {
+            $this->deadline = Carbon::parse($this->attributes['deadline'])->add($datetime);
+        }
+    }
+
+    public function subDeadline(Carbon $datetime)
+    {
+        if (is_null($this->deadline)) {
+            $this->deadline = Carbon::now()->subSeconds($datetime->secondsUntilEndOfDay());
+        } else {
+            $this->deadline = Carbon::parse($this->attributes['deadline'])->sub($datetime);
+        }
+    }
+
+    public function nextWorkflowState(): WorkflowState
+    {
+        return $this->workflow->states()
+            ->where('position_status', '>', $this->workflowState()->first()->position_status)
+            ->first();
+    }
+
+    public function preWorkflowState(): WorkflowState
+    {
+        return $this->workflow->states()
+            ->where('position_status', '<', $this->workflowState()->first()->position_status)
+            ->first();
+    }
+
+    public function runTaskWorkflowStateActions()
+    {
+        $actions = $this->workflowState()->first()->actions;
+        $taskActionsProcessor = new TaskActionsProcessor($this);
+        foreach ($actions as $action) {
+            $methodName = ucfirst(WorkflowStateActionType::from($action['action'])->name);
+            $taskActionsProcessor->{$methodName}($action);
+        }
+    }
+
+    public function addSwitchOwnerLog(int|null $byId, int $fromId, int $toId): self
+    {
+        $owners = json_decode($this->attributes['switches_log'] ?? '', true) ?? [];
+        $owners['owners'][] = [
+            'by_id' => $byId,
+            'from_id' => $fromId,
+            'to_id' => $toId,
+            'datetime' => Carbon::now()->format('Y-m-d H:i:s'),
+        ];
+
+        $this->attributes['switches_log'] = json_encode($owners);
+
+        return $this;
+    }
+
+    public function addSwitchStateLog(array $data): self
+    {
+        $states = json_decode($this->attributes['switches_log'] ?? '', true) ?? [];
+
+        $secondsToDeadline = null;
+        if (isset($states[array_key_last($states)]['datetime'])) {
+            $latestSwitchLogDatetime = Carbon::parse($states[array_key_last($states)]['datetime']);
+            $secondsToDeadline = Carbon::parse($this->deadline)->diffInSeconds($latestSwitchLogDatetime);
+        }
+
+        $states['states'][] = [
+            'source_id' => $data['source_id'],
+            'to_id' => $data['to_id'],
+            'current_deadline' => $this->deadline->format('Y-m-d H:i:s'),
+            'current_state_timeout' => $this->workflowState->deadline,
+            'next_state_timeout' => $data['next_state_timeout'],
+            'seconds_to_deadline' => $secondsToDeadline,
+            'datetime' => Carbon::now()->format('Y-m-d H:i:s'),
+        ];
+
+        $this->attributes['switches_log'] = json_encode($states);
+
+        return $this;
+    }
+
     /*Accessors*/
     public function getVarsAttribute()
     {
         return json_decode($this->attributes['vars'] ?? '', true) ?? [];
+    }
+
+    public function getPriorityInPersianAttribute(): string
+    {
+        return TaskPriority::from($this->attributes['priority'])->toPersian();
+    }
+
+    public function getSubTasksCountAttribute(): int
+    {
+        return $this->subTasks()->count();
+    }
+
+    public function getSubTasksCountInPersianAttribute(): string
+    {
+        return Lang::toPersian($this->getSubTasksCountAttribute());
+    }
+
+    public function getDeadlineInPersianAttribute(): string
+    {
+        return Lang::toPersian(Carbon::now()->diff(Carbon::parse($this->attributes['deadline']))->format('%H'));
     }
 
     /*Relations*/
@@ -292,9 +417,9 @@ class Task extends Model
         return $this;
     }
 
-    public function actions(): HasMany
+    public function subTasks(): HasMany
     {
-        return $this->hasMany(SubTask::class, 'crm_task_id');
+        return $this->hasMany(SubTask::class, 'bpm_task_id');
     }
 
     public function creator(): BelongsTo

@@ -23,6 +23,7 @@ if (!function_exists('core_path')) {
         return null;
     }
 }
+
 if (!function_exists('front_view')) {
     function front_view($view = null, $data = [], $mergeData = [])
     {
@@ -62,6 +63,13 @@ if (!function_exists('app_url')) {
     function app_url(string $uri)
     {
         return url(sprintf("%s/%s", 'app', $uri));
+    }
+}
+
+if (! function_exists('generateStorageJWTToken')) {
+    function generateStorageJWTToken($userId)
+    {
+        return \App\Services\Jwt\Jwt::generate($userId, config('filesystems.jwt_secret'));
     }
 }
 
@@ -246,6 +254,72 @@ function FAKER($random)
             "cto",
             "affiliate"
         ),
+        "employees_position_fa" => array(
+            "مدیر مارکتینگ",
+            "مدیر منابع انسانی",
+            "مدیر سئو",
+            "طراح رابط کاربری",
+            "گرافیست",
+            "مدیر عامل",
+            "موسس اصلی",
+            "مدیر ارشد فناوری",
+            "کارشناس رسانه",
+            "فرانت‌اند دولوپر",
+            "بک‌اند دولوپر",
+            "مدیر شبکه‌های اجتماعی",
+            "مدیر فروش",
+            "کارشناس دیجیتال مارکتینگ",
+            "مدیر تیم پشتیبانی فنی",
+            "کارشناس فروش",
+            "پشتیبان فنی",
+        ),
+        "employees_position_en" => array(
+            "Marketing manager",
+            "Human Resources Manager",
+            "SEO Manager",
+            "User interface designer",
+            "Graphic Designer",
+            "CEO",
+            "founder",
+            "Chief Technology Officer",
+            "Media expert",
+            "Front-end developer",
+            "Backend developer",
+            "social Manager",
+            "Sales Manager",
+            "Digital marketing expert",
+            "technical support team",
+            "Sales Expert",
+            "technical support",
+        ),
+        "department_fa" => array(
+            "آموزش",
+            "فروش",
+            "پشتیبانی",
+            "مارکتینگ",
+            "تولید محتوا",
+        ),
+        "department_en" => array(
+            "Education",
+            "Sale",
+            "Support",
+            "Marketing",
+            "Content production",
+        ),
+        "employees_contract" => array(
+            "قرارداد رسمی",
+            "قرارداد موقت",
+            "فریلنسر",
+        ),
+        "competency_question" => array(
+            "بنظر خودتان بزرگ‌ترین نقاط قوت و ضعف‌تان چیست؟",
+            "5 سال آینده خود را در چه موقعیتی می‌بینید؟",
+            "اگر با تصمیمی مخالف باشید آن را چگونه ابراز می‌کنید؟",
+            "بنظر خودتان انسان موفقی هستید؟",
+            "چرا شما را استخدام کنیم؟",
+            "چرا قصد ترک شغل فعلی خود را دارید؟",
+            "دوست دارید محیط کاری شما چگونه باشد؟",
+        ),
         "password" => array(
             "0%8GJ$4AZ70j",
             "65TK0Y#0IsdJ",
@@ -410,6 +484,30 @@ function FAKER($random)
             "بازبینی",
             "مصاحبه حضوری"
         ),
+        "career-path-fa" => array(
+            "فرانت‌اند دولوپر",
+            "فول‌استک دولوپر پایتون",
+            "فریلنسر طراحی رابط کاربری",
+            "فول‌استک دولوپر اندروید",
+        ),
+        "career-path-en" => array(
+            "frontEnd developer",
+            "python fullStack developer",
+            "ui designer freelancer",
+            "android fullStack developer",
+        ),
+        "address" => array(
+            "استان تهران، جاده شهرک صنعتی گلگون، خیابان 1 شمالی",
+            "استان تهران، تهران، امیرآباد، مجتمع کوی دانشگاه تهران",
+            "استان خراسان رضوی، مشهد، رده، بلوار طبرسی شمالی، طبرسی شمالی 9، حسینی 3 - عباس زاده 4",
+            "استان خراسان رضوی، مشهد، الهیه، بلوار الهیه",
+            "استان اصفهان، اصفهان، ابن سینا، باغ دردشت، مهر",
+            "استان اصفهان، اصفهان، سید احمدیان، احمد آباد، شهید محمودی، خطیبی نژاد",
+            "استان یزد، یزد، آزاد شهر، فلکه چهارم آزادشهر، بلوار واعظ، خیابان ولایت",
+            "استان یزد، یزد، مهدی آباد، صحرا، معراج",
+            "استان فارس، شیراز، فرگاز، بلوار عدالت جنوبی، عدالت جنوبی 54",
+            "استان فارس، شیراز، احمدی جنوبی - ارتش، بلوار ارتش",
+        ),
     );
     return $array[$random][array_rand($array[$random], 1)];
 }
@@ -427,20 +525,22 @@ function routes()
             ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core.persona.list')],
             ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => route('core.action.log.list')],
             ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core.link.shorter.list')],
-            ["icon" => "si-calendar-dates-r", "title" => "تقویم کاری", "url" => route('core.work.calendar.list')],
+            ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar')],
+            ["icon" => "si-calendar-dates-r", "title" => "wp importer", "url" => route('core.wp.importer')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core.reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting')]
         ),
         "وبلاگ" => array(
             ["icon" => "si-chart-bar-r", "title" => "مقالات", "url" => route('cms.post.list')],
             ["icon" => " si-note-text-r", "title" => "برگه ها", "url" => route('cms.post.list', ['type' => 'page'])],
-            ["icon" => "si-calendar-note-r", "title" => "تقویم محتوا", "url" => route('cms.post.list', ['type' => 'calendar'])],
+            ["icon" => "si-calendar-note-r", "title" => "تقویم محتوا", "url" => route('cms.content.calendar.list')],
             ["icon" => "si-comment-text-r", "title" => "نظرات", "url" => route('core.comment.list', ['et' => 'post'])],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('cms.reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('cms.setting')]
         ),
         "آموزش" => array(
-            ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms-product-list')],
+            ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms.product.list')],
+            ["icon" => "si-layers-r", "title" => "مسیر شغلی", "url" => route('lms.career.path.list')],
             ["icon" => "si-users-r", "title" => "دانشجویان", "url" => route('lms-enrollment-list')],
             ["icon" => "", "title" => "تمرینات", "url" => route('lms-kata-list')],
             ["icon" => "", "title" => "آزمون ها", "url" => route('lms-quiz-list')],
@@ -484,13 +584,16 @@ function routes()
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('accounting-setting')]
         ),
         "پایگاه دانش سازمان" => array(
-            ["icon" => "", "title" => "پایگاه دانش", "url" => route('okb.list')],
+            ["icon" => "", "title" => "پایگاه دانش", "url" => route('okb.topic.list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('okb.reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('okb.setting')]
         ),
         "منابع انسانی" => array(
-            ["icon" => "", "title" => "چارت سازمانی", "url" => route('hr-organizational-chart-list')],
-            ["icon" => "", "title" => "کارکنان", "url" => route('hr-staff-list')],
+            ["icon" => "si-share-r", "title" => "چارت سازمانی", "url" => route('hr.organizational.chart.list')],
+            ["icon" => "si-user-r", "title" => "کارکنان", "url" => route('hr.employees.list')],
+            ["icon" => "si-box-r", "title" => "دپارتمان‌ها", "url" => route('hr.department.list')],
+            ["icon" => "si-briefcase-r", "title" => "پوزیشن‌های شغلی", "url" => route('hr.position.list')],
+            ["icon" => "si-award-r", "title" => "مدل شایستگی", "url" => route('hr.competency.list')],
             ["icon" => "", "title" => "پایگاه استخدامی", "url" => route('hr-recruitment-list')],
             ["icon" => "", "title" => "سیبا", "url" => route('hr-siba-list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('hr-reports')],

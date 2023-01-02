@@ -3,10 +3,11 @@
 namespace Modules\BPM\Entities\Workflow;
 
 use App\Utilities\Lang;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
+use Modules\BPM\Database\Factories\WorkflowFactory;
 
 /**
  * @property-read int $id
@@ -14,7 +15,11 @@ use Illuminate\Support\Carbon;
  * @property-read string $name_fa
  * @property-read Properties[] $properties
  * @property-read AllowedRoles[] $allowed_roles
+ * @property-read array $allowed_initiators
+ * @property-read array $var
+ * @property-read array $reports
  * @property-read int $created_by
+ * @property-read Carbon $timeout
  * @property-read Carbon $created_at
  * @property-read Carbon $updated_at
  * */
@@ -24,6 +29,18 @@ class Workflow extends Model
 
     public $table = 'bpm_workflows';
     protected $guarded = [];
+
+    protected static function newFactory()
+    {
+        return WorkflowFactory::new();
+    }
+
+    public static function findByName(string $nameEn, string $nameFa = null): ?self
+    {
+        return self::where('name_en', $nameEn)
+            ->orWhere('name_fa', $nameFa)
+            ->first();
+    }
 
     /*Relations*/
     public function states(): HasMany
@@ -46,6 +63,45 @@ class Workflow extends Model
         $this->attributes['vars'] = json_encode($vars);
 
         return $this;
+    }
+
+    public function addReport(array $data): self
+    {
+        $reports = $this->reports;
+
+        $reports[] = $data;
+
+        $this->attributes['reports'] = json_encode($reports);
+
+        return $this;
+    }
+
+    public function addFailureReason(string $failureReason, int $order = null)
+    {
+        $failureReasons = $this->getFailureReasonAttribute();
+
+        if (empty($failureReason)) {
+
+            $failureReasons[] = [
+                'id' => 1,
+                'value' => $failureReason,
+                'order' => 1,
+            ];
+
+            $this->attributes['failure_reason'] = json_encode($failureReasons);
+
+            return;
+        }
+
+        $latestFailureReason = $failureReasons[array_key_last($failureReasons)];
+
+        $failureReasons[] = [
+            'id' => $latestFailureReason['id'],
+            'value' => $failureReason,
+            'order' => is_null($order) ? $latestFailureReason['order'] + 1 : $order,
+        ];
+
+        $this->attributes['failure_reason'] = json_encode($failureReasons);
     }
 
     /*Accessors*/
@@ -80,4 +136,41 @@ class Workflow extends Model
     {
         return json_decode($this->attributes['allowed_roles'] ?? '', true) ?? [];
     }
+
+    public function getTimeoutInHourAttribute()
+    {
+        return ceil($this->attributes['timeout'] / 3600);
+    }
+
+    public function getStatesActionsCountInPersianAttribute(): string
+    {
+        $states = $this->states()->get();
+        $allStatesActionsCount = 0;
+        foreach ($states as $state) {
+            $allStatesActionsCount += count($state->actions);
+        }
+
+        return Lang::toPersian($allStatesActionsCount);
+    }
+
+    public function getReportsAttribute(): array
+    {
+        return json_decode($this->attributes['reports'] ?? '', true) ?? [];
+    }
+
+    public function getReportsCountAttribute(): int
+    {
+        return count($this->getReportsAttribute());
+    }
+
+    public function getReportsCountInPersianAttribute(): string
+    {
+        return Lang::toPersian($this->getReportsCountAttribute());
+    }
+
+    public function getFailureReasonAttribute(): array
+    {
+        return json_decode($this->attributes['failure_reason'] ?? '', true) ?? [];
+    }
+
 }

@@ -3,6 +3,7 @@
 namespace Modules\BPM\Http\Controllers;
 
 use App\Core\Access\Facades\AccessService;
+use App\Core\NotificationTemplate\Entities\NotificationTemplate;
 use App\Core\User\Facades\UserService;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
@@ -10,11 +11,15 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
+use Modules\BPM\Enums\ChartEntities;
+use Modules\BPM\Enums\ReportType;
+use Modules\BPM\Enums\WorkflowStateActionType;
+use Modules\BPM\Enums\WorkflowStateEventSendTo;
+use Modules\BPM\Enums\WorkflowStateEventType;
 use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Http\Filters\WorkflowsFilter;
 use Modules\BPM\Validators\Workflow\VarValidator;
 use Modules\BPM\Validators\Workflow\CreateActionValidator;
-use Modules\BPM\Validators\Workflow\CreateWorkflowStateValidator;
 use Modules\BPM\Validators\Workflow\CreateWorkflowValidator;
 
 class WorkflowController extends Controller
@@ -37,23 +42,39 @@ class WorkflowController extends Controller
         return WebResponse::appView('module.bpm.workflow.form-add', compact('roles'));
     }
 
-    public function save(Request $request)
+    public function createOrUpdate(Request $request)
     {
         $createWorkflowValidator = CreateWorkflowValidator::validateOrFail($request->all());
 
-        $createdWorkflow = Workflow::create([
+        $timeout = is_null($createWorkflowValidator->get('timeout')) ?: $createWorkflowValidator->get('timeout') * 3600;
+
+        $data = [
             'name_fa' => $createWorkflowValidator->get('name_fa'),
             'name_en' => $createWorkflowValidator->get('name_en'),
             'allowed_roles' => json_encode($createWorkflowValidator->get('allowed_roles')),
             'allowed_initiators' => json_encode($createWorkflowValidator->get('allowed_initiators')),
             'created_by' => UserService::userId(),
-        ]);
+            'timeout' => $timeout,
+        ];
 
-        if (!$createdWorkflow) {
-            return JsonResponse::unprocessableEntity('فرایند ایجاد نشد');
+        $workflow = Workflow::findByName($data['name_en'], $data['name_fa']);
+        $responseMsg = '';
+
+        if ($request->isMethod('post') and !$workflow) {
+            $workflow = Workflow::create($data);
+            $responseMsg = 'فرایند ایجاد شد';
+        } elseif ($request->isMethod('put') and $workflow) {
+            $workflow->update($data);
+            $responseMsg = 'فرایند بروزرسانی شد';
         }
 
-        return JsonResponse::success('فرایند ایجاد شد');
+        foreach ((array)$createWorkflowValidator->get('failure_reason') as $failureReason) {
+            $workflow->addFailureReason($failureReason);
+        }
+
+        $workflow->save();
+
+        return JsonResponse::success($responseMsg);
     }
 
     public function editForm(Request $request, Workflow $workflow)
@@ -61,30 +82,26 @@ class WorkflowController extends Controller
         $roles = AccessService::roles();
 
         $workflowStatePositionStatuses = WorkflowStatePositionStatusType::cases();
+        $workflowStateEventsType = WorkflowStateEventType::cases();
+        $workflowStateActionsType = WorkflowStateActionType::cases();
+        $workflowStateEventSendTo = WorkflowStateEventSendTo::cases();
+        $reportTypes = ReportType::cases();
+        $chartEntities = ChartEntities::cases();
 
-        return WebResponse::appView('module.bpm.workflow.form-edit', compact('workflow', 'roles', 'workflowStatePositionStatuses'));
-    }
+        $notificationTemplates = NotificationTemplate::all();
 
-    public function saveWorkflowState(Request $request, Workflow $workflow)
-    {
-        $createWorkflowStateValidator = CreateWorkflowStateValidator::validateOrFail($request->all());
-
-        $createdWorkflowState = $workflow->states()->create([
-            'name_en' => $createWorkflowStateValidator->get('name_en'),
-            'name_fa' => $createWorkflowStateValidator->get('name_fa'),
-            'color' => $createWorkflowStateValidator->get('color'),
-            'icon' => implode(',',$createWorkflowStateValidator->get('icon')),
-            'allowed_owners' => json_encode($createWorkflowStateValidator->get('allowed_roles')),
-            'position_status' => $createWorkflowStateValidator->get('position_status')[0],
-            'css_classes' => $createWorkflowStateValidator->get('css_classes'),
-            'is_active' => $createWorkflowStateValidator->get('is_active') == 'on',
-        ]);
-
-        if(! $createdWorkflowState){
-            return JsonResponse::unprocessableEntity('مرحله فرایند ایجاد نشد');
-        }
-
-        return JsonResponse::success('مرحله فرایند ایجاد شد');
+        return WebResponse::appView('module.bpm.workflow.form-edit', compact(
+                'workflow',
+                'roles',
+                'workflowStatePositionStatuses',
+                'workflowStateEventsType',
+                'workflowStateActionsType',
+                'workflowStateEventSendTo',
+                'notificationTemplates',
+                'reportTypes',
+                'chartEntities'
+            )
+        );
     }
 
     public function createAction(Request $request, WorkflowState $workflowState)

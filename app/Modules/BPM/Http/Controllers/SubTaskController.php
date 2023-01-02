@@ -14,7 +14,9 @@ use Modules\BPM\DTOs\NewSubTaskDTO;
 use Modules\BPM\Entities\SubTask;
 use Modules\BPM\Entities\Task;
 use Modules\BPM\Enums\FailureReason;
+use Modules\BPM\Enums\WorkflowStateEventType;
 use Modules\BPM\Exception\Business\TaskApplicationException;
+use Modules\BPM\Listeners\ActionDispatcher;
 use Modules\BPM\Validators\Tasks\CreateSubTaskValidator;
 
 class SubTaskController extends Controller
@@ -37,13 +39,15 @@ class SubTaskController extends Controller
                 'owner_id' => $newSubTaskDTO->getReferTo(),
                 'priority' => $newSubTaskDTO->getPriority(),
                 'workflow_id' => $newSubTaskDTO->getWorkflow()->id,
-                'product_id' => $newSubTaskDTO->getProductId(),
+                'entity_type' => 'product',
+                'entity_id' => $newSubTaskDTO->getProductId(),
             ]);
 
             if ($newSubTaskDTO->getPlanId()) {
                 $this->applyPaymentPlan($user, $newSubTaskDTO->getPlanId());
             }
 
+            $task->runTaskWorkflowStateActions();
         } catch (BusinessException $exception) {
             return JsonResponse::forbidden($exception->getMessage());
         }
@@ -53,6 +57,7 @@ class SubTaskController extends Controller
 
     private function applyPaymentPlan(User $user, int $planId)
     {
+        //TODO: There is where the chosen plan should be applied to the task
         $plan = PaymentPlan::find($planId);
         $type = sprintf("اقساطی ( %s نقدی یا تخفیف ویژه : %s قسط", $plan->installment_count > 1, Lang::toPersian($plan->installment_count));
         $title = sprintf("ثبت نام در دوره %s - %s", $plan->product->title_short, $type);
@@ -77,7 +82,8 @@ class SubTaskController extends Controller
         }
 
         if (!$newSubTaskDTO->isNeedTracking()) {
-            $task->fail(FailureReason::from($newSubTaskDTO->getFailureReason()));
+            //TODO: Must be gotten from form
+            $task->fail(FailureReason::NO_TIME);
         }
 
         return $task;

@@ -23,6 +23,7 @@ return new class extends Migration
             $table->unsignedBigInteger('current_workflow_state')->nullable();
             $table->unsignedBigInteger('next_workflow_state')->nullable();
             $table->unsignedTinyInteger('satisfaction_rate')->nullable();
+            $table->dateTime('deadline')->nullable();
             $table->dateTime('next_action_date')->nullable();
             $table->softDeletes();
             $table->timestamps();

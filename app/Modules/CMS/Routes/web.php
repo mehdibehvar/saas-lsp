@@ -26,11 +26,10 @@ Route::prefix('app/cms')->name('cms.')->group(function () {
     })->name('setting');
 });
 
-
-Route::prefix('app/core/file-manager')->name('core.file.manager.')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.core.file-manager.list');
-    })->name('list');
+Route::prefix('app/cms/content-calendar')->group(function () {
+    Route::get('/', function () {
+        return app_view('module.cms.content-calendar.list');
+    })->name('cms.content.calendar.list');
 });
 
 Route::prefix('app/core/event')->name('core.event.')->group(function () {
@@ -51,12 +50,6 @@ Route::prefix('app/core/link-shorter')->name('core.link.shorter.')->group(functi
     })->name('list');
 });
 
-Route::prefix('app/core/work-calendar')->name('core.work.calendar.')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.core.work-calendar.list');
-    })->name('list');
-});
-
 Route::prefix('app/core')->name('core.')->group(function () {
     Route::get('reports', function () {
         return app_view('module.core.reports');
@@ -68,12 +61,12 @@ Route::prefix('app/core')->name('core.')->group(function () {
 
 
 Route::prefix('app/okb')->name('okb.')->group(function () {
-    Route::get('/', function () {
-        return app_view('module.okb.list');
-    })->name('list');
-});
-
-Route::prefix('app/okb')->name('okb.')->group(function () {
+    Route::get('list', function () {
+        return app_view('module.okb.topic.list');
+    })->name('topic.list');
+    Route::get('{id}', function () {
+        return app_view('module.okb.topic.single');
+    })->name('topic.single');
     Route::get('reports', function () {
         return app_view('module.okb.reports');
     })->name('reports');
@@ -81,6 +74,7 @@ Route::prefix('app/okb')->name('okb.')->group(function () {
         return app_view('module.okb.setting');
     })->name('setting');
 });
+
 
 
 Route::prefix('app/me')->name('me.')->group(function () {

@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('lms/product')->group(function () {
     Route::get('list', function () {
         return app_view('module.lms.product.list');
-    })->name('lms-product-list');
+    })->name('lms.product.list');
     Route::get('add', function () {
         return app_view('module.lms.product.form-add-edit');
     })->name('lms-product-add');
@@ -144,3 +144,15 @@ Router::get('app/api/users',[UsersController::class,'usersList']);
 
 
 Router::get('app/api/leads',[LeadController::class,'list']);*/
+
+Route::prefix('lms/career-path')->group(function () {
+    Route::get('list', function () {
+        return app_view('module.lms.career-path.list');
+    })->name('lms.career.path.list');
+    Route::get('add', function () {
+        return app_view('module.lms.career-path.add-form');
+    })->name('lms.career.path.add');
+    Route::get('{id}/edit', function () {
+        return app_view('module.lms.career-path.add-form');
+    })->name('lms.career.path.edit');
+});
