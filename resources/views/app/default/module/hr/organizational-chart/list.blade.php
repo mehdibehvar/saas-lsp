@@ -28,35 +28,43 @@
     <script>
         window.onload = function () {
             OrgChart.SEARCH_PLACEHOLDER = "جستجو در میان کارمندان";
-            OrgChart.templates.ula.defs += '<style >text {font-family: iransansxv;}</style>'
-            OrgChart.templates.ula.field_0 = '<text style="font-size: 16px;font-weight: 600;direction: rtl;text-align: right" fill="#1273EB" x="220" y="50" text-anchor="start" class="field_0">{val}</text>';
-            OrgChart.templates.ula.field_1 = '<text style="font-size: 14px;direction: rtl;text-align: right" fill="#525e6b" x="220" y="80" text-anchor="start" class="field_1">{val}</text>';
-            OrgChart.templates.ula.img_0 =
+            OrgChart.templates.olivia.defs += '<style >text {font-family: iransansxv;}</style>'
+            OrgChart.templates.olivia.field_0 = '<text style="font-size: 16px;font-weight: 600;direction: rtl;text-align: right" fill="#2d3c4b" x="220" y="50" text-anchor="start" class="field_0">{val}</text>';
+            OrgChart.templates.olivia.field_1 = '<text style="font-size: 14px;direction: rtl;text-align: right" fill="#848c95" x="220" y="80" text-anchor="start" class="field_1">{val}</text>';
+            OrgChart.templates.olivia.img_0 =
                 '<clipPath id="ulaImg">'
                 + '<circle cx="60" cy="60" r="30"></circle>'
                 + '</clipPath>'
                 + '<image preserveAspectRatio="xMidYMid slice" clip-path="url(#ulaImg)" xlink:href="{val}" x="30" y="30" width="60" height="60">'
                 + '</image>';
-            OrgChart.templates.seven_learn = Object.assign({}, OrgChart.templates.ula);
-            OrgChart.templates.seven_learn.node = '<rect x="0" y="0" height="120" width="250" fill="#ffffff" stroke-width="1" stroke="#dadddf"></rect>'+
+            OrgChart.templates.group.link = '<path stroke-linejoin="round" stroke="#aeaeae" stroke-width="1px" fill="none" d="M{xa},{ya} {xb},{yb} {xc},{yc} L{xd},{yd}" />';
+            OrgChart.templates.group.nodeMenuButton = '';
+            OrgChart.templates.group.min = Object.assign({}, OrgChart.templates.group);
+            OrgChart.templates.group.min.imgs = "{val}";
+            OrgChart.templates.group.min.img_0 = "";
+            OrgChart.templates.group.min.description = '<text data-width="230" data-text-overflow="multiline" style="font-size: 14px;" fill="#aeaeae" x="125" y="100" text-anchor="middle">{val}</text>';
             '<line x1="0" y1="0" x2="250" y2="0" stroke-width="2" stroke="#1273EB"></line>';
             var chart = new OrgChart(document.getElementById("balkan-org-chart"), {
+                template: "olivia",
                 mouseScrool: OrgChart.action.ctrlZoom,
-                scaleInitial: OrgChart.match.boundary,
+                scaleInitial: .9,
+                align: OrgChart.align.orientation,
                 miniMap: true,
                 collapse: {
                     level: 3,
                     allChildren: true
                 },
                 nodeBinding: {
-                    field_0: "full_name",
+                    imgs: "img",
+                    description: "description",
+                    field_0: "name",
                     field_1: "position",
-                    img_0: "img"
+                    img_0: "img",
                 },
                 editForm: {
                     generateElementsFromFields: false,
                     elements: [
-                        { type: 'textbox', label: 'نام و نام خانوادگی', binding: 'full_name'},
+                        { type: 'textbox', label: 'نام و نام خانوادگی', binding: 'name'},
                         { type: 'textbox', label: 'پوزیشن شغلی', binding: 'position'},
                         { type: 'textbox', label: 'دپارتمان', binding: 'department'},
                         { type: 'textbox', label: 'نوع قرارداد', binding: 'contract'},
@@ -110,17 +118,31 @@
                     },
                 },
                 nodeMenu: {
+                    details: { text: "جزئیات" },
                     pdf: {text: "خروجی PDF"},
                     png: {text: "خروجی PNG"},
                     svg: {text: "خروجی SVG"}
                 },
                 tags: {
-                    seven_learn: {
-                        template: "seven_learn"
+                    "group": {
+                        template: "group",
                     },
-                    filter: {
-                        template: 'dot'
-                    }
+                    "devs-group": {
+                        subTreeConfig: {
+                            columns: 2
+                        }
+                    },
+                    "sales-group": {
+                        subTreeConfig: {
+                            columns: 1
+                        }
+                    },
+                    "hrs-group": {
+                        min: true,
+                        subTreeConfig: {
+                            columns: 2
+                        }
+                    },
                 },
                 toolbar: {
                     fullScreen: true,
@@ -128,155 +150,222 @@
                     fit: true,
                     expandAll: true
                 },
-                // template: "olivia",
-                // template: "ana",
-                template: "ula",
+            });
+            chart.on('click', function (sender, args) {
+                if (args.node.tags.indexOf("group") != -1) {
+                    if (args.node.min) {
+                        sender.maximize(args.node.id);
+                    }
+                    else {
+                        sender.minimize(args.node.id);
+                    }
+                }
+                return false;
             });
 
+            chart.on('field', function (sender, args) {
+                if (args.node.min) {
+                    if (args.name == "img") {
+                        var count = args.node.stChildrenIds.length > 5 ? 5 : args.node.stChildrenIds.length;
+                        var x = args.node.w / 2 - (count * 32) / 2;
+                        for (var i = 0; i < count; i++) {
+                            var data = sender.get(args.node.stChildrenIds[i]);
+                            args.value += '<image xlink:href="' + data.img + '" x="' + (x + i * 32) + '" y="45" width="32" height="32" ></image>';
+                        }
+                    }
+                }
+            });
             var nodes = [
                 {
+                    id: "managers",
+                    name: "مدیران",
+                    tags: ["managers-group", "group"],
+                    description: "مدیران ارشد"
+                },
+                {
+                    id: "devs",
+                    name: "تیم توسعه دهنده",
+                    pid: 4, tags: ["devs-group", "group"],
+                    description: "بک‌اند، فرانت‌اند، طراح رابط کاربری"
+                },
+                {
+                    id: "sales",
+                    name: "تیم فروش",
+                    pid: 9,
+                    tags: ["sales-group", "group"],
+                    description: "فروش و بازاریابی"
+                },
+                {
                     id: 1,
-                    tags: ["seven_learn"],
-                    full_name: "{{ FAKER('full_name') }}",
+                    stpid: "managers",
+                    name: "{{ FAKER('full_name') }}",
+                    position: "CEO",
+                    img: "https://cdn.balkan.app/shared/2.jpg",
                     mobile: "{{ FAKER('mobile') }}",
-                    position: "{{ FAKER('employees_position_fa') }}",
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "https://cdn.balkan.app/shared/1.jpg"
                 },
                 {
                     id: 2,
-                    pid: 1,
-                    tags: ["seven_learn"],
-                    full_name: "{{ FAKER('full_name') }}",
+                    stpid: "managers",
+                    name: "{{ FAKER('full_name') }}",
+                    position: "Director",
+                    img: "https://cdn.balkan.app/shared/anim/1.gif",
                     mobile: "{{ FAKER('mobile') }}",
-                    position: "{{ FAKER('employees_position_fa') }}",
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "https://cdn.balkan.app/shared/2.jpg"
                 },
                 {
                     id: 3,
-                    pid: 1,
-                    tags: ["seven_learn"],
-                    full_name: "{{ FAKER('full_name') }}",
+                    stpid: "managers",
+                    name: "{{ FAKER('full_name') }}",
+                    position: "Shareholder",
+                    img: "https://cdn.balkan.app/shared/4.jpg",
                     mobile: "{{ FAKER('mobile') }}",
-                    position: "{{ FAKER('employees_position_fa') }}",
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "https://cdn.balkan.app/shared/3.jpg"
                 },
                 {
                     id: 4,
-                    pid: 1,
-                    tags: ["seven_learn"],
-                    full_name: "{{ FAKER('full_name') }}",
+                    pid: "managers",
+                    name: "{{ FAKER('full_name') }}",
+                    position: "سرپرست تیم توسعه دهنده",
+                    img: "https://cdn.balkan.app/shared/5.jpg",
                     mobile: "{{ FAKER('mobile') }}",
-                    position: "{{ FAKER('employees_position_fa') }}",
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "https://cdn.balkan.app/shared/4.jpg"
+                },
+                {
+                    id: "hrs",
+                    pid: "managers",
+                    name: "تیم منابع انسانی",
+                    tags: ["hrs-group", "group"],
+                    description: "اعضای تیم منابع انسانی"
                 },
                 {
                     id: 5,
-                    pid: 1,
-                    tags: ["seven_learn"],
-                    full_name: "{{ FAKER('full_name') }}",
+                    stpid: "hrs",
+                    name: "{{ FAKER('full_name') }}",
+                    position: "HR",
+                    img: "https://cdn.balkan.app/shared/10.jpg",
                     mobile: "{{ FAKER('mobile') }}",
-                    position: "{{ FAKER('employees_position_fa') }}",
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "https://cdn.balkan.app/shared/5.jpg"
                 },
                 {
                     id: 6,
-                    pid: 1,
-                    tags: ["seven_learn"],
-                    full_name: "{{ FAKER('full_name') }}",
+                    stpid: "hrs",
+                    name: "{{ FAKER('full_name') }}",
+                    position: "HR",
+                    img: "https://cdn.balkan.app/shared/11.jpg",
                     mobile: "{{ FAKER('mobile') }}",
-                    position: "{{ FAKER('employees_position_fa') }}",
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "https://cdn.balkan.app/shared/6.jpg"
                 },
                 {
                     id: 7,
-                    pid: 6,
-                    tags: ["seven_learn"],
-                    full_name: "{{ FAKER('full_name') }}",
+                    stpid: "hrs",
+                    name: "{{ FAKER('full_name') }}",
+                    position: "HR",
+                    img: "https://cdn.balkan.app/shared/12.jpg",
                     mobile: "{{ FAKER('mobile') }}",
-                    position: "{{ FAKER('employees_position_fa') }}",
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "https://cdn.balkan.app/shared/7.jpg"
                 },
                 {
                     id: 8,
-                    pid: 6,
-                    tags: ["seven_learn"],
-                    full_name: "{{ FAKER('full_name') }}",
+                    stpid: "hrs",
+                    name: "{{ FAKER('full_name') }}",
+                    position: "Junior HR",
+                    img: "https://cdn.balkan.app/shared/13.jpg",
                     mobile: "{{ FAKER('mobile') }}",
-                    position: "{{ FAKER('employees_position_fa') }}",
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "https://cdn.balkan.app/shared/8.jpg"
                 },
                 {
                     id: 9,
-                    pid: 6,
-                    tags: ["seven_learn"],
-                    full_name: "{{ FAKER('full_name') }}",
+                    pid: "managers",
+                    name: "{{ FAKER('full_name') }}",
+                    position: "Manager",
+                    img: "https://cdn.balkan.app/shared/12.jpg",
                     mobile: "{{ FAKER('mobile') }}",
-                    position: "{{ FAKER('employees_position_fa') }}",
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "https://cdn.balkan.app/shared/9.jpg"
                 },
                 {
                     id: 10,
-                    pid: 9,
-                    tags: ["seven_learn"],
-                    full_name: "{{ FAKER('full_name') }}",
+                    stpid: "devs",
+                    name: "{{ FAKER('full_name') }}",
+                    position: "JS Developer",
+                    img: "https://cdn.balkan.app/shared/6.jpg",
                     mobile: "{{ FAKER('mobile') }}",
-                    position: "{{ FAKER('employees_position_fa') }}",
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "https://cdn.balkan.app/shared/10.jpg"
                 },
                 {
                     id: 11,
-                    pid: 6,
-                    tags: ["seven_learn"],
-                    full_name: "{{ FAKER('full_name') }}",
+                    stpid: "devs",
+                    name: "{{ FAKER('full_name') }}",
+                    position: "JS Developer",
+                    img: "https://cdn.balkan.app/shared/7.jpg",
                     mobile: "{{ FAKER('mobile') }}",
-                    position: "{{ FAKER('employees_position_fa') }}",
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "https://cdn.balkan.app/shared/11.jpg"
                 },
                 {
                     id: 12,
-                    pid: 6,
-                    tags: ["seven_learn"],
-                    full_name: "{{ FAKER('full_name') }}",
+                    stpid: "devs",
+                    name: "{{ FAKER('full_name') }}",
+                    position: "node.js Developer",
+                    img: "https://cdn.balkan.app/shared/8.jpg",
                     mobile: "{{ FAKER('mobile') }}",
-                    position: "{{ FAKER('employees_position_fa') }}",
                     address: "{{ FAKER('address') }}",
                     department: "{{ FAKER('department_fa') }}",
                     contract: "{{ FAKER('employees_contract') }}",
-                    img: "https://cdn.balkan.app/shared/12.jpg"
                 },
+                {
+                    id: 13,
+                    stpid: "devs",
+                    name: "{{ FAKER('full_name') }}",
+                    position: "C# Developer",
+                    img: "https://cdn.balkan.app/shared/9.jpg",
+                    mobile: "{{ FAKER('mobile') }}",
+                    address: "{{ FAKER('address') }}",
+                    department: "{{ FAKER('department_fa') }}",
+                    contract: "{{ FAKER('employees_contract') }}",
+                },
+                {
+                    id: 14,
+                    stpid: "sales",
+                    name: "{{ FAKER('full_name') }}",
+                    position: "Sales",
+                    img: "https://cdn.balkan.app/shared/13.jpg",
+                    mobile: "{{ FAKER('mobile') }}",
+                    address: "{{ FAKER('address') }}",
+                    department: "{{ FAKER('department_fa') }}",
+                    contract: "{{ FAKER('employees_contract') }}",},
+                {
+                    id: 15,
+                    stpid: "sales",
+                    name: "{{ FAKER('full_name') }}",
+                    position: "Sales",
+                    img: "https://cdn.balkan.app/shared/14.jpg",
+                    mobile: "{{ FAKER('mobile') }}",
+                    address: "{{ FAKER('address') }}",
+                    department: "{{ FAKER('department_fa') }}",
+                    contract: "{{ FAKER('employees_contract') }}",
+                }
             ];
 
 

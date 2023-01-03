@@ -123,14 +123,12 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="footer d-inline mt-auto">
-                                                <div class="row">
-                                                    <div class="col-xl-9 col-10">
-                                                        <select class="select-js-full" name="" id=""></select>
-                                                    </div>
-                                                    <div class="col-xl-3 col-2">
-                                                        <a href="#" class="btn si-plus-r w-100"></a>
-                                                    </div>
+                                            <div class="footer mt-auto">
+                                                <div class="input-group">
+                                                    <select class="select-js-full">
+                                                        <option value="#"></option>
+                                                    </select>
+                                                    <a href="#" class="btn fs-22 si-plus-r float-start"></a>
                                                 </div>
                                             </div>
                                         </div>
@@ -193,14 +191,12 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="footer d-inline mt-auto">
-                                                <div class="row">
-                                                    <div class="col-xl-9 col-10">
-                                                        <select class="select-js-full" name="" id=""></select>
-                                                    </div>
-                                                    <div class="col-xl-3 col-2">
-                                                        <a href="#" class="btn si-plus-r w-100"></a>
-                                                    </div>
+                                            <div class="footer mt-auto">
+                                                <div class="input-group">
+                                                    <select class="select-js-full">
+                                                        <option value="#"></option>
+                                                    </select>
+                                                    <a href="#" class="btn fs-22 si-plus-r float-start"></a>
                                                 </div>
                                             </div>
                                         </div>
@@ -239,14 +235,12 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="footer d-inline mt-auto">
-                                                <div class="row">
-                                                    <div class="col-xl-9 col-10">
-                                                        <select class="select-js-full" name="" id=""></select>
-                                                    </div>
-                                                    <div class="col-xl-3 col-2">
-                                                        <a href="#" class="btn si-plus-r w-100"></a>
-                                                    </div>
+                                            <div class="footer mt-auto">
+                                                <div class="input-group">
+                                                    <select class="select-js-full">
+                                                        <option value="#"></option>
+                                                    </select>
+                                                    <a href="#" class="btn fs-22 si-plus-r float-start"></a>
                                                 </div>
                                             </div>
                                         </div>

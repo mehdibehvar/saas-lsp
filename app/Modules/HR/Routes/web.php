@@ -37,6 +37,15 @@ Route::prefix('hr/position')->group(function () {
     })->name('hr.position.edit');
 });
 
+Route::prefix('hr/competency')->group(function () {
+    Route::get('list', function () {
+        return app_view('module.hr.competency.list');
+    })->name('hr.competency.list');
+    Route::get('add', function () {
+        return app_view('module.hr.competency.form-add');
+    })->name('hr.competency.add');
+});
+
 Route::prefix('hr/team')->group(function () {
     Route::get('list', function () {
         return app_view('module.hr.team.list');

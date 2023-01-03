@@ -1,3 +1,6 @@
+.tooltip-parent{
+    position: relative;
+}
 .tooltip-parent:hover [class^="tooltip-"], .tooltip-parent:hover [class*=" tooltip-"],[class^="tooltip-"].active, [class*=" tooltip-"].active {
     --tooltip-y: 100%;
     visibility: visible;
@@ -6,8 +9,9 @@
 [class^="tooltip-"]:not(.tooltip-parent), [class*=" tooltip-"]:not(.tooltip-parent){
     position: absolute;
     padding: 8px 16px 10px;
-    border-radius: 4px;
-    background: var(--secondary);
+    border-radius: 4px !important;
+    --bg: var(--secondary);
+    background: var(--bg);
     color: white;
     z-index: 1000000000000000000;
     line-height: 26px;
@@ -17,7 +21,6 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    box-shadow: 0 0 44px rgba(0,0,0,.3), 0 0 15px rgba(0,0,0,.3);
     transition: all ease-in-out .15s;
     --tooltip-x: 0;
     --tooltip-y: calc(100% - 12px);
@@ -25,34 +28,29 @@
     opacity: 0;
     width: max-content;
     max-width: 100%;
+    min-width: max-content;
     i{
         font-size: 24px;
     }
     &:before{
+        border-radius: 4px !important;
+        content: '';
+        position: absolute;
+        inset: 0;
+        box-shadow: 0 0 44px var(--bg), 0 0 15px var(--bg);
+        opacity: .5;
+    }
+    &:after{
         width: 0;
         height: 0;
         border-style: solid;
         border-width: 10px 10px 0 10px;
-        border-color: var(--secondary) transparent transparent transparent;
+        border-color: var(--bg) transparent transparent transparent;
         position: absolute;
         content: '';
         bottom: -10px;
         left: 50%;
         transform: translateX(-50%);
-    }
-    &.success{
-        background: var(--success);
-        box-shadow: 0 0 44px rgba(43,196,138,.3), 0 0 15px rgba(43,196,138,.3);
-        &:before{
-            border-color: var(--success) transparent transparent transparent;
-        }
-    }
-    &.danger{
-        background: var(--danger);
-        box-shadow: 0 0 44px rgba(251,82,82,.3), 0 0 15px rgba(251,82,82,.3);
-        &:before{
-            border-color: var(--danger) transparent transparent transparent;
-        }
     }
 }
 .tooltip{

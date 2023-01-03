@@ -53,7 +53,7 @@
                                     <label class="min-w-fit">رنگ</label>
                                     <select name="meta['color']" class="select-js-color">
                                         @for($i=0;$i<10;$i++)
-                                            <option class="" style="background: red" value="{{ rand(1,100000) }}">{{ FAKER('color') }}</option>
+                                            <option class="" style="background: red !important;" value="{{ rand(1,100000) }}">{{ FAKER('color') }}</option>
                                         @endfor
                                     </select>
                                 </div>
@@ -79,6 +79,14 @@
     @include('AppScript::magic-suggest')
     <script>
         $('.select-js-manger_id').magicSuggest({
+            placeholder: 'انتخاب کنید ...',
+            cls: 'select-js w-100',
+        });
+        $('.select-js-color').magicSuggest({
+            placeholder: 'انتخاب کنید ...',
+            cls: 'select-js w-100',
+        });
+        $('.select-js-icon').magicSuggest({
             placeholder: 'انتخاب کنید ...',
             cls: 'select-js w-100',
         });

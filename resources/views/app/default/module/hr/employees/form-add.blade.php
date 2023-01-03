@@ -350,7 +350,7 @@
                     data: [66, 90, 100, 79],
                 },
                 {
-                    label: "شایستگی پایه",
+                    label: "مدل شایستگی",
                     backgroundColor: "rgba(18,115,235,.5)",
                     pointBackgroundColor: "#1273EB",
                     data: [95, 77, 89, 100]

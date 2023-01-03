@@ -19,13 +19,13 @@
                             <div class="line-separator mt-0">اطلاعات پایه</div>
                             <div class="col-sm-6">
                                 <div class="input-group">
-                                    <label>نام</label>
+                                    <label>نام فارسی</label>
                                     <input type="text" name="name_fa">
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group ltr">
-                                    <label>Name</label>
+                                    <label>Name latin</label>
                                     <input type="text" name="name_fa">
                                 </div>
                             </div>
@@ -41,7 +41,7 @@
                             </div>
                             <div class="col-sm-6 col-xl-3">
                                 <div class="input-group">
-                                    <label>دپارتمان</label>
+                                    <label>تیم</label>
                                     <select name="department" class="select-js-department">
                                         @for($i=0;$i<10;$i++)
                                             <option value="{{ rand(1,100000) }}">{{ FAKER('employees_position_fa') }}</option>
@@ -88,7 +88,7 @@
                                     <input type="number" name="meta['working_hours']" class="ltr">
                                 </div>
                             </div>
-                            <div class="line-separator">مدل شایستگی</div>
+                            <div class="line-separator">مدل شایستگی (مهارت و ویژگی‌های مورد نیاز جایگاه شغلی)</div>
                             <div class="col-12">
                                 <div class="row">
                                     <div class="col-xxl-3 col-sm-6">
@@ -104,6 +104,7 @@
                                                         <div class="info">
                                                             <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                             <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -111,6 +112,7 @@
                                                         <div class="info">
                                                             <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                             <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -118,6 +120,7 @@
                                                         <div class="info">
                                                             <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                             <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -125,18 +128,17 @@
                                                         <div class="info">
                                                             <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                             <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
                                                         </div>
                                                     </li>
                                                 </ul>
                                             </div>
-                                            <div class="footer d-inline mt-auto">
-                                                <div class="row">
-                                                    <div class="col-xl-9 col-10">
-                                                        <div class="ms-ctn form-control select-js w-100" style="" id=""><span class="ms-helper " style="display: none;"></span><div class="ms-sel-ctn"><input type="text" class="" placeholder="متن خود را وارد کنید" style="width: 188.7px;"><div style="display: none;"></div></div><div class="ms-trigger"><div class="ms-trigger-ico"></div></div></div>
-                                                    </div>
-                                                    <div class="col-xl-3 col-2">
-                                                        <a href="#" class="btn si-plus-r w-100"></a>
-                                                    </div>
+                                            <div class="footer mt-auto">
+                                                <div class="input-group">
+                                                    <select class="select-js-competency">
+                                                        <option value="#"></option>
+                                                    </select>
+                                                    <a href="#" class="btn fs-22 si-plus-r float-start"></a>
                                                 </div>
                                             </div>
                                         </div>
@@ -154,6 +156,7 @@
                                                         <div class="info">
                                                             <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                             <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -161,6 +164,7 @@
                                                         <div class="info">
                                                             <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                             <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -168,6 +172,7 @@
                                                         <div class="info">
                                                             <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                             <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -175,18 +180,17 @@
                                                         <div class="info">
                                                             <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                             <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
                                                         </div>
                                                     </li>
                                                 </ul>
                                             </div>
-                                            <div class="footer d-inline mt-auto">
-                                                <div class="row">
-                                                    <div class="col-xl-9 col-10">
-                                                        <div class="ms-ctn form-control select-js w-100" style="" id=""><span class="ms-helper " style="display: none;"></span><div class="ms-sel-ctn"><input type="text" class="" placeholder="متن خود را وارد کنید" style="width: 188.7px;"><div style="display: none;"></div></div><div class="ms-trigger"><div class="ms-trigger-ico"></div></div></div>
-                                                    </div>
-                                                    <div class="col-xl-3 col-2">
-                                                        <a href="#" class="btn si-plus-r w-100"></a>
-                                                    </div>
+                                            <div class="footer mt-auto">
+                                                <div class="input-group">
+                                                    <select class="select-js-competency">
+                                                        <option value="#"></option>
+                                                    </select>
+                                                    <a href="#" class="btn fs-22 si-plus-r float-start"></a>
                                                 </div>
                                             </div>
                                         </div>
@@ -204,6 +208,7 @@
                                                         <div class="info">
                                                             <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                             <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -211,6 +216,7 @@
                                                         <div class="info">
                                                             <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                             <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -218,6 +224,7 @@
                                                         <div class="info">
                                                             <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                             <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -225,18 +232,17 @@
                                                         <div class="info">
                                                             <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                             <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
                                                         </div>
                                                     </li>
                                                 </ul>
                                             </div>
-                                            <div class="footer d-inline mt-auto">
-                                                <div class="row">
-                                                    <div class="col-xl-9 col-10">
-                                                        <div class="ms-ctn form-control select-js w-100" style="" id=""><span class="ms-helper " style="display: none;"></span><div class="ms-sel-ctn"><input type="text" class="" placeholder="متن خود را وارد کنید" style="width: 188.7px;"><div style="display: none;"></div></div><div class="ms-trigger"><div class="ms-trigger-ico"></div></div></div>
-                                                    </div>
-                                                    <div class="col-xl-3 col-2">
-                                                        <a href="#" class="btn si-plus-r w-100"></a>
-                                                    </div>
+                                            <div class="footer mt-auto">
+                                                <div class="input-group">
+                                                    <select class="select-js-competency">
+                                                        <option value="#"></option>
+                                                    </select>
+                                                    <a href="#" class="btn fs-22 si-plus-r float-start"></a>
                                                 </div>
                                             </div>
                                         </div>
@@ -254,6 +260,7 @@
                                                         <div class="info">
                                                             <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                             <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -261,6 +268,7 @@
                                                         <div class="info">
                                                             <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                             <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -268,6 +276,7 @@
                                                         <div class="info">
                                                             <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                             <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -275,18 +284,17 @@
                                                         <div class="info">
                                                             <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                             <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
                                                         </div>
                                                     </li>
                                                 </ul>
                                             </div>
-                                            <div class="footer d-inline mt-auto">
-                                                <div class="row">
-                                                    <div class="col-xl-9 col-10">
-                                                        <div class="ms-ctn form-control select-js w-100" style="" id=""><span class="ms-helper " style="display: none;"></span><div class="ms-sel-ctn"><input type="text" class="" placeholder="متن خود را وارد کنید" style="width: 188.7px;"><div style="display: none;"></div></div><div class="ms-trigger"><div class="ms-trigger-ico"></div></div></div>
-                                                    </div>
-                                                    <div class="col-xl-3 col-2">
-                                                        <a href="#" class="btn si-plus-r w-100"></a>
-                                                    </div>
+                                            <div class="footer mt-auto">
+                                                <div class="input-group">
+                                                    <select class="select-js-competency">
+                                                        <option value="#"></option>
+                                                    </select>
+                                                    <a href="#" class="btn fs-22 si-plus-r float-start"></a>
                                                 </div>
                                             </div>
                                         </div>
@@ -335,6 +343,12 @@
             allowFreeEntries: false,
             maxSelection: 1
         });
+        $('.select-js-competency').magicSuggest({
+            placeholder: 'جستجوی شایستگی ...',
+            cls: 'select-js w-100',
+            allowFreeEntries: false,
+            maxSelection: 1
+        });
     </script>
     @include('AppScript::chartjs')
     <script>
@@ -349,7 +363,7 @@
                     data: [66, 90, 100, 79],
                 },
                 {
-                    label: "شایستگی پایه",
+                    label: "مدل شایستگی",
                     backgroundColor: "rgba(18,115,235,.5)",
                     pointBackgroundColor: "#1273EB",
                     data: [95, 77, 89, 100]

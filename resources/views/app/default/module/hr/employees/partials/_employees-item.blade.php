@@ -7,33 +7,33 @@
                 <span class="title">{{ FAKER('full_name') }}</span>
                 <small class="subtitle">{{ 'تاریخ ورورد: '.FAKER('date') }}</small>
             </div>
-            <div class="list-col">
+            <div class="separator"></div>
+            <div class="list-col md">
                 <span class="title">{{ FAKER('employees_position_fa') }}</span>
-                <small class="subtitle"><?= FAKER('employees_contract') ?></small>
-            </div>
-            <div class="separator si-dollar-circle-r"></div>
-            <div class="list-col">
-                <span class="title">حقوق</span>
-                <small class="subtitle"><?= PERSIAN_NUMBER(rand(4, 20)) . ' میلیون تومان' ?></small>
+                <small class="subtitle"><?= FAKER('employees_contract') .' ('.PERSIAN_NUMBER(rand(4, 20)) . ' میلیون تومان'.')' ?></small>
             </div>
             <div class="list-col lg">
                 <span class="title">
                     <span class="input-group w-100">
-                        <span class="btn pt-2" style="max-width: inherit;width: 25% !important;">
+                        <span class="btn pt-2 tooltip-parent" style="overflow:inherit ;max-width: inherit;width: 25% !important;">
                             {{ PERSIAN_NUMBER(rand(1,100)).'٪' }}
                             <span class="fw-700" style="color:rgb(127, 203, 89)">P</span>
+                            <span class="tooltip-top" style="--bg:rgb(127, 203, 89)">Personality</span>
                         </span>
-                        <span class="btn pt-2" style="max-width: inherit;width: 25% !important;">
+                        <span class="btn pt-2 tooltip-parent" style="overflow:inherit ;max-width: inherit;width: 25% !important;">
                             {{ PERSIAN_NUMBER(rand(1,100)).'٪' }}
                             <span class="fw-700" style="color:rgb(158, 120, 255)">S</span>
+                            <span class="tooltip-top" style="--bg:rgb(158, 120, 255)">Soft Skill</span>
                         </span>
-                        <span class="btn pt-2" style="max-width: inherit;width: 25% !important;">
+                        <span class="btn pt-2 tooltip-parent" style="overflow:inherit ;max-width: inherit;width: 25% !important;">
                             {{ PERSIAN_NUMBER(rand(1,100)).'٪' }}
                             <span class="fw-700" style="color:rgb(236, 182, 105)">H</span>
+                            <span class="tooltip-top" style="--bg:rgb(236, 182, 105)">Hard Skill</span>
                         </span>
-                        <span class="btn pt-2" style="max-width: inherit;width: 25% !important;">
+                        <span class="btn pt-2 tooltip-parent" style="overflow:inherit ;max-width: inherit;width: 25% !important;">
                             {{ PERSIAN_NUMBER(rand(1,100)).'٪' }}
                             <span class="fw-700" style="color:rgb(104, 180, 246)">M</span>
+                            <span class="tooltip-top" style="--bg:rgb(104, 180, 246)">Management</span>
                         </span>
                     </span>
                 </span>

@@ -63,4 +63,70 @@
             cls: 'select-js w-100'
         });
     </script>
+    @include('AppScript::chartjs')
+    <script>
+        var ctx = $("#canvas");
+        var data = {
+            labels: ["مدیریت", "تخصص", "شخصیت", "مهارت"],
+            datasets: [
+                {
+                    label: "مدل شایستگی",
+                    backgroundColor: "rgba(18,115,235,.5)",
+                    pointBackgroundColor: "#1273EB",
+                    data: [95, 77, 89, 100]
+                }
+            ]
+        };
+        var options = {
+            responsive: true,
+            title: {
+                display: true,
+                fontColor: '#999',
+                fontStyle: 'regular',
+                fullWidth: false,
+                text: 'CHART TITLE'
+            },
+            scales: {
+                r: {
+                    pointLabels: {
+                        font: {
+                            family: "'iransansxv', tahoma",
+                            size: 16,
+                            weight: 600
+                        },
+                        padding: 10
+                    }
+                },
+                ticks: {
+                    min: 0,
+                    max: 100,
+                    stepSize: 10,
+                    display: false,
+                    font: {
+                        family: "'iransansxv', tahoma",
+                        size: 14,
+                        weight: 600
+                    },
+                }
+            },
+            plugins: {
+                legend: {
+                    labels: {
+                        font: {
+                            family: "'iransansxv', tahoma",
+                            size: 14
+                        },
+                        boxHeight: 25,
+                        boxWidth: 25,
+                        padding: 20,
+                    }
+                }
+            }
+        };
+        var myRadarChart = new Chart($("#canvas"), {
+            type: 'radar',
+            data: data,
+            options: options
+        });
+    </script>
 @endsection

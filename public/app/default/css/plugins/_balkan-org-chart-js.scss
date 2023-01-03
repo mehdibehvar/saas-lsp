@@ -106,3 +106,8 @@
 .boc-light .boc-toolbar-container svg > line{
     display: none !important;
 }
+.boc-light {
+    > svg {
+        padding-top: 80px;
+    }
+}

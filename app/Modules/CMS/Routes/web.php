@@ -70,9 +70,15 @@ Route::prefix('app/okb')->name('okb.')->group(function () {
     Route::get('list', function () {
         return app_view('module.okb.topic.list');
     })->name('topic.list');
+    Route::get('add', function () {
+        return app_view('module.okb.topic.form-add');
+    })->name('topic.add');
     Route::get('{id}', function () {
         return app_view('module.okb.topic.single');
     })->name('topic.single');
+});
+
+Route::prefix('app/okb')->name('okb.')->group(function () {
     Route::get('reports', function () {
         return app_view('module.okb.reports');
     })->name('reports');

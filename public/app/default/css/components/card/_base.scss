@@ -419,7 +419,8 @@
             display: -webkit-flex;
             display: flex;
             align-items: center;
-            overflow: auto;
+            overflow-x: clip;
+            overflow-y: visible;
             -ms-overflow-style: none;
             scrollbar-width: none;
             flex: 1 1 auto;
