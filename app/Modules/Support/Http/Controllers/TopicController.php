@@ -55,7 +55,7 @@ class TopicController
         return WebResponse::appView('module.support.topic.form');
     }
 
-    public function createOrUpdate(Request $request, Topic $topic): JsonResponse
+    public function createOrUpdate(Request $request, Topic $topic)
     {
         $topicValidator = TopicValidator::validateOrFail($request->all());
         $user = UserService::user();
@@ -81,17 +81,18 @@ class TopicController
         $topic->created_at = now();
         $topic->save();
 
-        $attachment = Attachment::createOrUpdate($request->get('attachment'), $topicValidator->get('title'));
+        $fileData = json_decode($request->get('attachment'), true);
+        $attachment = Attachment::createOrUpdate($fileData, $topicValidator->get('title'));
         if ($attachment instanceof Attachment) {
             $topic->attachments()->save($attachment);
         }
 
         event(new TopicStored($topic, $user));
 
-        return JsonResponse::json('تاپیک با موفقیت ذخیره شد');
+        return JsonResponse::success('تاپیک با موفقیت ذخیره شد');
     }
 
-    public function delete(Topic $topic): JsonResponse
+    public function delete(Topic $topic)
     {
         $topic->delete();
 

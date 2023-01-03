@@ -31,7 +31,7 @@ class ReplyController
         return JsonResponse::success('پاسخ با موفقیت ثبت شد.', compact('reply'));
     }
 
-    public function update(Request $request, Topic $topic, Reply $reply): JsonResponse
+    public function update(Request $request, Topic $topic, Reply $reply)
     {
         $replyValidator = ReplyValidator::validateOrFail($request->all());
 

@@ -15,6 +15,7 @@
                   data-after-success="refresh" data-jsc="ajax-form"
                   action="{{ route('support.topic.store') }}">
                 @csrf
+                <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                 <input type="hidden" name="backurl" value="{{ route('support.topic.list') }}">
 
                 <div class="row padding-x pt-lg-5 justify-content-center">
@@ -49,7 +50,7 @@
                                 </div>
                             </div>
                             <div class="col-lg-6 col-12">
-                                <label class="btn w-100" for="file3">
+                                <label class="btn w-100 full position-relative" for="attachment">
                                     <i class="si-paperclip-r"></i> پیوست
                                     <input type="file" name="attachment" id="attachment" class="d-none">
                                 </label>
