@@ -1,6 +1,9 @@
 @extends('app.default.layout.base')
 @section('title', 'کارهای من')
 @section('content')
+{{--    @if($errors->any())--}}
+{{--        @dd($errors->all())--}}
+{{--    @endif--}}
     <div class="dash-content">
         <section>
             <div class="header row align-items-start">
@@ -45,7 +48,7 @@
             <div class="content">
                 @foreach($myTasksDTO->tasks() as $task)
 {{--                    active--}}
-                    <div class="list-row ">
+                    <div class="list-row active">
                         <div class="content">
                             <div class="scrollable">
                                 <img class="avatar lg" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
@@ -80,11 +83,11 @@
                             </a>
                             <a href="" class="row-icon btn-circle sm si-edit-3"></a>
                             <a href="" class="row-icon btn-circle sm si-phone">
-                                <span class="badge xs">۱۲</span>
+                                <span class="badge xs">{{ $task->sub_tasks_count_in_persian }}</span>
                             </a>
                         </div>
 {{--                        active--}}
-                        <div class="footer ">
+                        <div class="footer active">
                             <div class="card-inline table-responsive">
                                 <table class="text-center">
                                     <caption>
@@ -135,7 +138,7 @@
                             </div>
                         </div>
 {{--                        active--}}
-                        <div class="footer ">
+                        <div class="footer active">
                             <div class="card-inline">
                                 <div class="row justify-content-around align-items-start">
                                     <form class="col-xl-5 col-md-6" method="post"
@@ -267,7 +270,7 @@
                             </div>
                         </div>
 {{--                        active--}}
-                        <div class="footer ">
+                        <div class="footer active">
                             <div class="card-inline">
                                 <div class="row">
                                     <form class="col-xl-8" method="POST" action="{{ route('bpm.sub-task.save', $task->id) }}">
@@ -364,13 +367,24 @@
                                                     </select>
                                                 </div>
                                             </div>
-                                            <div class="col-sm-9 d-flex">
+                                            <div class="col-sm-6">
+                                                <div class="input-group">
+                                                    <label>دلیل شکست: </label>
+                                                    <select name="failure_reason">
+                                                        @foreach($task->workflow->failure_reason as $failureReason)
+                                                            <option
+                                                                value="{{ $failureReason['id'] }}" >{{ $failureReason['value'] }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-6 d-flex">
                                                 <label class="ms-5">نیاز به پیگیری مجدد دارد؟</label>
                                                 <label class="ms-3"><input type="radio" name="need_tracking" value="1">
                                                     بله</label>
                                                 <label><input type="radio" name="need_tracking" value="0"> خیر</label>
                                             </div>
-                                            <div class="col-sm-3">
+                                            <div class="col-sm-12">
                                                 <button type="submit" class="btn-primary w-100">ثبت</button>
                                             </div>
                                         </div>

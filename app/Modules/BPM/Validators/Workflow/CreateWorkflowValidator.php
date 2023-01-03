@@ -9,11 +9,12 @@ class CreateWorkflowValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'name_fa' => 'required|min:3|unique:bpm_workflows,name_fa',
-            'name_en' => 'required|min:3|unique:bpm_workflows,name_en',
+            'name_fa' => 'required|min:3',
+            'name_en' => 'required|min:3',
             'allowed_roles' => 'required',
             'allowed_initiators' => 'required',
             'timeout' => 'nullable|numeric',
+            'failure_reason' => 'nullable',
         ];
     }
 }

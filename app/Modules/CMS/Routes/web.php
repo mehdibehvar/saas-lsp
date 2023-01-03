@@ -32,12 +32,6 @@ Route::prefix('app/cms/content-calendar')->group(function () {
     })->name('cms.content.calendar.list');
 });
 
-Route::prefix('app/core/file-manager')->name('core.file.manager.')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.core.file-manager.list');
-    })->name('list');
-});
-
 Route::prefix('app/core/event')->name('core.event.')->group(function () {
     Route::get('list', function () {
         return app_view('module.core.event.list');

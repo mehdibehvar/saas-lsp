@@ -35,6 +35,13 @@ class Workflow extends Model
         return WorkflowFactory::new();
     }
 
+    public static function findByName(string $nameEn, string $nameFa = null): ?self
+    {
+        return self::where('name_en', $nameEn)
+            ->orWhere('name_fa', $nameFa)
+            ->first();
+    }
+
     /*Relations*/
     public function states(): HasMany
     {
@@ -67,6 +74,34 @@ class Workflow extends Model
         $this->attributes['reports'] = json_encode($reports);
 
         return $this;
+    }
+
+    public function addFailureReason(string $failureReason, int $order = null)
+    {
+        $failureReasons = $this->getFailureReasonAttribute();
+
+        if (empty($failureReason)) {
+
+            $failureReasons[] = [
+                'id' => 1,
+                'value' => $failureReason,
+                'order' => 1,
+            ];
+
+            $this->attributes['failure_reason'] = json_encode($failureReasons);
+
+            return;
+        }
+
+        $latestFailureReason = $failureReasons[array_key_last($failureReasons)];
+
+        $failureReasons[] = [
+            'id' => $latestFailureReason['id'],
+            'value' => $failureReason,
+            'order' => is_null($order) ? $latestFailureReason['order'] + 1 : $order,
+        ];
+
+        $this->attributes['failure_reason'] = json_encode($failureReasons);
     }
 
     /*Accessors*/
@@ -131,6 +166,11 @@ class Workflow extends Model
     public function getReportsCountInPersianAttribute(): string
     {
         return Lang::toPersian($this->getReportsCountAttribute());
+    }
+
+    public function getFailureReasonAttribute(): array
+    {
+        return json_decode($this->attributes['failure_reason'] ?? '', true) ?? [];
     }
 
 }

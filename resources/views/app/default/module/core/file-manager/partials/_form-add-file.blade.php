@@ -1,5 +1,5 @@
 <form method="post" action="{{ isset($attachment) ? route('core.file.manager.update', $attachment->id) : route('core.file.manager.store') }}"
-      class="list-row-simple collapse collapsed ajax-form pb-3"
+      class="list-row-simple collapse collapsed pb-3" data-jsc="ajax-form"
       data-after-success="refresh" enctype="multipart/form-data">
     @csrf
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
