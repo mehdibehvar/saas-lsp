@@ -11,6 +11,7 @@ use Modules\LMS\Entities\Product\Product;
 use Modules\LMS\Entities\Review\Review;
 use Modules\LMS\Enums\ReviewRate;
 use Modules\LMS\Enums\ReviewStatus;
+use Modules\LMS\Http\Filters\ReviewFilter;
 use Modules\LMS\Validators\Review\CreateNewReviewValidator;
 use Modules\LMS\Validators\Review\EditReviewValidator;
 
@@ -18,7 +19,13 @@ class ReviewController extends Controller
 {
     public function list(Request $request)
     {
-        $reviews = Review::with(['user', 'product'])->orderByDesc('id')->paginate(config('pagination.default_per_page'));
+        $reviewsFilter = new ReviewFilter();
+        $reviewQuery = $reviewsFilter
+            ->with(['user', 'product'])
+            ->search($request->get('s'))
+            ->cloneQuery();
+
+        $reviews = $reviewQuery->orderByDesc('id')->paginate(config('pagination.default_per_page'));
 
         $products = Product::courses()->get();
         $reviewRate = ReviewRate::cases();
