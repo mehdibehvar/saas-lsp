@@ -60,6 +60,7 @@ Route::prefix('lms/qc')->group(function () {
 Route::prefix('lms/review')->group(function () {
     Route::get('list', [PanelReviewController::class, 'list'])->name('lms.review.list');
     Route::post('add', [PanelReviewController::class, 'add'])->name('lms.review.add');
+    Route::put('{review:id}/update', [PanelReviewController::class, 'update'])->name('lms.review.update');
 });
 
 Route::prefix('lms/document')->group(function () {

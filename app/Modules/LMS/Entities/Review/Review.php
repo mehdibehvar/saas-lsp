@@ -2,12 +2,14 @@
 
 namespace Modules\LMS\Entities\Review;
 
+use App\Utilities\DateTime;
 use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 use Modules\LMS\Entities\Product\Product;
 use Modules\LMS\Entities\Product\ProductItem;
+use Modules\LMS\Enums\ReviewRate;
 use Modules\LMS\Enums\ReviewStatus;
 use Modules\LMS\Enums\ReviewType;
 
@@ -70,7 +72,7 @@ class Review extends Model
         return $review;
     }
 
-    public static function newForProduct(int $productId, int $userId, string $comment, int $rate): self
+    public static function newForProduct(int $productId, int $userId, string $comment, int $rate, string $audioUrl = null, string $videoUrl= null): self
     {
         $review = new static;
         $review->type = ReviewType::ProductReview;
@@ -78,8 +80,27 @@ class Review extends Model
         $review->user_id = $userId;
         $review->comment = $comment;
         $review->rate = $rate;
+        $review->audio_url = $audioUrl;
+        $review->video_url = $videoUrl;
 
         return $review;
+    }
+
+    /*Accessors*/
+
+    public function getRateInPersianAttribute(): string
+    {
+        return ReviewRate::from($this->attributes['rate'])->toPersian();
+    }
+
+    public function getCreatedAtInPersianAttribute(): string
+    {
+        return DateTime::toJalaliWithPersianNumber(Carbon::parse($this->attributes['created_at']));
+    }
+
+    public function getStatusInPersianAttribute(): string
+    {
+        return ReviewStatus::from($this->attributes['status'])->toPersian();
     }
 
     /*Relations*/

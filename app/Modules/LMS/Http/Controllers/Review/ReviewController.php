@@ -18,13 +18,14 @@ class ReviewController extends Controller
 {
     public function list(Request $request)
     {
-        $reviews = Review::orderByDesc('id')->paginate(config('pagination.default_per_page'));
+        $reviews = Review::with(['user', 'product'])->orderByDesc('id')->paginate(config('pagination.default_per_page'));
 
         $products = Product::courses()->get();
         $reviewRate = ReviewRate::cases();
+        $reviewStatus = ReviewStatus::cases();
         $users = User::all()->take(10);
 
-        return WebResponse::appView('module.lms.review.list', compact('reviews', 'products', 'reviewRate', 'users'));
+        return WebResponse::appView('module.lms.review.list', compact('reviews', 'products', 'reviewRate', 'reviewStatus', 'users'));
     }
 
     public function add(Request $request)
@@ -35,13 +36,15 @@ class ReviewController extends Controller
             $createNewReviewValidator->get('product_id'),
             $createNewReviewValidator->get('user_id'),
             $createNewReviewValidator->get('comment'),
-            $createNewReviewValidator->get('rate')
+            $createNewReviewValidator->get('rate'),
+            $createNewReviewValidator->get('audio_url'),
+            $createNewReviewValidator->get('video_url'),
         )->save();
 
         return JsonResponse::success('ریویو ثبت شد');
     }
 
-    public function edit(Request $request, Review $review)
+    public function update(Request $request, Review $review)
     {
         $editReviewValidator = EditReviewValidator::validateOrFail($request->all());
 

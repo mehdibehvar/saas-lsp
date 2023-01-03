@@ -1,6 +1,9 @@
 @extends('app.default.layout.base')
 @section('title', 'ریویوها')
 @section('content')
+{{--    @if($errors->any())--}}
+{{--        @dd($errors->all())--}}
+{{--    @endif--}}
     <div class="dash-content">
         <section>
             <div class="header row">
@@ -16,70 +19,64 @@
                 <div class="list-row active">
                     <div class="content">
                         <div class="scrollable">
-                            <img class="avatar lg" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}" alt="{{ FAKER('full_name') }}">
+                            <img class="avatar lg" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}" alt="{{ $reviews[0]->user->real_name }}">
                             <div class="list-col">
-                                <span class="title"><?=FAKER('full_name') ?></span>
-                                <small class="subtitle"><?='ثبت شده در '.FAKER('date') ?></small>
+                                <span class="title">{{ $reviews[0]->user->real_name }}</span>
+                                <small class="subtitle">ثبت شده در {{ $reviews[0]->created_at_in_persian }}</small>
                             </div>
                             <div class="separator si-star-r d-none d-md-flex"></div>
                             <div class="list-col sm">
                                 <small class="subtitle">امتیاز</small>
-                                <span class="title"><?=rand(5,10) ?></span>
+                                <span class="title">{{ $reviews[0]->rate_in_persian }}</span>
                             </div>
                             <div class="list-col lg">
                                 <small class="subtitle">دوره</small>
-                                <span class="title"><?=FAKER('course') ?></span>
+                                <span class="title">{{ $reviews[0]->product->title }}</span>
                             </div>
                         </div>
-                        <span class="title text-success d-none d-lg-flex">عمومی - تایید شده</span>
+                        <span class="title text-success d-none d-lg-flex">{{ $reviews[0]->status_in_persian }}</span>
                         <a href="" class="row-icon active btn-circle sm si-comment-text"></a>
                     </div>
                     <div class="footer active">
-                        <form class="card-inline row ajax-form" method="post" action="/app/mentors/3/changeLevel">
+                        <form class="card-inline row ajax-form" method="post" action="{{ route('lms.review.update', $reviews[0]->id) }}">
+                            @csrf
+                            @method('put')
                             <div class="col-sm-6">
-                                <select name="rate">
-                                    <option value="" selected="selected">امتیاز</option>
-                                    <option value="1">۱ - شاکی ناجور</option>
-                                    <option value="2">۲ - شاکی</option>
-                                    <option value="3">۳ - خیلی ناراضی</option>
-                                    <option value="4">۴ - ناراضی</option>
-                                    <option value="5">۵ - خنثی</option>
-                                    <option value="6">۶ - خنثی</option>
-                                    <option value="7">۷ - نیمه راضی</option>
-                                    <option value="8">۸ - راضی</option>
-                                    <option value="9">۹ - پروموتر</option>
-                                    <option value="10" selected="">۱۰ - پروموتر</option>
+                                <select name="rate" name="rate">
+                                    <option value="" selected="selected">انتخاب کنید ...</option>
+                                    @foreach($reviewRate as $rate)
+                                        <option value="{{ $rate->value }}" {{ $reviews[0]->rate == $rate->value ? 'selected' :''  }}>{{ $rate->toPersian() }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div class="col-sm-6">
                                 <select name="status">
-                                    <option value="" selected="selected">وضعیت نمایش</option>
-                                    <option value="0">منتظر بررسی</option>
-                                    <option value="1" selected="">قابل نمایش در سایت</option>
-                                    <option value="2">عدم نمایش در سایت</option>
+                                    @foreach($reviewStatus as $status)
+                                        <option value="{{ $status->value }}" {{ $reviews[0]->status == $status->value ? 'selected' :''  }}>{{ $status->toPersian() }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div class="col-12">
                                 <div class="input textarea">
-                                    <textarea name="comment">به عنوان یکی از دانشجوهای دوره ری اکت می‌خوام تشکر کنم از مجموعه سون لرن. من از این دوره خیلی راضیم ‌. یکی از دلایلی که دوره ری اکت رو از مجموعه سون لرن انتخاب کردم، کامل بودن سرفصل‌ها و پوشش کامل نکات در مباحث بود ‌و اینکه دوره پشتیبانی داره. یکی دیگه از امتیازهای این دوره  علم بالای استاد و لحن بیان ایشون بود که واقعا عالی بود. پروژه محور بودن و وجود مثال‌های زیاد واقعا کار یادگیری رو آسان می‌کنه که در این دوره رعایت شده. در کل از مجموعه سون لرن و این دوره بسیار راضی هستم.</textarea>
+                                    <textarea name="comment">{{ $reviews[0]->comment }}</textarea>
                                     <label>توضیحات درخواست کاربر را بنویسید</label>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="input textarea">
-                                    <textarea name="criticism"></textarea>
+                                    <textarea name="criticism">{{ $reviews[0]->criticism }}</textarea>
                                     <label>اگر کاربر نقدی به دوره داشته بنویسید</label>
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
-                                    <input type="text" class="ltr" name="audio_url" value="" placeholder="فایل صوتی ریویو">
+                                    <input type="text" class="ltr" name="audio_url" value="{{ $reviews[0]->audio_url }}" placeholder="فایل صوتی ریویو">
                                     <a href="https://7learn.com/uploader/" class="btn si-export-r"></a>
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
-                                    <input type="text" class="ltr" name="video_url" value="" placeholder="فایل ویدیویی ریویو">
+                                    <input type="text" class="ltr" name="video_url" value="{{ $reviews[0]->video_url }}" placeholder="فایل ویدیویی ریویو">
                                     <a href="https://7learn.com/uploader/" class="btn si-export-r"></a>
                                 </div>
                             </div>
@@ -89,9 +86,9 @@
                         </form>
                     </div>
                 </div>
-                @for($i=1;$i<=9;$i++)
+                @foreach($reviews as $review)
                     @relativeInclude('partials._review-item')
-                @endfor
+                @endforeach
             </div>
         </section>
     </div>

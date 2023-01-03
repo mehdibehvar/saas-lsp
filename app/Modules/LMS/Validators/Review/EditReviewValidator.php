@@ -11,7 +11,7 @@ class EditReviewValidator extends EntityValidator
         return [
             'comment' => 'required|min:20',
             'rate' => 'required|numeric',
-            'criticism' => 'required',
+            'criticism' => 'nullable',
             'status' => 'required|numeric',
             'audio_url' => 'required|url',
             'video_url' => 'required|url',
