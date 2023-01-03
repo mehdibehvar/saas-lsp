@@ -2,89 +2,51 @@
 
 namespace Modules\LMS\Http\Controllers\Panel;
 
-use Illuminate\Contracts\Support\Renderable;
+use App\Services\ResponseFactory\JsonResponse;
+use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\LMS\Entities\Review\Review;
+use Modules\LMS\Enums\ReviewStatus;
+use Modules\LMS\Validators\Review\CreateNewReviewValidator;
+use Modules\LMS\Validators\Review\EditReviewValidator;
 
 class ReviewController extends Controller
 {
-
     public function list(Request $request)
     {
-        self::authorize();
+        $reviews = Review::orderByDesc('id')->paginate(config('pagination.default_per_page'));
 
-        $pagesize = $request->get('pagesize') ?? 30;
-        $query = Review::query()->orderBy('created_at', 'desc');
-        $reviews = $query->paginate($pagesize);
-        $paginator = new Pagination($reviews->total(), $pagesize, $request->get('page') ?? 1);
-
-        return ResponseFactory::view('app.education.reviews.index', compact('reviews', 'paginator'));
+        return WebResponse::appView('module.lms.review.list', compact('reviews'));
     }
 
     public function add(Request $request)
     {
-        self::authorize();
-        $user_id = $request->get('user_id',[null])[0];
-        $product_id = $request->get('product_id',[null])[0];
-        $product = Product::find($product_id);
-        $comment = $request->get('comment',null);
-        $rate = $request->get('rate',null);
-        $audio_url = $request->get('audio_url',null);
-        $video_url = $request->get('video_url',null);
+        $createNewReviewValidator = CreateNewReviewValidator::validateOrFail($request->all());
 
-        $enrollmentExists = Enrollment::exists($user_id,$product_id);
-        if(!$enrollmentExists)
-            return ResponseFactory::ajax("این کاربر در دوره ثبت نام نیست", 403);
+        Review::newForProduct(
+            $createNewReviewValidator->get('product_id'),
+            $createNewReviewValidator->get('user_id'),
+            $createNewReviewValidator->get('comment'),
+            $createNewReviewValidator->get('rate')
+        )->save();
 
-        if(is_null($user_id) || is_null($product_id) || is_null($product))
-            return ResponseFactory::ajax("کاربر و یا دوره انتخاب شده نامعتبر است", 403);
-
-        if(mb_strlen($comment) < 20)
-            return ResponseFactory::ajax("متن ریویو باید حداقل 20 حرف باشد", 403);
-
-        if(is_null($rate) || !is_numeric($rate))
-            return ResponseFactory::ajax("امتیاز کاربر به دوره را وارد نمایید", 403);
-
-        $review = Review::newForProduct($product_id,$user_id,$comment,$rate);
-        if(Validation::is_valid_url($audio_url))
-            $review->audio_url = $audio_url;
-        if(Validation::is_valid_url($video_url))
-            $review->video_url = $video_url;
-
-        $review->save();
-
-        return ResponseFactory::ajax('ریویو ثبت شد');
+        return JsonResponse::success('ریویو ثبت شد');
     }
 
-    public function edit(Request $request,$review_id)
+    public function edit(Request $request, Review $review)
     {
-        self::authorize();
-        $review = Review::find($review_id);
-        $comment = $request->get('comment',null);
-        $criticism = $request->get('criticism',null);
-        $rate = $request->get('rate',null);
-        $status = $request->get('status',null);
-        $audio_url = $request->get('audio_url',null);
-        $video_url = $request->get('video_url',null);
+        $editReviewValidator = EditReviewValidator::validateOrFail($request->all());
 
-        if(is_null($review))
-            return ResponseFactory::ajax("ریویو نامعتبر است", 403);
-
-        if(mb_strlen($comment) < 20)
-            return ResponseFactory::ajax("متن ریویو باید حداقل 20 حرف باشد", 403);
-
-        if(is_null($rate) || !is_numeric($rate))
-            return ResponseFactory::ajax("امتیاز کاربر به دوره را وارد نمایید", 403);
-
-        $review->comment = $comment;
-        $review->criticism = $criticism;
-        $review->rate = $rate;
-        $review->status = ReviewStatus::from_value($status);
-        $review->audio_url = $audio_url;
-        $review->video_url = $video_url;
+        $review->comment = $editReviewValidator->get('comment');
+        $review->criticism = $editReviewValidator->get('criticism');
+        $review->rate = $editReviewValidator->get('rate');
+        $review->status = ReviewStatus::from($editReviewValidator->get('status'));
+        $review->audio_url = $editReviewValidator->get('audio_url');
+        $review->video_url = $editReviewValidator->get('video_url');
         $review->save();
 
-        return ResponseFactory::ajax('تغیرات ثبت شد');
+        return JsonResponse::success('تغیرات ثبت شد');
     }
 
 }

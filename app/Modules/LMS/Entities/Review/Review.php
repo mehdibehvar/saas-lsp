@@ -38,26 +38,6 @@ class Review extends Model
         'status' => ReviewStatus::class,
     ];
 
-    public function user(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'user_id');
-    }
-
-    public function product(): BelongsTo
-    {
-        return $this->belongsTo(Product::class, 'product_id');
-    }
-
-    public function productItem(): BelongsTo
-    {
-        return $this->belongsTo(ProductItem::class, 'item_id');
-    }
-
-    public function parent(): BelongsTo
-    {
-        return $this->belongsTo(self::class, 'parent_id');
-    }
-
 
     public static function productReviews(int $product_id, $status = null, $randomOrder = true)
     {
@@ -90,15 +70,36 @@ class Review extends Model
         return $review;
     }
 
-    public static function newForProduct($product_id, int $user_id, string $comment, int $rate): self
+    public static function newForProduct(int $productId, int $userId, string $comment, int $rate): self
     {
         $review = new static;
         $review->type = ReviewType::ProductReview;
-        $review->user_id = $user_id;
-        $review->product_id = $product_id;
+        $review->product_id = $productId;
+        $review->user_id = $userId;
         $review->comment = $comment;
         $review->rate = $rate;
+
         return $review;
     }
 
+    /*Relations*/
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class, 'product_id');
+    }
+
+    public function productItem(): BelongsTo
+    {
+        return $this->belongsTo(ProductItem::class, 'item_id');
+    }
+
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'parent_id');
+    }
 }
