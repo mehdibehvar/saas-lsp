@@ -10,10 +10,19 @@
         {!! $topic->content !!}
     </div>
     <div class="row justify-content-between align-items-end">
-        <div class="col-xl-7 col-lg-6 col-sm-6 d-inline-flex align-items-center vote-box">
-            @relativeInclude('_single-votes', ['entity' => $topic])
+        <div class="col-xl-7 col-6 d-flex align-items-center">
+            <div class="vote-box d-inline-flex align-items-center">
+                @relativeInclude('_single-votes', ['entity' => $topic])
+            </div>
+            @if(($attachment = $topic->attachments->first()))
+                <a class="btn btn-outline-primary fs-14 mx-3" target="_blank"
+                   href="{{ Storage::url($attachment->url) }}">
+                    <i class="si-paperclip-r"></i>
+                    <span>دانلود فایل ضمیمه</span>
+                </a>
+            @endif
         </div>
-        <div class="col-lg-4 col-sm-5 col-7 me-auto">
+        <div class="col-lg-4 col-5 me-auto">
             <div class="badge-info">
                 <div class="avatar">
                     <img class="avatar" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}">

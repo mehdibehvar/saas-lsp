@@ -47,7 +47,7 @@ class TopicController
             $topic->updateCreatorLastSeen();
         }
 
-        return WebResponse::appView('module.support.topic.single', compact('topic'));
+        return WebResponse::appView('module.support.topic.screen', compact('topic'));
     }
 
     public function add()
