@@ -14,6 +14,7 @@ class CreateWorkflowValidator extends EntityValidator
             'allowed_roles' => 'required',
             'allowed_initiators' => 'required',
             'timeout' => 'nullable|numeric',
+            'failure_reason' => 'nullable',
         ];
     }
 }
