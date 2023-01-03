@@ -510,10 +510,8 @@
                               data-after-success="refresh"
                               action="http://7learn.localhost/app/core/persona/9/edit"
                               novalidate="novalidate">
-                            <input type="hidden" name="_token"
-                                   value="MTLIdUNHks2rajOq7lOdfodJC4OIM9gibIoJV0lN"> <input type="hidden"
-                                                                                            name="backurl"
-                                                                                            value="http://7learn.localhost/app/core/persona/list">
+                            <input type="hidden" name="_token" value="MTLIdUNHks2rajOq7lOdfodJC4OIM9gibIoJV0lN">
+                            <input type="hidden" name="backurl" value="http://7learn.localhost/app/core/persona/list">
 
                             <div class="row padding-x pt-lg-5 justify-content-center">
                                 <div class="col-xl-7 col-lg-9">

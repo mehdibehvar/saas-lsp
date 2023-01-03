@@ -362,10 +362,14 @@
             --bg: 158, 120, 255;
         }
         &.primary{
-            --bg: 120, 194, 255;
+            //--bg: rgb(104, 180, 246);
+            --bg: 104, 180, 246;
         }
         &.warning{
-            --bg: 255, 201, 120;
+            --bg: 236, 182, 105;
+        }
+        &.success{
+            --bg: 127, 203, 89;
         }
     }
 }
@@ -415,7 +419,8 @@
             display: -webkit-flex;
             display: flex;
             align-items: center;
-            overflow: auto;
+            overflow-x: clip;
+            overflow-y: visible;
             -ms-overflow-style: none;
             scrollbar-width: none;
             flex: 1 1 auto;
@@ -670,7 +675,7 @@
     > .footer {
         display: none;
         gap: 12px;
-        padding: 0 var(--gutter) var(--gutter);
+        padding: 0 calc(var(--gutter) * 1.5) calc(var(--gutter) * 1.5);
 
         &.active {
             display: -webkit-flex;

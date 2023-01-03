@@ -13,23 +13,23 @@
             </div>
             <form class="content ajax-form" enctype="multipart/form-data" method="post" action="">
                 @csrf
-                <div class="row padding-x pt-lg-5 justify-content-center">
-                    <div class="col-xl-7 col-lg-9">
-                        <div class="row mt-2 mb-3 align-items-center">
-                            <div class="line-separator first">اطلاعات پایه</div>
+                <div class="row padding-x pt-lg-5 pt-4 justify-content-center">
+                    <div class="col-12">
+                        <div class="row mb-3 align-items-center">
+                            <div class="line-separator mt-0">اطلاعات پایه</div>
                             <div class="col-sm-6">
                                 <div class="input-group">
-                                    <label>نام</label>
+                                    <label>نام فارسی</label>
                                     <input type="text" name="name_fa">
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group ltr">
-                                    <label>Name</label>
+                                    <label>Name latin</label>
                                     <input type="text" name="name_fa">
                                 </div>
                             </div>
-                            <div class="col-sm-6">
+                            <div class="col-sm-6 col-xl-3">
                                 <div class="input-group">
                                     <label>والد</label>
                                     <select name="parent" class="select-js-parent">
@@ -39,9 +39,9 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-6">
+                            <div class="col-sm-6 col-xl-3">
                                 <div class="input-group">
-                                    <label>دپارتمان</label>
+                                    <label>تیم</label>
                                     <select name="department" class="select-js-department">
                                         @for($i=0;$i<10;$i++)
                                             <option value="{{ rand(1,100000) }}">{{ FAKER('employees_position_fa') }}</option>
@@ -49,17 +49,9 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-6">
+                            <div class="col-sm-6 col-xl-3">
                                 <div class="input-group">
-                                    <label>مدل شایستگی</label>
-                                    <select name="competency_model" class="select-js-competency_model">
-                                        <option value=""></option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="input-group">
-                                    <label class="min-w-fit">آیکن</label>
+                                    <label>آیکن</label>
                                     <select name="meta['icon']" class="select-js-icon">
                                         @for($i=0;$i<10;$i++)
                                             <option value="{{ rand(1,100000) }}">{{ FAKER('course_icon') }}</option>
@@ -67,43 +59,253 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-2">
+                            <div class="col-sm-6 col-xl-3">
                                 <div class="input-group">
-                                    <label class="min-w-fit">رنگ</label>
-                                    <input type="color" name="meta['color']" class="px-0">
-                                </div>
-                            </div>
-                            <div class="line-separator">اطلاعات حقوقی</div>
-                            <div class="col-sm-6">
-                                <div class="input-group">
-                                    <label>حداقل حقوق</label>
-                                    <input type="text" name="meta['min_salary']" class="ltr">
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="input-group">
-                                    <label>حداکثر حقوق</label>
-                                    <input type="text" name="meta['max_salary']" class="ltr">
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="input-group">
-                                    <label>تعداد ساعت کاری</label>
-                                    <input type="text" name="meta['working_hours']" class="ltr">
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="input-group">
-                                    <label>وظایف</label>
-                                    <select name="duties" class="select-js-duties">
+                                    <label>رنگ</label>
+                                    <select name="meta['color']" class="select-js-color">
                                         @for($i=0;$i<10;$i++)
-                                            <option value="{{ rand(1,100000) }}">{{ FAKER('employees_position_fa') }}</option>
+                                            <option class="" style="background: red" value="{{ rand(1,100000) }}">{{ FAKER('color') }}</option>
                                         @endfor
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-5 col-sm-7 me-auto mt-5">
-                                <button type="submit" class="btn-primary w-100">افزودن/ویرایش موقعیت شغلی
+                            <div class="line-separator">اطلاعات حقوقی</div>
+                            <div class="col-sm-6 col-xl-4">
+                                <div class="input-group">
+                                    <label>حداقل حقوق (تومان)</label>
+                                    <input type="number" name="meta['min_salary']" class="ltr">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xl-4">
+                                <div class="input-group">
+                                    <label>حداکثر حقوق (تومان)</label>
+                                    <input type="number" name="meta['max_salary']" class="ltr">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-xl-4">
+                                <div class="input-group">
+                                    <label>تعداد ساعت کاری</label>
+                                    <input type="number" name="meta['working_hours']" class="ltr">
+                                </div>
+                            </div>
+                            <div class="line-separator">مدل شایستگی (مهارت و ویژگی‌های مورد نیاز جایگاه شغلی)</div>
+                            <div class="col-12">
+                                <div class="row">
+                                    <div class="col-xxl-3 col-sm-6">
+                                        <div class="card text-pattern primary h-100">
+                                            <div class="header">
+                                                <i class="si-briefcase"></i>
+                                                مهارت‌های مدیریت
+                                            </div>
+                                            <div class="px-0">
+                                                <ul class="list hoverable-list inline p-xs">
+                                                    <li>
+                                                        <span>مهارت مذاکره</span>
+                                                        <div class="info">
+                                                            <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                            <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <span>مهارت فروش</span>
+                                                        <div class="info">
+                                                            <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                            <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <span>مهارت برنامه‌نویسی</span>
+                                                        <div class="info">
+                                                            <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                            <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <span>مهارت سئو</span>
+                                                        <div class="info">
+                                                            <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                            <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <div class="footer mt-auto">
+                                                <div class="input-group">
+                                                    <select class="select-js-competency">
+                                                        <option value="#"></option>
+                                                    </select>
+                                                    <a href="#" class="btn fs-22 si-plus-r float-start"></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-3 col-sm-6">
+                                        <div class="card text-pattern warning h-100">
+                                            <div class="header">
+                                                <i class="si-fire"></i>
+                                                مهارت‌های سخت
+                                            </div>
+                                            <div class="px-0">
+                                                <ul class="list hoverable-list inline p-xs">
+                                                    <li>
+                                                        <span>مهارت مذاکره</span>
+                                                        <div class="info">
+                                                            <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                            <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <span>مهارت فروش</span>
+                                                        <div class="info">
+                                                            <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                            <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <span>مهارت برنامه‌نویسی</span>
+                                                        <div class="info">
+                                                            <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                            <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <span>مهارت سئو</span>
+                                                        <div class="info">
+                                                            <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                            <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <div class="footer mt-auto">
+                                                <div class="input-group">
+                                                    <select class="select-js-competency">
+                                                        <option value="#"></option>
+                                                    </select>
+                                                    <a href="#" class="btn fs-22 si-plus-r float-start"></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-3 col-sm-6">
+                                        <div class="card text-pattern purple h-100">
+                                            <div class="header">
+                                                <i class="si-star"></i>
+                                                مهارت‌های نرم
+                                            </div>
+                                            <div class="px-0">
+                                                <ul class="list hoverable-list inline p-xs">
+                                                    <li>
+                                                        <span>مهارت مذاکره</span>
+                                                        <div class="info">
+                                                            <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                            <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <span>مهارت فروش</span>
+                                                        <div class="info">
+                                                            <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                            <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <span>مهارت برنامه‌نویسی</span>
+                                                        <div class="info">
+                                                            <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                            <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <span>مهارت سئو</span>
+                                                        <div class="info">
+                                                            <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                            <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <div class="footer mt-auto">
+                                                <div class="input-group">
+                                                    <select class="select-js-competency">
+                                                        <option value="#"></option>
+                                                    </select>
+                                                    <a href="#" class="btn fs-22 si-plus-r float-start"></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-3 col-sm-6">
+                                        <div class="card text-pattern success h-100">
+                                            <div class="header">
+                                                <i class="si-emotion-happy"></i>
+                                                ویژگی‌های شخصیتی
+                                            </div>
+                                            <div class="px-0">
+                                                <ul class="list hoverable-list inline p-xs">
+                                                    <li>
+                                                        <span>مهارت مذاکره</span>
+                                                        <div class="info">
+                                                            <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                            <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <span>مهارت فروش</span>
+                                                        <div class="info">
+                                                            <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                            <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <span>مهارت برنامه‌نویسی</span>
+                                                        <div class="info">
+                                                            <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                            <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <span>مهارت سئو</span>
+                                                        <div class="info">
+                                                            <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                            <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                            <i class="si-trash-r hoverable fs-18"></i>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <div class="footer mt-auto">
+                                                <div class="input-group">
+                                                    <select class="select-js-competency">
+                                                        <option value="#"></option>
+                                                    </select>
+                                                    <a href="#" class="btn fs-22 si-plus-r float-start"></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="line-separator">شرح وظایف</div>
+                            <div class="col-sm-3 col-lg-2 me-auto mt-4">
+                                <button type="submit" class="btn-primary w-100">
+                                    ذخیره
                                     <i class="si-arrow-left-r"></i>
                                 </button>
                             </div>
@@ -120,22 +322,104 @@
         $('.select-js-parent').magicSuggest({
             placeholder: 'انتخاب کنید ...',
             cls: 'select-js w-100',
+            allowFreeEntries: false,
+            maxSelection: 1
         });
         $('.select-js-department').magicSuggest({
             placeholder: 'انتخاب کنید ...',
             cls: 'select-js w-100',
-        });
-        $('.select-js-competency_model').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
+            allowFreeEntries: false,
+            maxSelection: 1
         });
         $('.select-js-icon').magicSuggest({
             placeholder: 'انتخاب کنید ...',
             cls: 'select-js w-100',
+            allowFreeEntries: false,
+            maxSelection: 1
         });
-        $('.select-js-duties').magicSuggest({
+        $('.select-js-color').magicSuggest({
             placeholder: 'انتخاب کنید ...',
             cls: 'select-js w-100',
+            allowFreeEntries: false,
+            maxSelection: 1
+        });
+        $('.select-js-competency').magicSuggest({
+            placeholder: 'جستجوی شایستگی ...',
+            cls: 'select-js w-100',
+            allowFreeEntries: false,
+            maxSelection: 1
+        });
+    </script>
+    @include('AppScript::chartjs')
+    <script>
+        var ctx = $("#canvas");
+        var data = {
+            labels: ["مدیریت", "تخصص", "شخصیت", "مهارت"],
+            datasets: [
+                {
+                    label: "شایستگی کارمند",
+                    backgroundColor: "rgba(252,161,32,.5)",
+                    pointBackgroundColor: "#FCA120",
+                    data: [66, 90, 100, 79],
+                },
+                {
+                    label: "مدل شایستگی",
+                    backgroundColor: "rgba(18,115,235,.5)",
+                    pointBackgroundColor: "#1273EB",
+                    data: [95, 77, 89, 100]
+                }
+            ]
+        };
+        var options = {
+            responsive: true,
+            title: {
+                display: true,
+                fontColor: '#999',
+                fontStyle: 'regular',
+                fullWidth: false,
+                text: 'CHART TITLE'
+            },
+            scales: {
+                r: {
+                    pointLabels: {
+                        font: {
+                            family: "'iransansxv', tahoma",
+                            size: 16,
+                            weight: 600
+                        },
+                        padding: 10
+                    }
+                },
+                ticks: {
+                    min: 0,
+                    max: 100,
+                    stepSize: 10,
+                    display: false,
+                    font: {
+                        family: "'iransansxv', tahoma",
+                        size: 14,
+                        weight: 600
+                    },
+                }
+            },
+            plugins: {
+                legend: {
+                    labels: {
+                        font: {
+                            family: "'iransansxv', tahoma",
+                            size: 14
+                        },
+                        boxHeight: 25,
+                        boxWidth: 25,
+                        padding: 20,
+                    }
+                }
+            }
+        };
+        var myRadarChart = new Chart($("#canvas"), {
+            type: 'radar',
+            data: data,
+            options: options
         });
     </script>
 @endsection
