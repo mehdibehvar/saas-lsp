@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\LMS\Http\Controllers\Panel\ReviewController as PanelReviewController;
 
 Route::prefix('lms/product')->group(function () {
     Route::get('list', function () {
@@ -57,9 +58,7 @@ Route::prefix('lms/qc')->group(function () {
 });
 
 Route::prefix('lms/review')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.lms.review.list');
-    })->name('lms-review-list');
+    Route::get('list', [PanelReviewController::class, 'list'])->name('lms.review.list');
 });
 
 Route::prefix('lms/document')->group(function () {
@@ -76,7 +75,6 @@ Route::prefix('lms')->group(function () {
         return app_view('module.lms.setting');
     })->name('lms-setting');
 });
-
 
 
 /*Router::post('app/item/visited', [UserItemController::class, 'logVisit']);
