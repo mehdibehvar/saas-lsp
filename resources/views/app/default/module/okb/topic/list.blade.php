@@ -9,7 +9,7 @@
                     <button class="btn-circle sm si-filter-2 filter-btn"></button>
                 </div>
                 <div class="col-xl-2 col-md-3 col-sm-4 d-none d-sm-inline filter-content">
-                    <a href="/" class="btn-success sm w-100 float-start">
+                    <a href="{{ route('okb.topic.add') }}" class="btn-success sm w-100 float-start">
                         <i class="si-plus-r icon"></i>
                         افزودن تجربه
                     </a>

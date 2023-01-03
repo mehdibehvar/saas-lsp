@@ -1,5 +1,5 @@
 @extends('app.default.layout.base')
-@section('title', 'مدل‌های شایستگی')
+@section('title', 'شایستگی‌ها')
 @section('content')
     <div class="dash-content">
         <section>
@@ -8,7 +8,7 @@
                 <div class="col-xl-2 col-lg-3 col-sm-4 col-5 me-auto d-none d-sm-inline filter-content">
                     <a href="{{ route('hr.competency.add') }}" class="btn-success sm w-100 float-start">
                         <i class="si-plus-r icon"></i>
-                        افزودن مدل شایستگی
+                        افزودن شایستگی
                     </a>
                 </div>
             </div>
@@ -16,6 +16,11 @@
                 @for($i=1;$i<=22;$i++)
                     @relativeInclude('partials._competency-item')
                 @endfor
+                    <div class="row row-fix-m">
+                        <div class="col-12 pt-4">
+                            @include('AppComponent::pagination')
+                        </div>
+                    </div>
             </div>
         </section>
     </div>
@@ -23,39 +28,4 @@
 @section('modals')
 @endsection
 @section('footer')
-    @include('AppScript::magic-suggest')
-    <script>
-        $('.select-js-course-header').magicSuggest({
-            placeholder: 'دوره‌ها...',
-            cls: 'select-js w-100 sm'
-        });
-        $('.select-js-subscription-header').magicSuggest({
-            placeholder: 'نوع ثبت‌نام...',
-            cls: 'select-js w-100 sm'
-        });
-        $('.select-js-certificate-user').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-certificate-course').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-chapter-user').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-chapter-index').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-refunds-user').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-refunds-course').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-    </script>
 @endsection
