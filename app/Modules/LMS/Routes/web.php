@@ -59,6 +59,7 @@ Route::prefix('lms/qc')->group(function () {
 
 Route::prefix('lms/review')->group(function () {
     Route::get('list', [PanelReviewController::class, 'list'])->name('lms.review.list');
+    Route::post('add', [PanelReviewController::class, 'add'])->name('lms.review.add');
 });
 
 Route::prefix('lms/document')->group(function () {
@@ -123,7 +124,6 @@ Router::post('app/product/items/update', [ProductItemsController::class, 'update
 
 
 #reviews
-Router::get('app/reviews',[ReviewController::class, 'list']);
 Router::post('app/review/add',[ReviewController::class, 'add']);
 Router::post('app/review/{id}/edit',[ReviewController::class, 'edit']);
 

@@ -21,11 +21,14 @@ class CreateNewReviewValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        if (!Enrollment::exists($this->requestData['user_id'], $this->requestData['product_id'])) {
+        if (!Enrollment::exists($this->requestData['user_id'][0], $this->requestData['product_id'][0])) {
             $this->setError('این کاربر در دوره ثبت نام نیست');
 
             return true;
         }
+
+        $this->requestData['user_id'] = $this->requestData['user_id'][0];
+        $this->requestData['product_id'] = $this->requestData['product_id'][0];
 
         return false;
     }

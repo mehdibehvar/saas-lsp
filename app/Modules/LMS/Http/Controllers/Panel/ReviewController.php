@@ -4,9 +4,12 @@ namespace Modules\LMS\Http\Controllers\Panel;
 
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
+use Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\LMS\Entities\Product\Product;
 use Modules\LMS\Entities\Review\Review;
+use Modules\LMS\Enums\ReviewRate;
 use Modules\LMS\Enums\ReviewStatus;
 use Modules\LMS\Validators\Review\CreateNewReviewValidator;
 use Modules\LMS\Validators\Review\EditReviewValidator;
@@ -17,7 +20,11 @@ class ReviewController extends Controller
     {
         $reviews = Review::orderByDesc('id')->paginate(config('pagination.default_per_page'));
 
-        return WebResponse::appView('module.lms.review.list', compact('reviews'));
+        $products = Product::courses()->get();
+        $reviewRate = ReviewRate::cases();
+        $users = User::all()->take(10);
+
+        return WebResponse::appView('module.lms.review.list', compact('reviews', 'products', 'reviewRate', 'users'));
     }
 
     public function add(Request $request)
