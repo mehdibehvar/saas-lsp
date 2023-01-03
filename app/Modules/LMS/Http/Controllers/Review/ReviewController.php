@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\LMS\Http\Controllers\Panel;
+namespace Modules\LMS\Http\Controllers\Review;
 
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;

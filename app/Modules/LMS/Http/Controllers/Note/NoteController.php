@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\LMS\Http\Controllers\Front;
+namespace Modules\LMS\Http\Controllers\Note;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;

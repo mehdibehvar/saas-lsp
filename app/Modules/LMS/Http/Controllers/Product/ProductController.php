@@ -1,9 +1,27 @@
 <?php
 
-namespace Modules\LMS\Http\Controllers\Front;
+namespace Modules\LMS\Http\Controllers\Product;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\LMS\Http\Controllers\Front\AuthService;
+use Modules\LMS\Http\Controllers\Front\ChapterEnrollment;
+use Modules\LMS\Http\Controllers\Front\CouldNotAccessProductItem;
+use Modules\LMS\Http\Controllers\Front\CouldNotFindProduct;
+use Modules\LMS\Http\Controllers\Front\DarbaanService;
+use Modules\LMS\Http\Controllers\Front\Enrollment;
+use Modules\LMS\Http\Controllers\Front\EnrollmentWizard;
+use Modules\LMS\Http\Controllers\Front\Ip;
+use Modules\LMS\Http\Controllers\Front\Product;
+use Modules\LMS\Http\Controllers\Front\ProductItem;
+use Modules\LMS\Http\Controllers\Front\Question;
+use Modules\LMS\Http\Controllers\Front\ResponseFactory;
+use Modules\LMS\Http\Controllers\Front\User;
+use Modules\LMS\Http\Controllers\Front\UserItem;
+use Modules\LMS\Http\Controllers\Front\UserToken;
+use function Modules\LMS\Http\Controllers\Front\current_user;
+use function Modules\LMS\Http\Controllers\Front\isAdministrator;
+use function Modules\LMS\Http\Controllers\Front\wp_redirect;
 
 class ProductController extends Controller
 {

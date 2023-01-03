@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\LMS\Http\Controllers\Panel\ReviewController as PanelReviewController;
+use Modules\LMS\Http\Controllers\Review\ReviewController as PanelReviewController;
 
 Route::prefix('lms/product')->group(function () {
     Route::get('list', function () {

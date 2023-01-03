@@ -1,9 +1,15 @@
 <?php
 
-namespace Modules\LMS\Http\Controllers\Panel;
+namespace Modules\LMS\Http\Controllers\PaymentPlan;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\LMS\Http\Controllers\Panel\Carbon;
+use Modules\LMS\Http\Controllers\Panel\CouldNotFindProduct;
+use Modules\LMS\Http\Controllers\Panel\PaymentPlan;
+use Modules\LMS\Http\Controllers\Panel\Product;
+use Modules\LMS\Http\Controllers\Panel\ResponseFactory;
+use function Modules\LMS\Http\Controllers\Panel\jsonRespond;
 
 class PaymentPlanController extends Controller
 {

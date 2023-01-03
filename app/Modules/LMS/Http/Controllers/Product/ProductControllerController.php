@@ -1,9 +1,28 @@
 <?php
 
-namespace Modules\LMS\Http\Controllers\Panel;
+namespace Modules\LMS\Http\Controllers\Product;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\LMS\Http\Controllers\Panel\AuthService;
+use Modules\LMS\Http\Controllers\Panel\CouldNotAddProduct;
+use Modules\LMS\Http\Controllers\Panel\CouldNotFindProduct;
+use Modules\LMS\Http\Controllers\Panel\Enrollment;
+use Modules\LMS\Http\Controllers\Panel\Pagination;
+use Modules\LMS\Http\Controllers\Panel\Product;
+use Modules\LMS\Http\Controllers\Panel\ProductAccessType;
+use Modules\LMS\Http\Controllers\Panel\ProductInfo;
+use Modules\LMS\Http\Controllers\Panel\ProductItem;
+use Modules\LMS\Http\Controllers\Panel\ProductItemType;
+use Modules\LMS\Http\Controllers\Panel\ProductStatus;
+use Modules\LMS\Http\Controllers\Panel\ProductType;
+use Modules\LMS\Http\Controllers\Panel\Response;
+use Modules\LMS\Http\Controllers\Panel\ResponseFactory;
+use Modules\LMS\Http\Controllers\Panel\Transaction;
+use function Modules\LMS\Http\Controllers\Panel\authorize;
+use function Modules\LMS\Http\Controllers\Panel\capture_exception;
+use function Modules\LMS\Http\Controllers\Panel\mb_strlen;
+use function Modules\LMS\Http\Controllers\Panel\sanitize_text_field;
 
 class ProductControllerController extends Controller
 {

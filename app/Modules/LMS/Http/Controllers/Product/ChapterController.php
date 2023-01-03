@@ -1,9 +1,14 @@
 <?php
 
-namespace Modules\LMS\Http\Controllers\Front;
+namespace Modules\LMS\Http\Controllers\Product;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\LMS\Http\Controllers\Front\AuthService;
+use Modules\LMS\Http\Controllers\Front\CouldNotAccessProductItem;
+use Modules\LMS\Http\Controllers\Front\CouldNotFindProductItem;
+use Modules\LMS\Http\Controllers\Front\ProductItem;
+use Modules\LMS\Http\Controllers\Front\ResponseFactory;
 
 class ChapterController extends Controller
 {

@@ -1,9 +1,22 @@
 <?php
 
-namespace Modules\LMS\Http\Controllers\Panel;
+namespace Modules\LMS\Http\Controllers\Product;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\LMS\Http\Controllers\Panel\Attachment;
+use Modules\LMS\Http\Controllers\Panel\AttachmentType;
+use Modules\LMS\Http\Controllers\Panel\AuthService;
+use Modules\LMS\Http\Controllers\Panel\CouldNotFindProductItem;
+use Modules\LMS\Http\Controllers\Panel\Enrollment;
+use Modules\LMS\Http\Controllers\Panel\Exception;
+use Modules\LMS\Http\Controllers\Panel\ProductItem;
+use Modules\LMS\Http\Controllers\Panel\ProductItemException;
+use Modules\LMS\Http\Controllers\Panel\ResponseFactory;
+use Modules\LMS\Http\Controllers\Panel\UpdateProductItemDto;
+use Modules\LMS\Http\Controllers\Panel\UserToken;
+use function Modules\LMS\Http\Controllers\Panel\capture_exception;
+use function Modules\LMS\Http\Controllers\Panel\sanitize_text_field;
 
 class ProductItemController extends Controller
 {
