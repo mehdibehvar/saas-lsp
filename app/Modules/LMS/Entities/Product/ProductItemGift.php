@@ -1,11 +1,9 @@
 <?php
 
-namespace App\Modules\Product\Models\Product;
+namespace Modules\LMS\Entities\Product;
 
-use App\Modules\Gamification\Models\CoinPackage;
-use App\Modules\Gamification\Models\CouponPackage;
-use App\Modules\Gamification\Models\Download;
-use App\Modules\User\User;
+use Core\User\Entities\User;
+use Modules\LMS\Enums\ProductItemGiftType;
 
 class ProductItemGift
 {
@@ -18,8 +16,8 @@ class ProductItemGift
 
     public function coinPackage(): ?CoinPackage
     {
-        if (isset($this->gifts[ProductItemGiftType::COIN_PACKAGE()->key()])) {
-            return CoinPackage::find($this->gifts[ProductItemGiftType::COIN_PACKAGE()->key()]);
+        if (isset($this->gifts[ProductItemGiftType::CoinPackage->value])) {
+            return CoinPackage::find($this->gifts[ProductItemGiftType::CoinPackage->value]);
         }
 
         return null;
@@ -27,8 +25,8 @@ class ProductItemGift
 
     public function couponPackage(): ?CouponPackage
     {
-        if (isset($this->gifts[ProductItemGiftType::COUPON_PACKAGE()->key()])) {
-            return CouponPackage::find($this->gifts[ProductItemGiftType::COUPON_PACKAGE()->key()]);
+        if (isset($this->gifts[ProductItemGiftType::CouponPackage->value])) {
+            return CouponPackage::find($this->gifts[ProductItemGiftType::CouponPackage->value]);
         }
 
         return null;
@@ -36,8 +34,8 @@ class ProductItemGift
 
     public function download(): ?Download
     {
-        if (isset($this->gifts[ProductItemGiftType::DOWNLOAD()->key()])) {
-            return Download::find($this->gifts[ProductItemGiftType::DOWNLOAD()->key()]);
+        if (isset($this->gifts[ProductItemGiftType::Download->value])) {
+            return Download::find($this->gifts[ProductItemGiftType::Download->value]);
         }
 
         return null;
@@ -45,8 +43,8 @@ class ProductItemGift
 
     public function product(): ?Product
     {
-        if (isset($this->gifts[ProductItemGiftType::PRODUCT()->key()])) {
-            return Product::find($this->gifts[ProductItemGiftType::PRODUCT()->key()]);
+        if (isset($this->gifts[ProductItemGiftType::Product->value])) {
+            return Product::find($this->gifts[ProductItemGiftType::Product->value]);
         }
 
         return null;
@@ -69,13 +67,13 @@ class ProductItemGift
             if ($gift instanceof CouponPackage) {
                 $givenGifts['coupon_package'] = $gift->assignTo($user);
             }
-            if($gift instanceof CoinPackage){
+            if ($gift instanceof CoinPackage) {
                 $givenGifts['coin_package'] = $gift->assignTo($user);
             }
-            if($gift instanceof Download){
+            if ($gift instanceof Download) {
                 $givenGifts['download'] = $gift->assignTo($user);
             }
-            if($gift instanceof Product){
+            if ($gift instanceof Product) {
                 $givenGifts['product'] = $gift->assignTo($user);
             }
         }
@@ -85,19 +83,19 @@ class ProductItemGift
 
     public function toArray(): array
     {
-       return $this->gifts;
+        return $this->gifts;
     }
 
     private function getRelatedGiftObject(string $gift)
     {
         switch ($gift) {
-            case ProductItemGiftType::COIN_PACKAGE()->key():
+            case ProductItemGiftType::CoinPackage->value:
                 return $this->coinPackage();
-            case ProductItemGiftType::COUPON_PACKAGE()->key():
+            case ProductItemGiftType::CouponPackage->value:
                 return $this->couponPackage();
-            case ProductItemGiftType::DOWNLOAD()->key():
+            case ProductItemGiftType::Download->value:
                 return $this->download();
-            case ProductItemGiftType::PRODUCT()->key():
+            case ProductItemGiftType::Product->value:
                 return $this->product();
         }
     }

@@ -1,16 +1,12 @@
 <?php
 
-namespace App\Modules\Product\Models\UserItem;
+namespace Modules\LMS\Entities\UserItem;
 
-use App\Core\Model;
-use App\Core\ValueObjects\Ip;
-use App\Modules\Enrollment\Enrollment;
-use App\Modules\Product\Exceptions\InvalidUserItemState;
-use App\Modules\Product\Models\Product\Product;
-use App\Modules\Product\Models\Product\ProductItem;
-use App\Modules\User\User;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+use Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
+use Modules\LMS\Entities\Product\ProductItem;
 
 /**
  * @property int id
@@ -54,7 +50,7 @@ class UserItem extends Model
     {
         $this->product_id = $this->product_item->product->id;
         $enrollment = Enrollment::where('user_id', $this->user_id)->where('product_id', $this->product_id)->first();
-        if ($enrollment) 
+        if ($enrollment)
             $this->enrollment_id = $enrollment->id ?? null;
         return $this;
     }

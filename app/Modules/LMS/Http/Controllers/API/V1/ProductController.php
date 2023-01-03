@@ -2,6 +2,7 @@
 
 namespace Modules\LMS\Http\Controllers\API\V1;
 
+use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
@@ -9,12 +10,11 @@ class ProductController extends Controller
 {
     public function list(Request $request)
     {
-        $user = AuthService::user();
-        if(!$user->ID)
-            return ResponseFactory::json([]);
-        if($user->can('use_crm','publish_posts')){
+        $user = UserService::user();
+
+        if($user->can(['use_crm','publish_posts'])){
             $products = Product::courses()->get(['id','title as name','title as text']);
-            return ResponseFactory::json($products);
+
         }elseif($user->is('teacher','mentor')){
             $mentor_product_ids = Mentor::where('user_id', $user->ID)->pluck('product_id')->toArray();
             $teacher_product_ids = Product::where('teacher_id', $user->ID)->orWhere('teacher2_id', $user->ID)->orWhere('teacher3_id', $user->ID)->pluck('id')->toArray();
@@ -25,6 +25,7 @@ class ProductController extends Controller
             $product_ids = Enrollment::query()->where('user_id', $user->ID)->pluck('product_id')->toArray();
             $products = Product::query()->whereIn('id', $product_ids)->get(['id','title as name','title as text']);
         }
+
         return ResponseFactory::json($products);
     }
 

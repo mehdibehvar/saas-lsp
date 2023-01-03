@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Modules\Product\Models\Note;
+namespace Modules\LMS\Entities\Note;
 
-use App\Core\Model;
-use App\Modules\Product\Models\Product\Product;
-use App\Modules\Product\Models\Product\ProductItem;
-use App\Modules\User\User;
-use Carbon\Carbon;
+use Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
+use Modules\LMS\Entities\Product\Product;
+use Modules\LMS\Entities\Product\ProductItem;
 
 /**
  * @property int id
@@ -19,26 +19,29 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Note extends Model
 {
-    const UPDATED_AT = null;
     protected $guarded = ['id'];
 
+    /*Functions*/
+
+    /*Accessors*/
+    public function getFormattedSecondAttribute(): string
+    {
+        return gmdate("H:i:s", $this->attributes['second']);
+    }
+
+    /*Relations*/
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
-    }
-
-    public function product_item(): BelongsTo
-    {
-        return $this->belongsTo(ProductItem::class, 'item_id');
     }
 
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class, 'product_id');
     }
-    
-    public function getFormattedSecondAttribute(): string
+
+    public function productItem(): BelongsTo
     {
-        return gmdate("H:i:s", $this->attributes['second']);
+        return $this->belongsTo(ProductItem::class, 'item_id');
     }
 }
