@@ -10,17 +10,18 @@ use Modules\LMS\Entities\Enrollment\Enrollment;
 use Modules\LMS\Entities\Note\Note;
 use Modules\LMS\Entities\Product\Product;
 use Modules\LMS\Exceptions\Business\EnrollmentApplicationException;
+use Modules\LMS\Exceptions\Business\NoteApplicationException;
 use Modules\LMS\Exceptions\Business\ProductApplicationException;
 use Modules\LMS\Validators\Note\CreateNoteValidator;
 
 class NoteController extends Controller
 {
-    public function store(Request $request)
+    public function add(Request $request)
     {
         $createNoteValidator = CreateNoteValidator::validateOrFail($request->all());
 
         try {
-            $product = Product::whereSlug($createNoteValidator->get('slug'))->get();
+            $product = Product::whereSlug($createNoteValidator->get('slug'))->first();
             if (!$product) {
                 throw ProductApplicationException::couldNotFindProduct();
             }
@@ -29,7 +30,13 @@ class NoteController extends Controller
                 throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
             }
 
-            Note::new(UserService::userId(), $createNoteValidator->get('item_id'), $createNoteValidator->get('note'))->save();
+            Note::create([
+                'user_id' => UserService::userId(),
+                'item_id' => $createNoteValidator->get('product_item_id'),
+                'product_id' => $product->id,
+                'note' => $createNoteValidator->get('note'),
+                'second' => 0,
+            ]);
         } catch (\Exception $exception) {
             return JsonResponse::forbidden($exception->getMessage());
         }
@@ -37,18 +44,23 @@ class NoteController extends Controller
         return JsonResponse::success('یادداشت با موفقیت ثبت شد');
     }
 
-    public function remove(Request $request)
+    public function remove(Request $request, Note $note)
     {
-        $user_id = AuthService::user_id();
-        $note = Note::whereUserId($user_id)->whereId(intval($request->request->get('note_id')));
+        try {
+            $note = Note::whereUserId(UserService::userId())->whereId($note->id)->first();
+            if (!$note) {
+                throw NoteApplicationException::noteDoesNotBelongToUser();
+            }
 
-        if (!Enrollment::exists($user_id, $note->product->id))
-            throw CouldNotAccessProductItem::causeOfNoEnrollment();
+            if (!Enrollment::exists(UserService::userId(), $note->product->id)) {
+                throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
+            }
 
-        if (!$note) {
-            return ResponseFactory::json(['success' => false, 'message' => 'امکان حذف کردن این یادداشت جزوه وجود ندارد']);
+            $note->delete();
+        } catch (\Exception $exception) {
+            return JsonResponse::forbidden($exception->getMessage());
         }
-        $note->delete();
-        return ResponseFactory::json(['success' => true, 'message' => 'یادداشت با موفقیت حذف شد']);
+
+        return JsonResponse::success('یادداشت با موفقیت حذف شد');
     }
 }

@@ -10,7 +10,7 @@ class CreateNoteValidator extends EntityValidator
     {
         return [
             'slug' => 'required|string',
-            'item_id' => 'required|numeric|exists:product_items,id',
+            'product_item_id' => 'required|numeric|exists:product_items,id',
             'note' => 'required|string',
         ];
     }

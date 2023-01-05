@@ -12,6 +12,7 @@ use Modules\LMS\Entities\Product\ProductItem;
 /**
  * @property int id
  * @property int user_id
+ * @property int product_id
  * @property int item_id
  * @property int second
  * @property string note
@@ -19,20 +20,9 @@ use Modules\LMS\Entities\Product\ProductItem;
  */
 class Note extends Model
 {
-    protected $guarded = ['id'];
+    protected $guarded = [];
 
     /*Functions*/
-
-    public static function new(int $userId, int $itemId, string $note, int $second = 0): self
-    {
-        $note = new self();
-        $note->user_id = $userId;
-        $note->item_id = $itemId;
-        $note->note = $note;
-        $note->second = $second;
-
-        return $note;
-    }
 
     /*Accessors*/
     public function getFormattedSecondAttribute(): string

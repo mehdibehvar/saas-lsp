@@ -1,7 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\LMS\Http\Controllers\Review\ReviewController as PanelReviewController;
+use Modules\LMS\Http\Controllers\Review\ReviewController;
+use Modules\LMS\Http\Controllers\Note\NoteController;
 
 Route::prefix('lms/product')->group(function () {
     Route::get('list', function () {
@@ -58,9 +59,14 @@ Route::prefix('lms/qc')->group(function () {
 });
 
 Route::prefix('lms/review')->group(function () {
-    Route::get('list', [PanelReviewController::class, 'list'])->name('lms.review.list');
-    Route::post('add', [PanelReviewController::class, 'add'])->name('lms.review.add');
-    Route::put('{review:id}/update', [PanelReviewController::class, 'update'])->name('lms.review.update');
+    Route::get('list', [ReviewController::class, 'list'])->name('lms.review.list');
+    Route::post('add', [ReviewController::class, 'add'])->name('lms.review.add');
+    Route::put('{review:id}/update', [ReviewController::class, 'update'])->name('lms.review.update');
+});
+
+Route::prefix('lms/note')->group(function () {
+    Route::post('add', [NoteController::class, 'add']);
+    Route::delete('{note:id}/remove', [NoteController::class, 'remove']);
 });
 
 Route::prefix('lms/document')->group(function () {
