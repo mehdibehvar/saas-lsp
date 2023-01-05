@@ -96,7 +96,7 @@
                         <button class="btn-outline-primary mb-1"><i class="si-star"></i>OpenGraph</button>
                     </div>
                     {{--عمومی--}}
-                    <div class="tab-content padding-top">
+                    <div class="tab-content padding-top active">
                         <div class="line-separator first">تگ‌های متا</div>
                         <div class="card padding bg-secondary-3 mb-2">
                             <div class="px-0">
