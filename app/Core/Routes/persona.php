@@ -7,6 +7,7 @@ use Core\Persona\Http\Controllers\UserQuestionController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('app/core/persona')
+    ->middleware('auth')
     ->name('core.persona.')
     ->group(function () {
         Route::get('list', [PersonaController::class, 'list'])

@@ -27,18 +27,18 @@ final class SendTopicNotifications
 
     public static function notifyTeacher(Topic $topic)
     {
-        $teacher = User::query()->find($topic->product->teacher_id);
+        /*$teacher = User::query()->find($topic->product->teacher_id);
         // TODO: Send SMS
-        /*if (Validation::is_valid_mobile($teacher->mobile)) {
+        if (Validation::is_valid_mobile($teacher->mobile)) {
             SmsService::queueInstantly($teacher->mobile, 'new-topic', [
                 $topic->product->title,
                 subWords($topic->title, 30),
                 "7Learn.com/t/$topic->id",
             ]);
-        }*/
+        }
 
         // TODO: Send Email
-        /*MailService::queue($teacher->user_email, "سوال جدید برای دوره {$topic->product->title}", 'support.new-topic',
+        MailService::queue($teacher->user_email, "سوال جدید برای دوره {$topic->product->title}", 'support.new-topic',
                            [
                                'member_name' => $teacher->firstname,
                                'creator_name' => $topic->creator->display_name,
@@ -51,20 +51,20 @@ final class SendTopicNotifications
 
     public static function notifyMentors(Topic $topic)
     {
-        $mentors = Mentor::productMentors($topic->product->id, true);
+        /*$mentors = Mentor::productMentors($topic->product->id, true);
         $delay_mins = 0;
         foreach ($mentors as $mentor) {
             // TODO: Send SMS
-            /*if (Validation::is_valid_mobile($mentor->mobile)) {
+            if (Validation::is_valid_mobile($mentor->mobile)) {
                 SmsService::queueInstantly($mentor->mobile, 'new-topic', [
                     $topic->product->title,
                     subWords($topic->title, 30),
                     "7Learn.com/t/$topic->id",
                 ])->delay(Carbon::now()->addMinute($delay_mins));
-            }*/
+            }
 
             // TODO: Send Email
-            /*MailService::queue($mentor->user_email, "سوال جدید برای دوره {$topic->product->title}", 'support.new-topic',
+            MailService::queue($mentor->user_email, "سوال جدید برای دوره {$topic->product->title}", 'support.new-topic',
                                [
                                    'member_name' => $mentor->firstname,
                                    'creator_name' => $topic->creator->display_name,
@@ -72,9 +72,9 @@ final class SendTopicNotifications
                                    'topic_title' => $topic->title,
                                    'topic_url' => $topic->short_url,
                                ]
-            )->delay(Carbon::now()->addMinute($delay_mins));*/
+            )->delay(Carbon::now()->addMinute($delay_mins));
 
             $delay_mins += self::DELAY_MINS;
-        }
+        }*/
     }
 }
