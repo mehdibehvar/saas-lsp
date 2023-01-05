@@ -17,7 +17,7 @@ class Authorize extends \Illuminate\Auth\Middleware\Authorize
 
         $routePrefix = $request->route()->getPrefix();
         if (str_contains($routePrefix, 'api') || $request->ajax()) {
-            return JsonResponse::forbidden($response->message());
+            return JsonResponse::forbidden($response->message() ?? 'شما دسترسی ندارید.');
         }
 
         if (method_exists('getRouteName', $response)) {
