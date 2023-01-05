@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Core\Attachment\Traits\HasAttachment;
 use Modules\Product\Entities\Product;
+use Modules\Support\Entities\Casts\LikesLogCast;
 use Modules\Support\Enums\Subject;
 use Modules\Support\Enums\TopicStatus;
 use Modules\Support\Events\TopicStored;
@@ -26,12 +27,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property Subject $subject
  * @property string $title
  * @property string $content
- * @property int $product_id
- * @property int $product_item_id
+ * @property string $entity_type
+ * @property int $entity_id
  * @property TopicStatus $status
  * @property int|null $second
  * @property int $views
- * @property int $votes_sum
+ * @property int $likes
+ * @property json $likes_log
  * @property int $reply_count
  * @property bool $is_anonymous
  * @property Carbon|null $updated_at
@@ -62,19 +64,18 @@ class Topic extends Model implements HasAttachmentContract
 
     public const MAX_HOURS_TO_EDIT = 24;
 
-    protected $guarded = [];
+    protected $guarded = ['id'];
 
     protected $casts = [
         'status' => TopicStatus::class,
         'is_anonymous' => 'boolean',
         'subject' => Subject::class,
+        'likes_log' => LikesLogCast::class,
     ];
 
     protected $dates = [
         'closed_at', 'resolved_at', 'first_replied_at', 'last_replied_at',
     ];
-
-    public $timestamps = false;
 
     public function getRouteKeyName(): string
     {
@@ -145,14 +146,6 @@ class Topic extends Model implements HasAttachmentContract
         return $this;
     }
 
-    public function canGetReply(): bool
-    {
-        $user = UserService::user();
-        $alwaysCan = $user->hasRole('teacher') || $user->hasRole('mentor');
-
-        return $alwaysCan || ($this->status->isNot(TopicStatus::CLOSED) && $this->status->isNot(TopicStatus::RESOLVED));
-    }
-
     public function isResolved(): bool
     {
         return $this->status->is(TopicStatus::RESOLVED);
@@ -187,21 +180,19 @@ class Topic extends Model implements HasAttachmentContract
         return Reply::new($this, $replier, $content, $attachment);
     }
 
-    public function resolve(): self
+    public function resolve($reply): self
     {
         $this->status = TopicStatus::RESOLVED;
         $this->resolved_at = Carbon::now();
+        $this->resolved_by = $reply->replier_id;
 
         return $this;
     }
 
-    public function close(): self
+    public function close($user): self
     {
         $this->status = TopicStatus::CLOSED;
-        $latestReply = $this->replies()->latest()->get();
-        if ($latestReply instanceof Reply) {
-            $this->closed_by = $latestReply->replier_id;
-        }
+        $this->closed_by = $user->id;
         $this->closed_at = Carbon::now();
 
         return $this;

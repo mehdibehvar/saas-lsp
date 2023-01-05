@@ -1,76 +1,38 @@
-<div class="replay timeline sl-replay">
+{{--special classes: sl-replay verified--}}
+<div class="replay timeline {{ $reply->is_verified ? 'verified' : '' }}">
     <div class="header">
         <div class="actions">
+            <a href="#" class="btn-circle sm si-check-r" title="راهکار" data-jsc="modal#action-modal"
+               data-modal='{"action":"{{ route('support.topic.reply.verify', ['topic' => $topic->id, 'reply' => $reply->id]) }}","header":"تایید پاسخ","message":"آیا این پاسخ مفید بود؟","btn":"تایید"}'></a>
             <a href="#" class="btn-circle sm si-edit-3-r"></a>
-            <a href="#" class="btn-circle sm si-cross-r"></a>
+            <a href="#" class="btn-circle sm si-cross-r" title="حذف" data-jsc="modal#action-modal"
+               data-modal='{"action":"{{ route('support.topic.reply.delete', ['topic' => $topic->id, 'reply' => $reply->id]) }}","header":"حذف پاسخ","message":"آیا قصد دارید این پاسخ را حذف کنید؟","btn":"حذف"}'></a>
         </div>
     </div>
-    <div class="content"><p>درود</p><p>سوال بسیار سختی پرسیدید :))) و بنده تابحال روی این مورد که border در هر دوطرف اعمال بشه دقتی نداشتم، چند مورد رو تست میکنم و اگر جواب داد باهاتون درمیون میذارم.</p><p>اما به طور کلی خاصیت border به این صورت هست که به درون اضافه میشه و برای اینکه از خارج اعمال بشه باید از <a href="https://www.w3schools.com/css/css_outline.asp" target="_blank" style="color: rgb(0, 123, 236);">outline</a> استفاده کنید.</p></div>
+    <div class="content">{!! $reply->content !!}</div>
     <div class="row justify-content-between align-items-end">
-        <div class="col-lg-7">
-            <div class="alert bg-success flex-wrap flex-sm-nowrap">
-                <i class="icon si-question d-none d-sm-inline"></i>
-                این پاسخ مشکلت رو حل کرد ؟
-                <button class="sm action-start w-100 w-sm-fit">بله</button>
+        <div class="col-xl-7 col-6 d-inline-flex align-items-center">
+            <div class="vote-box  d-inline-flex align-items-center">
+                @relativeInclude('_single-votes', ['entity' => $reply])
             </div>
+            @if(($attachment = $reply->attachments->first()))
+                <a class="btn btn-outline-primary fs-14 mx-3" target="_blank"
+                   href="{{ Storage::url($attachment->url) }}">
+                    <i class="si-paperclip-r"></i>
+                    <span>دانلود فایل ضمیمه</span>
+                </a>
+            @endif
         </div>
-        <div class="col-lg-4 col-sm-5 col-7 me-auto">
-            <div class="badge-info">
-                <div class="avatar">
-                    <img class="avatar" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}">
-                    <i class="si-user" title="منتور دوره"></i>
-                </div>
-                <div class="text">
-                    <span class="title"><?=FAKER('full_name') ?></span>
-                    <span class="subtitle">۲ روز پیش</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="replay timeline">
-    <div class="header">
-        <div class="actions">
-            <a href="#" class="btn-circle sm si-edit-3-r"></a>
-            <a href="#" class="btn-circle sm si-cross-r"></a>
-        </div>
-    </div>
-    <div class="content"><p>ممنون</p><p>ایا outline هم از پراپرتی های box model هست؟</p></div>
-    <div class="row justify-content-between align-items-end">
-        <div class="col-lg-7"></div>
-        <div class="col-lg-4 col-sm-5 col-7 me-auto">
+
+        <div class="col-lg-4 col-5 me-auto">
             <div class="badge-info">
                 <div class="avatar">
                     <img class="avatar" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}">
                     <i class="si-user bg-secondary-70" title="مدرس دوره"></i>
                 </div>
                 <div class="text">
-                    <span class="title"><?=FAKER('full_name') ?></span>
-                    <span class="subtitle">۲ روز پیش</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="replay timeline sl-replay verified">
-    <div class="header">
-        <div class="actions">
-            <a href="#" class="btn-circle sm si-edit-3-r"></a>
-            <a href="#" class="btn-circle sm si-cross-r"></a>
-        </div>
-    </div>
-    <div class="content"><p>خواهش میکنم</p><p>خیر برخلاف چیزی که بنظر میرسه از پراپرتیهاش نیست: <a href="https://stackoverflow.com/questions/44664935/which-part-of-the-box-model-does-the-outline-property-belong-to#:~:text=The%20outline%20property%20is%20not%20part%20of%20the%20CSS%20Box%20Model." target="_blank">توضیحات بیشتر درخصوص outline &amp; boxmodel</a></p></div>
-    <div class="row justify-content-between align-items-end">
-        <div class="col-lg-7"></div>
-        <div class="col-lg-4 col-sm-5 col-7 me-auto">
-            <div class="badge-info">
-                <div class="avatar">
-                    <img class="avatar" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}">
-                    <i class="si-user bg-success" title="TA دوره"></i>
-                </div>
-                <div class="text">
-                    <span class="title"><?=FAKER('full_name') ?></span>
-                    <span class="subtitle">۲ روز پیش</span>
+                    <span class="title">{{ $reply->replier->display_name }}</span>
+                    <span class="subtitle">{{ $reply->updated_at->diffForHumans() }}</span>
                 </div>
             </div>
         </div>

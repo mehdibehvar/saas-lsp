@@ -564,8 +564,8 @@ function routes()
         ),
         "پشتیبانی" => array(
             ["icon" => "", "title" => "تاپیک ها", "url" => route('support.topic.list')],
-            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('support-reports')],
-            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('support-setting')]
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('support.reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('support.setting')]
         ),
         "مارکتینگ" => array(
             ["icon" => "", "title" => "کد تخفیف", "url" => route('marketing-coupon-list')],

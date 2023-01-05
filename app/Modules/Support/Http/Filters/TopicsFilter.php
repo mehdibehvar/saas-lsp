@@ -18,7 +18,8 @@ class TopicsFilter extends EntityFilter
 
     public function __construct()
     {
-        $this->query = Topic::query();
+        $this->query = Topic::query()
+            ->with(['creator', 'replies', 'replies.replier', 'attachments']);
     }
 
     public function status($status): self
@@ -28,7 +29,7 @@ class TopicsFilter extends EntityFilter
                 $query->where('status', (int) $status);
             })
             ->when(! $status, function (Builder $query) {
-                $query->whereIn('status', [TopicStatus::OPENED, TopicStatus::OWNER_REPLIED, TopicStatus::OTHERS_REPLIED]);
+                $query->whereIn('status', [TopicStatus::OPENED, TopicStatus::OWNER_REPLIED, TopicStatus::OTHERS_REPLIED, TopicStatus::RESOLVED, TopicStatus::CLOSED]);
             });
 
         return $this;
@@ -43,51 +44,52 @@ class TopicsFilter extends EntityFilter
         return $this;
     }
 
-    public function product($productId): self
-    {
-        $this->query->when($productId, function (Builder $query) use ($productId) {
-            $query->where('product_id', $productId);
-        });
+    /*    public function product($productId): self
+        {
+            $this->query->when($productId, function (Builder $query) use ($productId) {
+                $query->where('product_id', $productId);
+            });
 
-        return $this;
-    }
+            return $this;
+        }*/
 
     public function entityItem($entityId, $entityType): self
     {
         $this->query->when($entityId, function (Builder $query) use ($entityId, $entityType) {
-            $query->where('entity_id', $entityId)
+            $query->where('entity_id', '=', $entityId)
                 ->where('entity_type', '=', $entityType);
         });
 
         return $this;
     }
 
-    public function creator($user, $productId, $createdByMe): self
+    // TODO: filter for subscriber user.
+    public function creator($user): self
     {
-        if ($createdByMe || $user->just_a_subscriber()) {
+        /*if ($createdByMe || $user->just_a_subscriber()) {
             $this->query->where('creator_id', $user->id);
 
             return $this;
-        }
+        }*/
 
-        $this->query->where(function (Builder $query) use ($productId, $user) {
-            if (is_null($productId)) {
+        /*$mentorProductId = Mentor::query()
+            ->select('entity_id')
+            // TODO: ->where('model_type', '=', Item::class)
+            ->where('user_id', $user->ID);*/
+
+        $this->query->where(function (Builder $query) use ($user) {
+            /*if (is_null($productId)) {
                 $productIds = [];
-                /*TODO: $productIds = Product::query()
+                $productIds = Product::query()
                     ->select('id')
                     ->where('teacher_id', $user->ID)
                     ->orWhere('teacher2_id', $user->ID)
-                    ->orWhere('teacher3_id', $user->ID);*/
-
-                $mentorProductId = Mentor::query()
-                    ->select('model_id')
-                    // TODO: ->where('model_type', '=', Item::class)
-                    ->where('user_id', $user->ID);
-                $query->whereIn('product_id', $productIds)
-                    ->orWhereIn('product_id', $mentorProductId);
+                    ->orWhere('teacher3_id', $user->ID);
+                return $query;
             } else {
                 $query->where('product_id', $productId);
-            }
+            }*/
+            $query->where('creator_id', '=', $user->id);
         });
 
         return $this;
@@ -110,5 +112,7 @@ class TopicsFilter extends EntityFilter
     public function orderBy($column, $direction)
     {
         $this->query->orderBy($column, $direction);
+
+        return $this;
     }
 }

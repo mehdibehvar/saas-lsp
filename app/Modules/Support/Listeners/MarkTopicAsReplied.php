@@ -10,9 +10,6 @@ final class MarkTopicAsReplied
     public static function handle(TopicReplied $event): void
     {
         $reply = $event->reply;
-        if ($reply->topic->isResolved() || $reply->topic->isClosed()) {
-            return;
-        }
 
         $reply->topic->markAsReplied($reply)->save();
     }

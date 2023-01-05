@@ -3,75 +3,68 @@
 namespace Modules\Support\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
+use App\Modules\Support\Entities\StoreRate;
 use App\Services\ResponseFactory\WebResponse;
 use App\Utilities\ResponseFactory;
 use Core\Attachment\Entities\Attachment;
-use Illuminate\Http\RedirectResponse;
+use Core\Persona\Entities\Persona;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use Modules\Support\Entities\Topic;
 use Modules\Support\Enums\Subject;
 use Modules\Support\Enums\TopicStatus;
 use Modules\Support\Events\TopicStored;
 use Modules\Support\Http\Filters\TopicsFilter;
 use Modules\Support\Validators\TopicValidator;
-use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Response;
+use App\Services\ResponseFactory\JsonResponse;
 
 class TopicController
 {
     public function list(Request $request)
     {
-        return WebResponse::appView('module.support.topic.list');
-
-        $pagesize = 30;
         $user = UserService::user();
-        $createdByMe = $request->get('created_by_me') === '1';
         $topics = (new TopicsFilter)
             ->status($request->get('status'))
-            ->search($request->get('title'))
-            ->product($request->get('product_id'))
-            ->creator($user, $request->get('product_id'), $createdByMe);
+            ->search($request->get('s'))
+            ->orderByTeam();
 
-        if ($createdByMe || $user->just_a_subscriber()) {
-            $topics->orderByStudents();
-        } else {
-            $topics->orderByTeam();
+        if ($request->get('me') == 1) {
+            $topics = $topics->creator($user);
         }
 
-        $topics = $topics->orderBy('creator_id', $createdByMe)
-            ->paginate($pagesize);
+        $topics = $topics->orderBy('creator_id', 'DESC')
+            ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
-        dump(['topics' => $topics, 'user' => $user]);
+        return WebResponse::appView('module.support.topic.list', compact('topics'));
     }
 
-    public function all(Request $request)
+    public function screen(Topic $topic)
     {
-        $pagesize = 100;
         $user = UserService::user();
+        $topic->load(['replies', 'replies.replier', 'replies.attachments', 'attachments']);
 
-        $topics = (new TopicsFilter)
-            ->status($request->get('status'))
-            ->search($request->get('title'))
-            ->entityItem($request->get('entity_id'), $request->get('entity_type'))
-            ->orderByStudents()
-            ->paginate($pagesize);
+        $topic->addViews();
+        if ($user->id == $topic->creator_id) {
+            $topic->updateCreatorLastSeen();
+        }
 
-        return view('module.support.topic.list',
-                    compact('topics', 'user'));
+        return WebResponse::appView('module.support.topic.screen', compact('topic'));
     }
 
-    public function createOrUpdate(Request $request): JsonResponse
+    public function add()
+    {
+        return WebResponse::appView('module.support.topic.form');
+    }
+
+    public function createOrUpdate(Request $request, Topic $topic)
     {
         $topicValidator = TopicValidator::validateOrFail($request->all());
         $user = UserService::user();
 
-        if (($id = $request->route('id'))) {
-            $topic = Topic::query()->find($id);
+        if ($topic->exists) {
             $entity = $topic->entity;
         } else {
-            $model = base64_decode($topicValidator->get('entity_type'));
-            $entity = $model::query()->find($topicValidator->get('entity_id'));
+            $modelData = config('support.model_map.'.$topicValidator->get('entity_type'));
+            $entity = $modelData['model']::query()->find($topicValidator->get('entity_id'));
             $topic = new Topic;
             $topic->creator()->associate($user);
             $topic->entity()->associate($entity);
@@ -79,56 +72,47 @@ class TopicController
 
         $topic->title = $topicValidator->get('title');
         $topic->content = $topicValidator->get('content');
-        $topic->product_id = $entity->product_id;
         $topic->status = TopicStatus::OPENED;
         $topic->is_anonymous = (bool) $topicValidator->get('is_anonymous');
-        $topic->second = null;
-        $topic->subject = ($subject = $topicValidator->get('subject') ?? Subject::QUESTION);
+        $topic->subject = $topicValidator->get('subject') ?? Subject::QUESTION;
         $topic->created_at = now();
         $topic->save();
 
-        $attachment = Attachment::createOrUpdate($request->get('attachment'), $topicValidator->get('title'));
+        $fileData = json_decode($request->get('attachment'), true);
+        $attachment = Attachment::createOrUpdate($fileData, $topicValidator->get('title'));
         if ($attachment instanceof Attachment) {
             $topic->attachments()->save($attachment);
         }
 
         event(new TopicStored($topic, $user));
 
-        $topic->subject = Subject::QUESTION;
-        if ($subject == Subject::TIP) {
-            $topic->subject = Subject::TIP;
-        }
-        $topic->save();
-
-        return ResponseFactory::json('سوال با موفقیت ذخیره شد');
+        return JsonResponse::success('تاپیک با موفقیت ذخیره شد');
     }
 
-    public function single(Topic $topic)
-    {
-        return WebResponse::appView('module.support.topic.single');
-
-        $user = UserService::user();
-        $topic->load(['replies', 'replies.attachments', 'attachments']);
-
-        $topic->addViews();
-        if ($user->id == $topic->creator_id) {
-            $topic->updateCreatorLastSeen();
-        }
-
-        return view('module.support.topic.single', compact('topic'));
-    }
-
-    public function toggleSubject(Topic $topic): RedirectResponse
-    {
-        $topic->toggleSubject();
-
-        return back();
-    }
-
-    public function delete(Topic $topic): RedirectResponse
+    public function delete(Topic $topic)
     {
         $topic->delete();
 
-        dd("تاپیک $topic->title حذف شد.");
+        return JsonResponse::success("تاپیک $topic->title حذف شد.");
+    }
+
+    public function close(Topic $topic)
+    {
+        $user = UserService::user();
+        $topic->close($user)->save();
+
+        return JsonResponse::success('تاپیک با موفقیت بسته شد.');
+    }
+
+    public function vote(Topic $topic)
+    {
+        $user = UserService::user();
+        StoreRate::rate($user, $topic);
+        $html = WebResponse::appView(
+            'module.support.topic.partials._single-votes',
+            ['entity' => $topic]
+        )->render();
+
+        return response()->json($html);
     }
 }

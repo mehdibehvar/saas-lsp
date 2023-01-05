@@ -38,6 +38,8 @@ class SupportServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->register(RouteServiceProvider::class);
+        $this->app->register(SupportPoliciesServiceProvider::class);
+        $this->app->register(SupportEventServiceProvider::class);
     }
 
     /**
