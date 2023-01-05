@@ -2,43 +2,39 @@
 
 namespace Modules\LMS\Http\Controllers\Note;
 
+use App\Core\User\Facades\UserService;
+use App\Services\ResponseFactory\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\LMS\Entities\Enrollment\Enrollment;
+use Modules\LMS\Entities\Note\Note;
+use Modules\LMS\Entities\Product\Product;
+use Modules\LMS\Exceptions\Business\EnrollmentApplicationException;
+use Modules\LMS\Exceptions\Business\ProductApplicationException;
+use Modules\LMS\Validators\Note\CreateNoteValidator;
 
 class NoteController extends Controller
 {
-    public function store(Request $request, string $slug, int $item_id)
+    public function store(Request $request)
     {
+        $createNoteValidator = CreateNoteValidator::validateOrFail($request->all());
+
         try {
-            $product = Product::whereSlug($slug)->get();
-            if (!$product)
-                throw CouldNotFindProduct::withSlug($slug);
+            $product = Product::whereSlug($createNoteValidator->get('slug'))->get();
+            if (!$product) {
+                throw ProductApplicationException::couldNotFindProduct();
+            }
 
-            if(!Enrollment::exists(AuthService::user_id(),$product->id))
-                throw CouldNotAccessProductItem::causeOfNoEnrollment();
+            if (!Enrollment::exists(UserService::userId(), $product->id)) {
+                throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
+            }
 
-            $product_item = ProductItem::find($item_id);
-            if (!$product_item)
-                throw CouldNotFindProductItem::withId($item_id);
-
-            $note = new Note([
-                'user_id' => AuthService::user_id(),
-                'item_id' => $item_id,
-                'second' => 0,
-                'note' => $request->request->get('note')
-            ]);
-            $note->save();
-            return ResponseFactory::json([
-                'success' => true,
-                'message' => 'یادداشت با موفقیت ثبت شد'
-            ]);
+            Note::new(UserService::userId(), $createNoteValidator->get('item_id'), $createNoteValidator->get('note'))->save();
         } catch (\Exception $exception) {
-            return ResponseFactory::json([
-                'success' => false,
-                'message' => 'در حال حاضر امکان ثبت یادداشت برای این ویدیو امکان پذیر نمی باشد',
-                'en_message' => $exception->getMessage()
-            ], 500);
+            return JsonResponse::forbidden($exception->getMessage());
         }
+
+        return JsonResponse::success('یادداشت با موفقیت ثبت شد');
     }
 
     public function remove(Request $request)
@@ -46,7 +42,7 @@ class NoteController extends Controller
         $user_id = AuthService::user_id();
         $note = Note::whereUserId($user_id)->whereId(intval($request->request->get('note_id')));
 
-        if(!Enrollment::exists($user_id,$note->product->id))
+        if (!Enrollment::exists($user_id, $note->product->id))
             throw CouldNotAccessProductItem::causeOfNoEnrollment();
 
         if (!$note) {

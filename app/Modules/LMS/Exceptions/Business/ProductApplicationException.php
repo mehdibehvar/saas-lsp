@@ -2,8 +2,10 @@
 
 namespace Modules\LMS\Exceptions\Business;
 
-class ProductApplicationException
+class ProductApplicationException extends \Exception
 {
+    private const COULD_ONT_FOUND_PRODUCT = 'محصول پیدا نشد';
+
     public static function couldNotAddProduct(): self
     {
         return new self();
@@ -11,7 +13,7 @@ class ProductApplicationException
 
     public static function couldNotFindProduct(): self
     {
-        return new self();
+        return new self(self::COULD_ONT_FOUND_PRODUCT);
     }
 
     public static function couldNotFindProductItem(): self

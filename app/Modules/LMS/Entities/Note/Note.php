@@ -23,6 +23,17 @@ class Note extends Model
 
     /*Functions*/
 
+    public static function new(int $userId, int $itemId, string $note, int $second = 0): self
+    {
+        $note = new self();
+        $note->user_id = $userId;
+        $note->item_id = $itemId;
+        $note->note = $note;
+        $note->second = $second;
+
+        return $note;
+    }
+
     /*Accessors*/
     public function getFormattedSecondAttribute(): string
     {
