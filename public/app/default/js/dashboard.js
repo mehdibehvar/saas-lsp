@@ -8,7 +8,6 @@ $(navbar_search_input).focus(function (){
    navbar_search.addClass('focus');
 });
 
-
 $('.dropdown').click(function (){
    $(this).toggleClass('show');
 });

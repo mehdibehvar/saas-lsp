@@ -35,10 +35,9 @@ $(document).ready(function ($) {
 
         const tag = $(this),
             data = JSON.parse(tag.attr('data-ajax')),
-            target = $(data.selector),
+            target = $(tag).closest(data.selector),
             route = data.route,
             method = data.method ?? 'post';
-
 
         if (data.confirm === 1) {
             if (!confirm('آیا از انجام این مورد مطمئن هستید؟')) {
@@ -53,10 +52,9 @@ $(document).ready(function ($) {
             }
             target.css('opacity', 0.5)
         } else {
-            alert('در حال ارسال ...')
+            // alert('در حال ارسال ...')
             tag.css('opacity', 0.5)
         }
-
 
         $.ajax({
             url: route,
@@ -130,10 +128,30 @@ $(document).ready(function ($) {
 
     // Modal
     $(document).on('click', '[data-jsc^=modal]', function (e) {
+        e.preventDefault();
         e.stopPropagation();
+        let _this = $(this),
+            modal = $("." + _this.data("jsc")),
+            data = _this.data('modal');
 
         Utils.closeAllModals();
-        $("." + $(this).data("jsc")).fadeIn(200).css('display', 'flex');
+        modal.fadeIn(200).css('display', 'flex');
+
+        if (data.action !== undefined) {
+            modal.attr('action', data.action);
+        }
+        if (data.header !== undefined) {
+            modal.find('.content-header').html(data.header);
+        }
+        if (data.backurl !== undefined) {
+            modal.find('input[name=backurl]').val(data.backurl);
+        }
+        if (data.message !== undefined) {
+            modal.find('.content').html(data.message);
+        }
+        if (data.btn !== undefined) {
+            modal.find('button').html(data.btn);
+        }
     });
 
     // Footer
