@@ -40,14 +40,23 @@ class TopicController
     public function screen(Topic $topic)
     {
         $user = UserService::user();
-        $topic->load(['replies', 'replies.replier', 'replies.attachments', 'attachments']);
+        $topic->load(['replies', 'entity', 'replies.replier', 'replies.attachments', 'attachments']);
 
         $topic->addViews();
         if ($user->id == $topic->creator_id) {
             $topic->updateCreatorLastSeen();
         }
 
-        return WebResponse::appView('module.support.topic.screen', compact('topic'));
+        $relatedTopics = Topic::query()
+            ->where('id', '!=', $topic->id)
+            ->where('entity_type', '=', get_class($topic->entity))
+            ->where('entity_id', '=', $topic->entity->id)
+            ->select(['id', 'title', 'likes'])
+            ->orderByDesc('updated_at')
+            ->limit(5)
+            ->get();
+
+        return WebResponse::appView('module.support.topic.screen', compact('topic', 'relatedTopics'));
     }
 
     public function add()

@@ -25,7 +25,7 @@ class ReplyController
         $replier = UserService::user();
 
         $fileData = json_decode($replyValidator->get('attachment'), true);
-        $attachment = Attachment::createOrUpdate($fileData, ' فایل ضمیمه پاسخ'.$topic->title);
+        $attachment = Attachment::createOrUpdate($fileData,'پاسخ به تاپیک');
         $reply = $topic->reply($replier, $replyValidator->get('content'), $attachment);
 
         return JsonResponse::success('پاسخ با موفقیت ثبت شد.', compact('reply'));

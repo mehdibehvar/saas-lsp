@@ -1,7 +1,7 @@
 {{--TODO: replace user avatar with demo--}}
 <a href="{{ route('support.topic.screen', $topic->id) }}" class="list-row">
     <div class="content">
-        <!--                        <div class="status bg-danger-70"></div>-->
+        {{--<div class="status bg-danger-70"></div>--}}
         <div class="scrollable">
             <div class="info">
                 <span class="title">{{ $topic->replies->count() }}</span>
@@ -26,8 +26,8 @@
             <span class="subtitle d-none d-lg-flex">بدون پاسخ</span>
         @endif
         <div class="list-col ltr md-fit">
-            <span class="badge-danger-light w-md-100 w-fit">
-                <i class="si-folder-open py-2 py-md-0"></i>
+            <span class="{{ $topic->status->toClass() }} w-md-100 w-fit">
+                <i class="{{ $topic->status->toIcon() }} py-2 py-md-0"></i>
                 <span class="d-none d-md-inline">{{ $topic->status->toPersian() }}</span>
             </span>
         </div>

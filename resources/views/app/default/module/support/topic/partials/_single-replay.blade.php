@@ -19,7 +19,7 @@
                 <a class="btn btn-outline-primary fs-14 mx-3" target="_blank"
                    href="{{ Storage::url($attachment->url) }}">
                     <i class="si-paperclip-r"></i>
-                    <span>دانلود فایل ضمیمه</span>
+                    <span>دانلود {{ $attachment->title }}</span>
                 </a>
             @endif
         </div>
