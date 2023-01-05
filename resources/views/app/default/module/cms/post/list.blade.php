@@ -18,7 +18,7 @@
                         <span class="title">برگه‌ها</span>
                     </div>
                 </a>
-                <a href="#" class="item">
+                <a href="{{ route('cms.content.calendar.list') }}" class="item">
                     <i class="icon si-calendar-note"></i>
                     <div class="text">
                         <span class="title">تقویم محتوا</span>

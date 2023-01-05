@@ -53,6 +53,20 @@ class PostController extends Controller
         return WebResponse::appView('module.cms.post.list', compact('posts', 'postsCount', 'allPostsCount'));
     }
 
+    public function contentCalendar(Request $request)
+    {
+        $posts = (new PostFilter)
+            ->select(['id', 'title', 'slug', 'type', 'author_id', 'status', 'deadline', 'content'])
+            ->search($request->get('s'))
+            ->with([
+                'terms:id,name_fa',
+                'user:id,display_name,email'
+            ])
+            ->latest()
+            ->paginate();
+        return WebResponse::appView('module.cms.content-calendar.list', compact('posts'));
+    }
+
     public function add()
     {
         $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();

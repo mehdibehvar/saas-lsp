@@ -4,6 +4,7 @@ namespace Modules\CMS\Entities;
 
 use App\Utilities\DateTime;
 use App\Utilities\Lang;
+use App\Utilities\StringUtility;
 use Core\Comment\Entities\Comment;
 use Core\Term\Entities\Term;
 use Core\User\Entities\User;
@@ -73,5 +74,10 @@ class Post extends Model
     public function getMainCategoryAttribute()
     {
         return $this->terms->where('pivot.is_main', true)->first() ?? null;
+    }
+
+    public function getPostContentWordCountAttribute(): bool|int|string
+    {
+        return Lang::toPersian(StringUtility::wordCount($this->attributes['content']));
     }
 }
