@@ -1,0 +1,105 @@
+.section-auth{
+    background: white;
+    position: absolute;
+    inset: 0;
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    background: var(--auth-bg);
+    z-index: 1;
+    --before-width: 60%;
+    &:before{
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: var(--before-width);
+        background: var(--auth-bg-over);
+        z-index: -1;
+        transition: all ease-in-out .15s;
+    }
+    &.bg-right{
+        --before-width: 60%;
+    }
+    &.bg-left{
+        --before-width: 40%;
+    }
+    .card{
+        text-align: center;
+        padding: 0;
+        > .header{
+            background: transparent;
+            padding: 0;
+            .input-group > * {
+                width: 50%;
+                max-width: 50%;
+            }
+        }
+        > .content{
+            padding:50px 50px 30px;
+            .icon{
+                font-size: 60px;
+                margin-bottom: 8px;
+            }
+            .title{
+                font-size: 21px;
+                font-weight: 700;
+            }
+            .subtitle{
+                margin: -4px 0 24px;
+                color: var(--secondary-70);
+            }
+            .inputs{
+                display: -webkit-flex;
+                display: flex;
+                justify-content: center;
+                gap: calc(var(--gutter) * .75);
+            }
+        }
+    }
+    .tab-content{
+        &.active{
+            .icon {
+                animation: heartBeat 2s ease-in-out;
+            }
+        }
+    }
+    .hero{
+        display: -webkit-flex;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        height: 100%;
+        color: white;
+        opacity: .15;
+        .icon{
+            font-size: 100px;
+        }
+        .title{
+            font-size: 50px;
+        }
+        .subtitle{
+            font-size: 17px;
+            font-weight: 300;
+        }
+    }
+}
+@keyframes heartBeat {
+    0% {
+        transform: scale(1);
+    }
+    14% {
+        transform: scale(1.3);
+    }
+    28% {
+        transform: scale(1);
+    }
+    42% {
+        transform: scale(1.3);
+    }
+    70% {
+        transform: scale(1);
+    }
+}

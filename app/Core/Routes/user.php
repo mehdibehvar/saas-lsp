@@ -25,3 +25,9 @@ Route::prefix('app/core/auth')->name('auth.')->group(function () {
     Route::get('github-callback', [AuthenticationController::class, 'githubCallback'])->name('github-redirect')->middleware('guest');
     Route::get('linkedin-callback', [AuthenticationController::class, 'linkedinCallback'])->name('linkedin-redirect')->middleware('guest');
 });
+
+Route::prefix('auth')->group(function () {
+    Route::get('first', function () {
+        return app_view('pages.auth.login');
+    })->name('auth.first.login');
+});
