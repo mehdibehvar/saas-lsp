@@ -311,6 +311,16 @@ function FAKER($random)
             "قرارداد موقت",
             "فریلنسر",
         ),
+        "competency_name_fa" => array(
+            "مهارت مذاکره",
+            "مهارت فروش",
+            "مهارت برنامه نویسی"
+        ),
+        "competency_name_en" => array(
+            "Negotiation skills",
+            "selling skill",
+            "Programming skills"
+        ),
         "competency_question" => array(
             "بنظر خودتان بزرگ‌ترین نقاط قوت و ضعف‌تان چیست؟",
             "5 سال آینده خود را در چه موقعیتی می‌بینید؟",
@@ -584,16 +594,16 @@ function routes()
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('accounting-setting')]
         ),
         "پایگاه دانش سازمان" => array(
-            ["icon" => "", "title" => "پایگاه دانش", "url" => route('okb.topic.list')],
+            ["icon" => "si-book-open-r", "title" => "پایگاه دانش", "url" => route('okb.topic.list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('okb.reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('okb.setting')]
         ),
         "منابع انسانی" => array(
             ["icon" => "si-share-r", "title" => "چارت سازمانی", "url" => route('hr.organizational.chart.list')],
             ["icon" => "si-user-r", "title" => "کارکنان", "url" => route('hr.employees.list')],
-            ["icon" => "si-box-r", "title" => "دپارتمان‌ها", "url" => route('hr.department.list')],
+            ["icon" => "si-box-r", "title" => "تیم‌ها", "url" => route('hr.team.list')],
             ["icon" => "si-briefcase-r", "title" => "پوزیشن‌های شغلی", "url" => route('hr.position.list')],
-            ["icon" => "si-award-r", "title" => "مدل شایستگی", "url" => route('hr.competency.list')],
+            ["icon" => "si-award-r", "title" => "شایستگی‌ها", "url" => route('hr.competency.list')],
             ["icon" => "", "title" => "پایگاه استخدامی", "url" => route('hr-recruitment-list')],
             ["icon" => "", "title" => "سیبا", "url" => route('hr-siba-list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('hr-reports')],
