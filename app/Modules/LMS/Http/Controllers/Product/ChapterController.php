@@ -2,35 +2,38 @@
 
 namespace Modules\LMS\Http\Controllers\Product;
 
+use App\Core\User\Facades\UserService;
+use App\Services\ResponseFactory\JsonResponse;
+use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\LMS\Http\Controllers\Front\AuthService;
-use Modules\LMS\Http\Controllers\Front\CouldNotAccessProductItem;
-use Modules\LMS\Http\Controllers\Front\CouldNotFindProductItem;
-use Modules\LMS\Http\Controllers\Front\ProductItem;
-use Modules\LMS\Http\Controllers\Front\ResponseFactory;
+use Modules\LMS\Entities\Product\ProductItem;
+use Modules\LMS\Exceptions\Business\EnrollmentApplicationException;
+use Modules\LMS\Exceptions\Business\ProductItemApplicationException;
 
 class ChapterController extends Controller
 {
-    public function screen(Request $request, string $chapter_id, $item_id = null)
+    public function screen(Request $request, ProductItem $chapter)
     {
-        $user = AuthService::user();
-
-        $chapter = ProductItem::find($chapter_id);
+        $user = UserService::user();
         $items = $chapter->items->sortBy('order');
-        if(is_null($item_id)){
-            $current_item = $items->first();
-        }else{
-            $current_item = ProductItem::find($item_id);
+        $productItemId = $request->get('product_item_id');
+
+        try {
+            $currentItem = !is_null($productItemId) ? $items->first() : ProductItem::find($productItemId);
+
+            if ($currentItem->parent_id != $chapter->id) {
+                throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
+            }
+
+            if (!$currentItem) {
+                throw ProductItemApplicationException::couldNotFindProductItem();
+            }
+
+        } catch (\Exception $exception) {
+            return JsonResponse::forbidden($exception->getMessage());
         }
 
-        if($current_item->parent_id != $chapter_id)
-            throw CouldNotAccessProductItem::causeOfNoEnrollment();
-
-
-        if(!$current_item)
-            throw CouldNotFindProductItem::withId($item_id);
-
-        return ResponseFactory::view('app.product.screen.chapter.index',compact('items', 'chapter','current_item','user'));
+        return WebResponse::appView('app.product.screen.chapter.index', compact('items', 'chapter', 'currentItem', 'user'));
     }
 }
