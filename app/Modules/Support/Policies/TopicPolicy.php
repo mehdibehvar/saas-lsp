@@ -39,4 +39,9 @@ class TopicPolicy
     {
         return AccessResponse::allow();
     }
+
+    public function close(User $user, Topic $topic)
+    {
+        return AccessResponse::allow();
+    }
 }

@@ -3,16 +3,16 @@
 namespace Modules\Support\Entities\Casts;
 
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
-use Modules\Support\Entities\ValueObjects\VoteUsersObject;
+use Modules\Support\Entities\ValueObjects\LikesLogObject;
 use Modules\Support\Exceptions\TopicException;
 
-class VoteUsersCast implements CastsAttributes
+class LikesLogCast implements CastsAttributes
 {
-    public function get($model, $key, $value, $attributes): VoteUsersObject
+    public function get($model, $key, $value, $attributes): LikesLogObject
     {
         $userVotes = json_decode($value, true);
 
-        return new VoteUsersObject(
+        return new LikesLogObject(
             $userVotes['user_votes'] ?? [],
             $userVotes['mentor_votes'] ?? [],
             $userVotes['teacher_votes'] ?? [],
@@ -24,7 +24,7 @@ class VoteUsersCast implements CastsAttributes
      */
     public function set($model, $key, $value, $attributes)
     {
-        if (! $value instanceof VoteUsersObject) {
+        if (! $value instanceof LikesLogObject) {
             throw TopicException::invalidArgument();
         }
 

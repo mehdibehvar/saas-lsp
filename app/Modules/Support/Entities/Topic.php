@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Core\Attachment\Traits\HasAttachment;
 use Modules\Product\Entities\Product;
-use Modules\Support\Entities\Casts\VoteUsersCast;
+use Modules\Support\Entities\Casts\LikesLogCast;
 use Modules\Support\Enums\Subject;
 use Modules\Support\Enums\TopicStatus;
 use Modules\Support\Events\TopicStored;
@@ -24,7 +24,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * @property-read int $id
  * @property int $creator_id
- * @property int $category_id
  * @property Subject $subject
  * @property string $title
  * @property string $content
@@ -33,8 +32,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property TopicStatus $status
  * @property int|null $second
  * @property int $views
- * @property int $votes_sum
- * @property json $vote_users
+ * @property int $likes
+ * @property json $likes_log
  * @property int $reply_count
  * @property bool $is_anonymous
  * @property Carbon|null $updated_at
@@ -71,7 +70,7 @@ class Topic extends Model implements HasAttachmentContract
         'status' => TopicStatus::class,
         'is_anonymous' => 'boolean',
         'subject' => Subject::class,
-        'vote_users' => VoteUsersCast::class,
+        'likes_log' => LikesLogCast::class,
     ];
 
     protected $dates = [
@@ -181,21 +180,19 @@ class Topic extends Model implements HasAttachmentContract
         return Reply::new($this, $replier, $content, $attachment);
     }
 
-    public function resolve(): self
+    public function resolve($reply): self
     {
         $this->status = TopicStatus::RESOLVED;
         $this->resolved_at = Carbon::now();
+        $this->resolved_by = $reply->replier_id;
 
         return $this;
     }
 
-    public function close(): self
+    public function close($user): self
     {
         $this->status = TopicStatus::CLOSED;
-        $latestReply = $this->replies()->latest()->get();
-        if ($latestReply instanceof Reply) {
-            $this->closed_by = $latestReply->replier_id;
-        }
+        $this->closed_by = $user->id;
         $this->closed_at = Carbon::now();
 
         return $this;

@@ -3,7 +3,8 @@
         <span class="title t-title md">{{ $topic->title }}</span>
         <div class="actions">
             <a href="#" class="btn-circle sm si-edit-3-r"></a>
-            <a href="#" class="btn-circle sm si-cross-r"></a>
+            <a href="#" class="btn-circle sm si-cross-r" data-jsc="modal#action-modal"
+               data-modal='{"action":"{{ route('support.topic.delete', $topic->id) }}","backurl":"{{ route('support.topic.list') }}","header":"حذف تاپیک","message":"آیا قصد دارید این تاپیک را حذف کنید؟","btn":"حذف"}'></a>
         </div>
     </div>
     <div class="content">

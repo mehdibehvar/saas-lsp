@@ -40,7 +40,8 @@ return new class extends Migration
             $table->unsignedInteger('second')->nullable();
 
             $table->unsignedInteger('views')->default(0);
-            $table->integer('votes_sum')->default(0);
+            $table->unsignedInteger('likes')->default(0);
+            $table->json('likes_log')->nullable();
             $table->unsignedInteger('reply_count')->default(0);
             $table->tinyInteger('is_anonymous');
 

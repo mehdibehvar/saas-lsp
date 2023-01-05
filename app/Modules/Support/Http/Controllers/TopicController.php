@@ -63,16 +63,13 @@ class TopicController
         if ($topic->exists) {
             $entity = $topic->entity;
         } else {
-            // TODO: fix topic entity relation.
-            //$model = base64_decode($topicValidator->get('entity_type'));
-            //$entity = $model::query()->find($topicValidator->get('entity_id'));
-            $entity = Persona::query()->first();
+            $modelData = config('support.model_map.'.$topicValidator->get('entity_type'));
+            $entity = $modelData['model']::query()->find($topicValidator->get('entity_id'));
             $topic = new Topic;
             $topic->creator()->associate($user);
             $topic->entity()->associate($entity);
         }
 
-        $topic->category_id = $topicValidator->get('category');
         $topic->title = $topicValidator->get('title');
         $topic->content = $topicValidator->get('content');
         $topic->status = TopicStatus::OPENED;
@@ -96,7 +93,15 @@ class TopicController
     {
         $topic->delete();
 
-        return JsonResponse::json("تاپیک $topic->title حذف شد.");
+        return JsonResponse::success("تاپیک $topic->title حذف شد.");
+    }
+
+    public function close(Topic $topic)
+    {
+        $user = UserService::user();
+        $topic->close($user)->save();
+
+        return JsonResponse::success('تاپیک با موفقیت بسته شد.');
     }
 
     public function vote(Topic $topic)

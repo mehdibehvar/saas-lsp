@@ -46,11 +46,11 @@ class ReplyController
         return JsonResponse::success('ذخیره شد. کمی صبر کنید ...');
     }
 
-    public function delete(Topic $topic, Reply $reply): RedirectResponse
+    public function delete(Topic $topic, Reply $reply)
     {
         $reply->delete();
 
-        return WebResponse::redirectSuccess('رپلای حذف شد.');
+        return JsonResponse::success('پاسخ حذف شد.');
     }
 
     public function vote(Topic $topic, Reply $reply)
@@ -65,16 +65,11 @@ class ReplyController
         return response()->json($html);
     }
 
-    public function verify(int $id)
+    public function verify(Topic $topic, Reply $reply)
     {
-        $reply = Reply::query()->findOrFail($id);
         $user = UserService::user();
-
-        if (! $reply->topic->creator->is($user)) {
-            return ResponseFactory::json('فقط به پاسخ تاپیک های خودتان دسترسی دارید!', Response::HTTP_FORBIDDEN);
-        }
         $reply->verify();
 
-        return JsonResponse::success('عملیات با موفقیت انجام شد!');
+        return JsonResponse::success('پاسخ تایید شد.');
     }
 }

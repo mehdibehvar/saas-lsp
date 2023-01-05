@@ -21,27 +21,27 @@ class ReplyPolicy
         return AccessResponse::allow();
     }
 
-    public function create(User $user): AccessResponse
+    public function create(User $user, Topic $topic): AccessResponse
     {
         return AccessResponse::allow();
     }
 
-    public function update(User $user, Reply $reply): AccessResponse
+    public function update(User $user, Topic $topic, Reply $reply): AccessResponse
     {
         return AccessResponse::allow();
     }
 
-    public function delete(User $user, Reply $reply): AccessResponse
+    public function delete(User $user, Topic $topic, Reply $reply): AccessResponse
     {
         return AccessResponse::allow();
     }
 
-    public function verify(User $user, Reply $reply)
+    public function verify(User $user, Topic $topic, Reply $reply)
     {
         return AccessResponse::allow();
     }
 
-    public function vote(User $user, Reply $reply)
+    public function vote(User $user, Topic $topic, Reply $reply)
     {
         return AccessResponse::allow();
     }

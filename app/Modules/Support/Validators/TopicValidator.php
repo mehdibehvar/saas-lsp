@@ -12,8 +12,8 @@ class TopicValidator extends EntityValidator
     {
         // TODO: fix TopicValidator.
         return [
-            //'entity_id' => 'required|numeric',
-            //'entity_type' => 'required|string',
+            'entity_id' => 'required|numeric',
+            'entity_type' => 'required|string',
             'title' => 'required|min:10|max:255',
             'content' => 'required|min:30',
             'attachment' => 'nullable',
@@ -23,23 +23,23 @@ class TopicValidator extends EntityValidator
         ];
     }
 
-/*    public function hasCustomError(): bool
+    public function hasCustomError(): bool
     {
-        $model = base64_decode($this->get('entity_type'));
-        if (! class_exists($model) || ! method_exists($model, 'query')) {
+        $modelData = config('support.model_map.'.$this->get('entity_type'));
+        if (! isset($modelData['model']) || ! class_exists($modelData['model']) || ! method_exists($modelData['model'], 'query')) {
             $this->setError('اطلاعات ارسال صحیح نمی باشد، لطفا مجددا تلاش کنید.');
 
             return true;
         }
-        $entity = $model::query()->find($this->get('entity_id'));
+        $entity = $modelData['model']::query()->find($this->get('entity_id'));
         if (! $entity) {
             $this->setError('اطلاعات ارسال صحیح نمی باشد، لطفا مجددا تلاش کنید.');
 
             return true;
         }
 
-        return true;
-    }*/
+        return false;
+    }
 
     public function messages(): array
     {

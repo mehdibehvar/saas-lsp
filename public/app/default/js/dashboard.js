@@ -8,62 +8,6 @@ $(navbar_search_input).focus(function (){
    navbar_search.addClass('focus');
 });
 
-// Request ajax without form
-$(document).on('click', '[data-jsc=ajax-request]', function (e) {
-    e.preventDefault();
-
-    const tag = $(this),
-        data = JSON.parse(tag.attr('data-ajax')),
-        target = $(tag).closest(data.selector),
-        route = data.route,
-        method = data.method ?? 'post';
-
-    if (data.confirm === 1) {
-        if (!confirm('آیا از انجام این مورد مطمئن هستید؟')) {
-            return false;
-        }
-    }
-
-    if (data.action === 'replace') {
-        if (target.length === 0) {
-            alert('سلکتور تنظیم شده ' + data.selector + ' صحیح نمی باشد.')
-            return false
-        }
-        target.css('opacity', 0.5)
-    } else {
-        // alert('در حال ارسال ...')
-        tag.css('opacity', 0.5)
-    }
-
-    $.ajax({
-        url: route,
-        data: data,
-        method: method,
-        success: function (response) {
-            if (data.action === 'replace') {
-                target.css('opacity', 1).html(response);
-                return;
-            }
-            alert(response.message)
-            if (data.action === 'refresh' && response.success) {
-                setTimeout(function () {
-                    location.reload()
-                }, 700)
-            }
-            tag.css('opacity', 1)
-        },
-        error: function (response) {
-            target.css('opacity', 1);
-            tag.css('opacity', 1);
-            if (data.action == 'replace') {
-                alert('خطایی در دریافت و رندر اطلاعات رخ داده است');
-                return;
-            }
-            alert(response.responseJSON.message);
-        }
-    })
-});
-
 $('.dropdown').click(function (){
    $(this).toggleClass('show');
 });

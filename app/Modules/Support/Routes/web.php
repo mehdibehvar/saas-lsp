@@ -34,6 +34,10 @@ Route::prefix('app/support/topic')
             ->can('delete', 'topic')
             ->name('delete');
 
+        Route::post('{topic}/close', [TopicController::class, 'close'])
+            ->can('close', 'topic')
+            ->name('close');
+
         Route::post('{topic}/vote', [TopicController::class, 'vote'])
             ->can('vote', 'topic')
             ->name('vote');
@@ -53,22 +57,22 @@ Route::prefix('app/support/topic/{topic}')
     ->name('support.topic.')
     ->group(function () {
         Route::post('reply', [ReplyController::class, 'reply'])
-            ->can('create', Reply::class)
+            ->can('create', Reply::class.',topic')
             ->name('reply');
 
         Route::post('{reply}/edit', [ReplyController::class, 'update'])
-            ->can('update', 'reply')
+            ->can('update', Reply::class.',topic,reply')
             ->name('reply.update');
 
         Route::post('{reply}/delete', [ReplyController::class, 'delete'])
-            ->can('delete', 'reply')
+            ->can('delete', Reply::class.',topic,reply')
             ->name('reply.delete');
 
         Route::post('{reply}/verify', [ReplyController::class, 'verify'])
-            ->can('verify', 'reply')
+            ->can('verify', Reply::class.',topic,reply')
             ->name('reply.verify');
 
         Route::post('{reply}/vote', [ReplyController::class, 'vote'])
-            ->can('vote', 'reply')
+            ->can('vote', Reply::class.',topic,reply')
             ->name('reply.vote');
     });

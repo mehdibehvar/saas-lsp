@@ -9,14 +9,14 @@ class StoreRate
 {
     public static function rate(User $user, Model $entity)
     {
-        if (in_array($user->id, $entity->vote_users->allIds())) {
-            $entity->votes_sum--;
-            if (($key = array_search($user->id, $entity->vote_users->user_votes)) !== false) {
-                unset($entity->vote_users->user_votes[$key]);
+        if (in_array($user->id, $entity->likes_log->allIds())) {
+            $entity->likes--;
+            if (($key = array_search($user->id, $entity->likes_log->user_votes)) !== false) {
+                unset($entity->likes_log->user_votes[$key]);
             }
         }else {
-            $entity->votes_sum++;
-            $entity->vote_users->user_votes[] = $user->id;
+            $entity->likes++;
+            $entity->likes_log->user_votes[] = $user->id;
         }
         $entity->save();
     }

@@ -4,8 +4,8 @@ namespace Modules\Support\Entities;
 
 use Core\Attachment\Entities\Attachment;
 use Core\Attachment\Traits\HasAttachment;
-use Modules\Support\Entities\Casts\VoteUsersCast;
-use Modules\Support\Entities\ValueObjects\VoteUsersObject;
+use Modules\Support\Entities\Casts\LikesLogCast;
+use Modules\Support\Entities\ValueObjects\LikesLogObject;
 use Modules\Support\Events\TopicReplied;
 use Modules\Support\Events\TopicVerified;
 use Modules\Support\Exceptions\ReplyException;
@@ -22,9 +22,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $topic_id
  * @property string content
  * @property bool is_verified
- * @property int rate
- * @property int $votes_sum
- * @property VoteUsersObject $vote_users
+ * @property int $likes
+ * @property LikesLogObject $likesLog
  * @property Carbon|null deleted_at
  * @property Carbon replied_at
  *
@@ -40,7 +39,7 @@ class Reply extends Model
 
     protected $guarded = ['id'];
     protected $casts = [
-        'vote_users' => VoteUsersCast::class,
+        'likes_log' => LikesLogCast::class,
     ];
 
     public static function new(Topic $topic, User $replier, string $content, ?Attachment $attachment = null): Reply
@@ -72,7 +71,7 @@ class Reply extends Model
         if ($this->topic->replies()->verified()->exists()) {
             throw ReplyVerificationException::alreadyVerified();
         }
-        $this->is_verified = true;
+        $this->is_verified = 1;
         $this->save();
 
         event(new TopicVerified($this, $this->replier));

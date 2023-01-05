@@ -29,7 +29,7 @@ class TopicsFilter extends EntityFilter
                 $query->where('status', (int) $status);
             })
             ->when(! $status, function (Builder $query) {
-                $query->whereIn('status', [TopicStatus::OPENED, TopicStatus::OWNER_REPLIED, TopicStatus::OTHERS_REPLIED]);
+                $query->whereIn('status', [TopicStatus::OPENED, TopicStatus::OWNER_REPLIED, TopicStatus::OTHERS_REPLIED, TopicStatus::RESOLVED, TopicStatus::CLOSED]);
             });
 
         return $this;

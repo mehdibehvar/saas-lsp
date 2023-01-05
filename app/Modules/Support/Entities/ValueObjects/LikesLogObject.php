@@ -4,7 +4,7 @@ namespace Modules\Support\Entities\ValueObjects;
 
 use Core\User\Entities\User;
 
-class VoteUsersObject
+class LikesLogObject
 {
     private static int $maxUsers = 5;
 

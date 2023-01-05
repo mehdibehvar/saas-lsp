@@ -26,6 +26,7 @@
         </section>
         @relativeInclude('partials._single-sticky-section')
     </div>
+    @include('AppComponent::action-modal')
     <style>
         .upload-progress {
             width: 100%;

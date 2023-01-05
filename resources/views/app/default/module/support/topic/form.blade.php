@@ -15,6 +15,8 @@
                   data-after-success="refresh" data-jsc="ajax-form"
                   action="{{ route('support.topic.store') }}">
                 @csrf
+                <input type="hidden" name="entity_type" value="personas">
+                <input type="hidden" name="entity_id" value="1">
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                 <input type="hidden" name="backurl" value="{{ route('support.topic.list') }}">
 
@@ -36,16 +38,6 @@
                                             value="{{ \Modules\Support\Enums\Subject::QUESTION->value }}">{{ \Modules\Support\Enums\Subject::QUESTION->name }}</option>
                                         <option
                                             value="{{ \Modules\Support\Enums\Subject::TIP->value }}">{{ \Modules\Support\Enums\Subject::TIP->name }}</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-12">
-                                <div class="input-group">
-                                    <label>دسته بندی</label>
-                                    <select name="category" id="category">
-                                        <option value="">انتخاب کنید ...</option>
-                                        <option value="1">test</option>
-                                        <option value="2">test2</option>
                                     </select>
                                 </div>
                             </div>
