@@ -28,12 +28,8 @@ class PersonaAnswers implements CastsAttributes
         }
 
         return json_encode([
-                               'persona' => [
-                                   'answers' => $value->personaAnswers,
-                               ],
-                               'mbti' => [
-                                   'answers' => $value->mbtiAnswers,
-                               ],
+                               'persona' => ['answers' => $value->personaAnswers],
+                               'mbti' => ['answers' => $value->mbtiAnswers],
                            ], JSON_UNESCAPED_UNICODE);
     }
 }

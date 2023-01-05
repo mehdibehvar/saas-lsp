@@ -30,8 +30,8 @@ return new class extends Migration
 
             $table->text('content');
             $table->unsignedTinyInteger('is_verified')->default(0);
-            $table->unsignedTinyInteger('rate')->nullable();
-            $table->integer('votes_sum')->default(0);
+            $table->unsignedInteger('likes')->default(0);
+            $table->json('likes_log')->nullable();
 
             $table->timestamp('replied_at')->nullable();
             $table->softDeletes();

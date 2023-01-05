@@ -98,6 +98,17 @@ abstract class EntityValidator
         return $data;
     }
 
+    public function except(array $keys): array
+    {
+        foreach ($keys as $key) {
+            if (isset($this->requestData[$key])) {
+                unset($this->requestData[$key]);
+            }
+        }
+
+        return $this->requestData;
+    }
+
     public function errors(): array
     {
         return $this->errors;

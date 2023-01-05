@@ -11,6 +11,8 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\BPM\Entities\Workflow\Workflow;
 use Modules\BPM\Entities\Workflow\WorkflowState;
+use Modules\BPM\Enums\ChartEntities;
+use Modules\BPM\Enums\ReportType;
 use Modules\BPM\Enums\WorkflowStateActionType;
 use Modules\BPM\Enums\WorkflowStateEventSendTo;
 use Modules\BPM\Enums\WorkflowStateEventType;
@@ -18,7 +20,6 @@ use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use Modules\BPM\Http\Filters\WorkflowsFilter;
 use Modules\BPM\Validators\Workflow\VarValidator;
 use Modules\BPM\Validators\Workflow\CreateActionValidator;
-use Modules\BPM\Validators\Workflow\CreateWorkflowStateValidator;
 use Modules\BPM\Validators\Workflow\CreateWorkflowValidator;
 
 class WorkflowController extends Controller
@@ -41,25 +42,39 @@ class WorkflowController extends Controller
         return WebResponse::appView('module.bpm.workflow.form-add', compact('roles'));
     }
 
-    public function save(Request $request)
+    public function createOrUpdate(Request $request)
     {
         $createWorkflowValidator = CreateWorkflowValidator::validateOrFail($request->all());
 
         $timeout = is_null($createWorkflowValidator->get('timeout')) ?: $createWorkflowValidator->get('timeout') * 3600;
-        $createdWorkflow = Workflow::create([
+
+        $data = [
             'name_fa' => $createWorkflowValidator->get('name_fa'),
             'name_en' => $createWorkflowValidator->get('name_en'),
             'allowed_roles' => json_encode($createWorkflowValidator->get('allowed_roles')),
             'allowed_initiators' => json_encode($createWorkflowValidator->get('allowed_initiators')),
             'created_by' => UserService::userId(),
             'timeout' => $timeout,
-        ]);
+        ];
 
-        if (!$createdWorkflow) {
-            return JsonResponse::unprocessableEntity('فرایند ایجاد نشد');
+        $workflow = Workflow::findByName($data['name_en'], $data['name_fa']);
+        $responseMsg = '';
+
+        if ($request->isMethod('post') and !$workflow) {
+            $workflow = Workflow::create($data);
+            $responseMsg = 'فرایند ایجاد شد';
+        } elseif ($request->isMethod('put') and $workflow) {
+            $workflow->update($data);
+            $responseMsg = 'فرایند بروزرسانی شد';
         }
 
-        return JsonResponse::success('فرایند ایجاد شد');
+        foreach ((array)$createWorkflowValidator->get('failure_reason') as $failureReason) {
+            $workflow->addFailureReason($failureReason);
+        }
+
+        $workflow->save();
+
+        return JsonResponse::success($responseMsg);
     }
 
     public function editForm(Request $request, Workflow $workflow)
@@ -70,6 +85,8 @@ class WorkflowController extends Controller
         $workflowStateEventsType = WorkflowStateEventType::cases();
         $workflowStateActionsType = WorkflowStateActionType::cases();
         $workflowStateEventSendTo = WorkflowStateEventSendTo::cases();
+        $reportTypes = ReportType::cases();
+        $chartEntities = ChartEntities::cases();
 
         $notificationTemplates = NotificationTemplate::all();
 
@@ -80,7 +97,10 @@ class WorkflowController extends Controller
                 'workflowStateEventsType',
                 'workflowStateActionsType',
                 'workflowStateEventSendTo',
-                'notificationTemplates')
+                'notificationTemplates',
+                'reportTypes',
+                'chartEntities'
+            )
         );
     }
 

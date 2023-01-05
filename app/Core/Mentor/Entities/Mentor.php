@@ -29,8 +29,6 @@ use Core\Mentor\Enums\Level;
  */
 class Mentor extends Model
 {
-    protected $connection = 'default';
-
     protected $guarded = ['id'];
 
     protected $casts = [

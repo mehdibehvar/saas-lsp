@@ -1,5 +1,5 @@
 @extends('app.default.layout.base')
-@section('title', 'پشتیبانی | '.FAKER('question'))
+@section('title', 'پشتیبانی | '.$topic->title)
 @section('content')
     <div class="dash-content p-stable">
         <section class="parent pb-5">
@@ -16,7 +16,9 @@
                 </div>
             </div>
             @relativeInclude('partials._single-replay')
-            @relativeInclude('partials._single-timeline')
+            @foreach($topic->replies as $reply)
+                @relativeInclude('partials._single-timeline')
+            @endforeach
             <div class="line-separator transparent pe-md-5 me-lg-4 me-md-2" id="form">
                 ارسال پاسخ جدید
             </div>
@@ -24,7 +26,35 @@
         </section>
         @relativeInclude('partials._single-sticky-section')
     </div>
+    @include('AppComponent::action-modal')
+    <style>
+        .upload-progress {
+            width: 100%;
+            position: absolute;
+            height: 46px;
+            background-color: #fff;
+        }
+
+        .upload-progress .progress-percent {
+            position: absolute;
+            width: 100%;
+            height: 46px;
+            text-align: center;
+            line-height: 46px;
+            z-index: 9;
+        }
+
+        .upload-progress .progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 46px;
+        }
+
+    </style>
 @endsection
 @section('footer')
     @include('AppScript::quill-editor-multiple')
+    <script src="{{ app_asset_url('js/jss.js') }}"></script>
 @endsection

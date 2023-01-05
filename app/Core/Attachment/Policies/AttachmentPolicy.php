@@ -2,9 +2,9 @@
 
 namespace App\Core\Attachment\Policies;
 
-
 use App\Services\ResponseFactory\AccessResponse;
 use Core\Attachment\Entities\Attachment;
+use Core\User\Entities\User;
 
 // TODO: develop PersonaPolicies.
 class AttachmentPolicy

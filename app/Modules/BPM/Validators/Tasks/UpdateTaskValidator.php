@@ -17,6 +17,7 @@ class UpdateTaskValidator extends EntityValidator
             'full_name' => 'required',
             'mobile' => 'required|mobile|unique:users,mobile,' . $this->requestData['user_id'],
             'email' => 'required|email|unique:users,email,' . $this->requestData['user_id'],
+            'description' => 'nullable|string',
         ];
     }
 

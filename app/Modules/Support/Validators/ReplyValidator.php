@@ -12,26 +12,8 @@ class ReplyValidator extends EntityValidator
     {
         return [
             'content' => 'required|min:10',
-            'attachment' => 'nullable|file|max:512',
+            'attachment' => 'nullable',
         ];
-    }
-
-    public function hasCustomError(): bool
-    {
-        if (! request()->routeIs('topics.replies.update')) {
-            return false;
-        }
-
-        $user = UserService::user();
-        $reply = Reply::query()->find(request()->route('id'));
-
-        if (! $reply->canEditBy($user)) {
-            $this->setError('اجازه ویرایش این محتوا را ندارید');
-
-            return true;
-        }
-
-        return false;
     }
 
     public function messages(): array

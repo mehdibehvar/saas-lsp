@@ -10234,9 +10234,11 @@ a.badge {
     .card.text-pattern.purple {
       --bg: 158, 120, 255; }
     .card.text-pattern.primary {
-      --bg: 120, 194, 255; }
+      --bg: 104, 180, 246; }
     .card.text-pattern.warning {
-      --bg: 255, 201, 120; }
+      --bg: 236, 182, 105; }
+    .card.text-pattern.success {
+      --bg: 127, 203, 89; }
 
 .tab-content:not(.active) {
   display: none !important; }
@@ -10273,7 +10275,8 @@ a.badge {
       display: -webkit-flex;
       display: flex;
       align-items: center;
-      overflow: auto;
+      overflow-x: clip;
+      overflow-y: visible;
       -ms-overflow-style: none;
       scrollbar-width: none;
       flex: 1 1 auto;
@@ -10438,7 +10441,7 @@ a.badge {
   .list-row > .footer {
     display: none;
     gap: 12px;
-    padding: 0 var(--gutter) var(--gutter); }
+    padding: 0 calc(var(--gutter) * 1.5) calc(var(--gutter) * 1.5); }
     .list-row > .footer.active {
       display: -webkit-flex;
       display: flex;
@@ -11899,6 +11902,9 @@ table {
   left: 50%;
   transform: translateX(-50%); }
 
+.tooltip-parent {
+  position: relative; }
+
 .tooltip-parent:hover [class^="tooltip-"], .tooltip-parent:hover [class*=" tooltip-"], [class^="tooltip-"].active, [class*=" tooltip-"].active {
   --tooltip-y: 100%;
   visibility: visible;
@@ -11907,8 +11913,9 @@ table {
 [class^="tooltip-"]:not(.tooltip-parent), [class*=" tooltip-"]:not(.tooltip-parent) {
   position: absolute;
   padding: 8px 16px 10px;
-  border-radius: 4px;
-  background: var(--secondary);
+  border-radius: 4px !important;
+  --bg: var(--secondary);
+  background: var(--bg);
   color: white;
   z-index: 1000000000000000000;
   line-height: 26px;
@@ -11918,37 +11925,34 @@ table {
   display: flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 0 44px rgba(0, 0, 0, 0.3), 0 0 15px rgba(0, 0, 0, 0.3);
   transition: all ease-in-out .15s;
   --tooltip-x: 0;
   --tooltip-y: calc(100% - 12px);
   visibility: hidden;
   opacity: 0;
   width: max-content;
-  max-width: 100%; }
+  max-width: 100%;
+  min-width: max-content; }
   [class^="tooltip-"]:not(.tooltip-parent) i, [class*=" tooltip-"]:not(.tooltip-parent) i {
     font-size: 24px; }
   [class^="tooltip-"]:not(.tooltip-parent):before, [class*=" tooltip-"]:not(.tooltip-parent):before {
+    border-radius: 4px !important;
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: 0 0 44px var(--bg), 0 0 15px var(--bg);
+    opacity: .5; }
+  [class^="tooltip-"]:not(.tooltip-parent):after, [class*=" tooltip-"]:not(.tooltip-parent):after {
     width: 0;
     height: 0;
     border-style: solid;
     border-width: 10px 10px 0 10px;
-    border-color: var(--secondary) transparent transparent transparent;
+    border-color: var(--bg) transparent transparent transparent;
     position: absolute;
     content: '';
     bottom: -10px;
     left: 50%;
     transform: translateX(-50%); }
-  [class^="tooltip-"]:not(.tooltip-parent).success, [class*=" tooltip-"]:not(.tooltip-parent).success {
-    background: var(--success);
-    box-shadow: 0 0 44px rgba(43, 196, 138, 0.3), 0 0 15px rgba(43, 196, 138, 0.3); }
-    [class^="tooltip-"]:not(.tooltip-parent).success:before, [class*=" tooltip-"]:not(.tooltip-parent).success:before {
-      border-color: var(--success) transparent transparent transparent; }
-  [class^="tooltip-"]:not(.tooltip-parent).danger, [class*=" tooltip-"]:not(.tooltip-parent).danger {
-    background: var(--danger);
-    box-shadow: 0 0 44px rgba(251, 82, 82, 0.3), 0 0 15px rgba(251, 82, 82, 0.3); }
-    [class^="tooltip-"]:not(.tooltip-parent).danger:before, [class*=" tooltip-"]:not(.tooltip-parent).danger:before {
-      border-color: var(--danger) transparent transparent transparent; }
 
 .tooltip-top-right {
   right: var(--tooltip-x);
@@ -11975,7 +11979,7 @@ table {
   top: -10px;
   transform: translateX(-50%) rotate(180deg) !important; }
 
-#tree {
+#balkan-org-chart {
   width: 100%;
   height: 100%; }
 
@@ -11984,6 +11988,87 @@ table {
 
 .chart-menu {
   text-align: right !important; }
+
+.boc-light .boc-chart-menu [data-item] {
+  font: 14px/28px 'iransansxv', tahoma !important; }
+.boc-light .boc-form-field label {
+  top: 10px !important;
+  font: 15px/28px 'iransansxv', tahoma !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important; }
+  .boc-light .boc-form-field label.focused:not(.hasval) {
+    opacity: 0;
+    top: -5px !important;
+    font: 12px/28px 'iransansxv', tahoma !important; }
+.boc-light .boc-form-field input {
+  font: 15px/28px 'iransansxv', tahoma !important; }
+.boc-light .boc-filter-menu fieldset label {
+  font: 14px/28px 'iransansxv', tahoma !important; }
+.boc-light .boc-filter-menu fieldset > * {
+  display: -webkit-flex;
+  display: flex;
+  align-items: start;
+  gap: 8px; }
+  .boc-light .boc-filter-menu fieldset > * input {
+    position: relative;
+    top: 7px; }
+.boc-light hr {
+  margin: 6.5px 0; }
+.boc-light .boc-input > label.hasval {
+  top: 0 !important;
+  padding: 0 var(--gutter) 0 var(--gutter) !important; }
+.boc-light .boc-input > label.hasval + input {
+  padding: 30px var(--gutter) 4px var(--gutter) !important;
+  height: fit-content !important; }
+
+[dir="rtl"] .boc-link-boc-button {
+  text-decoration: none !important;
+  left: 20px !important;
+  top: 11px !important;
+  font-size: 16px !important; }
+
+.boc-light .boc-search [data-search-item-id] td {
+  font-family: 'iransansxv', tahoma !important;
+  background-color: transparent !important; }
+.boc-light .boc-search [data-search-item-id]:hover {
+  background-color: var(--secondary-5) !important;
+  color: #333 !important; }
+
+.boc-search-text-td b {
+  font-size: 15px;
+  font-weight: 420 !important; }
+
+.boc-edit-form {
+  height: fit-content !important;
+  box-shadow: rgba(0, 0, 0, 0.2) 0 0 6px, rgba(0, 0, 0, 0.19) 0 0 20px !important;
+  border-radius: var(--radius) !important;
+  right: calc(var(--gutter) * 1.5) !important;
+  top: calc(var(--gutter) * 1.5) !important; }
+
+.boc-edit-form-header {
+  background-color: var(--primary) !important;
+  border-radius: var(--radius) !important;
+  height: 100px !important; }
+
+.boc-img-button {
+  background-color: var(--primary) !important; }
+
+.boc-edit-form-avatar {
+  width: 100px !important;
+  height: 100px !important;
+  top: 20px !important; }
+
+.boc-toolbar-container {
+  bottom: 15px !important; }
+  .boc-toolbar-container svg {
+    box-shadow: none !important;
+    border: none !important; }
+
+.boc-light .boc-toolbar-container svg > line {
+  display: none !important; }
+
+.boc-light > svg {
+  padding-top: 80px; }
 
 .section-cta, .section-cta * {
   display: -webkit-inline-flex;

@@ -110,6 +110,7 @@ class TaskController extends Controller
                 'full_name' => $updateTaskValidator->get('full_name'),
                 'mobile' => $updateTaskValidator->get('mobile'),
                 'email' => $updateTaskValidator->get('email'),
+                'description' => $updateTaskValidator->get('description'),
             ]);
 
             if (!$updatedTask) {
@@ -176,6 +177,12 @@ class TaskController extends Controller
         $task->runTaskWorkflowStateActions();
 
         $task->current_state_deadline = $workflowState->timeout;
+        $task->addSwitchStateLog([
+            'source_id' => $task->workflow_state_id,
+            'to_id' => $workflowState->id,
+            'next_state_timeout' => Carbon::now()->addSeconds($workflowState->timeout)->format('Y-m-d H:i:s'),
+        ]);
+
         $task->save();
 
         //If there is any actions after changing to new workflow state
