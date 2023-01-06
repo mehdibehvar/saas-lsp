@@ -113,7 +113,7 @@ class TopicController
         return JsonResponse::success('تاپیک با موفقیت بسته شد.');
     }
 
-    public function vote(Topic $topic)
+    public function like(Topic $topic)
     {
         $user = UserService::user();
         StoreRate::rate($user, $topic);

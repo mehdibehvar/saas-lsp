@@ -1,7 +1,7 @@
 @php
     $route = $entity instanceof \Modules\Support\Entities\Topic
-        ? route('support.topic.vote', $entity->id)
-        : route('support.topic.reply.vote', ['topic' => $topic->id, 'reply' => $entity->id])
+        ? route('support.topic.like', $entity->id)
+        : route('support.topic.reply.like', ['topic' => $topic->id, 'reply' => $entity->id])
 @endphp
 <div class="like-btn {{ in_array(auth()->id(), $entity->likes_log->allIds()) ? 'active' : '' }}" data-jsc="ajax-request" data-ajax='{"route":"{{ $route }}","_token":"{{ csrf_token() }}","action":"replace","selector":".vote-box"}'>
     <i class="icon si-heart"></i>
