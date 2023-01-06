@@ -2,6 +2,7 @@
 
 namespace Core\Seo\Http\Controllers;
 
+use App\Services\ResponseFactory\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -23,6 +24,7 @@ class SeoController extends Controller
         $entity_id = $request->get('ei');
         $seo = json_encode($request->get('seo'));
         $data = DB::table($entity_type)->where('id', $entity_id)->update(['seo' => $seo]);
-        dd($data);
+
+        return JsonResponse::successfullyCreated('سئو با موفقت بروز شد!');
     }
 }

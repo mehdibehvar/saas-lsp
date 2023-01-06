@@ -15,6 +15,8 @@ Route::prefix('app/cms/post')->name('cms.post.')->group(function () {
     Route::get('{post}/edit', [PostController::class, 'edit'])->name('edit');
 
     Route::post('{post}/update', [PostController::class, 'update'])->name('update');
+
+    Route::post('{post}/partialUpdate', [PostController::class, 'partialUpdate'])->name('partial.update');
 });
 
 Route::prefix('app/cms')->name('cms.')->group(function () {

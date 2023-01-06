@@ -8,6 +8,7 @@ use App\Utilities\StringUtility;
 use Core\Comment\Entities\Comment;
 use Core\Term\Entities\Term;
 use Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Casts\AsCollection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -22,6 +23,22 @@ class Post extends Model
     protected $guarded = [];
     protected $casts = [
         'seo' => 'array'
+    ];
+    protected $fillable = [
+        'slug',
+        'type',
+        'author_id',
+        'title',
+        'content',
+        'thumbnail',
+        'seo',
+        'media',
+        'meta',
+        'properties',
+        'status',
+        'note',
+        'deadline',
+        'persona_ids',
     ];
 
     protected static function newFactory()
