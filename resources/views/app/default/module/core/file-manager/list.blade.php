@@ -84,3 +84,7 @@
         </section>
     </div>
 @endsection
+
+@section('modals')
+    @include('AppComponent::action-modal')
+@endsection
