@@ -2,29 +2,42 @@
 <div class="replay timeline {{ $reply->is_verified ? 'verified' : '' }}">
     <div class="header">
         <div class="actions">
-            <a href="#" class="btn-circle sm si-check-r" title="راهکار" data-jsc="modal#action-modal"
-               data-modal='{"action":"{{ route('support.topic.reply.verify', ['topic' => $topic->id, 'reply' => $reply->id]) }}","header":"تایید پاسخ","message":"آیا این پاسخ مفید بود؟","btn":"تایید"}'></a>
             <a href="#" class="btn-circle sm si-edit-3-r"></a>
             <a href="#" class="btn-circle sm si-cross-r" title="حذف" data-jsc="modal#action-modal"
                data-modal='{"action":"{{ route('support.topic.reply.delete', ['topic' => $topic->id, 'reply' => $reply->id]) }}","header":"حذف پاسخ","message":"آیا قصد دارید این پاسخ را حذف کنید؟","btn":"حذف"}'></a>
         </div>
     </div>
-    <div class="content">{!! $reply->content !!}</div>
-    <div class="row justify-content-between align-items-end">
-        <div class="col-xl-7 col-6 d-inline-flex align-items-center">
-            <div class="vote-box  d-inline-flex align-items-center">
-                @relativeInclude('_single-votes', ['entity' => $reply])
-            </div>
-            @if(($attachment = $reply->attachments->first()))
-                <a class="btn btn-outline-primary fs-14 mx-3" target="_blank"
+    <div class="content">
+        {!! $reply->content !!}
+        @if(($attachment = $reply->attachments->first()))
+            <div class="mt-3">
+                <a class="btn btn-outline-primary fs-14" target="_blank"
                    href="{{ Storage::url($attachment->url) }}">
                     <i class="si-paperclip-r"></i>
-                    <span>دانلود فایل ضمیمه</span>
+                    <span>دانلود {{ $attachment->title }}</span>
                 </a>
-            @endif
+            </div>
+        @endif
+    </div>
+    <div class="row justify-content-between align-items-center">
+        @if(! $topic->isResolved())
+            <div class="col-12">
+                <div class="col-xl-6 col-lg-9 col-md-6 col-sm-8 col-12">
+                    <div class="alert bg-success flex-wrap flex-sm-nowrap">
+                        <i class="icon si-question d-none d-sm-inline"></i>
+                        <span class="fs-14">این پاسخ مشکلت رو حل کرد ؟</span>
+                        <button class="sm action-start w-100 w-sm-fit" data-jsc="modal#action-modal"
+                                data-modal='{"action":"{{ route('support.topic.reply.verify', ['topic' => $topic->id, 'reply' => $reply->id]) }}","header":"تایید پاسخ","message":"این پاسخ مشکلت رو حل کرد ؟","btn":"تایید"}'>
+                            بله
+                        </button>
+                    </div>
+                </div>
+            </div>
+        @endif
+        <div class="col-xl-8 col-6 d-inline-flex align-items-center vote-box">
+            @relativeInclude('_single-votes', ['entity' => $reply])
         </div>
-
-        <div class="col-lg-4 col-5 me-auto">
+        <div class="col-xl-4 col-6 me-auto">
             <div class="badge-info">
                 <div class="avatar">
                     <img class="avatar" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}">
