@@ -15,17 +15,17 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 
 /**
- * @property int id
- * @property AttachmentType type
- * @property string title
- * @property string stream_service
- * @property string stream_id
- * @property string url
- * @property int size
- * @property int duration
- * @property int created_by
- * @property Carbon created_at
- * @property Carbon deleted_at
+ * @property int $id
+ * @property AttachmentType $type
+ * @property string $title
+ * @property string $stream_service
+ * @property string $stream_id
+ * @property string $url
+ * @property int $size
+ * @property int $duration
+ * @property int $created_by
+ * @property Carbon $created_at
+ * @property Carbon $deleted_at
  */
 class Attachment extends Model
 {
@@ -37,7 +37,6 @@ class Attachment extends Model
         'type' => AttachmentType::class,
     ];
 
-    // TODO: remove default user id.
     public static function createOrUpdate(?array $data, $title, ?self $attachment = null)
     {
         if (! $data) {
@@ -52,7 +51,7 @@ class Attachment extends Model
         $object->stream_service = $data['stream_service'];
         $object->stream_id = $data['stream_id'];
         $object->type = AttachmentType::getTypeByName(strtoupper($data['type']));
-        $object->created_by = $data['user_id'] ?? (auth()->id() ?? 1);
+        $object->created_by = $data['user_id'] ?? auth()->id();
         $object->save();
 
         return $object;
