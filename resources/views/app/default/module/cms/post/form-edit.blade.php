@@ -477,7 +477,7 @@
             <section class="collapse collapsed">
                 <div class="header">
                     <span class="title">راهنمای نویسنده</span>
-                    <button class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"></button>
+                    <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent" onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                 </div>
                 <div class="content collapse-content">
                     <p class="padding-x t-subtitle lh-1-75">{{ $post->note }}</p>
@@ -486,7 +486,7 @@
             <section class="collapse">
                 <div class="header">
                     <span class="title">نوع مقاله</span>
-                    <button class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"></button>
+                    <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent" onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                 </div>
                 <div class="content collapse-content">
                     <div class="list hoverable-list p-sm">
@@ -504,7 +504,7 @@
             <section class="collapse">
                 <div class="header">
                     <span class="title">دسته‌بندی</span>
-                    <button class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"></button>
+                    <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent" onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                 </div>
                 <div class="content collapse-content">
                     <div action="" class="padding-x mb-2 mb-sm-4">
@@ -524,7 +524,7 @@
             <section class="collapse">
                 <div class="header">
                     <span class="title">برچسب‌ها</span>
-                    <button class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"></button>
+                    <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent" onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                 </div>
                 <div class="content collapse-content padding-x padding-bottom">
                     <div class="input-group">
@@ -540,7 +540,7 @@
             <section class="collapse">
                 <div class="header">
                     <span class="title">تصویر شاخص</span>
-                    <button class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"></button>
+                    <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent" onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                 </div>
                 <div class="content collapse-content padding-x padding-bottom">
                     <label class="btn sm w-100" for="file-thumbnail">

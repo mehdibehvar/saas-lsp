@@ -41,21 +41,47 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label class="min-w-fit">آیکن</label>
-                                    <select name="meta['icon']" class="select-js-icon">
-                                        @for($i=0;$i<10;$i++)
-                                            <option value="{{ rand(1,100000) }}">{{ FAKER('course_icon') }}</option>
-                                        @endfor
-                                    </select>
+                                    <div class="dropdown select show">
+                                        <input type="text" placeholder="انتخاب کنید ...">
+                                        <ul class="menu">
+                                            @for($i=0;$i<10;$i++)
+                                                <label>
+                                                    <input type="radio" name="meta['icon']">
+                                                    <i class="{{ FAKER('course_icon') }}"></i>{{ FAKER('course_icon') }}
+                                                </label>
+                                            @endfor
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label class="min-w-fit">رنگ</label>
-                                    <select name="meta['color']" class="select-js-color">
-                                        @for($i=0;$i<10;$i++)
-                                            <option class="" style="background: red !important;" value="{{ rand(1,100000) }}">{{ FAKER('color') }}</option>
-                                        @endfor
-                                    </select>
+                                    <div class="dropdown select show">
+                                        <input type="text" placeholder="انتخاب کنید ...">
+                                        <ul class="menu">
+                                            <label>
+                                                <input type="radio" name="meta['color']">
+                                                <i class="si-sticker" style="color: blue"></i> blue
+                                            </label>
+                                            <label>
+                                                <input type="radio" name="meta['color']">
+                                                <i class="si-sticker" style="color: rosybrown"></i> rosybrown
+                                            </label>
+                                            <label>
+                                                <input type="radio" name="meta['color']">
+                                                <i class="si-sticker" style="color: purple"></i> purple
+                                            </label>
+                                            <label>
+                                                <input type="radio" name="meta['color']">
+                                                <i class="si-sticker" style="color: lightseagreen"></i> lightseagreen
+                                            </label>
+                                            <label>
+                                                <input type="radio" name="meta['color']">
+                                                <i class="si-sticker" style="color: saddlebrown"></i> saddlebrown
+                                            </label>
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
                             <div class="col-12">

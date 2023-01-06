@@ -36,22 +36,22 @@ enum TopicStatus: int
     public function toIcon(): string
     {
         return match ($this) {
-            self::OPENED => "<i class='fas open'></i>",
-            self::OWNER_REPLIED => "<i class='fas fa-hourglass-start'></i>",
-            self::OTHERS_REPLIED => "<i class='fas envelope'></i>",
-            self::CLOSED => "<i class='fas fa-folder'></i>",
-            self::RESOLVED => "<i class='fas fa-check'></i>",
+            self::OPENED => "si-folder-open",
+            self::OWNER_REPLIED => "si-timer",
+            self::OTHERS_REPLIED => "si-email",
+            self::CLOSED => "si-folder",
+            self::RESOLVED => "si-check-circle",
         };
     }
 
-    public function toCssClass(): string
+    public function toClass(): string
     {
         return match ($this) {
-            self::OPENED => 'opened',
-            self::OWNER_REPLIED => 'user-replied',
-            self::OTHERS_REPLIED => 'replied',
-            self::CLOSED => 'closed',
-            self::RESOLVED => 'resolved',
+            self::OPENED => 'badge-secondary-light',
+            self::OWNER_REPLIED => 'badge-warning-light',
+            self::OTHERS_REPLIED => 'badge-primary-light',
+            self::CLOSED => 'badge-danger-light',
+            self::RESOLVED => 'badge-success-light',
         };
     }
 }

@@ -9,7 +9,7 @@
     <span class="message">ثبت شد</span>
     <span class="bubble"></span>
 </div>
-<div class="avatar-stack me-3">
+<div class="avatar-stack me-1">
     @foreach($entity->likes_log->getUsers() as $displayName)
         <img class="mt-0" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}" alt="{{ $displayName }}">
     @endforeach
