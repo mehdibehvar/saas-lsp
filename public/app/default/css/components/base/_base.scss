@@ -298,6 +298,7 @@
         section{
           > .header{
             position: unset;
+              z-index: inherit;
           }
         }
       }
