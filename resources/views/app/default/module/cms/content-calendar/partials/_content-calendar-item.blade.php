@@ -26,7 +26,38 @@
                 </small>
             </div>
         </div>
+        <span class="row-icon btn-circle sm si-info"
+              data-jsc="footer.edit-post"></span>
         <a target="_blank" href="{{ route('cms.post.edit', $post->id) }}"
            class="row-icon btn-circle sm si-edit-3"></a>
+    </div>
+    <div class="footer edit-post">
+        <div class="card-inline row justify-content-between align-items-start">
+            <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form"
+                  data-ajax='{"action": "reset"}'>
+                @csrf
+                <input type="hidden" name="id" value="{{ $post->id }}">
+                <div class="col-xxl-6 col-lg-12 col-md-6 mt-2">
+                    <div class="input-group">
+                        <label>عنوان</label>
+                        <input type="text" name="title" value="{{ $post->title }}" placeholder="عنوان">
+                    </div>
+                </div>
+                <div class="col-xxl-6 col-lg-12 col-md-6 mt-2">
+                    <div class="input-group">
+                        <label>ددلاین</label>
+                        <input type="text" name="deadline" class="datepicker sm" placeholder="ددلاین"
+                               value="{{ $post->deadline }}">
+                    </div>
+                </div>
+
+                <div class="col-xxl-6 col-lg-12 col-md-6 mt-2 mt-2">
+                    <button class="btn-primary sm me-auto">
+                        <i class="si-diskette d-none d-sm-inline-flex"></i>
+                        بروزرسانی
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>

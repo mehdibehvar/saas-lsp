@@ -134,7 +134,7 @@
                                     <div class="input-group">
                                         <label>کیووردهای سئو</label>
                                         <select id="ms-seo-keyboards" name="seo[keywords][]">
-                                            @foreach($post->seo['keywords'] as $keyword)
+                                            @foreach($post->seo['keywords'] ?? [] as $keyword)
                                                 <option value="{{ $keyword }}"
                                                         selected="selected">{{ $keyword }}</option>
                                             @endforeach
@@ -211,7 +211,7 @@
                                             @foreach(\Modules\CMS\Enums\PostType::cases() as $postType)
                                                 <label>
                                                     <option value="{{ $postType }}"
-                                                            @if($postType->value == $post->seo['og']['type']) checked="checked" @endif>
+                                                            @if($postType->value == ($post->seo['og']['type'] ?? '')) checked="checked" @endif>
                                                         {{ $postType->toPersian() }}
                                                         <i class="icon {{ $postType->icon() }} me-auto ms-0"></i>
                                                 </label>
@@ -246,16 +246,16 @@
                                     <div class="input-group max-w-fit">
                                         <label>زبان محلی که برای آن محتوا نوشتید</label>
                                         <select name="seo[og][locale]" id="">
-                                            <option @if($post->seo['og']['locale'] == 'fa') selected="selected"
+                                            <option @if($post->seo['og']['locale'] ?? '' == 'fa') selected="selected"
                                                     @endif value="fa">FA - فارسی
                                             </option>
-                                            <option @if($post->seo['og']['locale'] == 'en') selected="selected"
+                                            <option @if($post->seo['og']['locale'] ?? '' == 'en') selected="selected"
                                                     @endif value="en">EN - انگلیسی
                                             </option>
-                                            <option @if($post->seo['og']['locale'] == 'de') selected="selected"
+                                            <option @if($post->seo['og']['locale'] ?? '' == 'de') selected="selected"
                                                     @endif value="de">DE - آلمانی
                                             </option>
-                                            <option @if($post->seo['og']['locale'] == 'ar') selected="selected"
+                                            <option @if($post->seo['og']['locale'] ?? '' == 'ar') selected="selected"
                                                     @endif value="ar">AR - عربی
                                             </option>
                                         </select>
@@ -296,7 +296,7 @@
                                                     <option>لیست نویسنده ها</option>
                                                     @foreach($authors as $author)
                                                         <option
-                                                            @if($post->seo['og']['article:author'] == $author->id) selected="selected"
+                                                            @if($post->seo['og']['article:author'] ?? '' == $author->id) selected="selected"
                                                             @endif
                                                             value="{{ $author->id }}">{{ $author->display_name }}</option>
                                                     @endforeach
@@ -310,7 +310,7 @@
                                                     <option>لیست دسته بندی ها</option>
                                                     @foreach($categories as $category)
                                                         <option
-                                                            @if($post->seo['og']['article:section'] == $category->id) selected="selected"
+                                                            @if($post->seo['og']['article:section'] ?? '' == $category->id) selected="selected"
                                                             @endif value="{{ $category->id }}">{{ $category->name_fa }}</option>
                                                     @endforeach
                                                 </select>
@@ -328,27 +328,27 @@
                                                 <label>فرمت تصویر</label>
                                                 <select name="seo[og][image:type]" id="" class="ltr">
                                                     <option
-                                                        @if($post->seo['og']['image:type'] == 'image/avif') selected="selected"
+                                                        @if($post->seo['og']['image:type'] ?? '' == 'image/avif') selected="selected"
                                                         @endif value="image/avif">image/avif
                                                     </option>
                                                     <option
-                                                        @if($post->seo['og']['image:type'] == 'image/jpeg') selected="selected"
+                                                        @if($post->seo['og']['image:type'] ?? '' == 'image/jpeg') selected="selected"
                                                         @endif value="image/jpeg">image/jpeg
                                                     </option>
                                                     <option
-                                                        @if($post->seo['og']['image:type'] == 'image/jpg') selected="selected"
+                                                        @if($post->seo['og']['image:type'] ?? '' == 'image/jpg') selected="selected"
                                                         @endif value="image/jpg">image/jpg
                                                     </option>
                                                     <option
-                                                        @if($post->seo['og']['image:type'] == 'image/jfif') selected="selected"
+                                                        @if($post->seo['og']['image:type'] ?? '' == 'image/jfif') selected="selected"
                                                         @endif value="image/jfif">image/jfif
                                                     </option>
                                                     <option
-                                                        @if($post->seo['og']['image:type'] == 'image/png') selected="selected"
+                                                        @if($post->seo['og']['image:type'] ?? '' == 'image/png') selected="selected"
                                                         @endif value="image/png">image/png
                                                     </option>
                                                     <option
-                                                        @if($post->seo['og']['image:type'] == 'image/svg+xml') selected="selected"
+                                                        @if($post->seo['og']['image:type'] ?? '' == 'image/svg+xml') selected="selected"
                                                         @endif value="image/svg+xml">image/svg+xml
                                                     </option>
                                                 </select>
