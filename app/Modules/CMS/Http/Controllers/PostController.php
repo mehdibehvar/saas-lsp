@@ -31,6 +31,7 @@ class PostController extends Controller
             ->search($request->get('s'))
             ->byStatus($request->get('status'))
             ->byType($request->get('type'))
+            ->byCategory($request->get('category'))
             ->with([
                 'comments:id,entity_id,entity_type',
                 'terms:id,name_fa',
@@ -46,11 +47,27 @@ class PostController extends Controller
         else
             $postsCount->where('type', $request->get('type'));
 
+        if (!empty($request->get('category')))
+            $postsCount->whereHas('terms', function ($query) {
+                $query->where('term_id', \request()->get('category'));
+            });
+
+        if (!empty($searchKey = $request->get('s')))
+            $postsCount->where(function ($query) use ($searchKey) {
+                $query->where('title', 'LIKE', "%$searchKey%")
+                    ->orWhere('slug', 'LIKE', "%$searchKey%")
+                    ->orWhere('note', 'LIKE', "%$searchKey%")
+                    ->orWhere('content', 'LIKE', "%$searchKey%")
+                    ->orWhere('meta', 'LIKE', "%$searchKey%");
+            });
+
         $postsCount = $postsCount->get();
         $allPostsCount = $postsCount->where('status', '!=', 'trash')->pluck('total', 'status');
         $postsCount = $postsCount->pluck('total', 'status');
 
-        return WebResponse::appView('module.cms.post.list', compact('posts', 'postsCount', 'allPostsCount'));
+        $categories = Term::select(['id', 'name_fa', 'parent_id'])->where('type', TermType::Category->value)->get();
+
+        return WebResponse::appView('module.cms.post.list', compact('posts', 'postsCount', 'allPostsCount', 'categories'));
     }
 
     public function contentCalendar(Request $request)

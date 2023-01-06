@@ -78,6 +78,6 @@ class Post extends Model
 
     public function getPostContentWordCountAttribute(): bool|int|string
     {
-        return Lang::toPersian(StringUtility::wordCount($this->attributes['content']));
+        return Lang::toPersian(StringUtility::wordCount($this->attributes['content'] ?? ''));
     }
 }

@@ -63,4 +63,13 @@ class PostFilter extends EntityFilter
         $this->query->where($column, $condition, $target);
         return $this;
     }
+
+    public function byCategory(int $category = null): static
+    {
+        if (!empty($category))
+            $this->query->whereHas('terms', function (Builder $query) use ($category) {
+                $query->where('term_id', $category);
+            });
+        return $this;
+    }
 }

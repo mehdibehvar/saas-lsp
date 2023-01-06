@@ -32,7 +32,7 @@
                     <div class="col-xxl-8">
                         <div class="list-separator sm responsive">
                             <a @if(empty(request()->get('status'))) class="current"
-                               @endif href="{{ route('cms.post.list') }}">
+                               @endif href="{{ request()->fullUrlWithQuery(['status' => 'all']) }}">
                                 همه
                                 <span>({{ $allPostsCount->sum() }})</span>
                             </a>
@@ -89,41 +89,24 @@
                     <div class="col-xl-1 col-lg-3 col-sm-6 col-3 d-none d-md-flex filter-content">
                         <button class="w-100 sm btn-outline-danger">اجرا</button>
                     </div>
-                    <div class="col-xl-2 col-md-3 col-6 d-none d-md-flex filter-content">
-                        <select name="published_at" class="sm">
-                            <option selected="selected" value="0">همهٔ تاریخ‌ها</option>
-                            <option value="202206">ژوئن 2022</option>
-                            <option value="202205">می 2022</option>
-                            <option value="202203">مارس 2022</option>
-                            <option value="202201">ژانویه 2022</option>
-                        </select>
-                    </div>
-                    <div class="col-xl-2 col-md-3 col-6 d-none d-md-flex filter-content">
-                        <select name="cat" class="sm">
-                            <option value="0">همه دسته‌ها</option>
-                            <option class="level-0" value="3">آموزش</option>
-                            <option class="level-0" value="14193">برنامه نویسی</option>
-                            <option class="level-1" value="14410">&nbsp;&nbsp;&nbsp;ASP.NET</option>
-                            <option class="level-1" value="14204">&nbsp;&nbsp;&nbsp;HTML و CSS</option>
-                            <option class="level-1" value="14206">&nbsp;&nbsp;&nbsp;PHP</option>
-                            <option class="level-1" value="14208">&nbsp;&nbsp;&nbsp;اندروید</option>
-                            <option class="level-1" value="14210">&nbsp;&nbsp;&nbsp;پایتون</option>
-                            <option class="level-1" value="14397">&nbsp;&nbsp;&nbsp;
-                        </select>
-                    </div>
-                    <div class="col-xl-2 col-md-3 col-sm-6 col-9 d-none d-md-flex filter-content">
-                        <select name="seo-filter" class="sm">
-                            <option value="" selected="selected">امتیاز سئو</option>
-                            <option value="great-seo">امتیاز سئو: خوب</option>
-                            <option value="good-seo">امتیاز سئو: قبول</option>
-                            <option value="bad-seo">امتیاز سئو: بد</option>
-                            <option value="empty-fk">کلمه کلیدی اصلی تنظیم نشده</option>
-                            <option value="noindexed">مقالات نمایه نشده</option>
-                        </select>
-                    </div>
-                    <div class="col-xl-1 col-md-3 col-sm-6 col-3 d-none d-md-flex filter-content">
-                        <button class="w-100 sm btn-outline-danger">صافی</button>
-                    </div>
+                    <form action="{{ request()->fullUrl() }}" method="get"
+                          class="col-xl-4 col-md-4 col-6 d-none d-md-flex filter-content">
+                        <input type="hidden" name="status" value="{{ request()->get('status') }}">
+                        <input type="hidden" name="search" value="{{ request()->get('search') }}">
+                        <input type="hidden" name="type" value="{{ request()->get('type') }}">
+                        <div class="d-none d-md-flex filter-content">
+                            <select name="category" class="sm">
+                                <option value="">همه دسته‌ها</option>
+                                @relativeInclude('partials._categories-filter', [
+                                    'categories' => $categories->where('parent_id', null),
+                                    'allCategories' => $categories
+                                ])
+                            </select>
+                        </div>
+                        <div class="d-none d-md-flex filter-content me-3">
+                            <button class="w-100 sm btn-outline-danger">صافی</button>
+                        </div>
+                    </form>
                 </div>
                 <div class="row mx-0">
                     <div class="col overflow-x-scroll px-0">
