@@ -92,7 +92,7 @@
                     <form action="{{ request()->fullUrl() }}" method="get"
                           class="col-xl-4 col-md-4 col-6 d-none d-md-flex filter-content">
                         <input type="hidden" name="status" value="{{ request()->get('status') }}">
-                        <input type="hidden" name="search" value="{{ request()->get('search') }}">
+                        <input type="hidden" name="s" value="{{ request()->get('s') }}">
                         <input type="hidden" name="type" value="{{ request()->get('type') }}">
                         <div class="d-none d-md-flex filter-content">
                             <select name="category" class="sm">

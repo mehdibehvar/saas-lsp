@@ -75,10 +75,17 @@ class PostController extends Controller
         $posts = (new PostFilter)
             ->select(['id', 'title', 'slug', 'type', 'author_id', 'status', 'deadline', 'content'])
             ->search($request->get('s'))
+            ->byMultipleStatus([
+                PostStatus::Draft->value,
+                PostStatus::Pending->value,
+                PostStatus::Verified->value
+            ])
+            ->between('deadline', $request->get('start'), $request->get('end'))
             ->with([
                 'terms:id,name_fa',
                 'user:id,display_name,email'
             ])
+            ->orderBy('deadline')
             ->latest()
             ->paginate();
         return WebResponse::appView('module.cms.content-calendar.list', compact('posts'));
