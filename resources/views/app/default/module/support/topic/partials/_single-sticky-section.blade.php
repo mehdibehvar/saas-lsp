@@ -2,14 +2,23 @@
     <section class="transparent sticky-top drawer-section">
         <section class="padding">
             <div class="section-cta">
-                @php($modelData = config('support.model_map.'.$topic->entity->getTable()))
-                <a href="{{ route($modelData['route'], $topic->entity->id) }}" class="video">
-                    <i class="icon xl si-play-circle"></i>
-                    <div class="text">
-                        <span class="t-title md">مشاهده جلسه</span>
-                        <span class="subtitle t-text text-secondary-70 truncate">{{ $topic->entity->{$modelData['property']} }}</span>
+                @if($topic->entity)
+                    @php($modelData = config('support.model_map.'.$topic->entity->getTable()))
+                    <a href="{{ route($modelData['route'], $topic->entity->id) }}" class="video">
+                        <i class="icon xl si-play-circle"></i>
+                        <div class="text">
+                            <span class="t-title md">مشاهده جلسه</span>
+                            <span class="subtitle t-text text-secondary-70 truncate">{{ $topic->entity->{$modelData['property']} }}</span>
+                        </div>
+                    </a>
+                @else
+                    <div class="video">
+                        <i class="icon xl si-play-circle"></i>
+                        <div class="text">
+                            <span class="t-title md">نامشخص</span>
+                        </div>
                     </div>
-                </a>
+                @endif
                 <div class="footer">
                     <div class="text">
                         <i class="icon si-play"></i>
