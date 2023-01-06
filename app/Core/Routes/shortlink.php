@@ -3,7 +3,7 @@
 use Core\Shortlinks\Http\Controllers\ShortlinkController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('app/core/link-shorter')
+Route::prefix('app/core/shortlinks')
     ->middleware('auth')
     ->name('core.shortlinks.')
     ->group(function () {
@@ -13,12 +13,12 @@ Route::prefix('app/core/link-shorter')
         Route::post('create', [ShortlinkController::class, 'createOrUpdate'])
             ->name('store');
 
-        Route::get('edit/{id}', [ShortlinkController::class, 'edit'])
+        Route::get('edit/{shortlink}', [ShortlinkController::class, 'edit'])
             ->name('edit');
-        Route::post('update/{id}', [ShortlinkController::class, 'createOrUpdate'])
+        Route::post('update/{shortlink}', [ShortlinkController::class, 'createOrUpdate'])
             ->name('update');
 
-        Route::post('delete/{id}', [ShortlinkController::class, 'delete'])
+        Route::post('delete/{shortlink}', [ShortlinkController::class, 'delete'])
             ->name('delete');
         Route::post('bulk/delete', [ShortlinkController::class, 'bulkDelete'])
             ->name('bulkDelete');

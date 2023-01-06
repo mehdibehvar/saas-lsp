@@ -44,10 +44,8 @@ class ShortlinkController
         dd($shortlink);
     }
 
-    public function delete($id)
+    public function delete(Shortlink $shortlink)
     {
-        $shortlink = Shortlink::query()->findOrFail($id);
-
         // Delete form zaya
         Link::delete($shortlink->zaya_id);
         $shortlink->delete();
