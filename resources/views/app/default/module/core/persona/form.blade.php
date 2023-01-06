@@ -11,8 +11,8 @@
                     </div>
                 </div>
             </div>
-            <form class="content ajax-form" enctype="multipart/form-data" method="post" data-after-success="refresh"
-                  action="{{ isset($persona) ? route('core.persona.update', $persona->id) : route('core.persona.store') }}">
+            <form class="content" enctype="multipart/form-data" method="post" data-after-success="refresh"
+                  data-jsc="ajax-form" action="{{ isset($persona) ? route('core.persona.update', $persona->id) : route('core.persona.store') }}">
                 @csrf
                 <input type="hidden" name="backurl" value="{{ route('core.persona.list') }}">
 

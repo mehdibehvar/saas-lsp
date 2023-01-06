@@ -68,11 +68,11 @@ class PersonaController
         return JsonResponse::success('پرسونا با موفقیت ذخیره شد.');
     }
 
-    public function delete(Persona $persona): RedirectResponse
+    public function delete(Persona $persona)
     {
         $persona->delete();
 
-        return WebResponse::redirectSuccess('core.persona.list', 'پرسونا با موفقیت حذف شد.');
+        return JsonResponse::success('پرسونا با موفقیت حذف شد.');
     }
 
     public function showQuiz(Persona $persona)
