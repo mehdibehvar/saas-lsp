@@ -534,7 +534,7 @@ function routes()
             ["icon" => "si-webcam-r", "title" => "جلسات (رویدادها)", "url" => route('core.event.list')],
             ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core.persona.list')],
             ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => route('core.action.log.list')],
-            ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core.link.shorter.list')],
+            ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core.shortlinks.list')],
             ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar')],
             ["icon" => "si-calendar-dates-r", "title" => "wp importer", "url" => route('core.wp.importer')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core.reports')],

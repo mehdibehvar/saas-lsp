@@ -23,6 +23,9 @@ class CoreRouteServiceProvider extends ServiceProvider
             ->group(core_path('Routes/persona.php'));
 
         Route::middleware('web')
+            ->group(core_path('Routes/shortlink.php'));
+
+        Route::middleware('web')
             ->group(core_path('Routes/user.php'));
 
         Route::middleware('web')

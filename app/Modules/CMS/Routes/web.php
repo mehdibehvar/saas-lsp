@@ -44,12 +44,6 @@ Route::prefix('app/core/action-log')->name('core.action.log.')->group(function (
     })->name('list');
 });
 
-Route::prefix('app/core/link-shorter')->name('core.link.shorter.')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.core.link-shorter.list');
-    })->name('list');
-});
-
 Route::prefix('app/core')->name('core.')->group(function () {
     Route::get('reports', function () {
         return app_view('module.core.reports');
