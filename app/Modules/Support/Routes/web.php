@@ -38,9 +38,9 @@ Route::prefix('app/support/topic')
             ->can('close', 'topic')
             ->name('close');
 
-        Route::post('{topic}/vote', [TopicController::class, 'vote'])
-            ->can('vote', 'topic')
-            ->name('vote');
+        Route::post('{topic}/like', [TopicController::class, 'like'])
+            ->can('like', 'topic')
+            ->name('like');
     });
 
 Route::prefix('app/support')->group(function () {
@@ -72,7 +72,7 @@ Route::prefix('app/support/topic/{topic}')
             ->can('verify', Reply::class.',topic,reply')
             ->name('reply.verify');
 
-        Route::post('{reply}/vote', [ReplyController::class, 'vote'])
-            ->can('vote', Reply::class.',topic,reply')
-            ->name('reply.vote');
+        Route::post('{reply}/like', [ReplyController::class, 'like'])
+            ->can('like', Reply::class.',topic,reply')
+            ->name('reply.like');
     });

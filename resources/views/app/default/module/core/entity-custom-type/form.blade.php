@@ -1,0 +1,102 @@
+@extends('app.default.layout.base')
+@section('title', request()->routeIs('core.entityCustomTypes.edit') ? 'ویرایش تایپ' : 'افزودن تایپ')
+@section('content')
+    <div class="dash-content">
+        <section>
+            <div class="header p-0 card-info sticky-header">
+                <div class="item active">
+                    <i class="icon si-file-plus"></i>
+                    <div class="text">
+                        <span class="title">{{ isset($entityCustomType) ? 'ویرایش ' . $entityCustomType->name : 'افزودن تایپ' }}</span>
+                    </div>
+                </div>
+            </div>
+            <form class="content" enctype="multipart/form-data" method="post"
+                  data-after-success="refresh" data-jsc="ajax-form" action="{{ isset($entityCustomType) ? route('core.entityCustomTypes.update', $entityCustomType->id) : route('core.entityCustomTypes.store') }}">
+                @csrf
+                <input type="hidden" name="backurl" value="{{ route('core.entityCustomTypes.list') }}">
+
+                <div class="row padding-x pt-lg-5 justify-content-center">
+                    <div class="col-xl-7 col-lg-9">
+                        <div class="row mt-2 mb-3 align-items-center">
+                            <div class="col-12 col-lg-6">
+                                <div class="input">
+                                    <input type="text" name="name_en" value="{{ $entityCustomType->name_en ?? '' }}">
+                                    <label>نام انگلیسی تایپ</label>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <div class="input">
+                                    <input type="text" name="name_fa" value="{{ $entityCustomType->name_fa ?? '' }}">
+                                    <label>نام فارسی تایپ</label>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                    <div class="input-group">
+                                        <label>نوع</label>
+                                        <select name="entity" id="entity">
+                                            <option value="">انتخاب کنید</option>
+                                            @foreach(config('entityCustomType.model_map') as $name => $model)
+                                                <option {{ isset($entityCustomType) && $entityCustomType->entity == $model ? 'selected' : '' }}
+                                                        value="{{ $name }}">{{ $name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <textarea name="description"
+                                          placeholder="توضیحات">{!! $entityCustomType->description ?? '' !!}</textarea>
+                            </div>
+                            <div class="col-sm-4 mt-3">
+                                <button type="submit" class="btn-primary w-100">ایجاد تایپ
+                                    <i class="si-arrow-left-r"></i>
+                                </button>
+                            </div>
+                            <div class="col-12">
+                                <div class="ajax-response"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </div>
+@endsection
+
+@section('footer')
+    <script src="<?= app_asset_url('js/plugins/just-validate/just-validate.min.js') ?>"></script>
+    <script>
+        const validation = new window.JustValidate('.ajax-form');
+        validation
+            .addField('input[name=name_fa]', [
+                {
+                    rule: 'required',
+                    errorMessage: 'نام فارسی تایپ را وارد کنید.',
+                },
+                {
+                    rule: 'maxLength',
+                    value: 512,
+                    errorMessage: 'نام فارسی بسیار طولانی است.',
+                },
+            ])
+            .addField('input[name=name_en]', [
+                {
+                    rule: 'required',
+                    errorMessage: 'نام انگلیسی تایپ را وارد کنید.',
+                },
+                {
+                    rule: 'maxLength',
+                    value: 255,
+                    errorMessage: 'نام انگلیسی بسیار طولانی است.',
+                },
+            ])
+            .addField('textarea', [
+                {
+                    rule: 'maxLength',
+                    value: 2048,
+                    errorMessage: 'توضیحات بسیار طولانی است.',
+                },
+            ])
+    </script>
+@endsection

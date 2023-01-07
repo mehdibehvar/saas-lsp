@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Core\EntityCustomTypes\Http\Filters;
+
+use App\Core\EntityCustomTypes\Entities\EntityCustomType;
+use Core\Contracts\EntityFilter;
+use Illuminate\Database\Eloquent\Builder;
+
+class EntityCustomTypeFilter extends EntityFilter
+{
+    public function __construct()
+    {
+        $this->query = EntityCustomType::query();
+    }
+
+    public function search(string $searchKey = null): static
+    {
+        $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
+            $query->where('id', 'LIKE', "%$searchKey%")
+                ->orWhere('name_en', 'LIKE', "%$searchKey%")
+                ->orWhere('name_fa', 'LIKE', "%$searchKey%");
+        });
+
+        return $this;
+    }
+}

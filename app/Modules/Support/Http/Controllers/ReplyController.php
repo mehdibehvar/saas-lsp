@@ -53,7 +53,7 @@ class ReplyController
         return JsonResponse::success('پاسخ حذف شد.');
     }
 
-    public function vote(Topic $topic, Reply $reply)
+    public function like(Topic $topic, Reply $reply)
     {
         $user = UserService::user();
         StoreRate::rate($user, $reply);

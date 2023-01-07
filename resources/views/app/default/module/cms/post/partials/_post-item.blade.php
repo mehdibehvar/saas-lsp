@@ -11,7 +11,7 @@
         </div>
         <div class="list-col sm">
             <a href="#" class="subtitle text-primary-dark">
-                {{ $post->user->display_name }}
+                {{ $post->user?->display_name }}
             </a>
             <span class="subtitle t-subtitle sm">{{ $post->createdAtInPersian }}</span>
         </div>

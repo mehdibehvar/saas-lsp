@@ -49,8 +49,8 @@ class TopicController
 
         $relatedTopics = Topic::query()
             ->where('id', '!=', $topic->id)
-            ->where('entity_type', '=', get_class($topic->entity))
-            ->where('entity_id', '=', $topic->entity->id)
+            ->where('entity_type', '=', $topic->entity ? get_class($topic->entity) : null)
+            ->where('entity_id', '=', $topic->entity->id ?? null)
             ->select(['id', 'title', 'likes'])
             ->orderByDesc('updated_at')
             ->limit(5)
@@ -113,7 +113,7 @@ class TopicController
         return JsonResponse::success('تاپیک با موفقیت بسته شد.');
     }
 
-    public function vote(Topic $topic)
+    public function like(Topic $topic)
     {
         $user = UserService::user();
         StoreRate::rate($user, $topic);

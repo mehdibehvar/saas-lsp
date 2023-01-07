@@ -46,6 +46,13 @@ class PostFilter extends EntityFilter
         return $this;
     }
 
+    public function byMultipleStatus(array $multipleStatus = null): static
+    {
+        if (!is_null($multipleStatus))
+            $this->query->whereIn('status', $multipleStatus);
+        return $this;
+    }
+
     public function latest(): static
     {
         $this->query->latest();
@@ -61,6 +68,30 @@ class PostFilter extends EntityFilter
     public function where(string $column, string $condition, string $target): static
     {
         $this->query->where($column, $condition, $target);
+        return $this;
+    }
+
+    public function byCategory(int $category = null): static
+    {
+        if (!empty($category))
+            $this->query->whereHas('terms', function (Builder $query) use ($category) {
+                $query->where('term_id', $category);
+            });
+        return $this;
+    }
+
+    public function orderBy(string $column, string $order = 'asc'): static
+    {
+        $this->query->orderBy($column, $order);
+        return $this;
+    }
+
+    public function between(string $column, string $start = null, string $end = null): static
+    {
+        if (!empty($start))
+            $this->query->where($column, '>=', $start);
+        if (!empty($end))
+            $this->query->where($column, '<=', $end);
         return $this;
     }
 }

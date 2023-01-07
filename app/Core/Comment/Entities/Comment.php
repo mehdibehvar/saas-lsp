@@ -42,4 +42,9 @@ class Comment extends Model
     {
         return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
     }
+
+    public function getCommentableDataAttribute(): Model|null
+    {
+        return $this->{Comment::class} ?? null;
+    }
 }
