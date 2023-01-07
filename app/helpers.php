@@ -538,6 +538,7 @@ function routes()
             ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar')],
             ["icon" => "si-calendar-dates-r", "title" => "wp importer", "url" => route('core.wp.importer')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core.reports')],
+            ["icon" => "si-file-agreement-r", "title" => "تایپ های اختصاصی", "url" => route('core.entityCustomTypes.list')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting')]
         ),
         "وبلاگ" => array(
