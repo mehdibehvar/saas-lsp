@@ -7,3 +7,7 @@ Route::get('/tiny', function () {
 });
 
 Route::view('uikit', 'app.default.uikit');
+
+Route::post('uikit-response', function () {
+    return response()->json(view('app.default.uikit-response')->render());
+})->name('uikit.response');

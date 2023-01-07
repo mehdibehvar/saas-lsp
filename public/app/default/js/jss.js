@@ -35,9 +35,9 @@ $(document).ready(function ($) {
 
         const tag = $(this),
             data = JSON.parse(tag.attr('data-ajax')),
-            target = $(tag).closest(data.selector),
             route = data.route,
             method = data.method ?? 'post';
+        let target = tag.closest(data.selector);
 
         if (data.confirm === 1) {
             if (!confirm('آیا از انجام این مورد مطمئن هستید؟')) {
@@ -47,8 +47,11 @@ $(document).ready(function ($) {
 
         if (data.action === 'replace') {
             if (target.length === 0) {
-                alert('سلکتور تنظیم شده ' + data.selector + ' صحیح نمی باشد.')
-                return false
+                target = $(data.selector);
+                if (target.length === 0) {
+                    alert('سلکتور تنظیم شده ' + data.selector + ' صحیح نمی باشد.')
+                    return false
+                }
             }
             target.css('opacity', 0.5)
         } else {
