@@ -17,7 +17,7 @@ class SeoController extends Controller
 
     public function create(Request $request)
     {
-        if (empty($request->get('et')) || empty($request->get('ei')))
+        if (!$request->has('et') || !$request->has('ei'))
             return false;
 
         $entity_type = Str::plural($request->get('et'));
