@@ -1,52 +1,6 @@
 @extends('app.default.layout.base')
 @section('title', 'JS Kit')
 @section('header')
-    <style>
-        .upload-progress {
-            width: 100%;
-            position: absolute;
-            height: 46px;
-            background-color: #fff;
-        }
-
-        .upload-progress .progress-percent {
-            position: absolute;
-            width: 100%;
-            height: 46px;
-            text-align: center;
-            line-height: 46px;
-            z-index: 9;
-        }
-
-        .upload-progress .progress {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 46px;
-        }
-
-        [data-jsc=gallery] .screen.spinner-center {
-            background-color: rgba(0, 0, 0, 0.75);
-        }
-
-        [data-jsc=gallery] .screen.spinner-center img {
-            opacity: .3;
-        }
-
-        [data-jsc=gallery] .screen.spinner-center::before {
-            left: 50%;
-            width: 50px;
-            height: 50px;
-            margin-left: -25px;
-        }
-
-        @media (max-width: 991.98px) {
-            .dash-content section > .header .search-box-parent.item .search-box.start {
-                top: 0;
-            }
-        }
-    </style>
 @endsection
 @section('content')
     <div class="dash-content p-stable">
@@ -200,15 +154,7 @@
                             </div>
                         </div>
                         <div class="item py-0 me-auto search-box-parent sm">
-                            <form action="" method="get">
-                                <input type="hidden" name="s" value="">
-                                <div class="input-group sm search-box start">
-                                    <button type="button" class="close-btn btn sm si-cross-r"></button>
-                                    <input class="sm" type="text" name="s" placeholder="جستجو کنید..."
-                                           value="">
-                                    <button class="search-btn sm si-search-r"></button>
-                                </div>
-                            </form>
+                            @include('AppComponent::search-box', ['parent_class' => '','input_class' => 'start'])
                         </div>
                     </div>
 

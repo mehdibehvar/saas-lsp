@@ -10181,9 +10181,9 @@ a.badge {
         transform: scaleX(1); }
       .card-info .item.shadow-action:hover, .card-info .item.shadow-action.active {
         box-shadow: 0 0 8px rgba(0, 0, 0, 0.15); }
-    .card-info a.item {
+    .card-info a.item, .card-info .tab.item {
       cursor: pointer; }
-      .card-info a.item:not(.shadow-action):hover {
+      .card-info a.item:not(.shadow-action):hover, .card-info .tab.item:not(.shadow-action):hover {
         background: var(--bg-hover);
         color: var(--color-active); }
     .card-info.grid {
@@ -11667,6 +11667,35 @@ table {
     text-align: center;
     color: var(--secondary-50); }
 
+.upload-progress {
+  width: 100%;
+  position: absolute;
+  height: 46px;
+  background-color: #fff; }
+  .upload-progress .progress-percent {
+    position: absolute;
+    width: 100%;
+    height: 46px;
+    text-align: center;
+    line-height: 46px;
+    z-index: 9; }
+  .upload-progress .progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 46px; }
+
+[data-jsc=gallery] .screen.spinner-center {
+  background-color: rgba(0, 0, 0, 0.75); }
+  [data-jsc=gallery] .screen.spinner-center img {
+    opacity: .3; }
+  [data-jsc=gallery] .screen.spinner-center::before {
+    left: 50%;
+    width: 50px;
+    height: 50px;
+    margin-left: -25px; }
+
 .t-title, .t-subtitle, .t-text {
   display: -webkit-inline-flex;
   display: inline-flex;
@@ -12170,8 +12199,10 @@ table {
 
 .section-auth {
   background: white;
-  position: absolute;
-  inset: 0;
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 50px 0;
   display: -webkit-flex;
   display: flex;
   align-items: center;
@@ -12202,7 +12233,7 @@ table {
         width: 50%;
         max-width: 50%; }
     .section-auth .card > .content {
-      padding: 50px 50px 30px; }
+      padding: 50px; }
       .section-auth .card > .content .icon {
         font-size: 60px;
         margin-bottom: 8px; }
@@ -12217,6 +12248,14 @@ table {
         display: flex;
         justify-content: center;
         gap: calc(var(--gutter) * .75); }
+        .section-auth .card > .content .inputs.number .input {
+          width: 56px; }
+        .section-auth .card > .content .inputs.number input {
+          text-align: center;
+          direction: ltr;
+          font-size: 28px !important;
+          font-weight: 600;
+          padding-top: 6px !important; }
   .section-auth .tab-content.active .icon {
     animation: heartBeat 2s ease-in-out; }
   .section-auth .hero {
@@ -12247,6 +12286,10 @@ table {
     transform: scale(1.3); }
   70% {
     transform: scale(1); } }
+.section-enrollment-screen .section-chapters {
+  max-height: calc(100vh - var(--navbar-height) - (var(--gutter) * 2));
+  position: sticky; }
+
 @media (max-width: 1199.98px) {
   .card-info.responsive-xl .item .text {
     display: none; }
@@ -12461,8 +12504,8 @@ table {
     font-size: 14px !important;
     line-height: 40px !important; }
 
-  .input, select, .input-group, input:not(input[type="radio"], input[type="checkbox"], .ms-ctn .ms-sel-ctn input) {
-    height: 40px; }
+  .input, .input.lg, select, .input-group, input:not(input[type="radio"], input[type="checkbox"], .ms-ctn .ms-sel-ctn input) {
+    height: 40px !important; }
 
   select {
     background-size: 12px 6px;
@@ -12471,10 +12514,12 @@ table {
   label {
     font-size: 14px; }
 
-  .input label {
+  .input label, .input.lg label {
     font-size: 14px;
     line-height: 40px;
     top: 0; }
+  .input.focus label, .input.lg.focus label {
+    transform: scale(0.8) translateY(-27px); }
   .input textarea {
     font-size: 14px;
     line-height: 25px !important; }
@@ -12549,7 +12594,15 @@ table {
       line-height: 25px; }
     .funnel > * .subtitle {
       font-size: 14px;
-      line-height: 20px; } }
+      line-height: 20px; }
+
+  .section-auth .card > .content {
+    padding: 20px; }
+    .section-auth .card > .content .inputs.number .input {
+      width: 40px; }
+      .section-auth .card > .content .inputs.number .input input {
+        padding: 0 4px !important;
+        font-size: 17px !important; } }
 @media (max-width: 767.98px) {
   .avatar.lg {
     width: 24px;
@@ -12667,7 +12720,22 @@ table {
   .t-title.md {
     font-size: 16px !important;
     --icon-size: 20px;
-    line-height: 30px; } }
+    line-height: 30px; }
+
+  .section-auth {
+    --before-width: 80%; }
+    .section-auth.bg-right {
+      --before-width: 80%; }
+    .section-auth.bg-left {
+      --before-width: 20%; }
+    .section-auth .card > .content .icon {
+      font-size: 40px; }
+    .section-auth .card > .content .title {
+      font-size: 18px; }
+    .section-auth .card > .content .subtitle {
+      font-size: 15px;
+      line-height: 27px;
+      margin: 0 24px 24px; } }
 @media (max-width: 575.98px) {
   .position-sm-absolute {
     position: absolute !important; }

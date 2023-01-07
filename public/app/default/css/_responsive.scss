@@ -21,6 +21,9 @@
     @import "components/typography/xxxl";
     @import "components/toast/xxxl";
     @import "components/tooltip/xxxl";
+    //custom
+    @import "custom/enrollment-screen/xxxl";
+    @import "custom/auth/xxxl";
 }
 
 @media (max-width: 1399.98px) {
@@ -46,6 +49,9 @@
     @import "components/typography/xxl";
     @import "components/toast/xxl";
     @import "components/tooltip/xxl";
+    //custom
+    @import "custom/enrollment-screen/xxl";
+    @import "custom/auth/xxl";
 }
 
 @media (max-width: 1199.98px) {
@@ -71,6 +77,9 @@
     @import "components/typography/xl";
     @import "components/toast/xl";
     @import "components/tooltip/xl";
+    //custom
+    @import "custom/enrollment-screen/xl";
+    @import "custom/auth/xl";
 }
 
 @media (max-width: 991.98px) {
@@ -99,6 +108,9 @@
     @import "components/funnel/lg";
     @import "components/toast/lg";
     @import "components/tooltip/lg";
+    //custom
+    @import "custom/enrollment-screen/lg";
+    @import "custom/auth/lg";
 }
 
 @media (max-width: 767.98px) {
@@ -126,6 +138,9 @@
     @import "components/typography/md";
     @import "components/toast/md";
     @import "components/tooltip/md";
+    //custom
+    @import "custom/enrollment-screen/md";
+    @import "custom/auth/md";
 }
 
 @media (max-width: 575.98px) {
@@ -153,8 +168,10 @@
     @import "components/typography/sm";
     @import "components/toast/sm";
     @import "components/tooltip/sm";
-    //pages
+    //custom
     @import "custom/support/sm";
+    @import "custom/enrollment-screen/sm";
+    @import "custom/auth/sm";
 }
 
 @media (max-width: 399.98px) {
@@ -180,4 +197,7 @@
     @import "components/typography/xs";
     @import "components/toast/xs";
     @import "components/tooltip/xs";
+    //custom
+    @import "custom/enrollment-screen/xs";
+    @import "custom/auth/xs";
 }
