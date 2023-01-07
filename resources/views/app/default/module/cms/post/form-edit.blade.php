@@ -185,7 +185,7 @@
                             </button>
                         </div>
                         {{--Open Graph--}}
-                        <div class="tab-content padding-top active">
+                        <div class="tab-content padding-top">
                             <div class="line-separator first">فیلدهای عمومی</div>
                             <div class="card padding bg-secondary-3 mb-2">
                                 <div class="px-0">
