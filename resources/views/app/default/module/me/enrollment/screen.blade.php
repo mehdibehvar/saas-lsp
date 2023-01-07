@@ -256,10 +256,10 @@
                 @for($i=0;$i<=10;$i++)
                         <?php
                         $icons = array(
-                            '<i class="si-emotion-happy-r fs-30 text-success"></i>',
-                            '<i class="si-emotion-neutral-r fs-30 text-danger"></i>',
-                            '<i class="si-emotion-sad-r fs-30 text-warning"></i>',
-                            '<i class="si-emotion-smile-r fs-30 text-primary"></i>');
+                            '<i class="si-emotion-happy fs-30 text-success-70"></i>',
+                            '<i class="si-emotion-neutral fs-30 text-danger-70"></i>',
+                            '<i class="si-emotion-sad fs-30 text-warning-70"></i>',
+                            '<i class="si-emotion-smile fs-30 text-primary-70"></i>');
                         $icon_rand = $icons[rand(0,3)];
                         ?>
                     <div class="replay padding border-0 border-bottom border-light border-radius-0">
