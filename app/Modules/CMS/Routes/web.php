@@ -15,6 +15,8 @@ Route::prefix('app/cms/post')->name('cms.post.')->group(function () {
     Route::get('{post}/edit', [PostController::class, 'edit'])->name('edit');
 
     Route::post('{post}/update', [PostController::class, 'update'])->name('update');
+
+    Route::post('{post}/partialUpdate', [PostController::class, 'partialUpdate'])->name('partial.update');
 });
 
 Route::prefix('app/cms')->name('cms.')->group(function () {
@@ -26,10 +28,8 @@ Route::prefix('app/cms')->name('cms.')->group(function () {
     })->name('setting');
 });
 
-Route::prefix('app/cms/content-calendar')->group(function () {
-    Route::get('/', function () {
-        return app_view('module.cms.content-calendar.list');
-    })->name('cms.content.calendar.list');
+Route::prefix('app/cms/content-calendar')->name('cms.')->group(function () {
+    Route::get('/', [PostController::class, 'contentCalendar'])->name('content.calendar.list');
 });
 
 Route::prefix('app/core/event')->name('core.event.')->group(function () {
@@ -80,7 +80,6 @@ Route::prefix('app/okb')->name('okb.')->group(function () {
         return app_view('module.okb.setting');
     })->name('setting');
 });
-
 
 
 Route::prefix('app/me')->name('me.')->group(function () {

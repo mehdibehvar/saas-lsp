@@ -13,7 +13,7 @@
         </div>
         <div class="list-col flex-grow-1 pe-4 me-2 pe-sm-0 me-sm-0">
             <a href="#" class="subtitle text-primary-dark truncate d-block"><i
-                    class="si-chart-bar text-primary-dark ps-2 top-pos-3 position-relative"></i>{{ $comment->commentable?->title }}
+                    class="si-chart-bar text-primary-dark ps-2 top-pos-3 position-relative"></i>{{ $comment->commentableData?->title }}
             </a>
             <p class="subtitle">{{ $comment->content }}</p>
             <div class="options ha-show">

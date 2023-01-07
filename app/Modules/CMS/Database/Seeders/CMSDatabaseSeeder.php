@@ -16,7 +16,6 @@ class CMSDatabaseSeeder extends Seeder
      */
     public function run()
     {
-        Model::unguard();
 
         $this->call([
             PostTableSeeder::class,

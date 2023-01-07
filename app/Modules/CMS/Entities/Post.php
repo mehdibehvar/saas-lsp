@@ -4,9 +4,11 @@ namespace Modules\CMS\Entities;
 
 use App\Utilities\DateTime;
 use App\Utilities\Lang;
+use App\Utilities\StringUtility;
 use Core\Comment\Entities\Comment;
 use Core\Term\Entities\Term;
 use Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Casts\AsCollection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -19,6 +21,25 @@ class Post extends Model
 
     protected $perPage = 20;
     protected $guarded = [];
+    protected $casts = [
+        'seo' => 'array'
+    ];
+    protected $fillable = [
+        'slug',
+        'type',
+        'author_id',
+        'title',
+        'content',
+        'thumbnail',
+        'seo',
+        'media',
+        'meta',
+        'properties',
+        'status',
+        'note',
+        'deadline',
+        'persona_ids',
+    ];
 
     protected static function newFactory()
     {
@@ -70,5 +91,10 @@ class Post extends Model
     public function getMainCategoryAttribute()
     {
         return $this->terms->where('pivot.is_main', true)->first() ?? null;
+    }
+
+    public function getPostContentWordCountAttribute(): bool|int|string
+    {
+        return Lang::toPersian(StringUtility::wordCount($this->attributes['content'] ?? ''));
     }
 }
