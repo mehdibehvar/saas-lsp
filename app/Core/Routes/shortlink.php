@@ -3,22 +3,25 @@
 use Core\Shortlinks\Http\Controllers\ShortlinkController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('app/shortlinks')
+Route::prefix('app/core/shortlinks')
     ->middleware('auth')
+    ->name('core.shortlinks.')
     ->group(function () {
-        Route::get('', [ShortlinkController::class, 'list'])
-            ->name('shortlinks');
+        Route::get('list', [ShortlinkController::class, 'list'])
+            ->name('list');
 
-        Route::post('create', [ShortlinkController::class, 'createOrUpdate'])
-            ->name('shortlinks.store');
+        Route::post('add', [ShortlinkController::class, 'createOrUpdate'])
+            ->name('store');
 
-        Route::get('edit/{id}', [ShortlinkController::class, 'editForm'])
-            ->name('shortlinks.edit');
-        Route::post('update/{id}', [ShortlinkController::class, 'createOrUpdate'])
-            ->name('shortlinks.update');
+        Route::get('edit/{shortlink}', [ShortlinkController::class, 'edit'])
+            ->name('edit');
 
-        Route::post('delete/{id}', [ShortlinkController::class, 'delete'])
-            ->name('shortlinks.delete');
+        Route::post('update/{shortlink}', [ShortlinkController::class, 'createOrUpdate'])
+            ->name('update');
+
+        Route::post('delete/{shortlink}', [ShortlinkController::class, 'delete'])
+            ->name('delete');
+
         Route::post('bulk/delete', [ShortlinkController::class, 'bulkDelete'])
-            ->name('shortlinks.bulkDelete');
+            ->name('bulkDelete');
     });

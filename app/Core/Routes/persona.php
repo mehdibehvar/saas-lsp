@@ -17,6 +17,7 @@ Route::prefix('app/core/persona')
         Route::get('add', [PersonaController::class, 'add'])
             ->can('create', Persona::class)
             ->name('add');
+
         Route::post('add', [PersonaController::class, 'createOrUpdate'])
             ->can('create', Persona::class)
             ->name('store');
@@ -24,6 +25,7 @@ Route::prefix('app/core/persona')
         Route::get('{persona}/edit', [PersonaController::class, 'edit'])
             ->can('update', 'persona')
             ->name('edit');
+
         Route::post('{persona}/edit', [PersonaController::class, 'createOrUpdate'])
             ->can('update', 'persona')
             ->name('update');

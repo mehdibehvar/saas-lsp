@@ -44,12 +44,10 @@ class PersonaController
         return WebResponse::appView('module.core.persona.form', compact('persona'));
     }
 
-    // TODO: remove default id for guest user. ($user->id ?? 1 => $user->id)
     public function createOrUpdate(Request $request, Persona $persona)
     {
         $personaValidator = PersonaValidator::validateOrFail($request->all());
 
-        //$persona = $request->route('persona') ?: new Persona;
         $persona->name = $personaValidator->get('name');
         $persona->description = $personaValidator->get('description');
         $persona->is_active = $personaValidator->get('is_active') ? 1 : 0;

@@ -19,6 +19,7 @@ Route::prefix('app/core/file-manager')
         Route::get('{attachment}/edit', [AttachmentController::class, 'edit'])
             ->can('update', 'attachment')
             ->name('edit');
+
         Route::post('{attachment}/update', [AttachmentController::class, 'createOrUpdate'])
             ->can('update', 'attachment')
             ->name('update');

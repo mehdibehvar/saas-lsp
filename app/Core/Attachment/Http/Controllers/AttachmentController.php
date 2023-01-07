@@ -23,6 +23,11 @@ class AttachmentController
         return WebResponse::appView('module.core.file-manager.list', compact('attachments'));
     }
 
+    public function edit(Attachment $attachment)
+    {
+        return WebResponse::appView('module.core.file-manager.edit', compact('attachment'));
+    }
+
     public function createOrUpdate(Request $request, Attachment $attachment)
     {
         $attachmentValidator = AttachmentValidator::validateOrFail($request->all());
@@ -36,11 +41,6 @@ class AttachmentController
         }
 
         return JsonResponse::success('فایل با موفقیت ذخیره شد.');
-    }
-
-    public function edit(Attachment $attachment)
-    {
-        return WebResponse::appView('module.core.file-manager.edit', compact('attachment'));
     }
 
     public function delete(Attachment $attachment)
