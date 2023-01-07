@@ -27,6 +27,9 @@
 .border-end{
   border-right: solid 1px var(--secondary-10) !important;
 }
+.border-light{
+    border-color: var(--secondary-5) !important;
+}
 .text-start {
   text-align: left !important; }
 
@@ -210,7 +213,7 @@ $class_name:0;
 }
 
 //Positions
-@for $i from 8 through 24 {
+@for $i from 8 through 42 {
   .fs-#{$i} {
     font-size: #{$i}px !important;
   }

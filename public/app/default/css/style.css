@@ -4914,6 +4914,9 @@ progress {
 .border-end {
   border-right: solid 1px var(--secondary-10) !important; }
 
+.border-light {
+  border-color: var(--secondary-5) !important; }
+
 .text-start {
   text-align: left !important; }
 
@@ -5439,6 +5442,60 @@ progress {
 
 .fs-24 {
   font-size: 24px !important; }
+
+.fs-25 {
+  font-size: 25px !important; }
+
+.fs-26 {
+  font-size: 26px !important; }
+
+.fs-27 {
+  font-size: 27px !important; }
+
+.fs-28 {
+  font-size: 28px !important; }
+
+.fs-29 {
+  font-size: 29px !important; }
+
+.fs-30 {
+  font-size: 30px !important; }
+
+.fs-31 {
+  font-size: 31px !important; }
+
+.fs-32 {
+  font-size: 32px !important; }
+
+.fs-33 {
+  font-size: 33px !important; }
+
+.fs-34 {
+  font-size: 34px !important; }
+
+.fs-35 {
+  font-size: 35px !important; }
+
+.fs-36 {
+  font-size: 36px !important; }
+
+.fs-37 {
+  font-size: 37px !important; }
+
+.fs-38 {
+  font-size: 38px !important; }
+
+.fs-39 {
+  font-size: 39px !important; }
+
+.fs-40 {
+  font-size: 40px !important; }
+
+.fs-41 {
+  font-size: 41px !important; }
+
+.fs-42 {
+  font-size: 42px !important; }
 
 .overflow-x-scroll {
   overflow-x: auto;
@@ -11696,6 +11753,12 @@ table {
     height: 50px;
     margin-left: -25px; }
 
+.text-gradient {
+  background: -webkit-linear-gradient(45deg, #09009f, #00ff95 80%);
+  background-clip: border-box;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; }
+
 .t-title, .t-subtitle, .t-text {
   display: -webkit-inline-flex;
   display: inline-flex;
@@ -12287,8 +12350,7 @@ table {
   70% {
     transform: scale(1); } }
 .section-enrollment-screen .section-chapters {
-  max-height: calc(100vh - var(--navbar-height) - (var(--gutter) * 2));
-  position: sticky; }
+  max-height: calc(100vh - (var(--navbar-height) + (var(--gutter)))); }
 
 @media (max-width: 1199.98px) {
   .card-info.responsive-xl .item .text {

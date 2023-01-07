@@ -1,4 +1,4 @@
-<div class="btn transparent dropdown right" >
+<div class="btn transparent dropdown right" data-jsc="dropdown">
     داشبوردهای من
     <i class="si-chevron-down-r"></i>
     <div class="menu">
