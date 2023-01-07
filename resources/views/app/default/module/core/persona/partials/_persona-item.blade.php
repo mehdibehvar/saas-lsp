@@ -11,7 +11,8 @@
             </div>
         </div>
         <a href="{{ route('core.persona.quiz', $persona->id) }}" class="row-icon ha-show btn-circle sm si-question" title="سوالات"></a>
-        <a href="" class="row-icon ha-show btn-circle sm si-trash"></a>
+        <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
+           data-modal='{"action":"{{ route('core.persona.delete', $persona->id) }}","backurl":"{{ route('core.persona.list') }}","header":"حذف پرسونا","message":"آیا قصد دارید این پرسونا را حذف کنید؟","btn":"حذف"}'></a>
         <a href="{{ route('core.persona.edit', $persona->id) }}" class="row-icon ha-show btn-circle sm si-edit-3"></a>
     </div>
 </div>

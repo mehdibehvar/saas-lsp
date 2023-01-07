@@ -15,7 +15,9 @@
                     کپی
                 </a>
                 <a href="{{ route('core.file.manager.edit', $attachment->id) }}">ویرایش</a>
-                <a class="text-danger-dark" href="#">پاک کردن</a>
+                <a class="text-danger-dark" data-jsc="modal#action-modal"
+                   data-modal='{"action":"{{ route('core.file.manager.delete', $attachment->id) }}","backurl":"{{ route('core.file.manager.list') }}","header":"حذف فایل","message":"آیا قصد دارید این فایل را حذف کنید؟","btn":"حذف"}'
+                   href="#">پاک کردن</a>
                 <a href="{{ Storage::url($attachment->url) }}" target="_blank">نمایش</a>
             </div>
         </div>
