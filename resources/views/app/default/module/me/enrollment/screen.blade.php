@@ -22,17 +22,13 @@
                         <span class="title">نظرات</span>
                     </div>
                 </div>
-                <div class="item tab">
+                <div class="item tab ms-auto">
                     <i class="icon si-note-text d-flex d-md-none"></i>
                     <div class="text">
                         <span class="title">یادداشت</span>
                     </div>
                 </div>
-                <svg viewBox="0 0 20 20" class="progress-circle responsive sm me-auto d-none d-sm-flex">
-                    <circle cx="10" cy="10" r="8" class="bg"></circle>
-                    <circle cx="10" cy="10" r="8" class="percent" style="stroke-dashoffset: -75;"></circle>
-                    <text x="50%" y="61%">۵۰٪</text>
-                </svg>
+                @include('AppComponent::progress-circle', ['percent' => rand(1,100)])
                 <div class="item tab sm d-none d-sm-flex">
                     <i class="icon si-chevron-right-r"></i>
                     <div class="text">
@@ -198,7 +194,65 @@
                     </a>
                 @endfor
             </div>
-            <div class="tab-content padding-y">
+            <div class="tab-content padding-bottom pt-0">
+                <style>
+                    .emoji-rate-chart{
+                        display: -webkit-flex;
+                        display: flex;
+                        justify-content: end;
+                        flex-wrap: wrap;
+                        padding: calc(var(--gutter) * 3) 0  calc(var(--gutter) * 4);
+                        margin-top: -1px;
+                    }
+                    .emoji-rate-chart > *{
+                        display: -webkit-flex;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        gap: calc(var(--gutter) / 2);
+                        padding: 0 calc(var(--gutter) * 3);
+                        border-right: solid 1px var(--secondary-5);
+                        margin-right: -1px;
+                    }
+                    .emoji-rate-chart > .full{
+                        align-items: start;
+                        flex-grow: 1;
+                    }
+                    .emoji-rate-chart :first-child{
+                        border-right: 0;
+                        margin-right: 0;
+                    }
+                    .emoji-rate-chart .icon{
+                        font-size: 50px;
+                        color: var(--secondary-50);
+                    }
+                    .emoji-rate-chart .count{
+                        font-size: 18px;
+                        color: var(--secondary-70);
+                    }
+                </style>
+                <div class="emoji-rate-chart">
+                    <div class="full">
+                        <span class="t-title md">امتیازهای کاربران</span>
+                        <small class="t-subtitle">تاکنون {{ PERSIAN_NUMBER(rand(1,10000)) }} کاربر امتیاز ثبت کرده‌اند</small>
+                    </div>
+                    <div>
+                        <i class="icon si-emotion-happy-r"></i>
+                        <span class="count">{{ PERSIAN_NUMBER(rand(1,100)) }}</span>
+                    </div>
+                    <div>
+                        <i class="icon si-emotion-smile-r"></i>
+                        <span class="count">{{ PERSIAN_NUMBER(rand(1,100)) }}</span>
+                    </div>
+                    <div>
+                        <i class="icon si-emotion-sad-r"></i>
+                        <span class="count">{{ PERSIAN_NUMBER(rand(1,100)) }}</span>
+                    </div>
+                    <div>
+                        <i class="icon si-emotion-neutral-r"></i>
+                        <span class="count">{{ PERSIAN_NUMBER(rand(1,100)) }}</span>
+                    </div>
+                </div>
                 @for($i=0;$i<=10;$i++)
                         <?php
                         $icons = array(
@@ -208,7 +262,7 @@
                             '<i class="si-emotion-smile-r fs-30 text-primary"></i>');
                         $icon_rand = $icons[rand(0,3)];
                         ?>
-                    <div class="replay padding border-bottom border-light fs-18" style="border-radius: 0">
+                    <div class="replay padding border-0 border-bottom border-light border-radius-0">
                         <div class="header align-items-center">
                             <img class="avatar lg" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
                                  alt="{{ FAKER('full_name')}}">

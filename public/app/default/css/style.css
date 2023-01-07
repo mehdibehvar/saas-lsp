@@ -4917,6 +4917,9 @@ progress {
 .border-light {
   border-color: var(--secondary-5) !important; }
 
+.border-radius-0 {
+  border-radius: 0 !important; }
+
 .text-start {
   text-align: left !important; }
 
