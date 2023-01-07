@@ -51,7 +51,7 @@ class Attachment extends Model
         $object->stream_service = $data['stream_service'];
         $object->stream_id = $data['stream_id'];
         $object->type = AttachmentType::getTypeByName(strtoupper($data['type']));
-        $object->created_by = $data['user_id'] ?? auth()->id();
+        $object->created_by = $data['user_id'] ?? UserService::userId();
         $object->save();
 
         return $object;
