@@ -16,4 +16,9 @@ trait HasAttachment
     {
         return (bool) $this->attachments->count();
     }
+
+    public function attachmentPayload(): array
+    {
+        return [];
+    }
 }
