@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\Support\Entities\Casts;
+namespace App\Services\Like\Casts;
 
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
-use Modules\Support\Entities\ValueObjects\LikesLogObject;
+use App\Services\Like\ValueObjects\LikesLogObject;
 use Modules\Support\Exceptions\TopicException;
 
 class LikesLogCast implements CastsAttributes

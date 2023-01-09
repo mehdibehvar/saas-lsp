@@ -3,7 +3,7 @@
 namespace Modules\Support\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
-use App\Modules\Support\Entities\StoreLike;
+use App\Services\Like\StoreLike;
 use App\Services\ResponseFactory\WebResponse;
 use Core\Attachment\Entities\Attachment;
 use Illuminate\Http\Request;

@@ -4,8 +4,8 @@ namespace Modules\Support\Entities;
 
 use Core\Attachment\Entities\Attachment;
 use Core\Attachment\Traits\HasAttachment;
-use Modules\Support\Entities\Casts\LikesLogCast;
-use Modules\Support\Entities\ValueObjects\LikesLogObject;
+use App\Services\Like\Casts\LikesLogCast;
+use App\Services\Like\ValueObjects\LikesLogObject;
 use Modules\Support\Events\TopicReplied;
 use Modules\Support\Events\TopicVerified;
 use Modules\Support\Exceptions\ReplyVerificationException;

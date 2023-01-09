@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Support\Entities\ValueObjects;
+namespace App\Services\Like\ValueObjects;
 
 use Core\User\Entities\User;
 

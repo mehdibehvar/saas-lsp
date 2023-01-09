@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Support\Entities;
+namespace App\Services\Like;
 
 use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
