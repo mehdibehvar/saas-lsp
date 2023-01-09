@@ -2,8 +2,6 @@
 
 namespace Modules\Support\Enums;
 
-use Modules\Support\Entities\Casts\QuestionStatusCast;
-
 enum TopicStatus: int
 {
     case OPENED = 1;

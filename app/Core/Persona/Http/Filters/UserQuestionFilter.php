@@ -3,7 +3,6 @@
 namespace Core\Persona\Http\Filters;
 
 use Core\Contracts\EntityFilter;
-use Core\Persona\Entities\Persona;
 use Core\Persona\Entities\UserQuestion;
 use Illuminate\Database\Eloquent\Builder;
 

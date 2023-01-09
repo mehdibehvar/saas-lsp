@@ -2,9 +2,7 @@
 
 namespace Modules\Support\Validators;
 
-use App\Core\User\Facades\UserService;
 use Core\Contracts\EntityValidator;
-use Modules\Support\Entities\Reply;
 
 class ReplyValidator extends EntityValidator
 {

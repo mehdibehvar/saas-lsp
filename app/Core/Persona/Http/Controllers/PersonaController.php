@@ -2,7 +2,6 @@
 
 namespace Core\Persona\Http\Controllers;
 
-use App\Core\User\Facades\UserService;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use Core\Attachment\Entities\Attachment;
@@ -13,10 +12,8 @@ use Core\Persona\Http\Filters\PersonaFilter;
 use Core\Persona\Utilities\PersonaUtility;
 use Core\Persona\Validators\PersonaQuizValidator;
 use Core\Persona\Validators\PersonaValidator;
-use Core\User\Entities\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class PersonaController
 {

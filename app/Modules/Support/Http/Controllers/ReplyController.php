@@ -8,7 +8,6 @@ use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use Core\Attachment\Entities\Attachment;
 use Illuminate\Http\Request;
-use Modules\Support\Entities\Casts\VoteUsersObject;
 use Modules\Support\Entities\Reply;
 use Modules\Support\Entities\Topic;
 use Modules\Support\Validators\ReplyValidator;
