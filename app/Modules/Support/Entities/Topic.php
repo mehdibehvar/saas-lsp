@@ -12,7 +12,6 @@ use Modules\Product\Entities\Product;
 use Modules\Support\Entities\Casts\LikesLogCast;
 use Modules\Support\Enums\Subject;
 use Modules\Support\Enums\TopicStatus;
-use Modules\Support\Events\TopicStored;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\Eloquent\Collection;

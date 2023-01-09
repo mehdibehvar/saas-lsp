@@ -8,7 +8,6 @@ use Modules\Support\Entities\Casts\LikesLogCast;
 use Modules\Support\Entities\ValueObjects\LikesLogObject;
 use Modules\Support\Events\TopicReplied;
 use Modules\Support\Events\TopicVerified;
-use Modules\Support\Exceptions\ReplyException;
 use Modules\Support\Exceptions\ReplyVerificationException;
 use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;

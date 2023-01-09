@@ -4,7 +4,6 @@ namespace Modules\Support\Validators;
 
 use Core\Contracts\EntityValidator;
 use Modules\Support\Enums\Subject;
-use Modules\Support\Enums\TopicStatus;
 
 class TopicValidator extends EntityValidator
 {

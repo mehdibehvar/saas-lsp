@@ -4,7 +4,6 @@ namespace Modules\Support\Http\Filters;
 
 use Core\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
-use Core\Mentor\Entities\Mentor;
 use Modules\Support\Entities\Topic;
 use Modules\Support\Enums\TopicStatus;
 

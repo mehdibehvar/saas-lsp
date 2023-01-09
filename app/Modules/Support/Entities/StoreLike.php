@@ -5,7 +5,7 @@ namespace App\Modules\Support\Entities;
 use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 
-class StoreRate
+class StoreLike
 {
     public static function rate(User $user, Model $entity)
     {

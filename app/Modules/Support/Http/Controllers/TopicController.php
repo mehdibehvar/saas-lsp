@@ -3,11 +3,9 @@
 namespace Modules\Support\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
-use App\Modules\Support\Entities\StoreRate;
+use App\Modules\Support\Entities\StoreLike;
 use App\Services\ResponseFactory\WebResponse;
-use App\Utilities\ResponseFactory;
 use Core\Attachment\Entities\Attachment;
-use Core\Persona\Entities\Persona;
 use Illuminate\Http\Request;
 use Modules\Support\Entities\Topic;
 use Modules\Support\Enums\Subject;
@@ -116,7 +114,7 @@ class TopicController
     public function like(Topic $topic)
     {
         $user = UserService::user();
-        StoreRate::rate($user, $topic);
+        StoreLike::rate($user, $topic);
         $html = WebResponse::appView(
             'module.support.topic.partials._single-votes',
             ['entity' => $topic]
