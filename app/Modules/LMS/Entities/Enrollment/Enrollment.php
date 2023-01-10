@@ -31,9 +31,9 @@ use Modules\LMS\Enums\EnrollmentType;
  * @property-read int|null aff_id
  * @property-read int access_percent
  * @property-read string licence
- * @property-read int visited_count
- * @property-read int started_count
- * @property-read int completed_count
+ * @property int visited_count
+ * @property int started_count
+ * @property int completed_count
  * @property-read int main_items_count
  * @property-read string|null description
  * @property-read bool is_installment

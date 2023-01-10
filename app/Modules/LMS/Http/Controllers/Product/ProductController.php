@@ -4,7 +4,9 @@ namespace Modules\LMS\Http\Controllers\Product;
 
 use App\Core\User\Facades\UserService;
 use App\Services\Darbaan\DarbaanService;
+use App\Services\Jwt\Jwt;
 use App\Services\ResponseFactory\WebResponse;
+use App\Utilities\Ip;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\LMS\Entities\Enrollment\ChapterEnrollment;
@@ -68,19 +70,19 @@ class ProductController extends Controller
             if ($productItem) {
                 UserItem::visited($user, $productItem, Ip::fromString($request->getClientIp()));
             }
-            $product_item_id = is_null($productItem->equal_to) ? $productItem->id : $productItem->equal_to;
-            $user_item = UserItem::findByItemAndUser($user->ID, $product_item_id);
+            $productItemId = is_null($productItem->equal_to) ? $productItem->id : $productItem->equal_to;
+            $userItem = UserItem::findByItemAndUser($user->id, $productItemId);
             // generate user token for upload files
-            $user_token = UserToken::generate($user->ID);
+            $userToken = generateStorageJWTToken($user->id);
             # all chapters and items for listing
             if ($user->can('manage_options')) {
-                $wizard = EnrollmentWizard::fromUserAndProduct($user->ID, $product);
+                $wizard = EnrollmentWizard::fromUserAndProduct($user->id, $product);
             } else {
                 $wizard = EnrollmentWizard::fromEnrollment($enrollment);
             }
             $chapters = $wizard->getChaptersWithLogs();
             $stats = $wizard->getStats();
-            return ResponseFactory::view("app.product.screen.course.index", compact('user', 'product', 'chapters', 'stats', 'productItem', 'user_item', 'user_token', 'enrollment', 'isIndexProduct'));
+            return ResponseFactory::view("app.product.screen.course.index", compact('user', 'product', 'chapters', 'stats', 'productItem', 'userItem', 'userToken', 'enrollment', 'isIndexProduct'));
         } catch (CouldNotAccessProductItem $exception) {
             return ResponseFactory::view('app.errors.access', ['errorMessage' => $exception->getMessage()]);
         }
