@@ -7,12 +7,14 @@ use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\LMS\Entities\Enrollment\Enrollment;
 use Modules\LMS\Entities\Product\Product;
 use Modules\LMS\Entities\Product\ProductItem;
 use Modules\LMS\Enums\ProductItemType;
 use Modules\LMS\Exceptions\Business\ProductApplicationException;
 use Modules\LMS\Http\Filters\ProductsFilter;
 use Modules\LMS\Validators\Product\AddChapterValidator;
+use Modules\LMS\Validators\Product\AddItemValidator;
 use Modules\LMS\Validators\Product\UpdateOrdersValidator;
 
 
@@ -213,96 +215,83 @@ class ProductControllerController extends Controller
 
     public function addItem(Request $request)
     {
-        $product = Product::find($request->request->get('course_id'));
+        $addItemValidator = AddItemValidator::validateOrFail($request->all());
+        $product = Product::find($addItemValidator->get('course_id'));
 
-        if (!$product)
-            return ResponseFactory::json(['success' => false, 'message' => 'محصول مورد نظر معتبر نمی باشد'], 422);
-
-
-        $chapter = ProductItem::find($request->request->get('chapter_id'));
-        if (in_array($chapter->type, [ProductItemType::CONTEST(), ProductItemType::ASSESSMENT()])) {
+        $chapter = ProductItem::find($addItemValidator->get('chapter_id'));
+        if (in_array($chapter->type, [ProductItemType::Contest, ProductItemType::Assessment])) {
             $nextItemOrder = ProductItem::where('parent_id', $chapter->id)->count();
             if ($nextItemOrder > 0) {
                 $nextItemOrder += 1;
             }
-            $product_item = new ProductItem([
-                'type' => ProductItemType::from_string($request->request->get('type')),
-                'title' => $request->request->get('title'),
-                'created_by' => AuthService::user()->ID,
+            $productItem = new ProductItem([
+                'type' => ProductItemType::from($addItemValidator->get('type')),
+                'title' => $addItemValidator->get('title'),
+                'created_by' => UserService::userId(),
                 'parent_id' => intval($chapter->id),
                 'order' => $nextItemOrder,
             ]);
         } else {
-            $product_item = new ProductItem([
-                'type' => ProductItemType::from_string($request->request->get('type')),
-                'title' => $request->request->get('title'),
-                'created_by' => AuthService::user()->ID,
-                'parent_id' => intval($request->request->get('chapter_id'))
+            $productItem = new ProductItem([
+                'type' => ProductItemType::from($addItemValidator->get('type')),
+                'title' => $addItemValidator->get('title'),
+                'created_by' => UserService::userId(),
+                'parent_id' => intval($addItemValidator->get('chapter_id'))
             ]);
         }
 
-        $product->items()->save($product_item);
+        $product->items()->save($productItem);
         Enrollment::updateMainItemsCount($product);
 
-        return ResponseFactory::json([
-            'success' => true,
-            'status' => 200,
-            'message' => 'با موفقیت اضافه شد',
-            'data' => [
-                'id' => $product_item->id,
-                'title' => $product_item->title,
-                'description' => $product_item->description,
-                'type' => $product_item->type->key()
-            ]]);
+        return JsonResponse::success('با موفقیت اضافه شد', [
+            'id' => $productItem->id,
+            'title' => $productItem->title,
+            'description' => $productItem->description,
+            'type' => $productItem->type->name
+        ]);
     }
 
-    public function remove(Request $request, $id): Response
+    public function remove(Request $request, Product $product)
     {
         try {
-
-            $product = Product::find($id);
-            if (!$product)
-                throw CouldNotFindProduct::withId($id);
-
-
             $product->remove();
-            return ResponseFactory::json(['success' => true, 'message' => 'محصول مورد نظر با موفقیت حذف شد']);
+
         } catch (\Exception $exception) {
-            capture_exception($exception);
-            return ResponseFactory::json(['success' => false, 'message' => 'در حال حاضر امکان حذف کردن محصول وجود ندارد']);
+            return JsonResponse::forbidden($exception->getMessage());
         }
 
+        return JsonResponse::success('محصول مورد نظر با موفقیت حذف شد');
     }
 
     private function addDefaultItemsIfItIsAssessment(Request $request, Product $product, ProductItem $chapter, $type)
     {
         $certificationItems = [
             0 => [
-                'type' => ProductItemType::INTRO()->key(),
+                'type' => ProductItemType::Intro->value,
                 'title' => 'معرفی',
             ],
             1 => [
-                'type' => ProductItemType::QUIZ()->key(),
+                'type' => ProductItemType::Quiz->value,
                 'title' => 'آزمون سطح ساده',
             ],
             2 => [
-                'type' => ProductItemType::QUIZ()->key(),
+                'type' => ProductItemType::Quiz->value,
                 'title' => 'آزمون سطح متوسط',
             ],
             3 => [
-                'type' => ProductItemType::QUIZ()->key(),
+                'type' => ProductItemType::Quiz->value,
                 'title' => 'آزمون سطح سخت',
             ],
             4 => [
-                'type' => ProductItemType::QUIZ()->key(),
+                'type' => ProductItemType::Quiz->value,
                 'title' => 'آزمون سطح چالشی',
             ],
             5 => [
-                'type' => ProductItemType::KATA()->key(),
+                'type' => ProductItemType::Kata->value,
                 'title' => 'کاتا سطح چالشی',
             ],
             6 => [
-                'type' => ProductItemType::INTERVIEW()->key(),
+                'type' => ProductItemType::Interview->value,
                 'title' => 'مصاحبه',
             ],
         ];
