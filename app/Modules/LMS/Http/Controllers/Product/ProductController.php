@@ -74,11 +74,11 @@ class ProductController extends Controller
     {
         /** @var Question $kata */
         $kata = Question::query()->where('product_item_id', $productItem->id)->first();
-        if ($request->get('start') && is_null($kata->answerForUser(current_user()))) {
-            $kata->answer(current_user())->save();
+        if ($request->get('start') && is_null($kata->answerForUser(UserService::user()))) {
+            $kata->answer(UserService::user())->save();
         }
-        $answer = $kata->answerForUser(current_user());
-        return ResponseFactory::view('app.assessment.kata.screen', compact('productItem', 'kata', 'answer'));
+        $answer = $kata->answerForUser(UserService::userId());
+        return WebResponse::appView('app.assessment.kata.screen', compact('productItem', 'kata', 'answer'));
     }
 
     private function checkVideoScreenConditions(string $slug, string $clientIp, ProductItem $productItem = null): array

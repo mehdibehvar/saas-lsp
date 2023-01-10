@@ -2,89 +2,50 @@
 
 namespace Modules\LMS\Http\Controllers\Product;
 
+use App\Services\ResponseFactory\JsonResponse;
+use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\LMS\Http\Controllers\Panel\AuthService;
-use Modules\LMS\Http\Controllers\Panel\CouldNotAddProduct;
-use Modules\LMS\Http\Controllers\Panel\CouldNotFindProduct;
-use Modules\LMS\Http\Controllers\Panel\Enrollment;
-use Modules\LMS\Http\Controllers\Panel\Pagination;
-use Modules\LMS\Http\Controllers\Panel\Product;
-use Modules\LMS\Http\Controllers\Panel\ProductAccessType;
-use Modules\LMS\Http\Controllers\Panel\ProductInfo;
-use Modules\LMS\Http\Controllers\Panel\ProductItem;
-use Modules\LMS\Http\Controllers\Panel\ProductItemType;
-use Modules\LMS\Http\Controllers\Panel\ProductStatus;
-use Modules\LMS\Http\Controllers\Panel\ProductType;
-use Modules\LMS\Http\Controllers\Panel\Response;
-use Modules\LMS\Http\Controllers\Panel\ResponseFactory;
-use Modules\LMS\Http\Controllers\Panel\Transaction;
-use function Modules\LMS\Http\Controllers\Panel\authorize;
-use function Modules\LMS\Http\Controllers\Panel\capture_exception;
-use function Modules\LMS\Http\Controllers\Panel\mb_strlen;
-use function Modules\LMS\Http\Controllers\Panel\sanitize_text_field;
+use Modules\LMS\Entities\Product\Product;
+use Modules\LMS\Entities\Product\ProductItem;
+use Modules\LMS\Http\Filters\ProductsFilter;
+
 
 class ProductControllerController extends Controller
 {
     public function list(Request $request)
     {
-        self::authorize();
-        # setup pagination
-        $page = $request->query->get('page') ?? 1;
-        $page_size = $request->query->get('page_size') ?? 100;
-        $offset = ($page - 1) * $page_size;
-        #setup && apply query filters
-        $products_query = Product::query();
-        $filters = ['teacher_id' => ['=', 'teacher_id'], 'category' => ['=', 'category_id'], 'price_min' => ['>=', 'price'], 'price_max' => ['<=', 'price'], 'status' => ['=', 'status']];
-        foreach ($filters as $query_param => [$operator, $product_field]) {
-            if ($request->query->has($query_param)) {
-                $products_query->where($product_field, $operator, sanitize_text_field($request->query->get($query_param)));
-            }
-        }
-        if ($request->query->has('s')) {
-            $products_query->where('title', 'like', '%' . sanitize_text_field($request->query->get('s')) . '%');
-        }
-        $total_products = $products_query->get();
-        $products = $products_query->orderBy('created_at', 'desc')->skip($offset)->limit($page_size)->get();
-        $pagination = new Pagination($total_products->count(), $page_size, $page);
-        #send response
-        return ResponseFactory::view('app.product.all-products', compact('products', 'pagination'));
+        $productsFilter = new ProductsFilter();
+        $products = $productsFilter
+            ->applyRequestFilters($request)
+            ->search($request->get('s'))
+            ->orderBy('created_at', 'desc')
+            ->paginate($request->query->get('page_size') ?? 10);
+
+        return WebResponse::appView('app.product.all-products', compact('products'));
     }
 
-    public function plans(Request $request, $id)
+    public function plans(Request $request, Product $product)
     {
-        self::authorize();
-        $product = Product::find($id);
-        if (!$product) {
-            throw CouldNotFindProduct::withId($id);
-        }
-        return ResponseFactory::view('app.product.forms.payment-plans', compact('product'));
+        return WebResponse::appView('app.product.forms.payment-plans', compact('product'));
     }
 
     public function add(Request $request)
     {
-        self::authorize();
-        // TODO: specify data for form
-        return ResponseFactory::view('app.product.forms.product');
+        return WebResponse::appView('app.product.forms.product');
     }
 
-    public function edit(Request $request, $id)
+    public function edit(Request $request, Product $product)
     {
-        self::authorize();
-        $product = Product::find($id);
-        if (!$product) {
-            throw CouldNotFindProduct::withId($id);
-        }
-        return ResponseFactory::view('app.product.forms.product', compact('product'));
+        return WebResponse::appView('app.product.forms.product', compact('product'));
     }
 
-    public function importChapters(Request $request, $product_id)
+    public function importChapters(Request $request, Product $product)
     {
-        $product = Product::find($product_id);
-        $chapter_ids = $request->get('chapters');
-        $chapters = ProductItem::whereIn('id',$chapter_ids)->get();
-        foreach ($chapters as $sourceChapter){
-            # add chapter
+        $chapterIds = $request->get('chapters');
+        $chapters = ProductItem::whereIn('id', $chapterIds)->get();
+
+        foreach ($chapters as $sourceChapter) {
             $params = [
                 'root_item' => $sourceChapter->id,
                 'type' => $sourceChapter->type,
@@ -95,50 +56,48 @@ class ProductControllerController extends Controller
             ];
             $newChapter = $product->items()->create($params);
 
-            # add items
-            $i = 1;
-            foreach ($sourceChapter->items as $sourceItem){
+            $itemOrder = 1;
+            foreach ($sourceChapter->items as $sourceItem) {
                 $params = [
                     'root_item' => $sourceItem->id,
                     'parent_id' => $newChapter->id,
                     'type' => $sourceItem->type,
                     'title' => $sourceItem->title,
-                    'order' => $product->items->max('order') + ($i++),
+                    'order' => $product->items->max('order') + ($itemOrder++),
                     'created_by' => $sourceItem->created_by,
                     'description' => $sourceItem->description
                 ];
                 $newItem = $product->items()->create($params);
 
-                # add attachments
-                foreach ($sourceItem->attachments as $atch){
-                    $newItem->attachments()->save($atch);
+                foreach ($sourceItem->attachments as $attachment) {
+                    $newItem->attachments()->save($attachment);
                 }
 
             }
         }
 
-        return ResponseFactory::json(['success' => true, 'message' => "end"]);
+        return JsonResponse::success('end');
     }
 
     public function save(Request $request)
     {
 
         try {
-            return Transaction::execute(function()use($request){
+            return Transaction::execute(function () use ($request) {
                 authorize(['manage_products']);
                 $product_info = ProductInfo::fromRequest($request);
                 $errors = $product_info->validate();
                 if (count($errors)) {
                     $firstError = array_shift($errors);
-                    return ResponseFactory::json(['success' => false,'message' => $firstError[0], 'errors' => $errors],422);
+                    return ResponseFactory::json(['success' => false, 'message' => $firstError[0], 'errors' => $errors], 422);
                 }
                 if ($request->request->has('product_id')) {
                     $product = Product::find(intval($request->request->get('product_id')));
                     if (!$product)
                         return ResponseFactory::json(['success' => false, 'message' => 'محصول مورد نظر وجود ندارد'], 404);
 
-                    $existProduct = Product::query()->where('id', '!=' , $product->id )->where('slug',$product_info->get_slug())->first();
-                    if($existProduct)
+                    $existProduct = Product::query()->where('id', '!=', $product->id)->where('slug', $product_info->get_slug())->first();
+                    if ($existProduct)
                         throw CouldNotAddProduct::causeOfSlugIsNotUnique();
                     $product->update([
                         'type' => ProductType::from_string($product_info->get_product_type()),
@@ -172,14 +131,13 @@ class ProductControllerController extends Controller
                 }
                 return ResponseFactory::json(['success' => true, 'message' => 'با موفقیت انجام شد']);
             });
-        }catch (\Exception $exception)
-        {
+        } catch (\Exception $exception) {
             capture_exception($exception);
             return ResponseFactory::json([
                 'success' => false,
                 'message' => $exception->getMessage(),
                 'message_en' => $exception->getMessage()
-            ],500);
+            ], 500);
         }
     }
 
@@ -201,8 +159,8 @@ class ProductControllerController extends Controller
         $orderValue = $product->items->max('order') + 1;
 
 
-        if($request->request->get('type') == ProductItemType::ASSESSMENT()->get_value() and
-            ProductItem::where('product_id', $product->id)->whereIn('type', [ProductItemType::ASSESSMENT(), ProductItemType::CONTEST()])->first()){
+        if ($request->request->get('type') == ProductItemType::ASSESSMENT()->get_value() and
+            ProductItem::where('product_id', $product->id)->whereIn('type', [ProductItemType::ASSESSMENT(), ProductItemType::CONTEST()])->first()) {
             return ResponseFactory::json(['success' => false, 'status_code' => 403, 'message' => "سرفصل آزمون پایانی وجود دارد"], 403);
         }
 
@@ -211,10 +169,10 @@ class ProductControllerController extends Controller
         /*if($request->request->get('type') == ProductItemType::HEADING())
             $type = ProductItemType::HEADING();*/
 
-        if(mb_strlen($title) < 5)
+        if (mb_strlen($title) < 5)
             return ResponseFactory::json(['success' => false, 'status_code' => 403, 'message' => "عنوان وارد شده کوتاه است"], 403);
 
-        if(!in_array($type,[ProductItemType::CHAPTER(),ProductItemType::HEADING(), ProductItemType::ASSESSMENT(), ProductItemType::CONTEST()]))
+        if (!in_array($type, [ProductItemType::CHAPTER(), ProductItemType::HEADING(), ProductItemType::ASSESSMENT(), ProductItemType::CONTEST()]))
             return ResponseFactory::json(['success' => false, 'status_code' => 403, 'message' => "نوع بخش وارد شده نامعتبر است"], 403);
 
         $params = [
@@ -227,7 +185,7 @@ class ProductControllerController extends Controller
         ];
         $product_item = $product->items()->create($params);
         if ($product_item) {
-            $this->addDefaultItemsIfItIsAssessment($request, $product, $product_item,$type);
+            $this->addDefaultItemsIfItIsAssessment($request, $product, $product_item, $type);
             return ResponseFactory::json(['success' => true, 'status_code' => 200, 'message' => "با موفقیت ایجاد گردید"]);
         }
         return ResponseFactory::json(['success' => false, 'status_code' => 400, 'message' => "خطایی در ایجاد بخش اتفاق افتاده است"], 500);
@@ -248,15 +206,14 @@ class ProductControllerController extends Controller
         foreach ($items_orders as $position => $product_item_id) {
             ProductItem::query()->where('product_id', $product_id)->where('id', $product_item_id)->update(['order' => intval($position) + 1]);
         }
-        if($item_id && $new_chapter_id)
-        {
+        if ($item_id && $new_chapter_id) {
             ProductItem::find($item_id)->update(['parent_id' => $new_chapter_id]);
         }
         return ResponseFactory::json(['success' => true, 'message' => 'اطلاعات با موفقیت به روز رسانی شد']);
 
     }
 
-    public function addItem(Request $request):Response
+    public function addItem(Request $request): Response
     {
         $product = Product::find($request->request->get('course_id'));
 
@@ -265,9 +222,9 @@ class ProductControllerController extends Controller
 
 
         $chapter = ProductItem::find($request->request->get('chapter_id'));
-        if(in_array($chapter->type, [ProductItemType::CONTEST(), ProductItemType::ASSESSMENT()])){
+        if (in_array($chapter->type, [ProductItemType::CONTEST(), ProductItemType::ASSESSMENT()])) {
             $nextItemOrder = ProductItem::where('parent_id', $chapter->id)->count();
-            if($nextItemOrder > 0){
+            if ($nextItemOrder > 0) {
                 $nextItemOrder += 1;
             }
             $product_item = new ProductItem([
@@ -275,14 +232,14 @@ class ProductControllerController extends Controller
                 'title' => $request->request->get('title'),
                 'created_by' => AuthService::user()->ID,
                 'parent_id' => intval($chapter->id),
-                'order' =>$nextItemOrder,
+                'order' => $nextItemOrder,
             ]);
-        }else{
+        } else {
             $product_item = new ProductItem([
                 'type' => ProductItemType::from_string($request->request->get('type')),
                 'title' => $request->request->get('title'),
                 'created_by' => AuthService::user()->ID,
-                'parent_id'  => intval($request->request->get('chapter_id'))
+                'parent_id' => intval($request->request->get('chapter_id'))
             ]);
         }
 
@@ -301,26 +258,25 @@ class ProductControllerController extends Controller
             ]]);
     }
 
-    public function remove(Request $request, $id):Response
+    public function remove(Request $request, $id): Response
     {
         try {
 
             $product = Product::find($id);
-            if(!$product)
+            if (!$product)
                 throw CouldNotFindProduct::withId($id);
 
 
             $product->remove();
             return ResponseFactory::json(['success' => true, 'message' => 'محصول مورد نظر با موفقیت حذف شد']);
-        }
-        catch (\Exception $exception){
+        } catch (\Exception $exception) {
             capture_exception($exception);
             return ResponseFactory::json(['success' => false, 'message' => 'در حال حاضر امکان حذف کردن محصول وجود ندارد']);
         }
 
     }
 
-    private function addDefaultItemsIfItIsAssessment(Request $request, Product $product,ProductItem $chapter,$type)
+    private function addDefaultItemsIfItIsAssessment(Request $request, Product $product, ProductItem $chapter, $type)
     {
         $certificationItems = [
             0 => [
@@ -353,16 +309,16 @@ class ProductControllerController extends Controller
             ],
         ];
 
-        if(in_array($type,[ProductItemType::ASSESSMENT(), ProductItemType::CONTEST()])) {
+        if (in_array($type, [ProductItemType::ASSESSMENT(), ProductItemType::CONTEST()])) {
             $request->request->add(['course_id' => $product->id]);
-            foreach ($certificationItems as $order => $item){
-                if($item['type'] == 'quiz'){
-                    if(in_array($item['type'] . $order, $request->request->get('certificationItems'))){
+            foreach ($certificationItems as $order => $item) {
+                if ($item['type'] == 'quiz') {
+                    if (in_array($item['type'] . $order, $request->request->get('certificationItems'))) {
                         $request->request->add(['type' => $item['type'], 'title' => $item['title'], 'chapter_id' => $chapter->id]);
                         $this->addItem($request);
                     }
-                }else{
-                    if(in_array($item['type'], $request->request->get('certificationItems'))){
+                } else {
+                    if (in_array($item['type'], $request->request->get('certificationItems'))) {
                         $request->request->add(['type' => $item['type'], 'title' => $item['title'], 'chapter_id' => $chapter->id]);
                         $this->addItem($request);
                     }
