@@ -2,11 +2,15 @@
 
 namespace Modules\LMS\Entities\UserItem;
 
-
+use App\Utilities\Ip;
 use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
+use Modules\LMS\Entities\Enrollment\Enrollment;
+use Modules\LMS\Entities\Product\Product;
 use Modules\LMS\Entities\Product\ProductItem;
+use Modules\LMS\Exceptions\Business\UserItemApplicationException;
 
 /**
  * @property int id
@@ -25,65 +29,49 @@ class UserItem extends Model
     protected $guarded = [];
     protected $dates = ['visited_at', 'started_at', 'completed_at'];
 
-    public static function visited(User $user, ProductItem $product_item, Ip $ip): UserItem
+    public static function visited(User $user, ProductItem $productItem, Ip $ip): UserItem
     {
-        $productItemId = is_null($product_item->root_item) ? $product_item->getKey() : $product_item->root_item;
+        $productItemId = is_null($productItem->root_item) ? $productItem->getKey() : $productItem->root_item;
 
-        $user_item = UserItem::where('user_id', $user->ID)->where('item_id', $productItemId)->first();
+        $userItem = UserItem::where('user_id', $user->id)->where('item_id', $productItemId)->first();
 
-        if ($user_item)
-            return $user_item;
+        if ($userItem) {
+            return $userItem;
+        }
 
+        $userItem = new self();
+        $userItem->user_id = $user->ID;
+        $userItem->item_id = $productItemId;
+        $userItem->visited_at = Carbon::now();
+        $userItem->ip = $ip;
+        $userItem->setProductAndEnrollment();
+        $userItem->causes('user_item.visited', $userItem);
+        $userItem->save();
 
-        $user_item = new UserItem;
-        $user_item->user_id = $user->ID;
-        $user_item->item_id = $productItemId;
-        $user_item->visited_at = Carbon::now();
-        $user_item->ip = $ip;
-        $user_item->setProductAndEnrollment();
-        $user_item->causes('user_item.visited', $user_item);
-        $user_item->save();
-        return $user_item;
+        return $userItem;
     }
 
+    public static function findByItemAndUser(int $user_id, int $item_id)
+    {
+        $productItem = ProductItem::find($item_id);
+        $productItemId = is_null($productItem->root_item) ? $productItem->getKey() : $productItem->root_item;
+        return UserItem::query()->where('user_id', $user_id)->where('item_id', $productItemId)->first();
+    }
+
+    /*Functions*/
     public function setProductAndEnrollment()
     {
-        $this->product_id = $this->product_item->product->id;
+        $this->product_id = $this->productItem->product->id;
         $enrollment = Enrollment::where('user_id', $this->user_id)->where('product_id', $this->product_id)->first();
         if ($enrollment)
             $this->enrollment_id = $enrollment->id ?? null;
         return $this;
     }
 
-    public function user(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
-
-    public function product_item(): BelongsTo
-    {
-        return $this->belongsTo(ProductItem::class, 'item_id');
-    }
-
-    public function product(): BelongsTo
-    {
-        return $this->belongsTo(Product::class, 'product_id');
-    }
-
-    public function enrollment()
-    {
-        return $this->belongsTo(Enrollment::class, 'enrollment_id');
-    }
-
-    public function getUrlAttribute()
-    {
-        return $this->product_item->url;
-    }
-
     public function markAsStarted(): UserItem
     {
         if ($this->isNotVisited()) {
-            throw InvalidUserItemState::causeOfItsNotVisited($this->id);
+            throw UserItemApplicationException::itIsNotVisited();
         }
 
         if ($this->isNotStarted()) {
@@ -93,11 +81,10 @@ class UserItem extends Model
         return $this;
     }
 
-
     public function markAsCompleted(): UserItem
     {
         if ($this->isNotStarted()) {
-            throw InvalidUserItemState::causeOfItsNotStarted($this->id);
+            throw UserItemApplicationException::itIsNotStarted();
         }
 
         if ($this->isNotCompleted()) {
@@ -128,6 +115,8 @@ class UserItem extends Model
         return $this;
     }
 
+
+    /*Accessors*/
     public function getIsVisitedAttribute(): bool
     {
         return !is_null($this->attributes['visited_at']);
@@ -157,13 +146,12 @@ class UserItem extends Model
         return '';
     }
 
-    public static function findByItemAndUser(int $user_id, int $item_id)
+    public function getUrlAttribute()
     {
-        $productItem = ProductItem::find($item_id);
-        $productItemId = is_null($productItem->root_item) ? $productItem->getKey() : $productItem->root_item;
-        return UserItem::query()->where('user_id', $user_id)->where('item_id', $productItemId)->first();
+        return $this->productItem->url;
     }
 
+    /*Relations*/
     public function scopeNotCompleted($query)
     {
         return $query->whereNull('completed_at');
@@ -174,4 +162,23 @@ class UserItem extends Model
         return $query->whereNotNull('started_at');
     }
 
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function productItem(): BelongsTo
+    {
+        return $this->belongsTo(ProductItem::class, 'item_id');
+    }
+
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class, 'product_id');
+    }
+
+    public function enrollment()
+    {
+        return $this->belongsTo(Enrollment::class, 'enrollment_id');
+    }
 }

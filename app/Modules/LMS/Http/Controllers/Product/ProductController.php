@@ -3,6 +3,7 @@
 namespace Modules\LMS\Http\Controllers\Product;
 
 use App\Core\User\Facades\UserService;
+use App\Services\Darbaan\DarbaanService;
 use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -10,6 +11,7 @@ use Modules\LMS\Entities\Enrollment\ChapterEnrollment;
 use Modules\LMS\Entities\Enrollment\Enrollment;
 use Modules\LMS\Entities\Product\Product;
 use Modules\LMS\Entities\Product\ProductItem;
+use Modules\LMS\Entities\UserItem\UserItem;
 use Modules\LMS\Exceptions\Business\EnrollmentApplicationException;
 use Modules\LMS\Exceptions\Business\ProductApplicationException;
 use Modules\LMS\Exceptions\Business\ProductItemApplicationException;
@@ -40,7 +42,7 @@ class ProductController extends Controller
                 throw ProductApplicationException::couldNotFindProductItem();
             }
             if (!$product->hasNonChapterPublishedItems()) {
-                throw ProductItemApplicationException::couldNotAccessProductItemCauseOfProductDoesNotHaveAnyItem();
+                throw ProductApplicationException::couldNotAccessProductItemCauseOfProductDoesNotHaveAnyItem();
             }
 
             $enrollment = Enrollment::findByUserAndProduct($user->id, $product->id);
@@ -57,7 +59,7 @@ class ProductController extends Controller
             }
 
             if ($enrollment && !$product->isAvailableForEnrollment($enrollment)) {
-                throw CouldNotAccessProductItem::causeOfProductDoesNotHaveAnyItem();
+                throw ProductApplicationException::couldNotAccessProductItemCauseOfProductDoesNotHaveAnyItem();
             }
 
             $darbaan = new DarbaanService();
@@ -78,7 +80,7 @@ class ProductController extends Controller
             }
             $chapters = $wizard->getChaptersWithLogs();
             $stats = $wizard->getStats();
-            return ResponseFactory::view("app.product.screen.course.index", compact('user', 'product', 'chapters', 'stats', 'product_item', 'user_item', 'user_token', 'enrollment', 'item_id', 'is_product_index'));
+            return ResponseFactory::view("app.product.screen.course.index", compact('user', 'product', 'chapters', 'stats', 'productItem', 'user_item', 'user_token', 'enrollment', 'isIndexProduct'));
         } catch (CouldNotAccessProductItem $exception) {
             return ResponseFactory::view('app.errors.access', ['errorMessage' => $exception->getMessage()]);
         }
