@@ -13,6 +13,7 @@ use Modules\LMS\Enums\ProductItemType;
 use Modules\LMS\Exceptions\Business\ProductApplicationException;
 use Modules\LMS\Http\Filters\ProductsFilter;
 use Modules\LMS\Validators\Product\AddChapterValidator;
+use Modules\LMS\Validators\Product\UpdateOrdersValidator;
 
 
 class ProductControllerController extends Controller
@@ -192,26 +193,25 @@ class ProductControllerController extends Controller
 
     public function updateOrders(Request $request)
     {
-        $product_id = $request->request->get('product_id');
-        $product = Product::find($product_id);
+        $updateOrdersValidator = UpdateOrdersValidator::validateOrFail($request->all());
+        $productId = $request->request->get('product_id');
 
-        $items_orders = $request->request->get('items');
-        $item_id = $request->request->get('item_id');
-        $new_chapter_id = $request->request->get('new_chapter_id');
-        if (!intval($product_id) || empty($items_orders)) {
-            return ResponseFactory::json(['success' => false, 'status' => 422, 'message' => 'اطلاعات محصول و جایگاه آنها معتبر نمی باشد'], 422);
+        foreach ($updateOrdersValidator->get('items') as $position => $productItemId) {
+            ProductItem::query()
+                ->where('product_id', $productId)
+                ->where('id', $productItemId)
+                ->update(['order' => intval($position) + 1]);
         }
-        foreach ($items_orders as $position => $product_item_id) {
-            ProductItem::query()->where('product_id', $product_id)->where('id', $product_item_id)->update(['order' => intval($position) + 1]);
-        }
-        if ($item_id && $new_chapter_id) {
-            ProductItem::find($item_id)->update(['parent_id' => $new_chapter_id]);
-        }
-        return ResponseFactory::json(['success' => true, 'message' => 'اطلاعات با موفقیت به روز رسانی شد']);
 
+        if ($updateOrdersValidator->get('item_id') && $updateOrdersValidator->get('new_chapter_id')) {
+            ProductItem::find($updateOrdersValidator->get('item_id'))
+                ->update(['parent_id' => $updateOrdersValidator->get('new_chapter_id')]);
+        }
+
+        return JsonResponse::success('اطلاعات با موفقیت به روز رسانی شد');
     }
 
-    public function addItem(Request $request): Response
+    public function addItem(Request $request)
     {
         $product = Product::find($request->request->get('course_id'));
 
