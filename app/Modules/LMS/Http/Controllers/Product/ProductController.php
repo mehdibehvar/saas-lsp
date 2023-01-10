@@ -3,8 +3,10 @@
 namespace Modules\LMS\Http\Controllers\Product;
 
 use App\Core\User\Facades\UserService;
+use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\LMS\Entities\Enrollment\ChapterEnrollment;
 use Modules\LMS\Entities\Enrollment\Enrollment;
 use Modules\LMS\Entities\Product\Product;
 use Modules\LMS\Entities\Product\ProductItem;
@@ -42,21 +44,22 @@ class ProductController extends Controller
             }
 
             $enrollment = Enrollment::findByUserAndProduct($user->id, $product->id);
-            # set default item to first item
+
             if (is_null($productItem)) {
                 $productItem = $product->first_item()->id;
             }
 
             if (!$enrollment && !isAdministrator()) {
-                if (ChapterEnrollment::exists($user->ID, $productItem->parent_id)) {
-                    wp_redirect(site_url("/app/chapter/$productItem->parent_id/item/$productItem->id"));
-                    die();
+                if (ChapterEnrollment::exists($user->id, $productItem->parent_id)) {
+                    WebResponse::redirect("/app/chapter/$productItem->parent_id/item/$productItem->id");
                 }
                 throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
             }
+
             if ($enrollment && !$product->isAvailableForEnrollment($enrollment)) {
                 throw CouldNotAccessProductItem::causeOfProductDoesNotHaveAnyItem();
             }
+
             $darbaan = new DarbaanService();
             $darbaan->verify($user->id, $productItem->id);
 
