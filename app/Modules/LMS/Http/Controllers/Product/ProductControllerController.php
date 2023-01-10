@@ -2,13 +2,17 @@
 
 namespace Modules\LMS\Http\Controllers\Product;
 
+use App\Core\User\Facades\UserService;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\LMS\Entities\Product\Product;
 use Modules\LMS\Entities\Product\ProductItem;
+use Modules\LMS\Enums\ProductItemType;
+use Modules\LMS\Exceptions\Business\ProductApplicationException;
 use Modules\LMS\Http\Filters\ProductsFilter;
+use Modules\LMS\Validators\Product\AddChapterValidator;
 
 
 class ProductControllerController extends Controller
@@ -76,7 +80,7 @@ class ProductControllerController extends Controller
             }
         }
 
-        return JsonResponse::success('end');
+        return JsonResponse::success('سرفصل ها اضافه شدند');
     }
 
     public function save(Request $request)
@@ -145,51 +149,45 @@ class ProductControllerController extends Controller
     {
         $product = Product::with('items')->whereSlug($slug)->first();
         if (!$product) {
-            throw CouldNotFindProduct::withSlug($slug);
+            throw ProductApplicationException::couldNotFindProduct();
         }
 
-        return ResponseFactory::view('app.product.editor.course', compact('product'));
+        return WebResponse::appView('app.product.editor.course', compact('product'));
 
     }
 
     public function addChapter(Request $request, $slug)
     {
-        $product = Product::whereSlug($slug)->first();
+        $addChapterValidator = AddChapterValidator::validateOrFail($request->all());
 
+        $product = Product::whereSlug($slug)->first();
         $orderValue = $product->items->max('order') + 1;
 
-
-        if ($request->request->get('type') == ProductItemType::ASSESSMENT()->get_value() and
-            ProductItem::where('product_id', $product->id)->whereIn('type', [ProductItemType::ASSESSMENT(), ProductItemType::CONTEST()])->first()) {
-            return ResponseFactory::json(['success' => false, 'status_code' => 403, 'message' => "سرفصل آزمون پایانی وجود دارد"], 403);
+        $finialAssessmentChapterExists = ProductItem::where('product_id', $product->id)->whereIn('type', [ProductItemType::Assessment, ProductItemType::Contest])->first();
+        if ($addChapterValidator->get('type') == ProductItemType::Assessment->value and $finialAssessmentChapterExists) {
+            return JsonResponse::forbidden('سرفصل آزمون پایانی وجود دارد');
         }
 
-        $title = $request->request->get('title');
-        $type = $request->request->get('type') ? ProductItemType::from_value($request->request->get('type')) : ProductItemType::CHAPTER();
-        /*if($request->request->get('type') == ProductItemType::HEADING())
-            $type = ProductItemType::HEADING();*/
-
-        if (mb_strlen($title) < 5)
-            return ResponseFactory::json(['success' => false, 'status_code' => 403, 'message' => "عنوان وارد شده کوتاه است"], 403);
-
-        if (!in_array($type, [ProductItemType::CHAPTER(), ProductItemType::HEADING(), ProductItemType::ASSESSMENT(), ProductItemType::CONTEST()]))
-            return ResponseFactory::json(['success' => false, 'status_code' => 403, 'message' => "نوع بخش وارد شده نامعتبر است"], 403);
+        $type = $addChapterValidator->get('type') ?
+            ProductItemType::from($addChapterValidator->get('type')) :
+            ProductItemType::Chapter;
 
         $params = [
             'type' => $type,
-            'title' => $title,
+            'title' => $addChapterValidator->get('title'),
             'order' => $orderValue,
-            'created_by' => AuthService::user()->ID,
-            'description' => $request->request->get('description'),
+            'created_by' => UserService::userId(),
+            'description' => $addChapterValidator->get('description'),
             'is_wrapper' => 1,
         ];
-        $product_item = $product->items()->create($params);
-        if ($product_item) {
-            $this->addDefaultItemsIfItIsAssessment($request, $product, $product_item, $type);
-            return ResponseFactory::json(['success' => true, 'status_code' => 200, 'message' => "با موفقیت ایجاد گردید"]);
-        }
-        return ResponseFactory::json(['success' => false, 'status_code' => 400, 'message' => "خطایی در ایجاد بخش اتفاق افتاده است"], 500);
 
+        $productItem = $product->items()->create($params);
+        if ($productItem) {
+            $this->addDefaultItemsIfItIsAssessment($request, $product, $productItem, $type);
+            return JsonResponse::success('با موفقیت ایجاد گردید');
+        }
+
+        return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
     }
 
     public function updateOrders(Request $request)
