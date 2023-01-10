@@ -1,7 +1,9 @@
 .section-auth{
     background: white;
-    position: absolute;
-    inset: 0;
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 50px 0;
     display: -webkit-flex;
     display: flex;
     align-items: center;
@@ -37,7 +39,7 @@
             }
         }
         > .content{
-            padding:50px 50px 30px;
+            padding:50px;
             .icon{
                 font-size: 60px;
                 margin-bottom: 8px;
@@ -55,6 +57,18 @@
                 display: flex;
                 justify-content: center;
                 gap: calc(var(--gutter) * .75);
+                &.number{
+                    .input{
+                        width: 56px;
+                    }
+                    input{
+                        text-align: center;
+                        direction: ltr;
+                        font-size: 28px !important;
+                        font-weight: 600;
+                        padding-top: 6px !important;
+                    }
+                }
             }
         }
     }
