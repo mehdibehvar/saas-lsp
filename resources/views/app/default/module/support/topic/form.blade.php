@@ -96,5 +96,4 @@
 @section('footer')
     @include('AppScript::quill-editor-multiple')
     @include('AppScript::magic-suggest')
-    <script src="{{ app_asset_url('js/jss.js') }}"></script>
 @endsection

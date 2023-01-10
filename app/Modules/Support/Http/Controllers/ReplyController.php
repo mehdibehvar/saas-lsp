@@ -25,7 +25,7 @@ class ReplyController
         $replier = UserService::user();
 
         $fileData = json_decode($replyValidator->get('attachment'), true);
-        $attachment = Attachment::createOrUpdate($fileData, ' فایل ضمیمه پاسخ'.$topic->title);
+        $attachment = Attachment::createOrUpdate($fileData,'پاسخ به تاپیک');
         $reply = $topic->reply($replier, $replyValidator->get('content'), $attachment);
 
         return JsonResponse::success('پاسخ با موفقیت ثبت شد.', compact('reply'));
@@ -53,7 +53,7 @@ class ReplyController
         return JsonResponse::success('پاسخ حذف شد.');
     }
 
-    public function vote(Topic $topic, Reply $reply)
+    public function like(Topic $topic, Reply $reply)
     {
         $user = UserService::user();
         StoreRate::rate($user, $reply);

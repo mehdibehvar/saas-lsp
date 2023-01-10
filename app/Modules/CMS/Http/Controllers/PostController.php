@@ -19,6 +19,7 @@ use Modules\CMS\Enums\PostType;
 use Modules\CMS\Http\Filters\PostFilter;
 use Modules\CMS\Validators\CreatePostValidator;
 use Modules\CMS\Validators\UpdatePostValidator;
+use Modules\CMS\Validators\PartialUpdatePostValidator;
 
 class PostController extends Controller
 {
@@ -31,6 +32,7 @@ class PostController extends Controller
             ->search($request->get('s'))
             ->byStatus($request->get('status'))
             ->byType($request->get('type'))
+            ->byCategory($request->get('category'))
             ->with([
                 'comments:id,entity_id,entity_type',
                 'terms:id,name_fa',
@@ -46,11 +48,48 @@ class PostController extends Controller
         else
             $postsCount->where('type', $request->get('type'));
 
+        if (!empty($request->get('category')))
+            $postsCount->whereHas('terms', function ($query) {
+                $query->where('term_id', \request()->get('category'));
+            });
+
+        if (!empty($searchKey = $request->get('s')))
+            $postsCount->where(function ($query) use ($searchKey) {
+                $query->where('title', 'LIKE', "%$searchKey%")
+                    ->orWhere('slug', 'LIKE', "%$searchKey%")
+                    ->orWhere('note', 'LIKE', "%$searchKey%")
+                    ->orWhere('content', 'LIKE', "%$searchKey%")
+                    ->orWhere('meta', 'LIKE', "%$searchKey%");
+            });
+
         $postsCount = $postsCount->get();
         $allPostsCount = $postsCount->where('status', '!=', 'trash')->pluck('total', 'status');
         $postsCount = $postsCount->pluck('total', 'status');
 
-        return WebResponse::appView('module.cms.post.list', compact('posts', 'postsCount', 'allPostsCount'));
+        $categories = Term::select(['id', 'name_fa', 'parent_id'])->where('type', TermType::Category->value)->get();
+
+        return WebResponse::appView('module.cms.post.list', compact('posts', 'postsCount', 'allPostsCount', 'categories'));
+    }
+
+    public function contentCalendar(Request $request)
+    {
+        $posts = (new PostFilter)
+            ->select(['id', 'title', 'slug', 'type', 'author_id', 'status', 'deadline', 'content'])
+            ->search($request->get('s'))
+            ->byMultipleStatus([
+                PostStatus::Draft->value,
+                PostStatus::Pending->value,
+                PostStatus::Verified->value
+            ])
+            ->between('deadline', $request->get('start'), $request->get('end'))
+            ->with([
+                'terms:id,name_fa',
+                'user:id,display_name,email'
+            ])
+            ->orderBy('deadline')
+            ->latest()
+            ->paginate();
+        return WebResponse::appView('module.cms.content-calendar.list', compact('posts'));
     }
 
     public function add()
@@ -90,8 +129,9 @@ class PostController extends Controller
         $terms = Term::select(['id', 'name_fa', 'type', 'parent_id'])->latest()->get();
         $categories = $terms->where('type', TermType::Category->value);
         $tags = $terms->where('type', TermType::Tag->value);
+        $authors = User::select(['id', 'display_name'])->latest()->get();
 
-        return WebResponse::appView('module.cms.post.form-edit', compact('post', 'categories', 'tags'));
+        return WebResponse::appView('module.cms.post.form-edit', compact('post', 'categories', 'tags', 'authors'));
     }
 
     public function update(Request $request, Post $post)
@@ -108,6 +148,7 @@ class PostController extends Controller
 //            $data['media'] = UploadPostMedia::uploadPostMedia($request->file('media'), $request->input('media_name'));
 //        }
 
+        // TODO featured image
         $post->update($updatePostDTO->getUpdateData());
 
         $this->prepareTerms(TermType::Category, $updatePostDTO->getCategories(), $updatePostDTO->getMainCategory());
@@ -115,6 +156,20 @@ class PostController extends Controller
 
         $post->terms()->sync($this->terms);
 
+        return WebResponse::redirectWithParameter('cms.post.edit', $post->id);
+    }
+
+
+    public function partialUpdate(Request $request, Post $post)
+    {
+        PartialUpdatePostValidator::validateOrFail($request->all());
+        $post->update($request->all());
+        if ($request->has('categories') and $request->has('tags')) {
+            $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('main_category'));
+            $this->prepareTerms(TermType::Tag, $request->get('tags'));
+            $post->terms()->sync($this->terms);
+        }
+        // TODO featured image
         return WebResponse::redirectWithParameter('cms.post.edit', $post->id);
     }
 

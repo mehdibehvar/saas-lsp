@@ -40,14 +40,23 @@ class TopicController
     public function screen(Topic $topic)
     {
         $user = UserService::user();
-        $topic->load(['replies', 'replies.replier', 'replies.attachments', 'attachments']);
+        $topic->load(['replies', 'entity', 'replies.replier', 'replies.attachments', 'attachments']);
 
         $topic->addViews();
         if ($user->id == $topic->creator_id) {
             $topic->updateCreatorLastSeen();
         }
 
-        return WebResponse::appView('module.support.topic.screen', compact('topic'));
+        $relatedTopics = Topic::query()
+            ->where('id', '!=', $topic->id)
+            ->where('entity_type', '=', $topic->entity ? get_class($topic->entity) : null)
+            ->where('entity_id', '=', $topic->entity->id ?? null)
+            ->select(['id', 'title', 'likes'])
+            ->orderByDesc('updated_at')
+            ->limit(5)
+            ->get();
+
+        return WebResponse::appView('module.support.topic.screen', compact('topic', 'relatedTopics'));
     }
 
     public function add()
@@ -104,7 +113,7 @@ class TopicController
         return JsonResponse::success('تاپیک با موفقیت بسته شد.');
     }
 
-    public function vote(Topic $topic)
+    public function like(Topic $topic)
     {
         $user = UserService::user();
         StoreRate::rate($user, $topic);

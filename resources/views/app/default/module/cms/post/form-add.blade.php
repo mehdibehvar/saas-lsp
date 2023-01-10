@@ -82,7 +82,7 @@
                                     <div class="card-checked">
                                         <div class="header">
                                             <img class="avatar lg"
-                                                 src="{{ url($persona->image) }}" alt="">
+                                                 src="{{ url($persona->image ?? '') }}" alt="">
                                             <span class="title">{{ $persona->name }}</span>
                                         </div>
                                         <p class="text">{{ $persona->description }}</p>
@@ -96,7 +96,7 @@
                         <div class="row mb-3 mt-5 align-items-center">
                             <div class="col-sm-6">
                                 <div class="input">
-                                    <input type="text" class="datepicker" name="deadline"
+                                    <input type="text" class="datepicker ltr" name="deadline"
                                            value="{{ old('deadline') ?? '' }}">
                                     <label>ددلاین پروژه</label>
                                 </div>

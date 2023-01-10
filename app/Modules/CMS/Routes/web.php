@@ -15,6 +15,8 @@ Route::prefix('app/cms/post')->name('cms.post.')->group(function () {
     Route::get('{post}/edit', [PostController::class, 'edit'])->name('edit');
 
     Route::post('{post}/update', [PostController::class, 'update'])->name('update');
+
+    Route::post('{post}/partialUpdate', [PostController::class, 'partialUpdate'])->name('partial.update');
 });
 
 Route::prefix('app/cms')->name('cms.')->group(function () {
@@ -26,10 +28,8 @@ Route::prefix('app/cms')->name('cms.')->group(function () {
     })->name('setting');
 });
 
-Route::prefix('app/cms/content-calendar')->group(function () {
-    Route::get('/', function () {
-        return app_view('module.cms.content-calendar.list');
-    })->name('cms.content.calendar.list');
+Route::prefix('app/cms/content-calendar')->name('cms.')->group(function () {
+    Route::get('/', [PostController::class, 'contentCalendar'])->name('content.calendar.list');
 });
 
 Route::prefix('app/core/event')->name('core.event.')->group(function () {
@@ -41,12 +41,6 @@ Route::prefix('app/core/event')->name('core.event.')->group(function () {
 Route::prefix('app/core/action-log')->name('core.action.log.')->group(function () {
     Route::get('list', function () {
         return app_view('module.core.action-log.list');
-    })->name('list');
-});
-
-Route::prefix('app/core/link-shorter')->name('core.link.shorter.')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.core.link-shorter.list');
     })->name('list');
 });
 
@@ -80,7 +74,6 @@ Route::prefix('app/okb')->name('okb.')->group(function () {
         return app_view('module.okb.setting');
     })->name('setting');
 });
-
 
 
 Route::prefix('app/me')->name('me.')->group(function () {

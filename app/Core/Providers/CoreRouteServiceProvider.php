@@ -23,6 +23,9 @@ class CoreRouteServiceProvider extends ServiceProvider
             ->group(core_path('Routes/persona.php'));
 
         Route::middleware('web')
+            ->group(core_path('Routes/shortlink.php'));
+
+        Route::middleware('web')
             ->group(core_path('Routes/user.php'));
 
         Route::middleware('web')
@@ -32,10 +35,16 @@ class CoreRouteServiceProvider extends ServiceProvider
             ->group(core_path('Routes/term.php'));
 
         Route::middleware('web')
+            ->group(core_path('Routes/seo.php'));
+
+        Route::middleware('web')
             ->group(core_path('Routes/comment.php'));
 
         Route::middleware('web')
             ->group(core_path('Routes/attachment.php'));
+
+        Route::middleware('web')
+            ->group(core_path('Routes/entity_custom_types.php'));
     }
 
     protected function mapApiRoutes()

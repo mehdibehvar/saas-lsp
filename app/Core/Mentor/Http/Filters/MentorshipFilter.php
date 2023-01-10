@@ -18,6 +18,7 @@ class MentorshipFilter extends EntityFilter
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $users = User::query()
+                ->where('id', 'LIKE', "%$searchKey%")
                 ->where('display_name', 'LIKE', "%$searchKey%")
                 ->orWhere('user_email', 'LIKE', "%$searchKey%")
                 ->pluck('ID')

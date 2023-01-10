@@ -1,11 +1,6 @@
-<!doctype html>
-<html dir="rtl" lang="fa">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>گزارشات</title>
-    <link rel="stylesheet" href="{{ asset('app/default/css/style.css') }}">
+@extends('app.default.layout.base')
+@section('title', 'JS Kit')
+@section('header')
     <style>
         .upload-progress {
             width: 100%;
@@ -52,378 +47,9 @@
             }
         }
     </style>
-</head>
-
-<body class="dash-base sidebar-expanded">
-<div class="dash-stickybar">
-    <div class="sidebar-toggle-box">
-        <i class="btn-circle sidebar-toggle si-menu-r"
-           onclick="toggleClass(this, 'body', 'sidebar-expanded')"></i>
-    </div>
-    <a href="" class="item">
-        <i class="icon si-clipboard-text-r"></i>
-    </a>
-    <a href="" class="item">
-        <i class="icon si-box-r"></i>
-    </a>
-    <a href="" class="item">
-        <i class="icon si-play-slowmotion-r"></i>
-    </a>
-    <a href="" class="item">
-        <i class="icon si-comments-2-r"></i>
-    </a>
-    <a href="" class="item">
-        <i class="icon si-rocket-r"></i>
-    </a>
-    <a href="" class="item">
-        <i class="icon si-video-queue-r"></i>
-    </a>
-    <a href="" class="item mt-auto">
-        <i class="icon si-plus-r"></i>
-    </a>
-</div>
-<div class="dash-screen">
-    <div class="dash-navbar">
-        <i class="btn-circle sidebar-toggle si-menu-r d-flex d-md-none"></i>
-        <div class="btn transparent dropdown right" data-jsc="dropdown">
-            داشبوردهای من
-            <i class="si-chevron-down-r"></i>
-            <div class="menu">
-                <a href="http://7learn.localhost/dashboard/subscriber">
-                    داشبورد کاربر
-                </a>
-                <a href="http://7learn.localhost/dashboard/administrator">
-                    داشبورد مدیریت
-                </a>
-                <a href="http://7learn.localhost/dashboard/marketing_manager">
-                    داشبورد مارکتینگ
-                </a>
-                <a href="http://7learn.localhost/dashboard/teacher">
-                    داشبورد مدرس
-                </a>
-                <a href="http://7learn.localhost/dashboard/mentor">
-                    داشبورد منتور
-                </a>
-            </div>
-        </div>
-        <a href="" class="navbar-brand me-auto ms-4"></a>
-        <div data-jsc="dropdown" class="btn-circle dropdown left me-auto me-md-0">
-            <i class="si-bell-r top-pos-2 position-relative"></i>
-            <div class="menu">
-                <a href="">
-                    دوره‌های من
-                </a>
-                <a href="">
-                    مدیریت
-                </a>
-                <a href="">
-                    مشتریان
-                </a>
-                <div class="separator"></div>
-                <a href="">
-                    آموزش
-                </a>
-            </div>
-        </div>
-        <div data-jsc="dropdown" class="btn-circle dropdown user left">
-            <img src="http://7learn.localhost/app/default/img/demo/avatar/6.png" alt="" class="avatar">
-            <div class="menu lg">
-                <a href="http://7learn.localhost/app/me/profile" class="header">
-                    <img class="avatar xxl d-none d-md-flex"
-                         src="http://7learn.localhost/app/default/img/demo/avatar/6.png" alt="">
-                    <div class="text pe-1 p-md-0">
-                        <div class="title truncate pt-2">
-
-                        </div>
-                        <div class="subtitle truncate"></div>
-                    </div>
-                </a>
-                <div class="separator"></div>
-                <a href="http://7learn.localhost/dashboard/subscriber">
-                    <i class="icon si-dashboard"></i>
-                    داشبورد
-                </a>
-                <a href="http://7learn.localhost/app/bpm/task/list">
-                    <i class="icon si-chart-bar"></i>
-                    وظایف من
-                </a>
-                <a href="http://7learn.localhost/app/me/enrollment/list">
-                    <i class="icon si-video-queue"></i>
-                    دوره‌های من
-                </a>
-                <a href="http://7learn.localhost/support/topic/list">
-                    <i class="icon si-comment-text"></i>
-                    پشتیبانی
-                </a>
-                <a href="">
-                    <i class="icon si-invoice"></i>
-                    فاکتورهای مالی
-                </a>
-                <a href="http://7learn.localhost/app/me/income/list">
-                    <i class="icon si-chart-column"></i>
-                    درآمدهای من
-                </a>
-                <a href="http://7learn.localhost/app/core/auth/logout" class="text-danger">
-                    <i class="icon si-sign-out text-danger"></i>
-                    خروج از سایت
-                </a>
-            </div>
-        </div>
-    </div>
-    <div class="dash-sidebar accordions">
-        <div class="header">
-            <i class="btn-circle sidebar-toggle si-menu-r"></i>
-            <a href="" class="navbar-brand"></a>
-        </div>
-
-        <div class="accordion"><!-- expanded -->
-            <div class="label">داشبورد (هسته)</div>
-            <a href="http://7learn.localhost/app/core/user/list"><i class="icon si-user-r"></i>
-                <span class="text">کاربران</span>
-            </a>
-            <a href="http://7learn.localhost/app/core/role/list"><i class="icon si-shield-r"></i>
-                <span class="text">نقش ها</span>
-            </a>
-            <a href="http://7learn.localhost/app/core/term/list?type=category"><i class="icon si-share-r"></i>
-                <span class="text">دسته بندی ها</span>
-            </a>
-            <a href="http://7learn.localhost/app/core/term/list?type=tag"><i class="icon si-tag-2-r"></i>
-                <span class="text">برچسب ها</span>
-            </a>
-            <a href="http://7learn.localhost/app/core/file-manager/list"><i class="icon si-folder-r"></i>
-                <span class="text">فایل منیجر</span>
-            </a>
-            <a href="http://7learn.localhost/app/core/event/list"><i class="icon si-webcam-r"></i>
-                <span class="text">جلسات (رویدادها)</span>
-            </a>
-            <a href="http://7learn.localhost/app/core/persona/list"><i class="icon si-user-square-r"></i>
-                <span class="text">پرسونا</span>
-            </a>
-            <a href="http://7learn.localhost/app/core/action-log/list"><i class="icon si-monitor-r"></i>
-                <span class="text">اکشن لاگ</span>
-            </a>
-            <a href="http://7learn.localhost/app/core/link-shorter/list"><i class="icon si-link-2-r"></i>
-                <span class="text">لینک شورتنر</span>
-            </a>
-            <a href="http://7learn.localhost/app/core/work-calendar/list"><i
-                    class="icon si-calendar-dates-r"></i>
-                <span class="text">تقویم کاری</span>
-            </a>
-            <a href="http://7learn.localhost/app/core/reports"><i class="icon si-file-agreement-r"></i>
-                <span class="text">گزارشات</span>
-            </a>
-            <a href="http://7learn.localhost/app/core/setting"><i class="icon si-gear-2-r"></i>
-                <span class="text">تنظیمات</span>
-            </a>
-        </div>
-        <div class="accordion"><!-- expanded -->
-            <div class="label">وبلاگ</div>
-            <a href="http://7learn.localhost/app/cms/post/list"><i class="icon si-chart-bar-r"></i>
-                <span class="text">مقالات</span>
-            </a>
-            <a href="http://7learn.localhost/app/cms/post/list?type=page"><i class="icon  si-note-text-r"></i>
-                <span class="text">برگه ها</span>
-            </a>
-            <a href="http://7learn.localhost/app/cms/post/list?type=calendar"><i
-                    class="icon si-calendar-note-r"></i>
-                <span class="text">تقویم محتوا</span>
-            </a>
-            <a href="http://7learn.localhost/app/core/comment/list?et=post"><i
-                    class="icon si-comment-text-r"></i>
-                <span class="text">نظرات</span>
-            </a>
-            <a href="http://7learn.localhost/app/cms/reports"><i class="icon si-file-agreement-r"></i>
-                <span class="text">گزارشات</span>
-            </a>
-            <a href="http://7learn.localhost/app/cms/setting"><i class="icon si-gear-2-r"></i>
-                <span class="text">تنظیمات</span>
-            </a>
-        </div>
-        <div class="accordion"><!-- expanded -->
-            <div class="label">آموزش</div>
-            <a href="http://7learn.localhost/lms/product/list"><i class="icon si-video-queue-r"></i>
-                <span class="text">محصولات</span>
-            </a>
-            <a href="http://7learn.localhost/lms/enrollment/list"><i class="icon si-users-r"></i>
-                <span class="text">دانشجویان</span>
-            </a>
-            <a href="http://7learn.localhost/lms/kata/list"><i class="icon "></i>
-                <span class="text">تمرینات</span>
-            </a>
-            <a href="http://7learn.localhost/lms/quiz/list"><i class="icon "></i>
-                <span class="text">آزمون ها</span>
-            </a>
-            <a href="http://7learn.localhost/lms/teacher/list"><i class="icon si-users-r"></i>
-                <span class="text">مدرسین</span>
-            </a>
-            <a href="http://7learn.localhost/lms/mentor/list"><i class="icon "></i>
-                <span class="text">منتورها</span>
-            </a>
-            <a href="http://7learn.localhost/lms/qc/list"><i class="icon "></i>
-                <span class="text">کنترل کیفیت</span>
-            </a>
-            <a href="http://7learn.localhost/lms/review/list"><i class="icon "></i>
-                <span class="text">ریویوها</span>
-            </a>
-            <a href="http://7learn.localhost/lms/document/list"><i class="icon "></i>
-                <span class="text">مدارک</span>
-            </a>
-            <a href="http://7learn.localhost/lms/reports"><i class="icon si-file-agreement-r"></i>
-                <span class="text">گزارشات</span>
-            </a>
-            <a href="http://7learn.localhost/lms/setting"><i class="icon si-gear-2-r"></i>
-                <span class="text">تنظیمات</span>
-            </a>
-        </div>
-        <div class="accordion"><!-- expanded -->
-            <div class="label">پشتیبانی</div>
-            <a href="http://7learn.localhost/support/topic/list"><i class="icon "></i>
-                <span class="text">تاپیک ها</span>
-            </a>
-            <a href="http://7learn.localhost/support/reports"><i class="icon si-file-agreement-r"></i>
-                <span class="text">گزارشات</span>
-            </a>
-            <a href="http://7learn.localhost/support/setting"><i class="icon si-gear-2-r"></i>
-                <span class="text">تنظیمات</span>
-            </a>
-        </div>
-        <div class="accordion"><!-- expanded -->
-            <div class="label">مارکتینگ</div>
-            <a href="http://7learn.localhost/marketing/coupon/list"><i class="icon "></i>
-                <span class="text">کد تخفیف</span>
-            </a>
-            <a href="http://7learn.localhost/marketing/campaign/list"><i class="icon "></i>
-                <span class="text">کمپین ها</span>
-            </a>
-            <a href="http://7learn.localhost/marketing/page-builder/list"><i class="icon "></i>
-                <span class="text">پیج بیلدر</span>
-            </a>
-            <a href="http://7learn.localhost/marketing/banner/list"><i class="icon "></i>
-                <span class="text">مدیریت بنرها</span>
-            </a>
-            <a href="http://7learn.localhost/marketing/customer-club/list"><i class="icon "></i>
-                <span class="text">باشگاه مشتریان</span>
-            </a>
-            <a href="http://7learn.localhost/marketing/automation/list"><i class="icon "></i>
-                <span class="text">اتومیشن</span>
-            </a>
-            <a href=""><i class="icon "></i>
-                <span class="text">لینک پرداخت مستقیم</span>
-            </a>
-            <a href="http://7learn.localhost/app/cms/post/list"><i class="icon "></i>
-                <span class="text">قلاب ها</span>
-            </a>
-            <a href="http://7learn.localhost/marketing/message-sender/list"><i class="icon "></i>
-                <span class="text">اطلاع رسانی</span>
-            </a>
-            <a href="http://7learn.localhost/marketing/reports"><i class="icon si-file-agreement-r"></i>
-                <span class="text">گزارشات</span>
-            </a>
-            <a href="http://7learn.localhost/marketing/setting"><i class="icon si-gear-2-r"></i>
-                <span class="text">تنظیمات</span>
-            </a>
-        </div>
-        <div class="accordion"><!-- expanded -->
-            <div class="label">سفارش‌ها</div>
-            <a href="http://7learn.localhost/salesflow/basket/list"><i class="icon "></i>
-                <span class="text">سبدهای خرید</span>
-            </a>
-            <a href="http://7learn.localhost/salesflow/cart/list"><i class="icon "></i>
-                <span class="text">سفارشات</span>
-            </a>
-            <a href="http://7learn.localhost/salesflow/payment/list"><i class="icon "></i>
-                <span class="text">پراداخت ها</span>
-            </a>
-            <a href="http://7learn.localhost/salesflow/reports"><i class="icon si-file-agreement-r"></i>
-                <span class="text">گزارشات</span>
-            </a>
-            <a href="http://7learn.localhost/salesflow/setting"><i class="icon si-gear-2-r"></i>
-                <span class="text">تنظیمات</span>
-            </a>
-        </div>
-        <div class="accordion"><!-- expanded -->
-            <div class="label">مالی و حسابداری</div>
-            <a href="http://7learn.localhost/accounting/staff-salaries/list"><i class="icon "></i>
-                <span class="text">حقوق کارکنان</span>
-            </a>
-            <a href="http://7learn.localhost/accounting/transaction/list"><i class="icon "></i>
-                <span class="text">لیست تراکنش ها</span>
-            </a>
-            <a href="http://7learn.localhost/accounting/reports"><i class="icon si-file-agreement-r"></i>
-                <span class="text">گزارشات</span>
-            </a>
-            <a href="http://7learn.localhost/accounting/setting"><i class="icon si-gear-2-r"></i>
-                <span class="text">تنظیمات</span>
-            </a>
-        </div>
-        <div class="accordion"><!-- expanded -->
-            <div class="label">پایگاه دانش سازمان</div>
-            <a href="http://7learn.localhost/app/okb"><i class="icon "></i>
-                <span class="text">پایگاه دانش</span>
-            </a>
-            <a href="http://7learn.localhost/app/okb/reports"><i class="icon si-file-agreement-r"></i>
-                <span class="text">گزارشات</span>
-            </a>
-            <a href="http://7learn.localhost/app/okb/setting"><i class="icon si-gear-2-r"></i>
-                <span class="text">تنظیمات</span>
-            </a>
-        </div>
-        <div class="accordion"><!-- expanded -->
-            <div class="label">منابع انسانی</div>
-            <a href="http://7learn.localhost/hr/organizational-chart/list"><i class="icon "></i>
-                <span class="text">چارت سازمانی</span>
-            </a>
-            <a href="http://7learn.localhost/hr/staff/list"><i class="icon "></i>
-                <span class="text">کارکنان</span>
-            </a>
-            <a href="http://7learn.localhost/hr/recruitment/list"><i class="icon "></i>
-                <span class="text">پایگاه استخدامی</span>
-            </a>
-            <a href="http://7learn.localhost/hr/siba/list"><i class="icon "></i>
-                <span class="text">سیبا</span>
-            </a>
-            <a href="http://7learn.localhost/hr/reports"><i class="icon si-file-agreement-r"></i>
-                <span class="text">گزارشات</span>
-            </a>
-            <a href="http://7learn.localhost/hr/setting"><i class="icon si-gear-2-r"></i>
-                <span class="text">تنظیمات</span>
-            </a>
-        </div>
-        <div class="accordion"><!-- expanded -->
-            <div class="label">فرایندها</div>
-            <a href="http://7learn.localhost/app/bpm/task/list"><i class="icon si-clipboard-text-r"></i>
-                <span class="text">کارهای من</span>
-            </a>
-            <a href="http://7learn.localhost/app/bpm/workflow/list"><i class="icon si-activity-r"></i>
-                <span class="text">فرایندها</span>
-            </a>
-            <a href="http://7learn.localhost/app/bpm/reports"><i class="icon si-file-agreement-r"></i>
-                <span class="text">گزارشات</span>
-            </a>
-            <a href="http://7learn.localhost/app/bpm/setting"><i class="icon si-gear-2-r"></i>
-                <span class="text">تنظیمات</span>
-            </a>
-        </div>
-        <div class="accordion"><!-- expanded -->
-            <div class="label">گیمیفیکیشن</div>
-            <a href="http://7learn.localhost/gamification/coin/list"><i class="icon "></i>
-                <span class="text">سکه‌ها</span>
-            </a>
-            <a href="http://7learn.localhost/gamification/point/list"><i class="icon "></i>
-                <span class="text">نکته‌ها</span>
-            </a>
-            <a href="http://7learn.localhost/gamification/badge/list"><i class="icon "></i>
-                <span class="text">نشان‌ها</span>
-            </a>
-            <a href="http://7learn.localhost/gamification/reports"><i class="icon si-file-agreement-r"></i>
-                <span class="text">گزارشات</span>
-            </a>
-            <a href="http://7learn.localhost/gamification/setting"><i class="icon si-gear-2-r"></i>
-                <span class="text">تنظیمات</span>
-            </a>
-        </div>
-    </div>
-    <div class="dash-content p-stable pt-5">
+@endsection
+@section('content')
+    <div class="dash-content p-stable">
         <div class="container">
             <section class="parent">
 
@@ -486,7 +112,7 @@
                             <span class="d-inline-block">Ajax request</span>
                             <!-- action: [replace, refresh]-->
                             <a href="#" class="btn btn-primary sm ms-auto" data-jsc="ajax-request"
-                               data-ajax='{"action": "replace", "selector": "#request-content", "route": "hResponse.php"}'>Run</a>
+                               data-ajax='{"action": "replace", "selector": "#request-content", "route": "{{ route('uikit.response') }}","_token":"{{ csrf_token() }}"}'>Run</a>
                         </div>
                         <div id="request-content">
                             <div class="screen-alert">
@@ -866,52 +492,49 @@
             </section>
         </div>
     </div>
-</div>
-<script src="{{ asset('app/default/js/jquery.min.js') }}"></script>
-<script src="{{ asset('app/default/js/jss.js') }}"></script>
-
-<script src="{{ asset('app/default/js/plugins/just-validate/just-validate.min.js') }}"></script>
-<script>
-    const validation = new window.JustValidate('[data-jsc=ajax-form]');
-    validation
-        .addField('input[name=title]', [
-            {
-                rule: 'required',
-                errorMessage: 'نام پرسونا را وارد کنید.',
-            },
-            {
-                rule: 'maxLength',
-                value: 250,
-                errorMessage: 'نام بسیار طولانی است.',
-            },
-        ])
-        .addField('input[name=file]', [
-            {
-                rule: 'required',
-                errorMessage: 'test',
-            },
-            {
-                rule: 'files',
-                value: {
-                    files: {
-                        types: ['image/jpeg', 'image/svg+xml', 'image/png', 'image/webp',
-                            'image/gif', 'application/pdf', 'application/octet-stream', 'application/zip'],
-                    },
+@endsection
+@section('footer')
+    @include('AppScript::just-validate')
+    <script>
+        const validation = new window.JustValidate('[data-jsc=ajax-form]');
+        validation
+            .addField('input[name=title]', [
+                {
+                    rule: 'required',
+                    errorMessage: 'نام پرسونا را وارد کنید.',
                 },
-                errorMessage: 'فرمت فایل معتبر نمی باشد.',
-            },
-            {
-                rule: 'files',
-                value: {
-                    files: {
-                        // Bytes => 1000B == 1KB
-                        maxSize: 1024 * 1000,
-                        minSize: 1 * 1000,
-                    },
+                {
+                    rule: 'maxLength',
+                    value: 250,
+                    errorMessage: 'نام بسیار طولانی است.',
                 },
-                errorMessage: 'اندازه فایل حداکثر می توانید 100KB باشد.',
-            },
-        ])
-</script>
-</body>
-</html>
+            ])
+            .addField('input[name=file]', [
+                {
+                    rule: 'required',
+                    errorMessage: 'test',
+                },
+                {
+                    rule: 'files',
+                    value: {
+                        files: {
+                            types: ['image/jpeg', 'image/svg+xml', 'image/png', 'image/webp',
+                                'image/gif', 'application/pdf', 'application/octet-stream', 'application/zip'],
+                        },
+                    },
+                    errorMessage: 'فرمت فایل معتبر نمی باشد.',
+                },
+                {
+                    rule: 'files',
+                    value: {
+                        files: {
+                            // Bytes => 1000B == 1KB
+                            maxSize: 1024 * 1000,
+                            minSize: 1 * 1000,
+                        },
+                    },
+                    errorMessage: 'اندازه فایل حداکثر می توانید 100KB باشد.',
+                },
+            ])
+    </script>
+@endsection

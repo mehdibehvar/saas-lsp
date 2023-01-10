@@ -41,7 +41,7 @@ class ReplyPolicy
         return AccessResponse::allow();
     }
 
-    public function vote(User $user, Topic $topic, Reply $reply)
+    public function like(User $user, Topic $topic, Reply $reply)
     {
         return AccessResponse::allow();
     }

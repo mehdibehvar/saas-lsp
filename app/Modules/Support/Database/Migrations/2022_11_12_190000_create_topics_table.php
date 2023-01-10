@@ -22,12 +22,9 @@ return new class extends Migration
                 ->references('id')
                 ->onDelete('cascade');
 
-            $table->unsignedBigInteger('category_id');
-
             $table->unsignedTinyInteger('subject');
             $table->string('title', 255);
             $table->text('content');
-            $table->string('attachment', 255)->nullable();
 
             $table->string('entity_type', 191);
             $table->unsignedBigInteger('entity_id');
@@ -36,9 +33,8 @@ return new class extends Migration
                                'entity_id',
                            ], 'topic_entity_type_entity_id_index');
 
-            $table->unsignedTinyInteger('status');
+            $table->unsignedTinyInteger('status')->index();
             $table->unsignedInteger('second')->nullable();
-
             $table->unsignedInteger('views')->default(0);
             $table->unsignedInteger('likes')->default(0);
             $table->json('likes_log')->nullable();

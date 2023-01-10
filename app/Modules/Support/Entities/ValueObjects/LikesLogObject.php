@@ -24,7 +24,11 @@ class LikesLogObject
 
     public function allIds(): array
     {
-        return array_merge($this->teacher_votes, $this->mentor_votes, $this->user_votes);
+        return array_merge(
+            array_keys($this->teacher_votes),
+            array_keys($this->mentor_votes),
+            array_keys($this->user_votes)
+        );
     }
 
     public function getUsers(): array
@@ -33,7 +37,7 @@ class LikesLogObject
             return $this->users;
         }
 
-        $userIds = collect(array_merge($this->teacher_votes, $this->mentor_votes, $this->user_votes))
+        $userIds = collect($this->allIds())
             ->take(static::$maxUsers);
 
         // TODO: add thumbnail property to users.

@@ -7,7 +7,6 @@ use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use Core\Attachment\Entities\Attachment;
 use Core\Attachment\Http\Filters\AttachmentFilter;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class AttachmentController
@@ -22,6 +21,11 @@ class AttachmentController
             ->paginate($paginatePerPage);
 
         return WebResponse::appView('module.core.file-manager.list', compact('attachments'));
+    }
+
+    public function edit(Attachment $attachment)
+    {
+        return WebResponse::appView('module.core.file-manager.edit', compact('attachment'));
     }
 
     public function createOrUpdate(Request $request, Attachment $attachment)
@@ -39,15 +43,10 @@ class AttachmentController
         return JsonResponse::success('فایل با موفقیت ذخیره شد.');
     }
 
-    public function edit(Attachment $attachment)
-    {
-        return WebResponse::appView('module.core.file-manager.edit', compact('attachment'));
-    }
-
-    public function delete(Attachment $attachment): RedirectResponse
+    public function delete(Attachment $attachment)
     {
         $attachment->delete();
 
-        return WebResponse::redirectSuccess('core.file.manager.list', 'فایل مورد نظر با موفقیت حذف شد.');
+        return JsonResponse::success('فایل مورد نظر با موفقیت حذف شد.');
     }
 }
