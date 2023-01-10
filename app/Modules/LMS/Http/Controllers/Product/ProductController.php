@@ -2,79 +2,68 @@
 
 namespace Modules\LMS\Http\Controllers\Product;
 
+use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\LMS\Http\Controllers\Front\AuthService;
-use Modules\LMS\Http\Controllers\Front\ChapterEnrollment;
-use Modules\LMS\Http\Controllers\Front\CouldNotAccessProductItem;
-use Modules\LMS\Http\Controllers\Front\CouldNotFindProduct;
-use Modules\LMS\Http\Controllers\Front\DarbaanService;
-use Modules\LMS\Http\Controllers\Front\Enrollment;
-use Modules\LMS\Http\Controllers\Front\EnrollmentWizard;
-use Modules\LMS\Http\Controllers\Front\Ip;
-use Modules\LMS\Http\Controllers\Front\Product;
-use Modules\LMS\Http\Controllers\Front\ProductItem;
-use Modules\LMS\Http\Controllers\Front\Question;
-use Modules\LMS\Http\Controllers\Front\ResponseFactory;
-use Modules\LMS\Http\Controllers\Front\User;
-use Modules\LMS\Http\Controllers\Front\UserItem;
-use Modules\LMS\Http\Controllers\Front\UserToken;
-use function Modules\LMS\Http\Controllers\Front\current_user;
-use function Modules\LMS\Http\Controllers\Front\isAdministrator;
-use function Modules\LMS\Http\Controllers\Front\wp_redirect;
+use Modules\LMS\Entities\Enrollment\Enrollment;
+use Modules\LMS\Entities\Product\Product;
+use Modules\LMS\Entities\Product\ProductItem;
+use Modules\LMS\Exceptions\Business\EnrollmentApplicationException;
+use Modules\LMS\Exceptions\Business\ProductApplicationException;
+use Modules\LMS\Exceptions\Business\ProductItemApplicationException;
 
 class ProductController extends Controller
 {
-    public function showProduct(Request $request, string $slug, $item_id = null)
+    public function showProduct(Request $request, string $slug, ProductItem $productItem = null)
     {
-        //FIXME fetch first product item and make decision based on that
-        if(is_null($item_id))
-            return $this->showVideoItem($request, $slug, $item_id);
+        if (is_null($productItem)) {
+            return $this->showVideoItem($request, $slug, $productItem);
+        }
 
-        $productItem = ProductItem::find($item_id);
-
-        //  if($productItem->type->is(ProductItemType::KATA()))
-        //      return  $this->showKataItem($request,$productItem);
-
-        return $this->showVideoItem($request, $slug, $item_id);
+        return $this->showVideoItem($request, $slug, $productItem);
     }
 
-    private function showVideoItem(Request $request, string $slug, $item_id)
+    private function showVideoItem(Request $request, string $slug, ProductItem $productItem = null)
     {
-// return ResponseFactory::view('app.errors.mm');
-        // if(isAdministrator()){
-        //     return ResponseFactory::view('app.errors.mm');
-        // }
-        $is_product_index = is_null($item_id) ? true : false;
-        $user = AuthService::user();
+        $isIndexProduct = is_null($productItem);
+        $user = UserService::user();
         try {
-            // fetch product with product items
+
             /** @var Product $product */
             $product = Product::query()->with(['items' => function ($query) {
                 $query->whereNotNull('published_at');
             }])->where('slug', $slug)->first();
-            if (!$product) throw CouldNotFindProduct::withSlug($slug);
-            if (!$product->hasNonChapterPublishedItems()) throw CouldNotAccessProductItem::causeOfProductDoesNotHaveAnyItem();
-            /** @var Enrollment $enrollment */
-            $enrollment = Enrollment::findByUserAndProduct($user->ID, $product->id);
+
+            if (!$product) {
+                throw ProductApplicationException::couldNotFindProductItem();
+            }
+            if (!$product->hasNonChapterPublishedItems()) {
+                throw ProductItemApplicationException::couldNotAccessProductItemCauseOfProductDoesNotHaveAnyItem();
+            }
+
+            $enrollment = Enrollment::findByUserAndProduct($user->id, $product->id);
             # set default item to first item
-            if (is_null($item_id)) $item_id = $product->first_item()->id;
-            $product_item = ProductItem::findWithAllData($item_id);
+            if (is_null($productItem)) {
+                $productItem = $product->first_item()->id;
+            }
+
             if (!$enrollment && !isAdministrator()) {
-                if (ChapterEnrollment::exists($user->ID, $product_item->parent_id)) {
-                    wp_redirect(site_url("/app/chapter/$product_item->parent_id/item/$item_id"));
+                if (ChapterEnrollment::exists($user->ID, $productItem->parent_id)) {
+                    wp_redirect(site_url("/app/chapter/$productItem->parent_id/item/$productItem->id"));
                     die();
                 }
-                throw CouldNotAccessProductItem::causeOfNoEnrollment();
+                throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
             }
-            if($enrollment && !$product->isAvailableForEnrollment($enrollment))
-            {
+            if ($enrollment && !$product->isAvailableForEnrollment($enrollment)) {
                 throw CouldNotAccessProductItem::causeOfProductDoesNotHaveAnyItem();
             }
             $darbaan = new DarbaanService();
-            $darbaan->verify($user->ID, $item_id);
-            if ($product_item) UserItem::visited(User::find($user->ID), $product_item, Ip::fromString($request->getClientIp()));
-            $product_item_id = is_null($product_item->equal_to) ? $product_item->id : $product_item->equal_to;
+            $darbaan->verify($user->id, $productItem->id);
+
+            if ($productItem) {
+                UserItem::visited($user, $productItem, Ip::fromString($request->getClientIp()));
+            }
+            $product_item_id = is_null($productItem->equal_to) ? $productItem->id : $productItem->equal_to;
             $user_item = UserItem::findByItemAndUser($user->ID, $product_item_id);
             // generate user token for upload files
             $user_token = UserToken::generate($user->ID);
@@ -92,15 +81,14 @@ class ProductController extends Controller
         }
     }
 
-    private function showKataItem(Request $request,ProductItem $productItem)
+    private function showKataItem(Request $request, ProductItem $productItem)
     {
         /** @var Question $kata */
-        $kata = Question::query()->where('product_item_id',$productItem->id)->first();
-        if($request->get('start') && is_null($kata->answerForUser(current_user())))
-        {
+        $kata = Question::query()->where('product_item_id', $productItem->id)->first();
+        if ($request->get('start') && is_null($kata->answerForUser(current_user()))) {
             $kata->answer(current_user())->save();
         }
         $answer = $kata->answerForUser(current_user());
-        return  ResponseFactory::view('app.assessment.kata.screen',compact('productItem','kata','answer'));
+        return ResponseFactory::view('app.assessment.kata.screen', compact('productItem', 'kata', 'answer'));
     }
 }
