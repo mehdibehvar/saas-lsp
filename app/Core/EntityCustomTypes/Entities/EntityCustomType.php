@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  * @property string $entity_type
  * @property id $entity_id
  * @property string $description
+ * @property json $meta
  * @property Carbon $created_at
  * @property Carbon $updated_at
  *
@@ -26,6 +27,10 @@ class EntityCustomType extends Model
     protected $table = 'entity_custom_types';
 
     protected $guarded = ['id'];
+
+    protected $casts = [
+        'meta' => 'array'
+    ];
 
     public function creator(): BelongsTo
     {

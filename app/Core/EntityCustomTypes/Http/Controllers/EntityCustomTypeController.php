@@ -36,11 +36,14 @@ class EntityCustomTypeController
         $entityCustomTypeValidator = EntityCustomTypeValidator::validateOrFail($request->all());
         $data = $entityCustomTypeValidator->only(['name_en', 'name_fa', 'entity', 'description']);
         $map = config('entityCustomType.model_map', []);
+        $values = $entityCustomTypeValidator->get('values');
+        $keys = $entityCustomTypeValidator->get('keys');
 
         $entityCustomType->name_en = $data['name_en'];
         $entityCustomType->name_fa = $data['name_fa'];
         $entityCustomType->entity = $map[$data['entity']];
         $entityCustomType->description = $data['description'];
+        $entityCustomType->meta = array_filter(array_combine($keys, $values));
         $entityCustomType->save();
 
         return JsonResponse::success('تایپ مورد نظر با موفقیت ایجاد شد.');
