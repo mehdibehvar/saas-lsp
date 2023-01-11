@@ -1,31 +1,37 @@
 <div class="replay">
     <div class="header">
-        <span class="title t-title md"><?= FAKER('question') ?></span>
+        <span class="title t-title md">{{ $topic->title }}</span>
         <div class="actions">
             <a href="#" class="btn-circle sm si-edit-3-r"></a>
-            <a href="#" class="btn-circle sm si-cross-r"></a>
+            <a href="#" class="btn-circle sm si-cross-r" data-jsc="modal#action-modal"
+               data-modal='{"action":"{{ route('okb.topic.delete', $topic->id) }}","backurl":"{{ route('okb.topic.list') }}","header":"حذف تاپیک","message":"آیا قصد دارید این تاپیک را حذف کنید؟","btn":"حذف"}'></a>
         </div>
     </div>
-    <div class="content"><p>سلام </p>
-        <p>یه سوالی داشتم از خدمتتون این بود که من ضخامت بوردر رو افزایش دادم دیدم که به داخل افزایش ضخامت میده مشابه
-            پدینگ عمل میکه</p>
-        <p>چرا outline از باکس مدل محسوب نمیشه؟</p>
-        <p>و اینکه اگه بخوام بوردر دقیقا به طور متقارن ضخامتش بیشتر بشه ینی دقیقا وسط بوردر بیفته رو مرز باکس</p>
-        <p>پراپرتی اون رو نتونستم پیدا کنم ممنون میشم برام درموردش بگین</p></div>
-    <div class="row justify-content-between align-items-center">
-        <div class="col-xl-7 col-lg-6 col-sm-6 d-inline-flex align-items-center">
-            @include('AppComponent::like')
-            @include('AppComponent::avatar-stack', ['count' => '', 'class' => 'me-3'])
+    <div class="content">
+        {!! $topic->content !!}
+    </div>
+    <div class="row justify-content-between align-items-end">
+        <div class="col-xl-7 col-6 d-flex align-items-center">
+            <div class="vote-box d-inline-flex align-items-center">
+                @include('AppComponent::like', ['entity' => $topic, 'route' => route('okb.topic.like', $topic->id)])
+            </div>
+            @if(($attachment = $topic->attachments->first()))
+                <a class="btn btn-outline-primary fs-14 mx-3" target="_blank"
+                   href="{{ Storage::url($attachment->url) }}">
+                    <i class="si-paperclip-r"></i>
+                    <span>دانلود {{ $attachment->title }}</span>
+                </a>
+            @endif
         </div>
-        <div class="col-xl-4 col-lg-6 col-sm-5 col-7 me-auto">
+        <div class="col-lg-4 col-5 me-auto">
             <div class="badge-info">
                 <div class="avatar">
                     <img class="avatar" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}">
                     <i class="si-quotes bg-danger"></i>
                 </div>
                 <div class="text">
-                    <span class="title"><?= FAKER('full_name') ?></span>
-                    <span class="subtitle">۲ روز پیش</span>
+                    <span class="title">{{ $topic->creator->display_name }}</span>
+                    <span class="subtitle">{{ $topic->updated_at->diffForHumans() }}</span>
                 </div>
             </div>
         </div>

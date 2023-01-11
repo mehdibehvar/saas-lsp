@@ -53,29 +53,6 @@ Route::prefix('app/core')->name('core.')->group(function () {
     })->name('setting');
 });
 
-
-Route::prefix('app/okb')->name('okb.')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.okb.topic.list');
-    })->name('topic.list');
-    Route::get('add', function () {
-        return app_view('module.okb.topic.form-add');
-    })->name('topic.add');
-    Route::get('{id}', function () {
-        return app_view('module.okb.topic.single');
-    })->name('topic.single');
-});
-
-Route::prefix('app/okb')->name('okb.')->group(function () {
-    Route::get('reports', function () {
-        return app_view('module.okb.reports');
-    })->name('reports');
-    Route::get('setting', function () {
-        return app_view('module.okb.setting');
-    })->name('setting');
-});
-
-
 Route::prefix('app/me')->name('me.')->group(function () {
     Route::get('profile', function () {
         return app_view('module.me.profile.base');

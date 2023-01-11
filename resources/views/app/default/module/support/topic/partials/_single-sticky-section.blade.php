@@ -1,4 +1,4 @@
-<section class="sm h-fit transparent drawer-section">
+<section class="md h-fit transparent drawer-section">
     <section class="transparent sticky-top drawer-section">
         <section class="padding">
             <div class="section-cta">

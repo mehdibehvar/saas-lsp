@@ -1,52 +1,37 @@
-<div class="replay timeline">
+{{--special classes: sl-replay verified--}}
+<div class="replay timeline {{ $reply->is_verified ? 'verified' : '' }}">
     <div class="header">
         <div class="actions">
             <a href="#" class="btn-circle sm si-edit-3-r"></a>
-            <a href="#" class="btn-circle sm si-cross-r"></a>
+            <a href="#" class="btn-circle sm si-cross-r" title="حذف" data-jsc="modal#action-modal"
+               data-modal='{"action":"{{ route('okb.topic.reply.delete', ['topic' => $topic->id, 'reply' => $reply->id]) }}","header":"حذف پاسخ","message":"آیا قصد دارید این پاسخ را حذف کنید؟","btn":"حذف"}'></a>
         </div>
     </div>
-    <div class="content"><p>درود</p><p>سوال بسیار سختی پرسیدید :))) و بنده تابحال روی این مورد که border در هر دوطرف اعمال بشه دقتی نداشتم، چند مورد رو تست میکنم و اگر جواب داد باهاتون درمیون میذارم.</p><p>اما به طور کلی خاصیت border به این صورت هست که به درون اضافه میشه و برای اینکه از خارج اعمال بشه باید از <a href="https://www.w3schools.com/css/css_outline.asp" target="_blank" style="color: rgb(0, 123, 236);">outline</a> استفاده کنید.</p></div>
-    <div class="row justify-content-between align-items-end">
-        <div class="col-xl-7 col-lg-6 col-sm-6 d-inline-flex align-items-center">
-            @include('AppComponent::like')
-            @include('AppComponent::avatar-stack', ['count' => '', 'class' => 'me-3'])
-        </div>
-        <div class="col-xl-4 col-lg-6 col-sm-5 col-7 me-auto">
-            <div class="badge-info">
-                <div class="avatar">
-                    <img class="avatar" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}">
-                    <i class="si-quotes bg-danger"></i>
-                </div>
-                <div class="text">
-                    <span class="title"><?= FAKER('full_name') ?></span>
-                    <span class="subtitle">۲ روز پیش</span>
-                </div>
+    <div class="content">
+        {!! $reply->content !!}
+        @if(($attachment = $reply->attachments->first()))
+            <div class="mt-3">
+                <a class="btn btn-outline-primary fs-14" target="_blank"
+                   href="{{ Storage::url($attachment->url) }}">
+                    <i class="si-paperclip-r"></i>
+                    <span>دانلود {{ $attachment->title }}</span>
+                </a>
             </div>
-        </div>
+        @endif
     </div>
-</div>
-<div class="replay timeline">
-    <div class="header">
-        <div class="actions">
-            <a href="#" class="btn-circle sm si-edit-3-r"></a>
-            <a href="#" class="btn-circle sm si-cross-r"></a>
+    <div class="row justify-content-between align-items-center">
+        <div class="col-xl-8 col-6 d-inline-flex align-items-center vote-box">
+            @include('AppComponent::like', ['entity' => $reply, 'route' => route('okb.topic.reply.like', ['topic' => $topic->id, 'reply' => $reply->id])])
         </div>
-    </div>
-    <div class="content"><p>ممنون</p><p>ایا outline هم از پراپرتی های box model هست؟</p></div>
-    <div class="row justify-content-between align-items-end">
-        <div class="col-xl-7 col-lg-6 col-sm-6 d-inline-flex align-items-center">
-            @include('AppComponent::like')
-            @include('AppComponent::avatar-stack', ['count' => '', 'class' => 'me-3'])
-        </div>
-        <div class="col-xl-4 col-lg-6 col-sm-5 col-7 me-auto">
+        <div class="col-xl-4 col-6 me-auto">
             <div class="badge-info">
                 <div class="avatar">
                     <img class="avatar" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}">
-                    <i class="si-quotes bg-danger"></i>
+                    <i class="si-user bg-secondary-70" title="مدرس دوره"></i>
                 </div>
                 <div class="text">
-                    <span class="title"><?= FAKER('full_name') ?></span>
-                    <span class="subtitle">۲ روز پیش</span>
+                    <span class="title">{{ $reply->replier->display_name }}</span>
+                    <span class="subtitle">{{ $reply->updated_at->diffForHumans() }}</span>
                 </div>
             </div>
         </div>
