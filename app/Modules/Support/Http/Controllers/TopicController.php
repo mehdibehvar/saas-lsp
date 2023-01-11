@@ -114,10 +114,10 @@ class TopicController
     public function like(Topic $topic)
     {
         $user = UserService::user();
-        StoreLike::rate($user, $topic);
-        $html = WebResponse::appView(
-            'module.support.topic.partials._single-votes',
-            ['entity' => $topic]
+        StoreLike::store($user, $topic);
+        $html = WebResponse::view(
+            'AppComponent::like',
+            ['entity' => $topic, 'route' => route('support.topic.like', $topic->id)]
         )->render();
 
         return response()->json($html);

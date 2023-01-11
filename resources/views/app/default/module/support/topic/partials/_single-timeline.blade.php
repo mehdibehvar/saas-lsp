@@ -35,7 +35,7 @@
             </div>
         @endif
         <div class="col-xl-8 col-6 d-inline-flex align-items-center vote-box">
-            @relativeInclude('_single-votes', ['entity' => $reply])
+            @include('AppComponent::like', ['entity' => $reply, 'route' => route('support.topic.reply.like', ['topic' => $topic->id, 'reply' => $reply->id])])
         </div>
         <div class="col-xl-4 col-6 me-auto">
             <div class="badge-info">

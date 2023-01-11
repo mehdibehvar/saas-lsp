@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class StoreLike
 {
-    public static function rate(User $user, Model $entity)
+    public static function store(User $user, Model $entity)
     {
         if (in_array($user->id, $entity->likes_log->allIds())) {
             $entity->likes--;

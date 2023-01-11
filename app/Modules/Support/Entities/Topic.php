@@ -140,10 +140,6 @@ class Topic extends Model implements HasAttachmentContract
         return $this->status->is(TopicStatus::CLOSED);
     }
 
-    /**
-     * @throws ReplyException
-     *
-     */
     public function reply(User $replier, string $content, ?Attachment $attachment = null): Reply
     {
         return Reply::new($this, $replier, $content, $attachment);

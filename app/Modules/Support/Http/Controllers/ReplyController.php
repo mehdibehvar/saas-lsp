@@ -52,10 +52,10 @@ class ReplyController
     public function like(Topic $topic, Reply $reply)
     {
         $user = UserService::user();
-        StoreLike::rate($user, $reply);
-        $html = WebResponse::appView(
-            'module.support.topic.partials._single-votes',
-            ['topic' => $topic, 'entity' => $reply]
+        StoreLike::store($user, $reply);
+        $html = WebResponse::view(
+            'AppComponent::like',
+            ['entity' => $reply, 'route' => route('support.topic.reply.like', ['reply' => $reply->id, 'topic' => $topic->id])]
         )->render();
 
         return response()->json($html);

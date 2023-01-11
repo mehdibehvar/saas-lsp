@@ -13,7 +13,7 @@
     <div class="row justify-content-between align-items-end">
         <div class="col-xl-7 col-6 d-flex align-items-center">
             <div class="vote-box d-inline-flex align-items-center">
-                @relativeInclude('_single-votes', ['entity' => $topic])
+                @include('AppComponent::like', ['entity' => $topic, 'route' => route('support.topic.like', $topic->id)])
             </div>
             @if(($attachment = $topic->attachments->first()))
                 <a class="btn btn-outline-primary fs-14 mx-3" target="_blank"
