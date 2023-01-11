@@ -16,15 +16,13 @@
                 </small>
             </div>
         </div>
-        @if($topic->replies->count() > 0)
-            @php($lastReply = $topic->replies->first())
-            <span class="subtitle d-none d-lg-flex" title="{{ $lastReply->replier->display_name }}">
-            {{ verta($lastReply->created_at)->format('%d %B %Y') }}
-            <img class="avatar sm left" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}">
-        </span>
-        @else
-            <span class="subtitle d-none d-lg-flex">بدون پاسخ</span>
-        @endif
+        {{--TODO: --}}
+        <div class="subtitle d-none d-lg-flex">
+            <div class="avatar-stack d-flex align-items-center">
+                <span class="px-0 pt-1 d-inline-block mx-2">{{ $topic->likes }}</span>
+                <i class="icon si-heart p-0 fs-20"></i>
+            </div>
+        </div>
         <div class="list-col ltr md-fit">
             <span class="{{ $topic->customType->meta['class'] ?? 'badge-primary-light' }} w-md-100 w-fit">
                 <i class="{{ $topic->customType->meta['icon'] ?? 'si-user' }} py-2 py-md-0"></i>
