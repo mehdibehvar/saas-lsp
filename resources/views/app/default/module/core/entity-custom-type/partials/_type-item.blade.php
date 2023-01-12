@@ -7,9 +7,6 @@
             <div class="list-col md">
                 <span class="title">{{ $type->name_fa }}</span>
             </div>
-            <div class="list-col md">
-                <span class="title">{{ $type->entity_name }}</span>
-            </div>
         </div>
         <span class="row-icon btn-circle sm si-info" data-jsc="footer.footinfo"></span>
         <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"

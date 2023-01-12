@@ -13,12 +13,22 @@ class EntityCustomTypeFilter extends EntityFilter
         $this->query = EntityCustomType::query();
     }
 
-    public function search(string $searchKey = null): static
+    public function search($searchKey = null): static
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $query->where('id', 'LIKE', "%$searchKey%")
                 ->orWhere('name_en', 'LIKE', "%$searchKey%")
                 ->orWhere('name_fa', 'LIKE', "%$searchKey%");
+        });
+
+        return $this;
+    }
+
+    public function type($entity): static
+    {
+        $this->query->when($entity, function (Builder $query) use ($entity) {
+            $map = config('entityCustomType.model_map', []);
+            $query->where('entity', '=', $map[$entity]);
         });
 
         return $this;

@@ -15,7 +15,8 @@
                   data-after-success="refresh" data-jsc="ajax-form"
                   action="{{ isset($entityCustomType) ? route('core.entityCustomTypes.update', $entityCustomType->id) : route('core.entityCustomTypes.store') }}">
                 @csrf
-                <input type="hidden" name="backurl" value="{{ route('core.entityCustomTypes.list') }}">
+                <input type="hidden" name="backurl" value="{{ route('core.entityCustomTypes.list', ['et' => request('et')]) }}">
+                <input type="hidden" name="entity" value="{{ request('et') }}">
 
                 <div class="row padding-x pt-lg-5 justify-content-center">
                     <div class="col-xl-7 col-lg-9">
@@ -32,27 +33,15 @@
                                     <label>نام فارسی تایپ</label>
                                 </div>
                             </div>
-                            <div class="col-12 col-lg-6">
-                                <div class="input-group">
-                                    <label>نوع</label>
-                                    <select name="entity" id="entity">
-                                        <option value="">انتخاب کنید</option>
-                                        @foreach(config('entityCustomType.model_map') as $name => $model)
-                                            <option {{ isset($entityCustomType) && $entityCustomType->entity == $model ? 'selected' : '' }}
-                                                    value="{{ $name }}">{{ $name }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
                         </div>
                         <div class="col-12">
                                 <textarea name="description"
                                           placeholder="توضیحات">{!! $entityCustomType->description ?? '' !!}</textarea>
                         </div>
-                        <p class="mt-3">داده های اضافی (metadata)</p>
+                        <p class="mt-3">داده های اضافی</p>
                         @php($i = 0)
-                        @isset($entityCustomType->meta)
-                            @foreach($entityCustomType->meta as $key => $value)
+                        @isset($entityCustomType->payload)
+                            @foreach($entityCustomType->payload as $key => $value)
                                 <div class="col-12 metadata mt-3">
                                     <div class="row">
                                         <div class="col-12 col-sm-5">

@@ -21,7 +21,7 @@ return new class extends Migration {
             $table->string('name_en', 255);
             $table->string('name_fa', 512)->nullable();
             $table->text('description')->nullable();
-            $table->json('meta')->nullable();
+            $table->json('payload')->nullable();
 
             $table->timestamps();
         });

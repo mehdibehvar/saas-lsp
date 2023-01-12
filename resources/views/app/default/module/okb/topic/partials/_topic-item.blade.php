@@ -24,8 +24,8 @@
             </div>
         </div>
         <div class="list-col ltr md-fit">
-            <span class="{{ $topic->customType->meta['class'] ?? 'badge-primary-light' }} w-md-100 w-fit">
-                <i class="{{ $topic->customType->meta['icon'] ?? 'si-user' }} py-2 py-md-0"></i>
+            <span class="{{ $topic->customType->payload['class'] ?? 'badge-primary-light' }} w-md-100 w-fit">
+                <i class="{{ $topic->customType->payload['icon'] ?? 'si-user' }} py-2 py-md-0"></i>
                 <span class="d-none d-md-inline">{{ $topic->customType->name_fa }}</span>
             </span>
         </div>

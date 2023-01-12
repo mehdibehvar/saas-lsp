@@ -5,7 +5,7 @@
             <div class="section-cta">
                 <div class="footer">
                     <div class="text">
-                        <i class="icon {{ $topic->customType->meta['icon'] ?? 'si-user' }}"></i>
+                        <i class="icon {{ $topic->customType->payload['icon'] ?? 'si-user' }}"></i>
                         <span class="title">{{ $topic->customType->name_fa }}</span>
                     </div>
                     <div class="separator"></div>

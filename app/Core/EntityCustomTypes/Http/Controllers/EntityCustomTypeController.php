@@ -16,6 +16,7 @@ class EntityCustomTypeController
         $pageSize = $request->get('p') ?? config('pagination.default_per_page');
         $types = (new EntityCustomTypeFilter)
             ->search($request->get('s'))
+            ->type($request->get('et'))
             ->paginate($pageSize);
 
         return WebResponse::appView('module.core.entity-custom-type.list', compact('types'));
@@ -43,7 +44,7 @@ class EntityCustomTypeController
         $entityCustomType->name_fa = $data['name_fa'];
         $entityCustomType->entity = $map[$data['entity']];
         $entityCustomType->description = $data['description'];
-        $entityCustomType->meta = array_filter(array_combine($keys, $values));
+        $entityCustomType->payload = array_filter(array_combine($keys, $values));
         $entityCustomType->save();
 
         return JsonResponse::success('تایپ مورد نظر با موفقیت ایجاد شد.');
