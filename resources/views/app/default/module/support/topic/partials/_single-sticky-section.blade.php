@@ -1,5 +1,18 @@
 <section class="md h-fit transparent drawer-section">
     <section class="transparent sticky-top drawer-section">
+        <div class="row">
+            <div class="{{ $topic->isClosed() ? 'col-12' : 'col-6' }}">
+                <a href="#form" class="btn-primary w-100 d-none d-lg-inline-flex">ارسال پاسخ جدید</a>
+            </div>
+            @if(! $topic->isClosed())
+                <div class="col-6">
+                    <a href="#" class="btn-danger w-100 d-none d-lg-inline-flex" data-jsc="modal#action-modal"
+                       data-modal='{"action":"{{ route('support.topic.close', $topic->id) }}","header":"بستن تاپیک","message":"آیا قصد دارید این تاپیک را ببندید؟","btn":"بستن"}'>بستن
+                        تاپیک</a>
+                </div>
+            @endif
+        </div>
+
         <section class="padding">
             <div class="section-cta">
                 @if($topic->entity)
@@ -32,12 +45,6 @@
                 </div>
             </div>
         </section>
-        @if(! $topic->isClosed())
-            <a href="#" class="btn-danger w-100 d-none d-lg-inline-flex" data-jsc="modal#action-modal"
-               data-modal='{"action":"{{ route('support.topic.close', $topic->id) }}","header":"بستن تاپیک","message":"آیا قصد دارید این تاپیک را ببندید؟","btn":"بستن"}'>بستن
-                تاپیک</a>
-        @endif
-        <a href="#form" class="btn-primary w-100 d-none d-lg-inline-flex">ارسال پاسخ جدید</a>
         @if($relatedTopics->count() > 0)
             <section>
                 <div class="header">

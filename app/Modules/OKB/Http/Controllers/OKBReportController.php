@@ -1,0 +1,188 @@
+<?php
+
+namespace App\Modules\OKB\Http\Controllers;
+
+use App\Core\EntityCustomTypes\Entities\EntityCustomType;
+use App\Services\ResponseFactory\WebResponse;
+use Carbon\Carbon;
+use Core\User\Entities\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Modules\OKB\Entities\OKBTopic;
+
+class OKBReportController
+{
+    public function screen(Request $request)
+    {
+        $customTypes = EntityCustomType::query()
+            ->where('entity', '=', OKBTopic::class)
+            ->get();
+        $topics = OKBTopic::query()
+            ->with('creator')
+            ->orderByDesc('likes')
+            ->get();
+
+        $range = null;
+        if (($start = $request->get('start')) && ($end = $request->get('end'))) {
+            $range = [
+                'start' => Carbon::parse($start)->startOfDay(),
+                'end' => Carbon::parse($end)->endOfDay(),
+            ];
+        }
+
+        $chart = $this->getChartData($topics, $customTypes, $range);
+        $stats = $this->getStats($topics, $customTypes, $range);
+        $mostActiveUsers = $this->getMostActiveUsers($topics);
+
+        return WebResponse::appView('module.okb.reports',
+                                    compact('topics', 'customTypes',
+                                            'chart', 'stats', 'range', 'mostActiveUsers'));
+    }
+
+    private function getStats($topics, $customTypes, ?array $range): Collection
+    {
+        $stats = collect();
+        $stats->put('custom', $this->statCustom($topics, $customTypes, $range));
+        $stats->put('today', $this->statToday($topics, $customTypes));
+        $stats->put('yesterday', $this->statYesterday($topics, $customTypes));
+        $stats->put('lastSevenDays', $this->statLastSevenDays($topics, $customTypes));
+        $stats->put('lastMonth', $this->statLastMonth($topics, $customTypes));
+        $stats->put('year', $this->statYear($topics, $customTypes));
+        $stats->put('total', $this->statTotal($topics, $customTypes));
+
+        return $stats;
+    }
+
+    private function statToday(Collection $topics, Collection $customTypes): array
+    {
+        $start = now()->startOfDay();
+        $end = now()->endOfDay();
+        $topics = $topics
+            ->where('created_at', '>=', $start)
+            ->where('created_at', '<=', $end);
+
+        return $this->getCountTypeTopic($topics, $customTypes);
+    }
+
+    private function statCustom(Collection $topics, Collection $customTypes, $range): array
+    {
+        if (! $range || ! isset($range['start']) || ! isset($range['end'])) {
+            return [];
+        }
+
+        $start = $range['start'];
+        $end = $range['end'];
+        $topics = $topics
+            ->where('created_at', '>=', $start)
+            ->where('created_at', '<=', $end);
+
+        return $this->getCountTypeTopic($topics, $customTypes);
+    }
+
+    private function statYesterday(Collection $topics, Collection $customTypes): array
+    {
+        $yesterday = now()->subDay();
+        $start = $yesterday->startOfDay();
+        $end = $yesterday->endOfDay();
+        $topics = $topics
+            ->where('created_at', '>=', $start)
+            ->where('created_at', '<=', $end);
+
+        return $this->getCountTypeTopic($topics, $customTypes);
+    }
+
+    private function statLastSevenDays(Collection $topics, Collection $customTypes): array
+    {
+        $start = now()->subDays(7)->startOfDay();
+        $end = now()->endOfDay();
+        $topics = $topics
+            ->where('created_at', '>=', $start)
+            ->where('created_at', '<=', $end);
+
+        return $this->getCountTypeTopic($topics, $customTypes);
+    }
+
+    private function statYear(Collection $topics, Collection $customTypes): array
+    {
+        $start = now()->subYear()->startOfDay();
+        $end = now()->endOfDay();
+        $topics = $topics
+            ->where('created_at', '>=', $start)
+            ->where('created_at', '<=', $end);
+
+        return $this->getCountTypeTopic($topics, $customTypes);
+    }
+
+    private function statLastMonth(Collection $topics, Collection $customTypes): array
+    {
+        $start = now()->startOfMonth();
+        $end = now()->endOfDay();
+        $topics = $topics
+            ->where('created_at', '>=', $start)
+            ->where('created_at', '<=', $end);
+
+        return $this->getCountTypeTopic($topics, $customTypes);
+    }
+
+    private function statTotal(Collection $topics, Collection $customTypes): array
+    {
+        return $this->getCountTypeTopic($topics, $customTypes);
+    }
+
+    private function getChartData(Collection $topics, Collection $customTypes, ?array $range): Collection
+    {
+        $chart = collect();
+        $chart->put('names', $customTypes->pluck('name_fa', 'id')->toArray());
+        $backgroundColors = $customTypes->pluck('payload.chart-background-color', 'id')->toArray();
+        $backgroundColors = array_map(function ($value) {
+            return $value ?? $this->generateRandomRgbaColor();
+        }, $backgroundColors);
+        $chart->put('backgroundColors', $backgroundColors);
+
+        if ($range && isset($range['start']) && $range['end']) {
+            $topics = $topics
+                ->where('created_at', '>=', $range['start'])
+                ->where('created_at', '<=', $range['end']);
+        }
+        $data = $this->getCountTypeTopic($topics, $customTypes);
+        $chart->put('data', $data);
+
+        return $chart;
+    }
+
+    private function getCountTypeTopic(Collection $topics, Collection $customTypes): array
+    {
+        $data = [];
+        foreach ($customTypes as $type) {
+            $data[$type->name_fa] = $topics->where('custom_type_id', '=', $type->id)->count();
+        }
+
+        return $data;
+    }
+
+    private function generateRandomRgbaColor(): string
+    {
+        return 'rgba('.rand(0, 255).','.rand(0, 255).','.rand(0, 255).',1)';
+    }
+
+    private function getMostActiveUsers($topics): Collection
+    {
+        $userIds = $topics->unique('creator_id')->pluck('creator_id');
+        $users = User::query()
+            ->select('id', 'real_name', 'display_name', 'email')
+            ->whereIn('id', $userIds)->limit(10)
+            ->get()->toArray();
+        $mostActiveUsers = collect();
+        foreach ($users as $user) {
+            $mostActiveUsers->push([
+                                       'id' => $user['id'],
+                                       'real_name' => $user['real_name'],
+                                       'display_name' => $user['display_name'],
+                                       'email' => $user['email'],
+                                       'topics' => $topics->where('creator_id', '=', $user['id']),
+                                   ]);
+        }
+
+        return $mostActiveUsers;
+    }
+}

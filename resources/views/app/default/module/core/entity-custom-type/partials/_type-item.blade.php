@@ -10,8 +10,8 @@
         </div>
         <span class="row-icon btn-circle sm si-info" data-jsc="footer.footinfo"></span>
         <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-           data-modal='{"action":"{{ route('core.entityCustomTypes.delete', $type->id) }}","backurl":"{{ route('core.entityCustomTypes.list') }}","header":"حذف تایپ","message":"آیا قصد دارید این تایپ را حذف کنید؟","btn":"حذف"}'></a>
-        <a href="{{ route('core.entityCustomTypes.edit', $type->id) }}" class="row-icon ha-show btn-circle sm si-edit-3"></a>
+           data-modal='{"action":"{{ route('core.entityCustomTypes.delete', $type->id) }}","backurl":"{{ route('core.entityCustomTypes.list', ['et' => request('et')]) }}","header":"حذف تایپ","message":"آیا قصد دارید این تایپ را حذف کنید؟","btn":"حذف"}'></a>
+        <a href="{{ route('core.entityCustomTypes.edit', ['et' => request('et'), 'entityCustomType' => $type->id]) }}" class="row-icon ha-show btn-circle sm si-edit-3"></a>
     </div>
     <div class="footer footinfo">
         <div class="card-inline">{!! $type->description !!}</div>

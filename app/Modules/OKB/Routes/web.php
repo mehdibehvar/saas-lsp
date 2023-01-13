@@ -1,5 +1,7 @@
 <?php
 
+use App\Modules\OKB\Http\Controllers\OKBReportController;
+use App\Modules\OKB\Http\Controllers\OKBSettingsController;
 use Illuminate\Support\Facades\Route;
 use Modules\OKB\Entities\OKBReply;
 use Modules\OKB\Http\Controllers\OKBReplyController;
@@ -44,12 +46,11 @@ Route::prefix('app/okb/topic')
     });
 
 Route::prefix('app/okb')->group(function () {
-    Route::get('reports', function () {
-        return app_view('module.okb.reports');
-    })->name('okb.reports');
-    Route::get('setting', function () {
-        return app_view('module.okb.setting');
-    })->name('okb.setting');
+    Route::get('reports', [OKBReportController::class, 'screen'])
+        ->name('okb.reports');
+
+    Route::get('setting', [OKBSettingsController::class, 'screen'])
+        ->name('okb.setting');
 });
 
 // Replies routes

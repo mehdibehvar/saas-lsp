@@ -16,11 +16,10 @@
                 </small>
             </div>
         </div>
-        {{--TODO: --}}
         <div class="subtitle d-none d-lg-flex">
             <div class="avatar-stack d-flex align-items-center">
                 <span class="px-0 pt-1 d-inline-block mx-2">{{ $topic->likes }}</span>
-                <i class="icon si-heart p-0 fs-20"></i>
+                <i class="icon si-heart text-danger p-0 fs-20"></i>
             </div>
         </div>
         <div class="list-col ltr md-fit">
