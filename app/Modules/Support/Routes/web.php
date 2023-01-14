@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Support\Http\Controllers\SupportReportController;
 use Illuminate\Support\Facades\Route;
 use Modules\Support\Entities\Reply;
 use Modules\Support\Entities\Topic;
@@ -44,9 +45,9 @@ Route::prefix('app/support/topic')
     });
 
 Route::prefix('app/support')->group(function () {
-    Route::get('reports', function () {
-        return app_view('module.support.reports');
-    })->name('support.reports');
+    Route::get('reports', [SupportReportController::class, 'screen'])
+        ->name('support.reports');
+
     Route::get('setting', function () {
         return app_view('module.support.setting');
     })->name('support.setting');

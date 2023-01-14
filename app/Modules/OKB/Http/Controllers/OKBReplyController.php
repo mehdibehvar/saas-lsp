@@ -9,17 +9,16 @@ use App\Services\ResponseFactory\WebResponse;
 use Core\Attachment\Entities\Attachment;
 use Illuminate\Http\Request;
 use Modules\OKB\Entities\OKBReply;
+use Modules\OKB\Validators\OKBReplyValidator;
 use Modules\Support\Entities\Casts\VoteUsersObject;
-use Modules\Support\Entities\Reply;
 use Modules\OKB\Entities\OKBTopic;
-use Modules\Support\Validators\ReplyValidator;
 
 class OKBReplyController
 {
     public function reply(Request $request, OKBTopic $topic)
     {
         // TODO: authorize
-        $replyValidator = ReplyValidator::validateOrFail($request->all());
+        $replyValidator = OKBReplyValidator::validateOrFail($request->all());
         $replier = UserService::user();
 
         $fileData = json_decode($replyValidator->get('attachment'), true);
@@ -31,7 +30,7 @@ class OKBReplyController
 
     public function update(Request $request, OKBTopic $topic, OKBReply $reply)
     {
-        $replyValidator = ReplyValidator::validateOrFail($request->all());
+        $replyValidator = OKBReplyValidator::validateOrFail($request->all());
 
         $fileData = json_decode($replyValidator->get('attachment'), true);
         $attachment = Attachment::createOrUpdate($fileData, ' فایل ضمیمه پاسخ'.$topic->title);

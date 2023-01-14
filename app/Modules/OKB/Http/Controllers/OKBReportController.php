@@ -22,21 +22,16 @@ class OKBReportController
             ->orderByDesc('likes')
             ->get();
 
-        $range = null;
-        if (($start = $request->get('start')) && ($end = $request->get('end'))) {
-            $range = [
-                'start' => Carbon::parse($start)->startOfDay(),
-                'end' => Carbon::parse($end)->endOfDay(),
-            ];
-        }
-
+        $range = $this->getDateRange($request->get('start'), $request->get('end'));
         $chart = $this->getChartData($topics, $customTypes, $range);
         $stats = $this->getStats($topics, $customTypes, $range);
         $mostActiveUsers = $this->getMostActiveUsers($topics);
 
-        return WebResponse::appView('module.okb.reports',
-                                    compact('topics', 'customTypes',
-                                            'chart', 'stats', 'range', 'mostActiveUsers'));
+        return WebResponse::appView(
+            'module.okb.reports',
+            compact('topics', 'customTypes',
+                    'chart', 'stats', 'range', 'mostActiveUsers')
+        );
     }
 
     private function getStats($topics, $customTypes, ?array $range): Collection
@@ -184,5 +179,18 @@ class OKBReportController
         }
 
         return $mostActiveUsers;
+    }
+
+    private function getDateRange($start, $end): ?array
+    {
+        $range = null;
+        if ($start && $end) {
+            $range = [
+                'start' => Carbon::parse($start)->startOfDay(),
+                'end' => Carbon::parse($end)->endOfDay(),
+            ];
+        }
+
+        return $range;
     }
 }

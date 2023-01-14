@@ -40,7 +40,7 @@
                                             </div>
                                             @foreach($stats->get('custom') as $name_fa => $count)
                                                 <div class="list-col sm">
-                                                    <span class="title">{{ $count .' '. $name_fa }}</span>
+                                                    <span class="title">{{ $count }} <span class="fs-12">{{ $name_fa }}</span></span>
                                                 </div>
                                             @endforeach
                                         </div>
@@ -56,7 +56,7 @@
                                         </div>
                                         @foreach($stats->get('today') as $name_fa => $count)
                                             <div class="list-col sm">
-                                                <span class="title">{{ $count .' '. $name_fa }}</span>
+                                                <span class="title">{{ $count }} <span class="fs-12">{{ $name_fa }}</span></span>
                                             </div>
                                         @endforeach
                                     </div>
@@ -71,7 +71,7 @@
                                         </div>
                                         @foreach($stats->get('yesterday') as $name_fa => $count)
                                             <div class="list-col sm">
-                                                <span class="title">{{ $count .' '. $name_fa }}</span>
+                                                <span class="title">{{ $count }} <span class="fs-12">{{ $name_fa }}</span></span>
                                             </div>
                                         @endforeach
                                     </div>
@@ -86,7 +86,7 @@
                                         </div>
                                         @foreach($stats->get('lastSevenDays') as $name_fa => $count)
                                             <div class="list-col sm">
-                                                <span class="title">{{ $count .' '. $name_fa }}</span>
+                                                <span class="title">{{ $count }} <span class="fs-12">{{ $name_fa }}</span></span>
                                             </div>
                                         @endforeach
                                     </div>
@@ -101,7 +101,7 @@
                                         </div>
                                         @foreach($stats->get('lastMonth') as $name_fa => $count)
                                             <div class="list-col sm">
-                                                <span class="title">{{ $count .' '. $name_fa }}</span>
+                                                <span class="title">{{ $count }} <span class="fs-12">{{ $name_fa }}</span></span>
                                             </div>
                                         @endforeach
                                     </div>
@@ -116,7 +116,7 @@
                                         </div>
                                         @foreach($stats->get('year') as $name_fa => $count)
                                             <div class="list-col sm">
-                                                <span class="title">{{ $count .' '. $name_fa }}</span>
+                                                <span class="title">{{ $count }} <span class="fs-12">{{ $name_fa }}</span></span>
                                             </div>
                                         @endforeach
                                     </div>
@@ -131,7 +131,7 @@
                                         </div>
                                         @foreach($stats->get('total') as $name_fa => $count)
                                             <div class="list-col sm">
-                                                <span class="title">{{ $count .' '. $name_fa }}</span>
+                                                <span class="title">{{ $count }} <span class="fs-12">{{ $name_fa }}</span></span>
                                             </div>
                                         @endforeach
                                     </div>
@@ -163,8 +163,8 @@
                         </div>
                     </a>
                 </div>
-                @relativeInclude('report-partials.mostActiveUsers')
-                @relativeInclude('report-partials.mostLikedTopics')
+                @relativeInclude('report-partials.most-active-users')
+                @relativeInclude('report-partials.most-liked-topics')
             </section>
         </section>
     </div>
