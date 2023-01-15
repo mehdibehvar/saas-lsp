@@ -4,12 +4,8 @@ namespace Modules\LMS\Http\Controllers\PaymentPlan;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\LMS\Http\Controllers\Panel\Carbon;
-use Modules\LMS\Http\Controllers\Panel\CouldNotFindProduct;
-use Modules\LMS\Http\Controllers\Panel\PaymentPlan;
-use Modules\LMS\Http\Controllers\Panel\Product;
-use Modules\LMS\Http\Controllers\Panel\ResponseFactory;
-use function Modules\LMS\Http\Controllers\Panel\jsonRespond;
+use Modules\LMS\Entities\Product\Product;
+use Modules\LMS\Exceptions\Business\ProductApplicationException;
 
 class PaymentPlanController extends Controller
 {
@@ -17,7 +13,7 @@ class PaymentPlanController extends Controller
     {
         $product = Product::find($id);
         if (!$product) {
-            throw CouldNotFindProduct::withId($id);
+            throw ProductApplicationException::couldNotFindProduct();
         }
         return ResponseFactory::view('app.product.forms.payment-plans', compact('product'));
     }
