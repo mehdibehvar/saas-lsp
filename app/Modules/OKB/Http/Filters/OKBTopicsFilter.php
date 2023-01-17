@@ -6,12 +6,13 @@ use Core\Contracts\EntityFilter;
 use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
 use Core\Mentor\Entities\Mentor;
+use Illuminate\Database\Eloquent\Collection;
 use Modules\OKB\Entities\OKBTopic;
 use Modules\OKB\Enums\TopicStatus;
 
 class OKBTopicsFilter extends EntityFilter
 {
-    public function __construct()
+    public function __construct(protected Collection $types)
     {
         $this->query = OKBTopic::query()
             ->with(['creator', 'replies', 'customType', 'replies.replier', 'attachments']);
@@ -33,6 +34,17 @@ class OKBTopicsFilter extends EntityFilter
         $this->query->when($entityId, function (Builder $query) use ($entityId, $entityType) {
             $query->where('entity_id', '=', $entityId)
                 ->where('entity_type', '=', $entityType);
+        });
+
+        return $this;
+    }
+
+    public function type($type)
+    {
+        $this->query->when($type, function (Builder $query) use ($type) {
+            $type = $this->types->where('name_en', '=', $type)->first();
+
+            return $query->where('custom_type_id', '=', $type->id);
         });
 
         return $this;

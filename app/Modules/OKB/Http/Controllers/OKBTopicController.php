@@ -20,9 +20,12 @@ class OKBTopicController
     public function list(Request $request)
     {
         $user = UserService::user();
-        $topics = (new OKBTopicsFilter)
+        $customTypes = EntityCustomType::query()
+            ->where('entity', '=', OKBTopic::class)
+            ->get();
+        $topics = (new OKBTopicsFilter($customTypes))
             ->search($request->get('s'))
-            ->orderBy('created_at', 'DESC');
+            ->type($request->get('type'));
 
         if ($request->get('me') == 1) {
             $topics = $topics->creator($user);
@@ -30,9 +33,6 @@ class OKBTopicController
 
         $topics = $topics->orderBy('creator_id', 'DESC')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
-        $customTypes = EntityCustomType::query()
-            ->where('entity', '=', OKBTopic::class)
-            ->get();
 
         return WebResponse::appView('module.okb.topic.list', compact('topics', 'customTypes'));
     }
