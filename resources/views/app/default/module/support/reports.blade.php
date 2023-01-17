@@ -140,6 +140,11 @@
                         </div>
                         <div class="col-xl-4 col-lg-12 pt-4 px-2 px-md-5">
                             <div class="row">
+                                @if(isset($range['start']) && isset($range['end']))
+                                    <div class="col-12">
+                                        از {{ $range['start']->format('Y-m-d') }}  تا {{ $range['end']->format('Y-m-d') }}
+                                    </div>
+                                @endif
                                 <div class="col-xl-12 col-lg-6 col-md-8 col-12 mx-auto">
                                     <canvas id="pieChart" width="400" height="400"></canvas>
                                 </div>
