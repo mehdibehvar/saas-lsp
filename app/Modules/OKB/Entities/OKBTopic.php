@@ -58,6 +58,11 @@ class OKBTopic extends Model implements HasAttachmentContract
         return $this->hasMany(OKBReply::class, 'okb_topic_id');
     }
 
+    public function getRepliesCountAttribute()
+    {
+        return $this->replies->count();
+    }
+
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'creator_id');
