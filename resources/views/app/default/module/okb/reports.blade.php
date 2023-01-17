@@ -167,9 +167,16 @@
                             <span class="title">پرلایک‌ترین تاپیک‌ها</span>
                         </div>
                     </a>
+                    <a href="#" class="item">
+                        <i class="icon si-chart-bar"></i>
+                        <div class="text">
+                            <span class="title">پربازدیدترین تاپیک‌ها</span>
+                        </div>
+                    </a>
                 </div>
                 @relativeInclude('report-partials.most-active-users')
                 @relativeInclude('report-partials.most-liked-topics')
+                @relativeInclude('report-partials.most-visited-topics')
             </section>
         </section>
     </div>
