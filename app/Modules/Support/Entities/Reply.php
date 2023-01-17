@@ -16,15 +16,15 @@ use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property int id
+ * @property int $id
  * @property int $replier_id
  * @property int $topic_id
- * @property string content
- * @property bool is_verified
+ * @property string $content
+ * @property bool $is_verified
  * @property int $likes
  * @property LikesLogObject $likesLog
- * @property Carbon|null deleted_at
- * @property Carbon replied_at
+ * @property Carbon|null $deleted_at
+ * @property Carbon $replied_at
  *
  * relations
  * @property Topic $topic
