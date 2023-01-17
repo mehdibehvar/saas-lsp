@@ -43,7 +43,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('AppScript::magic-suggest')
     <script>
         $('.select-js-filter').magicSuggest({
             placeholder: 'فیلتر دوره',

@@ -45,36 +45,60 @@ $(document).ready(function ($) {
             }
         }
 
-        if (data.action === 'replace') {
-            if (target.length === 0) {
-                target = $(data.selector);
+        switch (data.action) {
+            case 'replace':
                 if (target.length === 0) {
-                    alert('سلکتور تنظیم شده ' + data.selector + ' صحیح نمی باشد.')
-                    return false
+                    target = $(data.selector);
+                    if (target.length === 0) {
+                        alert('سلکتور تنظیم شده ' + data.selector + ' صحیح نمی باشد.')
+                        return false
+                    }
                 }
-            }
-            target.css('opacity', 0.5)
-        } else {
-            // alert('در حال ارسال ...')
-            tag.css('opacity', 0.5)
+                break;
+            case 'like':
+                tag.find('.message').addClass("message-motion");
+                tag.find('.bubble').addClass("bubble-motion");
+                break;
         }
+        tag.css('opacity', 0.5)
 
         $.ajax({
             url: route,
             data: data,
             method: method,
             success: function (response) {
-                if (data.action === 'replace') {
-                    target.css('opacity', 1).html(response);
-                    return;
+                if (response.message) {
+                    alert(response.message)
                 }
-                alert(response.message)
                 if (data.action === 'refresh' && response.success) {
                     setTimeout(function () {
                         location.reload()
                     }, 700)
                 }
-                tag.css('opacity', 1)
+                tag.css('opacity', 1);
+                switch (data.action) {
+                    case 'replace':
+                        target.html(response);
+                        break;
+                    case 'like':
+                        let likeCounter = tag.find('.count'),
+                            likeCount = likeCounter.data('count');
+                        if (tag.hasClass('active')) {
+                            likeCounter.data('count', --likeCount);
+                            likeCounter.text(likeCount);
+                            tag.removeClass('active');
+                        }else {
+                            likeCounter.data('count', ++likeCount);
+                            likeCounter.text(likeCount);
+                            tag.addClass('active');
+                        }
+                        setTimeout(() => {
+                            tag.find('.message').removeClass("message-motion");
+                            tag.find('.bubble').removeClass("bubble-motion");
+                            target.html(response);
+                        }, 800);
+                        break;
+                }
             },
             error: function (response) {
                 target.css('opacity', 1);
