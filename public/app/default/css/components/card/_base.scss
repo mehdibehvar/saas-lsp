@@ -274,7 +274,7 @@
             }
         }
 
-        a.item {
+        a.item, .tab.item {
             cursor: pointer;
 
             &:not(.shadow-action) {
@@ -284,7 +284,6 @@
                 }
             }
         }
-
         &.grid {
             gap: 16px;
             border-bottom: none;

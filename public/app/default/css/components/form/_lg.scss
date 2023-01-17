@@ -2,8 +2,8 @@ select, input:not(input[type="radio"],input[type="checkbox"],.ms-ctn .ms-sel-ctn
   font-size: 14px !important;
   line-height: 40px !important;
 }
-.input,select,.input-group,input:not(input[type="radio"],input[type="checkbox"],.ms-ctn .ms-sel-ctn input){
-  height: 40px;
+.input,.input.lg,select,.input-group,input:not(input[type="radio"],input[type="checkbox"],.ms-ctn .ms-sel-ctn input){
+  height: 40px !important;
 }
 select{
   background-size: 12px 6px;
@@ -13,11 +13,16 @@ label{
   font-size: 14px;
 }
 .input{
-  label{
+  label, &.lg label{
     font-size: 14px;
     line-height: 40px;
     top: 0;
   }
+    &.focus, &.lg.focus {
+        label{
+            transform: scale(0.8) translateY(-27px);
+        }
+    }
   textarea{
     font-size: 14px;
     line-height: 25px !important;
