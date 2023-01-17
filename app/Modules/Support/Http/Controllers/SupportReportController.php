@@ -22,7 +22,6 @@ class SupportReportController
             ->orderByDesc('likes')
             ->get();
         $replies = Reply::query()
-            ->with('replier')
             ->get();
 
         $range = $this->getDateRange($request->get('start'), $request->get('end'));
