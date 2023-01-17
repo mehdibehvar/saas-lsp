@@ -45,16 +45,22 @@ Route::prefix('app/okb/topic')
             ->name('like');
     });
 
-Route::prefix('app/okb')->group(function () {
-    Route::get('reports', [OKBReportController::class, 'screen'])
-        ->name('okb.reports');
+Route::prefix('app/okb')
+    ->middleware('auth')
+    ->group(function () {
+        Route::get('reports', [OKBReportController::class, 'screen'])
+            ->name('okb.reports');
 
-    Route::get('setting', [OKBSettingsController::class, 'screen'])
-        ->name('okb.setting');
-});
+        Route::post('reports/filter-most-active-users', [OKBReportController::class, 'filterMostActiveUsers'])
+            ->name('okb.reports.filterMostActiveUsers');
+
+        Route::get('setting', [OKBSettingsController::class, 'screen'])
+            ->name('okb.setting');
+    });
 
 // Replies routes
 Route::prefix('app/okb/topic/{topic}')
+    ->middleware('auth')
     ->name('okb.topic.')
     ->group(function () {
         Route::post('reply', [OKBReplyController::class, 'reply'])

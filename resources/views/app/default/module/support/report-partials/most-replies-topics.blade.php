@@ -1,20 +1,4 @@
 <div class="content tab-content">
-    <div class="row">
-        <div class="col-12 padding-x">
-            {{--TODO: handle datepicker in okb report page--}}
-            <div class="row mb-4 padding-x">
-                <div class="col-md-2 col-sm-4 col-6 me-auto">
-                    <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
-                </div>
-                <div class="col-md-2 col-sm-4 col-6">
-                    <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
-                </div>
-                <div class="col-md-2 col-sm-4">
-                    <button class="btn-primary sm w-100">نمایش اطلاعات</button>
-                </div>
-            </div>
-        </div>
-    </div>
     <div class="list-row head">
         <div class="content align-items-center">
             <div class="list-col flex-grow-1">

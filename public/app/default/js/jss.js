@@ -91,7 +91,11 @@ $(document).ready(function ($) {
     // Form ajax
     $(document).on('submit', '[data-jsc=ajax-form]', function (e) {
         e.preventDefault();
-        Utils.handleAjaxForm($(this));
+        let form = $(this);
+        if (form.data('after-success') == 'replace') {
+            $(form.data('target')).css('opacity', .4);
+        }
+        Utils.handleAjaxForm(form);
     });
 
     $(document).on('submit', '[data-jsc=ajax-form-onChange]', function (e) {
@@ -121,7 +125,9 @@ $(document).ready(function ($) {
     });
 
     // Tabs Component
-    $(document).on('click', '[data-jsc=tabs] .item', function () {
+    $(document).on('click', '[data-jsc=tabs] .item', function (e) {
+        e.preventDefault();
+
         let parent = $(this).closest("[data-jsc=tabs]");
         parent.find('.item').removeClass('active');
         $(this).addClass('active');
@@ -566,6 +572,8 @@ const Utils = {
                     ajaxForm.form.trigger('reset');
                     ajaxForm.form.find('.ql-editor').html('');
                     break
+                case 'replace':
+                    $(formTag.data('target')).css('opacity', 1).html(response.data.html);
             }
             if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
                 ajaxForm.responseWrapper.html("<pre style='direction:ltr;text-align:left;unicode-bidi: embed;'>" + JSON.stringify(response) + '</pre>');

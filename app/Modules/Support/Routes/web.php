@@ -44,9 +44,14 @@ Route::prefix('app/support/topic')
             ->name('like');
     });
 
-Route::prefix('app/support')->group(function () {
+Route::prefix('app/support')
+    ->middleware('auth')
+    ->group(function () {
     Route::get('reports', [SupportReportController::class, 'screen'])
         ->name('support.reports');
+
+        Route::post('reports/filter-most-active-users', [SupportReportController::class, 'filterMostActiveUsers'])
+            ->name('support.reports.filterMostActiveUsers');
 
     Route::get('setting', function () {
         return app_view('module.support.setting');
@@ -55,6 +60,7 @@ Route::prefix('app/support')->group(function () {
 
 // Replies routes
 Route::prefix('app/support/topic/{topic}')
+    ->middleware('auth')
     ->name('support.topic.')
     ->group(function () {
         Route::post('reply', [ReplyController::class, 'reply'])

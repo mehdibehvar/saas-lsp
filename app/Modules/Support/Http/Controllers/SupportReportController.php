@@ -2,10 +2,12 @@
 
 namespace App\Modules\Support\Http\Controllers;
 
+use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use App\Services\TopicReporter\TopicReporter;
 use Carbon\Carbon;
 use Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Modules\Support\Entities\Reply;
@@ -218,5 +220,28 @@ class SupportReportController
         }
 
         return $range;
+    }
+
+    public function filterMostActiveUsers(Request $request)
+    {
+        $start = $request->get('start');
+        $end = $request->get('end');
+        // TODO: filter by user role.
+        $topics = Topic::query()
+            ->when($start, function (Builder $query) use ($start) {
+                $query->where('created_at', '>=', $start);
+            })
+            ->when($end, function (Builder $query) use ($end) {
+                $query->where('created_at', '<=', $end);
+            })
+            ->get();
+        $mostActiveUsers = $this->getMostActiveUsers($topics);
+
+        return JsonResponse::json('', 200, [
+            'html' => WebResponse::appView(
+                'module.support.report-partials.user-items',
+                compact('mostActiveUsers')
+            )->render(),
+        ]);
     }
 }
