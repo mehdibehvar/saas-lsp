@@ -68,9 +68,7 @@ class OKBTopicController
         $topicValidator = OKBTopicValidator::validateOrFail($request->all());
         $user = UserService::user();
 
-        if ($topic->exists) {
-            $entity = $topic->entity;
-        } else {
+        if (! $topic->exists) {
             $modelData = config('support.model_map.'.$topicValidator->get('entity_type'));
             $entity = $modelData['model']::query()->find($topicValidator->get('entity_id'));
             $topic = new OKBTopic;
@@ -78,7 +76,7 @@ class OKBTopicController
             $topic->entity()->associate($entity);
         }
 
-        $topic->custom_type_id = $topicValidator->get('custom_type');
+        $topic->custom_type_id = $topicValidator->get('custom_type') ?? $topic->custom_type_id;
         $topic->title = $topicValidator->get('title');
         $topic->content = $topicValidator->get('content');
         $topic->is_public = $topicValidator->get('is_public') ?? 0;

@@ -67,9 +67,7 @@ class TopicController
         $topicValidator = TopicValidator::validateOrFail($request->all());
         $user = UserService::user();
 
-        if ($topic->exists) {
-            $entity = $topic->entity;
-        } else {
+        if (! $topic->exists) {
             $modelData = config('support.model_map.'.$topicValidator->get('entity_type'));
             $entity = $modelData['model']::query()->find($topicValidator->get('entity_id'));
             $topic = new Topic;
