@@ -162,19 +162,19 @@
                         </div>
                     </a>
                     <a href="#" class="item">
-                        <i class="icon si-chart-bar"></i>
+                        <i class="icon si-heart"></i>
                         <div class="text">
                             <span class="title">پرلایک‌ترین تاپیک‌ها</span>
                         </div>
                     </a>
                     <a href="#" class="item">
-                        <i class="icon si-chart-bar"></i>
+                        <i class="icon si-users"></i>
                         <div class="text">
                             <span class="title">پربازدیدترین تاپیک‌ها</span>
                         </div>
                     </a>
                     <a href="#" class="item">
-                        <i class="icon si-chart-bar"></i>
+                        <i class="icon si-comment-text"></i>
                         <div class="text">
                             <span class="title">بیشترین پاسخ‌</span>
                         </div>
