@@ -130,7 +130,7 @@ class OKBReportController
     {
         $chart = collect();
         $chart->put('names', $customTypes->pluck('name_fa', 'id')->toArray());
-        $backgroundColors = $customTypes->pluck('payload.chart-background-color', 'id')->toArray();
+        $backgroundColors = $customTypes->pluck('payload.color', 'id')->toArray();
         $backgroundColors = array_map(function ($value) {
             return $value ?? $this->generateRandomRgbaColor();
         }, $backgroundColors);

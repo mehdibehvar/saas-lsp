@@ -23,14 +23,9 @@
                     <a href="{{ route('okb.topic.list', array_merge(request()->query(), ['me' => 1])) }}"
                        class="btn-circle m-0 sm si-user" title="تاپیک‌های ایجاد شده توسط من"></a>
                     @foreach($customTypes as $type)
-                        @php
-                            $class = $type->payload['class'] ?? 'badge-primary-light';
-                            $class = str_replace('badge-', '', $class);
-                            $class = str_replace('-light', '', $class);
-                        @endphp
                         <a href="{{ route('okb.topic.list', array_merge(request()->query(), ['type' => $type->name_en])) }}"
-                           class="btn-circle m-0 sm {{ $type->payload['icon'] ?? 'si-user' }} text-{{ $class }}"
-                           title="{{ $type->name_fa }}"></a>
+                           class="btn-circle m-0 sm {{ $type->payload['icon'] ?? 'si-user' }} {{ request('type') == $type->name_en ? 'active' : '' }}"
+                           style="color: {{ $type->payload['color'] ?? '#e7f1fd' }}" title="{{ $type->name_fa }}"></a>
                     @endforeach
                 </div>
             </div>
