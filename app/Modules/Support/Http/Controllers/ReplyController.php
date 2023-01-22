@@ -3,18 +3,14 @@
 namespace Modules\Support\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
-use App\Modules\Support\Entities\StoreRate;
+use App\Services\Like\StoreLike;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
-use App\Utilities\ResponseFactory;
 use Core\Attachment\Entities\Attachment;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Modules\Support\Entities\Casts\VoteUsersObject;
 use Modules\Support\Entities\Reply;
 use Modules\Support\Entities\Topic;
 use Modules\Support\Validators\ReplyValidator;
-use Symfony\Component\HttpFoundation\Response;
 
 class ReplyController
 {
@@ -56,10 +52,10 @@ class ReplyController
     public function like(Topic $topic, Reply $reply)
     {
         $user = UserService::user();
-        StoreRate::rate($user, $reply);
-        $html = WebResponse::appView(
-            'module.support.topic.partials._single-votes',
-            ['topic' => $topic, 'entity' => $reply]
+        StoreLike::store($user, $reply);
+        $html = WebResponse::view(
+            'AppComponent::like',
+            ['entity' => $reply, 'route' => route('support.topic.reply.like', ['reply' => $reply->id, 'topic' => $topic->id])]
         )->render();
 
         return response()->json($html);

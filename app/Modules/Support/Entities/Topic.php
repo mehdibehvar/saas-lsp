@@ -8,11 +8,9 @@ use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Core\Attachment\Traits\HasAttachment;
-use Modules\Product\Entities\Product;
-use Modules\Support\Entities\Casts\LikesLogCast;
+use App\Services\Like\Casts\LikesLogCast;
 use Modules\Support\Enums\Subject;
 use Modules\Support\Enums\TopicStatus;
-use Modules\Support\Events\TopicStored;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -53,16 +51,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * relations
  * @property Reply[]|Collection $replies
  * @property User $creator
- * @property Term $category
- * @property Product $product
- * @property ProductItem $productItem
  * @property User|null $latestReplier
+ * @property Model $entity
  */
 class Topic extends Model implements HasAttachmentContract
 {
     use SoftDeletes, HasAttachment;
-
-    public const MAX_HOURS_TO_EDIT = 24;
 
     protected $guarded = ['id'];
 
@@ -77,19 +71,14 @@ class Topic extends Model implements HasAttachmentContract
         'closed_at', 'resolved_at', 'first_replied_at', 'last_replied_at',
     ];
 
-    public function getRouteKeyName(): string
-    {
-        return 'id';
-    }
-
     public function replies(): HasMany
     {
         return $this->hasMany(Reply::class, 'topic_id');
     }
 
-    public function product(): BelongsTo
+    public function getRepliesCountAttribute()
     {
-        return $this->belongsTo(Product::class);
+        return $this->replies->count();
     }
 
     public function creator(): BelongsTo
@@ -156,25 +145,6 @@ class Topic extends Model implements HasAttachmentContract
         return $this->status->is(TopicStatus::CLOSED);
     }
 
-    public function getFormattedCreatedAtAttribute(): string
-    {
-        return to_persian_date($this->created_at);
-    }
-
-    public function getModifiedAtAttribute(): Carbon
-    {
-        return new Carbon(max($this->created_at, $this->last_replied_at));
-    }
-
-    public function getFormattedModifiedAtAttribute(): string
-    {
-        return to_persian_date(max($this->created_at, $this->last_replied_at));
-    }
-
-    /**
-     * @throws ReplyException
-     *
-     */
     public function reply(User $replier, string $content, ?Attachment $attachment = null): Reply
     {
         return Reply::new($this, $replier, $content, $attachment);
@@ -196,47 +166,5 @@ class Topic extends Model implements HasAttachmentContract
         $this->closed_at = Carbon::now();
 
         return $this;
-    }
-
-    public function getIsQuestionAttribute(): string
-    {
-        return $this->subject == Subject::QUESTION;
-    }
-
-    public function getIsTipAttribute(): string
-    {
-        return $this->subject == Subject::TIP;
-    }
-
-    public function scopeAskedBy(Builder $query, User $user): Builder
-    {
-        return $query->where('creator_id', '=', $user->ID);
-    }
-
-    // TODO: check permissions for topics.
-    private function canOpenTopic(ProductItem $productItem, User $user): bool
-    {
-        //return AuthenticationService::isAdminUser() || Enrollment::haveAlreadyEnrolled($productItem->product, $user);
-        return false;
-    }
-
-    public function isOwner(User $user)
-    {
-        return $user->id == $this->creator_id;
-    }
-
-    public function canEditBy(User $user): bool
-    {
-        $userIsTeacherOrMentor = $user->hasRole('teacher') || $user->hasRole('mentor');
-
-        return $user->hasRole('administrator') ||
-            ($this->isOwner() && $userIsTeacherOrMentor) ||
-            (($this->isOwner() || $userIsTeacherOrMentor) && $this->created_at->diffInHours(Carbon::now()) < self::MAX_HOURS_TO_EDIT);
-    }
-
-    public function attachmentPayload(): array
-    {
-        // TODO: Implement attachmentPayload() method.
-        return [];
     }
 }

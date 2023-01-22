@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  * @property string $entity_type
  * @property id $entity_id
  * @property string $description
+ * @property json $payload
  * @property Carbon $created_at
  * @property Carbon $updated_at
  *
@@ -26,6 +27,10 @@ class EntityCustomType extends Model
     protected $table = 'entity_custom_types';
 
     protected $guarded = ['id'];
+
+    protected $casts = [
+        'payload' => 'array'
+    ];
 
     public function creator(): BelongsTo
     {
@@ -42,10 +47,5 @@ class EntityCustomType extends Model
         $map = config('entityCustomType.model_map', []);
 
         return array_search($this->entity, $map);
-    }
-
-    public function getRouteKeyName(): string
-    {
-        return 'id';
     }
 }

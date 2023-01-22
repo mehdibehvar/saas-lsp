@@ -4,7 +4,6 @@ namespace Modules\Support\Http\Filters;
 
 use Core\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
-use Core\Mentor\Entities\Mentor;
 use Modules\Support\Entities\Topic;
 use Modules\Support\Enums\TopicStatus;
 
@@ -38,20 +37,13 @@ class TopicsFilter extends EntityFilter
     public function search($searchKey): self
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
-            $query->where('title', 'LIKE', '%'.str_replace(' ', '%', $searchKey).'%');
+            $searchKey = str_replace(' ', '%', $searchKey);
+            $query->where('title', 'LIKE', "%$searchKey%")
+                ->where('content', 'LIKE', "%$searchKey%");
         });
 
         return $this;
     }
-
-    /*    public function product($productId): self
-        {
-            $this->query->when($productId, function (Builder $query) use ($productId) {
-                $query->where('product_id', $productId);
-            });
-
-            return $this;
-        }*/
 
     public function entityItem($entityId, $entityType): self
     {

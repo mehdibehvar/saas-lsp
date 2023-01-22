@@ -2,8 +2,6 @@
 
 namespace Modules\Support\Listeners;
 
-use App\Core\Notification\Email\MailService;
-
 class TestRunAtSomeHours
 {
     // just run in selected hours

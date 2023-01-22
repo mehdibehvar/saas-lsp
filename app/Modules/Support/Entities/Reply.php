@@ -4,11 +4,10 @@ namespace Modules\Support\Entities;
 
 use Core\Attachment\Entities\Attachment;
 use Core\Attachment\Traits\HasAttachment;
-use Modules\Support\Entities\Casts\LikesLogCast;
-use Modules\Support\Entities\ValueObjects\LikesLogObject;
+use App\Services\Like\Casts\LikesLogCast;
+use App\Services\Like\ValueObjects\LikesLogObject;
 use Modules\Support\Events\TopicReplied;
 use Modules\Support\Events\TopicVerified;
-use Modules\Support\Exceptions\ReplyException;
 use Modules\Support\Exceptions\ReplyVerificationException;
 use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
@@ -17,15 +16,15 @@ use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property int id
+ * @property int $id
  * @property int $replier_id
  * @property int $topic_id
- * @property string content
- * @property bool is_verified
+ * @property string $content
+ * @property bool $is_verified
  * @property int $likes
  * @property LikesLogObject $likesLog
- * @property Carbon|null deleted_at
- * @property Carbon replied_at
+ * @property Carbon|null $deleted_at
+ * @property Carbon $replied_at
  *
  * relations
  * @property Topic $topic

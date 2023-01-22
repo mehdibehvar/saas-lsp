@@ -538,7 +538,6 @@ function routes()
             ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar')],
             ["icon" => "si-calendar-dates-r", "title" => "wp importer", "url" => route('core.wp.importer')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core.reports')],
-            ["icon" => "si-file-agreement-r", "title" => "تایپ های اختصاصی", "url" => route('core.entityCustomTypes.list')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting')]
         ),
         "وبلاگ" => array(
@@ -597,6 +596,7 @@ function routes()
         "پایگاه دانش سازمان" => array(
             ["icon" => "si-book-open-r", "title" => "پایگاه دانش", "url" => route('okb.topic.list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('okb.reports')],
+            ["icon" => "si-layers-r", "title" => "تایپ ها", "url" => route('core.entityCustomTypes.list', ['et' => 'OKBTopic'])],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('okb.setting')]
         ),
         "منابع انسانی" => array(

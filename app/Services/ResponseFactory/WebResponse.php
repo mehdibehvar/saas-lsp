@@ -12,6 +12,11 @@ class WebResponse
         return app_view($view, $data, $mergeData);
     }
 
+    public static function view($view = null, $data = [], $mergeData = [])
+    {
+        return view($view, $data, $mergeData);
+    }
+
     public static function redirect(string $toRoute, array $with = [], int $statusCode = Response::HTTP_OK): RedirectResponse
     {
         return redirect()->route($toRoute)->setStatusCode($statusCode)->with($with);
