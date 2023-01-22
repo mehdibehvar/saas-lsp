@@ -441,7 +441,7 @@
                 <!-- Gallery -->
                 <section class="no-header mb-5" style="width: 800px;" data-jsc="gallery">
                     <div class="content padding-x">
-                        <div class="cf-media-gallery">
+                        <div class="media-gallery">
                             <div class="screen spinner-center">
                                 <div class="control">
                                     <i class="si-arrow-right-r next"></i>
