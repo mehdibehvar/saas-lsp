@@ -9,7 +9,7 @@
                 <div class="col-md-2 col-sm-3 col-4 me-auto">
                     <select name="role" class="sm">
                         <option value="">فیلتر براساس نقش کاربران</option>
-                        <option value="teacher">معلم</option>
+                        <option value="teacher">مدرس</option>
                         <option value="mentor">منتور</option>
                         <option value="user">دانشجو</option>
                     </select>

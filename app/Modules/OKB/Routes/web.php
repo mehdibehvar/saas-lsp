@@ -54,6 +54,15 @@ Route::prefix('app/okb')
         Route::post('reports/filter-most-active-users', [OKBReportController::class, 'filterMostActiveUsers'])
             ->name('okb.reports.filterMostActiveUsers');
 
+        Route::post('reports/filter-most-liked-topics', [OKBReportController::class, 'filterMostLikedTopics'])
+            ->name('okb.reports.filterMostLikedTopics');
+
+        Route::post('reports/filter-most-replies-topics', [OKBReportController::class, 'filterMostRepliesTopics'])
+            ->name('okb.reports.filterMostRepliesTopics');
+
+        Route::post('reports/filter-most-visited-topics', [OKBReportController::class, 'filterMostVisitedTopics'])
+            ->name('okb.reports.filterMostVisitedTopics');
+
         Route::get('setting', [OKBSettingsController::class, 'screen'])
             ->name('okb.setting');
     });
