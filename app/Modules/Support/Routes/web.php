@@ -53,6 +53,15 @@ Route::prefix('app/support')
         Route::post('reports/filter-most-active-users', [SupportReportController::class, 'filterMostActiveUsers'])
             ->name('support.reports.filterMostActiveUsers');
 
+        Route::post('reports/filter-most-liked-topics', [SupportReportController::class, 'filterMostLikedTopics'])
+            ->name('support.reports.filterMostLikedTopics');
+
+        Route::post('reports/filter-most-replies-topics', [SupportReportController::class, 'filterMostRepliesTopics'])
+            ->name('support.reports.filterMostRepliesTopics');
+
+        Route::post('reports/filter-most-visited-topics', [SupportReportController::class, 'filterMostVisitedTopics'])
+            ->name('support.reports.filterMostVisitedTopics');
+
     Route::get('setting', function () {
         return app_view('module.support.setting');
     })->name('support.setting');
