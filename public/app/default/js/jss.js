@@ -1,5 +1,5 @@
 const $ = window.jQuery || window.$
-const UPLOAD_URL = 'http://uploader.localhost/';
+const UPLOAD_URL = 'https://7learn.com/fs/';
 
 $(document).ready(function ($) {
 
