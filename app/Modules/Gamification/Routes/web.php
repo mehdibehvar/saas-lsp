@@ -34,3 +34,18 @@ Route::prefix('gamification')->group(function () {
         return app_view('module.gamification.setting');
     })->name('gamification-setting');
 });
+
+
+
+
+
+
+
+
+
+//Survey Module
+Route::prefix('survey')->group(function () {
+    Route::get('list', function () {
+        return app_view('module.survey.list.list');
+    })->name('survey-list');
+});

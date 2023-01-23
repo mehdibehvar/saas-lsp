@@ -622,6 +622,13 @@ function routes()
             ["icon" => "", "title" => "نشان‌ها", "url" => route('gamification-badge-list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('gamification-reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('gamification-setting')]
+        ),
+        "پرسشنامه" => array(
+            ["icon" => "", "title" => "پرسشنامه‌ها", "url" => route('survey-list')],
+            ["icon" => "", "title" => "پاسخنامه‌ها", "url" => route('gamification-point-list')],
+            ["icon" => "", "title" => "کاندیدا‌ها", "url" => route('gamification-badge-list')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('gamification-reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('gamification-setting')]
         )
     );
 }
