@@ -66,7 +66,7 @@ if (!function_exists('app_url')) {
     }
 }
 
-if (! function_exists('generateStorageJWTToken')) {
+if (!function_exists('generateStorageJWTToken')) {
     function generateStorageJWTToken($userId)
     {
         return \App\Services\Jwt\Jwt::generate($userId, config('filesystems.jwt_secret'));
@@ -622,6 +622,9 @@ function routes()
             ["icon" => "", "title" => "نشان‌ها", "url" => route('gamification-badge-list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('gamification-reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('gamification-setting')]
+        ),
+        "پرسشنامه" => array(
+            ["icon" => "", "title" => "لیست پرسشنامه ها", "url" => route('survey.list')]
         )
     );
 }

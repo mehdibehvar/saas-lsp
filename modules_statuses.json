@@ -13,5 +13,6 @@
     "Support": true,
     "Notification": true,
     "Setting": true,
-    "Tracking": true
+    "Tracking": true,
+    "Survey": true
 }
