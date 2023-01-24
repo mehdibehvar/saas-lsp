@@ -1,0 +1,34 @@
+<?php
+
+namespace Core\WpImporter\Entities;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+
+/**
+ * @property-read int $id
+ * @property int $site_id
+ * @property int $in_site_id
+ * @property string $entity_type
+ * @property int $entity_id
+ *
+ * @property BelongsTo $site
+ * @property MorphTo $entity
+ */
+class ImportLog extends Model
+{
+    protected $table = 'import_logs';
+
+    protected $guarded = ['id'];
+
+    public function entity(): MorphTo
+    {
+        return $this->morphTo('entity');
+    }
+
+    public function site(): BelongsTo
+    {
+        return $this->belongsTo(ImportSite::class, 'site_id');
+    }
+}
