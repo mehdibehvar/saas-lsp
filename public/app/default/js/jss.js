@@ -1,5 +1,5 @@
 const $ = window.jQuery || window.$
-const UPLOAD_URL = 'http://uploader.localhost/';
+const UPLOAD_URL = 'https://7learn.com/fs/';
 
 $(document).ready(function ($) {
 
@@ -669,7 +669,7 @@ const Utils = {
 
 const GalleryUtils = {
     changeScreen: function (gallery, _this) {
-        let screenImg = gallery.find('.cf-media-gallery .screen img');
+        let screenImg = gallery.find('.media-gallery .screen img');
 
         screenImg.parent().addClass('spinner-center')
         screenImg.attr('src', _this.data('img'));
