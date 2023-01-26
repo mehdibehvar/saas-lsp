@@ -30,6 +30,9 @@
 .border-light{
     border-color: var(--secondary-5) !important;
 }
+.border-white{
+    border-color: white !important;
+}
 .border-radius-0{
     border-radius: 0 !important;
 }
@@ -44,6 +47,9 @@
 
 .bg-white{
   background-color: white !important;
+}
+.bg-transparent{
+  background-color: transparent !important;
 }
 .sticky-top {
   position: -webkit-sticky;
@@ -116,6 +122,9 @@ $i:100;
 .max-w-fit{
   max-width: fit-content !important;
 }
+.max-w-100{
+  max-width: 100% !important;
+}
 .h-fit{
   height: fit-content !important;
 }
@@ -176,6 +185,12 @@ $i:100;
   .end-neg-#{$i} {
     right: -#{$i}px;
   }
+    .me-neg-#{$i} {
+        margin-right: -#{$i}px;
+    }
+    .ms-neg-#{$i} {
+        margin-left: -#{$i}px;
+    }
 }
 .scrollable{
   overflow-y: auto;
