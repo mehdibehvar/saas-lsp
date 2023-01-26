@@ -3,6 +3,7 @@
 namespace App\Core\WpImporter\Listeners;
 
 use Core\Term\Entities\Term;
+use Core\Term\Enums\TermType;
 use Core\User\Entities\User;
 use Core\WpImporter\Contracts\WPApi;
 use Core\WpImporter\Entities\ImportLog;
@@ -16,6 +17,8 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Bus\Dispatchable;
+use Modules\CMS\Entities\Post;
+use Modules\CMS\Enums\PostType;
 
 class ImportProcessor implements ShouldQueue
 {
@@ -47,29 +50,21 @@ class ImportProcessor implements ShouldQueue
             ->where('in_site_type', '=', $type)
             ->get();
         $wpEntities = $repo->entities(self::perPage, (int) $page);
-        if ($total < self::perPage) {
-            $total = count($wpEntities);
-        }
         foreach ($wpEntities as $wpEntity) {
-            $method = "{$type}Import";
-
-            // skip foreach if entity was imported.
-            if ($importedEntities->where('in_site_id', '=', $this->getWpID($wpEntity, $type))->first()) {
-                continue;
-            }
-
-            $entity = $this->$method($wpEntity, $importedEntities);
-            // skip foreach if entity exists.
-            if (is_null($entity)) {
-                continue;
-            }
             ++$imported;
-
+            // skip foreach if entity was imported.
+            if ($importedEntities
+                ->where('in_site_type', '=', $type)
+                ->where('in_site_id', '=', $this->getWpID($wpEntity, $type))
+                ->first()) {
+                continue;
+            }
+            $method = "{$type}Import";
+            $entity = $this->$method($wpEntity, $importedEntities);
             $log = $this->saveLog($wpEntity, $entity, $type);
             $importedEntities->push($log);
         }
         $stats[$type]['imported'] = $imported;
-        $stats[$type]['total'] = $total;
         $this->importSite->stats = $stats;
         if ($imported >= $total) {
             $this->importSite->in_process = null;
@@ -98,21 +93,25 @@ class ImportProcessor implements ShouldQueue
 
     private function usersImport($wpEntity): ?User
     {
-        if (User::query()
-            ->when(isset($wpEntity['user_email']), function (Builder $query) use ($wpEntity) {
-                $query->where('email', '=', $wpEntity['user_email']);
+        $entity = User::query()
+            ->where(function (Builder $query) use ($wpEntity) {
+                $query->when(isset($wpEntity['user_email']), function (Builder $query) use ($wpEntity) {
+                    $query->where('email', '=', $wpEntity['user_email']);
+                });
             })
-            ->when(isset($wpEntity['user_login']) && is_numeric($wpEntity['user_login']), function (Builder $query) use ($wpEntity) {
-                $query->where('mobile', '=', $wpEntity['user_login']);
+            ->orWhere(function (Builder $query) use ($wpEntity) {
+                $query->when(isset($wpEntity['user_login']) && is_numeric($wpEntity['user_login']), function (Builder $query) use ($wpEntity) {
+                    $query->where('mobile', '=', $wpEntity['user_login']);
+                });
             })
-            ->exists()) {
-            return null;
-        }
-        $entity = new User;
+            ->first();
+        $entity = $entity ?? new User;
         $entity->email = $wpEntity['user_email'] ?? null;
         $entity->display_name = $wpEntity['display_name'] ?? null;
         //$entity->password = $wpEntity['user_pass'];
-        $entity->mobile = isset($wpEntity['user_login']) && is_numeric($wpEntity['user_login']) ? $wpEntity['user_login'] : null;
+        if (isset($wpEntity['user_login']) && is_numeric($wpEntity['user_login'])) {
+            $entity->mobile = $wpEntity['user_login'];
+        }
         $entity->save();
 
         return $entity;
@@ -120,24 +119,25 @@ class ImportProcessor implements ShouldQueue
 
     private function categoriesImport($wpEntity, Collection $importedEntities): ?Term
     {
-        if (Term::query()
-            ->where('type', '=', 'category')
-            ->when(isset($wpEntity['slug']), function (Builder $query) use ($wpEntity) {
-                $query->where('slug', '=', $wpEntity['slug']);
-            })
-            ->exists()) {
-            return null;
-        }
-        $entity = new Term;
-        $entity->slug = $wpEntity['slug'] ?? null;
-        $entity->name_en = $wpEntity['slug'] ?? null;
+        $slug = urldecode($wpEntity['slug']);
+        $entity = Term::query()
+            ->where('type', '=', TermType::Category->value)
+            ->where('slug', '=', $slug)
+            ->first();
+        // TODO: when entity exists change data or not.
+        $entity = $entity ?? new Term;
+        $entity->type = TermType::Category->value;
+        $entity->slug = $slug;
+        $entity->name_en = $slug;
         $entity->name_fa = $wpEntity['name'] ?? null;
         $entity->content = $wpEntity['description'] ?? null;
         $parent = null;
         if (! is_null($wpEntity['parent']) && $wpEntity['parent'] != 0) {
             $parentInSite = $wpEntity['parent'];
-            $log = $importedEntities->where('in_site_type', '=', 'categories')
-                ->where('in_site_id', '=', $parentInSite)->first();
+            $log = $importedEntities
+                ->where('in_site_type', '=', 'categories')
+                ->where('in_site_id', '=', $parentInSite)
+                ->first();
             $parent = $log->entity_id;
         }
         $entity->parent_id = $parent;
@@ -145,6 +145,84 @@ class ImportProcessor implements ShouldQueue
 
         return $entity;
     }
+
+    private function tagsImport($wpEntity, Collection $importedEntities): ?Term
+    {
+        $slug = urldecode($wpEntity['slug']);
+        $entity = Term::query()
+            ->where('type', '=', TermType::Tag->value)
+            ->where('slug', '=', $slug)
+            ->first();
+        $entity = $entity ?? new Term;
+        $entity->type = TermType::Tag->value;
+        $entity->slug = $slug;
+        $entity->name_en = $slug;
+        $entity->name_fa = $wpEntity['name'] ?? null;
+        $entity->content = $wpEntity['description'] ?? null;
+        $parent = null;
+        if (! is_null($wpEntity['parent']) && $wpEntity['parent'] != 0) {
+            $parentInSite = $wpEntity['parent'];
+            $log = $importedEntities
+                ->where('in_site_type', '=', 'tags')
+                ->where('in_site_id', '=', $parentInSite)
+                ->first();
+            $parent = $log->entity_id;
+        }
+        $entity->parent_id = $parent;
+        $entity->save();
+
+        return $entity;
+    }
+/*
+    private function postsImport($wpEntity, Collection $importedEntities): ?Post
+    {
+        $slug = urldecode($wpEntity['post_name']);
+        $entity = Post::query()
+            ->where('type', '=', PostType::Post->value)
+            ->where('slug', '=', $slug)
+            ->first();
+        $entity = $entity ?? new Term;
+        $entity->type = PostType::Post->value;
+        $entity->slug = $slug;
+        $entity->title = $wpEntity['post_title'] ?? null;
+        $entity->content = $wpEntity['post_content'] ?? null;
+        $log = $importedEntities
+            ->where('in_site_type', '=', 'users')
+            ->where('in_site_id', '=', $wpEntity['post_author'])
+            ->first();
+        $entity->author_id = $log ? $log->entity_id : 0;
+        $entity->save();
+
+        return $entity;
+    }
+
+    private function commentsImport($wpEntity, Collection $importedEntities): ?Term
+    {
+        $slug = urldecode($wpEntity['slug']);
+        $entity = Term::query()
+            ->where('type', '=', 'tag')
+            ->where('slug', '=', $slug)
+            ->first();
+        $entity = $entity ?? new Term;
+        $entity->type = TermType::Tag->value;
+        $entity->slug = $slug;
+        $entity->name_en = $slug;
+        $entity->name_fa = $wpEntity['name'] ?? null;
+        $entity->content = $wpEntity['description'] ?? null;
+        $parent = null;
+        if (! is_null($wpEntity['parent']) && $wpEntity['parent'] != 0) {
+            $parentInSite = $wpEntity['parent'];
+            $log = $importedEntities
+                ->where('in_site_type', '=', 'tags')
+                ->where('in_site_id', '=', $parentInSite)
+                ->first();
+            $parent = $log->entity_id;
+        }
+        $entity->parent_id = $parent;
+        $entity->save();
+
+        return $entity;
+    }*/
 
     private function saveLog($wpEntity, $entity, $type): ImportLog
     {

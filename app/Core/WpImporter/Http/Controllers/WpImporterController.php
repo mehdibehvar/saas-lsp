@@ -20,6 +20,9 @@ class WpImporterController
         $site = ImportSite::query()
             ->orderByDesc('created_at')
             ->first();
+        if ($site) {
+            ImportProcessor::dispatch($site);
+        }
         $timelines = $this->getTimelines($site);
 
         return WebResponse::appView('module.core.wp-importer.screen', compact('site', 'timelines'));

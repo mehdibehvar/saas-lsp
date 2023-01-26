@@ -1,8 +1,14 @@
 @php
     $total = $timeline['total'] ?? null;
     $imported = $timeline['imported'] ?? null;
+    $class = '';
+    if (! is_null($total) && $total <= $imported) {
+        $class = 'success';
+    }elseif(isset($site) && $site->in_process == $name) {
+        $class = 'warning';
+    }
 @endphp
-<div class="list-row timeline {{ isset($site) && $site->in_process == $name ? 'warning' : '' }}">
+<div class="list-row timeline {{ $class }}">
     <div class="content">
         <div class="scrollable">
             <div class="list-col">
