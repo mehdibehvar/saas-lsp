@@ -17,6 +17,7 @@ return new class extends Migration {
                 ->onDelete('cascade');
 
             $table->unsignedBigInteger('in_site_id');
+            $table->string('in_site_type', 64);
             $table->string('entity_type');
             $table->unsignedBigInteger('entity_id');
 

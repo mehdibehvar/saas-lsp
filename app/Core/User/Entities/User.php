@@ -20,35 +20,35 @@ use Core\User\Entities\Casts\UserAnswers;
 
 /**
  * @property-read int id
- * @property-read string email
- * @property-read string password
- * @property-read string mobile
- * @property-read string slug
- * @property-read string code
- * @property-read string real_name
+ * @property string email
+ * @property string password
+ * @property string mobile
+ * @property string slug
+ * @property string code
+ * @property string real_name
  * @property string display_name
- * @property-read array roles
- * @property-read boolean is_blocked
- * @property-read FunnelStatus funnel_status
- * @property-read FunnelMeta funnel_meta
- * @property-read Badge badges
+ * @property array roles
+ * @property boolean is_blocked
+ * @property FunnelStatus funnel_status
+ * @property FunnelMeta funnel_meta
+ * @property Badge badges
  * @property UserAnswers $user_answer
  * @property PersonaMatch $persona_match
- * @property-read int wallet_balance
- * @property-read string gender
- * @property-read Carbon birth_date
- * @property-read int city
- * @property-read string activation_key
- * @property-read Meta $meta
- * @property-read int payment_count
- * @property-read int payment_sum
- * @property-read int payment_avg
- * @property-read Carbon last_payment_at
- * @property-read Carbon last_enrollment_at
- * @property-read Carbon last_login_at
- * @property-read Carbon created_at_fa
- * @property-read Carbon created_at
- * @property-read Carbon updated_at
+ * @property int wallet_balance
+ * @property string gender
+ * @property Carbon birth_date
+ * @property int city
+ * @property string activation_key
+ * @property Meta $meta
+ * @property int payment_count
+ * @property int payment_sum
+ * @property int payment_avg
+ * @property Carbon last_payment_at
+ * @property Carbon last_enrollment_at
+ * @property Carbon last_login_at
+ * @property Carbon created_at_fa
+ * @property Carbon created_at
+ * @property Carbon updated_at
  *
  * relations
  * @property-read \App\Modules\Sale\Cart\Cart[]|\Illuminate\Database\Eloquent\Collection carts

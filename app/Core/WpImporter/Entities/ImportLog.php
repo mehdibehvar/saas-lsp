@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  * @property-read int $id
  * @property int $site_id
  * @property int $in_site_id
+ * @property string $in_site_type
  * @property string $entity_type
  * @property int $entity_id
  *

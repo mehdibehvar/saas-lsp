@@ -42,9 +42,9 @@
                         </div>
                     </div>
                 </form>
-                @foreach($timelines as $name => $timeline)
-                    @relativeInclude('partials._timeline')
-                @endforeach
+                <div id="timelines">
+                    @relativeInclude('partials._timelines')
+                </div>
             </div>
         </section>
     </div>
@@ -52,4 +52,24 @@
 @section('footer')
     @include('AppScript::date-picker')
     @include('AppScript::magic-suggest')
+    @if($site && $site->in_process)
+        <script>
+            setInterval(function(){
+                $.ajax({
+                    url: '{{ route('core.wp.importer.updateTimelines', $site->id) }}',
+                    data: {"_token": "{{ csrf_token() }}"},
+                    method: 'POST',
+                    success: function (response) {
+                        $('#timelines').html(response['data']['html'])
+                        if(response['data']['completed'] == true){
+                            location.reload();
+                        }
+                    },
+                    error: function (response) {
+                        alert(response.responseJSON.message);
+                    }
+                })
+            }, 2000);
+        </script>
+    @endif
 @endsection

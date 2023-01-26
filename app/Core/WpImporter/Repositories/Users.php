@@ -4,7 +4,7 @@ namespace Core\WpImporter\Repositories;
 
 use Core\WpImporter\Contracts\WPApi;
 
-class User extends WPApi
+class Users extends WPApi
 {
     protected string $path = 'users';
 }

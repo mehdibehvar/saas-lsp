@@ -18,11 +18,12 @@ abstract class WPApi
         $this->http = resolve(Client::class);
     }
 
-    public function entities()
+    public function entities($per_page = 100, $page = 1)
     {
         try {
             $response = $this->http->request('GET', $this->getApiUrl(), [
                 'headers' => $this->getHeaders(),
+                'query' => ['page' => $page, 'per_page' => $per_page]
             ]);
         } catch (Exception | GuzzleException $e) {
             throw WpImporterException::apiConnectionFailed();
