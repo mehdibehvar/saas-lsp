@@ -931,6 +931,11 @@
             }
         }
     }
+    &.sm{
+        > .content {
+            padding: calc(var(--gutter) / 2 ) var(--gutter);
+        }
+    }
 }
 
 .list-row-simple {

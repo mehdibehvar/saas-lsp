@@ -1,28 +1,31 @@
+<?php
+    $survey_number = rand(1,2);
+    if($survey_number ==1){
+        $survey_icon = 'si-comment-text text-primary-70';
+        $survey_type='پرسش‌و‌پاسخ';
+        $survey_title=FAKER('survey');
+    }else{
+        $survey_icon = 'si-comment-2-question text-success-70';
+        $survey_type='آزمون';
+        $survey_title=FAKER('quiz');
+    }
+?>
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="<?=app_asset_url('img/demo/avatar').'/'.FAKER('avatar') ?>" alt="">
-            <i class="icon <?=FAKER('course_icon')?>" style="color: <?=COLOR_MAKER() ?>"></i>
+            <i class="icon {{ $survey_icon }}"></i>
             <div class="list-col lg">
-                <small class="subtitle"><?=FAKER('full_name') ?></small>
-                <span class="title"><?=FAKER('course') ?></span>
+                <small class="subtitle">{{ $survey_type }}</small>
+                <span class="title">{{ $survey_title }}</span>
             </div>
             <div class="separator"></div>
             <div class="list-col sm">
-                <span class="title"><?=PERSIAN_NUMBER(rand(20,10000)).' دانشجو' ?></span>
-            </div>
-            <div class="list-col">
-                <span class="title"><?=FAKER('price').' تومان' ?></span>
-            </div>
-            <div class="list-col sm">
-                <span class="title"><?=PERSIAN_NUMBER(rand(0,4)).' پلن پرداخت' ?></span>
+                <span class="title"><?=PERSIAN_NUMBER(rand(20,1000)).' پاسخ' ?></span>
             </div>
         </div>
 
-        <?=rand(1,50)%2==0 ? '<span class="title text-success d-none d-md-inline-flex">تکمیل شده</span>' : '<span class="title text-secondary-70 d-none d-md-inline-flex">در حال آماده سازی</span>' ?>
-        <a target="_blank" href="" class="row-icon btn-circle sm si-eye"></a>
-        <a target="_blank" href="{{ route('lms-product-payment-plans', rand(1,100)) }}" class="row-icon btn-circle sm si-dollar-circle"></a>
-        <a target="_blank" href="{{ route('lms-product-edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
-        <a target="_blank" href="{{ route('lms-product-editor', rand(1,100)) }}" class="row-icon btn-circle sm si-fat-rows"></a>
+        <a target="_blank" href="" class="row-icon btn-circle sm si-eye" title="نمایش فرم"></a>
+        <a target="_blank" href="" class="row-icon btn-circle sm si-chart-pie" title="چارت"></a>
+        <a target="_blank" href="{{ route('survey-editor', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
     </div>
 </div>
