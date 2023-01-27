@@ -2,6 +2,8 @@
 
 namespace App\Core\WpImporter\Listeners;
 
+use Core\Comment\Entities\Comment;
+use Core\Comment\Enums\CommentStatus;
 use Core\Term\Entities\Term;
 use Core\Term\Enums\TermType;
 use Core\User\Entities\User;
@@ -17,7 +19,6 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Bus\Dispatchable;
-use Illuminate\Support\Facades\Log;
 use Modules\CMS\Entities\Post;
 use Modules\CMS\Enums\PostType;
 
@@ -90,7 +91,7 @@ class ImportProcessor implements ShouldQueue
         return new $map[$type]($this->importSite->site_url, $this->importSite->api_key);
     }
 
-    private function usersImport($wpEntity): ?User
+    private function usersImport($wpEntity): User
     {
         $entity = User::query()
             ->where(function (Builder $query) use ($wpEntity) {
@@ -104,27 +105,33 @@ class ImportProcessor implements ShouldQueue
                 });
             })
             ->first();
-        $entity = $entity ?? new User;
+        if ($entity) {
+            return $entity;
+        }
+        $entity = new User;
         $entity->email = $wpEntity['user_email'] ?? null;
         $entity->display_name = $wpEntity['display_name'] ?? null;
         //$entity->password = $wpEntity['user_pass'];
         if (isset($wpEntity['user_login']) && is_numeric($wpEntity['user_login'])) {
             $entity->mobile = $wpEntity['user_login'];
         }
+        // TODO: set role subscriber for all user.
         $entity->save();
 
         return $entity;
     }
 
-    private function categoriesImport($wpEntity, Collection $importedEntities): ?Term
+    private function categoriesImport($wpEntity, Collection $importedEntities): Term
     {
         $slug = urldecode($wpEntity['slug']);
         $entity = Term::query()
             ->where('type', '=', TermType::Category->value)
             ->where('slug', '=', $slug)
             ->first();
-        // TODO: when entity exists change data or not.
-        $entity = $entity ?? new Term;
+        if ($entity) {
+            return $entity;
+        }
+        $entity = new Term;
         $entity->type = TermType::Category->value;
         $entity->slug = $slug;
         $entity->name_en = $slug;
@@ -145,14 +152,17 @@ class ImportProcessor implements ShouldQueue
         return $entity;
     }
 
-    private function tagsImport($wpEntity, Collection $importedEntities): ?Term
+    private function tagsImport($wpEntity, Collection $importedEntities): Term
     {
         $slug = urldecode($wpEntity['slug']);
         $entity = Term::query()
             ->where('type', '=', TermType::Tag->value)
             ->where('slug', '=', $slug)
             ->first();
-        $entity = $entity ?? new Term;
+        if ($entity) {
+            return $entity;
+        }
+        $entity = new Term;
         $entity->type = TermType::Tag->value;
         $entity->slug = $slug;
         $entity->name_en = $slug;
@@ -173,14 +183,17 @@ class ImportProcessor implements ShouldQueue
         return $entity;
     }
 
-    private function postsImport($wpEntity, Collection $importedEntities): ?Post
+    private function postsImport($wpEntity, Collection $importedEntities): Post
     {
         $slug = urldecode($wpEntity['post_name']);
         $entity = Post::query()
             ->where('type', '=', PostType::Post->value)
             ->where('slug', '=', $slug)
             ->first();
-        $entity = $entity ?? new Post;
+        if ($entity) {
+            return $entity;
+        }
+        $entity = new Post;
         $entity->type = PostType::Post->value;
         $entity->slug = $slug;
         $entity->title = $wpEntity['post_title'] ?? null;
@@ -215,33 +228,53 @@ class ImportProcessor implements ShouldQueue
         return $entity;
     }
 
-    /*private function commentsImport($wpEntity, Collection $importedEntities): ?Term
+    private function commentsImport($wpEntity, Collection $importedEntities): Comment
     {
-        $slug = urldecode($wpEntity['slug']);
-        $entity = Term::query()
-            ->where('type', '=', 'tag')
-            ->where('slug', '=', $slug)
-            ->first();
-        $entity = $entity ?? new Term;
-        $entity->type = TermType::Tag->value;
-        $entity->slug = $slug;
-        $entity->name_en = $slug;
-        $entity->name_fa = $wpEntity['name'] ?? null;
-        $entity->content = $wpEntity['description'] ?? null;
-        $parent = null;
-        if (! is_null($wpEntity['parent']) && $wpEntity['parent'] != 0) {
-            $parentInSite = $wpEntity['parent'];
+        $entity = new Comment;
+        $entity->author_name = $wpEntity['comment_author'];
+        $entity->author_email = $wpEntity['comment_author_email'];
+
+        $author = null;
+        if (! is_null($wpEntity['user_id']) && $wpEntity['user_id'] != 0) {
+            $authorInSite = $wpEntity['user_id'];
             $log = $importedEntities
-                ->where('in_site_type', '=', 'tags')
+                ->where('in_site_type', '=', 'users')
+                ->where('in_site_id', '=', $authorInSite)
+                ->first();
+            $author = $log->entity_id;
+        }
+        $entity->author_id = $author;
+
+        $parent = null;
+        if (! is_null($wpEntity['comment_parent']) && $wpEntity['comment_parent'] != 0) {
+            $parentInSite = $wpEntity['comment_parent'];
+            $log = $importedEntities
+                ->where('in_site_type', '=', 'comments')
                 ->where('in_site_id', '=', $parentInSite)
                 ->first();
             $parent = $log->entity_id;
         }
         $entity->parent_id = $parent;
+
+        $post = 0;
+        if (! is_null($wpEntity['comment_post_ID']) && $wpEntity['comment_post_ID'] != 0) {
+            $postInSite = $wpEntity['comment_post_ID'];
+            $log = $importedEntities
+                ->where('in_site_type', '=', 'posts')
+                ->where('in_site_id', '=', $postInSite)
+                ->first();
+            $post = $log->entity_id;
+        }
+        $entity->entity_id = $post;
+        $entity->entity_type = Post::class;
+
+        $entity->content = $wpEntity['comment_content'];
+        $entity->ip = $wpEntity['comment_author_IP'];
+        $entity->status = CommentStatus::Pending->value;
         $entity->save();
 
         return $entity;
-    }*/
+    }
 
     private function saveLog($wpEntity, $entity, $type): ImportLog
     {
@@ -258,6 +291,10 @@ class ImportProcessor implements ShouldQueue
 
     private function getWpID($wpEntity, $type): mixed
     {
+        if ($type == 'comments') {
+            return $wpEntity['comment_ID'];
+        }
+
         return in_array($type, ['categories', 'tags']) ? $wpEntity['term_id'] : $wpEntity['ID'];
     }
 
