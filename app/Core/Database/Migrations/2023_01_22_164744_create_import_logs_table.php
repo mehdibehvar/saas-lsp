@@ -16,10 +16,10 @@ return new class extends Migration {
                 ->references('id')
                 ->onDelete('cascade');
 
-            $table->unsignedBigInteger('in_site_id');
-            $table->string('in_site_type', 64);
-            $table->string('entity_type');
-            $table->unsignedBigInteger('entity_id');
+            $table->unsignedBigInteger('resource_id');
+            $table->string('resource_type', 64);
+            $table->string('destination_type', 64);
+            $table->unsignedBigInteger('destination_id');
 
             $table->timestamps();
         });

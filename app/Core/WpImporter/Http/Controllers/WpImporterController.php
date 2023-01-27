@@ -28,6 +28,9 @@ class WpImporterController
         return WebResponse::appView('module.core.wp-importer.screen', compact('site', 'timelines'));
     }
 
+    /**
+     * @throws \Core\WpImporter\Exceptions\WpImporterException
+     */
     public function store(Request $request): RedirectResponse
     {
         $validator = SiteValidator::validateOrFail($request->all());
@@ -38,7 +41,7 @@ class WpImporterController
         ImportSite::query()
             ->updateOrCreate(
                 ['site_url' => $siteUrl],
-                ['api_key' => $apiKey, 'stats' => $this->getSiteStats($siteUrl, $apiKey)]
+                ['api_key' => $apiKey, 'payload' => $this->getSiteStats($siteUrl, $apiKey)]
             );
 
         return WebResponse::redirectSuccess('core.wp.importer', 'اطلاعات وبسایت وردپرسی شما با موفقیت دریافت شد.');
@@ -96,11 +99,11 @@ class WpImporterController
     private function getTimelines(?ImportSite $site): array
     {
         return [
-            'users' => ($site->stats['users'] ?? []) + ['name_fa' => 'کاربران', 'icon' => 'si-users-r'],
-            'categories' => ($site->stats['categories'] ?? []) + ['name_fa' => 'دسته بندی‌ها', 'icon' => 'si-folder-r'],
-            'tags' => ($site->stats['tags'] ?? []) + ['name_fa' => 'برچسب‌ها', 'icon' => 'si-tag-2-r'],
-            'posts' => ($site->stats['posts'] ?? []) + ['name_fa' => 'مقالات', 'icon' => 'si-note-text-r'],
-            'comments' => ($site->stats['comments'] ?? []) + ['name_fa' => 'نظرات', 'icon' => 'si-comment-text-r'],
+            'users' => ($site->payload['users'] ?? []) + ['name_fa' => 'کاربران', 'icon' => 'si-users-r'],
+            'categories' => ($site->payload['categories'] ?? []) + ['name_fa' => 'دسته بندی‌ها', 'icon' => 'si-folder-r'],
+            'tags' => ($site->payload['tags'] ?? []) + ['name_fa' => 'برچسب‌ها', 'icon' => 'si-tag-2-r'],
+            'posts' => ($site->payload['posts'] ?? []) + ['name_fa' => 'مقالات', 'icon' => 'si-note-text-r'],
+            'comments' => ($site->payload['comments'] ?? []) + ['name_fa' => 'نظرات', 'icon' => 'si-comment-text-r'],
         ];
     }
 }

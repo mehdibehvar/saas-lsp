@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property-read int $id
  * @property string $site_url
  * @property string $api_key
- * @property array $stats
+ * @property array $payload
  * @property string $in_process
  */
 class ImportSite extends Model
@@ -18,6 +18,6 @@ class ImportSite extends Model
     protected $guarded = ['id'];
 
     protected $casts = [
-        'stats' => 'array',
+        'payload' => 'array',
     ];
 }

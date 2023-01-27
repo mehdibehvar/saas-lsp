@@ -44,7 +44,7 @@ class ImportProcessor implements ShouldQueue
             return;
         }
 
-        $stats = $this->importSite->stats;
+        $stats = $this->importSite->payload;
         $total = $stats[$type]['total'] ?? 0;
         $imported = $stats[$type]['imported'] ?? 0;
         $page = $imported == 0 ? 1 : (($imported / self::perPage) + 1);
@@ -54,8 +54,8 @@ class ImportProcessor implements ShouldQueue
             ++$imported;
             // skip foreach if entity was imported.
             if ($importedEntities
-                ->where('in_site_type', '=', $type)
-                ->where('in_site_id', '=', $this->getWpID($wpEntity, $type))
+                ->where('resource_type', '=', $type)
+                ->where('resource_id', '=', $this->getWpID($wpEntity, $type))
                 ->first()) {
                 continue;
             }
@@ -65,7 +65,7 @@ class ImportProcessor implements ShouldQueue
             $importedEntities->push($log);
         }
         $stats[$type]['imported'] = $imported;
-        $this->importSite->stats = $stats;
+        $this->importSite->payload = $stats;
         if ($imported >= $total) {
             $this->importSite->in_process = null;
         } else {
@@ -111,6 +111,7 @@ class ImportProcessor implements ShouldQueue
         $entity = new User;
         $entity->email = $wpEntity['user_email'] ?? null;
         $entity->display_name = $wpEntity['display_name'] ?? null;
+        $entity->real_name = $wpEntity['display_name'] ?? null;
         //$entity->password = $wpEntity['user_pass'];
         if (isset($wpEntity['user_login']) && is_numeric($wpEntity['user_login'])) {
             $entity->mobile = $wpEntity['user_login'];
@@ -141,10 +142,10 @@ class ImportProcessor implements ShouldQueue
         if (! is_null($wpEntity['parent']) && $wpEntity['parent'] != 0) {
             $parentInSite = $wpEntity['parent'];
             $log = $importedEntities
-                ->where('in_site_type', '=', 'categories')
-                ->where('in_site_id', '=', $parentInSite)
+                ->where('resource_type', '=', 'categories')
+                ->where('resource_id', '=', $parentInSite)
                 ->first();
-            $parent = $log->entity_id;
+            $parent = $log->destination_id;
         }
         $entity->parent_id = $parent;
         $entity->save();
@@ -172,10 +173,10 @@ class ImportProcessor implements ShouldQueue
         if (! is_null($wpEntity['parent']) && $wpEntity['parent'] != 0) {
             $parentInSite = $wpEntity['parent'];
             $log = $importedEntities
-                ->where('in_site_type', '=', 'tags')
-                ->where('in_site_id', '=', $parentInSite)
+                ->where('resource_type', '=', 'tags')
+                ->where('resource_id', '=', $parentInSite)
                 ->first();
-            $parent = $log->entity_id;
+            $parent = $log->destination_id;
         }
         $entity->parent_id = $parent;
         $entity->save();
@@ -200,28 +201,28 @@ class ImportProcessor implements ShouldQueue
         $entity->note = $wpEntity['post_excerpt'] ?? null;
         $entity->content = $wpEntity['post_content'] ?? null;
         $author = $importedEntities
-            ->where('in_site_type', '=', 'users')
-            ->where('in_site_id', '=', $wpEntity['post_author'])
+            ->where('resource_type', '=', 'users')
+            ->where('resource_id', '=', $wpEntity['post_author'])
             ->first();
-        $entity->author_id = $author ? $author->entity_id : 0;
+        $entity->author_id = $author ? $author->destination_id : 0;
         $entity->save();
 
         $allTerms = [];
         $mainCategories = $importedEntities
-            ->where('in_site_type', '=', 'categories')
-            ->whereIn('in_site_id', $wpEntity['post_category'] ?? [])
-            ->pluck('entity_id');
+            ->where('resource_type', '=', 'categories')
+            ->whereIn('resource_id', $wpEntity['post_category'] ?? [])
+            ->pluck('destination_id');
         $allTerms = $allTerms + $this->termNormalizer($mainCategories, TermType::Category->value, true);
         $categories = $importedEntities
-            ->where('in_site_type', '=', 'categories')
-            ->whereIn('in_site_id', $wpEntity['categories'] ?? [])
-            ->pluck('entity_id');
+            ->where('resource_type', '=', 'categories')
+            ->whereIn('resource_id', $wpEntity['categories'] ?? [])
+            ->pluck('destination_id');
         $categories = $categories->except($mainCategories);
         $allTerms = $allTerms + $this->termNormalizer($categories, TermType::Category->value);
         $tags = $importedEntities
-            ->where('in_site_type', '=', 'tags')
-            ->whereIn('in_site_id', $wpEntity['tags'] ?? [])
-            ->pluck('entity_id');
+            ->where('resource_type', '=', 'tags')
+            ->whereIn('resource_id', $wpEntity['tags'] ?? [])
+            ->pluck('destination_id');
         $allTerms = $allTerms + $this->termNormalizer($tags, TermType::Tag->value);
         $entity->terms()->sync($allTerms);
 
@@ -238,10 +239,10 @@ class ImportProcessor implements ShouldQueue
         if (! is_null($wpEntity['user_id']) && $wpEntity['user_id'] != 0) {
             $authorInSite = $wpEntity['user_id'];
             $log = $importedEntities
-                ->where('in_site_type', '=', 'users')
-                ->where('in_site_id', '=', $authorInSite)
+                ->where('resource_type', '=', 'users')
+                ->where('resource_id', '=', $authorInSite)
                 ->first();
-            $author = $log->entity_id;
+            $author = $log->destination_id;
         }
         $entity->author_id = $author;
 
@@ -249,10 +250,10 @@ class ImportProcessor implements ShouldQueue
         if (! is_null($wpEntity['comment_parent']) && $wpEntity['comment_parent'] != 0) {
             $parentInSite = $wpEntity['comment_parent'];
             $log = $importedEntities
-                ->where('in_site_type', '=', 'comments')
-                ->where('in_site_id', '=', $parentInSite)
+                ->where('resource_type', '=', 'comments')
+                ->where('resource_id', '=', $parentInSite)
                 ->first();
-            $parent = $log->entity_id;
+            $parent = $log->destination_id;
         }
         $entity->parent_id = $parent;
 
@@ -260,10 +261,10 @@ class ImportProcessor implements ShouldQueue
         if (! is_null($wpEntity['comment_post_ID']) && $wpEntity['comment_post_ID'] != 0) {
             $postInSite = $wpEntity['comment_post_ID'];
             $log = $importedEntities
-                ->where('in_site_type', '=', 'posts')
-                ->where('in_site_id', '=', $postInSite)
+                ->where('resource_type', '=', 'posts')
+                ->where('resource_id', '=', $postInSite)
                 ->first();
-            $post = $log->entity_id;
+            $post = $log->destination_id;
         }
         $entity->entity_id = $post;
         $entity->entity_type = Post::class;
@@ -280,10 +281,10 @@ class ImportProcessor implements ShouldQueue
     {
         $log = new ImportLog;
         $log->site_id = $this->importSite->getKey();
-        $log->in_site_id = $this->getWpID($wpEntity, $type);
-        $log->in_site_type = $type;
-        $log->entity_id = $entity->getKey();
-        $log->entity_type = get_class($entity);
+        $log->resource_id = $this->getWpID($wpEntity, $type);
+        $log->resource_type = $type;
+        $log->destination_id = $entity->getKey();
+        $log->destination_type = get_class($entity);
         $log->save();
 
         return $log;

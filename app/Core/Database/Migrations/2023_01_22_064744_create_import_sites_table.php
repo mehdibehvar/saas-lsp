@@ -12,7 +12,7 @@ return new class extends Migration {
             $table->id();
             $table->string('site_url', 191);
             $table->string('api_key', 255)->index();
-            $table->json('stats')->nullable();
+            $table->json('payload')->nullable();
             $table->string('in_process', 127)->nullable();
 
             $table->timestamps();
