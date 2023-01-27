@@ -9,7 +9,7 @@ class StartImportValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'type' => 'required|in:users,categories,tags,blogs,comments',
+            'type' => 'required|in:users,categories,tags,posts,comments',
         ];
     }
 }

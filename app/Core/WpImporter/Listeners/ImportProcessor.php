@@ -17,6 +17,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Support\Facades\Log;
 use Modules\CMS\Entities\Post;
 use Modules\CMS\Enums\PostType;
 
@@ -46,9 +47,7 @@ class ImportProcessor implements ShouldQueue
         $total = $stats[$type]['total'] ?? 0;
         $imported = $stats[$type]['imported'] ?? 0;
         $page = $imported == 0 ? 1 : (($imported / self::perPage) + 1);
-        $importedEntities = ImportLog::query()
-            ->where('in_site_type', '=', $type)
-            ->get();
+        $importedEntities = ImportLog::all();
         $wpEntities = $repo->entities(self::perPage, (int) $page);
         foreach ($wpEntities as $wpEntity) {
             ++$imported;
@@ -173,7 +172,7 @@ class ImportProcessor implements ShouldQueue
 
         return $entity;
     }
-/*
+
     private function postsImport($wpEntity, Collection $importedEntities): ?Post
     {
         $slug = urldecode($wpEntity['post_name']);
@@ -181,22 +180,42 @@ class ImportProcessor implements ShouldQueue
             ->where('type', '=', PostType::Post->value)
             ->where('slug', '=', $slug)
             ->first();
-        $entity = $entity ?? new Term;
+        $entity = $entity ?? new Post;
         $entity->type = PostType::Post->value;
         $entity->slug = $slug;
         $entity->title = $wpEntity['post_title'] ?? null;
+        $entity->note = $wpEntity['post_excerpt'] ?? null;
         $entity->content = $wpEntity['post_content'] ?? null;
-        $log = $importedEntities
+        $author = $importedEntities
             ->where('in_site_type', '=', 'users')
             ->where('in_site_id', '=', $wpEntity['post_author'])
             ->first();
-        $entity->author_id = $log ? $log->entity_id : 0;
+        $entity->author_id = $author ? $author->entity_id : 0;
         $entity->save();
+
+        $allTerms = [];
+        $mainCategories = $importedEntities
+            ->where('in_site_type', '=', 'categories')
+            ->whereIn('in_site_id', $wpEntity['post_category'] ?? [])
+            ->pluck('entity_id');
+        $allTerms = $allTerms + $this->termNormalizer($mainCategories, TermType::Category->value, true);
+        $categories = $importedEntities
+            ->where('in_site_type', '=', 'categories')
+            ->whereIn('in_site_id', $wpEntity['categories'] ?? [])
+            ->pluck('entity_id');
+        $categories = $categories->except($mainCategories);
+        $allTerms = $allTerms + $this->termNormalizer($categories, TermType::Category->value);
+        $tags = $importedEntities
+            ->where('in_site_type', '=', 'tags')
+            ->whereIn('in_site_id', $wpEntity['tags'] ?? [])
+            ->pluck('entity_id');
+        $allTerms = $allTerms + $this->termNormalizer($tags, TermType::Tag->value);
+        $entity->terms()->sync($allTerms);
 
         return $entity;
     }
 
-    private function commentsImport($wpEntity, Collection $importedEntities): ?Term
+    /*private function commentsImport($wpEntity, Collection $importedEntities): ?Term
     {
         $slug = urldecode($wpEntity['slug']);
         $entity = Term::query()
@@ -240,5 +259,15 @@ class ImportProcessor implements ShouldQueue
     private function getWpID($wpEntity, $type): mixed
     {
         return in_array($type, ['categories', 'tags']) ? $wpEntity['term_id'] : $wpEntity['ID'];
+    }
+
+    private function termNormalizer($terms, $type, $is_main = false): array
+    {
+        $cats = [];
+        foreach ($terms as $term) {
+            $cats[$term] = ['term_type' => $type, 'is_main' => ($is_main ? 1 : 0)];
+        }
+
+        return $cats;
     }
 }
