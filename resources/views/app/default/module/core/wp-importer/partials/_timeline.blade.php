@@ -32,11 +32,6 @@
             <div href="#" class="btn-outline-warning sm spinner-left warning">
                 <span>در حال ایمپورت</span>
             </div>
-        @elseif(isset($site))
-            <div href="#" class="btn-outline-secondary sm secondary" data-jsc="ajax-request"
-                 data-ajax='{"route":"{{ route('core.wp.importer.start', $site->id) }}","_token":"{{ csrf_token() }}","action":"refresh","type":"{{ $name }}"}'>
-                <span>شروع ایمپورت</span>
-            </div>
         @endif
     </div>
 </div>

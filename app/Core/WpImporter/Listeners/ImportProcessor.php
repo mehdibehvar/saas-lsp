@@ -27,7 +27,13 @@ class ImportProcessor implements ShouldQueue
 {
     use Dispatchable;
 
-    const perPage = 100;
+    const perPage = [
+        'users' => 100,
+        'categories' => 100,
+        'tags' => 100,
+        'posts' => 50,
+        'comments' => 100,
+    ];
 
     public function __construct(protected ImportSite $importSite)
     {
@@ -48,9 +54,11 @@ class ImportProcessor implements ShouldQueue
         $stats = $this->importSite->payload;
         $total = $stats[$type]['total'] ?? 0;
         $imported = $stats[$type]['imported'] ?? 0;
-        $page = $imported == 0 ? 1 : (($imported / self::perPage) + 1);
+        $perPage = $this->getPerPage($type);
+        $page = $imported == 0 ? 1 : (($imported / $perPage) + 1);
         $importedEntities = ImportLog::all();
-        $wpEntities = $repo->entities(self::perPage, (int) $page);
+
+        $wpEntities = $repo->entities($perPage, (int) $page);
         foreach ($wpEntities as $wpEntity) {
             ++$imported;
             // skip foreach if entity was imported.
@@ -70,31 +78,16 @@ class ImportProcessor implements ShouldQueue
             $log = $this->saveLog($wpEntity, $entity, $type);
             $importedEntities->push($log);
         }
+
         $stats[$type]['imported'] = $imported;
         $this->importSite->payload = $stats;
         if ($imported >= $total) {
-            $this->importSite->in_process = null;
-        } else {
+            $this->importSite->in_process = $this->nextType($type);
+        }
+        if ($this->importSite->in_process) {
             self::dispatch($this->importSite);
         }
         $this->importSite->save();
-    }
-
-    private function getRepo($type): ?WPApi
-    {
-        $map = [
-            'users' => Users::class,
-            'categories' => Categories::class,
-            'tags' => Tags::class,
-            'posts' => Posts::class,
-            'comments' => Comments::class,
-        ];
-
-        if (! isset($map[$type])) {
-            return null;
-        }
-
-        return new $map[$type]($this->importSite->site_url, $this->importSite->api_key);
     }
 
     private function usersImport($wpEntity): User
@@ -118,11 +111,13 @@ class ImportProcessor implements ShouldQueue
         $entity->email = $wpEntity['user_email'] ?? null;
         $entity->display_name = $wpEntity['display_name'] ?? null;
         $entity->real_name = $wpEntity['display_name'] ?? null;
-        //$entity->password = $wpEntity['user_pass'];
         if (isset($wpEntity['user_login']) && is_numeric($wpEntity['user_login'])) {
             $entity->mobile = $wpEntity['user_login'];
         }
         // TODO: set role subscriber for all user.
+        $entity->created_at_fa = $wpEntity['user_registered'] ? verta($wpEntity['user_registered']) : null;
+        $entity->created_at = $wpEntity['user_registered'] ?? now();
+        $entity->updated_at = $wpEntity['user_registered'] ?? now();
         $entity->save();
 
         return $entity;
@@ -211,6 +206,8 @@ class ImportProcessor implements ShouldQueue
             ->where('resource_id', '=', $wpEntity['post_author'])
             ->first();
         $entity->author_id = $author ? $author->destination_id : 0;
+        $entity->created_at = $wpEntity['user_registered'] ?? now();
+        $entity->updated_at = $wpEntity['post_modified'] ?? ($wpEntity['user_registered'] ?? now());
         $entity->save();
 
         $allTerms = [];
@@ -278,9 +275,33 @@ class ImportProcessor implements ShouldQueue
         $entity->content = $wpEntity['comment_content'];
         $entity->ip = $wpEntity['comment_author_IP'];
         $entity->status = CommentStatus::Pending->value;
+        $entity->created_at = $wpEntity['comment_date'] ?? now();
+        $entity->updated_at = $wpEntity['comment_date'] ?? now();
         $entity->save();
 
         return $entity;
+    }
+
+    private function getPerPage($type): int
+    {
+        return self::perPage[$type] ?? 100;
+    }
+
+    private function getRepo($type): ?WPApi
+    {
+        $map = [
+            'users' => Users::class,
+            'categories' => Categories::class,
+            'tags' => Tags::class,
+            'posts' => Posts::class,
+            'comments' => Comments::class,
+        ];
+
+        if (! isset($map[$type])) {
+            return null;
+        }
+
+        return new $map[$type]($this->importSite->site_url, $this->importSite->api_key);
     }
 
     private function saveLog($wpEntity, $entity, $type): ImportLog
@@ -313,5 +334,16 @@ class ImportProcessor implements ShouldQueue
         }
 
         return $cats;
+    }
+
+    private function nextType($currentType)
+    {
+        return match ($currentType) {
+            'users' => 'categories',
+            'categories' => 'tags',
+            'tags' => 'posts',
+            'posts' => 'comments',
+            default => null,
+        };
     }
 }

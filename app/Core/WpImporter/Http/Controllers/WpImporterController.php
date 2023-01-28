@@ -38,11 +38,13 @@ class WpImporterController
         $siteUrl = $validator->get('site_url');
         $apiKey = $validator->get('api_key');
 
-        ImportSite::query()
+        $importSite = ImportSite::query()
             ->updateOrCreate(
                 ['site_url' => $siteUrl],
-                ['api_key' => $apiKey, 'payload' => $this->getSiteStats($siteUrl, $apiKey)]
+                ['api_key' => $apiKey, 'payload' => $this->getSiteStats($siteUrl, $apiKey), 'in_process' => 'users']
             );
+
+        ImportProcessor::dispatch($importSite);
 
         return WebResponse::redirectSuccess('core.wp.importer', 'اطلاعات وبسایت وردپرسی شما با موفقیت دریافت شد.');
     }
@@ -64,22 +66,6 @@ class WpImporterController
         }
 
         return $stats;
-    }
-
-    public function start(ImportSite $importSite, Request $request)
-    {
-        $validator = StartImportValidator::validateOrFail($request->all());
-
-        if (! is_null($importSite->in_process)) {
-            return JsonResponse::forbidden('هم اکنون در حال پردازش قسمت دیگر می باشیم کمی بعد مجدد تلاش کنید.');
-        }
-
-        $importSite->in_process = $validator->get('type');
-        $importSite->save();
-
-        ImportProcessor::dispatch($importSite);
-
-        return JsonResponse::success('ایمپورت با موفقیت آغاز شد.');
     }
 
     public function updateTimelines(ImportSite $importSite)
