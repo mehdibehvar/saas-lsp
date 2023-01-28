@@ -1,0 +1,39 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+return new class extends Migration {
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('settings', function (Blueprint $table) {
+            $table->id();
+            $table->string('module', 256);
+            $table->string('sub_module', 256);
+            $table->string('title', 256)->nullable();
+            $table->enum('value_type', ['number', 'text', 'textarea', 'date', 'boolean', 'select', 'radio', 'checkbox']);
+            $table->string('setting_key', 64);
+            $table->text('setting_value')->nullable();
+            $table->json('setting_options')->nullable();
+            $table->text('description')->nullable();
+            $table->dateTime('created_at')->useCurrent();
+            $table->dateTime('updated_at')->useCurrent();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('settings');
+    }
+};
