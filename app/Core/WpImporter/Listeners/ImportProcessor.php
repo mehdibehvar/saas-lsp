@@ -15,6 +15,7 @@ use Core\WpImporter\Repositories\Comments;
 use Core\WpImporter\Repositories\Posts;
 use Core\WpImporter\Repositories\Tags;
 use Core\WpImporter\Repositories\Users;
+use Exception;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -59,8 +60,13 @@ class ImportProcessor implements ShouldQueue
                 ->first()) {
                 continue;
             }
-            $method = "{$type}Import";
-            $entity = $this->$method($wpEntity, $importedEntities);
+            try {
+                $importer = "{$type}Import";
+                $entity = $this->$importer($wpEntity, $importedEntities);
+            } catch (Exception $e) {
+                $entity = null;
+                continue;
+            }
             $log = $this->saveLog($wpEntity, $entity, $type);
             $importedEntities->push($log);
         }
@@ -283,8 +289,8 @@ class ImportProcessor implements ShouldQueue
         $log->site_id = $this->importSite->getKey();
         $log->resource_id = $this->getWpID($wpEntity, $type);
         $log->resource_type = $type;
-        $log->destination_id = $entity->getKey();
-        $log->destination_type = get_class($entity);
+        $log->destination_id = $entity?->getKey();
+        $log->destination_type = $entity ? get_class($entity) : null;
         $log->save();
 
         return $log;

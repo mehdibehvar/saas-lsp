@@ -18,8 +18,8 @@ return new class extends Migration {
 
             $table->unsignedBigInteger('resource_id');
             $table->string('resource_type', 64);
-            $table->string('destination_type', 64);
-            $table->unsignedBigInteger('destination_id');
+            $table->string('destination_type', 64)->nullable();
+            $table->unsignedBigInteger('destination_id')->nullable();
 
             $table->timestamps();
         });
