@@ -1218,3 +1218,18 @@ p.ql-align-center {
         display: none !important;
     }
 }
+.editor-sm .ql-editor {
+    padding: 14px 24px;
+    font-size: 15px;
+    line-height: 30px;
+}
+.editor-sm.ql-snow {
+    min-height: 100px;
+}
+.editor-sm .ql-editor.ql-blank:before {
+    right: 24px;
+    left: 24px;
+}
+.ql-container.ql-snow, .ql-toolbar.ql-snow{
+    max-width: 100%;
+}

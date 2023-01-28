@@ -23,7 +23,7 @@
             </div>
         </div>
         <div class="list-col ltr md-fit">
-            <span class="{{ $topic->customType->payload['class'] ?? 'badge-primary-light' }} w-md-100 w-fit">
+            <span class="w-md-100 w-fit badge" style="background-color: {{ $topic->customType->payload['color'] ?? '#e7f1fd' }}">
                 <i class="{{ $topic->customType->payload['icon'] ?? 'si-user' }} py-2 py-md-0"></i>
                 <span class="d-none d-md-inline">{{ $topic->customType->name_fa }}</span>
             </span>

@@ -1,0 +1,115 @@
+@extends('app.default.layout.base')
+@section('title', 'افزودن پرسشنامه')
+@section('content')
+    <div class="dash-content">
+        <section>
+            <div class="header p-0 card-info sticky-header">
+                <div class="item active">
+                    <i class="icon si-comment-2-question"></i>
+                    <div class="text">
+                        <span class="title">افزودن پرسشنامه</span>
+                    </div>
+                </div>
+            </div>
+            <form class="content padding ajax-form" method="post" action="<?= site_url('/app/product/save') ?>">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10 padding-y">
+                        <div class="row flex-column">
+
+                            <div class="row align-items-center">
+                                <div class="col-xl-4">
+                                    <div class="input-group">
+                                        <label>نوع</label>
+                                        <select name="type">
+                                            <option value="">انتخاب کنید ...</option>
+                                            <option value="survey">پرسشنامه</option>
+                                            <option value="quiz">آزمون</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-xl-4">
+                                    <div class="input-group">
+                                        <label>درصد قبولی</label>
+                                        <input type="number" name="quiz_success_percent">
+                                    </div>
+                                </div>
+                                <div class="col-xl-4">
+                                    <div class="input-group">
+                                        <label>تعداد پیشنهادات</label>
+                                        <input type="number" name="max_recommendations">
+                                    </div>
+                                </div>
+                                <div class="col-xl-4">
+                                    <div class="input-group">
+                                        <label>تاخیر در نمایش کاندیدا</label>
+                                        <input type="number" name="">
+                                        <label class="min-w-fit">ساعت</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="line-separator first empty"></div>
+                                </div>
+                                <div class="col-xl-6">
+                                    <div class="input-group">
+                                        <label>عنوان محصول</label>
+                                        <input type="text" name="title">
+                                    </div>
+                                </div>
+                                <div class="col-xl-6">
+                                    <div class="input-group ltr">
+                                        <label>slug</label>
+                                        <input type="text" name="slug">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="editor" name="content"></div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="line-separator first empty"></div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="input-group">
+                                        <label>آدرس بنر (سایز استاندارد لطفا)</label>
+                                        <input type="text" name="banner_file" id="banner_file" class="ltr">
+                                        <a class="btn si-export-r" href="https://7learn.com/uploader/" target="_blank"></a>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="input-group">
+                                        <label>برچسب‌‌ها</label>
+                                        <select id="" name=""></select>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="input-group">
+                                        <label>تگ ها</label>
+                                        <select id="ms-tags" name="tags"></select>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <div class="input-group">
+                                        <label>فعال در بازه زمانی</label>
+                                        <input type="text" name="starts_at" class="datepicker ltr">
+                                        <label class="min-w-fit">تا</label>
+                                        <input type="text" name="starts_at" class="datepicker ltr">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 row align-items-center">
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn-primary px-5 w-100 w-sm-fit">ذخیره و ارسال</button>
+                                </div>
+                            </div>
+                            <div class="ajax-response mt-4"></div>
+                        </div>
+                    </div>
+            </form>
+        </section>
+    </div>
+@endsection
+@section('footer')
+    @include('AppScript::quill-editor-multiple')
+    @include('AppScript::magic-suggest')
+    @include('AppScript::date-picker')
+@endsection

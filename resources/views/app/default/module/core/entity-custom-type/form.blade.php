@@ -11,7 +11,7 @@
                     </div>
                 </div>
             </div>
-            <form class="content" enctype="multipart/form-data" method="post"
+            <form class="content si-question-r" enctype="multipart/form-data" method="post"
                   data-after-success="refresh" data-jsc="ajax-form"
                   action="{{ isset($entityCustomType) ? route('core.entityCustomTypes.update', $entityCustomType->id) : route('core.entityCustomTypes.store') }}">
                 @csrf
@@ -33,6 +33,18 @@
                                     <label>نام فارسی تایپ</label>
                                 </div>
                             </div>
+                            <div class="col-12 col-lg-6">
+                                <div class="input">
+                                    <input type="text" name="icon" value="{{ $entityCustomType->payload['icon'] ?? '' }}">
+                                    <label>ایکون</label>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <div class="input-group">
+                                    <label>رنگ</label>
+                                    <input type="color" style="padding: 0 !important" name="color" value="{{ $entityCustomType->payload['color'] ?? '' }}">
+                                </div>
+                            </div>
                         </div>
                         <div class="col-12">
                                 <textarea name="description"
@@ -41,7 +53,7 @@
                         <p class="mt-3">داده های اضافی</p>
                         @php($i = 0)
                         @isset($entityCustomType->payload)
-                            @foreach($entityCustomType->payload as $key => $value)
+                            @foreach(collect($entityCustomType->payload)->except(['color', 'icon']) as $key => $value)
                                 <div class="col-12 metadata mt-3">
                                     <div class="row">
                                         <div class="col-12 col-sm-5">

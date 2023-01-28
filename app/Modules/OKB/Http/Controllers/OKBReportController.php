@@ -130,7 +130,7 @@ class OKBReportController
     {
         $chart = collect();
         $chart->put('names', $customTypes->pluck('name_fa', 'id')->toArray());
-        $backgroundColors = $customTypes->pluck('payload.chart-background-color', 'id')->toArray();
+        $backgroundColors = $customTypes->pluck('payload.color', 'id')->toArray();
         $backgroundColors = array_map(function ($value) {
             return $value ?? $this->generateRandomRgbaColor();
         }, $backgroundColors);
@@ -217,5 +217,79 @@ class OKBReportController
                                           compact('mostActiveUsers')
                                       )->render(),
                                   ]);
+    }
+
+    public function filterMostLikedTopics(Request $request)
+    {
+        $start = $request->get('start');
+        $end = $request->get('end');
+        $topics = OKBTopic::query()
+            ->when(($type = $request->get('type')), function (Builder $query) use ($type) {
+                $query->where('custom_type_id', '=', $type);
+            })
+            ->when($start, function (Builder $query) use ($start) {
+                $query->where('created_at', '>=', $start);
+            })
+            ->when($end, function (Builder $query) use ($end) {
+                $query->where('created_at', '<=', $end);
+            })
+            ->orderByDesc('likes')
+            ->limit(10)
+            ->get();
+
+        return JsonResponse::json('', 200, [
+            'html' => WebResponse::appView(
+                'module.okb.report-partials.like-items',
+                compact('topics')
+            )->render(),
+        ]);
+    }
+
+    public function filterMostVisitedTopics(Request $request)
+    {
+        $start = $request->get('start');
+        $end = $request->get('end');
+        $topics = OKBTopic::query()
+            ->when(($type = $request->get('type')), function (Builder $query) use ($type) {
+                $query->where('custom_type_id', '=', $type);
+            })
+            ->when($start, function (Builder $query) use ($start) {
+                $query->where('created_at', '>=', $start);
+            })
+            ->when($end, function (Builder $query) use ($end) {
+                $query->where('created_at', '<=', $end);
+            })
+            ->orderByDesc('views')
+            ->limit(10)
+            ->get();
+
+        return JsonResponse::json('', 200, [
+            'html' => WebResponse::appView(
+                'module.okb.report-partials.visit-items',
+                compact('topics')
+            )->render(),
+        ]);
+    }
+
+    public function filterMostRepliesTopics(Request $request)
+    {
+        $start = $request->get('start');
+        $end = $request->get('end');
+        $topics = OKBTopic::query()
+            ->when($start, function (Builder $query) use ($start) {
+                $query->where('created_at', '>=', $start);
+            })
+            ->when($end, function (Builder $query) use ($end) {
+                $query->where('created_at', '<=', $end);
+            })
+            ->limit(10)
+            ->get();
+
+        return JsonResponse::json('', 200, [
+            'html' => WebResponse::appView(
+                'module.okb.report-partials.reply-items',
+                compact('topics')
+            )->render(),
+        ]);
     }
 }

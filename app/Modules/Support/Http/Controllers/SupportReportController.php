@@ -244,4 +244,78 @@ class SupportReportController
             )->render(),
         ]);
     }
+
+    public function filterMostLikedTopics(Request $request)
+    {
+        $start = $request->get('start');
+        $end = $request->get('end');
+        $topics = Topic::query()
+            ->when(($status = $request->get('status')), function (Builder $query) use ($status) {
+                $query->where('status', '=', $status);
+            })
+            ->when($start, function (Builder $query) use ($start) {
+                $query->where('created_at', '>=', $start);
+            })
+            ->when($end, function (Builder $query) use ($end) {
+                $query->where('created_at', '<=', $end);
+            })
+            ->orderByDesc('likes')
+            ->limit(10)
+            ->get();
+
+        return JsonResponse::json('', 200, [
+            'html' => WebResponse::appView(
+                'module.support.report-partials.like-items',
+                compact('topics')
+            )->render(),
+        ]);
+    }
+
+    public function filterMostVisitedTopics(Request $request)
+    {
+        $start = $request->get('start');
+        $end = $request->get('end');
+        $topics = Topic::query()
+            ->when(($status = $request->get('status')), function (Builder $query) use ($status) {
+                $query->where('status', '=', $status);
+            })
+            ->when($start, function (Builder $query) use ($start) {
+                $query->where('created_at', '>=', $start);
+            })
+            ->when($end, function (Builder $query) use ($end) {
+                $query->where('created_at', '<=', $end);
+            })
+            ->orderByDesc('views')
+            ->limit(10)
+            ->get();
+
+        return JsonResponse::json('', 200, [
+            'html' => WebResponse::appView(
+                'module.support.report-partials.visit-items',
+                compact('topics')
+            )->render(),
+        ]);
+    }
+
+    public function filterMostRepliesTopics(Request $request)
+    {
+        $start = $request->get('start');
+        $end = $request->get('end');
+        $topics = Topic::query()
+            ->when($start, function (Builder $query) use ($start) {
+                $query->where('created_at', '>=', $start);
+            })
+            ->when($end, function (Builder $query) use ($end) {
+                $query->where('created_at', '<=', $end);
+            })
+            ->limit(10)
+            ->get();
+
+        return JsonResponse::json('', 200, [
+            'html' => WebResponse::appView(
+                'module.support.report-partials.reply-items',
+                compact('topics')
+            )->render(),
+        ]);
+    }
 }

@@ -35,7 +35,7 @@
                                     <div class="content">
                                         <span class="status bg-danger"></span>
                                         <div class="scrollable">
-                                            <div class="list-col sm">
+                                            <div class="list-col">
                                                 <span class="title fw-700">بازه زمانی</span>
                                             </div>
                                             @foreach($stats->get('custom') as $name_fa => $count)
@@ -51,7 +51,7 @@
                                 <div class="content">
                                     <span class="status bg-success-50"></span>
                                     <div class="scrollable">
-                                        <div class="list-col sm">
+                                        <div class="list-col">
                                             <span class="title fw-700">امروز ( {{ verta()->format('%B %d') }} )</span>
                                         </div>
                                         @foreach($stats->get('today') as $name_fa => $count)
@@ -66,7 +66,7 @@
                                 <div class="content">
                                     <span class="status bg-warning-50"></span>
                                     <div class="scrollable">
-                                        <div class="list-col sm">
+                                        <div class="list-col">
                                             <span class="title fw-700">دیروز ( {{ verta()->subDay()->format('%B %d') }} )</span>
                                         </div>
                                         @foreach($stats->get('yesterday') as $name_fa => $count)
@@ -81,7 +81,7 @@
                                 <div class="content">
                                     <span class="status bg-danger-50"></span>
                                     <div class="scrollable">
-                                        <div class="list-col sm">
+                                        <div class="list-col">
                                             <span class="title fw-700">۷ روز اخیر</span>
                                         </div>
                                         @foreach($stats->get('lastSevenDays') as $name_fa => $count)
@@ -96,7 +96,7 @@
                                 <div class="content">
                                     <span class="status bg-primary-50"></span>
                                     <div class="scrollable">
-                                        <div class="list-col sm">
+                                        <div class="list-col">
                                             <span class="title fw-700">ما اخیر - {{ verta()->format('%B') }}</span>
                                         </div>
                                         @foreach($stats->get('lastMonth') as $name_fa => $count)
@@ -111,7 +111,7 @@
                                 <div class="content">
                                     <span class="status" style="background: #bf95e2"></span>
                                     <div class="scrollable">
-                                        <div class="list-col sm">
+                                        <div class="list-col">
                                             <span class="title fw-700">سال جاری</span>
                                         </div>
                                         @foreach($stats->get('year') as $name_fa => $count)
@@ -126,7 +126,7 @@
                                 <div class="content">
                                     <span class="status" style="background: #b9b7ce"></span>
                                     <div class="scrollable">
-                                        <div class="list-col sm">
+                                        <div class="list-col">
                                             <span class="title fw-700">آمار کلی</span>
                                         </div>
                                         @foreach($stats->get('total') as $name_fa => $count)
@@ -162,19 +162,19 @@
                         </div>
                     </a>
                     <a href="#" class="item">
-                        <i class="icon si-chart-bar"></i>
+                        <i class="icon si-heart"></i>
                         <div class="text">
                             <span class="title">پرلایک‌ترین تاپیک‌ها</span>
                         </div>
                     </a>
                     <a href="#" class="item">
-                        <i class="icon si-chart-bar"></i>
+                        <i class="icon si-users"></i>
                         <div class="text">
                             <span class="title">پربازدیدترین تاپیک‌ها</span>
                         </div>
                     </a>
                     <a href="#" class="item">
-                        <i class="icon si-chart-bar"></i>
+                        <i class="icon si-comment-text"></i>
                         <div class="text">
                             <span class="title">بیشترین پاسخ‌</span>
                         </div>

@@ -14,6 +14,8 @@ class EntityCustomTypeValidator extends EntityValidator
             'name_en' => 'required|string|max:255',
             'name_fa' => 'required|string|max:512',
             'description' => 'nullable|string',
+            'icon' => 'required|string',
+            'color' => 'required|string',
             'keys' => 'nullable|array',
             'values' => 'nullable|array',
         ];
