@@ -17,10 +17,11 @@ return new class extends Migration {
             $table->string('module', 256);
             $table->string('sub_module', 256);
             $table->string('title', 256)->nullable();
-            $table->enum('value_type', ['number', 'text', 'textarea', 'date', 'boolean', 'select', 'radio', 'checkbox']);
-            $table->string('setting_key', 64);
-            $table->text('setting_value')->nullable();
-            $table->json('setting_options')->nullable();
+            $table->enum('type', ['number', 'text', 'textarea', 'date', 'boolean', 'select', 'radio', 'checkbox']);
+            $table->json('payload')->default('{"is_ltr:false"}')->nullable();
+            $table->string('key', 64);
+            $table->text('value')->nullable();
+            $table->json('options')->nullable();
             $table->text('description')->nullable();
             $table->dateTime('created_at')->useCurrent();
             $table->dateTime('updated_at')->useCurrent();

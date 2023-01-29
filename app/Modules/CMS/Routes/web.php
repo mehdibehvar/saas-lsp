@@ -48,9 +48,9 @@ Route::prefix('app/core')->name('core.')->group(function () {
     Route::get('reports', function () {
         return app_view('module.core.reports');
     })->name('reports');
-    Route::get('setting', function () {
-        return app_view('module.core.setting');
-    })->name('setting');
+//    Route::get('setting', function () {
+//        return app_view('module.core.setting');
+//    })->name('setting');
 });
 
 Route::prefix('app/me')->name('me.')->group(function () {
