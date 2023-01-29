@@ -2,8 +2,6 @@
 
 namespace Modules\Support\Enums;
 
-use Modules\Support\Entities\Casts\QuestionStatusCast;
-
 enum TopicStatus: int
 {
     case OPENED = 1;
@@ -52,6 +50,17 @@ enum TopicStatus: int
             self::OTHERS_REPLIED => 'badge-primary-light',
             self::CLOSED => 'badge-danger-light',
             self::RESOLVED => 'badge-success-light',
+        };
+    }
+
+    public function background()
+    {
+        return match ($this) {
+            self::OPENED => 'rgba(230, 232, 234, 1)',
+            self::OWNER_REPLIED => 'rgba(255, 246, 233, 1)',
+            self::OTHERS_REPLIED => 'rgba(231, 241, 253, 1)',
+            self::CLOSED => 'rgba(255, 238, 238, 1)',
+            self::RESOLVED => 'rgba(234, 249, 243, 1)',
         };
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Support\Http\Controllers\SupportReportController;
 use Illuminate\Support\Facades\Route;
 use Modules\Support\Entities\Reply;
 use Modules\Support\Entities\Topic;
@@ -43,10 +44,24 @@ Route::prefix('app/support/topic')
             ->name('like');
     });
 
-Route::prefix('app/support')->group(function () {
-    Route::get('reports', function () {
-        return app_view('module.support.reports');
-    })->name('support.reports');
+Route::prefix('app/support')
+    ->middleware('auth')
+    ->group(function () {
+    Route::get('reports', [SupportReportController::class, 'screen'])
+        ->name('support.reports');
+
+        Route::post('reports/filter-most-active-users', [SupportReportController::class, 'filterMostActiveUsers'])
+            ->name('support.reports.filterMostActiveUsers');
+
+        Route::post('reports/filter-most-liked-topics', [SupportReportController::class, 'filterMostLikedTopics'])
+            ->name('support.reports.filterMostLikedTopics');
+
+        Route::post('reports/filter-most-replies-topics', [SupportReportController::class, 'filterMostRepliesTopics'])
+            ->name('support.reports.filterMostRepliesTopics');
+
+        Route::post('reports/filter-most-visited-topics', [SupportReportController::class, 'filterMostVisitedTopics'])
+            ->name('support.reports.filterMostVisitedTopics');
+
     Route::get('setting', function () {
         return app_view('module.support.setting');
     })->name('support.setting');
@@ -54,6 +69,7 @@ Route::prefix('app/support')->group(function () {
 
 // Replies routes
 Route::prefix('app/support/topic/{topic}')
+    ->middleware('auth')
     ->name('support.topic.')
     ->group(function () {
         Route::post('reply', [ReplyController::class, 'reply'])

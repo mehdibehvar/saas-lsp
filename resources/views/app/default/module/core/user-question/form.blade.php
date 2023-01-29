@@ -108,8 +108,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('AppScript::quill-editor-multiple')
-    @include('AppScript::magic-suggest')
     <script>
         $(document).on('click', '.switch-type', function (e) {
             let switcher = $(this),

@@ -2,13 +2,7 @@
 
 namespace Modules\Support\Listeners;
 
-use App\Core\Notification\Email\MailService;
-use App\Core\Notification\Sms\SmsService;
-use App\Modules\Support\Models\Reply\Reply;
-use App\Services\User\AuthService;
-use App\Utilities\Validation;
 use Modules\Support\Events\TopicVerified;
-use Core\User\Entities\User;
 
 final class SendReplyVerifiedNotifications
 {

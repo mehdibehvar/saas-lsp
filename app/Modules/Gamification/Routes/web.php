@@ -34,3 +34,51 @@ Route::prefix('gamification')->group(function () {
         return app_view('module.gamification.setting');
     })->name('gamification-setting');
 });
+
+
+
+
+
+
+
+
+
+//Survey Module
+Route::prefix('survey')->group(function () {
+    Route::get('list', function () {
+        return app_view('module.survey.list.list');
+    })->name('survey-list');
+    Route::get('add', function () {
+        return app_view('module.survey.list.form-add');
+    })->name('survey-add');
+    Route::get('editor/{id}', function () {
+        return app_view('module.survey.list.form-editor');
+    })->name('survey-editor');
+});
+Route::prefix('survey/answers')->group(function () {
+    Route::get('list', function () {
+        return app_view('module.survey.answers.list');
+    })->name('survey-answers-list');
+    Route::get('answer-sheet/{id}', function () {
+        return app_view('module.survey.answers.answer-sheet');
+    })->name('survey-answers-answer-sheet');
+});
+Route::prefix('survey/candidate')->group(function () {
+    Route::get('list', function () {
+        return app_view('module.survey.candidate.list');
+    })->name('survey-candidate-list');
+    Route::get('add', function () {
+        return app_view('module.survey.candidate.form-add');
+    })->name('survey-candidate-add');
+    Route::get('edit/{id}', function () {
+        return app_view('module.survey.candidate.form-add');
+    })->name('survey-candidate-edit');
+});
+Route::prefix('survey')->group(function () {
+    Route::get('reports', function () {
+        return app_view('module.survey.reports');
+    })->name('survey-reports');
+    Route::get('setting', function () {
+        return app_view('module.survey.setting');
+    })->name('survey-setting');
+});

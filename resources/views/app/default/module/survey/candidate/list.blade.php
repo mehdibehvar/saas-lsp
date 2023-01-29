@@ -1,0 +1,38 @@
+@extends('app.default.layout.base')
+@section('title', 'لیست کاندیداها')
+@section('content')
+    <div class="dash-content">
+        <section>
+            <div class="header row">
+                @include('AppComponent::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-sm-1 col-2 text-start','input_class' => ''])
+
+                <div class="col-10 d-flex d-sm-none">
+                    <button class="btn-circle sm si-filter-2 filter-btn"></button>
+                </div>
+                <div class="col-xl-2 col-lg-3 col-sm-4 col-5 d-none d-sm-inline filter-content me-auto">
+                    <a href="{{ route('survey-candidate-add') }}" class="btn-success sm w-100 float-start">
+                        <i class="si-plus-r icon"></i>
+                        افزودن
+                    </a>
+                </div>
+                <div class="col-xl-2 col-lg-3 col-sm-4 col-7 d-none d-sm-inline filter-content">
+                    <select class="select-js-header"></select>
+                </div>
+            </div>
+            <div class="content">
+                @for($i=1;$i<=9;$i++)
+                    @relativeInclude('partials._candidate-item')
+                @endfor
+            </div>
+        </section>
+    </div>
+@endsection
+@section('footer')
+    @include('AppScript::magic-suggest')
+    <script>
+        $('.select-js-header').magicSuggest({
+            placeholder: 'فیلتر براساس...',
+            cls: 'select-js w-100 sm'
+        });
+    </script>
+@endsection

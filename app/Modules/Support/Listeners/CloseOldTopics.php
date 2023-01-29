@@ -2,8 +2,6 @@
 
 namespace Modules\Support\Listeners;
 
-use App\Core\Http\ResponseFactory;
-use App\Core\Notification\Email\MailService;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Carbon;
 use Modules\Support\Entities\Topic;

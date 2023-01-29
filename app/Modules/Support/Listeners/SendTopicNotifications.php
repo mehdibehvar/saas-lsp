@@ -2,11 +2,9 @@
 
 namespace Modules\Support\Listeners;
 
-use Core\Mentor\Entities\Mentor;
 use Modules\Support\Entities\Topic;
 use Modules\Support\Enums\Subject;
 use Modules\Support\Events\TopicStored;
-use Core\User\Entities\User;
 
 final class SendTopicNotifications
 {

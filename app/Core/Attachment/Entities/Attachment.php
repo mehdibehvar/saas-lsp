@@ -4,14 +4,12 @@ namespace Core\Attachment\Entities;
 
 use Core\Persona\Entities\Persona;
 use Core\User\Entities\User;
-use Exception;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Core\Attachment\Enums\AttachmentType;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 
 /**

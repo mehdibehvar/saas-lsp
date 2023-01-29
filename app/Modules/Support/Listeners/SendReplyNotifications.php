@@ -2,7 +2,6 @@
 
 namespace Modules\Support\Listeners;
 
-use App\Utilities\Validation;
 use Modules\Support\Entities\Reply;
 use Modules\Support\Events\TopicReplied;
 use Core\User\Entities\User;

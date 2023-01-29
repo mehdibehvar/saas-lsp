@@ -26,8 +26,8 @@ return new class extends Migration {
             $table->json('properties')->nullable();
             $table->enum('status', ['draft', 'pending', 'verified', 'published', 'archived', 'trash'])->default('draft');
             $table->text('note');
-            $table->dateTime('deadline');
-            $table->json('persona_ids');
+            $table->dateTime('deadline')->nullable();
+            $table->json('persona_ids')->nullable();
             $table->dateTime('created_at')->useCurrent();
             $table->dateTime('published_at')->nullable();
             $table->dateTime('updated_at')->useCurrent();
