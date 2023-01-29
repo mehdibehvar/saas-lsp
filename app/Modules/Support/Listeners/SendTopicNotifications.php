@@ -3,7 +3,7 @@
 namespace Modules\Support\Listeners;
 
 use Modules\Support\Entities\Topic;
-use Modules\Support\Enums\Subject;
+use Modules\Support\Enums\TopicSection;
 use Modules\Support\Events\TopicStored;
 
 final class SendTopicNotifications
@@ -15,7 +15,7 @@ final class SendTopicNotifications
         $topic = $event->topic;
         $creator = $event->user;
 
-        if ($creator->hasRole('teacher') || $creator->hasRole('mentor') || $topic->subject != Subject::QUESTION) {
+        if ($creator->hasRole('teacher') || $creator->hasRole('mentor') || $topic->subject != TopicSection::TICKETING) {
             return;
         }
 

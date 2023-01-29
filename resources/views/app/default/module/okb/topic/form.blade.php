@@ -31,18 +31,6 @@
                             </div>
                             <div class="col-lg-6 col-12">
                                 <div class="input-group">
-                                    <label>موضوع</label>
-                                    <select name="subject" id="subject">
-                                        <option value="">انتخاب کنید ...</option>
-                                        <option
-                                            value="{{ \Modules\Support\Enums\Subject::QUESTION->value }}">{{ \Modules\Support\Enums\Subject::QUESTION->name }}</option>
-                                        <option
-                                            value="{{ \Modules\Support\Enums\Subject::TIP->value }}">{{ \Modules\Support\Enums\Subject::TIP->name }}</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-12">
-                                <div class="input-group">
                                     <label>نوع</label>
                                     <select name="custom_type" id="custom_type">
                                         <option value="">انتخاب کنید ...</option>
