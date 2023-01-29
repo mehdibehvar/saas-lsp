@@ -20,10 +20,10 @@ return new class extends Migration {
             $table->string('author_email', 256);
             $table->string('author_name', 256);
             $table->text('content');
-            $table->json('meta');
+            $table->json('meta')->nullable();
             $table->enum('status', ['pending', 'approved', 'spam', 'trash'])->default('pending');
             $table->integer('parent_id')->nullable();
-            $table->string('ip', 32);
+            $table->string('ip', 32)->nullable();
             $table->dateTime('created_at')->useCurrent();
             $table->dateTime('updated_at')->useCurrent();
             $table->softDeletes();
