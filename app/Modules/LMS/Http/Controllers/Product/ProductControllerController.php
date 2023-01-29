@@ -7,14 +7,20 @@ use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Modules\LMS\DTOs\UpdateProductDTO;
 use Modules\LMS\Entities\Enrollment\Enrollment;
 use Modules\LMS\Entities\Product\Product;
 use Modules\LMS\Entities\Product\ProductItem;
+use Modules\LMS\Enums\ProductAccessType;
 use Modules\LMS\Enums\ProductItemType;
+use Modules\LMS\Enums\ProductStatus;
+use Modules\LMS\Enums\ProductType;
 use Modules\LMS\Exceptions\Business\ProductApplicationException;
 use Modules\LMS\Http\Filters\ProductsFilter;
 use Modules\LMS\Validators\Product\AddChapterValidator;
 use Modules\LMS\Validators\Product\AddItemValidator;
+use Modules\LMS\Validators\Product\UpdateProductValidator;
 use Modules\LMS\Validators\Product\UpdateOrdersValidator;
 
 
@@ -88,63 +94,21 @@ class ProductControllerController extends Controller
 
     public function save(Request $request)
     {
+        $addProductValidator = UpdateProductValidator::validateOrFail($request->all());
+        $productInfo = $addProductValidator->asDTO();
 
         try {
-            return Transaction::execute(function () use ($request) {
-                authorize(['manage_products']);
-                $product_info = ProductInfo::fromRequest($request);
-                $errors = $product_info->validate();
-                if (count($errors)) {
-                    $firstError = array_shift($errors);
-                    return ResponseFactory::json(['success' => false, 'message' => $firstError[0], 'errors' => $errors], 422);
-                }
-                if ($request->request->has('product_id')) {
-                    $product = Product::find(intval($request->request->get('product_id')));
-                    if (!$product)
-                        return ResponseFactory::json(['success' => false, 'message' => 'محصول مورد نظر وجود ندارد'], 404);
-
-                    $existProduct = Product::query()->where('id', '!=', $product->id)->where('slug', $product_info->get_slug())->first();
-                    if ($existProduct)
-                        throw CouldNotAddProduct::causeOfSlugIsNotUnique();
-                    $product->update([
-                        'type' => ProductType::from_string($product_info->get_product_type()),
-                        'title' => $product_info->get_title(),
-                        'slug' => $product_info->get_slug(),
-                        'starts_at' => $product_info->get_starts_at(),
-                        'sale_starts_at' => $product_info->get_sale_starts_at(),
-                        'access_type' => ProductAccessType::from_string($product_info->get_access_type()),
-                        'category_id' => $product_info->get_category_id(),
-                        'pre_reqs' => $product_info->get_pre_reqs(),
-                        'tags' => $product_info->get_tags(),
-                        'gift_products' => $product_info->get_gift_products(),
-                        'estimated_time' => $product_info->get_estimated_time(),
-                        'teacher_id' => $product_info->get_teacher_id(),
-                        'teacher_share' => $product_info->get_teacher_share(),
-                        'teacher2_id' => $product_info->get_teacher2_id(),
-                        'teacher2_share' => $product_info->get_teacher2_share(),
-                        'teacher3_id' => $product_info->get_teacher3_id(),
-                        'teacher3_share' => $product_info->get_teacher3_share(),
-                        'banner_url' => $product_info->get_banner_file(),
-                        'catalogue_url' => $product_info->get_catalogue_file(),
-                        'price' => $product_info->get_price(),
-                        'status' => ProductStatus::from_string($product_info->get_status()),
-                        'demo_items' => $product_info->get_demo_items(),
-                        'is_on_sale' => $product_info->get_is_on_sale(),
-                        'interviewer_ids' => $product_info->get_interviewer_ids(),
-                        'requires_crm' => $product_info->get_requires_crm(),
-                    ]);
+            return DB::transaction(function () use ($productInfo, $request) {
+                if (!$request->has('product_id')) {
+                    Product::forge($productInfo)->save();
                 } else {
-                    $product = Product::forge($product_info)->save();
+                    $this->updateProduct($request, $productInfo);
                 }
-                return ResponseFactory::json(['success' => true, 'message' => 'با موفقیت انجام شد']);
+
+                return JsonResponse::success('با موفقیت انجام شد');
             });
         } catch (\Exception $exception) {
-            capture_exception($exception);
-            return ResponseFactory::json([
-                'success' => false,
-                'message' => $exception->getMessage(),
-                'message_en' => $exception->getMessage()
-            ], 500);
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
     }
 
@@ -312,5 +276,46 @@ class ProductControllerController extends Controller
                 }
             }
         }
+    }
+
+    private function updateProduct(Request $request, UpdateProductDTO $productInfo)
+    {
+        $product = Product::find($request->get('product_id'));
+        if (!$product) {
+            throw ProductApplicationException::couldNotFindProduct();
+        }
+
+        $existProduct = Product::where('id', '!=', $product->id)->where('slug', $productInfo->getSlug())->first();
+        if ($existProduct) {
+            throw ProductApplicationException::theProductSlugMustBeUnique();
+        }
+
+        $product->update([
+            'type' => ProductType::from($productInfo->getProductType()),
+            'title' => $productInfo->getTitle(),
+            'slug' => $productInfo->getSlug(),
+            'starts_at' => $productInfo->getStartsAt(),
+            'sale_starts_at' => $productInfo->getSaleStartsAt(),
+            'access_type' => ProductAccessType::from($productInfo->getAccessType()),
+            'category_id' => $productInfo->getCategoryId(),
+            'pre_reqs' => $productInfo->getPreReqs(),
+            'tags' => $productInfo->getTags(),
+            'gift_products' => $productInfo->getGiftProducts(),
+            'estimated_time' => $productInfo->getEstimatedTime(),
+//                        'teacher_id' => $productInfo->getTeacher1Id(),
+//                        'teacher_share' => $productInfo->get_teacher_share(),
+//                        'teacher2_id' => $productInfo->get_teacher2_id(),
+//                        'teacher2_share' => $productInfo->get_teacher2_share(),
+//                        'teacher3_id' => $productInfo->get_teacher3_id(),
+//                        'teacher3_share' => $productInfo->get_teacher3_share(),
+            'banner_url' => $productInfo->getBannerFile(),
+            'catalogue_url' => $productInfo->getCatalogueFile(),
+            'price' => $productInfo->getPrice(),
+            'status' => ProductStatus::from($productInfo->getStatus()),
+            'demo_items' => $productInfo->getDemoItems(),
+            'is_on_sale' => $productInfo->getIsOnSale(),
+            'interviewer_ids' => $productInfo->getInterviewerIds(),
+            'requires_crm' => $productInfo->getRequiresCrm(),
+        ]);
     }
 }

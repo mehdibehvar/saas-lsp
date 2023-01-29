@@ -9,10 +9,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use Illuminate\Support\Carbon;
+use Modules\LMS\DTOs\UpdateProductDTO;
 use Modules\LMS\Enums\ProductAccessType;
 use Modules\LMS\Enums\ProductItemType;
 use Modules\LMS\Enums\ProductStatus;
 use Modules\LMS\Enums\ProductType;
+use Modules\LMS\Exceptions\Business\ProductApplicationException;
 
 /**
  * @property int id
@@ -62,46 +64,48 @@ class Product extends Model
     protected $guarded = ['id'];
 
 
-    public static function forge(ProductInfo $product_info): Product
+    public static function forge(UpdateProductDTO $productDTO): Product
     {
-        $existProduct = self::query()->where('slug', $product_info->get_slug())->first();
+        $existProduct = self::query()->where('slug', $productDTO->getSlug())->first();
         if ($existProduct) {
-            throw CouldNotAddProduct::causeOfSlugIsNotUnique();
+            throw ProductApplicationException::theProductSlugMustBeUnique();
         }
         $product = new Product([
-            'type' => ProductType::from_string($product_info->get_product_type()),
-            'title' => $product_info->get_title(),
-            'slug' => $product_info->get_slug(),
-            'starts_at' => $product_info->get_starts_at(),
-            'sale_starts_at' => $product_info->get_sale_starts_at(),
-            'access_type' => ProductAccessType::from_string($product_info->get_access_type()),
-            'category_id' => $product_info->get_category_id(),
-            'pre_reqs' => $product_info->get_pre_reqs(),
-            'tags' => $product_info->get_tags(),
-            'gift_products' => $product_info->get_gift_products(),
-            'estimated_time' => $product_info->get_estimated_time(),
-            'teacher_id' => $product_info->get_teacher_id(),
-            'teacher_share' => $product_info->get_teacher_share(),
-            'teacher2_id' => $product_info->get_teacher2_id(),
-            'teacher2_share' => $product_info->get_teacher2_share(),
-            'teacher3_id' => $product_info->get_teacher3_id(),
-            'teacher3_share' => $product_info->get_teacher3_share(),
-            'price' => $product_info->get_price(),
-            'banner_file' => $product_info->get_banner_file(),
-            'catalogue_file' => $product_info->get_catalogue_file(),
-            'status' => ProductStatus::from_string($product_info->get_status()),
-            'prepayment' => $product_info->get_prepayment(),
-            'installment_count' => $product_info->get_installment_count(),
-            'demo_items' => $product_info->get_demo_items(),
-            'created_by' => UserService::user()->id,
-            'is_on_sale' => $product_info->get_is_on_sale(),
-            'interviewer_ids' => $product_info->get_interviewer_ids(),
-            'requires_crm' => $product_info->get_requires_crm(),
+            'type' => ProductType::from($productDTO->getProductType()),
+            'title' => $productDTO->getTitle(),
+            'slug' => $productDTO->getSlug(),
+            'starts_at' => $productDTO->getStartsAt(),
+            'sale_starts_at' => $productDTO->getSaleStartsAt(),
+            'access_type' => ProductAccessType::from($productDTO->getAccessType()),
+            'category_id' => $productDTO->getCategoryId(),
+            'pre_reqs' => $productDTO->getPreReqs(),
+            'tags' => $productDTO->getTags(),
+            'gift_products' => $productDTO->getGiftProducts(),
+            'estimated_time' => $productDTO->getEstimatedTime(),
+//            'teacher_id' => $productDTO->getTeacher1Id(),
+//            'teacher_share' => $productDTO->getTeacher1Share(),
+//            'teacher2_id' => $productDTO->getTeacher2Id(),
+//            'teacher2_share' => $productDTO->getTeacher2Share(),
+//            'teacher3_id' => $productDTO->getTeacher3Id(),
+//            'teacher3_share' => $productDTO->getTeacher3Share(),
+            'price' => $productDTO->getPrice(),
+            'banner_file' => $productDTO->getBannerFile(),
+            'catalogue_file' => $productDTO->getCatalogueFile(),
+            'status' => ProductStatus::from($productDTO->getStatus()),
+            'prepayment' => $productDTO->getPrepayment(),
+            'installment_count' => $productDTO->getInstallmentCount(),
+            'demo_items' => $productDTO->getDemoItems(),
+            'created_by' => UserService::userId(),
+            'is_on_sale' => $productDTO->getIsOnSale(),
+            'interviewer_ids' => $productDTO->getInterviewerIds(),
+            'requires_crm' => $productDTO->getRequiresCrm(),
         ]);
+
         $product->causes('product.created', [
             'product' => $product,
-            'is_protected' => $product_info->get_is_protected()
+            'is_protected' => $productDTO->isProtected()
         ]);
+
         return $product;
     }
 

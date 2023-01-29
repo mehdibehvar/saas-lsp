@@ -6,6 +6,7 @@ class ProductApplicationException extends \Exception
 {
     private const COULD_ONT_FOUND_PRODUCT = 'محصول پیدا نشد';
     private const COULD_NOT_ACCESS_PRODUCT_ITEM_CAUSE_OF_PRODUCT_DOES_NOT_HAVE_ANY_ITEM = 'دوره آیتمی ندارد';
+    private const THE_PRODUCT_SLUG_MUST_BE_UNIQUE = 'slug محصول باید یکتا باید';
 
     public static function couldNotAddProduct(): self
     {
@@ -15,6 +16,11 @@ class ProductApplicationException extends \Exception
     public static function couldNotFindProduct(): self
     {
         return new self(self::COULD_ONT_FOUND_PRODUCT);
+    }
+
+    public static function theProductSlugMustBeUnique(): self
+    {
+        return new self(self::THE_PRODUCT_SLUG_MUST_BE_UNIQUE);
     }
 
     public static function couldNotFindProductItem(): self
