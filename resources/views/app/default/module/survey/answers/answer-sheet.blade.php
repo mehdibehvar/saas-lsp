@@ -3,8 +3,12 @@
 @section('content')
     <div class="dash-content">
         <section>
-            <div class="header">
-                <span class="title">لیست سوالات و پاسخ ها :</span>
+            <div class="header p-0 card-info sticky-header">
+                <div class="item active">
+                    <div class="text">
+                        <span class="title">{{ 'پاسخنامه '.FAKER('full_name').' برای '.FAKER('quiz') }}</span>
+                    </div>
+                </div>
             </div>
             <div class="content padding-x">
                 <h3 class="question fw-700 fs-20 mt-4 mb-3 pt-3">
@@ -14,18 +18,18 @@
                 <h3 class="question fw-700 fs-20 mt-4 mb-3 pt-3">
                     {{ PERSIAN_NUMBER(2).') '. 'در مورد خودت بیشتر بنویس' }}
                 </h3>
-                <div class="editor" name="description"></div>
+                <p class="t-text">{!! FAKER('comment') !!}</p>
                 <h3 class="question fw-700 fs-20 mt-4 mb-3 pt-3">
                     {{ PERSIAN_NUMBER(3).') '. 'به چه حوزه‌ای علاقه مندی ؟' }}
                 </h3>
-                <div>
-                    <label class="ms-4">
+                <div class="d-flex flex-column gap-2">
+                    <label>
                         <input type="radio"> فرانت‌اند
                     </label>
-                    <label class="ms-4">
+                    <label>
                         <input type="radio"> بک‌اند
                     </label>
-                    <label class="ms-4">
+                    <label>
                         <input type="radio"> طراحی رابط کاربری
                     </label>
                 </div>
@@ -34,13 +38,13 @@
         <section class="sm parent">
             <section>
                 <div class="header">
-                    <span class="title"><img class="avatar lg ms-2" style="z-index: 10" src="<?= app_asset_url('img/demo/avatar').'/'.FAKER('avatar') ?>"> {{ 'اطلاعات پاسخنامه '.FAKER('full_name') }}</span>
+                    <span class="title">اطلاعات آزمون</span>
                 </div>
                 <div class="content">
                     <div class="list inline p-sm">
                     <span>
                         <i class="si-list-ordered-r"></i>
-                        تعداد
+                        تعداد سوالات
                         <span class="info">{{ PERSIAN_NUMBER(rand(1,50)) }}</span>
                     </span>
                         <span>
@@ -65,11 +69,11 @@
                     <span class="title">کاندیداهای پیشنهادی :</span>
                 </div>
                 <div class="content">
-                    <div class="list hoverable-list p-xs t-sm scrollable" style="max-height: 250px;">
+                    <div class="list hoverable-list p-xs inline t-sm" style="max-height: 250px;">
                         @for($i=0;$i<=rand(3,6);$i++)
                             <label>
-                                <input type="checkbox" name="" value="1" checked="checked">
-                                <span class="fw-700">{{ FAKER('course') }}</span>
+                                <span class="d-flex align-items-center gap-2 truncate {{ $i<=2 ? 'text-primary fw-600' : 'text-secondary-50' }}"><i class="{{FAKER('course_icon')}}"></i>{{ FAKER('course') }}</span>
+                                <small class="info gap-1 {{ $i<=2 ? 'text-primary' : 'text-secondary-50' }}"><span class="position-relative top-pos-2">{{ PERSIAN_NUMBER(rand(40,200)) }}</span><i class="si-star"></i></small>
                             </label>
                         @endfor
                     </div>
