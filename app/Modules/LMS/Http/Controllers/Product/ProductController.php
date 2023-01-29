@@ -31,7 +31,6 @@ use Modules\LMS\Validators\Product\AddItemValidator;
 use Modules\LMS\Validators\Product\UpdateProductValidator;
 use Modules\LMS\Validators\Product\UpdateOrdersValidator;
 
-
 class ProductController extends Controller
 {
     public function list(Request $request)
@@ -227,7 +226,6 @@ class ProductController extends Controller
     {
         try {
             $product->remove();
-
         } catch (\Exception $exception) {
             return JsonResponse::forbidden($exception->getMessage());
         }
@@ -278,7 +276,7 @@ class ProductController extends Controller
                 'isIndexProduct' => $isIndexProduct,
             ]);
 
-            return WebResponse::appView("app.product.screen.course.index", compact('productScreenDTO'));
+            return WebResponse::appView('app.product.screen.course.index', compact('productScreenDTO'));
         } catch (\Exception $exception) {
             return WebResponse::appView('app.errors.access', ['errorMessage' => $exception->getMessage()]);
         }
@@ -340,47 +338,18 @@ class ProductController extends Controller
 
     private function addDefaultItemsIfItIsAssessment(Request $request, Product $product, ProductItem $chapter, $type)
     {
-        $certificationItems = [
-            0 => [
-                'type' => ProductItemType::Intro->value,
-                'title' => 'معرفی',
-            ],
-            1 => [
-                'type' => ProductItemType::Quiz->value,
-                'title' => 'آزمون سطح ساده',
-            ],
-            2 => [
-                'type' => ProductItemType::Quiz->value,
-                'title' => 'آزمون سطح متوسط',
-            ],
-            3 => [
-                'type' => ProductItemType::Quiz->value,
-                'title' => 'آزمون سطح سخت',
-            ],
-            4 => [
-                'type' => ProductItemType::Quiz->value,
-                'title' => 'آزمون سطح چالشی',
-            ],
-            5 => [
-                'type' => ProductItemType::Kata->value,
-                'title' => 'کاتا سطح چالشی',
-            ],
-            6 => [
-                'type' => ProductItemType::Interview->value,
-                'title' => 'مصاحبه',
-            ],
-        ];
+        $certificationItems = ProductItemType::certificationDefaultItems();
 
-        if (in_array($type, [ProductItemType::ASSESSMENT(), ProductItemType::CONTEST()])) {
-            $request->request->add(['course_id' => $product->id]);
+        if (in_array($type, [ProductItemType::Assessment, ProductItemType::Contest])) {
+            $request->add(['course_id' => $product->id]);
             foreach ($certificationItems as $order => $item) {
                 if ($item['type'] == 'quiz') {
-                    if (in_array($item['type'] . $order, $request->request->get('certificationItems'))) {
-                        $request->request->add(['type' => $item['type'], 'title' => $item['title'], 'chapter_id' => $chapter->id]);
+                    if (in_array($item['type'] . $order, $request->get('certificationItems'))) {
+                        $request->add(['type' => $item['type'], 'title' => $item['title'], 'chapter_id' => $chapter->id]);
                         $this->addItem($request);
                     }
                 } else {
-                    if (in_array($item['type'], $request->request->get('certificationItems'))) {
+                    if (in_array($item['type'], $request->get('certificationItems'))) {
                         $request->request->add(['type' => $item['type'], 'title' => $item['title'], 'chapter_id' => $chapter->id]);
                         $this->addItem($request);
                     }
