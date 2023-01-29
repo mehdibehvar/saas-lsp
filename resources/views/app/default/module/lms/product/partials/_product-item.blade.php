@@ -21,8 +21,8 @@
 
         <?=rand(1,50)%2==0 ? '<span class="title text-success d-none d-md-inline-flex">تکمیل شده</span>' : '<span class="title text-secondary-70 d-none d-md-inline-flex">در حال آماده سازی</span>' ?>
         <a target="_blank" href="" class="row-icon btn-circle sm si-eye"></a>
-        <a target="_blank" href="{{ route('lms-product-payment-plans', rand(1,100)) }}" class="row-icon btn-circle sm si-dollar-circle"></a>
-        <a target="_blank" href="{{ route('lms-product-edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
-        <a target="_blank" href="{{ route('lms-product-editor', rand(1,100)) }}" class="row-icon btn-circle sm si-fat-rows"></a>
+        <a target="_blank" href="{{ route('lms.product.payment.plans', $product->slug) }}" class="row-icon btn-circle sm si-dollar-circle"></a>
+        <a target="_blank" href="{{ route('lms.product.edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
+        <a target="_blank" href="{{ route('lms.product.editor', rand(1,100)) }}" class="row-icon btn-circle sm si-fat-rows"></a>
     </div>
 </div>

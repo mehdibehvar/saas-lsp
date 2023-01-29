@@ -3,23 +3,19 @@
 use Illuminate\Support\Facades\Route;
 use Modules\LMS\Http\Controllers\Review\ReviewController;
 use Modules\LMS\Http\Controllers\Note\NoteController;
+use Modules\LMS\Http\Controllers\Product\ProductController;
 
 Route::prefix('lms/product')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.lms.product.list');
-    })->name('lms.product.list');
-    Route::get('add', function () {
-        return app_view('module.lms.product.form-add-edit');
-    })->name('lms-product-add');
-    Route::get('{id}/edit', function () {
-        return app_view('module.lms.product.form-add-edit');
-    })->name('lms-product-edit');
-    Route::get('{id}/editor', function () {
-        return app_view('module.lms.product.product-editor');
-    })->name('lms-product-editor');
+    Route::get('list', [ProductController::class, 'list'])->name('lms.product.list');
+    Route::get('add', [ProductController::class, 'add'])->name('lms.product.add');
+    Route::post('save', [ProductController::class, 'save'])->name('lms.product.save');
+    Route::get('{id}/edit', [ProductController::class, 'edit'])->name('lms.product.edit');
+    Route::get('{id}/editor', [ProductController::class, 'productItemsEditor'])->name('lms.product.editor');
     Route::get('{id}/payment_plans', function () {
         return app_view('module.lms.product.product-payment-plans');
-    })->name('lms-product-payment-plans');
+    })->name('lms.product.payment.plans');
+    Route::put('orders', [ProductController::class, 'updateOrders'])->name('lms.product.orders.update');
+    Route::post('chapter', [ProductController::class, 'addChapter'])->name('lms.product.chapter.add');
 });
 
 Route::prefix('lms/enrollment')->group(function () {
@@ -82,6 +78,18 @@ Route::prefix('lms')->group(function () {
     Route::get('setting', function () {
         return app_view('module.lms.setting');
     })->name('lms-setting');
+});
+
+Route::prefix('lms/career-path')->group(function () {
+    Route::get('list', function () {
+        return app_view('module.lms.career-path.list');
+    })->name('lms.career.path.list');
+    Route::get('add', function () {
+        return app_view('module.lms.career-path.add-form');
+    })->name('lms.career.path.add');
+    Route::get('{id}/edit', function () {
+        return app_view('module.lms.career-path.add-form');
+    })->name('lms.career.path.edit');
 });
 
 
@@ -149,15 +157,3 @@ Router::get('app/api/users',[UsersController::class,'usersList']);
 
 
 Router::get('app/api/leads',[LeadController::class,'list']);*/
-
-Route::prefix('lms/career-path')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.lms.career-path.list');
-    })->name('lms.career.path.list');
-    Route::get('add', function () {
-        return app_view('module.lms.career-path.add-form');
-    })->name('lms.career.path.add');
-    Route::get('{id}/edit', function () {
-        return app_view('module.lms.career-path.add-form');
-    })->name('lms.career.path.edit');
-});

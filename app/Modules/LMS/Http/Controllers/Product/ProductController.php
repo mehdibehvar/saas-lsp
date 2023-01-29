@@ -42,7 +42,7 @@ class ProductController extends Controller
             ->orderBy('created_at', 'desc')
             ->paginate($request->query->get('page_size') ?? 10);
 
-        return WebResponse::appView('app.product.all-products', compact('products'));
+        return WebResponse::appView('module.lms.product.list', compact('products'));
     }
 
     public function plans(Request $request, Product $product)
@@ -119,7 +119,7 @@ class ProductController extends Controller
         }
     }
 
-    public function productItemsEditor(Request $request, string $slug)
+    public function productItemsEditor(Request $request, $slug)
     {
         $product = Product::with('items')->whereSlug($slug)->first();
         if (!$product) {
@@ -127,7 +127,6 @@ class ProductController extends Controller
         }
 
         return WebResponse::appView('app.product.editor.course', compact('product'));
-
     }
 
     public function addChapter(Request $request, $slug)
@@ -370,6 +369,7 @@ class ProductController extends Controller
             throw ProductApplicationException::theProductSlugMustBeUnique();
         }
 
+        //TODO: Add teachers
         $product->update([
             'type' => ProductType::from($productInfo->getProductType()),
             'title' => $productInfo->getTitle(),
@@ -382,12 +382,6 @@ class ProductController extends Controller
             'tags' => $productInfo->getTags(),
             'gift_products' => $productInfo->getGiftProducts(),
             'estimated_time' => $productInfo->getEstimatedTime(),
-//                        'teacher_id' => $productInfo->getTeacher1Id(),
-//                        'teacher_share' => $productInfo->get_teacher_share(),
-//                        'teacher2_id' => $productInfo->get_teacher2_id(),
-//                        'teacher2_share' => $productInfo->get_teacher2_share(),
-//                        'teacher3_id' => $productInfo->get_teacher3_id(),
-//                        'teacher3_share' => $productInfo->get_teacher3_share(),
             'banner_url' => $productInfo->getBannerFile(),
             'catalogue_url' => $productInfo->getCatalogueFile(),
             'price' => $productInfo->getPrice(),

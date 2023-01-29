@@ -66,10 +66,11 @@ class Product extends Model
 
     public static function forge(UpdateProductDTO $productDTO): Product
     {
-        $existProduct = self::query()->where('slug', $productDTO->getSlug())->first();
+        $existProduct = self::where('slug', $productDTO->getSlug())->first();
         if ($existProduct) {
             throw ProductApplicationException::theProductSlugMustBeUnique();
         }
+        //TODO: Add teachers
         $product = new Product([
             'type' => ProductType::from($productDTO->getProductType()),
             'title' => $productDTO->getTitle(),
@@ -82,12 +83,6 @@ class Product extends Model
             'tags' => $productDTO->getTags(),
             'gift_products' => $productDTO->getGiftProducts(),
             'estimated_time' => $productDTO->getEstimatedTime(),
-//            'teacher_id' => $productDTO->getTeacher1Id(),
-//            'teacher_share' => $productDTO->getTeacher1Share(),
-//            'teacher2_id' => $productDTO->getTeacher2Id(),
-//            'teacher2_share' => $productDTO->getTeacher2Share(),
-//            'teacher3_id' => $productDTO->getTeacher3Id(),
-//            'teacher3_share' => $productDTO->getTeacher3Share(),
             'price' => $productDTO->getPrice(),
             'banner_file' => $productDTO->getBannerFile(),
             'catalogue_file' => $productDTO->getCatalogueFile(),
@@ -140,7 +135,7 @@ class Product extends Model
     public function remove()
     {
         if ($this->enrollments->count() > 0) {
-            throw CouldNotRemoveProduct::causeOf("این محصول به دلیل داشتن اشتراک های فعال، قابل حذف نمی باشد");
+            ProductApplicationException::couldNotDeleteProductBecauseOfActiveShare();
         }
         $this->delete();
     }
