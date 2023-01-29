@@ -15,7 +15,7 @@
                 <form class="ajax-form" method="post" action="{{ route('core.setting.update') }}">
                     @csrf
                     @foreach($settings as $subModuleName => $subModuleSettings)
-                        <div class="line-separator first">{{ $subModuleName }}</div>
+                        <div class="line-separator @if($loop->first) first @endif ">{{ $subModuleName }}</div>
                         @foreach($subModuleSettings as $setting)
                             <div class="row mb-3 align-items-center">
                                 <div class="col-sm-4">
@@ -79,6 +79,8 @@
                                 @if($setting->type == 'boolean')
                                     <div class="col-sm-8">
                                         <label class="ms-3 @if($setting->settingPayload?->is_ltr) ltr @endif">
+                                            <input type="hidden" name="{{ $setting->key }}" value="0"
+                                                   @if($setting->value) checked="checked" @endif>
                                             <input class="switch" type="checkbox" name="{{ $setting->key }}"
                                                    value="{{ $setting->value }}"
                                                    @if($setting->value) checked="checked" @endif>

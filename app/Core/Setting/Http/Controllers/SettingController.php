@@ -22,6 +22,9 @@ class SettingController extends Controller
 
     public function update(Request $request)
     {
-        dd($request->all());
+        foreach ($request->all() as $key => $value) {
+            Setting::where('key', $key)->update(['value' => $value]);
+        }
+        return WebResponse::redirectWithParameter('core.setting', ['module' => 'cms']);
     }
 }
