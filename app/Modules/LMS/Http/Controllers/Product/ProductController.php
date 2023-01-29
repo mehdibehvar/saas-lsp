@@ -47,17 +47,17 @@ class ProductController extends Controller
 
     public function plans(Request $request, Product $product)
     {
-        return WebResponse::appView('app.product.forms.payment-plans', compact('product'));
+        return WebResponse::appView('module.lms.product.forms.payment-plans', compact('product'));
     }
 
     public function add(Request $request)
     {
-        return WebResponse::appView('app.product.forms.product');
+        return WebResponse::appView('module.lms.product.forms.product');
     }
 
     public function edit(Request $request, Product $product)
     {
-        return WebResponse::appView('app.product.forms.product', compact('product'));
+        return WebResponse::appView('module.lms.product.form-add-edit', compact('product'));
     }
 
     public function importChapters(Request $request, Product $product)
@@ -126,7 +126,7 @@ class ProductController extends Controller
             throw ProductApplicationException::couldNotFindProduct();
         }
 
-        return WebResponse::appView('app.product.editor.course', compact('product'));
+        return WebResponse::appView('module.lms.product.product-editor', compact('product'));
     }
 
     public function addChapter(Request $request, $slug)
@@ -213,7 +213,7 @@ class ProductController extends Controller
         $product->items()->save($productItem);
         Enrollment::updateMainItemsCount($product);
 
-        return JsonResponse::success('با موفقیت اضافه شد', [
+        return JsonResponse::success('با موفقیت اضافه شد',[
             'id' => $productItem->id,
             'title' => $productItem->title,
             'description' => $productItem->description,
@@ -275,9 +275,9 @@ class ProductController extends Controller
                 'isIndexProduct' => $isIndexProduct,
             ]);
 
-            return WebResponse::appView('app.product.screen.course.index', compact('productScreenDTO'));
+            return WebResponse::appView('module.lms.product.screen.course.index', compact('productScreenDTO'));
         } catch (\Exception $exception) {
-            return WebResponse::appView('app.errors.access', ['errorMessage' => $exception->getMessage()]);
+            return WebResponse::appView('module.lms.errors.access', ['errorMessage' => $exception->getMessage()]);
         }
     }
 
@@ -289,7 +289,7 @@ class ProductController extends Controller
             $kata->answer(UserService::user())->save();
         }
         $answer = $kata->answerForUser(UserService::userId());
-        return WebResponse::appView('app.assessment.kata.screen', compact('productItem', 'kata', 'answer'));
+        return WebResponse::appView('module.lms.assessment.kata.screen', compact('productItem', 'kata', 'answer'));
     }
 
     private function checkVideoScreenConditions(string $slug, string $clientIp, ProductItem $productItem = null): array

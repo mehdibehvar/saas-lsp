@@ -3,13 +3,16 @@
 namespace Modules\LMS\Entities\Product;
 
 use App\Core\User\Facades\UserService;
+use App\Utilities\Lang;
 use Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use Illuminate\Support\Carbon;
 use Modules\LMS\DTOs\UpdateProductDTO;
+use Modules\LMS\Entities\Enrollment\Enrollment;
 use Modules\LMS\Enums\ProductAccessType;
 use Modules\LMS\Enums\ProductItemType;
 use Modules\LMS\Enums\ProductStatus;
@@ -62,7 +65,6 @@ class Product extends Model
     ];
     protected $dates = ['starts_at', 'sale_starts_at'];
     protected $guarded = ['id'];
-
 
     public static function forge(UpdateProductDTO $productDTO): Product
     {
@@ -120,7 +122,6 @@ class Product extends Model
             ->first();
     }
 
-
     /*Functions*/
     public function scopeCourses($query)
     {
@@ -130,6 +131,13 @@ class Product extends Model
     public function scopeNotDraft($query)
     {
         return $query->where('status', '!=', ProductStatus::Draft);
+    }
+
+    public function mainTeacher(): ?User
+    {
+        $teachers = $this->getTeachersAttribute();
+
+        return User::find(array_key_first($teachers));
     }
 
     public function remove()
@@ -207,7 +215,7 @@ class Product extends Model
         return $this->items()->nonChapter()->published()->get()->count() > 0;
     }
 
-    public function organized_chapters()
+    public function organizedChapters()
     {
         $all_items = $this->items->where('deleted_at', null)->sortBy('order');
         $chaper_items = $all_items->whereIn('type', [ProductItemType::Chapter, ProductItemType::Heading]);
@@ -254,7 +262,7 @@ class Product extends Model
     }
 
     /*Accessors*/
-    public function items_count(string $itemType)
+    public function itemsCount(string $itemType)
     {
         // TODO: cache results
         $product_item_types = $this->items->groupBy(function ($item, $key) {
@@ -299,7 +307,7 @@ class Product extends Model
         if (Validation::is_valid_url($this->banner_url)) {
             return $this->banner_url;
         } else {
-            return ASSETS_URL . 'pics/video-sample-cover-3.png';
+            return front_asset_url('pics/video-sample-cover-3.png');
         }
     }
 
@@ -381,9 +389,14 @@ class Product extends Model
         return strtok($this->title, '(');
     }
 
-    public function getCountEnrollmentsAttribute(): int
+    public function getEnrollmentsCountAttribute(): int
     {
         return Enrollment::where('product_id', $this->id)->whereNull('refunded_at')->count();
+    }
+
+    public function getEnrollmentsCountInPersianAttribute(): string
+    {
+        return Lang::toPersian(number_format($this->getEnrollmentsCountAttribute()));
     }
 
     public function getIsProtectedAttribute(): bool
@@ -409,6 +422,11 @@ class Product extends Model
     public function getTeachersAttribute(): array
     {
         return json_decode($this->attributes['teachers'] ?? '', true) ?? [];
+    }
+
+    public function getMainPriceInPersianAttribute(): string
+    {
+        return Lang::toPersian(number_format($this->price));
     }
 
     /*Relations*/
