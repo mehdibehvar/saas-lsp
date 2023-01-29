@@ -10,17 +10,17 @@ use Illuminate\Support\Carbon;
 use Modules\BPM\Enums\EntranceChannelType;
 
 /**
- * @property-read int $id
- * @property-read int $creator_id
- * @property-read int $bpm_task_id
- * @property-read int $type
- * @property-read string $result
- * @property-read int $current_workflow_state
- * @property-read int $next_workflow_state
- * @property-read Carbon $next_action_date
- * @property-read array $meta
- * @property-read Carbon $updated_at
- * @property-read Carbon $created_at
+ * @property int $id
+ * @property int $creator_id
+ * @property int $bpm_task_id
+ * @property int $type
+ * @property string $result
+ * @property int $current_workflow_state
+ * @property int $next_workflow_state
+ * @property Carbon $next_action_date
+ * @property array $meta
+ * @property Carbon $updated_at
+ * @property Carbon $created_at
  * */
 class SubTask extends Model
 {
