@@ -5029,11 +5029,16 @@ progress {
 .bg-transparent {
   background-color: transparent !important; }
 
-.sticky-top {
+.sticky-top, .sticky-bottom {
   position: -webkit-sticky;
   position: sticky;
-  top: 0;
   z-index: 1020; }
+
+.sticky-top {
+  top: 0; }
+
+.sticky-bottom {
+  bottom: 0; }
 
 .position-absolute {
   position: absolute !important; }

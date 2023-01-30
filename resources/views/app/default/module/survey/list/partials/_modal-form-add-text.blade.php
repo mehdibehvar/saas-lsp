@@ -2,8 +2,8 @@
     <div class="card p-0">
         <div class="row flex-row px-0 mx-0">
             <div class="col-lg-3 px-0">
-                <div class="card survey-modal-sidebar">
-                    <div class="header bg-white">
+                <div class="card survey-modal-sidebar pb-0">
+                    <div class="header sticky-top bg-white">
                         <button class="justify-content-start ms-4">
                             <i class="square me-neg-8 si-chart-bar-r" style="background: #89f5e1"></i>
                             <span class="position-relative top-pos-2 me-1">۱</span>
@@ -277,7 +277,7 @@
                             <input type="checkbox" class="switch">
                         </label>
                     </div>
-                    <div class="footer">
+                    <div class="header sticky-bottom bg-white">
                         <button class="btn-primary px-5 me-auto">ذخیره</button>
                     </div>
                 </div>
