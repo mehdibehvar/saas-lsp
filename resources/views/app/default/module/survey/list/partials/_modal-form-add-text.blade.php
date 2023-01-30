@@ -278,7 +278,8 @@
                         </label>
                     </div>
                     <div class="header sticky-bottom bg-white">
-                        <button class="btn-primary px-5 me-auto">ذخیره</button>
+                        <button class="btn-primary-light px-4 me-auto">انصراف</button>
+                        <button class="btn-primary px-4">ذخیره</button>
                     </div>
                 </div>
             </div>
