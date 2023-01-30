@@ -8,7 +8,7 @@ use Modules\LMS\Enums\ProductAccessType;
 use Modules\LMS\Enums\ProductStatus;
 use Modules\LMS\Enums\ProductType;
 
-class UpdateProductValidator extends EntityValidator
+class UpdateOrCreateProductValidator extends EntityValidator
 {
     public function rules(): array
     {
@@ -34,8 +34,7 @@ class UpdateProductValidator extends EntityValidator
             'is_on_sale' => 'nullable|boolean',
             'interviewer_ids' => 'nullable|array',
             'requires_crm' => 'nullable|boolean',
-            'teacher1_id' => 'required',
-            'teacher1_share' => 'required|integer|min:0',
+            'teachers' => 'required|array',
         ];
     }
 

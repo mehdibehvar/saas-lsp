@@ -66,13 +66,13 @@ class Product extends Model
     protected $dates = ['starts_at', 'sale_starts_at'];
     protected $guarded = ['id'];
 
-    public static function forge(UpdateProductDTO $productDTO): Product
+    public static function new(UpdateProductDTO $productDTO): Product
     {
         $existProduct = self::where('slug', $productDTO->getSlug())->first();
         if ($existProduct) {
             throw ProductApplicationException::theProductSlugMustBeUnique();
         }
-        //TODO: Add teachers
+
         return new Product([
             'type' => ProductType::from($productDTO->getProductType()),
             'title' => $productDTO->getTitle(),
@@ -96,6 +96,7 @@ class Product extends Model
             'is_on_sale' => $productDTO->getIsOnSale(),
             'interviewer_ids' => $productDTO->getInterviewerIds(),
             'requires_crm' => $productDTO->getRequiresCrm(),
+            'teachers' => $productDTO->getTeachers(),
         ]);
     }
 

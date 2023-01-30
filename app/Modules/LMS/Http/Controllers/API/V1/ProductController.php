@@ -17,13 +17,13 @@ use Modules\LMS\Enums\ProductStatus;
 use Modules\LMS\Enums\ProductType;
 use Modules\LMS\Exceptions\Business\ProductApplicationException;
 use Modules\LMS\Http\Filters\ChaptersFilter;
-use Modules\LMS\Validators\Product\UpdateProductValidator;
+use Modules\LMS\Validators\Product\UpdateOrCreateProductValidator;
 
 class ProductController extends Controller
 {
     public function save(Request $request)
     {
-        $addProductValidator = UpdateProductValidator::fromRequest($request->all());
+        $addProductValidator = UpdateOrCreateProductValidator::fromRequest($request->all());
         if ($addProductValidator->hasErrors() or $addProductValidator->hasCustomError()) {
             return JsonResponse::unprocessableEntity('', $addProductValidator->errors());
         }
@@ -33,7 +33,7 @@ class ProductController extends Controller
         try {
             return DB::transaction(function () use ($productInfo, $request) {
                 if (!$request->has('product_id')) {
-                    Product::forge($productInfo)->save();
+                    Product::new($productInfo)->save();
                 } else {
                     $this->updateProduct($request, $productInfo);
                 }
@@ -127,7 +127,6 @@ class ProductController extends Controller
             throw ProductApplicationException::theProductSlugMustBeUnique();
         }
 
-        //TODO: Add teachers
         $product->update([
             'type' => ProductType::from($productInfo->getProductType()),
             'title' => $productInfo->getTitle(),
@@ -148,6 +147,7 @@ class ProductController extends Controller
             'is_on_sale' => $productInfo->getIsOnSale(),
             'interviewer_ids' => $productInfo->getInterviewerIds(),
             'requires_crm' => $productInfo->getRequiresCrm(),
+            'teachers' => $productInfo->getTeachers(),
         ]);
     }
 }

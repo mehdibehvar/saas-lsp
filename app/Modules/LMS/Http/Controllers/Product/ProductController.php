@@ -28,7 +28,7 @@ use Modules\LMS\Http\Filters\ProductsFilter;
 use Modules\LMS\Services\EnrollmentWizard;
 use Modules\LMS\Validators\Product\AddChapterValidator;
 use Modules\LMS\Validators\Product\AddItemValidator;
-use Modules\LMS\Validators\Product\UpdateProductValidator;
+use Modules\LMS\Validators\Product\UpdateOrCreateProductValidator;
 use Modules\LMS\Validators\Product\UpdateOrdersValidator;
 
 class ProductController extends Controller

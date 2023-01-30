@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 
 class UpdateProductDTO
 {
+    private ?int $productId;
     private int $productType;
     private ?int $accessType;
     private string $title;
@@ -19,12 +20,7 @@ class UpdateProductDTO
     private array $giftProducts;
     private int $estimatedTime;
     private ?int $demoItems;
-    private int $teacher1Id;
-    private int $teacher1Share;
-    private ?int $teacher2Id;
-    private ?int $teacher2Share;
-    private ?int $teacher3Id;
-    private ?int $teacher3Share;
+    private ?array $teachers;
     private int $price;
     private ?int $status;
     private string $bannerFile;
@@ -39,6 +35,7 @@ class UpdateProductDTO
     public static function fromRequest(array $data): self
     {
         $updateProduct = new self();
+        $updateProduct->productId = $data['product_id'] ?? null;
         $updateProduct->productType = $data['type'] ?? '';
         $updateProduct->title = $data['title'] ?? '';
         $updateProduct->slug = $data['slug'] ?? '';
@@ -51,12 +48,7 @@ class UpdateProductDTO
         $updateProduct->interviewerIds = $data['interviewer_ids'] ?? [];
         $updateProduct->giftProducts = $data['gift_products'] ?? [];
         $updateProduct->estimatedTime = $data['estimated_time'] ?? 0;
-        $updateProduct->teacher1Id = $data['teacher1_id'];
-        $updateProduct->teacher1Share = $data['teacher1_share'];
-        $updateProduct->teacher2Id = $data['teacher2_id'] ?? null;
-        $updateProduct->teacher2Share = $data['teacher2_share'] ?? null;
-        $updateProduct->teacher3Id = $data['teacher3_id'] ?? null;
-        $updateProduct->teacher3Share = $data['teacher3_share'] ?? null;
+        $updateProduct->teachers = $data['teachers'];
         $updateProduct->demoItems = $data['demo_items'] ?? 0;
         $updateProduct->bannerFile = $data['banner_file'] ?? '';
         $updateProduct->catalogueFile = $data['catalogue_file'] ?? '';
@@ -69,6 +61,11 @@ class UpdateProductDTO
         $updateProduct->isProtected = isset($data['is_protected']) ? 1 : 0;
 
         return $updateProduct;
+    }
+
+    public function getProductId(): ?int
+    {
+        return $this->productId;
     }
 
     public function getProductType(): int
@@ -131,34 +128,9 @@ class UpdateProductDTO
         return $this->demoItems;
     }
 
-    public function getTeacher1Id(): int
+    public function getTeachers(): array
     {
-        return $this->teacher1Id;
-    }
-
-    public function getTeacher1Share(): int
-    {
-        return $this->teacher1Share;
-    }
-
-    public function getTeacher2Id(): int
-    {
-        return $this->teacher2Id;
-    }
-
-    public function getTeacher2Share(): int
-    {
-        return $this->teacher2Share;
-    }
-
-    public function getTeacher3Id(): int
-    {
-        return $this->teacher3Id;
-    }
-
-    public function getTeacher3Share(): int
-    {
-        return $this->teacher3Share;
+        return $this->teachers;
     }
 
     public function getPrice(): int
