@@ -1,0 +1,27 @@
+.modal-survey{
+    > * {
+        height: calc(100vh - (var(--gutter) * 4));
+    }
+    .survey-modal-sidebar, .survey-modal-content {
+        height: calc(100vh - (var(--gutter) * 4));
+    }
+    .survey-modal-sidebar{
+        gap: 0;
+        overflow-y: scroll;
+        -ms-overflow-style: none;
+        /* IE and Edge */
+        scrollbar-width: none;
+        /* Firefox */
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+    .survey-modal-content{
+        display: -webkit-flex;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: calc(var(--gutter) * 1.5);
+    }
+}

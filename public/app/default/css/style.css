@@ -5079,6 +5079,9 @@ progress {
 .overflow-hidden {
   overflow: hidden !important; }
 
+.overflow-inherit {
+  overflow: inherit !important; }
+
 .overflow-x-auto {
   overflow-x: auto !important; }
 
@@ -10389,6 +10392,33 @@ a.badge {
       --bg: 236, 182, 105; }
     .card.text-pattern.success {
       --bg: 127, 203, 89; }
+  .card-form {
+    display: -webkit-flex;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--gutter) / 2);
+    padding: calc(var(--gutter) / 1.5) calc(var(--gutter) * 1.5);
+    border-bottom: solid 1px var(--secondary-10); }
+    .card-form > * {
+      width: 100%; }
+    .card-form > label, .card-form > label > .title {
+      display: -webkit-flex;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 30px;
+      gap: 8px; }
+    .card-form > label > .title {
+      min-width: fit-content;
+      padding-left: calc(var(--gutter) * 4); }
+    .card-form > .content {
+      padding-bottom: calc(var(--gutter) / 1.5);
+      display: -webkit-flex;
+      display: flex;
+      flex-direction: column;
+      gap: calc(var(--gutter) / 1.5); }
 
 .tab-content:not(.active) {
   display: none !important; }
@@ -11894,6 +11924,10 @@ table {
   font-size: 16px;
   line-height: 35px;
   font-weight: 420; }
+  .t-text.md {
+    font-size: 19px !important;
+    line-height: 40px;
+    --icon-size: 25px; }
 
 .replay {
   display: -webkit-flex;
@@ -12169,6 +12203,7 @@ table {
   background: var(--bg);
   color: white;
   z-index: 1000000000000000000;
+  font-family: var(--font);
   line-height: 26px;
   font-size: 15px;
   font-weight: 440;
@@ -12503,6 +12538,27 @@ table {
     transform: scale(1); } }
 .section-enrollment-screen .section-chapters {
   max-height: calc(100vh - (var(--navbar-height) + (var(--gutter)))); }
+
+.modal-survey > * {
+  height: calc(100vh - (var(--gutter) * 4)); }
+.modal-survey .survey-modal-sidebar, .modal-survey .survey-modal-content {
+  height: calc(100vh - (var(--gutter) * 4)); }
+.modal-survey .survey-modal-sidebar {
+  gap: 0;
+  overflow-y: scroll;
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */ }
+  .modal-survey .survey-modal-sidebar::-webkit-scrollbar {
+    display: none; }
+.modal-survey .survey-modal-content {
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--gutter) * 1.5); }
 
 @media (max-width: 1199.98px) {
   .card-info.responsive-xl .item .text {
