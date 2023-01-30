@@ -311,19 +311,19 @@
                             <div class="w-100">
                                 <div class="card-checked simple mb-2">
                                     <div class="header">
-                                        <span class="title"><button class="btn-circle btn-primary-light xs pt-1 ms-2">۱</button>{{ FAKER('full_name') }}</span>
+                                        <span class="title"><button class="btn-circle btn-primary-light xs pt-1 m-0 ms-2">۱</button>{{ FAKER('full_name') }}</span>
                                     </div>
                                     <input class="hide" type="checkbox" name="b" value="1">
                                 </div>
                                 <div class="card-checked simple mb-2">
                                     <div class="header">
-                                        <span class="title"><button class="btn-circle btn-primary-light xs pt-1 ms-2">۲</button>{{ FAKER('full_name') }}</span>
+                                        <span class="title"><button class="btn-circle btn-primary-light xs pt-1 m-0 ms-2">۲</button>{{ FAKER('full_name') }}</span>
                                     </div>
                                     <input class="hide" type="checkbox" name="b" value="2">
                                 </div>
                                 <div class="card-checked simple mb-2">
                                     <div class="header">
-                                        <span class="title"><button class="btn-circle btn-primary-light xs pt-1 ms-2">۳</button>{{ FAKER('full_name') }}</span>
+                                        <span class="title"><button class="btn-circle btn-primary-light xs pt-1 m-0 ms-2">۳</button>{{ FAKER('full_name') }}</span>
                                     </div>
                                     <input class="hide" type="checkbox" name="b" value="3">
                                 </div>
@@ -331,18 +331,18 @@
                             <div class="row">
                                 <div class="col-lg-6">
                                     <div class="card-checked grid">
-                                        <img src="https://media.porsline.ir/images/image-18f2c29.png" alt="">
+                                        <img src="{{ app_asset_url('img/demo/telegram.png') }}" alt="">
                                         <div class="header">
-                                            <span class="title"><button class="btn-circle btn-primary-light xs pt-1 ms-2">۱</button>{{ FAKER('full_name') }}</span>
+                                            <span class="title"><button class="btn-circle btn-primary-light xs pt-1 m-0 ms-2">۱</button>{{ FAKER('full_name') }}</span>
                                         </div>
                                         <input class="hide" type="checkbox" name="b" value="1">
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
                                     <div class="card-checked grid">
-                                        <img src="https://media.porsline.ir/images/image-18f2bbd.png" alt="">
+                                        <img src="{{ app_asset_url('img/demo/linkedin.png') }}" alt="">
                                         <div class="header">
-                                            <span class="title"><button class="btn-circle btn-primary-light xs pt-1 ms-2">۲</button>{{ FAKER('full_name') }}</span>
+                                            <span class="title"><button class="btn-circle btn-primary-light xs pt-1 m-0 ms-2">۲</button>{{ FAKER('full_name') }}</span>
                                         </div>
                                         <input class="hide" type="checkbox" name="b" value="2">
                                     </div>
