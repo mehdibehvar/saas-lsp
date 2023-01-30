@@ -52,12 +52,14 @@ class ProductController extends Controller
 
     public function add(Request $request)
     {
-        return WebResponse::appView('module.lms.product.forms.product');
+        $productTypes = ProductType::persianList();
+        return WebResponse::appView('module.lms.product.form-add-edit', compact('productTypes'));
     }
 
     public function edit(Request $request, Product $product)
     {
-        return WebResponse::appView('module.lms.product.form-add-edit', compact('product'));
+        $productTypes = ProductType::persianList();
+        return WebResponse::appView('module.lms.product.form-add-edit', compact('product', 'productTypes'));
     }
 
     public function importChapters(Request $request, Product $product)
@@ -99,25 +101,7 @@ class ProductController extends Controller
         return JsonResponse::success('سرفصل ها اضافه شدند');
     }
 
-    public function save(Request $request)
-    {
-        $addProductValidator = UpdateProductValidator::validateOrFail($request->all());
-        $productInfo = $addProductValidator->asDTO();
 
-        try {
-            return DB::transaction(function () use ($productInfo, $request) {
-                if (!$request->has('product_id')) {
-                    Product::forge($productInfo)->save();
-                } else {
-                    $this->updateProduct($request, $productInfo);
-                }
-
-                return JsonResponse::success('با موفقیت انجام شد');
-            });
-        } catch (\Exception $exception) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
-        }
-    }
 
     public function productItemsEditor(Request $request, $slug)
     {
@@ -355,41 +339,5 @@ class ProductController extends Controller
                 }
             }
         }
-    }
-
-    private function updateProduct(Request $request, UpdateProductDTO $productInfo)
-    {
-        $product = Product::find($request->get('product_id'));
-        if (!$product) {
-            throw ProductApplicationException::couldNotFindProduct();
-        }
-
-        $existProduct = Product::where('id', '!=', $product->id)->where('slug', $productInfo->getSlug())->first();
-        if ($existProduct) {
-            throw ProductApplicationException::theProductSlugMustBeUnique();
-        }
-
-        //TODO: Add teachers
-        $product->update([
-            'type' => ProductType::from($productInfo->getProductType()),
-            'title' => $productInfo->getTitle(),
-            'slug' => $productInfo->getSlug(),
-            'starts_at' => $productInfo->getStartsAt(),
-            'sale_starts_at' => $productInfo->getSaleStartsAt(),
-            'access_type' => ProductAccessType::from($productInfo->getAccessType()),
-            'category_id' => $productInfo->getCategoryId(),
-            'pre_reqs' => $productInfo->getPreReqs(),
-            'tags' => $productInfo->getTags(),
-            'gift_products' => $productInfo->getGiftProducts(),
-            'estimated_time' => $productInfo->getEstimatedTime(),
-            'banner_url' => $productInfo->getBannerFile(),
-            'catalogue_url' => $productInfo->getCatalogueFile(),
-            'price' => $productInfo->getPrice(),
-            'status' => ProductStatus::from($productInfo->getStatus()),
-            'demo_items' => $productInfo->getDemoItems(),
-            'is_on_sale' => $productInfo->getIsOnSale(),
-            'interviewer_ids' => $productInfo->getInterviewerIds(),
-            'requires_crm' => $productInfo->getRequiresCrm(),
-        ]);
     }
 }

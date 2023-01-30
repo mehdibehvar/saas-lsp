@@ -8,7 +8,6 @@ use Modules\LMS\Http\Controllers\Product\ProductController;
 Route::prefix('lms/product')->group(function () {
     Route::get('list', [ProductController::class, 'list'])->name('lms.product.list');
     Route::get('add', [ProductController::class, 'add'])->name('lms.product.add');
-    Route::post('save', [ProductController::class, 'save'])->name('lms.product.save');
     Route::get('{id}/edit', [ProductController::class, 'edit'])->name('lms.product.edit');
     Route::get('{slug}/editor', [ProductController::class, 'productItemsEditor'])->name('lms.product.editor');
     Route::get('{id}/payment_plans', function () {
