@@ -193,8 +193,10 @@
                     </div>
                     {{--                    @relativeInclude('partials._user-item')--}}
                 @endforeach
-                <div class="px-3">
-                    {{ $users->onEachSide(2)->appends(request()->all())->links('AppComponent::pagination') }}
+                <div class="row row-fix-m">
+                    <div class="col-12 pt-4">
+                        {{ $users->appends(request()->all())->links('AppComponent::pagination') }}
+                    </div>
                 </div>
             </div>
         </section>
