@@ -92,7 +92,7 @@
                         <button class="w-100 sm btn-outline-danger">اجرا</button>
                     </div>
                     <div class="col-lg-8 col-md-6">
-                        @include('AppComponent::pagination')
+                        {{ $paginateComments->appends(request()->all())->links('AppComponent::pagination') }}
                     </div>
                 </div>
             </div>
