@@ -6,8 +6,8 @@ use Illuminate\Http\Request;
 
 class UpdateProductDTO
 {
-    private string $productType;
-    private string $accessType;
+    private int $productType;
+    private ?int $accessType;
     private string $title;
     private string $slug;
     private string $startsAt;
@@ -17,19 +17,19 @@ class UpdateProductDTO
     private array $tags;
     private array $giftProducts;
     private int $estimatedTime;
-    private int $demoItems;
+    private ?int $demoItems;
     private int $teacher1Id;
     private int $teacher1Share;
-    private int $teacher2Id;
-    private int $teacher2Share;
-    private int $teacher3Id;
-    private int $teacher3Share;
+    private ?int $teacher2Id;
+    private ?int $teacher2Share;
+    private ?int $teacher3Id;
+    private ?int $teacher3Share;
     private int $price;
-    private string $status;
+    private ?int $status;
     private string $bannerFile;
     private string $catalogueFile;
-    private int $prepayment;
-    private int $installmentCount;
+    private ?int $prepayment;
+    private ?int $installmentCount;
     private int $isOnSale;
     private array $interviewerIds;
     private int $requiresCrm;
@@ -38,31 +38,31 @@ class UpdateProductDTO
     public static function fromRequest(array $data): self
     {
         $updateProduct = new self();
-        $updateProduct->productType = strval($data['type']);
-        $updateProduct->title = strval($data['title']);
-        $updateProduct->slug = strval($data['slug']);
-        $updateProduct->startsAt = strval($data['starts_at']);
-        $updateProduct->saleStartsAt = strval($data['sale_starts_at']);
-        $updateProduct->accessType = strval($data['access_type']);
+        $updateProduct->productType = $data['type'] ?? '';
+        $updateProduct->title = $data['title'] ?? '';
+        $updateProduct->slug = $data['slug'] ?? '';
+        $updateProduct->startsAt = $data['starts_at'] ?? '';
+        $updateProduct->saleStartsAt = $data['sale_starts_at'] ?? '';
+        $updateProduct->accessType = $data['access_type'] ?? '';
         $updateProduct->categoryId = isset($data['category_id']) ? intval($data['category_id'][0]) : 0;
-        $updateProduct->preReqs = (array)$data['pre_reqs'];
-        $updateProduct->tags = (array)$data['tags'];
-        $updateProduct->interviewerIds = (array)$data['interviewer_ids'];
-        $updateProduct->giftProducts = (array)$data['gift_products'];
-        $updateProduct->estimatedTime = intval($data['estimated_time']);
-        $updateProduct->teacher1Id = isset($data['teacher_id']) ? intval($data['teacher_id'][0]) : null;
-        $updateProduct->teacher1Share = intval($data['teacher_share']);
-        $updateProduct->teacher2Id = isset($data['teacher2_id']) ? intval($data['teacher2_id'][0]) : null;
-        $updateProduct->teacher2Share = intval($data['teacher2_share']);
-        $updateProduct->teacher3Id = isset($data['teacher3_id']) ? intval($data['teacher3_id'][0]) : null;
-        $updateProduct->teacher3Share = intval($data['teacher3_share']);
-        $updateProduct->demoItems = intval($data['demo_items']);
-        $updateProduct->bannerFile = $data['banner_file'];
-        $updateProduct->catalogueFile = $data['catalogue_file'];
-        $updateProduct->price = intval($data['price']);
-        $updateProduct->status = strval($data['status']);
-        $updateProduct->prepayment = intval($data['prepayment']);
-        $updateProduct->installmentCount = intval($data['installment_count']);
+        $updateProduct->preReqs = $data['pre_reqs'] ?? [];
+        $updateProduct->tags = $data['tags'] ?? [];
+        $updateProduct->interviewerIds = $data['interviewer_ids'] ?? [];
+        $updateProduct->giftProducts = $data['gift_products'] ?? [];
+        $updateProduct->estimatedTime = $data['estimated_time'] ?? 0;
+        $updateProduct->teacher1Id = $data['teacher1_id'];
+        $updateProduct->teacher1Share = $data['teacher1_share'];
+        $updateProduct->teacher2Id = $data['teacher2_id'] ?? null;
+        $updateProduct->teacher2Share = $data['teacher2_share'] ?? null;
+        $updateProduct->teacher3Id = $data['teacher3_id'] ?? null;
+        $updateProduct->teacher3Share = $data['teacher3_share'] ?? null;
+        $updateProduct->demoItems = $data['demo_items'] ?? null;
+        $updateProduct->bannerFile = $data['banner_file'] ?? '';
+        $updateProduct->catalogueFile = $data['catalogue_file'] ?? '';
+        $updateProduct->price = $data['price'] ?? 0;
+        $updateProduct->status = $data['status'] ?? null;
+        $updateProduct->prepayment = $data['prepayment'] ?? null;
+        $updateProduct->installmentCount = $data['installment_count'] ?? null;
         $updateProduct->isOnSale = isset($data['is_on_sale']) ? 1 : 0;
         $updateProduct->requiresCrm = isset($data['requires_crm']) ? 1 : 0;
         $updateProduct->isProtected = isset($data['is_protected']) ? 1 : 0;
@@ -70,12 +70,12 @@ class UpdateProductDTO
         return $updateProduct;
     }
 
-    public function getProductType(): string
+    public function getProductType(): int
     {
         return $this->productType;
     }
 
-    public function getAccessType(): string
+    public function getAccessType(): int
     {
         return $this->accessType;
     }
@@ -165,7 +165,7 @@ class UpdateProductDTO
         return $this->price;
     }
 
-    public function getStatus(): string
+    public function getStatus(): int
     {
         return $this->status;
     }
