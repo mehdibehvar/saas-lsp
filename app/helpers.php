@@ -518,6 +518,31 @@ function FAKER($random)
             "استان فارس، شیراز، فرگاز، بلوار عدالت جنوبی، عدالت جنوبی 54",
             "استان فارس، شیراز، احمدی جنوبی - ارتش، بلوار ارتش",
         ),
+        "survey" => array(
+            "فرم ثبت‌نام",
+            "فرم نظرسنجی همایش",
+            "فرم پیشنهاد‌ها",
+            "فرم ثبت‌نام رویداد",
+            "فرم دریافت سفارش کار",
+            "فرم تماس با ما",
+            "دریافت بازخورد در مورد وب‌سایت",
+            "پرسشنامه رضایت‌سنجی کارکنان",
+            "فرم استخدام",
+            "دریافت بازخورد درباره مدیران",
+            "بازخورد در مورد نام محصول",
+        ),
+        "quiz" => array(
+            "آزمون درس پایگاه داده",
+            "آزمون درس تایپوگرافی",
+            "آزمون درس متغیرها",
+            "آزمون درس حلقه‌ها",
+            "آزمون درس json",
+        ),
+        "candidate" => array(
+            "مسیر شغلی طراح رابط کاربری",
+            "مسیر شغلی برنامه‌نویس اندروید",
+            "مسیر شغلی فریلنسر وب",
+        ),
     );
     return $array[$random][array_rand($array[$random], 1)];
 }
@@ -538,7 +563,6 @@ function routes()
             ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar')],
             ["icon" => "si-calendar-dates-r", "title" => "wp importer", "url" => route('core.wp.importer')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core.reports')],
-            ["icon" => "si-file-agreement-r", "title" => "تایپ های اختصاصی", "url" => route('core.entityCustomTypes.list')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting')]
         ),
         "وبلاگ" => array(
@@ -597,6 +621,7 @@ function routes()
         "پایگاه دانش سازمان" => array(
             ["icon" => "si-book-open-r", "title" => "پایگاه دانش", "url" => route('okb.topic.list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('okb.reports')],
+            ["icon" => "si-layers-r", "title" => "تایپ ها", "url" => route('core.entityCustomTypes.list', ['et' => 'OKBTopic'])],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('okb.setting')]
         ),
         "منابع انسانی" => array(
@@ -624,7 +649,11 @@ function routes()
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('gamification-setting')]
         ),
         "پرسشنامه" => array(
-            ["icon" => "", "title" => "لیست پرسشنامه ها", "url" => route('survey.list')]
+            ["icon" => "si-comment-text-r", "title" => "پرسشنامه‌ها", "url" => route('survey-list')],
+            ["icon" => "si-comment-2-text-r", "title" => "پاسخنامه‌ها", "url" => route('survey-answers-list')],
+            ["icon" => "si-box-r", "title" => "کاندیدا‌ها", "url" => route('survey-candidate-list')],
+            ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('survey-reports')],
+            ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('survey-setting')]
         )
     );
 }

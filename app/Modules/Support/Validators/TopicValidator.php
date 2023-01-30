@@ -3,42 +3,28 @@
 namespace Modules\Support\Validators;
 
 use Core\Contracts\EntityValidator;
-use Modules\Support\Enums\Subject;
-use Modules\Support\Enums\TopicStatus;
+use Modules\Support\Enums\TopicSection;
 
 class TopicValidator extends EntityValidator
 {
     public function rules(): array
     {
+        $model_map = config('support.model_map');
+        $models = implode(',', array_keys($model_map));
+        $entity_type = $this->get('entity_type');
+        $required = request()->route('topic') ? 'nullable' : 'required';
+
         // TODO: fix TopicValidator.
         return [
-            'entity_id' => 'required|numeric',
-            'entity_type' => 'required|string',
+            'entity_type' => "$required|string|in:$models",
+            'entity_id' => "$required|exists:$entity_type,id",
             'title' => 'required|min:10|max:255',
             'content' => 'required|min:30',
             'attachment' => 'nullable',
             'is_anonymous' => 'nullable|in:0,1',
             //'category' => 'nullable|numeric|exists:terms,id',
-            'subject' => 'nullable|in:'.Subject::TIP->value.','.Subject::QUESTION->value,
+            'section' => 'nullable|in:'.TopicSection::COMMUNITY->value.','.TopicSection::TICKETING->value.','.TopicSection::EXPERIENCE->value,
         ];
-    }
-
-    public function hasCustomError(): bool
-    {
-        $modelData = config('support.model_map.'.$this->get('entity_type'));
-        if (! isset($modelData['model']) || ! class_exists($modelData['model']) || ! method_exists($modelData['model'], 'query')) {
-            $this->setError('اطلاعات ارسال صحیح نمی باشد، لطفا مجددا تلاش کنید.');
-
-            return true;
-        }
-        $entity = $modelData['model']::query()->find($this->get('entity_id'));
-        if (! $entity) {
-            $this->setError('اطلاعات ارسال صحیح نمی باشد، لطفا مجددا تلاش کنید.');
-
-            return true;
-        }
-
-        return false;
     }
 
     public function messages(): array

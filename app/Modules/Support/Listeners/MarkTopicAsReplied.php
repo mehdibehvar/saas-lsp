@@ -2,7 +2,6 @@
 
 namespace Modules\Support\Listeners;
 
-use App\Modules\Support\Models\Reply\Reply;
 use Modules\Support\Events\TopicReplied;
 
 final class MarkTopicAsReplied

@@ -1,5 +1,5 @@
 const $ = window.jQuery || window.$
-const UPLOAD_URL = 'http://uploader.localhost/';
+const UPLOAD_URL = 'https://7learn.com/fs/';
 
 $(document).ready(function ($) {
 
@@ -20,6 +20,24 @@ $(document).ready(function ($) {
             // close in press Escape
             Utils.closeAllModals();
         }
+    });
+
+    // inline edit
+    $(document).on('click', '[data-jsc=edit]', function (e) {
+        e.preventDefault();
+        let _this = $(this),
+            contentbox = _this.closest('.content-box');
+
+        contentbox.addClass('d-none');
+        contentbox.next('.edit-box').removeClass('d-none');
+    });
+    $(document).on('click', '[data-jsc=close-edit]', function (e) {
+        e.preventDefault();
+        let _this = $(this),
+            editBox = _this.closest('.edit-box');
+
+        editBox.addClass('d-none');
+        editBox.prev('.content-box').removeClass('d-none');
     });
 
     // Dropdown
@@ -45,36 +63,60 @@ $(document).ready(function ($) {
             }
         }
 
-        if (data.action === 'replace') {
-            if (target.length === 0) {
-                target = $(data.selector);
+        switch (data.action) {
+            case 'replace':
                 if (target.length === 0) {
-                    alert('سلکتور تنظیم شده ' + data.selector + ' صحیح نمی باشد.')
-                    return false
+                    target = $(data.selector);
+                    if (target.length === 0) {
+                        alert('سلکتور تنظیم شده ' + data.selector + ' صحیح نمی باشد.')
+                        return false
+                    }
                 }
-            }
-            target.css('opacity', 0.5)
-        } else {
-            // alert('در حال ارسال ...')
-            tag.css('opacity', 0.5)
+                break;
+            case 'like':
+                tag.find('.message').addClass("message-motion");
+                tag.find('.bubble').addClass("bubble-motion");
+                break;
         }
+        tag.css('opacity', 0.5)
 
         $.ajax({
             url: route,
             data: data,
             method: method,
             success: function (response) {
-                if (data.action === 'replace') {
-                    target.css('opacity', 1).html(response);
-                    return;
+                if (response.message) {
+                    alert(response.message)
                 }
-                alert(response.message)
                 if (data.action === 'refresh' && response.success) {
                     setTimeout(function () {
                         location.reload()
                     }, 700)
                 }
-                tag.css('opacity', 1)
+                tag.css('opacity', 1);
+                switch (data.action) {
+                    case 'replace':
+                        target.html(response);
+                        break;
+                    case 'like':
+                        let likeCounter = tag.find('.count'),
+                            likeCount = likeCounter.data('count');
+                        if (tag.hasClass('active')) {
+                            likeCounter.data('count', --likeCount);
+                            likeCounter.text(likeCount);
+                            tag.removeClass('active');
+                        }else {
+                            likeCounter.data('count', ++likeCount);
+                            likeCounter.text(likeCount);
+                            tag.addClass('active');
+                        }
+                        setTimeout(() => {
+                            tag.find('.message').removeClass("message-motion");
+                            tag.find('.bubble').removeClass("bubble-motion");
+                            target.html(response);
+                        }, 800);
+                        break;
+                }
             },
             error: function (response) {
                 target.css('opacity', 1);
@@ -91,7 +133,11 @@ $(document).ready(function ($) {
     // Form ajax
     $(document).on('submit', '[data-jsc=ajax-form]', function (e) {
         e.preventDefault();
-        Utils.handleAjaxForm($(this));
+        let form = $(this);
+        if (form.data('after-success') == 'replace') {
+            $(form.data('target')).css('opacity', .4);
+        }
+        Utils.handleAjaxForm(form);
     });
 
     $(document).on('submit', '[data-jsc=ajax-form-onChange]', function (e) {
@@ -121,7 +167,9 @@ $(document).ready(function ($) {
     });
 
     // Tabs Component
-    $(document).on('click', '[data-jsc=tabs] .item', function () {
+    $(document).on('click', '[data-jsc=tabs] .item', function (e) {
+        e.preventDefault();
+
         let parent = $(this).closest("[data-jsc=tabs]");
         parent.find('.item').removeClass('active');
         $(this).addClass('active');
@@ -566,6 +614,8 @@ const Utils = {
                     ajaxForm.form.trigger('reset');
                     ajaxForm.form.find('.ql-editor').html('');
                     break
+                case 'replace':
+                    $(formTag.data('target')).css('opacity', 1).html(response.data.html);
             }
             if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
                 ajaxForm.responseWrapper.html("<pre style='direction:ltr;text-align:left;unicode-bidi: embed;'>" + JSON.stringify(response) + '</pre>');
@@ -619,7 +669,7 @@ const Utils = {
 
 const GalleryUtils = {
     changeScreen: function (gallery, _this) {
-        let screenImg = gallery.find('.cf-media-gallery .screen img');
+        let screenImg = gallery.find('.media-gallery .screen img');
 
         screenImg.parent().addClass('spinner-center')
         screenImg.attr('src', _this.data('img'));

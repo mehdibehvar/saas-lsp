@@ -18,7 +18,10 @@ abstract class EntityValidator
         $this->validator = new Validator;
     }
 
-    abstract public function rules(): array;
+    public function rules(): array
+    {
+        return [];
+    }
 
     public static function validateOrFail($data): static
     {

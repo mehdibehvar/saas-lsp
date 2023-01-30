@@ -4,38 +4,40 @@
     <div class="dash-content">
         <section>
             <div class="header row">
-                @include('AppComponent::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-sm-1 col-2','input_class' => ''])
-                <div class="col-10 ltr d-flex d-sm-none">
-                    <button class="btn-circle sm si-filter-2 filter-btn"></button>
+                <div class="col-lg-2 col-sm-2 col-2">
+                    <a class="btn-success sm w-100" href="{{ route('okb.topic.add') }}">افزودن</a>
                 </div>
-                <div class="col-xl-2 col-md-3 col-sm-4 d-none d-sm-inline filter-content">
-                    <a href="{{ route('okb.topic.add') }}" class="btn-success sm w-100 float-start">
-                        <i class="si-plus-r icon"></i>
-                        افزودن تاپیک
-                    </a>
-                </div>
-                <div class="col-lg-5 col-sm-6 ltr d-none d-sm-inline filter-content me-auto">
-                    <a href="" class="btn-circle m-0 sm si-user" title="تاپیک‌های ایجاد شده توسط من"></a>
-                    <a href="" class="btn-circle m-0 sm si-check-circle" title="حل شده"></a>
-                    <a href="" class="btn-circle m-0 sm si-folder" title="بسته شده"></a>
-                    <a href="" class="btn-circle m-0 sm si-timer" title="پاسخ سوال‌کننده"></a>
-                    <a href="" class="btn-circle m-0 sm si-email" title="پاسخ داده‌شده"></a>
-                    <a href="" class="btn-circle m-0 sm si-folder-open" title="باز شده"></a>
+                @include('AppComponent::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
+                {{--<div class="col-10 ltr d-flex d-sm-none">
+                        <button class="btn-circle sm si-filter-2 filter-btn"></button>
+                    </div>
+                    <div class="col-lg-2 col-sm-3 col-8 d-none d-sm-inline filter-content">
+                        <select name="courses" class="select-js-filter"></select>
+                    </div>
+                    <div class="col-sm-2 col-4 d-none d-sm-inline filter-content">
+                        <a href="/app/support/all" class="btn-primary w-100 sm gap-1">
+                            همه <span class="d-none d-md-inline">سوالات</span>
+                        </a>
+                    </div>--}}
+                <div class="col-lg-7 col-sm-9 col-8 ltr filter-content">
+                    <a href="{{ route('okb.topic.list', array_merge(request()->query(), ['me' => 1])) }}"
+                       class="btn-circle m-0 sm si-user" title="تاپیک‌های ایجاد شده توسط من"></a>
+                    @foreach($customTypes as $type)
+                        <a href="{{ route('okb.topic.list', array_merge(request()->query(), ['type' => $type->name_en])) }}"
+                           class="btn-circle m-0 sm {{ $type->payload['icon'] ?? 'si-user' }} {{ request('type') == $type->name_en ? 'active' : '' }}"
+                           style="color: {{ $type->payload['color'] ?? '#e7f1fd' }}" title="{{ $type->name_fa }}"></a>
+                    @endforeach
                 </div>
             </div>
             <div class="content">
-                @relativeInclude('partials._topic-item-1')
-                @relativeInclude('partials._topic-item-2')
-                @relativeInclude('partials._topic-item-3')
-                @relativeInclude('partials._topic-item-4')
-                @relativeInclude('partials._topic-item-5')
-                @relativeInclude('partials._topic-item-6')
+                @foreach($topics as $topic)
+                    @relativeInclude('partials._topic-item')
+                @endforeach
             </div>
         </section>
     </div>
 @endsection
 @section('footer')
-    @include('AppScript::magic-suggest')
     <script>
         $('.select-js-filter').magicSuggest({
             placeholder: 'فیلتر دوره',

@@ -16,6 +16,7 @@ class EntityCustomTypeController
         $pageSize = $request->get('p') ?? config('pagination.default_per_page');
         $types = (new EntityCustomTypeFilter)
             ->search($request->get('s'))
+            ->type($request->get('et'))
             ->paginate($pageSize);
 
         return WebResponse::appView('module.core.entity-custom-type.list', compact('types'));
@@ -33,14 +34,20 @@ class EntityCustomTypeController
 
     public function createOrUpdate(Request $request, EntityCustomType $entityCustomType)
     {
-        $entityCustomTypeValidator = EntityCustomTypeValidator::validateOrFail($request->all());
-        $data = $entityCustomTypeValidator->only(['name_en', 'name_fa', 'entity', 'description']);
+        $validator = EntityCustomTypeValidator::validateOrFail($request->all());
+        $data = $validator->only(['name_en', 'name_fa', 'entity', 'description']);
         $map = config('entityCustomType.model_map', []);
+        $values = $validator->get('values');
+        $keys = $validator->get('keys');
+        $payload = array_filter(array_combine($keys, $values));
+        $payload['color'] = $validator->get('color');
+        $payload['icon'] = $validator->get('icon');
 
         $entityCustomType->name_en = $data['name_en'];
         $entityCustomType->name_fa = $data['name_fa'];
         $entityCustomType->entity = $map[$data['entity']];
         $entityCustomType->description = $data['description'];
+        $entityCustomType->payload = $payload;
         $entityCustomType->save();
 
         return JsonResponse::success('تایپ مورد نظر با موفقیت ایجاد شد.');

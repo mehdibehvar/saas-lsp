@@ -14,5 +14,6 @@
     "Notification": true,
     "Setting": true,
     "Tracking": true,
-    "Survey": true
+    "Survey": true,
+    "OKB": true
 }

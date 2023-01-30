@@ -3,13 +3,13 @@
 namespace Core\ActionLog\Entities;
 
 use Core\ActionLog\Utilities\ParseUserAgent;
+use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Carbon;
 use Core\ActionLog\Enums\ActionLog as EnumActionLog;
-use Modules\User\Entities\User;
 
 /**
  * @property int $id

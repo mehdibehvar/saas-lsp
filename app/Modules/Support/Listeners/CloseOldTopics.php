@@ -2,12 +2,10 @@
 
 namespace Modules\Support\Listeners;
 
-use App\Core\Http\ResponseFactory;
-use App\Core\Notification\Email\MailService;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Carbon;
 use Modules\Support\Entities\Topic;
-use Modules\Support\Enums\Subject;
+use Modules\Support\Enums\TopicSection;
 use Modules\Support\Enums\TopicStatus;
 
 class CloseOldTopics
@@ -19,7 +17,7 @@ class CloseOldTopics
     public static function handle(): void
     {
         $topics = Topic::query()
-            ->where('subject', Subject::QUESTION)
+            ->where('subject', TopicSection::TICKETING)
             ->where('status', TopicStatus::OTHERS_REPLIED)
             ->where('last_replied_at', '<', Carbon::now()->subDays(self::DAYS_TO_CHECK)->toDateTimeString())
             ->get();

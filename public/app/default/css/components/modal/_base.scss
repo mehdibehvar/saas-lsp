@@ -33,4 +33,12 @@
     width: 1200px;
     max-width: 90%;
   }
+  &.full{
+      align-items: start;
+      padding: calc(var(--gutter) * 2) 0;
+      > *{
+          width: calc(100% - (var(--gutter) * 4));
+          max-width: calc(100% - (var(--gutter) * 4));
+      }
+  }
 }

@@ -3,14 +3,12 @@
 namespace Modules\Support\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
-use App\Modules\Support\Entities\StoreRate;
+use App\Services\Like\StoreLike;
 use App\Services\ResponseFactory\WebResponse;
-use App\Utilities\ResponseFactory;
 use Core\Attachment\Entities\Attachment;
-use Core\Persona\Entities\Persona;
 use Illuminate\Http\Request;
 use Modules\Support\Entities\Topic;
-use Modules\Support\Enums\Subject;
+use Modules\Support\Enums\TopicSection;
 use Modules\Support\Enums\TopicStatus;
 use Modules\Support\Events\TopicStored;
 use Modules\Support\Http\Filters\TopicsFilter;
@@ -69,9 +67,7 @@ class TopicController
         $topicValidator = TopicValidator::validateOrFail($request->all());
         $user = UserService::user();
 
-        if ($topic->exists) {
-            $entity = $topic->entity;
-        } else {
+        if (! $topic->exists) {
             $modelData = config('support.model_map.'.$topicValidator->get('entity_type'));
             $entity = $modelData['model']::query()->find($topicValidator->get('entity_id'));
             $topic = new Topic;
@@ -83,7 +79,7 @@ class TopicController
         $topic->content = $topicValidator->get('content');
         $topic->status = TopicStatus::OPENED;
         $topic->is_anonymous = (bool) $topicValidator->get('is_anonymous');
-        $topic->subject = $topicValidator->get('subject') ?? Subject::QUESTION;
+        $topic->section = $topicValidator->get('section') ?? TopicSection::TICKETING;
         $topic->created_at = now();
         $topic->save();
 
@@ -116,10 +112,10 @@ class TopicController
     public function like(Topic $topic)
     {
         $user = UserService::user();
-        StoreRate::rate($user, $topic);
-        $html = WebResponse::appView(
-            'module.support.topic.partials._single-votes',
-            ['entity' => $topic]
+        StoreLike::store($user, $topic);
+        $html = WebResponse::view(
+            'AppComponent::like',
+            ['entity' => $topic, 'route' => route('support.topic.like', $topic->id)]
         )->render();
 
         return response()->json($html);
