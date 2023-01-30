@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Core\Attachment\Traits\HasAttachment;
 use App\Services\Like\Casts\LikesLogCast;
-use Modules\Support\Enums\Subject;
+use Modules\Support\Enums\TopicSection;
 use Modules\Support\Enums\TopicStatus;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Query\Builder;
@@ -22,7 +22,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * @property-read int $id
  * @property int $creator_id
- * @property Subject $subject
+ * @property TopicSection $section
+ * @property boolean $hide_in_community
  * @property string $title
  * @property string $content
  * @property string $entity_type
@@ -62,8 +63,9 @@ class Topic extends Model implements HasAttachmentContract
 
     protected $casts = [
         'status' => TopicStatus::class,
+        'hide_in_community' => 'boolean',
         'is_anonymous' => 'boolean',
-        'subject' => Subject::class,
+        'section' => TopicSection::class,
         'likes_log' => LikesLogCast::class,
     ];
 
@@ -107,14 +109,6 @@ class Topic extends Model implements HasAttachmentContract
         $this->reply_count++;
         $this->last_replied_at = Carbon::now();
         $this->last_replied_by = $reply->replier_id;
-
-        return $this;
-    }
-
-    public function toggleSubject(): self
-    {
-        $this->subject = ($this->subject == Subject::TIP) ? Subject::QUESTION : Subject::TIP;
-        $this->save();
 
         return $this;
     }

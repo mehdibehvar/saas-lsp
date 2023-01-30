@@ -1,13 +1,31 @@
-<div class="pagination">
-    <span><?= PERSIAN_NUMBER(rand(100, 300)) . ' مورد' ?></span>
-    <a href="#" class="si-chevrons-right-r"></a>
-    <a href="#" class="si-chevron-right-r"></a>
-    <a href="#">۱۲</a>
-    <a href="#">۱۱</a>
-    <input type="text" value="<?= PERSIAN_NUMBER(10) ?>">
-    <span><?= 'از ' . PERSIAN_NUMBER(10) ?></span>
-    <a href="#">۹</a>
-    <a href="#">۸</a>
-    <a href="#" class="si-chevron-left-r"></a>
-    <a href="#" class="si-chevrons-left-r"></a>
-</div>
+@if($paginator->hasPages())
+    <div class="pagination">
+
+        <span>{{ number_format($paginator->total()) }} مورد</span>
+
+        @if(! $paginator->onFirstPage())
+            <a href="{{ $paginator->url(1) }}" class="si-chevrons-right-r"></a>
+        @endif
+
+        {{-- Pagination Elements --}}
+        @foreach($elements as $element)
+            {{-- Array Of Links --}}
+            @if(is_array($element))
+                @foreach($element as $page => $url)
+                    @php($currentPage = $paginator->currentPage())
+                    @if($page == $currentPage)
+                        <input type="text" value="{{ $page }}">
+                    @else
+                        @if($page > $currentPage - 3 && $page < $currentPage + 3)
+                            <a class="{{ $currentPage }}" href="{{ $url }}">{{ $page }}</a>
+                        @endif
+                    @endif
+                @endforeach
+            @endif
+        @endforeach
+
+        @if(! $paginator->onLastPage())
+            <a href="{{ $paginator->url($paginator->lastPage()) }}" class="si-chevrons-left-r"></a>
+        @endif
+    </div>
+@endif

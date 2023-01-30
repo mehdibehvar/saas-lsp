@@ -51,11 +51,16 @@
 .bg-transparent{
   background-color: transparent !important;
 }
+.sticky-top, .sticky-bottom{
+    position: -webkit-sticky;
+    position: sticky;
+    z-index: 1020;
+}
 .sticky-top {
-  position: -webkit-sticky;
-  position: sticky;
   top: 0;
-  z-index: 1020;
+}
+.sticky-bottom {
+  bottom: 0;
 }
 .position-absolute{
   position: absolute !important;
@@ -154,6 +159,9 @@ $i:100;
 
 .overflow-hidden{
   overflow: hidden !important;
+}
+.overflow-inherit{
+  overflow: inherit !important;
 }
 .overflow-x-auto{
   overflow-x: auto !important;

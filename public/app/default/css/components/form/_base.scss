@@ -330,7 +330,7 @@ textarea,#editorjs{
       content: '';
       position: absolute;
       left: 40px;
-      top: calc(50% - 10px);
+      top: calc(50% - 9px);
       border-radius: 4px;
       width: 20px;
       height: 20px;
@@ -371,6 +371,27 @@ textarea,#editorjs{
     color: var(--secondary-70);
     width: calc(100% - 80px);
   }
+    &.simple{
+        padding: var(--gutter);
+        input.hide{
+            &:after{
+                left: calc(var(--gutter) * 1.5);
+            }
+        }
+    }
+    &.grid{
+        gap: var(--gutter);
+        img{
+            height: 50px;
+            width: max-content;
+        }
+        input.hide{
+            &:after{
+                top: calc(var(--gutter) * 1.5);
+                left: calc(var(--gutter) * 1.5);
+            }
+        }
+    }
 }
 input[type='range']{
     direction: ltr;

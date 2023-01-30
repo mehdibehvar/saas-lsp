@@ -1,0 +1,29 @@
+.modal-survey{
+    > * {
+        height: calc(100vh - (var(--gutter) * 4));
+    }
+    .survey-modal-sidebar, .survey-modal-content {
+        height: calc(100vh - (var(--gutter) * 4));
+        overflow-y: scroll;
+        -ms-overflow-style: none;
+        /* IE and Edge */
+        scrollbar-width: none;
+        /* Firefox */
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+    .survey-modal-sidebar{
+        gap: 0;
+    }
+    .survey-modal-content{
+        padding: calc(var(--gutter) * 6) calc(var(--gutter) * 2) calc(var(--gutter) * 3);
+        &-forms{
+            display: -webkit-flex;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: calc(var(--gutter) * 1.5);
+        }
+    }
+}
