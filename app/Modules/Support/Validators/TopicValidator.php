@@ -3,7 +3,7 @@
 namespace Modules\Support\Validators;
 
 use Core\Contracts\EntityValidator;
-use Modules\Support\Enums\Subject;
+use Modules\Support\Enums\TopicSection;
 
 class TopicValidator extends EntityValidator
 {
@@ -23,7 +23,7 @@ class TopicValidator extends EntityValidator
             'attachment' => 'nullable',
             'is_anonymous' => 'nullable|in:0,1',
             //'category' => 'nullable|numeric|exists:terms,id',
-            'subject' => 'nullable|in:'.Subject::TIP->value.','.Subject::QUESTION->value,
+            'section' => 'nullable|in:'.TopicSection::COMMUNITY->value.','.TopicSection::TICKETING->value.','.TopicSection::EXPERIENCE->value,
         ];
     }
 
