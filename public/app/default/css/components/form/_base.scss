@@ -371,6 +371,27 @@ textarea,#editorjs{
     color: var(--secondary-70);
     width: calc(100% - 80px);
   }
+    &.simple{
+        padding: var(--gutter);
+        input.hide{
+            &:after{
+                left: calc(var(--gutter) * 1.5);
+            }
+        }
+    }
+    &.grid{
+        gap: var(--gutter);
+        img{
+            width: 30%;
+            min-width: 40px;
+        }
+        input.hide{
+            &:after{
+                top: calc(var(--gutter) * 1.5);
+                left: calc(var(--gutter) * 1.5);
+            }
+        }
+    }
 }
 input[type='range']{
     direction: ltr;

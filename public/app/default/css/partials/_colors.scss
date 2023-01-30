@@ -1,9 +1,14 @@
 $primary-colors: (
-        "primary":    #1273EB,
-        "secondary":  #08192B,
-        "success":    #2bc48a,
-        "warning":    #FCA120,
-        "danger":     #FB5252
+    "primary":    #1273EB,
+    "secondary":  #08192B,
+    "success":    #2bc48a,
+    "warning":    #FCA120,
+    "danger":     #FB5252,
+    "white":     #FFFFFF,
+) !default;
+
+$light-colors: (
+    "primary":    var(--primary-15),
 ) !default;
 
 $secondary-colors: (

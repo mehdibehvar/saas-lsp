@@ -119,36 +119,53 @@
   }
 }
 .btn{
-  @each $color-name , $code in $primary-colors {
-    &-#{$color-name}{
-      --border: #{$code};
-      @if $color-name == 'warning'{
-        --color: var(--secondary);
-        --bg: #{$code};
-      }
-      @else{
-        --color: white;
-        --bg: #{$code};
-      }
-      --bg-hover: white;
-      --bg-focus: var(--#{$color-name}-5);
-      --border-hover: #{$code};
-      --border-focus: #{$code};
-      @if $color-name == 'warning'{
-        --color-hover: #3c4043;
-      }
-      @else{
-        --color-hover: #{$code};
-      }
+    @each $color-name , $code in $primary-colors {
+        &-#{$color-name}{
+            --border: #{$code};
+            @if $color-name == 'warning'{
+                --color: var(--secondary);
+                --bg: #{$code};
+            }
+            @else if $color-name == 'white'{
+                --color: var(--secondary);
+                --bg: #{$code};
+            }
+            @else{
+                --color: white;
+                --bg: #{$code};
+            }
+            --bg-hover: white;
+            --bg-focus: var(--#{$color-name}-5);
+            --border-hover: #{$code};
+            --border-focus: #{$code};
+            @if $color-name == 'warning'{
+                --color-hover: #3c4043;
+            }
+            @else{
+                --color-hover: #{$code};
+            }
+        }
+        &-outline-#{$color-name}{
+            --bg-hover: var(--#{$color-name}-5);
+            --bg-focus: var(--#{$color-name}-7);
+            --color: var(--#{$color-name}-85);
+            --color-hover: var(--#{$color-name});
+            --border: var(--#{$color-name}-30);
+            --border-hover: var(--#{$color-name}-30);
+            --border-focus: var(--#{$color-name}-30);
+        }
     }
-    &-outline-#{$color-name}{
-      --bg-hover: var(--#{$color-name}-5);
-      --bg-focus: var(--#{$color-name}-7);
-      --color: var(--#{$color-name}-85);
-      --color-hover: var(--#{$color-name});
-      --border: var(--#{$color-name}-30);
-      --border-hover: var(--#{$color-name}-30);
-      --border-focus: var(--#{$color-name}-30);
+    @each $color-name , $code in $light-colors {
+        &-#{$color-name}-light{
+            --color: var(--secondary);
+            --color-hover: var(--secondary);
+            --color-focus: var(--secondary);
+            --bg: #{$code};
+            --bg-hover: var(--#{$color-name}-30);
+            --bg-focus: var(--#{$color-name}-30);
+            --border: #{$code};
+            --border-hover: var(--#{$color-name}-30);
+            --border-focus: var(--#{$color-name}-30);
+        }
     }
-  }
 }
