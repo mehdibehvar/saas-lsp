@@ -73,7 +73,7 @@ class Product extends Model
             throw ProductApplicationException::theProductSlugMustBeUnique();
         }
         //TODO: Add teachers
-        $product = new Product([
+        return new Product([
             'type' => ProductType::from($productDTO->getProductType()),
             'title' => $productDTO->getTitle(),
             'slug' => $productDTO->getSlug(),
@@ -97,13 +97,6 @@ class Product extends Model
             'interviewer_ids' => $productDTO->getInterviewerIds(),
             'requires_crm' => $productDTO->getRequiresCrm(),
         ]);
-
-/*        $product->causes('product.created', [
-            'product' => $product,
-            'is_protected' => $productDTO->isProtected()
-        ]);*/
-
-        return $product;
     }
 
     public static function getOnSaleProducts($type = 'all')
