@@ -32,12 +32,11 @@
                             <div class="col-lg-6 col-12">
                                 <div class="input-group">
                                     <label>موضوع</label>
-                                    <select name="subject" id="subject">
+                                    <select name="section" id="section">
                                         <option value="">انتخاب کنید ...</option>
-                                        <option
-                                            value="{{ \Modules\Support\Enums\Subject::QUESTION->value }}">{{ \Modules\Support\Enums\Subject::QUESTION->name }}</option>
-                                        <option
-                                            value="{{ \Modules\Support\Enums\Subject::TIP->value }}">{{ \Modules\Support\Enums\Subject::TIP->name }}</option>
+                                        @foreach(\Modules\Support\Enums\TopicSection::cases() as $case)
+                                            <option value="{{ $case->value }}">{{ $case->name }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>

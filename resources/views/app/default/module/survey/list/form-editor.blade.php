@@ -50,7 +50,7 @@
                                 </div>
                                 <div class="col-xl-6">
                                     <div class="input-group">
-                                        <label>عنوان محصول</label>
+                                        <label>عنوان</label>
                                         <input type="text" name="title">
                                     </div>
                                 </div>
@@ -75,16 +75,17 @@
                                 </div>
                                 <div class="col-lg-6">
                                     <div class="input-group">
-                                        <label>برچسب‌‌ها</label>
-                                        <select id="" name=""></select>
+                                        <label>فعال برای نقش‌های</label>
+                                        <select id="" name="roles"></select>
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
                                     <div class="input-group">
-                                        <label>تگ ها</label>
-                                        <select id="ms-tags" name="tags"></select>
+                                        <label>وضعیت</label>
+                                        <select name="status"></select>
                                     </div>
                                 </div>
+
                                 <div class="col-lg-6">
                                     <div class="input-group">
                                         <label>فعال در بازه زمانی</label>

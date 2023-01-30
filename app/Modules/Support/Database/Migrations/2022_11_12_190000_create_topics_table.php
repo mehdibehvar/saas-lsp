@@ -22,7 +22,8 @@ return new class extends Migration
                 ->references('id')
                 ->onDelete('cascade');
 
-            $table->unsignedTinyInteger('subject');
+            $table->unsignedTinyInteger('section');
+            $table->boolean('hide_in_community')->default(false);
             $table->string('title', 255);
             $table->text('content');
 

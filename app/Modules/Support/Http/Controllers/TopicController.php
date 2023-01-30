@@ -8,7 +8,7 @@ use App\Services\ResponseFactory\WebResponse;
 use Core\Attachment\Entities\Attachment;
 use Illuminate\Http\Request;
 use Modules\Support\Entities\Topic;
-use Modules\Support\Enums\Subject;
+use Modules\Support\Enums\TopicSection;
 use Modules\Support\Enums\TopicStatus;
 use Modules\Support\Events\TopicStored;
 use Modules\Support\Http\Filters\TopicsFilter;
@@ -79,7 +79,7 @@ class TopicController
         $topic->content = $topicValidator->get('content');
         $topic->status = TopicStatus::OPENED;
         $topic->is_anonymous = (bool) $topicValidator->get('is_anonymous');
-        $topic->subject = $topicValidator->get('subject') ?? Subject::QUESTION;
+        $topic->section = $topicValidator->get('section') ?? TopicSection::TICKETING;
         $topic->created_at = now();
         $topic->save();
 
