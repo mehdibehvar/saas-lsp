@@ -11326,8 +11326,8 @@ textarea, #editorjs {
   .card-checked.grid {
     gap: var(--gutter); }
     .card-checked.grid img {
-      width: 30%;
-      min-width: 40px; }
+      height: 50px;
+      width: max-content; }
     .card-checked.grid input.hide:after {
       top: calc(var(--gutter) * 1.5);
       left: calc(var(--gutter) * 1.5); }
