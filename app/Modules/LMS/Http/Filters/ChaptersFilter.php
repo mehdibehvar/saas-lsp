@@ -23,7 +23,7 @@ class ChaptersFilter extends EntityFilter
             ->where('type', ProductItemType::Chapter)
             ->where('title', 'like', "%$keyword%")
             ->whereNull('root_item')
-            ->get(['id', 'title as name', 'title as text']);
+            ->get(['id', 'title', 'title as text']);
 
         return $this;
     }
