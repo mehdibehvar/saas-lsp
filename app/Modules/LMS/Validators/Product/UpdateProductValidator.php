@@ -22,6 +22,7 @@ class UpdateProductValidator extends EntityValidator
             'price' => 'required|integer|min:0',
             'teacher1_id' => 'required',
             'teacher1_share' => 'required|integer|min:0',
+            'starts_at' => 'required|date',
         ];
     }
 

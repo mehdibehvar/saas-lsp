@@ -92,16 +92,16 @@ class Product extends Model
             'prepayment' => $productDTO->getPrepayment(),
             'installment_count' => $productDTO->getInstallmentCount(),
             'demo_items' => $productDTO->getDemoItems(),
-            'created_by' => UserService::userId(),
+            'creator_id' => UserService::userId(),
             'is_on_sale' => $productDTO->getIsOnSale(),
             'interviewer_ids' => $productDTO->getInterviewerIds(),
             'requires_crm' => $productDTO->getRequiresCrm(),
         ]);
 
-        $product->causes('product.created', [
+/*        $product->causes('product.created', [
             'product' => $product,
             'is_protected' => $productDTO->isProtected()
-        ]);
+        ]);*/
 
         return $product;
     }

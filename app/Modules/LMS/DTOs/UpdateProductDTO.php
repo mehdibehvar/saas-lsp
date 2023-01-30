@@ -2,6 +2,7 @@
 
 namespace Modules\LMS\DTOs;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class UpdateProductDTO
@@ -10,8 +11,8 @@ class UpdateProductDTO
     private ?int $accessType;
     private string $title;
     private string $slug;
-    private string $startsAt;
-    private string $saleStartsAt;
+    private Carbon $startsAt;
+    private Carbon $saleStartsAt;
     private int $categoryId;
     private array $preReqs;
     private array $tags;
@@ -41,8 +42,8 @@ class UpdateProductDTO
         $updateProduct->productType = $data['type'] ?? '';
         $updateProduct->title = $data['title'] ?? '';
         $updateProduct->slug = $data['slug'] ?? '';
-        $updateProduct->startsAt = $data['starts_at'] ?? '';
-        $updateProduct->saleStartsAt = $data['sale_starts_at'] ?? '';
+        $updateProduct->startsAt = Carbon::parse($data['starts_at']);
+        $updateProduct->saleStartsAt = Carbon::parse($data['sale_starts_at']);
         $updateProduct->accessType = $data['access_type'] ?? '';
         $updateProduct->categoryId = isset($data['category_id']) ? intval($data['category_id'][0]) : 0;
         $updateProduct->preReqs = $data['pre_reqs'] ?? [];
@@ -56,7 +57,7 @@ class UpdateProductDTO
         $updateProduct->teacher2Share = $data['teacher2_share'] ?? null;
         $updateProduct->teacher3Id = $data['teacher3_id'] ?? null;
         $updateProduct->teacher3Share = $data['teacher3_share'] ?? null;
-        $updateProduct->demoItems = $data['demo_items'] ?? null;
+        $updateProduct->demoItems = $data['demo_items'] ?? 0;
         $updateProduct->bannerFile = $data['banner_file'] ?? '';
         $updateProduct->catalogueFile = $data['catalogue_file'] ?? '';
         $updateProduct->price = $data['price'] ?? 0;
@@ -90,12 +91,12 @@ class UpdateProductDTO
         return $this->slug;
     }
 
-    public function getStartsAt(): string
+    public function getStartsAt(): Carbon
     {
         return $this->startsAt;
     }
 
-    public function getSaleStartsAt(): string
+    public function getSaleStartsAt(): Carbon
     {
         return $this->saleStartsAt;
     }
@@ -125,7 +126,7 @@ class UpdateProductDTO
         return $this->estimatedTime;
     }
 
-    public function getDemoItems(): int
+    public function getDemoItems(): ?int
     {
         return $this->demoItems;
     }
@@ -180,12 +181,12 @@ class UpdateProductDTO
         return $this->catalogueFile;
     }
 
-    public function getPrepayment(): int
+    public function getPrepayment(): ?int
     {
         return $this->prepayment;
     }
 
-    public function getInstallmentCount(): int
+    public function getInstallmentCount(): ?int
     {
         return $this->installmentCount;
     }
