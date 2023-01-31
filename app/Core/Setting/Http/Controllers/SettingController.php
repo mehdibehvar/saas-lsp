@@ -3,6 +3,7 @@
 namespace Core\Setting\Http\Controllers;
 
 use App\Services\ResponseFactory\WebResponse;
+use Core\Module\Entities\Module;
 use Core\Setting\Entities\Setting;
 use \Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
@@ -18,6 +19,32 @@ class SettingController extends Controller
         if (sizeof($settings) == 0) return abort(404);
 
         return WebResponse::appView('module.core.setting.list', compact('settings'));
+    }
+
+    public function create()
+    {
+        $modules = Module::all();
+        return WebResponse::appView('module.core.setting.create', compact('modules'));
+    }
+
+
+    public function store(Request $request)
+    {
+        $options = null;
+        if (in_array($request->get('type'), ['radio', 'select', 'checkbox']) && !empty($request->get('options'))) {
+            $optionsKeyValues = explode(',', $request->get('options'));
+            foreach ($optionsKeyValues as $optionsKeyValue) {
+                $option = explode(':', $optionsKeyValue);
+                $options[$option[0]] = $option[1];
+            }
+        }
+
+        $data = $request->all();
+        $data['options'] = json_encode($options);
+        $data['key'] = "{$data['module']}_{$data['sub_module']}_{$data['key']}";
+        Setting::create($data);
+
+        return WebResponse::redirectWithParameter('core.setting', ['module' => $request->get('module')]);
     }
 
     public function update(Request $request)

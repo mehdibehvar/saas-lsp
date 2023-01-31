@@ -66,7 +66,7 @@ if (!function_exists('app_url')) {
     }
 }
 
-if (! function_exists('generateStorageJWTToken')) {
+if (!function_exists('generateStorageJWTToken')) {
     function generateStorageJWTToken($userId)
     {
         return \App\Services\Jwt\Jwt::generate($userId, config('filesystems.jwt_secret'));
@@ -561,6 +561,7 @@ function routes()
             ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => route('core.action.log.list')],
             ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core.shortlinks.list')],
             ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar')],
+            ["icon" => "si-wrench-r", "title" => "سازنده تنظیمات", "url" => route('core.setting.create')],
             ["icon" => "si-calendar-dates-r", "title" => "wp importer", "url" => route('core.wp.importer')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core.reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting')]

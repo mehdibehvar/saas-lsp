@@ -21,7 +21,7 @@ enum SettingType: string
             SettingType::Text => 'متنی',
             SettingType::TextArea => 'باکس متن',
             SettingType::Date => 'زمان',
-            SettingType::Boolean => 'درست و غلط',
+            SettingType::Boolean => 'سوئیچ خاموش و روشن',
             SettingType::Select => 'چند انتخابی',
             SettingType::Radio => 'تک انتخابی',
             SettingType::CheckBox => 'چک باکس',

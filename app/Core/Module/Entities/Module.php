@@ -1,10 +1,10 @@
 <?php
 
-namespace Core\Modules\Entities;
+namespace Core\Module\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Modules extends model
+class Module extends model
 {
     protected $perPage = 20;
     protected $guarded = [];
