@@ -1,18 +1,13 @@
 <?php
 
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Modules\LMS\Http\Controllers\API\V1\ProductController;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| is assigned the "api" middleware group. Enjoy building your API!
-|
-*/
-
-Route::middleware('auth:api')->get('/lms', function (Request $request) {
-    return $request->user();
+Route::prefix('v1/lms/product')->name('api.lms.product.')->group(function () {
+    Route::post('save', [ProductController::class, 'save'])->name('save');
+    Route::get('{product:id}/chapters', [ProductController::class, 'chapters'])->name('chapters');
+    Route::post('chapter', [ProductController::class, 'addChapter'])->name('chapter.add');
+    Route::get('{product:id}/items', [ProductController::class, 'items'])->name('items');
+    Route::post('item', [ProductController::class, 'addItem'])->name('item.add');
+    Route::put('order', [ProductController::class, 'updateOrders'])->name('order.update');
 });

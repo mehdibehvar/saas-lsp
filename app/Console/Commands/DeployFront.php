@@ -28,7 +28,7 @@ class DeployFront extends Command
     public function handle()
     {
         if ($this->confirm('Did you commit your chages?')) {
-            exec("liara deploy --app 7learn2022 --api-token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOiI2MzdiNTM3OTk0Y2FmNTUyNWVlNGM2MGIiLCJpYXQiOjE2NzE2MTY4NzV9.YAxWUbTrJG7kWHrlKn8CTiz1YACOAdZL550fs_Ye1_A --detach --platform=laravel");
+            exec("liara deploy --app 7learn2022 --api-token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOiI2MzdiNTM3OTk0Y2FmNTUyNWVlNGM2MGIiLCJpYXQiOjE2NzUxNTk4NjR9.2C5yUNt_7xtX4eN06vdrYSbA4mwvd6MaJMtCMmQIugo --detach --platform=laravel");
 
             $this->info('Deployed successfully');
 
