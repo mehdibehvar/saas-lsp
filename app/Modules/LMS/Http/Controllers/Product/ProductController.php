@@ -101,8 +101,6 @@ class ProductController extends Controller
         return JsonResponse::success('سرفصل ها اضافه شدند');
     }
 
-
-
     public function productItemsEditor(Request $request, $slug)
     {
         $product = Product::with('items')->whereSlug($slug)->first();
@@ -111,98 +109,6 @@ class ProductController extends Controller
         }
 
         return WebResponse::appView('module.lms.product.product-editor', compact('product'));
-    }
-
-    public function addChapter(Request $request, $slug)
-    {
-        $addChapterValidator = AddChapterValidator::validateOrFail($request->all());
-
-        $product = Product::whereSlug($slug)->first();
-        $orderValue = $product->items->max('order') + 1;
-
-        $finialAssessmentChapterExists = ProductItem::where('product_id', $product->id)->whereIn('type', [ProductItemType::Assessment, ProductItemType::Contest])->first();
-        if ($addChapterValidator->get('type') == ProductItemType::Assessment->value and $finialAssessmentChapterExists) {
-            return JsonResponse::forbidden('سرفصل آزمون پایانی وجود دارد');
-        }
-
-        $type = $addChapterValidator->get('type') ?
-            ProductItemType::from($addChapterValidator->get('type')) :
-            ProductItemType::Chapter;
-
-        $params = [
-            'type' => $type,
-            'title' => $addChapterValidator->get('title'),
-            'order' => $orderValue,
-            'created_by' => UserService::userId(),
-            'description' => $addChapterValidator->get('description'),
-            'is_wrapper' => 1,
-        ];
-
-        $productItem = $product->items()->create($params);
-        if ($productItem) {
-            $this->addDefaultItemsIfItIsAssessment($request, $product, $productItem, $type);
-            return JsonResponse::success('با موفقیت ایجاد گردید');
-        }
-
-        return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
-    }
-
-    public function updateOrders(Request $request)
-    {
-        $updateOrdersValidator = UpdateOrdersValidator::validateOrFail($request->all());
-        $productId = $request->request->get('product_id');
-
-        foreach ($updateOrdersValidator->get('items') as $position => $productItemId) {
-            ProductItem::query()
-                ->where('product_id', $productId)
-                ->where('id', $productItemId)
-                ->update(['order' => intval($position) + 1]);
-        }
-
-        if ($updateOrdersValidator->get('item_id') && $updateOrdersValidator->get('new_chapter_id')) {
-            ProductItem::find($updateOrdersValidator->get('item_id'))
-                ->update(['parent_id' => $updateOrdersValidator->get('new_chapter_id')]);
-        }
-
-        return JsonResponse::success('اطلاعات با موفقیت به روز رسانی شد');
-    }
-
-    public function addItem(Request $request)
-    {
-        $addItemValidator = AddItemValidator::validateOrFail($request->all());
-        $product = Product::find($addItemValidator->get('course_id'));
-
-        $chapter = ProductItem::find($addItemValidator->get('chapter_id'));
-        if (in_array($chapter->type, [ProductItemType::Contest, ProductItemType::Assessment])) {
-            $nextItemOrder = ProductItem::where('parent_id', $chapter->id)->count();
-            if ($nextItemOrder > 0) {
-                $nextItemOrder += 1;
-            }
-            $productItem = new ProductItem([
-                'type' => ProductItemType::from($addItemValidator->get('type')),
-                'title' => $addItemValidator->get('title'),
-                'created_by' => UserService::userId(),
-                'parent_id' => intval($chapter->id),
-                'order' => $nextItemOrder,
-            ]);
-        } else {
-            $productItem = new ProductItem([
-                'type' => ProductItemType::from($addItemValidator->get('type')),
-                'title' => $addItemValidator->get('title'),
-                'created_by' => UserService::userId(),
-                'parent_id' => intval($addItemValidator->get('chapter_id'))
-            ]);
-        }
-
-        $product->items()->save($productItem);
-        Enrollment::updateMainItemsCount($product);
-
-        return JsonResponse::success('با موفقیت اضافه شد',[
-            'id' => $productItem->id,
-            'title' => $productItem->title,
-            'description' => $productItem->description,
-            'type' => $productItem->type->name
-        ]);
     }
 
     public function remove(Request $request, Product $product)
