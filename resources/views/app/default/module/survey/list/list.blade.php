@@ -10,13 +10,13 @@
                     <button class="btn-circle sm si-filter-2 filter-btn"></button>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-sm-4 col-5 me-auto d-none d-sm-inline filter-content">
-                    <a href="{{ route('survey-add') }}" class="btn-success sm w-100 float-start">
+                    <a href="{{ route('survey-add',['type'=> 'quiz']) }}" class="btn-success sm w-100 float-start">
                         <i class="si-plus-r icon"></i>
                         آزمون
                     </a>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-sm-4 col-5 d-none d-sm-inline filter-content">
-                    <a href="{{ route('survey-add') }}" class="btn-success sm w-100 float-start">
+                    <a href="{{ route('survey-add',['type'=> 'survey']) }}" class="btn-success sm w-100 float-start">
                         <i class="si-plus-r icon"></i>
                         پرسشنامه
                     </a>

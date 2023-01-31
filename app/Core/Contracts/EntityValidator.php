@@ -4,6 +4,7 @@ namespace Core\Contracts;
 
 use Core\Contracts\Exceptions\ValidateException;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 
 abstract class EntityValidator
 {
@@ -34,7 +35,6 @@ abstract class EntityValidator
         if ($validation->fails() || $validator->hasCustomError()) {
             $validator->failValidation();
         }
-
         return $validator;
     }
 
@@ -56,6 +56,18 @@ abstract class EntityValidator
         }
 
         return false;
+    }
+
+    /**
+     * @throws ValidationException
+     */
+    public function validated(): ?array
+    {
+        $validation = $this->validator::make($this->requestData, $this->rules(), $this->messages(), $this->attributes());
+        if ($validation->fails() || $this->hasCustomError()) {
+            return null;
+        }
+        return $validation->validated();
     }
 
     public function hasCustomError(): bool

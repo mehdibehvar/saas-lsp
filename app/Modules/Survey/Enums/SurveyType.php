@@ -2,16 +2,24 @@
 
 namespace App\Modules\Survey\Enums;
 
-enum SurveyType: int
+enum SurveyType: string
 {
-    case Survey = 0;
-    case Quiz = 1;
+    case Survey = 'survey';
+    case Quiz = 'quiz';
 
     public function toPersian(): string
     {
         return match ($this) {
             SurveyType::Survey => 'پرسشنامه',
             SurveyType::Quiz => 'کوییز',
+        };
+    }
+
+    public function toInt()
+    {
+        return match ($this) {
+            SurveyType::Survey => 0,
+            SurveyType::Quiz => 1,
         };
     }
 
