@@ -64,13 +64,25 @@
                                         </select>
                                     </div>
                                 @endif
-                                @if($setting->type == 'radio' or $setting->type == 'checkbox')
+                                @if($setting->type == 'radio')
                                     <div class="col-sm-8">
                                         @foreach($setting->settingOptions as $key => $value)
                                             <label class="ms-3 @if($setting->settingPayload?->is_ltr) ltr @endif">
                                                 <input type="{{$setting->type}}" name="{{ $setting->key }}"
                                                        value="{{ $key }}"
                                                        @if($key == $setting->value) checked="checked" @endif>
+                                                {{ $value }}
+                                            </label>
+                                        @endforeach
+                                    </div>
+                                @endif
+                                @if($setting->type == 'checkbox')
+                                    <div class="col-sm-8">
+                                        @foreach($setting->settingOptions as $key => $value)
+                                            <label class="ms-3 @if($setting->settingPayload?->is_ltr) ltr @endif">
+                                                <input type="{{$setting->type}}" name="{{ $setting->key }}[]"
+                                                       value="{{ $key }}"
+                                                       @if(in_array($key,json_decode($setting->value, true))) checked="checked" @endif>
                                                 {{ $value }}
                                             </label>
                                         @endforeach
