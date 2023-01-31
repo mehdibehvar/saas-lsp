@@ -413,14 +413,29 @@ class Product extends Model
         return "<i class='fs-3 " . ($this->category->meta('icon_class') ?? 'fa fa-graduation-cap') . "' style='color:" . ($this->category->meta('light_color') ?? '#cccccc') . "'></i>";
     }
 
-    public function getTeachersAttribute(): array
-    {
-        return json_decode($this->attributes['teachers'] ?? '', true) ?? [];
-    }
-
     public function getMainPriceInPersianAttribute(): string
     {
         return Lang::toPersian(number_format($this->price));
+    }
+
+    public function setTeachersAttribute($value): void
+    {
+        $teachers = $this->getTeachersAttribute();
+
+        foreach ($value as $teacherId => $newTeacher) {
+            if (array_key_exists($teacherId, $teachers)) {
+                throw ProductApplicationException::teacherAlreadyExists();
+            }
+
+            $teachers[$teacherId] = $newTeacher;
+        }
+
+        $this->attributes['teachers'] = json_encode($teachers);
+    }
+
+    public function getTeachersAttribute(): array
+    {
+        return json_decode($this->attributes['teachers'] ?? '', true) ?? [];
     }
 
     /*Relations*/

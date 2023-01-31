@@ -16,6 +16,7 @@ class ProductApplicationException extends \Exception
     private const DUPLICATE_VIDEO = '';
     private const INVALID_USER_ITEM_STATE = '';
     private const COULD_NOT_ACCESS_PRODUCT_ITEM_CAUSE_OF_PRODUCT_DOES_NOT_HAVE_ANY_ITEM = 'دوره آیتمی ندارد';
+    private const TEACHER_ALREADY_EXISTS = 'مدرس از قبل در دوره ثبت شده است';
 
     public static function couldNotAddProduct(): self
     {
@@ -75,5 +76,10 @@ class ProductApplicationException extends \Exception
     public static function couldNotAccessProductItemCauseOfProductDoesNotHaveAnyItem(): self
     {
         return new self(self::COULD_NOT_ACCESS_PRODUCT_ITEM_CAUSE_OF_PRODUCT_DOES_NOT_HAVE_ANY_ITEM);
+    }
+
+    public static function teacherAlreadyExists(): self
+    {
+        return new self(self::TEACHER_ALREADY_EXISTS);
     }
 }
