@@ -15,6 +15,9 @@ class UpdateOrCreateProductValidator extends EntityValidator
         return [
             'type' => 'required|numeric',
             'title' => 'required|string',
+            'age_range' => 'required|in:all,kids,adult',
+            'support_type' => 'required|in:no-support,forum,ticketing,ticketing-and-forum',
+            'tsf' => 'required|in:t,s,f',
             'slug' => 'required|string',
             'starts_at' => 'required|date',
             'sale_starts_at' => 'nullable|date',

@@ -12,6 +12,9 @@ class UpdateProductDTO
     private ?int $accessType;
     private string $title;
     private string $slug;
+    private string $ageRange;
+    private string $supportType;
+    private string $tsf;
     private Carbon $startsAt;
     private Carbon $saleStartsAt;
     private int $categoryId;
@@ -39,6 +42,9 @@ class UpdateProductDTO
         $updateProduct->productType = $data['type'] ?? '';
         $updateProduct->title = $data['title'] ?? '';
         $updateProduct->slug = $data['slug'] ?? '';
+        $updateProduct->ageRange = $data['age_range'];
+        $updateProduct->supportType = $data['support_type'];
+        $updateProduct->tsf = $data['tsf'];
         $updateProduct->startsAt = Carbon::parse($data['starts_at']);
         $updateProduct->saleStartsAt = Carbon::parse($data['sale_starts_at']);
         $updateProduct->accessType = $data['access_type'] ?? '';
@@ -61,6 +67,21 @@ class UpdateProductDTO
         $updateProduct->isProtected = isset($data['is_protected']) ? 1 : 0;
 
         return $updateProduct;
+    }
+
+    public function getAgeRange(): string
+    {
+        return $this->ageRange;
+    }
+
+    public function getSupportType(): string
+    {
+        return $this->supportType;
+    }
+
+    public function getTsf(): string
+    {
+        return $this->tsf;
     }
 
     public function getProductId(): ?int
