@@ -12,11 +12,14 @@ use Illuminate\Support\Facades\DB;
 use Modules\LMS\DTOs\UpdateProductDTO;
 use Modules\LMS\Entities\Enrollment\Enrollment;
 use Modules\LMS\Entities\Product\Product;
+use Modules\LMS\Entities\Product\ProductItem;
 use Modules\LMS\Enums\ProductAccessType;
+use Modules\LMS\Enums\ProductItemType;
 use Modules\LMS\Enums\ProductStatus;
 use Modules\LMS\Enums\ProductType;
 use Modules\LMS\Exceptions\Business\ProductApplicationException;
 use Modules\LMS\Http\Filters\ChaptersFilter;
+use Modules\LMS\Transformers\Product\API\ChaptersResource;
 use Modules\LMS\Validators\Product\UpdateOrCreateProductValidator;
 
 class ProductController extends Controller
@@ -72,15 +75,25 @@ class ProductController extends Controller
 
         }
 
-        return JsonResponse::success($products);
+        return JsonResponse::success('', $products->toArray());
     }
 
-    public function chapters(Request $request)
+    public function chapters(Request $request, Product $product)
     {
         $chaptersFilter = new ChaptersFilter();
-        $chapters = $chaptersFilter->search($request->get('s'))->get();
+        $chapters = $chaptersFilter->search($request->get('s'))->get()->toArray();
 
         return JsonResponse::success('', $chapters);
+    }
+
+    public function items(Request $request, Product $product)
+    {
+        $chapters = ProductItem::where('type', ProductItemType::Chapter)
+            ->whereNull('root_item')
+            ->whereNull('parent_id')
+            ->get();
+
+        return ChaptersResource::collection($chapters);
     }
 
     public function onlineOldCourses(Request $request)
