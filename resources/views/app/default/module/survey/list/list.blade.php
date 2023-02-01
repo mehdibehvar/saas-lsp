@@ -26,9 +26,15 @@
                 </div>
             </div>
             <div class="content">
-                @for($i=1;$i<=9;$i++)
-                    @relativeInclude('partials._survey-item')
-                @endfor
+                @forelse($surveys as $survey)
+                    @relativeInclude('partials._survey-item',['survey'=> $survey])
+                @empty
+                @endforelse
+            </div>
+            <div class="row row-fix-m">
+                <div class="col-12 pt-4">
+                    {{ $surveys->appends(request()->all())->links('AppComponent::pagination') }}
+                </div>
             </div>
         </section>
     </div>

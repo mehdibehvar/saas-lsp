@@ -11,6 +11,7 @@ use Core\Access\Entities\Role;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Survey\Http\Filters\SurveyFilter;
 
 class SurveyController extends Controller
 {
@@ -18,9 +19,21 @@ class SurveyController extends Controller
      * Display a listing of the resource.
      * @return Renderable
      */
-    public function index()
+    public function list(Request $request)
     {
-        return WebResponse::appView('module.survey.list.list');
+        $surveys = (new SurveyFilter)
+            ->select(['id', 'title', 'slug', 'type', 'status', 'created_at'])
+            ->search($request->get('s'))
+            ->byStatus($request->get('status'))
+            //->byType($request->get('type'))
+            ->with([
+                //     'comments:id,entity_id,entity_type',
+                //    'terms:id,name_fa',
+                //    'user:id,display_name'
+            ])
+            ->latest()
+            ->paginate();
+        return WebResponse::appView('module.survey.list.list', get_defined_vars());
     }
 
     public function add()

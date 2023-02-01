@@ -14,7 +14,7 @@ use Modules\Survey\Http\Controllers\SurveyController;
 
 //Survey Module
 Route::prefix('survey')->group(function () {
-    Route::get('list', [SurveyController::class, "index"])->name('survey-list');
+    Route::get('list', [SurveyController::class, "list"])->name('survey-list');
     Route::get('add', [SurveyController::class, 'add'])->name('survey-add');
     Route::post('create', [SurveyController::class, 'create'])->name('survey-create');
     Route::get('editor/{id}', function () {
