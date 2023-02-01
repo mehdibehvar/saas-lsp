@@ -26,7 +26,7 @@ class UpdateSurveyDTO
         $newCreateSurveyDTO = new self();
         $newCreateSurveyDTO->title = $data['title'];
         $newCreateSurveyDTO->slug = $data['slug'];
-        $newCreateSurveyDTO->type = SurveyType::tryFrom($data['type'])->toInt() ?? null;
+        //$newCreateSurveyDTO->type = SurveyType::tryFrom($data['type'])->toInt() ?? null;
         $newCreateSurveyDTO->status = SurveyStatus::tryFrom($data['status'])->value ?? null;
         $newCreateSurveyDTO->content = $data['content'];
         $newCreateSurveyDTO->banner = $data['banner'];
@@ -44,7 +44,7 @@ class UpdateSurveyDTO
         return [
             'title' => $this->getTitle(),
             'slug' => $this->getSlug(),
-            'type' => $this->getType(),
+            //'type' => $this->getType(),
             'content' => $this->getContent(),
             'banner' => $this->getBanner(),
             'status' => $this->getStatus(),

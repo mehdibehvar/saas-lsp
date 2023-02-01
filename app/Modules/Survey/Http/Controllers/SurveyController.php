@@ -50,13 +50,13 @@ class SurveyController extends Controller
         $createSurveyDTO = CreateSurveyDTO::fromRequest($storeSurveyValidator->validated());
 
         $survey = Survey::create($createSurveyDTO->getCreationData());
-        return WebResponse::redirectSuccess('survey-list', 'Saved');
+        return WebResponse::redirectSuccess('survey.list', 'پرسشنامه با موفقیت ثبت شد');
     }
 
 
     public function edit(Survey $survey)
     {
-
+        $roles = AccessService::roles();
         return WebResponse::appView('module.survey.list.form-edit', get_defined_vars());
     }
 
@@ -66,10 +66,9 @@ class SurveyController extends Controller
         $updateSurveyValidators = UpdateSurveyValidator::validateOrFail($request->all());
         $updateSurveyDTO = UpdateSurveyDTO::fromRequest($updateSurveyValidators->all());
 
-
         $survey->update($updateSurveyDTO->getUpdateData());
 
-        return WebResponse::redirectWithParameter('survey-edit', $survey->id);
+        return WebResponse::redirectWithParameter('survey.edit', $survey->id);
     }
 
 
@@ -77,7 +76,7 @@ class SurveyController extends Controller
     {
         $survey->delete();
 
-        return WebResponse::redirectSuccess('survey-list', 'پرسشنامه با موفقیت حذف شد.');
+        return WebResponse::redirectSuccess('survey.list', 'پرسشنامه با موفقیت حذف شد.');
     }
 
 }

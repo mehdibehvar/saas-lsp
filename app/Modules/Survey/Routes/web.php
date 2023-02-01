@@ -14,12 +14,12 @@ use Modules\Survey\Http\Controllers\SurveyController;
 
 //Survey Module
 Route::prefix('survey')->group(function () {
-    Route::get('list', [SurveyController::class, "list"])->name('survey-list');
-    Route::get('add', [SurveyController::class, 'add'])->name('survey-add');
-    Route::post('create', [SurveyController::class, 'create'])->name('survey-create');
-    Route::get('editor/{id}', function () {
-        return app_view('module.survey.list.form-editor');
-    })->name('survey-editor');
+    Route::get('list', [SurveyController::class, "list"])->name('survey.list');
+    Route::get('add', [SurveyController::class, 'add'])->name('survey.add');
+    Route::post('create', [SurveyController::class, 'create'])->name('survey.create');
+    Route::get('{survey}/edit', [SurveyController::class, 'edit'])->name('survey.edit');
+    Route::post('{survey}/update', [SurveyController::class, 'update'])->name('survey.update');
+    Route::post('{survey}/delete', [SurveyController::class, 'delete'])->name('survey.delete');
 });
 Route::prefix('survey/answers')->group(function () {
     Route::get('list', function () {

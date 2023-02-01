@@ -11,7 +11,7 @@
                     </div>
                 </div>
             </div>
-            <form class="content padding ajax-form" method="post" action="{{route("survey-create")}}">
+            <form class="content padding ajax-form" method="post" action="{{route("survey.create")}}">
                 @csrf
                 <div class="row justify-content-center">
                     <div class="col-lg-10 padding-y">
@@ -19,16 +19,6 @@
                         <div class="row flex-column">
 
                             <div class="row align-items-center">
-                                <!--                                <div class="col-xl-4">
-                                                                    <div class="input-group">
-                                                                        <label>نوع</label>
-                                                                        <select name="type">
-                                                                            <option value="">انتخاب کنید ...</option>
-                                                                            <option value="survey">پرسشنامه</option>
-                                                                            <option value="quiz">آزمون</option>
-                                                                        </select>
-                                                                    </div>
-                                                                </div>-->
                                 @if(request('type') == "quiz")
                                     <div class="col-xl-4">
                                         <div class="input-group">

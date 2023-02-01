@@ -11,6 +11,10 @@ class Survey extends Model
     use HasFactory;
 
     protected $guarded = ['id'];
+    protected $casts = [
+        'starts_at' => 'datetime',
+        'ends_at' => 'datetime'
+    ];
 
     public function items(): HasMany
     {

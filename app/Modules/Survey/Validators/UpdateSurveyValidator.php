@@ -18,7 +18,6 @@ class UpdateSurveyValidator extends EntityValidator
             'slug' => ['required', 'regex:/^[A-Za-z0-9.-]+$/', Rule::unique('surveys', 'slug')->ignore($this->requestData['id'])],
             'content' => 'required',
             'banner' => 'nullable|string',
-            'type' => ['required', Rule::in($validSurveysTypes)],
             'status' => ['required', Rule::in($validSurveysStatuses)],
             'allowed_roles' => 'nullable|array',
             'starts_at' => 'required|date',

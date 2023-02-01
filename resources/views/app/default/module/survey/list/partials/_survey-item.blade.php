@@ -15,6 +15,6 @@
 
         <a target="_blank" href="" class="row-icon btn-circle sm si-eye" title="نمایش فرم"></a>
         <a target="_blank" href="" class="row-icon btn-circle sm si-chart-pie" title="چارت"></a>
-        <a target="_blank" href="{{ route('survey-editor', $survey->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+        <a target="_blank" href="{{ route('survey.edit', $survey->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
     </div>
 </div>
