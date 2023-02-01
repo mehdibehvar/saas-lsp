@@ -1,0 +1,174 @@
+<template>
+    <section>
+        <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
+                   :color="'#000'"/>
+        <div class="header p-0 card-info sticky-header">
+            <div class="item active">
+                <i class="icon si-box"></i>
+                <div class="text">
+                    <span class="title">افزودن کاندیدا</span>
+                </div>
+            </div>
+        </div>
+        <div class="content padding">
+            <div class="row justify-content-center">
+                <div class="col-lg-7 padding-y">
+                    <form class="row align-items-center">
+                        <div class="col-12">
+                            <div class="input-group">
+                                <label>عنوان کاندیدا</label>
+                                <input type="text" name="title" v-model="fields.title">
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="input-group">
+                                <label>لینک ویدیو معرفی</label>
+                                <input type="text" name="title" class="ltr" v-model="fields.video" placeholder="url">
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <QuillEditor theme="snow" v-model:content="fields.content" contentType="html"/>
+                        </div>
+                        <div class="row align-items-center">
+                            <div class="col-12">
+                                <div class="line-separator">
+                                    <div class="ms-2"><i class="si-mic-r fs-29 position-relative top-pos-4"></i></div>
+                                    توصیه‌های صوتی
+                                    <a class="btn-success sm me-auto"
+                                            @click="hideAddVoice = !hideAddVoice">
+                                        <i class="si-plus-r"></i> افزودن
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-12 mx-0 form-add-voice" :class="{'d-none':hideAddVoice}">
+                                <div class="list-row-simple mx-0 row">
+                                    <div class="col-lg-6 pe-0">
+                                        <div class="input-group">
+                                            <label class="min-w-fit">آدرس فایل صوتی</label>
+                                            <input v-model="voice_url" type="text" class="ltr" placeholder="ltr">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="input-group">
+                                            <label class="min-w-fit">کاربر</label>
+                                            <select v-model="user_id" class="select-js-add-voice">
+                                                <template v-for="user in users">
+                                                    <option :value="user">{{ user.display_name }}</option>
+                                                </template>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 ps-0">
+                                        <a @click="addCustomVoice()" class="w-100 btn-success">
+                                            ذخیره
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="list-row sm">
+                                    <div class="content" v-for="(voice,index) in fields.custom_voices">
+                                        <div class="scrollable">
+                                            <img class="avatar lg"
+                                                 src="http://localhost:8080/app/default/img/demo/avatar/22.png">
+                                            <div class="list-col full">
+                                                <span class="title">{{ voice.user.display_name }}</span>
+                                            </div>
+                                        </div>
+                                        <a @click="deleteCustomVoice(index)" target="_blank"
+                                           class="row-icon btn-circle sm si-trash"></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 mt-4 me-auto">
+                            <button @click.prevent="save()" class="btn-primary w-100">ذخیره و ارسال</button>
+                        </div>
+                        <div class="ajax-response mt-4"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<script>
+import {QuillEditor} from '@vueup/vue-quill'
+import '@vueup/vue-quill/dist/vue-quill.snow.css';
+import Loading from 'vue-loading-overlay';
+import 'vue-loading-overlay/dist/vue-loading.css';
+
+export default {
+    components: {
+        QuillEditor,
+        'v-loading': Loading,
+    },
+    props: {
+        actionForm: String,
+        users: Array,
+    },
+    data() {
+        return {
+            hideAddVoice: true,
+            isLoading: false,
+            voice_url: '',
+            user_id: '',
+            fields: {
+                title: '',
+                video: '',
+                content: '',
+                custom_voices: [],
+            }
+        }
+    },
+    mounted() {
+
+    },
+    methods: {
+        save() {
+            this.isLoading = true;
+            // updating...
+            if (this.$props.actionForm === 'update' && this.$props.company) {
+                axios.patch(`/companies/${this.fields.id}`, {...this.fields}).then((res) => {
+                    toast.success(res.data.message)
+                    this.isLoading = false;
+                    window.location.href = '/companies'
+                }).catch((res) => {
+                    this._handleValidationErrors(res);
+                    toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
+                    this.isLoading = false;
+                })
+
+                return;
+            }
+            // inserting...
+            axios.post('/survey/candidate/create', {...this.fields}).then((res) => {
+                //toast.success(res.data.message)
+                this.isLoading = false;
+                window.location.href = '/survey/candidate/list'
+            }).catch((res) => {
+                //this._handleValidationErrors(res);
+                //toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
+                this.isLoading = false;
+            })
+        },
+        addCustomVoice() {
+            if (this.user_id !== undefined && this.voice_url.length > 0) {
+                this.fields.custom_voices.push({
+                    url: this.voice_url,
+                    user: this.user_id
+                })
+                this.voice_url = "";
+                this.user_id = undefined;
+            }
+        },
+        deleteCustomVoice(index) {
+            this.fields.custom_voices.splice(index, 1)
+        },
+    }
+}
+</script>
+
+<style scoped>
+
+</style>

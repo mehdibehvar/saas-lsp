@@ -2,14 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\Survey\Http\Controllers\SurveyController;
-
-/*Route::prefix('app/survey')->name('survey.')->group(function () {
-    Route::get('list', [SurveyController::class, "index"])->name('list');
-    Route::get('add', [SurveyController::class, 'add'])->name('add');
-    Route::post('create', [SurveyController::class, 'create'])->name('create');
-    Route::get('{survey}/edit', [SurveyController::class, 'edit'])->name('edit');
-    Route::post('{survey}/update', [SurveyController::class, 'update'])->name('update');
-});*/
+use \App\Modules\Survey\Http\Controllers\CandidateController;
 
 
 //Survey Module
@@ -21,6 +14,15 @@ Route::prefix('survey')->group(function () {
     Route::post('{survey}/update', [SurveyController::class, 'update'])->name('survey.update');
     Route::post('{survey}/delete', [SurveyController::class, 'delete'])->name('survey.delete');
 });
+Route::prefix('survey/candidate')->group(function () {
+    Route::get('list', [CandidateController::class, "list"])->name('survey.candidate.list');
+    Route::get('add', [CandidateController::class, 'add'])->name('survey.candidate.add');
+    Route::post('create', [CandidateController::class, 'create'])->name('survey.candidate.create');
+    Route::get('{candidate}/edit', [CandidateController::class, 'edit'])->name('survey.candidate.edit');
+    Route::post('{candidate}/update', [CandidateController::class, 'update'])->name('survey.candidate.update');
+    Route::post('{candidate}/delete', [CandidateController::class, 'delete'])->name('survey.candidate.delete');
+});
+
 Route::prefix('survey/answers')->group(function () {
     Route::get('list', function () {
         return app_view('module.survey.answers.list');
@@ -29,17 +31,7 @@ Route::prefix('survey/answers')->group(function () {
         return app_view('module.survey.answers.answer-sheet');
     })->name('survey-answers-answer-sheet');
 });
-Route::prefix('survey/candidate')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.survey.candidate.list');
-    })->name('survey-candidate-list');
-    Route::get('add', function () {
-        return app_view('module.survey.candidate.form-add');
-    })->name('survey-candidate-add');
-    Route::get('edit/{id}', function () {
-        return app_view('module.survey.candidate.form-add');
-    })->name('survey-candidate-edit');
-});
+
 Route::prefix('survey')->group(function () {
     Route::get('reports', function () {
         return app_view('module.survey.reports');

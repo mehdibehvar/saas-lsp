@@ -26,31 +26,6 @@ class SurveyFilter extends EntityFilter
         return $this;
     }
 
-    public function byType(string $type = null)
-    {
-        /*if (empty($type) || is_null(SurveyType::tryFrom($type)))
-            //$this->query->where('type', '!=', SurveyType::Page->value);
-        else
-            $this->query->where('type', $type);
-        return $this;*/
-    }
-
-    public function byStatus(string $status = null): static
-    {
-        if (!is_null($status) and !is_null(SurveyStatus::tryFrom($status)))
-            $this->query->where('status', $status);
-        if ($status != PostStatus::Trash->value)
-            $this->query->where('status', '!=', PostStatus::Trash->value);
-        return $this;
-    }
-
-    public function byMultipleStatus(array $multipleStatus = null): static
-    {
-        if (!is_null($multipleStatus))
-            $this->query->whereIn('status', $multipleStatus);
-        return $this;
-    }
-
     public function latest(): static
     {
         $this->query->latest();

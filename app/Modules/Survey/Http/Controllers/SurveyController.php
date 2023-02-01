@@ -26,13 +26,6 @@ class SurveyController extends Controller
         $surveys = (new SurveyFilter)
             ->select(['id', 'title', 'slug', 'type', 'status', 'created_at'])
             ->search($request->get('s'))
-            ->byStatus($request->get('status'))
-            //->byType($request->get('type'))
-            ->with([
-                //     'comments:id,entity_id,entity_type',
-                //    'terms:id,name_fa',
-                //    'user:id,display_name'
-            ])
             ->latest()
             ->paginate();
         return WebResponse::appView('module.survey.list.list', get_defined_vars());
