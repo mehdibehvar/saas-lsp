@@ -35,7 +35,7 @@
                                     <div class="ms-2"><i class="si-mic-r fs-29 position-relative top-pos-4"></i></div>
                                     توصیه‌های صوتی
                                     <a class="btn-success sm me-auto"
-                                            @click="hideAddVoice = !hideAddVoice">
+                                       @click="hideAddVoice = !hideAddVoice">
                                         <i class="si-plus-r"></i> افزودن
                                     </a>
                                 </div>
@@ -106,6 +106,7 @@ export default {
     props: {
         actionForm: String,
         users: Array,
+        candidate: Object,
     },
     data() {
         return {
@@ -122,20 +123,22 @@ export default {
         }
     },
     mounted() {
-
+        if (this.$props.actionForm === 'update') {
+            this.fields = this.$props.candidate;
+        }
     },
     methods: {
         save() {
             this.isLoading = true;
             // updating...
-            if (this.$props.actionForm === 'update' && this.$props.company) {
-                axios.patch(`/companies/${this.fields.id}`, {...this.fields}).then((res) => {
-                    toast.success(res.data.message)
+            if (this.$props.actionForm === 'update' && this.$props.candidate) {
+                axios.post(`/survey/candidate/${this.fields.id}/update`, {...this.fields}).then((res) => {
+                    // toast.success(res.data.message)
                     this.isLoading = false;
-                    window.location.href = '/companies'
+                    window.location.href = '/survey/candidate/list'
                 }).catch((res) => {
-                    this._handleValidationErrors(res);
-                    toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
+                    //this._handleValidationErrors(res);
+                    // toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
                     this.isLoading = false;
                 })
 

@@ -10,6 +10,7 @@ use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Http\Filters\CandidateFilter;
 use App\Modules\Survey\Validators\CreateCandidateValidator;
 use App\Modules\Survey\Validators\CreateSurveyValidator;
+use App\Modules\Survey\Validators\UpdateCandidateValidator;
 use App\Modules\Survey\Validators\UpdateSurveyValidator;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
@@ -48,33 +49,32 @@ class CandidateController extends Controller
         $storeSurveyValidator = CreateCandidateValidator::validateOrFail($request->all());
         $candidate = Candidate::create($storeSurveyValidator->validated());
 
-        return JsonResponse::success('اطلاعات با موفقیت ذخیره شد');
+        return JsonResponse::success('کاندیدا با موفقیت ذخیره شد');
     }
 
 
-    public function edit(Survey $survey)
+    public function edit(Candidate $candidate)
     {
-        $roles = AccessService::roles();
-        return WebResponse::appView('module.survey.candidate.form-add', get_defined_vars());
+        $users = User::select(['id', 'display_name'])->latest()->get();
+        return WebResponse::appView('module.survey.candidate.form-edit', get_defined_vars());
     }
 
-    public function update(Request $request, Survey $survey)
+    public function update(Request $request, Candidate $candidate)
     {
 
-        $updateSurveyValidators = UpdateSurveyValidator::validateOrFail($request->all());
-        $updateSurveyDTO = UpdateSurveyDTO::fromRequest($updateSurveyValidators->all());
+        $updateCandidateValidators = UpdateCandidateValidator::validateOrFail($request->all());
 
-        $survey->update($updateSurveyDTO->getUpdateData());
+        $candidate->update($updateCandidateValidators->validated());
 
-        return WebResponse::redirectWithParameter('survey.edit', $survey->id);
+        return WebResponse::redirectWithParameter('survey.candidate.edit', $candidate->id);
     }
 
 
-    public function delete(Survey $survey)
+    public function delete(Candidate $candidate)
     {
-        $survey->delete();
+        $candidate->delete();
 
-        return WebResponse::redirectSuccess('survey.list', 'پرسشنامه با موفقیت حذف شد.');
+        return WebResponse::redirectSuccess('survey.candidate.list', 'کاندیدا با موفقیت حذف شد.');
     }
 
 }
