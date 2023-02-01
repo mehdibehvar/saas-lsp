@@ -5,10 +5,7 @@ namespace App\Modules\Survey\Validators;
 use App\Modules\Survey\Enums\SurveyStatus;
 use App\Modules\Survey\Enums\SurveyType;
 use Core\Contracts\EntityValidator;
-use Core\Term\Enums\TermType;
 use Illuminate\Validation\Rule;
-use Modules\CMS\Enums\PostType;
-use function Symfony\Component\Translation\t;
 
 class CreateSurveyValidator extends EntityValidator
 {
@@ -25,11 +22,11 @@ class CreateSurveyValidator extends EntityValidator
             'status' => ['required', Rule::in($validSurveysStatuses)],
             'allowed_roles' => 'nullable|array',
             'starts_at' => 'required|date',
-            'ends_at' => 'required|date',
+            'ends_at' => 'required|date|after_or_equal:start_date',
         ];
         if ($this->get('type') == SurveyType::Survey->value) {
-            $validators['max_recommendations'] = 'required|integer';
-            $validators['delay_show_candidate'] = 'required|integer';
+            $validators['max_recommendations'] = 'required|integer|min:0';
+            $validators['delay_show_candidate'] = 'required|integer|min:0';
         } else if ($this->get('type') == SurveyType::Quiz->value) {
             $validators['quiz_success_percent'] = 'required|integer|min:0|max:100';
         }
