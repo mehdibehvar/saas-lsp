@@ -40,6 +40,7 @@ Route::prefix('app/core/event')->name('core.event.')->group(function () {
 
 Route::prefix('app/core/action-log')->name('core.action.log.')->group(function () {
     Route::get('list', function () {
+        abort(404, 'The view page is not ready yet');
         return app_view('module.core.action-log.list');
     })->name('list');
 });

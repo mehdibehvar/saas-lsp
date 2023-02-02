@@ -20,6 +20,7 @@ class ShortlinkController
             ->search($request->get('s'))
             ->paginate($pageSize);
 
+        abort(404);
         dd($shortlinks);
         return WebResponse::appView('module.core.link-shorter.list', compact('shortlinks'));
     }
