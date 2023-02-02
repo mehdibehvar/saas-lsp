@@ -48,7 +48,7 @@
             <div class="content">
                 @foreach($myTasksDTO->tasks() as $task)
 {{--                    active--}}
-                    <div class="list-row active">
+                    <div class="list-row">
                         <div class="content">
                             <div class="scrollable">
                                 <img class="avatar lg" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
@@ -87,7 +87,7 @@
                             </a>
                         </div>
 {{--                        active--}}
-                        <div class="footer active">
+                        <div class="footer">
                             <div class="card-inline table-responsive">
                                 <table class="text-center">
                                     <caption>
@@ -138,7 +138,7 @@
                             </div>
                         </div>
 {{--                        active--}}
-                        <div class="footer active">
+                        <div class="footer">
                             <div class="card-inline">
                                 <div class="row justify-content-around align-items-start">
                                     <form class="col-xl-5 col-md-6" method="post"
@@ -270,7 +270,7 @@
                             </div>
                         </div>
 {{--                        active--}}
-                        <div class="footer active">
+                        <div class="footer">
                             <div class="card-inline">
                                 <div class="row">
                                     <form class="col-xl-8" method="POST" action="{{ route('bpm.sub-task.save', $task->id) }}">

@@ -66,7 +66,8 @@ Route::prefix('lms/note')->group(function () {
 
 Route::prefix('lms/document')->group(function () {
     Route::get('list', function () {
-        return app_view('module.lms.document.list');
+        abort(404);
+//        return app_view('module.lms.document.list');
     })->name('lms-document-list');
 });
 
