@@ -35,7 +35,7 @@ use Modules\LMS\Enums\EnrollmentType;
  * @property int started_count
  * @property int completed_count
  * @property-read int main_items_count
- * @property-read string|null description
+ * @property string|null description
  * @property-read bool is_installment
  * @property-read Carbon refunded_at
  * @property-read Carbon settled_at

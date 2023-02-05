@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Modules\LMS\Http\Controllers\Review\ReviewController;
 use Modules\LMS\Http\Controllers\Note\NoteController;
 use Modules\LMS\Http\Controllers\Product\ProductController;
+use Modules\LMS\Http\Controllers\Enrollment\EnrollmentController;
 
 Route::prefix('lms/product')->group(function () {
     Route::get('list', [ProductController::class, 'list'])->name('lms.product.list');
@@ -18,9 +19,7 @@ Route::prefix('lms/product')->group(function () {
 });
 
 Route::prefix('lms/enrollment')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.lms.enrollment.list');
-    })->name('lms-enrollment-list');
+    Route::get('list', [EnrollmentController::class, 'index'])->name('lms.enrollment.list');
 });
 
 Route::prefix('lms/kata')->group(function () {
