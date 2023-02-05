@@ -90,4 +90,12 @@ class SettingController extends Controller
         }
         return WebResponse::redirect('core.setting.data');
     }
+
+    public function delete(Request $request)
+    {
+        $exportData = Setting::whereIn('module', $request->only('modules')['modules'])
+            ->orWhereIn('sub_module', $request->only('modules')['modules'])
+            ->delete();
+        return WebResponse::redirect('core.setting.data');
+    }
 }
