@@ -81,7 +81,7 @@ class SettingController extends Controller
             $oldSetting = Setting::where('key', $setting['key'])->first();
             unset($setting['id'], $setting['created_at'], $setting['updated_at']);
 
-            if ($request->get('update') == 'true')
+            if ($request->get('update') == 'true' && !is_null($oldSetting))
                 Setting::where('id', $oldSetting->id)->update($setting);
 
             if ($request->get('update') == 'false' && is_null($oldSetting))
