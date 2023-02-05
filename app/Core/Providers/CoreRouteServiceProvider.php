@@ -48,6 +48,9 @@ class CoreRouteServiceProvider extends ServiceProvider
 
         Route::middleware('web')
             ->group(core_path('Routes/setting.php'));
+
+        Route::middleware('web')
+            ->group(core_path('Routes/wp_importer.php'));
     }
 
     protected function mapApiRoutes()

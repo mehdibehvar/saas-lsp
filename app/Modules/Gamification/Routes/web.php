@@ -76,9 +76,11 @@ Route::prefix('survey/candidate')->group(function () {
 });
 Route::prefix('survey')->group(function () {
     Route::get('reports', function () {
+        abort(404);
         return app_view('module.survey.reports');
     })->name('survey-reports');
     Route::get('setting', function () {
+        abort(404);
         return app_view('module.survey.setting');
     })->name('survey-setting');
 });

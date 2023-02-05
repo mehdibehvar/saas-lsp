@@ -13,11 +13,11 @@
             </div>
             <div class="content padding">
                 <div class="row justify-content-center">
-                    <div class="col-lg-6 padding-y">
+                    <div class="col-lg-7 padding-y">
                         <form class="row align-items-center ajax-form" method="post" action="<?= site_url('/app/product/save') ?>">
                             <div class="col-12">
                                 <div class="input-group">
-                                    <label>عنوان محصول</label>
+                                    <label>عنوان کاندیدا</label>
                                     <input type="text" name="title">
                                 </div>
                             </div>
@@ -39,7 +39,7 @@
                             <div class="col-12">
                                 <div class="line-separator">
                                     <div class="ms-2"><i class="si-mic-r fs-29 position-relative top-pos-4"></i></div>
-                                    صوت‌های اختصاصی
+                                    توصیه‌های صوتی
                                     <button class="btn-success sm me-auto" onclick="toggleClass(this, '.form-add-voice', 'd-none')">
                                         <i class="si-plus-r"></i> افزودن
                                     </button>
@@ -47,13 +47,13 @@
                             </div>
                             <div class="col-12 mx-0 form-add-voice d-none">
                                 <div class="list-row-simple mx-0 row">
-                                    <div class="col-lg-5 pe-0">
+                                    <div class="col-lg-6 pe-0">
                                         <div class="input-group">
                                             <label class="min-w-fit">آدرس فایل صوتی</label>
                                             <input type="text" class="ltr" placeholder="ltr">
                                         </div>
                                     </div>
-                                    <div class="col-lg-5">
+                                    <div class="col-lg-4">
                                         <div class="input-group">
                                             <label class="min-w-fit">کاربر</label>
                                             <select name="" id="" class="select-js-add-voice">

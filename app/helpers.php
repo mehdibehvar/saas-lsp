@@ -583,7 +583,7 @@ function routes()
             ["icon" => "si-users-r", "title" => "مدرسین", "url" => route('lms-teacher-list')],
             ["icon" => "", "title" => "منتورها", "url" => route('lms-mentor-list')],
             ["icon" => "", "title" => "کنترل کیفیت", "url" => route('lms-qc-list')],
-            ["icon" => "", "title" => "ریویوها", "url" => route('lms-review-list')],
+            ["icon" => "", "title" => "ریویوها", "url" => route('lms.review.list')],
             ["icon" => "", "title" => "مدارک", "url" => route('lms-document-list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('lms-reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('lms-setting')],

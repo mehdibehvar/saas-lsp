@@ -52,7 +52,7 @@
     </div>
     <div class="row row-fix-m">
         <div class="col-12 pt-4">
-            @include('AppComponent::pagination')
+            {{ $paginateTerms->appends(request()->all())->links('AppComponent::pagination') }}
         </div>
     </div>
 </div>

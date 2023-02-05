@@ -1,5 +1,6 @@
 <div class="modal">
-    <form class="card ajax-form" method="post" action="/app/review/add" data-after-success="refresh">
+    <form class="card ajax-form" method="post" action="{{ route('lms.review.add') }}" data-after-success="refresh">
+        @csrf
         <div class="header">
             <i class="icon si-plus-square"></i>
             ثبت ریویوی جدید
@@ -10,40 +11,31 @@
                 <div class="col-md-4">
                     <div class="input-group">
                         <label class="min-w-fit">کاربر</label>
-                        <select name="" id="" class="select-js-user">
-                            <option value=""><?=FAKER('full_name') ?></option>
-                            <option value=""><?=FAKER('full_name') ?></option>
-                            <option value=""><?=FAKER('full_name') ?></option>
-                            <option value=""><?=FAKER('full_name') ?></option>
+                        <select name="user_id" id="" class="select-js-user">
+                            @foreach($users as $user)
+                                <option value="{{ $user->id }}">{{ $user->real_name }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="input-group">
                         <label class="min-w-fit">دوره</label>
-                        <select name="" id="" class="select-js-courses">
-                            <option value=""><?=FAKER('course') ?></option>
-                            <option value=""><?=FAKER('course') ?></option>
-                            <option value=""><?=FAKER('course') ?></option>
-                            <option value=""><?=FAKER('course') ?></option>
+                        <select name="product_id" id="" class="select-js-courses">
+                            @foreach($products as $product)
+                                <option value="{{ $product->id }}">{{ $product->title }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="input-group">
                         <label class="min-w-fit">امتیاز</label>
-                        <select name="rate">
+                        <select name="rate" name="rate">
                             <option value="" selected="selected">انتخاب کنید ...</option>
-                            <option value="1">۱ - شاکی ناجور</option>
-                            <option value="2">۲ - شاکی</option>
-                            <option value="3">۳ - خیلی ناراضی</option>
-                            <option value="4">۴ - ناراضی</option>
-                            <option value="5">۵ - خنثی</option>
-                            <option value="6">۶ - خنثی</option>
-                            <option value="7">۷ - نیمه راضی</option>
-                            <option value="8">۸ - راضی</option>
-                            <option value="9">۹ - پروموتر</option>
-                            <option value="10">۱۰ - پروموتر</option>
+                            @foreach($reviewRate as $rate)
+                                <option value="{{ $rate->value }}">{{ $rate->toPersian() }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
