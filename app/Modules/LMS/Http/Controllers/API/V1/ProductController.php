@@ -27,30 +27,6 @@ use Modules\LMS\Validators\Product\UpdateOrdersValidator;
 
 class ProductController extends Controller
 {
-    public function save(Request $request)
-    {
-        $addProductValidator = UpdateOrCreateProductValidator::fromRequest($request->all());
-        if ($addProductValidator->hasErrors() or $addProductValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity('', $addProductValidator->errors());
-        }
-
-        $productInfo = $addProductValidator->asDTO();
-
-        try {
-            return DB::transaction(function () use ($productInfo, $request) {
-                if (!$request->has('product_id')) {
-                    Product::new($productInfo)->save();
-                } else {
-                    $this->updateProduct($request, $productInfo);
-                }
-
-                return JsonResponse::success('با موفقیت انجام شد');
-            });
-        } catch (\Exception $exception) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
-        }
-    }
-
     public function list(Request $request)
     {
         $user = UserService::user();
@@ -84,7 +60,8 @@ class ProductController extends Controller
     public function chapters(Request $request, Product $product)
     {
         $chaptersFilter = new ChaptersFilter();
-        $chapters = $chaptersFilter->search($request->get('s'))->get()->toArray();
+        $chaptersQuery = $chaptersFilter->search($request->get('s'))->cloneQuery();
+        $chapters = $chaptersQuery->orderBy('order')->get(['title', 'description', 'order'])->toArray();
 
         return JsonResponse::success('', $chapters);
     }
@@ -151,11 +128,13 @@ class ProductController extends Controller
         return JsonResponse::success('اطلاعات با موفقیت به روز رسانی شد');
     }
 
-    public function addChapter(Request $request, $slug)
+    public function addChapter(Request $request, Product $product)
     {
-        $addChapterValidator = AddChapterValidator::validateOrFail($request->all());
+        $addChapterValidator = AddChapterValidator::fromRequest($request->all());
+        if ($addChapterValidator->hasErrors() or $addChapterValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity('', $addChapterValidator->errors());
+        }
 
-        $product = Product::whereSlug($slug)->first();
         $orderValue = $product->items->max('order') + 1;
 
         $finialAssessmentChapterExists = ProductItem::where('product_id', $product->id)->whereIn('type', [ProductItemType::Assessment, ProductItemType::Contest])->first();
@@ -178,7 +157,7 @@ class ProductController extends Controller
 
         $productItem = $product->items()->create($params);
         if ($productItem) {
-            $this->addDefaultItemsIfItIsAssessment($request, $product, $productItem, $type);
+//            $this->addDefaultItemsIfItIsAssessment($request, $product, $productItem, $type);
             return JsonResponse::success('با موفقیت ایجاد گردید');
         }
 
@@ -215,13 +194,48 @@ class ProductController extends Controller
         $product->items()->save($productItem);
         Enrollment::updateMainItemsCount($product);
 
-        return JsonResponse::success('با موفقیت اضافه شد',[
+        return JsonResponse::success('با موفقیت اضافه شد', [
             'id' => $productItem->id,
             'title' => $productItem->title,
             'description' => $productItem->description,
             'type' => $productItem->type->name
         ]);
     }
+
+    public function stats(Request $request)
+    {
+
+    }
+
+    public function sort(Request $request)
+    {
+
+    }
+
+    public function save(Request $request)
+    {
+        $addProductValidator = UpdateOrCreateProductValidator::fromRequest($request->all());
+        if ($addProductValidator->hasErrors() or $addProductValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity('', $addProductValidator->errors());
+        }
+
+        $productInfo = $addProductValidator->asDTO();
+
+        try {
+            return DB::transaction(function () use ($productInfo, $request) {
+                if (!$request->has('product_id')) {
+                    Product::new($productInfo)->save();
+                } else {
+                    $this->updateProduct($request, $productInfo);
+                }
+
+                return JsonResponse::success('با موفقیت انجام شد');
+            });
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+    }
+
 
     private function updateProduct(Request $request, UpdateProductDTO $productInfo)
     {
