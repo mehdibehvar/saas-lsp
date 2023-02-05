@@ -73,4 +73,21 @@ class SettingController extends Controller
         $exportData = json_encode($exportData->toArray());
         return JsonResponse::json('دیتا با موفقیب بروز شد', 200, ['html' => $exportData]);
     }
+
+    public function import(Request $request)
+    {
+        $settings = json_decode($request->get('import'), true);
+        foreach ($settings as $setting) {
+            $oldSetting = Setting::where('key', $setting['key'])->first();
+            unset($setting['id'], $setting['created_at'], $setting['updated_at']);
+
+            if ($request->get('update') == 'true')
+                Setting::where('id', $oldSetting->id)->update($setting);
+
+            if ($request->get('update') == 'false' && is_null($oldSetting))
+                Setting::create($setting);
+
+        }
+        return WebResponse::redirect('core.setting.data');
+    }
 }
