@@ -2,18 +2,66 @@
 
 namespace Modules\LMS\Http\Controllers\API\V1;
 
+use App\Services\ResponseFactory\JsonResponse;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\LMS\Entities\Enrollment\Enrollment;
+use Modules\LMS\Entities\Product\ProductItem;
+use Modules\LMS\Validators\ProductItem\UpdateProductItemValidator;
 
 class ProductItemController extends Controller
 {
-    public function update(Request $request)
+    public function update(Request $request, ProductItem $productItem)
     {
+        $updateProductItemValidator = UpdateProductItemValidator::fromRequest($request->all());
+        if ($updateProductItemValidator->hasErrors()) {
+            return JsonResponse::unprocessableEntity('', $updateProductItemValidator->errors());
+        }
 
+        $productItem->title = $updateProductItemValidator->get('title');
+        $productItem->description = $updateProductItemValidator->get('description');
+        $productItem->is_demo = $updateProductItemValidator->get('is_demo');
+        $productItem->save();
+
+        return JsonResponse::success('جلسه با موفقیت به روز رسانی شد');
     }
 
-    public function delete(Request $request)
+    public function delete(Request $request, ProductItem $productItem)
     {
+        $confirmationText = $request->get('confirmation_text');
 
+        if ($confirmationText !== 'imsure') {
+            return JsonResponse::unprocessableEntity('تیک تاییده حذف را بزنید');
+        }
+
+        $productItem->remove();
+        Enrollment::updateMainItemsCount($productItem->product);
+
+        return JsonResponse::success('جلسه حذف شد');
+    }
+
+    public function toggle(Request $request, ProductItem $productItem)
+    {
+        try {
+            $productItem->togglePublish();
+        } catch (Exception $exception) {
+            return JsonResponse::unprocessableEntity('در حال حاضر امکان تغییر وضعیت جلسه وجود ندارد');
+        }
+
+        return JsonResponse::success(sprintf("جلسه %s شد", $productItem->is_published ? "منتشر" : "پیش نویس"));
+    }
+
+    public function schedule(Request $request, ProductItem $productItem)
+    {
+        try {
+            $scheduledDate = $request->get('schedule_date');
+
+            $productItem->scheduleFor($scheduledDate);
+        } catch (Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success(sprintf("زمان بندی برای %s انجام شد", $productItem->present()->persian_schedule_date()));
     }
 }

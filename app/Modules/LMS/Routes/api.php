@@ -16,6 +16,8 @@ Route::prefix('v1/lms/product')->name('api.lms.product.')->group(function () {
 });
 
 Route::prefix('v1/lms/product-item/{productItem:id}')->name('api.lms.product-item.')->group(function () {
+    Route::put('toggle', [ProductItemController::class, 'toggle'])->name('toggle');
+    Route::put('schedule', [ProductItemController::class, 'schedule'])->name('schedule');
     Route::delete('', [ProductItemController::class, 'delete'])->name('delete');
     Route::put('', [ProductItemController::class, 'update'])->name('update');
     Route::get('attachments', [ProductItemAttachmentController::class, 'list'])->name('attachments');

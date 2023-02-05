@@ -256,7 +256,6 @@ class ProductController extends Controller
         }
     }
 
-
     private function updateProduct(Request $request, UpdateProductDTO $productInfo)
     {
         $product = Product::find($request->get('product_id'));

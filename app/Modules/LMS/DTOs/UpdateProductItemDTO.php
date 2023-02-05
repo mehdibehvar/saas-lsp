@@ -1,6 +1,7 @@
 <?php
 
 namespace Modules\LMS\DTOs;
+use Illuminate\Http\Request;
 
 class UpdateProductItemDTO
 {
@@ -10,11 +11,11 @@ class UpdateProductItemDTO
 
     public static function fromRequest(Request $request):UpdateProductItemDto
     {
-        $update_product_item = new UpdateProductItemDto();
-        $update_product_item->title = (string)$request->request->get('title');
-        $update_product_item->description = (string)$request->request->get('description');
-        $update_product_item->is_demo = (bool)$request->request->has('is_demo');
-        return $update_product_item;
+        $updateProductItem = new UpdateProductItemDto();
+        $updateProductItem->title = (string)$request->get('title');
+        $updateProductItem->description = (string)$request->get('description');
+        $updateProductItem->is_demo = (bool)$request->has('is_demo');
+        return $updateProductItem;
     }
     public function validate():array
     {
