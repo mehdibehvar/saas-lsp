@@ -55,4 +55,12 @@ class SettingController extends Controller
         }
         return WebResponse::redirectWithParameter('core.setting', ['module' => 'cms']);
     }
+
+    public function data(Request $request)
+    {
+        $modules = Module::all();
+        $settings = json_encode(Setting::whereIn('module', $modules->pluck('name_en')->toArray())->get());
+
+        return WebResponse::appView('module.core.setting.export', compact('modules', 'settings'));
+    }
 }

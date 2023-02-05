@@ -657,6 +657,7 @@ function routes()
         ),
         "پلتفرم" => array(
             ["icon" => "si-wrench-r", "title" => "سازنده تنظیمات", "url" => route('core.setting.create')],
+            ["icon" => "si-box-r", "title" => "داده تنظیمات", "url" => route('core.setting.data')],
         ),
     );
 }
