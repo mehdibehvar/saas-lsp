@@ -14,4 +14,6 @@ Route::prefix('app/core/setting')->name('core.setting')->group(function () {
     Route::post('import', [SettingController::class, 'import'])->name('.import');
 
     Route::post('update', [SettingController::class, 'update'])->name('.update');
+
+    Route::post('delete', [SettingController::class, 'delete'])->name('.delete');
 });

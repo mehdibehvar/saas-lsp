@@ -2,6 +2,7 @@
 
 namespace Core\Setting\Http\Controllers;
 
+use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use Core\Module\Entities\Module;
 use Core\Setting\Entities\Setting;
@@ -56,11 +57,20 @@ class SettingController extends Controller
         return WebResponse::redirectWithParameter('core.setting', ['module' => 'cms']);
     }
 
-    public function data(Request $request)
+    public function data()
     {
         $modules = Module::all();
-        $settings = json_encode(Setting::whereIn('module', $modules->pluck('name_en')->toArray())->get());
+        $settings = json_encode(Setting::all());
 
-        return WebResponse::appView('module.core.setting.export', compact('modules', 'settings'));
+        return WebResponse::appView('module.core.setting.data', compact('modules', 'settings'));
+    }
+
+    public function export(Request $request)
+    {
+        $exportData = Setting::whereIn('module', $request->only('modules')['modules'])
+            ->orWhereIn('sub_module', $request->only('modules')['modules'])
+            ->get();
+
+        return JsonResponse::json('دیتا با موفقیب بروز شد', 200, $exportData->toArray());
     }
 }
