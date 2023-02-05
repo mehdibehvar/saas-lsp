@@ -15,7 +15,6 @@ class ChaptersResource extends JsonResource
      */
     public function toArray($request)
     {
-//        dd($this);
         return [
             'title' => $this->title,
             'type' => $this->type,

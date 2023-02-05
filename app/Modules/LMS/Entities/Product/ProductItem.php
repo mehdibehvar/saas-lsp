@@ -3,9 +3,12 @@
 namespace Modules\LMS\Entities\Product;
 
 use App\Core\User\Facades\UserService;
+use Core\Attachment\Entities\Attachment;
+use Core\Attachment\Enums\AttachmentType;
 use Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -61,16 +64,15 @@ class ProductItem extends Model
 
     public function addAttachment(Attachment $attachment)
     {
-        if ($this->has_main_video() && $attachment->is_main_video()) {
+        if ($this->hasMainVideo() && $attachment->isMainVideo()) {
             throw new DuplicateVideoException('یک آیتم نمی تواند بیش از یک ویدیوی اصلی داشته باشد');
         }
         $this->attachments()->save($attachment);
     }
 
-    public function has_main_video(): bool
+    public function hasMainVideo(): bool
     {
-        return $this->attachments()->where('type', AttachmentType::MAIN_VIDEO())->count() > 0;
-
+        return $this->attachments()->where('type', AttachmentType::MAIN_VIDEO)->count() > 0;
     }
 
     public function removeAttachment(int $attachmentId)
@@ -79,19 +81,19 @@ class ProductItem extends Model
         $this->attachments()->detach([$attachmentId]);
     }
 
-    public function attachment_payload(): array
+    public function attachmentPayload(): array
     {
         return ['item_id' => $this->getKey(), 'item_type' => $this->type->value, 'item_title' => $this->title, 'product_id' => $this->product_id];
     }
 
-    public function type_payload(): string
+    public function typePayload(): string
     {
         return strtolower(json_decode($this->attributes['payload'], true)['type'] ?? '');
     }
 
-    public function main_video()
+    public function mainVideo()
     {
-        return $this->attachments()->where('type', AttachmentType::MAIN_VIDEO())->first();
+        return $this->attachments()->where('type', AttachmentType::MAIN_VIDEO)->first();
     }
 
     public function next()
@@ -115,29 +117,29 @@ class ProductItem extends Model
             ->orderByDesc('order')->first();
     }
 
-    public function none_video_attachments(): Collection
+    public function noneVideoAttachments()
     {
-        return $this->attachments()->where('type', '<>', AttachmentType::MAIN_VIDEO())->get();
+        return $this->attachments()->where('type', '<>', AttachmentType::MAIN_VIDEO)->get();
     }
 
-    public function user_notes(int $user_id): Collection
+    public function userNotes(int $userId)
     {
-        return $this->notes()->where('user_id', $user_id)->get();
+        return $this->notes()->where('user_id', $userId)->get();
     }
 
-    public function current_user_notes(): Collection
+    public function currentUserNotes()
     {
-        return $this->user_notes(UserService::userId());
+        return $this->userNotes(UserService::userId());
     }
 
-    public function user_items(): HasMany
+    public function userItems(): HasMany
     {
         return $this->hasMany(UserItem::class, 'item_id');
     }
 
     public function togglePublish()
     {
-        if (!$this->is_published && $this->type->is(ProductItemType::Video) && empty($this->main_video())) {
+        if (!$this->is_published && $this->type == ProductItemType::Video && empty($this->mainVideo())) {
             throw CouldNotPublishProductItem::causeOfItemDoesNotHaveMainVideo($this->id);
         }
         if ($this->is_published) {
@@ -190,7 +192,7 @@ class ProductItem extends Model
 
     public function haveKataQuestion(): bool
     {
-        $this->kataQuestion()->exists();
+        return $this->kataQuestion()->exists();
     }
 
     public function setGiftsAttribute($value)

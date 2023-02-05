@@ -279,7 +279,7 @@ class Product extends Model
 
     public function getMentorsAttribute()
     {
-        return Mentor::where('product_id', $this->id)->get();
+//        return Mentor::where('product_id', $this->id)->get();
     }
 
     public function getInterviewersAttribute()
@@ -314,8 +314,8 @@ class Product extends Model
         if ($items->count() == 0) {
             return $items;
         }
-        $items["roots"] = $items[""];
-        unset($items[""]);
+        $items['roots'] = $items[''];
+        unset($items['']);
         return $items;
     }
 
