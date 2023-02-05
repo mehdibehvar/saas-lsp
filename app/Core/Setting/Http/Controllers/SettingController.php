@@ -32,7 +32,7 @@ class SettingController extends Controller
     {
         $options = null;
         if (in_array($request->get('type'), ['radio', 'select', 'checkbox']) && !empty($request->get('options'))) {
-            $optionsKeyValues = explode(',', $request->get('options'));
+            $optionsKeyValues = explode(PHP_EOL, $request->get('options'));
             foreach ($optionsKeyValues as $optionsKeyValue) {
                 $option = explode(':', $optionsKeyValue);
                 $options[$option[0]] = $option[1];

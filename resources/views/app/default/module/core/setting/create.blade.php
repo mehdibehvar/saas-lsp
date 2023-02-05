@@ -61,7 +61,7 @@
                                 <option>نوع ورودی فرم را وارد کنید</option>
                                 @foreach(\Core\Setting\Enums\SettingType::cases() as $type)
                                     <option
-                                        value="{{ $type->value }}">{{ $type->value . ' : ' . $type->toPersian() }}</option>
+                                        value="{{ $type->value }}">{{ $type->toPersian() . ' : ' . $type->value }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -80,11 +80,12 @@
                     </div>
                     <div class="row mb-4 align-items-center">
                         <div class="col-sm-4">
-                            <label class="fs-20 fw-500 d-block">مقدار پیشفرض</label>
+                            <label class="fs-20 fw-500 d-block">مقدار</label>
+                            <span>حتما انگلیسی و بدون فاصله</span>
                         </div>
                         <div class="col-sm-4">
                             <div class="input">
-                                <input type="text" name="value" value="">
+                                <input class="ltr" type="text" name="value" value="">
                                 <label>مقدار را وارد کنید</label>
                             </div>
                         </div>
@@ -92,12 +93,15 @@
                     <div class="row mb-4 align-items-center">
                         <div class="col-sm-4">
                             <label class="fs-20 fw-500 d-block">گزینه ها</label>
-                            <span>به این شکل <small> (کلید en بدون فاصله)</small></span>
-                            <span class="text-success">en1:fa1,en2:fa2</span>
+                            <span class="d-block">به این شکل <small> (کلید en بدون فاصله)</small></span>
+                            <span class="text-success">
+                                en1:fa1<br>
+                                en2:fa2
+                            </span>
                         </div>
                         <div class="col-sm-4">
-                            <div class="input">
-                                <input class="ltr" type="text" name="options" value="">
+                            <div class="input textarea">
+                                <textarea class="ltr" name="options" id="" cols="30" rows="4"></textarea>
                                 <label>گزینه ها را وارد کنید</label>
                             </div>
                         </div>
