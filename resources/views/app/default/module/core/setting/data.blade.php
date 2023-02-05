@@ -15,7 +15,8 @@
                 <div class="line-separator first text-primary">اکسپورت داده</div>
                 <form class="ajax-form" method="post" action="{{ route('core.setting.export') }}"
                       data-jsc="ajax-form"
-                      data-ajax='{"action": "replace", "selector": "#export"}'>
+                      data-after-success="replace"
+                      data-target="#export">
                     @csrf
                     <div class="row mb-5 align-items-center">
                         <div class="col-sm-4">
@@ -36,8 +37,8 @@
                             <label class="fs-20 fw-500 d-block">اکسپورت تنظیمات</label>
                         </div>
                         <div class="col-lg-8">
-                            <div class="input textarea" id="fff">
-                                <textarea id="export" class="ltr" name="" cols="30"
+                            <div class="input textarea">
+                                <textarea id="export" class="ltr" cols="30"
                                           rows="10">{{ $settings }}</textarea>
                                 <label>بکاپ تنظیمات</label>
                             </div>
@@ -70,7 +71,7 @@
                         </div>
                         <div class="col-sm-8">
                             <label class="ms-3">
-                                <input type="hidden" name="update" value="0" checked="checked">
+                                <input type="hidden" name="update" value="false" checked="checked">
                                 <input class="switch" type="checkbox" name="update"
                                        value="true">
                                 فعال و غیرفعال

@@ -70,7 +70,7 @@ class SettingController extends Controller
         $exportData = Setting::whereIn('module', $request->only('modules')['modules'])
             ->orWhereIn('sub_module', $request->only('modules')['modules'])
             ->get();
-
-        return JsonResponse::json('دیتا با موفقیب بروز شد', 200, $exportData->toArray());
+        $exportData = json_encode($exportData->toArray());
+        return JsonResponse::json('دیتا با موفقیب بروز شد', 200, ['html' => $exportData]);
     }
 }
