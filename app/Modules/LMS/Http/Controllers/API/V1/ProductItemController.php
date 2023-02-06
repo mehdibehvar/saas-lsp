@@ -10,6 +10,12 @@ use Modules\LMS\Entities\Enrollment\Enrollment;
 use Modules\LMS\Entities\Product\ProductItem;
 use Modules\LMS\Validators\ProductItem\UpdateProductItemValidator;
 
+/**
+ * @OA\Info(
+ *     version="1.0",
+ *     title="APIs"
+ * )
+ */
 class ProductItemController extends Controller
 {
     public function update(Request $request, ProductItem $productItem)
@@ -41,6 +47,16 @@ class ProductItemController extends Controller
         return JsonResponse::success('جلسه حذف شد');
     }
 
+    /**
+     * @OA\Put(
+     *     path="api/v1/lms/product-item/{productItem:id}/toggle",
+     *     summary="Toggle the publish status",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK"
+     *     )
+     * )
+     */
     public function toggle(Request $request, ProductItem $productItem)
     {
         try {

@@ -1,0 +1,20 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "APIs",
+        "version": "1.0"
+    },
+    "paths": {
+        "api/v1/lms/product-item/{productItem:id}/toggle": {
+            "put": {
+                "summary": "Toggle the publish status",
+                "operationId": "c8d485cb0741e6d5f92915aaf9d42505",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        }
+    }
+}
