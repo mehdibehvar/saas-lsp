@@ -19,6 +19,39 @@ use OpenApi\Annotations as OA;
  */
 class ProductItemController extends Controller
 {
+    /**
+     * @OA\Put(
+     *     path="/api/v1/lms/product-item/{productItem:id}/update",
+     *     summary="Delete item",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="title",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="description",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="is_demo",
+     *                     type="boolearn"
+     *                 ),
+     *                 example={"title": "test", "description": "a test description", "is_demo": false}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "جلسه با موفقیت به روز رسانی شد", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function update(Request $request, ProductItem $productItem)
     {
         $updateProductItemValidator = UpdateProductItemValidator::fromRequest($request->all());
