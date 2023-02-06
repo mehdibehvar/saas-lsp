@@ -49,7 +49,7 @@ class ProductItemController extends Controller
 
     /**
      * @OA\Put(
-     *     path="api/v1/lms/product-item/{productItem:id}/toggle",
+     *     path="/api/v1/lms/product-item/{productItem:id}/toggle",
      *     summary="Toggle the publish status",
      *     @OA\Response(
      *         response=200,

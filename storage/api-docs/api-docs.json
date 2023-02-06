@@ -5,10 +5,61 @@
         "version": "1.0"
     },
     "paths": {
-        "api/v1/lms/product-item/{productItem:id}/toggle": {
+        "/api/v1/lms/product/{product:id}/chapter": {
+            "post": {
+                "summary": "Adds a new chapter",
+                "operationId": "e6bd46a3c7ab17957fe8add921dd49d3",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "type": {
+                                        "type": "integer"
+                                    },
+                                    "title": {
+                                        "type": "string"
+                                    },
+                                    "description": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "type": "2",
+                                    "title": "New episode",
+                                    "description": "This is a new episode"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "با موفقیت ایجاد گردید",
+                                            "data": ""
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product-item/{productItem:id}/toggle": {
             "put": {
                 "summary": "Toggle the publish status",
-                "operationId": "c8d485cb0741e6d5f92915aaf9d42505",
+                "operationId": "d1d6fa8a1d3b0c39882b372c258a1747",
                 "responses": {
                     "200": {
                         "description": "OK"

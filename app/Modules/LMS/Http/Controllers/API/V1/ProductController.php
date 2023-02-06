@@ -152,6 +152,39 @@ class ProductController extends Controller
         return JsonResponse::success('اطلاعات با موفقیت به روز رسانی شد');
     }
 
+    /**
+     * @OA\Post(
+     *     path="/api/v1/lms/product/{product:id}/chapter",
+     *     summary="Adds a new chapter",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="type",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="title",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="description",
+     *                     type="string"
+     *                 ),
+     *                 example={"type": "2", "title": "New episode", "description": "This is a new episode"}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "با موفقیت ایجاد گردید", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function addChapter(Request $request, Product $product)
     {
         $addChapterValidator = AddChapterValidator::fromRequest($request->all());
@@ -174,7 +207,7 @@ class ProductController extends Controller
             'type' => $type,
             'title' => $addChapterValidator->get('title'),
             'order' => $orderValue,
-            'created_by' => UserService::userId(),
+            'creator_id' => UserService::userId(),
             'description' => $addChapterValidator->get('description'),
             'is_wrapper' => 1,
         ];
@@ -182,7 +215,7 @@ class ProductController extends Controller
         $productItem = $product->items()->create($params);
         if ($productItem) {
 //            $this->addDefaultItemsIfItIsAssessment($request, $product, $productItem, $type);
-            return JsonResponse::success('با موفقیت ایجاد گردید');
+            return JsonResponse::successfullyCreated('با موفقیت ایجاد گردید');
         }
 
         return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
@@ -204,7 +237,7 @@ class ProductController extends Controller
             $productItem = new ProductItem([
                 'type' => ProductItemType::from($addItemValidator->get('type')),
                 'title' => $addItemValidator->get('title'),
-                'created_by' => UserService::userId(),
+                'creator_id' => UserService::userId(),
                 'parent_id' => intval($chapter->id),
                 'order' => $nextItemOrder,
             ]);
@@ -212,7 +245,7 @@ class ProductController extends Controller
             $productItem = new ProductItem([
                 'type' => ProductItemType::from($addItemValidator->get('type')),
                 'title' => $addItemValidator->get('title'),
-                'created_by' => UserService::userId(),
+                'creator_id' => UserService::userId(),
                 'parent_id' => intval($addItemValidator->get('chapter_id'))
             ]);
         }

@@ -14,7 +14,9 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Modules\LMS\Entities\UserItem\UserItem;
 use Modules\LMS\Enums\ProductItemType;
+use Modules\LMS\Exceptions\Business\ProductItemApplicationException;
 
 /**
  * @property int id
@@ -140,18 +142,18 @@ class ProductItem extends Model
     public function togglePublish()
     {
         if (!$this->is_published && $this->type == ProductItemType::Video && empty($this->mainVideo())) {
-            throw CouldNotPublishProductItem::causeOfItemDoesNotHaveMainVideo($this->id);
+            throw ProductItemApplicationException::couldNotPublishProductItem();
         }
         if ($this->is_published) {
             $this->published_at = null;
-            if ($this->type->is(ProductItemType::Chapter)) {
+            if ($this->type == ProductItemType::Chapter) {
                 $this->items()->update(['published_at' => null]);
             }
 
         } else {
-            $this->published_at = \Carbon\Carbon::now();
+            $this->published_at = Carbon::now();
         }
-        $this->causes('productItem.published', ['item' => $this, 'is_published' => $this->is_published]);
+//        $this->causes('productItem.published', ['item' => $this, 'is_published' => $this->is_published]);
         $this->save();
     }
 
