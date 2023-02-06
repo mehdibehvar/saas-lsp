@@ -13,7 +13,6 @@ use Illuminate\Routing\Controller;
 use Modules\LMS\Entities\Product\ProductItem;
 use Modules\LMS\Exceptions\Business\ProductItemApplicationException;
 use Modules\LMS\Validators\Attachment\CreateOrUpdateAttachmentValidator;
-use Modules\LMS\Validators\Attachment\UpdateAttachmentValidator;
 use OpenApi\Annotations as OA;
 
 class ProductItemAttachmentController extends Controller

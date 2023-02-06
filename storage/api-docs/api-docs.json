@@ -5,6 +5,38 @@
         "version": "1.0"
     },
     "paths": {
+        "/api/v1/lms/product/{product:id}/chapters": {
+            "get": {
+                "summary": "Get all product's chapters",
+                "operationId": "d906acfba0884916b82ce3693fe13b45",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "",
+                                            "data": [
+                                                {
+                                                    "title": "first chapter",
+                                                    "description": "description of first chapter",
+                                                    "order": "1"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/v1/lms/product/{product:id}/chapter": {
             "post": {
                 "summary": "Adds a new chapter",
@@ -102,6 +134,159 @@
                                                 "description": "",
                                                 "type": ""
                                             }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product/{product:id}/save": {
+            "post": {
+                "summary": "Adds or update a product",
+                "operationId": "39fdc59b3c243b83fde7fbbab4c138d7",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "type": {
+                                        "type": "integer"
+                                    },
+                                    "title": {
+                                        "type": "string"
+                                    },
+                                    "age_range": {
+                                        "type": "string"
+                                    },
+                                    "support_type": {
+                                        "type": "string"
+                                    },
+                                    "tsf": {
+                                        "type": "string"
+                                    },
+                                    "slug": {
+                                        "type": "string"
+                                    },
+                                    "starts_at": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "sale_starts_at": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "access_type": {
+                                        "type": "integer"
+                                    },
+                                    "category_id": {
+                                        "type": "integer"
+                                    },
+                                    "pre_reqs": {
+                                        "type": "integer"
+                                    },
+                                    "tags": {
+                                        "type": "string"
+                                    },
+                                    "gift_products": {
+                                        "type": "string"
+                                    },
+                                    "estimated_time": {
+                                        "type": "integer"
+                                    },
+                                    "price": {
+                                        "type": "integer"
+                                    },
+                                    "banner_file": {
+                                        "type": "string"
+                                    },
+                                    "catalogue_file": {
+                                        "type": "string"
+                                    },
+                                    "status": {
+                                        "type": "integer"
+                                    },
+                                    "prepayment": {
+                                        "type": "integer"
+                                    },
+                                    "installment_count": {
+                                        "type": "integer"
+                                    },
+                                    "demo_items": {
+                                        "type": "string"
+                                    },
+                                    "is_on_sale": {
+                                        "type": "boolean"
+                                    },
+                                    "interviewer_ids": {
+                                        "type": "string"
+                                    },
+                                    "requires_crm": {
+                                        "type": "boolean"
+                                    },
+                                    "teachers": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "type": "2",
+                                    "title": "PHP Expert",
+                                    "age_range": "all",
+                                    "support_type": "forum",
+                                    "tsf": "t",
+                                    "slug": "php-expert",
+                                    "starts_at": "2023-01-01",
+                                    "sale_starts_at": "2023-02-02",
+                                    "access_type": 1,
+                                    "category_id": 1,
+                                    "pre_reqs": [
+                                        []
+                                    ],
+                                    "tags": [
+                                        []
+                                    ],
+                                    "gift_products": [
+                                        []
+                                    ],
+                                    "estimated_time": 2133213,
+                                    "price": 1000000,
+                                    "banner_file": "file-url",
+                                    "catalogue_file": "file-url",
+                                    "status": 1,
+                                    "prepayment": 500000,
+                                    "installment_count": 2,
+                                    "demo_items": [
+                                        []
+                                    ],
+                                    "is_on_sale": "true",
+                                    "interviewer_ids": [
+                                        []
+                                    ],
+                                    "requires_crm": true,
+                                    "teachers": [
+                                        []
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "با موفقیت انجام شد",
+                                            "data": ""
                                         }
                                     }
                                 }

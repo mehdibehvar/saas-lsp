@@ -23,6 +23,7 @@ use Modules\LMS\Validators\Product\AddChapterValidator;
 use Modules\LMS\Validators\Product\AddItemValidator;
 use Modules\LMS\Validators\Product\UpdateOrCreateProductValidator;
 use Modules\LMS\Validators\Product\UpdateOrdersValidator;
+use OpenApi\Annotations as OA;
 
 class ProductController extends Controller
 {
@@ -56,6 +57,19 @@ class ProductController extends Controller
         return JsonResponse::success('', $products->toArray());
     }
 
+    /**
+     * @OA\Get(
+     *     path="/api/v1/lms/product/{product:id}/chapters",
+     *     summary="Get all product's chapters",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {{"title": "first chapter", "description": "description of first chapter",  "order": "1"}}}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function chapters(Request $request, Product $product)
     {
         $chaptersFilter = new ChaptersFilter();
@@ -96,17 +110,6 @@ class ProductController extends Controller
         return ChaptersResource::collection($chapters);*/
 
         return JsonResponse::success('', $product->toArray());
-    }
-
-    public function onlineOldCourses(Request $request)
-    {
-        $keyword = $request->get('query') ?? '!!!';
-        $courses = DB::table('lo7l_sl_courses')
-            ->where('title', 'like', "%$keyword%")
-            ->get(['id', 'title'])
-            ->toArray();
-
-        return JsonResponse::success('', $courses);
     }
 
     public function plans(Request $request)
@@ -298,6 +301,127 @@ class ProductController extends Controller
 
     }
 
+    /**
+     * @OA\Post(
+     *     path="/api/v1/lms/product/{product:id}/save",
+     *     summary="Adds or update a product",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="type",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="title",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="age_range",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="support_type",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="tsf",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="slug",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="starts_at",
+     *                     type="date"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="sale_starts_at",
+     *                     type="date"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="access_type",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="category_id",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="pre_reqs",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="tags",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="gift_products",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="estimated_time",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="price",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="banner_file",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="catalogue_file",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="status",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="prepayment",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="installment_count",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="demo_items",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="is_on_sale",
+     *                     type="bool"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="interviewer_ids",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="requires_crm",
+     *                     type="bool"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="teachers",
+     *                     type="string"
+     *                 ),
+     *                 example={"type": "2", "title": "PHP Expert", "age_range": "all", "support_type": "forum", "tsf": "t", "slug": "php-expert", "starts_at": "2023-01-01", "sale_starts_at": "2023-02-02", "access_type": 1, "category_id": 1, "pre_reqs": {{}}, "tags": {{}}, "gift_products": {{}}, "estimated_time": 2133213, "price": 1000000, "banner_file": "file-url", "catalogue_file": "file-url", "status":1, "prepayment": 500000, "installment_count": 2, "demo_items": {{}}, "is_on_sale": "true", "interviewer_ids": {{}}, "requires_crm": true, "teachers": {{}}, }
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "با موفقیت انجام شد", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function save(Request $request)
     {
         $addProductValidator = UpdateOrCreateProductValidator::fromRequest($request->all());
