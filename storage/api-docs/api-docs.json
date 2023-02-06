@@ -111,6 +111,49 @@
                 }
             }
         },
+        "/api/v1/lms/product-item/{productItem:id}/delete": {
+            "delete": {
+                "summary": "Delete item",
+                "operationId": "d89b0a8440f4259bcc6bd2859c532e72",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "confirmation_text": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "confirmation_text": "imsure"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "جلسه حذف شد",
+                                            "data": ""
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/v1/lms/product-item/{productItem:id}/toggle": {
             "put": {
                 "summary": "Toggle the publish status",

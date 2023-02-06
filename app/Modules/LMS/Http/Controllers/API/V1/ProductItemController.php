@@ -9,6 +9,7 @@ use Illuminate\Routing\Controller;
 use Modules\LMS\Entities\Enrollment\Enrollment;
 use Modules\LMS\Entities\Product\ProductItem;
 use Modules\LMS\Validators\ProductItem\UpdateProductItemValidator;
+use OpenApi\Annotations as OA;
 
 /**
  * @OA\Info(
@@ -33,6 +34,31 @@ class ProductItemController extends Controller
         return JsonResponse::success('جلسه با موفقیت به روز رسانی شد');
     }
 
+    /**
+     * @OA\Delete(
+     *     path="/api/v1/lms/product-item/{productItem:id}/delete",
+     *     summary="Delete item",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="confirmation_text",
+     *                     type="string"
+     *                 ),
+     *                 example={"confirmation_text": "imsure"}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "جلسه حذف شد", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function delete(Request $request, ProductItem $productItem)
     {
         $confirmationText = $request->get('confirmation_text');
