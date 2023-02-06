@@ -71,6 +71,10 @@ class ProductItemController extends Controller
     public function schedule(Request $request, ProductItem $productItem)
     {
         try {
+            if(!$request->has('schedule_date')){
+                return JsonResponse::unprocessableEntity('تاریخ زمان بندی اجباری است');
+            }
+
             $scheduledDate = $request->get('schedule_date');
 
             $productItem->scheduleFor($scheduledDate);

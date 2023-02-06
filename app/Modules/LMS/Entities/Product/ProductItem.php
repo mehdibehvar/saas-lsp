@@ -164,8 +164,8 @@ class ProductItem extends Model
 
     public function scheduleFor(string $date): void
     {
-        if ($this->type->is(ProductItemType::Video) && empty($this->main_video())) {
-            throw CouldNotScheduleProductItem::causeOfItemDoesNotHaveMainVideo($this->id);
+        if ($this->type == ProductItemType::Video && empty($this->mainVideo())) {
+            throw ProductItemApplicationException::itemDoesNotHaveVideo();
         }
         $scheduleDate = Carbon::parse($date);
         $now = Carbon::now();
