@@ -56,6 +56,61 @@
                 }
             }
         },
+        "/api/v1/lms/product/{product:id}/item": {
+            "post": {
+                "summary": "Adds a new item",
+                "operationId": "40031ae8b8744f9573e9024ecadfe53d",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "chapter_id": {
+                                        "type": "integer"
+                                    },
+                                    "type": {
+                                        "type": "integer"
+                                    },
+                                    "title": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "type": "2",
+                                    "title": "New episode",
+                                    "description": "This is a new episode"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "با موفقیت ایجاد گردید",
+                                            "data": {
+                                                "title": "",
+                                                "description": "",
+                                                "type": ""
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/v1/lms/product-item/{productItem:id}/toggle": {
             "put": {
                 "summary": "Toggle the publish status",

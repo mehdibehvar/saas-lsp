@@ -221,6 +221,39 @@ class ProductController extends Controller
         return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
     }
 
+    /**
+     * @OA\Post(
+     *     path="/api/v1/lms/product/{product:id}/item",
+     *     summary="Adds a new item",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="chapter_id",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="type",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="title",
+     *                     type="int"
+     *                 ),
+     *                 example={"type": "2", "title": "New episode", "description": "This is a new episode"}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "با موفقیت ایجاد گردید", "data": {"title": "", "description": "", "type": ""}}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function addItem(Request $request, Product $product)
     {
         $addItemValidator = AddItemValidator::fromRequest($request->all());
@@ -253,7 +286,7 @@ class ProductController extends Controller
         $product->items()->save($productItem);
         Enrollment::updateMainItemsCount($product);
 
-        return JsonResponse::success('با موفقیت اضافه شد', [
+        return JsonResponse::successfullyCreated('با موفقیت اضافه شد', [
             'title' => $productItem->title,
             'description' => $productItem->description,
             'type' => $productItem->type->name
