@@ -22,7 +22,7 @@ class ProductItemController extends Controller
     /**
      * @OA\Put(
      *     path="/api/v1/lms/product-item/{productItem:id}/update",
-     *     summary="Delete item",
+     *     summary="Update item",
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",

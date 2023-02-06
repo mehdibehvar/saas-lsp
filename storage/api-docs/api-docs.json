@@ -111,6 +111,242 @@
                 }
             }
         },
+        "/api/v1/lms/product-item/{productItem:id}/attachments": {
+            "get": {
+                "summary": "Get all product item's attachments",
+                "operationId": "1efd2bd3bc4f8ad66f244e0a33b78c57",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "",
+                                            "data": {
+                                                "id": 1,
+                                                "title": "test",
+                                                "stream_service": "kavimo",
+                                                "stream_id": 1,
+                                                "url": "https://7learn.com",
+                                                "size": "12232",
+                                                "duration": "12",
+                                                "type": "1",
+                                                "created_by": 1
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "summary": "Adds a new attachment",
+                "operationId": "762b087a08cb16c451f720800e50d20c",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "item_id": {
+                                        "type": "integer"
+                                    },
+                                    "title": {
+                                        "type": "string"
+                                    },
+                                    "stream_service": {
+                                        "type": "string"
+                                    },
+                                    "stream_id": {
+                                        "type": "integer"
+                                    },
+                                    "url": {
+                                        "type": "string"
+                                    },
+                                    "size": {
+                                        "type": "integer"
+                                    },
+                                    "duration": {
+                                        "type": "integer"
+                                    },
+                                    "type": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "item_id": 1,
+                                    "title": "test",
+                                    "stream_service": "kavimo",
+                                    "stream_id": 1,
+                                    "url": "https://7learn.com",
+                                    "size": 43242,
+                                    "duration": 2133,
+                                    "type": 1
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            },
+            "post": {
+                "summary": "Adds a new attachment",
+                "operationId": "a9113aacda2c2b8719b3567550799db5",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "item_id": {
+                                        "type": "integer"
+                                    },
+                                    "title": {
+                                        "type": "string"
+                                    },
+                                    "stream_service": {
+                                        "type": "string"
+                                    },
+                                    "stream_id": {
+                                        "type": "integer"
+                                    },
+                                    "url": {
+                                        "type": "string"
+                                    },
+                                    "size": {
+                                        "type": "integer"
+                                    },
+                                    "duration": {
+                                        "type": "integer"
+                                    },
+                                    "type": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "item_id": 1,
+                                    "title": "test",
+                                    "stream_service": "kavimo",
+                                    "stream_id": 1,
+                                    "url": "https://7learn.com",
+                                    "size": 43242,
+                                    "duration": 2133,
+                                    "type": 1
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "OK"
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Delete attachment",
+                "operationId": "64f38b522d414a99ae710ee042b03efc",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "attachment_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "attachment_id": 1
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "فایل ضمیمه با موفقیت حذف شد",
+                                            "data": ""
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product-item/{productItem:id}/update": {
+            "put": {
+                "summary": "Update item",
+                "operationId": "70ec1775cbe8e3395cf95dcef66b92d3",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "title": {
+                                        "type": "string"
+                                    },
+                                    "description": {
+                                        "type": "string"
+                                    },
+                                    "is_demo": {
+                                        "type": "boolearn"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "title": "test",
+                                    "description": "a test description",
+                                    "is_demo": false
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "جلسه با موفقیت به روز رسانی شد",
+                                            "data": ""
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/v1/lms/product-item/{productItem:id}/delete": {
             "delete": {
                 "summary": "Delete item",
