@@ -68,6 +68,16 @@ class ProductItemController extends Controller
         return JsonResponse::success(sprintf("جلسه %s شد", $productItem->is_published ? "منتشر" : "پیش نویس"));
     }
 
+    /**
+     * @OA\Put(
+     *     path="/api/v1/lms/product-item/{productItem:id}/schedule",
+     *     summary="Schedule item",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK"
+     *     )
+     * )
+     */
     public function schedule(Request $request, ProductItem $productItem)
     {
         try {

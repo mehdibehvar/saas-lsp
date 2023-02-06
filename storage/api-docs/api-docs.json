@@ -121,6 +121,17 @@
                     }
                 }
             }
+        },
+        "/api/v1/lms/product-item/{productItem:id}/schedule": {
+            "put": {
+                "summary": "Schedule item",
+                "operationId": "68f68735582aab892af596c8e07932b3",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
         }
     }
 }
