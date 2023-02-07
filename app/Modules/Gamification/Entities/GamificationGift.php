@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
+use Modules\Organization\Entities\Organization;
 
 /**
  * @property-read int $id
@@ -22,7 +23,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  *
- * @property-read  Originization $organization
+ * @property-read  Organization $organization
  * @property-read  User $creator
  */
 class GamificationGift extends Model

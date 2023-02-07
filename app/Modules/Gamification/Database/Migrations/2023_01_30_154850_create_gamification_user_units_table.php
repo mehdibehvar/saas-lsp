@@ -24,7 +24,7 @@ return new class extends Migration
                 ->references('id')
                 ->onDelete('cascade');
 
-            $table->unsignedInteger('unit_id');
+            $table->unsignedBigInteger('unit_id');
             $table->foreign('unit_id')
                 ->on('gamification_units')
                 ->references('id')
