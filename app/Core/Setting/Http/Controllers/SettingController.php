@@ -1,0 +1,101 @@
+<?php
+
+namespace Core\Setting\Http\Controllers;
+
+use App\Services\ResponseFactory\JsonResponse;
+use App\Services\ResponseFactory\WebResponse;
+use Core\Module\Entities\Module;
+use Core\Setting\Entities\Setting;
+use \Illuminate\Routing\Controller;
+use Illuminate\Http\Request;
+
+class SettingController extends Controller
+{
+    public function list(Request $request)
+    {
+        if (!$request->has('module')) return abort(404, 'ماژول مورد نظر یافت نشد');
+
+        $settings = Setting::where('module', $request->get('module'))->get();
+        $settings = $settings->groupBy('sub_module');
+        if (sizeof($settings) == 0) return abort(404);
+
+        return WebResponse::appView('module.core.setting.list', compact('settings'));
+    }
+
+    public function create()
+    {
+        $modules = Module::all();
+        return WebResponse::appView('module.core.setting.create', compact('modules'));
+    }
+
+
+    public function store(Request $request)
+    {
+        $options = null;
+        if (in_array($request->get('type'), ['radio', 'select', 'checkbox']) && !empty($request->get('options'))) {
+            $optionsKeyValues = explode(PHP_EOL, $request->get('options'));
+            foreach ($optionsKeyValues as $optionsKeyValue) {
+                $option = explode(':', $optionsKeyValue);
+                $options[$option[0]] = $option[1];
+            }
+        }
+
+        $data = $request->all();
+        $data['options'] = json_encode($options);
+        $data['key'] = "{$data['module']}_{$data['sub_module']}_{$data['key']}";
+        Setting::create($data);
+
+        return WebResponse::redirectWithParameter('core.setting', ['module' => $request->get('module')]);
+    }
+
+    public function update(Request $request)
+    {
+        foreach ($request->all() as $key => $value) {
+            $value = is_array($value) ? json_encode($value) : $value;
+            Setting::where('key', $key)->update(['value' => $value]);
+        }
+        return WebResponse::redirectWithParameter('core.setting', ['module' => 'cms']);
+    }
+
+    public function data()
+    {
+        $modules = Module::all();
+        $settings = json_encode(Setting::all());
+
+        return WebResponse::appView('module.core.setting.data', compact('modules', 'settings'));
+    }
+
+    public function export(Request $request)
+    {
+        $exportData = Setting::whereIn('module', $request->only('modules')['modules'])
+            ->orWhereIn('sub_module', $request->only('modules')['modules'])
+            ->get();
+        $exportData = json_encode($exportData->toArray());
+        return JsonResponse::json('دیتا با موفقیب بروز شد', 200, ['html' => $exportData]);
+    }
+
+    public function import(Request $request)
+    {
+        $settings = json_decode($request->get('import'), true);
+        foreach ($settings as $setting) {
+            $oldSetting = Setting::where('key', $setting['key'])->first();
+            unset($setting['id'], $setting['created_at'], $setting['updated_at']);
+
+            if ($request->get('update') == 'true' && !is_null($oldSetting))
+                Setting::where('id', $oldSetting->id)->update($setting);
+
+            if ($request->get('update') == 'false' && is_null($oldSetting))
+                Setting::create($setting);
+
+        }
+        return WebResponse::redirect('core.setting.data');
+    }
+
+    public function delete(Request $request)
+    {
+        $exportData = Setting::whereIn('module', $request->only('modules')['modules'])
+            ->orWhereIn('sub_module', $request->only('modules')['modules'])
+            ->delete();
+        return WebResponse::redirect('core.setting.data');
+    }
+}

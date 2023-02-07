@@ -47,6 +47,9 @@ class CoreRouteServiceProvider extends ServiceProvider
             ->group(core_path('Routes/entity_custom_types.php'));
 
         Route::middleware('web')
+            ->group(core_path('Routes/setting.php'));
+
+        Route::middleware('web')
             ->group(core_path('Routes/wp_importer.php'));
     }
 
