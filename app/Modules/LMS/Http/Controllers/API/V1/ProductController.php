@@ -329,6 +329,8 @@ class ProductController extends Controller
         $productStudentCount = $product->enrollments()->groupBy('user_id')->count();
         $productTeachersCount = count($product->teachers);
         $productSalesSum = $product->enrollments()->sum('current_paid');
+//        $productKatasCount = $product->items()->kataQuestion()->count();
+//        $productQuizzesCount = $product->items()->quizQuestions()->count();
 //        $productLengthInHour = $product->items()->with('attachments')->sum('duration');
 //        $productAttachmentsCount = $product->items()->with('attachments')->attachments->count();
 
@@ -337,6 +339,8 @@ class ProductController extends Controller
             'students_count' => $productStudentCount,
             'teachers_count' => $productTeachersCount,
             'sales_sum' => $productSalesSum,
+//            'katas_count' => $productKatasCount,
+//            'quizzes_count' => $productQuizzesCount,
 //            'length_in_hour' => $productLengthInHour,
 //            'attachments_count' => $productAttachmentsCount,
         ]);
