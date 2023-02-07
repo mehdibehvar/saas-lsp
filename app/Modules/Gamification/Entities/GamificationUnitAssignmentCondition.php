@@ -26,6 +26,8 @@ class GamificationUnitAssignmentCondition extends Model
 {
     use HasFactory;
 
+    protected $table = 'gamification_unit_assignment_conditions';
+
     protected $guarded = ['id'];
 
     protected $casts = [

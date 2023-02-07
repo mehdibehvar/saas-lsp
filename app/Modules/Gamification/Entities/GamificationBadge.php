@@ -27,6 +27,8 @@ class GamificationBadge extends Model
 {
     use HasFactory;
 
+    protected $table = 'gamification_badges';
+
     protected $guarded = ['id'];
 
     protected $casts = [

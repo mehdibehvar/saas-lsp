@@ -32,6 +32,8 @@ class GamificationUserUnit extends Model
 {
     use HasFactory;
 
+    protected $table = 'gamification_user_units';
+
     protected $guarded = ['id'];
 
     protected $dates = ['expired_at'];

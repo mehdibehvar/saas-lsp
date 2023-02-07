@@ -24,6 +24,8 @@ class GamificationUserBadge extends Model
 {
     use HasFactory;
 
+    protected $table = 'gamification_user_badges';
+
     protected $guarded = ['id'];
 
     protected static function newFactory()

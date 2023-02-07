@@ -17,7 +17,7 @@ return new class extends Migration
                 ->references('id')
                 ->onDelete('cascade');
 
-            $table->string('event', 256);
+            $table->string('event', 256)->index();
             $table->string('user_id_column', 128);
             $table->integer('count');
             $table->json('condition');

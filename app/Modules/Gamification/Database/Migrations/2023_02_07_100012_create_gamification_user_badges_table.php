@@ -15,7 +15,7 @@ return new class extends Migration
             $table->foreign('from_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('set null');
+                ->onDelete('cascade');
 
             $table->unsignedBigInteger('badge_id')->nullable();
             $table->foreign('badge_id')

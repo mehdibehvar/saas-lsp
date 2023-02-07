@@ -29,6 +29,8 @@ class GamificationUnit extends Model
 {
     use HasFactory;
 
+    protected $table = 'gamification_units';
+
     protected $guarded = ['id'];
 
     protected $casts = [
