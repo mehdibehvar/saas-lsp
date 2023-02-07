@@ -39,7 +39,7 @@ class TopicsFilter extends EntityFilter
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $searchKey = str_replace(' ', '%', $searchKey);
             $query->where('title', 'LIKE', "%$searchKey%")
-                ->where('content', 'LIKE', "%$searchKey%");
+                ->orWhere('content', 'LIKE', "%$searchKey%");
         });
 
         return $this;
@@ -97,13 +97,6 @@ class TopicsFilter extends EntityFilter
     public function orderByStudents(): self
     {
         $this->query->orderByRaw(self::RAW_ORDERBY_STUDENTS);
-
-        return $this;
-    }
-
-    public function orderBy($column, $direction)
-    {
-        $this->query->orderBy($column, $direction);
 
         return $this;
     }

@@ -58,11 +58,4 @@ class OKBTopicsFilter extends EntityFilter
 
         return $this;
     }
-
-    public function orderBy($column, $direction)
-    {
-        $this->query->orderBy($column, $direction);
-
-        return $this;
-    }
 }
