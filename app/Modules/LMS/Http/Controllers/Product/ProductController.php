@@ -53,7 +53,9 @@ class ProductController extends Controller
     public function add(Request $request)
     {
         $productTypes = ProductType::persianList();
-        return WebResponse::appView('module.lms.product.form-add-edit', compact('productTypes'));
+        $accessTypes = ProductAccessType::persianList();
+
+        return WebResponse::appView('module.lms.product.form-add-edit', compact('productTypes', 'accessTypes'));
     }
 
     public function edit(Request $request, Product $product)
