@@ -19,6 +19,7 @@ use Modules\LMS\Enums\ProductStatus;
 use Modules\LMS\Enums\ProductType;
 use Modules\LMS\Exceptions\Business\ProductApplicationException;
 use Modules\LMS\Http\Filters\ChaptersFilter;
+use Modules\LMS\Transformers\Product\API\ChaptersResource;
 use Modules\LMS\Validators\Product\AddChapterValidator;
 use Modules\LMS\Validators\Product\AddItemValidator;
 use Modules\LMS\Validators\Product\UpdateOrCreateProductValidator;
@@ -74,11 +75,15 @@ class ProductController extends Controller
     {
         $chaptersFilter = new ChaptersFilter();
         $chaptersQuery = $chaptersFilter->search($request->get('s'))->cloneQuery();
-        $chapters = $chaptersQuery
+        $chaptersQueryResult = $chaptersQuery
             ->where('product_id', $product->id)
-            ->orderBy('order')
-            ->get(['title', 'description', 'order'])
-            ->toArray();
+            ->orderBy('order');
+
+        $chapters[] = [
+            'count' => $chaptersQueryResult->count(),
+        ];
+
+        $chapters[] = $chaptersQueryResult->get(['title', 'description', 'order'])->toArray();
 
         return JsonResponse::success('', $chapters);
     }
@@ -87,29 +92,12 @@ class ProductController extends Controller
     {
         $product = Product::with('items')->where('id', $product->id)->first();
 
-        /*        $items = [];
-                if (isset($product->chapters['roots'])) {
-                    foreach ($product->chapters["roots"] as $chapter) {
-                        if ($chapter->type == ProductItemType::Heading) {
-                            $items[$chapter->id] = $chapter;
-                        } else {
-                            if (isset($product->chapters[$chapter->id])) {
-                                foreach ($product->chapters[$chapter->id] as $item) {
-                                    $items[$chapter->id][] = $item->title;
-                                }
-                            }
-                        }
-                    }
-                }*/
-
-        /*$chapters = ProductItem::where('type', ProductItemType::Chapter)
+        $chapters = ProductItem::where('type', ProductItemType::Chapter)
             ->whereNull('root_item')
             ->whereNull('parent_id')
             ->get();
 
-        return ChaptersResource::collection($chapters);*/
-
-        return JsonResponse::success('', $product->toArray());
+        return ChaptersResource::collection($chapters);
     }
 
     public function plans(Request $request)
@@ -133,6 +121,19 @@ class ProductController extends Controller
         return JsonResponse::success('', $result);
     }
 
+    /**
+     * @OA\Get(
+     *     path="/api/v1/lms/product/{product:id}/sort",
+     *     summary="Sort product's items",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "اطلاعات با موفقیت به روز رسانی شد", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function sort(Request $request, Product $product)
     {
         $updateOrdersValidator = UpdateOrdersValidator::fromRequest($request->all());
@@ -296,9 +297,36 @@ class ProductController extends Controller
         ]);
     }
 
-    public function stats(Request $request)
+    /**
+     * @OA\Get(
+     *     path="/api/v1/lms/product/{product:id}/stats",
+     *     summary="Get product's stats",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {"items_count": 100, "students_count": 425, "teachers_count": 3, "sales_sum": 657000000, "length_in_hour": 41, "attachments_count": 71}}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function stats(Request $request, Product $product)
     {
+        $productItemsCount = $product->items()->count();
+        $productStudentCount = $product->enrollments()->groupBy('user_id')->count();
+        $productTeachersCount = count($product->teachers);
+        $productSalesSum = $product->enrollments()->sum('current_paid');
+//        $productLengthInHour = $product->items()->with('attachments')->sum('duration');
+//        $productAttachmentsCount = $product->items()->with('attachments')->attachments->count();
 
+        return JsonResponse::success('', [
+            'items_count' => $productItemsCount,
+            'students_count' => $productStudentCount,
+            'teachers_count' => $productTeachersCount,
+            'sales_sum' => $productSalesSum,
+//            'length_in_hour' => $productLengthInHour,
+//            'attachments_count' => $productAttachmentsCount,
+        ]);
     }
 
     /**

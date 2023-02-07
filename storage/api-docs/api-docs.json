@@ -37,6 +37,32 @@
                 }
             }
         },
+        "/api/v1/lms/product/{product:id}/sort": {
+            "get": {
+                "summary": "Sort product's items",
+                "operationId": "a96e75d16f0e52a7e6365d611c8ed4e4",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "اطلاعات با موفقیت به روز رسانی شد",
+                                            "data": ""
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/v1/lms/product/{product:id}/chapter": {
             "post": {
                 "summary": "Adds a new chapter",
@@ -133,6 +159,39 @@
                                                 "title": "",
                                                 "description": "",
                                                 "type": ""
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product/{product:id}/stats": {
+            "get": {
+                "summary": "Get product's stats",
+                "operationId": "63be376e79827799cf62d804301477a1",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "",
+                                            "data": {
+                                                "items_count": 100,
+                                                "students_count": 425,
+                                                "teachers_count": 3,
+                                                "sales_sum": 657000000,
+                                                "length_in_hour": 41,
+                                                "attachments_count": 71
                                             }
                                         }
                                     }
