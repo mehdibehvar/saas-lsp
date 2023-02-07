@@ -1,0 +1,33 @@
+<?php
+
+namespace Modules\LMS\Validators\Product;
+
+use Core\Contracts\EntityValidator;
+use Modules\LMS\Enums\ProductItemType;
+
+class AddChapterValidator extends EntityValidator
+{
+    public function rules(): array
+    {
+        return [
+            'type' => 'required',
+            'title' => 'required|string|min:5',
+            'description' => 'required|string',
+        ];
+    }
+
+    public function hasCustomError(): bool
+    {
+        if (!in_array($this->requestData['type'], [
+            ProductItemType::Chapter,
+            ProductItemType::Heading,
+            ProductItemType::Assessment,
+            ProductItemType::Contest
+        ])) {
+            $this->setError('نوع بخش وارد شده نامعتبر است');
+            return true;
+        }
+
+        return false;
+    }
+}

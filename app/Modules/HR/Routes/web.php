@@ -60,7 +60,7 @@ Route::prefix('hr/team')->group(function () {
 
 Route::prefix('hr/recruitment')->group(function () {
     Route::get('list', function () {
-        return app_view('module.accounting.recruitment.list');
+        return app_view('module.hr.recruitment.list');
     })->name('hr-recruitment-list');
 });
 
