@@ -9,7 +9,7 @@ return new class extends Migration
     public function up()
     {
         Schema::create('gamification_units', function (Blueprint $table) {
-            $table->integerIncrements('id');
+            $table->id();
             $table->enum('type', ['coin', 'point']);
             $table->string('name_en', 256);
             $table->string('name_fa', 256);

@@ -12,13 +12,13 @@ return new class extends Migration
             $table->id();
             $table->enum('type', ['earn', 'spent']);
 
-            $table->integer('from_id')->nullable();
+            $table->unsignedBigInteger('from_id')->nullable();
             $table->foreign('from_id')
                 ->on('users')
                 ->references('id')
                 ->onDelete('set null');
 
-            $table->integer('to_id')->nullable();
+            $table->unsignedBigInteger('to_id')->nullable();
             $table->foreign('to_id')
                 ->on('users')
                 ->references('id')
