@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+return new class extends Migration
+{
+    public function up()
+    {
+        Schema::create('gamification_unit_assignment_conditions', function (Blueprint $table) {
+            $table->integerIncrements('id');
+
+            $table->unsignedInteger('unit_id');
+            $table->foreign('unit_id')
+                ->on('gamification_units')
+                ->references('id')
+                ->onDelete('cascade');
+
+            $table->string('event', 256);
+            $table->string('user_id_column', 128);
+            $table->integer('count');
+            $table->json('conditions');
+
+            $table->timestamps();
+        });
+    }
+
+    public function down()
+    {
+        Schema::dropIfExists('gamification_unit_assignment_conditions');
+    }
+};

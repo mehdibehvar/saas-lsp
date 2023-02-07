@@ -1,0 +1,49 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+return new class extends Migration
+{
+    public function up()
+    {
+        Schema::create('gamification_user_units', function (Blueprint $table) {
+            $table->id();
+            $table->enum('type', ['earn', 'spent']);
+
+            $table->integer('from_id')->nullable();
+            $table->foreign('from_id')
+                ->on('users')
+                ->references('id')
+                ->onDelete('set null');
+
+            $table->integer('to_id')->nullable();
+            $table->foreign('to_id')
+                ->on('users')
+                ->references('id')
+                ->onDelete('cascade');
+
+            $table->unsignedInteger('unit_id');
+            $table->foreign('unit_id')
+                ->on('gamification_units')
+                ->references('id')
+                ->onDelete('cascade');
+
+            $table->integer('count');
+            $table->string('entity_type', 256);
+            $table->unsignedInteger('entity_id');
+            $table->json('spent_details')->nullable()
+                ->comment('{ type: "transfer|convert", convert_type: "coupon|course|cash|...", convert_result: "coupon_id|course_id|...", }');
+            $table->json('payload')->comment('description & ...');
+
+            $table->dateTime('expired_at')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down()
+    {
+        Schema::dropIfExists('gamification_user_units');
+    }
+};
