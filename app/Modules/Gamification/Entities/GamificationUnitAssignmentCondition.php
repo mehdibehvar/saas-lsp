@@ -13,8 +13,10 @@ use Modules\Gamification\Database\factories\GamificationUnitAssignmentConditionF
  * @property int $unit_id
  * @property string $event
  * @property string $user_id_column
- * @property json $conditions
  * @property int $count
+ *
+ * @property json $condition
+ *
  * @property Carbon $created_at
  * @property Carbon $updated_at
  *
@@ -27,7 +29,7 @@ class GamificationUnitAssignmentCondition extends Model
     protected $guarded = ['id'];
 
     protected $casts = [
-        'conditions' => 'array',
+        'condition' => 'array',
     ];
 
     protected static function newFactory()

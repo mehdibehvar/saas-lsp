@@ -16,6 +16,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  *
  * @property Carbon $created_at
  * @property Carbon $updated_at
+ *
+ * @property-read  GamificationBadge $badge
+ * @property-read  User $user
  */
 class GamificationUserBadge extends Model
 {
@@ -28,7 +31,7 @@ class GamificationUserBadge extends Model
         return GamificationUserBadgeFactory::new();
     }
 
-    public function unit(): BelongsTo
+    public function badge(): BelongsTo
     {
         return $this->belongsTo(GamificationBadge::class, 'badge_id');
     }

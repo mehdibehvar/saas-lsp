@@ -13,13 +13,15 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property string $name_fa
  * @property string $icon_image
  * @property string $icon_code
+ * @property boolean $is_buyable
+ * @property integer $price
+ *
  * @property json $payload
  * @property json $convert_conditions
  * @property json $transfer_conditions
  * @property json $access_for
- * @property boolean $is_buyable
- * @property integer $price
  * @property json $cashable_for
+ *
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */
