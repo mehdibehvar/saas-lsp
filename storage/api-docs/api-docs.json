@@ -23,9 +23,24 @@
                                             "message": "",
                                             "data": [
                                                 {
-                                                    "title": "first chapter",
-                                                    "description": "description of first chapter",
-                                                    "order": "1"
+                                                    "stats": {
+                                                        "chapters_count": 1,
+                                                        "headings_count": 1
+                                                    },
+                                                    "chapters": [
+                                                        {
+                                                            "title": "test",
+                                                            "description": "test description",
+                                                            "order": 1
+                                                        }
+                                                    ],
+                                                    "headings": [
+                                                        {
+                                                            "title": "test",
+                                                            "description": "test description",
+                                                            "order": 1
+                                                        }
+                                                    ]
                                                 }
                                             ]
                                         }

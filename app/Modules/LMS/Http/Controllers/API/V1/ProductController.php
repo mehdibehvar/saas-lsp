@@ -66,7 +66,7 @@ class ProductController extends Controller
      *         response=200,
      *         description="OK",
      *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {{"title": "first chapter", "description": "description of first chapter",  "order": "1"}}}, summary="An result object."),
+     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {{"stats": {"chapters_count": 1, "headings_count": 1}, "chapters": {{"title": "test", "description": "test description", "order": 1}}, "headings": {{"title": "test", "description": "test description", "order": 1}}}}}, summary="An result object."),
      *         )
      *     )
      * )
@@ -78,12 +78,17 @@ class ProductController extends Controller
         $chaptersQueryResult = $chaptersQuery
             ->where('product_id', $product->id)
             ->orderBy('order');
+        $headingsQueryResult = ProductItem::where('type', ProductItemType::Heading)->whereNull('root_item');
 
-        $chapters[] = [
-            'count' => $chaptersQueryResult->count(),
+        $chapters['stats'] = [
+            'chapters_count' => $chaptersQueryResult->count(),
+            'headings_count' => $headingsQueryResult->count(),
         ];
 
-        $chapters[] = $chaptersQueryResult->get(['title', 'description', 'order'])->toArray();
+        $chapters['chapters'] = $chaptersQueryResult->get(['title', 'description', 'order'])->toArray();
+
+        $chapters['headings'] = $headingsQueryResult
+            ->get(['id', 'title', 'title as text']);
 
         return JsonResponse::success('', $chapters);
     }
