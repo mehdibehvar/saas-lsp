@@ -19,12 +19,12 @@ class AddChapterValidator extends EntityValidator
     public function hasCustomError(): bool
     {
         if (!in_array($this->requestData['type'], [
-            ProductItemType::Chapter,
-            ProductItemType::Heading,
-            ProductItemType::Assessment,
-            ProductItemType::Contest
+            ProductItemType::Chapter->value,
+            ProductItemType::Heading->value,
+            ProductItemType::Assessment->value,
+            ProductItemType::Contest->value
         ])) {
-            $this->setError('نوع بخش وارد شده نامعتبر است');
+            $this->setError('نوع وارد شده نامعتبر است');
             return true;
         }
 

@@ -2,6 +2,7 @@
 
 namespace Core\Attachment\Entities;
 
+use App\Core\User\Facades\UserService;
 use Core\Persona\Entities\Persona;
 use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;

@@ -1,0 +1,701 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "APIs",
+        "version": "1.0"
+    },
+    "paths": {
+        "/api/v1/lms/product/{product:id}/chapters": {
+            "get": {
+                "summary": "Get product's chapters",
+                "operationId": "d906acfba0884916b82ce3693fe13b45",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "",
+                                            "data": [
+                                                {
+                                                    "stats": {
+                                                        "chapters_count": 1,
+                                                        "headings_count": 1
+                                                    },
+                                                    "chapters": [
+                                                        {
+                                                            "title": "test",
+                                                            "description": "test description",
+                                                            "order": 1
+                                                        }
+                                                    ],
+                                                    "headings": [
+                                                        {
+                                                            "title": "test",
+                                                            "description": "test description",
+                                                            "order": 1
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product/{product:id}/items": {
+            "get": {
+                "summary": "Get product's items",
+                "operationId": "7340e7cbedcfa720e4c13105088729d0",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "",
+                                            "data": []
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product/{product:id}/sort": {
+            "get": {
+                "summary": "Sort product's items",
+                "operationId": "a96e75d16f0e52a7e6365d611c8ed4e4",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "اطلاعات با موفقیت به روز رسانی شد",
+                                            "data": ""
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product/{product:id}/chapter": {
+            "post": {
+                "summary": "Adds a new chapter",
+                "operationId": "e6bd46a3c7ab17957fe8add921dd49d3",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "type": {
+                                        "type": "integer"
+                                    },
+                                    "title": {
+                                        "type": "string"
+                                    },
+                                    "description": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "type": "2",
+                                    "title": "New episode",
+                                    "description": "This is a new episode"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "با موفقیت ایجاد گردید",
+                                            "data": ""
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product/{product:id}/item": {
+            "post": {
+                "summary": "Adds a new item",
+                "operationId": "40031ae8b8744f9573e9024ecadfe53d",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "chapter_id": {
+                                        "type": "integer"
+                                    },
+                                    "type": {
+                                        "type": "integer"
+                                    },
+                                    "title": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "type": "2",
+                                    "title": "New episode",
+                                    "description": "This is a new episode"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "با موفقیت ایجاد گردید",
+                                            "data": {
+                                                "title": "",
+                                                "description": "",
+                                                "type": ""
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product/{product:id}/stats": {
+            "get": {
+                "summary": "Get product's stats",
+                "operationId": "63be376e79827799cf62d804301477a1",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "",
+                                            "data": {
+                                                "items_count": 100,
+                                                "students_count": 425,
+                                                "teachers_count": 3,
+                                                "sales_sum": 657000000,
+                                                "length_in_hour": 41,
+                                                "attachments_count": 71
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product/{product:id}/save": {
+            "post": {
+                "summary": "Adds or update a product",
+                "operationId": "39fdc59b3c243b83fde7fbbab4c138d7",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "type": {
+                                        "type": "integer"
+                                    },
+                                    "title": {
+                                        "type": "string"
+                                    },
+                                    "age_range": {
+                                        "type": "string"
+                                    },
+                                    "support_type": {
+                                        "type": "string"
+                                    },
+                                    "tsf": {
+                                        "type": "string"
+                                    },
+                                    "slug": {
+                                        "type": "string"
+                                    },
+                                    "starts_at": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "sale_starts_at": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "access_type": {
+                                        "type": "integer"
+                                    },
+                                    "category_id": {
+                                        "type": "integer"
+                                    },
+                                    "pre_reqs": {
+                                        "type": "integer"
+                                    },
+                                    "tags": {
+                                        "type": "string"
+                                    },
+                                    "gift_products": {
+                                        "type": "string"
+                                    },
+                                    "estimated_time": {
+                                        "type": "integer"
+                                    },
+                                    "price": {
+                                        "type": "integer"
+                                    },
+                                    "banner_file": {
+                                        "type": "string"
+                                    },
+                                    "catalogue_file": {
+                                        "type": "string"
+                                    },
+                                    "status": {
+                                        "type": "integer"
+                                    },
+                                    "prepayment": {
+                                        "type": "integer"
+                                    },
+                                    "installment_count": {
+                                        "type": "integer"
+                                    },
+                                    "demo_items": {
+                                        "type": "string"
+                                    },
+                                    "is_on_sale": {
+                                        "type": "boolean"
+                                    },
+                                    "interviewer_ids": {
+                                        "type": "string"
+                                    },
+                                    "requires_crm": {
+                                        "type": "boolean"
+                                    },
+                                    "teachers": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "type": "2",
+                                    "title": "PHP Expert",
+                                    "age_range": "all",
+                                    "support_type": "forum",
+                                    "tsf": "t",
+                                    "slug": "php-expert",
+                                    "starts_at": "2023-01-01",
+                                    "sale_starts_at": "2023-02-02",
+                                    "access_type": 1,
+                                    "category_id": 1,
+                                    "pre_reqs": [
+                                        []
+                                    ],
+                                    "tags": [
+                                        []
+                                    ],
+                                    "gift_products": [
+                                        []
+                                    ],
+                                    "estimated_time": 2133213,
+                                    "price": 1000000,
+                                    "banner_file": "file-url",
+                                    "catalogue_file": "file-url",
+                                    "status": 1,
+                                    "prepayment": 500000,
+                                    "installment_count": 2,
+                                    "demo_items": [
+                                        []
+                                    ],
+                                    "is_on_sale": "true",
+                                    "interviewer_ids": [
+                                        []
+                                    ],
+                                    "requires_crm": true,
+                                    "teachers": [
+                                        []
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "با موفقیت انجام شد",
+                                            "data": ""
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product-item/{productItem:id}/attachments": {
+            "get": {
+                "summary": "Get all product item's attachments",
+                "operationId": "1efd2bd3bc4f8ad66f244e0a33b78c57",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "",
+                                            "data": {
+                                                "id": 1,
+                                                "title": "test",
+                                                "stream_service": "kavimo",
+                                                "stream_id": 1,
+                                                "url": "https://7learn.com",
+                                                "size": "12232",
+                                                "duration": "12",
+                                                "type": "1",
+                                                "created_by": 1
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "summary": "Adds a new attachment",
+                "operationId": "762b087a08cb16c451f720800e50d20c",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "item_id": {
+                                        "type": "integer"
+                                    },
+                                    "title": {
+                                        "type": "string"
+                                    },
+                                    "stream_service": {
+                                        "type": "string"
+                                    },
+                                    "stream_id": {
+                                        "type": "integer"
+                                    },
+                                    "url": {
+                                        "type": "string"
+                                    },
+                                    "size": {
+                                        "type": "integer"
+                                    },
+                                    "duration": {
+                                        "type": "integer"
+                                    },
+                                    "type": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "item_id": 1,
+                                    "title": "test",
+                                    "stream_service": "kavimo",
+                                    "stream_id": 1,
+                                    "url": "https://7learn.com",
+                                    "size": 43242,
+                                    "duration": 2133,
+                                    "type": 1
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            },
+            "post": {
+                "summary": "Adds a new attachment",
+                "operationId": "a9113aacda2c2b8719b3567550799db5",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "item_id": {
+                                        "type": "integer"
+                                    },
+                                    "title": {
+                                        "type": "string"
+                                    },
+                                    "stream_service": {
+                                        "type": "string"
+                                    },
+                                    "stream_id": {
+                                        "type": "integer"
+                                    },
+                                    "url": {
+                                        "type": "string"
+                                    },
+                                    "size": {
+                                        "type": "integer"
+                                    },
+                                    "duration": {
+                                        "type": "integer"
+                                    },
+                                    "type": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "item_id": 1,
+                                    "title": "test",
+                                    "stream_service": "kavimo",
+                                    "stream_id": 1,
+                                    "url": "https://7learn.com",
+                                    "size": 43242,
+                                    "duration": 2133,
+                                    "type": 1
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "OK"
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Delete attachment",
+                "operationId": "64f38b522d414a99ae710ee042b03efc",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "attachment_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "attachment_id": 1
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "فایل ضمیمه با موفقیت حذف شد",
+                                            "data": ""
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product-item/{productItem:id}/update": {
+            "put": {
+                "summary": "Update item",
+                "operationId": "70ec1775cbe8e3395cf95dcef66b92d3",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "title": {
+                                        "type": "string"
+                                    },
+                                    "description": {
+                                        "type": "string"
+                                    },
+                                    "is_demo": {
+                                        "type": "boolearn"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "title": "test",
+                                    "description": "a test description",
+                                    "is_demo": false
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "جلسه با موفقیت به روز رسانی شد",
+                                            "data": ""
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product-item/{productItem:id}/delete": {
+            "delete": {
+                "summary": "Delete item",
+                "operationId": "d89b0a8440f4259bcc6bd2859c532e72",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "confirmation_text": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "confirmation_text": "imsure"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "جلسه حذف شد",
+                                            "data": ""
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product-item/{productItem:id}/toggle": {
+            "put": {
+                "summary": "Toggle the publish status",
+                "operationId": "d1d6fa8a1d3b0c39882b372c258a1747",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product-item/{productItem:id}/schedule": {
+            "put": {
+                "summary": "Schedule item",
+                "operationId": "68f68735582aab892af596c8e07932b3",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        }
+    }
+}

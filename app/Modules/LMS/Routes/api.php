@@ -2,12 +2,26 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\LMS\Http\Controllers\API\V1\ProductController;
+use Modules\LMS\Http\Controllers\API\V1\ProductItemController;
+use Modules\LMS\Http\Controllers\API\V1\ProductItemAttachmentController;
 
 Route::prefix('v1/lms/product')->name('api.lms.product.')->group(function () {
     Route::post('save', [ProductController::class, 'save'])->name('save');
     Route::get('{product:id}/chapters', [ProductController::class, 'chapters'])->name('chapters');
-    Route::post('chapter', [ProductController::class, 'addChapter'])->name('chapter.add');
+    Route::post('{product:id}/chapter', [ProductController::class, 'addChapter'])->name('chapter.add');
     Route::get('{product:id}/items', [ProductController::class, 'items'])->name('items');
-    Route::post('item', [ProductController::class, 'addItem'])->name('item.add');
-    Route::put('order', [ProductController::class, 'updateOrders'])->name('order.update');
+    Route::post('{product:id}/item', [ProductController::class, 'addItem'])->name('item.add');
+    Route::put('{product:id}/sort', [ProductController::class, 'sort'])->name('sort');
+    Route::get('{product:id}/stats', [ProductController::class, 'stats'])->name('stats');
+});
+
+Route::prefix('v1/lms/product-item/{productItem:id}')->name('api.lms.product-item.')->group(function () {
+    Route::put('toggle', [ProductItemController::class, 'toggle'])->name('toggle');
+    Route::put('schedule', [ProductItemController::class, 'schedule'])->name('schedule');
+    Route::delete('delete', [ProductItemController::class, 'delete'])->name('delete');
+    Route::put('update', [ProductItemController::class, 'update'])->name('update');
+    Route::get('attachments', [ProductItemAttachmentController::class, 'list'])->name('attachments');
+    Route::post('attachments', [ProductItemAttachmentController::class, 'create'])->name('attachments.add');
+    Route::put('attachments', [ProductItemAttachmentController::class, 'update'])->name('attachments.update');
+    Route::delete('attachments', [ProductItemAttachmentController::class, 'delete'])->name('attachments.delete');
 });

@@ -15,7 +15,6 @@ class ChaptersResource extends JsonResource
      */
     public function toArray($request)
     {
-//        dd($this);
         return [
             'title' => $this->title,
             'type' => $this->type,
@@ -28,7 +27,6 @@ class ChaptersResource extends JsonResource
             'scheduled_for' => $this->scheduled_for,
             'items' => ProductItemsResource::collection($this->items()->get()),
             'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at,
         ];
     }
 }

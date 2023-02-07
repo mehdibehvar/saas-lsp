@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Modules\LMS\Entities\Product\Product;
 use Modules\LMS\Enums\EnrollmentType;
+use Modules\LMS\Enums\ProductItemType;
 
 /**
  * @property-read int id
@@ -35,7 +36,7 @@ use Modules\LMS\Enums\EnrollmentType;
  * @property int started_count
  * @property int completed_count
  * @property-read int main_items_count
- * @property-read string|null description
+ * @property string|null description
  * @property-read bool is_installment
  * @property-read Carbon refunded_at
  * @property-read Carbon settled_at
@@ -202,7 +203,7 @@ class Enrollment extends Model
 
     public static function updateMainItemsCount($product)
     {
-        $count = $product->items->whereNotIn('type', [ProductItemType::CHAPTER(), ProductItemType::HEADING()])
+        $count = $product->items->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->whereNotNull('published_at')
             ->count();
 

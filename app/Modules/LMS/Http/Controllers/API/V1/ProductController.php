@@ -24,33 +24,10 @@ use Modules\LMS\Validators\Product\AddChapterValidator;
 use Modules\LMS\Validators\Product\AddItemValidator;
 use Modules\LMS\Validators\Product\UpdateOrCreateProductValidator;
 use Modules\LMS\Validators\Product\UpdateOrdersValidator;
+use OpenApi\Annotations as OA;
 
 class ProductController extends Controller
 {
-    public function save(Request $request)
-    {
-        $addProductValidator = UpdateOrCreateProductValidator::fromRequest($request->all());
-        if ($addProductValidator->hasErrors() or $addProductValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity('', $addProductValidator->errors());
-        }
-
-        $productInfo = $addProductValidator->asDTO();
-
-        try {
-            return DB::transaction(function () use ($productInfo, $request) {
-                if (!$request->has('product_id')) {
-                    Product::new($productInfo)->save();
-                } else {
-                    $this->updateProduct($request, $productInfo);
-                }
-
-                return JsonResponse::success('با موفقیت انجام شد');
-            });
-        } catch (\Exception $exception) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
-        }
-    }
-
     public function list(Request $request)
     {
         $user = UserService::user();
@@ -81,33 +58,59 @@ class ProductController extends Controller
         return JsonResponse::success('', $products->toArray());
     }
 
+    /**
+     * @OA\Get(
+     *     path="/api/v1/lms/product/{product:id}/chapters",
+     *     summary="Get product's chapters",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {{"stats": {"chapters_count": 1, "headings_count": 1}, "chapters": {{"title": "test", "description": "test description", "order": 1}}, "headings": {{"title": "test", "description": "test description", "order": 1}}}}}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function chapters(Request $request, Product $product)
     {
         $chaptersFilter = new ChaptersFilter();
-        $chapters = $chaptersFilter->search($request->get('s'))->get()->toArray();
+        $chaptersQuery = $chaptersFilter->search($request->get('s'))->cloneQuery();
+        $chaptersQueryResult = $chaptersQuery
+            ->where('product_id', $product->id)
+            ->orderBy('order');
+        $headingsQueryResult = ProductItem::where('type', ProductItemType::Heading)->whereNull('root_item');
+
+        $chapters['stats'] = [
+            'chapters_count' => $chaptersQueryResult->count(),
+            'headings_count' => $headingsQueryResult->count(),
+        ];
+
+        $chapters['chapters'] = $chaptersQueryResult->get(['title', 'description', 'order'])->toArray();
+
+        $chapters['headings'] = $headingsQueryResult
+            ->get(['id', 'title', 'title as text']);
 
         return JsonResponse::success('', $chapters);
     }
 
+    /**
+     * @OA\Get(
+     *     path="/api/v1/lms/product/{product:id}/items",
+     *     summary="Get product's items",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {}}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function items(Request $request, Product $product)
     {
-        $chapters = ProductItem::where('type', ProductItemType::Chapter)
-            ->whereNull('root_item')
-            ->whereNull('parent_id')
-            ->get();
+        $chapters = $product->organizedChapters();
 
-        return ChaptersResource::collection($chapters);
-    }
-
-    public function onlineOldCourses(Request $request)
-    {
-        $keyword = $request->get('query') ?? '!!!';
-        $courses = DB::table('lo7l_sl_courses')
-            ->where('title', 'like', "%$keyword%")
-            ->get(['id', 'title'])
-            ->toArray();
-
-        return JsonResponse::success('', $courses);
+        return JsonResponse::success('', $chapters);
     }
 
     public function plans(Request $request)
@@ -131,14 +134,29 @@ class ProductController extends Controller
         return JsonResponse::success('', $result);
     }
 
-    public function updateOrders(Request $request)
+    /**
+     * @OA\Get(
+     *     path="/api/v1/lms/product/{product:id}/sort",
+     *     summary="Sort product's items",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "اطلاعات با موفقیت به روز رسانی شد", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function sort(Request $request, Product $product)
     {
-        $updateOrdersValidator = UpdateOrdersValidator::validateOrFail($request->all());
-        $productId = $request->request->get('product_id');
+        $updateOrdersValidator = UpdateOrdersValidator::fromRequest($request->all());
+        if ($updateOrdersValidator->hasErrors() or $updateOrdersValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity('', $updateOrdersValidator->errors());
+        }
 
         foreach ($updateOrdersValidator->get('items') as $position => $productItemId) {
             ProductItem::query()
-                ->where('product_id', $productId)
+                ->where('product_id', $product->id)
                 ->where('id', $productItemId)
                 ->update(['order' => intval($position) + 1]);
         }
@@ -151,11 +169,46 @@ class ProductController extends Controller
         return JsonResponse::success('اطلاعات با موفقیت به روز رسانی شد');
     }
 
-    public function addChapter(Request $request, $slug)
+    /**
+     * @OA\Post(
+     *     path="/api/v1/lms/product/{product:id}/chapter",
+     *     summary="Adds a new chapter",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="type",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="title",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="description",
+     *                     type="string"
+     *                 ),
+     *                 example={"type": "2", "title": "New episode", "description": "This is a new episode"}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "با موفقیت ایجاد گردید", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function addChapter(Request $request, Product $product)
     {
-        $addChapterValidator = AddChapterValidator::validateOrFail($request->all());
+        $addChapterValidator = AddChapterValidator::fromRequest($request->all());
+        if ($addChapterValidator->hasErrors() or $addChapterValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity('', $addChapterValidator->errors());
+        }
 
-        $product = Product::whereSlug($slug)->first();
         $orderValue = $product->items->max('order') + 1;
 
         $finialAssessmentChapterExists = ProductItem::where('product_id', $product->id)->whereIn('type', [ProductItemType::Assessment, ProductItemType::Contest])->first();
@@ -171,24 +224,59 @@ class ProductController extends Controller
             'type' => $type,
             'title' => $addChapterValidator->get('title'),
             'order' => $orderValue,
-            'created_by' => UserService::userId(),
+            'creator_id' => UserService::userId(),
             'description' => $addChapterValidator->get('description'),
             'is_wrapper' => 1,
         ];
 
         $productItem = $product->items()->create($params);
         if ($productItem) {
-            $this->addDefaultItemsIfItIsAssessment($request, $product, $productItem, $type);
-            return JsonResponse::success('با موفقیت ایجاد گردید');
+//            $this->addDefaultItemsIfItIsAssessment($request, $product, $productItem, $type);
+            return JsonResponse::successfullyCreated('با موفقیت ایجاد گردید');
         }
 
         return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
     }
 
-    public function addItem(Request $request)
+    /**
+     * @OA\Post(
+     *     path="/api/v1/lms/product/{product:id}/item",
+     *     summary="Adds a new item",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="chapter_id",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="type",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="title",
+     *                     type="int"
+     *                 ),
+     *                 example={"type": "2", "title": "New episode", "description": "This is a new episode"}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "با موفقیت ایجاد گردید", "data": {"title": "", "description": "", "type": ""}}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function addItem(Request $request, Product $product)
     {
-        $addItemValidator = AddItemValidator::validateOrFail($request->all());
-        $product = Product::find($addItemValidator->get('course_id'));
+        $addItemValidator = AddItemValidator::fromRequest($request->all());
+        if ($addItemValidator->hasErrors() or $addItemValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity('', $addItemValidator->errors());
+        }
 
         $chapter = ProductItem::find($addItemValidator->get('chapter_id'));
         if (in_array($chapter->type, [ProductItemType::Contest, ProductItemType::Assessment])) {
@@ -199,7 +287,7 @@ class ProductController extends Controller
             $productItem = new ProductItem([
                 'type' => ProductItemType::from($addItemValidator->get('type')),
                 'title' => $addItemValidator->get('title'),
-                'created_by' => UserService::userId(),
+                'creator_id' => UserService::userId(),
                 'parent_id' => intval($chapter->id),
                 'order' => $nextItemOrder,
             ]);
@@ -207,7 +295,7 @@ class ProductController extends Controller
             $productItem = new ProductItem([
                 'type' => ProductItemType::from($addItemValidator->get('type')),
                 'title' => $addItemValidator->get('title'),
-                'created_by' => UserService::userId(),
+                'creator_id' => UserService::userId(),
                 'parent_id' => intval($addItemValidator->get('chapter_id'))
             ]);
         }
@@ -215,12 +303,188 @@ class ProductController extends Controller
         $product->items()->save($productItem);
         Enrollment::updateMainItemsCount($product);
 
-        return JsonResponse::success('با موفقیت اضافه شد',[
-            'id' => $productItem->id,
+        return JsonResponse::successfullyCreated('با موفقیت اضافه شد', [
             'title' => $productItem->title,
             'description' => $productItem->description,
             'type' => $productItem->type->name
         ]);
+    }
+
+    /**
+     * @OA\Get(
+     *     path="/api/v1/lms/product/{product:id}/stats",
+     *     summary="Get product's stats",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {"items_count": 100, "students_count": 425, "teachers_count": 3, "sales_sum": 657000000, "length_in_hour": 41, "attachments_count": 71}}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function stats(Request $request, Product $product)
+    {
+        $productItemsCount = $product->items()->count();
+        $productStudentCount = $product->enrollments()->groupBy('user_id')->count();
+        $productTeachersCount = count($product->teachers);
+        $productSalesSum = $product->enrollments()->sum('current_paid');
+//        $productLengthInHour = $product->items()->with('attachments')->sum('duration');
+//        $productAttachmentsCount = $product->items()->with('attachments')->attachments->count();
+
+        return JsonResponse::success('', [
+            'items_count' => $productItemsCount,
+            'students_count' => $productStudentCount,
+            'teachers_count' => $productTeachersCount,
+            'sales_sum' => $productSalesSum,
+//            'length_in_hour' => $productLengthInHour,
+//            'attachments_count' => $productAttachmentsCount,
+        ]);
+    }
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/lms/product/{product:id}/save",
+     *     summary="Adds or update a product",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="type",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="title",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="age_range",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="support_type",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="tsf",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="slug",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="starts_at",
+     *                     type="date"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="sale_starts_at",
+     *                     type="date"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="access_type",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="category_id",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="pre_reqs",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="tags",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="gift_products",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="estimated_time",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="price",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="banner_file",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="catalogue_file",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="status",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="prepayment",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="installment_count",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="demo_items",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="is_on_sale",
+     *                     type="bool"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="interviewer_ids",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="requires_crm",
+     *                     type="bool"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="teachers",
+     *                     type="string"
+     *                 ),
+     *                 example={"type": "2", "title": "PHP Expert", "age_range": "all", "support_type": "forum", "tsf": "t", "slug": "php-expert", "starts_at": "2023-01-01", "sale_starts_at": "2023-02-02", "access_type": 1, "category_id": 1, "pre_reqs": {{}}, "tags": {{}}, "gift_products": {{}}, "estimated_time": 2133213, "price": 1000000, "banner_file": "file-url", "catalogue_file": "file-url", "status":1, "prepayment": 500000, "installment_count": 2, "demo_items": {{}}, "is_on_sale": "true", "interviewer_ids": {{}}, "requires_crm": true, "teachers": {{}}, }
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "با موفقیت انجام شد", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function save(Request $request)
+    {
+        $addProductValidator = UpdateOrCreateProductValidator::fromRequest($request->all());
+        if ($addProductValidator->hasErrors() or $addProductValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity('', $addProductValidator->errors());
+        }
+
+        $productInfo = $addProductValidator->asDTO();
+
+        try {
+            return DB::transaction(function () use ($productInfo, $request) {
+                if (!$request->has('product_id')) {
+                    Product::new($productInfo)->save();
+                } else {
+                    $this->updateProduct($request, $productInfo);
+                }
+
+                return JsonResponse::success('با موفقیت انجام شد');
+            });
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
     }
 
     private function updateProduct(Request $request, UpdateProductDTO $productInfo)

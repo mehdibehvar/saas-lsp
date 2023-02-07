@@ -212,22 +212,25 @@ class Product extends Model
         return $this->items()->nonChapter()->published()->get()->count() > 0;
     }
 
-    public function organizedChapters()
+    public function organizedChapters(): array
     {
-        $all_items = $this->items->where('deleted_at', null)->sortBy('order');
-        $chaper_items = $all_items->whereIn('type', [ProductItemType::Chapter, ProductItemType::Heading]);
-        $organized_chapters = [];
-        foreach ($chaper_items as $chapter)
-            $organized_chapters[$chapter->id] = $chapter;
-        foreach ($organized_chapters as $chapter) {
-            $chapter_children = [];
-            foreach ($all_items as $item) {
-                if ($item->parent_id == $chapter->id)
-                    $chapter_children[] = $item;
-            }
-            $chapter->children = $chapter_children;
+        $allItems = $this->items->where('deleted_at', null)->sortBy('order');
+
+        $chapterItems = $allItems->whereIn('type', [ProductItemType::Chapter, ProductItemType::Heading]);
+        $organizedChapters = [];
+        foreach ($chapterItems as $chapter) {
+            $organizedChapters[$chapter->id] = $chapter;
         }
-        return $organized_chapters;
+        foreach ($organizedChapters as $chapter) {
+            $chapterChildren = [];
+            foreach ($allItems as $item) {
+                if ($item->parent_id == $chapter->id)
+                    $chapterChildren[] = $item;
+            }
+            $chapter->children = $chapterChildren;
+        }
+
+        return $organizedChapters;
     }
 
     public function isStarted(): bool
@@ -279,7 +282,7 @@ class Product extends Model
 
     public function getMentorsAttribute()
     {
-        return Mentor::where('product_id', $this->id)->get();
+//        return Mentor::where('product_id', $this->id)->get();
     }
 
     public function getInterviewersAttribute()
@@ -314,8 +317,8 @@ class Product extends Model
         if ($items->count() == 0) {
             return $items;
         }
-        $items["roots"] = $items[""];
-        unset($items[""]);
+        $items['roots'] = $items[''];
+        unset($items['']);
         return $items;
     }
 

@@ -15,6 +15,9 @@ class UserService
 
     public function userId($guard = null): int
     {
+        if (!auth()->check() and (env('APP_ENV') == 'local' or env('APP_ENV') == 'dev')) {
+            return User::first()->id;
+        }
         return auth($guard)->user()->id;
     }
 
