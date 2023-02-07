@@ -7,7 +7,7 @@
     "paths": {
         "/api/v1/lms/product/{product:id}/chapters": {
             "get": {
-                "summary": "Get all product's chapters",
+                "summary": "Get product's chapters",
                 "operationId": "d906acfba0884916b82ce3693fe13b45",
                 "responses": {
                     "200": {
@@ -43,6 +43,32 @@
                                                     ]
                                                 }
                                             ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product/{product:id}/items": {
+            "get": {
+                "summary": "Get product's items",
+                "operationId": "7340e7cbedcfa720e4c13105088729d0",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "",
+                                            "data": []
                                         }
                                     }
                                 }

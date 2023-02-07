@@ -61,7 +61,7 @@ class ProductController extends Controller
     /**
      * @OA\Get(
      *     path="/api/v1/lms/product/{product:id}/chapters",
-     *     summary="Get all product's chapters",
+     *     summary="Get product's chapters",
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -93,16 +93,24 @@ class ProductController extends Controller
         return JsonResponse::success('', $chapters);
     }
 
+    /**
+     * @OA\Get(
+     *     path="/api/v1/lms/product/{product:id}/items",
+     *     summary="Get product's items",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {}}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function items(Request $request, Product $product)
     {
-        $product = Product::with('items')->where('id', $product->id)->first();
+        $chapters = $product->organizedChapters();
 
-        $chapters = ProductItem::where('type', ProductItemType::Chapter)
-            ->whereNull('root_item')
-            ->whereNull('parent_id')
-            ->get();
-
-        return ChaptersResource::collection($chapters);
+        return JsonResponse::success('', $chapters);
     }
 
     public function plans(Request $request)
