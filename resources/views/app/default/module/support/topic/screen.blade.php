@@ -26,32 +26,6 @@
         </section>
         @relativeInclude('partials._single-sticky-section')
     </div>
-    <style>
-        .upload-progress {
-            width: 100%;
-            position: absolute;
-            height: 46px;
-            background-color: #fff;
-        }
-
-        .upload-progress .progress-percent {
-            position: absolute;
-            width: 100%;
-            height: 46px;
-            text-align: center;
-            line-height: 46px;
-            z-index: 9;
-        }
-
-        .upload-progress .progress {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 46px;
-        }
-
-    </style>
 @endsection
 @section('modals')
     @include('AppComponent::action-modal')
