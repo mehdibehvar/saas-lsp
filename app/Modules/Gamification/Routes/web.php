@@ -21,6 +21,15 @@ Route::prefix('gamification/unit')
 
         Route::post('{gamificationUnit}/edit', [GamificationUnitController::class, 'createOrUpdate'])
             ->name('update');
+
+        Route::post('{gamificationUnit}/delete', [GamificationUnitController::class, 'delete'])
+            ->name('delete');
+
+        Route::get('{gamificationUnit}/assignment-conditions', [GamificationUnitController::class, 'assignmentConditions'])
+            ->name('assignmentConditions');
+
+        Route::post('{gamificationUnit}/assignment-conditions', [GamificationUnitController::class, 'storeAssignmentConditions'])
+            ->name('assignmentConditions');
     });
 
 Route::prefix('gamification/gift')

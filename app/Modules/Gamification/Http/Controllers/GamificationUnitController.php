@@ -73,4 +73,24 @@ class GamificationUnitController extends Controller
 
         return JsonResponse::success('unit با موفقیت ذخیره شد', ['backUrl' => route('gamification.unit.edit', $gamificationUnit->id)]);
     }
+
+    public function delete(GamificationUnit $gamificationUnit)
+    {
+        $gamificationUnit->delete();
+
+        return JsonResponse::success('واحد مورد نظر با موفقیت حذف شد.', ['backUrl' => route('gamification.unit.list')]);
+    }
+
+    public function assignmentConditions(GamificationUnit $gamificationUnit)
+    {
+        return WebResponse::appView(
+            'module.gamification.unit.assignment-conditions-form',
+            compact('gamificationUnit')
+        );
+    }
+
+    public function storeAssignmentConditions(Request $request, GamificationUnit $gamificationUnit)
+    {
+        // TODO: implement storeAssignmentConditions method for units.
+    }
 }

@@ -1,5 +1,5 @@
 @extends('app.default.layout.base')
-@section('title', 'افزودن unit')
+@section('title', 'افزودن واحد')
 @section('content')
     <form class="dash-content" enctype="multipart/form-data" method="post"
           data-after-success="refresh" data-jsc="ajax-form"
@@ -27,7 +27,14 @@
                         <span class="title">شرایط انتقال به کاربر دیگر</span>
                     </div>
                 </a>
-                <a href="{{ route('gamification.unit.list') }}" class="btn btn-outline-secondary sm me-auto ms-3">بازگشت</a>
+                <div class="me-auto">
+                    @isset($gamificationUnit)
+                        <a href="#" class="btn btn-outline-danger sm" data-jsc="modal#action-modal"
+                           data-modal='{"action":"{{ route('gamification.unit.delete', $gamificationUnit->id) }}","header":"حذف واحد","message":"آیا قصد دارید این واحد را حذف کنید؟","btn":"حذف"}'>
+                            حذف واحد</a>
+                    @endisset
+                    <a href="{{ route('gamification.unit.list') }}" class="btn btn-outline-secondary sm ms-3">بازگشت</a>
+                </div>
             </div>
             @relativeInclude('partials._basic-form')
             @relativeInclude('partials._convert-conditions-form')
@@ -39,4 +46,7 @@
             left: 20px;
         }
     </style>
+@endsection
+@section('modals')
+    @include('AppComponent::action-modal')
 @endsection
