@@ -20,4 +20,10 @@ class ModuleController extends Controller
     {
         dd($module->toArray());
     }
+
+    public function store(Request $request)
+    {
+        $module = Module::create($request->all());
+        return WebResponse::redirectWithParameter('platform.module.edit', ['module' => $module->id]);
+    }
 }
