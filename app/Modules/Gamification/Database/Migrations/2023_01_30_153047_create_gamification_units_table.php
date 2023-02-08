@@ -12,15 +12,20 @@ return new class extends Migration
             $table->id();
             $table->enum('type', ['coin', 'point']);
             $table->string('name_en', 256);
-            $table->string('name_fa', 256);
+            $table->string('name_fa', 512);
             $table->string('icon_image', 512)->comment('256x256');
             $table->string('icon_code', 4096);
-            $table->json('payload')->comment('sound-effect,animation,..');
-            $table->json('convert_conditions')->comment('{min:"50", max: "50", type: ["course","cash","..."] }');
-            $table->json('transfer_conditions')->comment('{"can_transfer":0|1,... }');
-            $table->json('access_for')->nullable()->comment('roles array');
-            $table->tinyInteger('is_buyable')->nullable();
             $table->integer('price');
+            $table->tinyInteger('is_buyable')->nullable();
+
+            $table->json('payload')->nullable()
+                ->comment('sound-effect,animation,..');
+            $table->json('convert_conditions')->nullable()
+                ->comment('{min:"50", max: "50", type: ["course","cash","..."] }');
+            $table->json('transfer_conditions')->nullable()
+                ->comment('{"can_transfer":0|1,... }');
+            $table->json('access_for')->nullable()
+                ->comment('roles array');
             $table->json('cashable_for')->nullable();
 
             $table->timestamps();

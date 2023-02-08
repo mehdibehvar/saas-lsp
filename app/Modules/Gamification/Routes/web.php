@@ -1,47 +1,52 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\Gamification\Http\Controllers\GamificationController;
+use Modules\Gamification\Http\Controllers\GamificationUnitController;
 
+Route::prefix('gamification/unit')
+    ->name('gamification.unit.')
+    ->middleware(['auth'])
+    ->group(function () {
+        Route::get('list', [GamificationUnitController::class, 'list'])
+            ->name('list');
 
-Route::prefix('gamification')->group(function() {
-    Route::get('/', [GamificationController::class, 'index']);
-});
+        Route::get('add', [GamificationUnitController::class, 'add'])
+            ->name('add');
 
-Route::prefix('gamification/coin')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.gamification.coin.list');
-    })->name('gamification-coin-list');
-});
+        Route::post('add', [GamificationUnitController::class, 'createOrUpdate'])
+            ->name('store');
 
-Route::prefix('gamification/point')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.gamification.point.list');
-    })->name('gamification-point-list');
-});
+        Route::get('{gamificationUnit}/edit', [GamificationUnitController::class, 'edit'])
+            ->name('edit');
+
+        Route::post('{gamificationUnit}/edit', [GamificationUnitController::class, 'createOrUpdate'])
+            ->name('update');
+    });
+
+Route::prefix('gamification/point')
+    ->name('gamification.point.')
+    ->middleware(['auth'])
+    ->group(function () {
+        Route::get('list', function () {
+            return app_view('module.gamification.point.list');
+        })->name('list');
+    });
 
 Route::prefix('gamification/badge')->group(function () {
     Route::get('list', function () {
         return app_view('module.gamification.badge.list');
-    })->name('gamification-badge-list');
+    })->name('gamification.badge.list');
 });
 
 Route::prefix('gamification')->group(function () {
     Route::get('reports', function () {
         return app_view('module.gamification.reports');
     })->name('gamification-reports');
+
     Route::get('setting', function () {
         return app_view('module.gamification.setting');
     })->name('gamification-setting');
 });
-
-
-
-
-
-
-
-
 
 //Survey Module
 Route::prefix('survey')->group(function () {
@@ -55,6 +60,7 @@ Route::prefix('survey')->group(function () {
         return app_view('module.survey.list.form-editor');
     })->name('survey-editor');
 });
+
 Route::prefix('survey/answers')->group(function () {
     Route::get('list', function () {
         return app_view('module.survey.answers.list');
@@ -63,6 +69,7 @@ Route::prefix('survey/answers')->group(function () {
         return app_view('module.survey.answers.answer-sheet');
     })->name('survey-answers-answer-sheet');
 });
+
 Route::prefix('survey/candidate')->group(function () {
     Route::get('list', function () {
         return app_view('module.survey.candidate.list');
@@ -74,13 +81,16 @@ Route::prefix('survey/candidate')->group(function () {
         return app_view('module.survey.candidate.form-add');
     })->name('survey-candidate-edit');
 });
+
 Route::prefix('survey')->group(function () {
     Route::get('reports', function () {
         abort(404);
+
         return app_view('module.survey.reports');
     })->name('survey-reports');
     Route::get('setting', function () {
         abort(404);
+
         return app_view('module.survey.setting');
     })->name('survey-setting');
 });

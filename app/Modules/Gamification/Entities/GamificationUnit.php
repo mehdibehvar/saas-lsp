@@ -2,13 +2,16 @@
 
 namespace Modules\Gamification\Entities;
 
+use App\Modules\Gamification\Enums\UnitType;
 use Carbon\Carbon;
+use Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property-read int $id
- * @property string $type
+ * @property UnitType $type
  * @property string $name_en
  * @property string $name_fa
  * @property string $icon_image
@@ -27,13 +30,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  */
 class GamificationUnit extends Model
 {
-    use HasFactory;
+    use HasFactory, HasAttachment;
 
     protected $table = 'gamification_units';
 
     protected $guarded = ['id'];
 
     protected $casts = [
+        'type' => UnitType::class,
         'is_buyable' => 'boolean',
         'cashable_for' => 'array',
         'access_for' => 'array',
@@ -47,4 +51,23 @@ class GamificationUnit extends Model
         return GamificationUnitFactory::new();
     }
 
+    public function canConvert(): bool
+    {
+        return isset($this->convert_conditions['can_convert']) && $this->convert_conditions['can_convert'] == 1;
+    }
+
+    public function canTransfer(): bool
+    {
+        return isset($this->transfer_conditions['can_transfer']) && $this->transfer_conditions['can_transfer'] == 1;
+    }
+
+    public function userUnits(): HasMany
+    {
+        return $this->hasMany(GamificationUserUnit::class, 'unit_id');
+    }
+
+    public function totalUsedUnits()
+    {
+        return $this->userUnits()->sum('count');
+    }
 }
