@@ -11,7 +11,12 @@
                     </div>
                 </div>
             </div>
-            <form class="content padding ajax-form" method="post" action="{{ route('api.lms.product.save') }}">
+            <form class="content padding ajax-form" method="post" action="{{ route('api.lms.product.save') }}"
+                  data-jsc="ajax-form"
+                  enctype="multipart/form-data"
+            >
+                <input type="hidden" name="api_key"
+                       value="<?= generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()) ?>">
                 <div class="row justify-content-center">
                     <div class="col-lg-10 padding-y">
                         <div class="row flex-column">
@@ -35,6 +40,42 @@
 
                                 <div class="col-xl-6">
                                     <div class="input-group">
+                                        <label>بازه سنی</label>
+                                        <select name="age_range" id="">
+                                            <option value="">انتخاب کنید ...</option>
+                                            @foreach($ageRange as $key => $type)
+                                                <option value="{{ $key }}">{{ $type }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-xl-6">
+                                    <div class="input-group">
+                                        <label>tfs</label>
+                                        <select name="tsf" id="">
+                                            <option value="">انتخاب کنید ...</option>
+                                            <option value="t">t</option>
+                                            <option value="s">s</option>
+                                            <option value="f">f</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-xl-6">
+                                    <div class="input-group">
+                                        <label>نوع پشتیبانی</label>
+                                        <select name="support_type" id="">
+                                            <option value="">انتخاب کنید ...</option>
+                                            @foreach($supportType as $key => $value)
+                                                <option value="{{ $key }}">{{ $value }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-xl-6">
+                                    <div class="input-group">
                                         <label>نوع محصول</label>
                                         <select name="type" id="">
                                             <option value="">انتخاب کنید ...</option>
@@ -49,10 +90,9 @@
                                         <label>نوع دسترسی</label>
                                         <select name="access_type" id="">
                                             <option value="">انتخاب کنید ...</option>
-                                            <option value="subscriber">خریداران محصول</option>
-                                            <option value="private">خصوصی</option>
-                                            <option value="organization">دورن سازمانی</option>
-                                            <option value="interview">قبول شدگان مصاحبه</option>
+                                            @foreach($accessTypes as $key => $type)
+                                                <option value="{{ $key }}">{{ $type }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>
@@ -237,11 +277,9 @@
                                     <div class="input-group">
                                         <label class="min-w-fit">وضعیت دوره</label>
                                         <select name="status" id="">
-                                            <option value="draft" selected>در حال آماده سازی</option>
-                                            <option value="presale">پیش ثبت نام</option>
-                                            <option value="in_progress">در حال برگزاری</option>
-                                            <option value="completed">تکمیل شده</option>
-                                            <option value="archived">آرشیو شده</option>
+                                            @foreach($productStatuses as $key => $value)
+                                                <option value="{{ $key }}">{{ $value }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>
@@ -287,6 +325,10 @@
                             <div class="ajax-response mt-4"></div>
                         </div>
                     </div>
+                    <div class="col-12">
+                        <div class="ajax-response"></div>
+                    </div>
+                </div>
             </form>
         </section>
     </div>
@@ -309,9 +351,9 @@
             allowFreeEntries: false,
             maxSelection: 1,
             method: 'get',
-{{--            <?php if($product->teacher2_id): ?>--}}
-{{--            value:<?= json_encode(["{$product->teacher2_id}"]) ?>--}}
-{{--                  <?php endif ?>--}}
+            {{--            <?php if($product->teacher2_id): ?>--}}
+            {{--            value:<?= json_encode(["{$product->teacher2_id}"]) ?>--}}
+            {{--                  <?php endif ?>--}}
         });
         $('#ms-teacher3').magicSuggest({
             placeholder: 'تایپ کنید ...',
@@ -319,18 +361,18 @@
             allowFreeEntries: false,
             maxSelection: 1,
             method: 'get',
-{{--            <?php if($product->teacher3_id): ?>--}}
-{{--            value:<?= json_encode(["{$product->teacher3_id}"]) ?>--}}
-{{--                  <?php endif ?>--}}
+            {{--            <?php if($product->teacher3_id): ?>--}}
+            {{--            value:<?= json_encode(["{$product->teacher3_id}"]) ?>--}}
+            {{--                  <?php endif ?>--}}
         });
         $('#ms-interviewers').magicSuggest({
             placeholder: 'تایپ کنید ...',
             data: window.location.origin + '/app/api/users',
             allowFreeEntries: false,
             method: 'get',
-{{--            <?php if($product->interviewer_ids): ?>--}}
-{{--            value:<?= json_encode($product->interviewer_ids) ?>--}}
-{{--                  <?php endif ?>--}}
+            {{--            <?php if($product->interviewer_ids): ?>--}}
+            {{--            value:<?= json_encode($product->interviewer_ids) ?>--}}
+            {{--                  <?php endif ?>--}}
         });
 
 

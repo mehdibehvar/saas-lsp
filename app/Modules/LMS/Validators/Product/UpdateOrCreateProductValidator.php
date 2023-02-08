@@ -2,6 +2,7 @@
 
 namespace Modules\LMS\Validators\Product;
 
+use Carbon\Carbon;
 use Core\Contracts\EntityValidator;
 use Modules\LMS\DTOs\UpdateProductDTO;
 use Modules\LMS\Enums\ProductAccessType;
@@ -34,9 +35,9 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'prepayment' => 'nullable|numeric',
             'installment_count' => 'nullable|numeric',
             'demo_items' => 'nullable|array',
-            'is_on_sale' => 'nullable|boolean',
+            'is_on_sale' => 'nullable|in:on',
             'interviewer_ids' => 'nullable|array',
-            'requires_crm' => 'nullable|boolean',
+            'requires_crm' => 'nullable|in:on',
             'teachers' => 'required|array',
         ];
     }
@@ -55,6 +56,16 @@ class UpdateOrCreateProductValidator extends EntityValidator
 
         if (!ProductStatus::tryFrom($this->requestData['status'])) {
             $this->setError('وضعیت محصول نامعتبر میباشد');
+            return true;
+        }
+
+        if (Carbon::parse($this->requestData['starts_at'])->lt(Carbon::now())) {
+            $this->setError('تاریخ انتشار باید جلو تر از تاریخ کنونی باشد');
+            return true;
+        }
+
+        if (Carbon::parse($this->requestData['sale_starts_at'])->lt(Carbon::now())) {
+            $this->setError('تاریخ شروع فروش باید جلو تر از تاریخ کنونی باشد');
             return true;
         }
 

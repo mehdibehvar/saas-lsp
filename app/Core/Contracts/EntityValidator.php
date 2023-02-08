@@ -117,6 +117,16 @@ abstract class EntityValidator
         return $this->errors;
     }
 
+    public function errorsForApi(): array
+    {
+        $errors = [];
+        foreach ($this->errors as $key => $error) {
+            $errors [] = $error[0];
+        }
+
+        return $errors;
+    }
+
     public function failValidation(): void
     {
         throw new ValidateException($this->errors());

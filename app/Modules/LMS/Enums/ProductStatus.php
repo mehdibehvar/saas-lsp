@@ -20,4 +20,14 @@ enum ProductStatus: int
             self::Archived => 'آرشیو شده',
         };
     }
+
+    public static function persianList(): array
+    {
+        $persianList = [];
+        foreach (self::cases() as $case) {
+            $persianList[$case->value] = $case->toPersian();
+        }
+
+        return $persianList;
+    }
 }
