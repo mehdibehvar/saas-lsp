@@ -13,7 +13,7 @@
             </div>
             <div class="content padding">
                 <div class="line-separator first text-primary">اکسپورت داده</div>
-                <form class="ajax-form" method="post" action="{{ route('core.setting.export') }}"
+                <form class="ajax-form" method="post" action="{{ route('platform.setting.export') }}"
                       data-jsc="ajax-form"
                       data-after-success="replace"
                       data-target="#export">
@@ -52,7 +52,7 @@
                     <div class="ajax-response mt-4"></div>
                 </form>
                 <div class="line-separator text-primary">ایمپورت داده</div>
-                <form class="ajax-form" method="post" action="{{ route('core.setting.import') }}">
+                <form class="ajax-form" method="post" action="{{ route('platform.setting.import') }}">
                     @csrf
                     <div class="my-3 mt-5 row align-items-center">
                         <div class="col-sm-4">
@@ -86,7 +86,7 @@
                     <div class="ajax-response mt-4"></div>
                 </form>
                 <div class="line-separator text-primary">حذف داده</div>
-                <form class="ajax-form" method="post" action="{{ route('core.setting.delete') }}">
+                <form class="ajax-form" method="post" action="{{ route('platform.setting.delete') }}">
                     @csrf
                     <div class="row mb-5 align-items-center">
                         <div class="col-sm-4">

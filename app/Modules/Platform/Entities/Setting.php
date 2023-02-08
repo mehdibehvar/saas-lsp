@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Setting\Entities;
+namespace Modules\Platform\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 

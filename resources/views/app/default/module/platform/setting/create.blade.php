@@ -12,7 +12,7 @@
                 </div>
             </div>
             <div class="content padding">
-                <form class="ajax-form" method="post" action="{{ route('core.setting.store') }}">
+                <form class="ajax-form" method="post" action="{{ route('platform.setting.store') }}">
                     @csrf
 
                     <div class="row mb-4 align-items-center">
@@ -59,7 +59,7 @@
                         <div class="col-sm-4">
                             <select name="type">
                                 <option>نوع ورودی فرم را وارد کنید</option>
-                                @foreach(\Core\Setting\Enums\SettingType::cases() as $type)
+                                @foreach(Modules\Platform\Enums\SettingType::cases() as $type)
                                     <option
                                         value="{{ $type->value }}">{{ $type->toPersian() . ' : ' . $type->value }}</option>
                                 @endforeach

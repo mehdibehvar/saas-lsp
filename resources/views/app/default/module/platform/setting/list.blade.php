@@ -12,8 +12,9 @@
                 </div>
             </div>
             <div class="content padding">
-                <form class="ajax-form" method="post" action="{{ route('core.setting.update') }}">
+                <form class="ajax-form" method="post" action="{{ route('platform.setting.update') }}">
                     @csrf
+                    <input type="hidden" name="module" value="{{ request()->get('module') }}">
                     @foreach($settings as $subModuleName => $subModuleSettings)
                         <div class="line-separator @if($loop->first) first @endif ">{{ $subModuleName }}</div>
                         @foreach($subModuleSettings as $setting)

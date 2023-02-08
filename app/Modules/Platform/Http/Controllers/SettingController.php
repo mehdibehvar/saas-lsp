@@ -1,13 +1,13 @@
 <?php
 
-namespace Core\Setting\Http\Controllers;
+namespace Modules\Platform\Http\Controllers;
 
+use Modules\Platform\Entities\Setting;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use Core\Module\Entities\Module;
-use Core\Setting\Entities\Setting;
-use \Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
 
 class SettingController extends Controller
 {
@@ -19,13 +19,13 @@ class SettingController extends Controller
         $settings = $settings->groupBy('sub_module');
         if (sizeof($settings) == 0) return abort(404);
 
-        return WebResponse::appView('module.core.setting.list', compact('settings'));
+        return WebResponse::appView('module.platform.setting.list', compact('settings'));
     }
 
     public function create()
     {
         $modules = Module::all();
-        return WebResponse::appView('module.core.setting.create', compact('modules'));
+        return WebResponse::appView('module.platform.setting.create', compact('modules'));
     }
 
 
@@ -54,7 +54,7 @@ class SettingController extends Controller
             $value = is_array($value) ? json_encode($value) : $value;
             Setting::where('key', $key)->update(['value' => $value]);
         }
-        return WebResponse::redirectWithParameter('core.setting', ['module' => 'cms']);
+        return WebResponse::redirectWithParameter('core.setting', ['module' => $request->get('module')]);
     }
 
     public function data()
@@ -62,7 +62,7 @@ class SettingController extends Controller
         $modules = Module::all();
         $settings = json_encode(Setting::all());
 
-        return WebResponse::appView('module.core.setting.data', compact('modules', 'settings'));
+        return WebResponse::appView('module.platform.setting.data', compact('modules', 'settings'));
     }
 
     public function export(Request $request)
