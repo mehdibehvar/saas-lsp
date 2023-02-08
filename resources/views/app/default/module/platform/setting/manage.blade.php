@@ -2,10 +2,10 @@
 @section('title', 'مدیریت تنظیمات'))
 @section('content')
     <div class="dash-content p-stable">
-        <section>
+        <section data-jsc="tabs">
             <div class="header p-0 card-info sticky-header">
                 <a class="item active">
-                    <i class="icon si-wrench"></i>
+                    <i class="icon si-plus-square"></i>
                     <div class="text">
                         <span class="title">ایجاد تنظیمات</span>
                     </div>
