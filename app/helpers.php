@@ -657,6 +657,7 @@ function routes()
         ),
         "پلتفرم" => array(
             ["icon" => "si-wrench-r", "title" => "مدیریت تنظیمات", "url" => route('platform.setting.manage')],
+            ["icon" => "si-brush-r", "title" => "تنظیمات ظاهری", "url" => route('platform.appearance')],
         ),
     );
 }

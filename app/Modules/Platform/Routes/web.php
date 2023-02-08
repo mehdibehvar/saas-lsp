@@ -30,3 +30,7 @@ Route::prefix('app/platform/setting')->name('platform.setting.')->group(function
 
     Route::post('delete', [SettingController::class, 'delete'])->name('delete');
 });
+
+Route::get('app/platform/appearance', function () {
+    return 'appearance';
+})->name('platform.appearance');

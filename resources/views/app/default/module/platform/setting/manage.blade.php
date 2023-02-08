@@ -186,8 +186,8 @@
                         </div>
                     </div>
                     <div class="row my-3 align-items-center">
-                        <div class="col-12">
-                            <button type="submit" class="btn-primary px-5">ایپمورت داده ها</button>
+                        <div class="col-12 ltr">
+                            <button type="submit" class="btn-success px-5">ایپمورت داده ها</button>
                         </div>
                     </div>
                     <div class="ajax-response mt-4"></div>
