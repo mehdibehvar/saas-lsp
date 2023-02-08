@@ -2,8 +2,11 @@
 
 namespace Modules\LMS\Enums;
 
+use Core\Contracts\EnumHasPersianListTrait;
+
 enum ProductStatus: int
 {
+    use EnumHasPersianListTrait;
     case Draft = 1;
     case Presale = 2;
     case InProgress = 3;
@@ -19,15 +22,5 @@ enum ProductStatus: int
             self::Completed => 'تکمیل شده',
             self::Archived => 'آرشیو شده',
         };
-    }
-
-    public static function persianList(): array
-    {
-        $persianList = [];
-        foreach (self::cases() as $case) {
-            $persianList[$case->value] = $case->toPersian();
-        }
-
-        return $persianList;
     }
 }

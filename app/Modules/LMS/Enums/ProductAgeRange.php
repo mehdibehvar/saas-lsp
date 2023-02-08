@@ -2,8 +2,12 @@
 
 namespace Modules\LMS\Enums;
 
+use Core\Contracts\EnumHasPersianListTrait;
+
 enum ProductAgeRange: string
 {
+    use EnumHasPersianListTrait;
+
     case All = 'all';
     case Kids = 'kids';
     case Adult = 'Adult';
@@ -15,15 +19,5 @@ enum ProductAgeRange: string
             self::Kids => 'کودکان',
             self::Adult => 'بزرگسالان',
         };
-    }
-
-    public static function persianList(): array
-    {
-        $persianList = [];
-        foreach (self::cases() as $case) {
-            $persianList[$case->value] = $case->toPersian();
-        }
-
-        return $persianList;
     }
 }

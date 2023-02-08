@@ -2,10 +2,24 @@
 
 namespace Modules\LMS\Enums;
 
+use Core\Contracts\EnumHasPersianListTrait;
+
 enum EnrollmentType: int
 {
+    use EnumHasPersianListTrait;
+
     case Free = 1;
     case Gift = 2;
     case Demo = 3;
     case Paid = 4;
+
+    public function toPersian(): string
+    {
+        return match ($this) {
+            self::Free => 'رایگان',
+            self::Gift => 'هدیه',
+            self::Demo => 'دمو',
+            self::Paid => 'پولی',
+        };
+    }
 }

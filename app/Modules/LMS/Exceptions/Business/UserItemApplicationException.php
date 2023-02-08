@@ -2,7 +2,9 @@
 
 namespace Modules\LMS\Exceptions\Business;
 
-class UserItemApplicationException extends \Exception
+use Core\Contracts\Exceptions\BusinessException;
+
+class UserItemApplicationException extends BusinessException
 {
     private const IT_IS_NOT_VISITED = 'برای پخش جلسه باید وارد صفحه جلسه شوید';
     private const IT_IS_NOT_STARTED = 'قبل از تکمیل جلسه باید آن را مشاهده نمایید';

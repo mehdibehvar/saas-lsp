@@ -2,7 +2,9 @@
 
 namespace Modules\LMS\Exceptions\Business;
 
-class ProductApplicationException extends \Exception
+use Core\Contracts\Exceptions\BusinessException;
+
+class ProductApplicationException extends BusinessException
 {
     private const COULD_NOT_ADD_PRODUCT = '';
     private const COULD_NOT_FIND_PRODUCT = 'محصول پیدا نشد';

@@ -2,8 +2,12 @@
 
 namespace Modules\LMS\Enums;
 
+use Core\Contracts\EnumHasPersianListTrait;
+
 enum ProductAccessType: int
 {
+    use EnumHasPersianListTrait;
+
     case Subscriber = 1;
     case Private = 2;
     case Organization = 3;
@@ -17,15 +21,5 @@ enum ProductAccessType: int
             self::Organization => 'درون سازمانی',
             self::Interview => 'قبول شدگان مصاحبه',
         };
-    }
-
-    public static function persianList(): array
-    {
-        $persianList = [];
-        foreach (self::cases() as $case) {
-            $persianList[$case->value] = $case->toPersian();
-        }
-
-        return $persianList;
     }
 }

@@ -13,7 +13,6 @@ enum ProductItemType: int
     case Kata = 7;
     case Heading = 8;
     case Form = 9;
-//    case Certification = 10;
     case Contest = 10;
     case Assessment = 11;
     case Intro = 12;

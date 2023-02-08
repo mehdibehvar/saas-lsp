@@ -2,8 +2,12 @@
 
 namespace Modules\LMS\Enums;
 
+use Core\Contracts\EnumHasPersianListTrait;
+
 enum ProductSupportType: string
 {
+    use EnumHasPersianListTrait;
+
     case NoSupport = 'no-support';
     case Forum = 'forum';
     case Ticketing = 'ticketing';
@@ -17,15 +21,5 @@ enum ProductSupportType: string
             self::Ticketing => 'تیکتینگ',
             self::TicketingAndForum => 'تیکتینگ و پرسش و پاسخ',
         };
-    }
-
-    public static function persianList(): array
-    {
-        $persianList = [];
-        foreach (self::cases() as $case) {
-            $persianList[$case->value] = $case->toPersian();
-        }
-
-        return $persianList;
     }
 }

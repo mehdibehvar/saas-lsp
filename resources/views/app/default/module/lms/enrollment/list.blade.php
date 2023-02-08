@@ -16,11 +16,9 @@
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-2 col-6 d-none d-lg-flex filter-content">
                     <select name="" id="" class="select-js-course-header">
-                        <option value=""><?=FAKER('course')?></option>
-                        <option value=""><?=FAKER('course')?></option>
-                        <option value=""><?=FAKER('course')?></option>
-                        <option value=""><?=FAKER('course')?></option>
-                        <option value=""><?=FAKER('course')?></option>
+                        @foreach($onSaleProducts as $product)
+                            <option value="">{{ $product->title }}</option>
+                        @endforeach
                     </select>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-2 col-6 d-none d-lg-flex filter-content">
