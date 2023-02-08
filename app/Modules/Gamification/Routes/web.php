@@ -23,8 +23,8 @@ Route::prefix('gamification/unit')
             ->name('update');
     });
 
-Route::prefix('gamification/point')
-    ->name('gamification.point.')
+Route::prefix('gamification/gift')
+    ->name('gamification.gift.')
     ->middleware(['auth'])
     ->group(function () {
         Route::get('list', function () {

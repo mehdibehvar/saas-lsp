@@ -16,7 +16,9 @@ return new class extends Migration
             $table->string('icon_image', 512)->comment('256x256');
             $table->string('icon_code', 4096);
             $table->integer('price');
-            $table->tinyInteger('is_buyable')->nullable();
+            $table->boolean('is_buyable')->default(false);
+            $table->boolean('is_cashable')->default(false);
+            $table->boolean('is_active')->default(false);
 
             $table->json('payload')->nullable()
                 ->comment('sound-effect,animation,..');
@@ -26,7 +28,6 @@ return new class extends Migration
                 ->comment('{"can_transfer":0|1,... }');
             $table->json('access_for')->nullable()
                 ->comment('roles array');
-            $table->json('cashable_for')->nullable();
 
             $table->timestamps();
         });

@@ -41,17 +41,21 @@ class GamificationUnitController extends Controller
         $validator = UnitValidator::validateOrFail($request->all());
         $data = $validator->only([
                                      'name_en', 'name_fa', 'type',
-                                     'is_buyable', 'price', 'icon_image',
-                                     'icon_code', 'convert_conditions', 'transfer_conditions',
-                                     'access_for', 'cashable_for',
+                                     'is_cashable', 'is_active', 'is_buyable',
+                                     'price', 'icon_image', 'icon_code',
+                                     'convert_conditions', 'transfer_conditions', 'access_for',
+                                     'payload',
                                  ]);
 
         $gamificationUnit->name_en = $data['name_en'];
         $gamificationUnit->name_fa = $data['name_fa'];
         $gamificationUnit->type = $data['type'];
-        $gamificationUnit->is_buyable = $data['is_buyable'];
         $gamificationUnit->price = $data['price'];
         $gamificationUnit->icon_code = $data['icon_code'];
+        $gamificationUnit->is_buyable = $data['is_buyable'];
+        $gamificationUnit->is_cashable = $data['is_cashable'] ?? null;
+        $gamificationUnit->is_active = $data['is_active'] ?? null;
+        $gamificationUnit->payload = $data['payload'] ?? null;
 
         if (isset($data['icon_image'])) {
             $fileData = json_decode($data['icon_image'], true);
@@ -62,12 +66,11 @@ class GamificationUnitController extends Controller
         $gamificationUnit->convert_conditions = $data['convert_conditions'] ?? null;
         $gamificationUnit->transfer_conditions = $data['transfer_conditions'] ?? null;
         $gamificationUnit->access_for = $data['access_for'] ?? null;
-        $gamificationUnit->cashable_for = $data['cashable_for'] ?? null;
 
         $gamificationUnit->save();
 
         isset($attachment) && $gamificationUnit->attachments()->save($attachment);
 
-        return JsonResponse::success('unit با موفقیت ذخیره شد');
+        return JsonResponse::success('unit با موفقیت ذخیره شد', ['backUrl' => route('gamification.unit.edit', $gamificationUnit->id)]);
     }
 }

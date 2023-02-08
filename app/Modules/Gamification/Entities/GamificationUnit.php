@@ -17,13 +17,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $icon_image
  * @property string $icon_code
  * @property boolean $is_buyable
+ * @property boolean $is_active
+ * @property boolean $is_cashable
  * @property integer $price
  *
  * @property json $payload
  * @property json $convert_conditions
  * @property json $transfer_conditions
  * @property json $access_for
- * @property json $cashable_for
  *
  * @property Carbon $created_at
  * @property Carbon $updated_at
@@ -39,7 +40,8 @@ class GamificationUnit extends Model
     protected $casts = [
         'type' => UnitType::class,
         'is_buyable' => 'boolean',
-        'cashable_for' => 'array',
+        'is_cashable' => 'boolean',
+        'is_active' => 'boolean',
         'access_for' => 'array',
         'transfer_conditions' => 'array',
         'convert_conditions' => 'array',

@@ -294,6 +294,17 @@ $(document).ready(function ($) {
         _this.closest('.accordion').toggleClass('expanded');
         $('.accordions .accordion').not(_this.closest('.accordion')).removeClass('expanded');
     });
+
+    $(document).on('click', '[data-jsc=checked-all]', function (e) {
+        let _this = $(this),
+            target = _this.data('name')
+
+        if (this.checked == true) {
+            $('[name^='+target+']').prop('checked', true);
+        }else {
+            $('[name^='+target+']').prop('checked', false);
+        }
+    });
 });
 
 class AjaxForm {
@@ -605,6 +616,9 @@ const Utils = {
 
                     if (Utils.isURL(customUrl)) {
                         redirect_to = customUrl
+                    }
+                    if (response.data.backUrl) {
+                        redirect_to = response.data.backUrl
                     }
                     setTimeout(function () {
                         location.replace(redirect_to);
