@@ -10,9 +10,7 @@ use App\Services\ResponseFactory\WebResponse;
 use App\Utilities\Ip;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
 use Modules\LMS\DTOs\ProductScreenDTO;
-use Modules\LMS\DTOs\UpdateProductDTO;
 use Modules\LMS\Entities\Enrollment\ChapterEnrollment;
 use Modules\LMS\Entities\Enrollment\Enrollment;
 use Modules\LMS\Entities\Product\Product;
@@ -28,10 +26,6 @@ use Modules\LMS\Exceptions\Business\EnrollmentApplicationException;
 use Modules\LMS\Exceptions\Business\ProductApplicationException;
 use Modules\LMS\Http\Filters\ProductsFilter;
 use Modules\LMS\Services\EnrollmentWizard;
-use Modules\LMS\Validators\Product\AddChapterValidator;
-use Modules\LMS\Validators\Product\AddItemValidator;
-use Modules\LMS\Validators\Product\UpdateOrCreateProductValidator;
-use Modules\LMS\Validators\Product\UpdateOrdersValidator;
 
 class ProductController extends Controller
 {
