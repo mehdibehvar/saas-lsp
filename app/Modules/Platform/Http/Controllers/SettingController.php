@@ -65,12 +65,20 @@ class SettingController extends Controller
             ->orWhereIn('sub_module', $request->only('modules')['modules'])
             ->get();
         $exportData = json_encode($exportData->toArray());
-        return JsonResponse::json('دیتا با موفقیب بروز شد', 200, ['html' => $exportData]);
+
+        $headers = [
+            'Content-Description' => 'Export Setting',
+            'Content-Type' => 'application/json',
+        ];
+
+        return response()->streamDownload(function () use ($exportData) {
+            echo $exportData;
+        }, date('Y-m-d_h:i:s') . '_settings-export.json', $headers);
     }
 
     public function import(Request $request)
     {
-        $settings = json_decode($request->get('import'), true);
+        $settings = json_decode($request->file('import')->getContent(), true);
         foreach ($settings as $setting) {
             $oldSetting = Setting::where('key', $setting['key'])->first();
             unset($setting['id'], $setting['created_at'], $setting['updated_at']);
@@ -82,7 +90,7 @@ class SettingController extends Controller
                 Setting::create($setting);
 
         }
-        return WebResponse::redirect('core.setting.data');
+        return WebResponse::redirect('platform.setting.manage');
     }
 
     public function delete(Request $request)
@@ -90,6 +98,6 @@ class SettingController extends Controller
         $exportData = Setting::whereIn('module', $request->only('modules')['modules'])
             ->orWhereIn('sub_module', $request->only('modules')['modules'])
             ->delete();
-        return WebResponse::redirect('core.setting.data');
+        return WebResponse::redirect('platform.setting.manage');
     }
 }

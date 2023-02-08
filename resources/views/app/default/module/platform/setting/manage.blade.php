@@ -133,10 +133,7 @@
             </div>
             <div class="content tab-content padding">
                 <div class="line-separator first text-primary">اکسپورت داده</div>
-                <form class="ajax-form" method="post" action="{{ route('platform.setting.export') }}"
-                      data-jsc="ajax-form"
-                      data-after-success="replace"
-                      data-target="#export">
+                <form class="ajax-form" method="post" action="{{ route('platform.setting.export') }}">
                     @csrf
                     <div class="row mb-5 align-items-center">
                         <div class="col-sm-4">
@@ -152,37 +149,27 @@
                             @endforeach
                         </div>
                     </div>
-                    <div class="my-3 mt-5 row align-items-center">
-                        <div class="col-sm-4">
-                            <label class="fs-20 fw-500 d-block">اکسپورت تنظیمات</label>
-                        </div>
-                        <div class="col-lg-8">
-                            <div class="input textarea">
-                                <textarea id="export" class="ltr" cols="30"
-                                          rows="10">{{ $settings }}</textarea>
-                                <label>بکاپ تنظیمات</label>
-                            </div>
-                        </div>
-                    </div>
                     <div class="row my-3 align-items-center">
-                        <div class="col-12">
-                            <button type="submit" class="btn-primary px-5">بروزرسانی داده ها</button>
+                        <div class="col-12 ltr">
+                            <button type="submit" class="btn-primary px-5">اکسپورت داده ها</button>
                         </div>
                     </div>
                     <div class="ajax-response mt-4"></div>
                 </form>
                 <div class="line-separator text-primary">ایمپورت داده</div>
-                <form class="ajax-form" method="post" action="{{ route('platform.setting.import') }}">
+                <form class="ajax-form" method="post" action="{{ route('platform.setting.import') }}"
+                      enctype="multipart/form-data">
                     @csrf
                     <div class="my-3 mt-5 row align-items-center">
                         <div class="col-sm-4">
                             <label class="fs-20 fw-500 d-block">ایمپورت تنظیمات</label>
                         </div>
-                        <div class="col-lg-8">
-                            <div class="input textarea">
-                                <textarea class="ltr" name="import" id="" cols="30" rows="10"></textarea>
-                                <label>ایمپورت تنظیمات</label>
-                            </div>
+                        <div class="col-lg-3">
+                            <label class="btn sm w-100" for="import">
+                                <i class="si-file-upload"></i>
+                                قرار دادن فایل json تنظیمات
+                                <input type="file" name="import" id="import" class="d-none">
+                            </label>
                         </div>
                     </div>
                     <div class="my-3 mt-5 row align-items-center">
@@ -216,7 +203,7 @@
                             @foreach($modules as $module)
                                 <label class="ms-3">
                                     <input type="checkbox" name="modules[]"
-                                           value="{{ $module->name_en }}" checked="checked">
+                                           value="{{ $module->name_en }}">
                                     {{ $module->name_fa }}
                                 </label>
                             @endforeach
