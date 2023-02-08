@@ -12,6 +12,7 @@
 */
 
 use Illuminate\Support\Facades\Route;
+use Modules\Platform\Http\Controllers\ModuleController;
 use Modules\Platform\Http\Controllers\SettingController;
 
 
@@ -34,3 +35,18 @@ Route::prefix('app/platform/setting')->name('platform.setting.')->group(function
 Route::get('app/platform/appearance', function () {
     return 'appearance';
 })->name('platform.appearance');
+
+Route::prefix('app/platform/module')->name('platform.module.')->group(function () {
+
+    Route::get('manage', [ModuleController::class, 'manage'])->name('manage');
+
+    Route::post('store', [ModuleController::class, 'store'])->name('store');
+
+    Route::post('export', [ModuleController::class, 'export'])->name('export');
+    Route::post('import', [ModuleController::class, 'import'])->name('import');
+
+    Route::get('{module}/edit', [ModuleController::class, 'edit'])->name('edit');
+    Route::post('update', [ModuleController::class, 'update'])->name('update');
+
+    Route::post('delete', [ModuleController::class, 'delete'])->name('delete');
+});
