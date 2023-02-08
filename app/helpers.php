@@ -656,8 +656,7 @@ function routes()
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'survey'])]
         ),
         "پلتفرم" => array(
-            ["icon" => "si-wrench-r", "title" => "سازنده تنظیمات", "url" => route('platform.setting.create')],
-            ["icon" => "si-box-r", "title" => "داده تنظیمات", "url" => route('platform.setting.data')],
+            ["icon" => "si-wrench-r", "title" => "مدیریت تنظیمات", "url" => route('platform.setting.manage')],
         ),
     );
 }

@@ -19,10 +19,10 @@ Route::get('app/core/setting', [SettingController::class, 'list'])->name('core.s
 
 Route::prefix('app/platform/setting')->name('platform.setting.')->group(function () {
 
-    Route::get('create', [SettingController::class, 'create'])->name('create');
+    Route::get('manage', [SettingController::class, 'manage'])->name('manage');
+
     Route::post('store', [SettingController::class, 'store'])->name('store');
 
-    Route::get('data', [SettingController::class, 'data'])->name('data');
     Route::post('export', [SettingController::class, 'export'])->name('export');
     Route::post('import', [SettingController::class, 'import'])->name('import');
 

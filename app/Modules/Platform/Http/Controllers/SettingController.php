@@ -22,10 +22,12 @@ class SettingController extends Controller
         return WebResponse::appView('module.platform.setting.list', compact('settings'));
     }
 
-    public function create()
+    public function manage()
     {
         $modules = Module::all();
-        return WebResponse::appView('module.platform.setting.create', compact('modules'));
+        $settings = json_encode(Setting::all());
+
+        return WebResponse::appView('module.platform.setting.manage', compact('modules', 'settings'));
     }
 
 
@@ -55,14 +57,6 @@ class SettingController extends Controller
             Setting::where('key', $key)->update(['value' => $value]);
         }
         return WebResponse::redirectWithParameter('core.setting', ['module' => $request->get('module')]);
-    }
-
-    public function data()
-    {
-        $modules = Module::all();
-        $settings = json_encode(Setting::all());
-
-        return WebResponse::appView('module.platform.setting.data', compact('modules', 'settings'));
     }
 
     public function export(Request $request)
