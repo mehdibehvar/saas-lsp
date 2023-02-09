@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Gamification\Http\Controllers\GamificationBadgeController;
 use Illuminate\Support\Facades\Route;
 use Modules\Gamification\Http\Controllers\GamificationUnitController;
 
@@ -32,6 +33,29 @@ Route::prefix('gamification/unit')
             ->name('assignmentConditions');
     });
 
+Route::prefix('gamification/badge')
+    ->middleware('auth')
+    ->name('gamification.badge.')
+    ->group(function () {
+        Route::get('list', [GamificationBadgeController::class, 'list'])
+            ->name('list');
+
+        Route::get('add', [GamificationBadgeController::class, 'add'])
+            ->name('add');
+
+        Route::post('add', [GamificationBadgeController::class, 'createOrUpdate'])
+            ->name('store');
+
+        Route::get('{gamificationBadge}/edit', [GamificationBadgeController::class, 'edit'])
+            ->name('edit');
+
+        Route::post('{gamificationBadge}/edit', [GamificationBadgeController::class, 'createOrUpdate'])
+            ->name('update');
+
+        Route::post('{gamificationBadge}/delete', [GamificationBadgeController::class, 'delete'])
+            ->name('delete');
+    });
+
 Route::prefix('gamification/gift')
     ->name('gamification.gift.')
     ->middleware(['auth'])
@@ -40,12 +64,6 @@ Route::prefix('gamification/gift')
             return app_view('module.gamification.point.list');
         })->name('list');
     });
-
-Route::prefix('gamification/badge')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.gamification.badge.list');
-    })->name('gamification.badge.list');
-});
 
 Route::prefix('gamification')->group(function () {
     Route::get('reports', function () {

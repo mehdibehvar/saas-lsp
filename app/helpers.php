@@ -642,9 +642,9 @@ function routes()
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'bpm'])]
         ),
         "گیمیفیکیشن" => array(
-            ["icon" => "", "title" => "واحد‌های امتیازی", "url" => route('gamification.unit.list')],
-            ["icon" => "", "title" => "نشان‌ها", "url" => route('gamification.badge.list')],
-            ["icon" => "", "title" => "هدایا", "url" => route('gamification.gift.list')],
+            ["icon" => "si-dollar-r", "title" => "واحد‌های امتیازی", "url" => route('gamification.unit.list')],
+            ["icon" => "si-award-r", "title" => "نشان‌ها", "url" => route('gamification.badge.list')],
+            ["icon" => "si-gift-r", "title" => "هدایا", "url" => route('gamification.gift.list')],
             ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('gamification-reports')],
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'gamification'])]
         ),

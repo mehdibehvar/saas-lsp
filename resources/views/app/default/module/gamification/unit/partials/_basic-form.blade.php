@@ -82,41 +82,7 @@
                     <label for="icon_code">کد svg ایکون</label>
                     <textarea name="icon_code" id="icon_code" rows="3" class="ltr">{{ $gamificationUnit->icon_code ?? '' }}</textarea>
                 </div>
-                <div class="col-12 mt-2 mb-4">
-                    <div class="row">
-                        <p class="d-flex align-items-center">
-                            <span class="ms-3">در دسترس چه کاربرانی باشد؟</span>
-                            <label class="btn btn-outline-secondary sm me-auto">
-                                <input type="checkbox" data-jsc="checked-all" data-name="access_for">
-                                <span class="fs-14">انتخاب همه</span>
-                            </label>
-                        </p>
-                        <div class="col-6 col-lg-3 col-sm-4">
-                            <div class="card-checked">
-                                <p class="text">دانشجویان</p>
-                                <input class="hide"
-                                       {{ isset($gamificationUnit->access_for['roles']) && in_array('user', $gamificationUnit->access_for['roles']) ? 'checked' : '' }}
-                                       type="checkbox" name="access_for[roles][]" value="user">
-                            </div>
-                        </div>
-                        <div class="col-6 col-lg-3 col-sm-4">
-                            <div class="card-checked">
-                                <p class="text">مدرسین</p>
-                                <input class="hide"
-                                       {{ isset($gamificationUnit->access_for['roles']) && in_array('teacher', $gamificationUnit->access_for['roles']) ? 'checked' : '' }}
-                                       type="checkbox" name="access_for[roles][]" value="teacher">
-                            </div>
-                        </div>
-                        <div class="col-6 col-lg-3 col-sm-4">
-                            <div class="card-checked">
-                                <p class="text">مشاورین</p>
-                                <input class="hide"
-                                       {{ isset($gamificationUnit->access_for['roles']) && in_array('mentor', $gamificationUnit->access_for['roles']) ? 'checked' : '' }}
-                                       type="checkbox" name="access_for[roles][]" value="mentor">
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <x-section-role-selector :selectedRoles="$gamificationUnit->access_for ?? []" :inputName="'access_for'"></x-section-role-selector>
                 <div class="col-sm-8 col-12">
                     <label>
                         <input class="switch" type="checkbox" name="is_active"
