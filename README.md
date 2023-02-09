@@ -8,6 +8,12 @@
     - [Down the project](#down-the-project)
     - [Run the artisan commands](#run-the-artisan-commands)
 - [Signatures](#signatures)
+  - [Enum](#enum)
+  - [Controller](#controller)
+  - [Exception](#exception)
+  - [Entity filter](#entity-filter)
+  - [Ajax](#ajax)
+  - [Vue js](#vue-js)
     
 # Up and Running
 
@@ -175,3 +181,15 @@ As you can see the trait is used in the enum and if you want to have the persian
 ```php
 ProductAccessType::persianList()
 ```
+
+## Controller
+
+## Exception
+
+## Validation
+
+## Entity filter
+
+## Ajax
+
+## Vue js
