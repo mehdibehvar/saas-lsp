@@ -18,7 +18,7 @@ return new class extends Migration {
             $table->string('sub_module', 256);
             $table->string('title', 256)->nullable();
             $table->enum('type', ['number', 'text', 'textarea', 'date', 'boolean', 'select', 'radio', 'checkbox']);
-            $table->json('payload')->default('{"is_ltr:false"}')->nullable();
+            $table->json('payload')->nullable()->comment('{"is_ltr:false"}');
             $table->string('key', 64);
             $table->text('value')->nullable();
             $table->json('options')->nullable();

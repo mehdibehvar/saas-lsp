@@ -41,7 +41,7 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => 'https://7learn.com/fs/s/',
+            'url' => 'http://uploader.localhost/s/',
             'visibility' => 'public',
             'throw' => false,
         ],

@@ -14,5 +14,6 @@
     "Notification": true,
     "Setting": true,
     "Tracking": true,
-    "OKB": true
+    "OKB": true,
+    "Organization": true
 }
