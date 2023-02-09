@@ -69,7 +69,7 @@
             @foreach($modules as $module)
                 <label class="ms-3">
                     <input type="checkbox" name="modules[]"
-                           value="{{ $module->name_en }}">
+                           value="{{ $module->id }}">
                     {{ $module->name_fa }}
                 </label>
             @endforeach

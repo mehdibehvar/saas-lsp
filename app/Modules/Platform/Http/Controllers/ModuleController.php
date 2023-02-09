@@ -60,7 +60,7 @@ class ModuleController extends Controller
     {
         $modules = json_decode($request->file('import')->getContent(), true);
         foreach ($modules as $module) {
-            $oldModule = Module::find($module['id']);
+            $oldModule = Module::where('name_en', $module['name_en'])->orWhere('slug', $module['slug'])->first();
             unset($module['id'], $module['created_at'], $module['updated_at']);
 
             if ($request->get('update') == 'true' && !is_null($oldModule))
@@ -80,5 +80,11 @@ class ModuleController extends Controller
     {
         $module->delete();
         return JsonResponse::json('ماژول با موفقیت حذف شد', Response::HTTP_ACCEPTED);
+    }
+
+    public function flush(Request $request)
+    {
+        $exportData = Module::whereIn('id', $request->only('modules')['modules'])->delete();
+        return WebResponse::redirect('platform.module.manage');
     }
 }
