@@ -11,7 +11,12 @@
                    data-after-success="refresh">
                     تغییر وضعیت
                 </a>
-                <a class="text-danger" href="#">زباله‌دان</a>
+                <a class="text-danger" href="#"
+                   data-jsc="ajax-request"
+                   data-ajax='{"action": "refresh", "route": "{{ route('platform.module.delete', ["module" => $module->id]) }}","_token":"{{ csrf_token() }}"}'
+                   data-after-success="refresh">
+                    زباله‌دان
+                </a>
             </div>
         </div>
         <div class="list-col flex-grow-1">

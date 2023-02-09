@@ -29,7 +29,7 @@ Route::prefix('app/platform/setting')->name('platform.setting.')->group(function
 
     Route::post('update', [SettingController::class, 'update'])->name('update');
 
-    Route::post('delete', [SettingController::class, 'delete'])->name('delete');
+    Route::post('flush', [SettingController::class, 'flush'])->name('flush');
 });
 
 Route::get('app/platform/appearance', function () {
@@ -48,5 +48,6 @@ Route::prefix('app/platform/module')->name('platform.module.')->group(function (
     Route::get('{module}/edit', [ModuleController::class, 'edit'])->name('edit');
     Route::post('{module}/update', [ModuleController::class, 'update'])->name('update');
 
-    Route::post('delete', [ModuleController::class, 'delete'])->name('delete');
+    Route::post('{module}/delete', [ModuleController::class, 'delete'])->name('delete');
+    Route::post('flush', [ModuleController::class, 'flush'])->name('flush');
 });

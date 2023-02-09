@@ -40,4 +40,10 @@ class ModuleController extends Controller
         $module->update($data);
         return JsonResponse::json('ماژول با موفقیت بروزرسانی شد', Response::HTTP_ACCEPTED);
     }
+
+    public function delete(Module $module)
+    {
+        $module->delete();
+        return JsonResponse::json('ماژول با موفقیت حذف شد', Response::HTTP_ACCEPTED);
+    }
 }
