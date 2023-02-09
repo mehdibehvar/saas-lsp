@@ -1,5 +1,5 @@
 <div class="line-separator first text-primary">اکسپورت ماژول</div>
-<form class="ajax-form" method="post" action="{{ route('platform.setting.export') }}">
+<form class="ajax-form" method="post" action="{{ route('platform.module.export') }}">
     @csrf
     <div class="row mb-5 align-items-center">
         <div class="col-sm-4">
@@ -9,7 +9,7 @@
             @foreach($modules as $module)
                 <label class="ms-3">
                     <input type="checkbox" name="modules[]"
-                           value="{{ $module->name_en }}" checked="checked">
+                           value="{{ $module->id }}" checked="checked">
                     {{ $module->name_fa }}
                 </label>
             @endforeach
@@ -23,7 +23,7 @@
     <div class="ajax-response mt-4"></div>
 </form>
 <div class="line-separator text-primary">ایمپورت ماژول</div>
-<form class="ajax-form" method="post" action="{{ route('platform.setting.import') }}"
+<form class="ajax-form" method="post" action="{{ route('platform.module.import') }}"
       enctype="multipart/form-data">
     @csrf
     <div class="my-3 mt-5 row align-items-center">

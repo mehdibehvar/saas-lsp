@@ -41,6 +41,21 @@ class ModuleController extends Controller
         return JsonResponse::json('ماژول با موفقیت بروزرسانی شد', Response::HTTP_ACCEPTED);
     }
 
+    public function export(Request $request)
+    {
+        $exportData = Module::whereIn('id', $request->only('modules')['modules'])->get();
+        $exportData = json_encode($exportData->toArray());
+
+        $headers = [
+            'Content-Description' => 'Export Setting',
+            'Content-Type' => 'application/json',
+        ];
+
+        return response()->streamDownload(function () use ($exportData) {
+            echo $exportData;
+        }, date('Y-m-d_h:i:s') . '_modules-export.json', $headers);
+    }
+
     public function delete(Module $module)
     {
         $module->delete();
