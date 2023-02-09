@@ -72,6 +72,8 @@ class ImportProcessor implements ShouldQueue
                 $importer = "{$type}Import";
                 $entity = $this->$importer($wpEntity, $importedEntities);
             } catch (Exception $e) {
+                // TODO: log error and entity was skipped.
+                // TODO: add is_transferred column in import_logs
                 $entity = null;
                 continue;
             }

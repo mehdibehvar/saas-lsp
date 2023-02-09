@@ -80,12 +80,6 @@ class PostFilter extends EntityFilter
         return $this;
     }
 
-    public function orderBy(string $column, string $order = 'asc'): static
-    {
-        $this->query->orderBy($column, $order);
-        return $this;
-    }
-
     public function between(string $column, string $start = null, string $end = null): static
     {
         if (!empty($start))

@@ -1,5 +1,5 @@
 const $ = window.jQuery || window.$
-const UPLOAD_URL = 'https://7learn.com/fs/';
+const UPLOAD_URL = 'http://uploader.localhost/';
 
 $(document).ready(function ($) {
 
@@ -293,6 +293,17 @@ $(document).ready(function ($) {
 
         _this.closest('.accordion').toggleClass('expanded');
         $('.accordions .accordion').not(_this.closest('.accordion')).removeClass('expanded');
+    });
+
+    $(document).on('click', '[data-jsc=checked-all]', function (e) {
+        let _this = $(this),
+            target = _this.data('name')
+
+        if (this.checked == true) {
+            $('[name^='+target+']').prop('checked', true);
+        }else {
+            $('[name^='+target+']').prop('checked', false);
+        }
     });
 });
 
@@ -605,6 +616,9 @@ const Utils = {
 
                     if (Utils.isURL(customUrl)) {
                         redirect_to = customUrl
+                    }
+                    if (response.data.backUrl) {
+                        redirect_to = response.data.backUrl
                     }
                     setTimeout(function () {
                         location.replace(redirect_to);

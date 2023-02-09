@@ -10,6 +10,7 @@
                 <!-- Filter Box -->
                 <section class="no-header">
                     <div class="content padding-x">
+                        <p class="mb-3"><span class="fw-600">استاندارد بخش فیلتر ها (رسپانسیو بررسی شود)</span></p>
                         <div class="row row-fix-m pb-2 pb-sm-4">
                             <div class="col-12 d-flex d-md-none me-auto ltr">
                                 <button class="btn-circle sm si-filter-2 filter-btn"
@@ -53,6 +54,33 @@
                                     <span>از ۸</span>
                                     <a href="#" class="si-chevron-left-r"></a>
                                     <a href="#" class="si-chevrons-left-r"></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <p class="d-flex align-items-center">
+                                <span class="fw-600">استاندارد انتخاب همه checkbox ها</span>
+                                <label class="btn btn-outline-secondary sm me-auto">
+                                    <input type="checkbox" data-jsc="checked-all" data-name="transfer_conditions">
+                                    <span class="fs-14">انتخاب همه</span>
+                                </label>
+                            </p>
+                            <div class="col-6 col-lg-3 col-sm-4">
+                                <div class="card-checked">
+                                    <p class="text">دانشجویان</p>
+                                    <input class="hide" type="checkbox" name="transfer_conditions[roles][]" value="user">
+                                </div>
+                            </div>
+                            <div class="col-6 col-lg-3 col-sm-4">
+                                <div class="card-checked">
+                                    <p class="text">مدرسین</p>
+                                    <input class="hide" type="checkbox" name="transfer_conditions[roles][]" value="teacher">
+                                </div>
+                            </div>
+                            <div class="col-6 col-lg-3 col-sm-4">
+                                <div class="card-checked">
+                                    <p class="text">مشاورین</p>
+                                    <input class="hide" type="checkbox" name="transfer_conditions[roles][]" value="mentor">
                                 </div>
                             </div>
                         </div>

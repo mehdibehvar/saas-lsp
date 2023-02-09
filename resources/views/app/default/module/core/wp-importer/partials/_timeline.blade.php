@@ -19,7 +19,11 @@
                 <span class="title fw-700">{{ $total ?? '%' }}</span>
             </div>
         </div>
-        @if(! is_null($total) && $total <= $imported)
+        @if($total == 0)
+            <div href="#" class="btn-outline-secondary sm secondary">
+                <span>موردی یافت نشد!</span>
+            </div>
+        @elseif(! is_null($total) && $total <= $imported)
             <div href="#" class="btn-outline-success sm success">
                 <span>ایمپورت شد</span>
             </div>
