@@ -5,9 +5,6 @@ namespace Modules\Gamification\Http\Filters;
 use Core\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
 use Modules\Gamification\Entities\GamificationBadge;
-use Modules\Gamification\Entities\GamificationUnit;
-use Modules\Support\Entities\Topic;
-use Modules\Support\Enums\TopicStatus;
 
 class BadgeFilter extends EntityFilter
 {

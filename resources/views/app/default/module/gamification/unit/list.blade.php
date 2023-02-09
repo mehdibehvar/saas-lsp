@@ -9,12 +9,11 @@
                 </div>
                 @include('AppComponent::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
                 <div class="col-lg-7 col-sm-9 col-8 ltr filter-content">
-                    <a href="{{ route('gamification.unit.list', array_merge(request()->query(), ['type' => \App\Modules\Gamification\Enums\UnitType::COIN->value])) }}"
-                       class="m-0 sm btn-circle {{ \App\Modules\Gamification\Enums\UnitType::COIN->toIcon() }} {{ \App\Modules\Gamification\Enums\UnitType::COIN->toClass() }}"
-                       title="{{ \App\Modules\Gamification\Enums\UnitType::COIN->toPersian() }}"></a>
-                    <a href="{{ route('gamification.unit.list', array_merge(request()->query(), ['type' => \App\Modules\Gamification\Enums\UnitType::POINT->value])) }}"
-                       class="m-0 sm btn-circle {{ \App\Modules\Gamification\Enums\UnitType::POINT->toIcon() }} {{ \App\Modules\Gamification\Enums\UnitType::POINT->toClass() }}"
-                       title="{{ \App\Modules\Gamification\Enums\UnitType::POINT->toPersian() }}"></a>
+                    @foreach(\App\Modules\Gamification\Enums\UnitType::cases() as $case)
+                        <a href="{{ route('gamification.gift.list', array_merge(request()->query(), ['type' => $case->value])) }}"
+                           class="m-0 sm btn-circle {{ $case->toIcon() }} {{ $case->toClass() }}"
+                           title="{{ $case->toPersian() }}"></a>
+                    @endforeach
                 </div>
             </div>
             <div class="content">

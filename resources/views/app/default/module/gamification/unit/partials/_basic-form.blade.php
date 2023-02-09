@@ -64,7 +64,7 @@
                 </div>
                 <div class="col-lg-6 col-12">
                     <div class="input">
-                        <input type="text" name="price" value="{{ $gamificationUnit->price ?? '' }}">
+                        <input type="number" name="price" value="{{ $gamificationUnit->price ?? '' }}">
                         <label>ارزش واحد (تومان)</label>
                     </div>
                 </div>
