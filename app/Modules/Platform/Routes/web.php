@@ -13,6 +13,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\Platform\Http\Controllers\ModuleController;
+use Modules\Platform\Http\Controllers\MonitoringController;
 use Modules\Platform\Http\Controllers\SettingController;
 
 
@@ -50,4 +51,8 @@ Route::prefix('app/platform/module')->name('platform.module.')->group(function (
 
     Route::post('{module}/delete', [ModuleController::class, 'delete'])->name('delete');
     Route::post('flush', [ModuleController::class, 'flush'])->name('flush');
+});
+
+Route::prefix('app/platform/monitoring')->name('platform.monitoring.')->group(function () {
+    Route::get('manage', [MonitoringController::class, 'manage'])->name('manage');
 });
