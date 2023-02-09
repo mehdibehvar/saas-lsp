@@ -85,7 +85,10 @@ class SettingController extends Controller
             if ($request->get('update') == 'true' && !is_null($oldSetting))
                 Setting::where('id', $oldSetting->id)->update($setting);
 
-            if ($request->get('update') == 'false' && is_null($oldSetting))
+            if (
+                $request->get('update') == 'false' && is_null($oldSetting) ||
+                $request->get('update') == 'true' && is_null($oldSetting)
+            )
                 Setting::create($setting);
 
         }

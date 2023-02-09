@@ -56,6 +56,26 @@ class ModuleController extends Controller
         }, date('Y-m-d_h:i:s') . '_modules-export.json', $headers);
     }
 
+    public function import(Request $request)
+    {
+        $modules = json_decode($request->file('import')->getContent(), true);
+        foreach ($modules as $module) {
+            $oldModule = Module::find($module['id']);
+            unset($module['id'], $module['created_at'], $module['updated_at']);
+
+            if ($request->get('update') == 'true' && !is_null($oldModule))
+                Module::where('id', $oldModule->id)->update($module);
+
+            if (
+                $request->get('update') == 'false' && is_null($oldModule) ||
+                $request->get('update') == 'true' && is_null($oldModule)
+            )
+                Module::create($module);
+
+        }
+        return WebResponse::redirect('platform.module.manage');
+    }
+
     public function delete(Module $module)
     {
         $module->delete();
