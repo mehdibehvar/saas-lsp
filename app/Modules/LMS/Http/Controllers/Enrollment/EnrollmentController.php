@@ -33,7 +33,7 @@ class EnrollmentController extends Controller
         $onSaleProducts = Product::getOnSaleProducts();
         $enrollmentTypes = EnrollmentType::persianList();
 
-        return WebResponse::appView('module.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts'));
+        return WebResponse::appView('module.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes'));
     }
 
     public function mine(Request $request)
