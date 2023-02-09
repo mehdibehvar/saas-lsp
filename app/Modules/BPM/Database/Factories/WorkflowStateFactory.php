@@ -32,7 +32,6 @@ class WorkflowStateFactory extends Factory
             'css_classes' => $this->faker->rgbaCssColor,
             'position_status' => WorkflowStatePositionStatusType::cases()[rand(0, 4)]->value,
             'is_active' => 1,
-            'deadline' => Carbon::now()->addHours(rand(1,24))->second
         ];
     }
 }

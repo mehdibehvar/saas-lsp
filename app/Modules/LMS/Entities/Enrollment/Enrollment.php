@@ -10,6 +10,7 @@ use Illuminate\Support\Carbon;
 use Modules\LMS\Entities\Product\Product;
 use Modules\LMS\Enums\EnrollmentType;
 use Modules\LMS\Enums\ProductItemType;
+use Modules\LMS\Exceptions\Business\EnrollmentApplicationException;
 
 /**
  * @property-read int id
@@ -84,15 +85,17 @@ class Enrollment extends Model
      */
     private const GIFT_SUBSCRIPTION_PERIOD = 1;
 
-    public static function free(Product $product, User $user, $force_free = false): Enrollment
+    public static function free(Product $product, User $user, $forceFree = false): Enrollment
     {
-        if (self::haveAlreadyEnrolled($product, $user))
-            throw EnrollmentException::alreadyEnrolled();
+        if (self::haveAlreadyEnrolled($product, $user)) {
+            throw EnrollmentApplicationException::alreadyEnrolled();
+        }
 
-        if ($product->isNotFree() && !$force_free)
-            throw new EnrollmentException("این محصول رایگان نیست");
+        if ($product->isNotFree() && !$forceFree) {
+            throw EnrollmentApplicationException::productIsNotFree();
+        }
 
-        $enrollment = new self;
+        $enrollment = new self();
         $enrollment->payment_type = PaymentType::ONETIME();
         $enrollment->is_installment = ($enrollment->payment_type instanceof Installment) ? 1 : 0;
         $enrollment->main_price = $product->price;
@@ -101,11 +104,11 @@ class Enrollment extends Model
         $enrollment->user()->associate($user);
         $enrollment->product()->associate($product);
         $enrollment->category_id = $product->category_id;
-        $enrollment->type = EnrollmentType::FREE();
+        $enrollment->type = EnrollmentType::Free;
         $enrollment->access_percent = 100;
         $enrollment->hash = EnrollmentHashGenerator::generate();
         $enrollment->support_expiration_date = Carbon::now()->addYear();
-        $enrollment->causes('enrollment.created', $enrollment);
+//        $enrollment->causes('enrollment.created', $enrollment);
         return $enrollment;
     }
 

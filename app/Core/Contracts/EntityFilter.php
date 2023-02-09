@@ -29,4 +29,11 @@ abstract class EntityFilter
     {
         return clone $this->query;
     }
+
+    public function orderBy($column, $direction = 'asc')
+    {
+        $this->query->orderBy($column, $direction);
+
+        return $this;
+    }
 }

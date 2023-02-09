@@ -10,26 +10,22 @@ use App\Services\ResponseFactory\WebResponse;
 use App\Utilities\Ip;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
 use Modules\LMS\DTOs\ProductScreenDTO;
-use Modules\LMS\DTOs\UpdateProductDTO;
 use Modules\LMS\Entities\Enrollment\ChapterEnrollment;
 use Modules\LMS\Entities\Enrollment\Enrollment;
 use Modules\LMS\Entities\Product\Product;
 use Modules\LMS\Entities\Product\ProductItem;
 use Modules\LMS\Entities\UserItem\UserItem;
 use Modules\LMS\Enums\ProductAccessType;
+use Modules\LMS\Enums\ProductAgeRange;
 use Modules\LMS\Enums\ProductItemType;
 use Modules\LMS\Enums\ProductStatus;
+use Modules\LMS\Enums\ProductSupportType;
 use Modules\LMS\Enums\ProductType;
 use Modules\LMS\Exceptions\Business\EnrollmentApplicationException;
 use Modules\LMS\Exceptions\Business\ProductApplicationException;
 use Modules\LMS\Http\Filters\ProductsFilter;
 use Modules\LMS\Services\EnrollmentWizard;
-use Modules\LMS\Validators\Product\AddChapterValidator;
-use Modules\LMS\Validators\Product\AddItemValidator;
-use Modules\LMS\Validators\Product\UpdateOrCreateProductValidator;
-use Modules\LMS\Validators\Product\UpdateOrdersValidator;
 
 class ProductController extends Controller
 {
@@ -53,13 +49,23 @@ class ProductController extends Controller
     public function add(Request $request)
     {
         $productTypes = ProductType::persianList();
-        return WebResponse::appView('module.lms.product.form-add-edit', compact('productTypes'));
+        $accessTypes = ProductAccessType::persianList();
+        $productStatuses = ProductStatus::persianList();
+        $ageRange = ProductAgeRange::persianList();
+        $supportType = ProductSupportType::persianList();
+
+        return WebResponse::appView('module.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType'));
     }
 
     public function edit(Request $request, Product $product)
     {
         $productTypes = ProductType::persianList();
-        return WebResponse::appView('module.lms.product.form-add-edit', compact('product', 'productTypes'));
+        $accessTypes = ProductAccessType::persianList();
+        $productStatuses = ProductStatus::persianList();
+        $ageRange = ProductAgeRange::persianList();
+        $supportType = ProductSupportType::persianList();
+
+        return WebResponse::appView('module.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product'));
     }
 
     public function importChapters(Request $request, Product $product)

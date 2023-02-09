@@ -31,7 +31,6 @@ class WorkflowFactory extends Factory
             'name_fa' => $nameFa[$selectedItem],
             'name_en' => $nameEn[$selectedItem],
             'created_by' => $this->faker->numberBetween(1, 10),
-            'deadline' => Carbon::now()->addHours(rand(1,24))->second
         ];
     }
 }

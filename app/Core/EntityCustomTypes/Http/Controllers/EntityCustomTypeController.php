@@ -5,6 +5,7 @@ namespace App\Core\EntityCustomTypes\Http\Controllers;
 use App\Core\EntityCustomTypes\Entities\EntityCustomType;
 use App\Core\EntityCustomTypes\Http\Filters\EntityCustomTypeFilter;
 use App\Core\EntityCustomTypes\Validator\EntityCustomTypeValidator;
+use App\Core\User\Facades\UserService;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
@@ -43,6 +44,7 @@ class EntityCustomTypeController
         $payload['color'] = $validator->get('color');
         $payload['icon'] = $validator->get('icon');
 
+        $entityCustomType->creator_id = UserService::userId();
         $entityCustomType->name_en = $data['name_en'];
         $entityCustomType->name_fa = $data['name_fa'];
         $entityCustomType->entity = $map[$data['entity']];

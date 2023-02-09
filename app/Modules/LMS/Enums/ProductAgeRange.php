@@ -1,0 +1,23 @@
+<?php
+
+namespace Modules\LMS\Enums;
+
+use Core\Contracts\EnumHasPersianListTrait;
+
+enum ProductAgeRange: string
+{
+    use EnumHasPersianListTrait;
+
+    case All = 'all';
+    case Kids = 'kids';
+    case Adult = 'Adult';
+
+    public function toPersian(): string
+    {
+        return match ($this) {
+            self::All => 'همه',
+            self::Kids => 'کودکان',
+            self::Adult => 'بزرگسالان',
+        };
+    }
+}

@@ -2,7 +2,9 @@
 
 namespace Modules\LMS\Exceptions\Business;
 
-class NoteApplicationException extends \Exception
+use Core\Contracts\Exceptions\BusinessException;
+
+class NoteApplicationException extends BusinessException
 {
     private const NOTE_DOES_NOT_BELONG_TO_USER = 'یادداشت به کاربر تعلق ندارد';
 

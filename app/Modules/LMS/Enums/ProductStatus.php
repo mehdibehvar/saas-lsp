@@ -2,8 +2,11 @@
 
 namespace Modules\LMS\Enums;
 
+use Core\Contracts\EnumHasPersianListTrait;
+
 enum ProductStatus: int
 {
+    use EnumHasPersianListTrait;
     case Draft = 1;
     case Presale = 2;
     case InProgress = 3;

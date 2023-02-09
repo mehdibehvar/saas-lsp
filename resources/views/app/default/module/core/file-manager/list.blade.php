@@ -46,7 +46,6 @@
                         <button class="w-100 sm btn-outline-danger">صافی</button>
                     </div>
                     <div class="col-lg-4 me-auto d-none d-xxl-flex">
-                        @include('AppComponent::mini-pagination')
                     </div>
                 </div>
                 @relativeInclude('partials._form-add-file')
@@ -77,7 +76,7 @@
                 </div>
                 <div class="row row-fix-m">
                     <div class="col-12 pt-4">
-                        {{--@include('AppComponent::pagination')--}}
+                        {{ $attachments->appends(request()->all())->links('AppComponent::pagination') }}
                     </div>
                 </div>
             </div>
