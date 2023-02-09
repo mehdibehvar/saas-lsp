@@ -15,19 +15,17 @@
                     </div>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-2 col-6 d-none d-lg-flex filter-content">
-                    <select name="" id="" class="select-js-course-header">
-                        <option value=""><?=FAKER('course')?></option>
-                        <option value=""><?=FAKER('course')?></option>
-                        <option value=""><?=FAKER('course')?></option>
-                        <option value=""><?=FAKER('course')?></option>
-                        <option value=""><?=FAKER('course')?></option>
+                    <select name="product" id="" class="select-js-course-header">
+                        @foreach($onSaleProducts as $product)
+                            <option value="{{ $product->id }}">{{ $product->title }}</option>
+                        @endforeach
                     </select>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-2 col-6 d-none d-lg-flex filter-content">
                     <select name="" id="" class="select-js-subscription-header">
-                        <option value="">رایگان</option>
-                        <option value="">دمو</option>
-                        <option value="">پولی</option>
+                        @foreach($enrollmentTypes as $key => $type)
+                            <option value="{{ $key }}">{{ $type }}</option>
+                        @endforeach
                     </select>
                 </div>
                 <div class="col-xl-3 col-lg-12 col-sm-6 ltr d-none d-lg-flex filter-content">
@@ -43,28 +41,30 @@
                 <div class="list-row active">
                     <div class="content">
                         <div class="scrollable">
-                            <img class="avatar lg" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}" alt="{{ FAKER('full_name') }}">
+                            <img class="avatar lg" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
+                                 alt="{{ FAKER('full_name') }}">
                             <div class="list-col">
-                                <span class="title"><?=FAKER('full_name') ?></span>
-                                <small class="subtitle"><?=FAKER('email') ?></small>
+                                <span class="title"><?= FAKER('full_name') ?></span>
+                                <small class="subtitle"><?= FAKER('email') ?></small>
                             </div>
                             <div class="list-col">
                                 <span class="title">موبایل</span>
-                                <small class="subtitle"><?=FAKER('mobile') ?></small>
+                                <small class="subtitle"><?= FAKER('mobile') ?></small>
                             </div>
                             <div class="separator"></div>
                             <div class="list-col">
                                 <span class="subtitle">ثبت نام رایگان (نقدی:۰ تومان)</span>
-                                <small class="title"><?=FAKER('course') ?></small>
+                                <small class="title"><?= FAKER('course') ?></small>
                             </div>
                             <div class="list-col">
                                 <small class="subtitle">seo:google</small>
-                                <small class="title"><?=FAKER('date') ?></small>
+                                <small class="title"><?= FAKER('date') ?></small>
                             </div>
                         </div>
                         @include('AppComponent::progress-circle', ['percent' => '25'])
                         <span class="title text-success d-none d-md-flex">فعال</span>
-                        <a href="" class="row-icon btn-circle sm si-user-arrow-right" title="<?='ورود به اکانت '.FAKER('full_name') ?>"></a>
+                        <a href="" class="row-icon btn-circle sm si-user-arrow-right"
+                           title="<?='ورود به اکانت '.FAKER('full_name') ?>"></a>
                         <a href="" class="row-icon active btn-circle sm si-info"></a>
                         <a href="" class="row-icon btn-circle sm si-edit-3"></a>
                     </div>
@@ -83,10 +83,10 @@
                                 </thead>
                                 <tbody class="border-0">
                                 <tr>
-                                    <td class="text-end"><?=FAKER('price') ?></td>
-                                    <td><?=FAKER('price') ?></td>
-                                    <td><?=FAKER('price') ?></td>
-                                    <td><?=FAKER('date') ?></td>
+                                    <td class="text-end"><?= FAKER('price') ?></td>
+                                    <td><?= FAKER('price') ?></td>
+                                    <td><?= FAKER('price') ?></td>
+                                    <td><?= FAKER('date') ?></td>
                                     <td>-</td>
                                     <td class="text-start">-</td>
                                 </tr>
@@ -106,8 +106,8 @@
                                 <tbody class="border-0">
                                 <tr>
                                     <td class="text-end">پرداخت کامل</td>
-                                    <td><?=FAKER('date') ?></td>
-                                    <td><?=FAKER('price') ?></td>
+                                    <td><?= FAKER('date') ?></td>
+                                    <td><?= FAKER('price') ?></td>
                                     <td class="text-success">پرداخت شده</td>
                                     <td class="text-start text-success">
                                         <i class="si-check-circle icon"></i>
@@ -121,7 +121,9 @@
                         <div class="card-inline row justify-content-between align-items-start">
                             <div class="col-xl-5 col-lg-4">
                                 <span class="card-title">نکات غیرفعالسازی اشتراک :</span>
-                                <p class="card-text"> درشرایطی که از کاربر تخلفی دیده شود و یا در پرداخت تعهداد خود کوتاهی نماید، میتوانید اشتراک ایشان رو غیرفعال نمایید. دقت کنید که در صورت غیرفعالسازی حتما توضیحات و دلیل غیرفعالسازی را ثبت نمایید.</p>
+                                <p class="card-text"> درشرایطی که از کاربر تخلفی دیده شود و یا در پرداخت تعهداد خود
+                                    کوتاهی نماید، میتوانید اشتراک ایشان رو غیرفعال نمایید. دقت کنید که در صورت
+                                    غیرفعالسازی حتما توضیحات و دلیل غیرفعالسازی را ثبت نمایید.</p>
                             </div>
                             <div class="col-xl-6 col-lg-7 mt-3 mt-lg-0">
                                 <div class="row">
@@ -194,9 +196,9 @@
                         </div>
                     </div>
                 </div>
-                @for($i=1;$i<=22;$i++)
+                @foreach($enrollments as $enrollment)
                     @relativeInclude('partials._enrollment-item')
-                @endfor
+                @endforeach
             </div>
         </section>
     </div>

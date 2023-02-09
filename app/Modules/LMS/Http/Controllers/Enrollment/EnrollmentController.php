@@ -4,12 +4,13 @@ namespace Modules\LMS\Http\Controllers\Enrollment;
 
 use App\Core\User\Facades\UserService;
 use App\Services\ResponseFactory\WebResponse;
-use Core\User\Entities\User;
+use Core\Contracts\Exceptions\BusinessException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\LMS\Entities\Enrollment\ChapterEnrollment;
 use Modules\LMS\Entities\Enrollment\Enrollment;
 use Modules\LMS\Entities\Product\Product;
+use Modules\LMS\Enums\EnrollmentType;
 use Modules\LMS\Http\Filters\EnrollmentFilter;
 
 class EnrollmentController extends Controller
@@ -30,8 +31,9 @@ class EnrollmentController extends Controller
         })->values()->toArray();
 
         $onSaleProducts = Product::getOnSaleProducts();
+        $enrollmentTypes = EnrollmentType::persianList();
 
-        return WebResponse::appView('module.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts'));
+        return WebResponse::appView('module.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes'));
     }
 
     public function mine(Request $request)
@@ -50,5 +52,33 @@ class EnrollmentController extends Controller
         }
 
         return WebResponse::appView('app.profile.my-enrollments.mine', compact('enrollments', 'chapterEnrollments', 'groupedChapters', 'user'));
+    }
+
+    public function subscribeFreely(Request $request, Product $product)
+    {
+        $user = UserService::user();
+        try {
+            $enrollment = Enrollment::free($product, $user);
+            $enrollment->save();
+        } catch (BusinessException $exception) {
+
+        }
+
+        return WebResponse::view('front.payment.subscribe', compact('product', 'enrollment'));
+    }
+
+    public function demoEnrollment(Request $request)
+    {
+        $product = Product::notDraft()->find($request->get('product_id'));
+        $user = UserService::user();
+
+        try {
+            $enrollment = Enrollment::demo($product, $user);
+            $enrollment->save();
+        } catch (BusinessException $exception) {
+
+        }
+
+        return WebResponse::view('front.payment.subscribe', compact('product', 'enrollment'));
     }
 }

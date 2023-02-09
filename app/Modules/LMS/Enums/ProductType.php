@@ -2,8 +2,12 @@
 
 namespace Modules\LMS\Enums;
 
+use Core\Contracts\EnumHasPersianListTrait;
+
 enum ProductType: int
 {
+    use EnumHasPersianListTrait;
+
     case ExpertCourse = 1;
     case Webinar = 2;
     case Live = 3;
@@ -23,15 +27,5 @@ enum ProductType: int
             self::MiniCourse => 'دوره کوتاه',
             self::Channel => 'کانال',
         };
-    }
-
-    public static function persianList(): array
-    {
-        $persianList = [];
-        foreach (self::cases() as $case) {
-            $persianList[$case->value] = $case->toPersian();
-        }
-
-        return $persianList;
     }
 }
