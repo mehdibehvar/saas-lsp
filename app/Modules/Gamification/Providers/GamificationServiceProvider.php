@@ -2,8 +2,10 @@
 
 namespace Modules\Gamification\Providers;
 
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
+use Modules\Gamification\View\SectionRoleSelector;
 
 class GamificationServiceProvider extends ServiceProvider
 {
@@ -24,6 +26,8 @@ class GamificationServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        Blade::component('section-role-selector', SectionRoleSelector::class);
+
         $this->registerTranslations();
         $this->registerConfig();
 //        $this->registerViews();

@@ -54,7 +54,7 @@ class GamificationUnitController extends Controller
         $gamificationUnit->icon_code = $data['icon_code'];
         $gamificationUnit->is_buyable = $data['is_buyable'];
         $gamificationUnit->is_cashable = $data['is_cashable'] ?? null;
-        $gamificationUnit->is_active = $data['is_active'] ?? null;
+        $gamificationUnit->is_active = isset($data['is_active']);
         $gamificationUnit->payload = $data['payload'] ?? null;
 
         if (isset($data['icon_image'])) {
@@ -71,7 +71,7 @@ class GamificationUnitController extends Controller
 
         isset($attachment) && $gamificationUnit->attachments()->save($attachment);
 
-        return JsonResponse::success('unit با موفقیت ذخیره شد', ['backUrl' => route('gamification.unit.edit', $gamificationUnit->id)]);
+        return JsonResponse::success('واحد با موفقیت ذخیره شد', ['backUrl' => route('gamification.unit.edit', $gamificationUnit->id)]);
     }
 
     public function delete(GamificationUnit $gamificationUnit)

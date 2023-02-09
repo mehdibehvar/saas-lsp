@@ -1,0 +1,25 @@
+<?php
+
+namespace Modules\Gamification\View;
+
+use App\Services\ResponseFactory\WebResponse;
+use Core\Access\Entities\Role;
+use Illuminate\View\Component;
+
+class SectionRoleSelector extends Component
+{
+    public function __construct(protected array $selectedRoles, protected string $inputName)
+    {
+    }
+
+    public function render()
+    {
+        $roles = Role::query()->pluck('name_fa', 'name_en');
+
+        return WebResponse::appView('module.gamification.shared.section-role-selector', [
+            'selectedRoles' => $this->selectedRoles,
+            'inputName' => $this->inputName,
+            'roles' => $roles,
+        ]);
+    }
+}

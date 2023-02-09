@@ -4,6 +4,7 @@ namespace Modules\Gamification\Entities;
 
 use App\Modules\Gamification\Database\factories\GamificationBadgeFactory;
 use Carbon\Carbon;
+use Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -13,9 +14,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property string $name_fa
  * @property string $icon_image
  * @property string $icon_code
+ * @property boolean $is_active
  *
  * @property string $badge_group
- * @property int $order_in_gorup
+ * @property int $order_in_group
  *
  * @property json $assignment_conditions
  * @property json $payload
@@ -25,13 +27,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  */
 class GamificationBadge extends Model
 {
-    use HasFactory;
+    use HasFactory, HasAttachment;
 
     protected $table = 'gamification_badges';
 
     protected $guarded = ['id'];
 
     protected $casts = [
+        'is_active' => 'boolean',
         'payload' => 'array',
         'assignment_conditions' => 'array',
     ];
