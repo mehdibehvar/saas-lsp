@@ -26,7 +26,7 @@
                     <div class="col-xl-7 col-lg-9">
                         <div class="row mt-2 mb-3 align-items-center">
                             <div class="col-12">
-                                <div class="editor" name="question" id="question" placeholder="متن سوال">{!! $question->question ?? '' !!}</div>
+                                <textarea class="editor" name="question" id="question" placeholder="متن سوال">{!! $question->question ?? '' !!}</textarea>
                             </div>
                             @if(! isset($question) || ! $question->is_descriptive)
                                 @isset($question->options)

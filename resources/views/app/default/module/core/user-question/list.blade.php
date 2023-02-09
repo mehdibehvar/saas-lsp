@@ -23,7 +23,7 @@
                     <div class="col-xl-2 col-md-3 col-sm-4 col-6">
                         <a href="{{ route('core.question.add') }}" class="btn-success sm w-100">
                             <i class="si-plus-r"></i>
-                            افزودن سوال
+                            افزودن
                         </a>
                     </div>
                     <div class="col-xl-8 col-md-6 col-sm-4 col-3"></div>
@@ -50,6 +50,9 @@
                 @foreach($questions as $question)
                     @relativeInclude('partials._user-question-item')
                 @endforeach
+                <div class="px-4 mt-3">
+                    {{ $questions->appends(request()->all())->links('AppComponent::pagination') }}
+                </div>
             </div>
         </section>
     </div>
