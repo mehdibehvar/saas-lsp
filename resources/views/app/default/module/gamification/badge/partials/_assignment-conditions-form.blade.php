@@ -18,12 +18,12 @@
                                         {!! $unit['icon_code'] !!}
                                         <span class="me-2">{{ $unit['name_fa'] }}</span>
                                     </p>
-                                    <input class="hide"
+                                    <input class="hide valid_units"
                                            {{ isset($gamificationBadge->assignment_conditions['valid_units'])
                                                 && in_array($unit['id'], $gamificationBadge->assignment_conditions['valid_units']) ? 'checked' : '' }}
                                            type="checkbox" name="assignment_conditions[valid_units][]" value="{{ $unit['id'] }}">
                                 </div>
-                                <input type="number" name="assignment_conditions[equivalent_unit][{{ $unit['id'] }}]"
+                                <input type="number" name="assignment_conditions[equivalent_unit][{{ $unit['id'] }}]" disabled="disabled" class="equivalent_unit"
                                        placeholder="چند واحد به ازای هر نشان" value="{{ $gamificationBadge->assignment_conditions['equivalent_unit'][$unit['id']] ?? '' }}">
                             </div>
                         @endforeach
@@ -42,3 +42,17 @@
         </div>
     </div>
 </div>
+
+@section('footer')
+    <script>
+        $(document).on('change', '.valid_units', function () {
+            let _this = $(this);
+
+           if(this.checked == true) {
+               _this.parent().next('.equivalent_unit').attr('disabled', false)
+           } else {
+               _this.parent().next('.equivalent_unit').attr('disabled', true)
+           }
+        });
+    </script>
+@endsection

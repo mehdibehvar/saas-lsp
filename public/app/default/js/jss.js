@@ -296,13 +296,12 @@ $(document).ready(function ($) {
     });
 
     $(document).on('click', '[data-jsc=checked-all]', function (e) {
-        let _this = $(this),
-            target = _this.data('name')
+        let _this = $(this);
 
         if (this.checked == true) {
-            $('[name^='+target+']').prop('checked', true);
+            _this.parent().parent().parent().find('input[type=checkbox]').prop('checked', true);
         }else {
-            $('[name^='+target+']').prop('checked', false);
+            _this.parent().parent().parent().find('input[type=checkbox]').prop('checked', false);
         }
     });
 });
