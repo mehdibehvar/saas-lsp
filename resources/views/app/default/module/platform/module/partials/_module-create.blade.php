@@ -86,7 +86,7 @@
         </div>
         <div class="col-sm-4">
             <select name="parent_id">
-                <option>بدون پدر</option>
+                <option value="0">بدون پدر</option>
                 @foreach($modules->where('parent_id',null) as $module)
                     <option value="{{ $module->id }}">{{ $module->name_fa }}</option>
                 @endforeach

@@ -46,7 +46,7 @@ Route::prefix('app/platform/module')->name('platform.module.')->group(function (
     Route::post('import', [ModuleController::class, 'import'])->name('import');
 
     Route::get('{module}/edit', [ModuleController::class, 'edit'])->name('edit');
-    Route::post('update', [ModuleController::class, 'update'])->name('update');
+    Route::post('{module}/update', [ModuleController::class, 'update'])->name('update');
 
     Route::post('delete', [ModuleController::class, 'delete'])->name('delete');
 });
