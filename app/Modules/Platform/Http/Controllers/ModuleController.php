@@ -35,7 +35,8 @@ class ModuleController extends Controller
     public function update(Request $request, Module $module)
     {
         $data = $request->all();
-        $data['parent_id'] = $data['parent_id'] == '0' ? null : $data['parent_id'];
+        if ($request->has('parent_id'))
+            $data['parent_id'] = $data['parent_id'] == '0' ? null : $data['parent_id'];
         $module->update($data);
         return JsonResponse::json('ماژول با موفقیت بروزرسانی شد', Response::HTTP_ACCEPTED);
     }

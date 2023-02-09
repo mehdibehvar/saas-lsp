@@ -6,7 +6,11 @@
                title="{{ $module->name_en }}">{{ $module->name_fa }}</a>
             <div class="options ha-show">
                 <a href="{{ route('platform.module.edit', $module->id) }}">ویرایش</a>
-                <a class="text-secondary" href="#">تغییر وضعیت</a>
+                <a class="text-secondary" data-jsc="ajax-request"
+                   data-ajax='{"action": "refresh", "route": "{{ route('platform.module.update', ["module" => $module->id]) }}","_token":"{{ csrf_token() }}","is_active":"{{$module->is_active == '1' ? '0' : '1'}}"}'
+                   data-after-success="refresh">
+                    تغییر وضعیت
+                </a>
                 <a class="text-danger" href="#">زباله‌دان</a>
             </div>
         </div>
