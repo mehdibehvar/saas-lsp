@@ -15,5 +15,6 @@
     "Setting": true,
     "Tracking": true,
     "OKB": true,
+    "Platform": true,
     "Organization": true
 }

@@ -1,0 +1,84 @@
+<div class="line-separator first text-primary">اکسپورت ماژول</div>
+<form class="ajax-form" method="post" action="{{ route('platform.module.export') }}">
+    @csrf
+    <div class="row mb-5 align-items-center">
+        <div class="col-sm-4">
+            <label class="fs-20 fw-500 d-block">انتخاب ماژول</label>
+        </div>
+        <div class="col-sm-8">
+            @foreach($modules as $module)
+                <label class="ms-3">
+                    <input type="checkbox" name="modules[]"
+                           value="{{ $module->id }}" checked="checked">
+                    {{ $module->name_fa }}
+                </label>
+            @endforeach
+        </div>
+    </div>
+    <div class="row my-3 align-items-center">
+        <div class="col-12 ltr">
+            <button type="submit" class="btn-primary px-5">اکسپورت ماژول ها</button>
+        </div>
+    </div>
+    <div class="ajax-response mt-4"></div>
+</form>
+<div class="line-separator text-primary">ایمپورت ماژول</div>
+<form class="ajax-form" method="post" action="{{ route('platform.module.import') }}"
+      enctype="multipart/form-data">
+    @csrf
+    <div class="my-3 mt-5 row align-items-center">
+        <div class="col-sm-4">
+            <label class="fs-20 fw-500 d-block">ایمپورت ماژول</label>
+        </div>
+        <div class="col-lg-3">
+            <label class="btn sm w-100" for="import">
+                <i class="si-file-upload"></i>
+                قرار دادن فایل json ماژول
+                <input type="file" name="import" id="import" class="d-none">
+            </label>
+        </div>
+    </div>
+    <div class="my-3 mt-5 row align-items-center">
+        <div class="col-sm-4">
+            <label class="fs-20 fw-500 d-block">آپدیت ماژول تکراری</label>
+        </div>
+        <div class="col-sm-8">
+            <label class="ms-3">
+                <input type="hidden" name="update" value="false" checked="checked">
+                <input class="switch" type="checkbox" name="update"
+                       value="true">
+                فعال و غیرفعال
+            </label>
+        </div>
+    </div>
+    <div class="row my-3 align-items-center">
+        <div class="col-12 ltr">
+            <button type="submit" class="btn-success px-5">ایپمورت ماژول ها</button>
+        </div>
+    </div>
+    <div class="ajax-response mt-4"></div>
+</form>
+<div class="line-separator text-primary">حذف ماژول</div>
+<form class="ajax-form" method="post" action="{{ route('platform.module.flush') }}">
+    @csrf
+    <div class="row mb-5 align-items-center">
+        <div class="col-sm-4">
+            <label class="fs-20 fw-500 d-block">انتخاب ماژول</label>
+        </div>
+        <div class="col-sm-8">
+            @foreach($modules as $module)
+                <label class="ms-3">
+                    <input type="checkbox" name="modules[]"
+                           value="{{ $module->id }}">
+                    {{ $module->name_fa }}
+                </label>
+            @endforeach
+        </div>
+    </div>
+    <div class="row my-3 align-items-center">
+        <div class="col-12 ltr">
+            <button type="submit" class="btn-danger px-5">حذف ماژول ها</button>
+        </div>
+    </div>
+    <div class="ajax-response mt-4"></div>
+</form>

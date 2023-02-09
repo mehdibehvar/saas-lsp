@@ -656,8 +656,10 @@ function routes()
             ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'survey'])]
         ),
         "پلتفرم" => array(
-            ["icon" => "si-wrench-r", "title" => "سازنده تنظیمات", "url" => route('core.setting.create')],
-            ["icon" => "si-box-r", "title" => "داده تنظیمات", "url" => route('core.setting.data')],
+            ["icon" => "si-wrench-r", "title" => "مدیریت تنظیمات", "url" => route('platform.setting.manage')],
+            ["icon" => "si-box-r", "title" => "مدیریت ماژول‌ها", "url" => route('platform.module.manage')],
+            ["icon" => "si-brush-r", "title" => "تنظیمات ظاهری", "url" => route('platform.appearance')],
+            ["icon" => "si-chart-column-r", "title" => "مانیتورینگ", "url" => route('platform.monitoring.manage')],
         ),
     );
 }

@@ -10,7 +10,7 @@ class JsonResponse
     public static function json(string $msg, int $status, array $data = [], array $headers = []): HttpJsonResponse
     {
         return response()->json(
-            ['success' => $status == 200, 'message' => $msg, 'data' => $data],
+            ['success' => ($status >= 200 and $status <= 299), 'message' => $msg, 'data' => $data],
             $status,
             $headers,
         );
