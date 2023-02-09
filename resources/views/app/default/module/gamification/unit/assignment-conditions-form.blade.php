@@ -18,7 +18,7 @@
                 <a href="{{ route('gamification.unit.list') }}" class="btn btn-outline-secondary sm me-auto ms-3">بازگشت</a>
             </div>
             <div class="tab-content active">
-                // TODO: add Assignment conditions form for units.
+                {{--TODO: add Assignment conditions form for units.--}}
             </div>
         </section>
     </form>

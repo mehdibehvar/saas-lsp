@@ -26,23 +26,13 @@
                         <label>نام انگلیسی</label>
                     </div>
                 </div>
-                <div class="col-lg-6 col-12">
+                <div class="col-lg-4 col-12">
                     <div class="input">
                         <input type="text" name="payload[title]" value="{{ $gamificationUnit->payload['title'] ?? '' }}">
                         <label>عنوان</label>
                     </div>
                 </div>
-                <div class="col-lg-6 col-12">
-                    <div class="input">
-                        <input type="text" name="price" value="{{ $gamificationUnit->price ?? '' }}">
-                        <label>ارزش واحد (تومان)</label>
-                    </div>
-                </div>
-                <div class="col-12">
-                    <label for="description">توضیحات</label>
-                    <textarea name="payload[description]" id="description" rows="2">{{ $gamificationUnit->payload['description'] ?? '' }}</textarea>
-                </div>
-                <div class="col-lg-6 col-12">
+                <div class="col-lg-4 col-12">
                     <div class="input-group">
                         <label>قابل خرید</label>
                         <select name="is_buyable" id="is_buyable">
@@ -57,7 +47,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="col-lg-6 col-12">
+                <div class="col-lg-4 col-12">
                     <div class="input-group">
                         <label>قابل نقد کردن</label>
                         <select name="is_cashable" id="is_cashable">
@@ -73,18 +63,9 @@
                     </div>
                 </div>
                 <div class="col-lg-6 col-12">
-                    <div class="input-group">
-                        <label>وضعیت</label>
-                        <select name="is_active" id="is_active">
-                            <option
-                                value="0" {{ old('is_active') == 0 || (! isset($gamificationUnit) || $gamificationUnit->is_active == 0)  ? 'selected' : '' }}>
-                                غیرفعال
-                            </option>
-                            <option
-                                value="1" {{ old('is_buyable') == 1 || (isset($gamificationUnit) && $gamificationUnit->is_active == 1)  ? 'selected' : '' }}>
-                                فعال
-                            </option>
-                        </select>
+                    <div class="input">
+                        <input type="text" name="price" value="{{ $gamificationUnit->price ?? '' }}">
+                        <label>ارزش واحد (تومان)</label>
                     </div>
                 </div>
                 <div class="col-lg-6 col-12">
@@ -92,6 +73,10 @@
                         <i class="si-paperclip-r"></i> تصویر ایکون
                         <input type="file" name="icon_image" id="icon_image" class="d-none">
                     </label>
+                </div>
+                <div class="col-12">
+                    <label for="description">توضیحات</label>
+                    <textarea name="payload[description]" id="description" rows="2">{{ $gamificationUnit->payload['description'] ?? '' }}</textarea>
                 </div>
                 <div class="col-12">
                     <label for="icon_code">کد svg ایکون</label>
@@ -132,7 +117,14 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-4">
+                <div class="col-sm-8 col-12">
+                    <label>
+                        <input class="switch" type="checkbox" name="is_active"
+                            {{ isset($gamificationUnit) && $gamificationUnit->is_active ? 'checked' : '' }}>
+                        وضعیت فعال / غیرفعال باشد
+                    </label>
+                </div>
+                <div class="col-12 col-sm-4 col-md-2 me-auto">
                     <button type="submit" class="btn-primary w-100">ذخیره
                         <i class="si-arrow-left-r"></i>
                     </button>

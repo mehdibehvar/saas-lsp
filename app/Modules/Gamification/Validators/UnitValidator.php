@@ -18,7 +18,7 @@ class UnitValidator extends EntityValidator
             'type' => 'required|in:'.UnitType::COIN->value.','.UnitType::POINT->value,
             'is_buyable' => 'required|in:0,1',
             'is_cashable' => 'required|in:0,1',
-            'is_active' => 'required|in:0,1',
+            'is_active' => 'nullable|in:on',
             'price' => 'required|numeric',
             'icon_image' => $is_image_required ? 'required' : 'nullable',
             'icon_code' => 'required|string',

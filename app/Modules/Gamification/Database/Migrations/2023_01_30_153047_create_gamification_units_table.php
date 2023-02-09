@@ -11,14 +11,14 @@ return new class extends Migration
         Schema::create('gamification_units', function (Blueprint $table) {
             $table->id();
             $table->enum('type', ['coin', 'point']);
-            $table->string('name_en', 256);
+            $table->string('name_en', 256)->index();
             $table->string('name_fa', 512);
             $table->string('icon_image', 512)->comment('256x256');
             $table->string('icon_code', 4096);
             $table->integer('price');
             $table->boolean('is_buyable')->default(false);
             $table->boolean('is_cashable')->default(false);
-            $table->boolean('is_active')->default(false);
+            $table->boolean('is_active')->default(false)->index();
 
             $table->json('payload')->nullable()
                 ->comment('sound-effect,animation,..');

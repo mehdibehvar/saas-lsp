@@ -1,5 +1,5 @@
 @extends('app.default.layout.base')
-@section('title', 'Units')
+@section('title', 'واحدهای امتیازی')
 @section('content')
     <div class="dash-content">
         <section>
@@ -21,6 +21,11 @@
                 @foreach($unites as $unit)
                     @relativeInclude('partials._unit-item')
                 @endforeach
+                <div class="row row-fix-m">
+                    <div class="col-12 pt-4">
+                        {{ $unites->appends(request()->all())->links('AppComponent::pagination') }}
+                    </div>
+                </div>
             </div>
         </section>
     </div>

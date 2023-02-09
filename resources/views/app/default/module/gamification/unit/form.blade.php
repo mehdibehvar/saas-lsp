@@ -10,7 +10,7 @@
 
             <div class="header p-0 card-info sticky-header">
                 <a class="item active" href="#">
-                    <i class="icon si-award-r"></i>
+                    <i class="icon si-dollar-r"></i>
                     <div class="text">
                         <span class="title">اطلاعات پایه</span>
                     </div>
