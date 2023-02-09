@@ -12,14 +12,12 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  * @property int $creator_id
  * @property string $name_en
  * @property string $name_fa
- * @property string $entity_type
- * @property id $entity_id
+ * @property string $entity
  * @property string $description
  * @property json $payload
  * @property Carbon $created_at
  * @property Carbon $updated_at
  *
- * @property Model $entity
  * @property User $creator
  */
 class EntityCustomType extends Model
@@ -35,11 +33,6 @@ class EntityCustomType extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'creator_id');
-    }
-
-    public function entity(): MorphTo
-    {
-        return $this->morphTo('entity');
     }
 
     public function getEntityNameAttribute()

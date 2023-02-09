@@ -33,6 +33,11 @@
                 @foreach($topics as $topic)
                     @relativeInclude('partials._topic-item')
                 @endforeach
+                <div class="row row-fix-m">
+                    <div class="col-12 pt-4">
+                        {{ $topics->appends(request()->all())->links('AppComponent::pagination') }}
+                    </div>
+                </div>
             </div>
         </section>
     </div>
