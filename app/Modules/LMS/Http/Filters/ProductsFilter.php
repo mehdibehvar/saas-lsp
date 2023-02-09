@@ -36,11 +36,4 @@ class ProductsFilter extends EntityFilter
 
         return $this;
     }
-
-    public function orderBy(string $column, string $value): self
-    {
-        $this->query->orderBy($column, $value);
-
-        return $this;
-    }
 }
