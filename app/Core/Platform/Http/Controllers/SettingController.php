@@ -18,7 +18,7 @@ class SettingController extends Controller
         $settings = $settings->groupBy('sub_module');
         if (sizeof($settings) == 0) return abort(404);
 
-        return WebResponse::appView('module.platform.setting.list', compact('settings'));
+        return WebResponse::appView('module.core.platform.setting.list', compact('settings'));
     }
 
     public function manage()
@@ -26,7 +26,7 @@ class SettingController extends Controller
         $modules = Module::all();
         $settings = json_encode(Setting::all());
 
-        return WebResponse::appView('module.platform.setting.manage', compact('modules', 'settings'));
+        return WebResponse::appView('module.core.platform.setting.manage', compact('modules', 'settings'));
     }
 
 

@@ -1,5 +1,5 @@
 @extends('app.default.layout.base')
-@section('title', 'مدیریت تنظیمات'))
+@section('title', 'مدیریت تنظیمات')
 @section('content')
     <div class="dash-content p-stable">
         <section data-jsc="tabs">

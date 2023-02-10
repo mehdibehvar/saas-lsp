@@ -9,6 +9,6 @@ class MonitoringController extends Controller
 {
     public function manage()
     {
-        return WebResponse::appView('module.platform.monitoring.manage');
+        return WebResponse::appView('module.core.platform.monitoring.manage');
     }
 }

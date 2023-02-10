@@ -14,7 +14,7 @@ class ModuleController extends Controller
     public function manage()
     {
         $modules = Module::all();
-        return WebResponse::appView('module.platform.module.manage', compact('modules'));
+        return WebResponse::appView('module.core.platform.module.manage', compact('modules'));
     }
 
     public function store(Request $request)
@@ -28,7 +28,7 @@ class ModuleController extends Controller
     public function edit(Module $module)
     {
         $modules = Module::all();
-        return WebResponse::appView('module.platform.module.edit', compact('module', 'modules'));
+        return WebResponse::appView('module.core.platform.module.edit', compact('module', 'modules'));
     }
 
     public function update(Request $request, Module $module)
