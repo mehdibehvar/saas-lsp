@@ -8,6 +8,16 @@ class GamificationBadgeFactory extends Factory
 {
     public function definition()
     {
-        return [];
+        $fakerFa = \Faker\Factory::create('fa_IR');
+
+        return [
+            'name_en' => $this->faker->unique()->name,
+            'name_fa' => $fakerFa->name,
+            'icon_image' => 'test',
+            'icon_code' => 'None',
+            'is_active' => rand(0,1),
+            'badge_group' => $fakerFa->title,
+            'order_in_group' => rand(1,3),
+        ];
     }
 }
