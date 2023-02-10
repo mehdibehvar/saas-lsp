@@ -2,7 +2,7 @@
 
 namespace App\Modules\Gamification\Http\Filters;
 
-use App\Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
 use App\Modules\Gamification\Entities\GamificationBadge;
 

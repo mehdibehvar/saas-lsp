@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Contracts\Exceptions;
+namespace App\Core\General\Contracts\Exceptions;
 
 use Exception;
 

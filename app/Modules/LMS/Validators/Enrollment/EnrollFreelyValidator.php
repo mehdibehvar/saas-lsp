@@ -2,7 +2,7 @@
 
 namespace App\Modules\LMS\Validators\Enrollment;
 
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 use App\Modules\LMS\Entities\Enrollment\Enrollment;
 use App\Modules\LMS\Entities\Product\Product;
 

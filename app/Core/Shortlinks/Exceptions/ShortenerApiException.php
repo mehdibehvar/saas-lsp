@@ -2,7 +2,7 @@
 
 namespace App\Core\Shortlinks\Exceptions;
 
-use App\Core\Contracts\Exceptions\TechnicalException;
+use App\Core\General\Contracts\Exceptions\TechnicalException;
 
 class ShortenerApiException extends TechnicalException
 {

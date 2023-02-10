@@ -2,7 +2,7 @@
 
 namespace App\Core\Shortlinks\Repositories;
 
-use App\Core\Contracts\ShortenerApi;
+use App\Core\Shortlinks\Contracts\ShortenerApi;
 use App\Core\Shortlinks\Exceptions\ShortenerApiException;
 use Exception;
 use GuzzleHttp\Exception\GuzzleException;

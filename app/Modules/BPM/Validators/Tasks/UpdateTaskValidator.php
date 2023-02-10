@@ -2,7 +2,7 @@
 
 namespace App\Modules\BPM\Validators\Tasks;
 
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 use App\Modules\BPM\Enums\TaskPriority;
 
 class UpdateTaskValidator extends EntityValidator

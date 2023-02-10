@@ -4,7 +4,7 @@ namespace App\Modules\Gamification\Validators;
 
 use App\Modules\Gamification\Enums\GiftAccessMode;
 use App\Modules\Gamification\Enums\GiftType;
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class GiftValidator extends EntityValidator
 {

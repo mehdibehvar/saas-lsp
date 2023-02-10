@@ -2,7 +2,7 @@
 
 namespace App\Core\Term\Http\Filters;
 
-use App\Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
 use Illuminate\Database\Eloquent\Builder;

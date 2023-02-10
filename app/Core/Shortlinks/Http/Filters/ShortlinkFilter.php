@@ -2,7 +2,7 @@
 
 namespace App\Core\Shortlinks\Http\Filters;
 
-use App\Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 use App\Core\Shortlinks\Entities\Shortlink;
 use Illuminate\Database\Eloquent\Builder;
 

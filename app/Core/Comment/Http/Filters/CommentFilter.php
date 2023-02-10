@@ -5,7 +5,7 @@ namespace App\Core\Comment\Http\Filters;
 use App\Core\User\Facades\UserService;
 use App\Core\Comment\Entities\Comment;
 use App\Core\Comment\Enums\CommentStatus;
-use App\Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
 
 class CommentFilter extends EntityFilter

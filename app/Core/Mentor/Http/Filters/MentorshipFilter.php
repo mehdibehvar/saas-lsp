@@ -2,7 +2,7 @@
 
 namespace App\Core\Mentor\Http\Filters;
 
-use App\Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 use App\Core\Mentor\Entities\Mentor;
 use Illuminate\Database\Eloquent\Builder;
 use App\Core\User\Entities\User;

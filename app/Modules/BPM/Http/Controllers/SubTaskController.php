@@ -6,7 +6,7 @@ use App\Core\User\Entities\UserRequest;
 use App\Core\User\Facades\UserService;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Utilities\Lang;
-use App\Core\Contracts\Exceptions\BusinessException;
+use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;

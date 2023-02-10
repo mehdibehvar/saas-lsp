@@ -3,7 +3,7 @@
 namespace App\Modules\Gamification\Validators;
 
 use App\Modules\Gamification\Enums\UnitType;
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class UnitValidator extends EntityValidator
 {

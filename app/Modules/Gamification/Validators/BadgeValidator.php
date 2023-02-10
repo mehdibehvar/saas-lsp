@@ -2,7 +2,7 @@
 
 namespace App\Modules\Gamification\Validators;
 
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class BadgeValidator extends EntityValidator
 {

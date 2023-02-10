@@ -2,7 +2,7 @@
 
 namespace App\Core\Access\Exceptions\Business;
 
-use App\Core\Contracts\Exceptions\BusinessException;
+use App\Core\General\Contracts\Exceptions\BusinessException;
 
 class PermissionApplicationException extends BusinessException
 {

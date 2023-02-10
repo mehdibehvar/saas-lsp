@@ -2,7 +2,7 @@
 
 namespace App\Core\WpImporter\Validations;
 
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class SiteValidator extends EntityValidator
 {

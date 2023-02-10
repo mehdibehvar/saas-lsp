@@ -7,7 +7,7 @@ use App\Modules\BPM\Entities\Task;
 use App\Modules\BPM\Entities\Workflow\WorkflowState;
 use App\Modules\BPM\Enums\FailureReason;
 use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
-use App\Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 
 class TasksFilter extends EntityFilter
 {

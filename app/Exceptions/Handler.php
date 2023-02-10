@@ -2,7 +2,7 @@
 
 namespace App\Exceptions;
 
-use App\Core\Contracts\Exceptions\ValidateException;
+use App\Core\General\Contracts\Exceptions\ValidateException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Throwable;
 

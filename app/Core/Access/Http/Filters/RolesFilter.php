@@ -2,7 +2,7 @@
 
 namespace App\Core\Access\Http\Filters;
 
-use App\Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 use App\Core\Access\Entities\Role;
 
 class RolesFilter extends EntityFilter

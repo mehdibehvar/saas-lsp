@@ -4,7 +4,7 @@ namespace App\Modules\BPM\Validators\Tasks;
 
 use Illuminate\Support\Carbon;
 use App\Modules\BPM\Enums\EntranceChannelType;
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class NewTaskActionValidator extends EntityValidator
 {

@@ -2,7 +2,7 @@
 
 namespace App\Modules\BPM\Validators\Workflow;
 
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class CreateWorkflowStateValidator extends EntityValidator
 {

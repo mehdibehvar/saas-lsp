@@ -2,7 +2,7 @@
 
 namespace App\Services\Authentication\Validators\PasswordBased;
 
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class SendOtpValidator extends EntityValidator
 {

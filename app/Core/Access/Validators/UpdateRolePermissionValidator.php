@@ -2,7 +2,7 @@
 
 namespace App\Core\Access\Validators;
 
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class UpdateRolePermissionValidator extends EntityValidator
 {

@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Validators\Product;
 
 use Carbon\Carbon;
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 use App\Modules\LMS\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Enums\ProductAccessType;
 use App\Modules\LMS\Enums\ProductStatus;

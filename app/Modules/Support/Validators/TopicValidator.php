@@ -2,7 +2,7 @@
 
 namespace App\Modules\Support\Validators;
 
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 use App\Modules\Support\Enums\TopicSection;
 
 class TopicValidator extends EntityValidator

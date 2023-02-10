@@ -2,7 +2,7 @@
 
 namespace App\Services\Authentication\Exceptions\Business;
 
-use App\Core\Contracts\Exceptions\BusinessException;
+use App\Core\General\Contracts\Exceptions\BusinessException;
 
 class UserApplicationException extends BusinessException
 {

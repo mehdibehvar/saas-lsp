@@ -2,7 +2,7 @@
 
 namespace App\Core\Term\Validators;
 
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 use App\Core\Term\Enums\TermType;
 use Illuminate\Validation\Rule;
 

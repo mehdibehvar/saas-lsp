@@ -3,7 +3,7 @@
 namespace App\Core\EntityCustomTypes\Http\Filters;
 
 use App\Core\EntityCustomTypes\Entities\EntityCustomType;
-use App\Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
 
 class EntityCustomTypeFilter extends EntityFilter

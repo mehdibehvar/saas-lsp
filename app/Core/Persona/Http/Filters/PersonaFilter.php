@@ -2,7 +2,7 @@
 
 namespace App\Core\Persona\Http\Filters;
 
-use App\Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 use App\Core\Persona\Entities\Persona;
 use Illuminate\Database\Eloquent\Builder;
 

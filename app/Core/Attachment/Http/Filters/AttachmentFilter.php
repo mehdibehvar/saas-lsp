@@ -3,7 +3,7 @@
 namespace App\Core\Attachment\Http\Filters;
 
 use App\Core\Attachment\Entities\Attachment;
-use App\Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
 
 class AttachmentFilter extends EntityFilter

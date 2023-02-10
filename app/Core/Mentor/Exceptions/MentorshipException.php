@@ -2,7 +2,7 @@
 
 namespace App\Core\Mentor\Exceptions;
 
-use App\Core\Contracts\Exceptions\BusinessException;
+use App\Core\General\Contracts\Exceptions\BusinessException;
 
 class MentorshipException extends BusinessException
 {

@@ -2,7 +2,7 @@
 
 namespace App\Core\User\Validators;
 
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class CreateUserValidator extends EntityValidator
 {

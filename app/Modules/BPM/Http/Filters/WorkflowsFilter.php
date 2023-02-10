@@ -2,7 +2,7 @@
 
 namespace App\Modules\BPM\Http\Filters;
 
-use App\Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 use App\Modules\BPM\Entities\Workflow\Workflow;
 
 class WorkflowsFilter extends EntityFilter

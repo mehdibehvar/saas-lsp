@@ -2,7 +2,7 @@
 
 namespace App\Modules\LMS\Enums;
 
-use App\Core\Contracts\EnumHasPersianListTrait;
+use App\Core\General\Contracts\EnumHasPersianListTrait;
 
 enum ProductStatus: int
 {

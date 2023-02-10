@@ -2,7 +2,7 @@
 
 namespace App\Modules\CMS\Validators;
 
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 use Illuminate\Validation\Rule;
 use App\Modules\CMS\Enums\PostType;
 

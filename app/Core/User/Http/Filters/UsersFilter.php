@@ -2,7 +2,7 @@
 
 namespace App\Core\User\Http\Filters;
 
-use App\Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 use App\Core\User\Entities\User;
 
 class UsersFilter extends EntityFilter

@@ -2,7 +2,7 @@
 
 namespace App\Services\Authentication\Validators\OtpBased;
 
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class LoginValidator extends EntityValidator
 {

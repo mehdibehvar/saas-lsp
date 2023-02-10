@@ -2,7 +2,7 @@
 
 namespace App\Modules\LMS\Http\Filters;
 
-use App\Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Entities\Enrollment\Enrollment;
 use App\Modules\LMS\Enums\EnrollmentType;

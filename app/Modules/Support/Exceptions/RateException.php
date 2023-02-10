@@ -2,7 +2,7 @@
 
 namespace App\Modules\Support\Exceptions;
 
-use App\Core\Contracts\Exceptions\BusinessException;
+use App\Core\General\Contracts\Exceptions\BusinessException;
 
 class RateException extends BusinessException
 {

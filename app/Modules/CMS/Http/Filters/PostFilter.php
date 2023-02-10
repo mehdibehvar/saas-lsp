@@ -2,7 +2,7 @@
 
 namespace App\Modules\CMS\Http\Filters;
 
-use App\Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Eloquent\Builder;
 use App\Modules\CMS\Enums\PostStatus;

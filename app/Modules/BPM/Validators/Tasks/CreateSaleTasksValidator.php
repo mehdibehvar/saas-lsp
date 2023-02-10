@@ -3,7 +3,7 @@
 namespace App\Modules\BPM\Validators\Tasks;
 
 
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class CreateSaleTasksValidator extends EntityValidator
 {

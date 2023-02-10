@@ -2,7 +2,7 @@
 
 namespace App\Services\Authentication\Validators\OtpBased;
 
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 use App\Core\User\Entities\User;
 
 class RegisterValidator extends EntityValidator

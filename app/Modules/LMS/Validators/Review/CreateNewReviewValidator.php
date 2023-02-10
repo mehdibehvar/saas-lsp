@@ -2,7 +2,7 @@
 
 namespace App\Modules\LMS\Validators\Review;
 
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 use App\Modules\LMS\Entities\Enrollment\Enrollment;
 
 class CreateNewReviewValidator extends EntityValidator

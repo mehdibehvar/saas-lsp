@@ -2,7 +2,7 @@
 
 namespace App\Modules\BPM\Exception\Business;
 
-use App\Core\Contracts\Exceptions\BusinessException;
+use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Modules\BPM\Entities\Task;
 
 class TaskApplicationException extends BusinessException

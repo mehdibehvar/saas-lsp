@@ -2,7 +2,7 @@
 
 namespace App\Core\Persona\Validators;
 
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 use App\Core\Persona\Enums\UserQuestionCategory;
 
 class UserQuestionValidator extends EntityValidator

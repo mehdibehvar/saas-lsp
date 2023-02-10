@@ -2,7 +2,7 @@
 
 namespace App\Modules\LMS\Validators\Product;
 
-use App\Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class AddItemValidator extends EntityValidator
 {
