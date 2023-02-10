@@ -1,7 +1,7 @@
 <?php
 
-use App\Core\EntityCustomTypes\Entities\EntityCustomType;
-use App\Core\EntityCustomTypes\Http\Controllers\EntityCustomTypeController;
+use App\Core\EntityCustomType\Entities\EntityCustomType;
+use App\Core\EntityCustomType\Http\Controllers\EntityCustomTypeController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('app/core/entity-custom-types')

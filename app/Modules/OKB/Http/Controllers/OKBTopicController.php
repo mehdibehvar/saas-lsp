@@ -2,7 +2,7 @@
 
 namespace App\Modules\OKB\Http\Controllers;
 
-use App\Core\EntityCustomTypes\Entities\EntityCustomType;
+use App\Core\EntityCustomType\Entities\EntityCustomType;
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\Like\StoreLike;
 use App\Core\General\Services\ResponseFactory\WebResponse;

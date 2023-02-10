@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\EntityCustomTypes\Validator;
+namespace App\Core\EntityCustomType\Validator;
 
 use App\Core\General\Contracts\EntityValidator;
 

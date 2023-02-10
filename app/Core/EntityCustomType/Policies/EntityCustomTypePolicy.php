@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Core\EntityCustomTypes\Policies;
+namespace App\Core\EntityCustomType\Policies;
 
-use App\Core\EntityCustomTypes\Entities\EntityCustomType;
+use App\Core\EntityCustomType\Entities\EntityCustomType;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
 

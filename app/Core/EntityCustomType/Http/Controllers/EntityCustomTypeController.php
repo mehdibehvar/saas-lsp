@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Core\EntityCustomTypes\Http\Controllers;
+namespace App\Core\EntityCustomType\Http\Controllers;
 
-use App\Core\EntityCustomTypes\Entities\EntityCustomType;
-use App\Core\EntityCustomTypes\Http\Filters\EntityCustomTypeFilter;
-use App\Core\EntityCustomTypes\Validator\EntityCustomTypeValidator;
+use App\Core\EntityCustomType\Entities\EntityCustomType;
+use App\Core\EntityCustomType\Http\Filters\EntityCustomTypeFilter;
+use App\Core\EntityCustomType\Validator\EntityCustomTypeValidator;
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;

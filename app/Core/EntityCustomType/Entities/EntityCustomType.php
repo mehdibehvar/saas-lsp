@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\EntityCustomTypes\Entities;
+namespace App\Core\EntityCustomType\Entities;
 
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;

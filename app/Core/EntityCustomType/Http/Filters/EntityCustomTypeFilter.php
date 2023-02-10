@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Core\EntityCustomTypes\Http\Filters;
+namespace App\Core\EntityCustomType\Http\Filters;
 
-use App\Core\EntityCustomTypes\Entities\EntityCustomType;
+use App\Core\EntityCustomType\Entities\EntityCustomType;
 use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
 

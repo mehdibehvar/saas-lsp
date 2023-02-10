@@ -2,7 +2,7 @@
 
 namespace App\Modules\OKB\Http\Controllers;
 
-use App\Core\EntityCustomTypes\Entities\EntityCustomType;
+use App\Core\EntityCustomType\Entities\EntityCustomType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use Carbon\Carbon;
