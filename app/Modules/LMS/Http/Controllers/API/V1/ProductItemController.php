@@ -2,7 +2,7 @@
 
 namespace App\Modules\LMS\Http\Controllers\API\V1;
 
-use App\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;

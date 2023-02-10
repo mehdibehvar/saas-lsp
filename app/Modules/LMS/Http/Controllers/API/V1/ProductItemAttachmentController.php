@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Http\Controllers\API\V1;
 
 use App\Core\User\Facades\UserService;
-use App\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Contracts\Exceptions\BusinessException;

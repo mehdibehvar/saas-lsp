@@ -2,7 +2,7 @@
 
 namespace App\Core\User\Http\Controllers;
 
-use App\Services\Access\AccessService;
+use App\Core\Access\AccessService;
 use App\Core\General\Utilities\Lang;
 use App\Core\General\Utilities\ResponseFactory;
 use App\Core\User\Entities\User;

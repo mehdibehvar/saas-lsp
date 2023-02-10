@@ -3,8 +3,8 @@
 namespace App\Core\Attachment\Http\Controllers;
 
 use App\Core\Attachment\Validators\AttachmentValidator;
-use App\Services\ResponseFactory\JsonResponse;
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Http\Filters\AttachmentFilter;
 use Illuminate\Http\Request;

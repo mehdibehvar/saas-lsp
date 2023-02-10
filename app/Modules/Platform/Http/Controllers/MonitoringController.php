@@ -2,7 +2,7 @@
 
 namespace App\Modules\Platform\Http\Controllers;
 
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use Illuminate\Routing\Controller;
 
 class MonitoringController extends Controller

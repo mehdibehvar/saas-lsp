@@ -2,7 +2,7 @@
 
 namespace App\Modules\Gamification\View;
 
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Access\Entities\Role;
 use Illuminate\View\Component;
 

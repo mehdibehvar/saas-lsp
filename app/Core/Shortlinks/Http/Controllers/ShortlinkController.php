@@ -3,7 +3,7 @@
 namespace App\Core\Shortlinks\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Persona\Validators\BulkDeleteValidator;
 use App\Core\Shortlinks\Entities\Shortlink;
 use App\Core\Shortlinks\Facades\Link;

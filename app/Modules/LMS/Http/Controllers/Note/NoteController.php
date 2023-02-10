@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Http\Controllers\Note;
 
 use App\Core\User\Facades\UserService;
-use App\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Modules\LMS\Entities\Enrollment\Enrollment;

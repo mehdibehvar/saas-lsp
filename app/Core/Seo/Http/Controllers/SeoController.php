@@ -2,7 +2,7 @@
 
 namespace App\Core\Seo\Http\Controllers;
 
-use App\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;

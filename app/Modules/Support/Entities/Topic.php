@@ -8,7 +8,7 @@ use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use App\Core\Attachment\Traits\HasAttachment;
-use App\Services\Like\Casts\LikesLogCast;
+use App\Core\General\Services\Like\Casts\LikesLogCast;
 use App\Modules\Support\Enums\TopicSection;
 use App\Modules\Support\Enums\TopicStatus;
 use Illuminate\Support\Carbon;

@@ -2,7 +2,7 @@
 
 namespace App\Modules\OKB\Entities;
 
-use App\Services\Like\Casts\LikesLogCast;
+use App\Core\General\Services\Like\Casts\LikesLogCast;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\User\Entities\User;

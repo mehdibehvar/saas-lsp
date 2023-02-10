@@ -3,8 +3,8 @@
 namespace App\Core\WpImporter\Http\Controllers;
 
 use App\Core\WpImporter\Listeners\ImportProcessor;
-use App\Services\ResponseFactory\JsonResponse;
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\WpImporter\Entities\ImportSite;
 use App\Core\WpImporter\Repositories\Stats;
 use App\Core\WpImporter\Validations\SiteValidator;

@@ -3,11 +3,11 @@
 namespace App\Core\User\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
-use App\Services\Authentication\AuthenticationService;
-use App\Services\Authentication\Enums\AuthType;
-use App\Services\Authentication\Exceptions\Business\UserApplicationException;
-use App\Services\Authentication\Utilities\Response;
-use App\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\Authentication\AuthenticationService;
+use App\Core\General\Services\Authentication\Enums\AuthType;
+use App\Core\General\Services\Authentication\Exceptions\Business\UserApplicationException;
+use App\Core\General\Services\Authentication\Utilities\Response;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;

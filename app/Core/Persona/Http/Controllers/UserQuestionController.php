@@ -2,7 +2,7 @@
 
 namespace App\Core\Persona\Http\Controllers;
 
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Persona\Entities\UserQuestion;
 use App\Core\Persona\Enums\UserQuestionCategory;
 use App\Core\Persona\Http\Filters\UserQuestionFilter;

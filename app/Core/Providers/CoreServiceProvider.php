@@ -3,8 +3,8 @@
 namespace App\Core\Providers;
 
 use App\Core\Providers\CorePoliciesServiceProvider;
-use App\Services\Notification\Notification;
-use App\Services\Notification\NotificationService;
+use App\Core\General\Services\Notification\Notification;
+use App\Core\General\Services\Notification\NotificationService;
 use Illuminate\Support\ServiceProvider;
 
 class CoreServiceProvider extends ServiceProvider

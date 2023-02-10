@@ -3,8 +3,8 @@
 namespace App\Modules\OKB\Http\Controllers;
 
 use App\Core\EntityCustomTypes\Entities\EntityCustomType;
-use App\Services\ResponseFactory\JsonResponse;
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use Carbon\Carbon;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;

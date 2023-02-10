@@ -4,7 +4,7 @@ namespace App\Modules\Support\Entities;
 
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
-use App\Services\Like\Casts\LikesLogCast;
+use App\Core\General\Services\Like\Casts\LikesLogCast;
 use App\Modules\Support\Events\TopicReplied;
 use App\Modules\Support\Events\TopicVerified;
 use App\Modules\Support\Exceptions\ReplyVerificationException;
@@ -21,7 +21,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $content
  * @property bool $is_verified
  * @property int $likes
- * @property \App\Services\Like\ValueObjects\LikesLogObject $likesLog
+ * @property \App\Core\General\Services\Like\ValueObjects\LikesLogObject $likesLog
  * @property Carbon|null $deleted_at
  * @property Carbon $replied_at
  *

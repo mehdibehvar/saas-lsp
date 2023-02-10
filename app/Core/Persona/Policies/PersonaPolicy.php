@@ -2,7 +2,7 @@
 
 namespace App\Core\Persona\Policies;
 
-use App\Services\ResponseFactory\AccessResponse;
+use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\Persona\Entities\Persona;
 use App\Core\User\Entities\User;
 

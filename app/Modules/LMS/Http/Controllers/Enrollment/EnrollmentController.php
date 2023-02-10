@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Http\Controllers\Enrollment;
 
 use App\Core\User\Facades\UserService;
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;

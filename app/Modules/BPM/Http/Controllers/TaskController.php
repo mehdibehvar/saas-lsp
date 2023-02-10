@@ -3,9 +3,9 @@
 namespace App\Modules\BPM\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
-use App\Services\Authentication\Exceptions\Business\UserApplicationException;
-use App\Services\ResponseFactory\JsonResponse;
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\Authentication\Exceptions\Business\UserApplicationException;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;

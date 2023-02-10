@@ -2,7 +2,7 @@
 
 namespace App\Core\Access\Http\Controllers;
 
-use App\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Access\Entities\Permission;
 use App\Core\Access\Exceptions\Business\PermissionApplicationException;
 use App\Core\Access\Http\Filters\RolesFilter;

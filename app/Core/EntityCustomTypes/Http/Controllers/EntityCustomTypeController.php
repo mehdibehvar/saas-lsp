@@ -6,8 +6,8 @@ use App\Core\EntityCustomTypes\Entities\EntityCustomType;
 use App\Core\EntityCustomTypes\Http\Filters\EntityCustomTypeFilter;
 use App\Core\EntityCustomTypes\Validator\EntityCustomTypeValidator;
 use App\Core\User\Facades\UserService;
-use App\Services\ResponseFactory\JsonResponse;
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 
 class EntityCustomTypeController

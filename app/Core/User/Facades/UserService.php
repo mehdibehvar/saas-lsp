@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static findByMobileAndEmail(string $mobile, string $email): ?User
  * @method static find(int $id): ?User
  *
- * @see \App\Services\User\UserService
+ * @see \App\Core\General\Services\User\UserService
  */
 class UserService extends Facade
 {

@@ -4,14 +4,14 @@ namespace App\Modules\OKB\Http\Controllers;
 
 use App\Core\EntityCustomTypes\Entities\EntityCustomType;
 use App\Core\User\Facades\UserService;
-use App\Services\Like\StoreLike;
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\Like\StoreLike;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Attachment\Entities\Attachment;
 use Illuminate\Http\Request;
 use App\Modules\OKB\Entities\OKBTopic;
 use App\Modules\OKB\Http\Filters\OKBTopicsFilter;
 use App\Modules\OKB\Validators\OKBTopicValidator;
-use App\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 
 class OKBTopicController
 {

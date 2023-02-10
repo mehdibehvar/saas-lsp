@@ -1,6 +1,6 @@
 <?php
 
-use App\Services\Authentication\Enums\AuthType;
+use App\Core\General\Services\Authentication\Enums\AuthType;
 
 return [
     'user_module_name' => 'User',

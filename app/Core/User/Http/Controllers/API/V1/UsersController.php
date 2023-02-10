@@ -3,10 +3,10 @@
 namespace App\Core\User\Http\Controllers\API\V1;
 
 use App\Core\User\Facades\UserService;
-use App\Services\Authentication\AuthenticationService;
-use App\Services\Authentication\Enums\AuthType;
-use App\Services\Notification\Notification;
-use App\Services\Notification\NotificationServiceType;
+use App\Core\General\Services\Authentication\AuthenticationService;
+use App\Core\General\Services\Authentication\Enums\AuthType;
+use App\Core\General\Services\Notification\Notification;
+use App\Core\General\Services\Notification\NotificationServiceType;
 use App\Core\General\Utilities\ResponseFactory;
 use App\Core\User\Entities\User;
 use App\Core\User\Http\Requests\API\V1\ChangeEmailRequest;

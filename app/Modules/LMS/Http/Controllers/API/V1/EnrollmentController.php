@@ -7,7 +7,7 @@ use App\Modules\LMS\Entities\Enrollment\ChapterEnrollment;
 use App\Modules\LMS\Entities\Product\ProductItem;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
-use App\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use Illuminate\Http\Request;
 use App\Modules\LMS\Entities\Enrollment\Enrollment;

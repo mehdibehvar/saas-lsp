@@ -3,8 +3,8 @@
 namespace App\Modules\Support\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
-use App\Services\Like\StoreLike;
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\Like\StoreLike;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Attachment\Entities\Attachment;
 use Illuminate\Http\Request;
 use App\Modules\Support\Entities\Topic;
@@ -13,7 +13,7 @@ use App\Modules\Support\Enums\TopicStatus;
 use App\Modules\Support\Events\TopicStored;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use App\Modules\Support\Validators\TopicValidator;
-use App\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 
 class TopicController
 {

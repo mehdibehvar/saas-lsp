@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Http\Controllers\API\V1;
 
 use App\Core\User\Facades\UserService;
-use App\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
 use App\Core\Mentor\Entities\Mentor;
 use Illuminate\Http\Request;

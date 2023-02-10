@@ -2,8 +2,8 @@
 
 namespace App\Core\Persona\Http\Controllers;
 
-use App\Services\ResponseFactory\JsonResponse;
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Persona\Entities\UserQuestion;

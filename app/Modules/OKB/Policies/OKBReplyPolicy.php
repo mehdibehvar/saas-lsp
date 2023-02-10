@@ -2,7 +2,7 @@
 
 namespace App\Modules\OKB\Policies;
 
-use App\Services\ResponseFactory\AccessResponse;
+use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
 use App\Modules\OKB\Entities\OKBReply;
 use App\Modules\OKB\Entities\OKBTopic;

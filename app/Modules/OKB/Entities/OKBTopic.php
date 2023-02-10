@@ -3,7 +3,7 @@
 namespace App\Modules\OKB\Entities;
 
 use App\Core\EntityCustomTypes\Entities\EntityCustomType;
-use App\Services\Like\Casts\LikesLogCast;
+use App\Core\General\Services\Like\Casts\LikesLogCast;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Contracts\HasAttachment as HasAttachmentContract;
 use App\Core\User\Entities\User;

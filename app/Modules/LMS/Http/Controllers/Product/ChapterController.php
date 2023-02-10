@@ -3,8 +3,8 @@
 namespace App\Modules\LMS\Http\Controllers\Product;
 
 use App\Core\User\Facades\UserService;
-use App\Services\ResponseFactory\JsonResponse;
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Modules\LMS\Entities\Product\ProductItem;

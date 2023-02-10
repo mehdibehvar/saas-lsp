@@ -2,7 +2,7 @@
 
 namespace App\Core\Comment\Http\Controllers;
 
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Comment\Entities\Comment;
 use App\Core\Comment\Http\Filters\CommentFilter;
 use Illuminate\Http\Request;

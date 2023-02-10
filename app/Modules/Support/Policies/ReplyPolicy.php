@@ -2,7 +2,7 @@
 
 namespace App\Modules\Support\Policies;
 
-use App\Services\ResponseFactory\AccessResponse;
+use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
