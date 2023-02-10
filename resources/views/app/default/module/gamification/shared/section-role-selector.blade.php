@@ -3,7 +3,7 @@
         <p class="d-flex align-items-center">
             <span class="ms-3">در دسترس چه کاربرانی باشد؟</span>
             <label class="btn btn-outline-secondary sm me-auto">
-                <input type="checkbox" data-jsc="checked-all" data-name="{{ $inputName }}">
+                <input type="checkbox" data-jsc="checked-all">
                 <span class="fs-14">انتخاب همه</span>
             </label>
         </p>

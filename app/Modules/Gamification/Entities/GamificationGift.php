@@ -3,6 +3,8 @@
 namespace Modules\Gamification\Entities;
 
 use App\Modules\Gamification\Database\factories\GamificationGiftFactory;
+use App\Modules\Gamification\Enums\GiftAccessMode;
+use App\Modules\Gamification\Enums\GiftType;
 use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,15 +18,18 @@ use Modules\Organization\Entities\Organization;
  * @property int $creator_id
  * @property string $title
  * @property string $description
- * @property string $access_mode
- * @property string $gift_type
  * @property int $price_value
+ * @property GiftAccessMode $access_mode
+ * @property GiftType $gift_type
+ * @property boolean $is_active
+ *
+ * @property json $gift_meta
  *
  * @property Carbon $created_at
  * @property Carbon $updated_at
  *
- * @property-read  Organization $organization
- * @property-read  User $creator
+ * @property-read Organization $organization
+ * @property-read User $creator
  */
 class GamificationGift extends Model
 {
@@ -33,6 +38,12 @@ class GamificationGift extends Model
     protected $table = 'gamification_gifts';
 
     protected $guarded = ['id'];
+
+    protected $casts = [
+        'gift_type' => GiftType::class,
+        'access_mode' => GiftAccessMode::class,
+        'is_active' => 'boolean',
+    ];
 
     protected static function newFactory()
     {

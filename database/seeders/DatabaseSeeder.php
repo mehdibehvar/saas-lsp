@@ -6,6 +6,7 @@ use Core\Database\Seeders\CoreDatabaseSeeder;
 use Illuminate\Database\Seeder;
 use Modules\BPM\Database\Seeders\BPMDatabaseSeeder;
 use Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
+use Modules\Gamification\Database\Seeders\GamificationDatabaseSeeder;
 use Modules\Organization\Database\Seeders\OrganizationSeeder;
 
 class DatabaseSeeder extends Seeder
@@ -17,6 +18,7 @@ class DatabaseSeeder extends Seeder
                         BPMDatabaseSeeder::class,
                         CMSDatabaseSeeder::class,
                         OrganizationSeeder::class,
+                        GamificationDatabaseSeeder::class,
                     ]);
     }
 }

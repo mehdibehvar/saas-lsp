@@ -61,7 +61,7 @@
                             <p class="d-flex align-items-center">
                                 <span class="fw-600">استاندارد انتخاب همه checkbox ها</span>
                                 <label class="btn btn-outline-secondary sm me-auto">
-                                    <input type="checkbox" data-jsc="checked-all" data-name="transfer_conditions">
+                                    <input type="checkbox" data-jsc="checked-all">
                                     <span class="fs-14">انتخاب همه</span>
                                 </label>
                             </p>

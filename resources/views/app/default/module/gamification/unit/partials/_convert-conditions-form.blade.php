@@ -28,7 +28,7 @@
                         <p class="d-flex align-items-center">
                             <span>قابل تبدیل به :</span>
                             <label class="btn btn-outline-secondary sm me-auto">
-                                <input type="checkbox" data-jsc="checked-all" data-name="convert_conditions">
+                                <input type="checkbox" data-jsc="checked-all">
                                 <span class="fs-14">انتخاب همه</span>
                             </label>
                         </p>

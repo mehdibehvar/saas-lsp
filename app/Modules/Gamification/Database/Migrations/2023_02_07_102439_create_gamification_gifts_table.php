@@ -26,12 +26,14 @@ return new class extends Migration{
             $table->string('title', 1024);
             $table->text('description');
             $table->integer('price_value');
-            $table->enum('access_mode', ['organization', 'public']);
+            $table->enum('access_mode', ['organization', 'public'])->index();
             $table->enum(
                 'gift_type',
                 ['product', 'product_item', 'product_chapter', 'coupon', 'cash', 'physical', 'consult']
             )->index();
             $table->json('gift_meta')->nullable();
+
+            $table->boolean('is_active')->default(0)->index();
 
             $table->timestamps();
         });

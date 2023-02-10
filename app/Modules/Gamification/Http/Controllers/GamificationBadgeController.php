@@ -84,8 +84,7 @@ class GamificationBadgeController
 
     private function getUnites(): array
     {
-        $unites = GamificationUnit::query()->select(['id', 'name_fa', 'icon_code'])->get()->toArray();
-
-        return $unites;
+        return GamificationUnit::query()
+            ->select(['id', 'name_fa', 'icon_code', 'name_fa'])->get()->toArray();
     }
 }
