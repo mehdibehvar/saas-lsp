@@ -8,6 +8,10 @@ class GamificationDatabaseSeeder extends Seeder
 {
     public function run()
     {
-
+        $this->call([
+                        UnitTableSeeder::class,
+                        BadgeTableSeeder::class,
+                        GiftTableSeeder::class,
+                    ]);
     }
 }

@@ -5,7 +5,7 @@ namespace App\Modules\OKB\Entities;
 use App\Core\EntityCustomType\Entities\EntityCustomType;
 use App\Core\General\Services\Like\Casts\LikesLogCast;
 use App\Core\Attachment\Entities\Attachment;
-use App\Core\Contracts\HasAttachment as HasAttachmentContract;
+use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
