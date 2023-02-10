@@ -5,7 +5,7 @@
                 <div class="col-12 mt-2 mb-4">
                     <div class="row">
                         <p class="d-flex align-items-center">
-                            <span class="ms-3">چه واحدهایی می توانید به این نشان تبدیل شود؟</span>
+                            <span class="ms-3">برای دریافت نشان <span class="text-primary">{{ $gamificationBadge->name_fa }}</span> چه تعداد از هر امتیاز باید کسب شود؟</span>
                             <label class="btn btn-outline-secondary sm me-auto">
                                 <input type="checkbox" data-jsc="checked-all" data-name="valid_units">
                                 <span class="fs-14">انتخاب همه</span>
@@ -24,7 +24,7 @@
                                            type="checkbox" name="assignment_conditions[valid_units][]" value="{{ $unit['id'] }}">
                                 </div>
                                 <input type="number" name="assignment_conditions[equivalent_unit][{{ $unit['id'] }}]" {{ ! isset($gamificationBadge->assignment_conditions['equivalent_unit'][$unit['id']]) ? 'disabled' : '' }} class="equivalent_unit"
-                                       placeholder="چند واحد به ازای هر نشان" value="{{ $gamificationBadge->assignment_conditions['equivalent_unit'][$unit['id']] ?? '' }}">
+                                       placeholder="تعداد {{ $unit['name_fa'] }} مورد نیاز" value="{{ $gamificationBadge->assignment_conditions['equivalent_unit'][$unit['id']] ?? '' }}">
                             </div>
                         @endforeach
                     </div>
