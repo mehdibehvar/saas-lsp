@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Modules\Platform\Http\Controllers;
+namespace App\Core\Platform\Http\Controllers;
 
-use App\Modules\Platform\Entities\Module;
+use App\Core\Platform\Entities\Module;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use App\Modules\Platform\Entities\Setting;
+use App\Core\Platform\Entities\Setting;
 
 class SettingController extends Controller
 {

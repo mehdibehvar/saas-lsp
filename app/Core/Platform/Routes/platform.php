@@ -12,10 +12,9 @@
 */
 
 use Illuminate\Support\Facades\Route;
-use App\Modules\Platform\Http\Controllers\ModuleController;
-use App\Modules\Platform\Http\Controllers\MonitoringController;
-use App\Modules\Platform\Http\Controllers\SettingController;
-
+use App\Core\Platform\Http\Controllers\ModuleController;
+use App\Core\Platform\Http\Controllers\MonitoringController;
+use App\Core\Platform\Http\Controllers\SettingController;
 
 Route::get('app/core/setting', [SettingController::class, 'list'])->name('core.setting');
 

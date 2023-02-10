@@ -16,38 +16,24 @@ class CoreRouteServiceProvider extends ServiceProvider
 
     public function mapWebRoutes()
     {
-        Route::middleware('web')
-            ->group(core_path('Mentor/Routes/mentor.php'));
-
-        Route::middleware('web')
-            ->group(core_path('Persona/Routes/persona.php'));
-
-        Route::middleware('web')
-            ->group(core_path('Shortlink/Routes/shortlink.php'));
-
-        Route::middleware('web')
-            ->group(core_path('User/Routes/user.php'));
-
-        Route::middleware('web')
-            ->group(core_path('Access/Routes/role.php'));
-
-        Route::middleware('web')
-            ->group(core_path('Term/Routes/term.php'));
-
-        Route::middleware('web')
-            ->group(core_path('SeoRoutes/seo.php'));
-
-        Route::middleware('web')
-            ->group(core_path('Comment/Routes/comment.php'));
-
-        Route::middleware('web')
-            ->group(core_path('Attachment/Routes/attachment.php'));
-
-        Route::middleware('web')
-            ->group(core_path('EntityCustomType/Routes/entity_custom_types.php'));
-
-        Route::middleware('web')
-            ->group(core_path('WpImporter/Routes/wp_importer.php'));
+        $routes = [
+            'Mentor/Routes/mentor.php',
+            'Persona/Routes/persona.php',
+            'Shortlink/Routes/shortlink.php',
+            'User/Routes/user.php',
+            'Access/Routes/role.php',
+            'Term/Routes/term.php',
+            'SeoRoutes/seo.php',
+            'Comment/Routes/comment.php',
+            'Attachment/Routes/attachment.php',
+            'EntityCustomType/Routes/entity_custom_types.php',
+            'WpImporter/Routes/wp_importer.php',
+            'Platform/Routes/platform.php',
+        ];
+        foreach ($routes as $route) {
+            Route::middleware('web')
+                ->group(core_path($route));
+        }
     }
 
     protected function mapApiRoutes()
