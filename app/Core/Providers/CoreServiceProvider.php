@@ -11,9 +11,9 @@ class CoreServiceProvider extends ServiceProvider
 {
     public function register()
     {
-        $this->mergeConfigFrom(core_path('Config/user.php'), 'user');
-        $this->mergeConfigFrom(core_path('Config/attachment.php'), 'attachment');
-        $this->mergeConfigFrom(core_path('Config/entity_custom_type.php'), 'entityCustomType');
+        $this->mergeConfigFrom(core_path('User/Config/user.php'), 'user');
+        $this->mergeConfigFrom(core_path('Attachment/Config/attachment.php'), 'attachment');
+        $this->mergeConfigFrom(core_path('EntityCustomTypes/Config/entity_custom_type.php'), 'entityCustomType');
 
         $this->app->register(CoreRouteServiceProvider::class);
         $this->app->register(CorePoliciesServiceProvider::class);
