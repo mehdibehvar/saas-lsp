@@ -2,7 +2,7 @@
 
 namespace App\Services\Like;
 
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 
 class StoreLike

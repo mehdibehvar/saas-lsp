@@ -1,8 +1,8 @@
 <?php
 
-namespace Modules\BPM\Validators\Tasks;
+namespace App\Modules\BPM\Validators\Tasks;
 
-use Core\Contracts\EntityValidator;
+use App\Core\Contracts\EntityValidator;
 
 class CreateTaskValidator extends EntityValidator
 {

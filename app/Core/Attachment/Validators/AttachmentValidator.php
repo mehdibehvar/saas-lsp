@@ -2,7 +2,7 @@
 
 namespace App\Core\Attachment\Validators;
 
-use Core\Contracts\EntityValidator;
+use App\Core\Contracts\EntityValidator;
 
 class AttachmentValidator extends EntityValidator
 {

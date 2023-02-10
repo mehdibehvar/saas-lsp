@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\OKB\Providers;
+namespace App\Modules\OKB\Providers;
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;

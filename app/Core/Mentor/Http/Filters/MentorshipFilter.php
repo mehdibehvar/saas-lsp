@@ -1,11 +1,11 @@
 <?php
 
-namespace Core\Mentor\Http\Filters;
+namespace App\Core\Mentor\Http\Filters;
 
-use Core\Contracts\EntityFilter;
-use Core\Mentor\Entities\Mentor;
+use App\Core\Contracts\EntityFilter;
+use App\Core\Mentor\Entities\Mentor;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\User\Entities\User;
+use App\Core\User\Entities\User;
 
 class MentorshipFilter extends EntityFilter
 {

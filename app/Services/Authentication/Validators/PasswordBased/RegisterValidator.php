@@ -2,7 +2,7 @@
 
 namespace App\Services\Authentication\Validators\PasswordBased;
 
-use Core\Contracts\EntityValidator;
+use App\Core\Contracts\EntityValidator;
 
 class RegisterValidator extends EntityValidator
 {

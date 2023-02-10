@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Transformers;
+namespace App\Modules\BPM\Transformers;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 

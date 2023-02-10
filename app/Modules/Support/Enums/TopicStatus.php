@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Support\Enums;
+namespace App\Modules\Support\Enums;
 
 enum TopicStatus: int
 {

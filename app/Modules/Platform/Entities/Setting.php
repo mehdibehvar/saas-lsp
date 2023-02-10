@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Platform\Entities;
+namespace App\Modules\Platform\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Setting extends model
+class Setting extends Model
 {
     protected $perPage = 20;
     protected $guarded = [];

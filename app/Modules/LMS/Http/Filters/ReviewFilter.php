@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\LMS\Http\Filters;
+namespace App\Modules\LMS\Http\Filters;
 
-use Core\Contracts\EntityFilter;
-use Modules\LMS\Entities\Review\Review;
+use App\Core\Contracts\EntityFilter;
+use App\Modules\LMS\Entities\Review\Review;
 
 class ReviewFilter extends EntityFilter
 {

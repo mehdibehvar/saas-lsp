@@ -4,13 +4,13 @@ namespace App\Services\Authentication\Strategies;
 
 use App\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Services\Authentication\Utilities\OtpGenerator;
-use Core\Notification\NotificationService;
-use Core\Notification\NotificationServiceType;
+use App\Services\Notification\NotificationService;
+use App\Services\Notification\NotificationServiceType;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
-use Modules\User\Entities\User;
+use App\Core\User\Entities\User;
 
 class Authenticator
 {

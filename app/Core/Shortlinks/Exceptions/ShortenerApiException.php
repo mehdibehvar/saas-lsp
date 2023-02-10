@@ -1,8 +1,8 @@
 <?php
 
-namespace Core\Shortlinks\Exceptions;
+namespace App\Core\Shortlinks\Exceptions;
 
-use Core\Contracts\Exceptions\TechnicalException;
+use App\Core\Contracts\Exceptions\TechnicalException;
 
 class ShortenerApiException extends TechnicalException
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\CMS\Enums;
+namespace App\Modules\CMS\Enums;
 
 enum PostStatus: string
 {

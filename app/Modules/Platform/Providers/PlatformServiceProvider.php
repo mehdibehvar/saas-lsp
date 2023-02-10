@@ -1,9 +1,8 @@
 <?php
 
-namespace Modules\Platform\Providers;
+namespace App\Modules\Platform\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Database\Eloquent\Factory;
 
 class PlatformServiceProvider extends ServiceProvider
 {

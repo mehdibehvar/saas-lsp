@@ -1,13 +1,12 @@
 <?php
 
-namespace Modules\LMS\Entities\Note;
+namespace App\Modules\LMS\Entities\Note;
 
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
-use Modules\LMS\Entities\Product\Product;
-use Modules\LMS\Entities\Product\ProductItem;
+use App\Modules\LMS\Entities\Product\Product;
+use App\Modules\LMS\Entities\Product\ProductItem;
 
 /**
  * @property int id
@@ -16,7 +15,7 @@ use Modules\LMS\Entities\Product\ProductItem;
  * @property int item_id
  * @property int second
  * @property string note
- * @property Carbon created_at
+ * @property \Illuminate\Support\Carbon created_at
  */
 class Note extends Model
 {

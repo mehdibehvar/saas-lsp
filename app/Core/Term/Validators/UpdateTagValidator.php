@@ -1,9 +1,9 @@
 <?php
 
-namespace Core\Term\Validators;
+namespace App\Core\Term\Validators;
 
-use Core\Contracts\EntityValidator;
-use Core\Term\Enums\TermType;
+use App\Core\Contracts\EntityValidator;
+use App\Core\Term\Enums\TermType;
 use Illuminate\Validation\Rule;
 
 class UpdateTagValidator extends EntityValidator

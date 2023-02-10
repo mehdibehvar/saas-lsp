@@ -1,6 +1,6 @@
 <?php
 
-use Core\WpImporter\Http\Controllers\WpImporterController;
+use App\Core\WpImporter\Http\Controllers\WpImporterController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('core/wp-importer')

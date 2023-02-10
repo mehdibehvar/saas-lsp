@@ -1,8 +1,8 @@
 <?php
 
-namespace Modules\LMS\Exceptions\Business;
+namespace App\Modules\LMS\Exceptions\Business;
 
-use Core\Contracts\Exceptions\BusinessException;
+use App\Core\Contracts\Exceptions\BusinessException;
 
 class ProductApplicationException extends BusinessException
 {

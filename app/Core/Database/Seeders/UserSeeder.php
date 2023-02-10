@@ -1,10 +1,9 @@
 <?php
 
-namespace Core\Database\Seeders;
+namespace App\Core\Database\Seeders;
 
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Database\Eloquent\Model;
 
 class UserSeeder extends Seeder
 {

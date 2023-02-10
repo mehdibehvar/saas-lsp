@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers;
+namespace App\Modules\BPM\Http\Controllers;
 
 use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;

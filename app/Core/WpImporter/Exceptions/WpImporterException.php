@@ -1,8 +1,8 @@
 <?php
 
-namespace Core\WpImporter\Exceptions;
+namespace App\Core\WpImporter\Exceptions;
 
-use Core\Contracts\Exceptions\TechnicalException;
+use App\Core\Contracts\Exceptions\TechnicalException;
 
 class WpImporterException extends TechnicalException
 {

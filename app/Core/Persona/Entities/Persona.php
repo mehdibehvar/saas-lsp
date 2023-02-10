@@ -1,9 +1,9 @@
 <?php
 
-namespace Core\Persona\Entities;
+namespace App\Core\Persona\Entities;
 
-use Core\Attachment\Traits\HasAttachment;
-use Core\Persona\Entities\Casts\PersonaAnswers;
+use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Persona\Entities\Casts\PersonaAnswers;
 use Illuminate\Database\Eloquent\Model;
 
 /**

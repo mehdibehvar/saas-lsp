@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Core\Access\Http\Controllers\RoleController;
+use App\Core\Access\Http\Controllers\RoleController;
 
 Route::prefix('app/core/role')->group(function () {
     Route::get('list', [RoleController::class, 'list'])->name('core.role.list');

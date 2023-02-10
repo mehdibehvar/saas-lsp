@@ -1,9 +1,9 @@
 <?php
 
-use Core\Persona\Entities\Persona;
-use Core\Persona\Entities\UserQuestion;
-use Core\Persona\Http\Controllers\PersonaController;
-use Core\Persona\Http\Controllers\UserQuestionController;
+use App\Core\Persona\Entities\Persona;
+use App\Core\Persona\Entities\UserQuestion;
+use App\Core\Persona\Http\Controllers\PersonaController;
+use App\Core\Persona\Http\Controllers\UserQuestionController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('app/core/persona')
@@ -55,8 +55,6 @@ Route::prefix('app/core/question')
 
     Route::post('{userQuestion}/delete', [UserQuestionController::class, 'delete'])
         ->name('delete');
-    Route::post('bulk/delete', [UserQuestionController::class, 'bulkDelete'])
-        ->name('bulkDelete');
 });
 
 Route::prefix('app/core/persona')

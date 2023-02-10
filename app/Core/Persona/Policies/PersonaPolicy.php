@@ -3,8 +3,8 @@
 namespace App\Core\Persona\Policies;
 
 use App\Services\ResponseFactory\AccessResponse;
-use Core\Persona\Entities\Persona;
-use Core\User\Entities\User;
+use App\Core\Persona\Entities\Persona;
+use App\Core\User\Entities\User;
 
 // TODO: develop PersonaPolicies.
 class PersonaPolicy

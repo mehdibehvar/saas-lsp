@@ -1,10 +1,9 @@
 <?php
 
-namespace Modules\BPM\Providers;
+namespace App\Modules\BPM\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Database\Eloquent\Factory;
-use Modules\BPM\Entities\Task;
+use App\Modules\BPM\Entities\Task;
 
 class BPMServiceProvider extends ServiceProvider
 {

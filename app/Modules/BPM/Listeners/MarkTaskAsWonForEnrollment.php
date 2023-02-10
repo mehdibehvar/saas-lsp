@@ -1,10 +1,11 @@
 <?php
 
-namespace Modules\BPM\Listeners;
+namespace App\Modules\BPM\Listeners;
 
-use Modules\BPM\DTOs\UserInfo;
-use Modules\BPM\Entities\Task;
-use Modules\BPM\Entities\Workflow\Workflow;
+use App\Modules\LMS\Entities\Enrollment\Enrollment;
+use App\Modules\BPM\DTOs\UserInfo;
+use App\Modules\BPM\Entities\Task;
+use App\Modules\BPM\Entities\Workflow\Workflow;
 
 class MarkTaskAsWonForEnrollment
 {

@@ -34,7 +34,7 @@
                                     <label>موضوع</label>
                                     <select name="section" id="section">
                                         <option value="">انتخاب کنید ...</option>
-                                        @foreach(\Modules\Support\Enums\TopicSection::cases() as $case)
+                                        @foreach(\App\Modules\Support\Enums\TopicSection::cases() as $case)
                                             <option value="{{ $case->value }}">{{ $case->name }}</option>
                                         @endforeach
                                     </select>

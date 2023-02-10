@@ -1,6 +1,6 @@
 <?php
 
-use Core\Comment\Http\Controllers\CommentController;
+use App\Core\Comment\Http\Controllers\CommentController;
 use Illuminate\Support\Facades\Route;
 
 

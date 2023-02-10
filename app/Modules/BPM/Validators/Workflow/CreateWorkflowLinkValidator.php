@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\BPM\Validators\Workflow;
+namespace App\Modules\BPM\Validators\Workflow;
 
 use App\Core\User\Facades\UserService;
-use Core\Contracts\EntityValidator;
-use Modules\BPM\Enums\Source;
+use App\Core\Contracts\EntityValidator;
+use App\Modules\BPM\Enums\Source;
 
 class CreateWorkflowLinkValidator extends EntityValidator
 {

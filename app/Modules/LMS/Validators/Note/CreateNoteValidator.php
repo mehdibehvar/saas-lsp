@@ -1,8 +1,8 @@
 <?php
 
-namespace Modules\LMS\Validators\Note;
+namespace App\Modules\LMS\Validators\Note;
 
-use Core\Contracts\EntityValidator;
+use App\Core\Contracts\EntityValidator;
 
 class CreateNoteValidator extends EntityValidator
 {

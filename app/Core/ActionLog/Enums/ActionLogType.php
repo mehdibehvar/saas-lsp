@@ -1,8 +1,8 @@
 <?php
 
-namespace Core\ActionLog\Enums;
+namespace App\Core\ActionLog\Enums;
 
-enum ActionLog: string
+enum ActionLogType: string
 {
     case LIKE = 'like';
     case RATE = 'rate';

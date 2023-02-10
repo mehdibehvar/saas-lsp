@@ -1,12 +1,12 @@
 <?php
 
-namespace Core\Persona\Jobs;
+namespace App\Core\Persona\Jobs;
 
-use Core\Persona\Entities\Persona;
-use Core\Persona\Utilities\PersonaUtility;
+use App\Core\Persona\Entities\Persona;
+use App\Core\Persona\Utilities\PersonaUtility;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Bus\Dispatchable;
-use Modules\User\Entities\User;
+use App\Core\User\Entities\User;
 
 // TODO: Need test.
 class PersonaProcessor

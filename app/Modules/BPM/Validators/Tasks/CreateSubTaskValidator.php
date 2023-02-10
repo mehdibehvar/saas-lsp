@@ -1,12 +1,11 @@
 <?php
 
-namespace Modules\BPM\Validators\Tasks;
+namespace App\Modules\BPM\Validators\Tasks;
 
-use Core\Contracts\EntityValidator;
+use App\Core\Contracts\EntityValidator;
 use Illuminate\Support\Carbon;
-use Modules\BPM\Enums\WorkflowStateActionType;
-use Modules\BPM\Enums\EntranceChannelType;
-use Modules\BPM\Enums\TaskPriority;
+use App\Modules\BPM\Enums\EntranceChannelType;
+use App\Modules\BPM\Enums\TaskPriority;
 
 class CreateSubTaskValidator extends EntityValidator
 {

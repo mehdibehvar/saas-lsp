@@ -2,8 +2,8 @@
 
 // Teacher && Mentor routes.
 use Illuminate\Support\Facades\Route;
-use Core\Mentor\Http\Controllers\MentorshipController;
-use Core\Mentor\Http\Controllers\TeacherController;
+use App\Core\Mentor\Http\Controllers\MentorshipController;
+use App\Core\Mentor\Http\Controllers\TeacherController;
 
 Route::prefix('app')->group(function () {
 

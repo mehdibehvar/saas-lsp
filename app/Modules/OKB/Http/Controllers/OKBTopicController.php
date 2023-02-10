@@ -1,18 +1,16 @@
 <?php
 
-namespace Modules\OKB\Http\Controllers;
+namespace App\Modules\OKB\Http\Controllers;
 
 use App\Core\EntityCustomTypes\Entities\EntityCustomType;
 use App\Core\User\Facades\UserService;
 use App\Services\Like\StoreLike;
 use App\Services\ResponseFactory\WebResponse;
-use Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Entities\Attachment;
 use Illuminate\Http\Request;
-use Modules\OKB\Entities\OKBTopic;
-use Modules\OKB\Enums\Subject;
-use Modules\OKB\Enums\TopicStatus;
-use Modules\OKB\Http\Filters\OKBTopicsFilter;
-use Modules\OKB\Validators\OKBTopicValidator;
+use App\Modules\OKB\Entities\OKBTopic;
+use App\Modules\OKB\Http\Filters\OKBTopicsFilter;
+use App\Modules\OKB\Validators\OKBTopicValidator;
 use App\Services\ResponseFactory\JsonResponse;
 
 class OKBTopicController

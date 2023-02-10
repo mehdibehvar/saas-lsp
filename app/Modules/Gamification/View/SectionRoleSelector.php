@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\Gamification\View;
+namespace App\Modules\Gamification\View;
 
 use App\Services\ResponseFactory\WebResponse;
-use Core\Access\Entities\Role;
+use App\Core\Access\Entities\Role;
 use Illuminate\View\Component;
 
 class SectionRoleSelector extends Component

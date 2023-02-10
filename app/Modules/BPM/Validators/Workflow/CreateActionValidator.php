@@ -1,11 +1,11 @@
 <?php
 
-namespace Modules\BPM\Validators\Workflow;
+namespace App\Modules\BPM\Validators\Workflow;
 
-use Modules\BPM\Enums\WorkflowStateActionType;
-use Core\Contracts\EntityValidator;
-use Modules\BPM\Enums\WorkflowStateEventSendTo;
-use Modules\BPM\Enums\WorkflowStateEventType;
+use App\Modules\BPM\Enums\WorkflowStateActionType;
+use App\Core\Contracts\EntityValidator;
+use App\Modules\BPM\Enums\WorkflowStateEventSendTo;
+use App\Modules\BPM\Enums\WorkflowStateEventType;
 
 class CreateActionValidator extends EntityValidator
 {

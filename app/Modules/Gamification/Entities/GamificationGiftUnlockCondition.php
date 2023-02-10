@@ -1,14 +1,11 @@
 <?php
 
-namespace Modules\Gamification\Entities;
+namespace App\Modules\Gamification\Entities;
 
-use App\Modules\Gamification\Database\factories\GamificationGiftFactory;
 use App\Modules\Gamification\Database\factories\GamificationGiftUnlockConditionFactory;
-use Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -19,9 +16,9 @@ use Illuminate\Support\Carbon;
  *
  * @property json $condition
  *
- * @property Carbon $expires_at
- * @property Carbon $created_at
- * @property Carbon $updated_at
+ * @property \Illuminate\Support\Carbon $expires_at
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
  *
  * @property-read  GamificationGift $gift
  */

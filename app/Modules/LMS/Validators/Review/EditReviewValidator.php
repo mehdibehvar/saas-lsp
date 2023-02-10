@@ -1,8 +1,8 @@
 <?php
 
-namespace Modules\LMS\Validators\Review;
+namespace App\Modules\LMS\Validators\Review;
 
-use Core\Contracts\EntityValidator;
+use App\Core\Contracts\EntityValidator;
 
 class EditReviewValidator extends EntityValidator
 {

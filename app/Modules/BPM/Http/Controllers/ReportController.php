@@ -1,13 +1,13 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers;
+namespace App\Modules\BPM\Http\Controllers;
 
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Validators\Workflow\CreateReportValidator;
+use App\Modules\BPM\Entities\Workflow\Workflow;
+use App\Modules\BPM\Validators\Workflow\CreateReportValidator;
 
 class ReportController extends Controller
 {

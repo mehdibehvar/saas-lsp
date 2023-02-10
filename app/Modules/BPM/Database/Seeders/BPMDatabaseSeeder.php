@@ -1,9 +1,8 @@
 <?php
 
-namespace Modules\BPM\Database\Seeders;
+namespace App\Modules\BPM\Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Database\Eloquent\Model;
 
 class BPMDatabaseSeeder extends Seeder
 {

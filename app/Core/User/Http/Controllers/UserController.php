@@ -1,18 +1,17 @@
 <?php
 
-namespace Core\User\Http\Controllers;
+namespace App\Core\User\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
 use App\Core\User\Validators\CreateUserValidator;
-use App\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Services\Facades\NotificationService;
 use App\Services\Notification\NotificationServiceType;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
-use Core\Access\Entities\Role;
-use Core\User\Entities\User;
-use Core\User\Http\Filters\UsersFilter;
-use Core\User\Notifications\UserRegistrationSMSNotification;
+use App\Core\Access\Entities\Role;
+use App\Core\User\Entities\User;
+use App\Core\User\Http\Filters\UsersFilter;
+use App\Core\User\Notifications\UserRegistrationSMSNotification;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Hash;

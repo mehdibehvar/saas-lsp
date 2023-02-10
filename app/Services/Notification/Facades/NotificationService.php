@@ -3,7 +3,7 @@
 namespace App\Services\Notification\Facades;
 
 use App\Services\Notification\NotificationServiceType;
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Notifications\Notification as LaravelNotification;
 use Illuminate\Support\Facades\Facade;

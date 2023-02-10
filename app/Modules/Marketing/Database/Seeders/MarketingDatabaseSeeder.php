@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Marketing\Database\Seeders;
+namespace App\Modules\Marketing\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;

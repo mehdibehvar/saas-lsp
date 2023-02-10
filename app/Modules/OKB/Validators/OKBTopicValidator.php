@@ -1,10 +1,8 @@
 <?php
 
-namespace Modules\OKB\Validators;
+namespace App\Modules\OKB\Validators;
 
-use Core\Contracts\EntityValidator;
-use Modules\OKB\Enums\Subject;
-use Modules\OKB\Enums\TopicStatus;
+use App\Core\Contracts\EntityValidator;
 
 class OKBTopicValidator extends EntityValidator
 {

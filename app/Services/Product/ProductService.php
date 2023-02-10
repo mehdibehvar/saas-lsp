@@ -2,8 +2,6 @@
 
 namespace App\Services\Product;
 
-use Illuminate\Database\Eloquent\Collection;
-
 class ProductService
 {
     public function courses()

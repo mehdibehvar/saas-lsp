@@ -62,7 +62,7 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => \Core\User\Entities\User::class,
+            'model' => \App\Core\User\Entities\User::class,
         ],
 
         // 'users' => [

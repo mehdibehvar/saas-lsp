@@ -4,7 +4,7 @@ namespace App\Core\EntityCustomTypes\Policies;
 
 use App\Core\EntityCustomTypes\Entities\EntityCustomType;
 use App\Services\ResponseFactory\AccessResponse;
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 
 // TODO: develop EntityCustomTypePolicy.
 class EntityCustomTypePolicy

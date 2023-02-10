@@ -1,17 +1,17 @@
 <?php
 
-namespace Modules\LMS\Http\Controllers\Enrollment;
+namespace App\Modules\LMS\Http\Controllers\Enrollment;
 
 use App\Core\User\Facades\UserService;
 use App\Services\ResponseFactory\WebResponse;
-use Core\Contracts\Exceptions\BusinessException;
+use App\Core\Contracts\Exceptions\BusinessException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\LMS\Entities\Enrollment\ChapterEnrollment;
-use Modules\LMS\Entities\Enrollment\Enrollment;
-use Modules\LMS\Entities\Product\Product;
-use Modules\LMS\Enums\EnrollmentType;
-use Modules\LMS\Http\Filters\EnrollmentFilter;
+use App\Modules\LMS\Entities\Enrollment\ChapterEnrollment;
+use App\Modules\LMS\Entities\Enrollment\Enrollment;
+use App\Modules\LMS\Entities\Product\Product;
+use App\Modules\LMS\Enums\EnrollmentType;
+use App\Modules\LMS\Http\Filters\EnrollmentFilter;
 
 class EnrollmentController extends Controller
 {

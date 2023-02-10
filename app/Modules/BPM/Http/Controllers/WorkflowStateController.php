@@ -1,14 +1,14 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers;
+namespace App\Modules\BPM\Http\Controllers;
 
 use App\Services\ResponseFactory\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Entities\Workflow\WorkflowState;
-use Modules\BPM\Validators\Workflow\CreateActionValidator;
-use Modules\BPM\Validators\Workflow\CreateWorkflowStateValidator;
+use App\Modules\BPM\Entities\Workflow\Workflow;
+use App\Modules\BPM\Entities\Workflow\WorkflowState;
+use App\Modules\BPM\Validators\Workflow\CreateActionValidator;
+use App\Modules\BPM\Validators\Workflow\CreateWorkflowStateValidator;
 
 class WorkflowStateController extends Controller
 {

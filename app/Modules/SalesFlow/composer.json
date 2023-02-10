@@ -17,7 +17,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Modules\\SalesFlow\\": ""
+            "App\\Modules\\SalesFlow\\": ""
         }
     }
 }

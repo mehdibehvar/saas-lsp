@@ -1,9 +1,9 @@
 <?php
 
-namespace Core\Persona\Http\Filters;
+namespace App\Core\Persona\Http\Filters;
 
-use Core\Contracts\EntityFilter;
-use Core\Persona\Entities\UserQuestion;
+use App\Core\Contracts\EntityFilter;
+use App\Core\Persona\Entities\UserQuestion;
 use Illuminate\Database\Eloquent\Builder;
 
 class UserQuestionFilter extends EntityFilter

@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Gamification\Entities;
+namespace App\Modules\Gamification\Entities;
 
+use App\Modules\Gamification\Database\factories\GamificationUnitFactory;
 use App\Modules\Gamification\Enums\UnitType;
-use Carbon\Carbon;
-use Core\Attachment\Traits\HasAttachment;
+use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -26,8 +26,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property json $transfer_conditions
  * @property json $access_for
  *
- * @property Carbon $created_at
- * @property Carbon $updated_at
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
  */
 class GamificationUnit extends Model
 {

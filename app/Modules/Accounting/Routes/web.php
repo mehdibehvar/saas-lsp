@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-use Modules\Accounting\Http\Controllers\AccountingController;
+use App\Modules\Accounting\Http\Controllers\AccountingController;
 
 Route::prefix('accounting')->group(function() {
     Route::get('/', [AccountingController::class, 'index']);

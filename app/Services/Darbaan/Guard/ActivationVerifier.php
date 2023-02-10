@@ -3,9 +3,9 @@
 namespace App\Services\Darbaan\Guard;
 
 use App\Services\Darbaan\Exceptions\Business\CouldNotAccessProductItem;
-use Core\User\Entities\User;
-use Modules\LMS\Entities\Enrollment\Enrollment;
-use Modules\LMS\Entities\Product\ProductItem;
+use App\Core\User\Entities\User;
+use App\Modules\LMS\Entities\Enrollment\Enrollment;
+use App\Modules\LMS\Entities\Product\ProductItem;
 
 class ActivationVerifier extends Verifier
 {

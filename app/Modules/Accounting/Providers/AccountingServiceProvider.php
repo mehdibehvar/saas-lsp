@@ -1,9 +1,8 @@
 <?php
 
-namespace Modules\Accounting\Providers;
+namespace App\Modules\Accounting\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Database\Eloquent\Factory;
 
 class AccountingServiceProvider extends ServiceProvider
 {

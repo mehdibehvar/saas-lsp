@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Marketing\Http\Controllers;
+namespace App\Modules\Marketing\Http\Controllers;
 
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;

@@ -1,13 +1,13 @@
 <?php
 
-namespace Modules\CMS\Database\factories;
+namespace App\Modules\CMS\Database\factories;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
-use Modules\CMS\Enums\PostStatus;
-use Modules\CMS\Enums\PostType;
-use Core\User\Entities\User;
+use App\Modules\CMS\Enums\PostStatus;
+use App\Modules\CMS\Enums\PostType;
+use App\Core\User\Entities\User;
 
 class PostFactory extends Factory
 {

@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\LMS\Validators\Enrollment;
+namespace App\Modules\LMS\Validators\Enrollment;
 
-use Core\Contracts\EntityValidator;
-use Modules\LMS\Entities\Enrollment\Enrollment;
-use Modules\LMS\Entities\Product\Product;
+use App\Core\Contracts\EntityValidator;
+use App\Modules\LMS\Entities\Enrollment\Enrollment;
+use App\Modules\LMS\Entities\Product\Product;
 
 class EnrollFreelyValidator extends EntityValidator
 {

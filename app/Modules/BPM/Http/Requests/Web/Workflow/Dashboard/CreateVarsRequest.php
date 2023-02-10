@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Http\Requests\Web\Workflow\Dashboard;
+namespace App\Modules\BPM\Http\Requests\Web\Workflow\Dashboard;
 
 use Illuminate\Foundation\Http\FormRequest;
 

@@ -2,7 +2,7 @@
 
 namespace App\Core\EntityCustomTypes\Validator;
 
-use Core\Contracts\EntityValidator;
+use App\Core\Contracts\EntityValidator;
 
 class EntityCustomTypeValidator extends EntityValidator
 {

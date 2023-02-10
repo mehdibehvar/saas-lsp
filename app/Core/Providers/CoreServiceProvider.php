@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Providers;
+namespace App\Core\Providers;
 
 use App\Core\Providers\CorePoliciesServiceProvider;
 use App\Services\Notification\Notification;

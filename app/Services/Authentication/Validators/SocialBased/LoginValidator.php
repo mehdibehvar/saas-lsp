@@ -2,7 +2,7 @@
 
 namespace App\Services\Authentication\Validators\SocialBased;
 
-use Core\Contracts\EntityValidator;
+use App\Core\Contracts\EntityValidator;
 
 class LoginValidator extends EntityValidator
 {

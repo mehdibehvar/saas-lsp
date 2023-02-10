@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\User\Http\Controllers\API\V1;
+namespace App\Core\User\Http\Controllers\API\V1;
 
 use App\Core\User\Facades\UserService;
 use App\Services\Authentication\AuthenticationService;
@@ -8,15 +8,14 @@ use App\Services\Authentication\Enums\AuthType;
 use App\Services\Notification\Notification;
 use App\Services\Notification\NotificationServiceType;
 use App\Utilities\ResponseFactory;
-use Core\User\Entities\User;
-use Core\User\Http\Requests\API\V1\ChangeEmailRequest;
-use Core\User\Http\Requests\API\V1\ChangePasswordRequest;
-use Core\User\Http\Requests\API\V1\SetRolesRequest;
-use Core\User\Http\Requests\API\V1\VerifyMobileRequest;
-use Core\User\Http\Requests\Web\CreateNewRequest;
-use Illuminate\Http\Request;
+use App\Core\User\Entities\User;
+use App\Core\User\Http\Requests\API\V1\ChangeEmailRequest;
+use App\Core\User\Http\Requests\API\V1\ChangePasswordRequest;
+use App\Core\User\Http\Requests\API\V1\SetRolesRequest;
+use App\Core\User\Http\Requests\API\V1\VerifyMobileRequest;
+use App\Core\User\Http\Requests\Web\CreateNewRequest;
 use Illuminate\Routing\Controller;
-use Modules\BPM\Entities\Task;
+use App\Modules\BPM\Entities\Task;
 use Symfony\Component\HttpFoundation\Response;
 
 class UsersController extends Controller

@@ -4,7 +4,7 @@ namespace App\Services\Like\Casts;
 
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 use App\Services\Like\ValueObjects\LikesLogObject;
-use Modules\Support\Exceptions\TopicException;
+use App\Modules\Support\Exceptions\TopicException;
 
 class LikesLogCast implements CastsAttributes
 {

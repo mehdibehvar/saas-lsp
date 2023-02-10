@@ -11,9 +11,9 @@ use App\Services\Darbaan\Guard\EnrollmentVerifier;
 use App\Services\Darbaan\Guard\ExpirationVerifier;
 use App\Services\Darbaan\Guard\TeacherVerifier;
 use App\Services\Darbaan\Guard\Verifier;
-use Core\User\Entities\User;
-use Modules\LMS\Entities\Enrollment\Enrollment;
-use Modules\LMS\Entities\Product\ProductItem;
+use App\Core\User\Entities\User;
+use App\Modules\LMS\Entities\Enrollment\Enrollment;
+use App\Modules\LMS\Entities\Product\ProductItem;
 
 class DarbaanService
 {

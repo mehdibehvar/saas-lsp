@@ -1,19 +1,19 @@
 <?php
 
-namespace Modules\LMS\Http\Controllers\Review;
+namespace App\Modules\LMS\Http\Controllers\Review;
 
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\LMS\Entities\Product\Product;
-use Modules\LMS\Entities\Review\Review;
-use Modules\LMS\Enums\ReviewRate;
-use Modules\LMS\Enums\ReviewStatus;
-use Modules\LMS\Http\Filters\ReviewFilter;
-use Modules\LMS\Validators\Review\CreateNewReviewValidator;
-use Modules\LMS\Validators\Review\EditReviewValidator;
+use App\Modules\LMS\Entities\Product\Product;
+use App\Modules\LMS\Entities\Review\Review;
+use App\Modules\LMS\Enums\ReviewRate;
+use App\Modules\LMS\Enums\ReviewStatus;
+use App\Modules\LMS\Http\Filters\ReviewFilter;
+use App\Modules\LMS\Validators\Review\CreateNewReviewValidator;
+use App\Modules\LMS\Validators\Review\EditReviewValidator;
 
 class ReviewController extends Controller
 {

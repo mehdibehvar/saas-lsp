@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\User\Entities\ValueObjects;
+namespace App\Core\User\Entities\ValueObjects;
 
 class PersonaMatch
 {

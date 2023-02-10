@@ -1,13 +1,12 @@
 <?php
 
-namespace Modules\BPM\Entities\Workflow;
+namespace App\Modules\BPM\Entities\Workflow;
 
 use App\Utilities\Lang;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Carbon;
-use Modules\BPM\Database\Factories\WorkflowFactory;
+use App\Modules\BPM\Database\Factories\WorkflowFactory;
 
 /**
  * @property-read int $id
@@ -19,9 +18,9 @@ use Modules\BPM\Database\Factories\WorkflowFactory;
  * @property-read array $var
  * @property-read array $reports
  * @property-read int $created_by
- * @property-read Carbon $timeout
- * @property-read Carbon $created_at
- * @property-read Carbon $updated_at
+ * @property-read \Illuminate\Support\Carbon $timeout
+ * @property-read \Illuminate\Support\Carbon $created_at
+ * @property-read \Illuminate\Support\Carbon $updated_at
  * */
 class Workflow extends Model
 {

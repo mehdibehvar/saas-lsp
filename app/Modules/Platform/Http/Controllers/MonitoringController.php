@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Platform\Http\Controllers;
+namespace App\Modules\Platform\Http\Controllers;
 
 use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Routing\Controller;

@@ -3,10 +3,10 @@
 use App\Modules\OKB\Http\Controllers\OKBReportController;
 use App\Modules\OKB\Http\Controllers\OKBSettingsController;
 use Illuminate\Support\Facades\Route;
-use Modules\OKB\Entities\OKBReply;
-use Modules\OKB\Http\Controllers\OKBReplyController;
-use Modules\OKB\Http\Controllers\OKBTopicController;
-use Modules\OKB\Entities\OKBTopic;
+use App\Modules\OKB\Entities\OKBReply;
+use App\Modules\OKB\Http\Controllers\OKBReplyController;
+use App\Modules\OKB\Http\Controllers\OKBTopicController;
+use App\Modules\OKB\Entities\OKBTopic;
 
 Route::prefix('app/okb/topic')
     ->middleware('auth')

@@ -1,12 +1,10 @@
 <?php
 
-namespace Modules\Gamification\Http\Filters;
+namespace App\Modules\Gamification\Http\Filters;
 
-use Core\Contracts\EntityFilter;
+use App\Core\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Gamification\Entities\GamificationUnit;
-use Modules\Support\Entities\Topic;
-use Modules\Support\Enums\TopicStatus;
+use App\Modules\Gamification\Entities\GamificationUnit;
 
 class UnitsFilter extends EntityFilter
 {

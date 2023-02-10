@@ -1,7 +1,7 @@
 <?php
 
-use Core\Attachment\Entities\Attachment;
-use Core\Attachment\Http\Controllers\AttachmentController;
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Http\Controllers\AttachmentController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('app/core/file-manager')

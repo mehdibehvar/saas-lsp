@@ -2,8 +2,8 @@
 
 namespace App\Services\Access;
 
-use Core\Access\Entities\Permission;
-use Core\Access\Entities\Role;
+use App\Core\Access\Entities\Permission;
+use App\Core\Access\Entities\Role;
 
 class AccessService
 {

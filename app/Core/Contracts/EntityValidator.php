@@ -1,8 +1,8 @@
 <?php
 
-namespace Core\Contracts;
+namespace App\Core\Contracts;
 
-use Core\Contracts\Exceptions\ValidateException;
+use App\Core\Contracts\Exceptions\ValidateException;
 use Illuminate\Support\Facades\Validator;
 
 abstract class EntityValidator

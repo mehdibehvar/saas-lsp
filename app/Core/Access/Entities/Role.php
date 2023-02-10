@@ -1,19 +1,17 @@
 <?php
 
-namespace Core\Access\Entities;
+namespace App\Core\Access\Entities;
 
-use Carbon\Carbon;
-use Core\Access\Exceptions\Business\PermissionApplicationException;
+use App\Core\Access\Exceptions\Business\PermissionApplicationException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property-read string name
  * @property-read string name_fa
  * @property-read array permissions
- * @property-read Carbon created_at
- * @property-read Carbon updated_at
+ * @property-read \Illuminate\Support\Carbon created_at
+ * @property-read \Illuminate\Support\Carbon updated_at
  * */
 class Role extends Model
 {

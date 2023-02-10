@@ -1,8 +1,8 @@
 <?php
 
-namespace Core\Database\Factories;
+namespace App\Core\Database\Factories;
 
-use Core\Term\Enums\TermType;
+use App\Core\Term\Enums\TermType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 

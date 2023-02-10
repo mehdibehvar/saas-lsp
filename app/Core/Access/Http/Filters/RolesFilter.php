@@ -1,9 +1,9 @@
 <?php
 
-namespace Core\Access\Http\Filters;
+namespace App\Core\Access\Http\Filters;
 
-use Core\Contracts\EntityFilter;
-use Core\Access\Entities\Role;
+use App\Core\Contracts\EntityFilter;
+use App\Core\Access\Entities\Role;
 
 class RolesFilter extends EntityFilter
 {

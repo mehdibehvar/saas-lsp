@@ -1,8 +1,8 @@
 <?php
 
-namespace Modules\LMS\Validators\ProductItem;
+namespace App\Modules\LMS\Validators\ProductItem;
 
-use Core\Contracts\EntityValidator;
+use App\Core\Contracts\EntityValidator;
 
 class UpdateProductItemValidator extends EntityValidator
 {

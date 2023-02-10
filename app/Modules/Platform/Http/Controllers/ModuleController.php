@@ -1,13 +1,12 @@
 <?php
 
-namespace Modules\Platform\Http\Controllers;
+namespace App\Modules\Platform\Http\Controllers;
 
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Platform\Entities\Module;
+use App\Modules\Platform\Entities\Module;
 use Symfony\Component\HttpFoundation\Response;
 
 class ModuleController extends Controller

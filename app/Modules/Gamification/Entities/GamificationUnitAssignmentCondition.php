@@ -1,12 +1,11 @@
 <?php
 
-namespace Modules\Gamification\Entities;
+namespace App\Modules\Gamification\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
-use Modules\Gamification\Database\factories\GamificationUnitAssignmentConditionFactory;
+use App\Modules\Gamification\Database\factories\GamificationUnitAssignmentConditionFactory;
 
 /**
  * @property-read int $id
@@ -17,8 +16,8 @@ use Modules\Gamification\Database\factories\GamificationUnitAssignmentConditionF
  *
  * @property json $condition
  *
- * @property Carbon $created_at
- * @property Carbon $updated_at
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
  *
  * @property-read  GamificationUnit $unit
  */

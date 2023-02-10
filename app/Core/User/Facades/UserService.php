@@ -2,8 +2,7 @@
 
 namespace App\Core\User\Facades;
 
-use Core\User\Entities\User;
-use Illuminate\Contracts\Auth\Authenticatable;
+use App\Core\User\Entities\User;
 use Illuminate\Support\Facades\Facade;
 
 /**

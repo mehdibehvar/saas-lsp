@@ -1,8 +1,8 @@
 <?php
 
-namespace Modules\LMS\Enums;
+namespace App\Modules\LMS\Enums;
 
-use Core\Contracts\EnumHasPersianListTrait;
+use App\Core\Contracts\EnumHasPersianListTrait;
 
 enum ProductSupportType: string
 {

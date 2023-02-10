@@ -3,7 +3,7 @@
 namespace App\Services\Notification\Sms;
 
 use App\Services\Notification\Notification;
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Collection;
 use \Illuminate\Notifications\Notification as LaravelNotification;
 

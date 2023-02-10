@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\CMS\Http\Controllers\PostController;
+use App\Modules\CMS\Http\Controllers\PostController;
 
 
 Route::prefix('app/cms/post')->name('cms.post.')->group(function () {

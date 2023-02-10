@@ -2,7 +2,7 @@
 
 namespace App\Services\Like\ValueObjects;
 
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 
 class LikesLogObject
 {

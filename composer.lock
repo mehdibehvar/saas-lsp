@@ -4,39 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e8ad5d704132f72f87aaf994edee64b9",
+    "content-hash": "06199ef19dee6597e3c0d7490fd5d394",
     "packages": [
-        {
-            "name": "7learn/core",
-            "version": "1.0.0",
-            "dist": {
-                "type": "path",
-                "url": "./app/Core",
-                "reference": "8866bdc11e3d36d8eba7d08426d865739c3a2b06"
-            },
-            "require": {
-                "james-heinrich/getid3": "^1.9",
-                "laravel/framework": "^9.19",
-                "php": "^8.1.0",
-                "whichbrowser/parser": "^2.1"
-            },
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "providers": [
-                        "Core\\Providers\\CoreServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Core\\": ""
-                }
-            },
-            "transport-options": {
-                "relative": true
-            }
-        },
         {
             "name": "brick/math",
             "version": "0.11.0",

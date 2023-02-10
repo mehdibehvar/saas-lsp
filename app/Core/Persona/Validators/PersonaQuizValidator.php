@@ -1,8 +1,8 @@
 <?php
 
-namespace Core\Persona\Validators;
+namespace App\Core\Persona\Validators;
 
-use Core\Contracts\EntityValidator;
+use App\Core\Contracts\EntityValidator;
 
 class PersonaQuizValidator extends EntityValidator
 {

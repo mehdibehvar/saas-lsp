@@ -1,12 +1,12 @@
 <?php
 
-namespace Core\Shortlinks\Entities;
+namespace App\Core\Shortlinks\Entities;
 
-use Core\Shortlinks\Facades\Link;
+use App\Core\Shortlinks\Facades\Link;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Modules\User\Entities\User;
+use App\Core\User\Entities\User;
 
 /**
  * @property int $id

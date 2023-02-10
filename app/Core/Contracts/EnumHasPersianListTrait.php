@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Contracts;
+namespace App\Core\Contracts;
 
 trait EnumHasPersianListTrait
 {

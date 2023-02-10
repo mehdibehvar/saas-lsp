@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Contracts\Exceptions;
+namespace App\Core\Contracts\Exceptions;
 
 class ValidateException extends BusinessException
 {

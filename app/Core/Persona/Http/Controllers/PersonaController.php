@@ -1,17 +1,16 @@
 <?php
 
-namespace Core\Persona\Http\Controllers;
+namespace App\Core\Persona\Http\Controllers;
 
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
-use Core\Attachment\Entities\Attachment;
-use Core\Persona\Entities\Persona;
-use Core\Persona\Entities\UserQuestion;
-use Core\Persona\Http\Filters\AttachmentFilter;
-use Core\Persona\Http\Filters\PersonaFilter;
-use Core\Persona\Utilities\PersonaUtility;
-use Core\Persona\Validators\PersonaQuizValidator;
-use Core\Persona\Validators\PersonaValidator;
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Persona\Entities\Persona;
+use App\Core\Persona\Entities\UserQuestion;
+use App\Core\Persona\Http\Filters\PersonaFilter;
+use App\Core\Persona\Utilities\PersonaUtility;
+use App\Core\Persona\Validators\PersonaQuizValidator;
+use App\Core\Persona\Validators\PersonaValidator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 

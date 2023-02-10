@@ -1,30 +1,28 @@
 <?php
 
-namespace Modules\LMS\Http\Controllers\API\V1;
+namespace App\Modules\LMS\Http\Controllers\API\V1;
 
 use App\Core\User\Facades\UserService;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Utilities\Lang;
-use Core\Mentor\Entities\Mentor;
+use App\Core\Mentor\Entities\Mentor;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\LMS\DTOs\UpdateProductDTO;
-use Modules\LMS\Entities\Enrollment\Enrollment;
-use Modules\LMS\Entities\Product\Product;
-use Modules\LMS\Entities\Product\ProductItem;
-use Modules\LMS\Enums\ProductAccessType;
-use Modules\LMS\Enums\ProductItemType;
-use Modules\LMS\Enums\ProductStatus;
-use Modules\LMS\Enums\ProductType;
-use Modules\LMS\Exceptions\Business\ProductApplicationException;
-use Modules\LMS\Http\Filters\ChaptersFilter;
-use Modules\LMS\Transformers\Product\API\ChaptersResource;
-use Modules\LMS\Validators\Product\AddChapterValidator;
-use Modules\LMS\Validators\Product\AddItemValidator;
-use Modules\LMS\Validators\Product\UpdateOrCreateProductValidator;
-use Modules\LMS\Validators\Product\UpdateOrdersValidator;
-use OpenApi\Annotations as OA;
+use App\Modules\LMS\DTOs\UpdateProductDTO;
+use App\Modules\LMS\Entities\Enrollment\Enrollment;
+use App\Modules\LMS\Entities\Product\Product;
+use App\Modules\LMS\Entities\Product\ProductItem;
+use App\Modules\LMS\Enums\ProductAccessType;
+use App\Modules\LMS\Enums\ProductItemType;
+use App\Modules\LMS\Enums\ProductStatus;
+use App\Modules\LMS\Enums\ProductType;
+use App\Modules\LMS\Exceptions\Business\ProductApplicationException;
+use App\Modules\LMS\Http\Filters\ChaptersFilter;
+use App\Modules\LMS\Validators\Product\AddChapterValidator;
+use App\Modules\LMS\Validators\Product\AddItemValidator;
+use App\Modules\LMS\Validators\Product\UpdateOrCreateProductValidator;
+use App\Modules\LMS\Validators\Product\UpdateOrdersValidator;
 
 class ProductController extends Controller
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Entities;
+namespace App\Modules\BPM\Entities;
 
 final class Vars
 {

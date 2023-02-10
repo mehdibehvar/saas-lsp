@@ -1,29 +1,29 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers;
+namespace App\Modules\BPM\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
 use App\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
-use Core\Contracts\Exceptions\BusinessException;
+use App\Core\Contracts\Exceptions\BusinessException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
-use Modules\BPM\DTOs\MyTasksDTO;
-use Modules\BPM\DTOs\TransferTasksDTO;
-use Modules\BPM\Entities\Task;
-use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Entities\Workflow\WorkflowState;
-use Modules\BPM\Enums\Source;
-use Modules\BPM\Enums\WorkflowStatePositionStatusType;
-use Modules\BPM\Exception\Business\TaskApplicationException;
-use Modules\BPM\Http\Filters\TasksFilter;
-use Modules\BPM\Processors\TransferTasksProcessor;
-use Modules\BPM\Validators\Tasks\CreateTaskValidator;
-use Modules\BPM\Validators\Tasks\TransferTasksValidator;
-use Modules\BPM\Validators\Tasks\UpdateTaskValidator;
-use Modules\BPM\Validators\Workflow\VarValidator;
+use App\Modules\BPM\DTOs\MyTasksDTO;
+use App\Modules\BPM\DTOs\TransferTasksDTO;
+use App\Modules\BPM\Entities\Task;
+use App\Modules\BPM\Entities\Workflow\Workflow;
+use App\Modules\BPM\Entities\Workflow\WorkflowState;
+use App\Modules\BPM\Enums\Source;
+use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use App\Modules\BPM\Exception\Business\TaskApplicationException;
+use App\Modules\BPM\Http\Filters\TasksFilter;
+use App\Modules\BPM\Processors\TransferTasksProcessor;
+use App\Modules\BPM\Validators\Tasks\CreateTaskValidator;
+use App\Modules\BPM\Validators\Tasks\TransferTasksValidator;
+use App\Modules\BPM\Validators\Tasks\UpdateTaskValidator;
+use App\Modules\BPM\Validators\Workflow\VarValidator;
 
 class TaskController extends Controller
 {

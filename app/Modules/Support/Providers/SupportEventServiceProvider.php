@@ -1,15 +1,15 @@
 <?php
 
-namespace Modules\Support\Providers;
+namespace App\Modules\Support\Providers;
 
-use Modules\Support\Events\TopicStored;
-use Modules\Support\Events\TopicReplied;
-use Modules\Support\Events\TopicVerified;
-use Modules\Support\Listeners\MarkTopicAsReplied;
-use Modules\Support\Listeners\MarkTopicAsResolved;
-use Modules\Support\Listeners\SendReplyNotifications;
-use Modules\Support\Listeners\SendReplyVerifiedNotifications;
-use Modules\Support\Listeners\SendTopicNotifications;
+use App\Modules\Support\Events\TopicStored;
+use App\Modules\Support\Events\TopicReplied;
+use App\Modules\Support\Events\TopicVerified;
+use App\Modules\Support\Listeners\MarkTopicAsReplied;
+use App\Modules\Support\Listeners\MarkTopicAsResolved;
+use App\Modules\Support\Listeners\SendReplyNotifications;
+use App\Modules\Support\Listeners\SendReplyVerifiedNotifications;
+use App\Modules\Support\Listeners\SendTopicNotifications;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider;
 
 class SupportEventServiceProvider extends EventServiceProvider

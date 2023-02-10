@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\BPM\Validators\Workflow;
+namespace App\Modules\BPM\Validators\Workflow;
 
 use Illuminate\Support\Facades\Validator;
-use Core\Contracts\EntityValidator;
+use App\Core\Contracts\EntityValidator;
 
 class VarValidator extends EntityValidator
 {

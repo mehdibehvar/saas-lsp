@@ -1,10 +1,11 @@
 <?php
 
-namespace Modules\BPM\Entities;
+namespace App\Modules\BPM\Entities;
 
+use App\Modules\LMS\Entities\Enrollment\Enrollment;
 use App\Utilities\DateTime;
 use App\Utilities\Lang;
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,17 +13,17 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
-use Modules\BPM\Database\Factories\TaskFactory;
-use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Entities\Workflow\WorkflowState;
-use Modules\BPM\Enums\FailureReason;
-use Modules\BPM\Enums\Source;
-use Modules\BPM\Enums\SuccessProbability;
-use Modules\BPM\Enums\TaskPriority;
-use Modules\BPM\Enums\WorkflowStateActionType;
-use Modules\BPM\Enums\WorkflowStatePositionStatusType;
-use Modules\BPM\Processors\TaskActionsProcessor;
-use Modules\LMS\Entities\Product;
+use App\Modules\BPM\Database\Factories\TaskFactory;
+use App\Modules\BPM\Entities\Workflow\Workflow;
+use App\Modules\BPM\Entities\Workflow\WorkflowState;
+use App\Modules\BPM\Enums\FailureReason;
+use App\Modules\BPM\Enums\Source;
+use App\Modules\BPM\Enums\SuccessProbability;
+use App\Modules\BPM\Enums\TaskPriority;
+use App\Modules\BPM\Enums\WorkflowStateActionType;
+use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use App\Modules\BPM\Processors\TaskActionsProcessor;
+use App\Modules\LMS\Entities\Product\Product;
 
 /**
  * @property-read int id

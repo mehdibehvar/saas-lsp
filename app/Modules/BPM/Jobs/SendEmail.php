@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\BPM\Jobs;
+namespace App\Modules\BPM\Jobs;
 
 use App\Services\Notification\Facades\NotificationService;
 use App\Services\Notification\NotificationServiceType;
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
 use Illuminate\Queue\SerializesModels;

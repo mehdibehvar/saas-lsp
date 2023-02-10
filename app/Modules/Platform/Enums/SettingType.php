@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Platform\Enums;
+namespace App\Modules\Platform\Enums;
 
 
 enum SettingType: string

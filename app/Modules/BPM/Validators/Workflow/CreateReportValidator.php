@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\BPM\Validators\Workflow;
+namespace App\Modules\BPM\Validators\Workflow;
 
-use Core\Contracts\EntityValidator;
-use Modules\BPM\Enums\ReportType;
+use App\Core\Contracts\EntityValidator;
+use App\Modules\BPM\Enums\ReportType;
 
 class CreateReportValidator extends EntityValidator
 {

@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Organization\Database\Factories;
+namespace App\Modules\Organization\Database\Factories;
 
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\Organization\Entities\Organization;
+use App\Modules\Organization\Entities\Organization;
 
 class OrganizationFactory extends Factory
 {

@@ -1,10 +1,9 @@
 <?php
 
-namespace Modules\CMS\Database\Seeders;
+namespace App\Modules\CMS\Database\Seeders;
 
 ini_set('memory_limit', '-1');
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 
 class CMSDatabaseSeeder extends Seeder

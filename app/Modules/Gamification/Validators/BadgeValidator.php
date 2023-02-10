@@ -1,8 +1,8 @@
 <?php
 
-namespace Modules\Gamification\Validators;
+namespace App\Modules\Gamification\Validators;
 
-use Core\Contracts\EntityValidator;
+use App\Core\Contracts\EntityValidator;
 
 class BadgeValidator extends EntityValidator
 {

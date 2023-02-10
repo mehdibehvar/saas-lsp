@@ -1,11 +1,11 @@
 <?php
 
-namespace Core\Persona\Utilities;
+namespace App\Core\Persona\Utilities;
 
-use Core\Persona\Entities\UserQuestion;
-use Modules\User\Entities\User;
-use Core\User\Entities\ValueObjects\UserAnswers as UserAnswersValueObject;
-use Core\Persona\Entities\ValueObjects\PersonaAnswers as PersonaAnswersValueObject;
+use App\Core\Persona\Entities\UserQuestion;
+use App\Core\User\Entities\User;
+use App\Core\User\Entities\ValueObjects\UserAnswers as UserAnswersValueObject;
+use App\Core\Persona\Entities\ValueObjects\PersonaAnswers as PersonaAnswersValueObject;
 
 class PersonaUtility
 {

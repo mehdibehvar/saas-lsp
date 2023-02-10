@@ -3,7 +3,7 @@
 return [
 
     'model_map' => [
-        'OKBTopic' => \Modules\OKB\Entities\OKBTopic::class,
+        'OKBTopic' => \App\Modules\OKB\Entities\OKBTopic::class,
     ],
 
 ];

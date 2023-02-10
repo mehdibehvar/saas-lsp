@@ -1,11 +1,10 @@
 <?php
 
-namespace Modules\CMS\Database\Seeders;
+namespace App\Modules\CMS\Database\Seeders;
 
-use Core\Comment\Entities\Comment;
-use Core\Term\Entities\Term;
+use App\Core\Comment\Entities\Comment;
+use App\Core\Term\Entities\Term;
 use Illuminate\Database\Seeder;
-use Modules\CMS\Entities\Post;
 
 class PostTableSeeder extends Seeder
 {

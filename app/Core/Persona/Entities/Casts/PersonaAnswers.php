@@ -1,9 +1,9 @@
 <?php
 
-namespace Core\Persona\Entities\Casts;
+namespace App\Core\Persona\Entities\Casts;
 
 use App\Core\Persona\Exceptions\PersonaExceptions;
-use Core\Persona\Entities\ValueObjects\PersonaAnswers as PersonaAnswersValueObject;
+use App\Core\Persona\Entities\ValueObjects\PersonaAnswers as PersonaAnswersValueObject;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 
 class PersonaAnswers implements CastsAttributes
@@ -19,7 +19,7 @@ class PersonaAnswers implements CastsAttributes
     }
 
     /**
-     * @throws \App\Core\Persona\Exceptions\PersonaExceptions
+     * @throws \Core\Persona\Exceptions\PersonaExceptions
      */
     public function set($model, $key, $value, $attributes)
     {

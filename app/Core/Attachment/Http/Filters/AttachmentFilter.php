@@ -1,9 +1,9 @@
 <?php
 
-namespace Core\Attachment\Http\Filters;
+namespace App\Core\Attachment\Http\Filters;
 
-use Core\Attachment\Entities\Attachment;
-use Core\Contracts\EntityFilter;
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
 
 class AttachmentFilter extends EntityFilter

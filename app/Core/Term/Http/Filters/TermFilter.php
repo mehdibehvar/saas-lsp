@@ -1,10 +1,10 @@
 <?php
 
-namespace Core\Term\Http\Filters;
+namespace App\Core\Term\Http\Filters;
 
-use Core\Contracts\EntityFilter;
-use Core\Term\Entities\Term;
-use Core\Term\Enums\TermType;
+use App\Core\Contracts\EntityFilter;
+use App\Core\Term\Entities\Term;
+use App\Core\Term\Enums\TermType;
 use Illuminate\Database\Eloquent\Builder;
 
 class TermFilter extends EntityFilter

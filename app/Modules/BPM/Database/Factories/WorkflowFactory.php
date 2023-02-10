@@ -1,8 +1,7 @@
 <?php
 
-namespace Modules\BPM\Database\Factories;
+namespace App\Modules\BPM\Database\Factories;
 
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class WorkflowFactory extends Factory

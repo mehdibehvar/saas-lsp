@@ -1,9 +1,9 @@
 <?php
 
-namespace Core\Persona\Validators;
+namespace App\Core\Persona\Validators;
 
-use Core\Contracts\EntityValidator;
-use Core\Persona\Enums\UserQuestionCategory;
+use App\Core\Contracts\EntityValidator;
+use App\Core\Persona\Enums\UserQuestionCategory;
 
 class UserQuestionValidator extends EntityValidator
 {

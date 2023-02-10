@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Database\Factories;
+namespace App\Core\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -11,7 +11,7 @@ class UserFactory extends Factory
      *
      * @var string
      */
-    protected $model = \Core\User\Entities\User::class;
+    protected $model = \App\Core\User\Entities\User::class;
 
     /**
      * Define the model's default state.

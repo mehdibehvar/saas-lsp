@@ -1,10 +1,8 @@
 <?php
 
-namespace Modules\OKB\Validators;
+namespace App\Modules\OKB\Validators;
 
-use App\Core\User\Facades\UserService;
-use Core\Contracts\EntityValidator;
-use Modules\Support\Entities\Reply;
+use App\Core\Contracts\EntityValidator;
 
 class OKBReplyValidator extends EntityValidator
 {

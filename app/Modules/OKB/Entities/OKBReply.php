@@ -1,13 +1,12 @@
 <?php
 
-namespace Modules\OKB\Entities;
+namespace App\Modules\OKB\Entities;
 
 use App\Services\Like\Casts\LikesLogCast;
-use Core\Attachment\Entities\Attachment;
-use Core\Attachment\Traits\HasAttachment;
-use Core\User\Entities\User;
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
@@ -17,9 +16,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string content
  * @property int $likes
  * @property LikesLogObject $likesLog
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- * @property Carbon|null deleted_at
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null deleted_at
  *
  * relations
  * @property OKBTopic $topic

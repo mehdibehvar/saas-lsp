@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\LMS\Http\Filters;
+namespace App\Modules\LMS\Http\Filters;
 
-use Core\Contracts\EntityFilter;
+use App\Core\Contracts\EntityFilter;
 use Illuminate\Http\Request;
-use Modules\LMS\Entities\Product\Product;
+use App\Modules\LMS\Entities\Product\Product;
 
 class ProductsFilter extends EntityFilter
 {

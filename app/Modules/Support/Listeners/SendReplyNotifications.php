@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Support\Listeners;
+namespace App\Modules\Support\Listeners;
 
-use Modules\Support\Entities\Reply;
-use Modules\Support\Events\TopicReplied;
-use Core\User\Entities\User;
+use App\Modules\Support\Entities\Reply;
+use App\Modules\Support\Events\TopicReplied;
+use App\Core\User\Entities\User;
 
 final class SendReplyNotifications
 {

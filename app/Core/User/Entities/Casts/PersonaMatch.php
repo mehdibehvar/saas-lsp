@@ -1,9 +1,9 @@
 <?php
 
-namespace Core\User\Entities\Casts;
+namespace App\Core\User\Entities\Casts;
 
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
-use Core\User\Entities\ValueObjects\PersonaMatch as PersonaMatchValueObjects;
+use App\Core\User\Entities\ValueObjects\PersonaMatch as PersonaMatchValueObjects;
 use http\Exception\InvalidArgumentException;
 
 class PersonaMatch implements CastsAttributes

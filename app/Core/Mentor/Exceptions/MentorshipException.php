@@ -1,8 +1,8 @@
 <?php
 
-namespace Core\Mentor\Exceptions;
+namespace App\Core\Mentor\Exceptions;
 
-use Core\Contracts\Exceptions\BusinessException;
+use App\Core\Contracts\Exceptions\BusinessException;
 
 class MentorshipException extends BusinessException
 {

@@ -1,7 +1,7 @@
 <?php
 
-use Core\User\Http\Controllers\API\V1\UserRequestsController;
-use Core\User\Http\Controllers\API\V1\UsersController;
+use App\Core\User\Http\Controllers\API\V1\UserRequestsController;
+use App\Core\User\Http\Controllers\API\V1\UsersController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('users')->group(function () {

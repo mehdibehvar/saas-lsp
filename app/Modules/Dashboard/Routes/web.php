@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\Dashboard\Http\Controllers\DashboardController;
+use App\Modules\Dashboard\Http\Controllers\DashboardController;
 
 Route::prefix('dashboard')->group(function() {
     Route::get('/', [DashboardController::class, 'index']);

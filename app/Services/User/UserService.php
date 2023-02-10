@@ -2,7 +2,7 @@
 
 namespace App\Services\User;
 
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\Auth;
 

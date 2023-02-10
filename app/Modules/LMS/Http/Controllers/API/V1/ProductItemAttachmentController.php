@@ -1,19 +1,18 @@
 <?php
 
-namespace Modules\LMS\Http\Controllers\API\V1;
+namespace App\Modules\LMS\Http\Controllers\API\V1;
 
 use App\Core\User\Facades\UserService;
 use App\Services\ResponseFactory\JsonResponse;
-use Core\Attachment\Entities\Attachment;
-use Core\Attachment\Enums\AttachmentType;
-use Core\Contracts\Exceptions\BusinessException;
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Enums\AttachmentType;
+use App\Core\Contracts\Exceptions\BusinessException;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\LMS\Entities\Product\ProductItem;
-use Modules\LMS\Exceptions\Business\ProductItemApplicationException;
-use Modules\LMS\Validators\Attachment\CreateOrUpdateAttachmentValidator;
-use OpenApi\Annotations as OA;
+use App\Modules\LMS\Entities\Product\ProductItem;
+use App\Modules\LMS\Exceptions\Business\ProductItemApplicationException;
+use App\Modules\LMS\Validators\Attachment\CreateOrUpdateAttachmentValidator;
 
 class ProductItemAttachmentController extends Controller
 {

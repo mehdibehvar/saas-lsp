@@ -1,9 +1,9 @@
 <?php
 
-namespace Core\Mentor\Http\Controllers;
+namespace App\Core\Mentor\Http\Controllers;
 
+use App\Core\User\Entities\User;
 use Illuminate\Http\Request;
-use Modules\User\Entities\User;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\JsonResponse;
 

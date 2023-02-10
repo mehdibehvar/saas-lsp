@@ -1,16 +1,16 @@
 <?php
 
-namespace Modules\Gamification\Http\Controllers;
+namespace App\Modules\Gamification\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Gamification\Entities\GamificationGift;
-use Modules\Gamification\Http\Filters\GiftFilter;
-use Modules\Gamification\Validators\GiftValidator;
-use Modules\Organization\Entities\Organization;
+use App\Modules\Gamification\Entities\GamificationGift;
+use App\Modules\Gamification\Http\Filters\GiftFilter;
+use App\Modules\Gamification\Validators\GiftValidator;
+use App\Modules\Organization\Entities\Organization;
 
 class GamificationGiftController extends Controller
 {

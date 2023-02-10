@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\BPM\Database\Factories;
+namespace App\Modules\BPM\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Entities\Workflow\WorkflowState;
+use App\Modules\BPM\Entities\Workflow\Workflow;
+use App\Modules\BPM\Entities\Workflow\WorkflowState;
 
 class TaskFactory extends Factory
 {

@@ -1,9 +1,10 @@
 <?php
 
-namespace Core\User\Entities;
+namespace App\Core\User\Entities;
 
+use App\Core\Access\Entities\Role;
 use App\Utilities\Lang;
-use Core\User\Exceptions\Business\RoleApplicationException;
+use App\Core\Access\Exceptions\Business\RoleApplicationException;
 use Illuminate\Support\Carbon;
 
 class Accessors

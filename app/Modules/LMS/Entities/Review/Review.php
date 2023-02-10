@@ -1,17 +1,17 @@
 <?php
 
-namespace Modules\LMS\Entities\Review;
+namespace App\Modules\LMS\Entities\Review;
 
 use App\Utilities\DateTime;
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
-use Modules\LMS\Entities\Product\Product;
-use Modules\LMS\Entities\Product\ProductItem;
-use Modules\LMS\Enums\ReviewRate;
-use Modules\LMS\Enums\ReviewStatus;
-use Modules\LMS\Enums\ReviewType;
+use App\Modules\LMS\Entities\Product\Product;
+use App\Modules\LMS\Entities\Product\ProductItem;
+use App\Modules\LMS\Enums\ReviewRate;
+use App\Modules\LMS\Enums\ReviewStatus;
+use App\Modules\LMS\Enums\ReviewType;
 
 /**
  * @property int id

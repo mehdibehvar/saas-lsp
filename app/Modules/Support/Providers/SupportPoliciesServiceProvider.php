@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Support\Providers;
+namespace App\Modules\Support\Providers;
 
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider;
-use Modules\Support\Entities\Topic;
-use Modules\Support\Policies\TopicPolicy;
+use App\Modules\Support\Entities\Topic;
+use App\Modules\Support\Policies\TopicPolicy;
 
 class SupportPoliciesServiceProvider extends AuthServiceProvider
 {

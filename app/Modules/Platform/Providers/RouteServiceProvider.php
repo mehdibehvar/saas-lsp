@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Platform\Providers;
+namespace App\Modules\Platform\Providers;
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;

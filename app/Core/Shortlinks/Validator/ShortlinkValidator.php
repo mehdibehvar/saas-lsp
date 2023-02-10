@@ -1,8 +1,8 @@
 <?php
 
-namespace Core\Shortlinks\Validator;
+namespace App\Core\Shortlinks\Validator;
 
-use Core\Contracts\EntityValidator;
+use App\Core\Contracts\EntityValidator;
 
 class ShortlinkValidator extends EntityValidator
 {

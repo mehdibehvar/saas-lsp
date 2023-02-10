@@ -1,7 +1,7 @@
 <?php
 
-use Core\User\Http\Controllers\AuthenticationController;
-use Core\User\Http\Controllers\UserController;
+use App\Core\User\Http\Controllers\AuthenticationController;
+use App\Core\User\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 

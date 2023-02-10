@@ -1,16 +1,16 @@
 <?php
 
-namespace Modules\LMS\Entities\Enrollment;
+namespace App\Modules\LMS\Entities\Enrollment;
 
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
-use Modules\LMS\Entities\Product\Product;
-use Modules\LMS\Enums\EnrollmentType;
-use Modules\LMS\Enums\ProductItemType;
-use Modules\LMS\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Entities\Product\Product;
+use App\Modules\LMS\Enums\EnrollmentType;
+use App\Modules\LMS\Enums\ProductItemType;
+use App\Modules\LMS\Exceptions\Business\EnrollmentApplicationException;
 
 /**
  * @property-read int id
