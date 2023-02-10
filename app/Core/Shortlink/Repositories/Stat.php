@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Core\Shortlinks\Repositories;
+namespace App\Core\Shortlink\Repositories;
 
-use App\Core\Shortlinks\Contracts\ShortenerApi;
-use App\Core\Shortlinks\Exceptions\ShortenerApiException;
+use App\Core\Shortlink\Contracts\ShortenerApi;
+use App\Core\Shortlink\Exceptions\ShortenerApiException;
 use Exception;
 use GuzzleHttp\Exception\GuzzleException;
 use Symfony\Component\HttpFoundation\Response;

@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Core\Shortlinks\Http\Controllers;
+namespace App\Core\Shortlink\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Persona\Validators\BulkDeleteValidator;
-use App\Core\Shortlinks\Entities\Shortlink;
-use App\Core\Shortlinks\Facades\Link;
-use App\Core\Shortlinks\Http\Filters\ShortlinkFilter;
-use App\Core\Shortlinks\Validator\ShortlinkValidator;
+use App\Core\Shortlink\Entities\Shortlink;
+use App\Core\Shortlink\Facades\Link;
+use App\Core\Shortlink\Http\Filters\ShortlinkFilter;
+use App\Core\Shortlink\Validator\ShortlinkValidator;
 use Illuminate\Http\Request;
 
 class ShortlinkController

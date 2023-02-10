@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Shortlinks\Facades;
+namespace App\Core\Shortlink\Facades;
 
 use App\Core\Shortlinks\Repositories\Domain as DomainRepo;
 use Illuminate\Support\Facades\Facade;
@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static all()
  * @method static detail(int $id)
  *
- * @see \App\App\Core\Shortlinks\Repositories\Domain
+ * @see \App\App\Core\Shortlink\Repositories\Domain
  */
 class Domain extends Facade
 {

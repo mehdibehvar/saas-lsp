@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Shortlinks\Contracts;
+namespace App\Core\Shortlink\Contracts;
 
 use GuzzleHttp\Client;
 

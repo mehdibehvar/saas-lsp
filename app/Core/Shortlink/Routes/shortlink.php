@@ -1,6 +1,6 @@
 <?php
 
-use App\Core\Shortlinks\Http\Controllers\ShortlinkController;
+use App\Core\Shortlink\Http\Controllers\ShortlinkController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('app/core/shortlinks')

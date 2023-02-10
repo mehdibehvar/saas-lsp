@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Shortlinks\Facades;
+namespace App\Core\Shortlink\Facades;
 
 use App\Core\Shortlinks\Repositories\Link as LinkRepo;
 use Illuminate\Support\Facades\Facade;
@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static update(int $id, array $data)
  * @method static delete(int $id)
  *
- * @see \App\App\Core\Shortlinks\Repositories\Link
+ * @see \App\App\Core\Shortlink\Repositories\Link
  */
 class Link extends Facade
 {

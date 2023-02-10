@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Core\Shortlinks\Entities;
+namespace App\Core\Shortlink\Entities;
 
-use App\Core\Shortlinks\Facades\Link;
+use App\Core\Shortlink\Facades\Link;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;

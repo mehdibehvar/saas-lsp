@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Shortlinks\Validator;
+namespace App\Core\Shortlink\Validator;
 
 use App\Core\General\Contracts\EntityValidator;
 

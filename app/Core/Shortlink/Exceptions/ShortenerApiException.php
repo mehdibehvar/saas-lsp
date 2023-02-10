@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Shortlinks\Exceptions;
+namespace App\Core\Shortlink\Exceptions;
 
 use App\Core\General\Contracts\Exceptions\TechnicalException;
 

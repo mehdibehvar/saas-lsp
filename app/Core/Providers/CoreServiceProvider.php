@@ -32,7 +32,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->loadMigrationsFrom(core_path('Mentor/Database/Migrations'));
         $this->loadMigrationsFrom(core_path('NotificationTemplate/Database/Migrations'));
         $this->loadMigrationsFrom(core_path('Persona/Database/Migrations'));
-        $this->loadMigrationsFrom(core_path('Shortlinks/Database/Migrations'));
+        $this->loadMigrationsFrom(core_path('Shortlink/Database/Migrations'));
         $this->loadMigrationsFrom(core_path('Term/Database/Migrations'));
         $this->loadMigrationsFrom(core_path('User/Database/Migrations'));
         $this->loadMigrationsFrom(core_path('WpImporter/Database/Migrations'));

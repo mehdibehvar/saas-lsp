@@ -23,7 +23,7 @@ class CoreRouteServiceProvider extends ServiceProvider
             ->group(core_path('Persona/Routes/persona.php'));
 
         Route::middleware('web')
-            ->group(core_path('Shortlinks/Routes/shortlink.php'));
+            ->group(core_path('Shortlink/Routes/shortlink.php'));
 
         Route::middleware('web')
             ->group(core_path('User/Routes/user.php'));
@@ -35,7 +35,7 @@ class CoreRouteServiceProvider extends ServiceProvider
             ->group(core_path('Term/Routes/term.php'));
 
         Route::middleware('web')
-            ->group(core_path('/SeoRoutes/seo.php'));
+            ->group(core_path('SeoRoutes/seo.php'));
 
         Route::middleware('web')
             ->group(core_path('Comment/Routes/comment.php'));

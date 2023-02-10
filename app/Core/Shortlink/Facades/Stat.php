@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Shortlinks\Facades;
+namespace App\Core\Shortlink\Facades;
 
 use App\Core\Shortlinks\Repositories\Stat as StatRepo;
 use Illuminate\Support\Facades\Facade;
@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static operatingSystems(int $linkId)
  * @method static devices(int $linkId)
  *
- * @see \App\App\Core\Shortlinks\Repositories\Link
+ * @see \App\App\Core\Shortlink\Repositories\Link
  */
 class Stat extends Facade
 {

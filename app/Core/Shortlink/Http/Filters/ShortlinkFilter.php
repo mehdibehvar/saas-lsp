@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Core\Shortlinks\Http\Filters;
+namespace App\Core\Shortlink\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
-use App\Core\Shortlinks\Entities\Shortlink;
+use App\Core\Shortlink\Entities\Shortlink;
 use Illuminate\Database\Eloquent\Builder;
 
 class ShortlinkFilter extends EntityFilter
