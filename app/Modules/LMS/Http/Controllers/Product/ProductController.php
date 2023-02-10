@@ -7,7 +7,7 @@ use App\Services\Access\AccessService;
 use App\Services\Darbaan\DarbaanService;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
-use App\Utilities\Ip;
+use App\Core\General\Utilities\Ip;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Modules\LMS\DTOs\ProductScreenDTO;

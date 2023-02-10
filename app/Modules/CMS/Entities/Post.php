@@ -3,9 +3,9 @@
 namespace App\Modules\CMS\Entities;
 
 use App\Modules\CMS\Database\factories\PostFactory;
-use App\Utilities\DateTime;
-use App\Utilities\Lang;
-use App\Utilities\StringUtility;
+use App\Core\General\Utilities\DateTime;
+use App\Core\General\Utilities\Lang;
+use App\Core\General\Utilities\StringUtility;
 use App\Core\Comment\Entities\Comment;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;

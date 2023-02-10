@@ -4,7 +4,7 @@ namespace App\Modules\LMS\Entities\Product;
 
 use App\Core\Term\Entities\Term;
 use App\Core\User\Facades\UserService;
-use App\Utilities\Lang;
+use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;

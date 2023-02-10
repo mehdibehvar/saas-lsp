@@ -2,7 +2,7 @@
 
 namespace App\Modules\BPM\Services\ReportGenerator;
 
-use App\Utilities\Lang;
+use App\Core\General\Utilities\Lang;
 use App\Modules\BPM\Entities\Task;
 
 class LabelGenerator

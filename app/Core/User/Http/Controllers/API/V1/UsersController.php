@@ -7,7 +7,7 @@ use App\Services\Authentication\AuthenticationService;
 use App\Services\Authentication\Enums\AuthType;
 use App\Services\Notification\Notification;
 use App\Services\Notification\NotificationServiceType;
-use App\Utilities\ResponseFactory;
+use App\Core\General\Utilities\ResponseFactory;
 use App\Core\User\Entities\User;
 use App\Core\User\Http\Requests\API\V1\ChangeEmailRequest;
 use App\Core\User\Http\Requests\API\V1\ChangePasswordRequest;

@@ -2,7 +2,7 @@
 
 namespace App\Modules\CMS\Entities;
 
-use App\Utilities\Lang;
+use App\Core\General\Utilities\Lang;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Accessors

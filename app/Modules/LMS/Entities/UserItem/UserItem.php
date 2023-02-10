@@ -2,7 +2,7 @@
 
 namespace App\Modules\LMS\Entities\UserItem;
 
-use App\Utilities\Ip;
+use App\Core\General\Utilities\Ip;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

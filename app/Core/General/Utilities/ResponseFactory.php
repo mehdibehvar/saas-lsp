@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Utilities;
+namespace App\Core\General\Utilities;
 
 use Symfony\Component\HttpFoundation\Response;
 

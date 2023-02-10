@@ -2,7 +2,7 @@
 
 namespace App\Modules\LMS\Entities\Review;
 
-use App\Utilities\DateTime;
+use App\Core\General\Utilities\DateTime;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

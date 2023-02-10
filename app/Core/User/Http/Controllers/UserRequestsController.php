@@ -3,8 +3,8 @@
 namespace App\Core\User\Http\Controllers;
 
 use App\Services\Access\AccessService;
-use App\Utilities\Lang;
-use App\Utilities\ResponseFactory;
+use App\Core\General\Utilities\Lang;
+use App\Core\General\Utilities\ResponseFactory;
 use App\Core\User\Entities\User;
 use App\Core\User\Entities\UserRequest;
 use App\Core\User\Http\Requests\Web\UserRequest\ListRequest;

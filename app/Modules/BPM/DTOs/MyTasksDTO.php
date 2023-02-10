@@ -2,7 +2,7 @@
 
 namespace App\Modules\BPM\DTOs;
 
-use App\Utilities\Lang;
+use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
