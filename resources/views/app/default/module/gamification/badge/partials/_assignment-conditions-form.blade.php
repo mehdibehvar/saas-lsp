@@ -23,7 +23,7 @@
                                                 && in_array($unit['id'], $gamificationBadge->assignment_conditions['valid_units']) ? 'checked' : '' }}
                                            type="checkbox" name="assignment_conditions[valid_units][]" value="{{ $unit['id'] }}">
                                 </div>
-                                <input type="number" name="assignment_conditions[equivalent_unit][{{ $unit['id'] }}]" disabled="disabled" class="equivalent_unit"
+                                <input type="number" name="assignment_conditions[equivalent_unit][{{ $unit['id'] }}]" {{ ! isset($gamificationBadge->assignment_conditions['equivalent_unit'][$unit['id']]) ? 'disabled' : '' }} class="equivalent_unit"
                                        placeholder="چند واحد به ازای هر نشان" value="{{ $gamificationBadge->assignment_conditions['equivalent_unit'][$unit['id']] ?? '' }}">
                             </div>
                         @endforeach

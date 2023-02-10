@@ -10,7 +10,10 @@
             </div>
         </div>
         <div class="list-col sm fs-13 {{ $badge->is_active ? 'text-success' : 'text-danger' }}">{{ $badge->is_active ? 'فعال' : 'غیرفعال' }}</div>
-        <div class="list-col sm fs-13">{{ $badge->badge_group }}</div>
+        <div class="list-col sm fs-13 d-inline-block">
+            <span class="text-primary">{{ $badge->badge_group }}</span>
+            <span> - رتبه {{ $badge->order_in_group }}</span>
+        </div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-info" data-jsc="footer.footinfo"></span>
             <a href="{{ route('gamification.badge.edit', $badge->id) }}" class="row-icon btn-circle sm si-edit-3"></a>

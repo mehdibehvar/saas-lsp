@@ -23,7 +23,7 @@
                             </div>
                         </div>
                         <div class="col-4">
-                            <input type="number" name="order_in_group" class="text-center ltr" placeholder="اولویت"
+                            <input type="number" name="order_in_group" class="text-center ltr" placeholder="رتبه"
                                    value="{{ $gamificationBadge->order_in_group ?? '' }}">
                         </div>
                     </div>
@@ -50,7 +50,7 @@
                 </div>
                 <div class="col-sm-8 col-12">
                     <label>
-                        <input class="switch" type="checkbox" name="is_active">
+                        <input class="switch" type="checkbox" name="is_active" {{ $gamificationBadge->is_active ? 'checked' : '' }}>
                         وضعیت فعال / غیرفعال باشد
                     </label>
                 </div>
