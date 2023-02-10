@@ -2,7 +2,7 @@
 
 namespace App\Core\Term\Entities;
 
-use App\Core\Database\Factories\TermFactory;
+use App\Core\Term\Database\Factories\TermFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;

@@ -9,7 +9,7 @@ use App\Core\Mentor\Entities\Mentor;
 use App\Utilities\Lang;
 use App\Core\Access\Entities\Role;
 use App\Core\Access\Exceptions\Business\RoleApplicationException;
-use App\Core\Database\Factories\UserFactory;
+use App\Core\User\Database\Factories\UserFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Notifications\Notifiable;

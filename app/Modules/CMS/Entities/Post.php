@@ -2,6 +2,7 @@
 
 namespace App\Modules\CMS\Entities;
 
+use App\Modules\CMS\Database\factories\PostFactory;
 use App\Utilities\DateTime;
 use App\Utilities\Lang;
 use App\Utilities\StringUtility;
@@ -42,7 +43,7 @@ class Post extends Model
 
     protected static function newFactory()
     {
-        return \Modules\CMS\Database\factories\PostFactory::new();
+        return PostFactory::new();
     }
 
     public function terms()

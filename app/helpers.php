@@ -1,7 +1,7 @@
 <?php
 
 if (!function_exists('can')) {
-    function can(string|array $permission, \Core\User\Entities\User $user = null, string $guard = null): bool
+    function can(string|array $permission, \App\Core\User\Entities\User $user = null, string $guard = null): bool
     {
         if (!auth($guard)->check() and is_null($user)) {
             throw new InvalidArgumentException('User is not login');

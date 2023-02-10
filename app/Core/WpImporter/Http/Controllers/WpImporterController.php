@@ -27,9 +27,6 @@ class WpImporterController
         return WebResponse::appView('module.core.wp-importer.screen', compact('site', 'timelines'));
     }
 
-    /**
-     * @throws \Core\WpImporter\Exceptions\WpImporterException
-     */
     public function store(Request $request): RedirectResponse
     {
         $validator = SiteValidator::validateOrFail($request->all());
@@ -48,9 +45,6 @@ class WpImporterController
         return WebResponse::redirectSuccess('core.wp.importer', 'اطلاعات وبسایت وردپرسی شما با موفقیت دریافت شد.');
     }
 
-    /**
-     * @throws \Core\WpImporter\Exceptions\WpImporterException
-     */
     private function getSiteStats($siteUrl, $apiKey): array
     {
         $stats = [];

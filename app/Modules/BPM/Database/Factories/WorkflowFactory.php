@@ -11,7 +11,7 @@ class WorkflowFactory extends Factory
      *
      * @var string
      */
-    protected $model = \Modules\BPM\Entities\Workflow\Workflow::class;
+    protected $model = \App\Modules\BPM\Entities\Workflow\Workflow::class;
 
     /**
      * Define the model's default state.

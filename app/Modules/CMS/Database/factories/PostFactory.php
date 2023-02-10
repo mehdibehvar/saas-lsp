@@ -2,6 +2,7 @@
 
 namespace App\Modules\CMS\Database\factories;
 
+use App\Modules\CMS\Entities\Post;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
@@ -11,18 +12,8 @@ use App\Core\User\Entities\User;
 
 class PostFactory extends Factory
 {
-    /**
-     * The name of the factory's corresponding model.
-     *
-     * @var string
-     */
-    protected $model = \Modules\CMS\Entities\Post::class;
+    protected $model = Post::class;
 
-    /**
-     * Define the model's default state.
-     *
-     * @return array
-     */
     public function definition()
     {
         $faker_fa = \Faker\Factory::create('fa_IR');

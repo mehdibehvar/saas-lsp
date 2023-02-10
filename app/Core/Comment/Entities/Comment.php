@@ -2,7 +2,7 @@
 
 namespace App\Core\Comment\Entities;
 
-use App\Core\Database\Factories\CommentFactory;
+use App\Core\Comment\Database\Factories\CommentFactory;
 use App\Utilities\DateTime;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

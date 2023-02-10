@@ -19,7 +19,7 @@ class PersonaAnswers implements CastsAttributes
     }
 
     /**
-     * @throws \Core\Persona\Exceptions\PersonaExceptions
+     * @throws \App\Core\Persona\Exceptions\PersonaExceptions
      */
     public function set($model, $key, $value, $attributes)
     {

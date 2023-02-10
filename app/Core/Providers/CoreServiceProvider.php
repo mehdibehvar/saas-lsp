@@ -24,6 +24,17 @@ class CoreServiceProvider extends ServiceProvider
 
     public function boot()
     {
-        $this->loadMigrationsFrom(core_path('Database/Migrations'));
+        $this->loadMigrationsFrom(core_path('Access/Database/Migrations'));
+        $this->loadMigrationsFrom(core_path('ActionLog/Database/Migrations'));
+        $this->loadMigrationsFrom(core_path('Attachment/Database/Migrations'));
+        $this->loadMigrationsFrom(core_path('Comment/Database/Migrations'));
+        $this->loadMigrationsFrom(core_path('EntityCustomTypes/Database/Migrations'));
+        $this->loadMigrationsFrom(core_path('Mentor/Database/Migrations'));
+        $this->loadMigrationsFrom(core_path('NotificationTemplate/Database/Migrations'));
+        $this->loadMigrationsFrom(core_path('Persona/Database/Migrations'));
+        $this->loadMigrationsFrom(core_path('Shortlink/Database/Migrations'));
+        $this->loadMigrationsFrom(core_path('Term/Database/Migrations'));
+        $this->loadMigrationsFrom(core_path('User/Database/Migrations'));
+        $this->loadMigrationsFrom(core_path('WpImporter/Database/Migrations'));
     }
 }
