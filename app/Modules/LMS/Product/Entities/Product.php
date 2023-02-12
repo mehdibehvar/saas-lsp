@@ -6,11 +6,13 @@ use App\Core\General\Utilities\Lang;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
+use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -146,12 +148,12 @@ class Product extends Model
 
     public function isPurchasable(): bool
     {
-        return $this->status->isNot(ProductStatus::Draft);
+        return $this->status != ProductStatus::Draft;
     }
 
     public function isCompleted(): bool
     {
-        return $this->status->is(ProductStatus::Completed) || $this->status->is(ProductStatus::Archived);
+        return $this->status == ProductStatus::Completed || $this->status == ProductStatus::Archived;
     }
 
     public function isOnSale(): bool

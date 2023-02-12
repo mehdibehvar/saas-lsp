@@ -5,6 +5,7 @@ namespace App\Modules\LMS\Product\Entities;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\General\Utilities\Lang;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Entities\UserItem\UserItem;
 use App\Modules\LMS\Product\Entities\ProductItemGift;
@@ -160,11 +161,6 @@ class ProductItem extends Model
         $this->save();
     }
 
-    public function present(): \App\Modules\LMS\Entities\Product\ProductItemPresenter
-    {
-        return new \App\Modules\LMS\Entities\Product\ProductItemPresenter($this);
-    }
-
     public function scheduleFor(string $date): void
     {
         if ($this->type == ProductItemType::Video && empty($this->mainVideo())) {
@@ -208,6 +204,24 @@ class ProductItem extends Model
         }
 
         $this->attributes['payload'] = json_encode($giftsAsArray);
+    }
+
+    public function persianPublishDate(): string
+    {
+        if(!$this->published_at)
+        {
+            return 'نامشخص';
+        }
+        return Lang::toPersian($this->published_at,'%d %B %Y');
+    }
+
+    public function persianScheduleDate(): string
+    {
+        if(!$this->scheduled_for)
+        {
+            return 'نامشخص';
+        }
+        return Lang::toPersian($this->scheduled_for,'%d %B %Y');
     }
 
 

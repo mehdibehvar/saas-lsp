@@ -2,13 +2,12 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
-
-
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Validators\Attachment\CreateOrUpdateAttachmentValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;

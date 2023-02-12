@@ -2,9 +2,9 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
-
-
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Modules\LMS\Product\Validators\ProductItem\UpdateProductItemValidator;
@@ -149,6 +149,6 @@ class ProductItemController extends Controller
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
-        return JsonResponse::success(sprintf("زمان بندی برای %s انجام شد", $productItem->present()->persian_schedule_date()));
+        return JsonResponse::success(sprintf("زمان بندی برای %s انجام شد", $productItem->persianScheduleDate()));
     }
 }

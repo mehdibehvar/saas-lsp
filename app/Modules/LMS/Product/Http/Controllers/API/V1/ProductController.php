@@ -2,7 +2,6 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
-
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
 use App\Core\Mentor\Entities\Mentor;
@@ -126,7 +125,7 @@ class ProductController extends Controller
         foreach ($plans as $plan) {
             $type = ($plan->installment_count > 1) ? "اقساطی (" . Lang::toPersian($plan->installment_count) . " قسط)" : 'نقدی';
             $title = "$type: {$plan->product->title_short} " . Lang::toPersianPrice($plan->finalPrice);
-            if (\App\Modules\LMS\Http\Controllers\API\V1\str_contains($title, $keyword))
+            if (str_contains($title, $keyword))
                 $result[] = ['id' => $plan->id, 'name' => $title, 'text' => $title];
         }
 
