@@ -1,8 +1,8 @@
 <?php
 
-namespace Modules\BPM\Validators\Workflow;
+namespace App\Modules\BPM\Validators\Workflow;
 
-use Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class CreateWorkflowStateValidator extends EntityValidator
 {

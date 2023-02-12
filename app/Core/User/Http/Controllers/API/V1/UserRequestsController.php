@@ -1,12 +1,12 @@
 <?php
 
-namespace Core\User\Http\Controllers\API\V1;
+namespace App\Core\User\Http\Controllers\API\V1;
 
 use App\Core\User\Facades\UserService;
-use App\Utilities\Lang;
-use App\Utilities\ResponseFactory;
-use Core\User\Entities\User;
-use Core\User\Entities\UserRequest;
+use App\Core\General\Utilities\Lang;
+use App\Core\General\Utilities\ResponseFactory;
+use App\Core\User\Entities\User;
+use App\Core\User\Entities\UserRequest;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;

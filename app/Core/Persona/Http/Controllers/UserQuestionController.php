@@ -1,13 +1,13 @@
 <?php
 
-namespace Core\Persona\Http\Controllers;
+namespace App\Core\Persona\Http\Controllers;
 
-use App\Services\ResponseFactory\WebResponse;
-use Core\Persona\Entities\UserQuestion;
-use Core\Persona\Enums\UserQuestionCategory;
-use Core\Persona\Http\Filters\UserQuestionFilter;
-use Core\Persona\Utilities\UserQuestionUtility;
-use Core\Persona\Validators\UserQuestionValidator;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Persona\Entities\UserQuestion;
+use App\Core\Persona\Enums\UserQuestionCategory;
+use App\Core\Persona\Http\Filters\UserQuestionFilter;
+use App\Core\Persona\Utilities\UserQuestionUtility;
+use App\Core\Persona\Validators\UserQuestionValidator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 

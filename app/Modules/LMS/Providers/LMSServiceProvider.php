@@ -1,9 +1,8 @@
 <?php
 
-namespace Modules\LMS\Providers;
+namespace App\Modules\LMS\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Database\Eloquent\Factory;
 
 class LMSServiceProvider extends ServiceProvider
 {

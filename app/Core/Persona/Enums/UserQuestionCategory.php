@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Persona\Enums;
+namespace App\Core\Persona\Enums;
 
 enum UserQuestionCategory: string
 {

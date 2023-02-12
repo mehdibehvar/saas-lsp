@@ -2,10 +2,10 @@
 
 use App\Modules\Support\Http\Controllers\SupportReportController;
 use Illuminate\Support\Facades\Route;
-use Modules\Support\Entities\Reply;
-use Modules\Support\Entities\Topic;
-use Modules\Support\Http\Controllers\ReplyController;
-use Modules\Support\Http\Controllers\TopicController;
+use App\Modules\Support\Entities\Reply;
+use App\Modules\Support\Entities\Topic;
+use App\Modules\Support\Http\Controllers\ReplyController;
+use App\Modules\Support\Http\Controllers\TopicController;
 
 Route::prefix('app/support/topic')
     ->middleware('auth')

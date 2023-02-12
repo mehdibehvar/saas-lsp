@@ -2,8 +2,8 @@
 
 namespace App\Http\Middleware;
 
-use App\Services\ResponseFactory\JsonResponse;
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use Closure;
 
 class Authorize extends \Illuminate\Auth\Middleware\Authorize

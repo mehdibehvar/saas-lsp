@@ -1,12 +1,11 @@
 <?php
 
-namespace Core\Term\Http\Controllers;
+namespace App\Core\Term\Http\Controllers;
 
 use App\Core\Term\Validators\CreateTermValidator;
-use App\Services\ResponseFactory\WebResponse;
-use Core\Term\Entities\Term;
-use Core\Term\Enums\TermType;
-use Core\Term\Http\Filters\TermFilter;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Term\Entities\Term;
+use App\Core\Term\Http\Filters\TermFilter;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 

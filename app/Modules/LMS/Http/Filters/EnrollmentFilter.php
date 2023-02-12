@@ -1,11 +1,11 @@
 <?php
 
-namespace Modules\LMS\Http\Filters;
+namespace App\Modules\LMS\Http\Filters;
 
-use Core\Contracts\EntityFilter;
-use Core\User\Entities\User;
-use Modules\LMS\Entities\Enrollment\Enrollment;
-use Modules\LMS\Enums\EnrollmentType;
+use App\Core\General\Contracts\EntityFilter;
+use App\Core\User\Entities\User;
+use App\Modules\LMS\Entities\Enrollment\Enrollment;
+use App\Modules\LMS\Enums\EnrollmentType;
 
 class EnrollmentFilter extends EntityFilter
 {

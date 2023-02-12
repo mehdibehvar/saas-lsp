@@ -1,11 +1,11 @@
 <?php
 
-namespace Modules\Support\Http\Filters;
+namespace App\Modules\Support\Http\Filters;
 
-use Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Support\Entities\Topic;
-use Modules\Support\Enums\TopicStatus;
+use App\Modules\Support\Entities\Topic;
+use App\Modules\Support\Enums\TopicStatus;
 
 class TopicsFilter extends EntityFilter
 {

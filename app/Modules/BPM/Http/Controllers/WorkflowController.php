@@ -1,26 +1,26 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers;
+namespace App\Modules\BPM\Http\Controllers;
 
 use App\Core\Access\Facades\AccessService;
 use App\Core\NotificationTemplate\Entities\NotificationTemplate;
 use App\Core\User\Facades\UserService;
-use App\Services\ResponseFactory\JsonResponse;
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Entities\Workflow\WorkflowState;
-use Modules\BPM\Enums\ChartEntities;
-use Modules\BPM\Enums\ReportType;
-use Modules\BPM\Enums\WorkflowStateActionType;
-use Modules\BPM\Enums\WorkflowStateEventSendTo;
-use Modules\BPM\Enums\WorkflowStateEventType;
-use Modules\BPM\Enums\WorkflowStatePositionStatusType;
-use Modules\BPM\Http\Filters\WorkflowsFilter;
-use Modules\BPM\Validators\Workflow\VarValidator;
-use Modules\BPM\Validators\Workflow\CreateActionValidator;
-use Modules\BPM\Validators\Workflow\CreateWorkflowValidator;
+use App\Modules\BPM\Entities\Workflow\Workflow;
+use App\Modules\BPM\Entities\Workflow\WorkflowState;
+use App\Modules\BPM\Enums\ChartEntities;
+use App\Modules\BPM\Enums\ReportType;
+use App\Modules\BPM\Enums\WorkflowStateActionType;
+use App\Modules\BPM\Enums\WorkflowStateEventSendTo;
+use App\Modules\BPM\Enums\WorkflowStateEventType;
+use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use App\Modules\BPM\Http\Filters\WorkflowsFilter;
+use App\Modules\BPM\Validators\Workflow\VarValidator;
+use App\Modules\BPM\Validators\Workflow\CreateActionValidator;
+use App\Modules\BPM\Validators\Workflow\CreateWorkflowValidator;
 
 class WorkflowController extends Controller
 {

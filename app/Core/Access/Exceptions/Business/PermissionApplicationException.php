@@ -1,8 +1,8 @@
 <?php
 
-namespace Core\Access\Exceptions\Business;
+namespace App\Core\Access\Exceptions\Business;
 
-use Core\Contracts\Exceptions\BusinessException;
+use App\Core\General\Contracts\Exceptions\BusinessException;
 
 class PermissionApplicationException extends BusinessException
 {

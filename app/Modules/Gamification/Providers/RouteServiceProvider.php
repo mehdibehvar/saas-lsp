@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Gamification\Providers;
+namespace App\Modules\Gamification\Providers;
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;

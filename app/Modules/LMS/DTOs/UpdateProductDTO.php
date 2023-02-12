@@ -1,9 +1,8 @@
 <?php
 
-namespace Modules\LMS\DTOs;
+namespace App\Modules\LMS\DTOs;
 
 use Carbon\Carbon;
-use Illuminate\Http\Request;
 
 class UpdateProductDTO
 {

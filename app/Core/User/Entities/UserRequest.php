@@ -1,13 +1,12 @@
 <?php
 
-namespace Core\User\Entities;
+namespace App\Core\User\Entities;
 
+use App\Modules\LMS\Entities\Product\Product;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
-use Modules\User\Enums\UserRequestStatus;
-use Modules\User\Enums\UserRequestType;
 
 /**
  * @property-read  int id
@@ -21,7 +20,6 @@ use Modules\User\Enums\UserRequestType;
  * @property-read  int|null rate
  * @property-read  string|null response
  * @property-read  int responded_by
-
  * @property-read  Carbon responded_at
  * @property-read  Carbon expires_at
  * @property-read  Carbon updated_at
@@ -33,12 +31,12 @@ use Modules\User\Enums\UserRequestType;
  * @property-read  Product|null product
  * @property-read  PaymentPlan|null paymentPlan
  */
-
 class UserRequest extends Model
 {
     use HasFactory;
 
     protected $dates = ['expired_at', 'responded_at'];
+
     protected $casts = [
         'type' => UserRequestType::class,
         'status' => UserRequestStatus::class,
@@ -48,13 +46,14 @@ class UserRequest extends Model
     {
     }
 
-
-    public static function getPendingRequests(){
-        return UserRequest::where('status',UserRequestStatus::PENDING)->latest('created_at')->get();
+    public static function getPendingRequests()
+    {
+        return UserRequest::where('status', UserRequestStatus::PENDING)->latest('created_at')->get();
     }
 
-    public static function getNotPendingRequests(){
-        return UserRequest::where('status','!=',UserRequestStatus::PENDING)->latest('created_at')->get();
+    public static function getNotPendingRequests()
+    {
+        return UserRequest::where('status', '!=', UserRequestStatus::PENDING)->latest('created_at')->get();
     }
 
     public function user(): BelongsTo
@@ -77,7 +76,7 @@ class UserRequest extends Model
         return $this->belongsTo(PaymentPlan::class, 'payment_plan_id', 'ID');
     }
 
-    public static function new(UserRequestType $type,User $user,string $title = null,string $description = null): UserRequest
+    public static function new(UserRequestType $type, User $user, string $title = null, string $description = null): UserRequest
     {
         $userRequest = new self;
         $userRequest->type = $type;
@@ -85,33 +84,37 @@ class UserRequest extends Model
         $userRequest->title = $title;
         $userRequest->description = $description;
         $userRequest->status = UserRequestStatus::PENDING;
+
         return $userRequest;
     }
 
     public function setProduct(Product $product): self
     {
         $this->product_id = $product->id ?? null;
+
         return $this;
     }
 
-    public function setPaymentPlan(int $plan_id,Carbon $expire_date): self
+    public function setPaymentPlan(int $plan_id, Carbon $expire_date): self
     {
         $this->payment_plan_id = $plan_id;
         $this->expires_at = $expire_date;
+
         return $this;
     }
 
-    public function markAsAccepted(User $responder,string $response = null): self
+    public function markAsAccepted(User $responder, string $response = null): self
     {
         $this->status = UserRequestStatus::ACCEPTED;
         $this->response = $response;
         $this->responded_at = Carbon::now();
         $this->responder()->associate($responder);
         $this->causes('user_request.accepted', $this);
+
         return $this;
     }
 
-    public function markAsRejected(User $responder,string $response = null): self
+    public function markAsRejected(User $responder, string $response = null): self
     {
         if ($this->status->is(UserRequestStatus::PENDING)) {
             $this->response = $response;
@@ -120,9 +123,9 @@ class UserRequest extends Model
             $this->responder()->associate($responder);
             $this->causes('user_request.rejected', $this);
         }
+
         return $this;
     }
-
 
     public function isPending(): bool
     {

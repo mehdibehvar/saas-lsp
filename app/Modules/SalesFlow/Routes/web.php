@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\SalesFlow\Http\Controllers\SalesFlowController;
+use App\Modules\SalesFlow\Http\Controllers\SalesFlowController;
 
 
 Route::prefix('salesflow')->group(function () {

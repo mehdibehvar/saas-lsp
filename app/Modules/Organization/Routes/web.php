@@ -10,7 +10,3 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
-
-Route::prefix('organization')->group(function() {
-    Route::get('/', 'OrganizationController@index');
-});

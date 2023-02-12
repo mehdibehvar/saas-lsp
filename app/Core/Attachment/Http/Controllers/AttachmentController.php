@@ -1,12 +1,12 @@
 <?php
 
-namespace Core\Attachment\Http\Controllers;
+namespace App\Core\Attachment\Http\Controllers;
 
 use App\Core\Attachment\Validators\AttachmentValidator;
-use App\Services\ResponseFactory\JsonResponse;
-use App\Services\ResponseFactory\WebResponse;
-use Core\Attachment\Entities\Attachment;
-use Core\Attachment\Http\Filters\AttachmentFilter;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Http\Filters\AttachmentFilter;
 use Illuminate\Http\Request;
 
 class AttachmentController

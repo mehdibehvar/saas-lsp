@@ -28,7 +28,7 @@
                             <div class="input-group">
                                 <label>وضعیت مقاله</label>
                                 <select name="status">
-                                    @foreach(\Modules\CMS\Enums\PostStatus::cases() as $postStatus)
+                                    @foreach(\App\Modules\CMS\Enums\PostStatus::cases() as $postStatus)
                                         <option value="{{ $postStatus->value }}"
                                                 @if($postStatus->value == $post->status) selected="selected" @endif>{{ $postStatus->toPersian() }}</option>
                                     @endforeach
@@ -208,7 +208,7 @@
                                     <div class="input-group">
                                         <label>نوع صفحه</label>
                                         <select name="seo[og][type]">
-                                            @foreach(\Modules\CMS\Enums\PostType::cases() as $postType)
+                                            @foreach(\App\Modules\CMS\Enums\PostType::cases() as $postType)
                                                 <label>
                                                     <option value="{{ $postType }}"
                                                             @if($postType->value == ($post->seo['og']['type'] ?? '')) checked="checked" @endif>
@@ -414,7 +414,7 @@
                 <div class="row g-0">
                     <div class="col-4">
                         <span
-                            class="t-subtitle fw-700 text-primary">{{ \Modules\CMS\Enums\PostStatus::tryFrom($post->status)->toPersian() }}</span>
+                            class="t-subtitle fw-700 text-primary">{{ \App\Modules\CMS\Enums\PostStatus::tryFrom($post->status)->toPersian() }}</span>
                     </div>
                     <div class="col-8 me-auto text-start">
                         <span class="t-subtitle sm">
@@ -444,7 +444,7 @@
                         @csrf
                         <input type="hidden" name="id" value="{{ $post->id }}">
                         <div class="list hoverable-list p-sm">
-                            @foreach(\Modules\CMS\Enums\PostType::cases() as $postType)
+                            @foreach(\App\Modules\CMS\Enums\PostType::cases() as $postType)
                                 <label>
                                     <input type="radio" name="type" value="{{ $postType }}"
                                            @if($postType->value == $post->type) checked="checked" @endif>

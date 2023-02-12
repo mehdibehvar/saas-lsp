@@ -3,7 +3,7 @@
 namespace App\Modules\Gamification\Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Modules\Gamification\Entities\GamificationBadge;
+use App\Modules\Gamification\Entities\GamificationBadge;
 
 class BadgeTableSeeder extends Seeder
 {

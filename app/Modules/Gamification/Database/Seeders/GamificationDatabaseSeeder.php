@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Gamification\Database\Seeders;
+namespace App\Modules\Gamification\Database\Seeders;
 
 use App\Modules\Gamification\Database\Seeders\BadgeTableSeeder;
 use App\Modules\Gamification\Database\Seeders\GiftTableSeeder;

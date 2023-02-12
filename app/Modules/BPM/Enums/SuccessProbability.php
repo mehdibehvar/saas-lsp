@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Enums;
+namespace App\Modules\BPM\Enums;
 
 enum SuccessProbability
 {

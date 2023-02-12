@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Mentor\Enums;
+namespace App\Core\Mentor\Enums;
 
 enum Level: int
 {

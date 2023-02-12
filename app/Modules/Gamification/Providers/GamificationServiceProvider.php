@@ -1,11 +1,10 @@
 <?php
 
-namespace Modules\Gamification\Providers;
+namespace App\Modules\Gamification\Providers;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Database\Eloquent\Factory;
-use Modules\Gamification\View\SectionRoleSelector;
+use App\Modules\Gamification\View\SectionRoleSelector;
 
 class GamificationServiceProvider extends ServiceProvider
 {

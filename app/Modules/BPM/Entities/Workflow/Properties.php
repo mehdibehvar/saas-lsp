@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Entities\Workflow;
+namespace App\Modules\BPM\Entities\Workflow;
 
 final class Properties
 {

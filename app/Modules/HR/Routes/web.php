@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\HR\Http\Controllers\HRController;
+use App\Modules\HR\Http\Controllers\HRController;
 
 Route::prefix('hr')->group(function() {
     Route::get('/', [HRController::class, 'index']);

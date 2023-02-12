@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\LMS\Entities\Product;
+namespace App\Modules\LMS\Entities\Product;
 
-use Core\User\Entities\User;
-use Modules\LMS\Enums\ProductItemGiftType;
+use App\Core\User\Entities\User;
+use App\Modules\LMS\Enums\ProductItemGiftType;
 
 class ProductItemGift
 {

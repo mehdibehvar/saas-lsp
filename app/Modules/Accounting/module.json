@@ -5,7 +5,7 @@
     "keywords": [],
     "priority": 0,
     "providers": [
-        "Modules\\Accounting\\Providers\\AccountingServiceProvider"
+        "App\\Modules\\Accounting\\Providers\\AccountingServiceProvider"
     ],
     "files": []
 }

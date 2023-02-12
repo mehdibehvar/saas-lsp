@@ -1,16 +1,15 @@
 <?php
 
-namespace Modules\Gamification\Entities;
+namespace App\Modules\Gamification\Entities;
 
 use App\Modules\Gamification\Database\factories\GamificationGiftFactory;
 use App\Modules\Gamification\Enums\GiftAccessMode;
 use App\Modules\Gamification\Enums\GiftType;
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
-use Modules\Organization\Entities\Organization;
+use App\Modules\Organization\Entities\Organization;
 
 /**
  * @property-read int $id
@@ -25,8 +24,8 @@ use Modules\Organization\Entities\Organization;
  *
  * @property json $gift_meta
  *
- * @property Carbon $created_at
- * @property Carbon $updated_at
+ * @property Illuminate\Support\Carbon $created_at
+ * @property Illuminate\Support\Carbon $updated_at
  *
  * @property-read Organization $organization
  * @property-read User $creator

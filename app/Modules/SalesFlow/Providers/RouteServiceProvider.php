@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\SalesFlow\Providers;
+namespace App\Modules\SalesFlow\Providers;
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;

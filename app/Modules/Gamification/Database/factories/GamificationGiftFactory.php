@@ -6,7 +6,7 @@ use App\Modules\Gamification\Enums\GiftAccessMode;
 use App\Modules\Gamification\Enums\GiftType;
 use http\Client\Curl\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\Organization\Entities\Organization;
+use App\Modules\Organization\Entities\Organization;
 
 class GamificationGiftFactory extends Factory
 {

@@ -1,7 +1,8 @@
 <?php
 
-namespace Core\Mentor\Events;
+namespace App\Core\Mentor\Events;
 
+use App\Core\User\Entities\User;
 use Illuminate\Queue\SerializesModels;
 
 class MentorAssigned

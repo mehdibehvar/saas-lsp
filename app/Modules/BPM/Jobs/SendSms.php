@@ -1,15 +1,14 @@
 <?php
 
-namespace Modules\BPM\Jobs;
+namespace App\Modules\BPM\Jobs;
 
 use App\Services\Notification\Facades\NotificationService;
-use App\Services\Notification\NotificationServiceType;
-use Core\User\Entities\User;
+use App\Core\General\Services\Notification\NotificationServiceType;
+use App\Core\User\Entities\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 
 //implements ShouldQueue

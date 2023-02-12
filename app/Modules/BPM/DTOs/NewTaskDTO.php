@@ -1,11 +1,11 @@
 <?php
 
-namespace Modules\BPM\DTOs;
+namespace App\Modules\BPM\DTOs;
 
-use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Entities\Workflow\WorkflowState;
-use Modules\BPM\Enums\Source;
-use Modules\User\Entities\User;
+use App\Modules\BPM\Entities\Workflow\Workflow;
+use App\Modules\BPM\Entities\Workflow\WorkflowState;
+use App\Modules\BPM\Enums\Source;
+use App\Core\User\Entities\User;
 
 class NewTaskDTO
 {

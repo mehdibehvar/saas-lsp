@@ -1,11 +1,4 @@
 <?php return array (
-  '7learn/core' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Core\\Providers\\CoreServiceProvider',
-    ),
-  ),
   'barryvdh/laravel-debugbar' => 
   array (
     'providers' => 

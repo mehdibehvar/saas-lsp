@@ -1,10 +1,9 @@
 <?php
 
-namespace Modules\Gamification\Entities;
+namespace App\Modules\Gamification\Entities;
 
 use App\Modules\Gamification\Database\factories\GamificationUserBadgeFactory;
-use Carbon\Carbon;
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,8 +13,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $user_id
  * @property int $badge_id
  *
- * @property Carbon $created_at
- * @property Carbon $updated_at
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
  *
  * @property-read  GamificationBadge $badge
  * @property-read  User $user

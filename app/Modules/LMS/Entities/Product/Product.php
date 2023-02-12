@@ -1,23 +1,24 @@
 <?php
 
-namespace Modules\LMS\Entities\Product;
+namespace App\Modules\LMS\Entities\Product;
 
+use App\Core\Term\Entities\Term;
 use App\Core\User\Facades\UserService;
-use App\Utilities\Lang;
-use Core\User\Entities\User;
+use App\Core\General\Utilities\Lang;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use Illuminate\Support\Carbon;
-use Modules\LMS\DTOs\UpdateProductDTO;
-use Modules\LMS\Entities\Enrollment\Enrollment;
-use Modules\LMS\Enums\ProductAccessType;
-use Modules\LMS\Enums\ProductItemType;
-use Modules\LMS\Enums\ProductStatus;
-use Modules\LMS\Enums\ProductType;
-use Modules\LMS\Exceptions\Business\ProductApplicationException;
+use App\Modules\LMS\DTOs\UpdateProductDTO;
+use App\Modules\LMS\Entities\Enrollment\Enrollment;
+use App\Modules\LMS\Enums\ProductAccessType;
+use App\Modules\LMS\Enums\ProductItemType;
+use App\Modules\LMS\Enums\ProductStatus;
+use App\Modules\LMS\Enums\ProductType;
+use App\Modules\LMS\Exceptions\Business\ProductApplicationException;
 
 /**
  * @property int id

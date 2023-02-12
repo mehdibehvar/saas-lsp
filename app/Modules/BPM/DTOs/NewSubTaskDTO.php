@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\BPM\DTOs;
+namespace App\Modules\BPM\DTOs;
 
 use Illuminate\Support\Carbon;
-use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Enums\EntranceChannelType;
+use App\Modules\BPM\Entities\Workflow\Workflow;
+use App\Modules\BPM\Enums\EntranceChannelType;
 
 class NewSubTaskDTO
 {

@@ -1,9 +1,8 @@
 <?php
 
-namespace Modules\BPM\Validators\Tasks;
+namespace App\Modules\BPM\Validators\Tasks;
 
-use Illuminate\Support\Facades\Validator;
-use Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class TransferTasksValidator extends EntityValidator
 {

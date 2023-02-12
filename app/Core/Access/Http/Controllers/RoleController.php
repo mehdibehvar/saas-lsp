@@ -1,13 +1,13 @@
 <?php
 
-namespace Core\Access\Http\Controllers;
+namespace App\Core\Access\Http\Controllers;
 
-use App\Services\ResponseFactory\JsonResponse;
-use Core\Access\Entities\Permission;
-use Core\Access\Exceptions\Business\PermissionApplicationException;
-use Core\Access\Http\Filters\RolesFilter;
-use Core\Access\Entities\Role;
-use Core\Access\Validators\UpdateRolePermissionValidator;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\Access\Entities\Permission;
+use App\Core\Access\Exceptions\Business\PermissionApplicationException;
+use App\Core\Access\Http\Filters\RolesFilter;
+use App\Core\Access\Entities\Role;
+use App\Core\Access\Validators\UpdateRolePermissionValidator;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 

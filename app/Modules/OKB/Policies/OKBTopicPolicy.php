@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\OKB\Policies;
+namespace App\Modules\OKB\Policies;
 
-use App\Services\ResponseFactory\AccessResponse;
-use Core\User\Entities\User;
-use Modules\OKB\Entities\OKBTopic;
+use App\Core\General\Services\ResponseFactory\AccessResponse;
+use App\Core\User\Entities\User;
+use App\Modules\OKB\Entities\OKBTopic;
 
 // TODO: develop TopicPolicy.
 class OKBTopicPolicy

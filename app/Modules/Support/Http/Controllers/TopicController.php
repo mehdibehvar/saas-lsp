@@ -1,19 +1,19 @@
 <?php
 
-namespace Modules\Support\Http\Controllers;
+namespace App\Modules\Support\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
-use App\Services\Like\StoreLike;
-use App\Services\ResponseFactory\WebResponse;
-use Core\Attachment\Entities\Attachment;
+use App\Core\General\Services\Like\StoreLike;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Attachment\Entities\Attachment;
 use Illuminate\Http\Request;
-use Modules\Support\Entities\Topic;
-use Modules\Support\Enums\TopicSection;
-use Modules\Support\Enums\TopicStatus;
-use Modules\Support\Events\TopicStored;
-use Modules\Support\Http\Filters\TopicsFilter;
-use Modules\Support\Validators\TopicValidator;
-use App\Services\ResponseFactory\JsonResponse;
+use App\Modules\Support\Entities\Topic;
+use App\Modules\Support\Enums\TopicSection;
+use App\Modules\Support\Enums\TopicStatus;
+use App\Modules\Support\Events\TopicStored;
+use App\Modules\Support\Http\Filters\TopicsFilter;
+use App\Modules\Support\Validators\TopicValidator;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 
 class TopicController
 {

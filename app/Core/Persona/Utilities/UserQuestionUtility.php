@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Persona\Utilities;
+namespace App\Core\Persona\Utilities;
 
 class UserQuestionUtility
 {

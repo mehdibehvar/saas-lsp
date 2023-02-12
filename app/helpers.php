@@ -1,7 +1,7 @@
 <?php
 
 if (!function_exists('can')) {
-    function can(string|array $permission, \Core\User\Entities\User $user = null, string $guard = null): bool
+    function can(string|array $permission, \App\Core\User\Entities\User $user = null, string $guard = null): bool
     {
         if (!auth($guard)->check() and is_null($user)) {
             throw new InvalidArgumentException('User is not login');
@@ -69,7 +69,7 @@ if (!function_exists('app_url')) {
 if (!function_exists('generateStorageJWTToken')) {
     function generateStorageJWTToken($userId)
     {
-        return \App\Services\Jwt\Jwt::generate($userId, config('filesystems.jwt_secret'));
+        return \App\Core\General\Services\Jwt\Jwt::generate($userId, config('filesystems.jwt_secret'));
     }
 }
 

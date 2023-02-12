@@ -1,12 +1,12 @@
 <?php
 
-namespace Modules\Support\Listeners;
+namespace App\Modules\Support\Listeners;
 
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Carbon;
-use Modules\Support\Entities\Topic;
-use Modules\Support\Enums\TopicSection;
-use Modules\Support\Enums\TopicStatus;
+use App\Modules\Support\Entities\Topic;
+use App\Modules\Support\Enums\TopicSection;
+use App\Modules\Support\Enums\TopicStatus;
 
 class CloseOldTopics
 {

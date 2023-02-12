@@ -19,7 +19,7 @@
             </div>
             <form class="content ajax-form" method="post" action="">
                 @csrf
-                <input type="hidden" name="category" value="{{ \Core\Persona\Enums\UserQuestionCategory::PERSONA->value }}">
+                <input type="hidden" name="category" value="{{ \App\Core\Persona\Enums\UserQuestionCategory::PERSONA->value }}">
                 <input type="hidden" name="is_descriptive" value="{{ ! isset($question) || ! $question->is_descriptive ? 0 : 1  }}">
 
                 <div class="row padding-x pt-lg-5 justify-content-center">

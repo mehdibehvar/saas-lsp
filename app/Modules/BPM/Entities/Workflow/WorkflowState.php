@@ -1,13 +1,12 @@
 <?php
 
-namespace Modules\BPM\Entities\Workflow;
+namespace App\Modules\BPM\Entities\Workflow;
 
-use App\Utilities\Lang;
+use App\Core\General\Utilities\Lang;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Support\Carbon;
-use Modules\BPM\Database\Factories\WorkflowStateFactory;
-use Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use App\Modules\BPM\Database\Factories\WorkflowStateFactory;
+use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
 
 /**
  * @property-read int $id
@@ -19,8 +18,8 @@ use Modules\BPM\Enums\WorkflowStatePositionStatusType;
  * @property-read string $css_classes
  * @property-read int position_status
  * @property-read int $timeout
- * @property-read Carbon created_at
- * @property-read Carbon updated_at
+ * @property-read \Illuminate\Support\Carbon created_at
+ * @property-read \Illuminate\Support\Carbon updated_at
  * @property-read Actions actions
  * */
 class WorkflowState extends Model

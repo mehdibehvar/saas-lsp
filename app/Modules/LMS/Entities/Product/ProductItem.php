@@ -1,22 +1,24 @@
 <?php
 
-namespace Modules\LMS\Entities\Product;
+namespace App\Modules\LMS\Entities\Product;
 
+use App\Modules\LMS\Entities\Review\Review;
+use App\Modules\Support\Entities\Topic;
+use App\Modules\LMS\Entities\Note\Note;
 use App\Core\User\Facades\UserService;
-use Core\Attachment\Entities\Attachment;
-use Core\Attachment\Enums\AttachmentType;
-use Core\Attachment\Traits\HasAttachment;
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Enums\AttachmentType;
+use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
-use Modules\LMS\Entities\UserItem\UserItem;
-use Modules\LMS\Enums\ProductItemType;
-use Modules\LMS\Exceptions\Business\ProductItemApplicationException;
+use App\Modules\LMS\Entities\UserItem\UserItem;
+use App\Modules\LMS\Enums\ProductItemType;
+use App\Modules\LMS\Exceptions\Business\ProductItemApplicationException;
 
 /**
  * @property int id

@@ -2,8 +2,7 @@
 
 namespace App\Core\User\Facades;
 
-use Core\User\Entities\User;
-use Illuminate\Contracts\Auth\Authenticatable;
+use App\Core\User\Entities\User;
 use Illuminate\Support\Facades\Facade;
 
 /**
@@ -17,7 +16,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static findByMobileAndEmail(string $mobile, string $email): ?User
  * @method static find(int $id): ?User
  *
- * @see \App\Services\User\UserService
+ * @see \App\Core\General\Services\User\UserService
  */
 class UserService extends Facade
 {

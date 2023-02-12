@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\LMS\Http\Filters;
+namespace App\Modules\LMS\Http\Filters;
 
-use Core\Contracts\EntityFilter;
-use Modules\LMS\Entities\Product\ProductItem;
-use Modules\LMS\Enums\ProductItemType;
+use App\Core\General\Contracts\EntityFilter;
+use App\Modules\LMS\Entities\Product\ProductItem;
+use App\Modules\LMS\Enums\ProductItemType;
 
 class ChaptersFilter extends EntityFilter
 {

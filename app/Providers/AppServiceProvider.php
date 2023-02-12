@@ -2,8 +2,7 @@
 
 namespace App\Providers;
 
-use App\Services\Authentication\CustomRequestValidation;
-use Illuminate\Support\Facades\Blade;
+use App\Core\General\Services\Authentication\CustomRequestValidation;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider

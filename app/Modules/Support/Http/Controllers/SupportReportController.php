@@ -2,17 +2,16 @@
 
 namespace App\Modules\Support\Http\Controllers;
 
-use App\Services\ResponseFactory\JsonResponse;
-use App\Services\ResponseFactory\WebResponse;
-use App\Services\TopicReporter\TopicReporter;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use Carbon\Carbon;
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
-use Modules\Support\Entities\Reply;
-use Modules\Support\Entities\Topic;
-use Modules\Support\Enums\TopicStatus;
+use App\Modules\Support\Entities\Reply;
+use App\Modules\Support\Entities\Topic;
+use App\Modules\Support\Enums\TopicStatus;
 
 class SupportReportController
 {

@@ -2,7 +2,7 @@
 
 namespace App\Modules\OKB\Http\Controllers;
 
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 
 class OKBSettingsController
 {

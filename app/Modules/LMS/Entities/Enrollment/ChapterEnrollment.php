@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\LMS\Entities\Enrollment;
+namespace App\Modules\LMS\Entities\Enrollment;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\LMS\Entities\Product\ProductItem;
+use App\Modules\LMS\Entities\Product\ProductItem;
 
 class ChapterEnrollment extends Model
 {

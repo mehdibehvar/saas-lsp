@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\LMS\Validators\Review;
+namespace App\Modules\LMS\Validators\Review;
 
-use Core\Contracts\EntityValidator;
-use Modules\LMS\Entities\Enrollment\Enrollment;
+use App\Core\General\Contracts\EntityValidator;
+use App\Modules\LMS\Entities\Enrollment\Enrollment;
 
 class CreateNewReviewValidator extends EntityValidator
 {

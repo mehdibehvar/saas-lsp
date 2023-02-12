@@ -5,7 +5,7 @@
     "keywords": [],
     "priority": 0,
     "providers": [
-        "Modules\\Support\\Providers\\SupportServiceProvider"
+        "App\\Modules\\Support\\Providers\\SupportServiceProvider"
     ],
     "files": []
 }

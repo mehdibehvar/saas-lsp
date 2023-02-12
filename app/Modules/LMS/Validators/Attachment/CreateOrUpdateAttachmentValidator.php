@@ -1,8 +1,8 @@
 <?php
 
-namespace Modules\LMS\Validators\Attachment;
+namespace App\Modules\LMS\Validators\Attachment;
 
-use Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class CreateOrUpdateAttachmentValidator extends EntityValidator
 {

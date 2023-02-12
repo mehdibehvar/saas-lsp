@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\BPM\Database\Seeders;
+namespace App\Modules\BPM\Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Modules\BPM\Entities\Task;
+use App\Modules\BPM\Entities\Task;
 
 class TaskTableSeeder extends Seeder
 {

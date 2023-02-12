@@ -186,6 +186,7 @@ return [
          * Package Service Providers...
          */
         Laravel\Socialite\SocialiteServiceProvider::class,
+        App\Core\Providers\CoreServiceProvider::class,
 
         /*
          * Application Service Providers...

@@ -1,9 +1,8 @@
 <?php
 
-namespace Modules\Marketing\Providers;
+namespace App\Modules\Marketing\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Database\Eloquent\Factory;
 
 class MarketingServiceProvider extends ServiceProvider
 {

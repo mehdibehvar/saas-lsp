@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Support\Listeners;
+namespace App\Modules\Support\Listeners;
 
 class TestRunAtSomeHours
 {

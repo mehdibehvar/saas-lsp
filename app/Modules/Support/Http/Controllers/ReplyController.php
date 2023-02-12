@@ -1,16 +1,16 @@
 <?php
 
-namespace Modules\Support\Http\Controllers;
+namespace App\Modules\Support\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
-use App\Services\Like\StoreLike;
-use App\Services\ResponseFactory\JsonResponse;
-use App\Services\ResponseFactory\WebResponse;
-use Core\Attachment\Entities\Attachment;
+use App\Core\General\Services\Like\StoreLike;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Attachment\Entities\Attachment;
 use Illuminate\Http\Request;
-use Modules\Support\Entities\Reply;
-use Modules\Support\Entities\Topic;
-use Modules\Support\Validators\ReplyValidator;
+use App\Modules\Support\Entities\Reply;
+use App\Modules\Support\Entities\Topic;
+use App\Modules\Support\Validators\ReplyValidator;
 
 class ReplyController
 {

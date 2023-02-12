@@ -1,12 +1,11 @@
 <?php
 
-namespace Modules\OKB\Policies;
+namespace App\Modules\OKB\Policies;
 
-use App\Services\ResponseFactory\AccessResponse;
-use Core\User\Entities\User;
-use Modules\OKB\Entities\OKBReply;
-use Modules\Support\Entities\Reply;
-use Modules\OKB\Entities\OKBTopic;
+use App\Core\General\Services\ResponseFactory\AccessResponse;
+use App\Core\User\Entities\User;
+use App\Modules\OKB\Entities\OKBReply;
+use App\Modules\OKB\Entities\OKBTopic;
 
 // TODO: develop ReplyPolicy.
 class OKBReplyPolicy

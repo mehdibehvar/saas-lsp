@@ -5,7 +5,7 @@ namespace App\Modules\Gamification\Database\Seeders;
 use App\Modules\Gamification\Enums\GiftAccessMode;
 use App\Modules\Gamification\Enums\GiftType;
 use Illuminate\Database\Seeder;
-use Modules\Gamification\Entities\GamificationGift;
+use App\Modules\Gamification\Entities\GamificationGift;
 
 class GiftTableSeeder extends Seeder
 {

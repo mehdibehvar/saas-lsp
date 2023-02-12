@@ -1,8 +1,8 @@
 <?php
 
-namespace Core\User\Entities\ValueObjects;
+namespace App\Core\User\Entities\ValueObjects;
 
-use Core\Persona\Entities\UserQuestion;
+use App\Core\Persona\Entities\UserQuestion;
 
 class UserAnswers
 {

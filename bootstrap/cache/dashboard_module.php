@@ -1,11 +1,11 @@
 <?php return array (
   'providers' => 
   array (
-    0 => 'Modules\\Dashboard\\Providers\\DashboardServiceProvider',
+    0 => 'App\\Modules\\Dashboard\\Providers\\DashboardServiceProvider',
   ),
   'eager' => 
   array (
-    0 => 'Modules\\Dashboard\\Providers\\DashboardServiceProvider',
+    0 => 'App\\Modules\\Dashboard\\Providers\\DashboardServiceProvider',
   ),
   'deferred' => 
   array (

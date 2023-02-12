@@ -2,15 +2,15 @@
 
 namespace App\Modules\OKB\Http\Controllers;
 
-use App\Core\EntityCustomTypes\Entities\EntityCustomType;
-use App\Services\ResponseFactory\JsonResponse;
-use App\Services\ResponseFactory\WebResponse;
+use App\Core\EntityCustomType\Entities\EntityCustomType;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use Carbon\Carbon;
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
-use Modules\OKB\Entities\OKBTopic;
+use App\Modules\OKB\Entities\OKBTopic;
 
 class OKBReportController
 {

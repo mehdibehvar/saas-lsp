@@ -1,16 +1,13 @@
 <?php
 
-namespace Core\Comment\Http\Controllers;
+namespace App\Core\Comment\Http\Controllers;
 
-use App\Services\ResponseFactory\WebResponse;
-use Core\Comment\Entities\Comment;
-use Core\Comment\Enums\CommentStatus;
-use Core\Comment\Http\Filters\CommentFilter;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Comment\Entities\Comment;
+use App\Core\Comment\Http\Filters\CommentFilter;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Facades\DB;
-use Modules\CMS\Entities\Post;
 
 class CommentController extends Controller
 {

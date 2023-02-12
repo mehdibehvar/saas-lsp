@@ -1,9 +1,8 @@
 <?php
 
-namespace Modules\CMS\Providers;
+namespace App\Modules\CMS\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Database\Eloquent\Factory;
 
 class CMSServiceProvider extends ServiceProvider
 {

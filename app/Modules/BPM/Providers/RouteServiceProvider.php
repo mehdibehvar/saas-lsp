@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Providers;
+namespace App\Modules\BPM\Providers;
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;

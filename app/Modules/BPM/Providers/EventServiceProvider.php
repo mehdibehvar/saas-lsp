@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\BPM\Providers;
+namespace App\Modules\BPM\Providers;
 
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
-use Modules\BPM\Events\WonTask;
-use Modules\BPM\Listeners\CheckTasksIfWon;
+use App\Modules\BPM\Events\WonTask;
+use App\Modules\BPM\Listeners\CheckTasksIfWon;
 
 class EventServiceProvider extends ServiceProvider
 {

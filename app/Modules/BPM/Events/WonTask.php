@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Events;
+namespace App\Modules\BPM\Events;
 
 use Illuminate\Queue\SerializesModels;
 
