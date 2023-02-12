@@ -31,7 +31,7 @@ Route::prefix('gamification/unit')
             ->name('assignmentConditions');
 
         Route::post('{gamificationUnit}/assignment-conditions', [GamificationUnitController::class, 'storeAssignmentConditions'])
-            ->name('assignmentConditions');
+            ->name('storeAssignmentConditions');
     });
 
 Route::prefix('gamification/badge')

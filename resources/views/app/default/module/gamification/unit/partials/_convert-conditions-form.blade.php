@@ -2,7 +2,7 @@
     <div class="row padding-x pt-lg-5 justify-content-center">
         <div class="col-xl-11">
             <div class="row mt-2 mb-3 align-items-center">
-                <div class="col-12 col-lg-6">
+                <div class="col-lg-6 col-12">
                     <div class="input-group">
                         <label>قابل تبدیل و برداشت توسط کاربر</label>
                         <select name="convert_conditions[can_convert]" id="can_convert">
