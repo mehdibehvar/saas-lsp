@@ -1,12 +1,12 @@
 <?php
 
-namespace Modules\OKB\Providers;
+namespace App\Modules\OKB\Providers;
 
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider;
-use Modules\OKB\Entities\OKBReply;
-use Modules\OKB\Entities\OKBTopic;
-use Modules\OKB\Policies\OKBReplyPolicy;
-use Modules\OKB\Policies\OKBTopicPolicy;
+use App\Modules\OKB\Entities\OKBReply;
+use App\Modules\OKB\Entities\OKBTopic;
+use App\Modules\OKB\Policies\OKBReplyPolicy;
+use App\Modules\OKB\Policies\OKBTopicPolicy;
 
 class OKBPoliciesServiceProvider extends AuthServiceProvider
 {

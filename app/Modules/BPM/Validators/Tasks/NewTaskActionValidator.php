@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\BPM\Validators\Tasks;
+namespace App\Modules\BPM\Validators\Tasks;
 
 use Illuminate\Support\Carbon;
-use Modules\BPM\Enums\EntranceChannelType;
-use Core\Contracts\EntityValidator;
+use App\Modules\BPM\Enums\EntranceChannelType;
+use App\Core\General\Contracts\EntityValidator;
 
 class NewTaskActionValidator extends EntityValidator
 {

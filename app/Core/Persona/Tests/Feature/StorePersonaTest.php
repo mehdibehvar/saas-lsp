@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Persona\Tests\Feature;
+namespace App\Core\Persona\Tests\Feature;
 
 use Tests\TestCase;
 

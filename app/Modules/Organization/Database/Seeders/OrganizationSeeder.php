@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\Organization\Database\Seeders;
+namespace App\Modules\Organization\Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Modules\Organization\Entities\Organization;
+use App\Modules\Organization\Entities\Organization;
 
 class OrganizationSeeder extends Seeder
 {

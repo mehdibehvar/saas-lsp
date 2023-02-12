@@ -1,8 +1,8 @@
 <?php
 
-namespace Modules\Support\Listeners;
+namespace App\Modules\Support\Listeners;
 
-use Modules\Support\Events\TopicVerified;
+use App\Modules\Support\Events\TopicVerified;
 
 final class SendReplyVerifiedNotifications
 {

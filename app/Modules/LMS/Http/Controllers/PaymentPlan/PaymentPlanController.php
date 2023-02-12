@@ -1,11 +1,12 @@
 <?php
 
-namespace Modules\LMS\Http\Controllers\PaymentPlan;
+namespace App\Modules\LMS\Http\Controllers\PaymentPlan;
 
+use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\LMS\Entities\Product\Product;
-use Modules\LMS\Exceptions\Business\ProductApplicationException;
+use App\Modules\LMS\Entities\Product\Product;
+use App\Modules\LMS\Exceptions\Business\ProductApplicationException;
 
 class PaymentPlanController extends Controller
 {

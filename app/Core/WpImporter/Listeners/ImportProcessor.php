@@ -2,26 +2,26 @@
 
 namespace App\Core\WpImporter\Listeners;
 
-use Core\Comment\Entities\Comment;
-use Core\Comment\Enums\CommentStatus;
-use Core\Term\Entities\Term;
-use Core\Term\Enums\TermType;
-use Core\User\Entities\User;
-use Core\WpImporter\Contracts\WPApi;
-use Core\WpImporter\Entities\ImportLog;
-use Core\WpImporter\Entities\ImportSite;
-use Core\WpImporter\Repositories\Categories;
-use Core\WpImporter\Repositories\Comments;
-use Core\WpImporter\Repositories\Posts;
-use Core\WpImporter\Repositories\Tags;
-use Core\WpImporter\Repositories\Users;
+use App\Core\Comment\Entities\Comment;
+use App\Core\Comment\Enums\CommentStatus;
+use App\Core\Term\Entities\Term;
+use App\Core\Term\Enums\TermType;
+use App\Core\User\Entities\User;
+use App\Core\WpImporter\Contracts\WPApi;
+use App\Core\WpImporter\Entities\ImportLog;
+use App\Core\WpImporter\Entities\ImportSite;
+use App\Core\WpImporter\Repositories\Categories;
+use App\Core\WpImporter\Repositories\Comments;
+use App\Core\WpImporter\Repositories\Posts;
+use App\Core\WpImporter\Repositories\Tags;
+use App\Core\WpImporter\Repositories\Users;
 use Exception;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Bus\Dispatchable;
-use Modules\CMS\Entities\Post;
-use Modules\CMS\Enums\PostType;
+use App\Modules\CMS\Entities\Post;
+use App\Modules\CMS\Enums\PostType;
 
 class ImportProcessor implements ShouldQueue
 {

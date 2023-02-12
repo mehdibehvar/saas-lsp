@@ -1,11 +1,10 @@
 <?php
 
-namespace Modules\CMS\Validators;
+namespace App\Modules\CMS\Validators;
 
-use Core\Contracts\EntityValidator;
-use Core\Term\Enums\TermType;
+use App\Core\General\Contracts\EntityValidator;
 use Illuminate\Validation\Rule;
-use Modules\CMS\Enums\PostType;
+use App\Modules\CMS\Enums\PostType;
 
 class CreatePostValidator extends EntityValidator
 {

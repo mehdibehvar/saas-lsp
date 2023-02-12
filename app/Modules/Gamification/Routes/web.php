@@ -2,8 +2,8 @@
 
 use App\Modules\Gamification\Http\Controllers\GamificationBadgeController;
 use Illuminate\Support\Facades\Route;
-use Modules\Gamification\Http\Controllers\GamificationGiftController;
-use Modules\Gamification\Http\Controllers\GamificationUnitController;
+use App\Modules\Gamification\Http\Controllers\GamificationGiftController;
+use App\Modules\Gamification\Http\Controllers\GamificationUnitController;
 
 Route::prefix('gamification/unit')
     ->name('gamification.unit.')

@@ -1,7 +1,10 @@
 <?php
 
-namespace Modules\LMS\Http\Controllers\Product;
+namespace App\Modules\LMS\Http\Controllers\Product;
 
+use App\Modules\LMS\Entities\Enrollment\Enrollment;
+use App\Modules\LMS\Entities\Product\ProductItem;
+use App\Core\Attachment\Enums\AttachmentType;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 

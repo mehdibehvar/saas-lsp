@@ -1,15 +1,14 @@
 <?php
 
-namespace Modules\LMS\Http\Controllers\API\V1;
+namespace App\Modules\LMS\Http\Controllers\API\V1;
 
-use App\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\LMS\Entities\Enrollment\Enrollment;
-use Modules\LMS\Entities\Product\ProductItem;
-use Modules\LMS\Validators\ProductItem\UpdateProductItemValidator;
-use OpenApi\Annotations as OA;
+use App\Modules\LMS\Entities\Enrollment\Enrollment;
+use App\Modules\LMS\Entities\Product\ProductItem;
+use App\Modules\LMS\Validators\ProductItem\UpdateProductItemValidator;
 
 /**
  * @OA\Info(

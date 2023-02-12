@@ -1,13 +1,13 @@
 <?php
 
-namespace Modules\BPM\DTOs;
+namespace App\Modules\BPM\DTOs;
 
 use App\Core\User\Facades\UserService;
-use Core\User\Entities\User;
-use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Enums\TaskPriority;
-use Modules\LMS\Entities\Product;
-use Modules\LMS\Facades\ProductService;
+use App\Core\User\Entities\User;
+use App\Modules\BPM\Entities\Workflow\Workflow;
+use App\Modules\BPM\Enums\TaskPriority;
+use App\Modules\LMS\Entities\Product;
+use App\Modules\LMS\Facades\ProductService;
 
 class NewWorkflowLinkDTO
 {

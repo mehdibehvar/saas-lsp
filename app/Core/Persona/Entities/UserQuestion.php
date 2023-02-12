@@ -1,9 +1,9 @@
 <?php
 
-namespace Core\Persona\Entities;
+namespace App\Core\Persona\Entities;
 
-use Core\Persona\Entities\Casts\QuestionOptions;
-use Core\Persona\Enums\UserQuestionCategory;
+use App\Core\Persona\Entities\Casts\QuestionOptions;
+use App\Core\Persona\Enums\UserQuestionCategory;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 

@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Support\Events;
+namespace App\Modules\Support\Events;
 
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Queue\SerializesModels;
-use Modules\Support\Entities\Topic;
+use App\Modules\Support\Entities\Topic;
 
 class TopicStored
 {

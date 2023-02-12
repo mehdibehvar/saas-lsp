@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\Services\ReportGenerator;
+namespace App\Modules\BPM\Services\ReportGenerator;
 
 class FieldExtractor
 {

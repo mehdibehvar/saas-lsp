@@ -1,13 +1,13 @@
 <?php
 
-namespace Modules\LMS\Validators\Product;
+namespace App\Modules\LMS\Validators\Product;
 
 use Carbon\Carbon;
-use Core\Contracts\EntityValidator;
-use Modules\LMS\DTOs\UpdateProductDTO;
-use Modules\LMS\Enums\ProductAccessType;
-use Modules\LMS\Enums\ProductStatus;
-use Modules\LMS\Enums\ProductType;
+use App\Core\General\Contracts\EntityValidator;
+use App\Modules\LMS\DTOs\UpdateProductDTO;
+use App\Modules\LMS\Enums\ProductAccessType;
+use App\Modules\LMS\Enums\ProductStatus;
+use App\Modules\LMS\Enums\ProductType;
 
 class UpdateOrCreateProductValidator extends EntityValidator
 {

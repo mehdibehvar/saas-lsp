@@ -5,7 +5,7 @@
     "keywords": [],
     "priority": 0,
     "providers": [
-        "Modules\\Marketing\\Providers\\MarketingServiceProvider"
+        "App\\Modules\\Marketing\\Providers\\MarketingServiceProvider"
     ],
     "files": []
 }

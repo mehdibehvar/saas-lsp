@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\Support\Validators;
+namespace App\Modules\Support\Validators;
 
-use Core\Contracts\EntityValidator;
-use Modules\Support\Enums\TopicSection;
+use App\Core\General\Contracts\EntityValidator;
+use App\Modules\Support\Enums\TopicSection;
 
 class TopicValidator extends EntityValidator
 {

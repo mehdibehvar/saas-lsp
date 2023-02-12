@@ -1,18 +1,18 @@
 <?php
 
-namespace Modules\LMS\Http\Controllers\Note;
+namespace App\Modules\LMS\Http\Controllers\Note;
 
 use App\Core\User\Facades\UserService;
-use App\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\LMS\Entities\Enrollment\Enrollment;
-use Modules\LMS\Entities\Note\Note;
-use Modules\LMS\Entities\Product\Product;
-use Modules\LMS\Exceptions\Business\EnrollmentApplicationException;
-use Modules\LMS\Exceptions\Business\NoteApplicationException;
-use Modules\LMS\Exceptions\Business\ProductApplicationException;
-use Modules\LMS\Validators\Note\CreateNoteValidator;
+use App\Modules\LMS\Entities\Enrollment\Enrollment;
+use App\Modules\LMS\Entities\Note\Note;
+use App\Modules\LMS\Entities\Product\Product;
+use App\Modules\LMS\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Exceptions\Business\NoteApplicationException;
+use App\Modules\LMS\Exceptions\Business\ProductApplicationException;
+use App\Modules\LMS\Validators\Note\CreateNoteValidator;
 
 class NoteController extends Controller
 {

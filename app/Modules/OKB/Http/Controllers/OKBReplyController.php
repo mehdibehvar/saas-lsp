@@ -1,17 +1,16 @@
 <?php
 
-namespace Modules\OKB\Http\Controllers;
+namespace App\Modules\OKB\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
-use App\Services\Like\StoreLike;
-use App\Services\ResponseFactory\JsonResponse;
-use App\Services\ResponseFactory\WebResponse;
-use Core\Attachment\Entities\Attachment;
+use App\Core\General\Services\Like\StoreLike;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Attachment\Entities\Attachment;
 use Illuminate\Http\Request;
-use Modules\OKB\Entities\OKBReply;
-use Modules\OKB\Validators\OKBReplyValidator;
-use Modules\Support\Entities\Casts\VoteUsersObject;
-use Modules\OKB\Entities\OKBTopic;
+use App\Modules\OKB\Entities\OKBReply;
+use App\Modules\OKB\Validators\OKBReplyValidator;
+use App\Modules\OKB\Entities\OKBTopic;
 
 class OKBReplyController
 {

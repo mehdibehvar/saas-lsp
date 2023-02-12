@@ -1,11 +1,11 @@
 <?php
 
-namespace Modules\Support\Policies;
+namespace App\Modules\Support\Policies;
 
-use App\Services\ResponseFactory\AccessResponse;
-use Core\User\Entities\User;
-use Modules\Support\Entities\Reply;
-use Modules\Support\Entities\Topic;
+use App\Core\General\Services\ResponseFactory\AccessResponse;
+use App\Core\User\Entities\User;
+use App\Modules\Support\Entities\Reply;
+use App\Modules\Support\Entities\Topic;
 
 // TODO: develop ReplyPolicy.
 class ReplyPolicy

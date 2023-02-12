@@ -1,31 +1,31 @@
 <?php
 
-namespace Modules\LMS\Http\Controllers\Product;
+namespace App\Modules\LMS\Http\Controllers\Product;
 
 use App\Core\User\Facades\UserService;
-use App\Services\Access\AccessService;
+use App\Core\Access\AccessService;
 use App\Services\Darbaan\DarbaanService;
-use App\Services\ResponseFactory\JsonResponse;
-use App\Services\ResponseFactory\WebResponse;
-use App\Utilities\Ip;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Utilities\Ip;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\LMS\DTOs\ProductScreenDTO;
-use Modules\LMS\Entities\Enrollment\ChapterEnrollment;
-use Modules\LMS\Entities\Enrollment\Enrollment;
-use Modules\LMS\Entities\Product\Product;
-use Modules\LMS\Entities\Product\ProductItem;
-use Modules\LMS\Entities\UserItem\UserItem;
-use Modules\LMS\Enums\ProductAccessType;
-use Modules\LMS\Enums\ProductAgeRange;
-use Modules\LMS\Enums\ProductItemType;
-use Modules\LMS\Enums\ProductStatus;
-use Modules\LMS\Enums\ProductSupportType;
-use Modules\LMS\Enums\ProductType;
-use Modules\LMS\Exceptions\Business\EnrollmentApplicationException;
-use Modules\LMS\Exceptions\Business\ProductApplicationException;
-use Modules\LMS\Http\Filters\ProductsFilter;
-use Modules\LMS\Services\EnrollmentWizard;
+use App\Modules\LMS\DTOs\ProductScreenDTO;
+use App\Modules\LMS\Entities\Enrollment\ChapterEnrollment;
+use App\Modules\LMS\Entities\Enrollment\Enrollment;
+use App\Modules\LMS\Entities\Product\Product;
+use App\Modules\LMS\Entities\Product\ProductItem;
+use App\Modules\LMS\Entities\UserItem\UserItem;
+use App\Modules\LMS\Enums\ProductAccessType;
+use App\Modules\LMS\Enums\ProductAgeRange;
+use App\Modules\LMS\Enums\ProductItemType;
+use App\Modules\LMS\Enums\ProductStatus;
+use App\Modules\LMS\Enums\ProductSupportType;
+use App\Modules\LMS\Enums\ProductType;
+use App\Modules\LMS\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Exceptions\Business\ProductApplicationException;
+use App\Modules\LMS\Http\Filters\ProductsFilter;
+use App\Modules\LMS\Services\EnrollmentWizard;
 
 class ProductController extends Controller
 {

@@ -1,11 +1,11 @@
 <?php
 
-namespace Core\Comment\Http\Filters;
+namespace App\Core\Comment\Http\Filters;
 
 use App\Core\User\Facades\UserService;
-use Core\Comment\Entities\Comment;
-use Core\Comment\Enums\CommentStatus;
-use Core\Contracts\EntityFilter;
+use App\Core\Comment\Entities\Comment;
+use App\Core\Comment\Enums\CommentStatus;
+use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
 
 class CommentFilter extends EntityFilter

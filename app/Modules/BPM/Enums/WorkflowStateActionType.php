@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\BPM\Enums;
+namespace App\Modules\BPM\Enums;
 
-use Modules\BPM\Jobs\SendEmail;
-use Modules\BPM\Jobs\SendSms;
+use App\Modules\BPM\Jobs\SendEmail;
+use App\Modules\BPM\Jobs\SendSms;
 
 enum WorkflowStateActionType: int
 {

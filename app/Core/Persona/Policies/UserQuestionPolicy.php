@@ -2,9 +2,9 @@
 
 namespace App\Core\Persona\Policies;
 
-use App\Services\ResponseFactory\AccessResponse;
-use Core\Persona\Entities\UserQuestion;
-use Core\User\Entities\User;
+use App\Core\General\Services\ResponseFactory\AccessResponse;
+use App\Core\Persona\Entities\UserQuestion;
+use App\Core\User\Entities\User;
 
 // TODO: develop UserQuestionPolicies.
 class UserQuestionPolicy

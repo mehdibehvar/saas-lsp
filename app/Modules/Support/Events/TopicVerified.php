@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Support\Events;
+namespace App\Modules\Support\Events;
 
 use Illuminate\Queue\SerializesModels;
-use Modules\Support\Entities\Reply;
-use Core\User\Entities\User;
+use App\Modules\Support\Entities\Reply;
+use App\Core\User\Entities\User;
 
 class TopicVerified
 {

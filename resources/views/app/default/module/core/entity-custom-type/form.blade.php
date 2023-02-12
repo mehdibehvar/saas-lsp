@@ -11,7 +11,7 @@
                     </div>
                 </div>
             </div>
-            <form class="content si-question-r" enctype="multipart/form-data" method="post"
+            <form class="content" enctype="multipart/form-data" method="post"
                   data-after-success="refresh" data-jsc="ajax-form"
                   action="{{ isset($entityCustomType) ? route('core.entityCustomTypes.update', $entityCustomType->id) : route('core.entityCustomTypes.store') }}">
                 @csrf

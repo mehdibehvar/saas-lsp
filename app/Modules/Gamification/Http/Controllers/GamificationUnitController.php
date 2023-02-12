@@ -1,16 +1,15 @@
 <?php
 
-namespace Modules\Gamification\Http\Controllers;
+namespace App\Modules\Gamification\Http\Controllers;
 
-use App\Services\ResponseFactory\JsonResponse;
-use App\Services\ResponseFactory\WebResponse;
-use App\Services\User\UserService;
-use Core\Attachment\Entities\Attachment;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Attachment\Entities\Attachment;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Gamification\Entities\GamificationUnit;
-use Modules\Gamification\Http\Filters\UnitsFilter;
-use Modules\Gamification\Validators\UnitValidator;
+use App\Modules\Gamification\Entities\GamificationUnit;
+use App\Modules\Gamification\Http\Filters\UnitsFilter;
+use App\Modules\Gamification\Validators\UnitValidator;
 
 class GamificationUnitController extends Controller
 {

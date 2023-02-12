@@ -32,7 +32,7 @@
                                 <div class="input-group">
                                     <label>نوع مقاله</label>
                                     <select name="type">
-                                        @foreach(\Modules\CMS\Enums\PostType::cases() as $postType)
+                                        @foreach(\App\Modules\CMS\Enums\PostType::cases() as $postType)
                                             <option value="{{ $postType->value }}"
                                                     @if($postType->value == old('type')) selected="selected" @endif>{{ $postType->toPersian() }}</option>
                                         @endforeach

@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\LMS\DTOs;
+namespace App\Modules\LMS\DTOs;
 
 class AddProductDTO
 {
@@ -22,7 +22,7 @@ class AddProductDTO
     public int $demo_items;
     public int $created_by;
 
-    public static function fromRequest(Request $request): \App\Modules\Product\DTOs\AddProductDTO
+    public static function fromRequest(Request $request): AddProductDTO
     {
         $add_product_dto = new AddProductDTO();
         $add_product_dto->type = (string)$request->request->get('type');

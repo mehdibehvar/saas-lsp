@@ -1,19 +1,19 @@
 <?php
 
-namespace Modules\CMS\Entities;
+namespace App\Modules\CMS\Entities;
 
-use App\Utilities\DateTime;
-use App\Utilities\Lang;
-use App\Utilities\StringUtility;
-use Core\Comment\Entities\Comment;
-use Core\Term\Entities\Term;
-use Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Casts\AsCollection;
+use App\Modules\CMS\Database\factories\PostFactory;
+use App\Core\General\Utilities\DateTime;
+use App\Core\General\Utilities\Lang;
+use App\Core\General\Utilities\StringUtility;
+use App\Core\Comment\Entities\Comment;
+use App\Core\Term\Entities\Term;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Modules\CMS\Enums\PostStatus;
-use Modules\CMS\Enums\PostType;
+use App\Modules\CMS\Enums\PostStatus;
+use App\Modules\CMS\Enums\PostType;
 
 class Post extends Model
 {
@@ -43,7 +43,7 @@ class Post extends Model
 
     protected static function newFactory()
     {
-        return \Modules\CMS\Database\factories\PostFactory::new();
+        return PostFactory::new();
     }
 
     public function terms()

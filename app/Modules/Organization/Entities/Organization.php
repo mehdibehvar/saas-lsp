@@ -1,12 +1,12 @@
 <?php
 
-namespace Modules\Organization\Entities;
+namespace App\Modules\Organization\Entities;
 
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Modules\Organization\Database\Factories\OrganizationFactory;
+use App\Modules\Organization\Database\Factories\OrganizationFactory;
 
 /**
  * @property-read int $id

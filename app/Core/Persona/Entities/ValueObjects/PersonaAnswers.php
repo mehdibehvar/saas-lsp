@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Persona\Entities\ValueObjects;
+namespace App\Core\Persona\Entities\ValueObjects;
 
 class PersonaAnswers
 {

@@ -1,12 +1,12 @@
 <?php
 
-namespace Modules\BPM\Processors;
+namespace App\Modules\BPM\Processors;
 
 use App\Core\NotificationTemplate\Entities\NotificationTemplate;
-use Modules\BPM\Entities\Task;
-use Modules\BPM\Enums\WorkflowStateActionType;
-use Modules\BPM\Notifications\BPMEmailNotification;
-use Modules\BPM\Notifications\BPMSmsNotification;
+use App\Modules\BPM\Entities\Task;
+use App\Modules\BPM\Enums\WorkflowStateActionType;
+use App\Modules\BPM\Notifications\BPMEmailNotification;
+use App\Modules\BPM\Notifications\BPMSmsNotification;
 
 class TaskActionsProcessor
 {

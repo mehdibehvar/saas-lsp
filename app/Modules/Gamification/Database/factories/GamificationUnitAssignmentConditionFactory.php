@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Gamification\Database\factories;
+namespace App\Modules\Gamification\Database\factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 

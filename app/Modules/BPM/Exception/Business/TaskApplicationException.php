@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\BPM\Exception\Business;
+namespace App\Modules\BPM\Exception\Business;
 
-use Core\Contracts\Exceptions\BusinessException;
-use Modules\BPM\Entities\Task;
+use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Modules\BPM\Entities\Task;
 
 class TaskApplicationException extends BusinessException
 {

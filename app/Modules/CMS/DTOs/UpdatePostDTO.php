@@ -1,10 +1,9 @@
 <?php
 
-namespace Modules\CMS\DTOs;
+namespace App\Modules\CMS\DTOs;
 
-use Illuminate\Support\Carbon;
-use Modules\CMS\Enums\PostStatus;
-use Modules\CMS\Enums\PostType;
+use App\Modules\CMS\Enums\PostStatus;
+use App\Modules\CMS\Enums\PostType;
 
 class UpdatePostDTO
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\LMS\Transformers\Product\API;
+namespace App\Modules\LMS\Transformers\Product\API;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 

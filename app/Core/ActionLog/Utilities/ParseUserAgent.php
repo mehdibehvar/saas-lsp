@@ -1,14 +1,12 @@
 <?php
 
-namespace Core\ActionLog\Utilities;
+namespace App\Core\ActionLog\Utilities;
 
-
-use JetBrains\PhpStorm\ArrayShape;
 use WhichBrowser\Parser as UserAgent;
 
 class ParseUserAgent
 {
-    #[ArrayShape(['device' => "null|string", 'os' => "null|string", 'browser' => "null|string"])]
+    // [ArrayShape(['device' => "null|string", 'os' => "null|string", 'browser' => "null|string"])]
     public static function getAgentInfo(): array
     {
         $userAgent = new UserAgent(getallheaders());

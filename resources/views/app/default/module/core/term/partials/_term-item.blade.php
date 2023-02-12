@@ -19,7 +19,7 @@
             <a href="#" class="subtitle">{{ $term->term->name_fa ?? 'ندارد' }}</a>
         </div>
         <div class="list-col xs align-items-center">
-            <a href="#" class="badge-message after-none">{{ \App\Utilities\Lang::toPersian($term->posts->count()) }}</a>
+            <a href="#" class="badge-message after-none">{{ \App\Core\General\Utilities\Lang::toPersian($term->posts->count()) }}</a>
         </div>
     </div>
 </div>

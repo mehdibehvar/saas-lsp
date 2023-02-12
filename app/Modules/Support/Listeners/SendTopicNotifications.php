@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Support\Listeners;
+namespace App\Modules\Support\Listeners;
 
-use Modules\Support\Entities\Topic;
-use Modules\Support\Enums\TopicSection;
-use Modules\Support\Events\TopicStored;
+use App\Modules\Support\Entities\Topic;
+use App\Modules\Support\Enums\TopicSection;
+use App\Modules\Support\Events\TopicStored;
 
 final class SendTopicNotifications
 {

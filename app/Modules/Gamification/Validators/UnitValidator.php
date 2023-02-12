@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\Gamification\Validators;
+namespace App\Modules\Gamification\Validators;
 
 use App\Modules\Gamification\Enums\UnitType;
-use Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class UnitValidator extends EntityValidator
 {

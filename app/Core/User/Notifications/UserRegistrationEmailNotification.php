@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\User\Notifications;
+namespace App\Core\User\Notifications;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;

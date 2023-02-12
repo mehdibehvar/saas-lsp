@@ -1,15 +1,18 @@
 <?php
 
-namespace Modules\LMS\Http\Controllers\API\V1;
+namespace App\Modules\LMS\Http\Controllers\API\V1;
 
+use App\Modules\LMS\Entities\UserItem\UserItem;
+use App\Modules\LMS\Entities\Enrollment\ChapterEnrollment;
+use App\Modules\LMS\Entities\Product\ProductItem;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
-use App\Services\ResponseFactory\JsonResponse;
-use Core\User\Entities\User;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\User\Entities\User;
 use Illuminate\Http\Request;
-use Modules\LMS\Entities\Enrollment\Enrollment;
-use Modules\LMS\Entities\Product\Product;
-use Modules\LMS\Validators\Enrollment\EnrollFreelyValidator;
+use App\Modules\LMS\Entities\Enrollment\Enrollment;
+use App\Modules\LMS\Entities\Product\Product;
+use App\Modules\LMS\Validators\Enrollment\EnrollFreelyValidator;
 
 class EnrollmentController extends Controller
 {

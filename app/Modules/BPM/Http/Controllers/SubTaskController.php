@@ -1,23 +1,22 @@
 <?php
 
-namespace Modules\BPM\Http\Controllers;
+namespace App\Modules\BPM\Http\Controllers;
 
+use App\Core\User\Entities\UserRequest;
 use App\Core\User\Facades\UserService;
-use App\Services\ResponseFactory\JsonResponse;
-use App\Utilities\Lang;
-use Core\Contracts\Exceptions\BusinessException;
-use Core\User\Entities\User;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Utilities\Lang;
+use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
-use Modules\BPM\DTOs\NewSubTaskDTO;
-use Modules\BPM\Entities\SubTask;
-use Modules\BPM\Entities\Task;
-use Modules\BPM\Enums\FailureReason;
-use Modules\BPM\Enums\WorkflowStateEventType;
-use Modules\BPM\Exception\Business\TaskApplicationException;
-use Modules\BPM\Listeners\ActionDispatcher;
-use Modules\BPM\Validators\Tasks\CreateSubTaskValidator;
+use App\Modules\BPM\DTOs\NewSubTaskDTO;
+use App\Modules\BPM\Entities\SubTask;
+use App\Modules\BPM\Entities\Task;
+use App\Modules\BPM\Enums\FailureReason;
+use App\Modules\BPM\Exception\Business\TaskApplicationException;
+use App\Modules\BPM\Validators\Tasks\CreateSubTaskValidator;
 
 class SubTaskController extends Controller
 {

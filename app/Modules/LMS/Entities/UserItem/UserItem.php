@@ -1,16 +1,16 @@
 <?php
 
-namespace Modules\LMS\Entities\UserItem;
+namespace App\Modules\LMS\Entities\UserItem;
 
-use App\Utilities\Ip;
-use Core\User\Entities\User;
+use App\Core\General\Utilities\Ip;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
-use Modules\LMS\Entities\Enrollment\Enrollment;
-use Modules\LMS\Entities\Product\Product;
-use Modules\LMS\Entities\Product\ProductItem;
-use Modules\LMS\Exceptions\Business\UserItemApplicationException;
+use App\Modules\LMS\Entities\Enrollment\Enrollment;
+use App\Modules\LMS\Entities\Product\Product;
+use App\Modules\LMS\Entities\Product\ProductItem;
+use App\Modules\LMS\Exceptions\Business\UserItemApplicationException;
 
 /**
  * @property int id

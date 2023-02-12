@@ -1,9 +1,8 @@
 <?php
 
-namespace Modules\Dashboard\Providers;
+namespace App\Modules\Dashboard\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Database\Eloquent\Factory;
 
 class DashboardServiceProvider extends ServiceProvider
 {

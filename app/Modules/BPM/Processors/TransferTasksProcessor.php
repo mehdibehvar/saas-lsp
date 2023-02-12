@@ -1,13 +1,13 @@
 <?php
 
-namespace Modules\BPM\Processors;
+namespace App\Modules\BPM\Processors;
 
 use App\Core\User\Facades\UserService;
-use Modules\BPM\DTOs\TransferTasksDTO;
-use Modules\BPM\Entities\Task;
-use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Entities\Workflow\WorkflowState;
-use Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use App\Modules\BPM\DTOs\TransferTasksDTO;
+use App\Modules\BPM\Entities\Task;
+use App\Modules\BPM\Entities\Workflow\Workflow;
+use App\Modules\BPM\Entities\Workflow\WorkflowState;
+use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
 
 class TransferTasksProcessor
 {

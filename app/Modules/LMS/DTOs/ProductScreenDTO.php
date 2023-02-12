@@ -1,12 +1,12 @@
 <?php
 
-namespace Modules\LMS\DTOs;
+namespace App\Modules\LMS\DTOs;
 
-use Core\User\Entities\User;
-use Modules\LMS\Entities\Enrollment\Enrollment;
-use Modules\LMS\Entities\Product\Product;
-use Modules\LMS\Entities\Product\ProductItem;
-use Modules\LMS\Entities\UserItem\UserItem;
+use App\Core\User\Entities\User;
+use App\Modules\LMS\Entities\Enrollment\Enrollment;
+use App\Modules\LMS\Entities\Product\Product;
+use App\Modules\LMS\Entities\Product\ProductItem;
+use App\Modules\LMS\Entities\UserItem\UserItem;
 
 class ProductScreenDTO
 {

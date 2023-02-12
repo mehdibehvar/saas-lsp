@@ -1,10 +1,10 @@
 <?php
 
-namespace Core\Comment\Entities;
+namespace App\Core\Comment\Entities;
 
-use App\Utilities\DateTime;
-use App\Utilities\Lang;
-use Core\User\Entities\User;
+use App\Core\Comment\Database\Factories\CommentFactory;
+use App\Core\General\Utilities\DateTime;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -18,7 +18,7 @@ class Comment extends Model
 
     protected static function newFactory()
     {
-        return \Core\Database\Factories\CommentFactory::new();
+        return CommentFactory::new();
     }
 
     public function commentable()

@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\LMS\DTOs;
+namespace App\Modules\LMS\DTOs;
 use Illuminate\Http\Request;
 
 class UpdateProductItemDTO

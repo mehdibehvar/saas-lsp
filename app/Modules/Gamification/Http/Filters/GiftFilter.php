@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Gamification\Http\Filters;
+namespace App\Modules\Gamification\Http\Filters;
 
-use Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Gamification\Entities\GamificationGift;
+use App\Modules\Gamification\Entities\GamificationGift;
 
 class GiftFilter extends EntityFilter
 {

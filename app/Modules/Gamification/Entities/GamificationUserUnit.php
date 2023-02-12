@@ -1,13 +1,12 @@
 <?php
 
-namespace Modules\Gamification\Entities;
+namespace App\Modules\Gamification\Entities;
 
 use App\Modules\Gamification\Database\factories\GamificationUserUnitFactory;
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -20,9 +19,9 @@ use Illuminate\Support\Carbon;
  * @property int $entity_id
  * @property json $spent_details
  * @property json $payload
- * @property Carbon $expired_at
- * @property Carbon $created_at
- * @property Carbon $updated_at
+ * @property \Illuminate\Support\Carbon $expired_at
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
  *
  * @property-read  GamificationUnit $unit
  * @property-read  User $form

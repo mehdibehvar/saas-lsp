@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\SalesFlow\Http\Controllers;
+namespace App\Modules\SalesFlow\Http\Controllers;
 
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;

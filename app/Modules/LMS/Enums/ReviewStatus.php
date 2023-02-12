@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\LMS\Enums;
+namespace App\Modules\LMS\Enums;
 
 enum ReviewStatus: int
 {

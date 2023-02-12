@@ -2,14 +2,14 @@
 
 namespace App\Modules\Gamification\Http\Controllers;
 
-use App\Services\ResponseFactory\JsonResponse;
-use App\Services\ResponseFactory\WebResponse;
-use Core\Attachment\Entities\Attachment;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Attachment\Entities\Attachment;
 use Illuminate\Http\Request;
-use Modules\Gamification\Entities\GamificationBadge;
-use Modules\Gamification\Entities\GamificationUnit;
-use Modules\Gamification\Http\Filters\BadgeFilter;
-use Modules\Gamification\Validators\BadgeValidator;
+use App\Modules\Gamification\Entities\GamificationBadge;
+use App\Modules\Gamification\Entities\GamificationUnit;
+use App\Modules\Gamification\Http\Filters\BadgeFilter;
+use App\Modules\Gamification\Validators\BadgeValidator;
 
 class GamificationBadgeController
 {

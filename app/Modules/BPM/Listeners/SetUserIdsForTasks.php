@@ -1,11 +1,9 @@
 <?php
 
-namespace Modules\BPM\Listeners;
+namespace App\Modules\BPM\Listeners;
 
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Carbon;
-use Modules\BPM\Entities\Task;
+use App\Modules\BPM\Entities\Task;
 
 class SetUserIdsForTasks
 {

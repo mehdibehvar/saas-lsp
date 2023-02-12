@@ -1,23 +1,18 @@
 <?php
 
-namespace Modules\CMS\Database\Seeders;
+namespace App\Modules\CMS\Database\Seeders;
 
-use Core\Comment\Entities\Comment;
-use Core\Term\Entities\Term;
+use App\Core\Comment\Entities\Comment;
+use App\Core\Term\Entities\Term;
+use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Seeder;
-use Modules\CMS\Entities\Post;
 
 class PostTableSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     *
-     * @return void
-     */
     public function run()
     {
         foreach (range(1, rand(50, 150)) as $i) {
-            $post = \Modules\CMS\Entities\Post::factory()
+            $post = Post::factory()
                 ->has(Comment::factory()->count(rand(1, 5)))
                 ->create();
             $categories = (Term::factory()->count(rand(2, 5))->create(['type' => 'category']))->toArray();

@@ -2,10 +2,10 @@
 
 namespace App\Providers;
 
-use App\Services\Access\AccessService;
-use App\Services\Notification\NotificationService;
-use App\Services\Product\ProductService;
-use App\Services\User\UserService;
+use App\Core\Access\AccessService;
+use App\Core\General\Services\Notification\NotificationService;
+use App\Core\General\Services\Product\ProductService;
+use App\Core\General\Services\User\UserService;
 use Illuminate\Support\ServiceProvider;
 
 class FacadesServiceProvider extends ServiceProvider

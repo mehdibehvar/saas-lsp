@@ -2,19 +2,22 @@
 
 namespace Database\Seeders;
 
-use Core\Database\Seeders\CoreDatabaseSeeder;
+use App\Core\Database\Seeders\CoreDatabaseSeeder;
+use App\Core\Term\Database\Seeders\TermTableSeeder;
+use App\Core\User\Database\Seeders\UserSeeder;
 use Illuminate\Database\Seeder;
-use Modules\BPM\Database\Seeders\BPMDatabaseSeeder;
-use Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
-use Modules\Gamification\Database\Seeders\GamificationDatabaseSeeder;
-use Modules\Organization\Database\Seeders\OrganizationSeeder;
+use App\Modules\BPM\Database\Seeders\BPMDatabaseSeeder;
+use App\Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
+use App\Modules\Gamification\Database\Seeders\GamificationDatabaseSeeder;
+use App\Modules\Organization\Database\Seeders\OrganizationSeeder;
 
 class DatabaseSeeder extends Seeder
 {
     public function run()
     {
         $this->call([
-                        CoreDatabaseSeeder::class,
+                        TermTableSeeder::class,
+                        UserSeeder::class,
                         BPMDatabaseSeeder::class,
                         CMSDatabaseSeeder::class,
                         OrganizationSeeder::class,

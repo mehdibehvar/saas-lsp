@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Facade;
  * @method static hasRole(string|array $role, $userGuard = null)
  * @method static permissions(string $nameEn = null, string $nameFa = null)
  *
- * @see \App\Services\Access\AccessService
+ * @see \App\Core\Access\AccessService
  */
 class AccessService extends Facade
 {

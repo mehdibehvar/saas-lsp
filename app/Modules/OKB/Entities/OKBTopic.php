@@ -1,18 +1,15 @@
 <?php
 
-namespace Modules\OKB\Entities;
+namespace App\Modules\OKB\Entities;
 
-use App\Core\EntityCustomTypes\Entities\EntityCustomType;
-use App\Services\Like\Casts\LikesLogCast;
-use Core\Attachment\Entities\Attachment;
-use Core\Contracts\HasAttachment as HasAttachmentContract;
-use Core\User\Entities\User;
+use App\Core\EntityCustomType\Entities\EntityCustomType;
+use App\Core\General\Services\Like\Casts\LikesLogCast;
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Core\Attachment\Traits\HasAttachment;
-use Modules\Product\Entities\Product;
-use Illuminate\Support\Carbon;
-use Illuminate\Database\Eloquent\Collection;
+use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -30,12 +27,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $likes
  * @property json $likes_log
  * @property json $meta
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- * @property Carbon|null $deleted_at
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
  *
  * relations
- * @property OKBReply[]|Collection $replies
+ * @property OKBReply[]|\Illuminate\Database\Eloquent\Collection $replies
  * @property User $creator
  * @property Model $entity
  * @property EntityCustomType $customType

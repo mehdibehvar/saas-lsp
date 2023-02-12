@@ -1,8 +1,8 @@
 <?php
 
-namespace Core\Access\Validators;
+namespace App\Core\Access\Validators;
 
-use Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class UpdateRolePermissionValidator extends EntityValidator
 {

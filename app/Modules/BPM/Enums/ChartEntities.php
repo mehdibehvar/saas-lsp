@@ -1,18 +1,18 @@
 <?php
 
-namespace Modules\BPM\Enums;
+namespace App\Modules\BPM\Enums;
 
 enum ChartEntities: string
 {
-    case User = 'Core\User\Entities\User';
-    case Task = 'Modules\BPM\Entities\Task';
-    case Post = 'Modules\CMS\Entities\Post';
-    case Topic = 'Modules\Support\Entities\Topic';
-//    case Accounting = 'Core\User\Entities\User';
-//    case HR = 'Core\User\Entities\User';
-//    case LMS = 'Core\User\Entities\User';
-//    case Marketing = 'Core\User\Entities\User';
-//    case Saleflow = 'Core\User\Entities\User';
+    case User = 'App\Core\User\Entities\User';
+    case Task = 'App\Modules\BPM\Entities\Task';
+    case Post = 'App\Modules\CMS\Entities\Post';
+    case Topic = 'App\Modules\Support\Entities\Topic';
+//    case Accounting = 'App\Core\User\Entities\User';
+//    case HR = 'App\Core\User\Entities\User';
+//    case LMS = 'App\Core\User\Entities\User';
+//    case Marketing = 'App\Core\User\Entities\User';
+//    case Saleflow = 'App\Core\User\Entities\User';
 
     public function toPersian(): string
     {

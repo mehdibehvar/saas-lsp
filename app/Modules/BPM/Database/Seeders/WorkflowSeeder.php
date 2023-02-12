@@ -1,10 +1,9 @@
 <?php
 
-namespace Modules\BPM\Database\Seeders;
+namespace App\Modules\BPM\Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Entities\Workflow\WorkflowState;
+use App\Modules\BPM\Entities\Workflow\Workflow;
 
 class WorkflowSeeder extends Seeder
 {

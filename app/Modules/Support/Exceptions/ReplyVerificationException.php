@@ -1,8 +1,8 @@
 <?php
 
-namespace Modules\Support\Exceptions;
+namespace App\Modules\Support\Exceptions;
 
-use Core\Contracts\Exceptions\BusinessException;
+use App\Core\General\Contracts\Exceptions\BusinessException;
 
 class ReplyVerificationException extends BusinessException
 {
