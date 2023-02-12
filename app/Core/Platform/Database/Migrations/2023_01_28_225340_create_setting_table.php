@@ -15,7 +15,7 @@ return new class extends Migration {
         Schema::create('settings', function (Blueprint $table) {
             $table->id();
             $table->string('module', 256);
-            $table->string('sub_module', 256);
+            $table->string('sub_module', 256)->nullable();
             $table->string('title', 256)->nullable();
             $table->enum('type', ['number', 'text', 'textarea', 'date', 'boolean', 'select', 'radio', 'checkbox']);
             $table->json('payload')->nullable()->comment('{"is_ltr:false"}');

@@ -38,5 +38,12 @@
 @section('footer')
     @include('AppScript::date-picker')
     @include('AppScript::magic-suggest')
+    <script>
+        $('.select-js-route-names').magicSuggest({
+            placeholder: 'انتخاب کنید ...',
+            cls: 'select-js w-100',
+            maxSelection: 1
+        });
+    </script>
 @endsection
 

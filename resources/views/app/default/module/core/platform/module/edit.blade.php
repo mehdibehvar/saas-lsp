@@ -67,8 +67,13 @@
                         </div>
                         <div class="col-sm-4">
                             <div class="input">
-                                <input type="text" name="route_name" class="ltr" value="{{ $module->route_name }}">
-                                <label>اسم روت تعریف شده ماژول را وارد کنید</label>
+                                <select class="ltr select-js-route-names" name="route_name">
+                                    <option value="">روت را انتخاب کنید</option>
+                                    @foreach($routeNames as $routeName => $methods)
+                                        <option value="{{ $routeName }}"
+                                                @if($module->route_name == $routeName) selected="selected" @endif>{{{ $routeName . ' -> ' . $methods }}}</option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -137,5 +142,12 @@
 @section('footer')
     @include('AppScript::date-picker')
     @include('AppScript::magic-suggest')
+    <script>
+        $('.select-js-route-names').magicSuggest({
+            placeholder: 'انتخاب کنید ...',
+            cls: 'select-js w-100',
+            maxSelection: 1
+        });
+    </script>
 @endsection
 
