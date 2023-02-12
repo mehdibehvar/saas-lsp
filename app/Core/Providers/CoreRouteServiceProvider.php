@@ -29,6 +29,7 @@ class CoreRouteServiceProvider extends ServiceProvider
             'EntityCustomType/Routes/entity_custom_types.php',
             'WpImporter/Routes/wp_importer.php',
             'Platform/Routes/platform.php',
+            'Seo/Routes/seo.php',
         ];
         foreach ($routes as $route) {
             Route::middleware('web')
