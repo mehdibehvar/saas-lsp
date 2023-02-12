@@ -2,10 +2,10 @@
 
 namespace App\Modules\BPM\Listeners;
 
-use App\Modules\LMS\Entities\Enrollment\Enrollment;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use App\Modules\BPM\Entities\Workflow\Workflow;
 use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use Enrollment;
+use Illuminate\Contracts\Queue\ShouldQueue;
 
 class CheckTasksIfWon implements ShouldQueue
 {

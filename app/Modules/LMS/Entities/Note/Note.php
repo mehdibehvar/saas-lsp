@@ -5,8 +5,8 @@ namespace App\Modules\LMS\Entities\Note;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Modules\LMS\Entities\Product\Product;
-use App\Modules\LMS\Entities\Product\ProductItem;
+use Product;
+use ProductItem;
 
 /**
  * @property int id

@@ -4,14 +4,14 @@ namespace App\Modules\LMS\Entities\Review;
 
 use App\Core\General\Utilities\DateTime;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
-use App\Modules\LMS\Entities\Product\Product;
-use App\Modules\LMS\Entities\Product\ProductItem;
 use App\Modules\LMS\Enums\ReviewRate;
 use App\Modules\LMS\Enums\ReviewStatus;
 use App\Modules\LMS\Enums\ReviewType;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
+use Product;
+use ProductItem;
 
 /**
  * @property int id

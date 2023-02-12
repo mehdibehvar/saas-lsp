@@ -2,23 +2,23 @@
 
 namespace App\Core\User\Entities;
 
-use App\Modules\LMS\Entities\Product\Product;
-use App\Modules\LMS\Entities\Note\Note;
-use App\Modules\LMS\Entities\Enrollment\Enrollment;
-use App\Core\Mentor\Entities\Mentor;
-use App\Core\General\Utilities\Lang;
 use App\Core\Access\Entities\Role;
 use App\Core\Access\Exceptions\Business\RoleApplicationException;
+use App\Core\General\Utilities\Lang;
+use App\Core\Mentor\Entities\Mentor;
 use App\Core\User\Database\Factories\UserFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
+use App\Core\User\Entities\Casts\UserAnswers;
+use App\Modules\LMS\Entities\Note\Note;
+use App\Modules\User\Enums\FunnelStatus;
+use Enrollment;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Laravel\Sanctum\HasApiTokens;
-use App\Modules\User\Enums\FunnelStatus;
-use App\Core\User\Entities\Casts\UserAnswers;
+use Product;
 
 /**
  * @property-read int id

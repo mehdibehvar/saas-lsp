@@ -1,9 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Modules\LMS\Http\Controllers\API\V1\ProductController;
-use App\Modules\LMS\Http\Controllers\API\V1\ProductItemController;
-use App\Modules\LMS\Http\Controllers\API\V1\ProductItemAttachmentController;
 
 Route::prefix('v1/lms/product')->name('api.lms.product.')->group(function () {
     Route::post('save', [ProductController::class, 'save'])->name('save');

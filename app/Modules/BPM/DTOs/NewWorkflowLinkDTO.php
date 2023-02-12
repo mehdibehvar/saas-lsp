@@ -2,12 +2,12 @@
 
 namespace App\Modules\BPM\DTOs;
 
-use App\Core\User\Facades\UserService;
 use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use App\Modules\BPM\Entities\Workflow\Workflow;
 use App\Modules\BPM\Enums\TaskPriority;
 use App\Modules\LMS\Entities\Product;
-use App\Modules\LMS\Facades\ProductService;
+use Facades\ProductService;
 
 class NewWorkflowLinkDTO
 {

@@ -4,9 +4,9 @@ namespace App\Core\General\Services\Darbaan\Guard;
 
 use App\Core\General\Services\Darbaan\Exceptions\Business\CouldNotAccessProductItem;
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Entities\Enrollment\Enrollment;
-use App\Modules\LMS\Entities\Product\ProductItem;
-use App\Modules\LMS\Enums\EnrollmentType;
+use Enrollment;
+use Enums\EnrollmentType;
+use ProductItem;
 
 class DemoVerifier extends Verifier
 {

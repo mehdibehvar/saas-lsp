@@ -4,13 +4,13 @@ namespace App\Modules\LMS\Entities\UserItem;
 
 use App\Core\General\Utilities\Ip;
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Exceptions\Business\UserItemApplicationException;
+use Enrollment;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
-use App\Modules\LMS\Entities\Enrollment\Enrollment;
-use App\Modules\LMS\Entities\Product\Product;
-use App\Modules\LMS\Entities\Product\ProductItem;
-use App\Modules\LMS\Exceptions\Business\UserItemApplicationException;
+use Product;
+use ProductItem;
 
 /**
  * @property int id

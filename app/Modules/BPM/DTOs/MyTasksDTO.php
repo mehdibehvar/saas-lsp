@@ -4,15 +4,15 @@ namespace App\Modules\BPM\DTOs;
 
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Pagination\LengthAwarePaginator;
 use App\Modules\BPM\Entities\Task;
 use App\Modules\BPM\Entities\Workflow\Workflow;
 use App\Modules\BPM\Enums\EntranceChannelType;
 use App\Modules\BPM\Enums\TaskPriority;
 use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use App\Modules\BPM\Http\Filters\TasksFilter;
-use App\Modules\LMS\Facades\ProductService;
+use Facades\ProductService;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class MyTasksDTO
 {

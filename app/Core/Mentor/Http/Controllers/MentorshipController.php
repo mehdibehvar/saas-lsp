@@ -2,12 +2,12 @@
 
 namespace App\Core\Mentor\Http\Controllers;
 
-use App\Modules\LMS\Entities\Product\Product;
-use Illuminate\Http\Request;
-use App\Core\Mentor\Http\Filters\MentorshipFilter;
 use App\Core\Mentor\Entities\Mentor;
 use App\Core\Mentor\Enums\Level;
+use App\Core\Mentor\Http\Filters\MentorshipFilter;
 use App\Core\User\Entities\User;
+use Illuminate\Http\Request;
+use Product;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
 class MentorshipController

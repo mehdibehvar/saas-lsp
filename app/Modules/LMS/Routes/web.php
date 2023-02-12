@@ -1,10 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Modules\LMS\Http\Controllers\Review\ReviewController;
-use App\Modules\LMS\Http\Controllers\Note\NoteController;
-use App\Modules\LMS\Http\Controllers\Product\ProductController;
-use App\Modules\LMS\Http\Controllers\Enrollment\EnrollmentController;
+use Note\NoteController;
+use Review\ReviewController;
 
 Route::prefix('lms/product')->group(function () {
     Route::get('list', [ProductController::class, 'list'])->name('lms.product.list');

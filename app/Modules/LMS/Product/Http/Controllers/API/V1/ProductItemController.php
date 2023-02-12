@@ -1,0 +1,151 @@
+<?php
+
+
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Validators\ProductItem\UpdateProductItemValidator;
+
+/**
+ * @OA\Info(
+ *     version="1.0",
+ *     title="APIs"
+ * )
+ */
+class ProductItemController extends Controller
+{
+    /**
+     * @OA\Put(
+     *     path="/api/v1/lms/product-item/{productItem:id}/update",
+     *     summary="Update item",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="title",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="description",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="is_demo",
+     *                     type="boolearn"
+     *                 ),
+     *                 example={"title": "test", "description": "a test description", "is_demo": false}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "جلسه با موفقیت به روز رسانی شد", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function update(Request $request, ProductItem $productItem)
+    {
+        $updateProductItemValidator = UpdateProductItemValidator::fromRequest($request->all());
+        if ($updateProductItemValidator->hasErrors()) {
+            return JsonResponse::unprocessableEntity('', $updateProductItemValidator->errors());
+        }
+
+        $productItem->title = $updateProductItemValidator->get('title');
+        $productItem->description = $updateProductItemValidator->get('description');
+        $productItem->is_demo = $updateProductItemValidator->get('is_demo');
+        $productItem->save();
+
+        return JsonResponse::success('جلسه با موفقیت به روز رسانی شد');
+    }
+
+    /**
+     * @OA\Delete(
+     *     path="/api/v1/lms/product-item/{productItem:id}/delete",
+     *     summary="Delete item",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="confirmation_text",
+     *                     type="string"
+     *                 ),
+     *                 example={"confirmation_text": "imsure"}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "جلسه حذف شد", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function delete(Request $request, ProductItem $productItem)
+    {
+        $confirmationText = $request->get('confirmation_text');
+
+        if ($confirmationText !== 'imsure') {
+            return JsonResponse::unprocessableEntity('تیک تاییده حذف را بزنید');
+        }
+
+        $productItem->remove();
+        Enrollment::updateMainItemsCount($productItem->product);
+
+        return JsonResponse::success('جلسه حذف شد');
+    }
+
+    /**
+     * @OA\Put(
+     *     path="/api/v1/lms/product-item/{productItem:id}/toggle",
+     *     summary="Toggle the publish status",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK"
+     *     )
+     * )
+     */
+    public function toggle(Request $request, ProductItem $productItem)
+    {
+        try {
+            $productItem->togglePublish();
+        } catch (Exception $exception) {
+            return JsonResponse::unprocessableEntity('در حال حاضر امکان تغییر وضعیت جلسه وجود ندارد');
+        }
+
+        return JsonResponse::success(sprintf("جلسه %s شد", $productItem->is_published ? "منتشر" : "پیش نویس"));
+    }
+
+    /**
+     * @OA\Put(
+     *     path="/api/v1/lms/product-item/{productItem:id}/schedule",
+     *     summary="Schedule item",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK"
+     *     )
+     * )
+     */
+    public function schedule(Request $request, ProductItem $productItem)
+    {
+        try {
+            if(!$request->has('schedule_date')){
+                return JsonResponse::unprocessableEntity('تاریخ زمان بندی اجباری است');
+            }
+
+            $scheduledDate = $request->get('schedule_date');
+
+            $productItem->scheduleFor($scheduledDate);
+        } catch (Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success(sprintf("زمان بندی برای %s انجام شد", $productItem->present()->persian_schedule_date()));
+    }
+}
