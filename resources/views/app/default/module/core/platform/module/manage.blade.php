@@ -19,7 +19,7 @@
                 <a class="item">
                     <i class="icon si-box"></i>
                     <div class="text">
-                        <span class="title">داده ماژول</span>
+                        <span class="title">اکسپورت/ایمپورت ماژول</span>
                     </div>
                 </a>
             </div>
