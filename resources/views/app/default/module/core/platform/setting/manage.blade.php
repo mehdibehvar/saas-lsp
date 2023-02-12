@@ -29,7 +29,7 @@
                             <select name="module">
                                 <option>انتخاب ماژول</option>
                                 @foreach($modules->where('parent_id',null) as $module)
-                                    <option value="{{ $module->name_en }}">{{ $module->name_fa }}</option>
+                                    <option value="{{ $module->slug }}">{{ $module->name_fa }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -42,7 +42,7 @@
                             <select name="sub_module">
                                 <option>انتخاب ساب ماژول</option>
                                 @foreach($modules->where('parent_id','!=',null) as $module)
-                                    <option value="{{ $module->name_en }}">{{ $module->name_fa }}</option>
+                                    <option value="{{ $module->slug }}">{{ $module->name_fa }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -65,7 +65,7 @@
                         <div class="col-sm-4">
                             <select name="type">
                                 <option>نوع ورودی فرم را وارد کنید</option>
-                                @foreach(\App\Core\Platform\Enums\SettingType::cases() as $type)
+                                @foreach($settingTypes as $type)
                                     <option
                                         value="{{ $type->value }}">{{ $type->toPersian() . ' : ' . $type->value }}</option>
                                 @endforeach
