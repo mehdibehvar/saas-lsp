@@ -2,8 +2,8 @@
 
 
 use App\Core\User\Entities\User;
-use Enums\EnrollmentType;
-use Enums\ProductItemType;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;

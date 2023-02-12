@@ -1,5 +1,8 @@
 <?php
 
+namespace App\Modules\LMS\Enrollment\Http\Controllers\API\V1;
+
+
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
@@ -7,7 +10,7 @@ use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Entities\UserItem\UserItem;
 use Illuminate\Http\Request;
-use Validators\EnrollFreelyValidator;
+use App\Modules\LMS\Enrollment\Validators\EnrollFreelyValidator;
 
 class EnrollmentController extends Controller
 {

@@ -1,5 +1,8 @@
 <?php
 
+namespace App\Modules\LMS\Enrollment\Entities;
+
+
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

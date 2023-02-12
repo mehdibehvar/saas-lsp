@@ -1,9 +1,9 @@
 <?php
 
-namespace Validators\Product;
+namespace App\Modules\LMS\Product\Validators\Product;
 
 use App\Core\General\Contracts\EntityValidator;
-use Enums\ProductItemType;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 
 class AddChapterValidator extends EntityValidator
 {

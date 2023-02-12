@@ -5,7 +5,7 @@ namespace App\Core\General\Services\Darbaan\Guard;
 
 use App\Core\User\Entities\User;
 use Enrollment;
-use Enums\EnrollmentType;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use ProductItem;
 
 class EnrollmentVerifier extends Verifier

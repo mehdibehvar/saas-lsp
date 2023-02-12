@@ -1,6 +1,6 @@
 <?php
 
-namespace DTOs;
+namespace App\Modules\LMS\Product\DTOs;
 
 use App\Modules\LMS\DTOs\Request;
 

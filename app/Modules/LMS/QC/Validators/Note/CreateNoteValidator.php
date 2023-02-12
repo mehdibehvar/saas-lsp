@@ -1,6 +1,6 @@
 <?php
 
-namespace Note;
+namespace App\Modules\LMS\QC\Validators\Note;
 
 use App\Core\General\Contracts\EntityValidator;
 

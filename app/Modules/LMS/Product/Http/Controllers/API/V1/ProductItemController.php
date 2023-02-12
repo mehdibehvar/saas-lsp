@@ -1,10 +1,13 @@
 <?php
 
+namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
+
+
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Validators\ProductItem\UpdateProductItemValidator;
+use App\Modules\LMS\Product\Validators\ProductItem\UpdateProductItemValidator;
 
 /**
  * @OA\Info(

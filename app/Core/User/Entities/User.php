@@ -10,7 +10,7 @@ use App\Core\User\Database\Factories\UserFactory;
 use App\Core\User\Entities\Casts\UserAnswers;
 use App\Modules\User\Enums\FunnelStatus;
 use Enrollment;
-use Entities\Note;
+use App\Modules\LMS\QC\Entities\Note;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;

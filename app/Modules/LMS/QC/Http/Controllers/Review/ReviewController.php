@@ -1,6 +1,6 @@
 <?php
 
-namespace Review;
+namespace App\Modules\LMS\QC\Http\Controllers\Review;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;

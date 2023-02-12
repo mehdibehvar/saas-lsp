@@ -1,6 +1,6 @@
 <?php
 
-namespace Facades;
+namespace App\Modules\LMS\Product\Facades;
 
 use Illuminate\Support\Facades\Facade;
 

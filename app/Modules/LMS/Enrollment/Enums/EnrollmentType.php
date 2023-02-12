@@ -1,6 +1,6 @@
 <?php
 
-namespace Enums;
+namespace App\Modules\LMS\Enrollment\Enums;
 
 use App\Core\General\Contracts\EnumHasPersianListTrait;
 

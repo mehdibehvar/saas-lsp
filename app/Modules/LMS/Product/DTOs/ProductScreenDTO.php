@@ -1,6 +1,6 @@
 <?php
 
-namespace DTOs;
+namespace App\Modules\LMS\Product\DTOs;
 
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Entities\UserItem\UserItem;

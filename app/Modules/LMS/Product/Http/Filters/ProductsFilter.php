@@ -1,6 +1,6 @@
 <?php
 
-namespace Filters;
+namespace App\Modules\LMS\Product\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Http\Request;

@@ -1,11 +1,14 @@
 <?php
 
+namespace App\Modules\LMS\Enrollment\Http\Controllers;
+
+
 
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
-use Enums\EnrollmentType;
-use Filters\EnrollmentFilter;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
+use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 

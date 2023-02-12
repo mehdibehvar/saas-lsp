@@ -1,5 +1,8 @@
 <?php
 
+namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
+
+
 
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Enums\AttachmentType;

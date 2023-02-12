@@ -1,6 +1,6 @@
 <?php
 
-namespace Review;
+namespace App\Modules\LMS\QC\Validators\Review;
 
 use App\Core\General\Contracts\EntityValidator;
 

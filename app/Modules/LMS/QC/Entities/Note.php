@@ -1,6 +1,6 @@
 <?php
 
-namespace Entities;
+namespace App\Modules\LMS\QC\Entities;
 
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;

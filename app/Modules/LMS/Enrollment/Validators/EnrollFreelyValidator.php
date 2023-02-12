@@ -1,6 +1,6 @@
 <?php
 
-namespace Validators;
+namespace App\Modules\LMS\Enrollment\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
 use Enrollment;

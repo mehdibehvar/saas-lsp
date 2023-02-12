@@ -1,5 +1,8 @@
 <?php
 
+namespace App\Modules\LMS\Product\Http\Controllers;
+
+
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;

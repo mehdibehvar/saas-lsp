@@ -7,7 +7,7 @@ use App\Core\User\Facades\UserService;
 use App\Modules\BPM\Entities\Workflow\Workflow;
 use App\Modules\BPM\Enums\TaskPriority;
 use App\Modules\LMS\Entities\Product;
-use Facades\ProductService;
+use App\Modules\LMS\Product\Facades\ProductService;
 
 class NewWorkflowLinkDTO
 {

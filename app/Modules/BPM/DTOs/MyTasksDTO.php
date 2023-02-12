@@ -10,7 +10,7 @@ use App\Modules\BPM\Enums\EntranceChannelType;
 use App\Modules\BPM\Enums\TaskPriority;
 use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use App\Modules\BPM\Http\Filters\TasksFilter;
-use Facades\ProductService;
+use App\Modules\LMS\Product\Facades\ProductService;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 

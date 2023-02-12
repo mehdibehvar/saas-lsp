@@ -1,6 +1,6 @@
 <?php
 
-namespace Validators\Product;
+namespace App\Modules\LMS\Product\Validators\Product;
 
 use App\Core\General\Contracts\EntityValidator;
 

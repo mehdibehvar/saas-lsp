@@ -1,6 +1,6 @@
 <?php
 
-namespace Enums;
+namespace App\Modules\LMS\Product\Enums;
 
 enum ProductItemType: int
 {

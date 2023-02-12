@@ -1,5 +1,8 @@
 <?php
 
+namespace App\Modules\LMS\Product\Exceptions\Business;
+
+
 
 use App\Core\General\Contracts\Exceptions\BusinessException;
 
