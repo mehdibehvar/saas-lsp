@@ -1,16 +1,22 @@
 <?php
 
+namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
+
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
 use App\Core\Mentor\Entities\Mentor;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Http\Filters\ChaptersFilter;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
+use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;

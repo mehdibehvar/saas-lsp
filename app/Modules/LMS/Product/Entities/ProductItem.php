@@ -1,11 +1,14 @@
 <?php
 
+namespace App\Modules\LMS\Product\Entities;
 
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Entities\UserItem\UserItem;
+use App\Modules\LMS\Product\Entities\ProductItemGift;
+use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\LMS\QC\Entities\Note;
 use Entities\Review;

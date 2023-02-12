@@ -1,5 +1,6 @@
 <?php
 
+namespace App\Modules\LMS\Enrollment\Entities;
 
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;

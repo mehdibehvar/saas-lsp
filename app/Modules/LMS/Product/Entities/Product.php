@@ -1,5 +1,6 @@
 <?php
 
+namespace App\Modules\LMS\Product\Entities;
 
 use App\Core\General\Utilities\Lang;
 use App\Core\Term\Entities\Term;

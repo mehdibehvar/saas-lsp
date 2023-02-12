@@ -1,5 +1,6 @@
 <?php
 
+namespace App\Modules\LMS\Product\Http\Controllers;
 
 use App\Core\Access\AccessService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
