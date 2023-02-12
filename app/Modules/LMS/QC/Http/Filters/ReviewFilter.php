@@ -2,7 +2,7 @@
 
 
 use App\Core\General\Contracts\EntityFilter;
-use App\Modules\LMS\Entities\Review\Review;
+use Entities\Review;
 
 class ReviewFilter extends EntityFilter
 {

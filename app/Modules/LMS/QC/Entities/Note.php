@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\LMS\Entities\Note;
+namespace Entities;
 
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;

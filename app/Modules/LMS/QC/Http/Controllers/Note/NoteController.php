@@ -4,10 +4,10 @@ namespace Note;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
-use App\Modules\LMS\Entities\Note\Note;
 use App\Modules\LMS\Exceptions\Business\NoteApplicationException;
 use Enrollment;
 use EnrollmentApplicationException;
+use Entities\Note;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Product;

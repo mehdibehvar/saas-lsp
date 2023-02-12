@@ -26,7 +26,7 @@ class LMSServiceProvider extends ServiceProvider
         $this->registerTranslations();
         $this->registerConfig();
 //        $this->registerViews();
-        $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
+        $this->loadMigrations();
     }
 
     /**
@@ -46,12 +46,24 @@ class LMSServiceProvider extends ServiceProvider
      */
     protected function registerConfig()
     {
+        $configs = [
+            'product' => 'Product/Config/config.php',
+            'assessment' => 'Assessment/Config/config.php',
+            'enrollment' => 'Enrollment/Config/config.php',
+            'faculty' => 'Faculty/Config/config.php',
+            'qc' => 'Qc/Config/config.php',
+            'lms' => 'Config/config.php',
+        ];
+
         $this->publishes([
             module_path($this->moduleName, 'Config/config.php') => config_path($this->moduleNameLower . '.php'),
         ], 'config');
-        $this->mergeConfigFrom(
-            module_path($this->moduleName, 'Config/config.php'), $this->moduleNameLower
-        );
+
+        foreach ($configs as $name => $path) {
+            $this->mergeConfigFrom(
+                module_path($this->moduleName, $path), $name
+            );
+        }
     }
 
     /**
@@ -99,6 +111,22 @@ class LMSServiceProvider extends ServiceProvider
     {
         return [];
     }
+
+    private function loadMigrations()
+    {
+        $migrations = [
+            'Product/Database/Migrations',
+            'Assessment/Database/Migrations',
+            'Enrollment/Database/Migrations',
+            'Faculty/Database/Migrations',
+            'QC/Database/Migrations',
+        ];
+
+        foreach ($migrations as $migration) {
+            $this->loadMigrationsFrom(module_path($this->moduleName, $migration));
+        }
+    }
+
 
     private function getPublishableViewPaths(): array
     {
