@@ -28,8 +28,10 @@ class UnitTableSeeder extends Seeder
                          'convert_conditions' => '{"types": ["cash","coupon"],"can_convert": "1","daily_limit": "50000"}',
                          'transfer_conditions' => '{"roles": ["consult","student","teacher"],"daily_limit": "50000","can_transfer": "1"}',
                          'access_for' => '{"roles": ["consult","student","teacher"]}',
-                     ],
-                     [
+                     ]);
+
+        GamificationUnit::factory()
+            ->create([
                          'type' => UnitType::POINT,
                          'name_en' => 'xp',
                          'name_fa' => 'تجربه',

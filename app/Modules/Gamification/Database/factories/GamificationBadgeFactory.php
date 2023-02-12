@@ -2,10 +2,13 @@
 
 namespace App\Modules\Gamification\Database\factories;
 
+use App\Modules\Gamification\Entities\GamificationBadge;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class GamificationBadgeFactory extends Factory
 {
+    protected $model = GamificationBadge::class;
+
     public function definition()
     {
         $fakerFa = \Faker\Factory::create('fa_IR');

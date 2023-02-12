@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Darbaan;
+namespace App\Core\General\Services\Darbaan;
 
 use App\Core\Access\Facades\AccessService;
 use App\Core\General\Services\Darbaan\Exceptions\Business\CouldNotAccessProductItem;
