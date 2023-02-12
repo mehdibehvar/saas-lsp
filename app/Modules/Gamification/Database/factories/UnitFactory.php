@@ -2,13 +2,13 @@
 
 namespace App\Modules\Gamification\Database\factories;
 
-use App\Modules\Gamification\Entities\GamificationUnit;
+use App\Modules\Gamification\Entities\Unit;
 use App\Modules\Gamification\Enums\UnitType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-class GamificationUnitFactory extends Factory
+class UnitFactory extends Factory
 {
-    protected $model = GamificationUnit::class;
+    protected $model = Unit::class;
 
     public function definition()
     {

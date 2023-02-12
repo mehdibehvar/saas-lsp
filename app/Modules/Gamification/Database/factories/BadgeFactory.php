@@ -2,12 +2,12 @@
 
 namespace App\Modules\Gamification\Database\factories;
 
-use App\Modules\Gamification\Entities\GamificationBadge;
+use App\Modules\Gamification\Entities\Badge;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-class GamificationBadgeFactory extends Factory
+class BadgeFactory extends Factory
 {
-    protected $model = GamificationBadge::class;
+    protected $model = Badge::class;
 
     public function definition()
     {

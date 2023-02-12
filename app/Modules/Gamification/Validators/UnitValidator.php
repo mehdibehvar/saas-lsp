@@ -9,7 +9,7 @@ class UnitValidator extends EntityValidator
 {
     public function rules(): array
     {
-        $unit = request()->route('gamificationUnit');
+        $unit = request()->route('unit');
         $is_image_required = ! $unit || ! $unit->exists;
 
         return [

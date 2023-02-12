@@ -4,13 +4,13 @@ namespace App\Modules\Gamification\Database\Seeders;
 
 use App\Modules\Gamification\Enums\UnitType;
 use Illuminate\Database\Seeder;
-use App\Modules\Gamification\Entities\GamificationUnit;
+use App\Modules\Gamification\Entities\Unit;
 
 class UnitTableSeeder extends Seeder
 {
     public function run()
     {
-        GamificationUnit::factory()
+        Unit::factory()
             ->create([
                          'type' => UnitType::COIN,
                          'name_en' => '7coin',
@@ -30,7 +30,7 @@ class UnitTableSeeder extends Seeder
                          'access_for' => ['roles' => ['consult', 'student', 'teacher']],
                      ]);
 
-        GamificationUnit::factory()
+        Unit::factory()
             ->create([
                          'type' => UnitType::POINT,
                          'name_en' => 'xp',

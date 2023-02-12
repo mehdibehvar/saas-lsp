@@ -7,11 +7,11 @@
                         <label>قابل تبدیل و برداشت توسط کاربر</label>
                         <select name="convert_conditions[can_convert]" id="can_convert">
                             <option
-                                value="0" {{ old('is_buyable') == 0 || (! isset($gamificationUnit) || ! $gamificationUnit->canConvert())  ? 'selected' : '' }}>
+                                value="0" {{ old('is_buyable') == 0 || (! isset($unit) || ! $unit->canConvert())  ? 'selected' : '' }}>
                                 خیر
                             </option>
                             <option
-                                value="1" {{ old('is_buyable') == 1 || (isset($gamificationUnit) && $gamificationUnit->canConvert() == 1)  ? 'selected' : '' }}>
+                                value="1" {{ old('is_buyable') == 1 || (isset($unit) && $unit->canConvert() == 1)  ? 'selected' : '' }}>
                                 بله
                             </option>
                         </select>
@@ -19,7 +19,7 @@
                 </div>
                 <div class="col-lg-6 col-12">
                     <div class="input">
-                        <input type="text" name="convert_conditions[daily_limit]" value="{{ $gamificationUnit->convert_conditions['daily_limit'] ?? '' }}">
+                        <input type="text" name="convert_conditions[daily_limit]" value="{{ $unit->convert_conditions['daily_limit'] ?? '' }}">
                         <label>محدودیت برداشت روزانه</label>
                     </div>
                 </div>
@@ -37,7 +37,7 @@
                                 <div class="card-checked">
                                     <p class="text">{{ $case->toPersian() }}</p>
                                     <input class="hide"
-                                           {{ isset($gamificationUnit->convert_conditions['types']) && in_array($case->value, $gamificationUnit->convert_conditions['types']) ? 'checked' : '' }}
+                                           {{ isset($unit->convert_conditions['types']) && in_array($case->value, $unit->convert_conditions['types']) ? 'checked' : '' }}
                                            type="checkbox" name="convert_conditions[types][]" value="{{ $case->value }}">
                                 </div>
                             </div>
@@ -46,13 +46,13 @@
                 </div>
 {{--                <div class="col-lg-6 col-12">
                     <div class="input">
-                        <input type="text" name="convert_conditions[min]" value="{{ $gamificationUnit->convert_conditions['min'] ?? '' }}">
+                        <input type="text" name="convert_conditions[min]" value="{{ $unit->convert_conditions['min'] ?? '' }}">
                         <label>حداقل مقدار قابل تبدیل</label>
                     </div>
                 </div>
                 <div class="col-lg-6 col-12">
                     <div class="input">
-                        <input type="text" name="convert_conditions[max]" value="{{ $gamificationUnit->convert_conditions['max'] ?? '' }}">
+                        <input type="text" name="convert_conditions[max]" value="{{ $unit->convert_conditions['max'] ?? '' }}">
                         <label>حداکثر مقدار قابل تبدیل</label>
                     </div>
                 </div>--}}

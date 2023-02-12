@@ -2,7 +2,7 @@
 
 namespace App\Modules\Gamification\Entities;
 
-use App\Modules\Gamification\Database\factories\GamificationUserGiftFactory;
+use App\Modules\Gamification\Database\factories\UserBadgeFactory;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,16 +11,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * @property-read int $id
  * @property int $user_id
- * @property int $gift_id
- * @property int $unlock_condition_id
+ * @property int $badge_id
  *
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  *
- * @property-read  GamificationGift $gift
+ * @property-read  Badge $badge
  * @property-read  User $user
  */
-class GamificationUserGift extends Model
+class UserBadge extends Model
 {
     use HasFactory;
 
@@ -30,17 +29,12 @@ class GamificationUserGift extends Model
 
     protected static function newFactory()
     {
-        return GamificationUserGiftFactory::new();
+        return UserBadgeFactory::new();
     }
 
-    public function gift(): BelongsTo
+    public function badge(): BelongsTo
     {
-        return $this->belongsTo(GamificationGift::class, 'gift_id');
-    }
-
-    public function unlockCondition(): BelongsTo
-    {
-        return $this->belongsTo(GamificationGiftUnlockCondition::class, 'unlock_condition_id');
+        return $this->belongsTo(Badge::class, 'badge_id');
     }
 
     public function user(): BelongsTo

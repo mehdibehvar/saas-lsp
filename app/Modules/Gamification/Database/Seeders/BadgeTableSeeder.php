@@ -3,13 +3,13 @@
 namespace App\Modules\Gamification\Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Modules\Gamification\Entities\GamificationBadge;
+use App\Modules\Gamification\Entities\Badge;
 
 class BadgeTableSeeder extends Seeder
 {
     public function run()
     {
-        GamificationBadge::factory()
+        Badge::factory()
             ->create([
                          'name_en' => 'one thousand strong',
                          'name_fa' => 'هزار قدرت',
@@ -23,14 +23,14 @@ class BadgeTableSeeder extends Seeder
                          'is_active' => 1,
                          'badge_group' => 'قدرت',
                          'order_in_group' => 1,
-                         'assignment_conditions' => ['roles' => ['consult', 'student'], 'valid_units' => [1], 'equivalent_unit' => [1, 12]],
+                         'assignment_conditions' => ['roles' => ['consult', 'student'], 'required_unites' => [1 => 12]],
                          'payload' => [
                              'title' => 'این کاربر یک هزار قدرت کسب کرده و کار درستی نکرده',
                              'description' => 'این کاربر یک هزار قدرت کسب کرده و کار درستی نکرده این کاربر یک هزار قدرت کسب کرده و کار درستی نکرده این کاربر یک هزار قدرت کسب کرده و کار درستی نکرده این کاربر یک هزار قدرت کسب کرده و کار درستی نکرده این کاربر یک هزار قدرت کسب کرده و کار درستی نکرده'
                          ],
                      ]);
 
-        GamificationBadge::factory()
+        Badge::factory()
             ->create(                     [
                                               'name_en' => 'ten thousand strong',
                                               'name_fa' => 'ده هزار قدرت',
@@ -43,8 +43,8 @@ class BadgeTableSeeder extends Seeder
 </svg>',
                                               'is_active' => 1,
                                               'badge_group' => 'قدرت',
-                                              'order_in_group' => 1,
-                                              'assignment_conditions' => ['roles' => ['consult', 'student'], 'valid_units' => [1], 'equivalent_unit' => [1, 120]],
+                                              'order_in_group' => 10,
+                                              'assignment_conditions' => ['roles' => ['consult', 'student'], 'required_unites' => [1 => 120]],
                                               'payload' => [
                                                   'title' => 'این کاربر ده هزار قدرت کسب کرده و حریف می طلبد',
                                                   'description' => 'این کاربر ده هزار قدرت کسب کرده و حریف می طلبد این کاربر ده هزار قدرت کسب کرده و حریف می طلبد این کاربر ده هزار قدرت کسب کرده و حریف می طلبد این کاربر ده هزار قدرت کسب کرده و حریف می طلبد'

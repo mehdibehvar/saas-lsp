@@ -1,59 +1,72 @@
 <?php
 
-use App\Modules\Gamification\Http\Controllers\GamificationBadgeController;
+use App\Modules\Gamification\Http\Controllers\BadgeController;
+use App\Modules\Gamification\Http\Controllers\UnitAssignmentConditionsController;
 use Illuminate\Support\Facades\Route;
-use App\Modules\Gamification\Http\Controllers\GamificationGiftController;
-use App\Modules\Gamification\Http\Controllers\GamificationUnitController;
+use App\Modules\Gamification\Http\Controllers\GiftController;
+use App\Modules\Gamification\Http\Controllers\UnitController;
 
 Route::prefix('gamification/unit')
     ->name('gamification.unit.')
     ->middleware(['auth'])
     ->group(function () {
-        Route::get('list', [GamificationUnitController::class, 'list'])
+        Route::get('list', [UnitController::class, 'list'])
             ->name('list');
 
-        Route::get('add', [GamificationUnitController::class, 'add'])
+        Route::get('add', [UnitController::class, 'add'])
             ->name('add');
 
-        Route::post('add', [GamificationUnitController::class, 'createOrUpdate'])
+        Route::post('add', [UnitController::class, 'createOrUpdate'])
             ->name('store');
 
-        Route::get('{gamificationUnit}/edit', [GamificationUnitController::class, 'edit'])
+        Route::get('{unit}/edit', [UnitController::class, 'edit'])
             ->name('edit');
 
-        Route::post('{gamificationUnit}/edit', [GamificationUnitController::class, 'createOrUpdate'])
+        Route::post('{unit}/edit', [UnitController::class, 'createOrUpdate'])
             ->name('update');
 
-        Route::post('{gamificationUnit}/delete', [GamificationUnitController::class, 'delete'])
+        Route::post('{unit}/delete', [UnitController::class, 'delete'])
             ->name('delete');
+    });
 
-        Route::get('{gamificationUnit}/assignment-conditions', [GamificationUnitController::class, 'assignmentConditions'])
-            ->name('assignmentConditions');
+// Unit assignment conditions route
+Route::prefix('gamification/unit/assignment-conditions/{unit}')
+    ->name('gamification.unitAssignmentCondition.')
+    ->middleware(['auth'])
+    ->group(function () {
+        Route::get('', [UnitAssignmentConditionsController::class, 'list'])
+            ->name('list');
 
-        Route::post('{gamificationUnit}/assignment-conditions', [GamificationUnitController::class, 'storeAssignmentConditions'])
-            ->name('storeAssignmentConditions');
+        Route::post('', [UnitAssignmentConditionsController::class, 'createOrUpdate'])
+            ->name('store');
+
+        Route::post('{unitAssignmentCondition}/update', [UnitAssignmentConditionsController::class, 'createOrUpdate'])
+            ->name('update');
+
+        Route::post('{unitAssignmentCondition}/delete', [UnitAssignmentConditionsController::class, 'delete'])
+            ->name('delete');
     });
 
 Route::prefix('gamification/badge')
     ->middleware('auth')
     ->name('gamification.badge.')
     ->group(function () {
-        Route::get('list', [GamificationBadgeController::class, 'list'])
+        Route::get('list', [BadgeController::class, 'list'])
             ->name('list');
 
-        Route::get('add', [GamificationBadgeController::class, 'add'])
+        Route::get('add', [BadgeController::class, 'add'])
             ->name('add');
 
-        Route::post('add', [GamificationBadgeController::class, 'createOrUpdate'])
+        Route::post('add', [BadgeController::class, 'createOrUpdate'])
             ->name('store');
 
-        Route::get('{gamificationBadge}/edit', [GamificationBadgeController::class, 'edit'])
+        Route::get('{badge}/edit', [BadgeController::class, 'edit'])
             ->name('edit');
 
-        Route::post('{gamificationBadge}/edit', [GamificationBadgeController::class, 'createOrUpdate'])
+        Route::post('{badge}/edit', [BadgeController::class, 'createOrUpdate'])
             ->name('update');
 
-        Route::post('{gamificationBadge}/delete', [GamificationBadgeController::class, 'delete'])
+        Route::post('{badge}/delete', [BadgeController::class, 'delete'])
             ->name('delete');
     });
 
@@ -61,22 +74,22 @@ Route::prefix('gamification/gift')
     ->name('gamification.gift.')
     ->middleware(['auth'])
     ->group(function () {
-        Route::get('list', [GamificationGiftController::class, 'list'])
+        Route::get('list', [GiftController::class, 'list'])
             ->name('list');
 
-        Route::get('add', [GamificationGiftController::class, 'add'])
+        Route::get('add', [GiftController::class, 'add'])
             ->name('add');
 
-        Route::post('add', [GamificationGiftController::class, 'createOrUpdate'])
+        Route::post('add', [GiftController::class, 'createOrUpdate'])
             ->name('store');
 
-        Route::get('{gamificationGift}/edit', [GamificationGiftController::class, 'edit'])
+        Route::get('{gift}/edit', [GiftController::class, 'edit'])
             ->name('edit');
 
-        Route::post('{gamificationGift}/edit', [GamificationGiftController::class, 'createOrUpdate'])
+        Route::post('{gift}/edit', [GiftController::class, 'createOrUpdate'])
             ->name('update');
 
-        Route::post('{gamificationGift}/delete', [GamificationGiftController::class, 'delete'])
+        Route::post('{gift}/delete', [GiftController::class, 'delete'])
             ->name('delete');
     });
 
