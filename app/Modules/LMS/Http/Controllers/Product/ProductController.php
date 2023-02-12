@@ -4,7 +4,7 @@ namespace App\Modules\LMS\Http\Controllers\Product;
 
 use App\Core\User\Facades\UserService;
 use App\Core\Access\AccessService;
-use App\Services\Darbaan\DarbaanService;
+use App\Core\General\Services\Darbaan\DarbaanService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\Ip;
