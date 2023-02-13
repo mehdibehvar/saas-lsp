@@ -3,8 +3,8 @@
 namespace App\Modules\LMS\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
-use App\Modules\LMS\Entities\Product\ProductItem;
-use App\Modules\LMS\Enums\ProductItemType;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 
 class ChaptersFilter extends EntityFilter
 {

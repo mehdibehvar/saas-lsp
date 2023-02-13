@@ -2,11 +2,11 @@
 
 namespace App\Modules\LMS\Http\Controllers\PaymentPlan;
 
-use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use App\Modules\LMS\Entities\Product\Product;
-use App\Modules\LMS\Exceptions\Business\ProductApplicationException;
+use Illuminate\Support\Carbon;
+use Product;
+use ProductApplicationException;
 
 class PaymentPlanController extends Controller
 {

@@ -2,11 +2,11 @@
 
 namespace App\Core\User\Entities;
 
-use App\Modules\LMS\Entities\Product\Product;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
+use Product;
 
 /**
  * @property-read  int id

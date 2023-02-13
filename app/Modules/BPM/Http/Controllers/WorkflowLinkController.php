@@ -2,22 +2,22 @@
 
 namespace App\Modules\BPM\Http\Controllers;
 
-use App\Core\User\Facades\UserService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
-use Illuminate\Http\Request;
-use Illuminate\Routing\Controller;
-use Illuminate\Support\Carbon;
+use App\Core\User\Facades\UserService;
 use App\Modules\BPM\DTOs\NewWorkflowLinkDTO;
 use App\Modules\BPM\Entities\Task;
 use App\Modules\BPM\Entities\Workflow\Workflow;
-use App\Modules\BPM\Enums\WorkflowStateActionType;
 use App\Modules\BPM\Enums\Source;
+use App\Modules\BPM\Enums\WorkflowStateActionType;
 use App\Modules\BPM\Http\Requests\Web\Workflow\Front\StoreRequest;
 use App\Modules\BPM\Validators\Workflow\CreateWorkflowLinkValidator;
-use App\Modules\LMS\Enums\ProductType;
-use App\Modules\LMS\Facades\ProductService;
+use App\Modules\LMS\Product\Enums\ProductType;
+use App\Modules\LMS\Product\Facades\ProductService;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Carbon;
 
 class WorkflowLinkController extends Controller
 {

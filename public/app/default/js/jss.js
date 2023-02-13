@@ -54,19 +54,21 @@ $(document).ready(function ($) {
         const tag = $(this),
             data = JSON.parse(tag.attr('data-ajax')),
             route = data.route,
-            method = data.method ?? 'post';
-        let target = tag.closest(data.selector);
+            method = tag.data('method') ?? 'post',
+            action = tag.data('after-success');
 
-        if (data.confirm === 1) {
+        let target = tag.closest(tag.data('target'));
+
+        if (tag.data('confirm') === 1) {
             if (!confirm('آیا از انجام این مورد مطمئن هستید؟')) {
                 return false;
             }
         }
 
-        switch (data.action) {
+        switch (action) {
             case 'replace':
                 if (target.length === 0) {
-                    target = $(data.selector);
+                    target = $(tag.data('target'));
                     if (target.length === 0) {
                         alert('سلکتور تنظیم شده ' + data.selector + ' صحیح نمی باشد.')
                         return false
@@ -88,13 +90,18 @@ $(document).ready(function ($) {
                 if (response.message) {
                     alert(response.message)
                 }
-                if (data.action === 'refresh' && response.success) {
-                    setTimeout(function () {
-                        location.reload()
-                    }, 700)
-                }
+
                 tag.css('opacity', 1);
-                switch (data.action) {
+                switch (action) {
+                    case 'refresh':
+                        let redirect_to = window.location.href;
+
+                        if (tag.data('backurl')) {
+                            redirect_to = tag.data('backurl');
+                        }
+                        setTimeout(function () {
+                            location.replace(redirect_to);
+                        }, 700);
                     case 'replace':
                         target.html(response);
                         break;
@@ -105,7 +112,7 @@ $(document).ready(function ($) {
                             likeCounter.data('count', --likeCount);
                             likeCounter.text(likeCount);
                             tag.removeClass('active');
-                        }else {
+                        } else {
                             likeCounter.data('count', ++likeCount);
                             likeCounter.text(likeCount);
                             tag.addClass('active');
@@ -256,7 +263,7 @@ $(document).ready(function ($) {
     $(document).on('click', '.search-box .search-btn', function (e) {
         let _this = $(this);
 
-        if (window.outerWidth <= 991.98 && ! _this.closest('.search-box').hasClass('active')) {
+        if (window.outerWidth <= 991.98 && !_this.closest('.search-box').hasClass('active')) {
             e.preventDefault();
             _this.closest('.search-box').addClass('active');
             _this.closest('.search-box').find('input').focus();
@@ -300,7 +307,7 @@ $(document).ready(function ($) {
 
         if (this.checked == true) {
             _this.parent().parent().parent().find('input[type=checkbox]').prop('checked', true);
-        }else {
+        } else {
             _this.parent().parent().parent().find('input[type=checkbox]').prop('checked', false);
         }
     });
