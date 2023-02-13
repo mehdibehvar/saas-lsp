@@ -6,6 +6,9 @@ namespace App\Modules\LMS\Product\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 

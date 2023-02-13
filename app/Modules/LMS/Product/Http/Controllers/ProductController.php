@@ -3,13 +3,19 @@
 namespace App\Modules\LMS\Product\Http\Controllers;
 
 use App\Core\Access\AccessService;
+use App\Core\General\Services\Darbaan\DarbaanService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\Ip;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Entities\UserItem\UserItem;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Services\EnrollmentWizard;
-use App\Services\Darbaan\DarbaanService;
 use App\Modules\LMS\Product\DTOs\ProductScreenDTO;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductAgeRange;

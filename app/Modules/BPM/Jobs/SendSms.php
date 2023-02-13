@@ -2,7 +2,7 @@
 
 namespace App\Modules\BPM\Jobs;
 
-use App\Services\Notification\Facades\NotificationService;
+use App\Core\General\Services\Notification\Facades\NotificationService;
 use App\Core\General\Services\Notification\NotificationServiceType;
 use App\Core\User\Entities\User;
 use Illuminate\Bus\Queueable;

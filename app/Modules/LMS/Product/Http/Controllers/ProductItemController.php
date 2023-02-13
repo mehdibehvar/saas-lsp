@@ -4,6 +4,9 @@ namespace App\Modules\LMS\Product\Http\Controllers;
 
 
 use App\Core\Attachment\Enums\AttachmentType;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
@@ -18,15 +21,15 @@ class ProductItemController extends Controller
         $confirmation_text = $request->request->get('confirmation_text');
 
         if ($confirmation_text !== 'imsure')
-            return \App\Modules\LMS\Http\Controllers\Product\ResponseFactory::json(['success' => false,'message' => 'تیک تاییده حذف را بزنید'],403);
+            return JsonResponse::json(['success' => false,'message' => 'تیک تاییده حذف را بزنید'],403);
 
         if (!intval($productItemId))
-            return \App\Modules\LMS\Http\Controllers\Product\ResponseFactory::json(['success' => false,'message' => 'جلسه معتبر نیست'],403);
+            return ResponseFactory::json(['success' => false,'message' => 'جلسه معتبر نیست'],403);
 
         ProductItem::find($productItemId)->remove();
         Enrollment::updateMainItemsCount($product_item->product);
 
-        return \App\Modules\LMS\Http\Controllers\Product\ResponseFactory::json([ 'success' => true, 'message' => 'جلسه حذف شد' ]);
+        return ResponseFactory::json([ 'success' => true, 'message' => 'جلسه حذف شد' ]);
     }
 
     public function editProductItem(Request $request, $id)
