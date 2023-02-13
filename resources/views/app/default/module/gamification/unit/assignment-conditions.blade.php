@@ -1,5 +1,10 @@
 @extends('app.default.layout.base')
 @section('title', 'شرایط اختصاص واحد '.$unit->name_fa)
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', [route('gamification.unit.list') => 'واحدهای امتیازی', 'شرایط اختصاص واحد '.$unit->name_fa])
+    @endcomponent
+@endsection
 @section('content')
     <form class="dash-content" enctype="multipart/form-data" method="post"
           data-after-success="refresh" data-jsc="ajax-form"
@@ -14,7 +19,6 @@
                         <span class="title">شرایط اختصاص واحد {{ $unit->name_fa }} به کاربران</span>
                     </div>
                 </a>
-                <a href="{{ route('gamification.unit.list') }}" class="btn btn-outline-secondary sm me-auto ms-3">بازگشت</a>
             </div>
 
             {{--Form section--}}

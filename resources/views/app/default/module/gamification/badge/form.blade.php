@@ -1,5 +1,11 @@
 @extends('app.default.layout.base')
-@section('title', 'افزودن نشان')
+@php($title = isset($gift) ? 'افزودن نشان' : 'ویرایش '.$badge->name_fa)
+@section('title', $title)
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', [route('gamification.badge.list') => 'نشان‌ها', $title])
+    @endcomponent
+@endsection
 @section('content')
     <form class="dash-content" enctype="multipart/form-data" method="post"
           data-after-success="refresh" data-jsc="ajax-form"

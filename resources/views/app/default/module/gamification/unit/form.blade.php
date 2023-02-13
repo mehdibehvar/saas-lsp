@@ -1,5 +1,11 @@
 @extends('app.default.layout.base')
-@section('title', 'افزودن واحد')
+@php($title = isset($gift) ? 'افزودن واحد' : 'ویرایش '.$unit->name_fa)
+@section('title', $title)
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', [route('gamification.unit.list') => 'واحدهای امتیازی', $title])
+    @endcomponent
+@endsection
 @section('content')
     <form class="dash-content" enctype="multipart/form-data" method="post"
           data-after-success="refresh" data-jsc="ajax-form"
@@ -29,11 +35,10 @@
                 </a>
                 <div class="me-auto">
                     @isset($unit)
-                        <a href="#" class="btn btn-outline-danger sm" data-jsc="modal#action-modal"
+                        <a href="#" class="btn btn-outline-danger sm ms-3" data-jsc="modal#action-modal"
                            data-modal='{"action":"{{ route('gamification.unit.delete', $unit->id) }}","header":"حذف واحد","message":"آیا قصد دارید این واحد را حذف کنید؟","btn":"حذف"}'>
                             حذف واحد</a>
                     @endisset
-                    <a href="{{ route('gamification.unit.list') }}" class="btn btn-outline-secondary sm ms-3">بازگشت</a>
                 </div>
             </div>
             @relativeInclude('partials._basic-form')

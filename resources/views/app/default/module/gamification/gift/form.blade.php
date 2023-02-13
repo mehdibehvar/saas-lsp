@@ -1,5 +1,11 @@
 @extends('app.default.layout.base')
-@section('title', 'افزودن هدیه')
+@php($title = isset($gift) ? 'افزودن هدیه' : 'ویرایش '.$gift->name_fa)
+@section('title', $title)
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', [route('gamification.gift.list') => 'هدایا', $title])
+    @endcomponent
+@endsection
 @section('content')
     <form class="dash-content" enctype="multipart/form-data" method="post"
           data-after-success="refresh" data-jsc="ajax-form"
@@ -23,11 +29,10 @@
                 </a>--}}
                 <div class="me-auto">
                     @isset($gift)
-                        <a href="#" class="btn btn-outline-danger sm" data-jsc="modal#action-modal"
+                        <a href="#" class="btn btn-outline-danger sm ms-3" data-jsc="modal#action-modal"
                            data-modal='{"action":"{{ route('gamification.gift.delete', $gift->id) }}","header":"حذف هدیه","message":"آیا قصد دارید این هدیه را حذف کنید؟","btn":"حذف"}'>
                             حذف هدیه</a>
                     @endisset
-                    <a href="{{ route('gamification.gift.list') }}" class="btn btn-outline-secondary sm ms-3">بازگشت</a>
                 </div>
             </div>
             @relativeInclude('partials._basic-form')
