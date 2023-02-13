@@ -191,6 +191,51 @@ ProductAccessType::persianList()
 
 ## Entity filter
 
-## Ajax
+## Js Standard (JSS)
+you can send ajax request by following methods:
+
+### 1: data-jsc="ajax-form" for onsubmit event.
+### 2: data-jsc="ajax-form-onChange" for onchange event.
+- data-after-success: You can specify what happens after receiving a response (required)
+    - replace: You can update a part of the page, You must send the html with the response.
+    - hide-modal: You can close closest modal.
+    - refresh: You can refresh or redirect page.
+    - hide-form: You can hide current form.
+    - reset: You can reset inputs value in the current form.
+- data-target: you can specify which section should be changed when data-after-success is replace. (optional)
+
+Sample: 
+```php
+<form method="POST" action="" data-jsc="ajax-form" data-after-success="refresh">
+    @csrf
+    
+    // If you do not use this parameter, the page will be refreshed when data-after-success is refresh.
+    <input type="hidden" name="backurl" value="">
+    
+    // if you have attachmentFile you most add api_key parameter.
+    <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
+    
+</form>
+````
+### 2: data-jsc="ajax-request" for onclick event.
+- data-after-success: You can specify what happens after receiving a response (required)
+    - replace: You can update a part of the page, You must send the html with the response.
+    - like: This action defined for only like button
+    - refresh: You can refresh or redirect page. 
+- data-target: you can specify which section should be changed when data-after-success is replace. (optional)
+- data-ajax: You can specify required parameters in json format. (required)
+- data-confirm: You can specify whether confirmation, You should set this parameter to 1 (optional)
+- data-backurl: if you set this attribute page redirect to your url when data-after-success is refresh. (optional)
+
+Sample:
+```php
+<a href="#" data-jsc="ajax-request" data-after-success="replace" data-target="#request-content"
+   data-ajax='{"route": "{{ route('uikit.response') }}","_token":"{{ csrf_token() }}"}'>Run</a>
+```
+
+### NOTE:
+You can also visit /uikit page and see the rest of the standards.
+The rest are very simple, and you can use them by looking at the examples.
+
 
 ## Vue js
