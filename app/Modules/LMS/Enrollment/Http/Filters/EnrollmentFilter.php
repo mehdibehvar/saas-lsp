@@ -4,7 +4,7 @@ namespace App\Modules\LMS\Enrollment\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
 use App\Core\User\Entities\User;
-use Enrollment;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 
 class EnrollmentFilter extends EntityFilter

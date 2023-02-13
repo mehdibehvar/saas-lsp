@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Enrollment\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Modules\LMS\Entities\Enrollment\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 
 class EnrollFreelyValidator extends EntityValidator

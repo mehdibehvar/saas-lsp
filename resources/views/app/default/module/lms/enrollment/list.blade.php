@@ -125,14 +125,14 @@
                                     کوتاهی نماید، میتوانید اشتراک ایشان رو غیرفعال نمایید. دقت کنید که در صورت
                                     غیرفعالسازی حتما توضیحات و دلیل غیرفعالسازی را ثبت نمایید.</p>
                             </div>
-                            <div class="col-xl-6 col-lg-7 mt-3 mt-lg-0">
+                            <form action="{{ route('lms.enrollment.update-activation', $enrollment->id ?? 1) }}" class="col-xl-6 col-lg-7 mt-3 mt-lg-0">
                                 <div class="row">
                                     <div class="col-12">
                                         <label> توضیحات فعالسازی یا غیرفعال سازی اشتراک را حتما وارد نمایید.</label>
                                     </div>
                                     <div class="col-12">
                                         <div class="input textarea">
-                                            <textarea name=""></textarea>
+                                            <textarea name="inactivation_description"></textarea>
                                             <label>دلیل غیرفعال سازی</label>
                                         </div>
                                     </div>
@@ -152,7 +152,7 @@
                                         <button class="btn-primary w-100">تایید</button>
                                     </div>
                                 </div>
-                            </div>
+                            </form>
                         </div>
                         <div class="card-inline row justify-content-between align-items-start">
                             <div class="col-lg-5">
