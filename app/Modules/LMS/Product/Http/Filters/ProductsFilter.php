@@ -3,8 +3,8 @@
 namespace App\Modules\LMS\Product\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
+use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Http\Request;
-use Product;
 
 class ProductsFilter extends EntityFilter
 {

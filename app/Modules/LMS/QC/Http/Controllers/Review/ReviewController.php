@@ -7,11 +7,13 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enums\ReviewRate;
 use App\Modules\LMS\Enums\ReviewStatus;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
+use App\Modules\LMS\QC\Validators\Review\CreateNewReviewValidator;
+use App\Modules\LMS\QC\Validators\Review\EditReviewValidator;
 use Entities\Review;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Product;
-use ReviewFilter;
 
 class ReviewController extends Controller
 {

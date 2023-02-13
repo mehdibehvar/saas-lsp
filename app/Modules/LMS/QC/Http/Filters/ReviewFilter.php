@@ -2,8 +2,6 @@
 
 namespace App\Modules\LMS\QC\Http\Filters;
 
-
-
 use App\Core\General\Contracts\EntityFilter;
 use Entities\Review;
 

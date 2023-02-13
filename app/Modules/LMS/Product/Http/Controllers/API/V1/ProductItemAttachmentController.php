@@ -8,7 +8,9 @@ use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
 use App\Modules\LMS\Validators\Attachment\CreateOrUpdateAttachmentValidator;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 

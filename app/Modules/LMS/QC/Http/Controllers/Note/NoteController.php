@@ -4,14 +4,15 @@ namespace App\Modules\LMS\QC\Http\Controllers\Note;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Exceptions\Business\NoteApplicationException;
-use Enrollment;
-use EnrollmentApplicationException;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\QC\Entities\Note;
+use App\Modules\LMS\QC\Validators\Note\CreateNoteValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Product;
-use ProductApplicationException;
 
 class NoteController extends Controller
 {

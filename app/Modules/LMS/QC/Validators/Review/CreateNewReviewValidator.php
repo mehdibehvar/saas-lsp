@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\QC\Validators\Review;
 
 use App\Core\General\Contracts\EntityValidator;
-use Enrollment;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 
 class CreateNewReviewValidator extends EntityValidator
 {

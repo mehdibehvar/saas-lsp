@@ -1,6 +1,5 @@
 <?php
 
-
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductController;
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductItemAttachmentController;
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductItemController;

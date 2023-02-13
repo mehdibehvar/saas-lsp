@@ -3,7 +3,6 @@
 namespace App\Modules\LMS\Enrollment\Exceptions\Business;
 
 
-
 use App\Core\General\Contracts\Exceptions\BusinessException;
 
 class EnrollmentApplicationException extends BusinessException
@@ -11,6 +10,9 @@ class EnrollmentApplicationException extends BusinessException
     private const USER_DOES_NOT_HAVE_ACCESS_TO_PRODUCT = 'شما دسترسی به این محصول را ندارید';
     private const ALREADY_ENROLLED = 'قبلا ثبت نام کرده اید';
     private const PRODUCT_IS_NOT_FREE = 'این محصول رایگان نیست';
+    private const ONLY_DEMO_ENROLLMENTS_CAN_BE_CONVERTED_TO_PAID = 'تنها دمو میتواند به پرداخت شده تیدیل شود';
+    private const CAN_NOT_BE_DEMOED = 'امکان ثبت نام دمو در این محصول وجود ندارد';
+    private const PRODUCT_ARE_NOT_MATCH = 'محصولات همخوانی ندارند';
 
     public static function userDoesNotHaveAccessToProduct(): self
     {
@@ -25,5 +27,20 @@ class EnrollmentApplicationException extends BusinessException
     public static function productIsNotFree(): self
     {
         return new self(self::PRODUCT_IS_NOT_FREE);
+    }
+
+    public static function onlyDemoEnrollmentsCanBeConvertedToPaid(): self
+    {
+        return new self(self::ONLY_DEMO_ENROLLMENTS_CAN_BE_CONVERTED_TO_PAID);
+    }
+
+    public static function canNotBeDemoed(): self
+    {
+        return new self(self::CAN_NOT_BE_DEMOED);
+    }
+
+    public static function productAreNotMatch(): self
+    {
+        return new self(self::PRODUCT_ARE_NOT_MATCH);
     }
 }

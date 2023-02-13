@@ -2,13 +2,13 @@
 
 namespace App\Modules\LMS\Enrollment\Http\Controllers\API\V1;
 
-
-
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
+use App\Modules\LMS\Entities\Enrollment\Enrollment;
 use App\Modules\LMS\Entities\UserItem\UserItem;
+use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Http\Request;
 use App\Modules\LMS\Enrollment\Validators\EnrollFreelyValidator;
 
@@ -42,9 +42,8 @@ class EnrollmentController extends Controller
         return JsonResponse::success('با موفقیت انجام شد');
     }
 
-    public function enroll_gifts(Request $request): \App\Modules\LMS\Http\Controllers\API\V1\Response
+    public function enrollGifts(Request $request)
     {
-        \App\Modules\LMS\Http\Controllers\API\V1\authorize(['marketing_agent']);
         [$src_product_id, $dst_product_id, $check] = [$_POST['src_product_id'], $_POST['dst_product_id'], $_POST['check']];
         $target_product = Product::find($dst_product_id);
 
@@ -91,7 +90,7 @@ class EnrollmentController extends Controller
         return \App\Modules\LMS\Http\Controllers\API\V1\ResponseFactory::ajax("ثبت نام در $i سرفصل انجام شد.");
     }
 
-    public function transferToAnotherUser(Request $request): \App\Modules\LMS\Http\Controllers\API\V1\Response
+    public function transferToAnotherUser(Request $request)
     {
         \App\Modules\LMS\Http\Controllers\API\V1\authorize(['marketing_agent']);
         $enrollment_id = $request->get('enrollment_id');
@@ -127,9 +126,9 @@ class EnrollmentController extends Controller
         return \App\Modules\LMS\Http\Controllers\API\V1\ResponseFactory::ajax("$countE ثبت نامی، $countUI لاگ مشاهده جلسات و $countI فاکتور به $newUser->display_name انتقال یافت.");
     }
 
-    public function addCertificate(Request $request): \App\Modules\LMS\Http\Controllers\API\V1\Response
+    public function addCertificate(Request $request)
     {
-        \App\Modules\LMS\Http\Controllers\API\V1\authorize(['marketing_agent']);
+        authorize(['marketing_agent']);
         [$user_id, $fullname, $product_id, $grade, $exported_at] = [$_POST['user_id'][0], $_POST['fullname'], $_POST['product_id'][0], $_POST['grade'], $_POST['exported_at'] ?? ''];
         if (!isset($user_id) || \App\Modules\LMS\Http\Controllers\API\V1\mb_strlen($fullname) < 5)
             return \App\Modules\LMS\Http\Controllers\API\V1\ResponseFactory::ajax("کاربر و یا نام شناسنامه ای او وارد نشده است", 403);

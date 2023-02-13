@@ -4,6 +4,8 @@ namespace App\Modules\LMS\Enrollment\Entities;
 
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -21,7 +23,7 @@ use Illuminate\Support\Carbon;
  * @property-read Carbon|null expiration_date
  * @property-read Carbon|null support_expiration_date
  * @property-read EnrollmentType type
- * @property-read \App\Modules\LMS\Entities\Enrollment\PaymentType $payment_type
+ * @property-read PaymentType $payment_type
  * @property-read int main_price
  * @property-read int must_paid
  * @property-read int current_paid
@@ -45,11 +47,11 @@ use Illuminate\Support\Carbon;
  *
  * relations
  * @property-read Product product
- * @property-read \App\Modules\LMS\Entities\Enrollment\PaymentPlan paymentPlan
- * @property-read \App\Modules\LMS\Entities\Enrollment\Cart|null cart
+ * @property-read PaymentPlan paymentPlan
+ * @property-read Cart|null cart
  * @property-read User user
- * @property-read \App\Modules\LMS\Entities\Enrollment\Collection|Enrollment[] gifts
- * @property-read \App\Modules\LMS\Entities\Enrollment\Collection|\App\Modules\LMS\Entities\Enrollment\Invoice invoices
+ * @property-read Collection|Enrollment[] gifts
+ * @property-read Collection|Invoice[] invoices
  *
  * accessor
  * @property-read int remained_amount
@@ -94,8 +96,8 @@ class Enrollment extends Model
         }
 
         $enrollment = new self();
-        $enrollment->payment_type = \App\Modules\LMS\Entities\Enrollment\PaymentType::ONETIME();
-        $enrollment->is_installment = ($enrollment->payment_type instanceof \App\Modules\LMS\Entities\Enrollment\Installment) ? 1 : 0;
+        $enrollment->payment_type = PaymentType::ONETIME();
+        $enrollment->is_installment = ($enrollment->payment_type instanceof Installment) ? 1 : 0;
         $enrollment->main_price = $product->price;
         $enrollment->must_paid = 0;
         $enrollment->current_paid = 0;
@@ -104,7 +106,7 @@ class Enrollment extends Model
         $enrollment->category_id = $product->category_id;
         $enrollment->type = EnrollmentType::Free;
         $enrollment->access_percent = 100;
-        $enrollment->hash = \App\Modules\LMS\Entities\Enrollment\EnrollmentHashGenerator::generate();
+        $enrollment->hash = EnrollmentHashGenerator::generate();
         $enrollment->support_expiration_date = Carbon::now()->addYear();
 //        $enrollment->causes('enrollment.created', $enrollment);
         return $enrollment;
@@ -112,12 +114,13 @@ class Enrollment extends Model
 
     public static function gift(Product $product, User $user, Enrollment $giftedBy): Enrollment
     {
-        if (self::haveAlreadyEnrolled($product, $user))
-            throw \App\Modules\LMS\Entities\Enrollment\EnrollmentException::alreadyEnrolled();
+        if (self::haveAlreadyEnrolled($product, $user)) {
+            throw EnrollmentApplicationException::alreadyEnrolled();
+        }
 
         $enrollment = new self;
-        $enrollment->payment_type = \App\Modules\LMS\Entities\Enrollment\PaymentType::ONETIME();
-        $enrollment->is_installment = ($enrollment->payment_type instanceof \App\Modules\LMS\Entities\Enrollment\Installment) ? 1 : 0;
+        $enrollment->payment_type = PaymentType::ONETIME();
+        $enrollment->is_installment = ($enrollment->payment_type instanceof Installment) ? 1 : 0;
         $enrollment->main_price = $product->price;
         $enrollment->must_paid = 0;
         $enrollment->current_paid = 0;
@@ -127,7 +130,7 @@ class Enrollment extends Model
         $enrollment->type = EnrollmentType::GIFT();
         $enrollment->gifted_because_of = $giftedBy->id;
         $enrollment->access_percent = 100;
-        $enrollment->hash = \App\Modules\LMS\Entities\Enrollment\EnrollmentHashGenerator::generate();
+        $enrollment->hash = EnrollmentHashGenerator::generate();
         $enrollment->support_expiration_date = Carbon::now()->addYear();
         $enrollment->causes('enrollment.created', $enrollment);
         return $enrollment;
@@ -135,38 +138,40 @@ class Enrollment extends Model
 
     public static function demo(Product $product, User $user): Enrollment
     {
-        if (self::haveAlreadyEnrolled($product, $user))
-            throw \App\Modules\LMS\Entities\Enrollment\EnrollmentException::alreadyEnrolled();
+        if (self::haveAlreadyEnrolled($product, $user)) {
+            throw EnrollmentApplicationException::alreadyEnrolled();
+        }
 
-        if (!$product->canBeDemoed())
-            throw new \App\Modules\LMS\Entities\Enrollment\EnrollmentException("امکان ثبت نام دمو در این محصول وجود ندارد");
+        if (!$product->canBeDemoed()) {
+            throw EnrollmentApplicationException::canNotBeDemoed();
+        }
 
         $enrollment = new self;
-        $enrollment->payment_type = \App\Modules\LMS\Entities\Enrollment\PaymentType::ONETIME();
-        $enrollment->is_installment = ($enrollment->payment_type instanceof \App\Modules\LMS\Entities\Enrollment\Installment) ? 1 : 0;
+        $enrollment->payment_type = PaymentType::ONETIME();
+        $enrollment->is_installment = ($enrollment->payment_type instanceof Installment) ? 1 : 0;
         $enrollment->main_price = $product->price;
         $enrollment->must_paid = $product->price;
         $enrollment->current_paid = 0;
         $enrollment->user()->associate($user);
         $enrollment->product()->associate($product);
         $enrollment->category_id = $product->category_id;
-        $enrollment->type = EnrollmentType::DEMO();
+        $enrollment->type = EnrollmentType::Demo;
         $enrollment->access_percent = 10;
-        $enrollment->hash = \App\Modules\LMS\Entities\Enrollment\EnrollmentHashGenerator::generate();
+        $enrollment->hash = EnrollmentHashGenerator::generate();
         $enrollment->demoed_at = Carbon::now();
         $enrollment->support_expiration_date = Carbon::now()->addYear();
         $enrollment->causes('enrollment.created', $enrollment);
         return $enrollment;
     }
 
-    public static function paid(\App\Modules\LMS\Entities\Enrollment\Cart $cart): Enrollment
+    public static function paid(Cart $cart): Enrollment
     {
         if (self::haveAlreadyEnrolled($cart->product, $cart->user)) {
-            throw \App\Modules\LMS\Entities\Enrollment\EnrollmentException::alreadyEnrolled();
+            throw EnrollmentApplicationException::alreadyEnrolled();
         }
         $enrollment = new self;
         $enrollment->payment_type = $cart->payment_type;
-        $enrollment->is_installment = ($enrollment->payment_type instanceof \App\Modules\LMS\Entities\Enrollment\Installment) ? 1 : 0;
+        $enrollment->is_installment = ($enrollment->payment_type instanceof Installment) ? 1 : 0;
         $enrollment->paymentPlan()->associate($cart->paymentPlan);
         $enrollment->campaign()->associate($cart->campaign);
         $enrollment->main_price = $cart->main_price;
@@ -176,8 +181,8 @@ class Enrollment extends Model
         $enrollment->user()->associate($cart->user);
         $enrollment->product()->associate($cart->product);
         $enrollment->category_id = $cart->product->category_id;
-        $enrollment->type = ($cart->current_payment === 0 ? EnrollmentType::FREE() : EnrollmentType::PAID());
-        $enrollment->hash = \App\Modules\LMS\Entities\Enrollment\EnrollmentHashGenerator::generate();
+        $enrollment->type = ($cart->current_payment === 0 ? EnrollmentType::Free : EnrollmentType::Paid);
+        $enrollment->hash = EnrollmentHashGenerator::generate();
         $enrollment->support_expiration_date = Carbon::now()->addYear();
         $enrollment->causes('enrollment.created', $enrollment);
         return $enrollment;
@@ -232,9 +237,9 @@ class Enrollment extends Model
         return $this->is_active;
     }
 
-    public function presenter(): \App\Modules\LMS\Entities\Enrollment\ViewPresenter
+    public function presenter(): ViewPresenter
     {
-        return new \App\Modules\LMS\Entities\Enrollment\ViewPresenter($this);
+        return new ViewPresenter($this);
     }
 
     public function deactivate($description): self
@@ -265,16 +270,17 @@ class Enrollment extends Model
         return $this;
     }
 
-    public function convertDemoToPaid(\App\Modules\LMS\Entities\Enrollment\Cart $cart): self
+    public function convertDemoToPaid(Cart $cart): self
     {
-        if ($this->type->isNot(EnrollmentType::DEMO())) {
-            throw new \App\Modules\LMS\Entities\Enrollment\BusinessRuleException("only demo enrollments can be converted to paid");
+        if ($this->type != EnrollmentType::Demo) {
+            throw EnrollmentApplicationException::onlyDemoEnrollmentsCanBeConvertedToPaid();
         }
         if ($cart->product->isNot($this->product)) {
-            throw new \App\Modules\LMS\Entities\Enrollment\BusinessRuleException("products aren't matched.");
+            throw EnrollmentApplicationException::productAreNotMatch();
         }
+
         $this->support_expiration_date = Carbon::now()->addYear();
-        $this->type = EnrollmentType::PAID();
+        $this->type = EnrollmentType::Paid;
         $this->paymentPlan()->associate($cart->paymentPlan);
         $this->campaign()->associate($cart->campaign);
         $this->payment_type = $cart->payment_type;
@@ -282,7 +288,7 @@ class Enrollment extends Model
         $this->must_paid = $cart->must_paid;
         $this->current_paid = $cart->current_payment;
         $this->cart()->associate($cart);
-        $this->causes('enrollment.converted', $this);
+//        $this->causes('enrollment.converted', $this);
 
         return $this;
     }
@@ -322,12 +328,12 @@ class Enrollment extends Model
 
     public function isOnetime(): bool
     {
-        return $this->payment_type instanceof \App\Modules\LMS\Entities\Enrollment\Onetime;
+        return $this->payment_type instanceof Onetime;
     }
 
     public function isInstallment(): bool
     {
-        return $this->payment_type instanceof \App\Modules\LMS\Entities\Enrollment\Installment;
+        return $this->payment_type instanceof Installment;
     }
 
     public function updateLogCounts()
@@ -379,7 +385,7 @@ class Enrollment extends Model
 
     public function getPublishedItemsCountAttribute(): int
     {
-        return $this->product->items()->where('type', ProductItemType::VIDEO())->whereNotNull('published_at')->count();
+        return $this->product->items()->where('type', ProductItemType::Video)->whereNotNull('published_at')->count();
     }
 
     public function getRemainingInvoicesCountAttribute(): int
@@ -430,22 +436,22 @@ class Enrollment extends Model
 
     public function paymentPlan(): BelongsTo
     {
-        return $this->belongsTo(\App\Modules\LMS\Entities\Enrollment\PaymentPlan::class, 'payment_plan_id');
+        return $this->belongsTo(PaymentPlan::class, 'payment_plan_id');
     }
 
     public function campaign(): BelongsTo
     {
-        return $this->belongsTo(\App\Modules\LMS\Entities\Enrollment\Campaign::class, 'campaign_id');
+        return $this->belongsTo(Campaign::class, 'campaign_id');
     }
 
-    public function utm_log()
+    public function utmLog()
     {
-        return $this->hasOne(\App\Modules\LMS\Entities\Enrollment\UtmLog::class, 'entity_id')->where('entity', 'enrollment');
+        return $this->hasOne(UtmLog::class, 'entity_id')->where('entity', 'enrollment');
     }
 
     public function cart(): BelongsTo
     {
-        return $this->belongsTo(\App\Modules\LMS\Entities\Enrollment\Cart::class, 'cart_id');
+        return $this->belongsTo(Cart::class, 'cart_id');
     }
 
     public function product(): BelongsTo
@@ -465,6 +471,6 @@ class Enrollment extends Model
 
     public function invoices(): HasMany
     {
-        return $this->hasMany(\App\Modules\LMS\Entities\Enrollment\Invoice::class);
+        return $this->hasMany(Invoice::class);
     }
 }

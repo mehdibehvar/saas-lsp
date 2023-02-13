@@ -4,10 +4,10 @@ namespace App\Modules\LMS\Services;
 
 use App\Core\Access\Facades\AccessService;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Entities\UserItem\UserItem;
-use Enrollment;
-use Product;
-use ProductItem;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use stdClass;
 
 class EnrollmentWizard

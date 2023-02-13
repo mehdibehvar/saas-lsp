@@ -3,10 +3,10 @@
 namespace App\Modules\LMS\Product\DTOs;
 
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Entities\UserItem\UserItem;
-use Enrollment;
-use Product;
-use ProductItem;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
 
 class ProductScreenDTO
 {

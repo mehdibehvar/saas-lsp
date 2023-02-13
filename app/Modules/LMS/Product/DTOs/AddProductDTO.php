@@ -2,7 +2,7 @@
 
 namespace App\Modules\LMS\Product\DTOs;
 
-use App\Modules\LMS\DTOs\Request;
+use Illuminate\Http\Request;
 
 class AddProductDTO
 {

@@ -207,7 +207,7 @@ class ProductController extends Controller
         $enrollment = Enrollment::findByUserAndProduct($user->id, $product->id);
 
         if (is_null($productItem)) {
-            $productItem = $product->first_item()->id;
+            $productItem = $product->firstItem()->id;
         }
 
         if (!$enrollment && !AccessService::isAdmin()) {

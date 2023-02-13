@@ -2,8 +2,6 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
-
-
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Enums\ProductItemGiftType;
 

@@ -3,10 +3,10 @@
 namespace App\Modules\LMS\QC\Entities;
 
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Product;
-use ProductItem;
 
 /**
  * @property int id
