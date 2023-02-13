@@ -1,26 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Modules\LMS\Http\Controllers\Review\ReviewController;
-use App\Modules\LMS\Http\Controllers\Note\NoteController;
-use App\Modules\LMS\Http\Controllers\Product\ProductController;
-use App\Modules\LMS\Http\Controllers\Enrollment\EnrollmentController;
 
-Route::prefix('lms/product')->group(function () {
-    Route::get('list', [ProductController::class, 'list'])->name('lms.product.list');
-    Route::get('add', [ProductController::class, 'add'])->name('lms.product.add');
-    Route::get('{product:id}/edit', [ProductController::class, 'edit'])->name('lms.product.edit');
-    Route::get('{slug}/editor', [ProductController::class, 'productItemsEditor'])->name('lms.product.editor');
-    Route::get('{id}/payment_plans', function () {
-        return app_view('module.lms.product.product-payment-plans');
-    })->name('lms.product.payment.plans');
-    Route::put('orders', [ProductController::class, 'updateOrders'])->name('lms.product.orders.update');
-    Route::post('chapter', [ProductController::class, 'addChapter'])->name('lms.product.chapter.add');
-});
-
-Route::prefix('lms/enrollment')->group(function () {
-    Route::get('list', [EnrollmentController::class, 'index'])->name('lms.enrollment.list');
-});
 
 Route::prefix('lms/kata')->group(function () {
     Route::get('list', function () {
@@ -50,17 +31,6 @@ Route::prefix('lms/qc')->group(function () {
     Route::get('list', function () {
         return app_view('module.lms.qc.list');
     })->name('lms-qc-list');
-});
-
-Route::prefix('lms/review')->group(function () {
-    Route::get('list', [ReviewController::class, 'list'])->name('lms.review.list');
-    Route::post('add', [ReviewController::class, 'add'])->name('lms.review.add');
-    Route::put('{review:id}/update', [ReviewController::class, 'update'])->name('lms.review.update');
-});
-
-Route::prefix('lms/note')->group(function () {
-    Route::post('add', [NoteController::class, 'add']);
-    Route::delete('{note:id}/remove', [NoteController::class, 'remove']);
 });
 
 Route::prefix('lms/document')->group(function () {

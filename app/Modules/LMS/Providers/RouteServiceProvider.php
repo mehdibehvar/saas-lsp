@@ -13,6 +13,11 @@ class RouteServiceProvider extends ServiceProvider
      * @var string
      */
     protected $moduleNamespace = 'modules\LMS\Http\Controllers';
+    protected $productNamesapce = 'modules\LMS\Product\Http\Controllers';
+    protected $assessmentNamespace = 'modules\LMS\Assessment\Http\Controllers';
+    protected $enrollmentNamespace = 'modules\LMS\Enrollment\Http\Controllers';
+    protected $facultyNamespace = 'modules\LMS\Faculty\Http\Controllers';
+    protected $qcNamespace = 'modules\LMS\QC\Http\Controllers';
 
     /**
      * Called before routes are registered.
@@ -50,6 +55,26 @@ class RouteServiceProvider extends ServiceProvider
         Route::middleware('web')
             ->namespace($this->moduleNamespace)
             ->group(module_path('LMS', '/Routes/web.php'));
+
+        Route::middleware('web')
+            ->namespace($this->productNamesapce)
+        ->group(module_path('LMS', 'Product/Routes/web.php'));
+
+        Route::middleware('web')
+            ->namespace($this->assessmentNamespace)
+            ->group(module_path('LMS', 'Assessment/Routes/web.php'));
+
+        Route::middleware('web')
+            ->namespace($this->enrollmentNamespace)
+            ->group(module_path('LMS', 'Enrollment/Routes/web.php'));
+
+        Route::middleware('web')
+            ->namespace($this->facultyNamespace)
+            ->group(module_path('LMS', 'Faculty/Routes/web.php'));
+
+        Route::middleware('web')
+            ->namespace($this->qcNamespace)
+            ->group(module_path('LMS', 'QC/Routes/web.php'));
     }
 
     /**
@@ -65,5 +90,30 @@ class RouteServiceProvider extends ServiceProvider
             ->middleware('api')
             ->namespace($this->moduleNamespace)
             ->group(module_path('LMS', '/Routes/api.php'));
+
+        Route::prefix('api')
+            ->middleware('api')
+            ->namespace($this->productNamesapce)
+            ->group(module_path('LMS', 'Product/Routes/api/v1.php'));
+
+        Route::prefix('api')
+            ->middleware('api')
+            ->namespace($this->productNamesapce)
+            ->group(module_path('LMS', 'Assessment/Routes/api/v1.php'));
+
+        Route::prefix('api')
+            ->middleware('api')
+            ->namespace($this->productNamesapce)
+            ->group(module_path('LMS', 'Enrollment/Routes/api/v1.php'));
+
+        Route::prefix('api')
+            ->middleware('api')
+            ->namespace($this->productNamesapce)
+            ->group(module_path('LMS', 'Faculty/Routes/api/v1.php'));
+
+        Route::prefix('api')
+            ->middleware('api')
+            ->namespace($this->productNamesapce)
+            ->group(module_path('LMS', 'QC/Routes/api/v1.php'));
     }
 }
