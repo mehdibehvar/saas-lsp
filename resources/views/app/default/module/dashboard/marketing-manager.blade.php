@@ -1,5 +1,8 @@
 @extends('app.default.layout.base')
 @section('title', 'داشبورد مارکتینگ')
+@section('breadcrumb')
+    @include('app.default.layout.partials._dashboard-menu')
+@endsection
 @section('content')
     <div class="dash-content p-stable">
         <section class="parent">
@@ -10,7 +13,7 @@
                              style="--color-active: var(--primary)">
                             <i class="icon si-video-queue"></i>
                             <div class="text">
-                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 6)) . ' دوره' ?></span>
+                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 6)).' دوره' ?></span>
                                 <span class="subtitle d-none d-md-flex">ثبت نام شده</span>
                             </div>
                         </div>
@@ -20,7 +23,7 @@
                              style="--color-active: var(--warning)">
                             <i class="icon si-comment-2-question"></i>
                             <div class="text">
-                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 6)) . ' سوال' ?></span>
+                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 6)).' سوال' ?></span>
                                 <span class="subtitle d-none d-md-flex">پرسیده شده</span>
                             </div>
                             <div class="overlay">فعالیت بیشتر شما در بخش پرسش و پاسخ و تعامل بیشتر
@@ -33,7 +36,7 @@
                            style="--color-active: var(--success)">
                             <i class="icon si-comment-2-text"></i>
                             <div class="text">
-                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 6)) . ' نظر' ?></span>
+                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 6)).' نظر' ?></span>
                                 <span class="subtitle d-none d-md-flex">مطرح‌شده</span>
                             </div>
                             <div class="overlay">حتما بعد از مشاهده جلسات دوره نظر خودتون رو در مورد اون جلسه با بقیه
@@ -46,7 +49,7 @@
                              style="--color-active: var(--danger)">
                             <i class="icon si-heart"></i>
                             <div class="text">
-                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 5000)) . ' روز' ?></span>
+                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 5000)).' روز' ?></span>
                                 <span class="subtitle d-none d-md-flex">با سون لرن</span>
                             </div>
                             <div class="overlay">۳۴۱۶ روز پیش شما به جمع سون لرنی ها پیوستید، از همراهی تون متشکریم
@@ -82,7 +85,7 @@
                             <div class="row">
                                 <div class="col-xl-2 col-md-3 col-sm-4">
                                     <select name="" id="" class="select-js-sm-full">
-                                        <?php for($i=1;$i<=4;$i++): ?>
+                                        <?php for($i = 1;$i <= 4;$i++): ?>
                                         <option value=""><?=FAKER('course') ?></option>
                                         <?php endfor; ?>
                                     </select>
@@ -136,11 +139,11 @@
         new Chart(document.getElementById("myChart"), {
             type: 'doughnut',
             data: {
-                labels: ["پاسخ داده شده","در انتظار پاسخ","بسته شده"],
+                labels: ["پاسخ داده شده", "در انتظار پاسخ", "بسته شده"],
                 datasets: [
                     {
-                        backgroundColor: ["#1273EB","#838C95","#FCA120"],
-                        data: [25,54,21]
+                        backgroundColor: ["#1273EB", "#838C95", "#FCA120"],
+                        data: [25, 54, 21]
                     }
                 ]
             },
@@ -168,7 +171,7 @@
                             boxWidth: 25,
                             padding: 20,
                         },
-                        position:'bottom'
+                        position: 'bottom'
                     },
                     tooltip: {
                         caretSize: 0,
@@ -201,19 +204,19 @@
         new Chart(document.getElementById("myChart2"), {
             type: 'bar',
             data: {
-                labels: ["مرداد","شهریور","مهر", "آبان", "آذر", "دی"],
+                labels: ["مرداد", "شهریور", "مهر", "آبان", "آذر", "دی"],
                 datasets: [
                     {
                         label: "تعداد فروش",
                         backgroundColor: "#1273EB",
-                        data: [133,221,783,2478,554,578]
+                        data: [133, 221, 783, 2478, 554, 578]
                         //borderSkipped: false,
                         //if enable top comment give you 4 corners border radius,
 
                     }, {
                         label: "مبلغ فروش",
                         backgroundColor: "#838C95",
-                        data: [408,547,675,734,211,2456]
+                        data: [408, 547, 675, 734, 211, 2456]
                         //borderSkipped: false,
                         //if enable top comment give you 4 corners border radius
                     },
@@ -243,7 +246,7 @@
                             boxWidth: 25,
                             padding: 40
                         },
-                        position:'bottom'
+                        position: 'bottom'
                     },
                     tooltip: {
                         pointStyle: "circle",
@@ -351,13 +354,13 @@
                             boxWidth: 10,
                             padding: 15
                         },
-                        position:'top'
+                        position: 'top'
                     },
                     tooltip: {
                         callbacks: {
-                            footer: function(tooltipItems){
+                            footer: function (tooltipItems) {
                                 let text = '';
-                                tooltipItems.forEach(function(tooltipItem) {
+                                tooltipItems.forEach(function (tooltipItem) {
                                     text = tooltipItem.raw.t;
                                 });
                                 return text;
