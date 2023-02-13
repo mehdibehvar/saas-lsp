@@ -12,7 +12,7 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::create('products', function (Blueprint $table) {
+        Schema::create('lms_products', function (Blueprint $table) {
             $table->id();
             $table->unsignedTinyInteger('type');
             $table->enum('tsf', ['t', 's', 'f'])->nullable();

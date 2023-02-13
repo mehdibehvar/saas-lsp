@@ -45,6 +45,8 @@ use Illuminate\Support\Carbon;
  */
 class ProductItem extends Model
 {
+    public $table = 'lms_product_items';
+
     const UPDATED_AT = null;
 
     use HasAttachment;

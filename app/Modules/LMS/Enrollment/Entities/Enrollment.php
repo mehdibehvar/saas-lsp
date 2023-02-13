@@ -58,6 +58,8 @@ use Illuminate\Support\Carbon;
  */
 class Enrollment extends Model
 {
+    public $table = 'lms_enrollments';
+
     protected $guarded = [];
 
     protected $attributes = [

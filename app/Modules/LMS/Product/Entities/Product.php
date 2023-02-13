@@ -55,6 +55,8 @@ use Illuminate\Support\Carbon;
  */
 class Product extends Model
 {
+    public $table = 'lms_products';
+
     protected $casts = [
         'pre_reqs' => 'array',
         'status' => ProductStatus::class,

@@ -12,7 +12,7 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::create('reviews', function (Blueprint $table) {
+        Schema::create('lms_reviews', function (Blueprint $table) {
             $table->id();
             $table->string('type')->nullable();
             $table->unsignedBigInteger('user_id');

@@ -31,6 +31,7 @@ use Illuminate\Support\Carbon;
 class Review extends Model
 {
 
+    public $table = 'lms_reviews';
     const UPDATED_AT = null;
 
     protected $guarded = ['id'];

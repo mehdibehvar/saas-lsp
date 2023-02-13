@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ChapterEnrollment extends Model
 {
-    protected $table = 'chapter_enrollments';
+    protected $table = 'lms_chapter_enrollments';
 
     protected $guarded = [];
 

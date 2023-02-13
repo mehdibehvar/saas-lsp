@@ -19,6 +19,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Note extends Model
 {
+    public $table = 'lms_notes';
+
     protected $guarded = [];
 
     /*Functions*/

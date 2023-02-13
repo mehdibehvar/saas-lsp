@@ -12,7 +12,7 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::create('product_items', function (Blueprint $table) {
+        Schema::create('lms_product_items', function (Blueprint $table) {
             $table->id();
             $table->unsignedInteger('root_item')->nullable();
             $table->unsignedBigInteger('parent_id')->nullable();
