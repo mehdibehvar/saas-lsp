@@ -2,7 +2,7 @@
 
 namespace App\Modules\Gamification\Entities;
 
-use App\Modules\Gamification\Database\factories\GamificationBadgeFactory;
+use App\Modules\Gamification\Database\factories\BadgeFactory;
 use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -24,7 +24,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  */
-class GamificationBadge extends Model
+class Badge extends Model
 {
     use HasFactory, HasAttachment;
 
@@ -40,6 +40,6 @@ class GamificationBadge extends Model
 
     protected static function newFactory()
     {
-        return GamificationBadgeFactory::new();
+        return BadgeFactory::new();
     }
 }

@@ -2,7 +2,7 @@
 
 namespace App\Modules\Gamification\Entities;
 
-use App\Modules\Gamification\Database\factories\GamificationGiftUnlockConditionFactory;
+use App\Modules\Gamification\Database\factories\GiftUnlockConditionFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -20,9 +20,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  *
- * @property-read  GamificationGift $gift
+ * @property-read  Gift $gift
  */
-class GamificationGiftUnlockCondition extends Model
+class GiftUnlockCondition extends Model
 {
     use HasFactory;
 
@@ -36,11 +36,11 @@ class GamificationGiftUnlockCondition extends Model
 
     protected static function newFactory()
     {
-        return GamificationGiftUnlockConditionFactory::new();
+        return GiftUnlockConditionFactory::new();
     }
 
     public function gift(): BelongsTo
     {
-        return $this->belongsTo(GamificationGift::class, 'gift_id');
+        return $this->belongsTo(Gift::class, 'gift_id');
     }
 }

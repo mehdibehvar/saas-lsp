@@ -5,13 +5,13 @@ namespace App\Modules\Gamification\Database\Seeders;
 use App\Modules\Gamification\Enums\GiftAccessMode;
 use App\Modules\Gamification\Enums\GiftType;
 use Illuminate\Database\Seeder;
-use App\Modules\Gamification\Entities\GamificationGift;
+use App\Modules\Gamification\Entities\Gift;
 
 class GiftTableSeeder extends Seeder
 {
     public function run()
     {
-        GamificationGift::factory()
+        Gift::factory()
             ->create([
                          'organization_id' => 1,
                          'creator_id' => 1,

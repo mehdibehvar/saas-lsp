@@ -4,13 +4,13 @@ namespace App\Modules\Gamification\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
-use App\Modules\Gamification\Entities\GamificationBadge;
+use App\Modules\Gamification\Entities\Badge;
 
 class BadgeFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = GamificationBadge::query();
+        $this->query = Badge::query();
     }
 
     public function search($searchKey): self

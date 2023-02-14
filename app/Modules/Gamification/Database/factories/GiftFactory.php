@@ -2,14 +2,17 @@
 
 namespace App\Modules\Gamification\Database\factories;
 
+use App\Core\User\Entities\User;
+use App\Modules\Gamification\Entities\Gift;
 use App\Modules\Gamification\Enums\GiftAccessMode;
 use App\Modules\Gamification\Enums\GiftType;
-use http\Client\Curl\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use App\Modules\Organization\Entities\Organization;
 
-class GamificationGiftFactory extends Factory
+class GiftFactory extends Factory
 {
+    protected $model = Gift::class;
+
     public function definition()
     {
         $fakerFa = \Faker\Factory::create('fa_IR');

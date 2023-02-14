@@ -2,7 +2,7 @@
 
 namespace App\Modules\Gamification\Entities;
 
-use App\Modules\Gamification\Database\factories\GamificationUserUnitFactory;
+use App\Modules\Gamification\Database\factories\UserUnitFactory;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -23,11 +23,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  *
- * @property-read  GamificationUnit $unit
+ * @property-read  Unit $unit
  * @property-read  User $form
  * @property-read  User $to
  */
-class GamificationUserUnit extends Model
+class UserUnit extends Model
 {
     use HasFactory;
 
@@ -39,12 +39,12 @@ class GamificationUserUnit extends Model
 
     protected static function newFactory()
     {
-        return GamificationUserUnitFactory::new();
+        return UserUnitFactory::new();
     }
 
     public function unit(): BelongsTo
     {
-        return $this->belongsTo(GamificationUnit::class, 'unit_id');
+        return $this->belongsTo(Unit::class, 'unit_id');
     }
 
     public function from(): BelongsTo

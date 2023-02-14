@@ -8,7 +8,7 @@ class BadgeValidator extends EntityValidator
 {
     public function rules(): array
     {
-        $badge = request()->route('gamificationBadge');
+        $badge = request()->route('badge');
         $is_image_required = ! $badge || ! $badge->exists;
 
         return [
@@ -25,10 +25,8 @@ class BadgeValidator extends EntityValidator
             'payload.description' => 'required|string|max:4096',
             // assignment conditions
             'assignment_conditions' => 'nullable|array',
-            'assignment_conditions.valid_units' => 'required_with:assignment_conditions|array',
-            'assignment_conditions.valid_units.*' => 'numeric|exists:gamification_units.id',
-            'assignment_conditions.equivalent_unit' => 'required_with:assignment_conditions|array',
-            'assignment_conditions.valid_units.*' => 'numeric',
+            'assignment_conditions.required_unites' => 'required_with:assignment_conditions|array',
+            'assignment_conditions.required_unites.*' => 'numeric',
             'assignment_conditions.roles' => 'required_with:assignment_conditions|array',
             'assignment_conditions.roles.*' => 'string|exists:user_roles,name_en',
         ];
@@ -39,10 +37,9 @@ class BadgeValidator extends EntityValidator
 
         $conditions = request('assignment_conditions');
         if ($conditions) {
-            $valid_units = $conditions['valid_units'] ?? [];
-            $equivalent_unit = $conditions['equivalent_unit'] ?? [];
-            foreach ($valid_units as $unit) {
-                if (! in_array($unit, array_keys($equivalent_unit)) || is_null($equivalent_unit[$unit])) {
+            $requiredUnits = $conditions['required_unites'] ?? [];
+            foreach ($requiredUnits as $unit => $value) {
+                if (is_null($value)) {
                     $this->setError('چند واحد به ازای واحد انتخاب شده را وارد کنید.');
 
                     return true;

@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Core\Access\Database\Seeders\RoleTableSeeder;
+use App\Core\Database\Seeders\CoreDatabaseSeeder;
 use App\Core\Term\Database\Seeders\TermTableSeeder;
 use App\Core\User\Database\Seeders\UserSeeder;
 use Illuminate\Database\Seeder;
@@ -15,12 +17,13 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         $this->call([
-            UserSeeder::class,
-            BPMDatabaseSeeder::class,
-            CMSDatabaseSeeder::class,
-            OrganizationSeeder::class,
-            GamificationDatabaseSeeder::class,
-            TermTableSeeder::class,
-        ]);
+                        RoleTableSeeder::class,
+                        TermTableSeeder::class,
+                        UserSeeder::class,
+                        BPMDatabaseSeeder::class,
+                        CMSDatabaseSeeder::class,
+                        OrganizationSeeder::class,
+                        GamificationDatabaseSeeder::class,
+                    ]);
     }
 }

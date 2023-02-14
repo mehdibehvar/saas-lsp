@@ -4,13 +4,13 @@
             <div class="row mt-2 mb-3 align-items-center">
                 <div class="col-lg-4 col-12">
                     <div class="input">
-                        <input type="text" name="name_fa" value="{{ $gamificationBadge->name_fa ?? '' }}">
+                        <input type="text" name="name_fa" value="{{ $badge->name_fa ?? '' }}">
                         <label>نام فارسی</label>
                     </div>
                 </div>
                 <div class="col-lg-4 col-12">
                     <div class="input">
-                        <input type="text" name="name_en" value="{{ $gamificationBadge->name_en ?? '' }}">
+                        <input type="text" name="name_en" value="{{ $badge->name_en ?? '' }}">
                         <label>نام انگلیسی</label>
                     </div>
                 </div>
@@ -18,19 +18,19 @@
                     <div class="row">
                         <div class="col-8">
                             <div class="input">
-                                <input type="text" name="badge_group" value="{{ $gamificationBadge->badge_group ?? '' }}">
+                                <input type="text" name="badge_group" value="{{ $badge->badge_group ?? '' }}">
                                 <label>نام گروه</label>
                             </div>
                         </div>
                         <div class="col-4">
                             <input type="number" name="order_in_group" class="text-center ltr" placeholder="رتبه"
-                                   value="{{ $gamificationBadge->order_in_group ?? '' }}">
+                                   value="{{ $badge->order_in_group ?? '' }}">
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-6 col-12">
                     <div class="input">
-                        <input type="text" name="payload[title]" value="{{ $gamificationBadge->payload['title'] ?? '' }}">
+                        <input type="text" name="payload[title]" value="{{ $badge->payload['title'] ?? '' }}">
                         <label>عنوان</label>
                     </div>
                 </div>
@@ -42,15 +42,15 @@
                 </div>
                 <div class="col-12">
                     <label for="description">توضیحات</label>
-                    <textarea name="payload[description]" id="description" rows="2">{{ $gamificationBadge->payload['description'] ?? '' }}</textarea>
+                    <textarea name="payload[description]" id="description" rows="2">{{ $badge->payload['description'] ?? '' }}</textarea>
                 </div>
                 <div class="col-12">
                     <label for="icon_code">کد svg ایکون</label>
-                    <textarea name="icon_code" id="icon_code" rows="3" class="ltr">{{ $gamificationBadge->icon_code ?? '' }}</textarea>
+                    <textarea name="icon_code" id="icon_code" rows="3" class="ltr">{{ $badge->icon_code ?? '' }}</textarea>
                 </div>
                 <div class="col-sm-8 col-12">
                     <label>
-                        <input class="switch" type="checkbox" name="is_active" {{ $gamificationBadge->is_active ? 'checked' : '' }}>
+                        <input class="switch" type="checkbox" name="is_active" {{ $badge->is_active ? 'checked' : '' }}>
                         وضعیت فعال / غیرفعال باشد
                     </label>
                 </div>
