@@ -31,7 +31,7 @@
             </div>
 
             {{--Lists--}}
-            <div class="content">
+            <div class="content padding-x">
                 @foreach($assignmentConditions as $assignmentCondition)
                     @relativeInclude('partials._assignment-condition-item')
                 @endforeach

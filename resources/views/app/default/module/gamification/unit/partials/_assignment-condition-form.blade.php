@@ -1,4 +1,4 @@
-<div class="row align-items-center list-row-simple pb-3">
+<div class="row align-items-center list-row-simple pb-3 m-0">
     <div class="col-lg-4 col-sm-6 col-12">
         <div class="input-group">
             <label>رویداد</label>
