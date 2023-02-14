@@ -123,6 +123,19 @@
                             </div>
                         </div>
                     </div>
+				    <div class="my-3 mb-4 row align-items-center">
+						<div class="col-sm-4">
+							<label class="fs-20 fw-500 d-block">وضعیت</label>
+					</div>
+					<div class="col-sm-8">
+						<label class="ms-3">
+							<input type="hidden" name="hidden" value="0" checked="checked">
+							<input class="switch" type="checkbox" name="hidden"
+								value="1">
+							مخفی بودن
+						</label>
+						</div>
+					</div>
                     <div class="row my-3 align-items-center">
                         <div class="col-12">
                             <button type="submit" class="btn-primary px-5">ذخیره و ارسال</button>
