@@ -1,6 +1,6 @@
 <?php
 
-namespace Entities;
+namespace App\Modules\LMS\QC\Entities;
 
 use App\Core\General\Utilities\DateTime;
 use App\Core\User\Entities\User;

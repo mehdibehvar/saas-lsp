@@ -4,7 +4,7 @@ namespace App\Modules\LMS\Enrollment\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
 use App\Core\User\Entities\User;
-use Enrollment;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 
 class EnrollmentFilter extends EntityFilter
@@ -20,7 +20,8 @@ class EnrollmentFilter extends EntityFilter
             return $this;
         }
 
-        $this->query = Enrollment::with(['user', 'product', 'affiliate_agent', 'utm_log'])->whereRaw('(completed_count/(main_items_count+1)) >= ?', [$minProgress]);
+        //TODO: add affiliate_agent, utm_log tables
+        $this->query = Enrollment::with(['user', 'product'])->whereRaw('(completed_count/(main_items_count+1)) >= ?', [$minProgress]);
 
         return $this;
     }

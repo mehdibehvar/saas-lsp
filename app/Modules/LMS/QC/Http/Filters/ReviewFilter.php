@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\QC\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
-use Entities\Review;
+use App\Modules\LMS\QC\Entities\Review;
 
 class ReviewFilter extends EntityFilter
 {
