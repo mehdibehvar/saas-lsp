@@ -3,7 +3,7 @@
 use App\Modules\LMS\Product\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('lms/product')->group(function () {
+Route::prefix('lms/product')->middleware('auth')->group(function () {
     Route::get('list', [ProductController::class, 'list'])->name('lms.product.list');
     Route::get('add', [ProductController::class, 'add'])->name('lms.product.add');
     Route::get('{product:id}/edit', [ProductController::class, 'edit'])->name('lms.product.edit');

@@ -6836,16 +6836,16 @@
         },
         {
             "name": "imanghafoori/laravel-microscope",
-            "version": "v1.0.282",
+            "version": "v1.0.283",
             "source": {
                 "type": "git",
                 "url": "https://github.com/imanghafoori1/laravel-microscope.git",
-                "reference": "7fa62c687f87a07ea53b8df31469eafe093339f6"
+                "reference": "3dcfe623d634e5fc00816e1ba7f57198b0900d4d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/imanghafoori1/laravel-microscope/zipball/7fa62c687f87a07ea53b8df31469eafe093339f6",
-                "reference": "7fa62c687f87a07ea53b8df31469eafe093339f6",
+                "url": "https://api.github.com/repos/imanghafoori1/laravel-microscope/zipball/3dcfe623d634e5fc00816e1ba7f57198b0900d4d",
+                "reference": "3dcfe623d634e5fc00816e1ba7f57198b0900d4d",
                 "shasum": ""
             },
             "require": {
@@ -6897,9 +6897,9 @@
             ],
             "support": {
                 "issues": "https://github.com/imanghafoori1/laravel-microscope/issues",
-                "source": "https://github.com/imanghafoori1/laravel-microscope/tree/v1.0.282"
+                "source": "https://github.com/imanghafoori1/laravel-microscope/tree/v1.0.283"
             },
-            "time": "2023-02-07T19:46:10+00:00"
+            "time": "2023-02-11T21:34:13+00:00"
         },
         {
             "name": "imanghafoori/php-abstract-filesystem",

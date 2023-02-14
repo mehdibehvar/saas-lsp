@@ -2,7 +2,7 @@
 
 namespace App\Modules\Gamification\Entities;
 
-use App\Modules\Gamification\Database\factories\GamificationUnitFactory;
+use App\Modules\Gamification\Database\factories\UnitFactory;
 use App\Modules\Gamification\Enums\UnitType;
 use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\Model;
@@ -29,7 +29,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  */
-class GamificationUnit extends Model
+class Unit extends Model
 {
     use HasFactory, HasAttachment;
 
@@ -50,7 +50,7 @@ class GamificationUnit extends Model
 
     protected static function newFactory()
     {
-        return GamificationUnitFactory::new();
+        return UnitFactory::new();
     }
 
     public function canConvert(): bool
@@ -65,7 +65,7 @@ class GamificationUnit extends Model
 
     public function userUnits(): HasMany
     {
-        return $this->hasMany(GamificationUserUnit::class, 'unit_id');
+        return $this->hasMany(UserUnit::class, 'unit_id');
     }
 
     public function totalUsedUnits()

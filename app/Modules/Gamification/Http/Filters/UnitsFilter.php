@@ -4,13 +4,13 @@ namespace App\Modules\Gamification\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
-use App\Modules\Gamification\Entities\GamificationUnit;
+use App\Modules\Gamification\Entities\Unit;
 
 class UnitsFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = GamificationUnit::query();
+        $this->query = Unit::query();
     }
 
     public function type($type): self

@@ -4,13 +4,13 @@ namespace App\Modules\Gamification\Database\Seeders;
 
 use App\Modules\Gamification\Enums\UnitType;
 use Illuminate\Database\Seeder;
-use App\Modules\Gamification\Entities\GamificationUnit;
+use App\Modules\Gamification\Entities\Unit;
 
 class UnitTableSeeder extends Seeder
 {
     public function run()
     {
-        GamificationUnit::factory()
+        Unit::factory()
             ->create([
                          'type' => UnitType::COIN,
                          'name_en' => '7coin',
@@ -24,12 +24,14 @@ class UnitTableSeeder extends Seeder
                          'is_cashable' => 1,
                          'is_active' => 1,
                          'price' => 1000,
-                         'payload' => '{"title": "سکه دیگه،‌ عنوان می خواد چه کار","description": "فقط برای اینکه خالی نباشه"}',
-                         'convert_conditions' => '{"types": ["cash","coupon"],"can_convert": "1","daily_limit": "50000"}',
-                         'transfer_conditions' => '{"roles": ["consult","student","teacher"],"daily_limit": "50000","can_transfer": "1"}',
-                         'access_for' => '{"roles": ["consult","student","teacher"]}',
-                     ],
-                     [
+                         'payload' => ['title' => 'سکه دیگه،‌ عنوان می خواد چه کار', 'description' => 'فقط برای اینکه خالی نباشه'],
+                         'convert_conditions' => ['types' => ['cash', 'coupon'], 'can_convert' => 1, 'daily_limit' => 50000],
+                         'transfer_conditions' => ['roles' => ['consult', 'student', 'teacher'], 'daily_limit' => 50000, 'can_transfer' => 1],
+                         'access_for' => ['roles' => ['consult', 'student', 'teacher']],
+                     ]);
+
+        Unit::factory()
+            ->create([
                          'type' => UnitType::POINT,
                          'name_en' => 'xp',
                          'name_fa' => 'تجربه',
@@ -43,10 +45,10 @@ class UnitTableSeeder extends Seeder
                          'is_cashable' => 0,
                          'is_active' => 1,
                          'price' => 2500,
-                         'payload' => '{"title": "سنچش درد درونی کاربران","description": "هرکس که تو را دید پر از عصیان شد<br />\r\nسهمش فقط آوارگی و تاوان شد<br />\r\nبیچاره نسیم راه خود را می رفت<br />\r\nپیچید میان زلف تــو طوفان شد!"}',
-                         'convert_conditions' => '{"types": ["cash"],"can_convert": "0","daily_limit": null}',
-                         'transfer_conditions' => '{"roles": ["consult","student"],"daily_limit": null,"can_transfer": "0"}',
-                         'access_for' => '{"roles": ["consult","student"]}',
+                         'payload' => ['title' => 'سنچش درد درونی کاربران', 'description' => 'هرکس که تو را دید پر از عصیان شد<br />\r\nسهمش فقط آوارگی و تاوان شد<br />\r\nبیچاره نسیم راه خود را می رفت<br />\r\nپیچید میان زلف تــو طوفان شد!'],
+                         'convert_conditions' => ['types' => ['cash'], 'can_convert' => 0, 'daily_limit' => null],
+                         'transfer_conditions' => ['roles' => ['consult', 'student', 'teacher'], 'daily_limit' => null, 'can_transfer' => 0],
+                         'access_for' => ['roles' => ['consult', 'student', 'teacher']],
                      ]);
     }
 }

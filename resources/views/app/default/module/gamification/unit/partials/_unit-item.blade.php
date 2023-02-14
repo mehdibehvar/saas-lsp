@@ -20,7 +20,7 @@
         </span>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-info" data-jsc="footer.footinfo"></span>
-            <a href="{{ route('gamification.unit.assignmentConditions', $unit->id) }}" class="row-icon btn-circle sm si-processor"></a>
+            <a href="{{ route('gamification.unitAssignmentCondition.list', $unit->id) }}" class="row-icon btn-circle sm si-processor"></a>
             <a href="{{ route('gamification.unit.edit', $unit->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
         </div>
     </div>
