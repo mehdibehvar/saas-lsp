@@ -9,7 +9,7 @@
                             <option value="">انتخاب کنید ...</option>
                             @foreach(\App\Modules\Gamification\Enums\GiftType::cases() as $case)
                                 <option value="{{ $case->value }}"
-                                    {{ old('gift_type') == $case->value || (isset($gamificationGift) && $gamificationGift->gift_type == $case)  ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
+                                    {{ old('gift_type') == $case->value || (isset($gift) && $gift->gift_type == $case)  ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -22,7 +22,7 @@
                             <option value="">انتخاب کنید ...</option>
                             @foreach(\App\Modules\Gamification\Enums\GiftAccessMode::cases() as $case)
                                 <option value="{{ $case->value }}"
-                                    {{ old('access_mode') == $case->value || (isset($gamificationGift) && $gamificationGift->access_mode == $case)  ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
+                                    {{ old('access_mode') == $case->value || (isset($gift) && $gift->access_mode == $case)  ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -34,30 +34,30 @@
                             <option value="">انتخاب کنید ...</option>
                             @foreach($organizations as $id => $name)
                                 <option value="{{ $id }}"
-                                    {{ old('organization_id') == $id || (isset($gamificationGift) && $gamificationGift->organization_id == $id)  ? 'selected' : '' }}>{{ $name }}</option>
+                                    {{ old('organization_id') == $id || (isset($gift) && $gift->organization_id == $id)  ? 'selected' : '' }}>{{ $name }}</option>
                             @endforeach
                         </select>
                     </div>
                 </div>
                 <div class="col-lg-4 col-12">
                     <div class="input">
-                        <input type="text" name="title" value="{{ $gamificationGift->title ?? '' }}">
+                        <input type="text" name="title" value="{{ $gift->title ?? '' }}">
                         <label>عنوان</label>
                     </div>
                 </div>
                 <div class="col-lg-4 col-12">
                     <div class="input">
-                        <input type="number" name="price_value" value="{{ $gamificationGift->price_value ?? '' }}">
+                        <input type="number" name="price_value" value="{{ $gift->price_value ?? '' }}">
                         <label>ارزش هدیه به تومان</label>
                     </div>
                 </div>
                 <div class="col-12">
                     <label for="description">توضیحات</label>
-                    <textarea name="description" id="description" rows="2">{{ $gamificationGift->description ?? '' }}</textarea>
+                    <textarea name="description" id="description" rows="2">{{ $gift->description ?? '' }}</textarea>
                 </div>
                 <div class="col-sm-8 col-12">
                     <label>
-                        <input class="switch" type="checkbox" name="is_active" {{ $gamificationGift->is_active ? 'checked' : '' }}>
+                        <input class="switch" type="checkbox" name="is_active" {{ isset($gift) && $gift->is_active ? 'checked' : '' }}>
                         وضعیت فعال / غیرفعال باشد
                     </label>
                 </div>

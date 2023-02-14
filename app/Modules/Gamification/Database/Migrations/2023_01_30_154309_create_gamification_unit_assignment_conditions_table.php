@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('event', 256)->index();
             $table->string('user_id_column', 128);
             $table->integer('count');
-            $table->json('condition');
+            $table->json('condition')->nullable();
 
             $table->timestamps();
         });

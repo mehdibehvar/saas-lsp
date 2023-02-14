@@ -2,7 +2,7 @@
 
 namespace App\Modules\Gamification\Entities;
 
-use App\Modules\Gamification\Database\factories\GamificationGiftFactory;
+use App\Modules\Gamification\Database\factories\GiftFactory;
 use App\Modules\Gamification\Enums\GiftAccessMode;
 use App\Modules\Gamification\Enums\GiftType;
 use App\Core\User\Entities\User;
@@ -30,7 +30,7 @@ use App\Modules\Organization\Entities\Organization;
  * @property-read Organization $organization
  * @property-read User $creator
  */
-class GamificationGift extends Model
+class Gift extends Model
 {
     use HasFactory;
 
@@ -46,7 +46,7 @@ class GamificationGift extends Model
 
     protected static function newFactory()
     {
-        return GamificationGiftFactory::new();
+        return GiftFactory::new();
     }
 
     public function organization(): BelongsTo

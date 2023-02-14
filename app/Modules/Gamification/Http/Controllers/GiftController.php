@@ -7,12 +7,12 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use App\Modules\Gamification\Entities\GamificationGift;
+use App\Modules\Gamification\Entities\Gift;
 use App\Modules\Gamification\Http\Filters\GiftFilter;
 use App\Modules\Gamification\Validators\GiftValidator;
 use App\Modules\Organization\Entities\Organization;
 
-class GamificationGiftController extends Controller
+class GiftController extends Controller
 {
     public function list(Request $request)
     {
@@ -40,14 +40,14 @@ class GamificationGiftController extends Controller
         );
     }
 
-    public function edit(GamificationGift $gamificationGift)
+    public function edit(Gift $gift)
     {
         $organizations = $this->getOrganizations();
 
-        return WebResponse::appView('module.gamification.gift.form', compact('gamificationGift', 'organizations'));
+        return WebResponse::appView('module.gamification.gift.form', compact('gift', 'organizations'));
     }
 
-    public function createOrUpdate(Request $request, GamificationGift $gamificationGift)
+    public function createOrUpdate(Request $request, Gift $gift)
     {
         $validator = GiftValidator::validateOrFail($request->all());
         $data = $validator->only([
@@ -56,23 +56,23 @@ class GamificationGiftController extends Controller
                                      'price_value', 'is_active', 'gift_meta',
                                  ]);
 
-        $gamificationGift->organization_id = $data['organization_id'];
-        $gamificationGift->creator_id = UserService::userId();
-        $gamificationGift->title = $data['title'];
-        $gamificationGift->description = $data['description'];
-        $gamificationGift->gift_type = $data['gift_type'];
-        $gamificationGift->access_mode = $data['access_mode'];
-        $gamificationGift->price_value = $data['price_value'];
-        $gamificationGift->is_active = isset($data['is_active']);
-        $gamificationGift->gift_meta = $data['gift_meta'] ?? null;
-        $gamificationGift->save();
+        $gift->organization_id = $data['organization_id'];
+        $gift->creator_id = UserService::userId();
+        $gift->title = $data['title'];
+        $gift->description = $data['description'];
+        $gift->gift_type = $data['gift_type'];
+        $gift->access_mode = $data['access_mode'];
+        $gift->price_value = $data['price_value'];
+        $gift->is_active = isset($data['is_active']);
+        $gift->gift_meta = $data['gift_meta'] ?? null;
+        $gift->save();
 
-        return JsonResponse::success('هدیه با موفقیت ذخیره شد', ['backUrl' => route('gamification.gift.edit', $gamificationGift->id)]);
+        return JsonResponse::success('هدیه با موفقیت ذخیره شد', ['backUrl' => route('gamification.gift.edit', $gift->id)]);
     }
 
-    public function delete(GamificationGift $gamificationGift)
+    public function delete(Gift $gift)
     {
-        $gamificationGift->delete();
+        $gift->delete();
 
         return JsonResponse::success('هدیه مورد نظر با موفقیت حذف شد.', ['backUrl' => route('gamification.gift.list')]);
     }

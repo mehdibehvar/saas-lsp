@@ -4,7 +4,7 @@ namespace App\Modules\Gamification\Database\factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-class GamificationUserGiftFactory extends Factory
+class UserUnitFactory extends Factory
 {
     public function definition()
     {

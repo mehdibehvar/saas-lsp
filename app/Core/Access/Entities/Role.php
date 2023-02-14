@@ -2,6 +2,7 @@
 
 namespace App\Core\Access\Entities;
 
+use App\Core\Access\Database\Factories\RoleFactory;
 use App\Core\Access\Exceptions\Business\PermissionApplicationException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,12 +16,17 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * */
 class Role extends Model
 {
-//SoftDeletes
+    //SoftDeletes
     use HasFactory;
 
     public $table = 'user_roles';
     public $primaryKey = 'name_en';
     public $incrementing = false;
+
+    protected static function newFactory()
+    {
+        return RoleFactory::new();
+    }
 
     public function getRouteKeyName()
     {
