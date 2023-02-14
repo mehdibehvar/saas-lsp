@@ -1,4 +1,4 @@
-<form class="modal sm" action="{{ route('lms.enrollment.gift') }}" method="POST" data-jsc="ajax-form">
+<form class="modal sm" id="modal-active-gift" action="{{ route('lms.enrollment.gift') }}" method="POST" data-jsc="ajax-form" >
     @csrf
     <div class="card">
         <div class="header">
@@ -26,7 +26,7 @@
                 </select>
             </div>
             <label>
-                <input type="checkbox" name="" value="">
+                <input type="checkbox" name="check" value="on">
                 از اهدای این دوره به دانشجویان انتخابی مطمئن هستم.
             </label>
         </div>

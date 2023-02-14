@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Enrollment\Entities;
 
+use App\Core\General\Utilities\DateTime;
+use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
@@ -345,6 +347,11 @@ class Enrollment extends Model
 
     public function progressPercent()
     {
+        $publishedItemsCount = $this->product->publishedItems->count();
+        if ($publishedItemsCount == 0) {
+            return 0;
+        }
+
         return $this->completed_count / $this->product->publishedItems->count();
     }
 
@@ -403,6 +410,21 @@ class Enrollment extends Model
     public function getInvoicesCountAttribute(): int
     {
         return $this->invoices()->count();
+    }
+
+    public function getIsActiveInPersianAttribute(): string
+    {
+        return $this->attributes['is_active'] == 1 ? 'فعال' : 'غیر فعال';
+    }
+
+    public function getCurrentPaidInPersianAttribute(): string
+    {
+        return Lang::toPersianPrice($this->attributes['current_paid']);
+    }
+
+    public function getCreatedAtInPersianAttribute(): string
+    {
+        return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
     }
 
     /*Relations*/

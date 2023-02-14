@@ -1,4 +1,4 @@
-<form class="modal sm" action="{{ route('lms.enrollment.free') }}" method="POST"  data-jsc="ajax-form">
+<form class="modal sm"  id="modal-free-enrollment" action="{{ route('lms.enrollment.free') }}" method="POST"  data-jsc="ajax-form">
     @csrf
     <div class="card">
         <div class="header">
@@ -17,7 +17,7 @@
             </div>
             <div class="input-group">
                 <label>دوره</label>
-                <select name="" class="select-js-certificate-course">
+                <select name="product_id" class="select-js-certificate-course">
                     @foreach($onSaleProducts as $product)
                         <option value="{{ $product->id }}">{{ $product->title }}</option>
                     @endforeach
@@ -28,7 +28,7 @@
                 <label>دلیل ثبت نام رایگان را بنویسید</label>
             </div>
             <label>
-                <input type="checkbox" name="" value="">
+                <input type="checkbox" name="check" value="on">
                 از ثبت نام رایگان این کاربر مطمئن هستم.
             </label>
         </div>

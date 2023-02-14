@@ -5,8 +5,10 @@ namespace App\Modules\LMS\Enrollment\Http\Controllers;
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\Entities\Certification;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
@@ -133,8 +135,8 @@ class EnrollmentController extends Controller
     {
         $enrollFreelyValidator = EnrollFreelyValidator::validateOrFail($request->all());
 
-        $product = Product::find($enrollFreelyValidator->get('product_id'));
-        $user = User::find($enrollFreelyValidator->get('user_id'));
+        $product = Product::find($enrollFreelyValidator->get('product_id')[0]);
+        $user = User::find($enrollFreelyValidator->get('user_id')[0]);
 
         $enrollment = Enrollment::free($product, $user, true);
         $enrollment->description = "ثبت نام رایگان توسط " . UserService::user()->display_name . "<br>" . $enrollFreelyValidator->get('description');
@@ -161,14 +163,14 @@ class EnrollmentController extends Controller
             $giftedCount++;
         }
 
-        return JsonResponse::success(sprintf("دوره %s به %s نفر اهدا شد", $targetProduct->title, $giftedCount));
+        return JsonResponse::success(sprintf("دوره %s به %s نفر اهدا شد", $targetProduct->title, Lang::toPersian($giftedCount)));
     }
 
     public function enrollChapterFreely(Request $request)
     {
         $enrollChapterFreelyValidator = EnrollChapterFreelyValidator::validateOrFail($request->all());
         $chapterIds = $enrollChapterFreelyValidator->get('chapter_ids');
-        $userId = $enrollChapterFreelyValidator->get('user_id');
+        $userId = $enrollChapterFreelyValidator->get('user_id')[0];
 
         $enrolledChapterCount = 0;
         foreach ($chapterIds as $chapterId) {
@@ -191,10 +193,10 @@ class EnrollmentController extends Controller
         $addCertificationValidator = AddCertificationValidator::validateOrFail($request->all());
 
         $hash = Str::random(10);
-        $courseName = Product::find($addCertificationValidator->get('product_id'))->title_short;
+        $courseName = Product::find($addCertificationValidator->get('product_id')[0])->title;
 
-        DB::table('certifications')->insert([
-            'user_id' => $addCertificationValidator->get('user_id'),
+        Certification::create([
+            'user_id' => $addCertificationValidator->get('user_id')[0],
             'username' => $addCertificationValidator->get('fullname'),
             'course_name' => $courseName,
             'grade' => $grade ?? 'B',
@@ -205,7 +207,7 @@ class EnrollmentController extends Controller
 
         $link = "https://7Learn.com/crt?h=$hash";
 
-        $user = User::find($addCertificationValidator->get('user_id'));
+        $user = User::find($addCertificationValidator->get('user_id')[0]);
 
         /*\App\Modules\LMS\Http\Controllers\API\V1\MailService::queue($user->user_email, "گواهی نامه دوره $course_name", 'certification.issued',
             ['firstname' => $user->firstname, 'link' => $link, 'course_name' => $course_name]

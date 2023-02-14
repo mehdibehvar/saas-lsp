@@ -1,4 +1,4 @@
-<form class="modal sm" action="{{ route('lms.enrollment.enroll-chapter-freely') }}" method="POST" data-jsc="ajax-form">
+<form class="modal sm" id="modal-chapter-enrollment"  action="{{ route('lms.enrollment.enroll-chapter-freely') }}" method="POST" data-jsc="ajax-form">
     @csrf
     <div class="card">
         <div class="header">
@@ -9,7 +9,7 @@
         <div>
             <div class="input-group">
                 <label>کاربر</label>
-                <select name="" class="select-js-chapter-user">
+                <select name="user_id" class="select-js-chapter-user">
                     @foreach($users as $user)
                         <option value="{{ $user->id }}">{{ $user->real_name }} - {{ $user->email }}</option>
                     @endforeach
@@ -17,9 +17,9 @@
             </div>
             <div class="input-group">
                 <label>سرفصل</label>
-                <select name="" class="select-js-chapter-index">
+                <select name="chapter_ids" class="select-js-chapter-index">
                     @foreach($chapters as $productId => $productChapters)
-                        @foreach($productChapters as $chapter)
+                        @foreach($productChapters['roots'] as $chapter)
                             <option value="{{ $chapter->id }}">{{ $chapter->title }}</option>
                         @endforeach
                     @endforeach
@@ -27,7 +27,7 @@
             </div>
 
             <label>
-                <input type="checkbox" name="" value="">
+                <input type="checkbox" name="check" value="on">
                 از ثبت نام رایگان این کاربر مطمئن هستم.
             </label>
         </div>

@@ -1,4 +1,4 @@
-<form class="modal" action="{{ route('lms.enrollment.add-certification') }}" method="POST" data-jsc="ajax-form">
+<form class="modal" id="modal-certification" action="{{ route('lms.enrollment.add-certification') }}" method="POST" data-jsc="ajax-form">
     @csrf
     <div class="card">
         <div class="header">
@@ -27,7 +27,7 @@
                 <div class="col-sm-6">
                     <div class="input-group">
                         <label>دوره</label>
-                        <select name="" class="select-js-certificate-course">
+                        <select name="product_id" class="select-js-certificate-course">
                             @foreach($onSaleProducts as $product)
                                 <option value="{{ $product->id }}">{{ $product->title }}</option>
                             @endforeach
@@ -54,7 +54,7 @@
                 </div>
                 <div class="col-12">
                     <label>
-                        <input type="checkbox" name="" value="">
+                        <input type="checkbox" name="check" value="on">
                         از صدور گواهی مطمئن هستم
                     </label>
                 </div>

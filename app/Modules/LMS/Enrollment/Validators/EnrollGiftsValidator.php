@@ -9,8 +9,8 @@ class EnrollGiftsValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'src_product_id' => 'required|exists:products,id',
-            'target_product_id' => 'required|exists:products,id',
+            'src_product_id' => 'required|exists:lms_products,id',
+            'target_product_id' => 'required|exists:lms_products,id',
             'check' => 'required|in:on',
         ];
     }

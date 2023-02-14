@@ -11,7 +11,7 @@ class EnrollFreelyValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'product_id' => 'required|exists:products,id',
+            'product_id' => 'required|exists:lms_products,id',
             'user_id' => 'required|exists:users,id',
             'description' => 'required|min:10',
             'check' => 'required',
@@ -20,8 +20,8 @@ class EnrollFreelyValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        if (Enrollment::exists($this->requestData['user_id'], $this->requestData['product_id'])) {
-            $product = Product::find($this->requestData['product_id']);
+        if (Enrollment::exists($this->requestData['user_id'][0], $this->requestData['product_id'][0])) {
+            $product = Product::find($this->requestData['product_id'][0]);
             $this->setError("این کاربر قبلا در دوره {$product->title} ثبت نام شده است.");
 
             return true;
