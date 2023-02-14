@@ -1,4 +1,5 @@
-<div class="modal sm">
+<form class="modal sm" action="{{ route('lms.enrollment.free') }}" method="POST"  data-jsc="ajax-form">
+    @csrf
     <div class="card">
         <div class="header">
             <i class="icon si-plus-square"></i>
@@ -8,24 +9,22 @@
         <div>
             <div class="input-group">
                 <label>کاربر</label>
-                <select name="" class="select-js-certificate-user">
-                    <option value=""><?=FAKER('full_name')?></option>
-                    <option value=""><?=FAKER('full_name')?></option>
-                    <option value=""><?=FAKER('full_name')?></option>
-                    <option value=""><?=FAKER('full_name')?></option>
+                <select name="user_id" class="select-js-certificate-user">
+                    @foreach($users as $user)
+                        <option value="{{ $user->id }}">{{ $user->real_name }}</option>
+                    @endforeach
                 </select>
             </div>
             <div class="input-group">
                 <label>دوره</label>
                 <select name="" class="select-js-certificate-course">
-                    <option value=""><?=FAKER('course')?></option>
-                    <option value=""><?=FAKER('course')?></option>
-                    <option value=""><?=FAKER('course')?></option>
-                    <option value=""><?=FAKER('course')?></option>
+                    @foreach($onSaleProducts as $product)
+                        <option value="{{ $product->id }}">{{ $product->title }}</option>
+                    @endforeach
                 </select>
             </div>
             <div class="input textarea">
-                <textarea name=""></textarea>
+                <textarea name="description"></textarea>
                 <label>دلیل ثبت نام رایگان را بنویسید</label>
             </div>
             <label>
@@ -33,8 +32,11 @@
                 از ثبت نام رایگان این کاربر مطمئن هستم.
             </label>
         </div>
+        <div class="col-12">
+            <div class="ajax-response"></div>
+        </div>
         <div class="footer">
             <button class="btn-primary w-100">ارسال</button>
         </div>
     </div>
-</div>
+</form>

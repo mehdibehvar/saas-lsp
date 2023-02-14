@@ -43,8 +43,13 @@ class EnrollmentController extends Controller
 
         $onSaleProducts = Product::getOnSaleProducts();
         $enrollmentTypes = EnrollmentType::persianList();
+        $users = User::all();
+        $chapters = [];
+        foreach ($onSaleProducts as $product) {
+            $chapters[$product->id] = $product->chapters;
+        }
 
-        return WebResponse::appView('module.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes'));
+        return WebResponse::appView('module.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes', 'users', 'chapters'));
     }
 
     public function updateActivation(Request $request, Enrollment $enrollment)
@@ -138,7 +143,7 @@ class EnrollmentController extends Controller
         return JsonResponse::success('با موفقیت انجام شد');
     }
 
-    public function enrollGifts(Request $request)
+    public function gift(Request $request)
     {
         $enrollGiftsValidator = EnrollGiftsValidator::validateOrFail($request->all());
         $targetProduct = Product::find($enrollGiftsValidator->get('target_product_id'));
