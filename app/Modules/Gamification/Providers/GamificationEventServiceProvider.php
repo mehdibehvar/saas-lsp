@@ -5,6 +5,7 @@ namespace App\Modules\Gamification\Providers;
 use App\Core\Event\Entities\Event;
 use App\Modules\Gamification\Contract\GamificationEvent;
 use App\Modules\Gamification\Listeners\UnitAssignment;
+use Exception;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider;
 use Illuminate\Support\Facades\Cache;
 
@@ -12,12 +13,16 @@ class GamificationEventServiceProvider extends EventServiceProvider
 {
     public function listens()
     {
-        $events = Cache::remember('gamification-events', 60 * 60 * 24 * 7 , function () {
-            return Event::query()
-                ->where('interface', '=', GamificationEvent::class)
-                ->pluck('event')
-                ->toArray();
-        });
+        try {
+            $events = Cache::remember('gamification-events', 60 * 60 * 24 * 7 , function () {
+                return Event::query()
+                    ->where('interface', '=', GamificationEvent::class)
+                    ->pluck('event')
+                    ->toArray();
+            });
+        }catch (Exception $e) {
+            $events = [];
+        }
 
         $listen = [];
         foreach ($events as $event) {
