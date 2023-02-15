@@ -20,6 +20,11 @@ class TopicReplied implements GamificationEvent
         return 'ایجاد رپلای پشتیبانی جدید';
     }
 
+    public static function entityVarName(): string
+    {
+        return 'reply';
+    }
+
     public static function requiredConditions(): array
     {
         return [];

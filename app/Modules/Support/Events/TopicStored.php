@@ -20,6 +20,11 @@ class TopicStored implements GamificationEvent
         return 'ایجاد تاپیک پشتیبانی جدید';
     }
 
+    public static function entityVarName(): string
+    {
+        return 'topic';
+    }
+
     public static function requiredConditions(): array
     {
         return [];

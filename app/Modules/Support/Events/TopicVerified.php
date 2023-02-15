@@ -21,6 +21,11 @@ class TopicVerified implements GamificationEvent
         return 'حل شدن تاپیک پشتیبانی';
     }
 
+    public static function entityVarName(): string
+    {
+        return 'reply';
+    }
+
     public static function requiredConditions(): array
     {
         return [
