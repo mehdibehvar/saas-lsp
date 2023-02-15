@@ -1,6 +1,7 @@
 import '../bootstrap';
 import {createApp, defineAsyncComponent} from 'vue';
-
+import Toast, {useToast} from "vue-toastification";
+import "vue-toastification/dist/index.css";
 import PrimeVue from "primevue/config";
 import "primevue/resources/themes/saga-blue/theme.css";
 import 'primevue/resources/primevue.min.css';
@@ -13,6 +14,8 @@ const app = createApp({
         'v-survey-editor': defineAsyncComponent(() => import('@/default/module/survey/js/survey-editor/index.vue')),
     },
 });
+app.use(Toast, {});
+window.toast = useToast();
 app.use(PrimeVue, {ripple: true});
 app.mount('#app');
 

@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Modules\Survey\Http\Controllers\SurveyController;
 use \App\Modules\Survey\Http\Controllers\CandidateController;
+use App\Modules\Survey\Http\Controllers\SurveyItemController;
 
 
 //Survey Module
@@ -14,6 +15,8 @@ Route::prefix('survey')->group(function () {
     Route::post('{survey}/update', [SurveyController::class, 'update'])->name('survey.update');
     Route::post('{survey}/delete', [SurveyController::class, 'delete'])->name('survey.delete');
 });
+
+// Survey Candidates
 Route::prefix('survey/candidate')->group(function () {
     Route::get('list', [CandidateController::class, "list"])->name('survey.candidate.list');
     Route::get('add', [CandidateController::class, 'add'])->name('survey.candidate.add');
@@ -21,6 +24,10 @@ Route::prefix('survey/candidate')->group(function () {
     Route::get('{candidate}/edit', [CandidateController::class, 'edit'])->name('survey.candidate.edit');
     Route::post('{candidate}/update', [CandidateController::class, 'update'])->name('survey.candidate.update');
     Route::post('{candidate}/delete', [CandidateController::class, 'delete'])->name('survey.candidate.delete');
+});
+
+Route::prefix('survey/item')->group(function () {
+    Route::post('{survey}/add', [SurveyItemController::class, 'add'])->name('survey.item.add');
 });
 
 Route::prefix('survey/answers')->group(function () {

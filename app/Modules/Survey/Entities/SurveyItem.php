@@ -13,6 +13,10 @@ class SurveyItem extends Model
 
     protected $guarded = ['id'];
 
+    protected $casts = [
+        'validation_rules' => 'array'
+    ];
+
     public function survey(): BelongsTo
     {
         return $this->belongsTo(Survey::class);

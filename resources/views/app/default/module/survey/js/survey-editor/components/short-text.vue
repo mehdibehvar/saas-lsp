@@ -1,5 +1,5 @@
 <template>
-    <Dialog v-model:visible="isShow" :breakpoints="{'960px': '75vw', '640px': '90vw'}" :style="{width: '100vw'}">
+    <Dialog v-model:visible="isShow" @hide="hide" :breakpoints="{'960px': '75vw', '640px': '90vw'}" :style="{width: '100vw'}">
         <div class="card p-0">
             <div class="row flex-row px-0 mx-0">
                 <div class="col-lg-3 px-0">
@@ -25,6 +25,12 @@
                                           class="sm w-100"
                                           cols="10"
                                           rows="10"></textarea>
+                            </div>
+                        </div>
+                        <div class="card-form bg-secondary-3">
+                            <div class="content">
+                                <label class="fs-14 fw-700">آدرس ویدیو</label>
+                                <input class="sm" v-model="fields.video" type="text">
                             </div>
                         </div>
                         <div class="card-form">
@@ -63,7 +69,7 @@
                                             <span>{{ itemsCount + 1 }} - {{ fields.title }} </span>
                                         </span>
                                 <div class="input">
-                                    <input type="text">
+                                    <input type="text" disabled>
                                 </div>
                                 <p class="t-text md text-center">{{ fields.content }}</p>
                             </div>
@@ -93,8 +99,10 @@ export default {
                 itemsCount: 0,
                 isShow: false,
                 fields: {
+                    type : 1,
                     title: "",
                     content: "",
+                    video: "",
                     validation_rules: {
                         is_required: true,
                         min: '',
@@ -103,9 +111,8 @@ export default {
                 }
             }
         },
-        store() {
-            this.$parent.$data.items.push(this.fields);
-            this.isShow = false;
+        async store() {
+            this.$emit('store-item',this.fields,'shortText');
         },
         counterItems() {
             this.itemsCount = this.$parent.$data.items.length;

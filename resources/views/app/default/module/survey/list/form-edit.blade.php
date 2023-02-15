@@ -117,7 +117,7 @@
                     </div>
                 </form>
             </section>
-            <v-survey-editor></v-survey-editor>
+            <v-survey-editor :survey-id='@json($survey->id)'></v-survey-editor>
         </section>
     </div>
 @endsection

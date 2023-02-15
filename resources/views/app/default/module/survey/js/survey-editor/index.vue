@@ -16,7 +16,8 @@
                         </button>
                     </div>
                     <div class="col-lg-6">
-                        <button class="w-100 justify-content-start" style="--border: white">
+                        <button @click="showModal('longText')" class="w-100 justify-content-start"
+                                style="--border: white">
                             <i class="square me-neg-8 si-chart-bar-r" style="background: #90f589"></i>
                             متنی پاسخ بلند
                         </button>
@@ -97,32 +98,71 @@
             </div>
         </section>
     </section>
-    <short-text ref="shortText"/>
+    <short-text ref="shortText" @store-item="storeItem"/>
+    <long-text ref="longText"/>
 </template>
 
 <script>
 import shortText from "./components/short-text.vue";
+import longText from "./components/long-text.vue";
+
 
 export default {
+    props: {
+        surveyId: Number
+    },
     components: {
         'short-text': shortText,
+        'long-text': longText,
     },
     data() {
-        return this.initialState();
+        return {
+            isLoading: false,
+            items: [],
+        }
+    },
+    mounted() {
+
     },
     methods: {
-        initialState() {
-            return {
-                key: 0,
-                show: true,
-                items: [],
-            }
+        showModal(refName) {
+            this.$refs[refName].forceRender();
+            this.$refs[refName].counterItems();
+            this.$refs[refName].isShow = true;
         },
-        showModal(name) {
-            this.$refs[name].forceRender();
-            this.$refs[name].counterItems();
-            this.$refs[name].isShow = true;
+        closeModal(refName) {
+            this.$refs[refName].isShow = false;
         },
+        async storeItem(fields, refName) {
+            let self = this;
+            self.isLoading = true;
+            axios.post(`/survey/item/${this.surveyId}/add`, {...fields}).then(res => {
+                self.isLoading = false;
+                toast.success(res.data.message);
+                self.closeModal(refName);
+            }, res => {
+                self.isLoading = false;
+                if (res.response.data.status == 422) {
+                    let messages = res.response.data.message;
+                    for (const index in messages) {
+                        console.log(messages[index]);
+                        toast.error(messages[index][0]);
+                    }
+                } else {
+                    toast.error('خطایی رخ داده است');
+                }
+
+            });
+        },
+        edit() {
+
+        },
+        update() {
+
+        },
+        destroy() {
+
+        }
     }
 }
 </script>
