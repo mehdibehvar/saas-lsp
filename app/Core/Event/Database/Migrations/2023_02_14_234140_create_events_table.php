@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('event', 256);
             $table->string('name_en', 256);
             $table->string('name_fa', 512);
+            $table->json('payload')->nullable();
 
             $table->timestamps();
         });

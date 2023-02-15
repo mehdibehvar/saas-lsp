@@ -4,7 +4,9 @@ namespace App\Core\Event\Listeners;
 
 use App\Core\Event\Contract\GamificationEvent;
 use App\Core\Event\Entities\Event;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use ImanGhafoori\ComposerJson\ComposerJson;
 use ReflectionClass;
@@ -32,6 +34,7 @@ class FetchEvents
                                     'module' => str_contains('App\Core', $event) ? 'core' : Str::lower($explode[2]),
                                     'name_en' => Str::snake($name, ' '),
                                     'name_fa' => resolve($event)->toPersian(),
+                                    'payload' => ['properties' => $this->getProperties($event)],
                                 ]);
         }
     }
@@ -58,5 +61,27 @@ class FetchEvents
     protected function checkClassImplementInterface(string $class, string $interface): bool
     {
         return (new ReflectionClass($class))->implementsInterface($interface);
+    }
+
+    protected function getProperties($event): array
+    {
+        $properties = [];
+        $reflection = (new ReflectionClass($event))->getConstructor()->getParameters();
+        foreach ($reflection as $param) {
+            $type = $param->getType();
+            if (! class_exists($type->getName())) {
+                continue;
+            }
+            $obj = resolve($type->getName());
+            if ($obj instanceof Model) {
+                $columns = DB::getSchemaBuilder()->getColumnListing($obj->getTable());
+
+                foreach ($columns as $column) {
+                    $properties[] = $obj->getTable().'.'.$column;
+                }
+            }
+        }
+
+        return $properties;
     }
 }

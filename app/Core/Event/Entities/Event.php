@@ -11,11 +11,16 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $event
  * @property string $name_en
  * @property string $name_fa
+ * @property json $payload
  *
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
-*/
+ */
 class Event extends Model
 {
     protected $guarded = ['id'];
+
+    protected $casts = [
+        'payload' => 'array',
+    ];
 }
