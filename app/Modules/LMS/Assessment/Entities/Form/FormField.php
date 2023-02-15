@@ -24,7 +24,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * */
 class FormField extends Model
 {
-    protected $table = 'form_fields';
+    protected $table = 'lms_form_fields';
 
     public static function new(ProductItem $item, string $type, string $title, int $order, string $subtitle = '', array $options = [], array $properties = []): self
     {

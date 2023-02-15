@@ -24,9 +24,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  *
  * accessor
  */
-final class Question extends Model
+class Question extends Model
 {
-    protected $table = 'quiz_questions';
+    protected $table = 'lms_quiz_questions';
     protected $casts = [
         'is_active' => 'boolean',
         'difficulty_level' => QuizDifficultyLevel::class,

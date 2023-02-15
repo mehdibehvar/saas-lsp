@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Modules\LMS\Assessment\Http\Controllers\Quiz;
+
 class UserAnswerSheetController
 {
     public function answer(Request $request)

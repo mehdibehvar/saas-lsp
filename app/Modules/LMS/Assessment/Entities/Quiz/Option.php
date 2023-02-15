@@ -2,7 +2,7 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Quiz;
 
-final class Option
+class Option
 {
     private string $text;
     private bool $isCorrect;

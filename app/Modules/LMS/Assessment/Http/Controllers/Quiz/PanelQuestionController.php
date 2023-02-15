@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Modules\LMS\Assessment\Http\Controllers\Quiz;
+
 class PanelQuestionController
 {
     public function storeQuestion(Request $request, $item_id)

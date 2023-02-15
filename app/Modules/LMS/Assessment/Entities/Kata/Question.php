@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Assessment\Entities\Kata;
 
 use App\Core\User\Entities\User;
-use App\Modules\Assessment\Kata\Models\KataDifficultyLevel;
+use App\Modules\LMS\Assessment\Enums\KataDifficultyLevel;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Model;

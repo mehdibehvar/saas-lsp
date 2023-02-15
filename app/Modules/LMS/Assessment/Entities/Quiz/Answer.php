@@ -2,7 +2,7 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Quiz;
 
-final class Answer
+class Answer
 {
     public function __construct(private readonly int   $questionId,
                                 private readonly array $selectedOptions,

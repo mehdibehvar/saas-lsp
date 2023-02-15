@@ -36,7 +36,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class AnswerSheet extends Model
 {
     public $timestamps = false;
-    protected $table = 'kata_answer_sheets';
+    protected $table = 'lms_kata_answer_sheets';
     protected $dates = ['scored_at', 'started_at'];
     protected $casts = [
         'status' => AnswerSheetStatus::class,

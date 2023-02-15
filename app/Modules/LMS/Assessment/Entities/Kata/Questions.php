@@ -2,7 +2,7 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Kata;
 
-final class Questions
+class Questions
 {
     public function __construct(
         private readonly int    $id,
