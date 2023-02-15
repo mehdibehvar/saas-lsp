@@ -40,6 +40,9 @@ Route::prefix('gamification/unit/assignment-conditions/{unit}')
         Route::post('', [UnitAssignmentConditionsController::class, 'createOrUpdate'])
             ->name('store');
 
+        Route::get('{unitAssignmentCondition}/edit', [UnitAssignmentConditionsController::class, 'edit'])
+            ->name('edit');
+
         Route::post('{unitAssignmentCondition}/update', [UnitAssignmentConditionsController::class, 'createOrUpdate'])
             ->name('update');
 

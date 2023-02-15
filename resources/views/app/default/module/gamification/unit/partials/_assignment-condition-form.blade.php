@@ -1,5 +1,7 @@
 <form enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form" id="unitAssignmentConditionForm"
-      action="{{ route('gamification.unitAssignmentCondition.list', $unit->id) }}">
+      action="{{ isset($unitAssignmentCondition) ?
+                    route('gamification.unitAssignmentCondition.update', ['unit' => $unit->id, 'unitAssignmentCondition' => $unitAssignmentCondition->id])
+                    : route('gamification.unitAssignmentCondition.list', $unit->id) }}">
     @csrf
 
     <div class="row align-items-center list-row-simple pb-3 m-0">
@@ -25,7 +27,8 @@
                     <option value="">انتخاب کنید</option>
                     @isset($columns)
                         @foreach($columns as $property)
-                            <option value="{{ $property }}">{{ $property }}</option>
+                            <option
+                                value="{{ $property }}" {{ isset($unitAssignmentCondition) && $property == $unitAssignmentCondition->user_id_column ? 'selected' : '' }}>{{ $property }}</option>
                         @endforeach
                     @endisset
                 </select>
@@ -40,14 +43,16 @@
                             <label for="{{ $key }}">{{ $condition['label'] }}</label>
                             <select name="{{ $key }}" id="{{ $key }}">
                                 <option value="">انتخاب کنید</option>
-                                @foreach($condition['choices'] as $key => $value)
-                                    <option value="{{ $key }}">{{ $value }}</option>
+                                @foreach($condition['choices'] as $value => $text)
+                                    <option
+                                        value="{{ $value }}" {{ isset($unitAssignmentCondition->condition[$key]) && $unitAssignmentCondition->condition[$key] == $value ? 'selected' : '' }}>{{ $text }}</option>
                                 @endforeach
                             </select>
                         </div>
                     @else
                         <div class="input">
-                            <input type="{{ $condition['input_type'] }}" name="{{ $key }}" value="">
+                            <input type="{{ $condition['input_type'] }}" name="{{ $key }}"
+                                   value="{{ isset($unitAssignmentCondition) ? ($unitAssignmentCondition->condition[$key] ?? null) : null }}">
                             <label>{{ $condition['label'] }}</label>
                         </div>
                     @endif
@@ -57,7 +62,7 @@
 
         <div class="col-lg-3 col-sm-6 col-12">
             <div class="input">
-                <input type="number" name="count" value="{{ $unitAssignmentCondition->count ?? '' }}">
+                <input type="number" name="count" value="{{ isset($unitAssignmentCondition) ? ($unitAssignmentCondition->count ?? null) : null }}">
                 <label>تعداد</label>
             </div>
         </div>

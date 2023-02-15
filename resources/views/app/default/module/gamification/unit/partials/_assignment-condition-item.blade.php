@@ -5,7 +5,8 @@
         <div class="list-col sm">{{ $assignmentCondition->count }}</div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-info" data-jsc="footer.footinfo"></span>
-            <a class="row-icon btn-circle sm si-edit-3"></a>
+            <a href="{{ route('gamification.unitAssignmentCondition.edit', ['unit' => $unit->id, 'unitAssignmentCondition' => $assignmentCondition->id]) }}"
+               class="row-icon btn-circle sm si-edit-3"></a>
         </div>
     </div>
     <div class="footer footinfo" style="display: none;">

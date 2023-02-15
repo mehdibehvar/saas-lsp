@@ -29,6 +29,22 @@ class UnitAssignmentConditionsController
         );
     }
 
+    public function edit(Unit $unit, UnitAssignmentCondition $unitAssignmentCondition)
+    {
+        $events = $this->getEvents();
+        $event = $unitAssignmentCondition->event;
+        if (! $event || ! class_exists($event->event)) {
+            return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
+        }
+        $conditions = $event->event::requiredConditions();
+        $columns = $event->payload['columns'] ?? [];
+
+        return WebResponse::appView(
+            'module.gamification.unit.edit-assignment-conditions',
+            compact('unit', 'event', 'events', 'conditions', 'columns', 'unitAssignmentCondition')
+        );
+    }
+
     public function createOrUpdate(Unit $unit, UnitAssignmentCondition $unitAssignmentCondition, Request $request)
     {
         $validator = UnitAssignmentConditionValidator::validateOrFail($request->all());
