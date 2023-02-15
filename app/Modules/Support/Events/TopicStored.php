@@ -2,7 +2,7 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Core\Event\Contract\GamificationEvent;
+use App\Modules\Gamification\Contract\GamificationEvent;
 use App\Core\User\Entities\User;
 use Illuminate\Queue\SerializesModels;
 use App\Modules\Support\Entities\Topic;
@@ -15,12 +15,12 @@ class TopicStored implements GamificationEvent
     {
     }
 
-    public function toPersian(): string
+    public static function toPersian(): string
     {
         return 'ایجاد تاپیک پشتیبانی جدید';
     }
 
-    public function requiredFieldInConditions(): array
+    public static function requiredConditions(): array
     {
         return [];
     }

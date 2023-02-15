@@ -2,7 +2,7 @@
 
 namespace App\Core\Event\Listeners;
 
-use App\Core\Event\Contract\GamificationEvent;
+use App\Modules\Gamification\Contract\GamificationEvent;
 use App\Core\Event\Entities\Event;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -33,7 +33,7 @@ class FetchEvents
                                 ], [
                                     'module' => str_contains('App\Core', $event) ? 'core' : Str::lower($explode[2]),
                                     'name_en' => Str::snake($name, ' '),
-                                    'name_fa' => resolve($event)->toPersian(),
+                                    'name_fa' => $event::toPersian(),
                                     'payload' => ['properties' => $this->getProperties($event)],
                                 ]);
         }

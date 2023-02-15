@@ -2,7 +2,8 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Core\Event\Contract\GamificationEvent;
+use App\Core\Access\Entities\Role;
+use App\Modules\Gamification\Contract\GamificationEvent;
 use Illuminate\Queue\SerializesModels;
 use App\Modules\Support\Entities\Reply;
 use App\Core\User\Entities\User;
@@ -15,13 +16,29 @@ class TopicVerified implements GamificationEvent
     {
     }
 
-    public function toPersian(): string
+    public static function toPersian(): string
     {
         return 'حل شدن تاپیک پشتیبانی';
     }
 
-    public function requiredFieldInConditions(): array
+    public static function requiredConditions(): array
     {
-        return [];
+        return [
+            'solved_in_max_minutes' => [
+                'label' => 'حداکثر در X دقیقه حل شده باشد',
+                'input_type' => 'number',
+                'callback' => function ($event, $maxMinutes) {
+                    return $event->reply->replied_at <= $event->reply->topic->created_at->addHours($maxMinutes);
+                },
+            ],
+            'role' => [
+                'label' => 'برای نقش کاربری خاص',
+                'input_type' => 'select',
+                'choices' => Role::query()->pluck('name_fa', 'name_en')->toArray(),
+                'callback' => function ($event, $role) {
+                    return in_array($role, $event->user->roles);
+                },
+            ]
+        ];
     }
 }
