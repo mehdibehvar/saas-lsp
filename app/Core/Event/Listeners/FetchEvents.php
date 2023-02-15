@@ -6,6 +6,7 @@ use App\Modules\Gamification\Contract\GamificationEvent;
 use App\Core\Event\Entities\Event;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use ImanGhafoori\ComposerJson\ComposerJson;
@@ -18,23 +19,23 @@ class FetchEvents
 
     public function handle()
     {
+        Cache::forget('gamification-events');
         $autoloads = ComposerJson::make(base_path())->readAutoload();
         $interface = GamificationEvent::class;
         $events = $this->getEvents($autoloads, $interface);
 
-        Event::query()->delete();
         foreach ($events as $event) {
             $explode = explode('\\', $event);
             $name = class_basename($event);
             Event::query()
-                ->firstOrCreate([
+                ->updateOrCreate([
                                     'interface' => $interface,
                                     'event' => $event,
                                 ], [
                                     'module' => str_contains('App\Core', $event) ? 'core' : Str::lower($explode[2]),
                                     'name_en' => Str::snake($name, ' '),
                                     'name_fa' => $event::toPersian(),
-                                    'payload' => ['properties' => $this->getProperties($event)],
+                                    'payload' => $this->getProperties($event),
                                 ]);
         }
     }
@@ -66,6 +67,7 @@ class FetchEvents
     protected function getProperties($event): array
     {
         $properties = [];
+        $columns = [];
         $reflection = (new ReflectionClass($event))->getConstructor()->getParameters();
         foreach ($reflection as $param) {
             $type = $param->getType();
@@ -74,14 +76,15 @@ class FetchEvents
             }
             $obj = resolve($type->getName());
             if ($obj instanceof Model) {
-                $columns = DB::getSchemaBuilder()->getColumnListing($obj->getTable());
+                $properties[$obj->getTable()] = $param->name;
+                $DBColumns = DB::getSchemaBuilder()->getColumnListing($obj->getTable());
 
-                foreach ($columns as $column) {
-                    $properties[] = $obj->getTable().'.'.$column;
+                foreach ($DBColumns as $column) {
+                    $columns[] = $obj->getTable().'.'.$column;
                 }
             }
         }
 
-        return $properties;
+        return ['properties' => $properties, 'columns' => $columns];
     }
 }
