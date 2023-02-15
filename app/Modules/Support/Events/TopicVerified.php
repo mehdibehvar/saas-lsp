@@ -32,7 +32,7 @@ class TopicVerified implements GamificationEvent
             'solved_in_max_minutes' => [
                 'label' => 'حداکثر در X دقیقه حل شده باشد',
                 'input_type' => 'number',
-                'callback' => function ($event, $maxMinutes) {
+                'callback' => function (self $event, $maxMinutes) {
                     return $event->reply->replied_at <= $event->reply->topic->created_at->addHours($maxMinutes);
                 },
             ],
@@ -40,7 +40,7 @@ class TopicVerified implements GamificationEvent
                 'label' => 'برای نقش کاربری خاص',
                 'input_type' => 'select',
                 'choices' => Role::query()->pluck('name_fa', 'name_en')->toArray(),
-                'callback' => function ($event, $role) {
+                'callback' => function (self $event, $role) {
                     return in_array($role, $event->user->roles);
                 },
             ]
