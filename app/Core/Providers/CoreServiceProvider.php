@@ -54,6 +54,7 @@ class CoreServiceProvider extends ServiceProvider
             'User/Database/Migrations',
             'WpImporter/Database/Migrations',
             'Platform/Database/Migrations',
+            'Event/Database/Migrations',
         ];
         foreach ($migrations as $migration) {
             $this->loadMigrationsFrom(core_path($migration));

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "06199ef19dee6597e3c0d7490fd5d394",
+    "content-hash": "58d39368292776784b46072e99561042",
     "packages": [
         {
             "name": "brick/math",
@@ -1317,6 +1317,61 @@
                 }
             ],
             "time": "2023-02-04T11:09:51+00:00"
+        },
+        {
+            "name": "imanghafoori/composer-json",
+            "version": "v1.0.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/imanghafoori1/composer-json.git",
+                "reference": "ad6f828411303d15fcadd56eecce854e0d167f37"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/imanghafoori1/composer-json/zipball/ad6f828411303d15fcadd56eecce854e0d167f37",
+                "reference": "ad6f828411303d15fcadd56eecce854e0d167f37",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "php": "7.*|8.*"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "~9.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "ImanGhafoori\\ComposerJson\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": ":Iman Ghafoori",
+                    "email": "imanghafoori1@gmail.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "A utility class to read from composer.json file.",
+            "homepage": "https://github.com/imanghafoori1/composer-json",
+            "keywords": [
+                "composer.json"
+            ],
+            "support": {
+                "issues": "https://github.com/imanghafoori1/composer-json/issues",
+                "source": "https://github.com/imanghafoori1/composer-json/tree/v1.0.3"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/:vendor_name",
+                    "type": "github"
+                }
+            ],
+            "time": "2023-02-13T19:55:01+00:00"
         },
         {
             "name": "james-heinrich/getid3",
@@ -6778,61 +6833,6 @@
                 "source": "https://github.com/hamcrest/hamcrest-php/tree/v2.0.1"
             },
             "time": "2020-07-09T08:09:16+00:00"
-        },
-        {
-            "name": "imanghafoori/composer-json",
-            "version": "v1.0.2",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/imanghafoori1/composer-json.git",
-                "reference": "513a142f9ffb740719b695a95f1087b511d15167"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/imanghafoori1/composer-json/zipball/513a142f9ffb740719b695a95f1087b511d15167",
-                "reference": "513a142f9ffb740719b695a95f1087b511d15167",
-                "shasum": ""
-            },
-            "require": {
-                "ext-json": "*",
-                "php": "7.*|8.*"
-            },
-            "require-dev": {
-                "phpunit/phpunit": "~9.0"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "ImanGhafoori\\ComposerJson\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": ":Iman Ghafoori",
-                    "email": "imanghafoori1@gmail.com",
-                    "role": "Developer"
-                }
-            ],
-            "description": "A utility class to read from composer.json file.",
-            "homepage": "https://github.com/imanghafoori1/composer-json",
-            "keywords": [
-                "composer.json"
-            ],
-            "support": {
-                "issues": "https://github.com/imanghafoori1/composer-json/issues",
-                "source": "https://github.com/imanghafoori1/composer-json/tree/v1.0.2"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/:vendor_name",
-                    "type": "github"
-                }
-            ],
-            "time": "2023-02-05T18:52:49+00:00"
         },
         {
             "name": "imanghafoori/laravel-microscope",

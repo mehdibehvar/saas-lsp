@@ -1,5 +1,6 @@
 <?php
 
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/tiny', function () {
@@ -9,5 +10,5 @@ Route::get('/tiny', function () {
 Route::view('uikit', 'app.default.uikit');
 
 Route::post('uikit-response', function () {
-    return response()->json(view('app.default.uikit-response')->render());
+    return JsonResponse::success('', ['html' => view('app.default.uikit-response')->render()]);
 })->name('uikit.response');

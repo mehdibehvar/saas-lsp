@@ -10,7 +10,8 @@ class UnitAssignmentConditionFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = UnitAssignmentCondition::query();
+        $this->query = UnitAssignmentCondition::query()
+            ->with(['event']);
     }
 
     public function search($searchKey): self

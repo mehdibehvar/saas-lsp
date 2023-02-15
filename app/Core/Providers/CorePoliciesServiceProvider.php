@@ -3,6 +3,8 @@
 namespace App\Core\Providers;
 
 use App\Core\Attachment\Policies\AttachmentPolicy;
+use App\Core\Event\Entities\Event;
+use App\Core\Event\Policies\EventPolicy;
 use App\Core\Persona\Policies\PersonaPolicy;
 use App\Core\Persona\Policies\UserQuestionPolicy;
 use App\Core\Attachment\Entities\Attachment;
@@ -16,6 +18,7 @@ class CorePoliciesServiceProvider extends AuthServiceProvider
         Persona::class => PersonaPolicy::class,
         UserQuestion::class => UserQuestionPolicy::class,
         Attachment::class => AttachmentPolicy::class,
+        Event::class => EventPolicy::class
     ];
 
     public function boot()

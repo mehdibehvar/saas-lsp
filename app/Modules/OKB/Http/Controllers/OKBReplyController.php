@@ -58,7 +58,7 @@ class OKBReplyController
             ['entity' => $reply, 'route' => route('okb.topic.reply.like', ['topic' => $topic->id, 'reply' => $reply->id])]
         )->render();
 
-        return response()->json($html);
+        return JsonResponse::success('', ['html' => $html]);
     }
 
     public function verify(OKBTopic $topic, OKBReply $reply)

@@ -2,16 +2,19 @@
 
 namespace App\Modules\Gamification\Entities;
 
+use App\Core\Event\Entities\Event;
 use App\Modules\Gamification\Database\factories\UserUnitFactory;
 use App\Core\User\Entities\User;
+use App\Modules\Gamification\Enums\UserUnitType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property-read int $id
- * @property string $type
+ * @property UserUnitType $type
  * @property int $unit_id
+ * @property int $event_id
  * @property int $from_id
  * @property int $to_id
  * @property int $count
@@ -26,6 +29,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read  Unit $unit
  * @property-read  User $form
  * @property-read  User $to
+ * @property-read  Event $event
  */
 class UserUnit extends Model
 {
@@ -37,6 +41,12 @@ class UserUnit extends Model
 
     protected $dates = ['expired_at'];
 
+    protected $casts = [
+        'type' => UserUnitType::class,
+        'spent_details' => 'array',
+        'payload' => 'array',
+    ];
+
     protected static function newFactory()
     {
         return UserUnitFactory::new();
@@ -45,6 +55,11 @@ class UserUnit extends Model
     public function unit(): BelongsTo
     {
         return $this->belongsTo(Unit::class, 'unit_id');
+    }
+
+    public function event(): BelongsTo
+    {
+        return $this->belongsTo(Event::class, 'event_id');
     }
 
     public function from(): BelongsTo
