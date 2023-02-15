@@ -35,7 +35,8 @@ return new class extends Migration
             $table->unsignedInteger('entity_id');
             $table->json('spent_details')->nullable()
                 ->comment('{ type: "transfer|convert", convert_type: "coupon|course|cash|...", convert_result: "coupon_id|course_id|...", }');
-            $table->json('payload')->comment('description & ...');
+            $table->json('payload')->nullable()
+                ->comment('description & ...');
 
             $table->dateTime('expired_at')->nullable();
             $table->timestamps();

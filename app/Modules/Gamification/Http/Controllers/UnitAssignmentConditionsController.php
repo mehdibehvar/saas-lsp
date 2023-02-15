@@ -10,10 +10,7 @@ use App\Modules\Gamification\Entities\Unit;
 use App\Modules\Gamification\Entities\UnitAssignmentCondition;
 use App\Modules\Gamification\Http\Filters\UnitAssignmentConditionFilter;
 use App\Modules\Gamification\Validators\UnitAssignmentConditionValidator;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use ReflectionClass;
 
 class UnitAssignmentConditionsController
 {
@@ -79,10 +76,10 @@ class UnitAssignmentConditionsController
         }
 
         $conditions = $event->event::requiredConditions();
-        $properties = $event->payload['properties'] ?? [];
+        $columns = $event->payload['columns'] ?? [];
         $html = WebResponse::appViewRender(
             'module.gamification.unit.partials._assignment-condition-form',
-            compact('unit', 'event', 'events', 'properties', 'conditions')
+            compact('unit', 'event', 'events', 'columns', 'conditions')
         );
 
         return JsonResponse::success('', ['html' => $html]);

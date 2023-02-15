@@ -23,8 +23,8 @@
                 <label>ستون id کاربر</label>
                 <select name="user_id_column" id="user_id_column">
                     <option value="">انتخاب کنید</option>
-                    @isset($properties)
-                        @foreach($properties as $property)
+                    @isset($columns)
+                        @foreach($columns as $property)
                             <option value="{{ $property }}">{{ $property }}</option>
                         @endforeach
                     @endisset
