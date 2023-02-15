@@ -2,65 +2,71 @@
 
 namespace App\Modules\LMS\Assessment\Http\Controllers\Quiz;
 
-class PanelQuestionController
-{
-    public function storeQuestion(Request $request, $item_id)
-    {
-        /** @var $quiz ProductItem **/
-        $quiz = ProductItem::query()->findOrFail($item_id);
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Facades\UserService;
+use App\Http\Controllers\Controller;
+use App\Modules\LMS\Assessment\Entities\Quiz\AnswerSheet;
+use App\Modules\LMS\Assessment\Entities\Quiz\Question;
+use App\Modules\LMS\Assessment\Enums\QuizDifficultyLevel;
+use App\Modules\LMS\Assessment\Processors\QuizProcessor;
+use App\Modules\LMS\Assessment\Services\QuizService;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
-        /*if(Question::exists($quiz)){
-            FlashMessage::warning('آزمون از قبل وجود دارد');
-            return ResponseFactory::redirectBack();
-        }*/
+class PanelQuestionController extends Controller
+{
+    public function storeQuestion(Request $request, $itemId)
+    {
+        /** @var $quiz ProductItem * */
+        $quiz = ProductItem::query()->findOrFail($itemId);
 
         $question = Question::new(
             $quiz,
             $request->get('question'),
             $request->get('options') ?? [],
             $request->get('correct_answer_description'),
-            DifficultyLevel::from_string($request->get('difficulty_level'))
+            QuizDifficultyLevel::from($request->get('difficulty_level'))
         );
         $question->save();
 
-        FlashMessage::success('آزمون ایجاد شد');
-        return ResponseFactory::redirectBack();
+        return WebResponse::redirectBack();
     }
 
-    public function storeQuestionOptions(Request $request, $item_id)
+    public function storeQuestionOptions(Request $request, $itemId)
     {
-        $quiz = Question::find($request->request->get('quiz_id'));
+        $quiz = Question::find($request->get('quiz_id'));
         $quizOptions = $quiz->options;
         $nextOptionNumber = count($quizOptions) + 1;
         $quiz->options = [
             $nextOptionNumber => [
-                'text' => $request->request->get('text'),
-                'is_correct' => $request->request->get('is_correct'),
+                'text' => $request->get('text'),
+                'is_correct' => $request->get('is_correct'),
             ],
         ];
 
         $quiz->save();
 
-        FlashMessage::success('گزینه به آزمون اضافه شد.');
-        return ResponseFactory::redirectBack();
+        return WebResponse::redirectBack();
     }
 
-    public function form(Request $request, $item_id)
+    public function form(Request $request, $itemId)
     {
-        $productItem = ProductItem::with('product')->find($item_id);
+        $productItem = ProductItem::with('product')->find($itemId);
         if (!$productItem) {
-            throw CouldNotFindProductItem::withId($item_id);
+            throw ProductItemApplicationException::couldNotFindProductItem();
         }
         $questions = $productItem->quizQuestions()->get();
-        return ResponseFactory::view('app.assessment.quiz.question-manager', compact('productItem', 'questions'));
+        return WebResponse::view('app.assessment.quiz.question-manager', compact('productItem', 'questions'));
     }
 
-    public function welcome(Request $request, $item_id)
+    public function welcome(Request $request, $itemId)
     {
-        $quiz = ProductItem::with('product')->find($item_id);
+        $quiz = ProductItem::with('product')->find($itemId);
         if (!$quiz) {
-            FlashMessage::error('آزمون وجود ندارد');
-            return ResponseFactory::redirectBack();
+//            FlashMessage::error('آزمون وجود ندارد');
+            return WebResponse::redirectBack();
         }
 
         $questions = $quiz->quizQuestions;
@@ -71,52 +77,52 @@ class PanelQuestionController
         $quizId = $quiz->id;
         if (Carbon::parse($quiz->scheduled_for) > Carbon::now()) {
             $nextSession = $quiz->next();
-            return ResponseFactory::view('app.assessment.quiz.welcome', compact('quizTitle', 'firstQuestionId', 'quizId', 'nextSession'));
+            return WebResponse::view('app.assessment.quiz.welcome', compact('quizTitle', 'firstQuestionId', 'quizId', 'nextSession'));
         }
 
         if ((!is_null($answerSheet) and QuizProcessor::checkIfQuizIsTerminated($answerSheet))
             or (!is_null($answerSheet) and $answerSheet->isAllQuestionsAnswered())) {
             $result = QuizProcessor::prepareQuizResult($quiz, $answerSheet, $questions);
-            return ResponseFactory::view("app.assessment.quiz.result", compact('result'));
+            return WebResponse::view("app.assessment.quiz.result", compact('result'));
         }
         $nextSession = $quiz->next();
-        return ResponseFactory::view('app.assessment.quiz.welcome', compact('quizTitle', 'firstQuestionId', 'quizId', 'nextSession'));
+        return WebResponse::view('app.assessment.quiz.welcome', compact('quizTitle', 'firstQuestionId', 'quizId', 'nextSession'));
     }
 
     public function screen(Request $request, $item_id, $qid)
     {
         try {
-            $quizService = new QuizService($request, $item_id, $qid, AuthService::user_id());
+            $quizService = new QuizService($request, $item_id, $qid, UserService::userId());
             if ($quizService->answer()) {
-                return ResponseFactory::redirect("/app/quiz/{$item_id}/question/{$quizService->getFirstAvailableQuestion()}");
+                return WebResponse::redirect("/app/quiz/{$item_id}/question/{$quizService->getFirstAvailableQuestion()}");
             }
         } catch (QuizIsScheduledException $exception) {
             $quizTitle = $quizService->getQuiz()->title;
             $quizId = $quizService->getQuiz()->id;
             $firstQuestionId = $quizService->getQuestions()->first()->id;
 
-            return ResponseFactory::view('app.assessment.quiz.welcome', compact('quizTitle', 'firstQuestionId', 'quizId'));
-        }catch (QuizIsFinishedException $e){
+            return WebResponse::view('app.assessment.quiz.welcome', compact('quizTitle', 'firstQuestionId', 'quizId'));
+        } catch (QuizIsFinishedException $e) {
             $result = $quizService->getResult();
-            return ResponseFactory::view("app.assessment.quiz.result", compact('result'));
-        }catch(QuizTimeExpiredException $e){
+            return WebResponse::view("app.assessment.quiz.result", compact('result'));
+        } catch (QuizTimeExpiredException $e) {
             $result = $quizService->getResult();
-            return ResponseFactory::view("app.assessment.quiz.result", compact('result'));
+            return WebResponse::view("app.assessment.quiz.result", compact('result'));
         }
 
         $questionDTO = $quizService->getQuestionDTO();
         $terminatedAt = $quizService->getTerminatedAt();
 
-        return ResponseFactory::view("app.assessment.quiz.screen", compact('questionDTO', 'terminatedAt'));
+        return WebResponse::view("app.assessment.quiz.screen", compact('questionDTO', 'terminatedAt'));
     }
 
-    public function result(Request $request, $item_id)
+    public function result(Request $request, $itemId)
     {
-        $user = User::find(AuthService::user_id());
+        $user = UserService::user();
 
-        $quiz = ProductItem::with('product')->find($item_id);
+        $quiz = ProductItem::with('product')->find($itemId);
         if (!$quiz) {
-            throw CouldNotFindProductItem::withId($item_id);
+            throw ProductItemApplicationException::couldNotFindProductItem();
         }
 
         $questions = $quiz->quizQuestions;
@@ -125,6 +131,6 @@ class PanelQuestionController
 
         $result = QuizProcessor::prepareQuizResult($quiz, $answerSheet, $questions);
 
-        return ResponseFactory::view("app.assessment.quiz.result", compact('result'));
+        return WebResponse::view("app.assessment.quiz.result", compact('result'));
     }
 }

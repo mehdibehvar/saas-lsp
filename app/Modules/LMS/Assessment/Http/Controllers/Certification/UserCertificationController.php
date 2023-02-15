@@ -2,13 +2,18 @@
 
 namespace App\Modules\LMS\Assessment\Http\Controllers\Certification;
 
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Http\Controllers\Controller;
-use App\Modules\Assessment\Certification\StepsHandler\CertificationVerificationChain\WelcomeVerificationChain\CertificationWelcomeVerifier;
 use App\Modules\LMS\Assessment\DTOs\AssessmentDTO;
+use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Assessment\Entities\Certification\AssessmentStep;
 use App\Modules\LMS\Assessment\Enums\CertificationAssessmentStepStatus;
+use App\Modules\LMS\Assessment\StepsHandler\CertificationVerificationChain\WelcomeVerificationChain\CertificationWelcomeVerifier;
+use App\Modules\LMS\Assessment\StepsHandler\DTOs\MyRouteDTO;
+use App\Modules\LMS\Assessment\StepsHandler\StepsHandler;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class UserCertificationController extends Controller
 {
@@ -62,14 +67,14 @@ class UserCertificationController extends Controller
 
             $data = (new StepsHandler())->welcome($request, $userAssessmentData);
         } catch (TestIsStartedException $exception) {
-            FlashMessage::error($exception->getMessage());
-            return ResponseFactory::redirect(sprintf('/app/%s/assessment/%s/action', $userAssessmentData->product()->slug, $userAssessmentData->getCurrentStep()));
+//            FlashMessage::error($exception->getMessage());
+            return WebResponse::redirect(sprintf('/app/%s/assessment/%s/action', $userAssessmentData->product()->slug, $userAssessmentData->getCurrentStep()));
         } catch (\Exception $e) {
-            FlashMessage::error($e->getMessage());
-            return ResponseFactory::redirect($userAssessmentData->getCurrentUri());
+//            FlashMessage::error($e->getMessage());
+            return WebResponse::redirect($userAssessmentData->getCurrentUri());
         }
 
-        return ResponseFactory::view($data->getViewAddress(), compact('data'));
+        return WebResponse::view($data->getViewAddress(), compact('data'));
     }
 
     public function action(Request $request, $productSlug, $step)
@@ -78,13 +83,13 @@ class UserCertificationController extends Controller
         $userAssessmentData = $assessmentDTO->fromProduct($productSlug);
 
         if (!$userAssessmentData->assessment()->isCurrentStep($step)) {
-            FlashMessage::error('مرحله آزمون اشتباه است');
-            return ResponseFactory::redirect($userAssessmentData->getCurrentUri());
+//            FlashMessage::error('مرحله آزمون اشتباه است');
+            return WebResponse::redirect($userAssessmentData->getCurrentUri());
         }
 
         if ($userAssessmentData->lastAssessmentStep()->suspend_to->gt(Carbon::now())) {
-            FlashMessage::error('هنوز زمان آزمون شما فرا نرسیده است.');
-            return ResponseFactory::redirectBack();
+//            FlashMessage::error('هنوز زمان آزمون شما فرا نرسیده است.');
+            return WebResponse::redirectBack();
         }
 
         try {
@@ -95,10 +100,10 @@ class UserCertificationController extends Controller
             $certificationItem = $userAssessmentData->certificationItem();
             $data = (new StepsHandler())->getStepData($request, $userAssessmentData, $certificationItem);
         } catch (\Exception $e) {
-            FlashMessage::error($e->getMessage());
-            return ResponseFactory::redirect($userAssessmentData->getCurrentUri());
+//            FlashMessage::error($e->getMessage());
+            return WebResponse::redirect($userAssessmentData->getCurrentUri());
         }
-        return ResponseFactory::view($data->getViewAddress(), compact('data'));
+        return WebResponse::view($data->getViewAddress(), compact('data'));
     }
 
     public function save(Request $request, $productSlug, $step)
@@ -106,8 +111,8 @@ class UserCertificationController extends Controller
         $assessmentDTO = new AssessmentDTO();
         $userAssessmentData = $assessmentDTO->fromProduct($productSlug);
         if (!$userAssessmentData->assessment()->isCurrentStep($step)) {
-            FlashMessage::error('مرحله آزمون اشتباه است');
-            return ResponseFactory::redirect($userAssessmentData->getCurrentUri());
+//            FlashMessage::error('مرحله آزمون اشتباه است');
+            return WebResponse::redirect($userAssessmentData->getCurrentUri());
         }
 
         try {
@@ -118,24 +123,24 @@ class UserCertificationController extends Controller
             if ($stepsHandler->requiresAjaxCommunication($request, $userAssessmentData, $certificationItem)) {
 
                 if ($request->request->has('finish')) {
-                    return ResponseFactory::redirect(sprintf('/app/%s/assessment/%s/waiting', $userAssessmentData->product()->slug, $step));
+                    return WebResponse::redirect(sprintf('/app/%s/assessment/%s/waiting', $userAssessmentData->product()->slug, $step));
                 }
 
                 if ($stepsHandler->answer($request, $userAssessmentData, $certificationItem)) {
-                    return ResponseFactory::ajax('پاسخ شما با موفقیت ذخیره شده');
+                    return JsonResponse::success('پاسخ شما با موفقیت ذخیره شده');
                 }
             }
 
             if ($stepsHandler->answer($request, $userAssessmentData, $certificationItem)) {
-                return ResponseFactory::redirect(sprintf('/app/%s/assessment/%s/waiting', $userAssessmentData->product()->slug, $step));
+                return WebResponse::redirect(sprintf('/app/%s/assessment/%s/waiting', $userAssessmentData->product()->slug, $step));
             }
 
         } catch (\Exception $e) {
-            FlashMessage::error($e->getMessage());
-            return ResponseFactory::redirect(sprintf('/app/%s/assessment/%s/waiting', $userAssessmentData->product()->slug, $step));
+//            FlashMessage::error($e->getMessage());
+            return WebResponse::redirect(sprintf('/app/%s/assessment/%s/waiting', $userAssessmentData->product()->slug, $step));
         }
 
-        return ResponseFactory::redirect(sprintf('/app/%s/assessment/%s/waiting', $userAssessmentData->product()->slug, $step));
+        return WebResponse::redirect(sprintf('/app/%s/assessment/%s/waiting', $userAssessmentData->product()->slug, $step));
     }
 
     public function waiting(Request $request, $productSlug, $step)
@@ -144,12 +149,12 @@ class UserCertificationController extends Controller
         $userAssessmentData = $assessmentDTO->fromProduct($productSlug);
 
         if (!$userAssessmentData->assessment()->isCurrentStep($step)) {
-            FlashMessage::error('مرحله آزمون اشتباه است');
-            return ResponseFactory::redirect($userAssessmentData->getCurrentUri());
+//            FlashMessage::error('مرحله آزمون اشتباه است');
+            return WebResponse::redirect($userAssessmentData->getCurrentUri());
         }
 
         if ($userAssessmentData->lastAssessmentStep()->isWaitTimeFinished()) {
-            return ResponseFactory::redirect(sprintf('/app/%s/assessment/%s/result', $userAssessmentData->product()->slug, $step));
+            return WebResponse::redirect(sprintf('/app/%s/assessment/%s/result', $userAssessmentData->product()->slug, $step));
         }
 
         $userAssessmentData->lastAssessmentStep()->changeStatusToWaiting();
@@ -158,7 +163,7 @@ class UserCertificationController extends Controller
 
         $data = (new StepsHandler())->getStepData($request, $userAssessmentData, $certificationItem);
 
-        return ResponseFactory::view($data->getViewAddress(), compact('data'));
+        return WebResponse::view($data->getViewAddress(), compact('data'));
     }
 
     public function result(Request $request, $productSlug, $step)
@@ -179,7 +184,7 @@ class UserCertificationController extends Controller
 
         $data = (new StepsHandler())->getStepData($request, $userAssessmentData, $certificationItem);
 
-        return ResponseFactory::view($data->getViewAddress(), compact('data'));
+        return WebResponse::view($data->getViewAddress(), compact('data'));
     }
 
     public function certification(Request $request, $productSlug)
@@ -188,22 +193,22 @@ class UserCertificationController extends Controller
         $userAssessmentData = $assessmentDTO->fromProduct($productSlug);
 
         if (!is_null($userAssessmentData->assessment()->finished_at)) {
-            return ResponseFactory::view('app.assessment.certification.certification');
+            return WebResponse::view('app.assessment.certification.certification');
         }
 
         $allAssessmentStepItemsCount = $userAssessmentData->assessment()->productItemAssessmentSteps()->count();
         $allPassedAssessmentStepsCount = $userAssessmentData->assessment()->assessmentSteps()->where('passed', 1)->count();
 
         if ($allAssessmentStepItemsCount != $allPassedAssessmentStepsCount) {
-            FlashMessage::warning('آزمون شما هنوز به پایان نرسیده است');
-            return ResponseFactory::redirect($userAssessmentData->getCurrentUri());
+//            FlashMessage::warning('آزمون شما هنوز به پایان نرسیده است');
+            return WebResponse::redirect($userAssessmentData->getCurrentUri());
         }
 
         $userAssessmentData->assessment()->update([
             'finished_at' => Carbon::now(),
         ]);
 
-        return ResponseFactory::view('app.assessment.certification.certification');
+        return WebResponse::view('app.assessment.certification.certification');
     }
 
     public function myRoute(Request $request, $productSlug)
@@ -215,7 +220,7 @@ class UserCertificationController extends Controller
 
         $assessmentSteps = $userAssessmentData->assessmentSteps();
         foreach ($assessmentSteps as $assessmentStep) {
-            $stepFinished = $assessmentStep->status == AssessmentStepStatus::RESULT()->get_value();
+            $stepFinished = $assessmentStep->status == CertificationAssessmentStepStatus::Result->value;
             if ($assessmentStep->item_type == 'intro') {
                 $myRouteDTOs[] = new MyRouteDTO(null, $assessmentStep->gift_ids_in_persian, $assessmentStep->step, $assessmentStep->step, $stepFinished);
                 continue;
@@ -227,7 +232,7 @@ class UserCertificationController extends Controller
             }
         }
 
-        return ResponseFactory::view('app.assessment.certification.myroute', compact('userAssessmentData', 'myRouteDTOs'));
+        return WebResponse::view('app.assessment.certification.myroute', compact('userAssessmentData', 'myRouteDTOs'));
     }
 
     public function contestBoard(Request $request, $productSlug)
@@ -237,14 +242,14 @@ class UserCertificationController extends Controller
 
         $competitors = Assessment::where('product_id', $userAssessmentData->product()->id)->orderBy('xp', 'DESC')->get();
 
-        return ResponseFactory::view('app.assessment.certification.contest-board', compact('competitors'));
+        return WebResponse::view('app.assessment.certification.contest-board', compact('competitors'));
     }
 
     private function addStepAndStatusToRequest(Request $request, int $step, AssessmentDTO $userAssessmentData): Request
     {
         $request->request->add([
             'step' => $step,
-            'status' => ucfirst(AssessmentStepStatus::from_value($userAssessmentData->lastAssessmentStep()->status)->key())
+            'status' => ucfirst(CertificationAssessmentStepStatus::from($userAssessmentData->lastAssessmentStep()->status)->name)
         ]);
 
         return $request;

@@ -2,8 +2,10 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Quiz;
 
+use App\Modules\LMS\Assessment\Enums\QuizDifficultyLevel;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
-
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
