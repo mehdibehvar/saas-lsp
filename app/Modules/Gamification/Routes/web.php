@@ -45,6 +45,9 @@ Route::prefix('gamification/unit/assignment-conditions/{unit}')
 
         Route::post('{unitAssignmentCondition}/delete', [UnitAssignmentConditionsController::class, 'delete'])
             ->name('delete');
+
+        Route::post('update-form', [UnitAssignmentConditionsController::class, 'updateForm'])
+            ->name('updateForm');
     });
 
 Route::prefix('gamification/badge')

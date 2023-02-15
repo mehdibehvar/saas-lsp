@@ -58,7 +58,7 @@ class ReplyController
             ['entity' => $reply, 'route' => route('support.topic.reply.like', ['reply' => $reply->id, 'topic' => $topic->id])]
         )->render();
 
-        return response()->json($html);
+        return JsonResponse::success('', ['html' => $html]);
     }
 
     public function verify(Topic $topic, Reply $reply)

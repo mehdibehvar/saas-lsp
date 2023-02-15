@@ -1,6 +1,6 @@
 <div class="list-row">
     <div class="content align-items-center">
-        <div class="list-col flex-grow-1">{{ $assignmentCondition->event }}</div>
+        <div class="list-col flex-grow-1">{{ $assignmentCondition->event->name_fa }}</div>
         <div class="list-col sm">{{ $assignmentCondition->user_id_column }}</div>
         <div class="list-col sm">{{ $assignmentCondition->count }}</div>
         <div class="d-flex align-items-center">

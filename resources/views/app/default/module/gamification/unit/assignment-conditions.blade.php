@@ -6,12 +6,8 @@
     @endcomponent
 @endsection
 @section('content')
-    <form class="dash-content" enctype="multipart/form-data" method="post"
-          data-after-success="refresh" data-jsc="ajax-form"
-          action="{{ route('gamification.unitAssignmentCondition.list', $unit->id) }}">
+    <div class="dash-content">
         <section data-jsc="tabs">
-            @csrf
-            <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
             <div class="header p-0 card-info sticky-header">
                 <a class="item active" href="#">
                     <i class="icon si-award-r"></i>
@@ -43,5 +39,5 @@
             </div>
 
         </section>
-    </form>
+    </div>
 @endsection

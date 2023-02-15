@@ -118,6 +118,6 @@ class TopicController
             ['entity' => $topic, 'route' => route('support.topic.like', $topic->id)]
         )->render();
 
-        return response()->json($html);
+        return JsonResponse::success('دریافت شد.', ['html' => $html]);
     }
 }
