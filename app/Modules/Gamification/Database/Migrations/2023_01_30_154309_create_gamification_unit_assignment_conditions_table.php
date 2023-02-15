@@ -17,7 +17,12 @@ return new class extends Migration
                 ->references('id')
                 ->onDelete('cascade');
 
-            $table->string('event', 256)->index();
+            $table->unsignedBigInteger('event_id');
+            $table->foreign('event_id')
+                ->on('events')
+                ->references('id')
+                ->onDelete('cascade');
+
             $table->string('user_id_column', 128);
             $table->integer('count');
             $table->json('condition')->nullable();

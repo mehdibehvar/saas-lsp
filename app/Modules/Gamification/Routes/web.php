@@ -30,21 +30,24 @@ Route::prefix('gamification/unit')
     });
 
 // Unit assignment conditions route
-Route::prefix('gamification/unit/assignment-conditions/{unit}')
+Route::prefix('gamification/unit/assignment-conditions')
     ->name('gamification.unitAssignmentCondition.')
     ->middleware(['auth'])
     ->group(function () {
-        Route::get('', [UnitAssignmentConditionsController::class, 'list'])
+        Route::get('{unit}', [UnitAssignmentConditionsController::class, 'list'])
             ->name('list');
 
-        Route::post('', [UnitAssignmentConditionsController::class, 'createOrUpdate'])
+        Route::post('{unit}', [UnitAssignmentConditionsController::class, 'createOrUpdate'])
             ->name('store');
 
-        Route::post('{unitAssignmentCondition}/update', [UnitAssignmentConditionsController::class, 'createOrUpdate'])
+        Route::post('{unit}/{unitAssignmentCondition}/update', [UnitAssignmentConditionsController::class, 'createOrUpdate'])
             ->name('update');
 
-        Route::post('{unitAssignmentCondition}/delete', [UnitAssignmentConditionsController::class, 'delete'])
+        Route::post('{unit}/{unitAssignmentCondition}/delete', [UnitAssignmentConditionsController::class, 'delete'])
             ->name('delete');
+
+        Route::post('{unit}/update-user-id-column', [UnitAssignmentConditionsController::class, 'updateUserIdColumn'])
+            ->name('updateUserIdColumn');
     });
 
 Route::prefix('gamification/badge')

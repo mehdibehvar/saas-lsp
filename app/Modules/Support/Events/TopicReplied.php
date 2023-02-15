@@ -17,7 +17,7 @@ class TopicReplied implements GamificationEvent
 
     public function toPersian(): string
     {
-        return 'پاسخ داده شدن تاپیک پشتیبانی';
+        return 'ایجاد رپلای پشتیبانی جدید';
     }
 
     public function requiredFieldInConditions(): array

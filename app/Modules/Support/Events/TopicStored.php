@@ -17,7 +17,7 @@ class TopicStored implements GamificationEvent
 
     public function toPersian(): string
     {
-        return 'ذخیره شدن تاپیک پشتیبانی';
+        return 'ایجاد تاپیک پشتیبانی جدید';
     }
 
     public function requiredFieldInConditions(): array

@@ -17,12 +17,17 @@ return new class extends Migration
                 ->references('id')
                 ->onDelete('cascade');
 
+            $table->unsignedBigInteger('event_id');
+            $table->foreign('event_id')
+                ->on('events')
+                ->references('id')
+                ->onDelete('cascade');
+
             $table->string('title', 512);
-            $table->string('event', 256)->index();
             $table->json('condition');
             $table->integer('user_id_column');
-            $table->timestamp('expires_at')->nullable();
 
+            $table->timestamp('expires_at')->nullable();
             $table->timestamps();
         });
     }

@@ -114,6 +114,6 @@ class OKBTopicController
             ['entity' => $topic, 'route' => route('okb.topic.like', $topic->id)]
         )->render();
 
-        return response()->json($html);
+        return JsonResponse::success('', ['html' => $html]);
     }
 }

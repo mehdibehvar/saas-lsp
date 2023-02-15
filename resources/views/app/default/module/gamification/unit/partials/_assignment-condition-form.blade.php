@@ -2,13 +2,14 @@
     <div class="col-lg-4 col-sm-6 col-12">
         <div class="input-group">
             <label>رویداد</label>
-            <select name="event" id="event">
-                <option
-                    value="id" {{ old('event') == 'test' || (! isset($unitAssignmentCondition)
-                                                            || ! $unitAssignmentCondition->event == 'test')  ? 'selected' : '' }}>test</option>
-                <option
-                    value="user_id" {{ old('event') == 'test32' || (isset($unitAssignmentCondition)
-                                                                && $unitAssignmentCondition->event == 'test32')  ? 'selected' : '' }}>test32</option>
+            <select name="event" id="event" data-jsc="ajax-request-onChange" data-after-success="replace" data-target="#user_id_column"
+                    data-ajax='{"route":"{{ route('gamification.unitAssignmentCondition.updateUserIdColumn', $unit->id) }}","_token":"{{ csrf_token() }}"}'>
+                <option value="">انتخاب رویداد</option>
+                @foreach($events as $id => $name_fa)
+                    <option
+                        value="{{ $id }}" {{ old('event') == $id || (isset($unitAssignmentCondition)
+                                                            && $unitAssignmentCondition->event_id == $id)  ? 'selected' : '' }}>{{ $name_fa }}</option>
+                @endforeach
             </select>
         </div>
     </div>
@@ -16,12 +17,7 @@
         <div class="input-group">
             <label>ستون id کاربر</label>
             <select name="user_id_column" id="user_id_column">
-                <option
-                    value="id" {{ old('user_id_column') == 'id' || (! isset($unitAssignmentCondition)
-                                                            || ! $unitAssignmentCondition->user_id_column == 'id')  ? 'selected' : '' }}>id</option>
-                <option
-                    value="user_id" {{ old('user_id_column') == 'user_id' || (isset($unitAssignmentCondition)
-                                                                && $unitAssignmentCondition->user_id_column == 'user_id')  ? 'selected' : '' }}>user_id</option>
+                <option value="">انتخاب کنید</option>
             </select>
         </div>
     </div>
