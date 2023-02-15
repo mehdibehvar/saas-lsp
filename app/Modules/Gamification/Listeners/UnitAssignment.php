@@ -44,7 +44,7 @@ class UnitAssignment
 
             if (($condition = $assignmentCondition->condition) && ! empty($condition)) {
                 $requiredConditions = $event::requiredConditions();
-                if ($this->isRejectImSituation($event, $requiredConditions, $condition)) {
+                if ($this->isRejectInSituation($event, $requiredConditions, $condition)) {
                     continue;
                 }
             }
@@ -62,7 +62,7 @@ class UnitAssignment
         }
     }
 
-    private function isRejectImSituation(GamificationEvent $event, array $requiredConditions, $condition): bool
+    private function isRejectInSituation(GamificationEvent $event, array $requiredConditions, $condition): bool
     {
         foreach ($condition as $key => $value) {
             if (isset($requiredConditions[$key])) {

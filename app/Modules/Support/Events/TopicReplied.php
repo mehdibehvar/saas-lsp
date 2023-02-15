@@ -27,6 +27,17 @@ class TopicReplied implements GamificationEvent
 
     public static function requiredConditions(): array
     {
-        return [];
+        return [
+            'topic_creator_be_rated' => [
+                'label' => 'به پاسخ های صاحب تاپیک امتیاز داده شود؟',
+                'input_type' => 'select',
+                'choices' => ['false' => 'خیر', 'true' => 'بله'],
+                'callback' => function (self $event, $topicCreatorBeRated) {
+                    $topicCreatorBeRated = $topicCreatorBeRated === 'true';
+
+                    return $topicCreatorBeRated || $event->reply->topic->creator_id != $event->reply->replier_id;
+                },
+            ],
+        ];
     }
 }
