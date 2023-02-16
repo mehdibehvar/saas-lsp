@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Modules\Support\Events;
+
+use App\Modules\Gamification\Contract\GamificationEvent;
+use App\Modules\Support\Entities\Reply;
+
+class ReplyDeleted implements GamificationEvent
+{
+    public function __construct(public Reply $topic)
+    {
+    }
+
+    public static function toPersian(): string
+    {
+        return 'حذف پاسخ تاپیک پشتیبانی';
+    }
+
+    public static function entityVarName(): string
+    {
+        return 'reply';
+    }
+
+    public static function requiredConditions(): array
+    {
+        return [];
+    }
+}
