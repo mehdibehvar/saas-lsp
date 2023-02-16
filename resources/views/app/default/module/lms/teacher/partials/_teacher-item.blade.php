@@ -1,21 +1,49 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}" alt="{{ FAKER('full_name') }}">
+            <img class="avatar lg" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
+                 alt="{{ $teacher->real_name }}">
             <div class="list-col">
                 <small class="subtitle">مدرس</small>
-                <span class="title"><?=FAKER('full_name') ?></span>
+                <span class="title">{{ $teacher->real_name }}</span>
             </div>
             <div class="separator"></div>
             <div class="list-col">
                 <small class="subtitle">موبایل</small>
-                <span class="title"><?=FAKER('mobile') ?></span>
+                <span class="title">{{ $teacher->mobile }}</span>
             </div>
             <div class="list-col">
                 <small class="subtitle">ایمیل</small>
-                <span class="title"><?=FAKER('email') ?></span>
+                <span class="title">{{ $teacher->email }}</span>
             </div>
         </div>
         <a href="" class="row-icon btn-circle sm si-edit-3"></a>
+    </div>
+    <div class="footer active">
+        <form class="card-inline row ajax-form" method="post" data-jsc="ajax-form" action="{{ route('lms.teacher.update', $teacher->id) }}">
+            @csrf
+            @method('put')
+            <div class="col-12">
+                <span class="card-title">ویرایش مدرس :</span>
+            </div>
+            <div class="col-xl-3 col-sm-4 mt-3 mt-sm-0">
+                <div class="input">
+                    <input type="text" name="real_name" value="{{ $teacher->real_name }}">
+                    <label>نام مدرس</label>
+                </div>
+            </div>
+            <div class="col-xl-3 col-sm-4 mt-2 mt-sm-0">
+                <div class="input">
+                    <input type="text" name="slug" class="ltr" value="{{ $teacher->slug }}">
+                    <label>اسلاگ (نام کاربری انگلیسی)</label>
+                </div>
+            </div>
+            <div class="col-md-2 col-sm-3">
+                <button class="btn-primary w-100">ذخیره</button>
+            </div>
+            <div class="col-12">
+                <div class="ajax-response"></div>
+            </div>
+        </form>
     </div>
 </div>

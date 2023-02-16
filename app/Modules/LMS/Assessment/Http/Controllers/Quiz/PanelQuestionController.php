@@ -17,6 +17,11 @@ use Illuminate\Support\Carbon;
 
 class PanelQuestionController extends Controller
 {
+    public function index(Request $request)
+    {
+
+    }
+
     public function storeQuestion(Request $request, $itemId)
     {
         /** @var $quiz ProductItem * */

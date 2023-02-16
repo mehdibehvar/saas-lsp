@@ -13,6 +13,7 @@ use App\Modules\LMS\Assessment\Http\Controllers\Certification\PanelCertification
 use App\Modules\LMS\Assessment\Http\Controllers\Certification\UserCertificationController as CertificationUserCertificationController;
 
 Route::prefix('lms/kata')->name('lms.kata.')->group(function () {
+    Route::get('', [KataPanelQuestionController::class, 'index'])->name('list');
     Route::get('answer-sheets', [KataPanelQuestionController::class, 'answerSheets'])->name('answer-sheets');
     Route::get('item/{item_id}/question', [KataPanelQuestionController::class, 'form'])->name('form');
     Route::post('item/{item_id}/question/store', [KataPanelQuestionController::class, 'store'])->name('store');
@@ -22,7 +23,7 @@ Route::prefix('lms/kata')->name('lms.kata.')->group(function () {
     Route::get('{kata_id}/welcome', [KataUserAnswerSheetController::class, 'welcome'])->name('welcome');
 });
 
-
+Route::get('lms/quiz', [QuizPanelQuestionController::class, 'index'])->name('lms.quiz.list');
 Route::prefix('lms/quiz/{item_id}')->name('lms.quiz.')->group(function () {
     Route::get('questions', [QuizPanelQuestionController::class, 'form'])->name('questions');
     Route::post('store-questions', [QuizPanelQuestionController::class, 'storeQuestion'])->name('store-questions');

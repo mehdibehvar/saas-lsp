@@ -50,9 +50,9 @@
                         </form>
                     </div>
                 </div>
-                <?php for($i=1;$i<=9;$i++): ?>
-                @relativeInclude('partials._teacher-item')
-                <?php endfor; ?>
+                @foreach($teachers as $teacher)
+                    @relativeInclude('partials._teacher-item')
+                @endforeach
             </div>
         </section>
     </div>

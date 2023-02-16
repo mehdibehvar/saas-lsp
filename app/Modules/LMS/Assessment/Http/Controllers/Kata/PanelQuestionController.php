@@ -15,6 +15,11 @@ use Illuminate\Http\Request;
 
 class PanelQuestionController extends Controller
 {
+    public function index(Request $request)
+    {
+
+    }
+
     public function form(Request $request, $itemId)
     {
         $productItem = ProductItem::with('product')->find($itemId);
