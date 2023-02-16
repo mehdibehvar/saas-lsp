@@ -70,7 +70,7 @@
                                         <div class="input-group">
                                             <label>کاندیدا</label>
 {{--TODO:fix magic select--}}
-                                            <select multiple name="candidates[]" class="select-js-candidate1">
+                                            <select multiple name="candidates[]" class="select-js-candidate">
                                                 @foreach($candidates as $candidate)
                                                     <option value="{{ $candidate->id }}"
                                                         @if(in_array($candidate->id, $survey->candidates->pluck('id')->all())) selected="selected" @endif

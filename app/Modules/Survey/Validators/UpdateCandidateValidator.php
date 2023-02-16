@@ -19,6 +19,6 @@ class UpdateCandidateValidator extends EntityValidator
             'entity_type' => 'nullable',
             'entity_id' => 'nullable',
             'custom_voices' => 'nullable|array',
-        ];;
+        ];
     }
 }

@@ -3,8 +3,11 @@
 namespace App\Modules\Survey\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Modules\Survey\DTOs\CreateSurveyItemDTO;
 use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Entities\SurveyItem;
+use App\Modules\Survey\Entities\SurveyOption;
+use App\Modules\Survey\Enums\SurveyItemType;
 use App\Modules\Survey\Validators\CreateSurveyItemValidator;
 use App\Services\ResponseFactory\JsonResponse;
 use Illuminate\Http\Request;
@@ -22,8 +25,21 @@ class SurveyItemController extends Controller
     public function add(Survey $survey, Request $request)
     {
         $storeSurveyItemValidator = CreateSurveyItemValidator::validateOrFail($request->all());
-        $surveyItem = new SurveyItem($storeSurveyItemValidator->validated());
+        $createSurveyItemDTO = CreateSurveyItemDTO::fromRequest($storeSurveyItemValidator->all());
+
+        $surveyItem = new SurveyItem($createSurveyItemDTO->getCreationData());
         $survey->items()->save($surveyItem);
+
+        if ($surveyItem->type == SurveyItemType::MultipleChoice->value) {
+            foreach ($createSurveyItemDTO->getOptions() as $option) {
+                $optionItem = new SurveyOption([
+                    'survey_id' => $survey->id,
+                    ...$option
+                ]);
+                $surveyItem->options()->save($optionItem);
+            }
+        }
+
         return JsonResponse::success('اطلاعات با موفقیت ذخیره شد');
     }
 }

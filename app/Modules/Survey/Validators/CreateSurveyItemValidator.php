@@ -13,12 +13,28 @@ class CreateSurveyItemValidator extends EntityValidator
     public function rules(): array
     {
         $validSurveysTypes = collect(SurveyItemType::cases())->pluck('value')->toArray();
-        return [
+        $type = $this->requestData['type'];
+        $validation = [
             'title' => 'required|min:2',
             'content' => 'nullable|string',
             'video' => 'nullable|url',
             'type' => ['required', Rule::in($validSurveysTypes)],
             'validation_rules' => ['required', 'array']
         ];
+        if ($type == SurveyItemType::ShortText ||
+            $type == SurveyItemType::LongText
+        ) {
+            return $validation;
+        } else if ($type == SurveyItemType::MultipleChoice) {
+            $custom = [
+                'options' => ['required', 'array'],
+                'options.*.title' => 'nullable|string',
+                'options.*.candidate_values' => ['nullable', 'array'],
+                'options.*.is_correct' => 'nullable|boolean',
+                'options.*.image' => 'nullable|url',
+            ];
+            return array_merge($validation, $custom);
+        }
+        return [];
     }
 }

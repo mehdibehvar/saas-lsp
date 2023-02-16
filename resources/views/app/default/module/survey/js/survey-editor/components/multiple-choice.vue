@@ -47,10 +47,18 @@
                                         <button v-if="$parent.$props.surveyType === 'quiz'"
                                                 class="si-thumbs-up-r"></button>
                                         <button v-if="$parent.$props.surveyType === 'survey'"
-                                                class="si-eye-r"></button>
+                                                class="si-eye-r" @click="showCandidateOfOptions(option)"></button>
                                         <button v-if="fields.options.length > 1" class="si-trash-2-r"
                                                 @click="removeOptions(index)"></button>
                                     </div>
+                                    <template
+                                        v-if="$parent.$props.surveyType === 'survey'&& option.show_candidates">
+                                        <label for="">کاندیدا</label>
+                                        <div v-for="(candidate,index) in $parent.$props.candidates" class="input-group">
+                                            <label class="min-w-fit">{{ candidate.title }}</label>
+                                            <input type="number" v-model="option.candidates_values[index].value">
+                                        </div>
+                                    </template>
                                 </template>
                             </div>
                         </div>
@@ -70,10 +78,24 @@
                     <div class="row justify-content-center survey-modal-content">
                         <div class="col-lg-5">
                             <div class="survey-modal-content-forms">
-                                        <span class="t-title lg">
+                                <span class="t-title lg">
                                             <span>{{ itemsCount + 1 }} - {{ fields.title }} </span>
-                                        </span>
-                                <p class="t-text md text-center">{{ fields.content }}</p>
+                                </span>
+                                <div class="clearfix"></div>
+                                <p class="t-text md text-center mt-2 mb-2">{{ fields.content }}</p>
+                                <div class="w-100">
+                                    <template v-for="(option,index) in fields.options">
+                                        <div class="card-checked simple mb-2">
+                                            <div class="header">
+                                            <span class="title"><button
+                                                class="btn-circle btn-primary-light xs pt-1 m-0 ms-2">{{
+                                                    index + 1
+                                                }}</button>{{ option.title }}</span>
+                                            </div>
+                                            <input class="hide" type="checkbox" name="b" value="1">
+                                        </div>
+                                    </template>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -103,22 +125,22 @@ export default {
                 itemsCount: 0,
                 isShow: false,
                 fields: {
-                    type: 2,
+                    type: 3,
                     title: "",
                     content: "",
-                    score: null,
+                    score: 0,
                     video: "",
                     options: [
                         {
                             title: '',
                             is_correct: false,
-                            candidate_values: {},
+                            candidates_values: [],
                             image: '',
                         },
                         {
                             title: '',
                             is_correct: false,
-                            candidate_values: {},
+                            candidates_values: [],
                             image: '',
                         }
                     ],
@@ -135,7 +157,7 @@ export default {
             this.fields.options.splice(index + 1, 0, {
                 title: '',
                 is_correct: false,
-                candidate_values: {},
+                candidates_values: [],
                 image: '',
             });
         },
@@ -143,6 +165,19 @@ export default {
             if (this.fields.options.length > 1) {
                 this.fields.options.splice(index, 1);
             }
+        },
+        showCandidateOfOptions(option) {
+            if (option.show_candidates === undefined) {
+                option.show_candidates = true;
+            } else {
+                option.show_candidates = !option.show_candidates;
+            }
+            this.$parent.$props.candidates.forEach(function (candidate) {
+                option.candidates_values.push({
+                    id: candidate.id,
+                    value: '',
+                })
+            });
         },
         counterItems() {
             this.itemsCount = this.$parent.$data.items.length;

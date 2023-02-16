@@ -5,29 +5,27 @@ namespace App\Modules\Survey\Enums;
 enum SurveyItemType: int
 {
     case Content = 0;
-    case Text = 1;
-    case Textarea = 2;
-    case Select = 3;
-    case Checkbox = 4;
-    case Radio = 5;
+    case ShortText = 1;
+    case LongText = 2;
+    case MultipleChoice = 3;
+    case SelectionChoice = 4;
+    case Email = 5;
     case Number = 6;
-    case Datetime = 7;
+    case Rating = 7;
     case Url = 8;
-    case Rating = 9;
-    case File = 10;
-    case Payment = 11;
+    case File = 9;
+    case Payment = 10;
 
     public function toPersian(): string
     {
         return match ($this) {
             SurveyItemType::Content => 'محتوا',
-            SurveyItemType::Text => 'متن کوتاه',
-            SurveyItemType::Textarea => 'متن طولانی',
-            SurveyItemType::Select => 'چند گزینه',
-            SurveyItemType::Checkbox => 'چک باکس',
-            SurveyItemType::Radio => 'دکمه رادیویی',
+            SurveyItemType::ShortText => 'متن کوتاه',
+            SurveyItemType::LongText => 'متن طولانی',
+            SurveyItemType::MultipleChoice => 'چند گزینه',
+            SurveyItemType::SelectionChoice => 'چک باکس',
+            SurveyItemType::Email => 'ایمیل',
             SurveyItemType::Number => 'شماره',
-            SurveyItemType::Datetime => 'تاریخ و زمان',
             SurveyItemType::Url => 'آدرس اینترنتی',
             SurveyItemType::Rating => 'رتبه بندی',
             SurveyItemType::File => 'فایل',
