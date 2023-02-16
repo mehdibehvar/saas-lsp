@@ -17,7 +17,7 @@ class UnitAssignmentConditionsController
     public function list(Unit $unit, Request $request)
     {
         $paginatePerPage = $request->get('p') ?? config('pagination.default_per_page');
-        $assignmentConditions = (new UnitAssignmentConditionFilter)
+        $assignmentConditions = (new UnitAssignmentConditionFilter($unit))
             ->search($request->get('s'))
             ->orderBy('created_at', 'desc')
             ->paginate($paginatePerPage);

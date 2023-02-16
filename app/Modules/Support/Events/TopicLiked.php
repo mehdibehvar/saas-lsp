@@ -26,11 +26,11 @@ class TopicLiked extends BaseGamificationEvent
     public static function requiredConditions(): array
     {
         return [
-            'like_count' => [
+            'min_like_count' => [
                 'label' => 'حداقل تعداد لایک',
                 'input_type' => 'number',
                 'callback' => function (self $event, array $conditions) {
-                    return $event->topic->likes >= $conditions['like_count'];
+                    return $event->topic->likes >= $conditions['min_like_count'];
                 },
             ],
             'reply_creator_be_rated' => [

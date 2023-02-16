@@ -3,15 +3,16 @@
 namespace App\Modules\Gamification\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
+use App\Modules\Gamification\Entities\Unit;
 use App\Modules\Gamification\Entities\UnitAssignmentCondition;
 use Illuminate\Database\Eloquent\Builder;
 
 class UnitAssignmentConditionFilter extends EntityFilter
 {
-    public function __construct()
+    public function __construct(Unit $unit)
     {
-        $this->query = UnitAssignmentCondition::query()
-            ->with(['event']);
+        $this->query = UnitAssignmentCondition::query()->with(['event'])
+            ->where('unit_id', '=', $unit->getKey());
     }
 
     public function search($searchKey): self
