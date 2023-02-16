@@ -5,7 +5,7 @@
                 <div class="col-12 mt-2 mb-4">
                     <div class="row">
                         <p class="d-flex align-items-center">
-                            <span class="ms-3">برای دریافت نشان <span class="text-primary">{{ $badge->name_fa }}</span> چه تعداد از هر امتیاز باید کسب شود؟</span>
+                            <span class="ms-3">برای دریافت نشان <span class="text-primary">{{ $badge->name_fa ?? '' }}</span> چه تعداد از هر امتیاز باید کسب شود؟</span>
                             <label class="btn btn-outline-secondary sm me-auto">
                                 <input type="checkbox" data-jsc="checked-all" data-name="valid_units">
                                 <span class="fs-14">انتخاب همه</span>
