@@ -6,6 +6,7 @@ import PrimeVue from "primevue/config";
 import "primevue/resources/themes/saga-blue/theme.css";
 import 'primevue/resources/primevue.min.css';
 import 'primeicons/primeicons.css';
+import ConfirmationService from 'primevue/confirmationservice';
 
 
 const app = createApp({
@@ -17,6 +18,7 @@ const app = createApp({
 app.use(Toast, {});
 window.toast = useToast();
 app.use(PrimeVue, {ripple: true});
+app.use(ConfirmationService);
 app.mount('#app');
 
 export default app;

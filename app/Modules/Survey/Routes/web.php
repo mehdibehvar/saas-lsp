@@ -29,6 +29,7 @@ Route::prefix('survey/candidate')->group(function () {
 Route::prefix('survey/item')->group(function () {
     Route::get('{survey}/list', [SurveyItemController::class, 'list'])->name('survey.item.list');
     Route::post('{survey}/add', [SurveyItemController::class, 'add'])->name('survey.item.add');
+    Route::post('{survey}/delete', [SurveyItemController::class, 'delete'])->name('survey.item.delete');
 });
 
 Route::prefix('survey/answers')->group(function () {

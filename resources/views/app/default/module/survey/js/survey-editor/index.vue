@@ -78,6 +78,7 @@
         </section>
         <section>
             <div>
+                <ConfirmDialog></ConfirmDialog>
                 <template v-for="(item,index) in items">
                     <div class="list-row sm">
                         <div class="content hover-action">
@@ -92,7 +93,7 @@
                                  data-jsc="dropdown">
                                 <div class="menu">
                                     <a href="/">تکرار</a>
-                                    <a data-jsc="modal#delete-question">حذف</a>
+                                    <a @click="destroy(item,index)">حذف</a>
                                 </div>
                             </div>
                         </div>
@@ -109,7 +110,7 @@
 <script>
 import Loading from 'vue-loading-overlay';
 import 'vue-loading-overlay/dist/vue-loading.css';
-
+import ConfirmDialog from 'primevue/confirmdialog';
 import shortText from "./components/short-text.vue";
 import longText from "./components/long-text.vue";
 import multipleChoice from "./components/multiple-choice.vue";
@@ -126,6 +127,7 @@ export default {
         'cp-long-text': longText,
         'cp-multiple-choice': multipleChoice,
         'v-loading': Loading,
+        ConfirmDialog,
     },
     data() {
         return {
@@ -183,8 +185,26 @@ export default {
         update() {
 
         },
-        destroy() {
-
+        destroy(item, index) {
+            let self = this;
+            this.$confirm.require({
+                message: 'آیا می خواهید این سوال را حذف کنید ؟',
+                header: 'حدف',
+                icon: 'pi pi-exclamation-triangle',
+                accept: () => {
+                    self.isLoading = true;
+                    axios.post(`/survey/item/${this.surveyId}/delete`, {
+                        id: item.id
+                    }).then(res => {
+                        self.isLoading = false;
+                        toast.success(res.data.message);
+                        self.items.splice(index, 1);
+                    }, res => {
+                        self.isLoading = false;
+                        toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                    });
+                },
+            });
         }
     }
 }

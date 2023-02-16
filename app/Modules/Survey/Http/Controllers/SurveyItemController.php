@@ -42,4 +42,12 @@ class SurveyItemController extends Controller
 
         return JsonResponse::success('اطلاعات با موفقیت ذخیره شد');
     }
+
+    public function delete(Survey $survey, Request $request)
+    {
+        $item = $survey->items()->findOrFail($request->get('id'));
+        $item->delete();
+        
+        return JsonResponse::success('حذف با موفقیت انجام شد');
+    }
 }
