@@ -4,6 +4,8 @@ namespace App\Modules\Gamification\Providers;
 
 use App\Core\Event\Entities\Event;
 use App\Modules\Gamification\Contract\GamificationEvent;
+use App\Modules\Gamification\Events\UnitAssignedToTheUser;
+use App\Modules\Gamification\Listeners\BadgeAssignment;
 use App\Modules\Gamification\Listeners\UnitAssignment;
 use Exception;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider;
@@ -24,7 +26,7 @@ class GamificationEventServiceProvider extends EventServiceProvider
             $events = [];
         }
 
-        $listen = [];
+        $listen = [UnitAssignedToTheUser::class => [BadgeAssignment::class]];
         foreach ($events as $event) {
             $listen[$event] = [UnitAssignment::class];
         }

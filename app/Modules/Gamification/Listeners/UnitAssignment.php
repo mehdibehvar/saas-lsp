@@ -7,6 +7,7 @@ use App\Modules\Gamification\Contract\GamificationEvent;
 use App\Modules\Gamification\Entities\UnitAssignmentCondition;
 use App\Modules\Gamification\Entities\UserUnit;
 use App\Modules\Gamification\Enums\UserUnitType;
+use App\Modules\Gamification\Events\UnitAssignedToTheUser;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -111,6 +112,8 @@ class UnitAssignment
         $userUnit->entity_id = $gamificationEvent->$entityVarName->id;
         $userUnit->payload = ['description' => $gamificationEvent::toPersian()];
         $userUnit->save();
+
+        event(new UnitAssignedToTheUser($userUnit, $gamificationEvent->user));
     }
 
     private function getAssignmentConditionsForCurrentEvent(Event $currentEvent): array|Collection
