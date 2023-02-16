@@ -23,7 +23,9 @@ class UnitAssignment
         $assignmentConditions = UnitAssignmentCondition::query()
             ->whereHas('event', function (Builder $query) use ($eventObj) {
                 $query->where('id', '=', $eventObj->id);
-            })->get();
+            })
+            ->orderByDesc('priority')
+            ->get();
 
         foreach ($assignmentConditions as $assignmentCondition) {
             $entityVarName = $event::entityVarName();

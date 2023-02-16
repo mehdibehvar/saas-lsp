@@ -20,6 +20,7 @@
                 </select>
             </div>
         </div>
+
         <div class="col-lg-4 col-sm-6 col-12">
             <div class="input-group">
                 <label>ستون id کاربر</label>
@@ -60,15 +61,22 @@
             @endforeach
         @endisset
 
-        <div class="col-lg-3 col-sm-6 col-12">
+        <div class="col-lg-2 col-sm-4 col-12">
             <div class="input">
                 <input type="number" name="count" value="{{ isset($unitAssignmentCondition) ? ($unitAssignmentCondition->count ?? null) : null }}">
                 <label>تعداد</label>
             </div>
         </div>
 
-        <div class="col-lg-1 col-sm-6 col-12">
-            <button type="submit" class="btn-primary w-100">ذخیره</button>
+        <div class="col-lg-2 col-sm-4 col-12">
+            <div class="input">
+                <input type="number" name="priority" value="{{ isset($unitAssignmentCondition) ? ($unitAssignmentCondition->prority ?? null) : null }}">
+                <label>اولویت</label>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <button type="submit" class="btn-primary px-4">ذخیره</button>
         </div>
         <div class="col-12">
             <div class="ajax-response"></div>

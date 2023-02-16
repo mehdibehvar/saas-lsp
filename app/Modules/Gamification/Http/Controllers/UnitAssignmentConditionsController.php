@@ -59,6 +59,7 @@ class UnitAssignmentConditionsController
         $unitAssignmentCondition->event_id = $event->id;
         $unitAssignmentCondition->user_id_column = $data['user_id_column'];
         $unitAssignmentCondition->count = $data['count'];
+        $unitAssignmentCondition->priority = $data['priority'];
 
         $assignmentCondition = [];
         $conditions = $event->event::requiredConditions();

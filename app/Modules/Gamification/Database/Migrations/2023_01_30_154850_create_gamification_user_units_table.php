@@ -30,6 +30,12 @@ return new class extends Migration
                 ->references('id')
                 ->onDelete('cascade');
 
+            $table->unsignedBigInteger('event_id');
+            $table->foreign('event_id')
+                ->on('events')
+                ->references('id')
+                ->onDelete('cascade');
+
             $table->integer('count');
             $table->string('entity_type', 256);
             $table->unsignedInteger('entity_id');
