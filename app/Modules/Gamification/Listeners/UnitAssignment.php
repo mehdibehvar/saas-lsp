@@ -15,9 +15,9 @@ class UnitAssignment
 {
     use Dispatchable;
 
-    public function handle(GamificationEvent $event)
+    public function handle(GamificationEvent $gamificationEvent)
     {
-        $currentEvent = $this->getEvent(get_class($event));
+        $currentEvent = $this->getEvent(get_class($gamificationEvent));
         if (! $currentEvent) {
             return;
         }
@@ -25,57 +25,58 @@ class UnitAssignment
         $assignmentConditions = $this->getAssignmentConditionsForCurrentEvent($currentEvent);
 
         foreach ($assignmentConditions as $assignmentCondition) {
-            if ($this->eventIsAntiAction($event)) {
-                $this->retrievingUnitFromTheUser($event, $currentEvent, $assignmentCondition);
+            if ($this->eventIsAntiAction($gamificationEvent)) {
+                $this->retrievingUnitFromTheUser($gamificationEvent, $currentEvent, $assignmentCondition);
 
                 continue;
             }
 
-            if ($this->unitAlreadyGivenToTheUser($event, $currentEvent, $assignmentCondition)
-                || $this->isRejectByRequireCondition($event, $assignmentCondition)) {
+            if ($this->unitAlreadyGivenToTheUser($gamificationEvent, $currentEvent, $assignmentCondition)
+                || $this->isRejectByRequireCondition($gamificationEvent, $assignmentCondition)) {
                 continue;
             }
 
-            $this->giveUnitToTheUser($event, $currentEvent, $assignmentCondition);
+            $this->giveUnitToTheUser($gamificationEvent, $currentEvent, $assignmentCondition);
         }
     }
 
-    private function isRejectByRequireCondition(GamificationEvent $event, UnitAssignmentCondition $assignmentCondition): bool
+    private function isRejectByRequireCondition(GamificationEvent $gamificationEvent, UnitAssignmentCondition $assignmentCondition): bool
     {
-        $requiredConditions = $event::requiredConditions();
-        $condition = $assignmentCondition->condition;
-        if (! $condition || empty($condition)) {
+        $requiredConditions = $gamificationEvent::requiredConditions();
+        $conditions = $assignmentCondition->condition;
+        if (! $conditions || empty($conditions)) {
             return false;
         }
 
-        foreach ($condition as $key => $value) {
-            if (isset($requiredConditions[$key])) {
-                $requiredCondition = $requiredConditions[$key];
-                $callback = $requiredCondition['callback'];
-                if (is_callable($callback)) {
-                    if (! $callback($event, $value)) {
-                        return true;
-                    }
-                }
+        foreach ($requiredConditions as $key => $requiredCondition) {
+            if (! isset($conditions[$key])) {
+                continue;
+            }
+            $callback = $requiredCondition['callback'];
+            if (! is_callable($callback)) {
+                continue;
+            }
+            if (! $callback($gamificationEvent, $conditions)) {
+                return true;
             }
         }
 
         return false;
     }
 
-    private function eventIsAntiAction(GamificationEvent $event): bool
+    private function eventIsAntiAction(GamificationEvent $gamificationEvent): bool
     {
-        return isset($event::requiredConditions()['antiAction']);
+        return isset($gamificationEvent::requiredConditions()['antiAction']);
     }
 
-    private function getAntiAction(GamificationEvent $event): string
+    private function getAntiAction(GamificationEvent $gamificationEvent): string
     {
-        return $event::requiredConditions()['antiAction'];
+        return $gamificationEvent::requiredConditions()['antiAction'];
     }
 
-    private function unitAlreadyGivenToTheUser(GamificationEvent $event, Event $currentEvent, UnitAssignmentCondition $assignmentCondition): bool
+    private function unitAlreadyGivenToTheUser(GamificationEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition $assignmentCondition): bool
     {
-        $entityVarName = $event::entityVarName();
+        $entityVarName = $gamificationEvent::entityVarName();
         $userIdColumn = $assignmentCondition->user_id_column;
         [$tableName, $column] = explode('.', $userIdColumn);
         $properties = $currentEvent->payload['properties'] ?? [];
@@ -83,16 +84,17 @@ class UnitAssignment
 
         return UserUnit::query()
             ->where('event_id', '=', $currentEvent->id)
-            ->where('to_id', '=', $event->$varName->$column)
+            ->where('to_id', '=', $gamificationEvent->$varName->$column)
             ->where('unit_id', '=', $assignmentCondition->unit_id)
-            ->where('entity_type', '=', get_class($event->$entityVarName))
-            ->where('entity_id', '=', $event->$entityVarName->id)
+            ->where('entity_type', '=', get_class($gamificationEvent->$entityVarName))
+            ->where('entity_id', '=', $gamificationEvent->$entityVarName->id)
+            ->where('functor_id', '=', $gamificationEvent->user->id)
             ->exists();
     }
 
-    private function giveUnitToTheUser(GamificationEvent $event, Event $currentEvent, UnitAssignmentCondition $assignmentCondition): void
+    private function giveUnitToTheUser(GamificationEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition $assignmentCondition): void
     {
-        $entityVarName = $event::entityVarName();
+        $entityVarName = $gamificationEvent::entityVarName();
         $userIdColumn = $assignmentCondition->user_id_column;
         [$tableName, $column] = explode('.', $userIdColumn);
         $properties = $currentEvent->payload['properties'] ?? [];
@@ -100,13 +102,14 @@ class UnitAssignment
 
         $userUnit = new UserUnit;
         $userUnit->event_id = $currentEvent->id;
+        $userUnit->functor_id = $gamificationEvent->user->id;
         $userUnit->type = UserUnitType::EARN;
-        $userUnit->to_id = $event->$varName->$column;
+        $userUnit->to_id = $gamificationEvent->$varName->$column;
         $userUnit->unit_id = $assignmentCondition->unit_id;
         $userUnit->count = $assignmentCondition->count;
-        $userUnit->entity_type = get_class($event->$entityVarName);
-        $userUnit->entity_id = $event->$entityVarName->id;
-        $userUnit->payload = ['description' => $event::toPersian()];
+        $userUnit->entity_type = get_class($gamificationEvent->$entityVarName);
+        $userUnit->entity_id = $gamificationEvent->$entityVarName->id;
+        $userUnit->payload = ['description' => $gamificationEvent::toPersian()];
         $userUnit->save();
     }
 
@@ -120,20 +123,20 @@ class UnitAssignment
             ->get();
     }
 
-    private function getEvent($eventName): null|Event
+    private function getEvent($gamificationEventName): null|Event
     {
         return Event::query()
-            ->where('event', '=', $eventName)
+            ->where('event', '=', $gamificationEventName)
             ->first();
     }
 
-    private function retrievingUnitFromTheUser(GamificationEvent $event, Event $currentEvent, UnitAssignmentCondition $assignmentCondition): void
+    private function retrievingUnitFromTheUser(GamificationEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition $assignmentCondition): void
     {
-        if (! class_exists(($antiAction = $this->getAntiAction($event)))) {
+        if (! class_exists(($antiAction = $this->getAntiAction($gamificationEvent)))) {
             return;
         }
         $antiEvent = $this->getEvent($antiAction);
-        $entityVarName = $event::entityVarName();
+        $entityVarName = $gamificationEvent::entityVarName();
         $userIdColumn = $assignmentCondition->user_id_column;
         [$tableName, $column] = explode('.', $userIdColumn);
         $properties = $currentEvent->payload['properties'] ?? [];
@@ -142,11 +145,12 @@ class UnitAssignment
         UserUnit::query()
             ->where('type', '=', UserUnitType::EARN->value)
             ->whereNull('from_id')
-            ->where('to_id', '=', $event->$varName->$column)
+            ->where('to_id', '=', $gamificationEvent->$varName->$column)
             ->where('unit_id', '=', $assignmentCondition->unit_id)
             ->where('event_id', '=', $antiEvent->getKey())
-            ->where('entity_type', '=', get_class($event->$entityVarName))
-            ->where('entity_id', '=', $event->$entityVarName->id)
+            ->where('entity_type', '=', get_class($gamificationEvent->$entityVarName))
+            ->where('entity_id', '=', $gamificationEvent->$entityVarName->id)
+            ->where('functor_id', '=', $gamificationEvent->user->id)
             ->delete();
     }
 }

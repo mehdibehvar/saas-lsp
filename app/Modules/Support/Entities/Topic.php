@@ -29,7 +29,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int|null $second
  * @property int $views
  * @property int $likes
- * @property json $likes_log
+ * @property \App\Core\General\Services\Like\ValueObjects\LikesLogObject $likes_log
  * @property int $reply_count
  * @property bool $is_anonymous
  * @property Carbon|null $updated_at

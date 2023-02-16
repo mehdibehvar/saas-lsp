@@ -2,12 +2,12 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Modules\Gamification\Contract\GamificationEvent;
+use App\Modules\Gamification\Contract\BaseGamificationEvent;
 use App\Core\User\Entities\User;
 use Illuminate\Queue\SerializesModels;
 use App\Modules\Support\Entities\Reply;
 
-class ReplyCreated implements GamificationEvent
+class ReplyCreated extends BaseGamificationEvent
 {
     use SerializesModels;
 
@@ -32,8 +32,8 @@ class ReplyCreated implements GamificationEvent
                 'label' => 'به پاسخ های صاحب تاپیک امتیاز داده شود؟',
                 'input_type' => 'select',
                 'choices' => ['false' => 'خیر', 'true' => 'بله'],
-                'callback' => function (self $event, $topicCreatorBeRated) {
-                    $topicCreatorBeRated = $topicCreatorBeRated === 'true';
+                'callback' => function (self $event, array $conditions) {
+                    $topicCreatorBeRated = $conditions['topic_creator_be_rated'] === 'true';
 
                     return $topicCreatorBeRated || $event->reply->topic->creator_id != $event->reply->replier_id;
                 },

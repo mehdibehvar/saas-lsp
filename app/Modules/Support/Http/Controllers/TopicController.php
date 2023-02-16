@@ -102,7 +102,7 @@ class TopicController
     {
         $topic->delete();
 
-        event(new TopicDeleted($topic));
+        event(new TopicDeleted($topic, UserService::user()));
 
         return JsonResponse::success("تاپیک $topic->title حذف شد.");
     }
@@ -128,6 +128,6 @@ class TopicController
 
         $isLiked ? event(new TopicLiked($topic, $user)) : event(new TopicDisliked($topic, $user));
 
-        return JsonResponse::success('دریافت شد.', ['html' => $html]);
+        return JsonResponse::success('', ['html' => $html]);
     }
 }

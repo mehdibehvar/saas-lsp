@@ -640,7 +640,7 @@ const Utils = {
                         setTimeout(() => {
                             tag.find('.message').removeClass("message-motion");
                             tag.find('.bubble').removeClass("bubble-motion");
-                            target.html(response);
+                            target.html(response.data.html);
                         }, 800);
                         break;
                 }

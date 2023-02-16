@@ -62,7 +62,9 @@ class FetchEvents
 
     protected function checkClassImplementInterface(string $class, string $interface): bool
     {
-        return (new ReflectionClass($class))->implementsInterface($interface);
+        $reflection = (new ReflectionClass($class));
+
+        return $reflection->implementsInterface($interface) && ! $reflection->isAbstract();
     }
 
     protected function getProperties($event): array

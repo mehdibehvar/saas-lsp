@@ -21,7 +21,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $content
  * @property bool $is_verified
  * @property int $likes
- * @property \App\Core\General\Services\Like\ValueObjects\LikesLogObject $likesLog
+ * @property \App\Core\General\Services\Like\ValueObjects\LikesLogObject $likes_log
  * @property Carbon|null $deleted_at
  * @property Carbon $replied_at
  *

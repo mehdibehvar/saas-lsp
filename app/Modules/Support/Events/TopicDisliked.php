@@ -3,12 +3,12 @@
 namespace App\Modules\Support\Events;
 
 use App\Core\User\Entities\User;
-use App\Modules\Gamification\Contract\GamificationEvent;
-use App\Modules\Support\Entities\Reply;
+use App\Modules\Gamification\Contract\BaseGamificationEvent;
+use App\Modules\Support\Entities\Topic;
 
-class TopicDisliked implements GamificationEvent
+class TopicDisliked extends BaseGamificationEvent
 {
-    public function __construct(public Reply $topic, public User $user)
+    public function __construct(public Topic $topic, public User $user)
     {
     }
 
@@ -24,6 +24,6 @@ class TopicDisliked implements GamificationEvent
 
     public static function requiredConditions(): array
     {
-        return [];
+        return ['antiAction' => TopicLiked::class];
     }
 }

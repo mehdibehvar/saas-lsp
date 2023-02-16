@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreign('from_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('set null');
+                ->onDelete('no action');
 
             $table->unsignedBigInteger('to_id')->nullable();
             $table->foreign('to_id')
@@ -34,7 +34,13 @@ return new class extends Migration
             $table->foreign('event_id')
                 ->on('events')
                 ->references('id')
-                ->onDelete('cascade');
+                ->onDelete('no action');
+
+            $table->unsignedBigInteger('functor_id');
+            $table->foreign('functor_id')
+                ->on('users')
+                ->references('id')
+                ->onDelete('no action');
 
             $table->integer('count');
             $table->string('entity_type', 256);

@@ -2,12 +2,13 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Modules\Gamification\Contract\GamificationEvent;
+use App\Core\User\Entities\User;
+use App\Modules\Gamification\Contract\BaseGamificationEvent;
 use App\Modules\Support\Entities\Topic;
 
-class TopicDeleted implements GamificationEvent
+class TopicDeleted extends BaseGamificationEvent
 {
-    public function __construct(public Topic $topic)
+    public function __construct(public Topic $topic, public User $user)
     {
     }
 

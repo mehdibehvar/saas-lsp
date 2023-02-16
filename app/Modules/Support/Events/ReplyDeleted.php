@@ -2,12 +2,13 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Modules\Gamification\Contract\GamificationEvent;
+use App\Core\User\Entities\User;
+use App\Modules\Gamification\Contract\BaseGamificationEvent;
 use App\Modules\Support\Entities\Reply;
 
-class ReplyDeleted implements GamificationEvent
+class ReplyDeleted extends BaseGamificationEvent
 {
-    public function __construct(public Reply $topic)
+    public function __construct(public Reply $topic, public User $user)
     {
     }
 

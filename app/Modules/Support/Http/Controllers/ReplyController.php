@@ -49,7 +49,7 @@ class ReplyController
     {
         $reply->delete();
 
-        event(new ReplyDeleted($reply));
+        event(new ReplyDeleted($reply, UserService::user()));
 
         return JsonResponse::success('پاسخ حذف شد.');
     }

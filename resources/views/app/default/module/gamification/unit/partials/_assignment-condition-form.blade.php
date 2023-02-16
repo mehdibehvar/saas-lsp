@@ -36,8 +36,11 @@
             </div>
         </div>
 
-        @if(isset($conditions) && isset($condition['input_type']))
+        @if(isset($conditions))
             @foreach($conditions as $key => $condition)
+                @if(! isset($condition['input_type']))
+                    @continue
+                @endif
                 <div class="col-lg-4 col-sm-6 col-12">
                     @if($condition['input_type'] == 'select')
                         <div class="input-group">
