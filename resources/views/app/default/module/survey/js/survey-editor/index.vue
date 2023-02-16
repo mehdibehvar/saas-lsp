@@ -1,4 +1,6 @@
 <template>
+    <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
+               :color="'#2196f3'"/>
     <div class="line-separator mx-4 mb-0" style="border-bottom-color: var(--primary-30);">
         سوالات پرسشنامه
     </div>
@@ -103,6 +105,9 @@
 </template>
 
 <script>
+import Loading from 'vue-loading-overlay';
+import 'vue-loading-overlay/dist/vue-loading.css';
+
 import shortText from "./components/short-text.vue";
 import longText from "./components/long-text.vue";
 
@@ -114,6 +119,7 @@ export default {
     components: {
         'short-text': shortText,
         'long-text': longText,
+        'v-loading': Loading,
     },
     data() {
         return {
@@ -122,7 +128,17 @@ export default {
         }
     },
     mounted() {
-
+        let self = this;
+        self.isLoading = true;
+        axios.get(`/survey/item/${this.surveyId}/list`).then(res => {
+            self.isLoading = false;
+            let items = res.data.data.items;
+            console.log(items);
+            self.items.push(...items);
+        }, res => {
+            self.isLoading = false;
+            toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+        });
     },
     methods: {
         showModal(refName) {
@@ -133,16 +149,17 @@ export default {
         closeModal(refName) {
             this.$refs[refName].isShow = false;
         },
-        async storeItem(fields, refName) {
+        storeItem(fields, refName) {
             let self = this;
             self.isLoading = true;
             axios.post(`/survey/item/${this.surveyId}/add`, {...fields}).then(res => {
                 self.isLoading = false;
                 toast.success(res.data.message);
+                self.items.push(fields);
                 self.closeModal(refName);
             }, res => {
                 self.isLoading = false;
-                if (res.response.data.status == 422) {
+                if (res.response.data.status === 422) {
                     let messages = res.response.data.message;
                     for (const index in messages) {
                         console.log(messages[index]);
@@ -151,7 +168,6 @@ export default {
                 } else {
                     toast.error('خطایی رخ داده است');
                 }
-
             });
         },
         edit() {

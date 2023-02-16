@@ -11,6 +11,14 @@ use Illuminate\Http\Request;
 
 class SurveyItemController extends Controller
 {
+    public function list(Survey $survey)
+    {
+        $items = $survey->items()->get();
+        return JsonResponse::success(msg: '', data: [
+            'items' => $items
+        ]);
+    }
+
     public function add(Survey $survey, Request $request)
     {
         $storeSurveyItemValidator = CreateSurveyItemValidator::validateOrFail($request->all());
