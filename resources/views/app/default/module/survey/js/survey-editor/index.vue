@@ -45,7 +45,7 @@
                         </button>
                     </div>
                     <div class="col-lg-6">
-                        <button class="w-100 justify-content-start" style="--border: white">
+                        <button @click="showModal('email')" class="w-100 justify-content-start" style="--border: white">
                             <i class="square me-neg-8 si-at-r" style="background: #89f5bf"></i>
                             ایمیل
                         </button>
@@ -57,7 +57,7 @@
                         </button>
                     </div>
                     <div class="col-lg-6">
-                        <button class="w-100 justify-content-start" style="--border: white">
+                        <button @click="showModal('url')" class="w-100 justify-content-start" style="--border: white">
                             <i class="square me-neg-8 si-paperclip-r" style="background: #f5af89"></i>
                             لینک/وب‌سایت
                         </button>
@@ -109,6 +109,8 @@
     <cp-long-text ref="longText" @store-item="storeItem"/>
     <cp-multiple-choice ref="multipleChoice" @store-item="storeItem"/>
     <cp-number ref="number" @store-item="storeItem"/>
+    <cp-email ref="email" @store-item="storeItem"/>
+    <cp-url ref="url" @store-item="storeItem"/>
 </template>
 
 <script>
@@ -119,6 +121,8 @@ import shortText from "./components/short-text.vue";
 import longText from "./components/long-text.vue";
 import multipleChoice from "./components/multiple-choice.vue";
 import number from "./components/number.vue";
+import email from "./components/email.vue";
+import url from "./components/url.vue";
 
 
 export default {
@@ -132,6 +136,8 @@ export default {
         'cp-long-text': longText,
         'cp-multiple-choice': multipleChoice,
         'cp-number': number,
+        'cp-email': email,
+        'cp-url': url,
         'v-loading': Loading,
         ConfirmDialog,
     },
