@@ -17,6 +17,7 @@ class UpdateSurveyDTO
     private Carbon $starts_at;
     private Carbon $ends_at;
     private ?array $allowed_roles;
+    private ?array $candidates;
     private ?int $max_recommendations;
     private ?int $delay_show_candidate;
     private ?int $quiz_success_percent;
@@ -31,6 +32,7 @@ class UpdateSurveyDTO
         $newCreateSurveyDTO->content = $data['content'];
         $newCreateSurveyDTO->banner = $data['banner'];
         $newCreateSurveyDTO->allowed_roles = $data['allowed_roles'] ?? null;
+        $newCreateSurveyDTO->candidates = $data['candidates'] ?? null;
         $newCreateSurveyDTO->max_recommendations = $data['max_recommendations'] ?? null;
         $newCreateSurveyDTO->delay_show_candidate = $data['delay_show_candidate'] ?? null;
         $newCreateSurveyDTO->quiz_success_percent = $data['quiz_success_percent'] ?? null;
@@ -129,6 +131,13 @@ class UpdateSurveyDTO
         return $this->allowed_roles;
     }
 
+    /**
+     * @return array|null
+     */
+    public function getCandidates(): ?array
+    {
+        return $this->candidates;
+    }
     /**
      * @return int|null
      */

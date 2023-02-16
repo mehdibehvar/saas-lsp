@@ -65,6 +65,21 @@
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
                                 </div>
+                                @isset($candidates)
+                                    <div class="col-lg-12">
+                                        <div class="input-group">
+                                            <label>کاندیدا</label>
+{{--TODO:fix magic select--}}
+                                            <select multiple name="candidates[]" class="select-js-candidate1">
+                                                @foreach($candidates as $candidate)
+                                                    <option value="{{ $candidate->id }}"
+                                                        @if(in_array($candidate->id, $survey->candidates->pluck('id')->all())) selected="selected" @endif
+                                                    >{{$candidate->title}}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                @endisset
                                 <div class="col-lg-6">
                                     <div class="input-group">
                                         <label>آدرس بنر (سایز استاندارد لطفا)</label>
@@ -118,7 +133,9 @@
                 </form>
             </section>
             <v-survey-editor :survey-id='@json($survey->id)'
-                             :survey-type='@json(\App\Modules\Survey\Enums\SurveyType::tryFrom($survey->type)->toEnglish())'></v-survey-editor>
+                             :survey-type='@json(\App\Modules\Survey\Enums\SurveyType::tryFrom($survey->type)->toEnglish())'
+            :candidates='@json($survey->candidates()->get())'
+            ></v-survey-editor>
         </section>
     </div>
 @endsection
@@ -139,6 +156,10 @@
             cls: 'select-js w-100 sm',
             allowFreeEntries: false,
             maxSelection: 1
+        });
+        $('.select-js-candidate').magicSuggest({
+            placeholder: 'انتخاب کنید ...',
+            cls: 'select-js w-100'
         });
     </script>
 @endsection

@@ -17,8 +17,6 @@
                                 <label class="fs-14 fw-700">سوال</label>
                                 <input class="sm" v-model="fields.title" type="text">
                             </div>
-                        </div>
-                        <div class="card-form bg-secondary-3">
                             <div class="content">
                                 <label class="fs-14 fw-700">توضیحات</label>
                                 <textarea style="height: 120px;resize: none" v-model="fields.content"
@@ -26,11 +24,10 @@
                                           cols="10"
                                           rows="10"></textarea>
                             </div>
-                        </div>
-                        <div class="card-form bg-secondary-3">
                             <div class="content">
                                 <label class="fs-14 fw-700">آدرس ویدیو</label>
-                                <input class="sm" v-model="fields.video" type="text" dir="ltr" placeholder="URL">                            </div>
+                                <input class="sm" v-model="fields.video" type="text" dir="ltr" placeholder="URL">
+                            </div>
                         </div>
                         <div class="card-form">
                             <label>
@@ -47,7 +44,6 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="card-form">
                             <label>
                                 <span class="title">پاسخ به سوال اجباری باشد</span>

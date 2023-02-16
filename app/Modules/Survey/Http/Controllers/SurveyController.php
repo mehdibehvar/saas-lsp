@@ -64,6 +64,9 @@ class SurveyController extends Controller
     public function edit(Survey $survey)
     {
         $roles = AccessService::roles();
+        if ($survey->type === SurveyType::Survey->value) {
+            $candidates = Candidate::all();
+        }
         return WebResponse::appView('module.survey.list.form-edit', get_defined_vars());
     }
 
@@ -74,6 +77,9 @@ class SurveyController extends Controller
         $updateSurveyDTO = UpdateSurveyDTO::fromRequest($updateSurveyValidators->all());
 
         $survey->update($updateSurveyDTO->getUpdateData());
+        if ($survey->type == SurveyType::Survey->value) {
+            $survey->candidates()->sync($updateSurveyDTO->getCandidates());
+        }
 
         return WebResponse::redirectWithParameter('survey.edit', $survey->id);
     }

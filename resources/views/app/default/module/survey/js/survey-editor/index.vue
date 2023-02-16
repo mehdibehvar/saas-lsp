@@ -119,6 +119,7 @@ export default {
     props: {
         surveyId: Number,
         surveyType: String,
+        candidates : Array,
     },
     components: {
         'cp-short-text': shortText,
