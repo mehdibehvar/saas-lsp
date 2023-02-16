@@ -2,6 +2,9 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Kata;
 
+use App\Core\User\Entities\User;
+use App\Modules\LMS\Assessment\Enums\KataAnswerSheetStatus;
+use App\Modules\LMS\Assessment\Exceptions\Business\AnswerExceptionApplication;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -39,7 +42,7 @@ class AnswerSheet extends Model
     protected $table = 'lms_kata_answer_sheets';
     protected $dates = ['scored_at', 'started_at'];
     protected $casts = [
-        'status' => AnswerSheetStatus::class,
+        'status' => KataAnswerSheetStatus::class,
     ];
     protected $guarded = [];
 
@@ -54,20 +57,20 @@ class AnswerSheet extends Model
         $answer->answers = '';
         $answer->started_at = Carbon::now();
         $answer->max_xp = $question->getMaxXp();
-        $answer->status = AnswerSheetStatus::PENDING();
+        $answer->status = KataAnswerSheetStatus::Pending;
         return $answer;
     }
 
     /**
-     * @throws AnswerException
+     * @throws AnswerExceptionApplication
      */
     public function answer(array $answer, string $repo): AnswerSheet
     {
         if ($this->isTimeUp()) {
-            throw AnswerException::timeIsUp();
+            throw AnswerExceptionApplication::timeIsUp();
         }
         if ($this->isScored()) {
-            throw AnswerException::cantAnswerScoredAnswer();
+            throw AnswerExceptionApplication::canNotAnswerScoredQuestion();
         }
         $this->answers = $answer;
         $this->repo_url = $repo;
@@ -90,15 +93,15 @@ class AnswerSheet extends Model
     }
 
     /**
-     * @throws AnswerException
+     * @throws AnswerExceptionApplication
      */
     public function score(User $scorer, int $score, ?string $scoreNote = null): AnswerSheet
     {
         if ($this->isScored()) {
-            throw AnswerException::alreadyScored();
+            throw AnswerExceptionApplication::alreadyScored();
         }
         if (!is_null($this->question->max_score) && $score > $this->question->max_score) {
-            throw AnswerException::maxScoreViolation();
+            throw AnswerExceptionApplication::maxScoreViolation();
         }
         $this->score = $score;
         $this->scorer()->associate($scorer);

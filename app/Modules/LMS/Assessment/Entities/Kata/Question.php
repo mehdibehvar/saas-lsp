@@ -89,7 +89,7 @@ class Question extends Model
 
     public function answerForUser(User $user): ?AnswerSheet
     {
-        return $this->answers()->where('user_id', $user->ID)->first();
+        return $this->answers()->where('user_id', $user->id)->first();
     }
 
     /*Accessors*/

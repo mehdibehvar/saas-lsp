@@ -2,7 +2,9 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Certification;
 
+use App\Core\User\Entities\User;
 use App\Modules\LMS\Assessment\Enums\CertificationInterviewAnswerSheetStatus;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -38,7 +40,7 @@ class InterviewAnswerSheet extends Model
     {
         return self::where('user_id', $userId)
             ->where('product_item_id', $productItemId)
-            ->where('status', CertificationInterviewAnswerSheetStatus::PENDING())->first();
+            ->where('status', CertificationInterviewAnswerSheetStatus::Pending)->first();
     }
 
     public function user(): BelongsTo

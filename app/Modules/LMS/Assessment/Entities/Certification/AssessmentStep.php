@@ -2,15 +2,21 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Certification;
 
-use App\Modules\Assessment\Certification\StepsHandler\Statuses\AssessmentStepStatuses\AssessmentStatus;
-use App\Modules\Assessment\Certification\StepsHandler\Statuses\AssessmentStepStatuses\Statuses\{
-    ActionStatus, ResultStatus, WaitingStatus, WelcomeStatus
-};
 use App\Modules\LMS\Assessment\Enums\CertificationAssessmentStepStatus;
+use App\Modules\LMS\Assessment\StepsHandler\Statuses\AssessmentStepStatuses\AssessmentStatus;
+use App\Modules\LMS\Assessment\StepsHandler\Statuses\AssessmentStepStatuses\Statuses\ActionStatus;
+use App\Modules\LMS\Assessment\StepsHandler\Statuses\AssessmentStepStatuses\Statuses\ResultStatus;
+use App\Modules\LMS\Assessment\StepsHandler\Statuses\AssessmentStepStatuses\Statuses\WaitingStatus;
+use App\Modules\LMS\Assessment\StepsHandler\Statuses\AssessmentStepStatuses\Statuses\WelcomeStatus;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Entities\ProductItemGift;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Modules\LMS\Assessment\Entities\Kata\AnswerSheet as KataAnswerSheet;
+use App\Modules\LMS\Assessment\Entities\Kata\Question as KataQuestion;
+use App\Modules\LMS\Assessment\Entities\Quiz\Question as QuizQuestion;
+use App\Modules\LMS\Assessment\Entities\Quiz\AnswerSheet as QuizAnswerSheet;
 
 /**
  * @property-read int $step
@@ -58,7 +64,7 @@ class AssessmentStep extends Model
             $assessmentStep->item_type = $itemType;
         }
         if (!is_null($status)) {
-            $assessmentStep->attributes['status'] = $status->get_value();
+            $assessmentStep->attributes['status'] = $status->value;
         }
         if (!is_null($passed)) {
             $assessmentStep->passed = $passed;
@@ -69,7 +75,7 @@ class AssessmentStep extends Model
     /*Methods*/
     public function isStepDone(): bool
     {
-        return $this->attributes['status'] == CertificationAssessmentStepStatus::from_string('RESULT')->get_value()
+        return $this->attributes['status'] == CertificationAssessmentStepStatus::from('Result')->value
             and $this->passed == 1;
     }
 
@@ -185,8 +191,6 @@ class AssessmentStep extends Model
                 return new WaitingStatus();
             case CertificationAssessmentStepStatus::Result:
                 return new ResultStatus();
-            default:
-                return new WelcomeStatus();
         }
     }
 

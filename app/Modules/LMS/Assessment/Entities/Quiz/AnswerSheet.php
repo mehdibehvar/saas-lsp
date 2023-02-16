@@ -3,6 +3,9 @@
 namespace App\Modules\LMS\Assessment\Entities\Quiz;
 
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Assessment\Enums\QuizAnswerSheetStatus;
+use App\Modules\LMS\Assessment\Enums\QuizDifficultyLevel;
+use App\Modules\LMS\Assessment\Exceptions\Business\AnswerExceptionApplication;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
@@ -18,7 +21,7 @@ use Illuminate\Support\Carbon;
  * @property-read Answer[]|null $answers
  * @property-read int|null $xp
  * @property-read int|null $max_xp
- * @property AnswerSheetStatus $status
+ * @property QuizAnswerSheetStatus $status
  * @property-read boolean $is_time_up
  * @property-read Carbon $started_at
  * @property-read Carbon $terminated_at
@@ -37,7 +40,7 @@ class AnswerSheet extends Model
     protected $dates = ['started_at', 'terminated_at', 'finished_at', 'modified_at'];
     protected $casts = [
         'answers' => AnswersCast::class,
-        'status' => AnswerSheetStatus::class
+        'status' => QuizAnswerSheetStatus::class
     ];
 
     public static function new(ProductItem $quiz, User $user, Carbon $totalQuizTime, int $mapXp, int $quizQuestionId = null): AnswerSheet
@@ -48,7 +51,7 @@ class AnswerSheet extends Model
         $answer->max_xp = $mapXp;
         $answer->terminated_at = $totalQuizTime;
         $answer->started_at = Carbon::now();
-        $answer->status = AnswerSheetStatus::PENDING();
+        $answer->status = QuizAnswerSheetStatus::Pending;
         if (!is_null($quizQuestionId)) {
             $answer->quiz_question_id = $quizQuestionId;
         }
@@ -61,11 +64,11 @@ class AnswerSheet extends Model
     public function answer(int $questionId, array $selectedOptionsIds, int $questionXp = 0): AnswerSheet
     {
         // check time
-        if ($this->status->isNot(AnswerSheetStatus::PENDING())) {
-            throw AnswerException::answerIsMarked();
+        if ($this->status->isNot(QuizAnswerSheetStatus::Pending)) {
+            throw AnswerExceptionApplication::answerIsMarked();
         }
         if ($this->isQuestionAlreadyAnswered($questionId)) {
-            throw AnswerException::questionAlreadyAnswered();
+            throw AnswerExceptionApplication::questionAlreadyAnswered();
         }
         $areOptionsSelectedCorrectly = $this->areOptionsSelectedCorrectly($questionId, $selectedOptionsIds);
         $this->addAnswer(
@@ -178,7 +181,7 @@ class AnswerSheet extends Model
     {
         $question = $this->questions->find($questionId);
 
-        $xp = DifficultyLevel::from_string($question->difficulty_level)->mark();
+        $xp = QuizDifficultyLevel::from($question->difficulty_level)->mark();
 
         $this->xp += $xp;
     }
@@ -235,7 +238,7 @@ class AnswerSheet extends Model
         }
         $this->xp = $earnedXp;
         $correctlyAnsweredPercentage = ($earnedXp * 100) / $totalXps;
-        $this->status = $correctlyAnsweredPercentage >= 70 ? AnswerSheetStatus::PASSED() : AnswerSheetStatus::FAILED();
+        $this->status = $correctlyAnsweredPercentage >= 70 ? QuizAnswerSheetStatus::Passed : QuizAnswerSheetStatus::Failed;
     }
 
     private function markTimeUp()
@@ -280,6 +283,6 @@ class AnswerSheet extends Model
 
     public function getStatusAttribute()
     {
-        return AnswerSheetStatus::from_string(strtoupper($this->attributes['status']));
+        return QuizAnswerSheetStatus::from(strtoupper($this->attributes['status']));
     }
 }

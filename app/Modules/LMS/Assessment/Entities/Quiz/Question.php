@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Assessment\Entities\Quiz;
 
 use App\Modules\LMS\Assessment\Enums\QuizDifficultyLevel;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -101,7 +102,7 @@ class Question extends Model
 
     public function getDifficultyLevelAttribute()
     {
-        return QuizDifficultyLevel::from_string($this->attributes['difficulty_level']);
+        return QuizDifficultyLevel::from($this->attributes['difficulty_level']);
 //        return $this->attributes['difficulty_level'];
     }
 

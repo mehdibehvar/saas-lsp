@@ -2,6 +2,12 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Certification;
 
+use App\Core\User\Entities\User;
+use App\Modules\LMS\Assessment\Enums\CertificationAssessmentStepStatus;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany};
 use Illuminate\Database\Eloquent\Model;
@@ -67,7 +73,7 @@ class Assessment extends Model
         $lastAssessmentStep = $this->assessmentSteps->last();
 
         return $this->step != $requestedStep
-        and $lastAssessmentStep->status == CertificationAssessmentStepStatus::RESULT()->get_value()
+        and $lastAssessmentStep->status == CertificationAssessmentStepStatus::Result->value
         and !$lastAssessmentStep->passed;
     }
 
@@ -100,8 +106,8 @@ class Assessment extends Model
     public function productItemAssessmentSteps()
     {
         $assessmentChapter = ProductItem::where('product_id', $this->product->id)
-            ->where('type', ProductItemType::ASSESSMENT())
-            ->orWhere('type', ProductItemType::CONTEST())
+            ->where('type', ProductItemType::Assessment)
+            ->orWhere('type', ProductItemType::Contest)
             ->first();
 
         return ProductItem::where('parent_id', $assessmentChapter->id)->orderBy('order', 'asc');

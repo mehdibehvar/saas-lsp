@@ -4,7 +4,7 @@ namespace App\Modules\LMS\Assessment\Exceptions\Business;
 
 use App\Core\General\Contracts\Exceptions\BusinessException;
 
-class AnswerException extends BusinessException
+class AnswerExceptionApplication extends BusinessException
 {
     private const TIME_IS_UP = 'زمان به پایان رسیده است';
     private const CAN_NOT_ANSWER_A_SCORED_QUESTION = 'سوال از قبل امتیاز داده شده است';
