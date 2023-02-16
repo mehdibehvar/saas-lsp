@@ -11,6 +11,7 @@ class StoreLike
     {
         if (in_array($user->id, $entity->likes_log->allIds())) {
             $entity->likes--;
+            // todo: dynamic roles
             if (isset($entity->likes_log->teacher_votes[$user->id])) {
                 unset($entity->likes_log->teacher_votes[$user->id]);
             }
@@ -20,10 +21,14 @@ class StoreLike
             if (isset($entity->likes_log->user_votes[$user->id])) {
                 unset($entity->likes_log->user_votes[$user->id]);
             }
-        }else {
+            $isLiked = false;
+        } else {
             $entity->likes++;
             $entity->likes_log->user_votes[$user->id] = now()->format('Y-m-d');
+            $isLiked = true;
         }
         $entity->save();
+
+        return $isLiked;
     }
 }

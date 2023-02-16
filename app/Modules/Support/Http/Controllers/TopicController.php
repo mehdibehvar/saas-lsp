@@ -2,15 +2,19 @@
 
 namespace App\Modules\Support\Http\Controllers;
 
+use App\Modules\Support\Events\TopicDisliked;
+use App\Modules\Support\Events\TopicLiked;
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\Like\StoreLike;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Attachment\Entities\Attachment;
+use App\Modules\Support\Events\TopicClosed;
+use App\Modules\Support\Events\TopicDeleted;
 use Illuminate\Http\Request;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\TopicSection;
 use App\Modules\Support\Enums\TopicStatus;
-use App\Modules\Support\Events\TopicStored;
+use App\Modules\Support\Events\TopicCreated;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use App\Modules\Support\Validators\TopicValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -89,7 +93,7 @@ class TopicController
             $topic->attachments()->save($attachment);
         }
 
-        event(new TopicStored($topic, $user));
+        event(new TopicCreated($topic, $user));
 
         return JsonResponse::success('تاپیک با موفقیت ذخیره شد');
     }
@@ -97,6 +101,8 @@ class TopicController
     public function delete(Topic $topic)
     {
         $topic->delete();
+
+        event(new TopicDeleted($topic, UserService::user()));
 
         return JsonResponse::success("تاپیک $topic->title حذف شد.");
     }
@@ -106,18 +112,22 @@ class TopicController
         $user = UserService::user();
         $topic->close($user)->save();
 
+        event(new TopicClosed($topic, $user));
+
         return JsonResponse::success('تاپیک با موفقیت بسته شد.');
     }
 
     public function like(Topic $topic)
     {
         $user = UserService::user();
-        StoreLike::store($user, $topic);
+        $isLiked = StoreLike::store($user, $topic);
         $html = WebResponse::view(
             'AppComponent::like',
             ['entity' => $topic, 'route' => route('support.topic.like', $topic->id)]
         )->render();
 
-        return JsonResponse::success('دریافت شد.', ['html' => $html]);
+        $isLiked ? event(new TopicLiked($topic, $user)) : event(new TopicDisliked($topic, $user));
+
+        return JsonResponse::success('', ['html' => $html]);
     }
 }

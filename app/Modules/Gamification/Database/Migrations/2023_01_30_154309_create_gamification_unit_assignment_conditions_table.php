@@ -25,6 +25,7 @@ return new class extends Migration
 
             $table->string('user_id_column', 128);
             $table->integer('count');
+            $table->integer('priority')->nullable();
             $table->json('condition')->nullable();
 
             $table->timestamps();

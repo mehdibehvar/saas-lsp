@@ -2,11 +2,14 @@
 
 namespace App\Modules\Support\Http\Controllers;
 
+use App\Modules\Support\Events\ReplyDisliked;
+use App\Modules\Support\Events\ReplyLiked;
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\Like\StoreLike;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Attachment\Entities\Attachment;
+use App\Modules\Support\Events\ReplyDeleted;
 use Illuminate\Http\Request;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
@@ -46,17 +49,21 @@ class ReplyController
     {
         $reply->delete();
 
+        event(new ReplyDeleted($reply, UserService::user()));
+
         return JsonResponse::success('پاسخ حذف شد.');
     }
 
     public function like(Topic $topic, Reply $reply)
     {
         $user = UserService::user();
-        StoreLike::store($user, $reply);
+        $isLiked = StoreLike::store($user, $reply);
         $html = WebResponse::view(
             'AppComponent::like',
             ['entity' => $reply, 'route' => route('support.topic.reply.like', ['reply' => $reply->id, 'topic' => $topic->id])]
         )->render();
+
+        $isLiked ? event(new ReplyLiked($reply, $user)) : event(new ReplyDisliked($reply, $user));
 
         return JsonResponse::success('', ['html' => $html]);
     }

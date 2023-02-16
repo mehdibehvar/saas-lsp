@@ -25,8 +25,8 @@ class BadgeValidator extends EntityValidator
             'payload.description' => 'required|string|max:4096',
             // assignment conditions
             'assignment_conditions' => 'nullable|array',
-            'assignment_conditions.required_unites' => 'required_with:assignment_conditions|array',
-            'assignment_conditions.required_unites.*' => 'numeric',
+            'assignment_conditions.required_units' => 'required_with:assignment_conditions|array',
+            'assignment_conditions.required_units.*' => 'numeric',
             'assignment_conditions.roles' => 'required_with:assignment_conditions|array',
             'assignment_conditions.roles.*' => 'string|exists:user_roles,name_en',
         ];
@@ -37,7 +37,7 @@ class BadgeValidator extends EntityValidator
 
         $conditions = request('assignment_conditions');
         if ($conditions) {
-            $requiredUnits = $conditions['required_unites'] ?? [];
+            $requiredUnits = $conditions['required_units'] ?? [];
             foreach ($requiredUnits as $unit => $value) {
                 if (is_null($value)) {
                     $this->setError('چند واحد به ازای واحد انتخاب شده را وارد کنید.');

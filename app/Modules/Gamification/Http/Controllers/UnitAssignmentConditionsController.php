@@ -17,7 +17,7 @@ class UnitAssignmentConditionsController
     public function list(Unit $unit, Request $request)
     {
         $paginatePerPage = $request->get('p') ?? config('pagination.default_per_page');
-        $assignmentConditions = (new UnitAssignmentConditionFilter)
+        $assignmentConditions = (new UnitAssignmentConditionFilter($unit))
             ->search($request->get('s'))
             ->orderBy('created_at', 'desc')
             ->paginate($paginatePerPage);
@@ -29,10 +29,26 @@ class UnitAssignmentConditionsController
         );
     }
 
+    public function edit(Unit $unit, UnitAssignmentCondition $unitAssignmentCondition)
+    {
+        $events = $this->getEvents();
+        $event = $unitAssignmentCondition->event;
+        if (! $event || ! class_exists($event->event)) {
+            return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
+        }
+        $conditions = $event->event::requiredConditions();
+        $columns = $event->payload['columns'] ?? [];
+
+        return WebResponse::appView(
+            'module.gamification.unit.edit-assignment-conditions',
+            compact('unit', 'event', 'events', 'conditions', 'columns', 'unitAssignmentCondition')
+        );
+    }
+
     public function createOrUpdate(Unit $unit, UnitAssignmentCondition $unitAssignmentCondition, Request $request)
     {
         $validator = UnitAssignmentConditionValidator::validateOrFail($request->all());
-        $data = $validator->only(['event', 'user_id_column', 'count', 'conditions']);
+        $data = $validator->only(['event', 'user_id_column', 'count', 'priority', 'conditions']);
 
         $event = Event::query()->find($data['event']);
         if (! $event || ! class_exists($event->event)) {
@@ -43,6 +59,7 @@ class UnitAssignmentConditionsController
         $unitAssignmentCondition->event_id = $event->id;
         $unitAssignmentCondition->user_id_column = $data['user_id_column'];
         $unitAssignmentCondition->count = $data['count'];
+        $unitAssignmentCondition->priority = $data['priority'];
 
         $assignmentCondition = [];
         $conditions = $event->event::requiredConditions();

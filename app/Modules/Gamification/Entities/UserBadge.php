@@ -41,4 +41,12 @@ class UserBadge extends Model
     {
         return $this->belongsTo(User::class, 'user_id');
     }
+
+    public static function userHaveBadge($userId, $badgeId)
+    {
+        return self::query()
+            ->where('user_id', '=', $userId)
+            ->where('badge_id', '=', $badgeId)
+            ->exists();
+    }
 }
