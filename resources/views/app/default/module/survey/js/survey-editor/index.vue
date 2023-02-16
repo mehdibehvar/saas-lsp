@@ -38,7 +38,8 @@
                         </button>
                     </div>
                     <div class="col-lg-6">
-                        <button class="w-100 justify-content-start" style="--border: white">
+                        <button @click="showModal('number')" class="w-100 justify-content-start"
+                                style="--border: white">
                             <i class="square me-neg-8 si-hashtag-r" style="background: #8d89f5"></i>
                             عدد
                         </button>
@@ -84,7 +85,9 @@
                         <div class="content hover-action">
                             <div class="scrollable">
                                 <button class="justify-content-start ms-4" style="--border: white">
-                                    <i class="square me-neg-8 si-align-right-2-r" style="background: #e789f5"></i>
+                                    <i class="square me-neg-8"
+                                       :class="[item_icons[item.type].icon]"
+                                       :style="{'background': item_icons[item.type].color}"></i>
                                     <span class="position-relative top-pos-2 me-1">{{ index + 1 }}</span>
                                 </button>
                                 <span class="title">{{ item.title }}</span>
@@ -105,6 +108,7 @@
     <cp-short-text ref="shortText" @store-item="storeItem"/>
     <cp-long-text ref="longText" @store-item="storeItem"/>
     <cp-multiple-choice ref="multipleChoice" @store-item="storeItem"/>
+    <cp-number ref="number" @store-item="storeItem"/>
 </template>
 
 <script>
@@ -114,6 +118,7 @@ import ConfirmDialog from 'primevue/confirmdialog';
 import shortText from "./components/short-text.vue";
 import longText from "./components/long-text.vue";
 import multipleChoice from "./components/multiple-choice.vue";
+import number from "./components/number.vue";
 
 
 export default {
@@ -126,6 +131,7 @@ export default {
         'cp-short-text': shortText,
         'cp-long-text': longText,
         'cp-multiple-choice': multipleChoice,
+        'cp-number': number,
         'v-loading': Loading,
         ConfirmDialog,
     },
@@ -133,6 +139,49 @@ export default {
         return {
             isLoading: false,
             items: [],
+            item_icons: {
+                '1': {
+                    icon: 'si-chart-bar-r',
+                    color: '#89f5e1',
+                },
+                '2': {
+                    icon: 'si-chart-bar-r',
+                    color: '#90f589',
+                },
+                '3': {
+                    icon: 'si-list-unordered-2-r',
+                    color: '#eef589',
+                },
+                '4': {
+                    icon: 'si-email-r',
+                    color: '#f589bf',
+                },
+                '5': {
+                    icon: 'si-at-r',
+                    color: '#89f5bf',
+                },
+                '6': {
+                    icon: 'si-hashtag-r',
+                    color: '#8d89f5',
+                },
+                '7': {
+                    icon: 'si-star-r',
+                    color: '#f5e789',
+                },
+                '8': {
+                    icon: 'si-paperclip-r',
+                    color: '#f5af89',
+                },
+                '9': {
+                    icon: 'si-import-2-r',
+                    color: '#f589af',
+                },
+                '10': {
+                    icon: 'si-credit-card-r',
+                    color: '#89c8f5',
+                },
+            }
+
         }
     },
     mounted() {
