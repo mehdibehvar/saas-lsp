@@ -6,8 +6,9 @@ class CreateSurveyItemDTO
 {
     private string $title;
     private int $type;
-    private string $content;
+    private ?string $content;
     private ?string $video;
+    private ?float $score;
     private ?array $validation_rules;
     private ?array $options;
 
@@ -16,8 +17,9 @@ class CreateSurveyItemDTO
         $newCreateSurveyItemDTO = new self();
         $newCreateSurveyItemDTO->title = $data['title'];
         $newCreateSurveyItemDTO->type = $data['type'];
-        $newCreateSurveyItemDTO->content = $data['content']??null;
-        $newCreateSurveyItemDTO->video = $data['video']??null;
+        $newCreateSurveyItemDTO->content = $data['content'] ?? null;
+        $newCreateSurveyItemDTO->video = $data['video'] ?? null;
+        $newCreateSurveyItemDTO->score = $data['score'] ?? null;
         $newCreateSurveyItemDTO->validation_rules = $data['validation_rules'] ?? null;
         $newCreateSurveyItemDTO->options = $data['options'] ?? null;
         return $newCreateSurveyItemDTO;
@@ -30,8 +32,17 @@ class CreateSurveyItemDTO
             'type' => $this->getType(),
             'content' => $this->getContent(),
             'video' => $this->getVideo(),
+            'score' => $this->getScore(),
             'validation_rules' => $this->getValidationRules(),
         ];
+    }
+
+    /**
+     * @return float|null
+     */
+    public function getScore(): ?float
+    {
+        return $this->score;
     }
 
     /**
@@ -51,9 +62,9 @@ class CreateSurveyItemDTO
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getContent(): string
+    public function getContent(): ?string
     {
         return $this->content;
     }

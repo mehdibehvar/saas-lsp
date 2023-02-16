@@ -47,7 +47,7 @@ class SurveyItemController extends Controller
     {
         $item = $survey->items()->findOrFail($request->get('id'));
         $item->delete();
-        
+
         return JsonResponse::success('حذف با موفقیت انجام شد');
     }
 }

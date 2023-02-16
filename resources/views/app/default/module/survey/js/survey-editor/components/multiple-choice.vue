@@ -45,9 +45,10 @@
                                         <input type="text" v-model="option.title">
                                         <button class="si-plus-r" @click="addOptions(index)"></button>
                                         <button v-if="$parent.$props.surveyType === 'quiz'"
-                                                class="si-thumbs-up-r"></button>
+                                                @click="selectIsCorrectOption(index)"
+                                                class="si-thumbs-up-r" :class="{'selected':option.is_correct}"></button>
                                         <button v-if="$parent.$props.surveyType === 'survey'"
-                                                class="si-eye-r" @click="showCandidateOfOptions(option)"></button>
+                                                class="si-eye-r" @click="showCandidateOfOption(option)"></button>
                                         <button v-if="fields.options.length > 1" class="si-trash-2-r"
                                                 @click="removeOptions(index)"></button>
                                     </div>
@@ -92,7 +93,8 @@
                                                     index + 1
                                                 }}</button>{{ option.title }}</span>
                                             </div>
-                                            <input class="hide" type="checkbox" name="b" value="1">
+                                            <input disabled class="hide" type="checkbox" :checked="option.is_correct"
+                                                   name="b" value="1">
                                         </div>
                                     </template>
                                 </div>
@@ -166,7 +168,7 @@ export default {
                 this.fields.options.splice(index, 1);
             }
         },
-        showCandidateOfOptions(option) {
+        showCandidateOfOption(option) {
             if (option.show_candidates === undefined) {
                 option.show_candidates = true;
             } else {
@@ -179,6 +181,12 @@ export default {
                 })
             });
         },
+        selectIsCorrectOption(index) {
+            this.fields.options.forEach(function (option) {
+                option.is_correct = false;
+            });
+            this.fields.options[index].is_correct = true;
+        },
         counterItems() {
             this.itemsCount = this.$parent.$data.items.length;
         },
@@ -190,5 +198,8 @@ export default {
 </script>
 
 <style scoped>
-
+.selected {
+    background-color: green;
+    color: white;
+}
 </style>
