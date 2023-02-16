@@ -7,7 +7,7 @@ use App\Core\User\Entities\User;
 use Illuminate\Queue\SerializesModels;
 use App\Modules\Support\Entities\Topic;
 
-class TopicStored implements GamificationEvent
+class TopicCreated implements GamificationEvent
 {
     use SerializesModels;
 

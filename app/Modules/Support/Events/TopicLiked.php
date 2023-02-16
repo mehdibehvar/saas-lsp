@@ -24,6 +24,14 @@ class TopicLiked implements GamificationEvent
 
     public static function requiredConditions(): array
     {
-        return [];
+        return [
+            'like_count' => [
+                'label' => 'حداقل تعداد لایک',
+                'input_type' => 'number',
+                'callback' => function (self $event, $likeCount) {
+                    return $event->topic->likes >= $likeCount;
+                }
+            ]
+        ];
     }
 }

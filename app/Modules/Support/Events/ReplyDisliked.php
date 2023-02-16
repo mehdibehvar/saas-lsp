@@ -24,6 +24,6 @@ class ReplyDisliked implements GamificationEvent
 
     public static function requiredConditions(): array
     {
-        return [];
+        return ['antiAction' => ReplyLiked::class];
     }
 }

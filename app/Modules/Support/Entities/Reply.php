@@ -5,7 +5,7 @@ namespace App\Modules\Support\Entities;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Services\Like\Casts\LikesLogCast;
-use App\Modules\Support\Events\TopicReplied;
+use App\Modules\Support\Events\ReplyCreated;
 use App\Modules\Support\Events\TopicVerified;
 use App\Modules\Support\Exceptions\ReplyVerificationException;
 use App\Core\User\Entities\User;
@@ -51,7 +51,7 @@ class Reply extends Model
             $reply->attachments()->save($attachment);
         }
 
-        event(new TopicReplied($reply, $replier));
+        event(new ReplyCreated($reply, $replier));
 
         return $reply;
     }

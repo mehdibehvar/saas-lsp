@@ -23,6 +23,6 @@ class TopicDeleted implements GamificationEvent
 
     public static function requiredConditions(): array
     {
-        return [];
+        return ['antiAction' => TopicCreated::class];
     }
 }

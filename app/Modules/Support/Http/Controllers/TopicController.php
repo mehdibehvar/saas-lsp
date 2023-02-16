@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\TopicSection;
 use App\Modules\Support\Enums\TopicStatus;
-use App\Modules\Support\Events\TopicStored;
+use App\Modules\Support\Events\TopicCreated;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use App\Modules\Support\Validators\TopicValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -93,7 +93,7 @@ class TopicController
             $topic->attachments()->save($attachment);
         }
 
-        event(new TopicStored($topic, $user));
+        event(new TopicCreated($topic, $user));
 
         return JsonResponse::success('تاپیک با موفقیت ذخیره شد');
     }

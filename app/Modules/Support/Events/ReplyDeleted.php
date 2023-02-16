@@ -23,6 +23,6 @@ class ReplyDeleted implements GamificationEvent
 
     public static function requiredConditions(): array
     {
-        return [];
+        return ['antiAction' => ReplyCreated::class];
     }
 }
