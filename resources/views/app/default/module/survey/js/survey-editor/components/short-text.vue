@@ -21,7 +21,7 @@
                         <div class="card-form bg-secondary-3">
                             <div class="content">
                                 <label class="fs-14 fw-700">توضیحات</label>
-                                <textarea style="height: 200px;resize: none" v-model="fields.content"
+                                <textarea style="height: 120px;resize: none" v-model="fields.content"
                                           class="sm w-100"
                                           cols="10"
                                           rows="10"></textarea>
@@ -30,8 +30,7 @@
                         <div class="card-form bg-secondary-3">
                             <div class="content">
                                 <label class="fs-14 fw-700">آدرس ویدیو</label>
-                                <input class="sm" v-model="fields.video" type="text">
-                            </div>
+                                <input class="sm" v-model="fields.video" type="text" dir="ltr" placeholder="URL">                            </div>
                         </div>
                         <div class="card-form">
                             <label>

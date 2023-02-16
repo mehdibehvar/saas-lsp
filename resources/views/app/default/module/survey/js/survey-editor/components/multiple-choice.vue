@@ -6,10 +6,11 @@
                     <div class="card survey-modal-sidebar pb-0">
                         <div class="header sticky-top bg-white">
                             <button class="justify-content-start ms-4">
-                                <i class="square me-neg-8 si-chart-bar-r" style="background: rgb(144, 245, 137);"></i>
-                                <span class="position-relative top-pos-2 me-1">{{ itemsCount + 1 }}</span>
+                                <i class="square me-neg-8 si-list-unordered-2-r"
+                                   style="background: rgb(238, 245, 137);"></i> <span
+                                class="position-relative top-pos-2 me-1">{{ itemsCount + 1 }}</span>
                             </button>
-                            متنی با پاسخ بلند
+                            چند گزینه ای
                             <i class="close si-cross-r"></i>
                         </div>
                         <div class="card-form bg-secondary-3">
@@ -21,7 +22,7 @@
                         <div class="card-form bg-secondary-3">
                             <div class="content">
                                 <label class="fs-14 fw-700">توضیحات</label>
-                                <textarea style="height: 200px;resize: none" v-model="fields.content"
+                                <textarea style="height: 120px;resize: none" v-model="fields.content"
                                           class="sm w-100"
                                           cols="10"
                                           rows="10"></textarea>
@@ -30,25 +31,30 @@
                         <div class="card-form bg-secondary-3">
                             <div class="content">
                                 <label class="fs-14 fw-700">آدرس ویدیو</label>
-                                <input class="sm" v-model="fields.video" type="text">
+                                <input class="sm" v-model="fields.video" type="text" dir="ltr" placeholder="URL">
                             </div>
                         </div>
                         <div class="card-form">
                             <label>
-                                <span class="title">محدودیت تعداد حروف پاسخ</span>
+                                <span class="title">گزینه ها</span>
                             </label>
                             <div class="content">
-                                <div class="input-group max-w-fit">
-                                    <label class="min-w-fit">حداقل</label>
-                                    <input v-model="fields.validation_rules.min" type="number" class="ltr">
+                                <div class="input-group">
+                                    <label class="min-w-fit">۱</label>
+                                    <input type="text">
+                                    <button class="si-plus-r"></button>
+                                    <button class="si-eye-r"></button>
+                                    <button class="si-trash-2-r"></button>
                                 </div>
-                                <div class="input-group max-w-fit">
-                                    <label class="min-w-fit">حداکثر</label>
-                                    <input v-model="fields.validation_rules.max" type="number" class="ltr">
+                                <div class="input-group">
+                                    <label class="min-w-fit">۱</label>
+                                    <input type="text">
+                                    <button class="si-plus-r"></button>
+                                    <button class="si-eye-r"></button>
+                                    <button class="si-trash-2-r"></button>
                                 </div>
                             </div>
                         </div>
-
                         <div class="card-form">
                             <label>
                                 <span class="title">پاسخ به سوال اجباری باشد</span>

@@ -25,7 +25,8 @@
                         </button>
                     </div>
                     <div class="col-lg-6">
-                        <button class="w-100 justify-content-start" style="--border: white">
+                        <button @click="showModal('multipleChoice')" class="w-100 justify-content-start"
+                                style="--border: white">
                             <i class="square me-neg-8 si-list-unordered-2-r" style="background: #eef589"></i>
                             چند‌گزینه‌ای
                         </button>
@@ -102,6 +103,7 @@
     </section>
     <cp-short-text ref="shortText" @store-item="storeItem"/>
     <cp-long-text ref="longText" @store-item="storeItem"/>
+    <cp-multiple-choice ref="multipleChoice" @store-item="storeItem"/>
 </template>
 
 <script>
@@ -110,15 +112,18 @@ import 'vue-loading-overlay/dist/vue-loading.css';
 
 import shortText from "./components/short-text.vue";
 import longText from "./components/long-text.vue";
+import multipleChoice from "./components/multiple-choice.vue";
 
 
 export default {
     props: {
-        surveyId: Number
+        surveyId: Number,
+        surveyType: String,
     },
     components: {
         'cp-short-text': shortText,
         'cp-long-text': longText,
+        'cp-multiple-choice': multipleChoice,
         'v-loading': Loading,
     },
     data() {
@@ -128,6 +133,7 @@ export default {
         }
     },
     mounted() {
+        console.log(this.$props);
         let self = this;
         self.isLoading = true;
         axios.get(`/survey/item/${this.surveyId}/list`).then(res => {
