@@ -100,8 +100,8 @@
             </div>
         </section>
     </section>
-    <short-text ref="shortText" @store-item="storeItem"/>
-    <long-text ref="longText"/>
+    <cp-short-text ref="shortText" @store-item="storeItem"/>
+    <cp-long-text ref="longText" @store-item="storeItem"/>
 </template>
 
 <script>
@@ -117,8 +117,8 @@ export default {
         surveyId: Number
     },
     components: {
-        'short-text': shortText,
-        'long-text': longText,
+        'cp-short-text': shortText,
+        'cp-long-text': longText,
         'v-loading': Loading,
     },
     data() {

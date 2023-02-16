@@ -100,6 +100,7 @@ export default {
                 itemsCount: 0,
                 isShow: false,
                 fields: {
+                    type: 2,
                     title: "",
                     content: "",
                     video: "",
@@ -111,9 +112,8 @@ export default {
                 }
             }
         },
-        store() {
-            this.$parent.$data.items.push(this.fields);
-            this.isShow = false;
+        async store() {
+            this.$emit('store-item', this.fields, 'longText');
         },
         counterItems() {
             this.itemsCount = this.$parent.$data.items.length;
