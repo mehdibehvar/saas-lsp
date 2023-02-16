@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\General\Services\Like\Events;
+namespace App\Modules\Support\Events;
 
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Contract\GamificationEvent;

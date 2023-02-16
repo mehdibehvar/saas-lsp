@@ -4,14 +4,11 @@ namespace App\Modules\Support\Events;
 
 use App\Core\Access\Entities\Role;
 use App\Modules\Gamification\Contract\GamificationEvent;
-use Illuminate\Queue\SerializesModels;
 use App\Modules\Support\Entities\Reply;
 use App\Core\User\Entities\User;
 
 class TopicVerified implements GamificationEvent
 {
-    use SerializesModels;
-
     public function __construct(public Reply $reply, public User $replier)
     {
     }

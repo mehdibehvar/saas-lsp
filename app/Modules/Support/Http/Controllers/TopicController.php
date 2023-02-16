@@ -2,8 +2,8 @@
 
 namespace App\Modules\Support\Http\Controllers;
 
-use App\Core\General\Services\Like\Events\TopicDisliked;
-use App\Core\General\Services\Like\Events\TopicLiked;
+use App\Modules\Support\Events\TopicDisliked;
+use App\Modules\Support\Events\TopicLiked;
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\Like\StoreLike;
 use App\Core\General\Services\ResponseFactory\WebResponse;

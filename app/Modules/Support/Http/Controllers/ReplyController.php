@@ -2,8 +2,8 @@
 
 namespace App\Modules\Support\Http\Controllers;
 
-use App\Core\General\Services\Like\Events\ReplyDisliked;
-use App\Core\General\Services\Like\Events\ReplyLiked;
+use App\Modules\Support\Events\ReplyDisliked;
+use App\Modules\Support\Events\ReplyLiked;
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\Like\StoreLike;
 use App\Core\General\Services\ResponseFactory\JsonResponse;

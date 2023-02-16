@@ -2,10 +2,10 @@
 
 namespace App\Core\Event\Listeners;
 
+use App\Modules\Support\Events\TopicLiked;
 use App\Modules\Gamification\Contract\GamificationEvent;
 use App\Core\Event\Entities\Event;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;

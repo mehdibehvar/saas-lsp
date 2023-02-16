@@ -48,7 +48,7 @@ class UnitAssignmentConditionsController
     public function createOrUpdate(Unit $unit, UnitAssignmentCondition $unitAssignmentCondition, Request $request)
     {
         $validator = UnitAssignmentConditionValidator::validateOrFail($request->all());
-        $data = $validator->only(['event', 'user_id_column', 'count', 'conditions']);
+        $data = $validator->only(['event', 'user_id_column', 'count', 'priority', 'conditions']);
 
         $event = Event::query()->find($data['event']);
         if (! $event || ! class_exists($event->event)) {

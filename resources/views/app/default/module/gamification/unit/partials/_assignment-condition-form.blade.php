@@ -36,7 +36,7 @@
             </div>
         </div>
 
-        @isset($conditions)
+        @if(isset($conditions) && isset($condition['input_type']))
             @foreach($conditions as $key => $condition)
                 <div class="col-lg-4 col-sm-6 col-12">
                     @if($condition['input_type'] == 'select')
@@ -59,7 +59,7 @@
                     @endif
                 </div>
             @endforeach
-        @endisset
+        @endif
 
         <div class="col-lg-2 col-sm-4 col-12">
             <div class="input">
