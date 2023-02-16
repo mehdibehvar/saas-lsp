@@ -25,4 +25,9 @@ class Survey extends Model
     {
         return $this->hasMany(SurveyAnswersheet::class);
     }
+
+    public function candidates()
+    {
+        return $this->belongsToMany(Candidate::class, 'survey_candidate', 'survey_id','candidate_id');
+    }
 }

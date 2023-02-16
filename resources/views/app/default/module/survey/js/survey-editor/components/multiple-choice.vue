@@ -18,8 +18,10 @@
                                 <label class="fs-14 fw-700">سوال</label>
                                 <input class="sm" v-model="fields.title" type="text">
                             </div>
-                        </div>
-                        <div class="card-form bg-secondary-3">
+                            <div class="content" v-if="$parent.$props.surveyType === 'quiz'">
+                                <label class="fs-14 fw-700">نمره</label>
+                                <input class="sm" v-model="fields.score" step="0.01" type="number">
+                            </div>
                             <div class="content">
                                 <label class="fs-14 fw-700">توضیحات</label>
                                 <textarea style="height: 120px;resize: none" v-model="fields.content"
@@ -27,8 +29,6 @@
                                           cols="10"
                                           rows="10"></textarea>
                             </div>
-                        </div>
-                        <div class="card-form bg-secondary-3">
                             <div class="content">
                                 <label class="fs-14 fw-700">آدرس ویدیو</label>
                                 <input class="sm" v-model="fields.video" type="text" dir="ltr" placeholder="URL">
@@ -39,20 +39,19 @@
                                 <span class="title">گزینه ها</span>
                             </label>
                             <div class="content">
-                                <div class="input-group">
-                                    <label class="min-w-fit">۱</label>
-                                    <input type="text">
-                                    <button class="si-plus-r"></button>
-                                    <button class="si-eye-r"></button>
-                                    <button class="si-trash-2-r"></button>
-                                </div>
-                                <div class="input-group">
-                                    <label class="min-w-fit">۱</label>
-                                    <input type="text">
-                                    <button class="si-plus-r"></button>
-                                    <button class="si-eye-r"></button>
-                                    <button class="si-trash-2-r"></button>
-                                </div>
+                                <template v-for="(option,index) in fields.options">
+                                    <div class="input-group">
+                                        <label class="min-w-fit">{{ index + 1 }}</label>
+                                        <input type="text" v-model="option.title">
+                                        <button class="si-plus-r" @click="addOptions(index)"></button>
+                                        <button v-if="$parent.$props.surveyType === 'quiz'"
+                                                class="si-thumbs-up-r"></button>
+                                        <button v-if="$parent.$props.surveyType === 'survey'"
+                                                class="si-eye-r"></button>
+                                        <button v-if="fields.options.length > 1" class="si-trash-2-r"
+                                                @click="removeOptions(index)"></button>
+                                    </div>
+                                </template>
                             </div>
                         </div>
                         <div class="card-form">
@@ -74,10 +73,6 @@
                                         <span class="t-title lg">
                                             <span>{{ itemsCount + 1 }} - {{ fields.title }} </span>
                                         </span>
-                                <textarea style="height: 140px;resize: none" disabled
-                                          class="sm w-100 mt-2"
-                                          cols="10"
-                                          rows="10"></textarea>
                                 <p class="t-text md text-center">{{ fields.content }}</p>
                             </div>
                         </div>
@@ -100,6 +95,8 @@ export default {
     data() {
         return this.initialState();
     },
+    mounted() {
+    },
     methods: {
         initialState() {
             return {
@@ -109,17 +106,43 @@ export default {
                     type: 2,
                     title: "",
                     content: "",
+                    score: null,
                     video: "",
+                    options: [
+                        {
+                            title: '',
+                            is_correct: false,
+                            candidate_values: {},
+                            image: '',
+                        },
+                        {
+                            title: '',
+                            is_correct: false,
+                            candidate_values: {},
+                            image: '',
+                        }
+                    ],
                     validation_rules: {
                         is_required: true,
-                        min: '',
-                        max: '',
                     }
                 }
             }
         },
-        async store() {
+        store() {
             this.$emit('store-item', this.fields, 'multipleChoice');
+        },
+        addOptions(index) {
+            this.fields.options.splice(index + 1, 0, {
+                title: '',
+                is_correct: false,
+                candidate_values: {},
+                image: '',
+            });
+        },
+        removeOptions(index) {
+            if (this.fields.options.length > 1) {
+                this.fields.options.splice(index, 1);
+            }
         },
         counterItems() {
             this.itemsCount = this.$parent.$data.items.length;

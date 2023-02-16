@@ -117,7 +117,8 @@
                     </div>
                 </form>
             </section>
-            <v-survey-editor :survey-id='@json($survey->id)' :survey-type='@json($survey->type)'></v-survey-editor>
+            <v-survey-editor :survey-id='@json($survey->id)'
+                             :survey-type='@json(\App\Modules\Survey\Enums\SurveyType::tryFrom($survey->type)->toEnglish())'></v-survey-editor>
         </section>
     </div>
 @endsection

@@ -19,4 +19,9 @@ class Candidate extends Model
     {
         return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
     }
+
+    public function surveys()
+    {
+        return $this->belongsToMany(Survey::class, 'survey_candidate', 'candidate_id', 'survey_id');
+    }
 }

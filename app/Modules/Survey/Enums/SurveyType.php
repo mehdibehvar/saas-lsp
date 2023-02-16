@@ -2,16 +2,24 @@
 
 namespace App\Modules\Survey\Enums;
 
-enum SurveyType: string
+enum SurveyType: int
 {
-    case Survey = 'survey';
-    case Quiz = 'quiz';
+    case Survey = 0;
+    case Quiz = 1;
 
     public function toPersian(): string
     {
         return match ($this) {
             SurveyType::Survey => 'پرسشنامه',
             SurveyType::Quiz => 'کوییز',
+        };
+    }
+
+    public function toEnglish(): string
+    {
+        return match ($this) {
+            SurveyType::Survey => 'survey',
+            SurveyType::Quiz => 'quiz',
         };
     }
 
@@ -27,9 +35,8 @@ enum SurveyType: string
     {
         $list = [];
         foreach (self::cases() as $case) {
-            $list[$case->value] = $case->toPersian();
+            $list[$case->value] = $case->toEnglish();
         }
-
         return $list;
     }
 }

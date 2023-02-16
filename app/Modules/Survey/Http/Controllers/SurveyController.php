@@ -5,7 +5,9 @@ namespace Modules\Survey\Http\Controllers;
 use App\Core\Access\Facades\AccessService;
 use App\Modules\Survey\DTOs\CreateSurveyDTO;
 use App\Modules\Survey\DTOs\UpdateSurveyDTO;
+use App\Modules\Survey\Entities\Candidate;
 use App\Modules\Survey\Entities\Survey;
+use App\Modules\Survey\Enums\SurveyType;
 use App\Modules\Survey\Validators\CreateSurveyValidator;
 use App\Modules\Survey\Validators\UpdateSurveyValidator;
 use App\Services\ResponseFactory\WebResponse;
@@ -31,9 +33,16 @@ class SurveyController extends Controller
         return WebResponse::appView('module.survey.list.list', get_defined_vars());
     }
 
-    public function add()
+    public function add(Request $request)
     {
+        if (!$request->filled('type')
+            || !in_array($request->get('type'), SurveyType::list()))
+            abort(404);
+
         $roles = AccessService::roles();
+        if ($request->get('type') === SurveyType::Survey->toEnglish()) {
+            $candidates = Candidate::all();
+        }
         return WebResponse::appView('module.survey.list.form-add', get_defined_vars());
     }
 
@@ -43,6 +52,11 @@ class SurveyController extends Controller
         $createSurveyDTO = CreateSurveyDTO::fromRequest($storeSurveyValidator->validated());
 
         $survey = Survey::create($createSurveyDTO->getCreationData());
+
+        if ($survey->type == SurveyType::Survey->value) {
+            $survey->candidates()->sync($createSurveyDTO->getCandidates());
+        }
+
         return WebResponse::redirectSuccess('survey.list', 'پرسشنامه با موفقیت ثبت شد');
     }
 

@@ -33,7 +33,7 @@
                                             <input type="number" name="max_recommendations">
                                         </div>
                                     </div>
-                                    <div class="col-xl-4">
+                                    <div class="col-xl-5">
                                         <div class="input-group">
                                             <label>تاخیر در نمایش کاندیدا</label>
                                             <input type="number" name="delay_show_candidate">
@@ -41,7 +41,8 @@
                                         </div>
                                     </div>
                                 @endif
-                                <input type="hidden" name="type" value="{{request('type')}}">
+                                <input type="hidden" name="type"
+                                       value="{{request('type') == "survey"?\App\Modules\Survey\Enums\SurveyType::Survey : \App\Modules\Survey\Enums\SurveyType::Quiz}}">
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
                                 </div>
@@ -63,6 +64,19 @@
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
                                 </div>
+                                @isset($candidates)
+                                    <div class="col-lg-12">
+                                        <div class="input-group">
+                                            <label>کاندیدا</label>
+                                            <select name="candidates[]" class="select-js-candidate">
+                                                @foreach($candidates as $candidate)
+                                                    <option
+                                                        value="{{ $candidate->id }}">{{$candidate->title}}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                @endisset
                                 <div class="col-lg-6">
                                     <div class="input-group">
                                         <label>آدرس بنر (سایز استاندارد لطفا)</label>
@@ -119,4 +133,10 @@
     @include('AppScript::quill-editor-multiple')
     @include('AppScript::magic-suggest')
     @include('AppScript::date-picker')
+    <script>
+        $('.select-js-candidate').magicSuggest({
+            placeholder: 'انتخاب کنید ...',
+            cls: 'select-js w-100'
+        });
+    </script>
 @endsection
