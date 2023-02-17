@@ -13,7 +13,8 @@ class SurveyOption extends Model
     protected $guarded = ['id'];
 
     protected $casts = [
-        'candidates_values' => 'array'
+        'candidates_values' => 'array',
+
     ];
 
     public function survey(): BelongsTo

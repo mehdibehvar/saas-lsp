@@ -23,7 +23,7 @@
                             </div>
                             <div class="content">
                                 <label class="fs-14 fw-700">توضیحات</label>
-                                <textarea style="height: 120px;resize: none" v-model="fields.content"
+                                <textarea style="height: 120px;resize: none" v-model="fields.description"
                                           class="sm w-100"
                                           cols="10"
                                           rows="10"></textarea>
@@ -82,7 +82,7 @@
                                             <span>{{ itemsCount + 1 }} - {{ fields.title }} </span>
                                 </span>
                                 <div class="clearfix"></div>
-                                <p class="t-text md text-center mt-2 mb-2">{{ fields.content }}</p>
+                                <p class="t-text md text-center mt-2 mb-2">{{ fields.description }}</p>
                                 <select name="" id="">
                                     <option value="" disabled selected hidden>پاسخ خود را انتخاب کنید ...</option>
                                     <template v-for="(option,index) in fields.options">
@@ -120,7 +120,7 @@ export default {
                 fields: {
                     type: 4,
                     title: "",
-                    content: "",
+                    description: "",
                     score: 0,
                     video: "",
                     options: [

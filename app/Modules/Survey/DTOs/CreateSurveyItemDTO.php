@@ -6,22 +6,22 @@ class CreateSurveyItemDTO
 {
     private string $title;
     private int $type;
-    private ?string $content;
+    private ?string $description;
     private ?string $video;
     private ?float $score;
     private ?array $validation_rules;
-    private ?array $options;
+    private ?array $payload;
 
     public static function fromRequest(array $data): self
     {
         $newCreateSurveyItemDTO = new self();
         $newCreateSurveyItemDTO->title = $data['title'];
         $newCreateSurveyItemDTO->type = $data['type'];
-        $newCreateSurveyItemDTO->content = $data['content'] ?? null;
+        $newCreateSurveyItemDTO->description = $data['description'] ?? null;
         $newCreateSurveyItemDTO->video = $data['video'] ?? null;
         $newCreateSurveyItemDTO->score = $data['score'] ?? null;
         $newCreateSurveyItemDTO->validation_rules = $data['validation_rules'] ?? null;
-        $newCreateSurveyItemDTO->options = $data['options'] ?? null;
+        $newCreateSurveyItemDTO->payload = $data['payload'] ?? null;
         return $newCreateSurveyItemDTO;
     }
 
@@ -30,10 +30,11 @@ class CreateSurveyItemDTO
         return [
             'title' => $this->getTitle(),
             'type' => $this->getType(),
-            'content' => $this->getContent(),
+            'description' => $this->getDescription(),
             'video' => $this->getVideo(),
             'score' => $this->getScore(),
             'validation_rules' => $this->getValidationRules(),
+            'payload' => $this->getPayload(),
         ];
     }
 
@@ -64,9 +65,9 @@ class CreateSurveyItemDTO
     /**
      * @return string|null
      */
-    public function getContent(): ?string
+    public function getDescription(): ?string
     {
-        return $this->content;
+        return $this->description;
     }
 
     /**
@@ -88,8 +89,8 @@ class CreateSurveyItemDTO
     /**
      * @return array|null
      */
-    public function getOptions(): ?array
+    public function getPayload(): ?array
     {
-        return $this->options;
+        return $this->payload;
     }
 }

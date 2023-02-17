@@ -13,6 +13,7 @@
     },
     "dependencies": {
         "@vitejs/plugin-vue": "^3.0.1",
+        "vue-star-rating": "^2.1.0",
         "@vueup/vue-quill": "^1.0.1",
         "click-outside-vue3": "^4.0.1",
         "primeicons": "^5.0.0",

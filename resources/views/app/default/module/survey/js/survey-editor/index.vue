@@ -52,7 +52,8 @@
                         </button>
                     </div>
                     <div class="col-lg-6">
-                        <button class="w-100 justify-content-start" style="--border: white">
+                        <button @click="showModal('rating')" class="w-100 justify-content-start"
+                                style="--border: white">
                             <i class="square me-neg-8 si-star-r" style="background: #f5e789"></i>
                             درجه‌بندی
                         </button>
@@ -113,6 +114,7 @@
     <cp-number ref="number" @store-item="storeItem"/>
     <cp-email ref="email" @store-item="storeItem"/>
     <cp-url ref="url" @store-item="storeItem"/>
+    <cp-rating ref="rating" @store-item="storeItem"/>
 
     <!--    <cp-payment ref="url" @store-item="storeItem"/>-->
 </template>
@@ -128,6 +130,7 @@ import number from "./components/number.vue";
 import email from "./components/email.vue";
 import url from "./components/url.vue";
 import dropdownList from "./components/dropdown-list.vue";
+import rating from "./components/rating.vue";
 
 
 export default {
@@ -144,7 +147,7 @@ export default {
         'cp-number': number,
         'cp-email': email,
         'cp-url': url,
-
+        'cp-rating': rating,
         'v-loading': Loading,
         ConfirmDialog,
     },

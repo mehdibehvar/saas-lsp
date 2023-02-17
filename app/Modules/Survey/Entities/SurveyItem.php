@@ -14,7 +14,8 @@ class SurveyItem extends Model
     protected $guarded = ['id'];
 
     protected $casts = [
-        'validation_rules' => 'array'
+        'validation_rules' => 'array',
+        'payload' => 'array',
     ];
 
     public function survey(): BelongsTo

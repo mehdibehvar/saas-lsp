@@ -16,10 +16,11 @@ class CreateSurveyItemValidator extends EntityValidator
         $type = $this->requestData['type'];
         $validation = [
             'title' => 'required|min:2',
-            'content' => 'nullable|string',
+            'description' => 'nullable|string',
             'video' => 'nullable|url',
             'type' => ['required', Rule::in($validSurveysTypes)],
-            'validation_rules' => ['required', 'array']
+            'validation_rules' => ['required', 'array'],
+            'payload' => 'nullable|array',
         ];
         if ($type == SurveyItemType::ShortText ||
             $type == SurveyItemType::LongText ||

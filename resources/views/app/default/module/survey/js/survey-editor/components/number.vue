@@ -19,7 +19,7 @@
                             </div>
                             <div class="content">
                                 <label class="fs-14 fw-700">توضیحات</label>
-                                <textarea style="height: 120px;resize: none" v-model="fields.content"
+                                <textarea style="height: 120px;resize: none" v-model="fields.description"
                                           class="sm w-100"
                                           cols="10"
                                           rows="10"></textarea>
@@ -66,7 +66,7 @@
                                 <div class="input">
                                     <input type="text" disabled>
                                 </div>
-                                <p class="t-text md text-center">{{ fields.content }}</p>
+                                <p class="t-text md text-center">{{ fields.description }}</p>
                             </div>
                         </div>
                     </div>
@@ -96,7 +96,7 @@ export default {
                 fields: {
                     type: 6,
                     title: "",
-                    content: "",
+                    description: "",
                     video: "",
                     validation_rules: {
                         is_required: true,
