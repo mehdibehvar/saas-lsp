@@ -5,6 +5,7 @@ namespace App\Modules\Survey\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Modules\Survey\DTOs\CreateSurveyItemDTO;
 use App\Modules\Survey\DTOs\UpdateSurveyItemDTO;
+use App\Modules\Survey\DTOs\UpdateSurveyOptionDTO;
 use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Entities\SurveyItem;
 use App\Modules\Survey\Entities\SurveyOption;
@@ -28,10 +29,36 @@ class SurveyItemController extends Controller
     {
         $storeSurveyItemValidator = CreateSurveyItemValidator::validateOrFail($request->all());
         $createSurveyItemDTO = CreateSurveyItemDTO::fromRequest($storeSurveyItemValidator->all());
-
         $surveyItem = new SurveyItem($createSurveyItemDTO->getCreationData());
         $survey->items()->save($surveyItem);
+        $this->storeOption($survey, $surveyItem, $createSurveyItemDTO);
 
+        return JsonResponse::success('سوال با موفقیت ذخیره شد', [
+            'id' => $surveyItem->id,
+        ]);
+    }
+
+    public function update(Survey $survey, Request $request)
+    {
+        $surveyItem = $survey->items()->findOrFail($request->get('id'));
+        $updateSurveyItemValidator = UpdateSurveyItemValidator::validateOrFail($request->all());
+        $updateSurveyItemDTO = UpdateSurveyItemDTO::fromRequest($updateSurveyItemValidator->all());
+        $surveyItem->update($updateSurveyItemDTO->getUpdateData());
+        $data = $this->updateOption($survey, $surveyItem, $updateSurveyItemDTO);
+
+        return JsonResponse::success('سوال با موفقیت ویرایش شد', $data);
+    }
+
+    public function delete(Survey $survey, Request $request)
+    {
+        $item = $survey->items()->findOrFail($request->get('id'));
+        $item->delete();
+
+        return JsonResponse::success('حذف با موفقیت انجام شد');
+    }
+
+    private function storeOption($survey, $surveyItem, $createSurveyItemDTO)
+    {
         if ($surveyItem->type == SurveyItemType::MultipleChoice->value ||
             $surveyItem->type == SurveyItemType::DropdownList->value) {
             foreach ($createSurveyItemDTO->getOptions() as $option) {
@@ -42,26 +69,30 @@ class SurveyItemController extends Controller
                 $surveyItem->options()->save($optionItem);
             }
         }
-
-        return JsonResponse::success('سوال با موفقیت ذخیره شد', [
-            'id' => $surveyItem->id,
-        ]);
     }
 
-    public function update(Survey $survey, Request $request)
+    private function updateOption($survey, $surveyItem, $updateSurveyItemDTO): array
     {
-        $item = $survey->items()->findOrFail($request->get('id'));
-        $updateSurveyItemValidator = UpdateSurveyItemValidator::validateOrFail($request->all());
-        $updateSurveyItemDTO = UpdateSurveyItemDTO::fromRequest($updateSurveyItemValidator->all());
-        $item->update($updateSurveyItemDTO->getUpdateData());
-        return JsonResponse::success('سوال با موفقیت ویرایش شد');
-    }
-
-    public function delete(Survey $survey, Request $request)
-    {
-        $item = $survey->items()->findOrFail($request->get('id'));
-        $item->delete();
-
-        return JsonResponse::success('حذف با موفقیت انجام شد');
+        if ($surveyItem->type == SurveyItemType::MultipleChoice->value ||
+            $surveyItem->type == SurveyItemType::DropdownList->value) {
+            $options = $updateSurveyItemDTO->getOptions();
+            foreach ($options as $option) {
+                if (isset($option['id'])) {
+                    $optionItem = $surveyItem->options()->find($option['id']);
+                    $updateSurveyOptionDTO = UpdateSurveyOptionDTO::fromCollection($option);
+                    $optionItem->update($updateSurveyOptionDTO->getUpdateData());
+                } else {
+                    $optionItem = new SurveyOption([
+                        'survey_id' => $survey->id,
+                        ...$option
+                    ]);
+                    $surveyItem->options()->save($optionItem);
+                }
+            }
+            return [
+                'options' => $surveyItem->options()->get(),
+            ];
+        }
+        return [];
     }
 }

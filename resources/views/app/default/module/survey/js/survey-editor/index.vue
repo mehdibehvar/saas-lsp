@@ -268,9 +268,11 @@ export default {
             self.isLoading = true;
             axios.post(`/survey/item/${this.surveyId}/update`, {...fields}).then(res => {
                 self.isLoading = false;
-                //toast.success(res.data.message);
-                //fields.id = res.data.data.id;
                 self.items[listIndex].title = fields.title;
+                if (res.data.data.options !== undefined) {
+                    fields.options = res.data.data.options;
+                }
+                toast.success(res.data.message);
                 self.closeModal(refName);
             }, res => {
                 self.isLoading = false;
