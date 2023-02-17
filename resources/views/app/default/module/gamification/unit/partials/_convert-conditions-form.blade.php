@@ -32,7 +32,7 @@
                                 <span class="fs-14">انتخاب همه</span>
                             </label>
                         </p>
-                        @foreach(\App\Modules\Gamification\Enums\Convertees::cases() as $case)
+                        @foreach(\App\Modules\Gamification\Unit\Enums\Convertees::cases() as $case)
                             <div class="col-6 col-lg-3 col-sm-4">
                                 <div class="card-checked">
                                     <p class="text">{{ $case->toPersian() }}</p>

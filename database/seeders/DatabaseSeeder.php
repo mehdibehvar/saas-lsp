@@ -23,7 +23,9 @@ class DatabaseSeeder extends Seeder
                         BPMDatabaseSeeder::class,
                         CMSDatabaseSeeder::class,
                         OrganizationSeeder::class,
-                        GamificationDatabaseSeeder::class,
+                        UnitTableSeeder::class,
+                        BadgeTableSeeder::class,
+                        GiftTableSeeder::class,
                     ]);
     }
 }

@@ -3,10 +3,10 @@
 namespace App\Modules\Gamification\Providers;
 
 use App\Core\Event\Entities\Event;
-use App\Modules\Gamification\Contract\GamificationEvent;
-use App\Modules\Gamification\Events\UnitAssignedToTheUser;
-use App\Modules\Gamification\Listeners\BadgeAssignment;
-use App\Modules\Gamification\Listeners\UnitAssignment;
+use App\Modules\Gamification\Shared\Contract\GamificationEvent;
+use App\Modules\Gamification\Unit\Events\UnitAssignedToTheUser;
+use App\Modules\Gamification\Badge\Listeners\BadgeAssignment;
+use App\Modules\Gamification\Unit\Listeners\UnitAssignment;
 use Exception;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider;
 use Illuminate\Support\Facades\Cache;

@@ -3,7 +3,7 @@
 namespace App\Modules\Support\Events;
 
 use App\Core\Access\Entities\Role;
-use App\Modules\Gamification\Contract\BaseGamificationEvent;
+use App\Modules\Gamification\Shared\Contract\BaseGamificationEvent;
 use App\Modules\Support\Entities\Reply;
 use App\Core\User\Entities\User;
 

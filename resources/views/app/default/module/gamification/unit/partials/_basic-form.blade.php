@@ -7,7 +7,7 @@
                         <label>نوع</label>
                         <select name="type" id="type">
                             <option value="">انتخاب کنید ...</option>
-                            @foreach(\App\Modules\Gamification\Enums\UnitType::cases() as $case)
+                            @foreach(\App\Modules\Gamification\Unit\Enums\UnitType::cases() as $case)
                                 <option value="{{ $case->value }}"
                                     {{ old('type') == $case->value || (isset($unit) && $unit->type == $case)  ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
                             @endforeach
