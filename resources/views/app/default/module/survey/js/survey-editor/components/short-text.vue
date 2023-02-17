@@ -93,6 +93,7 @@ export default {
     methods: {
         initialState() {
             return {
+                listIndex: null,
                 actionForm: 'create',
                 itemsCount: 0,
                 isShow: false,
@@ -110,7 +111,11 @@ export default {
             }
         },
         async store() {
-            this.$emit('store-item', this.fields, 'shortText');
+            if (this.actionForm === 'create') {
+                this.$emit('store-item', this.fields, 'shortText');
+            } else if (this.actionForm === 'edit') {
+                this.$emit('update-item', this.fields, this.listIndex, 'shortText');
+            }
         },
         counterItems() {
             this.itemsCount = this.$parent.$data.items.length;
@@ -120,6 +125,7 @@ export default {
         },
         assignEditFields(fields, itemsCount) {
             this.itemsCount = itemsCount;
+            this.listIndex = itemsCount;
             this.actionForm = 'edit';
             Object.assign(this.$data.fields, fields);
         }

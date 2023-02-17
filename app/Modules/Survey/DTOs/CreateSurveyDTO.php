@@ -24,21 +24,21 @@ class CreateSurveyDTO
 
     public static function fromRequest(array $data): self
     {
-        $newCreateSurveyDTO = new self();
-        $newCreateSurveyDTO->title = $data['title'];
-        $newCreateSurveyDTO->slug = $data['slug'];
-        $newCreateSurveyDTO->type = SurveyType::tryFrom($data['type'])->toInt() ?? null;
-        $newCreateSurveyDTO->status = SurveyStatus::tryFrom($data['status'])->value ?? null;
-        $newCreateSurveyDTO->content = $data['content'];
-        $newCreateSurveyDTO->banner = $data['banner'];
-        $newCreateSurveyDTO->allowed_roles = $data['allowed_roles'] ?? null;
-        $newCreateSurveyDTO->candidates = $data['candidates'] ?? null;
-        $newCreateSurveyDTO->max_recommendations = $data['max_recommendations'] ?? null;
-        $newCreateSurveyDTO->delay_show_candidate = $data['delay_show_candidate'] ?? null;
-        $newCreateSurveyDTO->quiz_success_percent = $data['quiz_success_percent'] ?? null;
-        $newCreateSurveyDTO->starts_at = Carbon::parse($data['starts_at']);
-        $newCreateSurveyDTO->ends_at = Carbon::parse($data['ends_at']);
-        return $newCreateSurveyDTO;
+        $createSurveyDTO = new self();
+        $createSurveyDTO->title = $data['title'];
+        $createSurveyDTO->slug = $data['slug'];
+        $createSurveyDTO->type = SurveyType::tryFrom($data['type'])->toInt() ?? null;
+        $createSurveyDTO->status = SurveyStatus::tryFrom($data['status'])->value ?? null;
+        $createSurveyDTO->content = $data['content'];
+        $createSurveyDTO->banner = $data['banner'];
+        $createSurveyDTO->allowed_roles = $data['allowed_roles'] ?? null;
+        $createSurveyDTO->candidates = $data['candidates'] ?? null;
+        $createSurveyDTO->max_recommendations = $data['max_recommendations'] ?? null;
+        $createSurveyDTO->delay_show_candidate = $data['delay_show_candidate'] ?? null;
+        $createSurveyDTO->quiz_success_percent = $data['quiz_success_percent'] ?? null;
+        $createSurveyDTO->starts_at = Carbon::parse($data['starts_at']);
+        $createSurveyDTO->ends_at = Carbon::parse($data['ends_at']);
+        return $createSurveyDTO;
     }
 
     public function getCreationData(): array

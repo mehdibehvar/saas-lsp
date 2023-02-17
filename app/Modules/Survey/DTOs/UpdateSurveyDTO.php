@@ -24,21 +24,21 @@ class UpdateSurveyDTO
 
     public static function fromRequest(array $data): self
     {
-        $newCreateSurveyDTO = new self();
-        $newCreateSurveyDTO->title = $data['title'];
-        $newCreateSurveyDTO->slug = $data['slug'];
-        //$newCreateSurveyDTO->type = SurveyType::tryFrom($data['type'])->toInt() ?? null;
-        $newCreateSurveyDTO->status = SurveyStatus::tryFrom($data['status'])->value ?? null;
-        $newCreateSurveyDTO->content = $data['content'];
-        $newCreateSurveyDTO->banner = $data['banner'];
-        $newCreateSurveyDTO->allowed_roles = $data['allowed_roles'] ?? null;
-        $newCreateSurveyDTO->candidates = $data['candidates'] ?? null;
-        $newCreateSurveyDTO->max_recommendations = $data['max_recommendations'] ?? null;
-        $newCreateSurveyDTO->delay_show_candidate = $data['delay_show_candidate'] ?? null;
-        $newCreateSurveyDTO->quiz_success_percent = $data['quiz_success_percent'] ?? null;
-        $newCreateSurveyDTO->starts_at = Carbon::parse($data['starts_at']);
-        $newCreateSurveyDTO->ends_at = Carbon::parse($data['ends_at']);
-        return $newCreateSurveyDTO;
+        $updateSurveyDTO = new self();
+        $updateSurveyDTO->title = $data['title'];
+        $updateSurveyDTO->slug = $data['slug'];
+        //$updateSurveyDTO->type = SurveyType::tryFrom($data['type'])->toInt() ?? null;
+        $updateSurveyDTO->status = SurveyStatus::tryFrom($data['status'])->value ?? null;
+        $updateSurveyDTO->content = $data['content'];
+        $updateSurveyDTO->banner = $data['banner'];
+        $updateSurveyDTO->allowed_roles = $data['allowed_roles'] ?? null;
+        $updateSurveyDTO->candidates = $data['candidates'] ?? null;
+        $updateSurveyDTO->max_recommendations = $data['max_recommendations'] ?? null;
+        $updateSurveyDTO->delay_show_candidate = $data['delay_show_candidate'] ?? null;
+        $updateSurveyDTO->quiz_success_percent = $data['quiz_success_percent'] ?? null;
+        $updateSurveyDTO->starts_at = Carbon::parse($data['starts_at']);
+        $updateSurveyDTO->ends_at = Carbon::parse($data['ends_at']);
+        return $updateSurveyDTO;
     }
 
     public function getUpdateData(): array

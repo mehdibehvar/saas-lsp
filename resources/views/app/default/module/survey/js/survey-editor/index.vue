@@ -107,16 +107,15 @@
             </div>
         </section>
     </section>
-    <cp-short-text ref="shortText" @store-item="storeItem"/>
-    <cp-long-text ref="longText" @store-item="storeItem"/>
-    <cp-multiple-choice ref="multipleChoice" @store-item="storeItem"/>
-    <cp-dropdown-list ref="dropdownList" @store-item="storeItem"/>
-    <cp-number ref="number" @store-item="storeItem"/>
-    <cp-email ref="email" @store-item="storeItem"/>
-    <cp-url ref="url" @store-item="storeItem"/>
-    <cp-rating ref="rating" @store-item="storeItem"/>
-    <cp-file ref="file" @store-item="storeItem"/>
-
+    <cp-short-text ref="shortText" @store-item="storeItem" @update-item="updateItem"/>
+    <cp-long-text ref="longText" @store-item="storeItem" @update-item="updateItem"/>
+    <cp-multiple-choice ref="multipleChoice" @store-item="storeItem" @update-item="updateItem"/>
+    <cp-dropdown-list ref="dropdownList" @store-item="storeItem" @update-item="updateItem"/>
+    <cp-number ref="number" @store-item="storeItem" @update-item="updateItem"/>
+    <cp-email ref="email" @store-item="storeItem" @update-item="updateItem"/>
+    <cp-url ref="url" @store-item="storeItem" @update-item="updateItem"/>
+    <cp-rating ref="rating" @store-item="storeItem" @update-item="updateItem"/>
+    <cp-file ref="file" @store-item="storeItem" @update-item="updateItem"/>
     <!--    <cp-payment ref="url" @store-item="storeItem"/>-->
 </template>
 
@@ -241,7 +240,6 @@ export default {
             self.isLoading = true;
             axios.post(`/survey/item/${this.surveyId}/add`, {...fields}).then(res => {
                 self.isLoading = false;
-                console.log(res.data.data.id);
                 toast.success(res.data.message);
                 fields.id = res.data.data.id;
                 self.items.push(fields);
@@ -265,8 +263,27 @@ export default {
             this.$refs[refName].assignEditFields(item, index);
             this.$refs[refName].isShow = true;
         },
-        updateItem() {
-
+        updateItem(fields, listIndex, refName) {
+            let self = this;
+            self.isLoading = true;
+            axios.post(`/survey/item/${this.surveyId}/update`, {...fields}).then(res => {
+                self.isLoading = false;
+                //toast.success(res.data.message);
+                //fields.id = res.data.data.id;
+                self.items[listIndex].title = fields.title;
+                self.closeModal(refName);
+            }, res => {
+                self.isLoading = false;
+                if (res.response.data.status === 422) {
+                    let messages = res.response.data.message;
+                    for (const index in messages) {
+                        console.log(messages[index]);
+                        toast.error(messages[index][0]);
+                    }
+                } else {
+                    toast.error('خطایی رخ داده است');
+                }
+            });
         },
         destroy(item, index) {
             let self = this;

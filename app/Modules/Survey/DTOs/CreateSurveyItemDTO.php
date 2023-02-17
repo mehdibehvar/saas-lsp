@@ -15,16 +15,16 @@ class CreateSurveyItemDTO
 
     public static function fromRequest(array $data): self
     {
-        $newCreateSurveyItemDTO = new self();
-        $newCreateSurveyItemDTO->title = $data['title'];
-        $newCreateSurveyItemDTO->type = $data['type'];
-        $newCreateSurveyItemDTO->description = $data['description'] ?? null;
-        $newCreateSurveyItemDTO->video = $data['video'] ?? null;
-        $newCreateSurveyItemDTO->score = $data['score'] ?? null;
-        $newCreateSurveyItemDTO->validation_rules = $data['validation_rules'] ?? null;
-        $newCreateSurveyItemDTO->payload = $data['payload'] ?? null;
-        $newCreateSurveyItemDTO->options = $data['options'] ?? null;
-        return $newCreateSurveyItemDTO;
+        $createSurveyItemDTO = new self();
+        $createSurveyItemDTO->title = $data['title'];
+        $createSurveyItemDTO->type = $data['type'];
+        $createSurveyItemDTO->description = $data['description'] ?? null;
+        $createSurveyItemDTO->video = $data['video'] ?? null;
+        $createSurveyItemDTO->score = $data['score'] ?? null;
+        $createSurveyItemDTO->validation_rules = $data['validation_rules'] ?? null;
+        $createSurveyItemDTO->payload = $data['payload'] ?? null;
+        $createSurveyItemDTO->options = $data['options'] ?? null;
+        return $createSurveyItemDTO;
     }
 
     public function getCreationData(): array

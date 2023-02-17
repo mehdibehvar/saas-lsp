@@ -4,11 +4,13 @@ namespace App\Modules\Survey\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Survey\DTOs\CreateSurveyItemDTO;
+use App\Modules\Survey\DTOs\UpdateSurveyItemDTO;
 use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Entities\SurveyItem;
 use App\Modules\Survey\Entities\SurveyOption;
 use App\Modules\Survey\Enums\SurveyItemType;
 use App\Modules\Survey\Validators\CreateSurveyItemValidator;
+use App\Modules\Survey\Validators\UpdateSurveyItemValidator;
 use App\Services\ResponseFactory\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -41,9 +43,18 @@ class SurveyItemController extends Controller
             }
         }
 
-        return JsonResponse::success('اطلاعات با موفقیت ذخیره شد', [
+        return JsonResponse::success('سوال با موفقیت ذخیره شد', [
             'id' => $surveyItem->id,
         ]);
+    }
+
+    public function update(Survey $survey, Request $request)
+    {
+        $item = $survey->items()->findOrFail($request->get('id'));
+        $updateSurveyItemValidator = UpdateSurveyItemValidator::validateOrFail($request->all());
+        $updateSurveyItemDTO = UpdateSurveyItemDTO::fromRequest($updateSurveyItemValidator->all());
+        $item->update($updateSurveyItemDTO->getUpdateData());
+        return JsonResponse::success('سوال با موفقیت ویرایش شد');
     }
 
     public function delete(Survey $survey, Request $request)

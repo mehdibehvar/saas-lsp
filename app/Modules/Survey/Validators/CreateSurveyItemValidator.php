@@ -22,15 +22,16 @@ class CreateSurveyItemValidator extends EntityValidator
             'validation_rules' => ['required', 'array'],
             'payload' => 'nullable|array',
         ];
-        if ($type == SurveyItemType::ShortText ||
-            $type == SurveyItemType::LongText ||
-            $type == SurveyItemType::Email ||
-            $type == SurveyItemType::Number ||
-            $type == SurveyItemType::Url
+        if ($type == SurveyItemType::ShortText->value ||
+            $type == SurveyItemType::LongText->value ||
+            $type == SurveyItemType::Email->value ||
+            $type == SurveyItemType::Number->value ||
+            $type == SurveyItemType::File->value ||
+            $type == SurveyItemType::Url->value
         ) {
             return $validation;
-        } else if ($type == SurveyItemType::MultipleChoice ||
-            $type == SurveyItemType::DropdownList
+        } else if ($type == SurveyItemType::MultipleChoice->value ||
+            $type == SurveyItemType::DropdownList->value
         ) {
             $custom = [
                 'options' => ['required', 'array'],

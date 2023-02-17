@@ -115,6 +115,8 @@ export default {
     methods: {
         initialState() {
             return {
+                listIndex: null,
+                actionForm: 'create',
                 itemsCount: 0,
                 isShow: false,
                 fields: {
@@ -144,7 +146,11 @@ export default {
             }
         },
         store() {
-            this.$emit('store-item', this.fields, 'dropdownList');
+            if (this.actionForm === 'create') {
+                this.$emit('store-item', this.fields, 'dropdownList');
+            } else if (this.actionForm === 'edit') {
+                this.$emit('update-item', this.fields, this.listIndex, 'dropdownList');
+            }
         },
         addOptions(index) {
             this.fields.options.splice(index + 1, 0, {
@@ -186,6 +192,7 @@ export default {
         },
         assignEditFields(fields, itemsCount) {
             this.itemsCount = itemsCount;
+            this.listIndex = itemsCount;
             this.actionForm = 'edit';
             Object.assign(this.$data.fields, fields);
         }
