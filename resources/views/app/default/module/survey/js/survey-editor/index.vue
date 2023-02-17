@@ -65,7 +65,7 @@
                         </button>
                     </div>
                     <div class="col-lg-6">
-                        <button class="w-100 justify-content-start" style="--border: white">
+                        <button @click="showModal('file')" class="w-100 justify-content-start" style="--border: white">
                             <i class="square me-neg-8 si-import-2-r" style="background: #f589af"></i>
                             آپلود فایل
                         </button>
@@ -115,6 +115,7 @@
     <cp-email ref="email" @store-item="storeItem"/>
     <cp-url ref="url" @store-item="storeItem"/>
     <cp-rating ref="rating" @store-item="storeItem"/>
+    <cp-file ref="file" @store-item="storeItem"/>
 
     <!--    <cp-payment ref="url" @store-item="storeItem"/>-->
 </template>
@@ -131,6 +132,7 @@ import email from "./components/email.vue";
 import url from "./components/url.vue";
 import dropdownList from "./components/dropdown-list.vue";
 import rating from "./components/rating.vue";
+import file from './components/file.vue';
 
 
 export default {
@@ -148,6 +150,7 @@ export default {
         'cp-email': email,
         'cp-url': url,
         'cp-rating': rating,
+        'cp-file': file,
         'v-loading': Loading,
         ConfirmDialog,
     },

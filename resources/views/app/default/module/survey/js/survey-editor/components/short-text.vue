@@ -1,5 +1,5 @@
 <template>
-    <Dialog v-model:visible="isShow" @hide="hide" :breakpoints="{'960px': '75vw', '640px': '90vw'}"
+    <Dialog v-model:visible="isShow" :breakpoints="{'960px': '75vw', '640px': '90vw'}"
             :style="{width: '100vw'}">
         <div class="card p-0">
             <div class="row flex-row px-0 mx-0">

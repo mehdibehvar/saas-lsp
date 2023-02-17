@@ -1,0 +1,126 @@
+<template>
+    <Dialog v-model:visible="isShow" :breakpoints="{'960px': '75vw', '640px': '90vw'}"
+            :style="{width: '100vw'}">
+        <div class="card p-0">
+            <div class="row flex-row px-0 mx-0">
+                <div class="col-lg-3 px-0">
+                    <div class="card survey-modal-sidebar pb-0">
+                        <div class="header sticky-top bg-white">
+                            <button class="justify-content-start ms-4">
+                                <i class="square me-neg-8 si-import-2-r" style="background: #f589af"></i>
+                                <span class="position-relative top-pos-2 me-1">{{ itemsCount + 1 }}</span>
+                            </button>
+                            آپلود فایل
+                            <i class="close si-cross-r"></i>
+                        </div>
+                        <div class="card-form bg-secondary-3">
+                            <div class="content">
+                                <label class="fs-14 fw-700">سوال</label>
+                                <input class="sm" v-model="fields.title" type="text">
+                            </div>
+                            <div class="content">
+                                <label class="fs-14 fw-700">توضیحات</label>
+                                <textarea style="height: 120px;resize: none" v-model="fields.description"
+                                          class="sm w-100"
+                                          cols="10"
+                                          rows="10"></textarea>
+                            </div>
+                            <div class="content">
+                                <label class="fs-14 fw-700">آدرس ویدیو</label>
+                                <input class="sm" v-model="fields.video" type="text" dir="ltr" placeholder="URL">
+                            </div>
+                        </div>
+                        <div class="card-form">
+                            <label>
+                                <span class="title">محدودیت حجم ( کیلوبایت )</span>
+                            </label>
+                            <div class="content">
+                                <div class="input-group max-w-fit">
+                                    <label class="min-w-fit">حداقل</label>
+                                    <input v-model="fields.validation_rules.min" type="number" class="ltr">
+                                </div>
+                                <div class="input-group max-w-fit">
+                                    <label class="min-w-fit">حداکثر</label>
+                                    <input v-model="fields.validation_rules.max" type="number" class="ltr">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-form">
+                            <label>
+                                <span class="title">پاسخ به سوال اجباری باشد</span>
+                                <input v-model="fields.validation_rules.is_required" type="checkbox" class="switch">
+                            </label>
+                        </div>
+                        <div class="header sticky-bottom bg-white">
+                            <button @click="isShow=false" class="btn-primary-light px-4 me-auto">انصراف</button>
+                            <button @click="store()" class="btn-primary px-4">ذخیره</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-9 bg-primary-7 px-0">
+                    <div class="row justify-content-center survey-modal-content">
+                        <div class="col-lg-5">
+                            <div class="survey-modal-content-forms">
+                                        <span class="t-title lg">
+                                            <span>{{ itemsCount + 1 }} - {{ fields.title }} </span>
+                                        </span>
+                                <div class="input">
+                                    <input type="text" disabled>
+                                </div>
+                                <p class="t-text md text-center">{{ fields.description }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </Dialog>
+</template>
+
+<script>
+import Dialog from "primevue/dialog";
+import Button from "primevue/button";
+
+export default {
+    components: {
+        'Dialog': Dialog,
+        'Button': Button,
+    },
+    data() {
+        return this.initialState();
+    },
+    methods: {
+        initialState() {
+            return {
+                itemsCount: 0,
+                isShow: false,
+                fields: {
+                    type: 9,
+                    title: "",
+                    description: "",
+                    video: "",
+                    validation_rules: {
+                        is_required: true,
+                        min: '0',
+                        max: '10240',
+                    }
+                }
+            }
+        },
+        async store() {
+            this.$emit('store-item', this.fields, 'file');
+        },
+        counterItems() {
+            this.itemsCount = this.$parent.$data.items.length;
+        },
+        forceRender() {
+            Object.assign(this.$data, this.initialState());
+        },
+    }
+}
+</script>
+
+<style scoped>
+
+</style>
