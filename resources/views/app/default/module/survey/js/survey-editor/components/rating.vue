@@ -32,7 +32,8 @@
                         <div class="card-form">
                             <label>
                                 <span class="title">تنظیم درجه</span>
-                                <input type="number" disabled v-model.number="fields.payload.number_of_stars" min="1" max="10"
+                                <input type="number" disabled v-model.number="fields.payload.number_of_stars" min="1"
+                                       max="10"
                                        class="sm text-center pt-2"
                                        style="width: 60px">
                             </label>
@@ -120,7 +121,7 @@ export default {
             }
         },
         async store() {
-            this.$emit('store-item', this.fields, 'number');
+            this.$emit('store-item', this.fields, 'rating');
         },
         counterItems() {
             this.itemsCount = this.$parent.$data.items.length;
