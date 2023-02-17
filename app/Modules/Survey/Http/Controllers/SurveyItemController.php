@@ -16,7 +16,7 @@ class SurveyItemController extends Controller
 {
     public function list(Survey $survey)
     {
-        $items = $survey->items()->get();
+        $items = $survey->items()->with('options')->get();
         return JsonResponse::success(msg: '', data: [
             'items' => $items
         ]);
@@ -41,7 +41,9 @@ class SurveyItemController extends Controller
             }
         }
 
-        return JsonResponse::success('اطلاعات با موفقیت ذخیره شد');
+        return JsonResponse::success('اطلاعات با موفقیت ذخیره شد', [
+            'id' => $surveyItem->id,
+        ]);
     }
 
     public function delete(Survey $survey, Request $request)

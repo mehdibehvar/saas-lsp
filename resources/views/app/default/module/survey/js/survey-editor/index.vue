@@ -241,7 +241,9 @@ export default {
             self.isLoading = true;
             axios.post(`/survey/item/${this.surveyId}/add`, {...fields}).then(res => {
                 self.isLoading = false;
+                console.log(res.data.data.id);
                 toast.success(res.data.message);
+                fields.id = res.data.data.id;
                 self.items.push(fields);
                 self.closeModal(refName);
             }, res => {
