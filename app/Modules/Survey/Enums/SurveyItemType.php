@@ -8,7 +8,7 @@ enum SurveyItemType: int
     case ShortText = 1;
     case LongText = 2;
     case MultipleChoice = 3;
-    case SelectionChoice = 4;
+    case DropdownList = 4;
     case Email = 5;
     case Number = 6;
     case Rating = 7;
@@ -23,7 +23,7 @@ enum SurveyItemType: int
             SurveyItemType::ShortText => 'متن کوتاه',
             SurveyItemType::LongText => 'متن طولانی',
             SurveyItemType::MultipleChoice => 'چند گزینه',
-            SurveyItemType::SelectionChoice => 'چک باکس',
+            SurveyItemType::DropdownList => 'لیست کشویی',
             SurveyItemType::Email => 'ایمیل',
             SurveyItemType::Number => 'شماره',
             SurveyItemType::Url => 'آدرس اینترنتی',

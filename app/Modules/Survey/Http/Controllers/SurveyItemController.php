@@ -30,7 +30,8 @@ class SurveyItemController extends Controller
         $surveyItem = new SurveyItem($createSurveyItemDTO->getCreationData());
         $survey->items()->save($surveyItem);
 
-        if ($surveyItem->type == SurveyItemType::MultipleChoice->value) {
+        if ($surveyItem->type == SurveyItemType::MultipleChoice->value ||
+            $surveyItem->type == SurveyItemType::DropdownList->value) {
             foreach ($createSurveyItemDTO->getOptions() as $option) {
                 $optionItem = new SurveyOption([
                     'survey_id' => $survey->id,

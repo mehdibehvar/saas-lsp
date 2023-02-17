@@ -22,10 +22,15 @@ class CreateSurveyItemValidator extends EntityValidator
             'validation_rules' => ['required', 'array']
         ];
         if ($type == SurveyItemType::ShortText ||
-            $type == SurveyItemType::LongText
+            $type == SurveyItemType::LongText ||
+            $type == SurveyItemType::Email ||
+            $type == SurveyItemType::Number ||
+            $type == SurveyItemType::Url
         ) {
             return $validation;
-        } else if ($type == SurveyItemType::MultipleChoice) {
+        } else if ($type == SurveyItemType::MultipleChoice ||
+            $type == SurveyItemType::DropdownList
+        ) {
             $custom = [
                 'options' => ['required', 'array'],
                 'options.*.title' => 'nullable|string',
@@ -35,6 +40,6 @@ class CreateSurveyItemValidator extends EntityValidator
             ];
             return array_merge($validation, $custom);
         }
-        return [];
+        return $validation;
     }
 }

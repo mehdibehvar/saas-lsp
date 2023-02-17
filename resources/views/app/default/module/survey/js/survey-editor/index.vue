@@ -32,7 +32,8 @@
                         </button>
                     </div>
                     <div class="col-lg-6">
-                        <button class="w-100 justify-content-start" style="--border: white">
+                        <button @click="showModal('dropdownList')" class="w-100 justify-content-start"
+                                style="--border: white">
                             <i class="square me-neg-8 si-email-r" style="background: #f589bf"></i>
                             لیست کشویی
                         </button>
@@ -108,9 +109,12 @@
     <cp-short-text ref="shortText" @store-item="storeItem"/>
     <cp-long-text ref="longText" @store-item="storeItem"/>
     <cp-multiple-choice ref="multipleChoice" @store-item="storeItem"/>
+    <cp-dropdown-list ref="dropdownList" @store-item="storeItem"/>
     <cp-number ref="number" @store-item="storeItem"/>
     <cp-email ref="email" @store-item="storeItem"/>
     <cp-url ref="url" @store-item="storeItem"/>
+
+    <!--    <cp-payment ref="url" @store-item="storeItem"/>-->
 </template>
 
 <script>
@@ -123,6 +127,7 @@ import multipleChoice from "./components/multiple-choice.vue";
 import number from "./components/number.vue";
 import email from "./components/email.vue";
 import url from "./components/url.vue";
+import dropdownList from "./components/dropdown-list.vue";
 
 
 export default {
@@ -135,9 +140,11 @@ export default {
         'cp-short-text': shortText,
         'cp-long-text': longText,
         'cp-multiple-choice': multipleChoice,
+        'cp-dropdown-list': dropdownList,
         'cp-number': number,
         'cp-email': email,
         'cp-url': url,
+
         'v-loading': Loading,
         ConfirmDialog,
     },
