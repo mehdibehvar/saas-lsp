@@ -3,15 +3,14 @@
 namespace App\Modules\Gamification\Providers;
 
 use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use App\Modules\Gamification\Shared\View\SectionRoleSelector;
 
 class GamificationServiceProvider extends ServiceProvider
 {
-    protected $moduleName = 'Gamification';
+    protected string $moduleName = 'Gamification';
 
-    protected $moduleNameLower = 'gamification';
+    protected string $moduleNameLower = 'gamification';
 
     public function boot()
     {

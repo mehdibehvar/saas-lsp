@@ -3,7 +3,7 @@
 namespace App\Modules\Gamification\Unit\Entities;
 
 use App\Core\Event\Entities\Event;
-use App\Modules\Gamification\Database\Factories\UserUnitFactory;
+use App\Modules\Gamification\Unit\Database\Factories\UserUnitFactory;
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Unit\Enums\UserUnitType;
 use Illuminate\Database\Eloquent\Model;

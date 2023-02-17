@@ -5,7 +5,6 @@ namespace App\Modules\Gamification\Unit\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Attachment\Entities\Attachment;
-use App\Modules\Gamification\Unit\Entities\UnitAssignmentCondition;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Modules\Gamification\Unit\Entities\Unit;

@@ -4,7 +4,6 @@ namespace App\Modules\Support\Events;
 
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Shared\Contract\BaseGamificationEvent;
-use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use App\Modules\Support\Entities\Topic;
 
 class TopicLiked extends BaseGamificationEvent
