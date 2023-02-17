@@ -19,7 +19,7 @@ class SurveyItemController extends Controller
 {
     public function list(Survey $survey)
     {
-        $items = $survey->items()->with('options')->get();
+        $items = $survey->items()->with('options')->orderByRaw('-ord DESC')->get();
         return JsonResponse::success(msg: '', data: [
             'items' => $items
         ]);
@@ -94,5 +94,16 @@ class SurveyItemController extends Controller
             ];
         }
         return [];
+    }
+
+    public function reorder(Survey $survey, Request $request)
+    {
+        $ids = $request->get('ids');
+        foreach ($ids as $sortOrder => $id) {
+            $surveyItem = SurveyItem::find($id);
+            $surveyItem->ord = $sortOrder;
+            $surveyItem->save();
+        }
+        return JsonResponse::success('مرتب سازی با موفقیت انجام شد');
     }
 }

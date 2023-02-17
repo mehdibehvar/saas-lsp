@@ -82,28 +82,30 @@
         <section>
             <div>
                 <ConfirmDialog></ConfirmDialog>
-                <template v-for="(item,index) in items">
-                    <div class="list-row sm">
-                        <div class="content hover-action">
-                            <div class="scrollable">
-                                <button class="justify-content-start ms-4" style="--border: white">
-                                    <i class="square me-neg-8"
-                                       :class="[item_details[item.type].icon]"
-                                       :style="{'background': item_details[item.type].color}"></i>
-                                    <span class="position-relative top-pos-2 me-1">{{ index + 1 }}</span>
-                                </button>
-                                <span class="title">{{ item.title }}</span>
-                            </div>
-                            <div class="ha-show row-icon btn-circle sm si-more-vert dropdown left"
-                                 data-jsc="dropdown">
-                                <div class="menu">
-                                    <a @click="edit(item,index,item.type)">ویرایش</a>
-                                    <a @click="destroy(item,index)">حذف</a>
+                <draggable :list="items" item-key="id" handle=".handle" tag="div"
+                           :component-data="{ as: 'transition-group' }" @sort="sortItems">
+                    <template #item="{element,index}">
+                        <div class="list-row sm">
+                            <div class="content hover-action">
+                                <div class="scrollable">
+                                    <button class="justify-content-start ms-4 handle" style="--border: white">
+                                        <i class="square me-neg-8"
+                                           :class="[item_details[element.type].icon]"
+                                           :style="{'background': item_details[element.type].color}"></i>
+                                        <span class="position-relative top-pos-2 me-1">{{ index + 1 }}</span>
+                                    </button>
+                                    <span class="title">{{ element.title }}</span>
+                                </div>
+                                <div class="ha-show row-icon btn-circle sm si-more-vert dropdown left"
+                                     data-jsc="dropdown">
+                                    <div class="menu">
+                                        <a @click="edit(element,index,element.type)">ویرایش</a> <a
+                                        @click="destroy(element,index)">حذف</a></div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </template>
+                    </template>
+                </draggable>
             </div>
         </section>
     </section>
@@ -132,6 +134,7 @@ import url from "./components/url.vue";
 import dropdownList from "./components/dropdown-list.vue";
 import rating from "./components/rating.vue";
 import file from './components/file.vue';
+import draggable from 'vuedraggable'
 
 
 export default {
@@ -151,6 +154,7 @@ export default {
         'cp-rating': rating,
         'cp-file': file,
         'v-loading': Loading,
+        draggable,
         ConfirmDialog,
     },
     data() {
@@ -306,6 +310,16 @@ export default {
                         toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                     });
                 },
+            });
+        },
+        sortItems(evt) {
+            let ids = this.items.map(item => item.id);
+            axios.post(`/survey/item/${this.surveyId}/reorder`, {
+                ids: ids
+            }).then(res => {
+
+            }, res => {
+                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             });
         }
     }
