@@ -11,6 +11,7 @@ class CreateSurveyItemDTO
     private ?float $score;
     private ?array $validation_rules;
     private ?array $payload;
+    private ?array $options;
 
     public static function fromRequest(array $data): self
     {
@@ -22,6 +23,7 @@ class CreateSurveyItemDTO
         $newCreateSurveyItemDTO->score = $data['score'] ?? null;
         $newCreateSurveyItemDTO->validation_rules = $data['validation_rules'] ?? null;
         $newCreateSurveyItemDTO->payload = $data['payload'] ?? null;
+        $newCreateSurveyItemDTO->options = $data['options'] ?? null;
         return $newCreateSurveyItemDTO;
     }
 
@@ -35,6 +37,7 @@ class CreateSurveyItemDTO
             'score' => $this->getScore(),
             'validation_rules' => $this->getValidationRules(),
             'payload' => $this->getPayload(),
+            'options' => $this->getOptions(),
         ];
     }
 
@@ -92,5 +95,13 @@ class CreateSurveyItemDTO
     public function getPayload(): ?array
     {
         return $this->payload;
+    }
+
+    /**
+     * @return array|null
+     */
+    public function getOptions(): ?array
+    {
+        return $this->options;
     }
 }

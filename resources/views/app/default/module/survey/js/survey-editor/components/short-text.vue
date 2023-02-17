@@ -93,6 +93,7 @@ export default {
     methods: {
         initialState() {
             return {
+                actionForm: 'create',
                 itemsCount: 0,
                 isShow: false,
                 fields: {
@@ -102,8 +103,8 @@ export default {
                     video: "",
                     validation_rules: {
                         is_required: true,
-                        min: '',
-                        max: '',
+                        min: '1',
+                        max: '120',
                     }
                 }
             }
@@ -117,6 +118,11 @@ export default {
         forceRender() {
             Object.assign(this.$data, this.initialState());
         },
+        assignEditFields(fields, itemsCount) {
+            this.itemsCount = itemsCount;
+            this.actionForm = 'edit';
+            Object.assign(this.$data.fields, fields);
+        }
     }
 }
 </script>

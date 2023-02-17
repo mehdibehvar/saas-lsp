@@ -11,61 +11,61 @@
             <div class="content bg-transparent">
                 <div class="row" style="--bs-gutter-x: 12px !important;gap: 12px 0 !important;">
                     <div class="col-lg-6">
-                        <button @click="showModal('shortText')" class="w-100 justify-content-start"
+                        <button @click="create('shortText')" class="w-100 justify-content-start"
                                 style="--border: white">
                             <i class="square me-neg-8 si-chart-bar-r" style="background: #89f5e1"></i>
                             متنی پاسخ کوتاه
                         </button>
                     </div>
                     <div class="col-lg-6">
-                        <button @click="showModal('longText')" class="w-100 justify-content-start"
+                        <button @click="create('longText')" class="w-100 justify-content-start"
                                 style="--border: white">
                             <i class="square me-neg-8 si-chart-bar-r" style="background: #90f589"></i>
                             متنی پاسخ بلند
                         </button>
                     </div>
                     <div class="col-lg-6">
-                        <button @click="showModal('multipleChoice')" class="w-100 justify-content-start"
+                        <button @click="create('multipleChoice')" class="w-100 justify-content-start"
                                 style="--border: white">
                             <i class="square me-neg-8 si-list-unordered-2-r" style="background: #eef589"></i>
                             چند‌گزینه‌ای
                         </button>
                     </div>
                     <div class="col-lg-6">
-                        <button @click="showModal('dropdownList')" class="w-100 justify-content-start"
+                        <button @click="create('dropdownList')" class="w-100 justify-content-start"
                                 style="--border: white">
                             <i class="square me-neg-8 si-email-r" style="background: #f589bf"></i>
                             لیست کشویی
                         </button>
                     </div>
                     <div class="col-lg-6">
-                        <button @click="showModal('number')" class="w-100 justify-content-start"
+                        <button @click="create('number')" class="w-100 justify-content-start"
                                 style="--border: white">
                             <i class="square me-neg-8 si-hashtag-r" style="background: #8d89f5"></i>
                             عدد
                         </button>
                     </div>
                     <div class="col-lg-6">
-                        <button @click="showModal('email')" class="w-100 justify-content-start" style="--border: white">
+                        <button @click="create('email')" class="w-100 justify-content-start" style="--border: white">
                             <i class="square me-neg-8 si-at-r" style="background: #89f5bf"></i>
                             ایمیل
                         </button>
                     </div>
                     <div class="col-lg-6">
-                        <button @click="showModal('rating')" class="w-100 justify-content-start"
+                        <button @click="create('rating')" class="w-100 justify-content-start"
                                 style="--border: white">
                             <i class="square me-neg-8 si-star-r" style="background: #f5e789"></i>
                             درجه‌بندی
                         </button>
                     </div>
                     <div class="col-lg-6">
-                        <button @click="showModal('url')" class="w-100 justify-content-start" style="--border: white">
+                        <button @click="create('url')" class="w-100 justify-content-start" style="--border: white">
                             <i class="square me-neg-8 si-paperclip-r" style="background: #f5af89"></i>
                             لینک/وب‌سایت
                         </button>
                     </div>
                     <div class="col-lg-6">
-                        <button @click="showModal('file')" class="w-100 justify-content-start" style="--border: white">
+                        <button @click="create('file')" class="w-100 justify-content-start" style="--border: white">
                             <i class="square me-neg-8 si-import-2-r" style="background: #f589af"></i>
                             آپلود فایل
                         </button>
@@ -88,8 +88,8 @@
                             <div class="scrollable">
                                 <button class="justify-content-start ms-4" style="--border: white">
                                     <i class="square me-neg-8"
-                                       :class="[item_icons[item.type].icon]"
-                                       :style="{'background': item_icons[item.type].color}"></i>
+                                       :class="[item_details[item.type].icon]"
+                                       :style="{'background': item_details[item.type].color}"></i>
                                     <span class="position-relative top-pos-2 me-1">{{ index + 1 }}</span>
                                 </button>
                                 <span class="title">{{ item.title }}</span>
@@ -97,7 +97,7 @@
                             <div class="ha-show row-icon btn-circle sm si-more-vert dropdown left"
                                  data-jsc="dropdown">
                                 <div class="menu">
-                                    <a href="/">تکرار</a>
+                                    <a @click="edit(item,index,item.type)">ویرایش</a>
                                     <a @click="destroy(item,index)">حذف</a>
                                 </div>
                             </div>
@@ -158,46 +158,56 @@ export default {
         return {
             isLoading: false,
             items: [],
-            item_icons: {
+            item_details: {
                 '1': {
                     icon: 'si-chart-bar-r',
                     color: '#89f5e1',
+                    ref: 'shortText'
                 },
                 '2': {
                     icon: 'si-chart-bar-r',
                     color: '#90f589',
+                    ref: 'longText',
                 },
                 '3': {
                     icon: 'si-list-unordered-2-r',
                     color: '#eef589',
+                    ref: 'multipleChoice',
                 },
                 '4': {
                     icon: 'si-email-r',
                     color: '#f589bf',
+                    ref: 'dropdownList',
                 },
                 '5': {
                     icon: 'si-at-r',
                     color: '#89f5bf',
+                    ref: 'email',
                 },
                 '6': {
                     icon: 'si-hashtag-r',
                     color: '#8d89f5',
+                    ref: 'number',
                 },
                 '7': {
                     icon: 'si-star-r',
                     color: '#f5e789',
+                    ref: 'rating',
                 },
                 '8': {
                     icon: 'si-paperclip-r',
                     color: '#f5af89',
+                    ref: 'url',
                 },
                 '9': {
                     icon: 'si-import-2-r',
                     color: '#f589af',
+                    ref: 'file'
                 },
                 '10': {
                     icon: 'si-credit-card-r',
                     color: '#89c8f5',
+                    ref: 'payment',
                 },
             }
 
@@ -218,7 +228,7 @@ export default {
         });
     },
     methods: {
-        showModal(refName) {
+        create(refName) {
             this.$refs[refName].forceRender();
             this.$refs[refName].counterItems();
             this.$refs[refName].isShow = true;
@@ -247,10 +257,13 @@ export default {
                 }
             });
         },
-        edit() {
-
+        edit(item, index, type) {
+            let refName = this.item_details[type].ref;
+            this.$refs[refName].forceRender();
+            this.$refs[refName].assignEditFields(item, index);
+            this.$refs[refName].isShow = true;
         },
-        update() {
+        updateItem() {
 
         },
         destroy(item, index) {

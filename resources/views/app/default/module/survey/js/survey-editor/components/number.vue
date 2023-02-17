@@ -115,6 +115,11 @@ export default {
         forceRender() {
             Object.assign(this.$data, this.initialState());
         },
+        assignEditFields(fields, itemsCount) {
+            this.itemsCount = itemsCount;
+            this.actionForm = 'edit';
+            Object.assign(this.$data.fields, fields);
+        }
     }
 }
 </script>
