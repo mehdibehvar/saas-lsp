@@ -106,7 +106,7 @@ export default {
                 isShow: false,
                 rating: 1,
                 fields: {
-                    type: 6,
+                    type: 7,
                     title: "",
                     description: "",
                     video: "",
