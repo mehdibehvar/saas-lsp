@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Gamification\Http\Controllers;
+namespace App\Modules\Gamification\Unit\Http\Controllers;
 
 use App\Core\Event\Entities\Event;
 use App\Core\General\Services\ResponseFactory\JsonResponse;

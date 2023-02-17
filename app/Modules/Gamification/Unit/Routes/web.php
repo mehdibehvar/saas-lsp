@@ -1,6 +1,6 @@
 <?php
 
-use App\Modules\Gamification\Http\Controllers\UnitAssignmentConditionsController;
+use App\Modules\Gamification\Unit\Http\Controllers\UnitAssignmentConditionsController;
 use Illuminate\Support\Facades\Route;
 use App\Modules\Gamification\Unit\Http\Controllers\UnitController;
 
