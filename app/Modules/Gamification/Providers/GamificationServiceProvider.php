@@ -29,8 +29,8 @@ class GamificationServiceProvider extends ServiceProvider
         Blade::component('section-role-selector', SectionRoleSelector::class);
 
         $this->registerTranslations();
-        $this->registerConfig();
-//        $this->registerViews();
+        //$this->registerConfig();
+        //$this->registerViews();
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
     }
 
