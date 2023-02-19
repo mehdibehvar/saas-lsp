@@ -29,15 +29,3 @@ Route::prefix('lms')->group(function () {
         return app_view('module.lms.setting');
     })->name('lms-setting');
 });
-
-Route::prefix('lms/career-path')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.lms.career-path.list');
-    })->name('lms.career.path.list');
-    Route::get('add', function () {
-        return app_view('module.lms.career-path.add-form');
-    })->name('lms.career.path.add');
-    Route::get('{id}/edit', function () {
-        return app_view('module.lms.career-path.add-form');
-    })->name('lms.career.path.edit');
-});

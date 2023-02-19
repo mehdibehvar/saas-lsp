@@ -17,16 +17,16 @@ return new class extends Migration {
             $table->string('slug');
             $table->string('name_fa');
             $table->string('name_en');
-            $table->text('description');
+            $table->text('description')->nullable();
             $table->boolean('is_template');
 
             $table->unsignedBigInteger('user_id')->nullable();
             $table->foreign('user_id')->on('users')->references('id')->onDelete('cascade');
 
-            $table->unsignedBigInteger('parent_id');
-            $table->json('notes');
+            $table->unsignedBigInteger('parent_id')->nullable();
+            $table->json('notes')->nullable();
             $table->unsignedSmallInteger('days_to_complete');
-            $table->json('meta');
+            $table->json('meta')->nullable();
 
             $table->unsignedBigInteger('created_by');
             $table->foreign('created_by')->on('users')->references('id')->onDelete('cascade');

@@ -580,7 +580,7 @@ if (! function_exists('routes')) {
             ],
             "آموزش" => [
                 ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms.product.list')],
-                ["icon" => "si-layers-r", "title" => "مسیر شغلی", "url" => route('lms.career.path.list')],
+                ["icon" => "si-layers-r", "title" => "مسیر شغلی", "url" => route('lms.career-path.list')],
                 ["icon" => "si-users-r", "title" => "دانشجویان", "url" => route('lms.enrollment.list')],
                 ["icon" => "", "title" => "تمرینات", "url" => route('lms.kata.list')],
                 ["icon" => "", "title" => "آزمون ها", "url" => route('lms.quiz.list')],

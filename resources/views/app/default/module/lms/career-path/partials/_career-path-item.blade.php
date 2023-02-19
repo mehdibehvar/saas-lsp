@@ -3,8 +3,8 @@
         <div class="scrollable">
             <i class="icon {{ FAKER('course_icon') }}" style="color: {{ COLOR_MAKER() }}"></i>
             <div class="list-col lg">
-                <span class="title">{{ FAKER('career-path-fa') }}</span>
-                <small class="subtitle">{{ FAKER('career-path-en') }}</small>
+                <span class="title">{{ $careerPath->name_fa }}</span>
+                <small class="subtitle">{{ $careerPath->name_en }}</small>
             </div>
             {!! rand(1,100) % 2 == 0 ? '<div class="separator si-layers-r text-success" title="این یک تمپلیت است"></div>' : '<div class="separator si-layers-r"></div>' !!}
             <div class="list-col sm">
@@ -39,7 +39,7 @@
                 </span>
             </div>
         </div>
-        <a target="_blank" href="{{ route('lms.career.path.edit', rand(1,100)) }}"
+        <a target="_blank" href="{{ route('lms.career-path.edit', $careerPath->id) }}"
            class="row-icon btn-circle sm si-edit-3"></a>
     </div>
 </div>

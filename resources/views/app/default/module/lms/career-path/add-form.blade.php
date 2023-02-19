@@ -11,38 +11,50 @@
                     </div>
                 </div>
             </div>
-            <form class="content padding ajax-form" method="post" action="http://localhost:8080/app/product/save">
+            <form class="content padding ajax-form" method="post" action="{{ route('lms.career-path.save')}}" data-jsc="ajax-form">
+                @csrf
+                <input type="hidden" name="career_path_id" value="{{ $careerPath->id ?? '' }}">
+
                 <div class="row justify-content-center">
                     <div class="col-lg-10 padding-y">
                         <div class="row align-items-center">
                             <div class="col-xl-4 col-md-6">
                                 <div class="input-group">
                                     <label>نام فارسی</label>
-                                    <input type="text" name="name_fa">
+                                    <input type="text" name="name_fa" value="{{ $careerPath->name_fa ?? '' }}">
                                 </div>
                             </div>
                             <div class="col-xl-4 col-md-6">
                                 <div class="input-group ltr">
                                     <label>English name</label>
-                                    <input type="text" name="name_en">
+                                    <input type="text" name="name_en" value="{{ $careerPath->name_en  ?? ''}}">
                                 </div>
                             </div>
                             <div class="col-xl-4 col-md-6">
                                 <div class="input-group ltr">
                                     <label>Slug</label>
-                                    <input type="text" name="slug">
+                                    <input type="text" name="slug" value="{{ $careerPath->slug ?? '' }}">
                                 </div>
                             </div>
                             <div class="col-xl-4 col-md-6">
                                 <div class="input-group">
                                     <label>کاربر</label>
-                                    <select name="user_id" id="" class="select-js-user"></select>
+                                    <select name="user_id" id="" class="select-js-user">
+                                        @foreach($users as $user)
+                                            <option value="{{ $user->id }}">{{ $user->real_name }}</option>
+                                        @endforeach
+                                    </select>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-md-6">
                                 <div class="input-group">
                                     <label>والد</label>
-                                    <select name="parent_id" id="" class="select-js-parent"></select>
+                                    <select name="parent_id" id="" class="select-js-parent">
+                                        @foreach($careerPaths as $careerPath)
+                                            <option
+                                                value="{{ $careerPath->id }}">{{ $careerPath->name_fa }}</option>
+                                        @endforeach
+                                    </select>
                                 </div>
                             </div>
                             <div class="col-xl-4 col-md-6">
@@ -53,13 +65,16 @@
                             </div>
                             <div class="col-sm-6">
                                 <label>
-                                    <input type="checkbox" class="switch" name="is_template">
+                                    <input type="checkbox" class="switch"
+                                           name="is_template" {{ isset($careerPath)  ? ($careerPath->is_template ? 'checked' : '') : ''  }}>
                                     یک تمپلیت است
                                 </label>
                             </div>
                             <div class="col-sm-6">
-                                <button type="submit" class="btn-primary px-5 w-100 w-sm-fit float-start">ذخیره</button>
+                                <button type="submit" class="btn-primary px-5 w-100 w-sm-fit float-start">ذخیره
+                                </button>
                             </div>
+
                             <div class="col-12">
                                 <div class="line-separator">مسیر شغلی</div>
                             </div>
@@ -264,7 +279,9 @@
                                 <div class="list-row">
                                     <div class="content">
                                         <div class="scrollable">
-                                            <img class="avatar lg" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}" alt="">
+                                            <img class="avatar lg"
+                                                 src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
+                                                 alt="">
                                             <div class="list-col">
                                                 <span class="title">{{ FAKER('full_name') }}</span>
                                                 <small class="subtitle">
@@ -274,18 +291,24 @@
                                             <div class="separator si-mic"></div>
                                             <div class="list-col">
                                                 <span class="title">
-                                                    <audio controls=""><source src="https://up.7learn.com/m/c/1-Is-there-a-special-prerequisite-for-learning-Flutter-programming-gpe.mp3" type="audio/mpeg"></audio>
+                                                    <audio controls=""><source
+                                                            src="https://up.7learn.com/m/c/1-Is-there-a-special-prerequisite-for-learning-Flutter-programming-gpe.mp3"
+                                                            type="audio/mpeg"></audio>
                                                 </span>
                                             </div>
                                         </div>
-                                        <a target="_blank" href="{{ route('lms.product.edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
-                                        <a target="_blank" href="{{ route('lms.product.editor', rand(1,100)) }}" class="row-icon btn-circle sm si-trash"></a>
+                                        <a target="_blank" href="{{ route('lms.product.edit', rand(1,100)) }}"
+                                           class="row-icon btn-circle sm si-edit-3"></a>
+                                        <a target="_blank" href="{{ route('lms.product.editor', rand(1,100)) }}"
+                                           class="row-icon btn-circle sm si-trash"></a>
                                     </div>
                                 </div>
                                 <div class="list-row">
                                     <div class="content">
                                         <div class="scrollable">
-                                            <img class="avatar lg" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}" alt="">
+                                            <img class="avatar lg"
+                                                 src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
+                                                 alt="">
                                             <div class="list-col">
                                                 <span class="title">{{ FAKER('full_name') }}</span>
                                                 <small class="subtitle">
@@ -297,17 +320,23 @@
                                                 <span class="title">{{ FAKER('comment') }}</span>
                                             </div>
                                         </div>
-                                        <a target="_blank" href="{{ route('lms.product.edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
-                                        <a target="_blank" href="{{ route('lms.product.editor', rand(1,100)) }}" class="row-icon btn-circle sm si-trash"></a>
+                                        <a target="_blank" href="{{ route('lms.product.edit', rand(1,100)) }}"
+                                           class="row-icon btn-circle sm si-edit-3"></a>
+                                        <a target="_blank" href="{{ route('lms.product.editor', rand(1,100)) }}"
+                                           class="row-icon btn-circle sm si-trash"></a>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-12 mt-4">
-                                <button type="submit" class="btn-primary px-5 w-100 w-sm-fit float-start">ذخیره مسیر شغلی
+                                <button type="submit" class="btn-primary px-5 w-100 w-sm-fit float-start">ذخیره مسیر
+                                    شغلی
                                     <i class="si-arrow-left-r"></i>
                                 </button>
                             </div>
                         </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="ajax-response"></div>
                     </div>
                 </div>
             </form>
