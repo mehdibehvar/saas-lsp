@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Survey\Providers;
+namespace App\Modules\Survey\Providers;
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
@@ -12,7 +12,7 @@ class RouteServiceProvider extends ServiceProvider
      *
      * @var string
      */
-    protected $moduleNamespace = 'modules\Survey\Http\Controllers';
+    protected $moduleNamespace = 'Modules\Survey\Http\Controllers';
 
     /**
      * Called before routes are registered.

@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Survey\Providers;
+namespace App\Modules\Survey\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
