@@ -50,7 +50,7 @@
                 </div>
                 <div class="col-sm-8 col-12">
                     <label>
-                        <input class="switch" type="checkbox" name="is_active" {{ $badge->is_active ? 'checked' : '' }}>
+                        <input class="switch" type="checkbox" name="is_active" {{ isset($badge) && $badge->is_active ? 'checked' : '' }}>
                         وضعیت فعال / غیرفعال باشد
                     </label>
                 </div>

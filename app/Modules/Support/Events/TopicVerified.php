@@ -3,15 +3,12 @@
 namespace App\Modules\Support\Events;
 
 use App\Core\Access\Entities\Role;
-use App\Modules\Gamification\Contract\GamificationEvent;
-use Illuminate\Queue\SerializesModels;
+use App\Modules\Gamification\Contract\BaseGamificationEvent;
 use App\Modules\Support\Entities\Reply;
 use App\Core\User\Entities\User;
 
-class TopicVerified implements GamificationEvent
+class TopicVerified extends BaseGamificationEvent
 {
-    use SerializesModels;
-
     public function __construct(public Reply $reply, public User $replier)
     {
     }
@@ -32,18 +29,18 @@ class TopicVerified implements GamificationEvent
             'solved_in_max_minutes' => [
                 'label' => 'حداکثر در X دقیقه حل شده باشد',
                 'input_type' => 'number',
-                'callback' => function (self $event, $maxMinutes) {
-                    return $event->reply->replied_at <= $event->reply->topic->created_at->addHours($maxMinutes);
+                'callback' => function (self $event, array $conditions) {
+                    return $event->reply->replied_at <= $event->reply->topic->created_at->addHours($conditions['solved_in_max_minutes']);
                 },
             ],
             'role' => [
                 'label' => 'برای نقش کاربری خاص',
                 'input_type' => 'select',
                 'choices' => Role::query()->pluck('name_fa', 'name_en')->toArray(),
-                'callback' => function (self $event, $role) {
-                    return in_array($role, $event->user->roles);
+                'callback' => function (self $event, array $conditions) {
+                    return in_array($conditions['role'], $event->user->roles);
                 },
-            ]
+            ],
         ];
     }
 }

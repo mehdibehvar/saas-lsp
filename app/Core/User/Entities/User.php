@@ -65,7 +65,7 @@ use Product;
  */
 class User extends Authenticatable
 {
-    use HasFactory, HasApiTokens, HasFactory, Notifiable;
+    use HasFactory, HasApiTokens, Notifiable;
 
     public const SYSTEM_ID = 7;
     public $timestamps = false;
@@ -218,9 +218,26 @@ class User extends Authenticatable
         return $this->getMetaAsArray()['email_verified'] ?? false;
     }
 
-    public function hasRole(string|array $role): bool
+
+    public function hasRole(string|array $role, $operator = 'or'): bool
     {
-        return in_array($role, $this->roles);
+        if ($operator == 'or') {
+            foreach ((array) $role as $roleItem) {
+                if (in_array($roleItem, $this->roles)) {
+                    return true;
+                }
+            }
+
+            return false;
+        } else if ($operator == 'and') {
+            foreach ((array) $role as $roleItem) {
+                if (! in_array($roleItem, $this->roles)) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
     }
 
     public function verifyEmail()

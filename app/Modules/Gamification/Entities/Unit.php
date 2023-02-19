@@ -2,9 +2,11 @@
 
 namespace App\Modules\Gamification\Entities;
 
+use App\Core\User\Entities\User;
 use App\Modules\Gamification\Database\factories\UnitFactory;
 use App\Modules\Gamification\Enums\UnitType;
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Modules\Gamification\Enums\UserUnitType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -51,6 +53,32 @@ class Unit extends Model
     protected static function newFactory()
     {
         return UnitFactory::new();
+    }
+
+    public static function getSumEarnUnits(User $user, $unitId): int
+    {
+        return UserUnit::query()
+            ->where('type', '=', UserUnitType::EARN->value)
+            ->where('to_id', '=', $user->getKey())
+            ->where('unit_id', '=', $unitId)
+            ->sum('count');
+    }
+
+    public static function getSumSpentUnits(User $user, $unitId): int
+    {
+        return UserUnit::query()
+            ->where('type', '=', UserUnitType::SPENT->value)
+            ->where('to_id', '=', $user->getKey())
+            ->where('unit_id', '=', $unitId)
+            ->sum('count');
+    }
+
+    public static function getSumAvailableUnits(User $user, $unitId): int
+    {
+        $earnUserUnits = self::getSumEarnUnits($user, $unitId);
+        $spentUserUnits = self::getSumSpentUnits($user, $unitId);
+
+        return $earnUserUnits - $spentUserUnits;
     }
 
     public function canConvert(): bool

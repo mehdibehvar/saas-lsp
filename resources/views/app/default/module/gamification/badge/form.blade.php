@@ -1,5 +1,5 @@
 @extends('app.default.layout.base')
-@php($title = isset($gift) ? 'افزودن نشان' : 'ویرایش '.$badge->name_fa)
+@php($title = isset($badge) ? ('ویرایش '.$badge->name_fa) : 'افزودن نشان')
 @section('title', $title)
 @section('breadcrumb')
     @component('AppComponent::breadcrumbs')

@@ -14,6 +14,7 @@ use App\Modules\Gamification\Database\factories\UnitAssignmentConditionFactory;
  * @property int $event_id
  * @property string $user_id_column
  * @property int $count
+ * @property int $priority
  *
  * @property json $condition
  *
