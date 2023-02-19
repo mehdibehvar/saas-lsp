@@ -1,12 +1,12 @@
 <?php
 
-namespace Modules\Support\Listeners;
+namespace App\Modules\Support\Listeners;
 
-use Modules\Support\Events\TopicReplied;
+use App\Modules\Support\Events\ReplyCreated;
 
 final class MarkTopicAsReplied
 {
-    public static function handle(TopicReplied $event): void
+    public static function handle(ReplyCreated $event): void
     {
         $reply = $event->reply;
 

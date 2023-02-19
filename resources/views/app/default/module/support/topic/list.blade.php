@@ -1,5 +1,10 @@
 @extends('app.default.layout.base')
 @section('title', 'پشتیبانی')
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', ['تاپیک های پشتیبانی'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>
@@ -22,15 +27,15 @@
                 <div class="col-lg-7 col-sm-9 col-8 ltr filter-content">
                     <a href="{{ route('support.topic.list', array_merge(request()->query(), ['me' => 1])) }}"
                        class="btn-circle m-0 sm si-user" title="تاپیک‌های ایجاد شده توسط من"></a>
-                    <a href="{{ route('support.topic.list', array_merge(request()->query(), ['status' => \Modules\Support\Enums\TopicStatus::RESOLVED->value])) }}"
+                    <a href="{{ route('support.topic.list', array_merge(request()->query(), ['status' => \App\Modules\Support\Enums\TopicStatus::RESOLVED->value])) }}"
                        class="btn-circle m-0 sm si-check-circle text-success" title="حل شده"></a>
-                    <a href="{{ route('support.topic.list', array_merge(request()->query(), ['status' => \Modules\Support\Enums\TopicStatus::CLOSED->value])) }}"
+                    <a href="{{ route('support.topic.list', array_merge(request()->query(), ['status' => \App\Modules\Support\Enums\TopicStatus::CLOSED->value])) }}"
                        class="btn-circle m-0 sm si-folder text-danger" title="بسته شده"></a>
-                    <a href="{{ route('support.topic.list', array_merge(request()->query(), ['status' => \Modules\Support\Enums\TopicStatus::OWNER_REPLIED->value])) }}"
+                    <a href="{{ route('support.topic.list', array_merge(request()->query(), ['status' => \App\Modules\Support\Enums\TopicStatus::OWNER_REPLIED->value])) }}"
                        class="btn-circle m-0 sm si-timer text-warning" title="پاسخ سوال‌کننده"></a>
-                    <a href="{{ route('support.topic.list', array_merge(request()->query(), ['status' => \Modules\Support\Enums\TopicStatus::OTHERS_REPLIED->value])) }}"
+                    <a href="{{ route('support.topic.list', array_merge(request()->query(), ['status' => \App\Modules\Support\Enums\TopicStatus::OTHERS_REPLIED->value])) }}"
                        class="btn-circle m-0 sm si-email text-primary" title="پاسخ داده‌شده"></a>
-                    <a href="{{ route('support.topic.list', array_merge(request()->query(), ['status' => \Modules\Support\Enums\TopicStatus::OPENED->value])) }}"
+                    <a href="{{ route('support.topic.list', array_merge(request()->query(), ['status' => \App\Modules\Support\Enums\TopicStatus::OPENED->value])) }}"
                        class="btn-circle m-0 sm si-folder-open" title="باز شده"></a>
                 </div>
             </div>
@@ -38,6 +43,11 @@
                 @foreach($topics as $topic)
                     @relativeInclude('partials._topic-item')
                 @endforeach
+                <div class="row row-fix-m">
+                    <div class="col-12 pt-4">
+                        {{ $topics->appends(request()->all())->links('AppComponent::pagination') }}
+                    </div>
+                </div>
             </div>
         </section>
     </div>

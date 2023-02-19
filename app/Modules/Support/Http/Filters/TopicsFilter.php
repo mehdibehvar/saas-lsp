@@ -1,11 +1,11 @@
 <?php
 
-namespace Modules\Support\Http\Filters;
+namespace App\Modules\Support\Http\Filters;
 
-use Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\Support\Entities\Topic;
-use Modules\Support\Enums\TopicStatus;
+use App\Modules\Support\Entities\Topic;
+use App\Modules\Support\Enums\TopicStatus;
 
 class TopicsFilter extends EntityFilter
 {
@@ -39,7 +39,7 @@ class TopicsFilter extends EntityFilter
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $searchKey = str_replace(' ', '%', $searchKey);
             $query->where('title', 'LIKE', "%$searchKey%")
-                ->where('content', 'LIKE', "%$searchKey%");
+                ->orWhere('content', 'LIKE', "%$searchKey%");
         });
 
         return $this;
@@ -97,13 +97,6 @@ class TopicsFilter extends EntityFilter
     public function orderByStudents(): self
     {
         $this->query->orderByRaw(self::RAW_ORDERBY_STUDENTS);
-
-        return $this;
-    }
-
-    public function orderBy($column, $direction)
-    {
-        $this->query->orderBy($column, $direction);
 
         return $this;
     }

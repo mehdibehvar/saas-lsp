@@ -1,8 +1,8 @@
 <?php
 
-namespace Modules\Support\Validators;
+namespace App\Modules\Support\Validators;
 
-use Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class ReplyValidator extends EntityValidator
 {

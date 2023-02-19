@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\BPM\Listeners;
+namespace App\Modules\BPM\Listeners;
 
-use Modules\BPM\Entities\Task;
-use Modules\BPM\Enums\WorkflowStateEventType;
+use App\Modules\BPM\Entities\Task;
+use App\Modules\BPM\Enums\WorkflowStateEventType;
 
 class ActionDispatcher
 {

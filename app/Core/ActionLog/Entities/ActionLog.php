@@ -1,37 +1,36 @@
 <?php
 
-namespace Core\ActionLog\Entities;
+namespace App\Core\ActionLog\Entities;
 
-use Core\ActionLog\Utilities\ParseUserAgent;
-use Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Collection;
+use App\Core\ActionLog\Enums\ActionLogType;
+use App\Core\ActionLog\Utilities\ParseUserAgent;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Illuminate\Support\Carbon;
-use Core\ActionLog\Enums\ActionLog as EnumActionLog;
 
 /**
  * @property int $id
  * @property int $user_id
  * @property string $entity_type
  * @property int $entity_id
- * @property EnumActionLog $action
+ * @property ActionLogType $action
  * @property int $value
  * @property json $info
- * @property Carbon created_at
- * @property Carbon deleted_at
+ *
+ * @property Illuminate\Support\Carbon created_at
+ * @property Illuminate\Support\Carbon deleted_at
  *
  * Relations:
  * @property User $user
- * @property Collection $actionLogable
+ * @property \Illuminate\Database\Eloquent\Collection $actionLogable
  */
 class ActionLog extends Model
 {
     protected $guarded = ['id'];
 
     protected $casts = [
-        'action' => EnumActionLog::class,
+        'action' => ActionLogType::class,
     ];
 
     public static function add(int $user_id, Model $model, int $action, int $value = null): self

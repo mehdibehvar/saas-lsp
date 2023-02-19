@@ -12,29 +12,29 @@
                     <label class="ms-5">کانال پیگیری:</label>
                     <label class="ms-3" style="color:#333333"><input type="radio"
                                                                      name="entrance_channel_type"
-                                                                     value="{{ \Modules\BPM\Enums\EntranceChannelType::Call->value }}"
-                                                                     checked="">{{ \Modules\BPM\Enums\EntranceChannelType::Call->toPersian() }}
+                                                                     value="{{ \App\Modules\BPM\Enums\EntranceChannelType::Call->value }}"
+                                                                     checked="">{{ \App\Modules\BPM\Enums\EntranceChannelType::Call->toPersian() }}
                     </label>
                     <label class="ms-3" style="color:#08b147"><input type="radio"
                                                                      name="entrance_channel_type"
-                                                                     value="{{ \Modules\BPM\Enums\EntranceChannelType::Whatsapp->value }}">{{ \Modules\BPM\Enums\EntranceChannelType::Whatsapp->toPersian() }}
+                                                                     value="{{ \App\Modules\BPM\Enums\EntranceChannelType::Whatsapp->value }}">{{ \App\Modules\BPM\Enums\EntranceChannelType::Whatsapp->toPersian() }}
                     </label>
                     <label class="ms-3" style="color:#555"><input type="radio"
                                                                   name="entrance_channel_type"
-                                                                  value="{{ \Modules\BPM\Enums\EntranceChannelType::Website->value }}">{{ \Modules\BPM\Enums\EntranceChannelType::Website->toPersian()  }}</label>
+                                                                  value="{{ \App\Modules\BPM\Enums\EntranceChannelType::Website->value }}">{{ \App\Modules\BPM\Enums\EntranceChannelType::Website->toPersian()  }}</label>
                     <label class="ms-3" style="color:#7e15cb"
                            title="جلسه حضوری یا آنلاین"><input type="radio"
                                                                name="entrance_channel_type"
-                                                               value="{{ \Modules\BPM\Enums\EntranceChannelType::Meeting->value }}"> {{ \Modules\BPM\Enums\EntranceChannelType::Meeting->toPersian() }}
+                                                               value="{{ \App\Modules\BPM\Enums\EntranceChannelType::Meeting->value }}"> {{ \App\Modules\BPM\Enums\EntranceChannelType::Meeting->toPersian() }}
                     </label>
                     <label class="ms-3" style="color:#e40c73"><input type="radio"
                                                                      name="entrance_channel_type"
-                                                                     value="{{ \Modules\BPM\Enums\EntranceChannelType::Instagram->value }}">
-                        {{ \Modules\BPM\Enums\EntranceChannelType::Instagram->toPersian() }}
+                                                                     value="{{ \App\Modules\BPM\Enums\EntranceChannelType::Instagram->value }}">
+                        {{ \App\Modules\BPM\Enums\EntranceChannelType::Instagram->toPersian() }}
                     </label>
                     <label style="color:#0ca2e4"><input type="radio"
                                                         name="entrance_channel_type"
-                                                        value="{{ \Modules\BPM\Enums\EntranceChannelType::Telegram->value }}">{{ \Modules\BPM\Enums\EntranceChannelType::Telegram->toPersian() }}
+                                                        value="{{ \App\Modules\BPM\Enums\EntranceChannelType::Telegram->value }}">{{ \App\Modules\BPM\Enums\EntranceChannelType::Telegram->toPersian() }}
                     </label>
                 </div>
                 <div class="col-md-6">

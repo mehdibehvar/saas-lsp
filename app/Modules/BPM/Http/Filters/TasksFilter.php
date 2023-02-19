@@ -1,13 +1,13 @@
 <?php
 
-namespace Modules\BPM\Http\Filters;
+namespace App\Modules\BPM\Http\Filters;
 
-use Core\User\Entities\User;
-use Modules\BPM\Entities\Task;
-use Modules\BPM\Entities\Workflow\WorkflowState;
-use Modules\BPM\Enums\FailureReason;
-use Modules\BPM\Enums\WorkflowStatePositionStatusType;
-use Core\Contracts\EntityFilter;
+use App\Core\User\Entities\User;
+use App\Modules\BPM\Entities\Task;
+use App\Modules\BPM\Entities\Workflow\WorkflowState;
+use App\Modules\BPM\Enums\FailureReason;
+use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use App\Core\General\Contracts\EntityFilter;
 
 class TasksFilter extends EntityFilter
 {

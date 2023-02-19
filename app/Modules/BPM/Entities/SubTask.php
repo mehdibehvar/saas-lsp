@@ -1,13 +1,13 @@
 <?php
 
-namespace Modules\BPM\Entities;
+namespace App\Modules\BPM\Entities;
 
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
-use Modules\BPM\Enums\EntranceChannelType;
+use App\Modules\BPM\Enums\EntranceChannelType;
 
 /**
  * @property int $id

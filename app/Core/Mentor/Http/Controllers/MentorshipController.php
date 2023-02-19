@@ -1,14 +1,13 @@
 <?php
 
-namespace Core\Mentor\Http\Controllers;
+namespace App\Core\Mentor\Http\Controllers;
 
-use App\Core\Http\ResponseFactory;
+use App\Core\Mentor\Entities\Mentor;
+use App\Core\Mentor\Enums\Level;
+use App\Core\Mentor\Http\Filters\MentorshipFilter;
+use App\Core\User\Entities\User;
 use Illuminate\Http\Request;
-use Core\Mentor\Http\Filters\MentorshipFilter;
-use Modules\Core\Entities\Mentor;
-use Modules\Core\Enums\Level;
-use Modules\Product\Entities\Product;
-use Modules\User\Entities\User;
+use Product;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
 class MentorshipController

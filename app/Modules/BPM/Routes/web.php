@@ -1,12 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\BPM\Http\Controllers\WorkflowController;
-use Modules\BPM\Http\Controllers\TaskController;
-use Modules\BPM\Http\Controllers\ReportController;
-use Modules\BPM\Http\Controllers\SettingController;
-use Modules\BPM\Http\Controllers\SubTaskController;
-use Modules\BPM\Http\Controllers\WorkflowStateController;
+use App\Modules\BPM\Http\Controllers\WorkflowController;
+use App\Modules\BPM\Http\Controllers\TaskController;
+use App\Modules\BPM\Http\Controllers\ReportController;
+use App\Modules\BPM\Http\Controllers\SettingController;
+use App\Modules\BPM\Http\Controllers\SubTaskController;
+use App\Modules\BPM\Http\Controllers\WorkflowStateController;
 
 Route::prefix('app/bpm/task')->middleware('auth')->group(function () {
     Route::get('list', [TaskController::class, 'myTasks'])->name('bpm.task.list');

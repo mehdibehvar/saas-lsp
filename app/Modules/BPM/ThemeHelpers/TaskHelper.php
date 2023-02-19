@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\BPM\ThemeHelpers;
+namespace App\Modules\BPM\ThemeHelpers;
 
 class TaskHelper
 {

@@ -1,12 +1,11 @@
 <?php
 
-namespace Modules\BPM\Notifications;
+namespace App\Modules\BPM\Notifications;
 
 use App\Core\NotificationTemplate\Entities\NotificationTemplate;
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 
 class BPMSmsNotification extends Notification

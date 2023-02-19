@@ -1,15 +1,14 @@
 <?php
 
-namespace Modules\Support\Entities;
+namespace App\Modules\Support\Entities;
 
-use Core\Attachment\Entities\Attachment;
-use Core\Attachment\Traits\HasAttachment;
-use App\Services\Like\Casts\LikesLogCast;
-use App\Services\Like\ValueObjects\LikesLogObject;
-use Modules\Support\Events\TopicReplied;
-use Modules\Support\Events\TopicVerified;
-use Modules\Support\Exceptions\ReplyVerificationException;
-use Core\User\Entities\User;
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\General\Services\Like\Casts\LikesLogCast;
+use App\Modules\Support\Events\ReplyCreated;
+use App\Modules\Support\Events\TopicVerified;
+use App\Modules\Support\Exceptions\ReplyVerificationException;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -22,7 +21,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $content
  * @property bool $is_verified
  * @property int $likes
- * @property LikesLogObject $likesLog
+ * @property \App\Core\General\Services\Like\ValueObjects\LikesLogObject $likes_log
  * @property Carbon|null $deleted_at
  * @property Carbon $replied_at
  *
@@ -52,7 +51,7 @@ class Reply extends Model
             $reply->attachments()->save($attachment);
         }
 
-        event(new TopicReplied($reply, $replier));
+        event(new ReplyCreated($reply, $replier));
 
         return $reply;
     }

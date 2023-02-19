@@ -1,9 +1,8 @@
 <?php
 
-namespace Modules\HR\Providers;
+namespace App\Modules\HR\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Database\Eloquent\Factory;
 
 class HRServiceProvider extends ServiceProvider
 {

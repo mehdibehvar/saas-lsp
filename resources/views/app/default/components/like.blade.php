@@ -1,6 +1,7 @@
 @isset($entity)
     <div class="like-btn {{ in_array(auth()->id(), $entity->likes_log->allIds()) ? 'active' : '' }}" data-jsc="ajax-request"
-         data-ajax='{"route":"{{ $route }}","_token":"{{ csrf_token() }}","action":"like","selector":".vote-box"}'>
+         data-after-success="like" data-target=".vote-box" data-ajax='{"route":"{{ $route }}","_token":"{{ csrf_token() }}"}'
+         data-backurl="" data-method="post">
         <i class="icon si-heart"></i>
         <span class="count" data-count="{{ $entity->likes }}">{{ $entity->likes }}</span>
         <span class="message">ثبت شد</span>

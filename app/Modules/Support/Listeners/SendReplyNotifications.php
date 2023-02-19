@@ -1,16 +1,16 @@
 <?php
 
-namespace Modules\Support\Listeners;
+namespace App\Modules\Support\Listeners;
 
-use Modules\Support\Entities\Reply;
-use Modules\Support\Events\TopicReplied;
-use Core\User\Entities\User;
+use App\Modules\Support\Entities\Reply;
+use App\Modules\Support\Events\ReplyCreated;
+use App\Core\User\Entities\User;
 
 final class SendReplyNotifications
 {
     const DELAY_MINS = 5;
 
-    public static function handle(TopicReplied $event)
+    public static function handle(ReplyCreated $event)
     {
         $reply = $event->reply;
         $replier = $event->replier;

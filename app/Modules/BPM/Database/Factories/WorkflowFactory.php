@@ -1,8 +1,7 @@
 <?php
 
-namespace Modules\BPM\Database\Factories;
+namespace App\Modules\BPM\Database\Factories;
 
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class WorkflowFactory extends Factory
@@ -12,7 +11,7 @@ class WorkflowFactory extends Factory
      *
      * @var string
      */
-    protected $model = \Modules\BPM\Entities\Workflow\Workflow::class;
+    protected $model = \App\Modules\BPM\Entities\Workflow\Workflow::class;
 
     /**
      * Define the model's default state.
@@ -31,7 +30,6 @@ class WorkflowFactory extends Factory
             'name_fa' => $nameFa[$selectedItem],
             'name_en' => $nameEn[$selectedItem],
             'created_by' => $this->faker->numberBetween(1, 10),
-            'deadline' => Carbon::now()->addHours(rand(1,24))->second
         ];
     }
 }

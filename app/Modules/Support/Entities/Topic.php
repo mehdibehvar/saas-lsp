@@ -1,21 +1,18 @@
 <?php
 
-namespace Modules\Support\Entities;
+namespace App\Modules\Support\Entities;
 
-use Core\Attachment\Entities\Attachment;
-use Core\Contracts\HasAttachment as HasAttachmentContract;
-use Core\User\Entities\User;
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Core\Attachment\Traits\HasAttachment;
-use App\Services\Like\Casts\LikesLogCast;
-use Modules\Support\Enums\TopicSection;
-use Modules\Support\Enums\TopicStatus;
+use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\General\Services\Like\Casts\LikesLogCast;
+use App\Modules\Support\Enums\TopicSection;
+use App\Modules\Support\Enums\TopicStatus;
 use Illuminate\Support\Carbon;
-use Illuminate\Database\Query\Builder;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Modules\Support\Exceptions\ReplyException;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -32,7 +29,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int|null $second
  * @property int $views
  * @property int $likes
- * @property json $likes_log
+ * @property \App\Core\General\Services\Like\ValueObjects\LikesLogObject $likes_log
  * @property int $reply_count
  * @property bool $is_anonymous
  * @property Carbon|null $updated_at
@@ -50,7 +47,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property Carbon|null $creator_last_seen_at
  *
  * relations
- * @property Reply[]|Collection $replies
+ * @property Reply[]|\Illuminate\Database\Eloquent\Collection $replies
  * @property User $creator
  * @property User|null $latestReplier
  * @property Model $entity

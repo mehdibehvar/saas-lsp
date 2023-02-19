@@ -1,11 +1,4 @@
 <?php return array (
-  '7learn/core' => 
-  array (
-    'providers' => 
-    array (
-      0 => 'Core\\Providers\\CoreServiceProvider',
-    ),
-  ),
   'barryvdh/laravel-debugbar' => 
   array (
     'providers' => 
@@ -15,6 +8,17 @@
     'aliases' => 
     array (
       'Debugbar' => 'Barryvdh\\Debugbar\\Facades\\Debugbar',
+    ),
+  ),
+  'darkaonline/l5-swagger' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'L5Swagger\\L5SwaggerServiceProvider',
+    ),
+    'aliases' => 
+    array (
+      'L5Swagger' => 'L5Swagger\\L5SwaggerFacade',
     ),
   ),
   'hekmatinasser/verta' => 

@@ -15,5 +15,6 @@
     "Setting": true,
     "Tracking": true,
     "Survey": true,
-    "OKB": true
+    "OKB": true,
+    "Organization": true
 }

@@ -1,11 +1,11 @@
 <?php
 
-namespace Modules\BPM\Listeners;
+namespace App\Modules\BPM\Listeners;
 
-use Illuminate\Queue\InteractsWithQueue;
+use App\Modules\BPM\Entities\Workflow\Workflow;
+use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use Enrollment;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Enums\WorkflowStatePositionStatusType;
 
 class CheckTasksIfWon implements ShouldQueue
 {

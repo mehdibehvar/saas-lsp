@@ -1,18 +1,18 @@
 <?php
 
-namespace Modules\BPM\DTOs;
+namespace App\Modules\BPM\DTOs;
 
-use App\Utilities\Lang;
-use Core\User\Entities\User;
+use App\Core\General\Utilities\Lang;
+use App\Core\User\Entities\User;
+use App\Modules\BPM\Entities\Task;
+use App\Modules\BPM\Entities\Workflow\Workflow;
+use App\Modules\BPM\Enums\EntranceChannelType;
+use App\Modules\BPM\Enums\TaskPriority;
+use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use App\Modules\BPM\Http\Filters\TasksFilter;
+use App\Modules\LMS\Product\Facades\ProductService;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
-use Modules\BPM\Entities\Task;
-use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Enums\EntranceChannelType;
-use Modules\BPM\Enums\TaskPriority;
-use Modules\BPM\Enums\WorkflowStatePositionStatusType;
-use Modules\BPM\Http\Filters\TasksFilter;
-use Modules\LMS\Facades\ProductService;
 
 class MyTasksDTO
 {

@@ -17,7 +17,7 @@
         @foreach($workflow->vars as $var)
             <div>
                 <label for="{{$var['name']}}">{{ $var['name_fa'] }}</label>
-                <input type="{{ \Modules\BPM\Enums\VarType::from($var['type'])->toHtmlInputType()  }}" name="{{ $var['name'] }}" id="{{$var['name']}}">
+                <input type="{{ \App\Modules\BPM\Enums\VarType::from($var['type'])->toHtmlInputType()  }}" name="{{ $var['name'] }}" id="{{$var['name']}}">
             </div>
             <br>
         @endforeach

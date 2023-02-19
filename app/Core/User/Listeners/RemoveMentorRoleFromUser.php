@@ -1,9 +1,6 @@
 <?php
 
-namespace Core\User\Listeners;
-
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Contracts\Queue\ShouldQueue;
+namespace App\Core\User\Listeners;
 
 class RemoveMentorRoleFromUser
 {

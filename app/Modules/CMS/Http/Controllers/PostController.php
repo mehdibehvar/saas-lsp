@@ -1,25 +1,24 @@
 <?php
 
-namespace Modules\CMS\Http\Controllers;
+namespace App\Modules\CMS\Http\Controllers;
 
-use App\Modules\CMS\Utilities\UploadPostMedia;
-use App\Services\ResponseFactory\WebResponse;
-use Core\Persona\Entities\Persona;
-use Core\Term\Entities\Term;
-use Core\Term\Enums\TermType;
-use Core\User\Entities\User;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Persona\Entities\Persona;
+use App\Core\Term\Entities\Term;
+use App\Core\Term\Enums\TermType;
+use App\Core\User\Entities\User;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\CMS\DTOs\CreatePostDTO;
-use Modules\CMS\DTOs\UpdatePostDTO;
-use Modules\CMS\Entities\Post;
-use Modules\CMS\Enums\PostStatus;
+use App\Modules\CMS\DTOs\CreatePostDTO;
+use App\Modules\CMS\DTOs\UpdatePostDTO;
+use App\Modules\CMS\Entities\Post;
+use App\Modules\CMS\Enums\PostStatus;
 use Illuminate\Http\Request;
-use Modules\CMS\Enums\PostType;
-use Modules\CMS\Http\Filters\PostFilter;
-use Modules\CMS\Validators\CreatePostValidator;
-use Modules\CMS\Validators\UpdatePostValidator;
-use Modules\CMS\Validators\PartialUpdatePostValidator;
+use App\Modules\CMS\Enums\PostType;
+use App\Modules\CMS\Http\Filters\PostFilter;
+use App\Modules\CMS\Validators\CreatePostValidator;
+use App\Modules\CMS\Validators\UpdatePostValidator;
+use App\Modules\CMS\Validators\PartialUpdatePostValidator;
 
 class PostController extends Controller
 {
@@ -43,7 +42,7 @@ class PostController extends Controller
 
 
         $postsCount = Post::groupBy('status')->select('status', DB::raw('count(*) as total'));
-        if (empty($request->get('type')) || is_null(\Modules\CMS\Enums\PostType::tryFrom($request->get('type'))))
+        if (empty($request->get('type')) || is_null(\App\Modules\CMS\Enums\PostType::tryFrom($request->get('type'))))
             $postsCount->where('type', '!=', PostType::Page->value);
         else
             $postsCount->where('type', $request->get('type'));

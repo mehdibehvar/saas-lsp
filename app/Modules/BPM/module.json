@@ -5,8 +5,8 @@
     "keywords": [],
     "priority": 0,
     "providers": [
-        "Modules\\BPM\\Providers\\BPMServiceProvider",
-        "Modules\\BPM\\Providers\\EventServiceProvider"
+        "App\\Modules\\BPM\\Providers\\BPMServiceProvider",
+        "App\\Modules\\BPM\\Providers\\EventServiceProvider"
     ],
     "files": []
 }

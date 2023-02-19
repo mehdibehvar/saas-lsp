@@ -1,11 +1,9 @@
 <?php
 
-namespace Modules\BPM\Listeners;
+namespace App\Modules\BPM\Listeners;
 
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Modules\BPM\Entities\SubTask;
-use Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use App\Modules\BPM\Entities\SubTask;
+use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
 
 class UpdateTaskWhenActionCreated
 {

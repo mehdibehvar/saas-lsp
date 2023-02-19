@@ -278,8 +278,8 @@
                                                 </span>
                                             </div>
                                         </div>
-                                        <a target="_blank" href="{{ route('lms-product-edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
-                                        <a target="_blank" href="{{ route('lms-product-editor', rand(1,100)) }}" class="row-icon btn-circle sm si-trash"></a>
+                                        <a target="_blank" href="{{ route('lms.product.edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
+                                        <a target="_blank" href="{{ route('lms.product.editor', rand(1,100)) }}" class="row-icon btn-circle sm si-trash"></a>
                                     </div>
                                 </div>
                                 <div class="list-row">
@@ -297,8 +297,8 @@
                                                 <span class="title">{{ FAKER('comment') }}</span>
                                             </div>
                                         </div>
-                                        <a target="_blank" href="{{ route('lms-product-edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
-                                        <a target="_blank" href="{{ route('lms-product-editor', rand(1,100)) }}" class="row-icon btn-circle sm si-trash"></a>
+                                        <a target="_blank" href="{{ route('lms.product.edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
+                                        <a target="_blank" href="{{ route('lms.product.editor', rand(1,100)) }}" class="row-icon btn-circle sm si-trash"></a>
                                     </div>
                                 </div>
                             </div>

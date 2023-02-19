@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Attachment\Enums;
+namespace App\Core\Attachment\Enums;
 
 enum AttachmentType: int
 {

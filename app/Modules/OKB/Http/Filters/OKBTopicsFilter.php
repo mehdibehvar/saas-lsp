@@ -1,14 +1,12 @@
 <?php
 
-namespace Modules\OKB\Http\Filters;
+namespace App\Modules\OKB\Http\Filters;
 
-use Core\Contracts\EntityFilter;
-use Core\User\Entities\User;
+use App\Core\General\Contracts\EntityFilter;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
-use Core\Mentor\Entities\Mentor;
 use Illuminate\Database\Eloquent\Collection;
-use Modules\OKB\Entities\OKBTopic;
-use Modules\OKB\Enums\TopicStatus;
+use App\Modules\OKB\Entities\OKBTopic;
 
 class OKBTopicsFilter extends EntityFilter
 {
@@ -55,13 +53,6 @@ class OKBTopicsFilter extends EntityFilter
         $this->query->where(function (Builder $query) use ($user) {
             $query->where('creator_id', '=', $user->id);
         });
-
-        return $this;
-    }
-
-    public function orderBy($column, $direction)
-    {
-        $this->query->orderBy($column, $direction);
 
         return $this;
     }

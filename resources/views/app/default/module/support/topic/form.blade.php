@@ -1,5 +1,10 @@
 @extends('app.default.layout.base')
 @section('title', 'افزودن تاپیک')
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', [route('support.topic.list') => 'تاپیک های پشتیبانی', 'افزودن'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>
@@ -34,7 +39,7 @@
                                     <label>موضوع</label>
                                     <select name="section" id="section">
                                         <option value="">انتخاب کنید ...</option>
-                                        @foreach(\Modules\Support\Enums\TopicSection::cases() as $case)
+                                        @foreach(\App\Modules\Support\Enums\TopicSection::cases() as $case)
                                             <option value="{{ $case->value }}">{{ $case->name }}</option>
                                         @endforeach
                                     </select>
@@ -64,32 +69,6 @@
             </form>
         </section>
     </div>
-    <style>
-        .upload-progress {
-            width: 100%;
-            position: absolute;
-            height: 46px;
-            background-color: #fff;
-        }
-
-        .upload-progress .progress-percent {
-            position: absolute;
-            width: 100%;
-            height: 46px;
-            text-align: center;
-            line-height: 46px;
-            z-index: 9;
-        }
-
-        .upload-progress .progress {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 46px;
-        }
-
-    </style>
 @endsection
 
 @section('footer')

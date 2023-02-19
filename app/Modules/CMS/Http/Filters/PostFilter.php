@@ -1,12 +1,12 @@
 <?php
 
-namespace Modules\CMS\Http\Filters;
+namespace App\Modules\CMS\Http\Filters;
 
-use Core\Contracts\EntityFilter;
-use Modules\CMS\Entities\Post;
+use App\Core\General\Contracts\EntityFilter;
+use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\CMS\Enums\PostStatus;
-use Modules\CMS\Enums\PostType;
+use App\Modules\CMS\Enums\PostStatus;
+use App\Modules\CMS\Enums\PostType;
 
 class PostFilter extends EntityFilter
 {
@@ -30,7 +30,7 @@ class PostFilter extends EntityFilter
 
     public function byType(string $type = null): static
     {
-        if (empty($type) || is_null(\Modules\CMS\Enums\PostType::tryFrom($type)))
+        if (empty($type) || is_null(\App\Modules\CMS\Enums\PostType::tryFrom($type)))
             $this->query->where('type', '!=', PostType::Page->value);
         else
             $this->query->where('type', $type);
@@ -77,12 +77,6 @@ class PostFilter extends EntityFilter
             $this->query->whereHas('terms', function (Builder $query) use ($category) {
                 $query->where('term_id', $category);
             });
-        return $this;
-    }
-
-    public function orderBy(string $column, string $order = 'asc'): static
-    {
-        $this->query->orderBy($column, $order);
         return $this;
     }
 

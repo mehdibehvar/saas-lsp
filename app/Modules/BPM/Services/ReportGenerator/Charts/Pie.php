@@ -1,8 +1,8 @@
 <?php
 
-namespace Modules\BPM\Services\ReportGenerator\Charts;
+namespace App\Modules\BPM\Services\ReportGenerator\Charts;
 
-use Modules\BPM\Services\ReportGenerator\Chart;
+use App\Modules\BPM\Services\ReportGenerator\Chart;
 
 class Pie extends Chart
 {

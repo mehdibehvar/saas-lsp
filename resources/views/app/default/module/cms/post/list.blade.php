@@ -5,7 +5,7 @@
         <section>
             <div class="header p-0 card-info sticky-header">
                 <a href="{{ route('cms.post.list') }}" class="item
-                 @if(empty(request()->get('type')) || is_null(\Modules\CMS\Enums\PostType::tryFrom(request()->get('type')))) active @endif">
+                 @if(empty(request()->get('type')) || is_null(\App\Modules\CMS\Enums\PostType::tryFrom(request()->get('type')))) active @endif">
                     <i class="icon si-chart-bar"></i>
                     <div class="text">
                         <span class="title">مقالات</span>

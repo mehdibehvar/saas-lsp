@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\HR\Database\Seeders;
+namespace App\Modules\HR\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;

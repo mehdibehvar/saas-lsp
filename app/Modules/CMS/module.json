@@ -5,7 +5,7 @@
     "keywords": [],
     "priority": 0,
     "providers": [
-        "Modules\\CMS\\Providers\\CMSServiceProvider"
+        "App\\Modules\\CMS\\Providers\\CMSServiceProvider"
     ],
     "files": []
 }

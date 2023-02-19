@@ -1,24 +1,24 @@
 <?php
 
-namespace Core\Mentor\Entities;
+namespace App\Core\Mentor\Entities;
 
+use App\Modules\Support\Entities\Reply;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Core\Mentor\Events\MentorAssigned;
-use Modules\User\Entities\User;
+use App\Core\Mentor\Events\MentorAssigned;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Core\Mentor\Exceptions\MentorshipException;
-use Core\Mentor\Enums\Level;
+use App\Core\Mentor\Exceptions\MentorshipException;
+use App\Core\Mentor\Enums\Level;
 
 /**
  * @property int $id
  * @property int $user_id
  * @property int $product_id
  * @property Level $level
- * @property Carbon $created_at
- * @property Carbon $updated_at
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
  *
  * accessor
  * @property int $replies_count

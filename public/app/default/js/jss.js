@@ -1,5 +1,5 @@
 const $ = window.jQuery || window.$
-const UPLOAD_URL = 'https://7learn.com/fs/';
+const UPLOAD_URL = 'http://uploader.localhost/';
 
 $(document).ready(function ($) {
 
@@ -51,83 +51,13 @@ $(document).ready(function ($) {
     $(document).on('click', '[data-jsc=ajax-request]', function (e) {
         e.preventDefault();
 
-        const tag = $(this),
-            data = JSON.parse(tag.attr('data-ajax')),
-            route = data.route,
-            method = data.method ?? 'post';
-        let target = tag.closest(data.selector);
+        Utils.handleAjaxRequest($(this));
+    });
 
-        if (data.confirm === 1) {
-            if (!confirm('آیا از انجام این مورد مطمئن هستید؟')) {
-                return false;
-            }
-        }
+    $(document).on('change', '[data-jsc=ajax-request-onChange]', function (e) {
+        e.preventDefault();
 
-        switch (data.action) {
-            case 'replace':
-                if (target.length === 0) {
-                    target = $(data.selector);
-                    if (target.length === 0) {
-                        alert('سلکتور تنظیم شده ' + data.selector + ' صحیح نمی باشد.')
-                        return false
-                    }
-                }
-                break;
-            case 'like':
-                tag.find('.message').addClass("message-motion");
-                tag.find('.bubble').addClass("bubble-motion");
-                break;
-        }
-        tag.css('opacity', 0.5)
-
-        $.ajax({
-            url: route,
-            data: data,
-            method: method,
-            success: function (response) {
-                if (response.message) {
-                    alert(response.message)
-                }
-                if (data.action === 'refresh' && response.success) {
-                    setTimeout(function () {
-                        location.reload()
-                    }, 700)
-                }
-                tag.css('opacity', 1);
-                switch (data.action) {
-                    case 'replace':
-                        target.html(response);
-                        break;
-                    case 'like':
-                        let likeCounter = tag.find('.count'),
-                            likeCount = likeCounter.data('count');
-                        if (tag.hasClass('active')) {
-                            likeCounter.data('count', --likeCount);
-                            likeCounter.text(likeCount);
-                            tag.removeClass('active');
-                        }else {
-                            likeCounter.data('count', ++likeCount);
-                            likeCounter.text(likeCount);
-                            tag.addClass('active');
-                        }
-                        setTimeout(() => {
-                            tag.find('.message').removeClass("message-motion");
-                            tag.find('.bubble').removeClass("bubble-motion");
-                            target.html(response);
-                        }, 800);
-                        break;
-                }
-            },
-            error: function (response) {
-                target.css('opacity', 1);
-                tag.css('opacity', 1);
-                if (data.action == 'replace') {
-                    alert('خطایی در دریافت و رندر اطلاعات رخ داده است');
-                    return;
-                }
-                alert(response.responseJSON.message);
-            }
-        })
+        Utils.handleAjaxRequest($(this));
     });
 
     // Form ajax
@@ -256,7 +186,7 @@ $(document).ready(function ($) {
     $(document).on('click', '.search-box .search-btn', function (e) {
         let _this = $(this);
 
-        if (window.outerWidth <= 991.98 && ! _this.closest('.search-box').hasClass('active')) {
+        if (window.outerWidth <= 991.98 && !_this.closest('.search-box').hasClass('active')) {
             e.preventDefault();
             _this.closest('.search-box').addClass('active');
             _this.closest('.search-box').find('input').focus();
@@ -293,6 +223,16 @@ $(document).ready(function ($) {
 
         _this.closest('.accordion').toggleClass('expanded');
         $('.accordions .accordion').not(_this.closest('.accordion')).removeClass('expanded');
+    });
+
+    $(document).on('click', '[data-jsc=checked-all]', function (e) {
+        let _this = $(this);
+
+        if (this.checked == true) {
+            _this.parent().parent().parent().find('input[type=checkbox]').prop('checked', true);
+        } else {
+            _this.parent().parent().parent().find('input[type=checkbox]').prop('checked', false);
+        }
     });
 });
 
@@ -606,6 +546,9 @@ const Utils = {
                     if (Utils.isURL(customUrl)) {
                         redirect_to = customUrl
                     }
+                    if (response.data.backUrl) {
+                        redirect_to = response.data.backUrl
+                    }
                     setTimeout(function () {
                         location.replace(redirect_to);
                     }, 700)
@@ -622,6 +565,96 @@ const Utils = {
             }
         });
         ajaxForm.submit();
+    },
+    handleAjaxRequest: function (tag) {
+        const data = JSON.parse(tag.attr('data-ajax')),
+            route = data.route,
+            method = tag.data('method') ?? 'post',
+            action = tag.data('after-success');
+
+        if (tag.data('jsc') == 'ajax-request-onChange') {
+            let name = tag.attr('name');
+            data[name] = tag.val();
+        }
+
+        let target = tag.closest(tag.data('target'));
+
+        if (tag.data('confirm') === 1) {
+            if (!confirm('آیا از انجام این مورد مطمئن هستید؟')) {
+                return false;
+            }
+        }
+
+        switch (action) {
+            case 'replace':
+                if (target.length === 0) {
+                    target = $(tag.data('target'));
+                    if (target.length === 0) {
+                        alert('سلکتور تنظیم شده ' + data.selector + ' صحیح نمی باشد.')
+                        return false
+                    }
+                }
+                break;
+            case 'like':
+                tag.find('.message').addClass("message-motion");
+                tag.find('.bubble').addClass("bubble-motion");
+                break;
+        }
+        tag.css('opacity', 0.5)
+
+        $.ajax({
+            url: route,
+            data: data,
+            method: method,
+            success: function (response) {
+                if (response.message) {
+                    alert(response.message)
+                }
+
+                tag.css('opacity', 1);
+                switch (action) {
+                    case 'refresh':
+                        let redirect_to = window.location.href;
+
+                        if (tag.data('backurl')) {
+                            redirect_to = tag.data('backurl');
+                        }
+                        setTimeout(function () {
+                            location.replace(redirect_to);
+                        }, 700);
+                    case 'replace':
+                        target.html(response.data.html);
+                        break;
+                    case 'like':
+                        let likeCounter = tag.find('.count'),
+                            likeCount = likeCounter.data('count');
+                        if (tag.hasClass('active')) {
+                            likeCounter.data('count', --likeCount);
+                            likeCounter.text(likeCount);
+                            tag.removeClass('active');
+                        } else {
+                            likeCounter.data('count', ++likeCount);
+                            likeCounter.text(likeCount);
+                            tag.addClass('active');
+                        }
+                        setTimeout(() => {
+                            tag.find('.message').removeClass("message-motion");
+                            tag.find('.bubble').removeClass("bubble-motion");
+                            target.html(response.data.html);
+                        }, 800);
+                        break;
+                }
+            },
+            error: function (response) {
+                target.css('opacity', 1);
+                tag.css('opacity', 1);
+                if (data.action == 'replace') {
+                    alert('خطایی در دریافت و رندر اطلاعات رخ داده است');
+                    return;
+                }
+                alert(response.responseJSON.message);
+            }
+        })
     },
     isURL: function (url) {
         let pattern = new RegExp('^(https?:\\/\\/)?' + // protocol

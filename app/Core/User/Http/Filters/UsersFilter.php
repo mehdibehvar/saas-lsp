@@ -1,9 +1,9 @@
 <?php
 
-namespace Core\User\Http\Filters;
+namespace App\Core\User\Http\Filters;
 
-use Core\Contracts\EntityFilter;
-use Core\User\Entities\User;
+use App\Core\General\Contracts\EntityFilter;
+use App\Core\User\Entities\User;
 
 class UsersFilter extends EntityFilter
 {

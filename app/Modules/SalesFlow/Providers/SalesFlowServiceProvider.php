@@ -1,9 +1,8 @@
 <?php
 
-namespace Modules\SalesFlow\Providers;
+namespace App\Modules\SalesFlow\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Database\Eloquent\Factory;
 
 class SalesFlowServiceProvider extends ServiceProvider
 {

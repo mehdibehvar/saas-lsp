@@ -1,8 +1,8 @@
 <?php
 
-namespace Core\WpImporter\Repositories;
+namespace App\Core\WpImporter\Repositories;
 
-use Core\WpImporter\Contracts\WPApi;
+use App\Core\WpImporter\Contracts\WPApi;
 
 class Comments extends WPApi
 {

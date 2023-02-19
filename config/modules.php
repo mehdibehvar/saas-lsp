@@ -14,7 +14,7 @@ return [
     |
     */
 
-    'namespace' => 'Modules',
+    'namespace' => 'App\Modules',
 
     /*
     |--------------------------------------------------------------------------
@@ -31,13 +31,13 @@ return [
         'files' => [
             'routes/web' => 'Routes/web.php',
             'routes/api' => 'Routes/api.php',
-            'themes/index' => 'Resources/themes/index.blade.php',
-            'themes/master' => 'Resources/themes/layouts/master.blade.php',
+//            'themes/index' => 'Resources/themes/index.blade.php',
+//            'themes/master' => 'Resources/themes/layouts/master.blade.php',
             'scaffold/config' => 'Config/config.php',
             'composer' => 'composer.json',
             'assets/js/app' => 'Resources/assets/js/app.js',
             'assets/sass/app' => 'Resources/assets/sass/app.scss',
-            'webpack' => 'webpack.mix.js',
+//            'webpack' => 'webpack.mix.js',
             'package' => 'package.json',
         ],
         'replacements' => [

@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\BPM\Http\Filters;
+namespace App\Modules\BPM\Http\Filters;
 
-use Core\Contracts\EntityFilter;
-use Modules\BPM\Entities\Workflow\Workflow;
+use App\Core\General\Contracts\EntityFilter;
+use App\Modules\BPM\Entities\Workflow\Workflow;
 
 class WorkflowsFilter extends EntityFilter
 {

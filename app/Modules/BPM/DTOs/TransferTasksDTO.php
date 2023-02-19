@@ -1,9 +1,9 @@
 <?php
 
-namespace Modules\BPM\DTOs;
+namespace App\Modules\BPM\DTOs;
 
 use Carbon\Carbon;
-use Modules\BPM\Entities\Workflow\Workflow;
+use App\Modules\BPM\Entities\Workflow\Workflow;
 
 class TransferTasksDTO
 {

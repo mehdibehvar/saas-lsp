@@ -9,7 +9,7 @@
                 <div class="col-md-2 col-sm-3 col-4 me-auto">
                     <select name="status" class="sm">
                         <option value="">فیلتر براساس وضعیت</option>
-                        @foreach(\Modules\Support\Enums\TopicStatus::cases() as $status)
+                        @foreach(\App\Modules\Support\Enums\TopicStatus::cases() as $status)
                             <option value="{{ $status->value }}">{{ $status->toPersian() }}</option>
                         @endforeach
                     </select>

@@ -1,22 +1,44 @@
 @extends('app.default.layout.base')
-@section('title', 'جلسات (رویدادها)')
+@section('title', 'رویدادها')
 @section('content')
     <div class="dash-content">
         <section>
-            <div class="header row">
-                @include('AppComponent::search-box', ['parent_class' => 'col-lg-3 col-sm-5 col-10','input_class' => ''])
-                <div class="col-2 ltr me-auto">
-                    <a href="" class="btn-circle sm si-plus-square"></a>
-                </div>
+            <div class="header p-0 card-info sticky-header">
+                <a href="{{ route('core.event.list') }}" class="item active">
+                    <i class="icon si-fire-r"></i>
+                    <div class="text">
+                        <span class="title">رویدادها</span>
+                    </div>
+                </a>
+                @include('AppComponent::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
             </div>
             <div class="content">
-                @for($i=1;$i<=5;$i++)
-                    @relativeInclude('partials._event-item')
-                @endfor
+                <div class="row row-fix-m pb-4 align-items-center">
+                    <div class="col-lg-2 col-sm-3 col-6">
+                        <button type="submit" class="btn btn-success" data-jsc="modal#action-modal"
+                                data-modal='{"action":"{{ route('core.event.fetch') }}","backurl":"{{ route('core.event.list') }}","header":"واکشی مجدد","message":"آیا قصد دارید رویداد ها را بروزرسانی کنید؟","btn":"واکشی مجدد"}'>
+                            <i class="si-repeat-r"></i>
+                            <span>واکشی مجدد</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="row mx-0">
+                    <div class="col overflow-x-scroll px-0">
+                        @foreach($events as $event)
+                            @relativeInclude('partials._event-item')
+                        @endforeach
+                    </div>
+                </div>
+                <div class="row row-fix-m">
+                    <div class="col-12 pt-4">
+                        {{ $events->appends(request()->all())->links('AppComponent::pagination') }}
+                    </div>
+                </div>
             </div>
         </section>
     </div>
 @endsection
-@section('modal')
-    @relativeInclude('partials._modal-add-event')
+
+@section('modals')
+    @include('AppComponent::action-modal')
 @endsection

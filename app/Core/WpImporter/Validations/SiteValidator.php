@@ -1,8 +1,8 @@
 <?php
 
-namespace Core\WpImporter\Validations;
+namespace App\Core\WpImporter\Validations;
 
-use Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 
 class SiteValidator extends EntityValidator
 {

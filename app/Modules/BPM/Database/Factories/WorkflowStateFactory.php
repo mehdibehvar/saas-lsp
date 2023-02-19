@@ -1,11 +1,10 @@
 <?php
 
-namespace Modules\BPM\Database\Factories;
+namespace App\Modules\BPM\Database\Factories;
 
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Modules\BPM\Entities\Workflow\Workflow;
-use Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use App\Modules\BPM\Entities\Workflow\Workflow;
+use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
 
 class WorkflowStateFactory extends Factory
 {
@@ -14,7 +13,7 @@ class WorkflowStateFactory extends Factory
      *
      * @var string
      */
-    protected $model = \Modules\BPM\Entities\Workflow\WorkflowState::class;
+    protected $model = \App\Modules\BPM\Entities\Workflow\WorkflowState::class;
 
     /**
      * Define the model's default state.
@@ -32,7 +31,6 @@ class WorkflowStateFactory extends Factory
             'css_classes' => $this->faker->rgbaCssColor,
             'position_status' => WorkflowStatePositionStatusType::cases()[rand(0, 4)]->value,
             'is_active' => 1,
-            'deadline' => Carbon::now()->addHours(rand(1,24))->second
         ];
     }
 }

@@ -1,8 +1,8 @@
 <?php
 
-namespace Core\Attachment\Traits;
+namespace App\Core\Attachment\Traits;
 
-use Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Entities\Attachment;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 trait HasAttachment

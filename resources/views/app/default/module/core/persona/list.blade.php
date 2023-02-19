@@ -32,7 +32,6 @@
                     <div class="col-xl-2 col-lg-3 col-sm-4 col-8 d-none d-sm-flex filter-content"></div>
                     <div class="col-lg-1 col-sm-2 col-4 d-none d-sm-flex filter-content"></div>
                     <div class="col-xl-7 col-lg-6 d-none d-lg-flex">
-                        {{--@include('AppComponent::mini-pagination')--}}
                     </div>
                 </div>
                 <div class="row mx-0">
@@ -44,7 +43,7 @@
                 </div>
                 <div class="row row-fix-m">
                     <div class="col-12 pt-4">
-                        {{--@include('AppComponent::pagination')--}}
+                        {{ $personas->appends(request()->all())->links('AppComponent::pagination') }}
                     </div>
                 </div>
             </div>

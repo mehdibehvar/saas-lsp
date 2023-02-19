@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Providers;
+namespace App\Core\Providers;
 
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Route;
@@ -16,38 +16,26 @@ class CoreRouteServiceProvider extends ServiceProvider
 
     public function mapWebRoutes()
     {
-        Route::middleware('web')
-            ->group(core_path('Routes/mentor.php'));
-
-        Route::middleware('web')
-            ->group(core_path('Routes/persona.php'));
-
-        Route::middleware('web')
-            ->group(core_path('Routes/shortlink.php'));
-
-        Route::middleware('web')
-            ->group(core_path('Routes/user.php'));
-
-        Route::middleware('web')
-            ->group(core_path('Routes/role.php'));
-
-        Route::middleware('web')
-            ->group(core_path('Routes/term.php'));
-
-        Route::middleware('web')
-            ->group(core_path('Routes/seo.php'));
-
-        Route::middleware('web')
-            ->group(core_path('Routes/comment.php'));
-
-        Route::middleware('web')
-            ->group(core_path('Routes/attachment.php'));
-
-        Route::middleware('web')
-            ->group(core_path('Routes/entity_custom_types.php'));
-
-        Route::middleware('web')
-            ->group(core_path('Routes/wp_importer.php'));
+        $routes = [
+            'Mentor/Routes/mentor.php',
+            'Persona/Routes/persona.php',
+            'Shortlink/Routes/shortlink.php',
+            'User/Routes/user.php',
+            'Access/Routes/role.php',
+            'Term/Routes/term.php',
+            'SeoRoutes/seo.php',
+            'Comment/Routes/comment.php',
+            'Attachment/Routes/attachment.php',
+            'EntityCustomType/Routes/entity_custom_types.php',
+            'WpImporter/Routes/wp_importer.php',
+            'Platform/Routes/platform.php',
+            'Seo/Routes/seo.php',
+            'Event/Routes/event.php',
+        ];
+        foreach ($routes as $route) {
+            Route::middleware('web')
+                ->group(core_path($route));
+        }
     }
 
     protected function mapApiRoutes()

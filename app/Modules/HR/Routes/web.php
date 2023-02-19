@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\HR\Http\Controllers\HRController;
+use App\Modules\HR\Http\Controllers\HRController;
 
 Route::prefix('hr')->group(function() {
     Route::get('/', [HRController::class, 'index']);
@@ -60,7 +60,7 @@ Route::prefix('hr/team')->group(function () {
 
 Route::prefix('hr/recruitment')->group(function () {
     Route::get('list', function () {
-        return app_view('module.accounting.recruitment.list');
+        return app_view('module.hr.recruitment.list');
     })->name('hr-recruitment-list');
 });
 

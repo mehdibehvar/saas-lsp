@@ -1,6 +1,6 @@
 <?php
 
-namespace Core\Persona\Entities\Casts;
+namespace App\Core\Persona\Entities\Casts;
 
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 

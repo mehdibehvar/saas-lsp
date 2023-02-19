@@ -1,8 +1,9 @@
 <?php
 
-namespace Core\WpImporter\Contracts;
+namespace App\Core\WpImporter\Contracts;
 
-use Core\WpImporter\Exceptions\WpImporterException;
+use App\Core\WpImporter\Exceptions\WpImporterException;
+use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 use Symfony\Component\HttpFoundation\Response;

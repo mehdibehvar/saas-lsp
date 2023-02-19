@@ -1,8 +1,7 @@
 <?php
 
-namespace Modules\BPM\Services\ReportGenerator;
+namespace App\Modules\BPM\Services\ReportGenerator;
 
-use App\Utilities\Lang;
 use Illuminate\Support\Facades\DB;
 
 class ReportData
