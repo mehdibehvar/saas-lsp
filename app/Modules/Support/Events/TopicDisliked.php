@@ -3,7 +3,7 @@
 namespace App\Modules\Support\Events;
 
 use App\Core\User\Entities\User;
-use App\Modules\Gamification\Contract\BaseGamificationEvent;
+use App\Modules\Gamification\Shared\Contract\BaseGamificationEvent;
 use App\Modules\Support\Entities\Topic;
 
 class TopicDisliked extends BaseGamificationEvent

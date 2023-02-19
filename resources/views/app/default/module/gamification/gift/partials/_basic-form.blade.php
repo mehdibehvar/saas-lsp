@@ -7,7 +7,7 @@
                         <label>نوع</label>
                         <select name="gift_type" id="gift_type">
                             <option value="">انتخاب کنید ...</option>
-                            @foreach(\App\Modules\Gamification\Enums\GiftType::cases() as $case)
+                            @foreach(\App\Modules\Gamification\Gift\Enums\GiftType::cases() as $case)
                                 <option value="{{ $case->value }}"
                                     {{ old('gift_type') == $case->value || (isset($gift) && $gift->gift_type == $case)  ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
                             @endforeach
@@ -20,7 +20,7 @@
                         <label>نوع دسترسی</label>
                         <select name="access_mode" id="access_mode">
                             <option value="">انتخاب کنید ...</option>
-                            @foreach(\App\Modules\Gamification\Enums\GiftAccessMode::cases() as $case)
+                            @foreach(\App\Modules\Gamification\Gift\Enums\GiftAccessMode::cases() as $case)
                                 <option value="{{ $case->value }}"
                                     {{ old('access_mode') == $case->value || (isset($gift) && $gift->access_mode == $case)  ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
                             @endforeach

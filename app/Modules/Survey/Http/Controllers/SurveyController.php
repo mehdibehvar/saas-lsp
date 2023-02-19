@@ -1,0 +1,96 @@
+<?php
+
+namespace App\Modules\Survey\Http\Controllers;
+
+use App\Core\Access\Facades\AccessService;
+use App\Modules\Survey\DTOs\CreateSurveyDTO;
+use App\Modules\Survey\DTOs\UpdateSurveyDTO;
+use App\Modules\Survey\Entities\Candidate;
+use App\Modules\Survey\Entities\Survey;
+use App\Modules\Survey\Enums\SurveyType;
+use App\Modules\Survey\Validators\CreateSurveyValidator;
+use App\Modules\Survey\Validators\UpdateSurveyValidator;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\Access\Entities\Role;
+use Illuminate\Contracts\Support\Renderable;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use App\Modules\Survey\Http\Filters\SurveyFilter;
+
+class SurveyController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     * @return Renderable
+     */
+    public function list(Request $request)
+    {
+        $surveys = (new SurveyFilter)
+            ->select(['id', 'title', 'slug', 'type', 'status', 'created_at'])
+            ->search($request->get('s'))
+            ->latest()
+            ->paginate();
+        return WebResponse::appView('module.survey.list.list', get_defined_vars());
+    }
+
+    public function add(Request $request)
+    {
+        if (!$request->filled('type')
+            || !in_array($request->get('type'), SurveyType::list()))
+            abort(404);
+
+        $roles = AccessService::roles();
+        if ($request->get('type') === SurveyType::Survey->toEnglish()) {
+            $candidates = Candidate::all();
+        }
+        return WebResponse::appView('module.survey.list.form-add', get_defined_vars());
+    }
+
+    public function create(Request $request)
+    {
+        $storeSurveyValidator = CreateSurveyValidator::validateOrFail($request->all());
+        $createSurveyDTO = CreateSurveyDTO::fromRequest($storeSurveyValidator->validated());
+
+        $survey = Survey::create($createSurveyDTO->getCreationData());
+
+        if ($survey->type == SurveyType::Survey->value) {
+            $survey->candidates()->sync($createSurveyDTO->getCandidates());
+        }
+
+        return WebResponse::redirectSuccess('survey.list', 'پرسشنامه با موفقیت ثبت شد');
+    }
+
+
+    public function edit(Survey $survey)
+    {
+        $roles = AccessService::roles();
+        if ($survey->type === SurveyType::Survey->value) {
+            $candidates = Candidate::all();
+        }
+        return WebResponse::appView('module.survey.list.form-edit', get_defined_vars());
+    }
+
+    public function update(Request $request, Survey $survey)
+    {
+
+        $updateSurveyValidators = UpdateSurveyValidator::validateOrFail($request->all());
+        $updateSurveyDTO = UpdateSurveyDTO::fromRequest($updateSurveyValidators->all());
+
+        $survey->update($updateSurveyDTO->getUpdateData());
+        if ($survey->type == SurveyType::Survey->value) {
+            $survey->candidates()->sync($updateSurveyDTO->getCandidates());
+        }
+
+        return WebResponse::redirectWithParameter('survey.edit', $survey->id);
+    }
+
+
+    public function delete(Survey $survey)
+    {
+        $survey->delete();
+
+        return WebResponse::redirectSuccess('survey.list', 'پرسشنامه با موفقیت حذف شد.');
+    }
+
+}

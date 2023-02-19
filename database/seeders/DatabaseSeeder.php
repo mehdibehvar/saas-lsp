@@ -2,6 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Modules\Gamification\Gift\Database\Seeders\GiftTableSeeder;
+use App\Modules\Gamification\Badge\Database\Seeders\BadgeTableSeeder;
+use App\Modules\Gamification\Unit\Database\Seeders\UnitTableSeeder;
 use App\Core\Access\Database\Seeders\RoleTableSeeder;
 use App\Core\Database\Seeders\CoreDatabaseSeeder;
 use App\Core\Term\Database\Seeders\TermTableSeeder;
@@ -23,7 +26,9 @@ class DatabaseSeeder extends Seeder
                         BPMDatabaseSeeder::class,
                         CMSDatabaseSeeder::class,
                         OrganizationSeeder::class,
-                        GamificationDatabaseSeeder::class,
+                        UnitTableSeeder::class,
+                        BadgeTableSeeder::class,
+                        GiftTableSeeder::class,
                     ]);
     }
 }

@@ -8,7 +8,6 @@ use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -18,8 +17,9 @@ use Illuminate\Support\Carbon;
  * @property ActionLogType $action
  * @property int $value
  * @property json $info
- * @property Carbon created_at
- * @property Carbon deleted_at
+ *
+ * @property Illuminate\Support\Carbon created_at
+ * @property Illuminate\Support\Carbon deleted_at
  *
  * Relations:
  * @property User $user
