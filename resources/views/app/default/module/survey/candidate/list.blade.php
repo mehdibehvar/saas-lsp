@@ -10,19 +10,18 @@
                     <button class="btn-circle sm si-filter-2 filter-btn"></button>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-sm-4 col-5 d-none d-sm-inline filter-content me-auto">
-                    <a href="{{ route('survey-candidate-add') }}" class="btn-success sm w-100 float-start">
+                    <a href="{{ route('survey.candidate.add') }}" class="btn-success sm w-100 float-start">
                         <i class="si-plus-r icon"></i>
                         افزودن
                     </a>
                 </div>
-                <div class="col-xl-2 col-lg-3 col-sm-4 col-7 d-none d-sm-inline filter-content">
-                    <select class="select-js-header"></select>
-                </div>
             </div>
             <div class="content">
-                @for($i=1;$i<=9;$i++)
-                    @relativeInclude('partials._candidate-item')
-                @endfor
+                @forelse ($candidates as $candidate)
+                    @relativeInclude('partials._candidate-item',['candidate'=> $candidate])
+                @empty
+                @endforelse
+
             </div>
         </section>
     </div>
