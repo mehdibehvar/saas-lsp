@@ -5,9 +5,8 @@ namespace App\Modules\Survey\Http\Filters;
 use App\Modules\Survey\Entities\Candidate;
 use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Enums\SurveyStatus;
-use App\Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\CMS\Enums\PostStatus;
 
 class CandidateFilter extends EntityFilter
 {
