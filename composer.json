@@ -9,7 +9,6 @@
     "license": "MIT",
     "require": {
         "php": "^8.1.0",
-        "7learn/core": "^1.0",
         "doctrine/dbal": "^3.6",
         "darkaonline/l5-swagger": "^8.4",
         "guzzlehttp/guzzle": "^7.2",
