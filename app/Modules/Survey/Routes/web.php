@@ -1,8 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\Survey\Http\Controllers\SurveyController;
-use \App\Modules\Survey\Http\Controllers\CandidateController;
+use App\Modules\Survey\Http\Controllers\SurveyController;
+use App\Modules\Survey\Http\Controllers\CandidateController;
 use App\Modules\Survey\Http\Controllers\SurveyItemController;
 
 

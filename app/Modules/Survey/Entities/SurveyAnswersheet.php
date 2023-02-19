@@ -2,7 +2,7 @@
 
 namespace App\Modules\Survey\Entities;
 
-use Core\User\Entities\User;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

@@ -14,12 +14,12 @@ use App\Modules\Survey\Validators\UpdateCandidateValidator;
 use App\Modules\Survey\Validators\UpdateSurveyValidator;
 use App\Services\ResponseFactory\JsonResponse;
 use App\Services\ResponseFactory\WebResponse;
-use Core\Access\Entities\Role;
-use Core\User\Entities\User;
+use App\Core\Access\Entities\Role;
+use App\Core\User\Entities\User;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Survey\Http\Filters\SurveyFilter;
+use App\Modules\Survey\Http\Filters\SurveyFilter;
 
 class CandidateController extends Controller
 {

@@ -1,12 +1,11 @@
 <?php
 
-namespace Modules\Survey\Http\Filters;
+namespace App\Modules\Survey\Http\Filters;
 
 use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Enums\SurveyStatus;
-use Core\Contracts\EntityFilter;
+use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
-use Modules\CMS\Enums\PostStatus;
 
 class SurveyFilter extends EntityFilter
 {
@@ -41,12 +40,6 @@ class SurveyFilter extends EntityFilter
     public function where(string $column, string $condition, string $target): static
     {
         $this->query->where($column, $condition, $target);
-        return $this;
-    }
-
-    public function orderBy(string $column, string $order = 'asc'): static
-    {
-        $this->query->orderBy($column, $order);
         return $this;
     }
 

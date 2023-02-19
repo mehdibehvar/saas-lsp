@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Survey\Http\Controllers;
+namespace App\Modules\Survey\Http\Controllers;
 
 use App\Core\Access\Facades\AccessService;
 use App\Modules\Survey\DTOs\CreateSurveyDTO;
@@ -10,12 +10,13 @@ use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Enums\SurveyType;
 use App\Modules\Survey\Validators\CreateSurveyValidator;
 use App\Modules\Survey\Validators\UpdateSurveyValidator;
-use App\Services\ResponseFactory\WebResponse;
-use Core\Access\Entities\Role;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\Access\Entities\Role;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Survey\Http\Filters\SurveyFilter;
+use App\Modules\Survey\Http\Filters\SurveyFilter;
 
 class SurveyController extends Controller
 {

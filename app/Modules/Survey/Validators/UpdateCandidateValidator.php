@@ -4,7 +4,7 @@ namespace App\Modules\Survey\Validators;
 
 use App\Modules\Survey\Enums\SurveyStatus;
 use App\Modules\Survey\Enums\SurveyType;
-use Core\Contracts\EntityValidator;
+use App\Core\General\Contracts\EntityValidator;
 use Illuminate\Validation\Rule;
 
 class UpdateCandidateValidator extends EntityValidator
