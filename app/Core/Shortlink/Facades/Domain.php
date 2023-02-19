@@ -2,7 +2,7 @@
 
 namespace App\Core\Shortlink\Facades;
 
-use App\Core\Shortlinks\Repositories\Domain as DomainRepo;
+use App\Core\Shortlink\Repositories\Domain as DomainRepo;
 use Illuminate\Support\Facades\Facade;
 
 /**
