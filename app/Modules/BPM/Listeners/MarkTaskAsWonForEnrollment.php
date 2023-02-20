@@ -2,10 +2,10 @@
 
 namespace App\Modules\BPM\Listeners;
 
-use App\Modules\LMS\Entities\Enrollment\Enrollment;
 use App\Modules\BPM\DTOs\UserInfo;
 use App\Modules\BPM\Entities\Task;
 use App\Modules\BPM\Entities\Workflow\Workflow;
+use Enrollment;
 
 class MarkTaskAsWonForEnrollment
 {

@@ -4,13 +4,13 @@ namespace App\Modules\Support\Listeners;
 
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\TopicSection;
-use App\Modules\Support\Events\TopicStored;
+use App\Modules\Support\Events\TopicCreated;
 
 final class SendTopicNotifications
 {
     const DELAY_MINS = 5;
 
-    public static function handle(TopicStored $event)
+    public static function handle(TopicCreated $event)
     {
         $topic = $event->topic;
         $creator = $event->user;

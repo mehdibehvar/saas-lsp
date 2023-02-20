@@ -2,6 +2,7 @@
 
 namespace App\Core\Providers;
 
+use App\Core\Event\Commands\FetchEvents;
 use App\Core\Providers\CorePoliciesServiceProvider;
 use App\Core\General\Services\Notification\Notification;
 use App\Core\General\Services\Notification\NotificationService;
@@ -23,6 +24,7 @@ class CoreServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->LoadMigrations();
+        $this->commands(FetchEvents::class);
     }
 
     private function registerConfigs(): void
@@ -54,6 +56,7 @@ class CoreServiceProvider extends ServiceProvider
             'User/Database/Migrations',
             'WpImporter/Database/Migrations',
             'Platform/Database/Migrations',
+            'Event/Database/Migrations',
         ];
         foreach ($migrations as $migration) {
             $this->loadMigrationsFrom(core_path($migration));

@@ -32,9 +32,9 @@ Route::prefix('app/cms/content-calendar')->name('cms.')->group(function () {
     Route::get('/', [PostController::class, 'contentCalendar'])->name('content.calendar.list');
 });
 
-Route::prefix('app/core/event')->name('core.event.')->group(function () {
+Route::prefix('app/core/meet')->name('core.meet.')->group(function () {
     Route::get('list', function () {
-        return app_view('module.core.event.list');
+        return app_view('module.core.meet.list');
     })->name('list');
 });
 

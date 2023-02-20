@@ -2,7 +2,7 @@
 
 namespace App\Core\Shortlink\Facades;
 
-use App\Core\Shortlinks\Repositories\Stat as StatRepo;
+use App\Core\Shortlink\Repositories\Stat as StatRepo;
 use Illuminate\Support\Facades\Facade;
 
 /**

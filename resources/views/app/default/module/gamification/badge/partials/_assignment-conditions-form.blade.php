@@ -5,7 +5,7 @@
                 <div class="col-12 mt-2 mb-4">
                     <div class="row">
                         <p class="d-flex align-items-center">
-                            <span class="ms-3">برای دریافت نشان <span class="text-primary">{{ $gamificationBadge->name_fa }}</span> چه تعداد از هر امتیاز باید کسب شود؟</span>
+                            <span class="ms-3">برای دریافت نشان <span class="text-primary">{{ $badge->name_fa ?? '' }}</span> چه تعداد از هر امتیاز باید کسب شود؟</span>
                             <label class="btn btn-outline-secondary sm me-auto">
                                 <input type="checkbox" data-jsc="checked-all" data-name="valid_units">
                                 <span class="fs-14">انتخاب همه</span>
@@ -19,17 +19,17 @@
                                         <span class="me-2">{{ $unit['name_fa'] }}</span>
                                     </p>
                                     <input class="hide valid_units"
-                                           {{ isset($gamificationBadge->assignment_conditions['valid_units'])
-                                                && in_array($unit['id'], $gamificationBadge->assignment_conditions['valid_units']) ? 'checked' : '' }}
+                                           {{ isset($badge->assignment_conditions['required_units'])
+                                                && in_array($unit['id'], array_keys($badge->assignment_conditions['required_units'])) ? 'checked' : '' }}
                                            type="checkbox" name="assignment_conditions[valid_units][]" value="{{ $unit['id'] }}">
                                 </div>
-                                <input type="number" name="assignment_conditions[equivalent_unit][{{ $unit['id'] }}]" {{ ! isset($gamificationBadge->assignment_conditions['equivalent_unit'][$unit['id']]) ? 'disabled' : '' }} class="equivalent_unit"
-                                       placeholder="تعداد {{ $unit['name_fa'] }} مورد نیاز" value="{{ $gamificationBadge->assignment_conditions['equivalent_unit'][$unit['id']] ?? '' }}">
+                                <input type="number" name="assignment_conditions[required_units][{{ $unit['id'] }}]" {{ ! isset($badge->assignment_conditions['required_units'][$unit['id']]) ? 'disabled' : '' }}
+                                    class="equivalent_unit" placeholder="تعداد {{ $unit['name_fa'] }} مورد نیاز" value="{{ $badge->assignment_conditions['required_units'][$unit['id']] ?? '' }}">
                             </div>
                         @endforeach
                     </div>
                 </div>
-                <x-section-role-selector :selectedRoles="$gamificationBadge->assignment_conditions ?? []" :inputName="'assignment_conditions'"></x-section-role-selector>
+                <x-section-role-selector :selectedRoles="$badge->assignment_conditions ?? []" :inputName="'assignment_conditions'"></x-section-role-selector>
                 <div class="col-12 col-sm-4 col-md-3 col-lg-2">
                     <button type="submit" class="btn-primary w-100">ذخیره
                         <i class="si-arrow-left-r"></i>

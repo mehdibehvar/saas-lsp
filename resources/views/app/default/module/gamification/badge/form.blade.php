@@ -1,9 +1,15 @@
 @extends('app.default.layout.base')
-@section('title', 'افزودن نشان')
+@php($title = isset($badge) ? ('ویرایش '.$badge->name_fa) : 'افزودن نشان')
+@section('title', $title)
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', [route('gamification.badge.list') => 'نشان‌ها', $title])
+    @endcomponent
+@endsection
 @section('content')
     <form class="dash-content" enctype="multipart/form-data" method="post"
           data-after-success="refresh" data-jsc="ajax-form"
-          action="{{ isset($gamificationBadge) ? route('gamification.badge.update', $gamificationBadge->id) :route('gamification.badge.store') }}">
+          action="{{ isset($badge) ? route('gamification.badge.update', $badge->id) :route('gamification.badge.store') }}">
         <section data-jsc="tabs">
             @csrf
             <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
@@ -22,9 +28,9 @@
                     </div>
                 </a>
                 <div class="me-auto">
-                    @isset($gamificationBadge)
+                    @isset($badge)
                         <a href="#" class="btn btn-outline-danger sm" data-jsc="modal#action-modal"
-                           data-modal='{"action":"{{ route('gamification.badge.delete', $gamificationBadge->id) }}","header":"حذف نشان","message":"آیا قصد دارید این نشان را حذف کنید؟","btn":"حذف"}'>
+                           data-modal='{"action":"{{ route('gamification.badge.delete', $badge->id) }}","header":"حذف نشان","message":"آیا قصد دارید این نشان را حذف کنید؟","btn":"حذف"}'>
                             حذف نشان</a>
                     @endisset
                     <a href="{{ route('gamification.badge.list') }}" class="btn btn-outline-secondary sm ms-3">بازگشت</a>

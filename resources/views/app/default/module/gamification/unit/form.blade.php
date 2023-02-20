@@ -1,9 +1,15 @@
 @extends('app.default.layout.base')
-@section('title', 'افزودن واحد')
+@php($title = isset($unit) ? ('ویرایش '.$unit->name_fa) : 'افزودن واحد')
+@section('title', $title)
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', [route('gamification.unit.list') => 'واحدهای امتیازی', $title])
+    @endcomponent
+@endsection
 @section('content')
     <form class="dash-content" enctype="multipart/form-data" method="post"
           data-after-success="refresh" data-jsc="ajax-form"
-          action="{{ isset($gamificationUnit) ? route('gamification.unit.update', $gamificationUnit->id) :route('gamification.unit.store') }}">
+          action="{{ isset($unit) ? route('gamification.unit.update', $unit->id) :route('gamification.unit.store') }}">
         <section data-jsc="tabs">
             @csrf
             <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
@@ -28,12 +34,11 @@
                     </div>
                 </a>
                 <div class="me-auto">
-                    @isset($gamificationUnit)
-                        <a href="#" class="btn btn-outline-danger sm" data-jsc="modal#action-modal"
-                           data-modal='{"action":"{{ route('gamification.unit.delete', $gamificationUnit->id) }}","header":"حذف واحد","message":"آیا قصد دارید این واحد را حذف کنید؟","btn":"حذف"}'>
+                    @isset($unit)
+                        <a href="#" class="btn btn-outline-danger sm ms-3" data-jsc="modal#action-modal"
+                           data-modal='{"action":"{{ route('gamification.unit.delete', $unit->id) }}","header":"حذف واحد","message":"آیا قصد دارید این واحد را حذف کنید؟","btn":"حذف"}'>
                             حذف واحد</a>
                     @endisset
-                    <a href="{{ route('gamification.unit.list') }}" class="btn btn-outline-secondary sm ms-3">بازگشت</a>
                 </div>
             </div>
             @relativeInclude('partials._basic-form')

@@ -2,17 +2,9 @@
 
 namespace App\Modules\BPM\Entities;
 
-use App\Modules\LMS\Entities\Enrollment\Enrollment;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Carbon;
 use App\Modules\BPM\Database\Factories\TaskFactory;
 use App\Modules\BPM\Entities\Workflow\Workflow;
 use App\Modules\BPM\Entities\Workflow\WorkflowState;
@@ -23,7 +15,15 @@ use App\Modules\BPM\Enums\TaskPriority;
 use App\Modules\BPM\Enums\WorkflowStateActionType;
 use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
 use App\Modules\BPM\Processors\TaskActionsProcessor;
-use App\Modules\LMS\Entities\Product\Product;
+use Enrollment;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
+use Product;
 
 /**
  * @property-read int id

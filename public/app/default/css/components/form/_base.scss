@@ -471,3 +471,68 @@ input[type='radio'].color-check{
         }
     }
 }
+.input-range{
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    --bg: var(--secondary-3);
+    --arrow-bg: var(--secondary-15);
+    --arrow-bg-hover: var(--secondary-30);
+    background: var(--bg);
+    position: relative;
+    &:before{
+        position: absolute;
+        content: '';
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 15px 0 0 15px;
+        border-color: transparent transparent transparent #ffffff;
+    }
+    input{
+        display: none;
+    }
+    .arrow{
+        font-size: 16px;
+        display: -webkit-flex;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        background: var(--arrow-bg);
+        cursor: pointer;
+        flex-shrink: 0;
+        padding-top: 1px;
+        opacity: .6;
+        &:hover{
+            opacity: 1;
+            background: var(--arrow-bg-hover);
+        }
+    }
+    .value{
+        font-weight: 700;
+        font-size: 17px;
+        padding-top: 2px;
+    }
+    &.low{
+        --bg: var(--secondary-2);
+        --arrow-bg: var(--secondary-7);
+        --arrow-bg-hover: var(--secondary-15);
+    }
+    &.min{
+        --bg: var(--secondary-10);
+        --arrow-bg: var(--secondary-15);
+        --arrow-bg-hover: var(--secondary-30);
+    }
+    &.high{
+        --bg: var(--primary-40);
+        --arrow-bg: var(--primary-60);
+        --arrow-bg-hover: var(--primary-70);
+    }
+}
