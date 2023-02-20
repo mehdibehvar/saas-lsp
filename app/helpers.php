@@ -1,5 +1,12 @@
 <?php
 
+if (!function_exists('to_persian')) {
+    function to_persian(string $number)
+    {
+        return \App\Core\General\Utilities\Lang::toPersian($number);
+    }
+}
+
 if (!function_exists('can')) {
     function can(string|array $permission, \App\Core\User\Entities\User $user = null, string $guard = null): bool
     {
@@ -73,7 +80,7 @@ if (!function_exists('generateStorageJWTToken')) {
     }
 }
 
-if (! function_exists('FAKER')) {
+if (!function_exists('FAKER')) {
     function FAKER($random)
     {
         $array = [
@@ -550,7 +557,7 @@ if (! function_exists('FAKER')) {
     }
 }
 
-if (! function_exists('routes')) {
+if (!function_exists('routes')) {
     function routes()
     {
         return [
@@ -668,7 +675,7 @@ if (! function_exists('routes')) {
     }
 }
 
-if (! function_exists('PERSIAN_NUMBER')) {
+if (!function_exists('PERSIAN_NUMBER')) {
     function PERSIAN_NUMBER($num)
     {
         $persian_num_array = [
@@ -697,27 +704,27 @@ if (! function_exists('PERSIAN_NUMBER')) {
     }
 }
 
-if (! function_exists('COLOR_MAKER')) {
+if (!function_exists('COLOR_MAKER')) {
     function COLOR_MAKER()
     {
-        return '#'.str_pad(dechex(mt_rand(0, 0xFFFFFF)), 6, '0', STR_PAD_LEFT);
+        return '#' . str_pad(dechex(mt_rand(0, 0xFFFFFF)), 6, '0', STR_PAD_LEFT);
     }
 }
 
-if (! function_exists('COLOR_MAKER_LIGHT')) {
+if (!function_exists('COLOR_MAKER_LIGHT')) {
     function COLOR_MAKER_LIGHT()
     {
-        return "hsl(".rand(0, 359).",50%,87%)";
+        return "hsl(" . rand(0, 359) . ",50%,87%)";
     }
 }
 
-if (! function_exists('SCREEN_ALERT')) {
+if (!function_exists('SCREEN_ALERT')) {
     function SCREEN_ALERT($icon, $title, $text)
     {
         return '<div class="screen-alert">
-                <i class="'.$icon.' icon"></i>
-                <h1 class="title">'.$title.'</h1>
-                <p class="text">'.$text.'</p>
+                <i class="' . $icon . ' icon"></i>
+                <h1 class="title">' . $title . '</h1>
+                <p class="text">' . $text . '</p>
             </div>';
     }
 }

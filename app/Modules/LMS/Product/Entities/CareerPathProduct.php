@@ -3,10 +3,23 @@
 namespace App\Modules\LMS\Product\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class CareerPathProduct extends Model
 {
     public $table = 'lms_career_path_products';
 
     protected $guarded = [];
+
+    public function product(): HasOne
+    {
+        return $this->hasOne(Product::class);
+    }
+
+    public function careerPath(): BelongsTo
+    {
+        return $this->belongsTo(CareerPath::class);
+    }
+
 }

@@ -13,6 +13,7 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -448,6 +449,21 @@ class Product extends Model
     }
 
     /*Relations*/
+    public function scopeFunctional(Builder $query): void
+    {
+        $query->where('tsf', 'f');
+    }
+
+    public function scopeTechnical(Builder $query): void
+    {
+        $query->where('tsf', 't');
+    }
+
+    public function scopeSoftSkill(Builder $query): void
+    {
+        $query->where('tsf', 's');
+    }
+
     public function paymentPlans(): HasMany
     {
         return $this->hasMany(\App\Modules\LMS\Entities\Product\PaymentPlan::class, 'product_id');
