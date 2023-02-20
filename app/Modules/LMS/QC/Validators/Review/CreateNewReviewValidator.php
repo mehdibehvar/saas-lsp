@@ -11,7 +11,7 @@ class CreateNewReviewValidator extends EntityValidator
     {
         return [
             'user_id' => 'required|exists:users,id',
-            'product_id' => 'required|exists:products,id',
+            'product_id' => 'required|exists:lms_products,id',
             'comment' => 'nullable|string|min:20',
             'rate' => 'required|numeric',
             'audio_url' => 'nullable|url',

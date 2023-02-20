@@ -11,7 +11,8 @@
                     </div>
                 </div>
             </div>
-            <form class="content padding ajax-form" method="post" action="{{ route('lms.career-path.save')}}" data-jsc="ajax-form">
+            <form class="content padding ajax-form" method="post" action="{{ route('lms.career-path.save')}}"
+                  data-jsc="ajax-form">
                 @csrf
                 <input type="hidden" name="career_path_id" value="{{ $careerPath->id ?? '' }}">
 
@@ -88,13 +89,16 @@
                                             </div>
                                             <div class="px-2">
                                                 <div>
-                                                    <div class="accordion">
-                                                        <div class="label">
-                                                            <i class="icon hoverable si-arrows-move-2-r"></i>
-                                                            <span class="truncate fw-700">{{ FAKER('lesson') }}</span>
+                                                    @foreach($technicalProducts ?? [] as $product)
+                                                        <div class="accordion">
+                                                            <div class="label">
+                                                                <i class="icon hoverable si-arrows-move-2-r"></i>
+                                                                <span
+                                                                    class="truncate fw-700">{{ $product->title }}</span>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="accordion">
+                                                    @endforeach
+                                                    <!--                                                    <div class="accordion">
                                                         <div class="label">
                                                             <i class="icon hoverable si-arrows-move-2-r"></i>
                                                             <span class="truncate fw-700">{{ FAKER('lesson') }}</span>
@@ -106,11 +110,14 @@
                                                             <span class="truncate fw-700">{{ FAKER('course') }}</span>
                                                         </div>
                                                         @for($ii = 0;$ii<=rand(1,2);$ii++)
-                                                            <div class="px-3 mb-0">
-                                                                <i class="icon hoverable si-align-right-r"></i>
-                                                                <span class="truncate">{{ FAKER('lesson') }}</span>
+                                                        <div class="px-3 mb-0">
+                                                            <i class="icon hoverable si-align-right-r"></i>
+                                                            <span class="truncate">{{ FAKER('lesson') }}</span>
                                                             </div>
-                                                        @endfor
+
+
+
+                                                    @endfor
                                                     </div>
                                                     <div class="accordion expanded">
                                                         <div class="label">
@@ -118,11 +125,14 @@
                                                             <span class="truncate fw-700">{{ FAKER('course') }}</span>
                                                         </div>
                                                         @for($ii = 0;$ii<=rand(1,2);$ii++)
-                                                            <div class="px-3 mb-0">
-                                                                <i class="icon hoverable si-align-right-r"></i>
-                                                                <span class="truncate">{{ FAKER('lesson') }}</span>
+                                                        <div class="px-3 mb-0">
+                                                            <i class="icon hoverable si-align-right-r"></i>
+                                                            <span class="truncate">{{ FAKER('lesson') }}</span>
                                                             </div>
-                                                        @endfor
+
+
+
+                                                    @endfor
                                                     </div>
                                                     <div class="accordion">
                                                         <div class="label">
@@ -130,19 +140,23 @@
                                                             <span class="truncate fw-700">{{ FAKER('course') }}</span>
                                                         </div>
                                                         @for($ii = 0;$ii<=rand(1,2);$ii++)
-                                                            <div class="px-3 mb-0">
-                                                                <i class="icon hoverable si-align-right-r"></i>
-                                                                <span class="truncate">{{ FAKER('lesson') }}</span>
+                                                        <div class="px-3 mb-0">
+                                                            <i class="icon hoverable si-align-right-r"></i>
+                                                            <span class="truncate">{{ FAKER('lesson') }}</span>
                                                             </div>
-                                                        @endfor
-                                                    </div>
+
+
+
+                                                    @endfor
+                                                    </div>-->
                                                 </div>
                                             </div>
                                             <div class="footer mt-auto">
                                                 <div class="input-group">
                                                     <select class="select-js-full">
-                                                        <option value="#"></option>
-                                                    </select>
+                                                        @foreach($products as $product)
+                                                            <option value="#">{{ $product->title }}</option>
+                                                        @endforeach                                                    </select>
                                                     <a href="#" class="btn fs-22 si-plus-r float-start"></a>
                                                 </div>
                                             </div>
@@ -156,60 +170,23 @@
                                             </div>
                                             <div class="px-2">
                                                 <div>
-                                                    <div class="accordion">
-                                                        <div class="label">
-                                                            <i class="icon hoverable si-arrows-move-2-r"></i>
-                                                            <span class="truncate fw-700">{{ FAKER('lesson') }}</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="accordion">
-                                                        <div class="label">
-                                                            <i class="icon hoverable si-arrows-move-2-r"></i>
-                                                            <span class="truncate fw-700">{{ FAKER('lesson') }}</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="accordion">
-                                                        <div class="label">
-                                                            <i class="icon hoverable si-arrows-move-2-r"></i>
-                                                            <span class="truncate fw-700">{{ FAKER('course') }}</span>
-                                                        </div>
-                                                        @for($ii = 0;$ii<=rand(1,2);$ii++)
-                                                            <div class="px-3 mb-0">
-                                                                <i class="icon hoverable si-align-right-r"></i>
-                                                                <span class="truncate">{{ FAKER('lesson') }}</span>
+                                                    @foreach($softSkillProducts ?? [] as $product)
+                                                        <div class="accordion">
+                                                            <div class="label">
+                                                                <i class="icon hoverable si-arrows-move-2-r"></i>
+                                                                <span
+                                                                    class="truncate fw-700">{{ $product->title }}</span>
                                                             </div>
-                                                        @endfor
-                                                    </div>
-                                                    <div class="accordion expanded">
-                                                        <div class="label">
-                                                            <i class="icon hoverable si-arrows-move-2-r"></i>
-                                                            <span class="truncate fw-700">{{ FAKER('course') }}</span>
                                                         </div>
-                                                        @for($ii = 0;$ii<=rand(1,2);$ii++)
-                                                            <div class="px-3 mb-0">
-                                                                <i class="icon hoverable si-align-right-r"></i>
-                                                                <span class="truncate">{{ FAKER('lesson') }}</span>
-                                                            </div>
-                                                        @endfor
-                                                    </div>
-                                                    <div class="accordion">
-                                                        <div class="label">
-                                                            <i class="icon hoverable si-arrows-move-2-r"></i>
-                                                            <span class="truncate fw-700">{{ FAKER('course') }}</span>
-                                                        </div>
-                                                        @for($ii = 0;$ii<=rand(1,2);$ii++)
-                                                            <div class="px-3 mb-0">
-                                                                <i class="icon hoverable si-align-right-r"></i>
-                                                                <span class="truncate">{{ FAKER('lesson') }}</span>
-                                                            </div>
-                                                        @endfor
-                                                    </div>
+                                                    @endforeach
                                                 </div>
                                             </div>
                                             <div class="footer mt-auto">
                                                 <div class="input-group">
                                                     <select class="select-js-full">
-                                                        <option value="#"></option>
+                                                        @foreach($products as $product)
+                                                            <option value="#">{{ $product->title }}</option>
+                                                        @endforeach
                                                     </select>
                                                     <a href="#" class="btn fs-22 si-plus-r float-start"></a>
                                                 </div>
@@ -224,39 +201,27 @@
                                             </div>
                                             <div class="px-2">
                                                 <div>
-                                                    <div class="accordion">
-                                                        <div class="label">
-                                                            <i class="icon hoverable si-arrows-move-2-r"></i>
-                                                            <span class="truncate fw-700">{{ FAKER('lesson') }}</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="accordion">
-                                                        <div class="label">
-                                                            <i class="icon hoverable si-arrows-move-2-r"></i>
-                                                            <span class="truncate fw-700">{{ FAKER('lesson') }}</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="accordion">
-                                                        <div class="label">
-                                                            <i class="icon hoverable si-arrows-move-2-r"></i>
-                                                            <span class="truncate fw-700">{{ FAKER('course') }}</span>
-                                                        </div>
-                                                        @for($ii = 0;$ii<=rand(1,2);$ii++)
-                                                            <div class="px-3 mb-0">
-                                                                <i class="icon hoverable si-align-right-r"></i>
-                                                                <span class="truncate">{{ FAKER('lesson') }}</span>
+                                                    @foreach($functionalProducts ?? [] as $product)
+                                                        <div class="accordion">
+                                                            <div class="label">
+                                                                <i class="icon hoverable si-arrows-move-2-r"></i>
+                                                                <span
+                                                                    class="truncate fw-700">{{ $product->title }}</span>
                                                             </div>
-                                                        @endfor
-                                                    </div>
+                                                        </div>
+                                                    @endforeach
                                                 </div>
                                             </div>
                                             <div class="footer mt-auto">
-                                                <div class="input-group">
+                                                <form class="input-group ajax-form" action="{{ route('lms.career-path.add-product', $careerPath->id) }}" method="post" data-after-success="refresh" data-jsc="ajax-form">
+                                                    @csrf
                                                     <select class="select-js-full">
-                                                        <option value="#"></option>
+                                                        @foreach($products as $product)
+                                                            <option value="#">{{ $product->title }}</option>
+                                                        @endforeach
                                                     </select>
-                                                    <a href="#" class="btn fs-22 si-plus-r float-start"></a>
-                                                </div>
+                                                    <button href="#" class="btn fs-22 si-plus-r float-start"></button>
+                                                </form>
                                             </div>
                                         </div>
                                     </div>

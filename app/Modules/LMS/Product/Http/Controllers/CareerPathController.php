@@ -8,6 +8,7 @@ use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Product\Entities\CareerPath;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Http\Filters\CareerPathsFilter;
 use App\Modules\LMS\Product\Validators\CareerPath\SaveCareerPathValidator;
 use Illuminate\Http\Request;
@@ -26,16 +27,22 @@ class CareerPathController extends Controller
     {
         $careerPaths = CareerPath::all();
         $users = User::all();
+        $products = Product::all();
 
-        return WebResponse::appView('module.lms.career-path.add-form', compact('careerPaths', 'users'));
+        return WebResponse::appView('module.lms.career-path.add-form', compact('careerPaths', 'users', 'products'));
     }
 
     public function edit(Request $request, CareerPath $careerPath)
     {
         $careerPaths = CareerPath::all();
         $users = User::all();
+        $products = Product::all();
 
-        return WebResponse::appView('module.lms.career-path.add-form', compact('careerPath', 'careerPaths', 'users'));
+        $technicalProducts = $careerPath->technicalProducts();
+        $functionalProducts = $careerPath->functionalProducts();
+        $softSkillProducts = $careerPath->softSkillProducts();
+
+        return WebResponse::appView('module.lms.career-path.add-form', compact('careerPath', 'careerPaths', 'users', 'technicalProducts', 'functionalProducts', 'softSkillProducts', 'products'));
     }
 
     public function save(Request $request)
@@ -65,5 +72,18 @@ class CareerPathController extends Controller
         ]);
 
         return JsonResponse::success('ایجاد شد');
+    }
+
+    public function addProduct(Request $request, CareerPath $careerPath)
+    {
+        if (!$request->has('product_id')) {
+           return JsonResponse::unprocessableEntity('آیدی محصول اجباری است');
+        }
+
+        $careerPath->careerPaths()->create([
+            'product_id' => $request->get('product_id'),
+        ]);
+
+        return JsonResponse::successfullyCreated('اضافه شد.');
     }
 }

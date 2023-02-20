@@ -36,21 +36,35 @@ class CareerPath extends Model
         return $this->belongsTo(BelongsTo::class);
     }
 
+    public function technicalProducts()
+    {
+        return $this->products->where('tsf', 't');
+    }
+
+    public function softSkillProducts()
+    {
+        return $this->products->where('tsf', 's');
+    }
+
+    public function functionalProducts()
+    {
+        return $this->products->where('tsf', 'f');
+    }
 
     /*Accessors*/
     public function getFunctionalProductsCountAttribute()
     {
-        return $this->products->where('tsf', 'f')->count();
+        return $this->functionalProducts()->count();
     }
 
     public function getTechnicalProductsCountAttribute()
     {
-        return $this->products->where('tsf', 't')->count();
+        return $this->technicalProducts()->count();
     }
 
     public function getSoftSkillProductsCountAttribute()
     {
-        return $this->products->where('tsf', 's')->count();
+        return $this->softSkillProducts()->count();
     }
 
     public function getFunctionalProductsCountInPersianAttribute(): string

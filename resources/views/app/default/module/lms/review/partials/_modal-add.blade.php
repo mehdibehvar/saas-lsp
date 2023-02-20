@@ -1,5 +1,5 @@
-<div class="modal">
-    <form class="card ajax-form" method="post" action="{{ route('lms.review.add') }}" data-after-success="refresh">
+<div class="modal" id="modal-add-review" >
+    <form class="card ajax-form" method="post" action="{{ route('lms.review.add') }}" data-jsc="ajax-form">
         @csrf
         <div class="header">
             <i class="icon si-plus-square"></i>
@@ -58,6 +58,9 @@
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="col-12">
+            <div class="ajax-response"></div>
         </div>
         <div class="footer">
             <button class="btn-primary w-100">ذخیره اطلاعات</button>
