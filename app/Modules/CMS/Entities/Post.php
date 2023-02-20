@@ -19,6 +19,7 @@ class Post extends Model
 {
     use HasFactory, SoftDeletes;
 
+    protected $table = 'cms_posts';
     protected $perPage = 20;
     protected $guarded = [];
     protected $casts = [

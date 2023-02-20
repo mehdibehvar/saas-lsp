@@ -12,7 +12,7 @@
                 </div>
             </div>
             <form class="content padding ajax-form" data-jsc="ajax-form" method="post"
-                  action="{{ route('cms.post.create') }}">
+                  action="{{ route('cms.post.create') }}" data-after-success="refresh">
                 @csrf
                 <div class="col-12">
                     <div class="ajax-response"></div>
