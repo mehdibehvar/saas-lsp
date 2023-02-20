@@ -120,7 +120,9 @@ class PostController extends Controller
         $this->prepareTerms(TermType::Tag, $createPostDTO->getTags());
         $post->terms()->sync($this->terms);
 
-        return WebResponse::redirectWithParameter('cms.post.edit', $post->id);
+        return JsonResponse::json('پست با موفقیت ایجاد شد!', Response::HTTP_ACCEPTED, [
+            'backUrl' => route('cms.post.edit', $post->id)
+        ]);
     }
 
     public function edit(Post $post)
