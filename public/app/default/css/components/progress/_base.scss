@@ -90,7 +90,7 @@
         font-size: 15px;
         line-height: 24px;
         font-weight: 600;
-        background: var(--theme);
+        background: var(--theme) !important;
         padding: calc(var(--gutter) / 2) calc(var(--gutter) * 1.25);
         margin-right: calc(var(--gutter) * -1);
         position: relative;
@@ -133,7 +133,7 @@
             }
             &:hover{
                 i.first{
-                    opacity: .65;
+                    color: var(--secondary-60);
                 }
             }
         }

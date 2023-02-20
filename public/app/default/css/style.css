@@ -11880,7 +11880,7 @@ table {
     font-size: 15px;
     line-height: 24px;
     font-weight: 600;
-    background: var(--theme);
+    background: var(--theme) !important;
     padding: calc(var(--gutter) / 2) calc(var(--gutter) * 1.25);
     margin-right: calc(var(--gutter) * -1);
     position: relative;
@@ -11918,7 +11918,7 @@ table {
           top: -12px;
           right: -8px; }
       .workflow-states > *.dropdown:hover i.first {
-        opacity: .65; }
+        color: var(--secondary-60); }
   .workflow-states:not(.vertical) > *:not(:first-child) {
     border-right: solid 2px rgba(255, 255, 255, 0.5); }
   .workflow-states:not(.vertical) > *:first-child {
