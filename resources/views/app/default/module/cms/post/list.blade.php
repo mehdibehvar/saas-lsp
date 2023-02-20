@@ -31,7 +31,7 @@
                 <div class="row row-fix-m align-items-center pb-4">
                     <div class="col-xxl-8">
                         <div class="list-separator sm responsive">
-                            <a @if(empty(request()->get('status'))) class="current"
+                            <a @if(empty(request()->get('status')) or request()->get('status') == 'all') class="current"
                                @endif href="{{ request()->fullUrlWithQuery(['status' => 'all']) }}">
                                 همه
                                 <span>({{ $allPostsCount->sum() }})</span>
