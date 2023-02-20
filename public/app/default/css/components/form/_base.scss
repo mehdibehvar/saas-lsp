@@ -471,3 +471,53 @@ input[type='radio'].color-check{
         }
     }
 }
+.input-range{
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    --bg: var(--secondary-3);
+    --arrow-bg: var(--secondary-15);
+    --arrow-bg-hover: var(--secondary-50);
+    background: var(--bg);
+    input{
+        display: none;
+    }
+    .arrow{
+        font-size: 18px;
+        display: -webkit-flex;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        background: var(--arrow-bg);
+        cursor: pointer;
+        flex-shrink: 0;
+        padding-top: 1px;
+        &:hover{
+            background: var(--arrow-bg-hover);
+        }
+    }
+    .value{
+        font-weight: 700;
+        font-size: 17px;
+    }
+    &.low{
+        --bg: var(--secondary-2);
+        --arrow-bg: var(--secondary-7);
+        --arrow-bg-hover: var(--secondary-15);
+    }
+    &.min{
+        --bg: var(--secondary-7);
+        --arrow-bg: var(--secondary-15);
+        --arrow-bg-hover: var(--secondary-30);
+    }
+    &.high{
+        --bg: var(--primary-30);
+        --arrow-bg: var(--primary-50);
+        --arrow-bg-hover: var(--primary-70);
+    }
+}

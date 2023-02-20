@@ -11404,6 +11404,49 @@ input[type='radio'].color-check {
         .dropdown.select .menu > label input:checked {
           background-color: var(--secondary-5) !important; }
 
+.input-range {
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  --bg: var(--secondary-3);
+  --arrow-bg: var(--secondary-15);
+  --arrow-bg-hover: var(--secondary-50);
+  background: var(--bg); }
+  .input-range input {
+    display: none; }
+  .input-range .arrow {
+    font-size: 18px;
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    background: var(--arrow-bg);
+    cursor: pointer;
+    flex-shrink: 0;
+    padding-top: 1px; }
+    .input-range .arrow:hover {
+      background: var(--arrow-bg-hover); }
+  .input-range .value {
+    font-weight: 700;
+    font-size: 17px; }
+  .input-range.low {
+    --bg: var(--secondary-2);
+    --arrow-bg: var(--secondary-7);
+    --arrow-bg-hover: var(--secondary-15); }
+  .input-range.min {
+    --bg: var(--secondary-7);
+    --arrow-bg: var(--secondary-15);
+    --arrow-bg-hover: var(--secondary-30); }
+  .input-range.high {
+    --bg: var(--primary-30);
+    --arrow-bg: var(--primary-50);
+    --arrow-bg-hover: var(--primary-70); }
+
 .list {
   display: -webkit-flex;
   display: flex;
@@ -11541,12 +11584,10 @@ table {
       display: flex;
       align-items: center;
       gap: 8px; }
-  table tr {
-    position: relative; }
-    table tr > :first-child {
-      padding-right: 24px; }
-    table tr > :last-child {
-      padding-left: 24px; }
+  table tr > :first-child {
+    padding-right: 24px; }
+  table tr > :last-child {
+    padding-left: 24px; }
   table td, table th, table caption {
     font-size: 16px;
     line-height: 45px;
@@ -11559,7 +11600,7 @@ table {
       margin-left: 8px; }
   table th {
     font-weight: 700; }
-  table thead tr {
+  table thead tr > * {
     border-bottom: solid 1px var(--secondary-3); }
   table tbody tr {
     border-top: solid 1px var(--secondary-3); }
@@ -11580,6 +11621,9 @@ table {
   table.item-padding tbody td, table.item-padding tbody th {
     padding-top: 8px;
     padding-bottom: 8px; }
+  table.item-padding.lg tbody td, table.item-padding.lg tbody th {
+    padding-top: 12px;
+    padding-bottom: 12px; }
   table.flex-align-item-center {
     --gap: 16px; }
     table.flex-align-item-center td, table.flex-align-item-center th {
@@ -11591,6 +11635,38 @@ table {
       --gap: 8px; }
     table.flex-align-item-center.gap-0 td, table.flex-align-item-center.gap-0 th {
       gap: 0; }
+  table.hoverless tbody tr:hover > * {
+    background: transparent; }
+  table.hover-primary tbody tr:hover td, table.hover-primary tbody tr:hover th {
+    background: var(--primary-5); }
+  table.bordered thead > * > * {
+    border-bottom: solid 2px var(--secondary-70); }
+  table.bordered > :not(caption) > * > * {
+    border: solid 1px var(--secondary-5) !important; }
+  table.bordered-tr thead > * > * {
+    border-bottom: solid 2px var(--secondary-70); }
+  table.bordered-tr tbody > *:not(:last-of-type) {
+    border-bottom: solid 1px var(--secondary-5); }
+  table.striped tbody tr:nth-of-type(2n+1) > * {
+    background: var(--secondary-3); }
+  table.striped.primary tbody tr:nth-of-type(2n+1) > * {
+    background: var(--primary-3); }
+  table.td-lh-normal td, table.td-lh-normal th, table.td-lh-normal caption {
+    line-height: 30px; }
+  table.header-nowrap-fix thead > * > * {
+    white-space: inherit !important;
+    line-height: 28px; }
+
+.table-responsive-all {
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */ }
+  .table-responsive-all::-webkit-scrollbar {
+    display: none; }
+  .table-responsive-all table td, .table-responsive-all table th {
+    white-space: nowrap; }
 
 .pagination {
   width: 100%;
