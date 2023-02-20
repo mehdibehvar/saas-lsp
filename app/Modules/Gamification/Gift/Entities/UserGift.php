@@ -24,7 +24,7 @@ class UserGift extends Model
 {
     use HasFactory;
 
-    protected $table = 'gamification_user_badges';
+    protected $table = 'gamification_user_gifts';
 
     protected $guarded = ['id'];
 

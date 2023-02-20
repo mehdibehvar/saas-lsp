@@ -73,7 +73,7 @@
 
         <div class="col-lg-2 col-sm-4 col-12">
             <div class="input">
-                <input type="number" name="priority" value="{{ isset($unitAssignmentCondition) ? ($unitAssignmentCondition->prority ?? null) : null }}">
+                <input type="number" name="priority" value="{{ isset($unitAssignmentCondition) ? ($unitAssignmentCondition->priority ?? null) : null }}">
                 <label>اولویت</label>
             </div>
         </div>

@@ -3,6 +3,7 @@
 namespace App\Modules\Gamification\Providers;
 
 use App\Core\Event\Entities\Event;
+use App\Modules\Gamification\Gift\Listeners\GiftAssignment;
 use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use App\Modules\Gamification\Unit\Events\UnitAssignedToTheUser;
 use App\Modules\Gamification\Badge\Listeners\BadgeAssignment;
@@ -26,9 +27,9 @@ class GamificationEventServiceProvider extends EventServiceProvider
             $events = [];
         }
 
-        $listen = [UnitAssignedToTheUser::class => [BadgeAssignment::class]];
+        $listen = [UnitAssignedToTheUser::class => [BadgeAssignment::class, GiftAssignment::class]];
         foreach ($events as $event) {
-            $listen[$event] = [UnitAssignment::class];
+            $listen[$event] = [UnitAssignment::class, GiftAssignment::class];
         }
 
         return $listen;

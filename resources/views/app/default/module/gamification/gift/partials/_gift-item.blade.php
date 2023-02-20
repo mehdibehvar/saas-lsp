@@ -21,6 +21,7 @@
         <div class="list-col sm fs-13">{{ $gift->organization->name_fa }}</div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-info" data-jsc="footer.footinfo"></span>
+            <a href="{{ route('gamification.giftUnlockCondition.list', $gift->id) }}" class="row-icon btn-circle sm si-lock-2-opened-r"></a>
             <a href="{{ route('gamification.gift.edit', $gift->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
         </div>
     </div>
