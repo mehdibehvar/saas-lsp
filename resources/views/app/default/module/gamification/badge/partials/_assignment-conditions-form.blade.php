@@ -19,9 +19,8 @@
                                         <span class="me-2">{{ $unit['name_fa'] }}</span>
                                     </p>
                                     <input class="hide valid_units"
-                                           {{ isset($badge->assignment_conditions['required_units'])
-                                                && in_array($unit['id'], array_keys($badge->assignment_conditions['required_units'])) ? 'checked' : '' }}
-                                           type="checkbox" name="assignment_conditions[valid_units][]" value="{{ $unit['id'] }}">
+                                           {{ isset($badge->assignment_conditions['required_units'][$unit['id']]) ? 'checked' : '' }}
+                                           type="checkbox" name="units" value="{{ $unit['id'] }}">
                                 </div>
                                 <input type="number" name="assignment_conditions[required_units][{{ $unit['id'] }}]" {{ ! isset($badge->assignment_conditions['required_units'][$unit['id']]) ? 'disabled' : '' }}
                                     class="equivalent_unit" placeholder="تعداد {{ $unit['name_fa'] }} مورد نیاز" value="{{ $badge->assignment_conditions['required_units'][$unit['id']] ?? '' }}">
