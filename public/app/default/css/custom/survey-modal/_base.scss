@@ -1,6 +1,6 @@
 .modal-survey{
     > * {
-        height: calc(100vh - (var(--gutter) * 4));
+        height: calc(100vh - (var(--gutter) * 4)) !important;
     }
     .survey-modal-sidebar, .survey-modal-content {
         height: calc(100vh - (var(--gutter) * 4));

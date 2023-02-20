@@ -15,6 +15,12 @@
 .border-0{
   border: none !important;
 }
+.bs-0{
+  border-left: none !important;
+}
+.be-0{
+  border-right: none !important;
+}
 .border-top{
   border-top: solid 1px var(--secondary-10) !important;
 }
@@ -198,6 +204,12 @@ $i:100;
     }
     .ms-neg-#{$i} {
         margin-left: -#{$i}px;
+    }
+    .mt-neg-#{$i} {
+        margin-top: -#{$i}px;
+    }
+    .mb-neg-#{$i} {
+        margin-bottom: -#{$i}px;
     }
 }
 .scrollable{
