@@ -5,7 +5,7 @@
                 <span class="title">{{ $workflow->name_fa }}</span>
                 <small class="subtitle">{{ $workflow->name_en }}</small>
             </div>
-            <div class="list-col full">
+            <div class="list-col full flex-row">
                 <div class="workflow-states">
                     @foreach ($workflow->states as $state)
                     <span style="--theme: {{ $state->color }}">
@@ -14,6 +14,17 @@
                                                 <i class="{{ $state->icon }}"></i>
                                             </span>
                     @endforeach
+                </div>
+                <div class="workflow-states me-4">
+                                        <span class="dropdown" style="--theme:{{ COLOR_MAKER_LIGHT() }}" data-jsc="dropdown">
+                                            <i class="si-flag first"></i>
+                                            {{ PERSIAN_NUMBER(rand(1,3)).' مرحله پایانی' }}
+                                            <i class="si-chevron-down-r"></i>
+                                            <div class="menu">
+                                                <li>تایید شده</li>
+                                                <li>لغو شده</li>
+                                            </div>
+                                            </span>
                 </div>
             </div>
         </div>

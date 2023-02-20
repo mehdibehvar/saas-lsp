@@ -11888,20 +11888,37 @@ table {
     display: inline-flex;
     align-items: center;
     gap: calc(var(--gutter) / 2); }
-  .workflow-states i {
-    position: relative;
-    z-index: 2;
-    font-size: var(--gutter);
-    width: calc(var(--gutter) * 1.25);
-    height: calc(var(--gutter) * 1.25);
-    color: var(--secondary-30);
-    background: white;
-    border-radius: 50%;
-    display: -webkit-flex;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    left: calc((var(--gutter) * 1.875) / 2 * -1); }
+    .workflow-states > * i {
+      position: relative;
+      z-index: 2;
+      font-size: var(--gutter);
+      width: calc(var(--gutter) * 1.25);
+      height: calc(var(--gutter) * 1.25);
+      color: var(--secondary-60);
+      background: white;
+      border-radius: 50%;
+      display: -webkit-flex;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      left: calc((var(--gutter) * 1.875) / 2 * -1); }
+    .workflow-states > *.dropdown {
+      border-radius: 40px !important;
+      cursor: pointer; }
+      .workflow-states > *.dropdown i {
+        display: -webkit-flex !important;
+        display: flex !important;
+        background: transparent;
+        left: calc(var(--gutter) / 2 * -1);
+        top: 2px;
+        color: var(--secondary-85); }
+        .workflow-states > *.dropdown i.first {
+          font-size: 33px;
+          left: 0;
+          top: -12px;
+          right: -8px; }
+      .workflow-states > *.dropdown:hover i.first {
+        opacity: .65; }
   .workflow-states:not(.vertical) > *:not(:first-child) {
     border-right: solid 2px rgba(255, 255, 255, 0.5); }
   .workflow-states:not(.vertical) > *:first-child {
@@ -11910,7 +11927,7 @@ table {
   .workflow-states:not(.vertical) > *:last-child {
     border-top-left-radius: 40px;
     border-bottom-left-radius: 40px; }
-    .workflow-states:not(.vertical) > *:last-child .icon {
+    .workflow-states:not(.vertical) > *:last-child i {
       display: none; }
   .workflow-states.vertical {
     flex-direction: column;

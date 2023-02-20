@@ -27,8 +27,17 @@
             $number = $number.replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d])
             return $number;
         }
-        $('.input-range').click(function (){
-           alert($(this).find('input').val());
-        });
+        // $('.input-range .minus').click(function (){
+        //     const input = $(this).closest('.input-range').find('input');
+        //     const value = parseInt(input.val()) - 1;
+        //     input.val(value);
+        //     console.log(input.val())
+        // });
+        // $('.input-range .plus').click(function (){
+        //     const input = $(this).closest('.input-range').find('input');
+        //     const value = parseInt(input.val()) + 1;
+        //     input.val(value);
+        //     console.log(input.val())
+        // });
     </script>
 @endsection
