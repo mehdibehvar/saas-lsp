@@ -30,7 +30,7 @@
 
         <div class="col-lg-4 col-sm-6 col-12">
             <div class="input-group">
-                <label>ستون id کاربر</label>
+                <label>اهدا به کدام کاربر</label>
                 <select name="user_id_column" id="user_id_column">
                     <option value="">انتخاب کنید</option>
                     @isset($columns)
