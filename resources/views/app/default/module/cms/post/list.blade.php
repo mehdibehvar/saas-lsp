@@ -69,7 +69,7 @@
                         </div>
                     </div>
                     <div class="col-xxl-4 d-none d-xxl-flex">
-                        @include('AppComponent::mini-pagination')
+                        {{ $posts->appends(request()->all())->links('AppComponent::pagination') }}
                     </div>
                     <div class="col-xl-2 col-lg-3 col-sm-4 col-6">
                         <a href="{{route('cms.post.add')}}" class="btn-success sm w-100">
