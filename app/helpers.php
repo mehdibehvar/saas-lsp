@@ -663,11 +663,9 @@ if (! function_exists('routes')) {
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'gamification'])],
             ],
             "پرسشنامه" => [
-                ["icon" => "si-comment-text-r", "title" => "پرسشنامه‌ها", "url" => route('survey-list')],
+                ["icon" => "si-comment-text-r", "title" => "پرسشنامه‌ها", "url" => route('survey.list')],
                 ["icon" => "si-comment-2-text-r", "title" => "پاسخنامه‌ها", "url" => route('survey-answers-list')],
-                ["icon" => "si-box-r", "title" => "کاندیدا‌ها", "url" => route('survey-candidate-list')],
-                ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('survey-reports')],
-                ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'survey'])],
+                ["icon" => "si-box-r", "title" => "کاندیدا‌ها", "url" => route('survey.candidate.list')],
             ],
             "پلتفرم" => [
                 ["icon" => "si-wrench-r", "title" => "مدیریت تنظیمات", "url" => route('platform.setting.manage')],

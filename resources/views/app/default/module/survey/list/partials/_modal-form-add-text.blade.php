@@ -1,4 +1,4 @@
-<div class="modal full show modal-survey" id="form-add-text">
+<div class="modal full modal-survey">
     <div class="card p-0">
         <div class="row flex-row px-0 mx-0">
             <div class="col-lg-3 px-0">

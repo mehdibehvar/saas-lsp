@@ -11,41 +11,38 @@
                     </div>
                 </div>
             </div>
-            <form class="content padding ajax-form" method="post" action="<?= site_url('/app/product/save') ?>">
+            <form class="content padding ajax-form" method="post" action="{{route("survey.create")}}">
+                @csrf
                 <div class="row justify-content-center">
                     <div class="col-lg-10 padding-y">
+                        @include("app.default.module.survey.list.partials._errors")
                         <div class="row flex-column">
 
                             <div class="row align-items-center">
-                                <div class="col-xl-4">
-                                    <div class="input-group">
-                                        <label>نوع</label>
-                                        <select name="type">
-                                            <option value="">انتخاب کنید ...</option>
-                                            <option value="survey">پرسشنامه</option>
-                                            <option value="quiz">آزمون</option>
-                                        </select>
+                                @if(request('type') == "quiz")
+                                    <div class="col-xl-4">
+                                        <div class="input-group">
+                                            <label>درصد قبولی</label>
+                                            <input type="number" name="quiz_success_percent">
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-xl-4">
-                                    <div class="input-group">
-                                        <label>درصد قبولی</label>
-                                        <input type="number" name="quiz_success_percent">
+                                @else
+                                    <div class="col-xl-4">
+                                        <div class="input-group">
+                                            <label>تعداد پیشنهادات</label>
+                                            <input type="number" name="max_recommendations">
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-xl-4">
-                                    <div class="input-group">
-                                        <label>تعداد پیشنهادات</label>
-                                        <input type="number" name="max_recommendations">
+                                    <div class="col-xl-5">
+                                        <div class="input-group">
+                                            <label>تاخیر در نمایش کاندیدا</label>
+                                            <input type="number" name="delay_show_candidate">
+                                            <label class="min-w-fit">ساعت</label>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-xl-4">
-                                    <div class="input-group">
-                                        <label>تاخیر در نمایش کاندیدا</label>
-                                        <input type="number" name="">
-                                        <label class="min-w-fit">ساعت</label>
-                                    </div>
-                                </div>
+                                @endif
+                                <input type="hidden" name="type"
+                                       value="{{request('type') == "survey"?\App\Modules\Survey\Enums\SurveyType::Survey : \App\Modules\Survey\Enums\SurveyType::Quiz}}">
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
                                 </div>
@@ -67,23 +64,46 @@
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
                                 </div>
+                                @isset($candidates)
+                                    <div class="col-lg-12">
+                                        <div class="input-group">
+                                            <label>کاندیدا</label>
+                                            <select name="candidates[]" class="select-js-candidate">
+                                                @foreach($candidates as $candidate)
+                                                    <option
+                                                        value="{{ $candidate->id }}">{{$candidate->title}}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                @endisset
                                 <div class="col-lg-6">
                                     <div class="input-group">
                                         <label>آدرس بنر (سایز استاندارد لطفا)</label>
-                                        <input type="text" name="banner_file" id="banner_file" class="ltr">
-                                        <a class="btn si-export-r" href="https://7learn.com/uploader/" target="_blank"></a>
+                                        <input type="text" name="banner" id="banner_file" class="ltr">
+                                        <a class="btn si-export-r" href="https://7learn.com/uploader/"
+                                           target="_blank"></a>
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
                                     <div class="input-group">
                                         <label>فعال برای نقش‌های</label>
-                                        <select id="" name="roles"></select>
+                                        <select name="allowed_roles[]" id="" class="select-js-can-management-tasks">
+                                            @foreach($roles as $role)
+                                                <option value="{{ $role->name_en }}">{{ $role->name_fa }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
                                     <div class="input-group">
                                         <label>وضعیت</label>
-                                        <select name="status"></select>
+                                        <select name="status">
+                                            @foreach(\App\Modules\Survey\Enums\SurveyStatus::cases() as $surveyStatus)
+                                                <option
+                                                    value="{{ $surveyStatus->value }}">{{ $surveyStatus->toPersian() }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
 
@@ -92,7 +112,7 @@
                                         <label>فعال در بازه زمانی</label>
                                         <input type="text" name="starts_at" class="datepicker ltr">
                                         <label class="min-w-fit">تا</label>
-                                        <input type="text" name="starts_at" class="datepicker ltr">
+                                        <input type="text" name="ends_at" class="datepicker ltr">
                                     </div>
                                 </div>
                             </div>
@@ -113,4 +133,10 @@
     @include('AppScript::quill-editor-multiple')
     @include('AppScript::magic-suggest')
     @include('AppScript::date-picker')
+    <script>
+        $('.select-js-candidate').magicSuggest({
+            placeholder: 'انتخاب کنید ...',
+            cls: 'select-js w-100'
+        });
+    </script>
 @endsection
