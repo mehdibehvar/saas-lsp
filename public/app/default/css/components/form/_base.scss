@@ -476,16 +476,28 @@ input[type='radio'].color-check{
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 14px;
     --bg: var(--secondary-3);
     --arrow-bg: var(--secondary-15);
-    --arrow-bg-hover: var(--secondary-50);
+    --arrow-bg-hover: var(--secondary-30);
     background: var(--bg);
+    position: relative;
+    &:before{
+        position: absolute;
+        content: '';
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 15px 0 0 15px;
+        border-color: transparent transparent transparent #ffffff;
+    }
     input{
         display: none;
     }
     .arrow{
-        font-size: 18px;
+        font-size: 16px;
         display: -webkit-flex;
         display: flex;
         align-items: center;
@@ -497,13 +509,16 @@ input[type='radio'].color-check{
         cursor: pointer;
         flex-shrink: 0;
         padding-top: 1px;
+        opacity: .6;
         &:hover{
+            opacity: 1;
             background: var(--arrow-bg-hover);
         }
     }
     .value{
         font-weight: 700;
         font-size: 17px;
+        padding-top: 2px;
     }
     &.low{
         --bg: var(--secondary-2);
@@ -511,13 +526,13 @@ input[type='radio'].color-check{
         --arrow-bg-hover: var(--secondary-15);
     }
     &.min{
-        --bg: var(--secondary-7);
+        --bg: var(--secondary-10);
         --arrow-bg: var(--secondary-15);
         --arrow-bg-hover: var(--secondary-30);
     }
     &.high{
-        --bg: var(--primary-30);
-        --arrow-bg: var(--primary-50);
+        --bg: var(--primary-40);
+        --arrow-bg: var(--primary-60);
         --arrow-bg-hover: var(--primary-70);
     }
 }

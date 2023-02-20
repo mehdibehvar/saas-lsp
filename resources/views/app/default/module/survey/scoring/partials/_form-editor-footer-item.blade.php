@@ -8,7 +8,7 @@ $array_input_range = array("low","min","high");
             <span class="arrow si-chevron-right-r"></span>
             <span class="value">{{ PERSIAN_NUMBER(rand(1,10)) }}</span>
             <span class="arrow si-chevron-left-r"></span>
-            <input type="range" min="1" max="100" value="0">
+            <input type="range" min="1" max="10" value="1">
         </div>
     </td>
     <td class="p-1">
@@ -16,7 +16,7 @@ $array_input_range = array("low","min","high");
             <span class="arrow si-chevron-right-r"></span>
             <span class="value">{{ PERSIAN_NUMBER(rand(1,10)) }}</span>
             <span class="arrow si-chevron-left-r"></span>
-            <input type="range" min="1" max="100" value="0">
+            <input type="range" min="1" max="10" value="1">
         </div>
     </td>
     <td class="p-1">
@@ -24,7 +24,7 @@ $array_input_range = array("low","min","high");
             <span class="arrow si-chevron-right-r"></span>
             <span class="value">{{ PERSIAN_NUMBER(rand(1,10)) }}</span>
             <span class="arrow si-chevron-left-r"></span>
-            <input type="range" min="1" max="100" value="0">
+            <input type="range" min="1" max="10" value="1">
         </div>
     </td>
     <td class="p-1">
@@ -32,7 +32,7 @@ $array_input_range = array("low","min","high");
             <span class="arrow si-chevron-right-r"></span>
             <span class="value">{{ PERSIAN_NUMBER(rand(1,10)) }}</span>
             <span class="arrow si-chevron-left-r"></span>
-            <input type="range" min="1" max="100" value="0">
+            <input type="range" min="1" max="10" value="1">
         </div>
     </td>
     <td class="p-1">
@@ -40,7 +40,7 @@ $array_input_range = array("low","min","high");
             <span class="arrow si-chevron-right-r"></span>
             <span class="value">{{ PERSIAN_NUMBER(rand(1,10)) }}</span>
             <span class="arrow si-chevron-left-r"></span>
-            <input type="range" min="1" max="100" value="0">
+            <input type="range" min="1" max="10" value="1">
         </div>
     </td>
 </tr>

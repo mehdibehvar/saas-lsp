@@ -4898,9 +4898,11 @@ progress {
   --primary:#1273EB;
   --primary-85: #3688ee;
   --primary-70:#599df1;
+  --primary-60:#71abf3;
   --primary-50:#89b9f5;
   --primary-40:#a0c7f7;
   --primary-30:#b8d5f9;
+  --primary-20:#d0e3fb;
   --primary-15:#dbeafc;
   --primary-10:#e7f1fd;
   --primary-7:#eef5fe;
@@ -4911,9 +4913,11 @@ progress {
   --secondary:#08192B;
   --secondary-85: #2d3c4b;
   --secondary-70:#525e6b;
+  --secondary-60:#6b7580;
   --secondary-50:#848c95;
   --secondary-40:#9ca3aa;
   --secondary-30:#b5babf;
+  --secondary-20:#ced1d5;
   --secondary-15:#dadddf;
   --secondary-10:#e6e8ea;
   --secondary-7:#eeeff0;
@@ -4924,9 +4928,11 @@ progress {
   --success:#2bc48a;
   --success-85: #4bcd9c;
   --success-70:#6bd6ad;
+  --success-60:#80dcb9;
   --success-50:#95e2c5;
   --success-40:#aae7d0;
   --success-30:#bfeddc;
+  --success-20:#d5f3e8;
   --success-15:#dff6ed;
   --success-10:#eaf9f3;
   --success-7:#f0fbf7;
@@ -4937,9 +4943,11 @@ progress {
   --warning:#FCA120;
   --warning-85: #fcaf41;
   --warning-70:#fdbd63;
+  --warning-60:#fdc779;
   --warning-50:#fed090;
   --warning-40:#fed9a6;
   --warning-30:#fee3bc;
+  --warning-20:#feecd2;
   --warning-15:#fff1de;
   --warning-10:#fff6e9;
   --warning-7:#fff8ef;
@@ -4950,9 +4958,11 @@ progress {
   --danger:#FB5252;
   --danger-85: #fc6c6c;
   --danger-70:#fc8686;
+  --danger-60:#fd9797;
   --danger-50:#fda9a9;
   --danger-40:#fdbaba;
   --danger-30:#fecbcb;
+  --danger-20:#fedcdc;
   --danger-15:#fee5e5;
   --danger-10:#ffeeee;
   --danger-7:#fff3f3;
@@ -4963,9 +4973,11 @@ progress {
   --white:#FFFFFF;
   --white-85: white;
   --white-70:white;
+  --white-60:white;
   --white-50:white;
   --white-40:white;
   --white-30:white;
+  --white-20:white;
   --white-15:white;
   --white-10:white;
   --white-7:white;
@@ -11409,15 +11421,26 @@ input[type='radio'].color-check {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 14px;
   --bg: var(--secondary-3);
   --arrow-bg: var(--secondary-15);
-  --arrow-bg-hover: var(--secondary-50);
-  background: var(--bg); }
+  --arrow-bg-hover: var(--secondary-30);
+  background: var(--bg);
+  position: relative; }
+  .input-range:before {
+    position: absolute;
+    content: '';
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 15px 0 0 15px;
+    border-color: transparent transparent transparent #ffffff; }
   .input-range input {
     display: none; }
   .input-range .arrow {
-    font-size: 18px;
+    font-size: 16px;
     display: -webkit-flex;
     display: flex;
     align-items: center;
@@ -11428,23 +11451,26 @@ input[type='radio'].color-check {
     background: var(--arrow-bg);
     cursor: pointer;
     flex-shrink: 0;
-    padding-top: 1px; }
+    padding-top: 1px;
+    opacity: .6; }
     .input-range .arrow:hover {
+      opacity: 1;
       background: var(--arrow-bg-hover); }
   .input-range .value {
     font-weight: 700;
-    font-size: 17px; }
+    font-size: 17px;
+    padding-top: 2px; }
   .input-range.low {
     --bg: var(--secondary-2);
     --arrow-bg: var(--secondary-7);
     --arrow-bg-hover: var(--secondary-15); }
   .input-range.min {
-    --bg: var(--secondary-7);
+    --bg: var(--secondary-10);
     --arrow-bg: var(--secondary-15);
     --arrow-bg-hover: var(--secondary-30); }
   .input-range.high {
-    --bg: var(--primary-30);
-    --arrow-bg: var(--primary-50);
+    --bg: var(--primary-40);
+    --arrow-bg: var(--primary-60);
     --arrow-bg-hover: var(--primary-70); }
 
 .list {

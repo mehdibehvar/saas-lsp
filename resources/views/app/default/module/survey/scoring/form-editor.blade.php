@@ -22,4 +22,13 @@
 @section('modals')
 @endsection
 @section('footer')
+    <script>
+        function PersianNumber($number){
+            $number = $number.replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d])
+            return $number;
+        }
+        $('.input-range').click(function (){
+           alert($(this).find('input').val());
+        });
+    </script>
 @endsection
