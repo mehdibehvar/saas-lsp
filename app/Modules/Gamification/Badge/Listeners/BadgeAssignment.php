@@ -22,16 +22,15 @@ class BadgeAssignment
         $badges = Badge::query()->get();
 
         foreach ($badges as $badge) {
-
             if (UserBadge::userHaveBadge($user->id, $badge->id)) {
                 continue;
             }
 
-            if ($this->existRequiredUnit($badge->assignment_conditions, $userUnit)) {
+            if (! $this->existRequiredUnit($badge->assignment_conditions, $userUnit)) {
                 continue;
             }
 
-            if ($this->UserRoleIsValid($badge->assignment_conditions, $user)) {
+            if (! $this->UserRoleIsValid($badge->assignment_conditions, $user)) {
                 continue;
             }
 
@@ -47,12 +46,12 @@ class BadgeAssignment
 
     private function existRequiredUnit($assignmentCondition, UserUnit $userUnit): bool
     {
-        return ! isset($assignmentCondition['required_units'][$userUnit->unit_id]);
+        return isset($assignmentCondition['required_units'][$userUnit->unit_id]);
     }
 
     private function UserRoleIsValid($assignmentCondition, User $user): bool
     {
-        return isset($assignmentCondition['roles']) && ! $user->hasRole($assignmentCondition['roles']);
+        return isset($assignmentCondition['roles']) && $user->hasRole($assignmentCondition['roles']);
     }
 
     private function giveBadgeToTheUser(User $user, mixed $badge)
