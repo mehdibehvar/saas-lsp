@@ -17,12 +17,12 @@
                 <thead>
                 <tr>
                     <td class="py-3 px-4 text-end">کاندیدا</td>
-                    <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px" title="عنوان گزینه بصورت کامل">{{ Str::limit('برنامه نویس فول‌استک و توسعه‌دهنده بک‌اند با php', 26) }}</td>
-                    <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px" title="عنوان گزینه بصورت کامل">{{ Str::limit('برنامه نویس نیستم', 26) }}</td>
-                    <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px" title="عنوان گزینه بصورت کامل">{{ Str::limit('مخالفم', 26) }}</td>
-                    <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px" title="عنوان گزینه بصورت کامل">{{ Str::limit('بله، درست است', 26) }}</td>
-                    <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px" title="عنوان گزینه بصورت کامل">{{ Str::limit('خیر، صحیح نیست', 26) }}</td>
-                    <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px" title="عنوان گزینه بصورت کامل">{{ Str::limit('خیر، صحیح نیست', 26) }}</td>
+                    <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px" title="عنوان گزینه بصورت کامل">{{ Str::limit('برنامه نویس فول‌استک و توسعه‌دهنده بک‌اند با php', 40) }}</td>
+                    <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px" title="عنوان گزینه بصورت کامل">{{ Str::limit('برنامه نویس نیستم', 40) }}</td>
+                    <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px" title="عنوان گزینه بصورت کامل">{{ Str::limit('مخالفم', 40) }}</td>
+                    <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px" title="عنوان گزینه بصورت کامل">{{ Str::limit('بله، درست است', 40) }}</td>
+                    <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px" title="عنوان گزینه بصورت کامل">{{ Str::limit('خیر، صحیح نیست', 40) }}</td>
+                    <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px" title="عنوان گزینه بصورت کامل">{{ Str::limit('خیر، صحیح نیست', 40) }}</td>
                 </tr>
                 </thead>
                 <tbody>

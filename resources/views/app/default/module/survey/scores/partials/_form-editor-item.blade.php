@@ -8,7 +8,7 @@
         <div class="list-col ms">
             <div class="input-group primary bg-white">
                 <span class="max-w-fit badge-primary-light">۵</span>
-                <input type="range" min="1" max="100" value="0">
+                <input type="range" min="1" max="10" step="1" value="0">
             </div>
         </div>
         <span class="row-icon btn-circle sm si-chevron-down-r" data-jsc="footer.footedit"></span>

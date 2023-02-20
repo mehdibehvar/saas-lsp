@@ -82,8 +82,7 @@
                                 <span class="t-title lg">
                                             <span>{{ itemsCount + 1 }} - {{ fields.title }} </span>
                                 </span>
-                                <div class="clearfix"></div>
-                                <p class="t-text md text-center mt-2 mb-2">{{ fields.description }}</p>
+                                <p class="t-text md text-center mt-neg-6 mb-2">{{ fields.description }}</p>
                                 <div class="w-100">
                                     <template v-for="(option,index) in fields.options">
                                         <div class="card-checked simple mb-2">

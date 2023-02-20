@@ -12,6 +12,9 @@
                 </div>
             </div>
             <form class="content ajax-form" method="post" action="<?= site_url('/app/product/save') ?>">
+                @for($i=1;$i<=20;$i++)
+                    @relativeInclude('partials._form-editor-item')
+                @endfor
                 <div class="list-row">
                     <div class="content">
                         <span class="title md text-primary me-auto">ثبت نمره برای تمامی سوالات</span>
@@ -24,9 +27,7 @@
                         <span class="row-icon btn-circle sm si-trash" title="حذف نمرات داده شده برای تمام سوالات"></span>
                     </div>
                 </div>
-                @for($i=1;$i<=20;$i++)
-                    @relativeInclude('partials._form-editor-item')
-                @endfor
+                <button class="btn-primary ms-4 me-auto px-5" type="submit">ذخیره</button>
             </form>
         </section>
     </div>
