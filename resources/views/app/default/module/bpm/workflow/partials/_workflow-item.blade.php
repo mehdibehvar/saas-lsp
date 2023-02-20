@@ -16,15 +16,15 @@
                     @endforeach
                 </div>
                 <div class="workflow-states me-4">
-                                        <span class="dropdown" style="--theme:{{ COLOR_MAKER_LIGHT() }}" data-jsc="dropdown">
-                                            <i class="si-flag first"></i>
-                                            {{ PERSIAN_NUMBER(rand(1,3)).' مرحله پایانی' }}
-                                            <i class="si-chevron-down-r"></i>
-                                            <div class="menu">
-                                                <li>تایید شده</li>
-                                                <li>لغو شده</li>
-                                            </div>
-                                            </span>
+                    <span class="dropdown" style="--theme:{{ COLOR_MAKER_LIGHT() }}" data-jsc="dropdown">
+                        <i class="si-flag first"></i>
+                        {{ PERSIAN_NUMBER(rand(1,3)).' مرحله پایانی' }}
+                        <i class="si-chevron-down-r"></i>
+                        <div class="menu">
+                            <li>تایید شده</li>
+                            <li>لغو شده</li>
+                        </div>
+                    </span>
                 </div>
             </div>
         </div>
