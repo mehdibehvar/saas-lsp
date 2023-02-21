@@ -12,13 +12,13 @@ return new class extends Migration
             $table->id();
             $table->enum('type', ['earn', 'spent']);
 
-            $table->unsignedBigInteger('from_id')->nullable();
+            $table->unsignedBigInteger('from_id')->nullable()->comment('انتقال دهنده واحد');
             $table->foreign('from_id')
                 ->on('users')
                 ->references('id')
                 ->onDelete('no action');
 
-            $table->unsignedBigInteger('to_id')->nullable();
+            $table->unsignedBigInteger('to_id')->nullable()->comment('کاربری که واحد را کسب کرده');
             $table->foreign('to_id')
                 ->on('users')
                 ->references('id')
@@ -36,7 +36,7 @@ return new class extends Migration
                 ->references('id')
                 ->onDelete('no action');
 
-            $table->unsignedBigInteger('actor_id');
+            $table->unsignedBigInteger('actor_id')->comment('کاربری که باعث اختصاص واحد شده');
             $table->foreign('actor_id')
                 ->on('users')
                 ->references('id')

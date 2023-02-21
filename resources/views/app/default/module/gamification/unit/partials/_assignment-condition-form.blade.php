@@ -27,9 +27,9 @@
                 <select name="user_id_column" id="user_id_column">
                     <option value="">انتخاب کنید</option>
                     @isset($columns)
-                        @foreach($columns as $property)
+                        @foreach($columns as $column => $comment)
                             <option
-                                value="{{ $property }}" {{ isset($unitAssignmentCondition) && $property == $unitAssignmentCondition->user_id_column ? 'selected' : '' }}>{{ $property }}</option>
+                                value="{{ $column }}" {{ isset($unitAssignmentCondition) && $column == $unitAssignmentCondition->user_id_column ? 'selected' : '' }}>{{ ! empty($comment) ? $comment : $column }}</option>
                         @endforeach
                     @endisset
                 </select>
