@@ -1,5 +1,9 @@
-<form method="post" action="{{ route('core.term.create') }}" class="list-row-simple collapse collapsed">
+<form method="post" action="{{ route('core.term.create') }}" class="list-row-simple collapse collapsed"
+      data-jsc="ajax-form" data-after-success="refresh">
     @csrf
+    <div class="col-12 mb-3">
+        <div class="ajax-response"></div>
+    </div>
     <input type="hidden" name="type" value="{{ request()->get('type') ?? ''}}">
     <div class="row align-items-center">
         <div class="col-md-3 col-sm-6">
