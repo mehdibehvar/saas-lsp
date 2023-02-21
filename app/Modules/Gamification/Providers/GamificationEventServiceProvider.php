@@ -17,21 +17,22 @@ class GamificationEventServiceProvider extends EventServiceProvider
     public function listens()
     {
         try {
-            $events = Cache::remember('gamification-events', 60 * 60 * 24 * 7 , function () {
+            $events = Cache::remember('gamification-events', 60 * 60 * 24 * 7, function () {
                 return Event::query()
+                    ->where('event', '!=', UnitAssignedToTheUser::class)
                     ->where('interface', '=', GamificationEvent::class)
                     ->pluck('event')
                     ->toArray();
             });
-        }catch (Exception $e) {
+        } catch (Exception $e) {
             $events = [];
         }
 
-        $listen = [UnitAssignedToTheUser::class => [BadgeAssignment::class, GiftAssignment::class]];
+        $listen = [];
         foreach ($events as $event) {
             $listen[$event] = [UnitAssignment::class, GiftAssignment::class];
         }
 
-        return $listen;
+        return array_merge($listen, [UnitAssignedToTheUser::class => [BadgeAssignment::class, GiftAssignment::class, UnitAssignment::class]]);
     }
 }
