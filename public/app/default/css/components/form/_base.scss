@@ -133,7 +133,7 @@ input,textarea,select,.dropdown.select,#editorjs{
     border-color: transparent;
   }
 }
-.input > *:not(label),.input-group > *:not([class^="btn-"], [class*=" btn-"],.btn, button), textarea,#editorjs{
+.input > *:not(label),.input-group > *:not([class^="btn-"], [class*=" btn-"],.btn, button,), textarea,#editorjs{
   @include typography('fs','');
   @include typography('lh','46px');
   @include typography('fw','');
@@ -259,7 +259,7 @@ textarea,#editorjs{
 .input-group{
   flex-wrap: wrap;
   align-items: stretch;
-  > * {
+  > *:not(.badge, [class^="badge-"], [class*=" badge-"]) {
     border: none !important;
     border-left: solid 1px var(--secondary-5) !important;
     max-height: 100%;
@@ -273,6 +273,10 @@ textarea,#editorjs{
       max-width: inherit !important;
     }
   }
+    .badge, [class^="badge-"], [class*=" badge-"]{
+        height: calc(100% - 12px);
+        margin: 6px;
+    }
   select,.dropdown.select{
     padding-left: 40px !important;
   }
@@ -284,13 +288,25 @@ textarea,#editorjs{
   [class^="btn-"], [class*=" btn-"], button, .btn{
     max-width: fit-content;
   }
-  > :first-child{
+  > :first-child:not(.badge, [class^="badge-"], [class*=" badge-"]){
     border-radius: 0 4px 4px 0 !important;
   }
-  > :last-child{
-    border-left: none !important;
+  > :last-child:not(.badge, [class^="badge-"], [class*=" badge-"]){
     border-radius: 4px 0 0 4px !important;
   }
+  > :last-child{
+      border-left: none !important;
+  }
+    > input[type='range']{
+        padding: 0 !important;
+        margin: 0 16px !important;
+    }
+    &.primary{
+        border-color: var(--primary-10) !important;
+        > * {
+            border-left-color: var(--primary-5) !important;
+        }
+    }
 }
 .card-checked{
   padding: 16px 24px 12px 24px;
@@ -468,6 +484,89 @@ input[type='radio'].color-check{
                     background-color: var(--secondary-5) !important;
                 }
             }
+        }
+    }
+}
+.input-range{
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    --bg: var(--secondary-3);
+    --arrow-bg: var(--secondary-15);
+    --arrow-bg-hover: var(--secondary-30);
+    background: var(--bg);
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+    height: 60px;
+    &:before{
+        position: absolute;
+        font-family: 'sl-icon' !important;
+        content: "\eac3";
+        font-size: 60px;
+        color: var(--secondary);
+        left: calc( 50% - 30px);
+        width: 60px;
+        height: 60px;
+        display: -webkit-flex;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        @include text-gradient('linear-gradient(190deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,0) 100%)');
+    }
+    input{
+        display: none;
+    }
+    .arrow{
+        font-size: 16px;
+        display: -webkit-flex;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        background: var(--arrow-bg);
+        cursor: pointer;
+        flex-shrink: 0;
+        padding-top: 1px;
+        opacity: 0;
+        transition: all ease-in-out .1s;
+        box-shadow: 0 0 15px rgba(255,255,255,.3);
+        &:hover{
+            background: var(--arrow-bg-hover);
+        }
+    }
+    .value{
+        font-weight: 700;
+        font-size: 17px;
+        padding-top: 2px;
+    }
+    &.low{
+        --bg: var(--secondary-2);
+        --arrow-bg: var(--secondary-7);
+        --arrow-bg-hover: var(--secondary-15);
+    }
+    &.medium{
+        --bg: var(--secondary-10);
+        --arrow-bg: var(--secondary-20);
+        --arrow-bg-hover: var(--secondary-30);
+    }
+    &.high{
+        --bg: var(--primary-30);
+        --arrow-bg: var(--primary-50);
+        --arrow-bg-hover: var(--primary-60);
+        &:before{
+            --gradient: linear-gradient(190deg, rgba(18,115,235,.3) 0%, rgba(18,115,235,0) 100%);
+        }
+    }
+    &:hover{
+        .arrow{
+            opacity: 1;
+            display: -webkit-flex;
+            display: flex;
         }
     }
 }

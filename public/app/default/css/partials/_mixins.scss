@@ -72,3 +72,16 @@
   }
 
 }
+
+
+@mixin text-gradient($gradient){
+    --gradient: #{$gradient};
+    background: var(--gradient);
+    background-clip: border-box;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-gradient{
+    @include text-gradient('-webkit-linear-gradient(45deg, #09009f, #00ff95 80%)')
+}

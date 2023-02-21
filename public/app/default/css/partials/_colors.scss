@@ -24,9 +24,11 @@ $secondary-colors: (
     --#{$color-name}:#{$code};
     --#{$color-name}-85: #{mix($code, white, 85%)};
     --#{$color-name}-70:#{mix($code, white, 70%)};
+    --#{$color-name}-60:#{mix($code, white, 60%)};
     --#{$color-name}-50:#{mix($code, white, 50%)};
     --#{$color-name}-40:#{mix($code, white, 40%)};
     --#{$color-name}-30:#{mix($code, white, 30%)};
+    --#{$color-name}-20:#{mix($code, white, 20%)};
     --#{$color-name}-15:#{mix($code, white, 15%)};
     --#{$color-name}-10:#{mix($code, white, 10%)};
     --#{$color-name}-7:#{mix($code, white, 7%)};

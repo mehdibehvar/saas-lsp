@@ -1,0 +1,26 @@
+@extends('app.default.layout.base')
+@section('title', 'صفحه امتیازدهی کاندیدای '.FAKER('candidate'))
+@section('content')
+    <div class="dash-content">
+        <section>
+            <div class="header p-0 card-info sticky-header">
+                <div class="item active">
+                    <i class="icon si-star"></i>
+                    <div class="text">
+                        <span class="title">{{ 'صفحه امتیازدهی کاندیدای '.FAKER('candidate') }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="content">
+                @for($i=1;$i<=10;$i++)
+                    @relativeInclude('partials._form-editor-item')
+                @endfor
+            </div>
+        </section>
+    </div>
+@endsection
+@section('modals')
+@endsection
+@section('footer')
+    @include('AppScript::tooltip')
+@endsection
