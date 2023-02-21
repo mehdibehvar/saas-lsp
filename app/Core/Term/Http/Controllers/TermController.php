@@ -33,6 +33,12 @@ class TermController extends Controller
         return WebResponse::appView('module.core.term.list', compact('paginateTerms', 'allTerms'));
     }
 
+    public function edit(Term $term)
+    {
+        $terms = Term::where('type', $term->type)->select(['id', 'name_en', 'name_fa', 'type'])->latest()->get();
+        return WebResponse::appView('module.core.term.edit', compact('term', 'terms'));
+    }
+
     public function create(Request $request)
     {
         $createTermValidator = CreateTermValidator::validateOrFail($request->all())->all();

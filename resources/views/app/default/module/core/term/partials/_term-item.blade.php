@@ -4,7 +4,7 @@
         <div class="list-col flex-grow-1">
             <a href="#" class="title">{{ $term->name_fa }}</a>
             <div class="options ha-show">
-                <a href="#">ویرایش</a>
+                <a href="{{ route('core.term.edit', $term->id) }}">ویرایش</a>
                 <a class="text-danger-dark hoverable" data-jsc="ajax-request"
                    data-ajax='{"route": "{{ route('core.term.delete', $term->id) }}","_token":"{{ csrf_token() }}"}'
                    data-after-success="refresh">حذف تنها</a>
