@@ -7,9 +7,7 @@ use App\Modules\Gamification\Gift\Entities\GiftUnlockCondition;
 use App\Modules\Gamification\Gift\Entities\UserGift;
 use App\Modules\Gamification\Gift\Events\GiftUnlockedForUser;
 use App\Modules\Gamification\Shared\Contract\GamificationEvent;
-use App\Modules\Gamification\Unit\Entities\UserUnit;
-use App\Modules\Gamification\Unit\Enums\UserUnitType;
-use App\Modules\Gamification\Unit\Events\UnitAssignedToTheUser;
+use App\Modules\Gamification\Shared\Utilities\GamificationEventUtil;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -29,7 +27,7 @@ class GiftAssignment
 
         foreach ($unlockConditions as $unlockCondition) {
             if ($this->giftAlreadyGivenToTheUser($gamificationEvent, $currentEvent, $unlockCondition)
-                || $this->isRejectByRequireCondition($gamificationEvent, $unlockCondition)) {
+                || ! GamificationEventUtil::areRequireConditionTrue($gamificationEvent, $unlockCondition)) {
                 continue;
             }
 
@@ -37,39 +35,10 @@ class GiftAssignment
         }
     }
 
-    private function isRejectByRequireCondition(GamificationEvent $gamificationEvent, GiftUnlockCondition $unlockCondition): bool
-    {
-        $requiredConditions = $gamificationEvent::requiredConditions();
-        $conditions = $unlockCondition->condition;
-        if (! $conditions || empty($conditions)) {
-            return false;
-        }
-
-        foreach ($requiredConditions as $key => $requiredCondition) {
-            if (! isset($conditions[$key])) {
-                continue;
-            }
-            $callback = $requiredCondition['callback'];
-            if (! is_callable($callback)) {
-                continue;
-            }
-            if (! $callback($gamificationEvent, $conditions)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
     private function giftAlreadyGivenToTheUser(GamificationEvent $gamificationEvent, Event $currentEvent, GiftUnlockCondition $unlockCondition): bool
     {
-        $userIdColumn = $unlockCondition->user_id_column;
-        [$tableName, $column] = explode('.', $userIdColumn);
-        $properties = $currentEvent->payload['properties'] ?? [];
-        $varName = $properties[$tableName];
-
         return UserGift::query()
-            ->where('user_id', '=', $gamificationEvent->$varName->$column)
+            ->where('user_id', '=', GamificationEventUtil::getTargetUserId($gamificationEvent, $currentEvent, $unlockCondition))
             ->where('unlock_condition_id', '=', $unlockCondition->id)
             ->where('gift_id', '=', $unlockCondition->gift_id)
             ->exists();
@@ -77,13 +46,8 @@ class GiftAssignment
 
     private function giveGiftToTheUser(GamificationEvent $gamificationEvent, Event $currentEvent, GiftUnlockCondition $unlockCondition): void
     {
-        $userIdColumn = $unlockCondition->user_id_column;
-        [$tableName, $column] = explode('.', $userIdColumn);
-        $properties = $currentEvent->payload['properties'] ?? [];
-        $varName = $properties[$tableName];
-
         $userGift = new UserGift;
-        $userGift->user_id = $gamificationEvent->$varName->$column;
+        $userGift->user_id = GamificationEventUtil::getTargetUserId($gamificationEvent, $currentEvent, $unlockCondition);
         $userGift->unlock_condition_id = $unlockCondition->id;
         $userGift->gift_id = $unlockCondition->gift_id;
         $userGift->save();

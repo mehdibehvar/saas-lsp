@@ -24,6 +24,9 @@ class TopicDeleted extends BaseGamificationEvent
 
     public static function requiredConditions(): array
     {
-        return ['antiAction' => TopicCreated::class];
+        return [
+            'antiAction' => TopicCreated::class,
+            'label' => 'در صورت حذف تاپیک واحدهای اختصاص داده شده مرتبط حذف خواهند شد.',
+        ];
     }
 }
