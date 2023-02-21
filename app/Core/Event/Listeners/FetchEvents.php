@@ -83,18 +83,18 @@ class FetchEvents
                 $databaseDriver = config('database.default');
                 $databaseName = config("database.connections.$databaseDriver.database");
                 $DBColumns = collect(
-                    DB::select("SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+                    DB::select("SELECT COLUMN_NAME, COLUMN_COMMENT FROM INFORMATION_SCHEMA.COLUMNS
                                                   WHERE TABLE_SCHEMA = '$databaseName' AND TABLE_NAME = '{$obj->getTable()}'
                                                     and (DATA_TYPE = 'bigint' OR DATA_TYPE = 'int')")
-                )->pluck('COLUMN_NAME');
+                )->pluck('COLUMN_COMMENT', 'COLUMN_NAME');
                 $DBColumns = $this->dropUselessColumns($DBColumns);
 
-                foreach ($DBColumns as $column) {
+                foreach ($DBColumns as $column => $comment) {
                     $columnWithTable = $obj->getTable().'.'.$column;
                     if (str_contains($columnWithTable, '.id') && $columnWithTable != 'users.id') {
                         continue;
                     }
-                    $columns[] = $obj->getTable().'.'.$column;
+                    $columns[$columnWithTable] = $comment;
                 }
             }
         }
@@ -121,11 +121,11 @@ class FetchEvents
             'wallet_balance', 'payment_sum', 'payment_avg', 'reply_count'
         ];
         $columns = [];
-        foreach ($DBColumns as $column) {
+        foreach ($DBColumns as $column => $comment) {
             if (in_array($column, $uselessColumns)) {
                 continue;
             }
-            $columns[] = $column;
+            $columns[$column] = $comment;
         }
 
         return $columns;
