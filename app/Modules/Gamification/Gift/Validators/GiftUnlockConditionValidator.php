@@ -13,6 +13,7 @@ class GiftUnlockConditionValidator extends EntityValidator
             'user_id_column' => 'required|string|max:128',
             'condition' => 'nullable|array',
             'title' => 'required|max:512',
+            'expired_at' => 'nullable',
         ];
     }
 }

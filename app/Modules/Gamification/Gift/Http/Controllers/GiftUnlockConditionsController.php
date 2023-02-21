@@ -33,7 +33,7 @@ class GiftUnlockConditionsController
     {
         $events = GamificationEventUtil::getEvents();
         $event = $giftUnlockCondition->event;
-        if (! $event || ! class_exists($event->event)) {
+        if (GamificationEventUtil::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
         $conditions = GamificationEventUtil::getRequiredConditions($event);
@@ -48,10 +48,10 @@ class GiftUnlockConditionsController
     public function createOrUpdate(Gift $gift, GiftUnlockCondition $giftUnlockCondition, Request $request)
     {
         $validator = GiftUnlockConditionValidator::validateOrFail($request->all());
-        $data = $validator->only(['event', 'title', 'user_id_column', 'priority', 'conditions']);
+        $data = $validator->only(['event', 'title', 'user_id_column', 'priority', 'expired_at', 'conditions']);
 
         $event = Event::query()->find($data['event']);
-        if (! $event || ! class_exists($event->event)) {
+        if (GamificationEventUtil::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
@@ -60,16 +60,8 @@ class GiftUnlockConditionsController
         $giftUnlockCondition->user_id_column = $data['user_id_column'];
         $giftUnlockCondition->priority = $data['priority'];
         $giftUnlockCondition->title = $data['title'];
-
-        $unlockCondition = [];
-        $conditions = GamificationEventUtil::getRequiredConditions($event);
-        foreach ($conditions as $key => $condition) {
-            if (! ($value = $request->get($key))) {
-                continue;
-            }
-            $unlockCondition[$key] = $value;
-        }
-        $giftUnlockCondition->condition = $unlockCondition;
+        $giftUnlockCondition->expired_at = $data['expired_at'];
+        $giftUnlockCondition->condition = GamificationEventUtil::getConditionProperties($event, $request);
         $giftUnlockCondition->save();
 
         return JsonResponse::success('شرایط مورد نظر با موفقیت ذخیره شد.');
@@ -87,7 +79,7 @@ class GiftUnlockConditionsController
         $events = GamificationEventUtil::getEvents();
 
         $event = Event::query()->find($request->get('event'));
-        if (! $event || ! class_exists($event->event)) {
+        if (GamificationEventUtil::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 

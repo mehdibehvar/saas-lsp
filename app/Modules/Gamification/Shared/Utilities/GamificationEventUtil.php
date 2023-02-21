@@ -18,14 +18,19 @@ class GamificationEventUtil
             ->toArray();
     }
 
-    public function getEvent($gamificationEventClassName): null|Event
+    public static function getEvent($gamificationEventClassName): null|Event
     {
         return Event::query()
             ->where('event', '=', $gamificationEventClassName)
             ->first();
     }
 
-    public static function getRequiredConditions(Event|GamificationEvent $event): array
+    public static function eventIsValid(?Event $event): bool
+    {
+        return ! $event || ! class_exists($event->event);
+    }
+
+    public static function getRequiredConditions(Event|GamificationEvent|string $event): array
     {
         $event = $event instanceof Event ? $event->event : $event;
         if (! method_exists($event, 'requiredConditions')) {
@@ -35,7 +40,7 @@ class GamificationEventUtil
         return $event::requiredConditions();
     }
 
-    public static function getAssignmentConditionProperties(Event|GamificationEvent $event, Request $request): array
+    public static function getConditionProperties(Event|GamificationEvent|string $event, Request $request): array
     {
         $event = $event instanceof Event ? $event->event : $event;
         $assignmentCondition = [];
@@ -61,7 +66,7 @@ class GamificationEventUtil
         return isset($event::requiredConditions()['antiAction']);
     }
 
-    public static function getAntiAction(Event|GamificationEvent $event): ?string
+    public static function getAntiAction(Event|GamificationEvent|string $event): ?string
     {
         $event = $event instanceof Event ? $event->event : $event;
         if (! self::isAntiAction($event)) {
@@ -95,7 +100,7 @@ class GamificationEventUtil
         return true;
     }
 
-    public static function getTargetUserId(GamificationEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition|GiftUnlockCondition $objectCondition): array
+    public static function getTargetUserId(GamificationEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition|GiftUnlockCondition $objectCondition): int
     {
         $userIdColumn = $objectCondition->user_id_column;
         [$tableName, $column] = explode('.', $userIdColumn);
@@ -103,5 +108,15 @@ class GamificationEventUtil
         $varName = $properties[$tableName];
 
         return $gamificationEvent->$varName->$column;
+    }
+
+    public static function getCommentUserIdColumn(Event $event, $column)
+    {
+        return $event->payload['columns'][$column] ?? $column;
+    }
+
+    public static function getLabelAntiAction(Event $event)
+    {
+        return self::getRequiredConditions($event)['label'] ?? null;
     }
 }

@@ -19,7 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  *
  * @property json $condition
  *
- * @property \Illuminate\Support\Carbon $expires_at
+ * @property \Illuminate\Support\Carbon $expired_at
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  *

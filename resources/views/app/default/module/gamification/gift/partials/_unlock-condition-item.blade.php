@@ -1,8 +1,8 @@
 <div class="list-row">
     <div class="content align-items-center">
         <div class="list-col flex-grow-1">{{ $unlockCondition->event->name_fa }}</div>
+        <div class="list-col lg">{{ \App\Modules\Gamification\Shared\Utilities\GamificationEventUtil::getCommentUserIdColumn($unlockCondition->event, $unlockCondition->user_id_column) }}</div>
         <div class="list-col">{{ $unlockCondition->title }}</div>
-        <div class="list-col sm">{{ $unlockCondition->user_id_column }}</div>
         <div class="list-col sm">{{ $unlockCondition->priority }}</div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-info" data-jsc="footer.footinfo"></span>

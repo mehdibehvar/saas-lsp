@@ -61,6 +61,7 @@ class GiftAssignment
             ->whereHas('event', function (Builder $query) use ($currentEvent) {
                 $query->where('id', '=', $currentEvent->id);
             })
+            ->whereDate('expired_at', '>', now())
             ->orderByDesc('priority')
             ->get();
     }

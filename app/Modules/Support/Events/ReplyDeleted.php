@@ -24,6 +24,9 @@ class ReplyDeleted extends BaseGamificationEvent
 
     public static function requiredConditions(): array
     {
-        return ['antiAction' => ReplyCreated::class];
+        return [
+            'antiAction' => ReplyCreated::class,
+            'label' => 'در صورت حذف پاسخ تاپیک واحدهای اختصاص داده شده مرتبط حذف خواهند شد.',
+        ];
     }
 }

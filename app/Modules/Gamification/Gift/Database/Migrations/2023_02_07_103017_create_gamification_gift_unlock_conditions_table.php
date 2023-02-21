@@ -28,7 +28,7 @@ return new class extends Migration
             $table->string('user_id_column', 128);
             $table->integer('priority')->nullable();
 
-            $table->timestamp('expires_at')->nullable();
+            $table->timestamp('expired_at')->nullable();
             $table->timestamps();
         });
     }

@@ -24,6 +24,9 @@ class ReplyDisliked extends BaseGamificationEvent
 
     public static function requiredConditions(): array
     {
-        return ['antiAction' => ReplyLiked::class];
+        return [
+            'antiAction' => ReplyLiked::class,
+            'label' => 'درصورت dislike واحد های اختصاص داده شده مرتبط حذف خواهد شد.',
+        ];
     }
 }

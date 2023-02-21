@@ -33,3 +33,7 @@
         </section>
     </div>
 @endsection
+
+@section('footer')
+    @include('AppScript::date-picker')
+@endsection

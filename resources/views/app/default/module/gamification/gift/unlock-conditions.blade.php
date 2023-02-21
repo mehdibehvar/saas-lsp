@@ -45,3 +45,7 @@
 @section('modals')
     @include('AppComponent::action-modal')
 @endsection
+
+@section('footer')
+    @include('AppScript::date-picker')
+@endsection

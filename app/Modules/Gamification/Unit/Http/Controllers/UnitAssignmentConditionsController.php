@@ -33,7 +33,7 @@ class UnitAssignmentConditionsController
     {
         $events = GamificationEventUtil::getEvents();
         $event = $unitAssignmentCondition->event;
-        if (! $event || ! class_exists($event->event)) {
+        if (GamificationEventUtil::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
         $conditions = GamificationEventUtil::getRequiredConditions($event);
@@ -51,7 +51,7 @@ class UnitAssignmentConditionsController
         $data = $validator->only(['event', 'user_id_column', 'count', 'priority', 'conditions']);
 
         $event = Event::query()->find($data['event']);
-        if (! $event || ! class_exists($event->event)) {
+        if (GamificationEventUtil::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
@@ -63,9 +63,8 @@ class UnitAssignmentConditionsController
         if (($antiAction = GamificationEventUtil::getAntiAction($event))) {
             $unitAssignmentCondition->condition = $antiAction;
         }else {
-            $unitAssignmentCondition->condition = GamificationEventUtil::getAssignmentConditionProperties($event, $request);
+            $unitAssignmentCondition->condition = GamificationEventUtil::getConditionProperties($event, $request);
         }
-
         $unitAssignmentCondition->save();
 
         return JsonResponse::success('شرایط مورد نظر با موفقیت ذخیره شد.');
@@ -83,7 +82,7 @@ class UnitAssignmentConditionsController
         $events = GamificationEventUtil::getEvents();
 
         $event = Event::query()->find($request->get('event'));
-        if (! $event || ! class_exists($event->event)) {
+        if (GamificationEventUtil::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
