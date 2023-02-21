@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
 use ImanGhafoori\ComposerJson\ComposerJson;
 use ReflectionClass;
 use Symfony\Component\Finder\Finder;
+use function PHPUnit\Framework\stringContains;
 
 class FetchEvents
 {
@@ -79,15 +80,20 @@ class FetchEvents
             $obj = resolve($type->getName());
             if ($obj instanceof Model) {
                 $properties[$obj->getTable()] = $param->name;
-                // TODO: only int columns (and delete deletable)
+                $databaseDriver = config('database.default');
+                $databaseName = config("database.connections.$databaseDriver.database");
                 $DBColumns = collect(
                     DB::select("SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
-                                                  WHERE TABLE_SCHEMA = '7ln' AND TABLE_NAME = '{$obj->getTable()}'
+                                                  WHERE TABLE_SCHEMA = '$databaseName' AND TABLE_NAME = '{$obj->getTable()}'
                                                     and (DATA_TYPE = 'bigint' OR DATA_TYPE = 'int')")
                 )->pluck('COLUMN_NAME');
                 $DBColumns = $this->dropUselessColumns($DBColumns);
 
                 foreach ($DBColumns as $column) {
+                    $columnWithTable = $obj->getTable().'.'.$column;
+                    if (str_contains($columnWithTable, '.id') && $columnWithTable != 'users.id') {
+                        continue;
+                    }
                     $columns[] = $obj->getTable().'.'.$column;
                 }
             }
