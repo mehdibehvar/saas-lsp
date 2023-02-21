@@ -89,7 +89,7 @@ class UnitAssignment
             ->where('unit_id', '=', $assignmentCondition->unit_id)
             ->where('entity_type', '=', get_class($gamificationEvent->$entityVarName))
             ->where('entity_id', '=', $gamificationEvent->$entityVarName->id)
-            ->where('functor_id', '=', $gamificationEvent->user->id)
+            ->where('actor_id', '=', $gamificationEvent->user->id)
             ->exists();
     }
 
@@ -103,7 +103,7 @@ class UnitAssignment
 
         $userUnit = new UserUnit;
         $userUnit->event_id = $currentEvent->id;
-        $userUnit->functor_id = $gamificationEvent->user->id;
+        $userUnit->actor_id = $gamificationEvent->user->id;
         $userUnit->type = UserUnitType::EARN;
         $userUnit->to_id = $gamificationEvent->$varName->$column;
         $userUnit->unit_id = $assignmentCondition->unit_id;
@@ -153,7 +153,7 @@ class UnitAssignment
             ->where('event_id', '=', $antiEvent->getKey())
             ->where('entity_type', '=', get_class($gamificationEvent->$entityVarName))
             ->where('entity_id', '=', $gamificationEvent->$entityVarName->id)
-            ->where('functor_id', '=', $gamificationEvent->user->id)
+            ->where('actor_id', '=', $gamificationEvent->user->id)
             ->delete();
     }
 }

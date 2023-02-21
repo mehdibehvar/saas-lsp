@@ -36,8 +36,8 @@ return new class extends Migration
                 ->references('id')
                 ->onDelete('no action');
 
-            $table->unsignedBigInteger('functor_id');
-            $table->foreign('functor_id')
+            $table->unsignedBigInteger('actor_id');
+            $table->foreign('actor_id')
                 ->on('users')
                 ->references('id')
                 ->onDelete('no action');
