@@ -51,7 +51,7 @@ use Illuminate\Support\Carbon;
  * @property string landing_url
  * @property int is_protected
  * @property string url
- * @property string mentors
+ * @property array mentors
  * @property string interviewers
  */
 class Product extends Model
@@ -66,6 +66,7 @@ class Product extends Model
         'tags' => 'array',
         'interviewer_ids' => 'array',
         'gift_products' => 'array',
+        'mentors' => 'array'
     ];
     protected $dates = ['starts_at', 'sale_starts_at'];
     protected $guarded = ['id'];
@@ -263,6 +264,36 @@ class Product extends Model
         Enrollment::free($this, $user, true)->save();
 
         return $this->id;
+    }
+
+    public function addMentor(int $facultyId)
+    {
+        $mentors = $this->mentors ?? [];
+
+        if (in_array($facultyId, $mentors)) {
+            throw ProductApplicationException::mentorAlreadyExists();
+        }
+
+        $mentors[] = $facultyId;
+
+        $this->attributes['mentors'] = json_encode($mentors);
+
+        $this->save();
+    }
+
+    public function removeMentor(int $facultyId)
+    {
+        $mentors = $this->mentors ?? [];
+
+        if (!in_array($facultyId, $mentors)) {
+            throw ProductApplicationException::mentorDoesNotExists();
+        }
+
+        unset($mentors[$facultyId]);
+
+        $this->attributes['mentors'] = json_encode($mentors);
+
+        $this->save();
     }
 
     /*Accessors*/

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Mentor\Validators;
+namespace App\Modules\LMS\Faculty\Validators\Mentor;
 
 use App\Core\General\Contracts\EntityValidator;
 

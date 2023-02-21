@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Core\Mentor\Exceptions;
+namespace Business;
 
 use App\Core\General\Contracts\Exceptions\BusinessException;
 
-class MentorshipException extends BusinessException
+class MentorApplicationException extends BusinessException
 {
     private const USER_IS_NOT_A_MENTOR = 'کاربر نقش منتور را ندارد';
 
