@@ -1,12 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
-Route::prefix('lms/mentor')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.lms.mentor.list');
-    })->name('lms-mentor-list');
-});
+//
+//Route::prefix('lms/mentor')->group(function () {
+//    Route::get('list', function () {
+//        return app_view('module.lms.mentor.list');
+//    })->name('lms-mentor-list');
+//});
 
 Route::prefix('lms/qc')->group(function () {
     Route::get('list', function () {

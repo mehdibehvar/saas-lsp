@@ -592,7 +592,7 @@ if (!function_exists('routes')) {
                 ["icon" => "", "title" => "تمرینات", "url" => route('lms.kata.list')],
                 ["icon" => "", "title" => "آزمون ها", "url" => route('lms.quiz.list')],
                 ["icon" => "si-users-r", "title" => "مدرسین", "url" => route('lms.teacher.list')],
-                ["icon" => "", "title" => "منتورها", "url" => route('lms-mentor-list')],
+                ["icon" => "", "title" => "منتورها", "url" => route('lms.mentor.list')],
                 ["icon" => "", "title" => "کنترل کیفیت", "url" => route('lms-qc-list')],
                 ["icon" => "", "title" => "ریویوها", "url" => route('lms.review.list')],
                 ["icon" => "", "title" => "مدارک", "url" => route('lms-document-list')],

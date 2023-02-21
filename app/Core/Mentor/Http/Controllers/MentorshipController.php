@@ -2,83 +2,57 @@
 
 namespace App\Core\Mentor\Http\Controllers;
 
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Mentor\Entities\Mentor;
 use App\Core\Mentor\Enums\Level;
 use App\Core\Mentor\Http\Filters\MentorshipFilter;
+use App\Core\Mentor\Validators\SetAssistantValidator;
 use App\Core\User\Entities\User;
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Product;
-use Symfony\Component\HttpFoundation\JsonResponse;
 
-class MentorshipController
+class MentorshipController extends Controller
 {
-    private static function authorize()
-    {
-        // TODO: authorize
-        //authorize(['manage_mentors']);
-    }
-
     public function index(Request $request)
     {
-        $pageSize = 10;
-        self::authorize();
         $mentors = (new MentorshipFilter)
             ->search($request->get('s'))
-            ->paginate($pageSize);
+            ->paginate(config('pagination.default_per_page'));
 
-        dump($mentors);
-        //return JsonResponse::view('app.education.mentors.index', compact('mentors'));
+        return WebResponse::appView('module.lms.mentor.list', compact('mentors'));
     }
 
-    public function changeLevel(Request $request, int $id)
+    public function changeLevel(Request $request, User $user)
     {
-        self::authorize();
-        $mentor = Mentor::query()->findOrFail($id);
-        // TODO: check from string.
-        $level = Level::from_string($request->get('level'));
-        $mentor->changeLevel($level)->save();
+        $level = Level::from($request->get('level'));
+        $user->changeLevel($level)->save();
 
-        dump("سطح منتور تغییر پیدا کرد.");
-        //return JsonResponse::ajax("سطح منتور تغییر پیدا کرد.");
+        return JsonResponse::success("سطح منتور تغییر پیدا کرد.");
     }
 
-    public function setAssistant(Request $request, int $id)
+    public function setAssistant(Request $request, User $user)
     {
-        self::authorize();
+        $setAssistantValidator = SetAssistantValidator::validateOrFail($request->all());
 
-        $mentor = Mentor::query()->findOrFail($id);
-        $is_assistant = $request->get('is_assistant');
+        $user->setAssistant($setAssistantValidator->get('is_assistant'))->save();
 
-        if (! in_array($is_assistant, [0, 1])) {
-            dd("مقدایر درخواست نامعتبر است");
+        if ($setAssistantValidator->get('is_assistant')) {
+            return JsonResponse::success('منتور به دستیار استاد تبدیل شد');
         }
 
-        $mentor->setAssistant($is_assistant)->save();
-
-        if ($is_assistant) {
-            dd("منتور به دستیار استاد تبدیل شد");
-            //return JsonResponse::ajax("منتور به دستیار استاد تبدیل شد");
-        }
-
-        dd("دستیاری منتور برداشته شد");
-        //return JsonResponse::ajax("دستیاری منتور برداشته شد");
+        return JsonResponse::success('دستیاری منتور برداشته شد');
     }
 
-    public function delete(Request $request, int $id)
+    public function delete(Request $request, User $user)
     {
-        self::authorize();
+        $user->delete();
 
-        $mentor = Mentor::query()->findOrFail($id);
-        $mentor->delete();
-
-        dd("منتور حذف شد");
-        //return JsonResponse::ajax("منتور حذف شد");
+        return JsonResponse::success("منتور حذف شد");
     }
 
-    public function updateUserLogin(Request $request, int $id): JsonResponse
+    public function updateUserLogin(Request $request, User $user)
     {
-        self::authorize();
-        $mentor = Mentor::query()->find($id)->user;
         $user_login = $request->get('user_login');
 
         $userLoginAlreadyExists = User::query()->where('user_login', $user_login)
@@ -100,13 +74,8 @@ class MentorshipController
         //return JsonResponse::ajax("ذخیره شد");
     }
 
-    /**
-     * @throws \Modules\Core\Exceptions\MentorshipException
-     */
     public function assign(Request $request)
     {
-        self::authorize();
-
         $user = User::query()->findOrFail($request->get('user_id')[0]);
         $product = Product::query()->findOrFail($request->request->get('product_id')[0]);
 
