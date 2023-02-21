@@ -16,6 +16,8 @@
                       action="{{ route('core.term.update', $term->id) }}"
                       data-jsc="ajax-form">
                     @csrf
+                    <input type="hidden" name="type" value="{{ $term->type }}">
+                    <input type="hidden" name="id" value="{{ $term->id }}">
                     <div class="row mb-4 align-items-center">
                         <div class="col-sm-4">
                             <label class="fs-20 fw-500 d-block">نام فارسی</label>
@@ -23,7 +25,7 @@
                         <div class="col-sm-4">
                             <div class="input">
                                 <input type="text" name="name_fa" value="{{ $term?->name_fa }}">
-                                <label>نام فارسی ماژول را وارد کنید</label>
+                                <label>نام فارسی را وارد کنید</label>
                             </div>
                         </div>
                     </div>
@@ -34,7 +36,7 @@
                         <div class="col-sm-4">
                             <div class="input">
                                 <input type="text" name="name_en" class="ltr" value="{{ $term?->name_en }}">
-                                <label>نام انگلیسی ماژول را وارد کنید</label>
+                                <label>نام انگلیسی را وارد کنید</label>
                             </div>
 
                         </div>
@@ -46,7 +48,7 @@
                         <div class="col-sm-4">
                             <div class="input">
                                 <input type="text" name="slug" class="ltr" value="{{ $term?->slug }}">
-                                <label>اسلاگ ماژول را وارد کنید</label>
+                                <label>اسلاگ را وارد کنید</label>
                             </div>
                         </div>
                     </div>
@@ -56,7 +58,7 @@
                         </div>
                         <div class="col-sm-4">
                             <select name="parent_id">
-                                <option value="0" @if(is_null($term->parent_id)) selected="selected" @endif>بدون والد
+                                <option value="" @if(is_null($term->parent_id)) selected="selected" @endif>بدون والد
                                 </option>
                                 @foreach($terms as $parentTerm)
                                     <option value="{{ $parentTerm->id }}"
@@ -71,9 +73,9 @@
                         </div>
                         <div class="col-lg-4">
                             <div class="input textarea">
-                                <textarea name="description" id="" cols="30"
-                                          rows="4">{{ $term?->description }}</textarea>
-                                <label>توضیحات ماژول را وارد کنید</label>
+                                <textarea name="content" id="" cols="30"
+                                          rows="4">{{ $term?->content }}</textarea>
+                                <label>توضیحات را وارد کنید</label>
                             </div>
                         </div>
                     </div>
@@ -92,7 +94,7 @@
                     </div>
                     <div class="row my-3 align-items-center">
                         <div class="col-12">
-                            <button type="submit" class="btn-primary px-5">ایجاد ماژول</button>
+                            <button type="submit" class="btn-primary px-5">بروزرسانی</button>
                         </div>
                     </div>
                     <div class="ajax-response mt-4"></div>

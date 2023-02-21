@@ -7,6 +7,7 @@ use App\Core\Term\Validators\CreateTermValidator;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Http\Filters\TermFilter;
+use App\Core\Term\Validators\UpdateTermValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Symfony\Component\HttpFoundation\Response;
@@ -33,12 +34,6 @@ class TermController extends Controller
         return WebResponse::appView('module.core.term.list', compact('paginateTerms', 'allTerms'));
     }
 
-    public function edit(Term $term)
-    {
-        $terms = Term::where('type', $term->type)->select(['id', 'name_en', 'name_fa', 'type'])->latest()->get();
-        return WebResponse::appView('module.core.term.edit', compact('term', 'terms'));
-    }
-
     public function create(Request $request)
     {
         $createTermValidator = CreateTermValidator::validateOrFail($request->all())->all();
@@ -49,6 +44,19 @@ class TermController extends Controller
         return JsonResponse::json('عملیات ایجاد با موفیت انجام شد', Response::HTTP_ACCEPTED, [
             'backUrl' => route('core.term.list', ['type' => $createTermValidator['type']])
         ]);
+    }
+
+    public function edit(Term $term)
+    {
+        $terms = Term::where('type', $term->type)->select(['id', 'name_en', 'name_fa', 'type'])->latest()->get();
+        return WebResponse::appView('module.core.term.edit', compact('term', 'terms'));
+    }
+
+    public function update(Term $term, Request $request)
+    {
+        $updateTermValidator = UpdateTermValidator::validateOrFail($request->all())->all();
+        $term->update($updateTermValidator);
+        return JsonResponse::json('بروزرسانی با موفیت انجام شد', Response::HTTP_ACCEPTED);
     }
 
     public function delete(Term $term, Request $request)
