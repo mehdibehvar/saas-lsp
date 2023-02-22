@@ -38,7 +38,8 @@ class UnitAssignment
                 continue;
             }
 
-            if ($this->UserRoleIsValid($assignmentCondition->unit, $targetUser)) {
+            $roles = $assignmentCondition->unit->access_for['roles'] ?? null;
+            if (! GamificationEventUtil::UserRoleIsValid($targetUser, $roles)) {
                 continue;
             }
 
@@ -116,10 +117,5 @@ class UnitAssignment
             ->where('entity_type', '=', get_class($gamificationEvent->$entityVarName))
             ->where('entity_id', '=', $gamificationEvent->$entityVarName->id)
             ->delete();
-    }
-
-    private function UserRoleIsValid(Unit $unit, User $targetUser): bool
-    {
-        return $unit->access_for && $targetUser->hasRole($unit->access_for['roles']);
     }
 }

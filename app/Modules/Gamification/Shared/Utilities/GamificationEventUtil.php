@@ -101,7 +101,7 @@ class GamificationEventUtil
         return true;
     }
 
-    public static function getTargetUser(GamificationEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition|GiftUnlockCondition $objectCondition): int
+    public static function getTargetUser(GamificationEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition|GiftUnlockCondition $objectCondition): ?User
     {
         $userIdColumn = $objectCondition->user_id_column;
         [$tableName, $column] = explode('.', $userIdColumn);
@@ -120,5 +120,10 @@ class GamificationEventUtil
     public static function getLabelAntiAction(Event $event)
     {
         return self::getRequiredConditions($event)['label'] ?? null;
+    }
+
+    public static function UserRoleIsValid(User $targetUser, array|string|null $roles): bool
+    {
+        return $roles && $targetUser->hasRole($roles);
     }
 }

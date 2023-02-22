@@ -4,6 +4,7 @@ namespace App\Modules\Gamification\Badge\Listeners;
 
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Badge\Entities\Badge;
+use App\Modules\Gamification\Shared\Utilities\GamificationEventUtil;
 use App\Modules\Gamification\Unit\Entities\Unit;
 use App\Modules\Gamification\Badge\Entities\UserBadge;
 use App\Modules\Gamification\Unit\Entities\UserUnit;
@@ -23,7 +24,8 @@ class BadgeAssignment
             ->get();
 
         foreach ($badges as $badge) {
-            if (! $this->UserRoleIsValid($badge->assignment_conditions, $user)) {
+            $roles = $badge->assignment_conditions['roles'] ?? null;
+            if (! GamificationEventUtil::UserRoleIsValid($user, $roles)) {
                 continue;
             }
 
@@ -43,11 +45,6 @@ class BadgeAssignment
     private function requiredUnitsExists($assignmentCondition): bool
     {
         return isset($assignmentCondition['required_units']);
-    }
-
-    private function UserRoleIsValid($assignmentCondition, User $user): bool
-    {
-        return isset($assignmentCondition['roles']) && $user->hasRole($assignmentCondition['roles']);
     }
 
     private function giveBadgeToTheUser(User $user, mixed $badge)
