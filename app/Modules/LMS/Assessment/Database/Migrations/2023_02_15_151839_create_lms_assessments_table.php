@@ -18,8 +18,8 @@ return new class extends Migration {
             $table->unsignedBigInteger('user_id');
             $table->foreign('user_id')->on('users')->references('id')->onDelete('cascade');
 
-            $table->unsignedBigInteger('enrollment_id');
-            $table->foreign('enrollment_id')->on('lms_enrollments')->references('id')->onDelete('cascade');
+            $table->unsignedBigInteger('subscription_id');
+            $table->foreign('subscription_id')->on('lms_subscriptions')->references('id')->onDelete('cascade');
 
             $table->unsignedBigInteger('product_id');
             $table->foreign('product_id')->on('lms_products')->references('id')->onDelete('cascade');

@@ -75,7 +75,7 @@ class Faculty extends Model
 
     public function products()
     {
-        return Product::query()->whereJsonContains('mentors', $this->id)->get();
+        return Product::query()->whereJsonContains('faculty->mentors', $this->id)->get();
     }
 
     /*Functions*/

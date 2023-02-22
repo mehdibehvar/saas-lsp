@@ -52,15 +52,15 @@ use Illuminate\Support\Carbon;
  * @property-read PaymentPlan paymentPlan
  * @property-read Cart|null cart
  * @property-read User user
- * @property-read Collection|Enrollment[] gifts
+ * @property-read Collection|Subscription[] gifts
  * @property-read Collection|Invoice[] invoices
  *
  * accessor
  * @property-read int remained_amount
  */
-class Enrollment extends Model
+class Subscription extends Model
 {
-    public $table = 'lms_enrollments';
+    public $table = 'lms_subscriptions';
 
     protected $guarded = [];
 
@@ -89,7 +89,7 @@ class Enrollment extends Model
      */
     private const GIFT_SUBSCRIPTION_PERIOD = 1;
 
-    public static function free(Product $product, User $user, $forceFree = false): Enrollment
+    public static function free(Product $product, User $user, $forceFree = false): Subscription
     {
         if (self::haveAlreadyEnrolled($product, $user)) {
             throw EnrollmentApplicationException::alreadyEnrolled();
@@ -116,7 +116,7 @@ class Enrollment extends Model
         return $enrollment;
     }
 
-    public static function gift(Product $product, User $user, Enrollment $giftedBy): Enrollment
+    public static function gift(Product $product, User $user, Subscription $giftedBy): Subscription
     {
         if (self::haveAlreadyEnrolled($product, $user)) {
             throw EnrollmentApplicationException::alreadyEnrolled();
@@ -140,7 +140,7 @@ class Enrollment extends Model
         return $enrollment;
     }
 
-    public static function demo(Product $product, User $user): Enrollment
+    public static function demo(Product $product, User $user): Subscription
     {
         if (self::haveAlreadyEnrolled($product, $user)) {
             throw EnrollmentApplicationException::alreadyEnrolled();
@@ -168,7 +168,7 @@ class Enrollment extends Model
         return $enrollment;
     }
 
-    public static function paid(Cart $cart): Enrollment
+    public static function paid(Cart $cart): Subscription
     {
         if (self::haveAlreadyEnrolled($cart->product, $cart->user)) {
             throw EnrollmentApplicationException::alreadyEnrolled();
@@ -194,7 +194,7 @@ class Enrollment extends Model
 
     public static function haveAlreadyEnrolled(Product $product, User $user): bool
     {
-        return Enrollment::notRefunded()->forProduct($product)->forUser($user)->exists();
+        return Subscription::notRefunded()->forProduct($product)->forUser($user)->exists();
     }
 
     public static function exists(int $userId, int $productId): bool
@@ -204,7 +204,7 @@ class Enrollment extends Model
 
     public static function findByUserAndProduct(int $user_id, int $product_id)
     {
-        return Enrollment::query()
+        return Subscription::query()
             ->where('user_id', $user_id)
             ->where('product_id', $product_id)
             ->where('refunded_at', null)
@@ -217,7 +217,7 @@ class Enrollment extends Model
             ->whereNotNull('published_at')
             ->count();
 
-        Enrollment::where(['product_id' => $product->id])->update(['main_items_count' => $count]);
+        Subscription::where(['product_id' => $product->id])->update(['main_items_count' => $count]);
     }
 
 
@@ -265,7 +265,7 @@ class Enrollment extends Model
         return $this;
     }
 
-    public function refund(Carbon $date): Enrollment
+    public function refund(Carbon $date): Subscription
     {
         $this->refunded_at = $date;
         $description = "انصرافی " . $this->isGifted() ? '(هدیه)' : '';
@@ -355,7 +355,7 @@ class Enrollment extends Model
         return $this->completed_count / $this->product->publishedItems->count();
     }
 
-    public function registerLicence(string $licence): Enrollment
+    public function registerLicence(string $licence): Subscription
     {
         $this->licence = $licence;
         return $this;
@@ -365,7 +365,7 @@ class Enrollment extends Model
 
     public function getGiftedByProduct()
     {
-        $gbo_enrollment = Enrollment::find($this->gifted_because_of);
+        $gbo_enrollment = Subscription::find($this->gifted_because_of);
         if (!$gbo_enrollment)
             return null;
         return $gbo_enrollment->product;
@@ -455,7 +455,7 @@ class Enrollment extends Model
 
     public function gifts(): HasMany
     {
-        return $this->hasMany(Enrollment::class, 'gifted_because_of');
+        return $this->hasMany(Subscription::class, 'gifted_because_of');
     }
 
     public function paymentPlan(): BelongsTo

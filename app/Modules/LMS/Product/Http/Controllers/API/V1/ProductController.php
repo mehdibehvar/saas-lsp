@@ -5,7 +5,7 @@ namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Facades\UserService;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Http\Filters\ChaptersFilter;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
@@ -42,7 +42,7 @@ class ProductController extends Controller
             $products = Product::courses()->get(['id', 'title as name', 'title as text']);
 
         } else {
-            $productIDs = Enrollment::query()
+            $productIDs = Subscription::query()
                 ->where('user_id', $user->id)
                 ->pluck('product_id')
                 ->toArray();
@@ -299,7 +299,7 @@ class ProductController extends Controller
         }
 
         $product->items()->save($productItem);
-        Enrollment::updateMainItemsCount($product);
+        Subscription::updateMainItemsCount($product);
 
         return JsonResponse::successfullyCreated('با موفقیت اضافه شد', [
             'title' => $productItem->title,

@@ -10,7 +10,7 @@ use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Certification;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
 use App\Modules\LMS\Enrollment\Validators\AddCertificationValidator;
@@ -53,7 +53,7 @@ class EnrollmentController extends Controller
         return WebResponse::appView('module.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes', 'users', 'chapters'));
     }
 
-    public function updateActivation(Request $request, Enrollment $enrollment)
+    public function updateActivation(Request $request, Subscription $enrollment)
     {
         $updateActivationEnrollmentValidator = UpdateActivationEnrollmentValidator::validateOrFail($request->all());
 
@@ -66,7 +66,7 @@ class EnrollmentController extends Controller
         return JsonResponse::success('بروزرسانی انجام شد');
     }
 
-    public function transferEnrollment(Request $request, Enrollment $enrollment)
+    public function transferEnrollment(Request $request, Subscription $enrollment)
     {
         $transferEnrollmentValidator = TransferEnrollmentValidator::validateOrFail($request->all());
         if (!is_null($enrollment->refunded_at)) {
@@ -74,11 +74,11 @@ class EnrollmentController extends Controller
         }
 
         $newUser = User::findByEmail($transferEnrollmentValidator->get('email'));
-        if (Enrollment::exists($newUser->id, $enrollment->product_id)) {
+        if (Subscription::exists($newUser->id, $enrollment->product_id)) {
             return JsonResponse::forbidden(sprintf("%s قبلا در دوره %s ثبت نام شده است.", $newUser->real_name, $enrollment->product->title));
         }
 
-        $updatedEnrollment = Enrollment::where('id', $enrollment->id)->update(['user_id' => $newUser->id]);
+        $updatedEnrollment = Subscription::where('id', $enrollment->id)->update(['user_id' => $newUser->id]);
         $updatedInvoice = Invoice::where('enrollment_id', $enrollment->id)->update(['user_id' => $newUser->id]);
 
         return JsonResponse::success(sprintf("به %s انتقال یافت", $newUser->real_name));
@@ -87,7 +87,7 @@ class EnrollmentController extends Controller
     public function mine(Request $request)
     {
         $user = UserService::user();
-        $enrollments = Enrollment::with('product', 'invoices')
+        $enrollments = Subscription::with('product', 'invoices')
             ->where('user_id', $user->id)
             ->where('refunded_at', null)
             ->get();
@@ -106,7 +106,7 @@ class EnrollmentController extends Controller
     {
         $user = UserService::user();
         try {
-            $enrollment = Enrollment::free($product, $user);
+            $enrollment = Subscription::free($product, $user);
             $enrollment->save();
         } catch (BusinessException $exception) {
 
@@ -121,7 +121,7 @@ class EnrollmentController extends Controller
         $user = UserService::user();
 
         try {
-            $enrollment = Enrollment::demo($product, $user);
+            $enrollment = Subscription::demo($product, $user);
             $enrollment->save();
         } catch (BusinessException $exception) {
 
@@ -137,7 +137,7 @@ class EnrollmentController extends Controller
         $product = Product::find($enrollFreelyValidator->get('product_id')[0]);
         $user = User::find($enrollFreelyValidator->get('user_id')[0]);
 
-        $enrollment = Enrollment::free($product, $user, true);
+        $enrollment = Subscription::free($product, $user, true);
         $enrollment->description = "ثبت نام رایگان توسط " . UserService::user()->display_name . "<br>" . $enrollFreelyValidator->get('description');
         $enrollment->save();
 
@@ -149,15 +149,15 @@ class EnrollmentController extends Controller
         $enrollGiftsValidator = EnrollGiftsValidator::validateOrFail($request->all());
         $targetProduct = Product::find($enrollGiftsValidator->get('target_product_id'));
 
-        $enrollments = Enrollment::where('product_id', $enrollGiftsValidator->get('src_product_id'))->whereNull('refunded_at')->get();
+        $enrollments = Subscription::where('product_id', $enrollGiftsValidator->get('src_product_id'))->whereNull('refunded_at')->get();
 
         $giftedCount = 0;
         foreach ($enrollments as $enrollment) {
-            if (Enrollment::exists($enrollment->user_id, $targetProduct->id)) {
+            if (Subscription::exists($enrollment->user_id, $targetProduct->id)) {
                 continue;
             }
 
-            $gift = Enrollment::gift($targetProduct, $enrollment->user, $enrollment);
+            $gift = Subscription::gift($targetProduct, $enrollment->user, $enrollment);
             $gift->save();
             $giftedCount++;
         }

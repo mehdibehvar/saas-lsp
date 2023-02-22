@@ -13,14 +13,14 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('lms_career_path_products', function (Blueprint $table) {
+        Schema::create('lms_career_path_items', function (Blueprint $table) {
             $table->id();
 
             $table->unsignedBigInteger('career_path_id');
             $table->foreign('career_path_id')->on('lms_career_paths')->references('id')->onDelete('cascade');
 
-            $table->unsignedBigInteger('product_id');
-            $table->foreign('product_id')->on('lms_products')->references('id')->onDelete('cascade');
+            $table->string('item_type');
+            $table->unsignedBigInteger('item_id');
 
             $table->unsignedBigInteger('ord');
 

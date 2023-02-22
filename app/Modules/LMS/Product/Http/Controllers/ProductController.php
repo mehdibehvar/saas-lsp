@@ -9,7 +9,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\Ip;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Entities\UserItem\UserItem;
 use App\Modules\LMS\Product\Entities\Product;
@@ -204,7 +204,7 @@ class ProductController extends Controller
             throw ProductApplicationException::couldNotAccessProductItemCauseOfProductDoesNotHaveAnyItem();
         }
 
-        $enrollment = Enrollment::findByUserAndProduct($user->id, $product->id);
+        $enrollment = Subscription::findByUserAndProduct($user->id, $product->id);
 
         if (is_null($productItem)) {
             $productItem = $product->firstItem()->id;

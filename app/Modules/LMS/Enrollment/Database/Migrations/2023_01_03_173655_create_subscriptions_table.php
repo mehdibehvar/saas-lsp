@@ -12,8 +12,10 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::create('lms_enrollments', function (Blueprint $table) {
+        Schema::create('lms_subscriptions', function (Blueprint $table) {
             $table->id();
+            $table->string('entity_type')->nullable();
+            $table->unsignedBigInteger('entity_id')->nullable();
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('product_id');
             $table->unsignedBigInteger('company_id')->nullable();

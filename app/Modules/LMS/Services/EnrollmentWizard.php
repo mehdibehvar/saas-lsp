@@ -4,7 +4,7 @@ namespace App\Modules\LMS\Services;
 
 use App\Core\Access\Facades\AccessService;
 use App\Core\User\Facades\UserService;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Entities\UserItem\UserItem;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -12,7 +12,7 @@ use stdClass;
 
 class EnrollmentWizard
 {
-    private ?Enrollment $enrollment;
+    private ?Subscription $enrollment;
     private Product $product;
     private int $userId;
     private $stats;
@@ -20,7 +20,7 @@ class EnrollmentWizard
     private array $userItems;
     private int $lastItemOrderPosition;
 
-    public static function fromEnrollment(Enrollment $enrollment): self
+    public static function fromEnrollment(Subscription $enrollment): self
     {
         $obj = new self();
         $obj->enrollment = $enrollment;
@@ -109,7 +109,7 @@ class EnrollmentWizard
 
     private function updateEnrollmentCounters()
     {
-        if (!($this->enrollment instanceof Enrollment))
+        if (!($this->enrollment instanceof Subscription))
             return;
 
         $updateRequired = $this->enrollment->visited_count != $this->stats->visitedCount || $this->enrollment->started_count != $this->stats->startedCount || $this->enrollment->completed_count != $this->stats->completedCount;

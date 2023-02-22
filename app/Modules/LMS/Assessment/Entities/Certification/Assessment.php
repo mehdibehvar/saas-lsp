@@ -4,7 +4,7 @@ namespace App\Modules\LMS\Assessment\Entities\Certification;
 
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Assessment\Enums\CertificationAssessmentStepStatus;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -90,7 +90,7 @@ class Assessment extends Model
 
     public function enrollment(): BelongsTo
     {
-        return $this->belongsTo(Enrollment::class);
+        return $this->belongsTo(Subscription::class);
     }
 
     public function product(): BelongsTo
