@@ -44,4 +44,10 @@ class CommentController extends Controller
         $comment->update($request->all());
         return JsonResponse::json('کامنت با موفقیت بروز شد!', Response::HTTP_ACCEPTED);
     }
+
+    public function delete(Comment $comment)
+    {
+        $comment->delete();
+        return JsonResponse::json('کامنت با موفقیت حذف شد!', Response::HTTP_ACCEPTED);
+    }
 }

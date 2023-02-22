@@ -8,4 +8,6 @@ Route::prefix('app/core/comment')->name('core.comment.')->group(function () {
     Route::get('list', [CommentController::class, 'list'])->name('list');
 
     Route::post('{comment}/partialUpdate', [CommentController::class, 'partialUpdate'])->name('partialUpdate');
+
+    Route::post('{comment}/delete', [CommentController::class, 'delete'])->name('delete');
 });

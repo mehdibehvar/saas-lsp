@@ -29,7 +29,7 @@
                    data-after-success="refresh">جفنگ</a>
                 @if($comment->status == 'trash')
                     <a class="text-danger hoverable" data-jsc="ajax-request"
-                       data-ajax='{"route": "{{ route('core.comment.partialUpdate', $comment->id) }}","_token":"{{ csrf_token() }}","id":"{{$comment->id}}"}'
+                       data-ajax='{"route": "{{ route('core.comment.delete', $comment->id) }}","_token":"{{ csrf_token() }}"}'
                        data-after-success="refresh">حذف برای همیشه
                     </a>
                 @else
