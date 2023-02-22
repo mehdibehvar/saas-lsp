@@ -12,7 +12,7 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::create('comments', function (Blueprint $table) {
+        Schema::create('core_comments', function (Blueprint $table) {
             $table->id();
             $table->integer('entity_id');
             $table->string('entity_type', 64);

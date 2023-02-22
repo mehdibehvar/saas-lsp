@@ -2,12 +2,15 @@
 
 namespace App\Core\Comment\Http\Controllers;
 
+use App\Core\Comment\Validators\PartialUpdateCommentValidator;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Comment\Entities\Comment;
 use App\Core\Comment\Http\Filters\CommentFilter;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Symfony\Component\HttpFoundation\Response;
 
 class CommentController extends Controller
 {
@@ -33,5 +36,12 @@ class CommentController extends Controller
         $commentsCount = $commentsCount->pluck('total', 'status');
 
         return WebResponse::appView('module.core.comment.list', compact('paginateComments', 'allCommentsCount', 'commentsCount'));
+    }
+
+    public function partialUpdate(Request $request, Comment $comment)
+    {
+        PartialUpdateCommentValidator::validateOrFail($request->all());
+        $comment->update($request->all());
+        return JsonResponse::json('کامنت با موفقیت بروز شد!', Response::HTTP_ACCEPTED);
     }
 }

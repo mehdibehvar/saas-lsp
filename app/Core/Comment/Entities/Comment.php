@@ -13,6 +13,7 @@ class Comment extends Model
 {
     use HasFactory, SoftDeletes;
 
+    protected $table = 'core_comments';
     protected $perPage = 20;
     protected $guarded = [];
 
