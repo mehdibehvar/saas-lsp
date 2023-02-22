@@ -1,4 +1,4 @@
-<form enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form" id="giftUnlockConditionForm"
+<form enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form"
       action="{{ isset($giftUnlockCondition) ?
                     route('gamification.giftUnlockCondition.update', ['gift' => $gift->id, 'giftUnlockCondition' => $giftUnlockCondition->id])
                     : route('gamification.giftUnlockCondition.list', $gift->id) }}">
@@ -79,7 +79,7 @@
 
         <div class="col-lg-4 col-sm-6 col-12">
             <input type="text" name="expired_at" class="datepicker sm pdp-el"
-                   placeholder="تاریخ انقضا" value="{{ isset($giftUnlockCondition->expired_at) ? verta($giftUnlockCondition->expired_at)->format('Y-m-d') : null }}">
+                   placeholder="تاریخ انقضا" value="{{ isset($giftUnlockCondition->expires_at) ? $giftUnlockCondition->expires_at->format('Y-m-d') : null }}">
         </div>
 
         <div class="col-12">

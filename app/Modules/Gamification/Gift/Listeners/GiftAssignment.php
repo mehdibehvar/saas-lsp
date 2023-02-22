@@ -5,6 +5,7 @@ namespace App\Modules\Gamification\Gift\Listeners;
 use App\Core\Event\Entities\Event;
 use App\Modules\Gamification\Gift\Entities\GiftUnlockCondition;
 use App\Modules\Gamification\Gift\Entities\UserGift;
+use App\Modules\Gamification\Gift\Enums\GiftType;
 use App\Modules\Gamification\Gift\Events\GiftUnlockedForUser;
 use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use App\Modules\Gamification\Shared\Utilities\GamificationEventUtil;
@@ -46,10 +47,22 @@ class GiftAssignment
 
     private function giveGiftToTheUser(GamificationEvent $gamificationEvent, Event $currentEvent, GiftUnlockCondition $unlockCondition): void
     {
+        $gift = $unlockCondition->gift;
+
+        $payload = $gift->gift_meta;
+        if ($gift->gift_type == GiftType::COUPON) {
+            // TODO: Generate Coupon code.
+            $amount = $gift->gift_meta['amount'];
+            $minimumSpent = $gift->gift_meta['minimum_spent'];
+            $expires_hours = $gift->gift_meta['expires_hours'];
+            $payload = array_merge($payload, ['coupon' => "coupon_$amount", 'coupon_id' => rand(1, 2500)]);
+        }
+
         $userGift = new UserGift;
         $userGift->user_id = GamificationEventUtil::getTargetUserId($gamificationEvent, $currentEvent, $unlockCondition);
         $userGift->unlock_condition_id = $unlockCondition->id;
-        $userGift->gift_id = $unlockCondition->gift_id;
+        $userGift->gift_id = $gift->id;
+        $userGift->payload = $payload;
         $userGift->save();
 
         event(new GiftUnlockedForUser($userGift, $userGift->user));
@@ -61,7 +74,10 @@ class GiftAssignment
             ->whereHas('event', function (Builder $query) use ($currentEvent) {
                 $query->where('id', '=', $currentEvent->id);
             })
-            ->whereDate('expired_at', '>', now())
+            ->whereHas('gift', function (Builder $query) {
+                $query->where('is_active', '=', 1);
+            })
+            ->whereDate('expires_at', '>', now())
             ->orderByDesc('priority')
             ->get();
     }

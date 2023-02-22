@@ -11,6 +11,9 @@ Route::prefix('gamification/gift')
         Route::get('list', [GiftController::class, 'list'])
             ->name('list');
 
+        Route::post('update-form', [GiftController::class, 'updateForm'])
+            ->name('updateForm');
+
         Route::get('add', [GiftController::class, 'add'])
             ->name('add');
 

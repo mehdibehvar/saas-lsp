@@ -20,7 +20,7 @@
             {{--Form section--}}
             <div class="tab-content active">
                 <div class="row padding-x justify-content-center">
-                    <div class="col-xl-12">
+                    <div class="col-xl-12" id="giftUnlockConditionForm">
                         @relativeInclude('partials._unlock-condition-form')
                     </div>
                 </div>

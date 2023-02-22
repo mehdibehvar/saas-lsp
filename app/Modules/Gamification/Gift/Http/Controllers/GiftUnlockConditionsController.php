@@ -60,7 +60,7 @@ class GiftUnlockConditionsController
         $giftUnlockCondition->user_id_column = $data['user_id_column'];
         $giftUnlockCondition->priority = $data['priority'];
         $giftUnlockCondition->title = $data['title'];
-        $giftUnlockCondition->expired_at = $data['expired_at'];
+        $giftUnlockCondition->expires_at = $data['expired_at'];
         $giftUnlockCondition->condition = GamificationEventUtil::getConditionProperties($event, $request);
         $giftUnlockCondition->save();
 
