@@ -14,7 +14,7 @@ class TopicDisliked extends BaseGamificationEvent
 
     public static function toPersian(): string
     {
-        return 'دوست نداشتن تاپیک پشتیبانی';
+        return 'دیسلایک تاپیک پشتیبانی';
     }
 
     public static function entityVarName(): string
@@ -26,7 +26,7 @@ class TopicDisliked extends BaseGamificationEvent
     {
         return [
             'antiAction' => TopicLiked::class,
-            'label' => 'درصورت dislike واحد های اختصاص داده شده مرتبط حذف خواهد شد.',
+            'label' => 'درصورت دیسلایک واحد های اختصاص داده شده مرتبط حذف خواهد شد.',
         ];
     }
 }

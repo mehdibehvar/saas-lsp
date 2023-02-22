@@ -14,7 +14,7 @@ class TopicLiked extends BaseGamificationEvent
 
     public static function toPersian(): string
     {
-        return 'پسندیدن تاپیک پشتیبانی';
+        return ' لایک تاپیک پشتیبانی';
     }
 
     public static function entityVarName(): string
