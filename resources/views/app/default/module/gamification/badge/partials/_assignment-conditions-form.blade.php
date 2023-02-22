@@ -1,12 +1,12 @@
 <div class="tab-content">
-    @if(isset($badge) && ! $badge->is_active)
-        <div class="bg-warning text-white py-2 px-4 list-row-simple mb-3">
-            <i class="si-alert-circle fs-20" style="vertical-align: middle"></i>
-            <span>توجه داشته باشید نشان {{ $badge->name_fa }} در حال حاضر غیرفعال می باشد.</span>
-        </div>
-    @endif
     <div class="row padding-x pt-lg-5 justify-content-center">
         <div class="col-xl-11">
+            @if(isset($badge) && ! $badge->is_active)
+                <div class="bg-warning text-white py-2 px-4 list-row-simple mb-3 mx-0">
+                    <i class="si-alert-circle fs-20" style="vertical-align: middle"></i>
+                    <span>توجه داشته باشید نشان {{ $badge->name_fa }} در حال حاضر غیرفعال می باشد.</span>
+                </div>
+            @endif
             <div class="row mt-2 mb-3 align-items-center">
                 <div class="col-12 mt-2 mb-4">
                     <div class="row">
