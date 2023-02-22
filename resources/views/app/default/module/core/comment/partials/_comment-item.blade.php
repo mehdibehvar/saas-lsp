@@ -17,11 +17,27 @@
             </a>
             <p class="subtitle">{{ $comment->content }}</p>
             <div class="options ha-show">
-                <a class="text-warning-dark" href="#">نپذیرفتن</a>
+                @if($comment->status == 'pending')
+                    <a class="text-success hoverable" data-jsc="ajax-request"
+                       data-ajax='{"route": "{{ route('core.comment.partialUpdate', $comment->id) }}","_token":"{{ csrf_token() }}","status":"approved"}'
+                       data-after-success="refresh">پذیرفتن</a>
+                @endif
                 <a href="#">پاسخ</a>
                 <a href="#">ویرایش</a>
-                <a class="text-danger-dark" href="#">جفنگ</a>
-                <a class="text-danger-dark" href="#">زباله‌دان</a>
+                <a class="text-danger-dark hoverable" data-jsc="ajax-request"
+                   data-ajax='{"route": "{{ route('core.comment.partialUpdate', $comment->id) }}","_token":"{{ csrf_token() }}","status":"spam"}'
+                   data-after-success="refresh">جفنگ</a>
+                @if($comment->status == 'trash')
+                    <a class="text-danger hoverable" data-jsc="ajax-request"
+                       data-ajax='{"route": "{{ route('core.comment.partialUpdate', $comment->id) }}","_token":"{{ csrf_token() }}","id":"{{$comment->id}}"}'
+                       data-after-success="refresh">حذف برای همیشه
+                    </a>
+                @else
+                    <a class="text-danger-dark hoverable" data-jsc="ajax-request"
+                       data-ajax='{"route": "{{ route('core.comment.partialUpdate', $comment->id) }}","_token":"{{ csrf_token() }}","status":"trash"}'
+                       data-after-success="refresh">زباله دان
+                    </a>
+                @endif
             </div>
         </div>
     </div>
