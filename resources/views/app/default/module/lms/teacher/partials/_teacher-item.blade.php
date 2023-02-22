@@ -2,19 +2,19 @@
     <div class="content">
         <div class="scrollable">
             <img class="avatar lg" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
-                 alt="{{ $teacher->real_name }}">
+                 alt="{{ $teacher->user->real_name }}">
             <div class="list-col">
                 <small class="subtitle">مدرس</small>
-                <span class="title">{{ $teacher->real_name }}</span>
+                <span class="title">{{ $teacher->user->real_name }}</span>
             </div>
             <div class="separator"></div>
             <div class="list-col">
                 <small class="subtitle">موبایل</small>
-                <span class="title">{{ $teacher->mobile }}</span>
+                <span class="title">{{ $teacher->user->mobile }}</span>
             </div>
             <div class="list-col">
                 <small class="subtitle">ایمیل</small>
-                <span class="title">{{ $teacher->email }}</span>
+                <span class="title">{{ $teacher->user->email }}</span>
             </div>
         </div>
         <a href="" class="row-icon btn-circle sm si-edit-3"></a>
@@ -28,13 +28,13 @@
             </div>
             <div class="col-xl-3 col-sm-4 mt-3 mt-sm-0">
                 <div class="input">
-                    <input type="text" name="real_name" value="{{ $teacher->real_name }}">
+                    <input type="text" name="real_name" value="{{ $teacher->user->real_name }}">
                     <label>نام مدرس</label>
                 </div>
             </div>
             <div class="col-xl-3 col-sm-4 mt-2 mt-sm-0">
                 <div class="input">
-                    <input type="text" name="slug" class="ltr" value="{{ $teacher->slug }}">
+                    <input type="text" name="slug" class="ltr" value="{{ $teacher->user->slug }}">
                     <label>اسلاگ (نام کاربری انگلیسی)</label>
                 </div>
             </div>
