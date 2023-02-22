@@ -17,17 +17,21 @@
                 </a>
             </div>
 
-            {{--Form section--}}
             <div class="tab-content active">
+                @if(! $gift->is_active)
+                    <div class="bg-warning text-white py-2 px-4 list-row-simple mb-3">
+                        <i class="si-alert-circle fs-20" style="vertical-align: middle"></i>
+                        <span>توجه داشته باشید هدیه {{ $gift->title }} در حال حاضر غیرفعال می باشد.</span>
+                    </div>
+                @endif
+                {{--Form section--}}
                 <div class="row padding-x justify-content-center">
                     <div class="col-xl-12" id="giftUnlockConditionForm">
                         @relativeInclude('partials._unlock-condition-form')
                     </div>
                 </div>
-            </div>
 
-            {{--Lists--}}
-            <div class="content padding-x">
+                {{--Lists--}}
                 @foreach($unlockConditions as $unlockCondition)
                     @relativeInclude('partials._unlock-condition-item')
                 @endforeach
@@ -36,6 +40,7 @@
                         {{ $unlockConditions->appends(request()->all())->links('AppComponent::pagination') }}
                     </div>
                 </div>
+
             </div>
 
         </section>
