@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Comment\Entities\Comment;
 use App\Core\Comment\Http\Filters\CommentFilter;
+use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -34,8 +35,9 @@ class CommentController extends Controller
         $commentsCount = $commentsCount->get();
         $allCommentsCount = $commentsCount->where('status', '!=', 'trash')->where('status', '!=', 'spam')->pluck('total', 'status');
         $commentsCount = $commentsCount->pluck('total', 'status');
+        $currentUser = UserService::user();
 
-        return WebResponse::appView('module.core.comment.list', compact('paginateComments', 'allCommentsCount', 'commentsCount'));
+        return WebResponse::appView('module.core.comment.list', compact('paginateComments', 'allCommentsCount', 'commentsCount', 'currentUser'));
     }
 
     public function partialUpdate(Request $request, Comment $comment)

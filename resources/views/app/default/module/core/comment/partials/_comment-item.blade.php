@@ -19,13 +19,13 @@
             <div class="options ha-show">
                 @if($comment->status == 'pending')
                     <a class="text-success hoverable" data-jsc="ajax-request"
-                       data-ajax='{"route": "{{ route('core.comment.partialUpdate', $comment->id) }}","_token":"{{ csrf_token() }}","status":"approved"}'
+                       data-ajax='{"route": "{{ route('core.comment.partial.update', $comment->id) }}","_token":"{{ csrf_token() }}","status":"approved"}'
                        data-after-success="refresh">پذیرفتن</a>
                 @endif
-                <a href="#">پاسخ</a>
-                <a href="#">ویرایش</a>
+                <span class="hovarable" data-jsc="footer.comment-reply">پاسخ</span>
+                <span class="hovarable" data-jsc="footer.comment-edit">ویرایش</span>
                 <a class="text-danger-dark hoverable" data-jsc="ajax-request"
-                   data-ajax='{"route": "{{ route('core.comment.partialUpdate', $comment->id) }}","_token":"{{ csrf_token() }}","status":"spam"}'
+                   data-ajax='{"route": "{{ route('core.comment.partial.update', $comment->id) }}","_token":"{{ csrf_token() }}","status":"spam"}'
                    data-after-success="refresh">جفنگ</a>
                 @if($comment->status == 'trash')
                     <a class="text-danger hoverable" data-jsc="ajax-request"
@@ -34,11 +34,54 @@
                     </a>
                 @else
                     <a class="text-danger-dark hoverable" data-jsc="ajax-request"
-                       data-ajax='{"route": "{{ route('core.comment.partialUpdate', $comment->id) }}","_token":"{{ csrf_token() }}","status":"trash"}'
+                       data-ajax='{"route": "{{ route('core.comment.partial.update', $comment->id) }}","_token":"{{ csrf_token() }}","status":"trash"}'
                        data-after-success="refresh">زباله دان
                     </a>
                 @endif
             </div>
+        </div>
+    </div>
+    <div class="footer comment-reply">
+        comment reply
+    </div>
+    <div class="footer comment-edit">
+        <div class="card-inline row justify-content-between align-items-start">
+            <form class="row" action="{{ route('core.comment.partial.update', $comment->id) }}" method="post"
+                  data-jsc="ajax-form"
+                  data-after-success="refresh">
+                @csrf
+                <input type="hidden" name="id" value="{{ $comment->id }}">
+                <div class="col-12">
+                    <div class="ajax-response"></div>
+                </div>
+                <div class="col-xxl-6 col-lg-6 col-md-6 mt-2">
+                    <div class="input-group">
+                        <label>نام کاربر</label>
+                        <input type="text" name="author_name" value="{{ $comment->author_name }}"
+                               placeholder="نام کاربر">
+                    </div>
+                </div>
+                <div class="col-xxl-6 col-lg-6 col-md-6 mt-2">
+                    <div class="input-group">
+                        <label>ایمیل کاربر</label>
+                        <input type="text" name="author_email" placeholder="ایمیل کاربر"
+                               value="{{ $comment->author_email }}">
+                    </div>
+                </div>
+                <div class="col-xxl-12 col-lg-12 col-md-12 mt-2">
+                    <div class="input textarea">
+                        <label>محتوای کامنت</label>
+                        <textarea name="content" rows="4"
+                                  placeholder="محتوای کامنت">{{ $comment->content }}</textarea>
+                    </div>
+                </div>
+                <div class="col-xxl-12 col-lg-12 col-md-12 mt-2 mt-2 ltr">
+                    <button class="btn-primary sm me-auto">
+                        <i class="si-diskette d-none d-sm-inline-flex"></i>
+                        بروزرسانی
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
