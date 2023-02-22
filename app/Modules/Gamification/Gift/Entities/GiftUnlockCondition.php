@@ -2,6 +2,8 @@
 
 namespace App\Modules\Gamification\Gift\Entities;
 
+use App\Core\Event\Entities\Event;
+use App\Core\Event\Traits\HasEvent;
 use App\Modules\Gamification\Gift\Database\Factories\GiftUnlockConditionFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,7 +14,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $gift_id
  * @property int $user_id_column
  * @property string $title
- * @property string $event
+ * @property int $event_id
+ * @property int $priority
  *
  * @property json $condition
  *
@@ -21,10 +24,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property \Illuminate\Support\Carbon $updated_at
  *
  * @property-read  Gift $gift
+ * @property-read  Event $event
  */
 class GiftUnlockCondition extends Model
 {
-    use HasFactory;
+    use HasFactory, HasEvent;
 
     protected $table = 'gamification_gift_unlock_conditions';
 

@@ -1659,16 +1659,16 @@
         },
         {
             "name": "imanghafoori/composer-json",
-            "version": "v1.0.6",
+            "version": "v1.0.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/imanghafoori1/composer-json.git",
-                "reference": "8b39324d558d92e21241dcf5be9735987cda5821"
+                "reference": "f3f033fddd3b41a463f89a9d1b660481a3f454df"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/imanghafoori1/composer-json/zipball/8b39324d558d92e21241dcf5be9735987cda5821",
-                "reference": "8b39324d558d92e21241dcf5be9735987cda5821",
+                "url": "https://api.github.com/repos/imanghafoori1/composer-json/zipball/f3f033fddd3b41a463f89a9d1b660481a3f454df",
+                "reference": "f3f033fddd3b41a463f89a9d1b660481a3f454df",
                 "shasum": ""
             },
             "require": {
@@ -1677,7 +1677,7 @@
             },
             "require-dev": {
                 "phpunit/phpunit": "~7.0|~8.0|~9.0",
-                "symfony/var-dumper": "^6.2"
+                "symfony/var-dumper": "^4.0|^5.0|^6.2"
             },
             "type": "library",
             "autoload": {
@@ -1703,7 +1703,7 @@
             ],
             "support": {
                 "issues": "https://github.com/imanghafoori1/composer-json/issues",
-                "source": "https://github.com/imanghafoori1/composer-json/tree/v1.0.6"
+                "source": "https://github.com/imanghafoori1/composer-json/tree/v1.0.7"
             },
             "funding": [
                 {
@@ -1711,7 +1711,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2023-02-17T23:41:12+00:00"
+            "time": "2023-02-19T16:56:00+00:00"
         },
         {
             "name": "james-heinrich/getid3",
@@ -7176,22 +7176,22 @@
         },
         {
             "name": "imanghafoori/laravel-microscope",
-            "version": "v1.0.287",
+            "version": "v1.0.288",
             "source": {
                 "type": "git",
                 "url": "https://github.com/imanghafoori1/laravel-microscope.git",
-                "reference": "66e65681feaa26cb7349fde936dfa10e2d2fe7af"
+                "reference": "cf0a6cd4cb90bfd4166e6445ec0ede69dc0338a3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/imanghafoori1/laravel-microscope/zipball/66e65681feaa26cb7349fde936dfa10e2d2fe7af",
-                "reference": "66e65681feaa26cb7349fde936dfa10e2d2fe7af",
+                "url": "https://api.github.com/repos/imanghafoori1/laravel-microscope/zipball/cf0a6cd4cb90bfd4166e6445ec0ede69dc0338a3",
+                "reference": "cf0a6cd4cb90bfd4166e6445ec0ede69dc0338a3",
                 "shasum": ""
             },
             "require": {
-                "imanghafoori/composer-json": "^1.0.3",
-                "imanghafoori/php-abstract-filesystem": "^0.1.1",
-                "imanghafoori/php-search-replace": "^1.1.9",
+                "imanghafoori/composer-json": "^1.0.7",
+                "imanghafoori/php-abstract-filesystem": "^0.1.4",
+                "imanghafoori/php-search-replace": "^1.1.10",
                 "imanghafoori/php-token-analyzer": "^0.1.45",
                 "imanghafoori/smart-realtime-facades": "^1.1.6",
                 "jetbrains/phpstorm-attributes": "1.*",
@@ -7237,9 +7237,9 @@
             ],
             "support": {
                 "issues": "https://github.com/imanghafoori1/laravel-microscope/issues",
-                "source": "https://github.com/imanghafoori1/laravel-microscope/tree/v1.0.287"
+                "source": "https://github.com/imanghafoori1/laravel-microscope/tree/v1.0.288"
             },
-            "time": "2023-02-14T13:44:26+00:00"
+            "time": "2023-02-19T17:01:38+00:00"
         },
         {
             "name": "imanghafoori/php-abstract-filesystem",
@@ -9860,5 +9860,5 @@
         "php": "^8.1.0"
     },
     "platform-dev": [],
-    "plugin-api-version": "2.3.0"
+    "plugin-api-version": "2.2.0"
 }

@@ -24,8 +24,9 @@ return new class extends Migration
                 ->onDelete('cascade');
 
             $table->string('title', 512);
-            $table->json('condition');
-            $table->integer('user_id_column');
+            $table->json('condition')->nullable();
+            $table->string('user_id_column', 128);
+            $table->integer('priority')->nullable();
 
             $table->timestamp('expires_at')->nullable();
             $table->timestamps();

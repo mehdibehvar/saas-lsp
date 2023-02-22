@@ -3,10 +3,10 @@
 namespace App\Modules\Support\Events;
 
 use App\Core\User\Entities\User;
-use App\Modules\Gamification\Shared\Contract\BaseGamificationEvent;
+use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Modules\Support\Entities\Topic;
 
-class TopicLiked extends BaseGamificationEvent
+class TopicLiked extends BaseBusinessEvent
 {
     public function __construct(public Topic $topic, public User $user)
     {
@@ -14,7 +14,7 @@ class TopicLiked extends BaseGamificationEvent
 
     public static function toPersian(): string
     {
-        return 'پسندیدن تاپیک پشتیبانی';
+        return ' لایک تاپیک پشتیبانی';
     }
 
     public static function entityVarName(): string

@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('topics', function (Blueprint $table) {
             $table->id();
 
-            $table->unsignedBigInteger('creator_id');
+            $table->unsignedBigInteger('creator_id')->comment('ایجاد کننده تاپیک');
             $table->foreign('creator_id')
                 ->on('users')
                 ->references('id')
@@ -43,28 +43,28 @@ return new class extends Migration
             $table->tinyInteger('is_anonymous');
 
             $table->timestamp('closed_at')->nullable();
-            $table->unsignedBigInteger('closed_by')->nullable();
+            $table->unsignedBigInteger('closed_by')->nullable()->comment('کاربری که تاپیک را بسته');
             $table->foreign('closed_by')
                 ->on('users')
                 ->references('id')
                 ->onDelete('set null');
 
             $table->timestamp('resolved_at')->nullable();
-            $table->unsignedBigInteger('resolved_by')->nullable();
+            $table->unsignedBigInteger('resolved_by')->nullable()->comment('کاربری که تاپیک را حل کرده');
             $table->foreign('resolved_by')
                 ->on('users')
                 ->references('id')
                 ->onDelete('set null');
 
             $table->timestamp('first_replied_at')->nullable();
-            $table->unsignedBigInteger('first_replied_by')->nullable();
+            $table->unsignedBigInteger('first_replied_by')->nullable()->comment('کاربری که اولین پاسخ را داده');
             $table->foreign('first_replied_by')
                 ->on('users')
                 ->references('id')
                 ->onDelete('set null');
 
             $table->timestamp('last_replied_at')->nullable();
-            $table->unsignedBigInteger('last_replied_by')->nullable();
+            $table->unsignedBigInteger('last_replied_by')->nullable()->comment('کاربری که آخرین پاسخ را داده');
             $table->foreign('last_replied_by')
                 ->on('users')
                 ->references('id')
@@ -73,7 +73,7 @@ return new class extends Migration
             $table->timestamp('creator_last_seen_at')->nullable();
 
             $table->softDeletes();
-            $table->unsignedBigInteger('deleted_by')->nullable();
+            $table->unsignedBigInteger('deleted_by')->nullable()->comment('کاربری که تیکت را حذف کرده');
             $table->foreign('deleted_by')
                 ->on('users')
                 ->references('id')

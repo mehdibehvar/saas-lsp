@@ -3,6 +3,7 @@
 namespace App\Modules\Gamification\Unit\Entities;
 
 use App\Core\Event\Entities\Event;
+use App\Core\Event\Traits\HasEvent;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -26,7 +27,7 @@ use App\Modules\Gamification\Unit\Database\Factories\UnitAssignmentConditionFact
  */
 class UnitAssignmentCondition extends Model
 {
-    use HasFactory;
+    use HasFactory, HasEvent;
 
     protected $table = 'gamification_unit_assignment_conditions';
 
@@ -44,10 +45,5 @@ class UnitAssignmentCondition extends Model
     public function unit(): BelongsTo
     {
         return $this->belongsTo(Unit::class, 'unit_id');
-    }
-
-    public function event(): BelongsTo
-    {
-        return $this->belongsTo(Event::class, 'event_id');
     }
 }
