@@ -5,8 +5,6 @@ namespace App\Modules\LMS\QC\Http\Controllers\Review;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Enums\ReviewRate;
-use App\Modules\LMS\Enums\ReviewStatus;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\QC\Entities\Review;
 use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
@@ -14,6 +12,8 @@ use App\Modules\LMS\QC\Validators\Review\CreateNewReviewValidator;
 use App\Modules\LMS\QC\Validators\Review\EditReviewValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use ReviewRate;
+use ReviewStatus;
 
 class ReviewController extends Controller
 {
