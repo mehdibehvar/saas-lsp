@@ -20,8 +20,8 @@ return new class extends Migration {
             $table->enum('support_type', ['no-support', 'forum', 'ticketing', 'ticketing-and-forum']);
             $table->string('slug', 100);
             $table->string('title', 150);
-            $table->string('product_spot_id', 50)->nullable();
-            $table->string('product_kavimo_id')->nullable();
+            $table->string('stream_service', 50)->nullable();
+            $table->string('stream_id')->nullable();
             $table->dateTime('starts_at');
             $table->dateTime('sale_starts_at')->nullable();
             $table->unsignedTinyInteger('access_type');
@@ -30,8 +30,7 @@ return new class extends Migration {
             $table->text('tags');
             $table->text('gift_products')->nullable();
             $table->unsignedInteger('estimated_time');
-            $table->json('teachers')->nullable();
-            $table->json('mentors')->nullable();
+            $table->json('faculty')->nullable();
             $table->unsignedBigInteger('price');
             $table->unsignedTinyInteger('max_discount_percent')->default(40);
             $table->unsignedTinyInteger('status');

@@ -17,7 +17,6 @@ class CoreRouteServiceProvider extends ServiceProvider
     public function mapWebRoutes()
     {
         $routes = [
-            'Mentor/Routes/mentor.php',
             'Persona/Routes/persona.php',
             'Shortlink/Routes/shortlink.php',
             'User/Routes/user.php',

@@ -52,7 +52,6 @@ class LMSServiceProvider extends ServiceProvider
             'enrollment' => 'Enrollment/Config/config.php',
             'faculty' => 'Faculty/Config/config.php',
             'qc' => 'QC/Config/config.php',
-            'lms' => 'Config/config.php',
         ];
 
         $this->publishes([

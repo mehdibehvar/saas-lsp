@@ -48,7 +48,6 @@ class CoreServiceProvider extends ServiceProvider
             'Attachment/Database/Migrations',
             'Comment/Database/Migrations',
             'EntityCustomType/Database/Migrations',
-            'Mentor/Database/Migrations',
             'NotificationTemplate/Database/Migrations',
             'Persona/Database/Migrations',
             'Shortlink/Database/Migrations',
