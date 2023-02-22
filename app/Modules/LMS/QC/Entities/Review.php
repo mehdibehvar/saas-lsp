@@ -6,12 +6,12 @@ use App\Core\General\Utilities\DateTime;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\QC\Enums\ReviewRate;
+use App\Modules\LMS\QC\Enums\ReviewStatus;
+use App\Modules\LMS\QC\Enums\ReviewType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
-use ReviewRate;
-use ReviewStatus;
-use ReviewType;
 
 /**
  * @property int id

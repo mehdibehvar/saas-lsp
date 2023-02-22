@@ -1,5 +1,6 @@
 <?php
 
+namespace App\Modules\LMS\QC\Enums;
 
 enum ReviewRate: int
 {

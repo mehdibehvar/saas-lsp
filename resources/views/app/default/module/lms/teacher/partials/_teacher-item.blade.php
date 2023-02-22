@@ -17,9 +17,9 @@
                 <span class="title">{{ $teacher->user->email }}</span>
             </div>
         </div>
-        <a href="" class="row-icon btn-circle sm si-edit-3"></a>
+        <span href="" class="row-icon btn-circle sm si-edit-3" data-jsc="footer.footedit"></span>
     </div>
-    <div class="footer active">
+    <div class="footer footedit">
         <form class="card-inline row ajax-form" method="post" data-jsc="ajax-form" action="{{ route('lms.teacher.update', $teacher->id) }}">
             @csrf
             @method('put')

@@ -1,5 +1,5 @@
 <div class="modal" id="modal-add-review" >
-    <form class="card ajax-form" method="post" action="{{ route('lms.review.add') }}" data-jsc="ajax-form">
+    <form class="card ajax-form" method="post" data-after-success="refresh" action="{{ route('lms.review.add') }}" data-jsc="ajax-form">
         @csrf
         <div class="header">
             <i class="icon si-plus-square"></i>

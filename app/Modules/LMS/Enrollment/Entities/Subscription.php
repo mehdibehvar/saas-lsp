@@ -7,6 +7,7 @@ use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Enums\SubscriptionType;
 use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationException;
+use App\Modules\LMS\Enrollment\Utilities\SubscriptionHashGenerator;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Model;
@@ -80,7 +81,7 @@ class Subscription extends Model
 
     protected $casts = [
         'type' => SubscriptionType::class,
-        'payment_type' => PaymentTypeCast::class,
+//        'payment_type' => PaymentTypeCast::class,
         'is_active' => 'boolean',
     ];
 
@@ -100,7 +101,7 @@ class Subscription extends Model
         }
 
         $enrollment = new self();
-        $enrollment->payment_type = PaymentType::ONETIME();
+//        $enrollment->payment_type = PaymentType::ONETIME();
         $enrollment->is_installment = ($enrollment->payment_type instanceof Installment) ? 1 : 0;
         $enrollment->main_price = $product->price;
         $enrollment->must_paid = 0;
@@ -110,7 +111,7 @@ class Subscription extends Model
         $enrollment->category_id = $product->category_id;
         $enrollment->type = SubscriptionType::Free;
         $enrollment->access_percent = 100;
-        $enrollment->hash = EnrollmentHashGenerator::generate();
+        $enrollment->hash = SubscriptionHashGenerator::generate();
         $enrollment->support_expiration_date = Carbon::now()->addYear();
 //        $enrollment->causes('enrollment.created', $enrollment);
         return $enrollment;

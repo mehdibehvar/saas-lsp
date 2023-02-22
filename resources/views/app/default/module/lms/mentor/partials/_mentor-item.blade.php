@@ -26,10 +26,11 @@
             </div>
         </div>
         <span class="title text-success d-none d-md-flex">{{ $mentor->type->toPersian() }}</span>
-        <a href="" class="row-icon btn-circle sm si-edit-3"></a>
+        <span class="row-icon btn-circle sm si-edit-3 " data-jsc="footer.footedit"></span>
     </div>
 
-    <div class="footer active">
+{{--    active--}}
+    <div class="footer footedit">
         <form class="card-inline row ajax-form" method="post" data-jsc="ajax-form"
               action="{{ route('lms.mentor.change-level', $mentor->id) }}">
             @csrf

@@ -17,9 +17,9 @@
             </div>
         </div>
         <span class="title text-success d-none d-lg-flex">{{ $review->status_in_persian }}</span>
-        <a href="" class="row-icon btn-circle sm si-comment-text"></a>
+        <span class="row-icon btn-circle sm si-comment-text" data-jsc="footer.footedit"></span>
     </div>
-    <div class="footer active">
+    <div class="footer footedit">
         <form class="card-inline row ajax-form" method="post" action="{{ route('lms.review.update', $review->id) }}" data-jsc="ajax-form">
             @csrf
             @method('put')
