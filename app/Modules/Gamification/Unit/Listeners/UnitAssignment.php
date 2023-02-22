@@ -3,8 +3,10 @@
 namespace App\Modules\Gamification\Unit\Listeners;
 
 use App\Core\Event\Entities\Event;
+use App\Core\User\Entities\User;
 use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use App\Modules\Gamification\Shared\Utilities\GamificationEventUtil;
+use App\Modules\Gamification\Unit\Entities\Unit;
 use App\Modules\Gamification\Unit\Entities\UnitAssignmentCondition;
 use App\Modules\Gamification\Unit\Entities\UserUnit;
 use App\Modules\Gamification\Unit\Enums\UserUnitType;
@@ -31,22 +33,34 @@ class UnitAssignment
         $assignmentConditions = $this->getAssignmentConditionsForCurrentEvent($currentEvent);
 
         foreach ($assignmentConditions as $assignmentCondition) {
-            if ($this->unitAlreadyGivenToTheUser($gamificationEvent, $currentEvent, $assignmentCondition)
-                || ! GamificationEventUtil::areRequireConditionTrue($gamificationEvent, $assignmentCondition)) {
+            $targetUser = GamificationEventUtil::getTargetUser($gamificationEvent, $currentEvent, $assignmentCondition);
+            if (! $targetUser) {
                 continue;
             }
 
-            $this->giveUnitToTheUser($gamificationEvent, $currentEvent, $assignmentCondition);
+            if ($this->UserRoleIsValid($assignmentCondition->unit, $targetUser)) {
+                continue;
+            }
+
+            if ($this->unitAlreadyGivenToTheUser($gamificationEvent, $currentEvent, $assignmentCondition, $targetUser)) {
+                continue;
+            }
+
+            if (! GamificationEventUtil::areRequireConditionTrue($gamificationEvent, $assignmentCondition)) {
+                continue;
+            }
+
+            $this->giveUnitToTheUser($gamificationEvent, $currentEvent, $assignmentCondition, $targetUser);
         }
     }
 
-    private function unitAlreadyGivenToTheUser(GamificationEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition $assignmentCondition): bool
+    private function unitAlreadyGivenToTheUser(GamificationEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition $assignmentCondition, User $targetUser): bool
     {
         $entityVarName = $gamificationEvent::entityVarName();
 
         return UserUnit::query()
             ->where('event_id', '=', $currentEvent->id)
-            ->where('to_id', '=', GamificationEventUtil::getTargetUserId($gamificationEvent, $currentEvent, $assignmentCondition))
+            ->where('to_id', '=', $targetUser->id)
             ->where('unit_id', '=', $assignmentCondition->unit_id)
             ->where('entity_type', '=', get_class($gamificationEvent->$entityVarName))
             ->where('entity_id', '=', $gamificationEvent->$entityVarName->id)
@@ -54,7 +68,7 @@ class UnitAssignment
             ->exists();
     }
 
-    private function giveUnitToTheUser(GamificationEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition $assignmentCondition): void
+    private function giveUnitToTheUser(GamificationEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition $assignmentCondition, User $targetUser): void
     {
         $entityVarName = $gamificationEvent::entityVarName();
 
@@ -62,7 +76,7 @@ class UnitAssignment
         $userUnit->event_id = $currentEvent->id;
         $userUnit->actor_id = $gamificationEvent->user->id;
         $userUnit->type = UserUnitType::EARN;
-        $userUnit->to_id = GamificationEventUtil::getTargetUserId($gamificationEvent, $currentEvent, $assignmentCondition);
+        $userUnit->to_id = $targetUser->id;
         $userUnit->unit_id = $assignmentCondition->unit_id;
         $userUnit->count = $assignmentCondition->count;
         $userUnit->entity_type = get_class($gamificationEvent->$entityVarName);
@@ -76,8 +90,12 @@ class UnitAssignment
     private function getAssignmentConditionsForCurrentEvent(Event $currentEvent): array|Collection
     {
         return UnitAssignmentCondition::query()
+            ->with('unit')
             ->whereHas('event', function (Builder $query) use ($currentEvent) {
                 $query->where('id', '=', $currentEvent->id);
+            })
+            ->whereHas('unit', function (Builder $query) {
+                $query->where('is_active', '=', 1);
             })
             ->orderByDesc('priority')
             ->get();
@@ -98,5 +116,10 @@ class UnitAssignment
             ->where('entity_type', '=', get_class($gamificationEvent->$entityVarName))
             ->where('entity_id', '=', $gamificationEvent->$entityVarName->id)
             ->delete();
+    }
+
+    private function UserRoleIsValid(Unit $unit, User $targetUser): bool
+    {
+        return $unit->access_for && $targetUser->hasRole($unit->access_for['roles']);
     }
 }

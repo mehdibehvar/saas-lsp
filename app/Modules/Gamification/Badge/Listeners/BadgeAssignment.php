@@ -18,18 +18,16 @@ class BadgeAssignment
     public function handle(UnitAssignedToTheUser $event)
     {
         $user = $event->user;
-        $badges = Badge::query()->get();
+        $badges = Badge::query()
+            ->where('is_active', '=', 1)
+            ->get();
 
         foreach ($badges as $badge) {
-            if (UserBadge::userHaveBadge($user->id, $badge->id)) {
-                continue;
-            }
-
-            if (! $this->requiredUnitsExists($badge->assignment_conditions)) {
-                continue;
-            }
-
             if (! $this->UserRoleIsValid($badge->assignment_conditions, $user)) {
+                continue;
+            }
+
+            if (UserBadge::userHaveBadge($user->id, $badge->id)) {
                 continue;
             }
 
@@ -62,9 +60,13 @@ class BadgeAssignment
 
     private function hasUserEarnRequiredUnits(mixed $badge, User $user): bool
     {
+        if (! $this->requiredUnitsExists($badge->assignment_conditions)) {
+            return false;
+        }
+
         $earned = true;
         foreach ($badge->assignment_conditions['required_units'] as $unitId => $requiredUnits) {
-            $earned = Unit::getSumAvailableUnits($user, $unitId) >= $requiredUnits;
+            $earned = $earned && Unit::getSumAvailableUnits($user, $unitId) >= $requiredUnits;
         }
 
         return $earned;

@@ -3,6 +3,7 @@
 namespace App\Modules\Gamification\Shared\Utilities;
 
 use App\Core\Event\Entities\Event;
+use App\Core\User\Entities\User;
 use App\Modules\Gamification\Gift\Entities\GiftUnlockCondition;
 use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use App\Modules\Gamification\Unit\Entities\UnitAssignmentCondition;
@@ -100,14 +101,15 @@ class GamificationEventUtil
         return true;
     }
 
-    public static function getTargetUserId(GamificationEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition|GiftUnlockCondition $objectCondition): int
+    public static function getTargetUser(GamificationEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition|GiftUnlockCondition $objectCondition): int
     {
         $userIdColumn = $objectCondition->user_id_column;
         [$tableName, $column] = explode('.', $userIdColumn);
         $properties = $currentEvent->payload['properties'] ?? [];
         $varName = $properties[$tableName];
+        $userId = $gamificationEvent->$varName->$column;
 
-        return $gamificationEvent->$varName->$column;
+        return User::query()->find($userId);
     }
 
     public static function getCommentUserIdColumn(Event $event, $column)

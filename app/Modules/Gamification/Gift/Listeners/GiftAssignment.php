@@ -3,6 +3,7 @@
 namespace App\Modules\Gamification\Gift\Listeners;
 
 use App\Core\Event\Entities\Event;
+use App\Core\User\Entities\User;
 use App\Modules\Gamification\Gift\Entities\GiftUnlockCondition;
 use App\Modules\Gamification\Gift\Entities\UserGift;
 use App\Modules\Gamification\Gift\Enums\GiftType;
@@ -27,25 +28,33 @@ class GiftAssignment
         $unlockConditions = $this->getUnlockConditionsForCurrentEvent($currentEvent);
 
         foreach ($unlockConditions as $unlockCondition) {
-            if ($this->giftAlreadyGivenToTheUser($gamificationEvent, $currentEvent, $unlockCondition)
-                || ! GamificationEventUtil::areRequireConditionTrue($gamificationEvent, $unlockCondition)) {
+            $targetUser = GamificationEventUtil::getTargetUser($gamificationEvent, $currentEvent, $unlockCondition);
+            if (! $targetUser) {
                 continue;
             }
 
-            $this->giveGiftToTheUser($gamificationEvent, $currentEvent, $unlockCondition);
+            if ($this->giftAlreadyGivenToTheUser($unlockCondition, $targetUser)) {
+                continue;
+            }
+
+            if (! GamificationEventUtil::areRequireConditionTrue($gamificationEvent, $unlockCondition)) {
+                continue;
+            }
+
+            $this->giveGiftToTheUser($unlockCondition, $targetUser);
         }
     }
 
-    private function giftAlreadyGivenToTheUser(GamificationEvent $gamificationEvent, Event $currentEvent, GiftUnlockCondition $unlockCondition): bool
+    private function giftAlreadyGivenToTheUser(GiftUnlockCondition $unlockCondition, User $targetUser): bool
     {
         return UserGift::query()
-            ->where('user_id', '=', GamificationEventUtil::getTargetUserId($gamificationEvent, $currentEvent, $unlockCondition))
+            ->where('user_id', '=', $targetUser->id)
             ->where('unlock_condition_id', '=', $unlockCondition->id)
             ->where('gift_id', '=', $unlockCondition->gift_id)
             ->exists();
     }
 
-    private function giveGiftToTheUser(GamificationEvent $gamificationEvent, Event $currentEvent, GiftUnlockCondition $unlockCondition): void
+    private function giveGiftToTheUser(GiftUnlockCondition $unlockCondition, User $targetUser): void
     {
         $gift = $unlockCondition->gift;
 
@@ -59,7 +68,7 @@ class GiftAssignment
         }
 
         $userGift = new UserGift;
-        $userGift->user_id = GamificationEventUtil::getTargetUserId($gamificationEvent, $currentEvent, $unlockCondition);
+        $userGift->user_id = $targetUser->id;
         $userGift->unlock_condition_id = $unlockCondition->id;
         $userGift->gift_id = $gift->id;
         $userGift->payload = $payload;
