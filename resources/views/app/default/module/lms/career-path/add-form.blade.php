@@ -39,39 +39,11 @@
                             </div>
                             <div class="col-xl-4 col-md-6">
                                 <div class="input-group">
-                                    <label>کاربر</label>
-                                    <select name="user_id" id="" class="select-js-user">
-                                        @foreach($users as $user)
-                                            <option value="{{ $user->id }}">{{ $user->real_name }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-xl-4 col-md-6">
-                                <div class="input-group">
-                                    <label>والد</label>
-                                    <select name="parent_id" id="" class="select-js-parent">
-                                        @foreach($careerPaths as $careerPath)
-                                            <option
-                                                value="{{ $careerPath->id }}">{{ $careerPath->name_fa }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-xl-4 col-md-6">
-                                <div class="input-group">
                                     <label>مدت زمان پیشنهادی</label>
                                     <input type="text" name="days_to_complete" placeholder="تعداد روز">
                                 </div>
                             </div>
-                            <div class="col-sm-6">
-                                <label>
-                                    <input type="checkbox" class="switch"
-                                           name="is_template" {{ isset($careerPath)  ? ($careerPath->is_template ? 'checked' : '') : ''  }}>
-                                    یک تمپلیت است
-                                </label>
-                            </div>
-                            <div class="col-sm-6">
+                            <div class="col-sm-2">
                                 <button type="submit" class="btn-primary px-5 w-100 w-sm-fit float-start">ذخیره
                                 </button>
                             </div>
