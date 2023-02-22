@@ -5,7 +5,7 @@ namespace App\Modules\LMS\QC\Http\Controllers\Note;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
-use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationException;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\QC\Entities\Note;
@@ -27,7 +27,7 @@ class NoteController extends Controller
             }
 
             if (!Subscription::exists(UserService::userId(), $product->id)) {
-                throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
+                throw SubscriptionApplicationException::userDoesNotHaveAccessToProduct();
             }
 
             Note::create([
@@ -53,7 +53,7 @@ class NoteController extends Controller
             }
 
             if (!Subscription::exists(UserService::userId(), $note->product->id)) {
-                throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
+                throw SubscriptionApplicationException::userDoesNotHaveAccessToProduct();
             }
 
             $note->delete();

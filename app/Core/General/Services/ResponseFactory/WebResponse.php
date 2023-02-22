@@ -27,6 +27,11 @@ class WebResponse
         return redirect()->route($toRoute)->setStatusCode($statusCode)->with($with);
     }
 
+    public static function redirectBack(int $statusCode = null): RedirectResponse
+    {
+        return redirect()->back($statusCode);
+    }
+
     public static function redirectWithParameter(string $toRoute, string|array $parameter = [], array $with = []): RedirectResponse
     {
         return redirect()->route($toRoute, $parameter)->with($with);

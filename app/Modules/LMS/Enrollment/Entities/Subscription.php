@@ -5,8 +5,8 @@ namespace App\Modules\LMS\Enrollment\Entities;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
-use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Enrollment\Enums\SubscriptionType;
+use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationException;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Model;
@@ -24,7 +24,7 @@ use Illuminate\Support\Carbon;
  * @property-read int category_id
  * @property-read Carbon|null expiration_date
  * @property-read Carbon|null support_expiration_date
- * @property-read EnrollmentType type
+ * @property-read SubscriptionType type
  * @property-read PaymentType $payment_type
  * @property-read int main_price
  * @property-read int must_paid
@@ -79,7 +79,7 @@ class Subscription extends Model
     ];
 
     protected $casts = [
-        'type' => EnrollmentType::class,
+        'type' => SubscriptionType::class,
         'payment_type' => PaymentTypeCast::class,
         'is_active' => 'boolean',
     ];
@@ -92,11 +92,11 @@ class Subscription extends Model
     public static function free(Product $product, User $user, $forceFree = false): Subscription
     {
         if (self::haveAlreadyEnrolled($product, $user)) {
-            throw EnrollmentApplicationException::alreadyEnrolled();
+            throw SubscriptionApplicationException::alreadyEnrolled();
         }
 
         if ($product->isNotFree() && !$forceFree) {
-            throw EnrollmentApplicationException::productIsNotFree();
+            throw SubscriptionApplicationException::productIsNotFree();
         }
 
         $enrollment = new self();
@@ -108,7 +108,7 @@ class Subscription extends Model
         $enrollment->user()->associate($user);
         $enrollment->product()->associate($product);
         $enrollment->category_id = $product->category_id;
-        $enrollment->type = EnrollmentType::Free;
+        $enrollment->type = SubscriptionType::Free;
         $enrollment->access_percent = 100;
         $enrollment->hash = EnrollmentHashGenerator::generate();
         $enrollment->support_expiration_date = Carbon::now()->addYear();
@@ -119,7 +119,7 @@ class Subscription extends Model
     public static function gift(Product $product, User $user, Subscription $giftedBy): Subscription
     {
         if (self::haveAlreadyEnrolled($product, $user)) {
-            throw EnrollmentApplicationException::alreadyEnrolled();
+            throw SubscriptionApplicationException::alreadyEnrolled();
         }
 
         $enrollment = new self;
@@ -131,7 +131,7 @@ class Subscription extends Model
         $enrollment->user()->associate($user);
         $enrollment->product()->associate($product);
         $enrollment->category_id = $product->category_id;
-        $enrollment->type = EnrollmentType::GIFT();
+        $enrollment->type = SubscriptionType::GIFT();
         $enrollment->gifted_because_of = $giftedBy->id;
         $enrollment->access_percent = 100;
         $enrollment->hash = EnrollmentHashGenerator::generate();
@@ -143,11 +143,11 @@ class Subscription extends Model
     public static function demo(Product $product, User $user): Subscription
     {
         if (self::haveAlreadyEnrolled($product, $user)) {
-            throw EnrollmentApplicationException::alreadyEnrolled();
+            throw SubscriptionApplicationException::alreadyEnrolled();
         }
 
         if (!$product->canBeDemoed()) {
-            throw EnrollmentApplicationException::canNotBeDemoed();
+            throw SubscriptionApplicationException::canNotBeDemoed();
         }
 
         $enrollment = new self;
@@ -159,7 +159,7 @@ class Subscription extends Model
         $enrollment->user()->associate($user);
         $enrollment->product()->associate($product);
         $enrollment->category_id = $product->category_id;
-        $enrollment->type = EnrollmentType::Demo;
+        $enrollment->type = SubscriptionType::Demo;
         $enrollment->access_percent = 10;
         $enrollment->hash = EnrollmentHashGenerator::generate();
         $enrollment->demoed_at = Carbon::now();
@@ -171,7 +171,7 @@ class Subscription extends Model
     public static function paid(Cart $cart): Subscription
     {
         if (self::haveAlreadyEnrolled($cart->product, $cart->user)) {
-            throw EnrollmentApplicationException::alreadyEnrolled();
+            throw SubscriptionApplicationException::alreadyEnrolled();
         }
         $enrollment = new self;
         $enrollment->payment_type = $cart->payment_type;
@@ -185,7 +185,7 @@ class Subscription extends Model
         $enrollment->user()->associate($cart->user);
         $enrollment->product()->associate($cart->product);
         $enrollment->category_id = $cart->product->category_id;
-        $enrollment->type = ($cart->current_payment === 0 ? EnrollmentType::Free : EnrollmentType::Paid);
+        $enrollment->type = ($cart->current_payment === 0 ? SubscriptionType::Free : SubscriptionType::Paid);
         $enrollment->hash = EnrollmentHashGenerator::generate();
         $enrollment->support_expiration_date = Carbon::now()->addYear();
         $enrollment->causes('enrollment.created', $enrollment);
@@ -276,15 +276,15 @@ class Subscription extends Model
 
     public function convertDemoToPaid(Cart $cart): self
     {
-        if ($this->type != EnrollmentType::Demo) {
-            throw EnrollmentApplicationException::onlyDemoEnrollmentsCanBeConvertedToPaid();
+        if ($this->type != SubscriptionType::Demo) {
+            throw SubscriptionApplicationException::onlyDemoEnrollmentsCanBeConvertedToPaid();
         }
         if ($cart->product->isNot($this->product)) {
-            throw EnrollmentApplicationException::productAreNotMatch();
+            throw SubscriptionApplicationException::productAreNotMatch();
         }
 
         $this->support_expiration_date = Carbon::now()->addYear();
-        $this->type = EnrollmentType::Paid;
+        $this->type = SubscriptionType::Paid;
         $this->paymentPlan()->associate($cart->paymentPlan);
         $this->campaign()->associate($cart->campaign);
         $this->payment_type = $cart->payment_type;
@@ -430,12 +430,12 @@ class Subscription extends Model
     /*Relations*/
     public function scopeNonDemo($query)
     {
-        return $query->where('type', '!=', EnrollmentType::Demo);
+        return $query->where('type', '!=', SubscriptionType::Demo);
     }
 
     public function scopeDemo($query)
     {
-        return $query->where('type', '=', EnrollmentType::Demo);
+        return $query->where('type', '=', SubscriptionType::Demo);
     }
 
     public function scopeForUser($query, User $user)

@@ -5,7 +5,7 @@ namespace App\Modules\LMS\Enrollment\Http\Filters;
 use App\Core\General\Contracts\EntityFilter;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
-use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
+use App\Modules\LMS\Enrollment\Enums\SubscriptionType;
 
 class EnrollmentFilter extends EntityFilter
 {
@@ -62,7 +62,7 @@ class EnrollmentFilter extends EntityFilter
             return $this;
         }
 
-        $this->query->where('type', EnrollmentType::from($type));
+        $this->query->where('type', SubscriptionType::from($type));
 
         return $this;
     }

@@ -11,7 +11,7 @@ use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Certification;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
-use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
+use App\Modules\LMS\Enrollment\Enums\SubscriptionType;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
 use App\Modules\LMS\Enrollment\Validators\AddCertificationValidator;
 use App\Modules\LMS\Enrollment\Validators\EnrollChapterFreelyValidator;
@@ -43,7 +43,7 @@ class EnrollmentController extends Controller
         })->values()->toArray();
 
         $onSaleProducts = Product::getOnSaleProducts();
-        $enrollmentTypes = EnrollmentType::persianList();
+        $enrollmentTypes = SubscriptionType::persianList();
         $users = User::all();
         $chapters = [];
         foreach ($onSaleProducts as $product) {
@@ -53,33 +53,33 @@ class EnrollmentController extends Controller
         return WebResponse::appView('module.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes', 'users', 'chapters'));
     }
 
-    public function updateActivation(Request $request, Subscription $enrollment)
+    public function updateActivation(Request $request, Subscription $subscription)
     {
         $updateActivationEnrollmentValidator = UpdateActivationEnrollmentValidator::validateOrFail($request->all());
 
         if ($updateActivationEnrollmentValidator->get('is_active')) {
-            $enrollment->activate()->save();
+            $subscription->activate()->save();
         } else {
-            $enrollment->deactivate($updateActivationEnrollmentValidator->get('inactivation_description'))->save();
+            $subscription->deactivate($updateActivationEnrollmentValidator->get('inactivation_description'))->save();
         }
 
         return JsonResponse::success('بروزرسانی انجام شد');
     }
 
-    public function transferEnrollment(Request $request, Subscription $enrollment)
+    public function transferEnrollment(Request $request, Subscription $subscription)
     {
         $transferEnrollmentValidator = TransferEnrollmentValidator::validateOrFail($request->all());
-        if (!is_null($enrollment->refunded_at)) {
+        if (!is_null($subscription->refunded_at)) {
             return JsonResponse::forbidden('دانشجو از این دوره انصراف داده است.');
         }
 
         $newUser = User::findByEmail($transferEnrollmentValidator->get('email'));
-        if (Subscription::exists($newUser->id, $enrollment->product_id)) {
-            return JsonResponse::forbidden(sprintf("%s قبلا در دوره %s ثبت نام شده است.", $newUser->real_name, $enrollment->product->title));
+        if (Subscription::exists($newUser->id, $subscription->product_id)) {
+            return JsonResponse::forbidden(sprintf("%s قبلا در دوره %s ثبت نام شده است.", $newUser->real_name, $subscription->product->title));
         }
 
-        $updatedEnrollment = Subscription::where('id', $enrollment->id)->update(['user_id' => $newUser->id]);
-        $updatedInvoice = Invoice::where('enrollment_id', $enrollment->id)->update(['user_id' => $newUser->id]);
+        $updatedEnrollment = Subscription::where('id', $subscription->id)->update(['user_id' => $newUser->id]);
+        $updatedInvoice = Invoice::where('enrollment_id', $subscription->id)->update(['user_id' => $newUser->id]);
 
         return JsonResponse::success(sprintf("به %s انتقال یافت", $newUser->real_name));
     }
@@ -137,9 +137,9 @@ class EnrollmentController extends Controller
         $product = Product::find($enrollFreelyValidator->get('product_id')[0]);
         $user = User::find($enrollFreelyValidator->get('user_id')[0]);
 
-        $enrollment = Subscription::free($product, $user, true);
-        $enrollment->description = "ثبت نام رایگان توسط " . UserService::user()->display_name . "<br>" . $enrollFreelyValidator->get('description');
-        $enrollment->save();
+        $subscription = Subscription::free($product, $user, true);
+        $subscription->description = "ثبت نام رایگان توسط " . UserService::user()->display_name . "<br>" . $enrollFreelyValidator->get('description');
+        $subscription->save();
 
         return JsonResponse::success('با موفقیت انجام شد');
     }
@@ -207,10 +207,6 @@ class EnrollmentController extends Controller
         $link = "https://7Learn.com/crt?h=$hash";
 
         $user = User::find($addCertificationValidator->get('user_id')[0]);
-
-        /*\App\Modules\LMS\Http\Controllers\API\V1\MailService::queue($user->user_email, "گواهی نامه دوره $course_name", 'certification.issued',
-            ['firstname' => $user->firstname, 'link' => $link, 'course_name' => $course_name]
-        );*/
 
         return JsonResponse::success(sprintf("آدرس گواهی صادر شده: %s", $link));
     }

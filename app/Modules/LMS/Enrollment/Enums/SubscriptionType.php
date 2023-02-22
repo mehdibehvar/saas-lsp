@@ -4,7 +4,7 @@ namespace App\Modules\LMS\Enrollment\Enums;
 
 use App\Core\General\Contracts\EnumHasPersianListTrait;
 
-enum EnrollmentType: int
+enum SubscriptionType: int
 {
     use EnumHasPersianListTrait;
 

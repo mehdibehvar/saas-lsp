@@ -213,7 +213,7 @@
                                                 </div>
                                             </div>
                                             <div class="footer mt-auto">
-                                                <form class="input-group ajax-form" action="{{ route('lms.career-path.add-product', $careerPath->id) }}" method="post" data-after-success="refresh" data-jsc="ajax-form">
+                                                <form class="input-group ajax-form" action="{{ route('lms.career-path.add-product', $careerPath->id ?? '') }}" method="post" data-after-success="refresh" data-jsc="ajax-form">
                                                     @csrf
                                                     <select class="select-js-full">
                                                         @foreach($products as $product)

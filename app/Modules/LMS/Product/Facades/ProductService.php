@@ -4,6 +4,10 @@ namespace App\Modules\LMS\Product\Facades;
 
 use Illuminate\Support\Facades\Facade;
 
+/**
+ *
+ * @see App\Core\General\Services\Product\ProductService
+ * */
 class ProductService extends Facade
 {
     /**
