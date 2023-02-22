@@ -42,11 +42,6 @@ class BadgeAssignment
         }
     }
 
-    private function requiredUnitsExists($assignmentCondition): bool
-    {
-        return isset($assignmentCondition['required_units']);
-    }
-
     private function giveBadgeToTheUser(User $user, mixed $badge)
     {
         $userBadge = new UserBadge;
@@ -57,7 +52,7 @@ class BadgeAssignment
 
     private function hasUserEarnRequiredUnits(mixed $badge, User $user): bool
     {
-        if (! $this->requiredUnitsExists($badge->assignment_conditions)) {
+        if (! isset($badge->assignment_conditions['required_units'])) {
             return false;
         }
 
