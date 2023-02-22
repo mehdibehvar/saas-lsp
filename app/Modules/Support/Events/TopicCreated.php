@@ -2,12 +2,12 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Modules\Gamification\Shared\Contract\BaseGamificationEvent;
+use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
 use Illuminate\Queue\SerializesModels;
 use App\Modules\Support\Entities\Topic;
 
-class TopicCreated extends BaseGamificationEvent
+class TopicCreated extends BaseBusinessEvent
 {
     use SerializesModels;
 

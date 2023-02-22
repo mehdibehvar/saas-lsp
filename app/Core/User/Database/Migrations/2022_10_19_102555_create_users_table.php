@@ -13,7 +13,7 @@ return new class extends Migration {
     public function up()
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->id();
+            $table->id()->comment('کاربر اقدام کننده');
             $table->string('email')->unique()->nullable();
             $table->string('password', 128)->nullable();
             $table->string('mobile', 16)->unique()->nullable();

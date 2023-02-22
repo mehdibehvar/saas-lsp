@@ -1,4 +1,10 @@
 <div class="tab-content">
+    @if(isset($badge) && ! $badge->is_active)
+        <div class="bg-warning text-white py-2 px-4 list-row-simple mb-3">
+            <i class="si-alert-circle fs-20" style="vertical-align: middle"></i>
+            <span>توجه داشته باشید نشان {{ $badge->name_fa }} در حال حاضر غیرفعال می باشد.</span>
+        </div>
+    @endif
     <div class="row padding-x pt-lg-5 justify-content-center">
         <div class="col-xl-11">
             <div class="row mt-2 mb-3 align-items-center">
@@ -19,9 +25,8 @@
                                         <span class="me-2">{{ $unit['name_fa'] }}</span>
                                     </p>
                                     <input class="hide valid_units"
-                                           {{ isset($badge->assignment_conditions['required_units'])
-                                                && in_array($unit['id'], array_keys($badge->assignment_conditions['required_units'])) ? 'checked' : '' }}
-                                           type="checkbox" name="assignment_conditions[valid_units][]" value="{{ $unit['id'] }}">
+                                           {{ isset($badge->assignment_conditions['required_units'][$unit['id']]) ? 'checked' : '' }}
+                                           type="checkbox" name="units" value="{{ $unit['id'] }}">
                                 </div>
                                 <input type="number" name="assignment_conditions[required_units][{{ $unit['id'] }}]" {{ ! isset($badge->assignment_conditions['required_units'][$unit['id']]) ? 'disabled' : '' }}
                                     class="equivalent_unit" placeholder="تعداد {{ $unit['name_fa'] }} مورد نیاز" value="{{ $badge->assignment_conditions['required_units'][$unit['id']] ?? '' }}">

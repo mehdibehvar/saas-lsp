@@ -3,10 +3,10 @@
 namespace App\Modules\Support\Events;
 
 use App\Core\User\Entities\User;
-use App\Modules\Gamification\Shared\Contract\BaseGamificationEvent;
+use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Modules\Support\Entities\Topic;
 
-class TopicDisliked extends BaseGamificationEvent
+class TopicDisliked extends BaseBusinessEvent
 {
     public function __construct(public Topic $topic, public User $user)
     {
@@ -14,7 +14,7 @@ class TopicDisliked extends BaseGamificationEvent
 
     public static function toPersian(): string
     {
-        return 'دوست نداشتن تاپیک پشتیبانی';
+        return 'دیسلایک تاپیک پشتیبانی';
     }
 
     public static function entityVarName(): string
@@ -24,6 +24,9 @@ class TopicDisliked extends BaseGamificationEvent
 
     public static function requiredConditions(): array
     {
-        return ['antiAction' => TopicLiked::class];
+        return [
+            'antiAction' => TopicLiked::class,
+            'label' => 'درصورت دیسلایک واحد های اختصاص داده شده مرتبط حذف خواهد شد.',
+        ];
     }
 }

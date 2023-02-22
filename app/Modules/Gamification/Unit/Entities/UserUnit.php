@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $event_id
  * @property int $from_id
  * @property int $to_id
- * @property int $functor_id
+ * @property int $actor_id
  * @property int $count
  * @property string $entity_type
  * @property int $entity_id
@@ -63,9 +63,9 @@ class UserUnit extends Model
         return $this->belongsTo(Event::class, 'event_id');
     }
 
-    public function functor(): BelongsTo
+    public function actor(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'functor_id');
+        return $this->belongsTo(User::class, 'actor_id');
     }
 
     public function from(): BelongsTo

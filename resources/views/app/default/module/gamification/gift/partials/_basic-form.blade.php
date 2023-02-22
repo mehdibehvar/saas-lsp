@@ -1,19 +1,55 @@
-<div class="tab-content active">
+<div class="tab-content active" id="basicForm">
     <div class="row padding-x pt-lg-5 justify-content-center">
         <div class="col-xl-11">
             <div class="row mt-2 mb-3 align-items-center">
-                <div class="col-lg-4 col-12">
+                <div class="col-12">
+                    <div class="input">
+                        <input type="text" name="title" value="{{ $gift->title ?? '' }}">
+                        <label>عنوان</label>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6 col-12">
                     <div class="input-group">
                         <label>نوع</label>
-                        <select name="gift_type" id="gift_type">
+                        <select name="gift_type" id="gift_type" data-jsc="ajax-request-onChange" data-after-success="replace" data-target="#basicForm"
+                                data-ajax='{"route":"{{ route('gamification.gift.updateForm', ['gift' => $gift->id ?? null]) }}","_token":"{{ csrf_token() }}"}'>
                             <option value="">انتخاب کنید ...</option>
                             @foreach(\App\Modules\Gamification\Gift\Enums\GiftType::cases() as $case)
+                                @php($type = $type ?? ($gift->gift_type->value ?? null) )
                                 <option value="{{ $case->value }}"
-                                    {{ old('gift_type') == $case->value || (isset($gift) && $gift->gift_type == $case)  ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
+                                    {{ old('gift_type') == $case->value || $type == $case->value ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
                             @endforeach
                         </select>
                     </div>
                 </div>
+                @if(isset($inputs))
+                    @foreach($inputs as $key => $input)
+                        @if(! isset($input['input_type']))
+                            @continue
+                        @endif
+                        <div class="{{ $key == \App\Modules\Gamification\Gift\Enums\GiftType::COUPON->value ? 'col-lg-3' : 'col-lg-4' }} col-sm-6 col-12">
+                            @if($input['input_type'] == 'select')
+                                <div class="input-group">
+                                    <label for="{{ $input['name'] }}">{{ $input['label'] }}</label>
+                                    <select name="gift_meta[{{ $input['name'] }}]" id="{{ $input['name'] }}">
+                                        <option value="">انتخاب کنید</option>
+                                        @foreach($input['choices'] as $value => $text)
+                                            <option
+                                                value="{{ $value }}" {{ isset($gift->gift_meta[$input['name']])
+                                                                            && $gift->gift_meta[$input['name']] == $value ? 'selected' : '' }}>{{ $text }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            @else
+                                <div class="input">
+                                    <input type="{{ $input['input_type'] }}" name="gift_meta[{{ $input['name'] }}]"
+                                           value="{{ $gift->gift_meta[$input['name']] ?? null }}">
+                                    <label>{{ $input['label'] }}</label>
+                                </div>
+                            @endif
+                        </div>
+                    @endforeach
+                @endif
                 <div class="col-12"></div>
                 <div class="col-lg-4 col-12">
                     <div class="input-group">
@@ -37,12 +73,6 @@
                                     {{ old('organization_id') == $id || (isset($gift) && $gift->organization_id == $id)  ? 'selected' : '' }}>{{ $name }}</option>
                             @endforeach
                         </select>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-12">
-                    <div class="input">
-                        <input type="text" name="title" value="{{ $gift->title ?? '' }}">
-                        <label>عنوان</label>
                     </div>
                 </div>
                 <div class="col-lg-4 col-12">

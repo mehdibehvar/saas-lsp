@@ -2,8 +2,8 @@
 
 namespace App\Core\Event\Listeners;
 
-use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use App\Core\Event\Entities\Event;
+use App\Core\General\Contracts\Events\BusinessEvent;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Cache;
@@ -17,26 +17,29 @@ class FetchEvents
 {
     use Dispatchable;
 
+    protected array $interfaces = [BusinessEvent::class];
+
     public function handle()
     {
         Cache::forget('gamification-events');
-        $autoloads = ComposerJson::make(base_path())->readAutoload();
-        $interface = GamificationEvent::class;
-        $events = $this->getEvents($autoloads, $interface);
+        $autoloader = ComposerJson::make(base_path())->readAutoload();
 
-        foreach ($events as $event) {
-            $explode = explode('\\', $event);
-            $name = class_basename($event);
-            Event::query()
-                ->updateOrCreate([
-                                    'interface' => $interface,
-                                    'event' => $event,
-                                ], [
-                                    'module' => str_contains('App\Core', $event) ? 'core' : Str::lower($explode[2]),
-                                    'name_en' => Str::snake($name, ' '),
-                                    'name_fa' => $event::toPersian(),
-                                    'payload' => $this->getProperties($event),
-                                ]);
+        foreach ($this->interfaces as $interface) {
+            $events = $this->getEvents($autoloader, $interface);
+            foreach ($events as $event) {
+                $explode = explode('\\', $event);
+                $name = class_basename($event);
+                Event::query()
+                    ->updateOrCreate([
+                                         'interface' => $interface,
+                                         'event' => $event,
+                                     ], [
+                                         'module' => str_contains('App\Core', $event) ? 'core' : Str::lower($explode[2]),
+                                         'name_en' => Str::snake($name, ' '),
+                                         'name_fa' => $event::toPersian(),
+                                         'payload' => $this->getProperties($event),
+                                     ]);
+            }
         }
     }
 
@@ -79,16 +82,21 @@ class FetchEvents
             $obj = resolve($type->getName());
             if ($obj instanceof Model) {
                 $properties[$obj->getTable()] = $param->name;
-                // TODO: only int columns (and delete deletable)
+                $databaseDriver = config('database.default');
+                $databaseName = config("database.connections.$databaseDriver.database");
                 $DBColumns = collect(
-                    DB::select("SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
-                                                  WHERE TABLE_SCHEMA = '7ln' AND TABLE_NAME = '{$obj->getTable()}'
+                    DB::select("SELECT COLUMN_NAME, COLUMN_COMMENT FROM INFORMATION_SCHEMA.COLUMNS
+                                                  WHERE TABLE_SCHEMA = '$databaseName' AND TABLE_NAME = '{$obj->getTable()}'
                                                     and (DATA_TYPE = 'bigint' OR DATA_TYPE = 'int')")
-                )->pluck('COLUMN_NAME');
-                $DBColumns = $this->dropUselessColumns($DBColumns);
+                )->pluck('COLUMN_COMMENT', 'COLUMN_NAME');
+                $DBColumns = $this->ignoreUselessColumns($DBColumns);
 
-                foreach ($DBColumns as $column) {
-                    $columns[] = $obj->getTable().'.'.$column;
+                foreach ($DBColumns as $column => $comment) {
+                    $columnWithTable = $obj->getTable().'.'.$column;
+                    if (str_contains($columnWithTable, '.id') && $columnWithTable != 'users.id') {
+                        continue;
+                    }
+                    $columns[$columnWithTable] = $comment;
                 }
             }
         }
@@ -96,7 +104,7 @@ class FetchEvents
         return ['properties' => $properties, 'columns' => $columns];
     }
 
-    protected function dropUselessColumns($DBColumns): array
+    protected function ignoreUselessColumns($DBColumns): array
     {
         $uselessColumns = [
             'value', 'size', 'duration', 'type', 'status',
@@ -115,11 +123,11 @@ class FetchEvents
             'wallet_balance', 'payment_sum', 'payment_avg', 'reply_count'
         ];
         $columns = [];
-        foreach ($DBColumns as $column) {
+        foreach ($DBColumns as $column => $comment) {
             if (in_array($column, $uselessColumns)) {
                 continue;
             }
-            $columns[] = $column;
+            $columns[$column] = $comment;
         }
 
         return $columns;
