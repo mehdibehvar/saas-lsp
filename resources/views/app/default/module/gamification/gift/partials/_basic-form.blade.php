@@ -2,7 +2,13 @@
     <div class="row padding-x pt-lg-5 justify-content-center">
         <div class="col-xl-11">
             <div class="row mt-2 mb-3 align-items-center">
-                <div class="col-lg-4 col-12">
+                <div class="col-12">
+                    <div class="input">
+                        <input type="text" name="title" value="{{ $gift->title ?? '' }}">
+                        <label>عنوان</label>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6 col-12">
                     <div class="input-group">
                         <label>نوع</label>
                         <select name="gift_type" id="gift_type" data-jsc="ajax-request-onChange" data-after-success="replace" data-target="#basicForm"
@@ -21,7 +27,7 @@
                         @if(! isset($input['input_type']))
                             @continue
                         @endif
-                        <div class="col-lg-4 col-sm-6 col-12">
+                        <div class="{{ $key == \App\Modules\Gamification\Gift\Enums\GiftType::COUPON->value ? 'col-lg-3' : 'col-lg-4' }} col-sm-6 col-12">
                             @if($input['input_type'] == 'select')
                                 <div class="input-group">
                                     <label for="{{ $input['name'] }}">{{ $input['label'] }}</label>
@@ -67,12 +73,6 @@
                                     {{ old('organization_id') == $id || (isset($gift) && $gift->organization_id == $id)  ? 'selected' : '' }}>{{ $name }}</option>
                             @endforeach
                         </select>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-12">
-                    <div class="input">
-                        <input type="text" name="title" value="{{ $gift->title ?? '' }}">
-                        <label>عنوان</label>
                     </div>
                 </div>
                 <div class="col-lg-4 col-12">

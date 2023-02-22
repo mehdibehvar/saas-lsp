@@ -3,10 +3,9 @@
 namespace App\Modules\Gamification\Unit\Listeners;
 
 use App\Core\Event\Entities\Event;
+use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\User\Entities\User;
-use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use App\Modules\Gamification\Shared\Utilities\GamificationEventUtil;
-use App\Modules\Gamification\Unit\Entities\Unit;
 use App\Modules\Gamification\Unit\Entities\UnitAssignmentCondition;
 use App\Modules\Gamification\Unit\Entities\UserUnit;
 use App\Modules\Gamification\Unit\Enums\UserUnitType;
@@ -19,7 +18,7 @@ class UnitAssignment
 {
     use Dispatchable;
 
-    public function handle(GamificationEvent $gamificationEvent)
+    public function handle(BusinessEvent $gamificationEvent)
     {
         $currentEvent = GamificationEventUtil::getEvent(get_class($gamificationEvent));
         if (! $currentEvent) {
@@ -55,7 +54,7 @@ class UnitAssignment
         }
     }
 
-    private function unitAlreadyGivenToTheUser(GamificationEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition $assignmentCondition, User $targetUser): bool
+    private function unitAlreadyGivenToTheUser(BusinessEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition $assignmentCondition, User $targetUser): bool
     {
         $entityVarName = $gamificationEvent::entityVarName();
 
@@ -69,7 +68,7 @@ class UnitAssignment
             ->exists();
     }
 
-    private function giveUnitToTheUser(GamificationEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition $assignmentCondition, User $targetUser): void
+    private function giveUnitToTheUser(BusinessEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition $assignmentCondition, User $targetUser): void
     {
         $entityVarName = $gamificationEvent::entityVarName();
 
@@ -102,7 +101,7 @@ class UnitAssignment
             ->get();
     }
 
-    private function retrievingUnitFromTheUser(GamificationEvent $gamificationEvent): void
+    private function retrievingUnitFromTheUser(BusinessEvent $gamificationEvent): void
     {
         if (! class_exists(($antiAction = GamificationEventUtil::getAntiAction($gamificationEvent)))) {
             return;

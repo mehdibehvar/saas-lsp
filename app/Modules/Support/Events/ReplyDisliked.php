@@ -3,10 +3,10 @@
 namespace App\Modules\Support\Events;
 
 use App\Core\User\Entities\User;
-use App\Modules\Gamification\Shared\Contract\BaseGamificationEvent;
+use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Modules\Support\Entities\Reply;
 
-class ReplyDisliked extends BaseGamificationEvent
+class ReplyDisliked extends BaseBusinessEvent
 {
     public function __construct(public Reply $topic, public User $user)
     {

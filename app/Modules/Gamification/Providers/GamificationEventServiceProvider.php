@@ -3,8 +3,8 @@
 namespace App\Modules\Gamification\Providers;
 
 use App\Core\Event\Entities\Event;
+use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Modules\Gamification\Gift\Listeners\GiftAssignment;
-use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use App\Modules\Gamification\Unit\Events\UnitAssignedToTheUser;
 use App\Modules\Gamification\Badge\Listeners\BadgeAssignment;
 use App\Modules\Gamification\Unit\Listeners\UnitAssignment;
@@ -20,7 +20,7 @@ class GamificationEventServiceProvider extends EventServiceProvider
             $events = Cache::remember('gamification-events', 60 * 60 * 24 * 7, function () {
                 return Event::query()
                     ->where('event', '!=', UnitAssignedToTheUser::class)
-                    ->where('interface', '=', GamificationEvent::class)
+                    ->where('interface', '=', BusinessEvent::class)
                     ->pluck('event')
                     ->toArray();
             });

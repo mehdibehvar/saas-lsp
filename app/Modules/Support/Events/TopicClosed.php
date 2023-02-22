@@ -3,10 +3,10 @@
 namespace App\Modules\Support\Events;
 
 use App\Core\User\Entities\User;
-use App\Modules\Gamification\Shared\Contract\BaseGamificationEvent;
+use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Modules\Support\Entities\Topic;
 
-class TopicClosed extends BaseGamificationEvent
+class TopicClosed extends BaseBusinessEvent
 {
     public function __construct(public Topic $topic, public User $user)
     {

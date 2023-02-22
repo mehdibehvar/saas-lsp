@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Modules\Gamification\Shared\Contract;
+namespace App\Core\General\Contracts\Events;
 
-interface GamificationEvent
+interface BusinessEvent
 {
     public static function toPersian(): string;
 

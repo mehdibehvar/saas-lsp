@@ -3,12 +3,12 @@
 namespace App\Modules\Gamification\Gift\Listeners;
 
 use App\Core\Event\Entities\Event;
+use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Gift\Entities\GiftUnlockCondition;
 use App\Modules\Gamification\Gift\Entities\UserGift;
 use App\Modules\Gamification\Gift\Enums\GiftType;
 use App\Modules\Gamification\Gift\Events\GiftUnlockedForUser;
-use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use App\Modules\Gamification\Shared\Utilities\GamificationEventUtil;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -18,7 +18,7 @@ class GiftAssignment
 {
     use Dispatchable;
 
-    public function handle(GamificationEvent $gamificationEvent)
+    public function handle(BusinessEvent $gamificationEvent)
     {
         $currentEvent = $this->getEvent(get_class($gamificationEvent));
         if (! $currentEvent) {
@@ -64,7 +64,7 @@ class GiftAssignment
             $amount = $gift->gift_meta['amount'];
             $minimumSpent = $gift->gift_meta['minimum_spent'];
             $expires_hours = $gift->gift_meta['expires_hours'];
-            $payload = array_merge($payload, ['coupon' => "coupon_$amount", 'coupon_id' => rand(1, 2500)]);
+            $payload = ['coupon_label' => "coupon_$amount", 'coupon_id' => rand(1, 2500), 'coupon_amount' => $amount];
         }
 
         $userGift = new UserGift;

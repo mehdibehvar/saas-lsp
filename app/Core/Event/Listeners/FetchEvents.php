@@ -2,8 +2,8 @@
 
 namespace App\Core\Event\Listeners;
 
-use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use App\Core\Event\Entities\Event;
+use App\Core\General\Contracts\Events\BusinessEvent;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Cache;
@@ -12,32 +12,34 @@ use Illuminate\Support\Str;
 use ImanGhafoori\ComposerJson\ComposerJson;
 use ReflectionClass;
 use Symfony\Component\Finder\Finder;
-use function PHPUnit\Framework\stringContains;
 
 class FetchEvents
 {
     use Dispatchable;
 
+    protected array $interfaces = [BusinessEvent::class];
+
     public function handle()
     {
         Cache::forget('gamification-events');
-        $autoloads = ComposerJson::make(base_path())->readAutoload();
-        $interface = GamificationEvent::class;
-        $events = $this->getEvents($autoloads, $interface);
+        $autoloader = ComposerJson::make(base_path())->readAutoload();
 
-        foreach ($events as $event) {
-            $explode = explode('\\', $event);
-            $name = class_basename($event);
-            Event::query()
-                ->updateOrCreate([
-                                    'interface' => $interface,
-                                    'event' => $event,
-                                ], [
-                                    'module' => str_contains('App\Core', $event) ? 'core' : Str::lower($explode[2]),
-                                    'name_en' => Str::snake($name, ' '),
-                                    'name_fa' => $event::toPersian(),
-                                    'payload' => $this->getProperties($event),
-                                ]);
+        foreach ($this->interfaces as $interface) {
+            $events = $this->getEvents($autoloader, $interface);
+            foreach ($events as $event) {
+                $explode = explode('\\', $event);
+                $name = class_basename($event);
+                Event::query()
+                    ->updateOrCreate([
+                                         'interface' => $interface,
+                                         'event' => $event,
+                                     ], [
+                                         'module' => str_contains('App\Core', $event) ? 'core' : Str::lower($explode[2]),
+                                         'name_en' => Str::snake($name, ' '),
+                                         'name_fa' => $event::toPersian(),
+                                         'payload' => $this->getProperties($event),
+                                     ]);
+            }
         }
     }
 
@@ -87,7 +89,7 @@ class FetchEvents
                                                   WHERE TABLE_SCHEMA = '$databaseName' AND TABLE_NAME = '{$obj->getTable()}'
                                                     and (DATA_TYPE = 'bigint' OR DATA_TYPE = 'int')")
                 )->pluck('COLUMN_COMMENT', 'COLUMN_NAME');
-                $DBColumns = $this->dropUselessColumns($DBColumns);
+                $DBColumns = $this->ignoreUselessColumns($DBColumns);
 
                 foreach ($DBColumns as $column => $comment) {
                     $columnWithTable = $obj->getTable().'.'.$column;
@@ -102,7 +104,7 @@ class FetchEvents
         return ['properties' => $properties, 'columns' => $columns];
     }
 
-    protected function dropUselessColumns($DBColumns): array
+    protected function ignoreUselessColumns($DBColumns): array
     {
         $uselessColumns = [
             'value', 'size', 'duration', 'type', 'status',
