@@ -119,7 +119,7 @@ class FetchEvents
             'item_id', 'is_installment', 'main_items_count', 'completed_count', 'started_count',
             'order', 'vote_sum', 'estimated_time', 'demo_items', 'order',
             'likes', 'views', 'tokenable_id', 'topic_id', 'zaya_id',
-            'domain_id', 'views', 'clicks', 'term_id', 'second',
+            'domain_id', 'views', 'clicks', 'term_id', 'second', 'event_id',
             'wallet_balance', 'payment_sum', 'payment_avg', 'reply_count'
         ];
         $columns = [];
