@@ -16,7 +16,8 @@ class EntityCustomTypeFilter extends EntityFilter
     public function search($searchKey = null): static
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
-            $query->where('id', 'LIKE', "%$searchKey%")
+            $searchKey = str_replace(' ', '%', $searchKey);
+            $query->where('id', '=', $searchKey)
                 ->orWhere('name_en', 'LIKE', "%$searchKey%")
                 ->orWhere('name_fa', 'LIKE', "%$searchKey%");
         });

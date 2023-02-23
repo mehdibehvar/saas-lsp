@@ -19,7 +19,8 @@ class GiftUnlockConditionFilter extends EntityFilter
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $searchKey = str_replace(' ', '%', $searchKey);
-            $query->where('event', 'LIKE', "%$searchKey%")
+            $query->where('id', '=', $searchKey)
+                ->orWhere('event', 'LIKE', "%$searchKey%")
                 ->where('title', 'LIKE', "%$searchKey%");
         });
 
