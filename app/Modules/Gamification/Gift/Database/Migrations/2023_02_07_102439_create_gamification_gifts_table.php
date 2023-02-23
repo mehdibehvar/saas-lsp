@@ -24,7 +24,7 @@ return new class extends Migration{
                 ->onDelete('cascade');
 
             $table->string('title', 1024);
-            $table->text('description');
+            $table->text('description')->nullable();
             $table->integer('price_value');
             $table->enum('access_mode', ['organization', 'public'])->index();
             $table->enum(

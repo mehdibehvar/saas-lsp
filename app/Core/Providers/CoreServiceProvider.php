@@ -32,7 +32,6 @@ class CoreServiceProvider extends ServiceProvider
             'attachment' => 'Attachment/Config/attachment.php',
             'entityCustomType' => 'EntityCustomType/Config/entity_custom_type.php',
             'platform' => 'Platform/Config/config.php',
-            'notification' => 'Notification/Config/notification.php',
         ];
         foreach ($configs as $name => $path) {
             $this->mergeConfigFrom(core_path($path), $name);
