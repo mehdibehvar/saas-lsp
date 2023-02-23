@@ -14,6 +14,11 @@ class NotificationTemplatePolicy
         return AccessResponse::allow();
     }
 
+    public function create(User $user): AccessResponse
+    {
+        return AccessResponse::allow();
+    }
+
     public function view(User $user, NotificationTemplate $notificationTemplate): AccessResponse
     {
         return AccessResponse::allow();

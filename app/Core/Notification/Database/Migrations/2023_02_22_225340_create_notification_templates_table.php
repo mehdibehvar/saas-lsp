@@ -18,10 +18,12 @@ return new class extends Migration{
                 ->onDelete('cascade');
 
             $table->string('title', 2048);
-            $table->string('content_sms', 2048);
+            $table->string('user_id_column', 128);
 
-            $table->text('content_email');
-            $table->text('content_app');
+            $table->string('content_sms', 2048)->nullable();
+            $table->text('content_email')->nullable();
+            $table->text('content_app')->nullable();
+            $table->text('content_telegram')->nullable();
 
             $table->json('payload')->nullable();
             $table->json('channels')->nullable()

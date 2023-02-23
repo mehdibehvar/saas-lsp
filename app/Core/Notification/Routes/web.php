@@ -12,6 +12,10 @@ Route::prefix('app/core/notification-templates')
             ->can('viewAny', NotificationTemplate::class)
             ->name('list');
 
+        Route::get('add', [NotificationTemplateController::class, 'add'])
+            ->can('create', NotificationTemplate::class)
+            ->name('add');
+
         Route::post('add', [NotificationTemplateController::class, 'createOrUpdate'])
             ->can('create', NotificationTemplate::class)
             ->name('store');

@@ -1,43 +1,96 @@
-<form enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form" id="unitAssignmentConditionForm"
-      action="{{ isset($notificationTemplate) ?
+<form enctype="multipart/form-data" method="post" data-after-success="refresh" class="content"
+      data-jsc="ajax-form" id="unitAssignmentConditionForm" action="{{ isset($notificationTemplate) ?
                     route('core.notificationTemplate.update', $notificationTemplate->id)
                     : route('core.notificationTemplate.store') }}">
     @csrf
 
-    <div class="row align-items-center list-row-simple pb-3 m-0">
-        <div class="col-lg-4 col-sm-6 col-12">
-            <div class="input-group">
-                <label>رویداد</label>
-                <select name="event" id="event">
-                    <option value="">انتخاب رویداد</option>
-                    @foreach($events as $id => $name_fa)
-                        <option
-                            value="{{ $id }}" {{ old('event') == $id ||
+    <div class="row padding-x pt-lg-5 justify-content-center">
+        <div class="col-xl-11 col-lg-8">
+            <div class="row mt-2 mb-3 align-items-center">
+                <div class="col-lg-4 col-12">
+                    <div class="input-group">
+                        <label>رویداد</label>
+                        <select name="event" id="event">
+                            <option value="">انتخاب رویداد</option>
+                            @foreach($events as $id => $name_fa)
+                                <option
+                                    value="{{ $id }}" {{ old('event') == $id ||
                                                 (isset($notificationTemplate) && $notificationTemplate->event_id == $id) ||
                                                 (isset($event) && $event->id == $id) ? 'selected' : '' }}>{{ $name_fa }}</option>
-                    @endforeach
-                </select>
-            </div>
-        </div>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-12">
+                    <div class="input-group">
+                        <label>ارسال به کدام کاربر</label>
+                        <select name="user_id_column" id="user_id_column">
+                            <option value="">انتخاب کنید</option>
+                            @isset($columns)
+                                @foreach($columns as $column => $comment)
+                                    <option
+                                        value="{{ $column }}" {{ isset($notificationTemplate) && $column == $notificationTemplate->user_id_column ? 'selected' : '' }}>{{ ! empty($comment) ? $comment : $column }}</option>
+                                @endforeach
+                            @endisset
+                        </select>
+                    </div>
+                </div>
+                <div class="col-12 mt-4">
+                    <div class="input-group">
+                        <label>عنوان</label>
+                        <input type="text" name="title" value="{{ $notificationTemplate->title ?? null }}">
+                    </div>
+                </div>
+                <div class="col-12 mt-2 mb-4">
+                    <div class="row">
+                        <p class="d-flex align-items-center">
+                            <span class="ms-3">ارسال از طریق :</span>
+                            <label class="btn btn-outline-secondary sm me-auto">
+                                <input type="checkbox" data-jsc="checked-all">
+                                <span class="fs-14">انتخاب همه</span>
+                            </label>
+                        </p>
+                        @foreach(\App\Core\Notification\Enums\NotificationChannels::cases() as $channel)
+                            <div class="col-6 col-lg-3 col-sm-4">
+                                <div class="card-checked channels">
+                                    <p class="text">{{ $channel->toPersian() }}</p>
+                                    <input class="hide" type="checkbox" name="channels[]" value="{{ $channel->value }}">
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+                <div class="col-12 d-none">
+                    <label for="content_app">محتوای پیغام سیستم</label>
+                    <textarea name="content_app" id="content_app">{!! $notificationTemplate->content_app ?? '' !!}</textarea>
+                </div>
+                <div class="col-12 d-none">
+                    <label for="content_email">محتوای ایمیل</label>
+                    <textarea name="content_email" id="content_email">{!! $notificationTemplate->content_email ?? '' !!}</textarea>
+                </div>
+                <div class="col-12 d-none">
+                    <label for="content_sms">محتوای اس ام اس</label>
+                    <textarea name="content_sms" id="content_sms">{!! $notificationTemplate->content_sms ?? '' !!}</textarea>
+                </div>
+                <div class="col-12 d-none">
+                    <label for="content_telegram">محتوای پیغام تلگرام</label>
+                    <textarea name="content_telegram" id="content_telegram">{!! $notificationTemplate->content_telegram ?? '' !!}</textarea>
+                </div>
+                <div class="col-lg-10 col-sm-8 col-12">
+                    <label>
+                        <input class="switch" type="checkbox" name="is_active">
+                        وضعیت فعال / غیرفعال باشد
+                    </label>
+                </div>
+                <div class="col-lg-2 col-sm-4 col-12">
+                    <button type="submit" class="btn-primary px-4 w-100">ذخیره</button>
+                </div>
 
-        <div class="col-lg-2 col-sm-4 col-12">
-            <div class="input">
-                <input type="number" name="count" value="{{ $notificationTemplate->count ?? null }}">
-                <label>تعداد</label>
+                <div class="col-12">
+                    <div class="ajax-response"></div>
+                </div>
             </div>
-        </div>
-        <div class="col-lg-2 col-sm-4 col-12">
-            <div class="input">
-                <input type="number" name="priority" value="{{ $notificationTemplate->priority ?? null }}">
-                <label>اولویت</label>
-            </div>
-        </div>
-
-        <div class="col-12">
-            <button type="submit" class="btn-primary px-4">ذخیره</button>
-        </div>
-        <div class="col-12">
-            <div class="ajax-response"></div>
         </div>
     </div>
+
 </form>
