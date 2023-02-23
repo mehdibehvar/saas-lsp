@@ -4,10 +4,9 @@ namespace App\Modules\Support\Events;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\User\Entities\User;
-use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use App\Modules\Support\Entities\Reply;
 
-class ReplyDisliked implements BusinessEvent, GamificationEvent
+class ReplyDisliked implements BusinessEvent
 {
     public function __construct(public Reply $topic, public User $user)
     {
@@ -29,5 +28,10 @@ class ReplyDisliked implements BusinessEvent, GamificationEvent
             'antiAction' => ReplyLiked::class,
             'label' => 'درصورت دیسلایک واحد های اختصاص داده شده مرتبط حذف خواهد شد.',
         ];
+    }
+
+    public static function notificationConditions(): array
+    {
+        return [];
     }
 }

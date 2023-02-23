@@ -4,10 +4,9 @@ namespace App\Modules\Support\Events;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\User\Entities\User;
-use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use App\Modules\Support\Entities\Reply;
 
-class ReplyLiked implements BusinessEvent, GamificationEvent
+class ReplyLiked implements BusinessEvent
 {
     public function __construct(public Reply $reply, public User $user)
     {
@@ -47,5 +46,10 @@ class ReplyLiked implements BusinessEvent, GamificationEvent
                 },
             ],
         ];
+    }
+
+    public static function notificationConditions(): array
+    {
+        return [];
     }
 }

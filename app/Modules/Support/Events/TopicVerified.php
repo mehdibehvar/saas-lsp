@@ -4,11 +4,10 @@ namespace App\Modules\Support\Events;
 
 use App\Core\Access\Entities\Role;
 use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use App\Modules\Support\Entities\Reply;
 use App\Core\User\Entities\User;
 
-class TopicVerified implements BusinessEvent, GamificationEvent
+class TopicVerified implements BusinessEvent
 {
     public function __construct(public Reply $reply, public User $replier)
     {
@@ -43,5 +42,10 @@ class TopicVerified implements BusinessEvent, GamificationEvent
                 },
             ],
         ];
+    }
+
+    public static function notificationConditions(): array
+    {
+        return [];
     }
 }

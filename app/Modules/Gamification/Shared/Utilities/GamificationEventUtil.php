@@ -3,15 +3,15 @@
 namespace App\Modules\Gamification\Shared\Utilities;
 
 use App\Core\Event\Entities\Event;
+use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Gift\Entities\GiftUnlockCondition;
-use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use App\Modules\Gamification\Unit\Entities\UnitAssignmentCondition;
 use Illuminate\Http\Request;
 
 class GamificationEventUtil
 {
-    public static function getRequiredConditions(Event|GamificationEvent|string $event): array
+    public static function getRequiredConditions(Event|BusinessEvent|string $event): array
     {
         $event = $event instanceof Event ? $event->event : $event;
         if (! method_exists($event, 'gamificationConditions')) {
@@ -21,7 +21,7 @@ class GamificationEventUtil
         return $event::gamificationConditions();
     }
 
-    public static function getConditionProperties(Event|GamificationEvent|string $event, Request $request): array
+    public static function getConditionProperties(Event|BusinessEvent|string $event, Request $request): array
     {
         $event = $event instanceof Event ? $event->event : $event;
         $assignmentCondition = [];
@@ -47,7 +47,7 @@ class GamificationEventUtil
         return isset($event::gamificationConditions()['antiAction']);
     }
 
-    public static function getAntiAction(Event|GamificationEvent|string $event): ?string
+    public static function getAntiAction(Event|BusinessEvent|string $event): ?string
     {
         $event = $event instanceof Event ? $event->event : $event;
         if (! self::isAntiAction($event)) {
@@ -57,7 +57,7 @@ class GamificationEventUtil
         return $event::gamificationConditions()['antiAction'];
     }
 
-    public static function areRequireConditionTrue(GamificationEvent $gamificationEvent, UnitAssignmentCondition|GiftUnlockCondition $objectCondition): bool
+    public static function areRequireConditionTrue(BusinessEvent $gamificationEvent, UnitAssignmentCondition|GiftUnlockCondition $objectCondition): bool
     {
         $requiredConditions = self::getRequiredConditions($gamificationEvent);
         $conditions = $objectCondition->condition;
@@ -81,7 +81,7 @@ class GamificationEventUtil
         return true;
     }
 
-    public static function getTargetUser(GamificationEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition|GiftUnlockCondition $objectCondition): ?User
+    public static function getTargetUser(BusinessEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition|GiftUnlockCondition $objectCondition): ?User
     {
         $userIdColumn = $objectCondition->user_id_column;
         [$tableName, $column] = explode('.', $userIdColumn);

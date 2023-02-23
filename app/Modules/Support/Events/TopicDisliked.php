@@ -4,10 +4,9 @@ namespace App\Modules\Support\Events;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\User\Entities\User;
-use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use App\Modules\Support\Entities\Topic;
 
-class TopicDisliked implements BusinessEvent, GamificationEvent
+class TopicDisliked implements BusinessEvent
 {
     public function __construct(public Topic $topic, public User $user)
     {
@@ -29,5 +28,10 @@ class TopicDisliked implements BusinessEvent, GamificationEvent
             'antiAction' => TopicLiked::class,
             'label' => 'درصورت دیسلایک واحد های اختصاص داده شده مرتبط حذف خواهد شد.',
         ];
+    }
+
+    public static function notificationConditions(): array
+    {
+        return [];
     }
 }

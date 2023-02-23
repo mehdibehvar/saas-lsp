@@ -4,10 +4,9 @@ namespace App\Modules\Support\Events;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\User\Entities\User;
-use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use App\Modules\Support\Entities\Topic;
 
-class TopicDeleted implements BusinessEvent, GamificationEvent
+class TopicDeleted implements BusinessEvent
 {
     public function __construct(public Topic $topic, public User $user)
     {
@@ -29,5 +28,10 @@ class TopicDeleted implements BusinessEvent, GamificationEvent
             'antiAction' => TopicCreated::class,
             'label' => 'در صورت حذف تاپیک واحدهای اختصاص داده شده مرتبط حذف خواهند شد.',
         ];
+    }
+
+    public static function notificationConditions(): array
+    {
+        return [];
     }
 }

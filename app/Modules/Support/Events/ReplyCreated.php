@@ -4,11 +4,10 @@ namespace App\Modules\Support\Events;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\User\Entities\User;
-use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use Illuminate\Queue\SerializesModels;
 use App\Modules\Support\Entities\Reply;
 
-class ReplyCreated implements BusinessEvent, GamificationEvent
+class ReplyCreated implements BusinessEvent
 {
     use SerializesModels;
 
@@ -40,5 +39,10 @@ class ReplyCreated implements BusinessEvent, GamificationEvent
                 },
             ],
         ];
+    }
+
+    public static function notificationConditions(): array
+    {
+        return [];
     }
 }

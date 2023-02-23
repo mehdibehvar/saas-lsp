@@ -9,7 +9,7 @@ enum NotificationChannels: string
     case SMS = 'sms';
     case TELEGRAM = 'telegram';
 
-    public function toPersian()
+    public function toPersian(): string
     {
         return match ($this) {
             self::APP => 'درون برنامه',
