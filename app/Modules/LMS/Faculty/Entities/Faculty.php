@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Faculty\Entities;
 
+use App\Modules\Support\Entities\Reply;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Faculty\Enums\Level;
 use App\Modules\LMS\Faculty\Enums\Status;

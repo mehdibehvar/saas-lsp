@@ -2,12 +2,13 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Core\General\Contracts\Events\BaseBusinessEvent;
+use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\User\Entities\User;
+use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use Illuminate\Queue\SerializesModels;
 use App\Modules\Support\Entities\Reply;
 
-class ReplyCreated extends BaseBusinessEvent
+class ReplyCreated implements BusinessEvent, GamificationEvent
 {
     use SerializesModels;
 
@@ -25,7 +26,7 @@ class ReplyCreated extends BaseBusinessEvent
         return 'reply';
     }
 
-    public static function requiredConditions(): array
+    public static function gamificationConditions(): array
     {
         return [
             'topic_creator_be_rated' => [

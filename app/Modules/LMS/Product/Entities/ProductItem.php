@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Modules\LMS\Assessment\Entities\Form\FormField;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
@@ -348,6 +349,6 @@ class ProductItem extends Model
 
     public function fields(): HasMany
     {
-        return $this->hasMany(\App\Modules\LMS\Entities\Product\FormField::class, 'item_id');
+        return $this->hasMany(FormField::class, 'item_id');
     }
 }

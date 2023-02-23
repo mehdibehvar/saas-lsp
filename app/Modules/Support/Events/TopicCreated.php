@@ -2,12 +2,13 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Core\General\Contracts\Events\BaseBusinessEvent;
+use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\User\Entities\User;
+use App\Modules\Gamification\Shared\Contract\GamificationEvent;
 use Illuminate\Queue\SerializesModels;
 use App\Modules\Support\Entities\Topic;
 
-class TopicCreated extends BaseBusinessEvent
+class TopicCreated implements BusinessEvent, GamificationEvent
 {
     use SerializesModels;
 
@@ -23,5 +24,10 @@ class TopicCreated extends BaseBusinessEvent
     public static function entityVarName(): string
     {
         return 'topic';
+    }
+
+    public static function gamificationConditions(): array
+    {
+        return [];
     }
 }

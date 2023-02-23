@@ -7,7 +7,6 @@ use App\Modules\Gamification\Badge\Entities\Badge;
 use App\Modules\Gamification\Shared\Utilities\GamificationEventUtil;
 use App\Modules\Gamification\Unit\Entities\Unit;
 use App\Modules\Gamification\Badge\Entities\UserBadge;
-use App\Modules\Gamification\Unit\Entities\UserUnit;
 use App\Modules\Gamification\Badge\Events\BadgeAssignedToTheUser;
 use App\Modules\Gamification\Unit\Events\UnitAssignedToTheUser;
 use Illuminate\Foundation\Bus\Dispatchable;
