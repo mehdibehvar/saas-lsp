@@ -9,7 +9,7 @@ use ProductItem;
 
 class ActivationVerifier extends Verifier
 {
-    public function verify(User $user, ProductItem $item, Enrollment $enrollment): bool
+    public function verify(User $user, $item, $enrollment): bool
     {
         if (!$enrollment->isActive()) {
             throw CouldNotAccessProductItem::causeOfEnrollmentIsNotActive();
