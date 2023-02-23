@@ -7,7 +7,7 @@ use App\Modules\LMS\Faculty\Enums\Level;
 use App\Modules\LMS\Faculty\Enums\Status;
 use App\Modules\LMS\Faculty\Enums\Type;
 use App\Modules\LMS\Product\Entities\Product;
-use Business\MentorApplicationException;
+use App\Modules\LMS\Faculty\Exceptions\Business\MentorApplicationException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
