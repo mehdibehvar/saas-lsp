@@ -1,5 +1,10 @@
 @extends('app.default.layout.base')
 @section('title', 'پشتیبانی | '.$topic->title)
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', [route('okb.topic.list') => 'تاپیک‌های پایگاه دانش', 'جزییات تاپیک'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content p-stable">
         <section class="parent pb-5">

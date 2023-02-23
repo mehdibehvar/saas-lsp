@@ -1,5 +1,10 @@
 @extends('app.default.layout.base')
-@section('title', 'پشتیبانی')
+@section('title', 'تاپیک‌های پایگاه دانش')
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', ['تاپیک‌های پایگاه دانش'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>
