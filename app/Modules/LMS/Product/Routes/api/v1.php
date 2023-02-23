@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\LMS\Product\Http\Controllers\API\V1\CareerPathController;
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductController;
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductItemAttachmentController;
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductItemController;
@@ -24,4 +25,9 @@ Route::prefix('v1/lms/product-item/{productItem:id}')->name('api.lms.product-ite
     Route::post('attachments', [ProductItemAttachmentController::class, 'create'])->name('attachments.add');
     Route::put('attachments', [ProductItemAttachmentController::class, 'update'])->name('attachments.update');
     Route::delete('attachments', [ProductItemAttachmentController::class, 'delete'])->name('attachments.delete');
+});
+
+Route::prefix('v1/lms/career-path')->name('api.lms.career-path')->group(function (){
+    Route::post('update-info', [CareerPathController::class, 'updateInfo'])->name('update-info');
+    Route::post('{careerPath:id}/add-product', [CareerPathController::class, 'addProduct'])->name('add-product');
 });

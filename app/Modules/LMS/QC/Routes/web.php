@@ -14,3 +14,26 @@ Route::prefix('lms/note')->group(function () {
     Route::post('add', [NoteController::class, 'add']);
     Route::delete('{note:id}/remove', [NoteController::class, 'remove']);
 });
+
+
+Route::prefix('lms/qc')->group(function () {
+    Route::get('list', function () {
+        return app_view('module.lms.qc.list');
+    })->name('lms-qc-list');
+});
+
+Route::prefix('lms/document')->group(function () {
+    Route::get('list', function () {
+        abort(404);
+//        return app_view('module.lms.document.list');
+    })->name('lms-document-list');
+});
+
+Route::prefix('lms')->group(function () {
+    Route::get('reports', function () {
+        return app_view('module.lms.reports');
+    })->name('lms-reports');
+    Route::get('setting', function () {
+        return app_view('module.lms.setting');
+    })->name('lms-setting');
+});

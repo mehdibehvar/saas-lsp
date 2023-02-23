@@ -4,15 +4,15 @@ namespace App\Modules\LMS\QC\Http\Controllers\Note;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
-use App\Modules\LMS\Exceptions\Business\NoteApplicationException;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationException;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\QC\Entities\Note;
 use App\Modules\LMS\QC\Validators\Note\CreateNoteValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use NoteApplicationException;
 
 class NoteController extends Controller
 {
@@ -26,8 +26,8 @@ class NoteController extends Controller
                 throw ProductApplicationException::couldNotFindProduct();
             }
 
-            if (!Enrollment::exists(UserService::userId(), $product->id)) {
-                throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
+            if (!Subscription::exists(UserService::userId(), $product->id)) {
+                throw SubscriptionApplicationException::userDoesNotHaveAccessToProduct();
             }
 
             Note::create([
@@ -52,8 +52,8 @@ class NoteController extends Controller
                 throw NoteApplicationException::noteDoesNotBelongToUser();
             }
 
-            if (!Enrollment::exists(UserService::userId(), $note->product->id)) {
-                throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
+            if (!Subscription::exists(UserService::userId(), $note->product->id)) {
+                throw SubscriptionApplicationException::userDoesNotHaveAccessToProduct();
             }
 
             $note->delete();
