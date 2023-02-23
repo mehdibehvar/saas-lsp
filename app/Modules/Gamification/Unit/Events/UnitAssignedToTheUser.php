@@ -2,12 +2,12 @@
 
 namespace App\Modules\Gamification\Unit\Events;
 
-use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Unit\Entities\Unit;
 use App\Modules\Gamification\Unit\Entities\UserUnit;
 
-class UnitAssignedToTheUser implements BusinessEvent
+class UnitAssignedToTheUser extends BaseBusinessEvent
 {
     public function __construct(public UserUnit $userUnit, public User $user)
     {
@@ -42,10 +42,5 @@ class UnitAssignedToTheUser implements BusinessEvent
                 }
             ]
         ];
-    }
-
-    public static function notificationConditions(): array
-    {
-        return [];
     }
 }

@@ -2,11 +2,11 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 
-class TopicDeleted implements BusinessEvent
+class TopicDeleted extends BaseBusinessEvent
 {
     public function __construct(public Topic $topic, public User $user)
     {
@@ -28,10 +28,5 @@ class TopicDeleted implements BusinessEvent
             'antiAction' => TopicCreated::class,
             'label' => 'در صورت حذف تاپیک واحدهای اختصاص داده شده مرتبط حذف خواهند شد.',
         ];
-    }
-
-    public static function notificationConditions(): array
-    {
-        return [];
     }
 }

@@ -2,11 +2,11 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 
-class TopicLiked implements BusinessEvent
+class TopicLiked extends BaseBusinessEvent
 {
     public function __construct(public Topic $topic, public User $user)
     {
@@ -50,6 +50,15 @@ class TopicLiked implements BusinessEvent
 
     public static function notificationConditions(): array
     {
-        return [];
+        return [
+            'who_liked_it' => [
+                'label' => 'درصورتی که لایک کننده فلانی باشد',
+                'input_type' => 'select',
+                'choices' => User::query()->pluck('display_name', 'id')->toArray(),
+                'callback' => function (self $event, array $conditions) {
+                    return $event->user->id == $conditions['who_liked_it'];
+                },
+            ]
+        ];
     }
 }

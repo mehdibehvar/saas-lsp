@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $content_email
  * @property string $content_app
  * @property string $content_telegram
+ * @property array $condition
  * @property array $payload
  * @property array $channels
  * @property boolean $is_active
@@ -29,6 +30,7 @@ class NotificationTemplate extends Model
     use HasEvent;
 
     protected $casts = [
+        'condition' => 'array',
         'payload' => 'array',
         'channels' => 'array',
         'is_active' => 'boolean',

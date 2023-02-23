@@ -20,6 +20,10 @@ Route::prefix('app/core/notification-templates')
             ->can('create', NotificationTemplate::class)
             ->name('store');
 
+        Route::post('update-form', [NotificationTemplateController::class, 'updateForm'])
+            ->can('create', NotificationTemplate::class)
+            ->name('updateForm');
+
         Route::get('{notificationTemplate}/edit', [NotificationTemplateController::class, 'edit'])
             ->can('update', 'notificationTemplate')
             ->name('edit');

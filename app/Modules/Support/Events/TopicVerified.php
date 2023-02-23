@@ -3,11 +3,11 @@
 namespace App\Modules\Support\Events;
 
 use App\Core\Access\Entities\Role;
-use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Modules\Support\Entities\Reply;
 use App\Core\User\Entities\User;
 
-class TopicVerified implements BusinessEvent
+class TopicVerified extends BaseBusinessEvent
 {
     public function __construct(public Reply $reply, public User $replier)
     {
@@ -42,10 +42,5 @@ class TopicVerified implements BusinessEvent
                 },
             ],
         ];
-    }
-
-    public static function notificationConditions(): array
-    {
-        return [];
     }
 }

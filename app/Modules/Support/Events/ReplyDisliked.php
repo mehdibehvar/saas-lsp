@@ -2,11 +2,11 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
 
-class ReplyDisliked implements BusinessEvent
+class ReplyDisliked extends BaseBusinessEvent
 {
     public function __construct(public Reply $topic, public User $user)
     {
@@ -28,10 +28,5 @@ class ReplyDisliked implements BusinessEvent
             'antiAction' => ReplyLiked::class,
             'label' => 'درصورت دیسلایک واحد های اختصاص داده شده مرتبط حذف خواهد شد.',
         ];
-    }
-
-    public static function notificationConditions(): array
-    {
-        return [];
     }
 }

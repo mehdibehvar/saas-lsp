@@ -23,7 +23,6 @@ class GamificationEventUtil
 
     public static function getConditionProperties(Event|BusinessEvent|string $event, Request $request): array
     {
-        $event = $event instanceof Event ? $event->event : $event;
         $assignmentCondition = [];
         $conditions = self::getRequiredConditions($event);
 

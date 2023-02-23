@@ -25,6 +25,7 @@ return new class extends Migration{
             $table->text('content_app')->nullable();
             $table->text('content_telegram')->nullable();
 
+            $table->json('condition')->nullable();
             $table->json('payload')->nullable();
             $table->json('channels')->nullable()
                 ->comment('[sms,email,app,telegram]');

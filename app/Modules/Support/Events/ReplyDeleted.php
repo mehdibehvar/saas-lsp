@@ -2,11 +2,11 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
 
-class ReplyDeleted implements BusinessEvent
+class ReplyDeleted extends BaseBusinessEvent
 {
     public function __construct(public Reply $topic, public User $user)
     {
@@ -28,10 +28,5 @@ class ReplyDeleted implements BusinessEvent
             'antiAction' => ReplyCreated::class,
             'label' => 'در صورت حذف پاسخ تاپیک واحدهای اختصاص داده شده مرتبط حذف خواهند شد.',
         ];
-    }
-
-    public static function notificationConditions(): array
-    {
-        return [];
     }
 }

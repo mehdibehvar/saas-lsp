@@ -2,12 +2,12 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
 use Illuminate\Queue\SerializesModels;
 use App\Modules\Support\Entities\Reply;
 
-class ReplyCreated implements BusinessEvent
+class ReplyCreated extends BaseBusinessEvent
 {
     use SerializesModels;
 
@@ -39,10 +39,5 @@ class ReplyCreated implements BusinessEvent
                 },
             ],
         ];
-    }
-
-    public static function notificationConditions(): array
-    {
-        return [];
     }
 }

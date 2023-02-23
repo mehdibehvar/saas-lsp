@@ -2,11 +2,11 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
 
-class ReplyLiked implements BusinessEvent
+class ReplyLiked extends BaseBusinessEvent
 {
     public function __construct(public Reply $reply, public User $user)
     {
@@ -46,10 +46,5 @@ class ReplyLiked implements BusinessEvent
                 },
             ],
         ];
-    }
-
-    public static function notificationConditions(): array
-    {
-        return [];
     }
 }
