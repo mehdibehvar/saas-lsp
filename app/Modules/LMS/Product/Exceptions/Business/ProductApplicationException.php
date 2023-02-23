@@ -21,6 +21,8 @@ class ProductApplicationException extends BusinessException
     private const INVALID_USER_ITEM_STATE = '';
     private const COULD_NOT_ACCESS_PRODUCT_ITEM_CAUSE_OF_PRODUCT_DOES_NOT_HAVE_ANY_ITEM = 'دوره آیتمی ندارد';
     private const TEACHER_ALREADY_EXISTS = 'مدرس از قبل در دوره ثبت شده است';
+    private const MENTOR_ALREADY_EXISTS = 'منتور از قبل در دوره دارد';
+    private const MENTOR_DOES_NOT_EXISTS = 'منتور در این دوره وجود ندارد';
 
     public static function couldNotAddProduct(): self
     {
@@ -85,5 +87,15 @@ class ProductApplicationException extends BusinessException
     public static function teacherAlreadyExists(): self
     {
         return new self(self::TEACHER_ALREADY_EXISTS);
+    }
+
+    public static function mentorAlreadyExists(): self
+    {
+        return new self(self::MENTOR_ALREADY_EXISTS);
+    }
+
+    public static function mentorDoesNotExists(): self
+    {
+        return new self(self::MENTOR_DOES_NOT_EXISTS);
     }
 }

@@ -1,4 +1,4 @@
-<form class="modal sm" id="modal-active-gift" action="{{ route('lms.enrollment.gift') }}" method="POST" data-jsc="ajax-form" >
+<form class="modal sm" id="modal-active-gift" data-after-success="refresh" action="{{ route('lms.enrollment.gift') }}" method="POST" data-jsc="ajax-form" >
     @csrf
     <div class="card">
         <div class="header">

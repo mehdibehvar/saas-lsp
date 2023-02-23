@@ -6,13 +6,14 @@ use App\Core\General\Utilities\Lang;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -25,8 +26,8 @@ use Illuminate\Support\Carbon;
  * @property ProductType type
  * @property string slug
  * @property string title
- * @property string product_spot_id
- * @property string product_kavimo_id
+ * @property string stream_service
+ * @property string stream_id
  * @property Carbon starts_at
  * @property Carbon sale_starts_at
  * @property ProductAccessType access_type
@@ -50,7 +51,7 @@ use Illuminate\Support\Carbon;
  * @property string landing_url
  * @property int is_protected
  * @property string url
- * @property string mentors
+ * @property array faculty
  * @property string interviewers
  */
 class Product extends Model
@@ -65,6 +66,7 @@ class Product extends Model
         'tags' => 'array',
         'interviewer_ids' => 'array',
         'gift_products' => 'array',
+        'faculty' => 'array'
     ];
     protected $dates = ['starts_at', 'sale_starts_at'];
     protected $guarded = ['id'];
@@ -242,7 +244,7 @@ class Product extends Model
         return $today->gte($this->starts_at);
     }
 
-    public function isAvailableForEnrollment(Enrollment $enrollment): bool
+    public function isAvailableForEnrollment(Subscription $enrollment): bool
     {
         if (empty($this->sale_starts_at) || $this->isStarted()) {
             return true;
@@ -255,13 +257,43 @@ class Product extends Model
 
     public function assignTo(User $user): int
     {
-        $existedEnrollment = Enrollment::exists($user->id, $this->id);
+        $existedEnrollment = Subscription::exists($user->id, $this->id);
         if ($existedEnrollment) {
             return $this->id;
         }
-        Enrollment::free($this, $user, true)->save();
+        Subscription::free($this, $user, true)->save();
 
         return $this->id;
+    }
+
+    public function addMentor(int $facultyId)
+    {
+        $faculty = $this->faculty ?? [];
+
+        if (in_array($facultyId, $faculty['mentors'] ?? [])) {
+            throw ProductApplicationException::mentorAlreadyExists();
+        }
+
+        $faculty['mentors'][] = $facultyId;
+
+        $this->attributes['faculty'] = json_encode($faculty);
+
+        $this->save();
+    }
+
+    public function removeMentor(int $facultyId)
+    {
+        $faculty = $this->faculty ?? [];
+
+        if (!in_array($facultyId, $faculty['mentors'] ?? [])) {
+            throw ProductApplicationException::mentorDoesNotExists();
+        }
+
+        unset($faculty['mentors'][$facultyId]);
+
+        $this->attributes['faculty'] = json_encode($faculty);
+
+        $this->save();
     }
 
     /*Accessors*/
@@ -295,14 +327,7 @@ class Product extends Model
 
     public function getTeacherIdsAttribute(): array
     {
-        $ids = [];
-        if ($this->teacher_id)
-            $ids[] = $this->teacher_id;
-        if ($this->teacher2_id)
-            $ids[] = $this->teacher2_id;
-        if ($this->teacher3_id)
-            $ids[] = $this->teacher3_id;
-        return $ids;
+        return $this->faculty['teachers'] ?? [];
     }
 
     public function getBannerAttribute(): string
@@ -394,7 +419,7 @@ class Product extends Model
 
     public function getEnrollmentsCountAttribute(): int
     {
-        return Enrollment::where('product_id', $this->id)->whereNull('refunded_at')->count();
+        return Subscription::where('product_id', $this->id)->whereNull('refunded_at')->count();
     }
 
     public function getEnrollmentsCountInPersianAttribute(): string
@@ -432,11 +457,11 @@ class Product extends Model
         $teachers = $this->getTeachersAttribute();
 
         foreach ($value as $teacherId => $newTeacher) {
-            if (array_key_exists($teacherId, $teachers)) {
+            if (in_array($teacherId, $teachers)) {
                 throw ProductApplicationException::teacherAlreadyExists();
             }
 
-            $teachers[$teacherId] = $newTeacher;
+            $teachers[] = $teacherId;
         }
 
         $this->attributes['teachers'] = json_encode($teachers);
@@ -444,10 +469,25 @@ class Product extends Model
 
     public function getTeachersAttribute(): array
     {
-        return json_decode($this->attributes['teachers'] ?? '', true) ?? [];
+        return json_decode($this->attributes['faculty']['teachers'] ?? '', true) ?? [];
     }
 
     /*Relations*/
+    public function scopeFunctional(Builder $query): void
+    {
+        $query->where('tsf', 'f');
+    }
+
+    public function scopeTechnical(Builder $query): void
+    {
+        $query->where('tsf', 't');
+    }
+
+    public function scopeSoftSkill(Builder $query): void
+    {
+        $query->where('tsf', 's');
+    }
+
     public function paymentPlans(): HasMany
     {
         return $this->hasMany(\App\Modules\LMS\Entities\Product\PaymentPlan::class, 'product_id');
@@ -475,6 +515,6 @@ class Product extends Model
 
     public function enrollments(): HasMany
     {
-        return $this->hasMany(Enrollment::class);
+        return $this->hasMany(Subscription::class);
     }
 }

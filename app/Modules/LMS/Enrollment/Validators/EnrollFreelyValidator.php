@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Enrollment\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Product\Entities\Product;
 
 class EnrollFreelyValidator extends EntityValidator
@@ -20,7 +20,7 @@ class EnrollFreelyValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        if (Enrollment::exists($this->requestData['user_id'][0], $this->requestData['product_id'][0])) {
+        if (Subscription::exists($this->requestData['user_id'][0], $this->requestData['product_id'][0])) {
             $product = Product::find($this->requestData['product_id'][0]);
             $this->setError("این کاربر قبلا در دوره {$product->title} ثبت نام شده است.");
 

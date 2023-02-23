@@ -53,10 +53,6 @@ class RouteServiceProvider extends ServiceProvider
     protected function mapWebRoutes()
     {
         Route::middleware('web')
-            ->namespace($this->moduleNamespace)
-            ->group(module_path('LMS', '/Routes/web.php'));
-
-        Route::middleware('web')
             ->namespace($this->productNamesapce)
         ->group(module_path('LMS', 'Product/Routes/web.php'));
 
@@ -86,11 +82,6 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function mapApiRoutes()
     {
-        Route::prefix('api')
-            ->middleware('api')
-            ->namespace($this->moduleNamespace)
-            ->group(module_path('LMS', '/Routes/api.php'));
-
         Route::prefix('api')
             ->middleware('api')
             ->namespace($this->productNamesapce)
