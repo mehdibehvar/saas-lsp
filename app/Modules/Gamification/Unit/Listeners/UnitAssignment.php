@@ -3,6 +3,7 @@
 namespace App\Modules\Gamification\Unit\Listeners;
 
 use App\Core\Event\Entities\Event;
+use App\Core\Event\Utilities\EventUtil;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Shared\Utilities\GamificationEventUtil;
@@ -20,7 +21,7 @@ class UnitAssignment
 
     public function handle(BusinessEvent $gamificationEvent)
     {
-        $currentEvent = GamificationEventUtil::getEvent(get_class($gamificationEvent));
+        $currentEvent = EventUtil::getEvent(get_class($gamificationEvent));
         if (! $currentEvent) {
             return;
         }
@@ -106,7 +107,7 @@ class UnitAssignment
         if (! class_exists(($antiAction = GamificationEventUtil::getAntiAction($gamificationEvent)))) {
             return;
         }
-        $antiEvent = GamificationEventUtil::getEvent($antiAction);
+        $antiEvent = EventUtil::getEvent($antiAction);
         $entityVarName = $gamificationEvent::entityVarName();
 
         UserUnit::query()

@@ -11,26 +11,6 @@ use Illuminate\Http\Request;
 
 class GamificationEventUtil
 {
-    public static function getEvents(): array
-    {
-        return Event::query()
-            ->where('interface', '=', BusinessEvent::class)
-            ->pluck('name_fa', 'id')
-            ->toArray();
-    }
-
-    public static function getEvent($gamificationEventClassName): null|Event
-    {
-        return Event::query()
-            ->where('event', '=', $gamificationEventClassName)
-            ->first();
-    }
-
-    public static function eventIsValid(?Event $event): bool
-    {
-        return ! $event || ! class_exists($event->event);
-    }
-
     public static function getRequiredConditions(Event|BusinessEvent|string $event): array
     {
         $event = $event instanceof Event ? $event->event : $event;
