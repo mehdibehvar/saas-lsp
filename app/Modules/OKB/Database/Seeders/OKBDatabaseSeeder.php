@@ -11,6 +11,7 @@ class OKBDatabaseSeeder extends Seeder
         $this->call([
                         OKBEntityCustomTypeSeeder::class,
                         OKBTopicTableSeeder::class,
+                        OKBReplyTableSeeder::class,
                     ]);
     }
 }

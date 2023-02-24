@@ -17,8 +17,8 @@ class EntityCustomTypeFactory extends Factory
 
         return [
             'creator_id' => User::query()->inRandomOrder()->first()->getKey(),
-            'name_en' => $this->faker->name,
-            'name_fa' => $fakerFa->name,
+            'name_en' => $name = ['FAQ', 'Question', 'Feedback', 'Challenge', 'Other'][rand(0,4)],
+            'name_fa' => ['FAQ' => 'پرسش و پاسخ', 'Question' => 'سوال', 'Feedback' => 'بارخورد', 'Challenge' => 'چالش', 'Other' => 'دیگر'][$name],
             'description' => $fakerFa->realText,
         ];
     }

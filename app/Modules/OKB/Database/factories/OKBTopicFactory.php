@@ -22,8 +22,8 @@ class OKBTopicFactory extends Factory
             'custom_type_id' => EntityCustomType::query()
                 ->where('entity', '=', OKBTopic::class)
                 ->inRandomOrder()->first()->getKey(),
-            'title' => $this->faker->title,
-            'content' => $fakerFa->realText,
+            'title' => $fakerFa->realText(rand(50, 150)),
+            'content' => $fakerFa->realText(rand(500, 1500)),
             'entity_type' => Persona::class,
             'entity_id' => Persona::query()->inRandomOrder()->first()->getKey(),
             'is_public' => rand(0, 1),

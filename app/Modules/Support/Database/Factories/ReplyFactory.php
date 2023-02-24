@@ -19,7 +19,7 @@ class ReplyFactory extends Factory
         return [
             'replier_id' => User::query()->inRandomOrder()->first()->getKey(),
             'topic_id' => Topic::query()->inRandomOrder()->first()->getKey(),
-            'content' => $fakerFa->realText,
+            'content' => $fakerFa->realText(rand(500, 1500)),
         ];
     }
 }

@@ -18,8 +18,8 @@ class TopicFactory extends Factory
         return [
             'creator_id' => User::query()->inRandomOrder()->first()->getKey(),
             'section' => rand(1,3),
-            'title' => $fakerFa->title,
-            'content' => $fakerFa->realText,
+            'title' => $fakerFa->realText(rand(50, 150)),
+            'content' => $fakerFa->realText(rand(500, 1500)),
             'entity_type' => Persona::class,
             'entity_id' => Persona::query()->inRandomOrder()->first()->getKey(),
             'status' => rand(1,5),
