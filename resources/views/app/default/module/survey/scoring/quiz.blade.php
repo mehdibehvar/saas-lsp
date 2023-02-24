@@ -13,7 +13,7 @@
             </div>
             <form class="content ajax-form" method="post" action="<?= site_url('/app/product/save') ?>">
                 @for($i=1;$i<=20;$i++)
-                    @relativeInclude('partials._form-editor-item')
+                    @relativeInclude('partials._quiz-item')
                 @endfor
                 <div class="list-row">
                     <div class="content">
@@ -24,7 +24,8 @@
                                 <input type="range" min="1" max="100" value="0">
                             </div>
                         </div>
-                        <span class="row-icon btn-circle sm si-trash" title="حذف نمرات داده شده برای تمام سوالات"></span>
+                        <span class="row-icon btn-circle sm si-trash"
+                              title="حذف نمرات داده شده برای تمام سوالات"></span>
                     </div>
                 </div>
                 <button class="btn-primary ms-4 me-auto px-5" type="submit">ذخیره</button>

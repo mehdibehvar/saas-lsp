@@ -27,7 +27,7 @@
                 </thead>
                 <tbody>
                 @for($i=1;$i<=8;$i++)
-                    @relativeInclude('_form-editor-footer-item')
+                    @relativeInclude('_smart-form-item-footer')
                 @endfor
                 </tbody>
             </table>

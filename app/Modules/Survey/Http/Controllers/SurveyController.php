@@ -98,10 +98,10 @@ class SurveyController extends Controller
     public function scoring(Survey $survey, Request $request)
     {
         $survey->load('items', 'items.options');
-        if ($survey->type == SurveyType::Quiz) {
-            return WebResponse::appView('module.survey.list.list', get_defined_vars());
-        } else if ($survey->type == SurveyType::SmartForm) {
-            return WebResponse::appView('module.survey.list.list', get_defined_vars());
+        if ($survey->type == SurveyType::Quiz->value) {
+            return WebResponse::appView('module.survey.scoring.quiz', get_defined_vars());
+        } else if ($survey->type == SurveyType::SmartForm->value) {
+            return WebResponse::appView('module.survey.scoring.smart-form', get_defined_vars());
         } else {
             abort(404);
         }

@@ -13,7 +13,7 @@
             </div>
             <div class="content">
                 @for($i=1;$i<=10;$i++)
-                    @relativeInclude('partials._form-editor-item')
+                    @relativeInclude('partials._smart-form-item')
                 @endfor
             </div>
         </section>
