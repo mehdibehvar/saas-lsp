@@ -17,14 +17,11 @@ use App\Modules\BPM\Database\Seeders\BPMDatabaseSeeder;
 use App\Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
 use App\Modules\Gamification\Database\Seeders\GamificationDatabaseSeeder;
 use App\Modules\Organization\Database\Seeders\OrganizationSeeder;
-use Illuminate\Support\Facades\Artisan;
 
 class DatabaseSeeder extends Seeder
 {
     public function run()
     {
-        Artisan::command('fetch:events');
-
         $this->call([
                         RoleTableSeeder::class,
                         UserSeeder::class,
