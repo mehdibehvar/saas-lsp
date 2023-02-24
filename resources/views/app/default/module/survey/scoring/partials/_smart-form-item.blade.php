@@ -1,9 +1,12 @@
+<?php
+$array_input_range = array("low", "medium", "high");
+?>
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
             <div class="list-col full">
                 <span class="title lg"><span
-                        class="ps-1">{{ $loop->iteration . " )" }}</span>{{ $survey->title }}</span>
+                        class="ps-1">{{ $loop->iteration . " )" }}</span>{{ $item->title }}</span>
             </div>
         </div>
         <span class="row-icon btn-circle sm si-chevron-down-r" data-jsc="footer.footedit"></span>
@@ -19,24 +22,50 @@
                 <thead>
                 <tr>
                     <td class="py-3 px-4 text-end">کاندیدا</td>
-                    <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px"
-                        title="عنوان گزینه بصورت کامل">{{ Str::limit('برنامه نویس فول‌استک و توسعه‌دهنده بک‌اند با php', 40) }}</td>
-                    <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px"
-                        title="عنوان گزینه بصورت کامل">{{ Str::limit('برنامه نویس نیستم', 40) }}</td>
-                    <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px"
-                        title="عنوان گزینه بصورت کامل">{{ Str::limit('مخالفم', 40) }}</td>
-                    <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px"
-                        title="عنوان گزینه بصورت کامل">{{ Str::limit('بله، درست است', 40) }}</td>
-                    <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px"
-                        title="عنوان گزینه بصورت کامل">{{ Str::limit('خیر، صحیح نیست', 40) }}</td>
-                    <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px"
-                        title="عنوان گزینه بصورت کامل">{{ Str::limit('خیر، صحیح نیست', 40) }}</td>
+                    @if($survey->candidates()->count()>0)
+                        @forelse($survey->candidates()->get() as $candidate)
+                            <td class="py-3 px-4" style="min-width:160px;width:160px;max-width:160px"
+                                title="{{$candidate->title}}">{{ Str::limit($candidate->title, 40) }}</td>
+                        @empty
+                        @endforelse
+                    @endif
                 </tr>
                 </thead>
                 <tbody>
-                @for($i=1;$i<=8;$i++)
-                    @relativeInclude('_smart-form-item-footer')
-                @endfor
+                @if($item->options()->count()>0)
+                    @forelse($item->options()->get() as $option)
+                        <tr>
+                            <th class="px-4 text-end">{{$option->title}}</th>
+                            @if(!is_null($option->candidates_values) && count($option->candidates_values)>0)
+                                @forelse($option->candidates_values as $value)
+                                    <td class="p-1">
+                                        <div class="input-range {{ $array_input_range[rand(0,2)] }}">
+                                            <span class="arrow si-chevron-right-r plus"></span>
+                                            <span class="value">{{$value['value']}}</span>
+                                            <span class="arrow si-chevron-left-r minus"></span>
+                                            <input type="number" min="1" max="10" value="{{$value['value']}}" step="1">
+                                        </div>
+                                    </td>
+                                @empty
+                                @endforelse
+                            @else
+                                @forelse($survey->candidates()->get() as $candidate)
+                                    <td class="p-1">
+                                        <div class="input-range {{ $array_input_range[rand(0,2)] }}">
+                                            <span class="arrow si-chevron-right-r plus"></span>
+                                            <span class="value">0</span>
+                                            <span class="arrow si-chevron-left-r minus"></span>
+                                            <input type="number" min="1" max="10" value="0" step="1">
+                                        </div>
+                                    </td>
+                                @empty
+                                @endforelse
+                            @endif
+
+                        </tr>
+                    @empty
+                    @endforelse
+                @endif
                 </tbody>
             </table>
 
@@ -44,3 +73,33 @@
         </form>
     </div>
 </div>
+@section('footer')
+
+    <script>
+        $(function () {
+            $('.plus').click(function () {
+                let inputSpan = $(this).parent().find('span.value:first');
+                let inputRange = $(this).parent().find('input').first();
+
+                let score = parseInt(inputSpan.text());
+                if (score < 10) {
+                    let newScore = score + 1;
+                    inputSpan.text(newScore.toString());
+                    inputRange.val(newScore);
+                    console.log(inputRange.val());
+                }
+            });
+            $('.minus').click(function () {
+                let inputSpan = $(this).parent().find('span.value:first');
+                let inputRange = $(this).parent().find('input').first();
+                let score = parseInt(inputSpan.text());
+                if (score > 0) {
+                    let newScore = score - 1;
+                    inputSpan.text(newScore.toString());
+                    inputRange.val(newScore);
+                    console.log(inputRange.val());
+                }
+            });
+        });
+    </script>
+@endsection

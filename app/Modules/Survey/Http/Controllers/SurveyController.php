@@ -102,6 +102,7 @@ class SurveyController extends Controller
             $survey->load('itemsByScore');
             return WebResponse::appView('module.survey.scoring.quiz', get_defined_vars());
         } else if ($survey->type == SurveyType::SmartForm->value) {
+            $survey->load('candidates', 'itemsByCandidate');
             return WebResponse::appView('module.survey.scoring.smart-form', get_defined_vars());
         } else {
             abort(404);
@@ -111,8 +112,8 @@ class SurveyController extends Controller
     public function updateScoring(Survey $survey, Request $request)
     {
         $items = $request->get('items');
-        foreach ($items as $id => $score){
-            $item  = SurveyItem::find($id);
+        foreach ($items as $id => $score) {
+            $item = SurveyItem::find($id);
             $item->score = $score;
             $item->save();
         }

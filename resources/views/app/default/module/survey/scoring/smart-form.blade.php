@@ -12,8 +12,8 @@
                 </div>
             </div>
             <div class="content">
-                @forelse($survey->itemsByScore()->get() as $item)
-                    @relativeInclude('partials._smart-form-item')
+                @forelse($survey->itemsByCandidate()->get() as $item)
+                    @relativeInclude('partials._smart-form-item',$item)
                 @empty
                 @endforelse
             </div>
