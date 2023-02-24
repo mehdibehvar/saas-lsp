@@ -14,7 +14,8 @@ Route::prefix('survey')->group(function () {
     Route::get('{survey}/edit', [SurveyController::class, 'edit'])->name('survey.edit');
     Route::post('{survey}/update', [SurveyController::class, 'update'])->name('survey.update');
     Route::post('{survey}/delete', [SurveyController::class, 'delete'])->name('survey.delete');
-    Route::get('{survey}/scoring',[SurveyController::class,'scoring'])->name('survey.scoring');
+    Route::get('{survey}/scoring/edit', [SurveyController::class, 'editScoring'])->name('survey.scoring.edit');
+    Route::post('{survey}/scoring/update', [SurveyController::class, 'updateScoring'])->name('survey.scoring.update');
 });
 
 // Survey Candidates

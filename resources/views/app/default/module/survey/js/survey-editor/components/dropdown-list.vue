@@ -20,7 +20,7 @@
                             </div>
                             <div class="content" v-if="$parent.$props.surveyType === 'quiz'">
                                 <label class="fs-14 fw-700">نمره</label>
-                                <input class="sm" v-model="fields.score" step="0.01" type="number">
+                                <input class="sm" v-model="fields.score" step="1" type="number">
                             </div>
                             <div class="content">
                                 <label class="fs-14 fw-700">توضیحات</label>

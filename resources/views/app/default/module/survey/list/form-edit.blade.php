@@ -28,7 +28,7 @@
                                                    value="{{$survey->quiz_success_percent}}">
                                         </div>
                                     </div>
-                                    <div class="col-xl-4">
+                                    <div class="col-xl-5">
                                         <div class="input-group">
                                             <label>حداکثر زمان پاسخدهی</label>
                                             <input type="number" name="max_answer_time"
