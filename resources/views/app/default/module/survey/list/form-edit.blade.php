@@ -33,6 +33,7 @@
                                             <label>حداکثر زمان پاسخدهی</label>
                                             <input type="number" name="max_answer_time"
                                                    value="{{$survey->max_answer_time}}">
+                                            <label class="min-w-fit">دقیقه</label>
                                         </div>
                                     </div>
                                 @elseif($survey->type == \App\Modules\Survey\Enums\SurveyType::SmartForm->toInt())

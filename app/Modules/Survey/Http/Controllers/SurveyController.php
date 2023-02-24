@@ -29,6 +29,7 @@ class SurveyController extends Controller
         $surveys = (new SurveyFilter)
             ->select(['id', 'title', 'slug', 'type', 'status', 'created_at'])
             ->search($request->get('s'))
+            ->withCount('items')
             ->latest()
             ->paginate();
         return WebResponse::appView('module.survey.list.list', get_defined_vars());
@@ -91,6 +92,19 @@ class SurveyController extends Controller
         $survey->delete();
 
         return WebResponse::redirectSuccess('survey.list', 'پرسشنامه با موفقیت حذف شد.');
+    }
+
+
+    public function scoring(Survey $survey, Request $request)
+    {
+        $survey->load('items', 'items.options');
+        if ($survey->type == SurveyType::Quiz) {
+            return WebResponse::appView('module.survey.list.list', get_defined_vars());
+        } else if ($survey->type == SurveyType::SmartForm) {
+            return WebResponse::appView('module.survey.list.list', get_defined_vars());
+        } else {
+            abort(404);
+        }
     }
 
 }

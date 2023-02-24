@@ -9,12 +9,15 @@
             </div>
             <div class="separator"></div>
             <div class="list-col sm">
-                <span class="title"><?= PERSIAN_NUMBER(rand(20, 1000)) . ' پاسخنامه' ?></span>
+                <span class="title">{{$survey->items_count}} سوال </span>
             </div>
         </div>
-
-        <a target="_blank" href="" class="row-icon btn-circle sm si-eye" title="نمایش فرم"></a>
-        <a target="_blank" href="" class="row-icon btn-circle sm si-chart-pie" title="چارت"></a>
+        @if($survey->type == \App\Modules\Survey\Enums\SurveyType::Quiz->value)
+            <a target="_blank" href="" class="row-icon btn-circle sm si-star" title="امتیاز دهی"></a>
+        @elseif($survey->type == \App\Modules\Survey\Enums\SurveyType::SmartForm->value)
+            <a target="_blank" href="" class="row-icon btn-circle sm si-star" title="امتیاز دهی"></a>
+        @endif
+        {{--        <a target="_blank" href="" class="row-icon btn-circle sm si-chart-pie" title="چارت"></a>--}}
         <a target="_blank" href="{{ route('survey.edit', $survey->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
     </div>
 </div>
