@@ -57,7 +57,7 @@ class NotificationTemplateController extends Controller
         $validator = NotificationTemplateValidator::validateOrFail($request->all());
         $data = $validator->only([
                                      'event', 'user_id_column', 'title',
-                                     'channels', 'content_sms', 'content_email',
+                                     'channels', 'content_sms', 'content_mail',
                                      'content_app', 'content_telegram', 'is_active',
                                  ]);
 
@@ -71,7 +71,7 @@ class NotificationTemplateController extends Controller
         $notificationTemplate->user_id_column = $data['user_id_column'];
         $notificationTemplate->channels = $data['channels'];
         $notificationTemplate->content_sms = $data['content_sms'];
-        $notificationTemplate->content_email = $data['content_email'];
+        $notificationTemplate->content_mail = $data['content_mail'];
         $notificationTemplate->content_app = $data['content_app'];
         $notificationTemplate->content_telegram = $data['content_telegram'];
         $notificationTemplate->is_active = isset($data['is_active']);

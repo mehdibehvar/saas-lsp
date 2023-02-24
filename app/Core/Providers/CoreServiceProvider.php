@@ -4,7 +4,9 @@ namespace App\Core\Providers;
 
 use App\Core\Event\Commands\FetchEvents;
 use App\Core\Notification\Channels\SmsChannel;
+use App\Core\Notification\Providers\NotificationEventServiceProvider;
 use Illuminate\Notifications\ChannelManager;
+use Illuminate\Notifications\Channels\DatabaseChannel;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\ServiceProvider;
 
@@ -17,6 +19,7 @@ class CoreServiceProvider extends ServiceProvider
 
         $this->app->register(CoreRouteServiceProvider::class);
         $this->app->register(CorePoliciesServiceProvider::class);
+        $this->app->register(NotificationEventServiceProvider::class);
     }
 
     public function boot()
@@ -65,6 +68,10 @@ class CoreServiceProvider extends ServiceProvider
     {
         Notification::resolved(static function (ChannelManager $service) {
             $service->extend('sms', static fn($app) => $app->make(SmsChannel::class));
+        });
+
+        Notification::resolved(static function (ChannelManager $service) {
+            $service->extend('app', static fn($app) => $app->make(DatabaseChannel::class));
         });
     }
 }

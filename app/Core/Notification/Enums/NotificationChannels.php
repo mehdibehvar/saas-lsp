@@ -5,7 +5,7 @@ namespace App\Core\Notification\Enums;
 enum NotificationChannels: string
 {
     case APP = 'app';
-    case EMAIL = 'email';
+    case MAIL = 'mail';
     case SMS = 'sms';
     case TELEGRAM = 'telegram';
 
@@ -13,7 +13,7 @@ enum NotificationChannels: string
     {
         return match ($this) {
             self::APP => 'درون برنامه',
-            self::EMAIL => 'ایمیل',
+            self::MAIL => 'ایمیل',
             self::SMS => 'اس ام اس',
             self::TELEGRAM => 'تلگرام',
         };

@@ -17,7 +17,7 @@ class GamificationEventServiceProvider extends EventServiceProvider
     public function listens()
     {
         try {
-            $events = Cache::remember('gamification-events', 60 * 60 * 24 * 7, function () {
+            $events = Cache::remember('business-events', 60 * 60 * 24 * 7, function () {
                 return Event::query()
                     ->where('event', '!=', UnitAssignedToTheUser::class)
                     ->where('interface', '=', BusinessEvent::class)

@@ -21,7 +21,7 @@ return new class extends Migration{
             $table->string('user_id_column', 128);
 
             $table->string('content_sms', 2048)->nullable();
-            $table->text('content_email')->nullable();
+            $table->text('content_mail')->nullable();
             $table->text('content_app')->nullable();
             $table->text('content_telegram')->nullable();
 

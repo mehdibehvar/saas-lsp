@@ -3,6 +3,7 @@
 namespace App\Core\Notification\Utilities;
 
 use App\Core\Event\Entities\Event;
+use App\Core\Event\Utilities\EventUtil;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use Illuminate\Http\Request;
 
@@ -31,5 +32,12 @@ class NotificationEventUtil
         }
 
         return $notificationCondition;
+    }
+
+    public static function areRequireConditionTrue(BusinessEvent $gamificationEvent, array $conditions): bool
+    {
+        $requiredConditions = self::getRequiredConditions($gamificationEvent);
+
+        return EventUtil::areRequireConditionTrue($gamificationEvent, $requiredConditions, $conditions);
     }
 }

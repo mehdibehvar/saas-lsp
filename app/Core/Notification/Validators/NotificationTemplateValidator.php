@@ -14,7 +14,7 @@ class NotificationTemplateValidator extends EntityValidator
             'title' => 'required|string|max:2048',
             'channels' => 'required|array',
             'content_sms' => 'nullable|string',
-            'content_email' => 'nullable|string',
+            'content_mail' => 'nullable|string',
             'content_app' => 'nullable|string',
             'content_telegram' => 'nullable|string',
             'is_active' => 'nullable|in:on',

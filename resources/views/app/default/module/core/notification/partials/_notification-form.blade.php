@@ -93,9 +93,9 @@
                     <label for="content_app">محتوای پیغام سیستم</label>
                     <textarea name="content_app" id="content_app">{!! $notificationTemplate->content_app ?? '' !!}</textarea>
                 </div>
-                <div class="col-12 {{ isset($notificationTemplate) && in_array('email', $notificationTemplate->channels) ? '' : 'd-none' }}">
-                    <label for="content_email">محتوای ایمیل</label>
-                    <textarea name="content_email" id="content_email">{!! $notificationTemplate->content_email ?? '' !!}</textarea>
+                <div class="col-12 {{ isset($notificationTemplate) && in_array('mail', $notificationTemplate->channels) ? '' : 'd-none' }}">
+                    <label for="content_mail">محتوای ایمیل</label>
+                    <textarea name="content_mail" id="content_mail">{!! $notificationTemplate->content_mail ?? '' !!}</textarea>
                 </div>
                 <div class="col-12 {{ isset($notificationTemplate) && in_array('sms', $notificationTemplate->channels) ? '' : 'd-none' }}">
                     <label for="content_sms">محتوای اس ام اس</label>
@@ -107,7 +107,7 @@
                 </div>
                 <div class="col-lg-10 col-sm-8 col-12">
                     <label>
-                        <input class="switch" type="checkbox" name="is_active">
+                        <input class="switch" {{ $notificationTemplate->is_active ? 'checked' : '' }} type="checkbox" name="is_active">
                         وضعیت فعال / غیرفعال باشد
                     </label>
                 </div>
