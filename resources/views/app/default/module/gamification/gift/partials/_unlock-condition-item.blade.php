@@ -1,10 +1,13 @@
 <div class="list-row">
     <div class="content align-items-center">
-        <div class="list-col lg">
-            <div class="title md" title="{{ $unlockCondition->event->event }}">{{ $unlockCondition->event->name_fa }}</div>
-            <span class="subtitle">{{ $unlockCondition->event->name_en }}</span>
+        <div class="scrollable">
+            <div class="list-col full">
+                <div class="title md" title="{{ $unlockCondition->event->event }}">{{ $unlockCondition->event->name_fa }}</div>
+                <span class="subtitle">{{ $unlockCondition->event->name_en }}</span>
+            </div>
         </div>
-        <div class="list-col lg">{{ \App\Modules\Gamification\Shared\Utilities\GamificationEventUtil::getCommentUserIdColumn($unlockCondition->event, $unlockCondition->user_id_column) }}</div>
+        <div
+            class="list-col lg">{{ \App\Modules\Gamification\Shared\Utilities\GamificationEventUtil::getCommentUserIdColumn($unlockCondition->event, $unlockCondition->user_id_column) }}</div>
         <div class="list-col">{{ $unlockCondition->title }}</div>
         <div class="list-col sm">{{ $unlockCondition->priority }}</div>
         <div class="d-flex align-items-center">
