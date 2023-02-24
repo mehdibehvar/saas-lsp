@@ -40,7 +40,10 @@ class BusinessEventNotification extends Notification
     {
         $content = $this->notificationTemplate->content_app;
 
-        return preg_split('/\n|\r/', $content, -1, PREG_SPLIT_NO_EMPTY);
+        return [
+            'title' => $this->notificationTemplate->title,
+            'lines' => preg_split('/\n|\r/', $content, -1, PREG_SPLIT_NO_EMPTY),
+        ];
     }
 
     public function toSms($notifiable)
