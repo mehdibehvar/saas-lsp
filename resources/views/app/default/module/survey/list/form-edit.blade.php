@@ -28,6 +28,13 @@
                                                    value="{{$survey->quiz_success_percent}}">
                                         </div>
                                     </div>
+                                    <div class="col-xl-4">
+                                        <div class="input-group">
+                                            <label>حداکثر زمان پاسخدهی</label>
+                                            <input type="number" name="max_answer_time"
+                                                   value="{{$survey->max_answer_time}}">
+                                        </div>
+                                    </div>
                                 @elseif($survey->type == \App\Modules\Survey\Enums\SurveyType::SmartForm->toInt())
                                     <div class="col-xl-4">
                                         <div class="input-group">
@@ -81,6 +88,18 @@
                                         </div>
                                     </div>
                                 @endisset
+                                <div class="col-lg-6">
+                                    <div class="input-group">
+                                        <label>نحوه نمایش</label>
+                                        <select name="show_type">
+                                            @foreach(\App\Modules\Survey\Enums\SurveyShowType::cases() as $surveyShowType)
+                                                <option
+                                                    @if($surveyShowType->value == $survey->show_type) selected="selected"
+                                                    @endif
+                                                    value="{{ $surveyShowType->value }}">{{ $surveyShowType->toPersian() }}</option>
+                                            @endforeach
+                                        </select></div>
+                                </div>
                                 <div class="col-lg-6">
                                     <div class="input-group">
                                         <label>آدرس بنر (سایز استاندارد لطفا)</label>

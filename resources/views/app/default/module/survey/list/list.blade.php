@@ -27,9 +27,6 @@
                         فرم هوشمند
                     </a>
                 </div>
-                <div class="col-xl-2 col-lg-3 col-sm-4 col-7 d-none d-sm-inline filter-content">
-                    <select class="select-js-header"></select>
-                </div>
             </div>
             <div class="content">
                 @forelse($surveys as $survey)
