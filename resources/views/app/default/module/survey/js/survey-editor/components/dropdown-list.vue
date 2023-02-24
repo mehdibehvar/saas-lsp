@@ -56,8 +56,21 @@
                                         v-if="$parent.$props.surveyType === 'smart_form'&& option.show_candidates">
                                         <label for="">کاندیدا</label>
                                         <div v-for="(candidate,index) in $parent.$props.candidates" class="input-group">
-                                            <label class="min-w-fit">{{ candidate.title }}</label>
-                                            <input type="number" v-model="option.candidates_values[index].value">
+                                            <!--                                            <label class="min-w-fit">{{ candidate.title }}</label>
+                                                                                        <input type="number" v-model="option.candidates_values[index].value">-->
+                                            <label>
+                                                <span class="title">{{ candidate.title }}</span>
+                                                <input type="number" disabled
+                                                       v-model.number="option.candidates_values[index].value" min="0"
+                                                       max="10"
+                                                       class="sm text-center pt-2"
+                                                       style="width: 60px">
+                                            </label>
+                                            <div class="content">
+                                                <input type="range"
+                                                       v-model.number="option.candidates_values[index].value" min="0"
+                                                       max="10">
+                                            </div>
                                         </div>
                                     </template>
                                 </template>

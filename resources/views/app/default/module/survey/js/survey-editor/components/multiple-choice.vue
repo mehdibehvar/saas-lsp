@@ -1,6 +1,7 @@
 <template>
-    <Dialog v-model:visible="isShow" :breakpoints="{'960px': '75vw', '640px': '90vw'}" :style="{width: '100vw'}"  :showHeader="false" :closable="false" class="vue-dialog-fix-padding modal-survey">
-    <div class="card p-0">
+    <Dialog v-model:visible="isShow" :breakpoints="{'960px': '75vw', '640px': '90vw'}" :style="{width: '100vw'}"
+            :showHeader="false" :closable="false" class="vue-dialog-fix-padding modal-survey">
+        <div class="card p-0">
             <div class="row flex-row px-0 mx-0">
                 <div class="col-lg-4 px-0">
                     <div class="card survey-modal-sidebar pb-0">
@@ -56,8 +57,21 @@
                                         v-if="$parent.$props.surveyType === 'smart_form'&& option.show_candidates">
                                         <label for="">کاندیدا</label>
                                         <div v-for="(candidate,index) in $parent.$props.candidates" class="input-group">
-                                            <label class="min-w-fit">{{ candidate.title }}</label>
-                                            <input type="number" v-model="option.candidates_values[index].value">
+<!--                                            <label class="min-w-fit">{{ candidate.title }}</label>
+                                            <input type="number" v-model="option.candidates_values[index].value">-->
+                                            <label>
+                                                <span class="title">{{ candidate.title }}</span>
+                                                <input type="number" disabled
+                                                       v-model.number="option.candidates_values[index].value" min="0"
+                                                       max="10"
+                                                       class="sm text-center pt-2"
+                                                       style="width: 60px">
+                                            </label>
+                                            <div class="content">
+                                                <input type="range"
+                                                       v-model.number="option.candidates_values[index].value" min="0"
+                                                       max="10">
+                                            </div>
                                         </div>
                                     </template>
                                 </template>
