@@ -47,13 +47,13 @@
                                         <button v-if="$parent.$props.surveyType === 'quiz'"
                                                 @click="selectIsCorrectOption(index)"
                                                 class="si-thumbs-up-r" :class="{'selected':option.is_correct}"></button>
-                                        <button v-if="$parent.$props.surveyType === 'survey'"
+                                        <button v-if="$parent.$props.surveyType === 'smart_form'"
                                                 class="si-eye-r" @click="showCandidateOfOption(option)"></button>
                                         <button v-if="fields.options.length > 1" class="si-trash-2-r"
                                                 @click="removeOptions(index)"></button>
                                     </div>
                                     <template
-                                        v-if="$parent.$props.surveyType === 'survey'&& option.show_candidates">
+                                        v-if="$parent.$props.surveyType === 'smart_form'&& option.show_candidates">
                                         <label for="">کاندیدا</label>
                                         <div v-for="(candidate,index) in $parent.$props.candidates" class="input-group">
                                             <label class="min-w-fit">{{ candidate.title }}</label>

@@ -1,5 +1,6 @@
 <template>
-    <Dialog v-model:visible="isShow" :breakpoints="{'960px': '75vw', '640px': '90vw'}" :style="{width: '100vw'}" :showHeader="false" :closable="false" class="vue-dialog-fix-padding modal-survey">
+    <Dialog v-model:visible="isShow" :breakpoints="{'960px': '75vw', '640px': '90vw'}" :style="{width: '100vw'}"
+            :showHeader="false" :closable="false" class="vue-dialog-fix-padding modal-survey">
         <div class="card p-0">
             <div class="row flex-row px-0 mx-0">
                 <div class="col-lg-4 px-0">
@@ -10,7 +11,7 @@
                                 class="position-relative top-pos-2 me-1">{{ itemsCount + 1 }}</span>
                             </button>
                             لیست کشویی
-                            <i class="close si-cross-r"  @click="isShow=false"></i>
+                            <i class="close si-cross-r" @click="isShow=false"></i>
                         </div>
                         <div class="card-form bg-secondary-3">
                             <div class="content">
@@ -46,13 +47,13 @@
                                         <button v-if="$parent.$props.surveyType === 'quiz'"
                                                 @click="selectIsCorrectOption(index)"
                                                 class="si-thumbs-up-r" :class="{'selected':option.is_correct}"></button>
-                                        <button v-if="$parent.$props.surveyType === 'survey'"
+                                        <button v-if="$parent.$props.surveyType === 'smart_form'"
                                                 class="si-eye-r" @click="showCandidateOfOption(option)"></button>
                                         <button v-if="fields.options.length > 1" class="si-trash-2-r"
                                                 @click="removeOptions(index)"></button>
                                     </div>
                                     <template
-                                        v-if="$parent.$props.surveyType === 'survey'&& option.show_candidates">
+                                        v-if="$parent.$props.surveyType === 'smart_form'&& option.show_candidates">
                                         <label for="">کاندیدا</label>
                                         <div v-for="(candidate,index) in $parent.$props.candidates" class="input-group">
                                             <label class="min-w-fit">{{ candidate.title }}</label>
