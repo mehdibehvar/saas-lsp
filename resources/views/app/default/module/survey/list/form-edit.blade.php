@@ -15,6 +15,7 @@
                 <form class="content padding ajax-form" method="post" action="{{route('survey.update',$survey->id)}}">
                     @csrf
                     <input type="hidden" name="id" value="{{ $survey->id }}">
+                    <input type="hidden" name="type" value="{{$survey->type}}">
                     <div class="row justify-content-center">
                         <div class="col-lg-10 padding-y">
                             @include("app.default.module.survey.list.partials._errors")
@@ -69,11 +70,11 @@
                                     <div class="col-lg-12">
                                         <div class="input-group">
                                             <label>کاندیدا</label>
-{{--TODO:fix magic select--}}
+                                            {{--TODO:fix magic select--}}
                                             <select multiple name="candidates[]" class="select-js-candidate">
                                                 @foreach($candidates as $candidate)
                                                     <option value="{{ $candidate->id }}"
-                                                        @if(in_array($candidate->id, $survey->candidates->pluck('id')->all())) selected="selected" @endif
+                                                            @if(in_array($candidate->id, $survey->candidates->pluck('id')->all())) selected="selected" @endif
                                                     >{{$candidate->title}}</option>
                                                 @endforeach
                                             </select>
@@ -134,7 +135,7 @@
             </section>
             <v-survey-editor :survey-id='@json($survey->id)'
                              :survey-type='@json(\App\Modules\Survey\Enums\SurveyType::tryFrom($survey->type)->toEnglish())'
-            :candidates='@json($survey->candidates()->get())'
+                             :candidates='@json($survey->candidates()->get())'
             ></v-survey-editor>
         </section>
     </div>
