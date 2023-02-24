@@ -11,6 +11,7 @@ class SupportDatabaseSeeder extends Seeder
     {
         $this->call([
                         TopicTableSeeder::class,
+                        ReplyTableSeeder::class,
                     ]);
     }
 }
