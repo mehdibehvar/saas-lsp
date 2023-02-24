@@ -23,7 +23,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run()
     {
-        //Artisan::command('fetch:events');
+        Artisan::command('fetch:events');
 
         $this->call([
                         RoleTableSeeder::class,
