@@ -107,7 +107,7 @@
                 </div>
                 <div class="col-lg-10 col-sm-8 col-12">
                     <label>
-                        <input class="switch" {{ $notificationTemplate->is_active ? 'checked' : '' }} type="checkbox" name="is_active">
+                        <input class="switch" {{ isset($notificationTemplate) && $notificationTemplate->is_active ? 'checked' : '' }} type="checkbox" name="is_active">
                         وضعیت فعال / غیرفعال باشد
                     </label>
                 </div>
