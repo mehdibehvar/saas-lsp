@@ -2,7 +2,7 @@
     <div class="content">
         <div class="scrollable">
             <div class="list-col full">
-                <span class="title lg"><span class="ps-1">{{$loop->iteration}}- </span>{{ $item->title }}</span>
+                <span class="title lg"><span class="ps-1">{{$loop->iteration . ") "}} </span>{{ $item->title }}</span>
             </div>
         </div>
         <div class="list-col ms">

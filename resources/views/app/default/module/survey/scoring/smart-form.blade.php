@@ -1,5 +1,5 @@
 @extends('app.default.layout.base')
-@section('title', 'صفحه امتیازدهی کاندیدای '.FAKER('candidate'))
+@section('title', 'امتیازدهی کاندیدای '.$survey->title)
 @section('content')
     <div class="dash-content">
         <section>
@@ -7,14 +7,15 @@
                 <div class="item active">
                     <i class="icon si-star"></i>
                     <div class="text">
-                        <span class="title">{{ 'صفحه امتیازدهی کاندیدای '.FAKER('candidate') }}</span>
+                        <span class="title">{{ 'امتیازدهی کاندیدای '.$survey->title }}</span>
                     </div>
                 </div>
             </div>
             <div class="content">
-                @for($i=1;$i<=10;$i++)
+                @forelse($survey->itemsByScore()->get() as $item)
                     @relativeInclude('partials._smart-form-item')
-                @endfor
+                @empty
+                @endforelse
             </div>
         </section>
     </div>
