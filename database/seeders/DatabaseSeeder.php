@@ -10,6 +10,7 @@ use App\Core\Access\Database\Seeders\RoleTableSeeder;
 use App\Core\Database\Seeders\CoreDatabaseSeeder;
 use App\Core\Term\Database\Seeders\TermTableSeeder;
 use App\Core\User\Database\Seeders\UserSeeder;
+use App\Modules\Support\Database\Seeders\SupportDatabaseSeeder;
 use Illuminate\Database\Seeder;
 use App\Modules\BPM\Database\Seeders\BPMDatabaseSeeder;
 use App\Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
@@ -27,6 +28,7 @@ class DatabaseSeeder extends Seeder
             RoleTableSeeder::class,
             UserSeeder::class,
             PersonaTableSeeder::class,
+            SupportDatabaseSeeder::class,
             BPMDatabaseSeeder::class,
             CMSDatabaseSeeder::class,
             OrganizationSeeder::class,

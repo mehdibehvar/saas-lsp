@@ -7,15 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class SupportDatabaseSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     *
-     * @return void
-     */
     public function run()
     {
-        Model::unguard();
-
-        // $this->call("OthersTableSeeder");
+        $this->call([
+                        TopicTableSeeder::class,
+                    ]);
     }
 }

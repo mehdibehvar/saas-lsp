@@ -15,7 +15,7 @@ class PersonaFactory extends Factory
 
         return [
             'name' => $fakerFa->name,
-            'description' => $fakerFa->paragraph,
+            'description' => $fakerFa->realText,
             'is_active' => rand(0,1),
         ];
     }
