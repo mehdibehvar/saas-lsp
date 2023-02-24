@@ -8,7 +8,7 @@
         <div class="list-col ms">
             <div class="input-group primary bg-white">
                 <span class="max-w-fit badge-primary-light">{{(int)$item->score}}</span>
-                <input name="items[{{$item->id}}]" class="item-score" type="range" min="1" max="10" step="1"
+                <input name="items[{{$item->id}}]" class="item-score" type="range" min="0" max="10" step="1"
                        value="{{$item->score}}">
             </div>
         </div>

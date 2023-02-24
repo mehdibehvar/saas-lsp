@@ -23,7 +23,7 @@
                         <div class="list-col ms">
                             <div class="input-group primary bg-white">
                                 <span class="max-w-fit badge-primary-light">0</span>
-                                <input id="change-all" type="range" min="1" max="10" value="0">
+                                <input id="change-all" type="range" min="0" max="10" value="0">
                             </div>
                         </div>
                     </div>
