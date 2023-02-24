@@ -23,7 +23,7 @@ class PersonaUtility
                 continue;
             }
 
-            if ($question->isDescriptive()) {
+            if ($question->is_descriptive) {
                 $personaAnswers->personaAnswers[$questionId]["text"] = $answer;
                 continue;
             }
@@ -50,7 +50,7 @@ class PersonaUtility
 
             ++$userAnswers->personaAnsweredCount;
             --$userAnswers->personaRemainedCount;
-            if ($question->isDescriptive()) {
+            if ($question->is_descriptive) {
                 $userAnswers->personaAnswers[$questionId]["text"] = $answer;
                 continue;
             }

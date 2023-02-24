@@ -35,7 +35,7 @@
                                             <div class="input">
                                                 <input type="text" name="options[{{ $key }}]" value="{{ $option['text'] ?? '' }}">
                                                 <label>متن گزینه {{ $key }}</label>
-                                                @if(! $question->isActive())
+                                                @if(! $question->is_active)
                                                     <a class="si-trash delete-option" href="#"></a>
                                                 @endif
                                             </div>
