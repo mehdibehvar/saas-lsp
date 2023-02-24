@@ -3,14 +3,14 @@
 namespace App\Modules\OKB\Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Database\Eloquent\Model;
 
-class OkbDatabaseSeeder extends Seeder
+class OKBDatabaseSeeder extends Seeder
 {
     public function run()
     {
         $this->call([
                         OKBEntityCustomTypeSeeder::class,
+                        OKBTopicTableSeeder::class,
                     ]);
     }
 }
