@@ -8,6 +8,7 @@ use App\Modules\Survey\DTOs\UpdateSurveyDTO;
 use App\Modules\Survey\Entities\Candidate;
 use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Entities\SurveyItem;
+use App\Modules\Survey\Entities\SurveyOption;
 use App\Modules\Survey\Enums\SurveyType;
 use App\Modules\Survey\Validators\CreateSurveyValidator;
 use App\Modules\Survey\Validators\UpdateSurveyValidator;
@@ -111,12 +112,22 @@ class SurveyController extends Controller
 
     public function updateScoring(Survey $survey, Request $request)
     {
-        $items = $request->get('items');
-        foreach ($items as $id => $score) {
-            $item = SurveyItem::find($id);
-            $item->score = $score;
-            $item->save();
+        if ($survey->type == SurveyType::Quiz->value) {
+            $items = $request->get('items');
+            foreach ($items as $id => $score) {
+                $item = SurveyItem::find($id);
+                $item->score = $score;
+                $item->save();
+            }
+        } else if ($survey->type == SurveyType::SmartForm->value) {
+            $options = $request->get('options');
+            foreach ($options as $id => $candidates) {
+                $option = SurveyOption::find($id);
+                $option->candidates_values = collect($candidates)->values()->toArray();
+                $option->save();
+            }
         }
+
         return WebResponse::redirectBack(302);
     }
 

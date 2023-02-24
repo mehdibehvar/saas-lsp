@@ -12,7 +12,9 @@ $array_input_range = array("low", "medium", "high");
         <span class="row-icon btn-circle sm si-chevron-down-r" data-jsc="footer.footedit"></span>
     </div>
     <div class="footer footedit" style="display: none;">
-        <form method="" action="" class="card-inline table-responsive-all pt-0">
+        <form method="post" action="{{route('survey.scoring.update',$survey->id)}}" novalidate
+              class="card-inline table-responsive-all pt-0">
+            @csrf
             <table class="bordered hoverless hover-focuss header-nowrap-fix text-center bg-white">
                 <caption class="mt-neg-10 bg-white pt-3 pb-2">
                     <i class="si-star position-relative top-pos-7 fs-24 ps-1 text-secondary-50"></i>
@@ -43,7 +45,10 @@ $array_input_range = array("low", "medium", "high");
                                             <span class="arrow si-chevron-right-r plus"></span>
                                             <span class="value">{{$value['value']}}</span>
                                             <span class="arrow si-chevron-left-r minus"></span>
-                                            <input type="number" min="1" max="10" value="{{$value['value']}}" step="1">
+                                            <input type="hidden" name="options[{{$option->id}}][{{$value['id']}}][id]"
+                                                   value="{{$value['id']}}">
+                                            <input type="number" name="options[{{$option->id}}][{{$value['id']}}][value]" min="1" max="10"
+                                                   value="{{$value['value']}}" step="1">
                                         </div>
                                     </td>
                                 @empty
@@ -55,13 +60,17 @@ $array_input_range = array("low", "medium", "high");
                                             <span class="arrow si-chevron-right-r plus"></span>
                                             <span class="value">0</span>
                                             <span class="arrow si-chevron-left-r minus"></span>
-                                            <input type="number" min="1" max="10" value="0" step="1">
+                                            <input type="hidden" name="options[{{$option->id}}][{{$candidate->id}}][id]"
+                                                   value="{{$candidate->id}}">
+                                            <input type="number" name="options[{{$option->id}}][{{$candidate->id}}][value]"
+                                                   min="1" max="10"
+                                                   value="0"
+                                                   step="1">
                                         </div>
                                     </td>
                                 @empty
                                 @endforelse
                             @endif
-
                         </tr>
                     @empty
                     @endforelse
@@ -69,7 +78,7 @@ $array_input_range = array("low", "medium", "high");
                 </tbody>
             </table>
 
-            <button class="btn-primary px-5 me-auto">ذخیره</button>
+            <button class="btn-primary px-5 me-auto" type="submit">ذخیره</button>
         </form>
     </div>
 </div>
@@ -79,7 +88,7 @@ $array_input_range = array("low", "medium", "high");
         $(function () {
             $('.plus').click(function () {
                 let inputSpan = $(this).parent().find('span.value:first');
-                let inputRange = $(this).parent().find('input').first();
+                let inputRange = $(this).parent().find('input[type=number]').first();
 
                 let score = parseInt(inputSpan.text());
                 if (score < 10) {
@@ -91,8 +100,9 @@ $array_input_range = array("low", "medium", "high");
             });
             $('.minus').click(function () {
                 let inputSpan = $(this).parent().find('span.value:first');
-                let inputRange = $(this).parent().find('input').first();
+                let inputRange = $(this).parent().find('input[type=number]').first();
                 let score = parseInt(inputSpan.text());
+
                 if (score > 0) {
                     let newScore = score - 1;
                     inputSpan.text(newScore.toString());
