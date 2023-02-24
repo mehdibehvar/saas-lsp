@@ -1,8 +1,8 @@
 <template>
-    <Dialog v-model:visible="isShow" :breakpoints="{'960px': '75vw', '640px': '90vw'}" :style="{width: '100vw'}">
+    <Dialog v-model:visible="isShow" :breakpoints="{'960px': '75vw', '640px': '90vw'}" :style="{width: '100vw'}"  :showHeader="false" :closable="false" class="vue-dialog-fix-padding modal-survey">
         <div class="card p-0">
             <div class="row flex-row px-0 mx-0">
-                <div class="col-lg-3 px-0">
+                <div class="col-lg-4 px-0">
                     <div class="card survey-modal-sidebar pb-0">
                         <div class="header sticky-top bg-white">
                             <button class="justify-content-start ms-4">
@@ -10,7 +10,7 @@
                                 <span class="position-relative top-pos-2 me-1">{{ itemsCount + 1 }}</span>
                             </button>
                             رتبه بندی
-                            <i class="close si-cross-r"></i>
+                            <i class="close si-cross-r" @click="isShow=false"></i>
                         </div>
                         <div class="card-form bg-secondary-3">
                             <div class="content">
@@ -47,13 +47,13 @@
                                 <input v-model="fields.validation_rules.is_required" type="checkbox" class="switch">
                             </label>
                         </div>
-                        <div class="header sticky-bottom bg-white">
+                        <div class="header sticky-bottom bg-white mt-auto">
                             <button @click="isShow=false" class="btn-primary-light px-4 me-auto">انصراف</button>
                             <button @click="store()" class="btn-primary px-4">ذخیره</button>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-9 bg-primary-7 px-0">
+                <div class="col-lg-8 bg-primary-7 px-0">
                     <div class="row justify-content-center survey-modal-content">
                         <div class="col-lg-5">
                             <div class="survey-modal-content-forms">
@@ -76,7 +76,7 @@
                                     :rounded-corners="true"
                                     border-width="4"
                                 ></star-rating>
-                                <p class="t-text md text-center">{{ fields.description }}</p>
+                                <p class="t-text md text-center mt-neg-6 mb-2">{{ fields.description }}</p>
                             </div>
                         </div>
                     </div>
