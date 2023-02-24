@@ -27,7 +27,7 @@
                                                    value="{{$survey->quiz_success_percent}}">
                                         </div>
                                     </div>
-                                @else
+                                @elseif($survey->type == \App\Modules\Survey\Enums\SurveyType::SmartForm->toInt())
                                     <div class="col-xl-4">
                                         <div class="input-group">
                                             <label>تعداد پیشنهادات</label>

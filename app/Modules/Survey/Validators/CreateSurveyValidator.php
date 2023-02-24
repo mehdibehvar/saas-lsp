@@ -24,7 +24,7 @@ class CreateSurveyValidator extends EntityValidator
             'starts_at' => 'required|date',
             'ends_at' => 'required|date|after_or_equal:start_date',
         ];
-        if ($this->get('type') == SurveyType::Survey->value) {
+        if ($this->get('type') == SurveyType::SmartForm->value) {
             $validators['max_recommendations'] = 'required|integer|min:0|max:100';
             $validators['delay_show_candidate'] = 'required|integer|min:0|max:100';
             $validators['candidates'] = 'required|array';

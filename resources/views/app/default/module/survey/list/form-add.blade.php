@@ -19,14 +19,14 @@
                         <div class="row flex-column">
 
                             <div class="row align-items-center">
-                                @if(request('type') == "quiz")
+                                @if(request('type') == \App\Modules\Survey\Enums\SurveyType::Quiz->toEnglish())
                                     <div class="col-xl-4">
                                         <div class="input-group">
                                             <label>درصد قبولی</label>
                                             <input type="number" name="quiz_success_percent">
                                         </div>
                                     </div>
-                                @else
+                                @elseif(request('type') == \App\Modules\Survey\Enums\SurveyType::SmartForm->toEnglish())
                                     <div class="col-xl-4">
                                         <div class="input-group">
                                             <label>تعداد پیشنهادات</label>
@@ -41,8 +41,9 @@
                                         </div>
                                     </div>
                                 @endif
+
                                 <input type="hidden" name="type"
-                                       value="{{request('type') == "survey"?\App\Modules\Survey\Enums\SurveyType::Survey : \App\Modules\Survey\Enums\SurveyType::Quiz}}">
+                                       value="{{\App\Modules\Survey\Enums\SurveyType::getQueryString(request('type'))}}">
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
                                 </div>

@@ -41,7 +41,7 @@ class SurveyController extends Controller
             abort(404);
 
         $roles = AccessService::roles();
-        if ($request->get('type') === SurveyType::Survey->toEnglish()) {
+        if ($request->get('type') === SurveyType::SmartForm->toEnglish()) {
             $candidates = Candidate::all();
         }
         return WebResponse::appView('module.survey.list.form-add', get_defined_vars());
@@ -54,7 +54,7 @@ class SurveyController extends Controller
 
         $survey = Survey::create($createSurveyDTO->getCreationData());
 
-        if ($survey->type == SurveyType::Survey->value) {
+        if ($survey->type == SurveyType::SmartForm->value) {
             $survey->candidates()->sync($createSurveyDTO->getCandidates());
         }
 
@@ -65,7 +65,7 @@ class SurveyController extends Controller
     public function edit(Survey $survey)
     {
         $roles = AccessService::roles();
-        if ($survey->type === SurveyType::Survey->value) {
+        if ($survey->type === SurveyType::SmartForm->value) {
             $candidates = Candidate::all();
         }
         return WebResponse::appView('module.survey.list.form-edit', get_defined_vars());
@@ -78,7 +78,7 @@ class SurveyController extends Controller
         $updateSurveyDTO = UpdateSurveyDTO::fromRequest($updateSurveyValidators->all());
 
         $survey->update($updateSurveyDTO->getUpdateData());
-        if ($survey->type == SurveyType::Survey->value) {
+        if ($survey->type == SurveyType::SmartForm->value) {
             $survey->candidates()->sync($updateSurveyDTO->getCandidates());
         }
 
