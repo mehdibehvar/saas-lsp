@@ -10,10 +10,10 @@
  */
 .ms-ctn{
     position: relative;
-    background: white;
+    background: var(--input-bg);
     width: min(280px , 100%);
     height: 46px;
-    border: solid 1px var(--secondary-10);
+    border: solid 1px var(--input-border);
     border-radius: 4px;
     &.sm{
         height: 40px;
@@ -65,13 +65,13 @@
     font-size: 15px;
     line-height: 1;
     font-weight: 420;
-    color: var(--secondary);
+    color: var(--base-color);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
     &::placeholder{
         opacity: 1;
-        color: var(--secondary);
+        color: var(--base-color);
     }
 }
 .ms-ctn .ms-sel-ctn input{

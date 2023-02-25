@@ -44,12 +44,6 @@ Route::prefix('marketing/automation')->group(function () {
     })->name('marketing-automation-list');
 });
 
-Route::prefix('marketing/message-sender')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.marketing.message-sender.list');
-    })->name('marketing-message-sender-list');
-});
-
 Route::prefix('marketing')->group(function () {
     Route::get('reports', function () {
         return app_view('module.marketing.reports');

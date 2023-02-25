@@ -20,7 +20,8 @@ class OKBTopicsFilter extends EntityFilter
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $searchKey = str_replace(' ', '%', $searchKey);
-            $query->where('title', 'LIKE', "%$searchKey%")
+            $query->where('id', '=', $searchKey)
+                ->orWhere('title', 'LIKE', "%$searchKey%")
                 ->where('content', 'LIKE', "%$searchKey%");
         });
 

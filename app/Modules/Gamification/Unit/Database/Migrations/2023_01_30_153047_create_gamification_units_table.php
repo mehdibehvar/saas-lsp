@@ -13,8 +13,8 @@ return new class extends Migration
             $table->enum('type', ['coin', 'point']);
             $table->string('name_en', 256)->index();
             $table->string('name_fa', 512);
-            $table->string('icon_image', 512)->comment('256x256');
-            $table->string('icon_code', 4096);
+            $table->string('icon_image', 512)->nullable()->comment('256x256');
+            $table->string('icon_code', 4096)->nullable();
             $table->integer('price');
             $table->boolean('is_buyable')->default(false);
             $table->boolean('is_cashable')->default(false);

@@ -2,6 +2,7 @@
 
 namespace App\Core\User\Entities;
 
+use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Core\Access\Entities\Role;
 use App\Core\Access\Exceptions\Business\RoleApplicationException;
 use App\Core\General\Utilities\Lang;

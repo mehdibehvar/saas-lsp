@@ -25,7 +25,7 @@ class ReplyCreated extends BaseBusinessEvent
         return 'reply';
     }
 
-    public static function requiredConditions(): array
+    public static function gamificationConditions(): array
     {
         return [
             'topic_creator_be_rated' => [

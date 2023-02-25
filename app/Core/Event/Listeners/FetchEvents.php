@@ -21,7 +21,7 @@ class FetchEvents
 
     public function handle()
     {
-        Cache::forget('gamification-events');
+        Cache::forget('business-events');
         $autoloader = ComposerJson::make(base_path())->readAutoload();
 
         foreach ($this->interfaces as $interface) {
@@ -118,8 +118,8 @@ class FetchEvents
             'must_paid', 'current_paid', 'cart_id', 'access_percent', 'visited_count',
             'item_id', 'is_installment', 'main_items_count', 'completed_count', 'started_count',
             'order', 'vote_sum', 'estimated_time', 'demo_items', 'order',
-            'likes', 'views', 'tokenable_id', 'topic_id', 'zaya_id',
-            'domain_id', 'views', 'clicks', 'term_id', 'second',
+            'likes', 'views', 'tokenable_id', 'topic_id', 'zaya_id', 'entity_id',
+            'domain_id', 'views', 'clicks', 'term_id', 'second', 'event_id',
             'wallet_balance', 'payment_sum', 'payment_avg', 'reply_count'
         ];
         $columns = [];

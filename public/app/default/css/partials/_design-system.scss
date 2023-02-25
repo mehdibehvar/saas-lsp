@@ -1,0 +1,144 @@
+@mixin design-system {
+    --base-font-family: 'iransansxv', tahoma !important;
+    --base-font-size: 15px;
+    --base-font-weight: 400;
+    --base-line-height: 40px;
+    --base-color: var(--secondary);
+    --base-bg: var(--primary-7);
+    --base-gutter: 1rem;
+    --base-gutter-lg: .75rem;
+    --base-gutter-sm: .5rem;
+    --base-radius: var(--base-gutter);
+    --base-max-width: 1550px;
+    --stickybar-width: 80px;
+    --stickybar-bg: var(--primary-15);
+    --stickybar-item-color: var(--base-color);
+    --stickybar-item-color-hover: var(--base-color);
+    --stickybar-item-bg-hover: var(--primary-30);
+    --sidebar-width: 240px;
+    --sidebar-bg: var(--primary-7);
+    --sidebar-accordion-label-color: var(--secondary-50);
+    --sidebar-accordion-label-color-hover: var(--secondary);
+    --sidebar-accordion-links-color: var(--secondary);
+    --sidebar-accordion-links-radius: 20px;
+    --sidebar-accordion-links-bg-hover: white;
+    --sidebar-accordion-links-hover-icon-color: var(--primary);
+    --navbar-height: 72px;
+    --navbar-height-md: 60px;
+    --section-bg: white;
+    --auth-bg: var(--secondary);
+    --auth-bg-over: var(--primary);
+
+    //Components
+    //Button
+    --btn-bg: white;
+    --btn-bg-hover: var(--secondary-3);
+    --btn-bg-focus: var(--secondary-7);
+    --btn-color: var(--secondary-85);
+    --btn-color-hover: var(--secondary);
+    --btn-color-focus: var(--secondary);
+    --btn-border: var(--secondary-30);
+    --btn-border-hover: var(--secondary-30);
+    --btn-border-focus: var(--secondary-30);
+    --btn-radius: 4px;
+    --btn-rounded-radius: 100px;
+    --btn-transition: '';
+    --btn-padding: 4px 16px;
+    --btn-font-size: 16px;
+    --btn-line-height: 36px;
+    --btn-font-weight: 500;
+    --btn-font-size-sm: 14px;
+    --btn-line-height-sm: 30px;
+    --btn-font-weight-sm: 500;
+    --btn-shadow: '';
+    --btn-shadow-hover: '';
+    --btn-shadow-focus: '';
+    --btn-icon-font-size: 18px;
+    --btn-icon-font-size-sm: 14px;
+    --btn-circle-radius: 50%;
+    --btn-circle-font-size: 24px;
+    --btn-circle-font-size-sm: 20px;
+    --btn-circle-font-size-xs: 18px;
+
+    //Forms
+    --input-bg: white;
+    --input-padding-single: 16px;
+    --input-padding: 0 var(--input-padding-single) !important;
+    --input-radius: 4px;
+    --input-switch-radius: 8px;
+    --input-border: var(--secondary-10);
+    --input-clickable-border: var(--secondary-30);
+    --input-theme-focus: var(--primary);
+    --input-checked-bg: var(--primary);
+    --input-group-child-border: var(--secondary-5);
+    --input-group-label-bg: var(--secondary-2);
+    --input-card-checked-bg: white;
+    --input-card-checked-bg-hover: var(--secondary-2);
+    --input-card-checked-bg-checked: var(--success);
+
+    //Cards
+    //card-info
+    --card-info-color-active: var(--primary);
+    --card-info-bg-hover: var(--secondary-3);
+    --card-info-border-bottom: var(--secondary-5);
+
+    //card-text-pattern
+    --card-text-pattern-primary-bg: 104, 180, 246;
+    --card-text-pattern-warning-bg: 236, 182, 105;
+    --card-text-pattern-purple-bg: 158, 120, 255;
+    --card-text-pattern-success-bg: 127, 203, 89;
+
+    //list-row
+    --list-row-bg-hover-active: var(--primary-3);
+    --list-row-separator-color: var(--secondary-15);
+    --list-row-separator-icon-color: var(--secondary-50);
+    --list-row-row-icon-color: var(--secondary-85);
+    --list-row-row-icon-color-hover: var(--primary);
+
+    //list-row-simple
+    --list-row-simple-bg: var(--secondary-3);
+
+    //line-separator
+    --line-separator-color: var(--base-color);
+    --line-separator-border: var(--primary-10);
+
+    //dropdown
+    --dropdown-bg: var(--section-bg);
+    --dropdown-shadow: 0 0 16px 0 rgba(60, 64, 67, 0.2);
+    --dropdown-separator: var(--secondary-5);
+    --dropdown-item-color: var(--base-color);
+    --dropdown-item-icon-color: var(--secondary-70);
+    --dropdown-item-bg-hover: var(--secondary-3);
+
+    //Calendar
+    --calendar-radius: 4px;
+    --calendar-bg: var(--secondary-7);
+    --calendar-color: var(--secondary-70);
+    --calendar-shadow: 0 0 16px 0 rgba(60, 64, 67, 0.2);
+    --calendar-header-bg: white;
+    --calendar-header-color: var(--calendar-color);
+    --calendar-header-arrow-color: var(--calendar-color);
+    --calendar-header-arrow-color-hover: var(--primary);
+    --calendar-dows-radius: 40px;
+    --calendar-dows-bg: var(--secondary-50);
+    --calendar-dows-color: white;
+    --calendar-cell-radius: 8px;
+    --calendar-cell-bg: white;
+    --calendar-cell-bg-hover: var(--secondary-50);
+    --calendar-cell-color: var(--calendar-color);
+    --calendar-cell-color-hover: white;
+    --calendar-today-bg: var(--warning);
+    --calendar-today-color: white;
+    --calendar-friday-bg: var(--calendar-cell-bg);
+    --calendar-friday-color: var(--danger);
+
+    //Pagination
+    --pagination-link-bg: var(--secondary-5);
+    --pagination-link-bg-hover: var(--secondary-10);
+    --pagination-link-bg-focus: var(--secondary-15);
+    --pagination-item-color: var(--secondary-85);
+    --pagination-item-color-hover: var(--secondary-85);
+    --pagination-item-radius: 16px;
+    --pagination-item-size: 40px;
+
+}

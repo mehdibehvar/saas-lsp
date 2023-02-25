@@ -1,15 +1,14 @@
-::placeholder {
-  //color: var(--secondary-50)
-}
 input,textarea,select,.dropdown.select,#editorjs{
   outline: none;
   border: none;
 }
 .input,select,.dropdown.select,.input-group,textarea,#editorjs,input:not(input[type="radio"],input[type="checkbox"],.ms-ctn .ms-sel-ctn input){
   width: 100%;
-  border: solid 1px var(--secondary-10);
-  border-radius: 4px;
+  border: solid 1px var(--input-border);
+  border-radius: var(--input-radius);
   height: 46px;
+    background: var(--input-bg);
+    color: var(--base-color);
   &.sm{
     height: 40px;
   }
@@ -24,7 +23,7 @@ input,textarea,select,.dropdown.select,#editorjs{
   outline: solid 1px transparent;
 }
 .input {
-  background: white;
+  background: var(--input-bg);
   gap: 8px;
   &.textarea{
     height: inherit;
@@ -48,8 +47,8 @@ input,textarea,select,.dropdown.select,#editorjs{
     cursor: initial;
     position: absolute;
     top: 7px;
-    right: 8px;
-    padding: 0 8px;
+    right: calc(var(--input-padding-single) / 2);
+    padding: 0 calc(var(--input-padding-single) / 2);
     width: fit-content;
     transform-origin: bottom right;
     transition: all .3s cubic-bezier(0.4,0,0.2,1);
@@ -60,7 +59,7 @@ input,textarea,select,.dropdown.select,#editorjs{
     &:before{
       content: '';
       position: absolute;
-      background: white;
+      background: var(--input-bg);
       height: calc(75% + 2px);
       right: 0;
       left: 0;
@@ -69,10 +68,10 @@ input,textarea,select,.dropdown.select,#editorjs{
     }
   }
   &.focus{
-    border-color: var(--primary);
-    outline-color: var(--primary);
+    border-color: var(--input-theme-focus);
+    outline-color: var(--input-theme-focus);
     label{
-      color: var(--primary);
+      color: var(--input-theme-focus);
     }
   }
   &.focus, &.not_empty{
@@ -125,19 +124,22 @@ input,textarea,select,.dropdown.select,#editorjs{
   input[type='color']{
     border: none !important;
     padding: 0 !important;
-    border-radius: 3px !important;
+    border-radius: var(--input-radius) !important;
     overflow: hidden;
     height: 100% !important;
   }
   ::-moz-color-swatch {
     border-color: transparent;
   }
+    input, select, textarea{
+        background: transparent !important;
+    }
 }
 .input > *:not(label),.input-group > *:not([class^="btn-"], [class*=" btn-"],.btn, button,), textarea,#editorjs{
   @include typography('fs','');
   @include typography('lh','46px');
   @include typography('fw','');
-  padding: 0 16px !important;
+  padding: var(--input-padding);
   height: 100%;
   position: relative;
   z-index: 2;
@@ -147,13 +149,13 @@ input{
     flex-shrink: 0 !important;
     flex-grow: 0 !important;
     padding: 0 !important;
-    border-radius: 4px;
+    border-radius: var(--input-radius);
     width: 16px;
     height: 16px;
     background-color: white;
     background-repeat: no-repeat;
     background-position: center;
-    border: solid 1px var(--secondary-30);
+    border: solid 1px var(--input-clickable-border);
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
@@ -161,10 +163,10 @@ input{
     color-adjust: exact;
     transition: all .15s cubic-bezier(0.4,0,0.2,1);
     &:checked{
-      background-color: var(--primary);
-      border-color: var(--primary);
+      background-color: var(--input-theme-focus);
+      border-color: var(--input-theme-focus);
       & ~ i {
-        color: var(--primary);
+        color: var(--input-theme-focus);
       }
       & ~ .show-after-check{
         display: inherit;
@@ -186,7 +188,7 @@ input{
     width: 32px;
     background-image: url("../img/form_switch.svg") !important;
     background-size: contain !important;
-    border-radius: 8px;
+    border-radius: var(--input-switch-radius);
     transition: all .15s cubic-bezier(0.4,0,0.2,1);
     background-position: left center;
     &:checked{
@@ -228,8 +230,7 @@ select,.dropdown.select, input:not(input[type="radio"],input[type="checkbox"]){
   @include typography('fs','');
   @include typography('lh','46px');
   @include typography('fw','');
-  color: var(--secondary);
-  padding: 0 12px;
+  padding: var(--input-padding);
   &.sm{
     font-size: 14px;
     line-height: 40px;
@@ -237,7 +238,7 @@ select,.dropdown.select, input:not(input[type="radio"],input[type="checkbox"]){
 }
 select,.dropdown.select{
   padding-left: 40px;
-  background-color: white;
+  background-color: var(--input-bg);
   -moz-appearance:none;
   -webkit-appearance:none;
   background-repeat: no-repeat;
@@ -253,15 +254,19 @@ select,.dropdown.select{
 }
 textarea,#editorjs{
   @include typography('lh','35px !important');
-  padding-top: 12px !important;
-  padding-bottom: 12px !important;
+  padding-top: calc(var(--input-padding-single) * .75) !important;
+  padding-bottom: calc(var(--input-padding-single) * .75) !important;
 }
 .input-group{
   flex-wrap: wrap;
   align-items: stretch;
+    background: transparent;
+    > * {
+        background: var(--input-bg);
+    }
   > *:not(.badge, [class^="badge-"], [class*=" badge-"]) {
     border: none !important;
-    border-left: solid 1px var(--secondary-5) !important;
+    border-left: solid 1px var(--input-group-child-border) !important;
     max-height: 100%;
     border-radius: 0 !important;
     &:not(label,input[type="radio"], input[type="checkbox"]), &.full{
@@ -283,23 +288,23 @@ textarea,#editorjs{
   > label:not([class^="btn-"], [class*=" btn-"], button, .btn) {
     cursor: initial;
     min-width: 130px;
-    background: var(--secondary-2);
+    background: var(--input-group-label-bg);
   }
   [class^="btn-"], [class*=" btn-"], button, .btn{
     max-width: fit-content;
   }
   > :first-child:not(.badge, [class^="badge-"], [class*=" badge-"]){
-    border-radius: 0 4px 4px 0 !important;
+    border-radius: 0 var(--input-radius) var(--input-radius) 0 !important;
   }
   > :last-child:not(.badge, [class^="badge-"], [class*=" badge-"]){
-    border-radius: 4px 0 0 4px !important;
+    border-radius: var(--input-radius) 0 0 var(--input-radius) !important;
   }
   > :last-child{
       border-left: none !important;
   }
     > input[type='range']{
         padding: 0 !important;
-        margin: 0 16px !important;
+        margin: var(--input-padding);
     }
     &.primary{
         border-color: var(--primary-10) !important;
@@ -331,7 +336,7 @@ textarea,#editorjs{
     border-radius: 4px;
     cursor: pointer;
     background-image: none !important;
-    border: solid 1px var(--secondary-10);
+    border: solid 1px var(--input-border);
     background: transparent;
     &:before{
       content: '';
@@ -359,18 +364,19 @@ textarea,#editorjs{
     }
     &:hover{
       &:before{
-        background-color: var(--secondary-2);
+        background-color: var(--input-card-checked-bg-hover);
       }
     }
     &:checked{
       background-color: transparent;
-      border-color: var(--success);
+      border-color: var(--input-card-checked-bg-checked);
       &:before{
-        background-color: var(--success-7);
+        background-color: var(--input-card-checked-bg-checked);
+          opacity: .07;
       }
       &:after{
-        border-color: var(--success);
-        background-color: var(--success);
+        border-color: var(--input-card-checked-bg-checked);
+        background-color: var(--input-card-checked-bg-checked);
         background-size: 100%;
       }
     }
@@ -388,23 +394,23 @@ textarea,#editorjs{
     width: calc(100% - 80px);
   }
     &.simple{
-        padding: var(--gutter);
+        padding: var(--base-gutter);
         input.hide{
             &:after{
-                left: calc(var(--gutter) * 1.5);
+                left: calc(var(--base-gutter) * 1.5);
             }
         }
     }
     &.grid{
-        gap: var(--gutter);
+        gap: var(--base-gutter);
         img{
             height: 50px;
             width: max-content;
         }
         input.hide{
             &:after{
-                top: calc(var(--gutter) * 1.5);
-                left: calc(var(--gutter) * 1.5);
+                top: calc(var(--base-gutter) * 1.5);
+                left: calc(var(--base-gutter) * 1.5);
             }
         }
     }
@@ -452,7 +458,7 @@ input[type='radio'].color-check{
         border: none !important;
         background: transparent;
         &::placeholder{
-            color: var(--secondary);
+            color: var(--base-color);
             opacity: 1;
         }
     }

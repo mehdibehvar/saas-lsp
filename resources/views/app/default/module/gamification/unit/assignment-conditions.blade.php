@@ -33,12 +33,14 @@
                 </div>
 
                 {{--Lists--}}
-                @foreach($assignmentConditions as $assignmentCondition)
-                    @relativeInclude('partials._assignment-condition-item')
-                @endforeach
-                <div class="row row-fix-m">
-                    <div class="col-12 pt-4">
-                        {{ $assignmentConditions->appends(request()->all())->links('AppComponent::pagination') }}
+                <div class="px-4 mt-4">
+                    @foreach($assignmentConditions as $assignmentCondition)
+                        @relativeInclude('partials._assignment-condition-item')
+                    @endforeach
+                    <div class="row row-fix-m">
+                        <div class="col-12 pt-4">
+                            {{ $assignmentConditions->appends(request()->all())->links('AppComponent::pagination') }}
+                        </div>
                     </div>
                 </div>
 

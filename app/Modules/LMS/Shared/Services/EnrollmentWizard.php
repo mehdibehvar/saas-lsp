@@ -1,6 +1,6 @@
 <?php
 
-namespace Services;
+namespace App\Modules\LMS\Shared\Services;
 
 use App\Core\Access\Facades\AccessService;
 use App\Core\User\Facades\UserService;

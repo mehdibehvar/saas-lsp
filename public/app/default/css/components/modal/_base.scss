@@ -35,10 +35,10 @@
   }
   &.full{
       align-items: start;
-      padding: calc(var(--gutter) * 2) 0;
+      padding: calc(var(--base-gutter) * 2) 0;
       > *{
-          width: calc(100% - (var(--gutter) * 4));
-          max-width: calc(100% - (var(--gutter) * 4));
+          width: calc(100% - (var(--base-gutter) * 4));
+          max-width: calc(100% - (var(--base-gutter) * 4));
       }
   }
 }

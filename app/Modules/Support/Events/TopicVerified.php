@@ -23,7 +23,7 @@ class TopicVerified extends BaseBusinessEvent
         return 'reply';
     }
 
-    public static function requiredConditions(): array
+    public static function gamificationConditions(): array
     {
         return [
             'solved_in_max_minutes' => [

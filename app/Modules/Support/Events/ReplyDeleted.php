@@ -2,8 +2,8 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Core\User\Entities\User;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
+use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
 
 class ReplyDeleted extends BaseBusinessEvent
@@ -22,7 +22,7 @@ class ReplyDeleted extends BaseBusinessEvent
         return 'reply';
     }
 
-    public static function requiredConditions(): array
+    public static function gamificationConditions(): array
     {
         return [
             'antiAction' => ReplyCreated::class,
