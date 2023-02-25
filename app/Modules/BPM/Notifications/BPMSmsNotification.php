@@ -17,7 +17,7 @@ class BPMSmsNotification extends Notification
      *
      * @return void
      */
-    public function __construct(private User $user, NotificationTemplate $notificationTemplate)
+    public function __construct(private User $user, NotificationTemplate $notificationMessage)
     {
         //
     }

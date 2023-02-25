@@ -4,7 +4,7 @@ namespace App\Core\Notification\Listeners;
 
 use App\Core\Event\Utilities\BusinessEventUtil;
 use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Core\Notification\Entities\NotificationTemplate;
+use App\Core\Notification\Entities\NotificationMessage;
 use App\Core\Notification\Notifications\BusinessEventNotification;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -22,22 +22,22 @@ class NotificationSender implements ShouldQueue
             return;
         }
 
-        $notificationTemplates = NotificationTemplate::query()
+        $notificationMessages = NotificationMessage::query()
             ->where('event_id', '=', $currentEvent->id)
             ->where('is_active', '=', 1)
             ->get();
 
-        foreach ($notificationTemplates as $notificationTemplate) {
-            $targetUser = BusinessEventUtil::getTargetUser($notificationEvent, $currentEvent, $notificationTemplate->user_id_column);
+        foreach ($notificationMessages as $notificationMessage) {
+            $targetUser = BusinessEventUtil::getTargetUser($notificationEvent, $currentEvent, $notificationMessage->user_id_column);
             if (! $targetUser) {
                 continue;
             }
 
-            if (! BusinessEventUtil::areRequireConditionTrue($notificationEvent, $notificationTemplate->condition)) {
+            if (! BusinessEventUtil::areRequireConditionTrue($notificationEvent, $notificationMessage->condition)) {
                 continue;
             }
 
-            Notification::send($targetUser, new BusinessEventNotification($notificationTemplate));
+            Notification::send($targetUser, new BusinessEventNotification($notificationMessage));
         }
     }
 }

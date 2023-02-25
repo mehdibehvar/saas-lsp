@@ -8,7 +8,7 @@ return new class extends Migration{
 
     public function up()
     {
-        Schema::create('notification_templates', function (Blueprint $table) {
+        Schema::create('notification_messages', function (Blueprint $table) {
             $table->id();
 
             $table->unsignedBigInteger('event_id');
@@ -38,6 +38,6 @@ return new class extends Migration{
 
     public function down()
     {
-        Schema::dropIfExists('notification_templates');
+        Schema::dropIfExists('notification_messages');
     }
 };

@@ -3,10 +3,10 @@
 namespace App\Core\Notification\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
-use App\Core\Notification\Entities\NotificationTemplate;
+use App\Core\Notification\Entities\NotificationMessage;
 use App\Core\User\Entities\User;
 
-class NotificationTemplatePolicy
+class NotificationMessagePolicy
 {
     // AccessResponse::deny('message', 'routeName');
     public function viewAny(User $user): AccessResponse
@@ -19,17 +19,17 @@ class NotificationTemplatePolicy
         return AccessResponse::allow();
     }
 
-    public function view(User $user, NotificationTemplate $notificationTemplate): AccessResponse
+    public function view(User $user, NotificationMessage $notificationMessage): AccessResponse
     {
         return AccessResponse::allow();
     }
 
-    public function update(User $user, NotificationTemplate $notificationTemplate): AccessResponse
+    public function update(User $user, NotificationMessage $notificationMessage): AccessResponse
     {
         return AccessResponse::allow();
     }
 
-    public function delete(User $user, NotificationTemplate $notificationTemplate): AccessResponse
+    public function delete(User $user, NotificationMessage $notificationMessage): AccessResponse
     {
         return AccessResponse::allow();
     }

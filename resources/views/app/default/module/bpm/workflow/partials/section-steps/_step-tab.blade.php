@@ -115,7 +115,7 @@
                     <div class="input-group">
                         <label>تمپلیت</label>
                         <select name="template" id="" class="select-js-process-steps-template">
-                            @foreach($notificationTemplates as $template)
+                            @foreach($notificationMessages as $template)
                                 <option value="{{ $template->id }}">{{ $template->event_fa }}</option>
                             @endforeach
                         </select>
