@@ -90,11 +90,11 @@
                         </div>
                     </a>
                 </div>
-                <div class="content padding-x tab-content active">
+                <div class="content padding-x tab-content active" data-jsc="tabs">
                     <div class="header pt-2">
-                        <button class="btn-outline-primary active mb-1"><i class="si-gear-2"></i> عمومی</button>
-                        <button class="btn-outline-primary mb-1"><i class="si-star"></i>اپن‌گراف</button>
-                        <button class="btn-outline-primary mb-1"><i class="si-briefcase"></i> اسکیما</button>
+                        <a class="item btn-outline-primary active mb-1"><i class="si-gear-2"></i> عمومی</a>
+                        <a class="item btn-outline-primary mb-1"><i class="si-star"></i>اپن‌گراف</a>
+                        <a class="item btn-outline-primary mb-1"><i class="si-briefcase"></i> اسکیما</a>
                     </div>
                     <form action="{{route('core.seo.create')}}" method="post"
                           data-jsc="ajax-form">
@@ -154,26 +154,25 @@
                             <div class="card padding bg-secondary-3 mb-2">
                                 <div class="px-0">
                                     <div class="row align-items-center">
-                                        <div class="col-xl-4">
-                                            <label>محدودسازی دسترسی Crawler ها</label>
-                                        </div>
-                                        <div class="col-xl-8">
+                                        <div class="col-xl-12">
                                             <label class="ms-4">
                                                 <input class="switch" type="checkbox" name="seo[noindex]" id="noindex"
                                                        @if(($post->seo['noindex'] ?? '') == 'on') checked="checked" @endif>
                                                 صفحه noindex شود
                                             </label>
+                                            <br>
                                             <label class="ms-4">
                                                 <input class="switch" type="checkbox" name="seo[nofollow]"
                                                        id="nofollow"
                                                        @if(($post->seo['nofollow'] ?? '') == 'on') checked="checked" @endif>
                                                 صفحه nofollow شود
                                             </label>
+                                            <br>
                                             <label class="ms-4">
                                                 <input class="switch" type="checkbox" name="seo[is_pillar]"
                                                        id="is_pillar"
                                                        @if(($post->seo['is_pillar'] ?? '') == 'on') checked="checked" @endif>
-                                                محتوای اصلی؟
+                                                محتوای پیلار است
                                             </label>
                                         </div>
                                     </div>

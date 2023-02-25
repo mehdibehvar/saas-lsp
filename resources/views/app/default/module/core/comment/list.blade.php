@@ -50,7 +50,7 @@
                         </div>
                     </div>
                     <div class="col-lg-5 me-auto d-none d-lg-flex">
-                        @include('AppComponent::mini-pagination')
+                        {{ $paginateComments->appends(request()->all())->links('AppComponent::pagination') }}
                     </div>
                     <div class="col-2 d-flex d-lg-none me-auto ltr">
                         <button class="btn-circle sm si-filter-2 filter-btn"></button>

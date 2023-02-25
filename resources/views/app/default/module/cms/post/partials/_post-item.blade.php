@@ -5,7 +5,15 @@
             <a href="#" class="title sm fw-600 text-primary-dark">{{ $post->title }}</a>
             <div class="options ha-show">
                 <a href="{{ route('cms.post.edit', $post->id) }}">ویرایش</a>
-                <a class="text-danger-dark" href="#">زباله‌دان</a>
+                @if(request()->get('status') == 'trash')
+                    <a class="text-danger hoverable" data-jsc="ajax-request"
+                       data-ajax='{"route": "{{ route('cms.post.delete', $post->id) }}","_token":"{{ csrf_token() }}","status":"trash","id":"{{$post->id}}"}'
+                       data-after-success="refresh">حذف برای همیشه</a>
+                @else
+                    <a class="text-danger-dark hoverable" data-jsc="ajax-request"
+                       data-ajax='{"route": "{{ route('cms.post.partial.update', $post->id) }}","_token":"{{ csrf_token() }}","status":"trash","id":"{{$post->id}}"}'
+                       data-after-success="refresh">افزودن به زباله‌دان</a>
+                @endif
                 <a href="#">پیش‌نمایش</a>
             </div>
         </div>
@@ -32,7 +40,7 @@
             @endif
         </div>
         <div class="list-col xs ms-0 align-items-end">
-            <div  class="row-icon btn-circle sm dropdown left ha-show" title="سئو">
+            <div class="row-icon btn-circle sm dropdown left ha-show" title="سئو">
                 <i class="si-info"></i>
                 <div class="menu lg">
                     <div class="subtitle truncate pb-0">

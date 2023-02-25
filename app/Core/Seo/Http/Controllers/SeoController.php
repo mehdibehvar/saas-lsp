@@ -20,10 +20,11 @@ class SeoController extends Controller
         if (!$request->has('et') || !$request->has('ei'))
             return false;
 
-        $entity_type = Str::plural($request->get('et'));
-        $entity_id = $request->get('ei');
+        $entityType = Str::plural($request->get('et'));
+        $entityId = $request->get('ei');
+        // TODO get model from platform
         $seo = json_encode($request->get('seo'));
-        $data = DB::table($entity_type)->where('id', $entity_id)->update(['seo' => $seo]);
+        $data = DB::table($entityType)->where('id', $entityId)->update(['seo' => $seo]);
 
         return JsonResponse::successfullyCreated('سئو با موفقت بروز شد!');
     }
