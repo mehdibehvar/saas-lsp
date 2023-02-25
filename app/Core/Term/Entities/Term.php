@@ -12,6 +12,7 @@ class Term extends Model
 {
     use HasFactory, SoftDeletes;
 
+    protected $table = 'core_terms';
     protected $perPage = 20;
     protected $guarded = [];
 

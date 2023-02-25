@@ -22,6 +22,7 @@ class SeoController extends Controller
 
         $entity_type = Str::plural($request->get('et'));
         $entity_id = $request->get('ei');
+        // TODO get model from platform
         $seo = json_encode($request->get('seo'));
         $data = DB::table($entity_type)->where('id', $entity_id)->update(['seo' => $seo]);
 

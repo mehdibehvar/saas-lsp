@@ -12,7 +12,7 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::create('terms', function (Blueprint $table) {
+        Schema::create('core_terms', function (Blueprint $table) {
             $table->id();
             $table->enum('type', ['category', 'tag']);
             $table->string('slug', 256);
