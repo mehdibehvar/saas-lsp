@@ -41,8 +41,7 @@ class BusinessEventNotification extends Notification
         $content = $this->notificationMessage->content_app;
 
         return [
-            'title' => $this->notificationMessage->title,
-            'lines' => preg_split('/\n|\r/', $content, -1, PREG_SPLIT_NO_EMPTY),
+            'content' => preg_split('/\n|\r/', $content, -1, PREG_SPLIT_NO_EMPTY),
         ];
     }
 
