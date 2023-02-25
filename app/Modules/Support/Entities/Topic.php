@@ -5,6 +5,8 @@ namespace App\Modules\Support\Entities;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
 use App\Core\User\Entities\User;
+use App\Modules\Support\Database\Factories\TopicFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use App\Core\Attachment\Traits\HasAttachment;
@@ -54,7 +56,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Topic extends Model implements HasAttachmentContract
 {
-    use SoftDeletes, HasAttachment;
+    use SoftDeletes, HasAttachment, HasFactory;
 
     protected $guarded = ['id'];
 
@@ -69,6 +71,11 @@ class Topic extends Model implements HasAttachmentContract
     protected $dates = [
         'closed_at', 'resolved_at', 'first_replied_at', 'last_replied_at',
     ];
+
+    protected static function newFactory()
+    {
+        return TopicFactory::new();
+    }
 
     public function replies(): HasMany
     {

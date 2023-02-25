@@ -5,11 +5,13 @@ namespace App\Modules\Support\Entities;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Services\Like\Casts\LikesLogCast;
+use App\Modules\Support\Database\Factories\ReplyFactory;
 use App\Modules\Support\Events\ReplyCreated;
 use App\Modules\Support\Events\TopicVerified;
 use App\Modules\Support\Exceptions\ReplyVerificationException;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -31,7 +33,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Reply extends Model
 {
-    use HasAttachment;
+    use HasAttachment, HasFactory;
 
     public const MAX_HOURS_TO_EDIT = 24;
 
@@ -54,6 +56,11 @@ class Reply extends Model
         event(new ReplyCreated($reply, $replier));
 
         return $reply;
+    }
+
+    protected static function newFactory()
+    {
+        return ReplyFactory::new();
     }
 
     public function getRouteKeyName(): string
