@@ -58,14 +58,4 @@ class UserQuestion extends Model
     {
         return 'id';
     }
-
-    public function isDescriptive(): bool
-    {
-        return (bool) $this->is_descriptive;
-    }
-
-    public function isActive(): bool
-    {
-        return (bool) $this->is_active;
-    }
 }

@@ -2,8 +2,8 @@
 
 namespace App\Modules\Gamification\Unit\Events;
 
-use App\Core\User\Entities\User;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
+use App\Core\User\Entities\User;
 use App\Modules\Gamification\Unit\Entities\Unit;
 use App\Modules\Gamification\Unit\Entities\UserUnit;
 
@@ -23,7 +23,7 @@ class UnitAssignedToTheUser extends BaseBusinessEvent
         return 'unit';
     }
 
-    public static function requiredConditions(): array
+    public static function gamificationConditions(): array
     {
         return [
             'unit_id' => [

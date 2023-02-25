@@ -65,7 +65,7 @@
                         <div class="col-sm-4">
                             <select name="type">
                                 <option>نوع ورودی فرم را وارد کنید</option>
-                                @foreach(\App\Core\Platform\Enums\SettingType::cases() as $type)
+                                @foreach(\App\Core\Notification\Enums\SettingType::cases() as $type)
                                     <option
                                         value="{{ $type->value }}">{{ $type->toPersian() . ' : ' . $type->value }}</option>
                                 @endforeach

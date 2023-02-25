@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Core\General\Utilities\Lang;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -505,7 +506,7 @@ class Product extends Model
 
     public function assessment(): HasOne
     {
-        return $this->hasOne(\App\Modules\LMS\Entities\Product\Assessment::class, 'product_id');
+        return $this->hasOne(Assessment::class, 'product_id');
     }
 
     public function items(): HasMany

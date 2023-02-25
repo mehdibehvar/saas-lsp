@@ -32,12 +32,14 @@
                 </div>
 
                 {{--Lists--}}
-                @foreach($unlockConditions as $unlockCondition)
-                    @relativeInclude('partials._unlock-condition-item')
-                @endforeach
-                <div class="row row-fix-m">
-                    <div class="col-12 pt-4">
-                        {{ $unlockConditions->appends(request()->all())->links('AppComponent::pagination') }}
+                <div class="px-4 mt-4">
+                    @foreach($unlockConditions as $unlockCondition)
+                        @relativeInclude('partials._unlock-condition-item')
+                    @endforeach
+                    <div class="row row-fix-m">
+                        <div class="col-12 pt-4">
+                            {{ $unlockConditions->appends(request()->all())->links('AppComponent::pagination') }}
+                        </div>
                     </div>
                 </div>
 

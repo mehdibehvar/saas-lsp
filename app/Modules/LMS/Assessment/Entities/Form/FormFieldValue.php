@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Form;
 
+use App\Modules\LMS\Assessment\Enums\FormType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 

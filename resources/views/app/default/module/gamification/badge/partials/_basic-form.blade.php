@@ -3,35 +3,35 @@
         <div class="col-xl-11">
             <div class="row mt-2 mb-3 align-items-center">
                 <div class="col-lg-4 col-12">
-                    <div class="input">
-                        <input type="text" name="name_fa" value="{{ $badge->name_fa ?? '' }}">
+                    <div class="input-group">
                         <label>نام فارسی</label>
+                        <input type="text" name="name_fa" value="{{ $badge->name_fa ?? '' }}">
                     </div>
                 </div>
                 <div class="col-lg-4 col-12">
-                    <div class="input">
-                        <input type="text" name="name_en" value="{{ $badge->name_en ?? '' }}">
+                    <div class="input-group">
                         <label>نام انگلیسی</label>
+                        <input type="text" name="name_en" value="{{ $badge->name_en ?? '' }}">
                     </div>
                 </div>
                 <div class="col-lg-4 col-12">
+                    <div class="input-group">
+                        <label>عنوان</label>
+                        <input type="text" name="payload[title]" value="{{ $badge->payload['title'] ?? '' }}">
+                    </div>
+                </div>
+                <div class="col-lg-6 col-12">
                     <div class="row">
                         <div class="col-8">
-                            <div class="input">
-                                <input type="text" name="badge_group" value="{{ $badge->badge_group ?? '' }}">
+                            <div class="input-group">
                                 <label>نام گروه</label>
+                                <input type="text" name="badge_group" value="{{ $badge->badge_group ?? '' }}">
                             </div>
                         </div>
                         <div class="col-4">
                             <input type="number" name="order_in_group" class="text-center ltr" placeholder="رتبه"
                                    value="{{ $badge->order_in_group ?? '' }}">
                         </div>
-                    </div>
-                </div>
-                <div class="col-lg-6 col-12">
-                    <div class="input">
-                        <input type="text" name="payload[title]" value="{{ $badge->payload['title'] ?? '' }}">
-                        <label>عنوان</label>
                     </div>
                 </div>
                 <div class="col-lg-6 col-12">

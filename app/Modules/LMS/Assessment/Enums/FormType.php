@@ -2,7 +2,7 @@
 
 namespace App\Modules\LMS\Assessment\Enums;
 
-enum Type: int
+enum FormType: int
 {
     case Text = 1;
     case Textarea = 2;

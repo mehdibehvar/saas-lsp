@@ -3,6 +3,8 @@
 namespace App\Modules\Gamification\Unit\Http\Controllers;
 
 use App\Core\Event\Entities\Event;
+use App\Core\Event\Utilities\EventUtil;
+use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\Gamification\Unit\Entities\Unit;
@@ -21,7 +23,7 @@ class UnitAssignmentConditionsController
             ->search($request->get('s'))
             ->orderBy('created_at', 'desc')
             ->paginate($paginatePerPage);
-        $events = GamificationEventUtil::getEvents();
+        $events = EventUtil::getEvents(BusinessEvent::class);
 
         return WebResponse::appView(
             'module.gamification.unit.assignment-conditions',
@@ -31,9 +33,9 @@ class UnitAssignmentConditionsController
 
     public function edit(Unit $unit, UnitAssignmentCondition $unitAssignmentCondition)
     {
-        $events = GamificationEventUtil::getEvents();
+        $events = EventUtil::getEvents(BusinessEvent::class);
         $event = $unitAssignmentCondition->event;
-        if (GamificationEventUtil::eventIsValid($event)) {
+        if (! EventUtil::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
         $conditions = GamificationEventUtil::getRequiredConditions($event);
@@ -51,7 +53,7 @@ class UnitAssignmentConditionsController
         $data = $validator->only(['event', 'user_id_column', 'count', 'priority', 'conditions']);
 
         $event = Event::query()->find($data['event']);
-        if (GamificationEventUtil::eventIsValid($event)) {
+        if (! EventUtil::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
@@ -79,10 +81,10 @@ class UnitAssignmentConditionsController
 
     public function updateForm(Unit $unit, Request $request)
     {
-        $events = GamificationEventUtil::getEvents();
+        $events = EventUtil::getEvents(BusinessEvent::class);
 
         $event = Event::query()->find($request->get('event'));
-        if (GamificationEventUtil::eventIsValid($event)) {
+        if (! EventUtil::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 

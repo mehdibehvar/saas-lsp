@@ -3,14 +3,14 @@
         <div class="col-xl-11">
             <div class="row mt-2 mb-3 align-items-center">
                 <div class="col-12">
-                    <div class="input">
-                        <input type="text" name="title" value="{{ $gift->title ?? '' }}">
+                    <div class="input-group">
                         <label>عنوان</label>
+                        <input type="text" name="title" value="{{ $gift->title ?? '' }}">
                     </div>
                 </div>
                 <div class="col-lg-3 col-sm-6 col-12">
                     <div class="input-group">
-                        <label>نوع</label>
+                        <label style="min-width:60px">نوع</label>
                         <select name="gift_type" id="gift_type" data-jsc="ajax-request-onChange" data-after-success="replace" data-target="#basicForm"
                                 data-ajax='{"route":"{{ route('gamification.gift.updateForm', ['gift' => $gift->id ?? null]) }}","_token":"{{ csrf_token() }}"}'>
                             <option value="">انتخاب کنید ...</option>
@@ -76,9 +76,9 @@
                     </div>
                 </div>
                 <div class="col-lg-4 col-12">
-                    <div class="input">
-                        <input type="number" name="price_value" value="{{ $gift->price_value ?? '' }}">
+                    <div class="input-group">
                         <label>ارزش هدیه به تومان</label>
+                        <input type="number" name="price_value" value="{{ $gift->price_value ?? '' }}">
                     </div>
                 </div>
                 <div class="col-12">

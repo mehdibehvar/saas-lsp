@@ -1,6 +1,9 @@
 <div class="list-row">
     <div class="content align-items-center">
-        <div class="list-col flex-grow-1">{{ $assignmentCondition->event->name_fa }}</div>
+        <div class="list-col lg">
+            <div class="title md" title="{{ $assignmentCondition->event->event }}">{{ $assignmentCondition->event->name_fa }}</div>
+            <span class="subtitle">{{ $assignmentCondition->event->name_en }}</span>
+        </div>
         @if(\App\Modules\Gamification\Shared\Utilities\GamificationEventUtil::isAntiAction($assignmentCondition->event))
             <div class="list-col xl">{{ \App\Modules\Gamification\Shared\Utilities\GamificationEventUtil::getLabelAntiAction($assignmentCondition->event) }}</div>
         @else

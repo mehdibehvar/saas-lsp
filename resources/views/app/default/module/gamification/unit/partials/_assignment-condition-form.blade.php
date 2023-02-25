@@ -58,7 +58,7 @@
                     @else
                         <div class="input">
                             <input type="{{ $condition['input_type'] }}" name="{{ $key }}"
-                                   value="{{ isset($unitAssignmentCondition) ? ($unitAssignmentCondition->condition[$key] ?? null) : null }}">
+                                   value="{{ $unitAssignmentCondition->condition[$key] ?? null }}">
                             <label>{{ $condition['label'] }}</label>
                         </div>
                     @endif
@@ -74,13 +74,13 @@
         @if(! isset($conditions['antiAction']))
             <div class="col-lg-2 col-sm-4 col-12">
                 <div class="input">
-                    <input type="number" name="count" value="{{ isset($unitAssignmentCondition) ? ($unitAssignmentCondition->count ?? null) : null }}">
+                    <input type="number" name="count" value="{{ $unitAssignmentCondition->count ?? null }}">
                     <label>تعداد</label>
                 </div>
             </div>
             <div class="col-lg-2 col-sm-4 col-12">
                 <div class="input">
-                    <input type="number" name="priority" value="{{ isset($unitAssignmentCondition) ? ($unitAssignmentCondition->priority ?? null) : null }}">
+                    <input type="number" name="priority" value="{{ $unitAssignmentCondition->priority ?? null }}">
                     <label>اولویت</label>
                 </div>
             </div>
