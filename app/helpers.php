@@ -646,7 +646,7 @@ if (!function_exists('routes')) {
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'okb'])],
             ],
             "آموزش سازمانی" => [
-                ["icon" => "si-home-r", "title" => "مدیریت سازمان‌ها", "url" => '#'],
+                ["icon" => "si-home-r", "title" => "مدیریت سازمان‌ها", "url" => route('app.organization.list')],
                 ["icon" => "si-users-r", "title" => "ثبت نامی‌ها", "url" => '#'],
                 ["icon" => "si-shopping-cart-2-r", "title" => "خرید جدید", "url" => '#'],
                 ["icon" => "si-newspaper-r", "title" => "گزارشات", "url" => '#'],
