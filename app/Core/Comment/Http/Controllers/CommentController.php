@@ -2,6 +2,7 @@
 
 namespace App\Core\Comment\Http\Controllers;
 
+use App\Core\Comment\Validators\CreateCommentValidator;
 use App\Core\Comment\Validators\PartialUpdateCommentValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -38,6 +39,17 @@ class CommentController extends Controller
         $currentUser = UserService::user();
 
         return WebResponse::appView('module.core.comment.list', compact('paginateComments', 'allCommentsCount', 'commentsCount', 'currentUser'));
+    }
+
+    public function create(Request $request)
+    {
+        CreateCommentValidator::validateOrFail($request->all);
+        Comment::create(
+            array_merge($request->all(), [
+                'entity_id' => $request->get('ei'),
+                'entity_type' => 'post'
+            ])
+        );
     }
 
     public function partialUpdate(Request $request, Comment $comment)

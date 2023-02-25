@@ -42,7 +42,37 @@
         </div>
     </div>
     <div class="footer comment-reply">
-        comment reply
+        <div class="card-inline row justify-content-between align-items-start">
+            <form class="row" action="{{ route('core.comment.create') }}" method="post"
+                  data-jsc="ajax-form"
+                  data-after-success="refresh">
+                @csrf
+                <input type="hidden" name="et" value="{{ request()?->get('et') }}">
+                <input type="hidden" name="ei" value="{{ $comment->entity_id }}">
+                <input type="hidden" name="parent_id" value="{{ $comment->id }}">
+                <input type="hidden" name="parent_id" value="{{ $comment->id }}">
+                <input type="hidden" name="author_name" value="{{ $currentUser->display_name }}">
+                <input type="hidden" name="author_email" value="{{ $currentUser->email }}">
+                <input type="hidden" name="author_id" value="{{ $currentUser->id }}">
+                <input type="hidden" name="status" value="approved">
+                <div class="col-12">
+                    <div class="ajax-response"></div>
+                </div>
+                <div class="col-xxl-12 col-lg-12 col-md-12 mt-2">
+                    <div class="input textarea">
+                        <label>محتوای کامنت</label>
+                        <textarea name="content" rows="4"
+                                  placeholder="محتوای کامنت">{{ $comment->content }}</textarea>
+                    </div>
+                </div>
+                <div class="col-xxl-12 col-lg-12 col-md-12 mt-2 mt-2 ltr">
+                    <button class="btn-primary sm me-auto">
+                        <i class="si-diskette d-none d-sm-inline-flex"></i>
+                        بروزرسانی
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
     <div class="footer comment-edit">
         <div class="card-inline row justify-content-between align-items-start">
