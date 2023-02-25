@@ -22,7 +22,7 @@ return new class extends Migration
                 ->on('organizations')
                 ->references('id')
                 ->onDelete('set null');
-
+            $table->integer('max_discount_percent')->default(20);
 
             $table->string('slug', 64);
             $table->enum('size', ['personal','small','medium','large','enterprise']);
@@ -33,8 +33,6 @@ return new class extends Migration
 
             $table->json('supervisors_id')->nullable();
             $table->json('payload')->nullable();
-
-            $table->integer('max_discount_percent')->default(20);
 
             $table->softDeletes();
             $table->timestamps();
