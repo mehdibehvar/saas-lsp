@@ -22,7 +22,7 @@ class TopicDeleted extends BaseBusinessEvent
         return 'topic';
     }
 
-    public static function gamificationConditions(): array
+    public static function conditions(): array
     {
         return [
             'antiAction' => TopicCreated::class,

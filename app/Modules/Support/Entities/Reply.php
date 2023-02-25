@@ -51,7 +51,7 @@ class Reply extends Model
             $reply->attachments()->save($attachment);
         }
 
-        event(new ReplyCreated($reply, $replier));
+        event(new ReplyCreated($reply->topic, $reply, $replier));
 
         return $reply;
     }

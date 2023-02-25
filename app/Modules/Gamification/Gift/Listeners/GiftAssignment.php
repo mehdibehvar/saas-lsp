@@ -3,14 +3,13 @@
 namespace App\Modules\Gamification\Gift\Listeners;
 
 use App\Core\Event\Entities\Event;
-use App\Core\Event\Utilities\EventUtil;
+use App\Core\Event\Utilities\BusinessEventUtil;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Gift\Entities\GiftUnlockCondition;
 use App\Modules\Gamification\Gift\Entities\UserGift;
 use App\Modules\Gamification\Gift\Enums\GiftType;
 use App\Modules\Gamification\Gift\Events\GiftUnlockedForUser;
-use App\Modules\Gamification\Shared\Utilities\GamificationEventUtil;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -29,7 +28,7 @@ class GiftAssignment
         $unlockConditions = $this->getUnlockConditionsForCurrentEvent($currentEvent);
 
         foreach ($unlockConditions as $unlockCondition) {
-            $targetUser = EventUtil::getTargetUser($gamificationEvent, $currentEvent, $unlockCondition->user_id_column);
+            $targetUser = BusinessEventUtil::getTargetUser($gamificationEvent, $currentEvent, $unlockCondition->user_id_column);
             if (! $targetUser) {
                 continue;
             }
@@ -38,7 +37,7 @@ class GiftAssignment
                 continue;
             }
 
-            if (! GamificationEventUtil::areRequireConditionTrue($gamificationEvent, $unlockCondition->condition)) {
+            if (! BusinessEventUtil::areRequireConditionTrue($gamificationEvent, $unlockCondition->condition)) {
                 continue;
             }
 

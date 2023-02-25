@@ -2,11 +2,10 @@
 
 namespace App\Core\Notification\Listeners;
 
-use App\Core\Event\Utilities\EventUtil;
+use App\Core\Event\Utilities\BusinessEventUtil;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Notification\Entities\NotificationTemplate;
 use App\Core\Notification\Notifications\BusinessEventNotification;
-use App\Core\Notification\Utilities\NotificationEventUtil;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Notification;
 
@@ -16,7 +15,7 @@ class NotificationSender
 
     public function handle(BusinessEvent $notificationEvent)
     {
-        $currentEvent = EventUtil::getEvent(get_class($notificationEvent));
+        $currentEvent = BusinessEventUtil::getEvent(get_class($notificationEvent));
         if (! $currentEvent) {
             return;
         }
@@ -27,12 +26,12 @@ class NotificationSender
             ->get();
 
         foreach ($notificationTemplates as $notificationTemplate) {
-            $targetUser = EventUtil::getTargetUser($notificationEvent, $currentEvent, $notificationTemplate->user_id_column);
+            $targetUser = BusinessEventUtil::getTargetUser($notificationEvent, $currentEvent, $notificationTemplate->user_id_column);
             if (! $targetUser) {
                 continue;
             }
 
-            if (! NotificationEventUtil::areRequireConditionTrue($notificationEvent, $notificationTemplate->condition)) {
+            if (! BusinessEventUtil::areRequireConditionTrue($notificationEvent, $notificationTemplate->condition)) {
                 continue;
             }
 

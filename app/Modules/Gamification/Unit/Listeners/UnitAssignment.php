@@ -3,10 +3,9 @@
 namespace App\Modules\Gamification\Unit\Listeners;
 
 use App\Core\Event\Entities\Event;
-use App\Core\Event\Utilities\EventUtil;
+use App\Core\Event\Utilities\BusinessEventUtil;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\User\Entities\User;
-use App\Modules\Gamification\Shared\Utilities\GamificationEventUtil;
 use App\Modules\Gamification\Unit\Entities\UnitAssignmentCondition;
 use App\Modules\Gamification\Unit\Entities\UserUnit;
 use App\Modules\Gamification\Unit\Enums\UserUnitType;
@@ -21,25 +20,25 @@ class UnitAssignment
 
     public function handle(BusinessEvent $gamificationEvent)
     {
-        $currentEvent = EventUtil::getEvent(get_class($gamificationEvent));
+        $currentEvent = BusinessEventUtil::getEvent(get_class($gamificationEvent));
         if (! $currentEvent) {
             return;
         }
 
-        if (GamificationEventUtil::isAntiAction($gamificationEvent)) {
+        if (BusinessEventUtil::isAntiAction($gamificationEvent)) {
             return $this->retrievingUnitFromTheUser($gamificationEvent);
         }
 
         $assignmentConditions = $this->getAssignmentConditionsForCurrentEvent($currentEvent);
 
         foreach ($assignmentConditions as $assignmentCondition) {
-            $targetUser = EventUtil::getTargetUser($gamificationEvent, $currentEvent, $assignmentCondition->user_id_column);
+            $targetUser = BusinessEventUtil::getTargetUser($gamificationEvent, $currentEvent, $assignmentCondition->user_id_column);
             if (! $targetUser) {
                 continue;
             }
 
             $roles = $assignmentCondition->unit->access_for['roles'] ?? null;
-            if (! GamificationEventUtil::UserRoleIsValid($targetUser, $roles)) {
+            if (! BusinessEventUtil::UserRoleIsValid($targetUser, $roles)) {
                 continue;
             }
 
@@ -47,7 +46,7 @@ class UnitAssignment
                 continue;
             }
 
-            if (! GamificationEventUtil::areRequireConditionTrue($gamificationEvent, $assignmentCondition->condition)) {
+            if (! BusinessEventUtil::areRequireConditionTrue($gamificationEvent, $assignmentCondition->condition)) {
                 continue;
             }
 
@@ -104,10 +103,10 @@ class UnitAssignment
 
     private function retrievingUnitFromTheUser(BusinessEvent $gamificationEvent): void
     {
-        if (! class_exists(($antiAction = GamificationEventUtil::getAntiAction($gamificationEvent)))) {
+        if (! class_exists(($antiAction = BusinessEventUtil::getAntiAction($gamificationEvent)))) {
             return;
         }
-        $antiEvent = EventUtil::getEvent($antiAction);
+        $antiEvent = BusinessEventUtil::getEvent($antiAction);
         $entityVarName = $gamificationEvent::entityVarName();
 
         UserUnit::query()
