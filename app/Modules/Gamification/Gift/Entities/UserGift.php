@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $user_id
  * @property int $gift_id
  * @property int $unlock_condition_id
+ * @property array $payload
  *
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
@@ -24,9 +25,13 @@ class UserGift extends Model
 {
     use HasFactory;
 
-    protected $table = 'gamification_user_badges';
+    protected $table = 'gamification_user_gifts';
 
     protected $guarded = ['id'];
+
+    protected $casts = [
+        'payload' => 'array',
+    ];
 
     protected static function newFactory()
     {

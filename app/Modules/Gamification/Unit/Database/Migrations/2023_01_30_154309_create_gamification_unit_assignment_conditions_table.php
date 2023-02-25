@@ -23,8 +23,8 @@ return new class extends Migration
                 ->references('id')
                 ->onDelete('cascade');
 
-            $table->string('user_id_column', 128);
-            $table->integer('count');
+            $table->string('user_id_column', 128)->nullable();
+            $table->integer('count')->nullable();
             $table->integer('priority')->nullable();
             $table->json('condition')->nullable();
 

@@ -21,20 +21,22 @@
             </div>
         </div>
 
-        <div class="col-lg-4 col-sm-6 col-12">
-            <div class="input-group">
-                <label>ستون id کاربر</label>
-                <select name="user_id_column" id="user_id_column">
-                    <option value="">انتخاب کنید</option>
-                    @isset($columns)
-                        @foreach($columns as $property)
-                            <option
-                                value="{{ $property }}" {{ isset($unitAssignmentCondition) && $property == $unitAssignmentCondition->user_id_column ? 'selected' : '' }}>{{ $property }}</option>
-                        @endforeach
-                    @endisset
-                </select>
+        @if(! isset($conditions['antiAction']))
+            <div class="col-lg-4 col-sm-6 col-12">
+                <div class="input-group">
+                    <label>اختصاص به کدام کاربر</label>
+                    <select name="user_id_column" id="user_id_column">
+                        <option value="">انتخاب کنید</option>
+                        @isset($columns)
+                            @foreach($columns as $column => $comment)
+                                <option
+                                    value="{{ $column }}" {{ isset($unitAssignmentCondition) && $column == $unitAssignmentCondition->user_id_column ? 'selected' : '' }}>{{ ! empty($comment) ? $comment : $column }}</option>
+                            @endforeach
+                        @endisset
+                    </select>
+                </div>
             </div>
-        </div>
+        @endif
 
         @if(isset($conditions))
             @foreach($conditions as $key => $condition)
@@ -62,21 +64,27 @@
                     @endif
                 </div>
             @endforeach
+            @if(isset($conditions['antiAction']))
+                <div class="col-12">
+                    <p>{{ $conditions['label'] }}</p>
+                </div>
+            @endif
         @endif
 
-        <div class="col-lg-2 col-sm-4 col-12">
-            <div class="input">
-                <input type="number" name="count" value="{{ isset($unitAssignmentCondition) ? ($unitAssignmentCondition->count ?? null) : null }}">
-                <label>تعداد</label>
+        @if(! isset($conditions['antiAction']))
+            <div class="col-lg-2 col-sm-4 col-12">
+                <div class="input">
+                    <input type="number" name="count" value="{{ isset($unitAssignmentCondition) ? ($unitAssignmentCondition->count ?? null) : null }}">
+                    <label>تعداد</label>
+                </div>
             </div>
-        </div>
-
-        <div class="col-lg-2 col-sm-4 col-12">
-            <div class="input">
-                <input type="number" name="priority" value="{{ isset($unitAssignmentCondition) ? ($unitAssignmentCondition->prority ?? null) : null }}">
-                <label>اولویت</label>
+            <div class="col-lg-2 col-sm-4 col-12">
+                <div class="input">
+                    <input type="number" name="priority" value="{{ isset($unitAssignmentCondition) ? ($unitAssignmentCondition->priority ?? null) : null }}">
+                    <label>اولویت</label>
+                </div>
             </div>
-        </div>
+        @endif
 
         <div class="col-12">
             <button type="submit" class="btn-primary px-4">ذخیره</button>

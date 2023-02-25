@@ -4,19 +4,19 @@ namespace App\Core\General\Services\Darbaan\Guard;
 
 use App\Core\General\Services\Darbaan\Exceptions\Business\CouldNotAccessProductItem;
 use App\Core\User\Entities\User;
-use Enrollment;
-use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
-use ProductItem;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Enums\SubscriptionType;
+use App\Modules\LMS\Product\Entities\ProductItem;
 
 class AccessPercentVerifier extends Verifier
 {
-    public function verify(User $user, ProductItem $item, Enrollment $enrollment): bool
+    public function verify(User $user, ProductItem $item, Subscription $subscription): bool
     {
-        if ($this->itemAccessPercent($item) > $enrollment->access_percent && $enrollment->type->is(EnrollmentType::Paid)) {
+        if ($this->itemAccessPercent($item) > $subscription->access_percent && $subscription->type == SubscriptionType::Paid) {
             throw CouldNotAccessProductItem::causeOfOutOfAccessPercentBecauseOfInstallments();
         }
 
-        return parent::verify($user, $item, $enrollment);
+        return parent::verify($user, $item, $subscription);
     }
 
     private function itemAccessPercent(ProductItem $item): int

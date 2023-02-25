@@ -2,25 +2,24 @@
 
 namespace App\Core\General\Services\Darbaan\Guard;
 
-
 use App\Core\User\Entities\User;
-use Enrollment;
-use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
-use ProductItem;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Enums\SubscriptionType;
+use App\Modules\LMS\Product\Entities\ProductItem;
 
 class EnrollmentVerifier extends Verifier
 {
-    public function verify(User $user, ProductItem $item, Enrollment $enrollment): bool
+    public function verify(User $user, ProductItem $item, Subscription $subscription): bool
     {
-        if ($this->isAuthorizedEnrollment($enrollment)) {
+        if ($this->isAuthorizedEnrollment($subscription)) {
             return true;
         }
-        return parent::verify($user, $item, $enrollment);
+        return parent::verify($user, $item, $subscription);
     }
 
-    private function isAuthorizedEnrollment(Enrollment $enrollment): bool
+    private function isAuthorizedEnrollment(Subscription $subscription): bool
     {
-        return $enrollment->type->is(EnrollmentType::Free) ||
-            $enrollment->type->is(EnrollmentType::Gift);
+        return $subscription->type == SubscriptionType::Free ||
+            $subscription->type == SubscriptionType::Gift;
     }
 }
