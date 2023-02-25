@@ -103,17 +103,17 @@
                     <label for="content_mail">محتوای ایمیل</label>
                     <textarea name="content_mail" id="content_mail">{!! $notificationMessage->content_mail ?? '' !!}</textarea>
                 </div>
-                <div class="col-12 sms {{ isset($notificationMessage) && in_array('sms', $notificationTemplate->channels) ? '' : 'd-none' }}">
+                <div class="col-12 sms {{ isset($notificationMessage) && in_array('sms', $notificationMessage->channels) ? '' : 'd-none' }}">
                     <label for="content_sms">محتوای اس ام اس</label>
-                    <textarea name="content_sms" id="content_sms">{!! $notificationTemplate->content_sms ?? '' !!}</textarea>
+                    <textarea name="content_sms" id="content_sms">{!! $notificationMessage->content_sms ?? '' !!}</textarea>
                 </div>
-                <div class="col-12 telegram {{ isset($notificationTemplate) && in_array('telegram', $notificationTemplate->channels) ? '' : 'd-none' }}">
+                <div class="col-12 telegram {{ isset($notificationMessage) && in_array('telegram', $notificationMessage->channels) ? '' : 'd-none' }}">
                     <label for="content_telegram">محتوای پیغام تلگرام</label>
-                    <textarea name="content_telegram" id="content_telegram">{!! $notificationTemplate->content_telegram ?? '' !!}</textarea>
+                    <textarea name="content_telegram" id="content_telegram">{!! $notificationMessage->content_telegram ?? '' !!}</textarea>
                 </div>
                 <div class="col-lg-10 col-sm-8 col-12">
                     <label>
-                        <input class="switch" {{ isset($notificationTemplate) && $notificationTemplate->is_active ? 'checked' : '' }} type="checkbox" name="is_active">
+                        <input class="switch" {{ isset($notificationMessage) && $notificationMessage->is_active ? 'checked' : '' }} type="checkbox" name="is_active">
                         وضعیت فعال / غیرفعال باشد
                     </label>
                 </div>
