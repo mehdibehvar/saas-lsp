@@ -49,10 +49,10 @@
     }
     .boc-input > label.hasval {
         top: 0 !important;
-        padding: 0 var(--gutter) 0 var(--gutter) !important;
+        padding: 0 var(--base-gutter) 0 var(--base-gutter) !important;
     }
     .boc-input > label.hasval + input {
-        padding: 30px var(--gutter) 4px var(--gutter) !important;
+        padding: 30px var(--base-gutter) 4px var(--base-gutter) !important;
         height: fit-content !important;
     }
 }
@@ -79,13 +79,13 @@
 .boc-edit-form {
     height: fit-content !important;
     box-shadow: rgba(0,0,0,.2) 0 0 6px,rgba(0,0,0,.19) 0 0 20px !important;
-    border-radius: var(--radius) !important;
-    right: calc(var(--gutter) * 1.5) !important;
-    top: calc(var(--gutter) * 1.5) !important;
+    border-radius: var(--base-radius) !important;
+    right: calc(var(--base-gutter) * 1.5) !important;
+    top: calc(var(--base-gutter) * 1.5) !important;
 }
 .boc-edit-form-header {
     background-color: var(--primary) !important;
-    border-radius: var(--radius) !important;
+    border-radius: var(--base-radius) !important;
     height: 100px !important;
 }
 .boc-img-button {

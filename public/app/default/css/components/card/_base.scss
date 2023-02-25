@@ -8,19 +8,19 @@
     background: white;
     border-radius: 4px;
     width: 100%;
-    padding: 0 0 calc(var(--gutter) * 1.5);
-    gap: calc(var(--gutter) * 1.5);
+    padding: 0 0 calc(var(--base-gutter) * 1.5);
+    gap: calc(var(--base-gutter) * 1.5);
 
     > * {
         width: 100%;
-        padding: 0 calc(var(--gutter) * 1.5);
+        padding: 0 calc(var(--base-gutter) * 1.5);
         @include typography('', '');
-        gap: calc(var(--gutter) * .75);
+        gap: calc(var(--base-gutter) * .75);
     }
 
     > .header {
-        padding-top: calc(var(--gutter) * .75);
-        padding-bottom: calc(var(--gutter) * .75);
+        padding-top: calc(var(--base-gutter) * .75);
+        padding-bottom: calc(var(--base-gutter) * .75);
         background: var(--secondary-3);
         border-radius: 4px 4px 0 0;
 
@@ -55,7 +55,7 @@
     }
 
     > .footer {
-        margin-top: calc(var(--gutter) * .75);
+        margin-top: calc(var(--base-gutter) * .75);
     }
 
     &-course {
@@ -151,7 +151,7 @@
         display: -webkit-flex;
         display: flex;
         align-items: center;
-        border-bottom: solid 1px var(--secondary-5);
+        border-bottom: solid 1px var(--card-info-border-bottom);
 
         .item {
             width: fit-content;
@@ -164,9 +164,8 @@
             position: relative;
             height: 100%;
             overflow: hidden;
-            --bg-active: var(--primary-15);
-            --color-active: var(--primary);
-            --bg-hover: var(--secondary-3);
+            --color-active: var(--card-info-color-active);
+            --bg-hover: var(--card-info-bg-hover);
             z-index: 2;
 
             &:before {
@@ -293,7 +292,7 @@
             }
 
             .item {
-                border-radius: calc(var(--radius) * .75);
+                border-radius: calc(var(--base-radius) * .75);
                 background: white;
 
                 &:before {
@@ -350,33 +349,33 @@
             position: absolute;
             font-size: 160px;
             font-weight: 600;
-            padding-top: calc(var(--gutter) * 3);
-            left: calc(var(--gutter) * 3);
-            bottom: calc(var(--gutter) * 3);
+            padding-top: calc(var(--base-gutter) * 3);
+            left: calc(var(--base-gutter) * 3);
+            bottom: calc(var(--base-gutter) * 3);
             direction: ltr;
             --opacity: .025;
             color: var(--theme);
         }
         &.purple{
-            --bg: 158, 120, 255;
+            --bg: var(--card-text-pattern-purple-bg);
         }
         &.primary{
             //--bg: rgb(104, 180, 246);
-            --bg: 104, 180, 246;
+            --bg: var(--card-text-pattern-primary-bg);
         }
         &.warning{
-            --bg: 236, 182, 105;
+            --bg: var(--card-text-pattern-warning-bg);
         }
         &.success{
-            --bg: 127, 203, 89;
+            --bg: var(--card-text-pattern-success-bg);
         }
     }
     &-form {
         display: -webkit-flex;
         display: flex;
         flex-direction: column;
-        gap: calc(var(--gutter) / 2);
-        padding: calc(var(--gutter) / 1.5) calc(var(--gutter) * 1.5);
+        gap: calc(var(--base-gutter) / 2);
+        padding: calc(var(--base-gutter) / 1.5) calc(var(--base-gutter) * 1.5);
         border-bottom: solid 1px var(--secondary-10);
         > * {
             width: 100%;
@@ -394,16 +393,16 @@
         > label{
             > .title {
                 min-width: fit-content;
-                padding-left: calc(var(--gutter) * 4);
+                padding-left: calc(var(--base-gutter) * 4);
             }
         }
 
         > .content {
-            padding-bottom: calc(var(--gutter) / 1.5);
+            padding-bottom: calc(var(--base-gutter) / 1.5);
             display: -webkit-flex;
             display: flex;
             flex-direction: column;
-            gap: calc(var(--gutter) / 1.5);
+            gap: calc(var(--base-gutter) / 1.5);
         }
     }
 }
@@ -422,20 +421,18 @@
 }
 
 .list-row {
-    background: white;
+    background: var(--section-bg);
     width: 100%;
     position: relative;
     display: -webkit-flex;
     display: flex;
     flex-direction: column;
     border-top: solid 1px var(--secondary-5);
-    --scrollable-over: rgba(255, 255, 255, 1);
     @at-root :not(.list-row ~ .list-row).list-row {
         border-top: none;
     }
     &:hover, &.active {
-        background: var(--primary-3);
-        --scrollable-over: rgba(247, 251, 255, 1);
+        background: var(--list-row-bg-hover-active);
     }
     > .content, > .footer {
         width: 100%;
@@ -445,9 +442,9 @@
         align-items: center;
     }
     > .content {
-        padding: var(--gutter) calc(var(--gutter) * 1.5);
+        padding: var(--base-gutter) calc(var(--base-gutter) * 1.5);
         line-height: normal;
-        gap: var(--gutter) 0;
+        gap: var(--base-gutter) 0;
 
         .scrollable {
             display: -webkit-flex;
@@ -473,12 +470,12 @@
 
             .info {
                 margin-right: 0;
-                margin-left: var(--gutter);
+                margin-left: var(--base-gutter);
             }
         }
 
         .scrollable + * {
-            margin-right: calc(var(--gutter) * 2) !important;
+            margin-right: calc(var(--base-gutter) * 2) !important;
         }
 
         > img, .scrollable > img, > .icon, .scrollable > .icon {
@@ -519,7 +516,7 @@
             flex-direction: column;
             gap: 2px;
             width: min(180px);
-            margin-left: calc(var(--gutter) * 2);
+            margin-left: calc(var(--base-gutter) * 2);
 
             &.xs {
                 min-width: 60px;
@@ -559,13 +556,14 @@
         .row-icon {
             position: relative;
             overflow: unset;
-            --bg: transparent;
-            --border: transparent;
-            --bg-hover: transparent;
-            --border-hover: transparent;
-            --color-hover: var(--primary);
-            --bg-focus: transparent;
-            --border-focus: transparent;
+            --btn-color: var(--list-row-row-icon-color);
+            --btn-bg: transparent;
+            --btn-border: transparent;
+            --btn-bg-hover: transparent;
+            --btn-border-hover: transparent;
+            --btn-color-hover: var(--list-row-row-icon-color-hover);
+            --btn-bg-focus: transparent;
+            --btn-border-focus: transparent;
 
             .badge {
                 background: var(--secondary-40);
@@ -582,10 +580,10 @@
 
         .separator {
             font-size: 26px;
-            margin-left: calc(var(--gutter) * 1.5);
-            padding-left: calc(var(--gutter) * .75);
-            color: var(--secondary-50);
-            border-left: 3px dotted var(--secondary-15);
+            margin-left: calc(var(--base-gutter) * 1.5);
+            padding-left: calc(var(--base-gutter) * .75);
+            color: var(--list-row-separator-icon-color);
+            border-left: 3px dotted var(--list-row-separator-color);
             height: 24px;
             &.text{
                 &:before{
@@ -608,7 +606,7 @@
             align-items: center;
             -webkit-align-items: center;
             gap: 4px;
-            margin-right: var(--gutter);
+            margin-right: var(--base-gutter);
 
             &.resolved {
                 background: var(--success-10);
@@ -681,7 +679,7 @@
         }
 
         .subtitle, .microtitle {
-            color: var(--secondary-70);
+            opacity: .7;
             @include typography('fw', '');
         }
 
@@ -714,7 +712,7 @@
     > .footer {
         display: none;
         gap: 12px;
-        padding: 0 calc(var(--gutter) * 1.5) calc(var(--gutter) * 1.5);
+        padding: 0 calc(var(--base-gutter) * 1.5) calc(var(--base-gutter) * 1.5);
 
         &.active {
             display: -webkit-flex;
@@ -731,10 +729,10 @@
         .card-inline {
             width: 100%;
             flex-wrap: wrap;
-            padding: calc(var(--gutter) * 1.5) 0 0;
+            padding: calc(var(--base-gutter) * 1.5) 0 0;
 
             &:not(.row) {
-                gap: calc(var(--gutter) * 1.5);
+                gap: calc(var(--base-gutter) * 1.5);
             }
 
             .card-title {
@@ -759,7 +757,7 @@
                 @include typography('fw', '350');
                 color: var(--secondary-70);
                 width: 100%;
-                padding: calc(var(--gutter) / 2) 0;
+                padding: calc(var(--base-gutter) / 2) 0;
             }
 
             &.padding-0 {
@@ -774,7 +772,7 @@
 
             &.white{
                 background: white;
-                padding: calc(var(--gutter) * 1.5);
+                padding: calc(var(--base-gutter) * 1.5);
             }
         }
     }
@@ -825,7 +823,6 @@
 
         &:nth-of-type(odd) {
             background: var(--primary-3);
-            --scrollable-over: rgba(247, 251, 255, 1);
         }
     }
     &.timeline {
@@ -897,9 +894,9 @@
     }
     .sticky-note{
         background: #ffd978;
-        margin-left: calc(var(--gutter) * 2);
-        width: calc(var(--gutter) * 4);
-        height: calc(var(--gutter) * 4);
+        margin-left: calc(var(--base-gutter) * 2);
+        width: calc(var(--base-gutter) * 4);
+        height: calc(var(--base-gutter) * 4);
         display: -webkit-flex;
         display: flex;
         align-items: center;
@@ -907,7 +904,7 @@
         flex-direction: column;
         box-shadow: 2px 2px 2px rgba(0,0,0,.17), 2px 2px 4px rgba(0,0,0,.1);
         position: relative;
-        padding-top: calc(var(--gutter) * .5);
+        padding-top: calc(var(--base-gutter) * .5);
         transform: rotate(5deg);
         &:before, &:after{
             position: absolute;
@@ -920,11 +917,11 @@
         }
         &:before{
             top: 0;
-            border-width: calc(var(--gutter) * 1.5) calc(var(--gutter) * 1.5) 0 0;
+            border-width: calc(var(--base-gutter) * 1.5) calc(var(--base-gutter) * 1.5) 0 0;
         }
         &:after{
             bottom: -10px;
-            border-width: 10px calc(var(--gutter) * 4) 0 0;
+            border-width: 10px calc(var(--base-gutter) * 4) 0 0;
             filter: blur(3px);
         }
         .title{
@@ -978,16 +975,16 @@
     }
     &.sm{
         > .content {
-            padding: calc(var(--gutter) / 2 ) var(--gutter);
+            padding: calc(var(--base-gutter) / 2 ) var(--base-gutter);
         }
     }
 }
 
 .list-row-simple {
-    background: var(--secondary-3);
-    padding: calc(var(--gutter) * 2);
-    margin: 0 calc(var(--gutter) * 1.5);
-    border-radius: calc(var(--radius) / 2);
+    background: var(--list-row-simple-bg);
+    padding: calc(var(--base-gutter) * 2);
+    margin: 0 calc(var(--base-gutter) * 1.5);
+    border-radius: calc(var(--base-radius) / 2);
 
     &.collapse {
         &:not(.collapsed) {

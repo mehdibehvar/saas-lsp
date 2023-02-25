@@ -91,19 +91,19 @@
         line-height: 24px;
         font-weight: 600;
         background: var(--theme) !important;
-        padding: calc(var(--gutter) / 2) calc(var(--gutter) * 1.25);
-        margin-right: calc(var(--gutter) * -1);
+        padding: calc(var(--base-gutter) / 2) calc(var(--base-gutter) * 1.25);
+        margin-right: calc(var(--base-gutter) * -1);
         position: relative;
         display: -webkit-inline-flex;
         display: inline-flex;
         align-items: center;
-        gap: calc(var(--gutter) / 2);
+        gap: calc(var(--base-gutter) / 2);
 
         i {
             position: relative;
-            font-size: var(--gutter);
-            width: calc(var(--gutter) * 1.25);
-            height: calc(var(--gutter) * 1.25);
+            font-size: var(--base-gutter);
+            width: calc(var(--base-gutter) * 1.25);
+            height: calc(var(--base-gutter) * 1.25);
             color: var(--secondary-60);
             background: white;
             border-radius: 50%;
@@ -111,7 +111,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            left: calc((var(--gutter) * 1.875) / 2 * -1);
+            left: calc((var(--base-gutter) * 1.875) / 2 * -1);
             z-index: 1050;
         }
         &.dropdown{
@@ -120,7 +120,7 @@
                 display: -webkit-flex !important;
                 display: flex !important;
                 background: transparent;
-                left: calc(var(--gutter) / 2 * -1);
+                left: calc(var(--base-gutter) / 2 * -1);
                 top: 2px;
                 color: var(--secondary-70);
                 &.first{
@@ -165,7 +165,7 @@
         gap: 4px;
 
         .add {
-            margin-top: var(--gutter);
+            margin-top: var(--base-gutter);
             justify-content: center;
             background: white !important;
             border: solid 1px var(--success) !important;
@@ -186,8 +186,8 @@
         }
 
         > * {
-            padding: calc(var(--gutter) * .75) calc(var(--gutter) * 1.25);
-            gap: var(--gutter);
+            padding: calc(var(--base-gutter) * .75) calc(var(--base-gutter) * 1.25);
+            gap: var(--base-gutter);
             margin-right: 0;
             &:first-of-type{
                 margin-top: 0 !important;
@@ -195,7 +195,7 @@
         }
 
         i {
-            font-size: calc(var(--gutter) * 1.25);
+            font-size: calc(var(--base-gutter) * 1.25);
             color: var(--secondary);
             background: transparent;
             left: inherit;
