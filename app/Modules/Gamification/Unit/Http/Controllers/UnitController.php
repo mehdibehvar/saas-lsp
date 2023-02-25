@@ -79,6 +79,4 @@ class UnitController extends Controller
 
         return JsonResponse::success('واحد مورد نظر با موفقیت حذف شد.', ['backUrl' => route('gamification.unit.list')]);
     }
-
-
 }

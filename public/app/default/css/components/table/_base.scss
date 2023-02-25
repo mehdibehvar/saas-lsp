@@ -197,6 +197,20 @@ table {
             }
         }
     }
+
+    &.hover-focus{
+
+        tbody{
+            &:hover{
+                > * {
+                    opacity: .2;
+                    &:hover{
+                        opacity: 1;
+                    }
+                }
+            }
+        }
+    }
 }
 .table-responsive-all{
     overflow-x: auto;

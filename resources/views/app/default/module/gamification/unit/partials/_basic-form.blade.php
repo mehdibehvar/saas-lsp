@@ -15,21 +15,21 @@
                     </div>
                 </div>
                 <div class="col-lg-4 col-12">
-                    <div class="input">
-                        <input type="text" name="name_fa" value="{{ $unit->name_fa ?? '' }}">
+                    <div class="input-group">
                         <label>نام فارسی</label>
+                        <input type="text" name="name_fa" value="{{ $unit->name_fa ?? '' }}">
                     </div>
                 </div>
                 <div class="col-lg-4 col-12">
-                    <div class="input">
-                        <input type="text" name="name_en" value="{{ $unit->name_en ?? '' }}">
+                    <div class="input-group">
                         <label>نام انگلیسی</label>
+                        <input type="text" name="name_en" value="{{ $unit->name_en ?? '' }}">
                     </div>
                 </div>
                 <div class="col-lg-4 col-12">
-                    <div class="input">
-                        <input type="text" name="payload[title]" value="{{ $unit->payload['title'] ?? '' }}">
-                        <label>عنوان</label>
+                    <div class="input-group">
+                        <label>ارزش واحد (تومان)</label>
+                        <input type="number" name="price" value="{{ $unit->price ?? '' }}">
                     </div>
                 </div>
                 <div class="col-lg-4 col-12">
@@ -63,9 +63,9 @@
                     </div>
                 </div>
                 <div class="col-lg-6 col-12">
-                    <div class="input">
-                        <input type="number" name="price" value="{{ $unit->price ?? '' }}">
-                        <label>ارزش واحد (تومان)</label>
+                    <div class="input-group">
+                        <label>عنوان</label>
+                        <input type="text" name="payload[title]" value="{{ $unit->payload['title'] ?? '' }}">
                     </div>
                 </div>
                 <div class="col-lg-6 col-12">

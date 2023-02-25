@@ -1,5 +1,10 @@
 @extends('app.default.layout.base')
 @section('title', 'ویرایش فایل '.$attachment->title)
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', [route('core.file.manager.list') => 'فایل منیجر', 'ویرایش فایل '.$attachment->title])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>

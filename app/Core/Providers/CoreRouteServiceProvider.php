@@ -17,7 +17,6 @@ class CoreRouteServiceProvider extends ServiceProvider
     public function mapWebRoutes()
     {
         $routes = [
-            'Mentor/Routes/mentor.php',
             'Persona/Routes/persona.php',
             'Shortlink/Routes/shortlink.php',
             'User/Routes/user.php',
@@ -31,6 +30,7 @@ class CoreRouteServiceProvider extends ServiceProvider
             'Platform/Routes/platform.php',
             'Seo/Routes/seo.php',
             'Event/Routes/event.php',
+            'Notification/Routes/web.php',
         ];
         foreach ($routes as $route) {
             Route::middleware('web')

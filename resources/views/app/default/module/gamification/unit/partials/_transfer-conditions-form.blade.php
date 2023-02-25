@@ -18,9 +18,9 @@
                     </div>
                 </div>
                 <div class="col-lg-6 col-12">
-                    <div class="input">
-                        <input type="text" name="transfer_conditions[daily_limit]" value="{{ $unit->transfer_conditions['daily_limit'] ?? '' }}">
+                    <div class="input-group">
                         <label>محدودیت انتقال روزانه</label>
+                        <input type="text" name="transfer_conditions[daily_limit]" value="{{ $unit->transfer_conditions['daily_limit'] ?? '' }}">
                     </div>
                 </div>
                 <x-section-role-selector :selectedRoles="$unit->transfer_conditions ?? []" :inputName="'transfer_conditions'"></x-section-role-selector>

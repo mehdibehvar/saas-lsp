@@ -3,11 +3,11 @@
 namespace App\Modules\Support\Events;
 
 use App\Core\Access\Entities\Role;
-use App\Modules\Gamification\Shared\Contract\BaseGamificationEvent;
+use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Modules\Support\Entities\Reply;
 use App\Core\User\Entities\User;
 
-class TopicVerified extends BaseGamificationEvent
+class TopicVerified extends BaseBusinessEvent
 {
     public function __construct(public Reply $reply, public User $replier)
     {
@@ -23,7 +23,7 @@ class TopicVerified extends BaseGamificationEvent
         return 'reply';
     }
 
-    public static function requiredConditions(): array
+    public static function gamificationConditions(): array
     {
         return [
             'solved_in_max_minutes' => [

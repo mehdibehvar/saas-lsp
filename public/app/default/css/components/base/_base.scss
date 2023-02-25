@@ -5,7 +5,7 @@
   }
   &-base{
     overflow-x: hidden;
-    background: var(--primary-7);
+    background: var(--base-bg);
     &.sidebar-expanded{
       .dash-sidebar{
         width: 0;
@@ -40,6 +40,7 @@
       position: relative;
       padding: 8px 0;
       .icon{
+          color: var(--stickybar-item-color);
         font-size: 24px;
         height: 44px;
         width: 100%;
@@ -62,9 +63,12 @@
         }
       }
       &:hover{
-        .icon:after{
-          background-color: var(--stickybar-item-hover);
-          transform: scale(1);
+        .icon {
+            color: var(--stickybar-item-color-hover);
+            &:after {
+                background-color: var(--stickybar-item-bg-hover);
+                transform: scale(1);
+            }
         }
       }
     }
@@ -75,9 +79,12 @@
     .sidebar-toggle {
       font-size: 28px;
       z-index: 2024;
-      &:hover{
-        background: var(--primary-2);
-      }
+        --btn-color: var(--stickybar-item-color);
+        --btn-color-hover: var(--stickybar-item-color-hover);
+        --btn-bg-hover: var(--stickybar-item-bg-hover);
+        --btn-border-hover: var(--stickybar-item-bg-hover);
+        --btn-bg-focus: var(--stickybar-item-bg-hover);
+        --btn-border-focus: var(--stickybar-item-bg-hover);
     }
   }
   &-screen{
@@ -88,17 +95,16 @@
     min-width: 0;
   }
   &-navbar{
-    background: var(--primary-7);
     width: 100%;
     height: var(--navbar-height);
-    padding: 0 var(--gutter);
+    padding: 0 var(--base-gutter);
     align-items: center;
     z-index: 1024;
     .breadcrumb{
       flex-grow: 1;
       flex-wrap: inherit;
       margin-left: 24px;
-      padding-right: var(--gutter);
+      padding-right: var(--base-gutter);
       position: relative;
       overflow-x: scroll;
       -ms-overflow-style: none;
@@ -115,10 +121,10 @@
   }
   &-navbar, &-sidebar{
     .btn-circle{
-      --bg: transparent;
-      --bg-hover: white;
-      --border: transparent;
-      --border-hover: white;
+      --btn-bg: transparent;
+      --btn-bg-hover: white;
+      --btn-border: transparent;
+      --btn-border-hover: white;
     }
   }
   &-sidebar{
@@ -139,6 +145,30 @@
         overflow: hidden;
       }
     }
+      .accordion {
+          &.expanded{
+              .label{
+                  color: var(--sidebar-accordion-label-color-hover);
+              }
+          }
+          .label {
+              color: var(--sidebar-accordion-label-color);
+
+              &:hover {
+                  color: var(--sidebar-accordion-label-color-hover);
+              }
+          }
+          > :not(.label) {
+              color: var(--sidebar-accordion-links-color);
+              border-radius: var(--sidebar-accordion-links-radius);
+              &:hover{
+                  background: var(--sidebar-accordion-links-bg-hover);
+                  .icon{
+                      color: var(--sidebar-accordion-links-hover-icon-color);
+                  }
+              }
+          }
+      }
   }
   &-sidebar,&-sitckybar{
     overflow-y: scroll;
@@ -154,40 +184,40 @@
     flex: 1 1 auto;
     width: 1%;
     min-width: 0;
-    gap: var(--gutter);
-    padding: 0 var(--gutter) var(--gutter);
+    gap: var(--base-gutter);
+    padding: 0 var(--base-gutter) var(--base-gutter);
     > section{
       flex: 1 1 auto;
       min-width: 0;
-      min-height: calc(100% - (var(--gutter) / 2));
+      min-height: calc(100% - (var(--base-gutter) / 2));
       height: fit-content;
     }
     section{
-      background: white;
-      border-radius: var(--radius);
+      background: var(--section-bg);
+      border-radius: var(--base-radius);
       flex-direction: column;
-      gap: var(--gutter);
+      gap: var(--base-gutter);
       &.no-header > * {
-        border-radius: var(--radius) !important;
+        border-radius: var(--base-radius) !important;
         margin-top: 0 !important;
       }
       > .header, > .content{
         position: relative;
       }
       > .header{
-        border-radius: var(--radius) var(--radius) 0 0;
-        padding: calc(var(--gutter) * 1.25) var(--gutter) 0;
+        border-radius: var(--base-radius) var(--base-radius) 0 0;
+        padding: calc(var(--base-gutter) * 1.25) var(--base-gutter) 0;
         margin-right: 0;
         margin-left: 0;
         position: sticky;
         top: var(--navbar-height);
-        background: white;
+        background: var(--section-bg);
         display: -webkit-flex;
         display: flex;
         align-items: center;
         z-index: 100;
         &:not(.row){
-          padding: calc(var(--gutter)*1.5) calc(var(--gutter)*1.5) 0;
+          padding: calc(var(--base-gutter)*1.5) calc(var(--base-gutter)*1.5) 0;
         }
         .search-box{
           overflow: hidden;
@@ -220,9 +250,10 @@
         .separator{
           width: 1px;
           height: 20px;
-          background: var(--secondary-15);
+          background: var(--base-color);
           margin: 0 10px;
           display: inline-block;
+            opacity: .15;
         }
         .search{
           .close{
@@ -231,42 +262,42 @@
         }
       }
       > .content{
-        background: white;
+        background: var(--section-bg);
         flex-grow: 1;
-        margin: calc(var(--gutter) * 1.5 * -1) 0 0 0;
+        margin: calc(var(--base-gutter) * 1.5 * -1) 0 0 0;
         display: -webkit-flex;
         display: flex;
         flex-direction: column;
-        padding: calc(var(--gutter) * 1.5) 0;
-        border-radius: 0 0 var(--radius) var(--radius);
+        padding: calc(var(--base-gutter) * 1.5) 0;
+        border-radius: 0 0 var(--base-radius) var(--base-radius);
         --overlay: white;
         .sticky-header{
           position: sticky;
           top: 0;
-          background: white;
+          background: var(--section-bg);
         }
       }
       &.padding,.padding{
-        padding: calc(var(--gutter) * 1.5) !important;
+        padding: calc(var(--base-gutter) * 1.5) !important;
         &-x{
-          padding-right: calc(var(--gutter) * 1.5) !important;
-          padding-left: calc(var(--gutter) * 1.5) !important;
+          padding-right: calc(var(--base-gutter) * 1.5) !important;
+          padding-left: calc(var(--base-gutter) * 1.5) !important;
         }
         &-s{
-          padding-left: calc(var(--gutter) * 1.5) !important;
+          padding-left: calc(var(--base-gutter) * 1.5) !important;
         }
         &-e{
-          padding-right: calc(var(--gutter) * 1.5) !important;
+          padding-right: calc(var(--base-gutter) * 1.5) !important;
         }
         &-y{
-          padding-top: calc(var(--gutter) * 1.5) !important;
-          padding-bottom: calc(var(--gutter) * 1.5) !important;
+          padding-top: calc(var(--base-gutter) * 1.5) !important;
+          padding-bottom: calc(var(--base-gutter) * 1.5) !important;
         }
         &-top{
-          padding-top: calc(var(--gutter) * 1.5) !important;
+          padding-top: calc(var(--base-gutter) * 1.5) !important;
         }
         &-bottom{
-          padding-bottom: calc(var(--gutter) * 1.5) !important;
+          padding-bottom: calc(var(--base-gutter) * 1.5) !important;
         }
       }
       &.lg{
@@ -284,10 +315,10 @@
       &.sm,&.md{
         section{
           > .header{
-            padding: calc(var(--gutter) * .75) calc(var(--gutter) * 1.5) 0 calc(var(--gutter) * .75);
+            padding: calc(var(--base-gutter) * .75) calc(var(--base-gutter) * 1.5) 0 calc(var(--base-gutter) * .75);
           }
           > .content{
-            padding: calc(var(--gutter) * 1.5) 0 calc(var(--gutter) * .75) 0;
+            padding: calc(var(--base-gutter) * 1.5) 0 calc(var(--base-gutter) * .75) 0;
             &:before,&:after{
               display: none;
             }
@@ -309,7 +340,7 @@
           border-radius: 0;
         }
         section{
-          border-radius: var(--radius);
+          border-radius: var(--base-radius);
           width: 100%;
         }
       }
@@ -330,7 +361,7 @@
             }
             &-content{
               padding-bottom: 0 !important;
-              padding-top: var(--gutter) !important;
+              padding-top: var(--base-gutter) !important;
               > * {
                 display: none;
               }
@@ -345,7 +376,7 @@
   }
   &-side{
     flex-direction: column;
-    background: white;
+    background: var(--section-bg);
     -moz-box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 2px 6px 2px rgba(60, 64, 67, 0.15);
     box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 2px 6px 2px rgba(60, 64, 67, 0.15);
     position: absolute;
@@ -373,7 +404,7 @@
       flex-wrap: wrap;
       gap: 8px;
       padding: 12px 24px;
-      background: var(--secondary-3);
+      background: var(--section-bg);
       > .icon{
         font-size: 28px;
       }
@@ -425,7 +456,7 @@
       > .header{
         border-radius: 4px;
         cursor: pointer;
-        background: white;
+        background: var(--section-bg);
         -moz-box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 2px 6px 2px rgba(60, 64, 67, 0.15);
         box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 2px 6px 2px rgba(60, 64, 67, 0.15);
         position: absolute;
@@ -473,25 +504,25 @@
   margin-right: -40px !important;
 }
 .row{
-  --bs-gutter-x: var(--gutter) !important;
-  gap: var(--gutter) 0 !important;
+  --bs-gutter-x: var(--base-gutter) !important;
+  gap: var(--base-gutter) 0 !important;
 }
 .row-lg{
-  --bs-gutter-x: calc(var(--gutter) * 2) !important;
-  gap: calc(var(--gutter) * 2) 0 !important;
-  margin-top: calc(var(--gutter) * 2);
-  margin-bottom: calc(var(--gutter) * 2);
+  --bs-gutter-x: calc(var(--base-gutter) * 2) !important;
+  gap: calc(var(--base-gutter) * 2) 0 !important;
+  margin-top: calc(var(--base-gutter) * 2);
+  margin-bottom: calc(var(--base-gutter) * 2);
 }
 .row-fix{
   position: relative;
-  right: calc(var(--gutter) / 2 * -1);
-  width: calc(100% + var(--gutter));
-  gap: var(--gutter) 0 !important;
+  right: calc(var(--base-gutter) / 2 * -1);
+  width: calc(100% + var(--base-gutter));
+  gap: var(--base-gutter) 0 !important;
   margin-right: 0;
   margin-left: 0;
   align-items: stretch !important;
   > * {
-    --bs-gutter-x: var(--gutter);
+    --bs-gutter-x: var(--base-gutter);
     > * {
       width: 100% !important;
       min-width: 100% !important;

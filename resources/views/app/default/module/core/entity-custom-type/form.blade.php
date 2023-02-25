@@ -1,5 +1,11 @@
 @extends('app.default.layout.base')
-@section('title', request()->routeIs('core.entityCustomTypes.edit') ? 'ویرایش تایپ' : 'افزودن تایپ')
+@php($title = request()->routeIs('core.entityCustomTypes.edit') ? 'ویرایش' : 'افزودن')
+@section('title', $title)
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', [route('core.entityCustomTypes.list', ['et' => request('et')]) => 'تایپ‌های اختصاصی', $title])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>

@@ -42,6 +42,7 @@ class Gift extends Model
         'gift_type' => GiftType::class,
         'access_mode' => GiftAccessMode::class,
         'is_active' => 'boolean',
+        'gift_meta' => 'array',
     ];
 
     protected static function newFactory()

@@ -9,9 +9,6 @@ class UnitValidator extends EntityValidator
 {
     public function rules(): array
     {
-        $unit = request()->route('unit');
-        $is_image_required = ! $unit || ! $unit->exists;
-
         return [
             'name_fa' => 'required|string|max:512',
             'name_en' => 'required|string|max:256',
@@ -20,12 +17,12 @@ class UnitValidator extends EntityValidator
             'is_cashable' => 'required|in:0,1',
             'is_active' => 'nullable|in:on',
             'price' => 'required|numeric',
-            'icon_image' => $is_image_required ? 'required' : 'nullable',
-            'icon_code' => 'required|string',
+            'icon_image' => 'nullable',
+            'icon_code' => 'nullable|string',
             // payload properties
             'payload' => 'required|array',
             'payload.title' => 'required|string|max:512',
-            'payload.description' => 'required|string|max:4096',
+            'payload.description' => 'nullable|string|max:4096',
             // roles
             'access_for' => 'required|array',
             'access_for.roles.*' => 'string|exists:user_roles,name_en',

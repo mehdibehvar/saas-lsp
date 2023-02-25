@@ -2,11 +2,11 @@
 
 namespace App\Modules\Support\Events;
 
+use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
-use App\Modules\Gamification\Shared\Contract\BaseGamificationEvent;
 use App\Modules\Support\Entities\Reply;
 
-class ReplyDeleted extends BaseGamificationEvent
+class ReplyDeleted extends BaseBusinessEvent
 {
     public function __construct(public Reply $topic, public User $user)
     {
@@ -22,8 +22,11 @@ class ReplyDeleted extends BaseGamificationEvent
         return 'reply';
     }
 
-    public static function requiredConditions(): array
+    public static function gamificationConditions(): array
     {
-        return ['antiAction' => ReplyCreated::class];
+        return [
+            'antiAction' => ReplyCreated::class,
+            'label' => 'در صورت حذف پاسخ تاپیک واحدهای اختصاص داده شده مرتبط حذف خواهند شد.',
+        ];
     }
 }

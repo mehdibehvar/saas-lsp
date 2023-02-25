@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\QC\Validators\Review;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
 
 class CreateNewReviewValidator extends EntityValidator
 {
@@ -11,7 +11,7 @@ class CreateNewReviewValidator extends EntityValidator
     {
         return [
             'user_id' => 'required|exists:users,id',
-            'product_id' => 'required|exists:products,id',
+            'product_id' => 'required|exists:lms_products,id',
             'comment' => 'nullable|string|min:20',
             'rate' => 'required|numeric',
             'audio_url' => 'nullable|url',
@@ -21,7 +21,7 @@ class CreateNewReviewValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        if (!Enrollment::exists($this->requestData['user_id'][0], $this->requestData['product_id'][0])) {
+        if (!Subscription::exists($this->requestData['user_id'][0], $this->requestData['product_id'][0])) {
             $this->setError('این کاربر در دوره ثبت نام نیست');
 
             return true;

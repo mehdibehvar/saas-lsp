@@ -1,0 +1,36 @@
+.p-dialog-mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    z-index: 2025;
+    overflow-x: hidden;
+    overflow-y: auto;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,.85);
+    padding: 32px 0;
+    .p-dialog{
+        max-width: 90%;
+        overflow-x: hidden;
+        overflow-y: auto;
+        max-height: 100%;
+    }
+    .vue-dialog-fix-padding{
+        .p-dialog-content{
+            padding: 0;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+    }
+}
+.p-component {
+    font-family: var(--base-font-family) !important;
+    font-size: inherit;
+    font-weight: inherit;
+}

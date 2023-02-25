@@ -226,13 +226,15 @@ $(document).ready(function ($) {
     });
 
     $(document).on('click', '[data-jsc=checked-all]', function (e) {
-        let _this = $(this);
+        let _this = $(this),
+            target = _this.parent().parent().parent().find('input[type=checkbox]');
 
         if (this.checked == true) {
-            _this.parent().parent().parent().find('input[type=checkbox]').prop('checked', true);
+            target.prop('checked', true);
         } else {
-            _this.parent().parent().parent().find('input[type=checkbox]').prop('checked', false);
+            target.prop('checked', false);
         }
+        target.trigger('change')
     });
 });
 

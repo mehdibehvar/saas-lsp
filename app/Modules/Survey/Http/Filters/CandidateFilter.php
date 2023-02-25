@@ -43,7 +43,7 @@ class CandidateFilter extends EntityFilter
         return $this;
     }
 
-    public function orderBy(string $column, string $order = 'asc'): static
+    public function orderBy($column, $order = 'asc'): static
     {
         $this->query->orderBy($column, $order);
         return $this;

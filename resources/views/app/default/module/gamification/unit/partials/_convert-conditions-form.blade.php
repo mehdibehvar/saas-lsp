@@ -18,9 +18,9 @@
                     </div>
                 </div>
                 <div class="col-lg-6 col-12">
-                    <div class="input">
-                        <input type="text" name="convert_conditions[daily_limit]" value="{{ $unit->convert_conditions['daily_limit'] ?? '' }}">
+                    <div class="input-group">
                         <label>محدودیت برداشت روزانه</label>
+                        <input type="text" name="convert_conditions[daily_limit]" value="{{ $unit->convert_conditions['daily_limit'] ?? '' }}">
                     </div>
                 </div>
                 <div class="col-12 mt-2 mb-4">

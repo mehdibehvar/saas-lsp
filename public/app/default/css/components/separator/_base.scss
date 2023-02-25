@@ -13,12 +13,13 @@
   z-index: 1;
   font-size: 18px;
   font-weight: 700;
-  padding-bottom: calc(var(--gutter) * 1.5);
-  margin: calc(var(--gutter) * 4) 0 calc(var(--gutter) * 1.5);
+  padding-bottom: calc(var(--base-gutter) * 1.5);
+  margin: calc(var(--base-gutter) * 4) 0 calc(var(--base-gutter) * 1.5);
   height: 51px;
-  border-bottom: dashed 2px var(--primary-10);
+  border-bottom: dashed 2px var(--line-separator-border);
+    color: var(--line-separator-color);
   &.first{
-    margin-top: calc(var(--gutter) * 1.5);
+    margin-top: calc(var(--base-gutter) * 1.5);
   }
   &.empty{
     height: inherit;
@@ -28,10 +29,10 @@
     border-bottom-color: var(--primary-30);
   }
   &.mt-xl{
-    margin-top: calc(var(--gutter) * 8);
+    margin-top: calc(var(--base-gutter) * 8);
   }
   &.mt-sm{
-    margin-top: calc(var(--gutter) * 2);
+    margin-top: calc(var(--base-gutter) * 2);
   }
   &.transparent{
     padding-bottom: 0;

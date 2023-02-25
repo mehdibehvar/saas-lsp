@@ -4,7 +4,7 @@ namespace App\Modules\LMS\Product\Http\Controllers;
 
 
 use App\Core\Attachment\Enums\AttachmentType;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -26,7 +26,7 @@ class ProductItemController extends Controller
             return \App\Modules\LMS\Http\Controllers\Product\ResponseFactory::json(['success' => false,'message' => 'جلسه معتبر نیست'],403);
 
         ProductItem::find($productItemId)->remove();
-        Enrollment::updateMainItemsCount($product_item->product);
+        Subscription::updateMainItemsCount($product_item->product);
 
         return \App\Modules\LMS\Http\Controllers\Product\ResponseFactory::json([ 'success' => true, 'message' => 'جلسه حذف شد' ]);
     }

@@ -2,15 +2,15 @@
 
 namespace App\Core\User\Entities;
 
+use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Core\Access\Entities\Role;
 use App\Core\Access\Exceptions\Business\RoleApplicationException;
 use App\Core\General\Utilities\Lang;
-use App\Core\Mentor\Entities\Mentor;
 use App\Core\User\Database\Factories\UserFactory;
 use App\Core\User\Entities\Casts\UserAnswers;
+use App\Modules\LMS\QC\Entities\Note;
 use App\Modules\User\Enums\FunnelStatus;
 use Enrollment;
-use App\Modules\LMS\QC\Entities\Note;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -18,6 +18,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Laravel\Sanctum\HasApiTokens;
+use Mentor;
 use Product;
 
 /**

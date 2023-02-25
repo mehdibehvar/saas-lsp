@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Core\Notification\Providers;
+
+use App\Core\Event\Entities\Event;
+use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\Notification\Listeners\NotificationSender;
+use Illuminate\Foundation\Support\Providers\EventServiceProvider;
+use Illuminate\Support\Facades\Cache;
+
+class NotificationEventServiceProvider extends EventServiceProvider
+{
+    public function listens()
+    {
+        try {
+            $events = Cache::remember('business-events', 60 * 60 * 24 * 7, function () {
+                return Event::query()
+                    ->where('interface', '=', BusinessEvent::class)
+                    ->pluck('event')
+                    ->toArray();
+            });
+        } catch (Exception $e) {
+            $events = [];
+        }
+
+        $listen = [];
+        foreach ($events as $event) {
+            $listen[$event] = [NotificationSender::class];
+        }
+
+        return $listen;
+    }
+}

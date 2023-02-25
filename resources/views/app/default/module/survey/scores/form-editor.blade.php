@@ -11,33 +11,23 @@
                     </div>
                 </div>
             </div>
-            <form class="content padding ajax-form" method="post" action="<?= site_url('/app/product/save') ?>">
-                <div class="row justify-content-center">
-                    <div class="col-lg-8 padding-y d-flex flex-column align-items-center">
-                        <table class="item-padding lg bordered-tr hover-primary">
-                            <thead>
-                            <tr>
-                                <th>عنوان سوال</th>
-                                <th class="text-center" style="width: 150px">نمره</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr>
-                                <td class="fw-700 fs-17 bg-primary-7 text-primary">نمره گروهی برای تمامی سوالات</td>
-                                <td class="d-inline-flex bg-primary-7" style="width: 150px">
-                                    <input type="range" min="1" max="100" value="0">
-                                    <span class="fw-700 text-primary pe-3 position-relative top-pos-3">{{ PERSIAN_NUMBER(rand(1,10)) }}</span>
-                                </td>
-                            </tr>
-
-                            @for($i=1;$i<=20;$i++)
-                                @relativeInclude('partials._form-editor-item')
-                            @endfor
-                            </tbody>
-                        </table>
-                        <button class="btn-primary mt-5 px-4">ذخیره نمرات</button>
+            <form class="content ajax-form" method="post" action="<?= site_url('/app/product/save') ?>">
+                @for($i=1;$i<=20;$i++)
+                    @relativeInclude('partials._form-editor-item')
+                @endfor
+                <div class="list-row">
+                    <div class="content">
+                        <span class="title md text-primary me-auto">ثبت نمره برای تمامی سوالات</span>
+                        <div class="list-col ms">
+                            <div class="input-group primary bg-white">
+                                <span class="max-w-fit badge-primary-light">۵</span>
+                                <input type="range" min="1" max="100" value="0">
+                            </div>
+                        </div>
+                        <span class="row-icon btn-circle sm si-trash" title="حذف نمرات داده شده برای تمام سوالات"></span>
                     </div>
                 </div>
+                <button class="btn-primary ms-4 me-auto px-5" type="submit">ذخیره</button>
             </form>
         </section>
     </div>
@@ -45,4 +35,5 @@
 @section('modals')
 @endsection
 @section('footer')
+    @include('AppScript::tooltip')
 @endsection
