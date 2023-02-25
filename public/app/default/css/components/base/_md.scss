@@ -16,7 +16,7 @@
   &-content {
     &:not(.p-stable) {
       padding: 0;
-      --radius: 0;
+        --base-radius: 0;
     }
     section{
       &.drawer-section{

@@ -70,7 +70,7 @@
                             </label>
                         </div>
                         <div class="header sticky-bottom bg-white mt-auto">
-                            <button @click="isShow=false" class="btn-primary-light px-4 me-auto">انصراف</button>
+                            <button @click="isShow=false" class="btn-light-primary px-4 me-auto">انصراف</button>
                             <button @click="store()" class="btn-primary px-4">ذخیره</button>
                         </div>
                     </div>
@@ -88,7 +88,7 @@
                                         <div class="card-checked simple mb-2">
                                             <div class="header">
                                             <span class="title"><button
-                                                class="btn-circle btn-primary-light xs pt-1 m-0 ms-2">{{
+                                                class="btn-circle btn-light-primary xs pt-1 m-0 ms-2">{{
                                                     index + 1
                                                 }}</button>{{ option.title }}</span>
                                             </div>

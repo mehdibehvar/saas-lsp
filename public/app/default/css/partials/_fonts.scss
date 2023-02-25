@@ -17,11 +17,11 @@
   font-weight: 700;
 }
 body {
-  font-family: var(--font);
+  font-family: var(--base-font-family);
 }
 @supports (font-variation-settings: normal) {
   :root{
-    --font: 'iransansxv', tahoma !important;
+      --base-font-family: 'iransansxv', tahoma !important;
   }
 }
 * {

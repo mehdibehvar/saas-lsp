@@ -6,6 +6,8 @@ use App\Core\General\Services\Like\Casts\LikesLogCast;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\User\Entities\User;
+use App\Modules\OKB\Database\factories\OKBReplyFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -26,7 +28,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class OKBReply extends Model
 {
-    use HasAttachment;
+    use HasAttachment, HasFactory;
 
     protected $table = 'okb_replies';
 
@@ -35,6 +37,11 @@ class OKBReply extends Model
     protected $casts = [
         'likes_log' => LikesLogCast::class,
     ];
+
+    public static function newFactory()
+    {
+        return OKBReplyFactory::new();
+    }
 
     public static function new(OKBTopic $topic, User $replier, string $content, ?Attachment $attachment = null): OKBReply
     {

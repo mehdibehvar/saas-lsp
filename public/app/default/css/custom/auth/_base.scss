@@ -56,7 +56,7 @@
                 display: -webkit-flex;
                 display: flex;
                 justify-content: center;
-                gap: calc(var(--gutter) * .75);
+                gap: calc(var(--base-gutter) * .75);
                 &.number{
                     .input{
                         width: 56px;

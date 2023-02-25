@@ -3,7 +3,9 @@
 namespace App\Core\Persona\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Persona\Database\Factories\PersonaFactory;
 use App\Core\Persona\Entities\Casts\PersonaAnswers;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -15,7 +17,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Persona extends Model
 {
-    use HasAttachment;
+    use HasAttachment, HasFactory;
 
     protected $guarded = ['id'];
 
@@ -24,14 +26,9 @@ class Persona extends Model
         'persona_answers' => PersonaAnswers::class,
     ];
 
-    public function isActive(): bool
+    protected static function newFactory()
     {
-        return (bool) $this->is_active;
-    }
-
-    public function isInactive(): bool
-    {
-        return ! $this->is_active;
+        return PersonaFactory::new();
     }
 
     public function getRouteKeyName(): string

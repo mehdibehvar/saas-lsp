@@ -1,21 +1,8 @@
 :root {
-    --font: iransansx, tahoma !important;
+    @include design-system;
     --fs: 15px;
     --fw: 420;
     --lh: 35px;
-    --gutter: 1rem;
-    --radius: var(--gutter);
-    --navbar-height: 72px;
-    --navbar-height-md: 60px;
-    --bg: var(--primary-3);
-    --color: var(--secondary);
-    --stickybar-bg: var(--primary-15);
-    --stickybar-width: 80px;
-    --stickybar-item-hover: var(--primary-30);
-    --sidebar-bg: var(--primary-7);
-    --sidebar-width: 240px;
-    --auth-bg: var(--secondary);
-    --auth-bg-over: var(--primary);
     @include colors;
 }
 

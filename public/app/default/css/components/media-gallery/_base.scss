@@ -3,7 +3,7 @@
     display: -webkit-flex;
     display: flex;
     flex-direction: column;
-    gap: var(--gutter);
+    gap: var(--base-gutter);
 }
 .media-gallery .screen {
     position: relative; }
