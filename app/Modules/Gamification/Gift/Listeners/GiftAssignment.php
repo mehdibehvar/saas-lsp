@@ -3,6 +3,7 @@
 namespace App\Modules\Gamification\Gift\Listeners;
 
 use App\Core\Event\Entities\Event;
+use App\Core\Event\Utilities\EventUtil;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Gift\Entities\GiftUnlockCondition;
@@ -28,7 +29,7 @@ class GiftAssignment
         $unlockConditions = $this->getUnlockConditionsForCurrentEvent($currentEvent);
 
         foreach ($unlockConditions as $unlockCondition) {
-            $targetUser = GamificationEventUtil::getTargetUser($gamificationEvent, $currentEvent, $unlockCondition);
+            $targetUser = EventUtil::getTargetUser($gamificationEvent, $currentEvent, $unlockCondition->user_id_column);
             if (! $targetUser) {
                 continue;
             }
@@ -37,7 +38,7 @@ class GiftAssignment
                 continue;
             }
 
-            if (! GamificationEventUtil::areRequireConditionTrue($gamificationEvent, $unlockCondition)) {
+            if (! GamificationEventUtil::areRequireConditionTrue($gamificationEvent, $unlockCondition->condition)) {
                 continue;
             }
 

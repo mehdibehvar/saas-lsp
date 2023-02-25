@@ -8,5 +8,7 @@ interface BusinessEvent
 
     public static function entityVarName(): string;
 
-    public static function requiredConditions(): array;
+    public static function notificationConditions(): array;
+
+    public static function gamificationConditions(): array;
 }

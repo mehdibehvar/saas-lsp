@@ -33,7 +33,7 @@ class UnitAssignment
         $assignmentConditions = $this->getAssignmentConditionsForCurrentEvent($currentEvent);
 
         foreach ($assignmentConditions as $assignmentCondition) {
-            $targetUser = GamificationEventUtil::getTargetUser($gamificationEvent, $currentEvent, $assignmentCondition);
+            $targetUser = EventUtil::getTargetUser($gamificationEvent, $currentEvent, $assignmentCondition->user_id_column);
             if (! $targetUser) {
                 continue;
             }
@@ -47,7 +47,7 @@ class UnitAssignment
                 continue;
             }
 
-            if (! GamificationEventUtil::areRequireConditionTrue($gamificationEvent, $assignmentCondition)) {
+            if (! GamificationEventUtil::areRequireConditionTrue($gamificationEvent, $assignmentCondition->condition)) {
                 continue;
             }
 

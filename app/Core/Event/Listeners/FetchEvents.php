@@ -21,7 +21,7 @@ class FetchEvents
 
     public function handle()
     {
-        Cache::forget('gamification-events');
+        Cache::forget('business-events');
         $autoloader = ComposerJson::make(base_path())->readAutoload();
 
         foreach ($this->interfaces as $interface) {

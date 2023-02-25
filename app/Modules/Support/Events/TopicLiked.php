@@ -2,8 +2,8 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Core\User\Entities\User;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
+use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 
 class TopicLiked extends BaseBusinessEvent
@@ -22,7 +22,7 @@ class TopicLiked extends BaseBusinessEvent
         return 'topic';
     }
 
-    public static function requiredConditions(): array
+    public static function gamificationConditions(): array
     {
         return [
             'min_like_count' => [
@@ -45,6 +45,20 @@ class TopicLiked extends BaseBusinessEvent
                         ! in_array($event->user->id, $event->topic->likes_log->allIds());
                 },
             ],
+        ];
+    }
+
+    public static function notificationConditions(): array
+    {
+        return [
+            'who_liked_it' => [
+                'label' => 'درصورتی که لایک کننده فلانی باشد',
+                'input_type' => 'select',
+                'choices' => User::query()->pluck('display_name', 'id')->toArray(),
+                'callback' => function (self $event, array $conditions) {
+                    return $event->user->id == $conditions['who_liked_it'];
+                },
+            ]
         ];
     }
 }

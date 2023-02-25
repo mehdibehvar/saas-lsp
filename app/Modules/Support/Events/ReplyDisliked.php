@@ -2,8 +2,8 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Core\User\Entities\User;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
+use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
 
 class ReplyDisliked extends BaseBusinessEvent
@@ -22,7 +22,7 @@ class ReplyDisliked extends BaseBusinessEvent
         return 'reply';
     }
 
-    public static function requiredConditions(): array
+    public static function gamificationConditions(): array
     {
         return [
             'antiAction' => ReplyLiked::class,

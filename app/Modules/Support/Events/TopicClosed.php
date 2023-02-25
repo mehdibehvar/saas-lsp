@@ -2,8 +2,8 @@
 
 namespace App\Modules\Support\Events;
 
-use App\Core\User\Entities\User;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
+use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 
 class TopicClosed extends BaseBusinessEvent

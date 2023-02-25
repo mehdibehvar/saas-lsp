@@ -3,6 +3,7 @@
 namespace App\Modules\Gamification\Shared\Utilities;
 
 use App\Core\Event\Entities\Event;
+use App\Core\Event\Utilities\EventUtil;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Gift\Entities\GiftUnlockCondition;
@@ -14,16 +15,15 @@ class GamificationEventUtil
     public static function getRequiredConditions(Event|BusinessEvent|string $event): array
     {
         $event = $event instanceof Event ? $event->event : $event;
-        if (! method_exists($event, 'requiredConditions')) {
+        if (! method_exists($event, 'gamificationConditions')) {
             return [];
         }
 
-        return $event::requiredConditions();
+        return $event::gamificationConditions();
     }
 
     public static function getConditionProperties(Event|BusinessEvent|string $event, Request $request): array
     {
-        $event = $event instanceof Event ? $event->event : $event;
         $assignmentCondition = [];
         $conditions = self::getRequiredConditions($event);
 
@@ -40,11 +40,11 @@ class GamificationEventUtil
     public static function isAntiAction($event): bool
     {
         $event = $event instanceof Event ? $event->event : $event;
-        if (! method_exists($event, 'requiredConditions')) {
+        if (! method_exists($event, 'gamificationConditions')) {
             return false;
         }
 
-        return isset($event::requiredConditions()['antiAction']);
+        return isset($event::gamificationConditions()['antiAction']);
     }
 
     public static function getAntiAction(Event|BusinessEvent|string $event): ?string
@@ -54,42 +54,14 @@ class GamificationEventUtil
             return false;
         }
 
-        return $event::requiredConditions()['antiAction'];
+        return $event::gamificationConditions()['antiAction'];
     }
 
-    public static function areRequireConditionTrue(BusinessEvent $gamificationEvent, UnitAssignmentCondition|GiftUnlockCondition $objectCondition): bool
+    public static function areRequireConditionTrue(BusinessEvent $gamificationEvent, array $conditions): bool
     {
         $requiredConditions = self::getRequiredConditions($gamificationEvent);
-        $conditions = $objectCondition->condition;
-        if (! $conditions || empty($conditions)) {
-            return true;
-        }
 
-        foreach ($requiredConditions as $key => $requiredCondition) {
-            if (! isset($conditions[$key])) {
-                continue;
-            }
-            $callback = $requiredCondition['callback'];
-            if (! is_callable($callback)) {
-                continue;
-            }
-            if (! $callback($gamificationEvent, $conditions)) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    public static function getTargetUser(BusinessEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition|GiftUnlockCondition $objectCondition): ?User
-    {
-        $userIdColumn = $objectCondition->user_id_column;
-        [$tableName, $column] = explode('.', $userIdColumn);
-        $properties = $currentEvent->payload['properties'] ?? [];
-        $varName = $properties[$tableName];
-        $userId = $gamificationEvent->$varName->$column;
-
-        return User::query()->find($userId);
+        return EventUtil::areRequireConditionTrue($gamificationEvent, $requiredConditions, $conditions);
     }
 
     public static function getCommentUserIdColumn(Event $event, $column)

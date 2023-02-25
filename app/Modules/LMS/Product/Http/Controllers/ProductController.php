@@ -25,7 +25,7 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Services\EnrollmentWizard;
+use App\Modules\LMS\Shared\Services\EnrollmentWizard;
 
 class ProductController extends Controller
 {
