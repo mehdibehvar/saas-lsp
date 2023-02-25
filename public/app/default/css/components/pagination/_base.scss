@@ -6,13 +6,15 @@
   justify-content: end;
   gap: 4px;
   > a{
-    width: 40px;
-    background: var(--secondary-5);
+    width: var(--pagination-item-size);
+    background: var(--pagination-link-bg);
     &:hover{
-      background: var(--secondary-10);
+      background: var(--pagination-link-bg-hover);
+        color: var(--pagination-item-color-hover);
     }
     &:focus{
-      background: var(--secondary-15);
+      background: var(--pagination-link-bg-focus);
+        color: var(--pagination-item-color-hover);
     }
   }
   > span{
@@ -20,20 +22,20 @@
     padding-top: 3px !important;
   }
   input{
-    width: 40px !important;
+    width: var(--pagination-item-size) !important;
     font-size: 14px !important;
     line-height: 40px !important;
-    padding-top: 3px !important;
+    padding: 3px 0 0 !important;
   }
   > * {
-    height: 40px !important;
+    height: var(--pagination-item-size) !important;
     display: -webkit-flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    border-radius: 16px !important;
+    border-radius: var(--pagination-item-radius) !important;
     font-size: 14px;
     font-weight: 600;
-    color: var(--secondary-85);
+    color: var(--pagination-item-color);
   }
 }

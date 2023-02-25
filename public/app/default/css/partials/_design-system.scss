@@ -99,6 +99,7 @@
     --list-row-simple-bg: var(--secondary-3);
 
     //line-separator
+    --line-separator-color: var(--base-color);
     --line-separator-border: var(--primary-10);
 
     //dropdown
@@ -130,5 +131,14 @@
     --calendar-today-color: white;
     --calendar-friday-bg: var(--calendar-cell-bg);
     --calendar-friday-color: var(--danger);
+
+    //Pagination
+    --pagination-link-bg: var(--secondary-5);
+    --pagination-link-bg-hover: var(--secondary-10);
+    --pagination-link-bg-focus: var(--secondary-15);
+    --pagination-item-color: var(--secondary-85);
+    --pagination-item-color-hover: var(--secondary-85);
+    --pagination-item-radius: 16px;
+    --pagination-item-size: 40px;
 
 }

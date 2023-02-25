@@ -17,6 +17,7 @@
   margin: calc(var(--base-gutter) * 4) 0 calc(var(--base-gutter) * 1.5);
   height: 51px;
   border-bottom: dashed 2px var(--line-separator-border);
+    color: var(--line-separator-color);
   &.first{
     margin-top: calc(var(--base-gutter) * 1.5);
   }

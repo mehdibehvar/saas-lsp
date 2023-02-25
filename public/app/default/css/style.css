@@ -4969,6 +4969,7 @@ progress {
   --list-row-row-icon-color: var(--secondary-85);
   --list-row-row-icon-color-hover: var(--primary);
   --list-row-simple-bg: var(--secondary-3);
+  --line-separator-color: var(--base-color);
   --line-separator-border: var(--primary-10);
   --dropdown-bg: var(--section-bg);
   --dropdown-shadow: 0 0 16px 0 rgba(60, 64, 67, 0.2);
@@ -4996,6 +4997,13 @@ progress {
   --calendar-today-color: white;
   --calendar-friday-bg: var(--calendar-cell-bg);
   --calendar-friday-color: var(--danger);
+  --pagination-link-bg: var(--secondary-5);
+  --pagination-link-bg-hover: var(--secondary-10);
+  --pagination-link-bg-focus: var(--secondary-15);
+  --pagination-item-color: var(--secondary-85);
+  --pagination-item-color-hover: var(--secondary-85);
+  --pagination-item-radius: 16px;
+  --pagination-item-size: 40px;
   --fs: 15px;
   --fw: 420;
   --lh: 35px;
@@ -5919,7 +5927,6 @@ progress {
   src: url("fonts/iransans/staticfonts/iransansx-bold.woff") format("woff");
   font-weight: 700; }
 body {
-  --base-font-family: iransansx;
   font-family: var(--base-font-family); }
 
 @supports (font-variation-settings: normal) {
@@ -12062,30 +12069,32 @@ table {
   justify-content: end;
   gap: 4px; }
   .pagination > a {
-    width: 40px;
-    background: var(--secondary-5); }
+    width: var(--pagination-item-size);
+    background: var(--pagination-link-bg); }
     .pagination > a:hover {
-      background: var(--secondary-10); }
+      background: var(--pagination-link-bg-hover);
+      color: var(--pagination-item-color-hover); }
     .pagination > a:focus {
-      background: var(--secondary-15); }
+      background: var(--pagination-link-bg-focus);
+      color: var(--pagination-item-color-hover); }
   .pagination > span {
     padding: 0 16px;
     padding-top: 3px !important; }
   .pagination input {
-    width: 40px !important;
+    width: var(--pagination-item-size) !important;
     font-size: 14px !important;
     line-height: 40px !important;
-    padding-top: 3px !important; }
+    padding: 3px 0 0 !important; }
   .pagination > * {
-    height: 40px !important;
+    height: var(--pagination-item-size) !important;
     display: -webkit-flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    border-radius: 16px !important;
+    border-radius: var(--pagination-item-radius) !important;
     font-size: 14px;
     font-weight: 600;
-    color: var(--secondary-85); }
+    color: var(--pagination-item-color); }
 
 :root {
   --spinner-m-t: -12px;
@@ -12153,7 +12162,8 @@ table {
   padding-bottom: calc(var(--base-gutter) * 1.5);
   margin: calc(var(--base-gutter) * 4) 0 calc(var(--base-gutter) * 1.5);
   height: 51px;
-  border-bottom: dashed 2px var(--line-separator-border); }
+  border-bottom: dashed 2px var(--line-separator-border);
+  color: var(--line-separator-color); }
   .line-separator.first {
     margin-top: calc(var(--base-gutter) * 1.5); }
   .line-separator.empty {
