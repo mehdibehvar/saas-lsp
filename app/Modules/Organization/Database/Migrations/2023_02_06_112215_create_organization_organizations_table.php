@@ -32,7 +32,11 @@ return new class extends Migration
             $table->text('description');
 
             $table->json('supervisors_id')->nullable();
+            $table->json('payload')->nullable();
 
+            $table->integer('max_discount_percent')->default(20);
+
+            $table->softDeletes();
             $table->timestamps();
         });
     }
