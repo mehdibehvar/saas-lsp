@@ -1,9 +1,9 @@
 .modal-survey{
     > * {
-        height: calc(100vh - (var(--gutter) * 4));
+        height: calc(100vh - (var(--base-gutter) * 4)) !important;
     }
     .survey-modal-sidebar, .survey-modal-content {
-        height: calc(100vh - (var(--gutter) * 4));
+        height: calc(100vh - (var(--base-gutter) * 4));
         overflow-y: scroll;
         -ms-overflow-style: none;
         /* IE and Edge */
@@ -17,13 +17,13 @@
         gap: 0;
     }
     .survey-modal-content{
-        padding: calc(var(--gutter) * 6) calc(var(--gutter) * 2) calc(var(--gutter) * 3);
+        padding: calc(var(--base-gutter) * 6) calc(var(--base-gutter) * 2) calc(var(--base-gutter) * 3);
         &-forms{
             display: -webkit-flex;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: calc(var(--gutter) * 1.5);
+            gap: calc(var(--base-gutter) * 1.5);
         }
     }
 }

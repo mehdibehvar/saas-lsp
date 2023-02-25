@@ -2,7 +2,9 @@
 
 namespace App\Core\EntityCustomType\Entities;
 
+use App\Core\EntityCustomType\Database\Factories\EntityCustomTypeFactory;
 use App\Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -21,13 +23,20 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class EntityCustomType extends Model
 {
+    use HasFactory;
+
     protected $table = 'entity_custom_types';
 
     protected $guarded = ['id'];
 
     protected $casts = [
-        'payload' => 'array'
+        'payload' => 'array',
     ];
+
+    public static function newFactory()
+    {
+        return EntityCustomTypeFactory::new();
+    }
 
     public function creator(): BelongsTo
     {

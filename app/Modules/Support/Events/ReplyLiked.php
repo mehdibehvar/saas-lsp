@@ -2,11 +2,11 @@
 
 namespace App\Modules\Support\Events;
 
+use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
-use App\Modules\Gamification\Shared\Contract\BaseGamificationEvent;
 use App\Modules\Support\Entities\Reply;
 
-class ReplyLiked extends BaseGamificationEvent
+class ReplyLiked extends BaseBusinessEvent
 {
     public function __construct(public Reply $reply, public User $user)
     {
@@ -14,7 +14,7 @@ class ReplyLiked extends BaseGamificationEvent
 
     public static function toPersian(): string
     {
-        return 'پسندیدن پاسخ تاپیک پشتیبانی';
+        return 'لایک پاسخ تاپیک پشتیبانی';
     }
 
     public static function entityVarName(): string
@@ -22,7 +22,7 @@ class ReplyLiked extends BaseGamificationEvent
         return 'reply';
     }
 
-    public static function requiredConditions(): array
+    public static function gamificationConditions(): array
     {
         return [
             'like_count' => [

@@ -13,15 +13,15 @@ class UpdatePostValidator extends EntityValidator
         $validPostsTypes = collect(PostType::cases())->pluck('value')->toArray();
         return [
             'title' => 'required|min:2',
-            'slug' => ['required', 'regex:/^[A-Za-z0-9.-]+$/', Rule::unique('posts', 'slug')->ignore($this->requestData['id'])],
+            'slug' => ['required', 'regex:/^[A-Za-z0-9.-]+$/', Rule::unique('cms_posts', 'slug')->ignore($this->requestData['id'])],
             'type' => ['required', Rule::in($validPostsTypes)],
             'content' => 'required',
             'thumbnail' => 'nullable|mimes:jpg,jpeg,png|max:20000', // max 20mb filesize
             'media' => 'nullable|mimes:mp3,mp4|max:200000', // max 200mb filesize
             'media_name' => 'required_with:media',
-            'tags' => 'required|exists:terms,id',
-            'categories' => 'required|exists:terms,id',
-            'main_category' => 'required|exists:terms,id',
+            'tags' => 'required|exists:core_terms,id',
+            'categories' => 'required|exists:core_terms,id',
+            'main_category' => 'required|exists:core_terms,id',
             // TODO meta data
             // TODO seo keys should be complete
             // TODO properties should be complete

@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Survey\Database\Seeders;
+namespace App\Modules\Survey\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;

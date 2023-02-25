@@ -1,5 +1,12 @@
 <?php
 
+if (!function_exists('to_persian')) {
+    function to_persian(string $number)
+    {
+        return \App\Core\General\Utilities\Lang::toPersian($number);
+    }
+}
+
 if (!function_exists('can')) {
     function can(string|array $permission, \App\Core\User\Entities\User $user = null, string $guard = null): bool
     {
@@ -73,7 +80,7 @@ if (!function_exists('generateStorageJWTToken')) {
     }
 }
 
-if (! function_exists('FAKER')) {
+if (!function_exists('FAKER')) {
     function FAKER($random)
     {
         $array = [
@@ -559,7 +566,7 @@ if (! function_exists('FAKER')) {
     }
 }
 
-if (! function_exists('routes')) {
+if (!function_exists('routes')) {
     function routes()
     {
         return [
@@ -576,6 +583,7 @@ if (! function_exists('routes')) {
                 ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core.shortlinks.list')],
                 ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar')],
                 ["icon" => "si-calendar-dates-r", "title" => "wp importer", "url" => route('core.wp.importer')],
+                ["icon" => "si-megaphone-r", "title" => "اطلاع رسانی", "url" => route('core.notificationTemplate.list')],
                 ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core.reports')],
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'core'])],
             ],
@@ -589,12 +597,12 @@ if (! function_exists('routes')) {
             ],
             "آموزش" => [
                 ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms.product.list')],
-                ["icon" => "si-layers-r", "title" => "مسیر شغلی", "url" => route('lms.career.path.list')],
+                ["icon" => "si-layers-r", "title" => "مسیر شغلی", "url" => route('lms.career-path.list')],
                 ["icon" => "si-users-r", "title" => "دانشجویان", "url" => route('lms.enrollment.list')],
-                ["icon" => "", "title" => "تمرینات", "url" => route('lms-kata-list')],
-                ["icon" => "", "title" => "آزمون ها", "url" => route('lms-quiz-list')],
-                ["icon" => "si-users-r", "title" => "مدرسین", "url" => route('lms-teacher-list')],
-                ["icon" => "", "title" => "منتورها", "url" => route('lms-mentor-list')],
+                ["icon" => "", "title" => "تمرینات", "url" => route('lms.kata.list')],
+                ["icon" => "", "title" => "آزمون ها", "url" => route('lms.quiz.list')],
+                ["icon" => "si-users-r", "title" => "مدرسین", "url" => route('lms.teacher.list')],
+                ["icon" => "", "title" => "منتورها", "url" => route('lms.mentor.list')],
                 ["icon" => "", "title" => "کنترل کیفیت", "url" => route('lms-qc-list')],
                 ["icon" => "", "title" => "ریویوها", "url" => route('lms.review.list')],
                 ["icon" => "", "title" => "مدارک", "url" => route('lms-document-list')],
@@ -615,7 +623,6 @@ if (! function_exists('routes')) {
                 ["icon" => "", "title" => "اتومیشن", "url" => route('marketing-automation-list')],
                 ["icon" => "", "title" => "لینک پرداخت مستقیم", "url" => ''],
                 ["icon" => "", "title" => "قلاب ها", "url" => route('cms.post.list')],
-                ["icon" => "", "title" => "اطلاع رسانی", "url" => route('marketing-message-sender-list')],
                 ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('marketing-reports')],
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms'])],
             ],
@@ -677,7 +684,7 @@ if (! function_exists('routes')) {
     }
 }
 
-if (! function_exists('PERSIAN_NUMBER')) {
+if (!function_exists('PERSIAN_NUMBER')) {
     function PERSIAN_NUMBER($num)
     {
         $persian_num_array = [
@@ -706,27 +713,27 @@ if (! function_exists('PERSIAN_NUMBER')) {
     }
 }
 
-if (! function_exists('COLOR_MAKER')) {
+if (!function_exists('COLOR_MAKER')) {
     function COLOR_MAKER()
     {
-        return '#'.str_pad(dechex(mt_rand(0, 0xFFFFFF)), 6, '0', STR_PAD_LEFT);
+        return '#' . str_pad(dechex(mt_rand(0, 0xFFFFFF)), 6, '0', STR_PAD_LEFT);
     }
 }
 
-if (! function_exists('COLOR_MAKER_LIGHT')) {
+if (!function_exists('COLOR_MAKER_LIGHT')) {
     function COLOR_MAKER_LIGHT()
     {
-        return "hsl(".rand(0, 359).",50%,87%)";
+        return "hsl(" . rand(0, 359) . ",50%,87%)";
     }
 }
 
-if (! function_exists('SCREEN_ALERT')) {
+if (!function_exists('SCREEN_ALERT')) {
     function SCREEN_ALERT($icon, $title, $text)
     {
         return '<div class="screen-alert">
-                <i class="'.$icon.' icon"></i>
-                <h1 class="title">'.$title.'</h1>
-                <p class="text">'.$text.'</p>
+                <i class="' . $icon . ' icon"></i>
+                <h1 class="title">' . $title . '</h1>
+                <p class="text">' . $text . '</p>
             </div>';
     }
 }

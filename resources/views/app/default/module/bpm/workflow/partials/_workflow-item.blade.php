@@ -14,15 +14,13 @@
                                                 <i class="{{ $state->icon }}"></i>
                                             </span>
                     @endforeach
-                </div>
-                <div class="workflow-states me-4">
-                    <span class="dropdown" style="--theme:{{ COLOR_MAKER_LIGHT() }}" data-jsc="dropdown">
-                        <i class="si-flag first"></i>
+                        <span class="dropdown" style="--theme:{{ COLOR_MAKER_LIGHT() }}" data-jsc="dropdown">
+                        <i class="si-flag-2 first"></i>
                         {{ PERSIAN_NUMBER(rand(1,3)).' مرحله پایانی' }}
                         <i class="si-chevron-down-r"></i>
-                        <div class="menu">
-                            <li>تایید شده</li>
-                            <li>لغو شده</li>
+                        <div class="menu py-0">
+                            <li style="background: {{ COLOR_MAKER_LIGHT() }}">تایید شده</li>
+                            <li style="background: {{ COLOR_MAKER_LIGHT() }}">لغو شده</li>
                         </div>
                     </span>
                 </div>

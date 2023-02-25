@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('replies', function (Blueprint $table) {
             $table->id();
 
-            $table->unsignedBigInteger('replier_id');
+            $table->unsignedBigInteger('replier_id')->comment('پاسخ دهنده');
             $table->foreign('replier_id')
                 ->on('users')
                 ->references('id')

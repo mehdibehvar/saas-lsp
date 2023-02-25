@@ -1,5 +1,10 @@
 @extends('app.default.layout.base')
 @section('title', 'فایل منیجر')
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', ['فایل منیجر'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>

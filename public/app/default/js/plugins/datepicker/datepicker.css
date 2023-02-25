@@ -28,12 +28,12 @@
     overflow: hidden;
     position: absolute;
     direction: rtl;
-    color: var(--secondary-70) !important;
+    color: var(--calendar-color) !important;
     z-index: 99999;
-    -moz-box-shadow: 0 0 16px 0 rgba(60, 64, 67, 0.2);
-    box-shadow: 0 0 16px 0 rgba(60, 64, 67, 0.2);
-    border-radius: 4px;
-    background: var(--secondary-7);
+    -moz-box-shadow: var(--calendar-shadow);
+    box-shadow: var(--calendar-shadow);
+    border-radius: var(--calendar-radius);
+    background: var(--calendar-bg);
 }
 
 .pdp-default ::-webkit-scrollbar-track {
@@ -55,7 +55,8 @@
 }
 
 .pdp-default .pdp-header {
-    background-color: #ffffff;
+    background-color: var(--calendar-header-bg);
+    color: var(--calendar-header-color);
     padding: 2px;
     font-weight: 700;
 }
@@ -74,7 +75,7 @@
 
 .pdp-default .yearSelect,
 .pdp-default .monthSelect {
-    font: normal 12px Tahoma;
+    font: normal 12px var(--base-font-family);
     background: #f9f9f9;
     border: 1px solid #ccc;
     list-style: none;
@@ -129,56 +130,59 @@
     top: 1px;
     padding: 2px 10px;
     font-size: 14px;
+    color: var(--calendar-header-arrow-color)
 }
 
 .pdp-default .nextArrow:hover,
 .pdp-default .prevArrow:hover {
-    color: var(--primary);
+    color: var(--calendar-header-arrow-color-hover);
 }
 
 .pdp-default .cell {
     display: inline-block;
     cursor: default;
     text-align: center;
-    border-radius: 8px;
+    border-radius: var(--calendar-cell-radius);
 }
 
 
 /* Days of the week */
 
 .pdp-default .dows {
-    background: var(--secondary-50);
-    color: #fff;
-    border-radius: 40px;
+    background: var(--calendar-dows-bg);
+    color: var(--calendar-dows-color);
+    border-radius: var(--calendar-dows-radius);
     margin: 4px;
 }
 
 .pdp-default .days {
     background-color: var(--secondary-7);
-    font: normal 12px Tahoma;
+    font: normal 12px var(--base-font-family);
 }
 
 .pdp-default .day {
-    background: white;
-    border: 1px solid var(--secondary-7);
+    background: var(--calendar-cell-bg);
+    border: 1px solid var(--calendar-bg);
     cursor: pointer;
+    color: var(--calendar-cell-color)
 }
 
 .pdp-default .day:hover {
-    color: white;
-    background: var(--secondary-50);
-    border-color: var(--secondary-50);
+    color: var(--calendar-cell-color-hover);
+    background: var(--calendar-cell-bg-hover);
+    border-color: var(--calendar-cell-bg-hover);
 }
 
 .pdp-default .selday,
 .pdp-default .selday:hover {
-    background: var(--warning) !important;
-    border-color: var(--warning) !important;
-    color: white;
+    background: var(--calendar-today-bg) !important;
+    border-color: var(--calendar-today-bg) !important;
+    color: var(--calendar-today-color);
 }
 
 .pdp-default .friday {
-    color: var(--danger);
+    color: var(--calendar-friday-color);
+    background: var(--calendar-friday-bg);
 }
 
 .pdp-default .today {
@@ -204,12 +208,12 @@
 }
 
 .pdp-default .pdp-footer {
-    background: var(--secondary-50);
-    font: normal 12px Tahoma;
+    background: var(--calendar-dows-bg);
+    font: normal 12px var(--base-font-family);
     text-align: center;
     height: 17px;
     margin: 0 4px 4px;
-    border-radius: 40px;
+    border-radius: var(--calendar-dows-radius);
 }
 
 .pdp-default .pdp-footer .goToday {

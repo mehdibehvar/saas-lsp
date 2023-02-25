@@ -2,6 +2,7 @@
 
 use App\Modules\LMS\Product\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
+use App\Modules\LMS\Product\Http\Controllers\CareerPathController;
 
 Route::prefix('lms/product')->middleware('auth')->group(function () {
     Route::get('list', [ProductController::class, 'list'])->name('lms.product.list');
@@ -13,4 +14,11 @@ Route::prefix('lms/product')->middleware('auth')->group(function () {
     })->name('lms.product.payment.plans');
     Route::put('orders', [ProductController::class, 'updateOrders'])->name('lms.product.orders.update');
     Route::post('chapter', [ProductController::class, 'addChapter'])->name('lms.product.chapter.add');
+});
+
+
+Route::prefix('lms/career-path')->name('lms.career-path.')->group(function () {
+    Route::get('list', [CareerPathController::class, 'index'])->name('list');
+    Route::get('add', [CareerPathController::class, 'add'])->name('add');
+    Route::get('{careerPath:id}/edit', [CareerPathController::class, 'edit'])->name('edit');
 });

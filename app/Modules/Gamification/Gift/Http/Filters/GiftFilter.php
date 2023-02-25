@@ -38,7 +38,8 @@ class GiftFilter extends EntityFilter
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $searchKey = str_replace(' ', '%', $searchKey);
-            $query->where('title', 'LIKE', "%$searchKey%")
+            $query->where('id', 'LIKE', $searchKey)
+                ->orWhere('title', 'LIKE', "%$searchKey%")
                 ->orWhere('description', 'LIKE', "%$searchKey%");
         });
 

@@ -1,4 +1,4 @@
-<form class="modal sm" id="modal-chapter-enrollment"  action="{{ route('lms.enrollment.enroll-chapter-freely') }}" method="POST" data-jsc="ajax-form">
+<form class="modal sm" id="modal-chapter-enrollment" data-after-success="refresh"  action="{{ route('lms.enrollment.enroll-chapter-freely') }}" method="POST" data-jsc="ajax-form">
     @csrf
     <div class="card">
         <div class="header">
@@ -19,7 +19,7 @@
                 <label>سرفصل</label>
                 <select name="chapter_ids" class="select-js-chapter-index">
                     @foreach($chapters as $productId => $productChapters)
-                        @foreach($productChapters['roots'] as $chapter)
+                        @foreach($productChapters['roots'] ?? [] as $chapter)
                             <option value="{{ $chapter->id }}">{{ $chapter->title }}</option>
                         @endforeach
                     @endforeach

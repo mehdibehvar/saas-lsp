@@ -29,6 +29,8 @@ return new class extends Migration
                 ->references('id')
                 ->onDelete('set null');
 
+            $table->json('payload')->nullable();
+
             $table->timestamps();
         });
     }

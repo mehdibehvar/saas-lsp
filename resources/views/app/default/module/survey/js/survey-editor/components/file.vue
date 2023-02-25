@@ -53,7 +53,7 @@
                             </label>
                         </div>
                         <div class="header sticky-bottom bg-white">
-                            <button @click="isShow=false" class="btn-primary-light px-4 me-auto">انصراف</button>
+                            <button @click="isShow=false" class="btn-light-primary px-4 me-auto">انصراف</button>
                             <button @click="store()" class="btn-primary px-4">ذخیره</button>
                         </div>
                     </div>

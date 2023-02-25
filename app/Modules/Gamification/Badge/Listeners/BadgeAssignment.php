@@ -4,9 +4,9 @@ namespace App\Modules\Gamification\Badge\Listeners;
 
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Badge\Entities\Badge;
+use App\Modules\Gamification\Shared\Utilities\GamificationEventUtil;
 use App\Modules\Gamification\Unit\Entities\Unit;
 use App\Modules\Gamification\Badge\Entities\UserBadge;
-use App\Modules\Gamification\Unit\Entities\UserUnit;
 use App\Modules\Gamification\Badge\Events\BadgeAssignedToTheUser;
 use App\Modules\Gamification\Unit\Events\UnitAssignedToTheUser;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -17,26 +17,22 @@ class BadgeAssignment
 
     public function handle(UnitAssignedToTheUser $event)
     {
-        $userUnit = $event->userUnit;
         $user = $event->user;
-        $badges = Badge::query()->get();
+        $badges = Badge::query()
+            ->where('is_active', '=', 1)
+            ->get();
 
         foreach ($badges as $badge) {
+            $roles = $badge->assignment_conditions['roles'] ?? null;
+            if (! GamificationEventUtil::UserRoleIsValid($user, $roles)) {
+                continue;
+            }
 
             if (UserBadge::userHaveBadge($user->id, $badge->id)) {
                 continue;
             }
 
-            if ($this->existRequiredUnit($badge->assignment_conditions, $userUnit)) {
-                continue;
-            }
-
-            if ($this->UserRoleIsValid($badge->assignment_conditions, $user)) {
-                continue;
-            }
-
-            $requiredUnits = $badge->assignment_conditions['required_units'][$userUnit->unit_id];
-            if ($requiredUnits > Unit::getSumAvailableUnits($user, $userUnit->unit_id)) {
+            if (! $this->hasUserEarnRequiredUnits($badge, $user)) {
                 continue;
             }
 
@@ -45,21 +41,25 @@ class BadgeAssignment
         }
     }
 
-    private function existRequiredUnit($assignmentCondition, UserUnit $userUnit): bool
-    {
-        return ! isset($assignmentCondition['required_units'][$userUnit->unit_id]);
-    }
-
-    private function UserRoleIsValid($assignmentCondition, User $user): bool
-    {
-        return isset($assignmentCondition['roles']) && ! $user->hasRole($assignmentCondition['roles']);
-    }
-
     private function giveBadgeToTheUser(User $user, mixed $badge)
     {
         $userBadge = new UserBadge;
         $userBadge->user_id = $user->id;
         $userBadge->badge_id = $badge->id;
         $userBadge->save();
+    }
+
+    private function hasUserEarnRequiredUnits(mixed $badge, User $user): bool
+    {
+        if (! isset($badge->assignment_conditions['required_units'])) {
+            return false;
+        }
+
+        $earned = true;
+        foreach ($badge->assignment_conditions['required_units'] as $unitId => $requiredUnits) {
+            $earned = $earned && Unit::getSumAvailableUnits($user, $unitId) >= $requiredUnits;
+        }
+
+        return $earned;
     }
 }

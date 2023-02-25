@@ -17,25 +17,33 @@
                 </a>
             </div>
 
-            {{--Form section--}}
             <div class="tab-content active">
+                @if(! $unit->is_active)
+                    <div class="bg-warning text-white py-2 px-4 list-row-simple mb-3">
+                        <i class="si-alert-circle fs-20" style="vertical-align: middle"></i>
+                        <span>توجه داشته باشید واحد {{ $unit->name_fa }} در حال حاضر غیرفعال می باشد.</span>
+                    </div>
+                @endif
+
+                {{--Form section--}}
                 <div class="row padding-x justify-content-center">
                     <div class="col-xl-12">
                         @relativeInclude('partials._assignment-condition-form')
                     </div>
                 </div>
-            </div>
 
-            {{--Lists--}}
-            <div class="content padding-x">
-                @foreach($assignmentConditions as $assignmentCondition)
-                    @relativeInclude('partials._assignment-condition-item')
-                @endforeach
-                <div class="row row-fix-m">
-                    <div class="col-12 pt-4">
-                        {{ $assignmentConditions->appends(request()->all())->links('AppComponent::pagination') }}
+                {{--Lists--}}
+                <div class="px-4 mt-4">
+                    @foreach($assignmentConditions as $assignmentCondition)
+                        @relativeInclude('partials._assignment-condition-item')
+                    @endforeach
+                    <div class="row row-fix-m">
+                        <div class="col-12 pt-4">
+                            {{ $assignmentConditions->appends(request()->all())->links('AppComponent::pagination') }}
+                        </div>
                     </div>
                 </div>
+
             </div>
 
         </section>

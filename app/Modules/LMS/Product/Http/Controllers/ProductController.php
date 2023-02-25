@@ -9,23 +9,23 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\Ip;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationException;
 use App\Modules\LMS\Entities\UserItem\UserItem;
+use App\Modules\LMS\Product\DTOs\ProductScreenDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
-use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
-use App\Modules\LMS\Services\EnrollmentWizard;
-use App\Modules\LMS\Product\DTOs\ProductScreenDTO;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductAgeRange;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductSupportType;
 use App\Modules\LMS\Product\Enums\ProductType;
+use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use App\Modules\LMS\Shared\Services\EnrollmentWizard;
 
 class ProductController extends Controller
 {
@@ -204,7 +204,7 @@ class ProductController extends Controller
             throw ProductApplicationException::couldNotAccessProductItemCauseOfProductDoesNotHaveAnyItem();
         }
 
-        $enrollment = Enrollment::findByUserAndProduct($user->id, $product->id);
+        $enrollment = Subscription::findByUserAndProduct($user->id, $product->id);
 
         if (is_null($productItem)) {
             $productItem = $product->firstItem()->id;
@@ -214,7 +214,7 @@ class ProductController extends Controller
             if (ChapterEnrollment::exists($user->id, $productItem->parent_id)) {
                 WebResponse::redirect("/app/chapter/$productItem->parent_id/item/$productItem->id");
             }
-            throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
+            throw SubscriptionApplicationException::userDoesNotHaveAccessToProduct();
         }
 
         if ($enrollment && !$product->isAvailableForEnrollment($enrollment)) {

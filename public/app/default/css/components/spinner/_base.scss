@@ -7,7 +7,7 @@
   --spinner-color: white;
 }
 @mixin spinner-root {
-  --radius: var(--gutter);
+    --base-radius: var(--base-gutter);
   --navbar-height: 72px;
   --navbar-height-md: 60px;
   --th-bg: var(--primary);

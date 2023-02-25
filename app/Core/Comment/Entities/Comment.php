@@ -13,8 +13,22 @@ class Comment extends Model
 {
     use HasFactory, SoftDeletes;
 
+    protected $table = 'core_comments';
     protected $perPage = 20;
     protected $guarded = [];
+    protected $fillable = [
+        'entity_id',
+        'entity_type',
+        'author_id',
+        'author_id',
+        'author_email',
+        'author_name',
+        'content',
+        'meta',
+        'status',
+        'parent_id',
+        'ip'
+    ];
 
     protected static function newFactory()
     {

@@ -3,7 +3,8 @@
 namespace App\Modules\Gamification\Providers;
 
 use App\Core\Event\Entities\Event;
-use App\Modules\Gamification\Shared\Contract\GamificationEvent;
+use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Modules\Gamification\Gift\Listeners\GiftAssignment;
 use App\Modules\Gamification\Unit\Events\UnitAssignedToTheUser;
 use App\Modules\Gamification\Badge\Listeners\BadgeAssignment;
 use App\Modules\Gamification\Unit\Listeners\UnitAssignment;
@@ -16,21 +17,22 @@ class GamificationEventServiceProvider extends EventServiceProvider
     public function listens()
     {
         try {
-            $events = Cache::remember('gamification-events', 60 * 60 * 24 * 7 , function () {
+            $events = Cache::remember('business-events', 60 * 60 * 24 * 7, function () {
                 return Event::query()
-                    ->where('interface', '=', GamificationEvent::class)
+                    ->where('event', '!=', UnitAssignedToTheUser::class)
+                    ->where('interface', '=', BusinessEvent::class)
                     ->pluck('event')
                     ->toArray();
             });
-        }catch (Exception $e) {
+        } catch (Exception $e) {
             $events = [];
         }
 
-        $listen = [UnitAssignedToTheUser::class => [BadgeAssignment::class]];
+        $listen = [];
         foreach ($events as $event) {
-            $listen[$event] = [UnitAssignment::class];
+            $listen[$event] = [UnitAssignment::class, GiftAssignment::class];
         }
 
-        return $listen;
+        return array_merge($listen, [UnitAssignedToTheUser::class => [BadgeAssignment::class, GiftAssignment::class, UnitAssignment::class]]);
     }
 }

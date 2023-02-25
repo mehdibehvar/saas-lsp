@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Core\Notification\Listeners;
+
+use App\Core\Event\Utilities\EventUtil;
+use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\Notification\Entities\NotificationTemplate;
+use App\Core\Notification\Notifications\BusinessEventNotification;
+use App\Core\Notification\Utilities\NotificationEventUtil;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Support\Facades\Notification;
+
+class NotificationSender
+{
+    use Dispatchable;
+
+    public function handle(BusinessEvent $notificationEvent)
+    {
+        $currentEvent = EventUtil::getEvent(get_class($notificationEvent));
+        if (! $currentEvent) {
+            return;
+        }
+
+        $notificationTemplates = NotificationTemplate::query()
+            ->where('event_id', '=', $currentEvent->id)
+            ->where('is_active', '=', 1)
+            ->get();
+
+        foreach ($notificationTemplates as $notificationTemplate) {
+            $targetUser = EventUtil::getTargetUser($notificationEvent, $currentEvent, $notificationTemplate->user_id_column);
+            if (! $targetUser) {
+                continue;
+            }
+
+            if (! NotificationEventUtil::areRequireConditionTrue($notificationEvent, $notificationTemplate->condition)) {
+                continue;
+            }
+
+            Notification::send($targetUser, new BusinessEventNotification($notificationTemplate));
+        }
+    }
+}

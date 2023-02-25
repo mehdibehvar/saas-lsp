@@ -27,7 +27,8 @@ class UnitsFilter extends EntityFilter
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $searchKey = str_replace(' ', '%', $searchKey);
-            $query->where('name_en', 'LIKE', "%$searchKey%")
+            $query->where('id', 'LIKE', $searchKey)
+                ->orWhere('name_en', 'LIKE', "%$searchKey%")
                 ->orWhere('name_fa', 'LIKE', "%$searchKey%")
                 ->orWhere('payload', 'LIKE', "%$searchKey%");
         });

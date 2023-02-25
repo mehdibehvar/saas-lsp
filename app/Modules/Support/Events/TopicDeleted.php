@@ -2,11 +2,11 @@
 
 namespace App\Modules\Support\Events;
 
+use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
-use App\Modules\Gamification\Shared\Contract\BaseGamificationEvent;
 use App\Modules\Support\Entities\Topic;
 
-class TopicDeleted extends BaseGamificationEvent
+class TopicDeleted extends BaseBusinessEvent
 {
     public function __construct(public Topic $topic, public User $user)
     {
@@ -22,8 +22,11 @@ class TopicDeleted extends BaseGamificationEvent
         return 'topic';
     }
 
-    public static function requiredConditions(): array
+    public static function gamificationConditions(): array
     {
-        return ['antiAction' => TopicCreated::class];
+        return [
+            'antiAction' => TopicCreated::class,
+            'label' => 'در صورت حذف تاپیک واحدهای اختصاص داده شده مرتبط حذف خواهند شد.',
+        ];
     }
 }
