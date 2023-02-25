@@ -131,6 +131,9 @@ input,textarea,select,.dropdown.select,#editorjs{
   ::-moz-color-swatch {
     border-color: transparent;
   }
+    input, select, textarea{
+        background: transparent !important;
+    }
 }
 .input > *:not(label),.input-group > *:not([class^="btn-"], [class*=" btn-"],.btn, button,), textarea,#editorjs{
   @include typography('fs','');

@@ -4942,15 +4942,6 @@ progress {
   --btn-circle-font-size: 24px;
   --btn-circle-font-size-sm: 20px;
   --btn-circle-font-size-xs: 18px;
-  --success-btn-color: var(--success),;
-  --success-btn-color-hover: white,;
-  --success-btn-color-focus: white,;
-  --success-btn-border: var(--success),;
-  --success-btn-border-hover: var(--success),;
-  --success-btn-border-focus: var(--success),;
-  --success-btn-bg: var(--success),;
-  --success-btn-bg-hover: white,;
-  --success-btn-bg-focus: var(--success-5);
   --input-bg: white;
   --input-padding-single: 16px;
   --input-padding: 0 var(--input-padding-single) !important;
@@ -11464,6 +11455,8 @@ input, textarea, select, .dropdown.select, #editorjs {
     height: 100% !important; }
   .input ::-moz-color-swatch {
     border-color: transparent; }
+  .input input, .input select, .input textarea {
+    background: transparent !important; }
 
 .input > *:not(label), .input-group > *:not([class^="btn-"], [class*=" btn-"], .btn, button), textarea, #editorjs {
   font-size: 16px;
