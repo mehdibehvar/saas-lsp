@@ -9,11 +9,13 @@ use App\Modules\Gamification\Unit\Entities\Unit;
 use App\Modules\Gamification\Badge\Entities\UserBadge;
 use App\Modules\Gamification\Badge\Events\BadgeAssignedToTheUser;
 use App\Modules\Gamification\Unit\Events\UnitAssignedToTheUser;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 
-class BadgeAssignment
+class BadgeAssignment implements ShouldQueue
 {
-    use Dispatchable;
+    use Dispatchable, Queueable;
 
     public function handle(UnitAssignedToTheUser $event)
     {

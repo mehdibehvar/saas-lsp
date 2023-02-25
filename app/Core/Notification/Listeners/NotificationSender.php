@@ -6,12 +6,14 @@ use App\Core\Event\Utilities\BusinessEventUtil;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Notification\Entities\NotificationTemplate;
 use App\Core\Notification\Notifications\BusinessEventNotification;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Notification;
 
-class NotificationSender
+class NotificationSender implements ShouldQueue
 {
-    use Dispatchable;
+    use Dispatchable, Queueable;
 
     public function handle(BusinessEvent $notificationEvent)
     {

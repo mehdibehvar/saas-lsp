@@ -10,13 +10,15 @@ use App\Modules\Gamification\Gift\Entities\GiftUnlockCondition;
 use App\Modules\Gamification\Gift\Entities\UserGift;
 use App\Modules\Gamification\Gift\Enums\GiftType;
 use App\Modules\Gamification\Gift\Events\GiftUnlockedForUser;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Bus\Dispatchable;
 
-class GiftAssignment
+class GiftAssignment implements ShouldQueue
 {
-    use Dispatchable;
+    use Dispatchable, Queueable;
 
     public function handle(BusinessEvent $gamificationEvent)
     {
