@@ -3,9 +3,9 @@
 namespace App\Core\Providers;
 
 use App\Core\Event\Commands\FetchEvents;
-use App\Core\Providers\CorePoliciesServiceProvider;
-use App\Core\General\Services\Notification\Notification;
-use App\Core\General\Services\Notification\NotificationService;
+use App\Core\Notification\Channels\SmsChannel;
+use Illuminate\Notifications\ChannelManager;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\ServiceProvider;
 
 class CoreServiceProvider extends ServiceProvider
@@ -13,12 +13,10 @@ class CoreServiceProvider extends ServiceProvider
     public function register()
     {
         $this->registerConfigs();
+        $this->registerChannels();
 
         $this->app->register(CoreRouteServiceProvider::class);
         $this->app->register(CorePoliciesServiceProvider::class);
-        $this->app->bind(Notification::class, function ($app) {
-            return new NotificationService;
-        });
     }
 
     public function boot()
@@ -56,9 +54,17 @@ class CoreServiceProvider extends ServiceProvider
             'WpImporter/Database/Migrations',
             'Platform/Database/Migrations',
             'Event/Database/Migrations',
+            'Notification/Database/Migrations',
         ];
         foreach ($migrations as $migration) {
             $this->loadMigrationsFrom(core_path($migration));
         }
+    }
+
+    private function registerChannels(): void
+    {
+        Notification::resolved(static function (ChannelManager $service) {
+            $service->extend('sms', static fn($app) => $app->make(SmsChannel::class));
+        });
     }
 }

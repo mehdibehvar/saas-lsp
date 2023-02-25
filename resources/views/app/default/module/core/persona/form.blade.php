@@ -1,5 +1,11 @@
 @extends('app.default.layout.base')
-@section('title', request()->routeIs('core.persona.edit') ? 'ویرایش پرسونا' : 'افزودن پرسونا')
+@php($title = request()->routeIs('core.persona.edit') ? 'ویرایش' : 'افزودن')
+@section('title', $title)
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', [route('core.persona.list') => 'پرسونا', $title])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>

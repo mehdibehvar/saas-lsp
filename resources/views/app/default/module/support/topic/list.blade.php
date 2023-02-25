@@ -1,8 +1,8 @@
 @extends('app.default.layout.base')
-@section('title', 'پشتیبانی')
+@section('title', 'تاپیک‌های پشتیبانی')
 @section('breadcrumb')
     @component('AppComponent::breadcrumbs')
-        @slot('items', ['تاپیک های پشتیبانی'])
+        @slot('items', ['تاپیک‌های پشتیبانی'])
     @endcomponent
 @endsection
 @section('content')

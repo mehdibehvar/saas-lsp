@@ -14,7 +14,7 @@ class ReplyDisliked extends BaseBusinessEvent
 
     public static function toPersian(): string
     {
-        return 'دوست نداشتن پاسخ تاپیک پشتیبانی';
+        return 'دیسلایک پاسخ تاپیک پشتیبانی';
     }
 
     public static function entityVarName(): string
@@ -26,7 +26,7 @@ class ReplyDisliked extends BaseBusinessEvent
     {
         return [
             'antiAction' => ReplyLiked::class,
-            'label' => 'درصورت dislike واحد های اختصاص داده شده مرتبط حذف خواهد شد.',
+            'label' => 'درصورت دیسلایک واحد های اختصاص داده شده مرتبط حذف خواهد شد.',
         ];
     }
 }

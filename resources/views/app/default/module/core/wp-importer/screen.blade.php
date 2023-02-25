@@ -1,6 +1,10 @@
 @extends('app.default.layout.base')
 @section('title', 'wp-importer')
-
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', ['همگام ساز وردپرس'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content p-stable">
         <section>

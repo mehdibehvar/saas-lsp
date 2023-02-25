@@ -25,8 +25,8 @@ class PersonaFilter extends EntityFilter
     public function search(string $searchKey = null): static
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
-            $query->where('id', 'LIKE', "%$searchKey%")
-                ->where('name', 'LIKE', "%$searchKey%")
+            $query->where('id', '=', $searchKey)
+                ->orWhere('name', 'LIKE', "%$searchKey%")
                 ->orWhere('description', 'LIKE', "%$searchKey%");
         });
 

@@ -1,5 +1,10 @@
 @extends('app.default.layout.base')
 @section('title', 'پرسونا')
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', ['پرسونا'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content">
         <section>

@@ -622,7 +622,6 @@ if (!function_exists('routes')) {
                 ["icon" => "", "title" => "اتومیشن", "url" => route('marketing-automation-list')],
                 ["icon" => "", "title" => "لینک پرداخت مستقیم", "url" => ''],
                 ["icon" => "", "title" => "قلاب ها", "url" => route('cms.post.list')],
-                ["icon" => "", "title" => "اطلاع رسانی", "url" => route('marketing-message-sender-list')],
                 ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('marketing-reports')],
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms'])],
             ],
