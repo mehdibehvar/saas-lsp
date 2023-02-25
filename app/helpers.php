@@ -645,6 +645,13 @@ if (!function_exists('routes')) {
                 ["icon" => "si-layers-r", "title" => "تایپ ها", "url" => route('core.entityCustomTypes.list', ['et' => 'OKBTopic'])],
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'okb'])],
             ],
+            "آموزش سازمانی" => [
+                ["icon" => "si-home-r", "title" => "مدیریت سازمان‌ها", "url" => '#'],
+                ["icon" => "si-users-r", "title" => "ثبت نامی‌ها", "url" => '#'],
+                ["icon" => "si-shopping-cart-2-r", "title" => "خرید جدید", "url" => '#'],
+                ["icon" => "si-newspaper-r", "title" => "گزارشات", "url" => '#'],
+                ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => '#'],
+            ],
             "منابع انسانی" => [
                 ["icon" => "si-share-r", "title" => "چارت سازمانی", "url" => route('hr.organizational.chart.list')],
                 ["icon" => "si-user-r", "title" => "کارکنان", "url" => route('hr.employees.list')],
