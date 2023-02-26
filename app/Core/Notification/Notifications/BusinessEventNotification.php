@@ -5,30 +5,30 @@ namespace App\Core\Notification\Notifications;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use NotificationChannels\Telegram\TelegramMessage;
-use App\Core\Notification\Entities\NotificationTemplate;
+use App\Core\Notification\Entities\NotificationMessage;
 use Illuminate\Notifications\Notification;
 
 class BusinessEventNotification extends Notification
 {
     use Queueable;
 
-    public function __construct(protected NotificationTemplate $notificationTemplate)
+    public function __construct(protected NotificationMessage $notificationMessage)
     {
     }
 
     public function via($notifiable)
     {
-        return $this->notificationTemplate->channels;
+        return $this->notificationMessage->channels;
     }
 
     public function toMail($notifiable)
     {
-        $content = $this->notificationTemplate->content_mail;
+        $content = $this->notificationMessage->content_mail;
         $lines = preg_split('/\n|\r/', $content, -1, PREG_SPLIT_NO_EMPTY);
 
         return (new MailMessage)
             ->from(config('mail.from.address'), config('mail.from.name'))
-            ->subject($this->notificationTemplate->title)
+            ->subject($this->notificationMessage->payload['title'])
             ->markdown('vendor.notifications.email', [
                 'level' => null,
                 'introLines' => $lines,
@@ -38,11 +38,10 @@ class BusinessEventNotification extends Notification
 
     public function toArray($notifiable)
     {
-        $content = $this->notificationTemplate->content_app;
+        $content = $this->notificationMessage->content_app;
 
         return [
-            'title' => $this->notificationTemplate->title,
-            'lines' => preg_split('/\n|\r/', $content, -1, PREG_SPLIT_NO_EMPTY),
+            'content' => preg_split('/\n|\r/', $content, -1, PREG_SPLIT_NO_EMPTY),
         ];
     }
 
@@ -60,7 +59,7 @@ class BusinessEventNotification extends Notification
 
     public function toTelegram($notifiable)
     {
-        $content = $this->notificationTemplate->content_app;
+        $content = $this->notificationMessage->content_app;
         $content = preg_split('/\n|\r/', $content, -1, PREG_SPLIT_NO_EMPTY);
 
         return TelegramMessage::create()

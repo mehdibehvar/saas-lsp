@@ -1,8 +1,9 @@
 <template>
-    <Dialog v-model:visible="isShow" :breakpoints="{'960px': '75vw', '640px': '90vw'}" :style="{width: '100vw'}">
+    <Dialog v-model:visible="isShow" :breakpoints="{'960px': '75vw', '640px': '90vw'}" :style="{width: '100vw'}"
+            :showHeader="false" :closable="false" class="vue-dialog-fix-padding modal-survey">
         <div class="card p-0">
             <div class="row flex-row px-0 mx-0">
-                <div class="col-lg-3 px-0">
+                <div class="col-lg-4 px-0">
                     <div class="card survey-modal-sidebar pb-0">
                         <div class="header sticky-top bg-white">
                             <button class="justify-content-start ms-4">
@@ -10,7 +11,7 @@
                                 class="position-relative top-pos-2 me-1">{{ itemsCount + 1 }}</span>
                             </button>
                             لیست کشویی
-                            <i class="close si-cross-r"></i>
+                            <i class="close si-cross-r" @click="isShow=false"></i>
                         </div>
                         <div class="card-form bg-secondary-3">
                             <div class="content">
@@ -19,7 +20,7 @@
                             </div>
                             <div class="content" v-if="$parent.$props.surveyType === 'quiz'">
                                 <label class="fs-14 fw-700">نمره</label>
-                                <input class="sm" v-model="fields.score" step="0.01" type="number">
+                                <input class="sm" v-model="fields.score" step="1" type="number">
                             </div>
                             <div class="content">
                                 <label class="fs-14 fw-700">توضیحات</label>
@@ -46,17 +47,30 @@
                                         <button v-if="$parent.$props.surveyType === 'quiz'"
                                                 @click="selectIsCorrectOption(index)"
                                                 class="si-thumbs-up-r" :class="{'selected':option.is_correct}"></button>
-                                        <button v-if="$parent.$props.surveyType === 'survey'"
+                                        <button v-if="$parent.$props.surveyType === 'smart_form'"
                                                 class="si-eye-r" @click="showCandidateOfOption(option)"></button>
                                         <button v-if="fields.options.length > 1" class="si-trash-2-r"
                                                 @click="removeOptions(index)"></button>
                                     </div>
                                     <template
-                                        v-if="$parent.$props.surveyType === 'survey'&& option.show_candidates">
+                                        v-if="$parent.$props.surveyType === 'smart_form'&& option.show_candidates">
                                         <label for="">کاندیدا</label>
                                         <div v-for="(candidate,index) in $parent.$props.candidates" class="input-group">
-                                            <label class="min-w-fit">{{ candidate.title }}</label>
-                                            <input type="number" v-model="option.candidates_values[index].value">
+                                            <!--                                            <label class="min-w-fit">{{ candidate.title }}</label>
+                                                                                        <input type="number" v-model="option.candidates_values[index].value">-->
+                                            <label>
+                                                <span class="title">{{ candidate.title }}</span>
+                                                <input type="number" disabled
+                                                       v-model.number="option.candidates_values[index].value" min="0"
+                                                       max="10"
+                                                       class="sm text-center pt-2"
+                                                       style="width: 60px">
+                                            </label>
+                                            <div class="content">
+                                                <input type="range"
+                                                       v-model.number="option.candidates_values[index].value" min="0"
+                                                       max="10">
+                                            </div>
                                         </div>
                                     </template>
                                 </template>
@@ -68,13 +82,13 @@
                                 <input v-model="fields.validation_rules.is_required" type="checkbox" class="switch">
                             </label>
                         </div>
-                        <div class="header sticky-bottom bg-white">
-                            <button @click="isShow=false" class="btn-light-primary px-4 me-auto">انصراف</button>
+                        <div class="header sticky-bottom bg-white mt-auto">
+                            <button @click="isShow=false" class="btn-primary-light px-4 me-auto">انصراف</button>
                             <button @click="store()" class="btn-primary px-4">ذخیره</button>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-9 bg-primary-7 px-0">
+                <div class="col-lg-8 bg-primary-7 px-0">
                     <div class="row justify-content-center survey-modal-content">
                         <div class="col-lg-5">
                             <div class="survey-modal-content-forms">
@@ -82,7 +96,7 @@
                                             <span>{{ itemsCount + 1 }} - {{ fields.title }} </span>
                                 </span>
                                 <div class="clearfix"></div>
-                                <p class="t-text md text-center mt-2 mb-2">{{ fields.description }}</p>
+                                <p class="t-text md text-center mt-neg-6 mb-2">{{ fields.description }}</p>
                                 <select name="" id="">
                                     <option value="" disabled selected hidden>پاسخ خود را انتخاب کنید ...</option>
                                     <template v-for="(option,index) in fields.options">

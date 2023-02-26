@@ -15,6 +15,7 @@ enum SurveyItemType: int
     case Url = 8;
     case File = 9;
     case Payment = 10;
+    case Page = 11;
 
     public function toPersian(): string
     {
@@ -30,6 +31,7 @@ enum SurveyItemType: int
             SurveyItemType::Rating => 'رتبه بندی',
             SurveyItemType::File => 'فایل',
             SurveyItemType::Payment => 'پرداخت',
+            SurveyItemType::Page => 'صفحه',
         };
     }
 

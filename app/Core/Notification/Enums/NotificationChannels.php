@@ -4,10 +4,10 @@ namespace App\Core\Notification\Enums;
 
 enum NotificationChannels: string
 {
-    case APP = 'app';
-    case MAIL = 'mail';
     case SMS = 'sms';
+    case MAIL = 'mail';
     case TELEGRAM = 'telegram';
+    case APP = 'app';
 
     public function toPersian(): string
     {

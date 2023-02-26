@@ -4,7 +4,7 @@ namespace App\Core\Notification\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
 
-class NotificationTemplateValidator extends EntityValidator
+class NotificationMessageValidator extends EntityValidator
 {
     public function rules(): array
     {

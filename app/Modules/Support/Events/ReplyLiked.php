@@ -22,7 +22,7 @@ class ReplyLiked extends BaseBusinessEvent
         return 'reply';
     }
 
-    public static function gamificationConditions(): array
+    public static function conditions(): array
     {
         return [
             'like_count' => [

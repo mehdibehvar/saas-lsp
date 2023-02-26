@@ -10,7 +10,7 @@
         <section>
             <div class="header row">
                 <div class="col-lg-2 col-sm-2 col-2">
-                    <a class="btn-success sm w-100" href="{{ route('core.notificationTemplate.add') }}">افزودن</a>
+                    <a class="btn-success sm w-100" href="{{ route('core.notificationMessage.add') }}">افزودن</a>
                 </div>
                 @include('AppComponent::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
             </div>
@@ -18,14 +18,14 @@
                 <div class="row mx-0">
                     <div class="col overflow-x-scroll px-0">
                         {{--Lists--}}
-                        @foreach($notificationTemplates as $notificationTemplate)
+                        @foreach($notificationMessages as $notificationMessage)
                             @relativeInclude('partials._notification-item')
                         @endforeach
                     </div>
                 </div>
                 <div class="row row-fix-m">
                     <div class="col-12 pt-4">
-                        {{ $notificationTemplates->appends(request()->all())->links('AppComponent::pagination') }}
+                        {{ $notificationMessages->appends(request()->all())->links('AppComponent::pagination') }}
                     </div>
                 </div>
             </div>

@@ -16,7 +16,7 @@ return new class extends Migration {
     {
         Schema::create('surveys', function (Blueprint $table) {
             $table->id();
-            $table->tinyInteger('type')->default(SurveyType::Survey->value)->index();
+            $table->tinyInteger('type')->default(SurveyType::SmartForm->value)->index();
             $table->tinyInteger('quiz_success_percent')->nullable();
             $table->tinyInteger('max_recommendations')->nullable();
             $table->string('slug')->unique()->index();

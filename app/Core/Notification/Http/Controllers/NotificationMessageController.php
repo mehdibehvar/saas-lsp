@@ -3,101 +3,102 @@
 namespace App\Core\Notification\Http\Controllers;
 
 use App\Core\Event\Entities\Event;
-use App\Core\Event\Utilities\EventUtil;
+use App\Core\Event\Utilities\BusinessEventUtil;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Notification\Entities\NotificationTemplate;
-use App\Core\Notification\Http\Filters\NotificationTemplateFilter;
-use App\Core\Notification\Utilities\NotificationEventUtil;
-use App\Core\Notification\Validators\NotificationTemplateValidator;
+use App\Core\Notification\Entities\NotificationMessage;
+use App\Core\Notification\Http\Filters\NotificationMessageFilter;
+use App\Core\Notification\Validators\NotificationMessageValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
-class NotificationTemplateController extends Controller
+class NotificationMessageController extends Controller
 {
     public function list(Request $request)
     {
         $pageSize = $request->get('p') ?? config('pagination.default_per_page');
-        $notificationTemplates = (new NotificationTemplateFilter)
+        $notificationMessages = (new NotificationMessageFilter)
             ->search($request->get('s'))
             ->paginate($pageSize);
 
         return WebResponse::appView(
             'module.core.notification.list',
-            compact('notificationTemplates')
+            compact('notificationMessages')
         );
     }
 
     public function add()
     {
-        $events = EventUtil::getEvents(BusinessEvent::class);
+        $events = BusinessEventUtil::getEvents(BusinessEvent::class);
 
         return WebResponse::appView('module.core.notification.form', compact('events'));
     }
 
-    public function edit(NotificationTemplate $notificationTemplate)
+    public function edit(NotificationMessage $notificationMessage)
     {
-        $events = EventUtil::getEvents(BusinessEvent::class);
-        $event = $notificationTemplate->event;
-        if (! EventUtil::eventIsValid($event)) {
+        $events = BusinessEventUtil::getEvents(BusinessEvent::class);
+        $event = $notificationMessage->event;
+        if (! BusinessEventUtil::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
         $columns = $event->payload['columns'] ?? [];
-        $conditions = NotificationEventUtil::getRequiredConditions($event);
+        $conditions = BusinessEventUtil::getConditions($event);
 
         return WebResponse::appView(
             'module.core.notification.form',
-            compact('events', 'notificationTemplate', 'event', 'columns', 'conditions')
+            compact('events', 'notificationMessage', 'event', 'columns', 'conditions')
         );
     }
 
-    public function createOrUpdate(NotificationTemplate $notificationTemplate, Request $request)
+    public function createOrUpdate(NotificationMessage $notificationMessage, Request $request)
     {
-        $validator = NotificationTemplateValidator::validateOrFail($request->all());
+        $validator = NotificationMessageValidator::validateOrFail($request->all());
         $data = $validator->only([
                                      'event', 'user_id_column', 'title',
                                      'channels', 'content_sms', 'content_mail',
                                      'content_app', 'content_telegram', 'is_active',
+                                     'payload',
                                  ]);
 
         $event = Event::query()->find($data['event']);
-        if (! EventUtil::eventIsValid($event)) {
+        if (! BusinessEventUtil::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
-        $notificationTemplate->event_id = $data['event'];
-        $notificationTemplate->title = $data['title'];
-        $notificationTemplate->user_id_column = $data['user_id_column'];
-        $notificationTemplate->channels = $data['channels'];
-        $notificationTemplate->content_sms = $data['content_sms'];
-        $notificationTemplate->content_mail = $data['content_mail'];
-        $notificationTemplate->content_app = $data['content_app'];
-        $notificationTemplate->content_telegram = $data['content_telegram'];
-        $notificationTemplate->is_active = isset($data['is_active']);
-        $notificationTemplate->condition = NotificationEventUtil::getConditionProperties($event, $request);
-        $notificationTemplate->save();
+        $notificationMessage->event_id = $data['event'];
+        $notificationMessage->title = $data['title'];
+        $notificationMessage->user_id_column = $data['user_id_column'];
+        $notificationMessage->channels = $data['channels'];
+        $notificationMessage->content_sms = $data['content_sms'];
+        $notificationMessage->content_mail = $data['content_mail'];
+        $notificationMessage->content_app = $data['content_app'];
+        $notificationMessage->content_telegram = $data['content_telegram'];
+        $notificationMessage->is_active = isset($data['is_active']);
+        $notificationMessage->condition = BusinessEventUtil::getConditionProperties($event, $request->all());
+        $notificationMessage->payload = $data['payload'] ?? null;
+        $notificationMessage->save();
 
         return JsonResponse::success('اطلاعیه با موفقیت ذخیره شد.');
     }
 
-    public function delete(NotificationTemplate $notificationTemplate)
+    public function delete(NotificationMessage $notificationMessage)
     {
-        $notificationTemplate->delete();
+        $notificationMessage->delete();
 
         return JsonResponse::success('اطلاعیه مورد نظر با موفقیت حذف شد.');
     }
 
     public function updateForm(Request $request)
     {
-        $events = EventUtil::getEvents(BusinessEvent::class);
+        $events = BusinessEventUtil::getEvents(BusinessEvent::class);
 
         $event = Event::query()->find($request->get('event'));
-        if (! EventUtil::eventIsValid($event)) {
+        if (! BusinessEventUtil::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
-        $conditions = NotificationEventUtil::getRequiredConditions($event);
+        $conditions = BusinessEventUtil::getConditions($event);
         $columns = $event->payload['columns'] ?? [];
         $html = WebResponse::appViewRender(
             'module.core.notification.partials._notification-form',
