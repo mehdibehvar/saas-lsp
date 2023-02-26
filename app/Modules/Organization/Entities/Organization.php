@@ -3,6 +3,7 @@
 namespace App\Modules\Organization\Entities;
 
 use App\Core\User\Entities\User;
+use App\Modules\Organization\Enums\OrganizationSize;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -38,7 +39,10 @@ class Organization extends Model
 
     protected $guarded = ['id'];
 
-    protected $casts = ['supervisors_id' => 'array'];
+    protected $casts = [
+        'supervisors_id' => 'array',
+        'size' => OrganizationSize::class,
+    ];
 
     protected static function newFactory()
     {
