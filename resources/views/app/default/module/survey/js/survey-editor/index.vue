@@ -71,6 +71,12 @@
                         </button>
                     </div>
                     <div class="col-6">
+                        <button @click="create('page')" class="w-100 justify-content-start" style="--border: white"
+                                data-jsc="modal#form-add-text">
+                            <i class="square me-neg-8 si-laptop-r" style="background: #89b9f5"></i>صفحه
+                        </button>
+                    </div>
+                    <div class="col-6">
                         <button class="w-100 justify-content-start" style="--border: white">
                             <i class="square me-neg-8 si-credit-card-r" style="background: #89c8f5"></i>
                             پرداخت
@@ -118,6 +124,7 @@
     <cp-url ref="url" @store-item="storeItem" @update-item="updateItem"/>
     <cp-rating ref="rating" @store-item="storeItem" @update-item="updateItem"/>
     <cp-file ref="file" @store-item="storeItem" @update-item="updateItem"/>
+    <cp-page ref="page" @store-item="storeItem" @update-item="updateItem"/>
     <!--    <cp-payment ref="url" @store-item="storeItem"/>-->
 </template>
 
@@ -134,6 +141,7 @@ import url from "./components/url.vue";
 import dropdownList from "./components/dropdown-list.vue";
 import rating from "./components/rating.vue";
 import file from './components/file.vue';
+import page from './components/page.vue';
 import draggable from 'vuedraggable'
 
 
@@ -153,6 +161,7 @@ export default {
         'cp-url': url,
         'cp-rating': rating,
         'cp-file': file,
+        'cp-page': page,
         'v-loading': Loading,
         draggable,
         ConfirmDialog,
@@ -211,6 +220,11 @@ export default {
                     icon: 'si-credit-card-r',
                     color: '#89c8f5',
                     ref: 'payment',
+                },
+                '11': {
+                    icon: 'si-laptop-r',
+                    color: '#89b9f5',
+                    ref: 'page',
                 },
             }
 

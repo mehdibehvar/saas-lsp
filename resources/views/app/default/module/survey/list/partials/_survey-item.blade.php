@@ -1,20 +1,27 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <i class="icon {{ $survey->type == \App\Modules\Survey\Enums\SurveyType::Quiz->toInt() ? "si-comment-2-question text-success-70" : "si-comment-text text-primary-70" }}"></i>
+            <i class="icon {{ \App\Modules\Survey\Enums\SurveyType::tryFrom($survey->type)->toIcon() }}"></i>
             <div class="list-col lg">
                 <small
-                    class="subtitle">{{ $survey->type == \App\Modules\Survey\Enums\SurveyType::Quiz->toInt() ? "آزمون" :"پرسشنامه"}}</small>
+                    class="subtitle">{{ \App\Modules\Survey\Enums\SurveyType::tryFrom($survey->type)->toPersian()}}</small>
                 <span class="title">{{$survey->title}}</span>
             </div>
             <div class="separator"></div>
             <div class="list-col sm">
-                <span class="title"><?= PERSIAN_NUMBER(rand(20, 1000)) . ' پاسخنامه' ?></span>
+                <span class="title">{{$survey->items_count}} سوال </span>
             </div>
         </div>
-
-        <a target="_blank" href="" class="row-icon btn-circle sm si-eye" title="نمایش فرم"></a>
-        <a target="_blank" href="" class="row-icon btn-circle sm si-chart-pie" title="چارت"></a>
+        @if($survey->type == \App\Modules\Survey\Enums\SurveyType::Quiz->value)
+            <a target="_blank" href="{{route('survey.scoring.edit',$survey->id)}}"
+               class="row-icon btn-circle sm si-star"
+               title="نمره دهی به سوالات"></a>
+        @elseif($survey->type == \App\Modules\Survey\Enums\SurveyType::SmartForm->value)
+            <a target="_blank" href="{{route('survey.scoring.edit',$survey->id)}}"
+               class="row-icon btn-circle sm si-star"
+               title="امتیاز دهی به کاندیدا"></a>
+        @endif
+        {{--        <a target="_blank" href="" class="row-icon btn-circle sm si-chart-pie" title="چارت"></a>--}}
         <a target="_blank" href="{{ route('survey.edit', $survey->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
     </div>
 </div>

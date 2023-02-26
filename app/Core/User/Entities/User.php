@@ -2,6 +2,7 @@
 
 namespace App\Core\User\Entities;
 
+use App\Core\Notification\Traits\Notifiable;
 use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Core\Access\Entities\Role;
 use App\Core\Access\Exceptions\Business\RoleApplicationException;
@@ -13,7 +14,6 @@ use App\Modules\User\Enums\FunnelStatus;
 use Enrollment;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -219,7 +219,6 @@ class User extends Authenticatable
         return $this->getMetaAsArray()['email_verified'] ?? false;
     }
 
-
     public function hasRole(string|array $role, $operator = 'or'): bool
     {
         if ($operator == 'or') {
@@ -230,15 +229,15 @@ class User extends Authenticatable
             }
 
             return false;
-        } else if ($operator == 'and') {
-            foreach ((array) $role as $roleItem) {
-                if (! in_array($roleItem, $this->roles)) {
-                    return false;
-                }
-            }
-
-            return true;
         }
+
+        foreach ((array) $role as $roleItem) {
+            if (! in_array($roleItem, $this->roles)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public function verifyEmail()

@@ -7,6 +7,8 @@ use App\Modules\Survey\DTOs\CreateSurveyDTO;
 use App\Modules\Survey\DTOs\UpdateSurveyDTO;
 use App\Modules\Survey\Entities\Candidate;
 use App\Modules\Survey\Entities\Survey;
+use App\Modules\Survey\Entities\SurveyItem;
+use App\Modules\Survey\Entities\SurveyOption;
 use App\Modules\Survey\Enums\SurveyType;
 use App\Modules\Survey\Validators\CreateSurveyValidator;
 use App\Modules\Survey\Validators\UpdateSurveyValidator;
@@ -29,6 +31,7 @@ class SurveyController extends Controller
         $surveys = (new SurveyFilter)
             ->select(['id', 'title', 'slug', 'type', 'status', 'created_at'])
             ->search($request->get('s'))
+            ->withCount('items')
             ->latest()
             ->paginate();
         return WebResponse::appView('module.survey.list.list', get_defined_vars());
@@ -41,7 +44,7 @@ class SurveyController extends Controller
             abort(404);
 
         $roles = AccessService::roles();
-        if ($request->get('type') === SurveyType::Survey->toEnglish()) {
+        if ($request->get('type') === SurveyType::SmartForm->toEnglish()) {
             $candidates = Candidate::all();
         }
         return WebResponse::appView('module.survey.list.form-add', get_defined_vars());
@@ -54,7 +57,7 @@ class SurveyController extends Controller
 
         $survey = Survey::create($createSurveyDTO->getCreationData());
 
-        if ($survey->type == SurveyType::Survey->value) {
+        if ($survey->type == SurveyType::SmartForm->value) {
             $survey->candidates()->sync($createSurveyDTO->getCandidates());
         }
 
@@ -65,7 +68,7 @@ class SurveyController extends Controller
     public function edit(Survey $survey)
     {
         $roles = AccessService::roles();
-        if ($survey->type === SurveyType::Survey->value) {
+        if ($survey->type === SurveyType::SmartForm->value) {
             $candidates = Candidate::all();
         }
         return WebResponse::appView('module.survey.list.form-edit', get_defined_vars());
@@ -78,7 +81,7 @@ class SurveyController extends Controller
         $updateSurveyDTO = UpdateSurveyDTO::fromRequest($updateSurveyValidators->all());
 
         $survey->update($updateSurveyDTO->getUpdateData());
-        if ($survey->type == SurveyType::Survey->value) {
+        if ($survey->type == SurveyType::SmartForm->value) {
             $survey->candidates()->sync($updateSurveyDTO->getCandidates());
         }
 
@@ -91,6 +94,41 @@ class SurveyController extends Controller
         $survey->delete();
 
         return WebResponse::redirectSuccess('survey.list', 'پرسشنامه با موفقیت حذف شد.');
+    }
+
+
+    public function editScoring(Survey $survey, Request $request)
+    {
+        if ($survey->type == SurveyType::Quiz->value) {
+            $survey->load('itemsByScore');
+            return WebResponse::appView('module.survey.scoring.quiz', get_defined_vars());
+        } else if ($survey->type == SurveyType::SmartForm->value) {
+            $survey->load('candidates', 'itemsByCandidate');
+            return WebResponse::appView('module.survey.scoring.smart-form', get_defined_vars());
+        } else {
+            abort(404);
+        }
+    }
+
+    public function updateScoring(Survey $survey, Request $request)
+    {
+        if ($survey->type == SurveyType::Quiz->value) {
+            $items = $request->get('items');
+            foreach ($items as $id => $score) {
+                $item = SurveyItem::find($id);
+                $item->score = $score;
+                $item->save();
+            }
+        } else if ($survey->type == SurveyType::SmartForm->value) {
+            $options = $request->get('options');
+            foreach ($options as $id => $candidates) {
+                $option = SurveyOption::find($id);
+                $option->candidates_values = collect($candidates)->values()->toArray();
+                $option->save();
+            }
+        }
+
+        return WebResponse::redirectBack(302);
     }
 
 }

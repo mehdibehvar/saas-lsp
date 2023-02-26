@@ -13,7 +13,7 @@ final class SendReplyNotifications
     public static function handle(ReplyCreated $event)
     {
         $reply = $event->reply;
-        $replier = $event->replier;
+        $replier = $event->user;
         $topic_creator = User::query()->find($reply->topic->creator_id);
 
         if ($replier->ID == $topic_creator->ID) {

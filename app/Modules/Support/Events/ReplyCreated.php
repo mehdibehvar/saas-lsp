@@ -2,8 +2,10 @@
 
 namespace App\Modules\Support\Events;
 
+use App\Core\Access\Entities\Role;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
+use App\Modules\Support\Entities\Topic;
 use Illuminate\Queue\SerializesModels;
 use App\Modules\Support\Entities\Reply;
 
@@ -11,7 +13,7 @@ class ReplyCreated extends BaseBusinessEvent
 {
     use SerializesModels;
 
-    public function __construct(public Reply $reply, public User $replier)
+    public function __construct(public Topic $topic, public Reply $reply, public User $user)
     {
     }
 
@@ -25,7 +27,7 @@ class ReplyCreated extends BaseBusinessEvent
         return 'reply';
     }
 
-    public static function gamificationConditions(): array
+    public static function conditions(): array
     {
         return [
             'topic_creator_be_rated' => [
@@ -38,6 +40,14 @@ class ReplyCreated extends BaseBusinessEvent
                     return $topicCreatorBeRated || $event->reply->topic->creator_id != $event->reply->replier_id;
                 },
             ],
+            'user_role' => [
+                'label' => 'فقط برای نقش کاربری',
+                'input_type' => 'select',
+                'choices' => Role::query()->pluck('name_fa', 'name_en')->toArray(),
+                'callback' => function (self $event, array $conditions) {
+                    return $event->user->hasRole($conditions['user_role']);
+                }
+            ]
         ];
     }
 }
