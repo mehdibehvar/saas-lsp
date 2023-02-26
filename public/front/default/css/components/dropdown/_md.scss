@@ -1,0 +1,12 @@
+.dropdown {
+  .menu {
+    padding: 4px 0;
+    min-width: 75vw;
+    &.lg {
+      min-width: 75vw;
+    }
+  }
+  &.user .menu .header {
+    padding: 0 16px;
+  }
+}
