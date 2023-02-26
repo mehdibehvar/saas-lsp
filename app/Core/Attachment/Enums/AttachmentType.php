@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Core\Attachment\Enums;
+
+enum AttachmentType: int
+{
+    case MAIN_VIDEO = 1;
+    case VOICE = 2;
+    case ATTACHMENT = 3;
+    case ANSWER = 4;
+
+    public static function getTypeByName($name)
+    {
+        $name = strtoupper($name);
+
+        foreach (self::cases() as $type) {
+            if ($name == $type->name) {
+                return $type->value;
+            }
+        }
+    }
+}

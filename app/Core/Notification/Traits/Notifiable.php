@@ -1,0 +1,17 @@
+<?php
+
+namespace App\Core\Notification\Traits;
+
+use App\Core\Notification\Entities\LaravelNotification;
+use Illuminate\Notifications\Notifiable as BaseNotifiable;
+
+trait Notifiable
+{
+    use BaseNotifiable;
+
+    public function notifications()
+    {
+        return $this->morphMany(LaravelNotification::class, 'notifiable')
+            ->orderBy('created_at', 'desc');
+    }
+}

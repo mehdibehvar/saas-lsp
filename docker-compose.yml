@@ -1,0 +1,111 @@
+version: '2.4'
+services:
+
+    #PHP Service
+    app:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        image: ${APP_NAME}_app
+        container_name: ${APP_NAME}_app
+        restart: unless-stopped
+        tty: true
+        environment:
+            SERVICE_NAME: ${APP_NAME}
+            SERVICE_TAGS: ${APP_ENV}
+            CONTAINER_ROLE: app
+        working_dir: /var/www
+        volumes:
+            - ./:/var/www
+            - ./php/local.ini:/usr/local/etc/php/conf.d/local.ini
+        networks:
+            - app-network
+
+    #Nginx Service
+    webserver:
+        image: nginx:1.22
+        #        platform: linux/arm64/v8
+        container_name: ${APP_NAME}_webserver
+        restart: unless-stopped
+        tty: true
+        ports:
+            - "8080:80"
+            - "4433:443"
+        volumes:
+            - ./:/var/www
+            - ./nginx/conf.d/:/etc/nginx/conf.d/
+        networks:
+            - app-network
+
+    #MySQL Service
+    db:
+        image: mysql:latest
+        #        platform: linux/arm64/v8
+        container_name: ${APP_NAME}_db
+        restart: unless-stopped
+        tty: true
+        ports:
+            - "3307:3306"
+        environment:
+            MYSQL_DATABASE: ${DB_DATABASE}
+            #   MYSQL_USER: ${DB_USERNAME}
+            MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+            SERVICE_TAGS: ${APP_ENV}
+            SERVICE_NAME: ${DB_DATABASE}
+        volumes:
+            - dbdata:/var/lib/mysql/
+            - ./mysql/my.cnf:/etc/mysql/my.cnf
+        networks:
+            - app-network
+
+    #Phpmyadmin Service
+    phpmyadmin:
+        image: phpmyadmin:latest
+        #        platform: linux/arm64/v8
+        container_name: ${APP_NAME}_phpmyadmin
+        restart: always
+        links:
+            - db
+        depends_on:
+            - db
+        ports:
+            - "8081:80"
+        environment:
+            - PMA_ARBITRARY=1
+            - PMA_HOST=${APP_NAME}_db
+            - PMA_PORT=3306
+            - MYSQL_ROOT_PASSWORD=${DB_PASSWORD}
+        networks:
+            - app-network
+
+    #Redis Service
+    redis:
+        image: redis:latest
+        #        platform: linux/arm64/v8
+        container_name: ${APP_NAME}_redis
+        command: redis-server --appendonly yes --requirepass "${REDIS_PASSWORD}"
+        ports:
+            - "6380:6379"
+
+    #Queue Service
+    queue:
+        build:
+            context: .
+            args:
+                - APP_ENV=${APP_ENV}
+        environment:
+            - APP_ENV=${APP_ENV}
+            - CONTAINER_ROLE=queue
+        container_name: ${APP_NAME}_queue
+        working_dir: /var/www
+        volumes:
+            - ./:/var/www
+
+#Docker Networks
+networks:
+    app-network:
+        driver: bridge
+#Volumes
+volumes:
+    dbdata:
+        driver: local

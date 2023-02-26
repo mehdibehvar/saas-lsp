@@ -1,0 +1,69 @@
+<?php
+
+namespace App\Modules\LMS\Enrollment\Http\Filters;
+
+use App\Core\General\Contracts\EntityFilter;
+use App\Core\User\Entities\User;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Enums\SubscriptionType;
+
+class EnrollmentFilter extends EntityFilter
+{
+    public function __construct()
+    {
+        $this->query = Subscription::query();
+    }
+
+    public function initEnrollmentQuery(?int $minProgress = null): self
+    {
+        if (is_null($minProgress)) {
+            return $this;
+        }
+
+        //TODO: add affiliate_agent, utm_log tables
+        $this->query = Subscription::with(['user', 'product'])->whereRaw('(completed_count/(main_items_count+1)) >= ?', [$minProgress]);
+
+        return $this;
+    }
+
+    public function search(?string $keyword = null): self
+    {
+        if (empty($keyword) or is_null($keyword)) {
+            return $this;
+        }
+
+        $this->query->whereIn('user_id',
+            User::query()
+                ->select('id')
+                ->where('display_name', 'LIKE', "%{$keyword}%")
+                ->orWhere('id', "$keyword")
+                ->orWhere('email', 'LIKE', "%{$keyword}%")
+                ->orWhere('real_name', 'LIKE', "%{$keyword}%")
+                ->get()
+        );
+
+        return $this;
+    }
+
+    public function product(?string $id = null): self
+    {
+        if (empty($id) or is_null($id)) {
+            return $this;
+        }
+
+        $this->query->where('product_id', $id);
+
+        return $this;
+    }
+
+    public function type(?string $type = null): self
+    {
+        if (empty($type) or is_null($type)) {
+            return $this;
+        }
+
+        $this->query->where('type', SubscriptionType::from($type));
+
+        return $this;
+    }
+}

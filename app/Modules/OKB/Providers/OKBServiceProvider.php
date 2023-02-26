@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Modules\OKB\Providers;
+
+use Illuminate\Support\ServiceProvider;
+
+class OKBServiceProvider extends ServiceProvider
+{
+    protected $moduleName = 'OKB';
+
+    protected $moduleNameLower = 'okb';
+
+    public function boot()
+    {
+        $this->registerConfig();
+        $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
+    }
+
+    public function register()
+    {
+        $this->app->register(RouteServiceProvider::class);
+        $this->app->register(OKBPoliciesServiceProvider::class);
+    }
+
+    protected function registerConfig()
+    {
+        $this->publishes([
+            module_path($this->moduleName, 'Config/config.php') => config_path($this->moduleNameLower . '.php'),
+        ], 'config');
+        $this->mergeConfigFrom(
+            module_path($this->moduleName, 'Config/config.php'), $this->moduleNameLower
+        );
+    }
+
+    public function provides()
+    {
+        return [];
+    }
+
+    private function getPublishableViewPaths(): array
+    {
+        $paths = [];
+        foreach (\Config::get('view.paths') as $path) {
+            if (is_dir($path . '/modules/' . $this->moduleNameLower)) {
+                $paths[] = $path . '/modules/' . $this->moduleNameLower;
+            }
+        }
+        return $paths;
+    }
+}

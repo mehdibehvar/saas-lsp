@@ -1,0 +1,521 @@
+<?php
+
+namespace App\Modules\LMS\Product\Entities;
+
+use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
+use App\Core\General\Utilities\Lang;
+use App\Core\Term\Entities\Term;
+use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
+use App\Modules\LMS\Product\Enums\ProductAccessType;
+use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Enums\ProductStatus;
+use App\Modules\LMS\Product\Enums\ProductType;
+use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasOneThrough;
+use Illuminate\Support\Carbon;
+
+/**
+ * @property int id
+ * @property ProductType type
+ * @property string slug
+ * @property string title
+ * @property string stream_service
+ * @property string stream_id
+ * @property Carbon starts_at
+ * @property Carbon sale_starts_at
+ * @property ProductAccessType access_type
+ * @property int category_id
+ * @property array pre_reqs
+ * @property array tags
+ * @property array gift_products
+ * @property int price
+ * @property int max_discount_percent
+ * @property ProductStatus status
+ * @property int demo_items
+ * @property string banner_url
+ * @property string catalogue_url
+ * @property int is_on_sale
+ * @property array interviewer_ids
+ * @property int requires_crm
+ * @property Carbon created_at
+ * @property Carbon updated_at
+ *
+ * // accessor
+ * @property string landing_url
+ * @property int is_protected
+ * @property string url
+ * @property array faculty
+ * @property string interviewers
+ */
+class Product extends Model
+{
+    public $table = 'lms_products';
+
+    protected $casts = [
+        'pre_reqs' => 'array',
+        'status' => ProductStatus::class,
+        'type' => ProductType::class,
+        'access_type' => ProductAccessType::class,
+        'tags' => 'array',
+        'interviewer_ids' => 'array',
+        'gift_products' => 'array',
+        'faculty' => 'array'
+    ];
+    protected $dates = ['starts_at', 'sale_starts_at'];
+    protected $guarded = ['id'];
+
+    public static function new(UpdateProductDTO $productDTO): Product
+    {
+        $existProduct = self::where('slug', $productDTO->getSlug())->first();
+        if ($existProduct) {
+            throw ProductApplicationException::theProductSlugMustBeUnique();
+        }
+
+        return new Product([
+            'type' => ProductType::from($productDTO->getProductType()),
+            'title' => $productDTO->getTitle(),
+            'slug' => $productDTO->getSlug(),
+            'age_range' => $productDTO->getAgeRange(),
+            'support_type' => $productDTO->getSupportType(),
+            'tsf' => $productDTO->getTsf(),
+            'starts_at' => $productDTO->getStartsAt(),
+            'sale_starts_at' => $productDTO->getSaleStartsAt(),
+            'access_type' => ProductAccessType::from($productDTO->getAccessType()),
+            'category_id' => $productDTO->getCategoryId(),
+            'pre_reqs' => $productDTO->getPreReqs(),
+            'tags' => $productDTO->getTags(),
+            'gift_products' => $productDTO->getGiftProducts(),
+            'estimated_time' => $productDTO->getEstimatedTime(),
+            'price' => $productDTO->getPrice(),
+            'banner_file' => $productDTO->getBannerFile(),
+            'catalogue_file' => $productDTO->getCatalogueFile(),
+            'status' => ProductStatus::from($productDTO->getStatus()),
+            'prepayment' => $productDTO->getPrepayment(),
+            'installment_count' => $productDTO->getInstallmentCount(),
+            'demo_items' => $productDTO->getDemoItems(),
+            'creator_id' => UserService::userId(),
+            'is_on_sale' => $productDTO->getIsOnSale(),
+            'interviewer_ids' => $productDTO->getInterviewerIds(),
+            'requires_crm' => $productDTO->getRequiresCrm(),
+            'teachers' => $productDTO->getTeachers(),
+        ]);
+    }
+
+    public static function getOnSaleProducts($type = 'all')
+    {
+        $products = Product::where('is_on_sale', 1);
+        if (!in_array($type, [null, 'all']))
+            $products = $products->where('type', $type);
+        return $products->get();
+    }
+
+    public static function getInComingWebinar($hours = 48)
+    {
+        return Product::where('type', ProductType::Webinar)->where('is_on_sale', 1)
+            ->where('starts_at', '<', Carbon::now()->addHours($hours))
+            ->where('starts_at', '>', Carbon::now()->subHours(2))
+            ->first();
+    }
+
+    /*Functions*/
+    public function scopeCourses($query)
+    {
+        return $query->whereIn('type', [ProductType::ExpertCourse, ProductType::MiniCourse, ProductType::Webinar, ProductType::Channel]);
+    }
+
+    public function scopeNotDraft($query)
+    {
+        return $query->where('status', '!=', ProductStatus::Draft);
+    }
+
+    public function mainTeacher(): ?User
+    {
+        $teachers = $this->getTeachersAttribute();
+
+        return User::find(array_key_first($teachers));
+    }
+
+    public function remove()
+    {
+        if ($this->enrollments->count() > 0) {
+            ProductApplicationException::couldNotDeleteProductBecauseOfActiveShare();
+        }
+        $this->delete();
+    }
+
+    public function isPurchasable(): bool
+    {
+        return $this->status != ProductStatus::Draft;
+    }
+
+    public function isCompleted(): bool
+    {
+        return $this->status == ProductStatus::Completed || $this->status == ProductStatus::Archived;
+    }
+
+    public function isOnSale(): bool
+    {
+        return intval($this->attributes['is_on_sale']) > 0;
+    }
+
+    public function privatePaymentPlans()
+    {
+        return $this->paymentPlans->where('is_global', 0);
+    }
+
+    public function paymentPlanWithMaxDiscount()
+    {
+        return $this->paymentPlans->where('is_global', 1)->where('installment_count', 1)->sortBy('price_distance')->first();
+    }
+
+    public function activePaymentPlanWithMaxDiscount()
+    {
+        $plan = $this->paymentPlans->where('is_global', 1)->where('installment_count', 1)->sortBy('price_distance')->first();
+        return $plan->disabled ? null : $plan;
+    }
+
+    public function hasInstallmentPlan()
+    {
+        return $this->paymentPlans->where('installment_count', '>', 1)->count();
+    }
+
+    public function isFree(): bool
+    {
+        return $this->price == 0;
+    }
+
+    public function isNotFree(): bool
+    {
+        return !$this->isFree();
+    }
+
+    public function canBeDemoed(): bool
+    {
+        return $this->demo_items > 0;
+    }
+
+    public function cantBeDemoed(): bool
+    {
+        return !$this->canBeDemoed();
+    }
+
+    public function lastItemOrderPosition()
+    {
+        $lastItemByOrderPosition = $this->items()->orderBy('order', 'desc')->first();
+        return $lastItemByOrderPosition ? $lastItemByOrderPosition->order : 0;
+    }
+
+    public function hasNonChapterPublishedItems(): bool
+    {
+        return $this->items()->nonChapter()->published()->get()->count() > 0;
+    }
+
+    public function organizedChapters(): array
+    {
+        $allItems = $this->items->where('deleted_at', null)->sortBy('order');
+
+        $chapterItems = $allItems->whereIn('type', [ProductItemType::Chapter, ProductItemType::Heading]);
+        $organizedChapters = [];
+        foreach ($chapterItems as $chapter) {
+            $organizedChapters[$chapter->id] = $chapter;
+        }
+        foreach ($organizedChapters as $chapter) {
+            $chapterChildren = [];
+            foreach ($allItems as $item) {
+                if ($item->parent_id == $chapter->id)
+                    $chapterChildren[] = $item;
+            }
+            $chapter->children = $chapterChildren;
+        }
+
+        return $organizedChapters;
+    }
+
+    public function isStarted(): bool
+    {
+        $today = Carbon::now();
+        return $today->gte($this->starts_at);
+    }
+
+    public function isAvailableForEnrollment(Subscription $enrollment): bool
+    {
+        if (empty($this->sale_starts_at) || $this->isStarted()) {
+            return true;
+        }
+        if ($enrollment->created_at->gte($this->sale_starts_at) && $enrollment->created_at->lt($this->starts_at)) {
+            return false;
+        }
+        return true;
+    }
+
+    public function assignTo(User $user): int
+    {
+        $existedEnrollment = Subscription::exists($user->id, $this->id);
+        if ($existedEnrollment) {
+            return $this->id;
+        }
+        Subscription::free($this, $user, true)->save();
+
+        return $this->id;
+    }
+
+    public function addMentor(int $facultyId)
+    {
+        $faculty = $this->faculty ?? [];
+
+        if (in_array($facultyId, $faculty['mentors'] ?? [])) {
+            throw ProductApplicationException::mentorAlreadyExists();
+        }
+
+        $faculty['mentors'][] = $facultyId;
+
+        $this->attributes['faculty'] = json_encode($faculty);
+
+        $this->save();
+    }
+
+    public function removeMentor(int $facultyId)
+    {
+        $faculty = $this->faculty ?? [];
+
+        if (!in_array($facultyId, $faculty['mentors'] ?? [])) {
+            throw ProductApplicationException::mentorDoesNotExists();
+        }
+
+        unset($faculty['mentors'][$facultyId]);
+
+        $this->attributes['faculty'] = json_encode($faculty);
+
+        $this->save();
+    }
+
+    /*Accessors*/
+    public function itemsCount(string $itemType)
+    {
+        // TODO: cache results
+        $product_item_types = $this->items->groupBy(function ($item, $key) {
+            return $item->type->key();
+        })->map(function ($item, $key) {
+            return count($item);
+        })->toArray();
+        return array_key_exists($itemType, $product_item_types) ? $product_item_types[$itemType] : 0;
+    }
+
+    public function firstItem($type = null)
+    {
+        if (is_null($type))
+            $type = ProductItemType::Video;
+        return $this->items->where('type', $type)->sortBy('order')->first();
+    }
+
+    public function getMentorsAttribute()
+    {
+//        return Mentor::where('product_id', $this->id)->get();
+    }
+
+    public function getInterviewersAttribute()
+    {
+        return User::whereIn('id', $this->interviewer_ids)->get();
+    }
+
+    public function getTeacherIdsAttribute(): array
+    {
+        return $this->faculty['teachers'] ?? [];
+    }
+
+    public function getBannerAttribute(): string
+    {
+        if (\App\Modules\LMS\Entities\Product\Validation::is_valid_url($this->banner_url)) {
+            return $this->banner_url;
+        } else {
+            return front_asset_url('pics/video-sample-cover-3.png');
+        }
+    }
+
+    public function getChaptersAttribute(): Collection
+    {
+        $items = $this->items->sortBy('order')->groupBy('parent_id');
+        if ($items->count() == 0) {
+            return $items;
+        }
+        $items['roots'] = $items[''];
+        unset($items['']);
+        return $items;
+    }
+
+    public function getSubscribersCountAttribute(): int
+    {
+        return 0;
+    }
+
+    public function getBadgeAttribute(): string
+    {
+        $badges = [
+            ProductStatus::Draft->value => '<span class="row-status text-secondary">در حال آماده سازی</span>',
+            ProductStatus::Presale->value => '<span class="row-status text-info">پیش ثبت نام</span>',
+            ProductStatus::InProgress->value => '<span class="row-status text-warning">در حال برگزاری</span>',
+            ProductStatus::Completed->value => '<span class="row-status text-success">تکمیل شده</span>',
+            ProductStatus::Archived->value => '<span class="row-status text-danger">آرشیو شده</span>',
+        ];
+        return $badges[$this->status->value];
+    }
+
+    public function getPersianStartsAtAttribute(): string
+    {
+        return verta($this->starts_at)->format('Y-m-d');
+    }
+
+    public function getBannerFileNameAttribute(): string
+    {
+        return $this->banner_url ? basename($this->banner_url) : '';
+    }
+
+    public function getCatalogueFileNameAttribute(): string
+    {
+        return $this->catalogue_url ? basename($this->catalogue_url) : '';
+    }
+
+    public function getUriAttribute(): string
+    {
+        return "/app/product/{$this->slug}";
+    }
+
+    public function getUrlAttribute(): string
+    {
+        return site_url($this->uri);
+    }
+
+    public function getEditorUrlAttribute(): string
+    {
+        return site_url("/app/product-editor/{$this->slug}");
+    }
+
+    public function getLandingUrlAttribute(): string
+    {
+        return site_url("course/{$this->slug}");
+    }
+
+    public function getShortUrlAttribute(): string
+    {
+        return site_url("p/$this->id");
+    }
+
+    public function getTitleEnAttribute(): string
+    {
+        return strtolower(str_replace('-', ' ', $this->slug));
+    }
+
+    public function getTitleShortAttribute(): string
+    {
+        return strtok($this->title, '(');
+    }
+
+    public function getEnrollmentsCountAttribute(): int
+    {
+        return Subscription::where('product_id', $this->id)->whereNull('refunded_at')->count();
+    }
+
+    public function getEnrollmentsCountInPersianAttribute(): string
+    {
+        return Lang::toPersian(number_format($this->getEnrollmentsCountAttribute()));
+    }
+
+    public function getIsProtectedAttribute(): bool
+    {
+        return !empty($this->attributes['product_spot_id']);
+    }
+
+    public function getIconTagSmallAttribute(): string
+    {
+        return "<i class='fs-7 " . ($this->category->meta('icon_class') ?? 'fa fa-graduation-cap') . "' style='color:" . ($this->category->meta('light_color') ?? '#cccccc') . "'></i>";
+    }
+
+    public function getIconTagAttribute(): string
+    {
+        return "<i class='fs-5 " . ($this->category->meta('icon_class') ?? 'fa fa-graduation-cap') . "' style='color:" . ($this->category->meta('light_color') ?? '#cccccc') . "'></i>";
+    }
+
+    public function getIconTagLargeAttribute(): string
+    {
+        return "<i class='fs-3 " . ($this->category->meta('icon_class') ?? 'fa fa-graduation-cap') . "' style='color:" . ($this->category->meta('light_color') ?? '#cccccc') . "'></i>";
+    }
+
+    public function getMainPriceInPersianAttribute(): string
+    {
+        return Lang::toPersian(number_format($this->price));
+    }
+
+    public function setTeachersAttribute($value): void
+    {
+        $teachers = $this->getTeachersAttribute();
+
+        foreach ($value as $teacherId => $newTeacher) {
+            if (in_array($teacherId, $teachers)) {
+                throw ProductApplicationException::teacherAlreadyExists();
+            }
+
+            $teachers[] = $teacherId;
+        }
+
+        $this->attributes['teachers'] = json_encode($teachers);
+    }
+
+    public function getTeachersAttribute(): array
+    {
+        return json_decode($this->attributes['faculty']['teachers'] ?? '', true) ?? [];
+    }
+
+    /*Relations*/
+    public function scopeFunctional(Builder $query): void
+    {
+        $query->where('tsf', 'f');
+    }
+
+    public function scopeTechnical(Builder $query): void
+    {
+        $query->where('tsf', 't');
+    }
+
+    public function scopeSoftSkill(Builder $query): void
+    {
+        $query->where('tsf', 's');
+    }
+
+    public function paymentPlans(): HasMany
+    {
+        return $this->hasMany(\App\Modules\LMS\Entities\Product\PaymentPlan::class, 'product_id');
+    }
+
+    public function publishedItems(): HasMany
+    {
+        return $this->items()->whereNotNull('published_at');
+    }
+
+    public function category(): HasOneThrough
+    {
+        return $this->hasOneThrough(Term::class, \App\Modules\LMS\Entities\Product\Taxonomy::class, 'term_id', 'term_id', 'category_id', 'term_id');
+    }
+
+    public function assessment(): HasOne
+    {
+        return $this->hasOne(Assessment::class, 'product_id');
+    }
+
+    public function items(): HasMany
+    {
+        return $this->hasMany(ProductItem::class);
+    }
+
+    public function enrollments(): HasMany
+    {
+        return $this->hasMany(Subscription::class);
+    }
+}

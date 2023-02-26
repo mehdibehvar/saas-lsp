@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Core\Providers;
+
+use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Route;
+
+class CoreRouteServiceProvider extends ServiceProvider
+{
+    public function map()
+    {
+        $this->mapApiRoutes();
+
+        $this->mapWebRoutes();
+    }
+
+    public function mapWebRoutes()
+    {
+        $routes = [
+            'Persona/Routes/persona.php',
+            'Shortlink/Routes/shortlink.php',
+            'User/Routes/user.php',
+            'Access/Routes/role.php',
+            'Term/Routes/term.php',
+            'SeoRoutes/seo.php',
+            'Comment/Routes/comment.php',
+            'Attachment/Routes/attachment.php',
+            'EntityCustomType/Routes/entity_custom_types.php',
+            'WpImporter/Routes/wp_importer.php',
+            'Platform/Routes/platform.php',
+            'Seo/Routes/seo.php',
+            'Event/Routes/event.php',
+            'Notification/Routes/web.php',
+        ];
+        foreach ($routes as $route) {
+            Route::middleware('web')
+                ->group(core_path($route));
+        }
+    }
+
+    protected function mapApiRoutes()
+    {
+        Route::prefix('api/v1')
+            ->middleware('api')
+            ->group(core_path('Routes/api/v1/user.php'));
+    }
+}

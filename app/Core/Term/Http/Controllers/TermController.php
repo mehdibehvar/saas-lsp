@@ -1,0 +1,83 @@
+<?php
+
+namespace App\Core\Term\Http\Controllers;
+
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\Term\Validators\CreateTermValidator;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Term\Entities\Term;
+use App\Core\Term\Http\Filters\TermFilter;
+use App\Core\Term\Validators\UpdateTermValidator;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Symfony\Component\HttpFoundation\Response;
+
+class TermController extends Controller
+{
+    private array $children = [];
+
+    public function list(Request $request)
+    {
+        $paginateTerms = (new TermFilter)
+            ->byType($request->get('type'))
+            ->search($request->get('s'))
+            ->with(['posts', 'term'])
+            ->latest()
+            ->paginate();
+
+        $allTerms = (new TermFilter)
+            ->select(['id', 'name_en', 'name_fa', 'type'])
+            ->byType($request->get('type'))
+            ->latest()
+            ->get();
+
+        return WebResponse::appView('module.core.term.list', compact('paginateTerms', 'allTerms'));
+    }
+
+    public function create(Request $request)
+    {
+        $createTermValidator = CreateTermValidator::validateOrFail($request->all())->all();
+        $createTermValidator['is_tech'] = (bool)($createTermValidator['is_tech'] ?? false);
+        $createTermValidator['meta'] = json_encode([]); // TODO complete this later
+
+        $result = Term::create($createTermValidator);
+        return JsonResponse::json('عملیات ایجاد با موفیت انجام شد', Response::HTTP_ACCEPTED, [
+            'backUrl' => route('core.term.list', ['type' => $createTermValidator['type']])
+        ]);
+    }
+
+    public function edit(Term $term)
+    {
+        $terms = Term::where('type', $term->type)->select(['id', 'name_en', 'name_fa', 'type'])->latest()->get();
+        return WebResponse::appView('module.core.term.edit', compact('term', 'terms'));
+    }
+
+    public function update(Term $term, Request $request)
+    {
+        $updateTermValidator = UpdateTermValidator::validateOrFail($request->all())->all();
+        $term->update($updateTermValidator);
+        return JsonResponse::json('بروزرسانی با موفیت انجام شد', Response::HTTP_ACCEPTED);
+    }
+
+    public function delete(Term $term, Request $request)
+    {
+        if ($request->get('deleteChildren') == 'true') {
+            $this->findAllChildren($term->id);
+            Term::whereIn('id', $this->children)->delete();
+        } else {
+            Term::where('parent_id', $term->id)->update(['parent_id' => null]);
+        }
+
+        $term->delete();
+        return JsonResponse::json('عملیات حذف با موفقیت انجام شد', Response::HTTP_ACCEPTED);
+    }
+
+    public function findAllChildren(int $id)
+    {
+        $children = Term::select('id')->where('parent_id', $id)->get();
+        foreach ($children as $child) {
+            $this->children[] = $child->id;
+            $this->findAllChildren($child->id);
+        }
+    }
+}

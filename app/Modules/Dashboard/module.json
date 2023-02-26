@@ -1,0 +1,10 @@
+{
+    "name": "Dashboard",
+    "alias": "dashboard",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "App\\Modules\\Dashboard\\Providers\\DashboardServiceProvider"
+    ]
+}

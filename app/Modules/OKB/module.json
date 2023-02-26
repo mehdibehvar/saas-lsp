@@ -1,0 +1,11 @@
+{
+    "name": "OKB",
+    "alias": "okb",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "App\\Modules\\OKB\\Providers\\OKBServiceProvider"
+    ],
+    "files": []
+}

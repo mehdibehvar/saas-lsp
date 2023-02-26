@@ -1,0 +1,126 @@
+$primary-colors: (
+    "primary":    #1273EB,
+    "secondary":  #08192B,
+    "success":    #2bc48a,
+    "warning":    #FCA120,
+    "danger":     #FB5252,
+    "white":     #FFFFFF,
+) !default;
+
+$light-colors: (
+    "primary":    var(--primary-15),
+) !default;
+
+$secondary-colors: (
+        "primary-70":    var(--primary-70),
+        "secondary-70":  var(--secondary-70),
+        "success-70":    var(--success-70),
+        "warning-70":    var(--warning-70),
+        "danger-70":     var(--danger-70)
+) !default;
+
+@mixin colors {
+  @each $color-name , $code in $primary-colors {
+    --#{$color-name}:#{$code};
+    --#{$color-name}-85: #{mix($code, white, 85%)};
+    --#{$color-name}-70:#{mix($code, white, 70%)};
+    --#{$color-name}-60:#{mix($code, white, 60%)};
+    --#{$color-name}-50:#{mix($code, white, 50%)};
+    --#{$color-name}-40:#{mix($code, white, 40%)};
+    --#{$color-name}-30:#{mix($code, white, 30%)};
+    --#{$color-name}-20:#{mix($code, white, 20%)};
+    --#{$color-name}-15:#{mix($code, white, 15%)};
+    --#{$color-name}-10:#{mix($code, white, 10%)};
+    --#{$color-name}-7:#{mix($code, white, 7%)};
+    --#{$color-name}-5:#{mix($code, white, 5%)};
+    --#{$color-name}-3:#{mix($code, white, 3%)};
+    --#{$color-name}-2:#{mix($code, white, 2%)};
+    --#{$color-name}-1:#{mix($code, white, 1%)};
+  }
+  --primary-dark:#0073aa;
+  --white:#FFFFFF
+}
+// utilities color & background classes
+@each $color-name , $code in $primary-colors {
+  .bg-#{$color-name}{
+    background-color: #{$code} !important;
+  }
+  .bg-#{$color-name}-85{
+    background-color: #{mix($code, white, 85%)} !important;
+  }
+  .bg-#{$color-name}-70{
+    background-color: #{mix($code, white, 70%)} !important;
+  }
+  .bg-#{$color-name}-50{
+    background-color: #{mix($code, white, 50%)} !important;
+  }
+  .bg-#{$color-name}-40{
+    background-color: #{mix($code, white, 40%)} !important;
+  }
+  .bg-#{$color-name}-30{
+    background-color: #{mix($code, white, 30%)} !important;
+  }
+  .bg-#{$color-name}-15{
+    background-color: #{mix($code, white, 15%)} !important;
+  }
+  .bg-#{$color-name}-10{
+    background-color: #{mix($code, white, 10%)} !important;
+  }
+  .bg-#{$color-name}-7{
+    background-color: #{mix($code, white, 7%)} !important;
+  }
+  .bg-#{$color-name}-5{
+    background-color: #{mix($code, white, 5%)} !important;
+  }
+  .bg-#{$color-name}-3{
+    background-color: #{mix($code, white, 3%)} !important;
+  }
+  .bg-#{$color-name}-2{
+    background-color: #{mix($code, white, 2%)} !important;
+  }
+  .bg-#{$color-name}-1{
+    background-color: #{mix($code, white, 1%)} !important;
+  }
+  .text-#{$color-name}{
+    color: #{$code} !important;
+  }
+  .text-#{$color-name}-85{
+    color: #{mix($code, white, 85%)} !important;
+  }
+  .text-#{$color-name}-70{
+    color: #{mix($code, white, 70%)} !important;
+  }
+  .text-#{$color-name}-50{
+    color: #{mix($code, white, 50%)} !important;
+  }
+  .text-#{$color-name}-40{
+    color: #{mix($code, white, 40%)} !important;
+  }
+  .text-#{$color-name}-30{
+    color: #{mix($code, white, 30%)} !important;
+  }
+  .text-#{$color-name}-15{
+    color: #{mix($code, white, 15%)} !important;
+  }
+  .text-#{$color-name}-10{
+    color: #{mix($code, white, 10%)} !important;
+  }
+  .text-#{$color-name}-7{
+    color: #{mix($code, white, 7%)} !important;
+  }
+  .text-#{$color-name}-5{
+    color: #{mix($code, white, 5%)} !important;
+  }
+  .text-#{$color-name}-3{
+    color: #{mix($code, white, 3%)} !important;
+  }
+  .text-#{$color-name}-2{
+    color: #{mix($code, white, 2%)} !important;
+  }
+  .text-#{$color-name}-1{
+    color: #{mix($code, white, 1%)} !important;
+  }
+}
+.text-primary-dark{
+    color: var(--primary-dark) !important;
+}

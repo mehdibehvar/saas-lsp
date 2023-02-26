@@ -1,0 +1,5 @@
+.section-enrollment-screen{
+    .section-chapters{
+        max-height: calc(100vh - (var(--navbar-height) + (var(--base-gutter))));
+    }
+}

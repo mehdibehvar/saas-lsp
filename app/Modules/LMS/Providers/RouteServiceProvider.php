@@ -1,0 +1,110 @@
+<?php
+
+namespace App\Modules\LMS\Providers;
+
+use Illuminate\Support\Facades\Route;
+use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+
+class RouteServiceProvider extends ServiceProvider
+{
+    /**
+     * The module namespace to assume when generating URLs to actions.
+     *
+     * @var string
+     */
+    protected $moduleNamespace = 'modules\LMS\Http\Controllers';
+    protected $productNamesapce = 'modules\LMS\Product\Http\Controllers';
+    protected $assessmentNamespace = 'modules\LMS\Assessment\Http\Controllers';
+    protected $enrollmentNamespace = 'modules\LMS\Enrollment\Http\Controllers';
+    protected $facultyNamespace = 'modules\LMS\Faculty\Http\Controllers';
+    protected $qcNamespace = 'modules\LMS\QC\Http\Controllers';
+
+    /**
+     * Called before routes are registered.
+     *
+     * Register any model bindings or pattern based filters.
+     *
+     * @return void
+     */
+    public function boot()
+    {
+        parent::boot();
+    }
+
+    /**
+     * Define the routes for the application.
+     *
+     * @return void
+     */
+    public function map()
+    {
+        $this->mapApiRoutes();
+
+        $this->mapWebRoutes();
+    }
+
+    /**
+     * Define the "web" routes for the application.
+     *
+     * These routes all receive session state, CSRF protection, etc.
+     *
+     * @return void
+     */
+    protected function mapWebRoutes()
+    {
+        Route::middleware('web')
+            ->namespace($this->productNamesapce)
+        ->group(module_path('LMS', 'Product/Routes/web.php'));
+
+        Route::middleware('web')
+            ->namespace($this->assessmentNamespace)
+            ->group(module_path('LMS', 'Assessment/Routes/web.php'));
+
+        Route::middleware('web')
+            ->namespace($this->enrollmentNamespace)
+            ->group(module_path('LMS', 'Enrollment/Routes/web.php'));
+
+        Route::middleware('web')
+            ->namespace($this->facultyNamespace)
+            ->group(module_path('LMS', 'Faculty/Routes/web.php'));
+
+        Route::middleware('web')
+            ->namespace($this->qcNamespace)
+            ->group(module_path('LMS', 'QC/Routes/web.php'));
+    }
+
+    /**
+     * Define the "api" routes for the application.
+     *
+     * These routes are typically stateless.
+     *
+     * @return void
+     */
+    protected function mapApiRoutes()
+    {
+        Route::prefix('api')
+            ->middleware('api')
+            ->namespace($this->productNamesapce)
+            ->group(module_path('LMS', 'Product/Routes/api/v1.php'));
+
+        Route::prefix('api')
+            ->middleware('api')
+            ->namespace($this->productNamesapce)
+            ->group(module_path('LMS', 'Assessment/Routes/api/v1.php'));
+
+        Route::prefix('api')
+            ->middleware('api')
+            ->namespace($this->productNamesapce)
+            ->group(module_path('LMS', 'Enrollment/Routes/api/v1.php'));
+
+        Route::prefix('api')
+            ->middleware('api')
+            ->namespace($this->productNamesapce)
+            ->group(module_path('LMS', 'Faculty/Routes/api/v1.php'));
+
+        Route::prefix('api')
+            ->middleware('api')
+            ->namespace($this->productNamesapce)
+            ->group(module_path('LMS', 'QC/Routes/api/v1.php'));
+    }
+}

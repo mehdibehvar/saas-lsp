@@ -1,0 +1,134 @@
+<?php
+
+namespace App\Modules\Survey\Http\Controllers;
+
+use App\Core\Access\Facades\AccessService;
+use App\Modules\Survey\DTOs\CreateSurveyDTO;
+use App\Modules\Survey\DTOs\UpdateSurveyDTO;
+use App\Modules\Survey\Entities\Candidate;
+use App\Modules\Survey\Entities\Survey;
+use App\Modules\Survey\Entities\SurveyItem;
+use App\Modules\Survey\Entities\SurveyOption;
+use App\Modules\Survey\Enums\SurveyType;
+use App\Modules\Survey\Validators\CreateSurveyValidator;
+use App\Modules\Survey\Validators\UpdateSurveyValidator;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\Access\Entities\Role;
+use Illuminate\Contracts\Support\Renderable;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use App\Modules\Survey\Http\Filters\SurveyFilter;
+
+class SurveyController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     * @return Renderable
+     */
+    public function list(Request $request)
+    {
+        $surveys = (new SurveyFilter)
+            ->select(['id', 'title', 'slug', 'type', 'status', 'created_at'])
+            ->search($request->get('s'))
+            ->withCount('items')
+            ->latest()
+            ->paginate();
+        return WebResponse::appView('module.survey.list.list', get_defined_vars());
+    }
+
+    public function add(Request $request)
+    {
+        if (!$request->filled('type')
+            || !in_array($request->get('type'), SurveyType::list()))
+            abort(404);
+
+        $roles = AccessService::roles();
+        if ($request->get('type') === SurveyType::SmartForm->toEnglish()) {
+            $candidates = Candidate::all();
+        }
+        return WebResponse::appView('module.survey.list.form-add', get_defined_vars());
+    }
+
+    public function create(Request $request)
+    {
+        $storeSurveyValidator = CreateSurveyValidator::validateOrFail($request->all());
+        $createSurveyDTO = CreateSurveyDTO::fromRequest($storeSurveyValidator->validated());
+
+        $survey = Survey::create($createSurveyDTO->getCreationData());
+
+        if ($survey->type == SurveyType::SmartForm->value) {
+            $survey->candidates()->sync($createSurveyDTO->getCandidates());
+        }
+
+        return WebResponse::redirectSuccess('survey.list', 'پرسشنامه با موفقیت ثبت شد');
+    }
+
+
+    public function edit(Survey $survey)
+    {
+        $roles = AccessService::roles();
+        if ($survey->type === SurveyType::SmartForm->value) {
+            $candidates = Candidate::all();
+        }
+        return WebResponse::appView('module.survey.list.form-edit', get_defined_vars());
+    }
+
+    public function update(Request $request, Survey $survey)
+    {
+
+        $updateSurveyValidators = UpdateSurveyValidator::validateOrFail($request->all());
+        $updateSurveyDTO = UpdateSurveyDTO::fromRequest($updateSurveyValidators->all());
+
+        $survey->update($updateSurveyDTO->getUpdateData());
+        if ($survey->type == SurveyType::SmartForm->value) {
+            $survey->candidates()->sync($updateSurveyDTO->getCandidates());
+        }
+
+        return WebResponse::redirectWithParameter('survey.edit', $survey->id);
+    }
+
+
+    public function delete(Survey $survey)
+    {
+        $survey->delete();
+
+        return WebResponse::redirectSuccess('survey.list', 'پرسشنامه با موفقیت حذف شد.');
+    }
+
+
+    public function editScoring(Survey $survey, Request $request)
+    {
+        if ($survey->type == SurveyType::Quiz->value) {
+            $survey->load('itemsByScore');
+            return WebResponse::appView('module.survey.scoring.quiz', get_defined_vars());
+        } else if ($survey->type == SurveyType::SmartForm->value) {
+            $survey->load('candidates', 'itemsByCandidate');
+            return WebResponse::appView('module.survey.scoring.smart-form', get_defined_vars());
+        } else {
+            abort(404);
+        }
+    }
+
+    public function updateScoring(Survey $survey, Request $request)
+    {
+        if ($survey->type == SurveyType::Quiz->value) {
+            $items = $request->get('items');
+            foreach ($items as $id => $score) {
+                $item = SurveyItem::find($id);
+                $item->score = $score;
+                $item->save();
+            }
+        } else if ($survey->type == SurveyType::SmartForm->value) {
+            $options = $request->get('options');
+            foreach ($options as $id => $candidates) {
+                $option = SurveyOption::find($id);
+                $option->candidates_values = collect($candidates)->values()->toArray();
+                $option->save();
+            }
+        }
+
+        return WebResponse::redirectBack(302);
+    }
+
+}

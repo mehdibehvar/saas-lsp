@@ -1,0 +1,222 @@
+@use "../partials/colors";
+
+[class^="btn-"], [class*=" btn-"], button, .btn {
+    color: var(--btn-color);
+    border: 1px solid var(--btn-border);
+    background: var(--btn-bg);
+    -moz-border-radius: var(--btn-radius);
+    border-radius: var(--btn-radius);
+    padding: var(--btn-padding);
+    font-size: var(--btn-font-size);
+    line-height: var(--btn-line-height);
+    font-weight: var(--btn-font-weight);
+    width: fit-content;
+    max-width: 100%;
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    vertical-align: middle;
+    cursor: pointer;
+    @include truncate;
+    transition: var(--btn-transition);
+    &:hover {
+        color: var(--btn-color-hover);
+        background: var(--btn-bg-hover);
+        border-color: var(--btn-border-hover);
+        --spinner-color: var(--btn-color-hover);
+    }
+
+    &:focus, &:active, &.active {
+        color: var(--btn-color-hover);
+        background: var(--btn-bg-focus);
+        border-color: var(--btn-border-focus);
+        --spinner-color: var(--btn-color-hover);
+    }
+
+    &.icon, i, .icon {
+        font-size: var(--btn-icon-font-size);
+    }
+
+    &.sm {
+        font-size: var(--btn-font-size-sm);
+        line-height: var(--btn-line-height-sm);
+        font-weight: var(--btn-font-weight-sm);
+
+        &.icon, i, .icon {
+            font-size: var(--btn-icon-font-size-sm);
+        }
+    }
+
+    &.transparent {
+        --btn-bg: transparent !important;
+        --btn-bg-hover: transparent !important;
+        --btn-bg-focus: transparent !important;
+        --btn-border: transparent !important;
+        --btn-border-hover: transparent !important;
+        --btn-border-focus: transparent !important;
+        --btn-color-hover: var(--secondary-70) !important;
+    }
+
+    i.square {
+        width: 28px;
+        height: 28px;
+        background: #599df1;
+        color: var(--secondary-85) !important;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--btn-radius);
+        padding-top: 2px;
+    }
+}
+
+.btn {
+    &-circle, &-circle i {
+        font-size: var(--btn-circle-font-size);
+    }
+
+    &-circle {
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: var(--btn-circle-radius);
+        flex-shrink: 0;
+        padding: 0;
+        --btn-border: transparent;
+        --btn-border-hover: var(--btn-bg-hover);
+        --btn-border-focus: var(--btn-bg-focus);
+
+        &.sm, &.sm i {
+            font-size: var(--btn-circle-font-size-sm);
+        }
+
+        &.sm {
+            width: 40px;
+            height: 40px;
+            margin: 3px;
+        }
+
+        &.xs, &.xs i {
+            font-size: var(--btn-circle-font-size-xs);
+        }
+
+        &.xs {
+            width: 32px;
+            height: 32px;
+            margin: 7px;
+        }
+
+        > img.avatar {
+            width: calc(100% - 8px);
+            height: calc(100% - 8px);
+            margin: 4px;
+            object-fit: cover;
+            border-radius: var(--btn-circle-radius);
+        }
+    }
+
+    &-rounded {
+        border-radius: var(--btn-rounded-radius);
+    }
+}
+
+.btn {
+    @each $color-name, $code in $primary-colors {
+        &-#{$color-name} {
+
+
+
+            //--#{$color-name}-btn-bg: white;
+            //--#{$color-name}-btn-bg-hover: var(--secondary-3);
+            //--#{$color-name}-btn-bg-focus: var(--secondary-7);
+            //--#{$color-name}-btn-color: var(--secondary-85);
+            //--#{$color-name}-btn-color-hover: var(--secondary);
+            //--#{$color-name}-btn-color-focus: var(--secondary);
+            //--#{$color-name}-btn-border: var(--secondary-30);
+            //--#{$color-name}-btn-border-hover: var(--secondary-30);
+            //--#{$color-name}-btn-border-focus: var(--secondary-30);
+
+
+            --#{$color-name}-btn-border: var(--#{$color-name});
+            @if $color-name == 'warning' {
+                --#{$color-name}-btn-color: var(--secondary);
+                --#{$color-name}-btn-bg: var(--#{$color-name});
+            } @else if $color-name == 'white' {
+                --#{$color-name}-btn-color: var(--secondary);
+                --#{$color-name}-btn-bg: var(--#{$color-name});
+            } @else {
+                --#{$color-name}-btn-color: white;
+                --#{$color-name}-btn-bg: var(--#{$color-name});
+            }
+            --#{$color-name}-btn-bg-hover: white;
+            --#{$color-name}-btn-bg-focus: var(--#{$color-name}-5);
+            --#{$color-name}-btn-border-hover: var(--#{$color-name});
+            --#{$color-name}-btn-border-focus: var(--#{$color-name});
+            @if $color-name == 'warning' {
+                --#{$color-name}-btn-color-hover: #3c4043;
+            } @else {
+                --#{$color-name}-btn-color-hover: var(--#{$color-name});
+            }
+
+
+            --btn-bg: var(--#{$color-name}-btn-bg);
+            --btn-bg-hover: var(--#{$color-name}-btn-bg-hover);
+            --btn-bg-focus: var(--#{$color-name}-btn-bg-focus);
+            --btn-color: var(--#{$color-name}-btn-color);
+            --btn-color-hover: var(--#{$color-name}-btn-color-hover);
+            --btn-color-focus: var(--#{$color-name}-btn-color-focus);
+            --btn-border: var(--#{$color-name}-btn-border);
+            --btn-border-hover: var(--#{$color-name}-btn-border-hover);
+            --btn-border-focus: var(--#{$color-name}-btn-border-focus);
+
+        }
+        &-outline-#{$color-name} {
+            --#{$color-name}-btn-outline-bg: white;
+            --#{$color-name}-btn-outline-bg-hover: var(--#{$color-name}-5);
+            --#{$color-name}-btn-outline-bg-focus: var(--#{$color-name}-10);
+            --#{$color-name}-btn-outline-color: var(--#{$color-name}-85);
+            --#{$color-name}-btn-outline-color-hover: var(--#{$color-name});
+            --#{$color-name}-btn-outline-color-focus: var(--#{$color-name});
+            --#{$color-name}-btn-outline-border: var(--#{$color-name}-30);
+            --#{$color-name}-btn-outline-border-hover: var(--#{$color-name}-30);
+            --#{$color-name}-btn-outline-border-focus: var(--#{$color-name}-30);
+
+            --btn-bg: var(--#{$color-name}-btn-outline-bg);
+            --btn-bg-hover: var(--#{$color-name}-btn-outline-bg-hover);
+            --btn-bg-focus: var(--#{$color-name}-btn-outline-bg-focus);
+            --btn-color: var(--#{$color-name}-btn-outline-color);
+            --btn-color-hover: var(--#{$color-name}-btn-outline-color-hover);
+            --btn-color-focus: var(--#{$color-name}-btn-outline-color-focus);
+            --btn-border: var(--#{$color-name}-btn-outline-border);
+            --btn-border-hover: var(--#{$color-name}-btn-outline-border-hover);
+            --btn-border-focus: var(--#{$color-name}-btn-outline-border-focus);
+        }
+    }
+    @each $color-name, $code in $light-colors {
+        &-light-#{$color-name} {
+            --#{$color-name}-btn-light-bg: var(--#{$color-name});
+            --#{$color-name}-btn-light-bg-hover: var(--#{$color-name}-20);
+            --#{$color-name}-btn-light-bg-focus: var(--#{$color-name}-30);
+            --#{$color-name}-btn-light-color: var(--secondary);
+            --#{$color-name}-btn-light-color-hover: var(--secondary);
+            --#{$color-name}-btn-light-color-focus: var(--secondary);
+            --#{$color-name}-btn-light-border: var(--#{$color-name});
+            --#{$color-name}-btn-light-border-hover: var(--#{$color-name}-30);
+            --#{$color-name}-btn-light-border-focus: var(--#{$color-name}-30);
+
+            --btn-bg: var(--#{$color-name}-btn-light-bg);
+            --btn-bg-hover: var(--#{$color-name}-btn-light-bg-hover);
+            --btn-bg-focus: var(--#{$color-name}-btn-light-bg-focus);
+            --btn-color: var(--#{$color-name}-btn-light-color);
+            --btn-color-hover: var(--#{$color-name}-btn-light-color-hover);
+            --btn-color-focus: var(--#{$color-name}-btn-light-color-focus);
+            --btn-border: var(--#{$color-name}-btn-light-border);
+            --btn-border-hover: var(--#{$color-name}-btn-light-border-hover);
+            --btn-border-focus: var(--#{$color-name}-btn-light-border-focus);
+        }
+    }
+}
