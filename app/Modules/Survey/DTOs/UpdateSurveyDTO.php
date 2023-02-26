@@ -2,6 +2,7 @@
 
 namespace App\Modules\Survey\DTOs;
 
+use App\Modules\Survey\Enums\SurveyShowType;
 use App\Modules\Survey\Enums\SurveyStatus;
 use App\Modules\Survey\Enums\SurveyType;
 use Illuminate\Support\Carbon;
@@ -10,8 +11,8 @@ class UpdateSurveyDTO
 {
     private string $title;
     private string $slug;
-    private int $type;
     private int $status;
+    private int $show_type;
     private string $content;
     private ?string $banner;
     private Carbon $starts_at;
@@ -21,19 +22,21 @@ class UpdateSurveyDTO
     private ?int $max_recommendations;
     private ?int $delay_show_candidate;
     private ?int $quiz_success_percent;
+    private ?int $max_answer_time;
 
     public static function fromRequest(array $data): self
     {
         $updateSurveyDTO = new self();
         $updateSurveyDTO->title = $data['title'];
         $updateSurveyDTO->slug = $data['slug'];
-        //$updateSurveyDTO->type = SurveyType::tryFrom($data['type'])->toInt() ?? null;
         $updateSurveyDTO->status = SurveyStatus::tryFrom($data['status'])->value ?? null;
+        $updateSurveyDTO->show_type = SurveyShowType::tryFrom($data['show_type'])->value ?? null;
         $updateSurveyDTO->content = $data['content'];
         $updateSurveyDTO->banner = $data['banner'];
         $updateSurveyDTO->allowed_roles = $data['allowed_roles'] ?? null;
         $updateSurveyDTO->candidates = $data['candidates'] ?? null;
         $updateSurveyDTO->max_recommendations = $data['max_recommendations'] ?? null;
+        $updateSurveyDTO->max_answer_time = $data['max_answer_time'] ?? null;
         $updateSurveyDTO->delay_show_candidate = $data['delay_show_candidate'] ?? null;
         $updateSurveyDTO->quiz_success_percent = $data['quiz_success_percent'] ?? null;
         $updateSurveyDTO->starts_at = Carbon::parse($data['starts_at']);
@@ -46,16 +49,17 @@ class UpdateSurveyDTO
         return [
             'title' => $this->getTitle(),
             'slug' => $this->getSlug(),
-            //'type' => $this->getType(),
             'content' => $this->getContent(),
             'banner' => $this->getBanner(),
             'status' => $this->getStatus(),
+            'show_type' => $this->getShowType(),
             'allowed_roles' => $this->getAllowedRoles(),
             'starts_at' => $this->getStartsAt(),
             'ends_at' => $this->getEndsAt(),
             'max_recommendations' => $this->getMaxRecommendations(),
             'delay_show_candidate' => $this->getDelayShowCandidate(),
             'quiz_success_percent' => $this->getQuizSuccessPercent(),
+            'max_answer_time' => $this->getMaxAnswerTime(),
         ];
     }
 
@@ -78,18 +82,19 @@ class UpdateSurveyDTO
     /**
      * @return int
      */
-    public function getType(): int
+    public function getStatus(): int
     {
-        return $this->type;
+        return $this->status;
     }
 
     /**
      * @return int
      */
-    public function getStatus(): int
+    public function getShowType(): int
     {
-        return $this->status;
+        return $this->show_type;
     }
+
 
     /**
      * @return string
@@ -138,12 +143,21 @@ class UpdateSurveyDTO
     {
         return $this->candidates;
     }
+
     /**
      * @return int|null
      */
     public function getMaxRecommendations(): ?int
     {
         return $this->max_recommendations;
+    }
+
+    /**
+     * @return int|null
+     */
+    public function getMaxAnswerTime(): ?int
+    {
+        return $this->max_answer_time;
     }
 
     /**

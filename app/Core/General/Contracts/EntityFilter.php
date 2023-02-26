@@ -15,6 +15,13 @@ abstract class EntityFilter
         return $this;
     }
 
+    public function withCount(array|string $relations): self
+    {
+        $this->query->withCount($relations);
+
+        return $this;
+    }
+
     public function get($columns = ['*'])
     {
         return $this->query->get($columns);
