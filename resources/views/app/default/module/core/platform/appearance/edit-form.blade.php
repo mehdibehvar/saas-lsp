@@ -80,6 +80,7 @@
             --danger-1: #fefefe;
         }
     </style>
+
     <div class="dash-content p-stable">
         <section class="lg">
             <div class="header p-0 card-info position-relative">
@@ -280,18 +281,11 @@
             <div class="content padding">
                 <form class="row flex-column ajax-form" data-jsc="ajax-form" method="post" action="" data-after-success="refresh">
                     <div class="col">
-                        <div class="line-separator first">ویرایش رنگ‌های پایه</div>
+                        <div class="line-separator first">رنگ‌های پایه</div>
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
                             <label>primary</label>
-                            <select name="" id="" class="max-w-fit">
-                                <option value="">primary</option>
-                                <option value="">secondary</option>
-                                <option value="">success</option>
-                                <option value="">warning</option>
-                                <option value="">danger</option>
-                            </select>
                             <input type="color" class="min-w-fit" style="max-width: 46px" value="#2978a0">
                             <input type="text" placeholder="color code: #007bec">
                         </div>
@@ -299,13 +293,6 @@
                     <div class="col">
                         <div class="input-group ltr">
                             <label>secondary</label>
-                            <select name="" id="" class="max-w-fit">
-                                <option value="">primary</option>
-                                <option value="">secondary</option>
-                                <option value="">success</option>
-                                <option value="">warning</option>
-                                <option value="">danger</option>
-                            </select>
                             <input type="color" class="min-w-fit" style="max-width: 46px" value="#253031">
                             <input type="text" placeholder="color code: #007bec">
                         </div>
@@ -313,13 +300,6 @@
                     <div class="col">
                         <div class="input-group ltr">
                             <label>success</label>
-                            <select name="" id="" class="max-w-fit">
-                                <option value="">primary</option>
-                                <option value="">secondary</option>
-                                <option value="">success</option>
-                                <option value="">warning</option>
-                                <option value="">danger</option>
-                            </select>
                             <input type="color" class="min-w-fit" style="max-width: 46px" value="#315659">
                             <input type="text" placeholder="color code: #007bec">
                         </div>
@@ -327,13 +307,6 @@
                     <div class="col">
                         <div class="input-group ltr">
                             <label>warning</label>
-                            <select name="" id="" class="max-w-fit">
-                                <option value="">primary</option>
-                                <option value="">secondary</option>
-                                <option value="">success</option>
-                                <option value="">warning</option>
-                                <option value="">danger</option>
-                            </select>
                             <input type="color" class="min-w-fit" style="max-width: 46px" value="#bcab79">
                             <input type="text" placeholder="color code: #007bec">
                         </div>
@@ -341,145 +314,12 @@
                     <div class="col">
                         <div class="input-group ltr">
                             <label>danger</label>
-                            <select name="" id="" class="max-w-fit">
-                                <option value="">primary</option>
-                                <option value="">secondary</option>
-                                <option value="">success</option>
-                                <option value="">warning</option>
-                                <option value="">danger</option>
-                            </select>
                             <input type="color" class="min-w-fit" style="max-width: 46px" value="#bc7979">
                             <input type="text" placeholder="color code: #007bec">
                         </div>
                     </div>
                     <div class="col">
-                        <div class="line-separator">ویرایش کامپوننت دکمه</div>
-                    </div>
-                    <div class="col">
-                        <div class="input-group ltr">
-                            <label>background</label>
-                            <select name="" id="" class="max-w-fit">
-                                <option value="">primary</option>
-                                <option value="">secondary</option>
-                                <option value="">success</option>
-                                <option value="">warning</option>
-                                <option value="">danger</option>
-                            </select>
-                            <input type="color" class="min-w-fit" style="max-width: 46px">
-                            <input type="text" placeholder="color code: #007bec">
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="input-group ltr">
-                            <label>background hover</label>
-                            <select name="" id="" class="max-w-fit">
-                                <option value="">primary</option>
-                                <option value="">secondary</option>
-                                <option value="">success</option>
-                                <option value="">warning</option>
-                                <option value="">danger</option>
-                            </select>
-                            <input type="color" class="min-w-fit" style="max-width: 46px">
-                            <input type="text" placeholder="color code: #007bec">
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="input-group ltr">
-                            <label>background focus</label>
-                            <select name="" id="" class="max-w-fit">
-                                <option value="">primary</option>
-                                <option value="">secondary</option>
-                                <option value="">success</option>
-                                <option value="">warning</option>
-                                <option value="">danger</option>
-                            </select>
-                            <input type="color" class="min-w-fit" style="max-width: 46px">
-                            <input type="text" placeholder="color code: #007bec">
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="input-group ltr">
-                            <label>border</label>
-                            <select name="" id="" class="max-w-fit">
-                                <option value="">primary</option>
-                                <option value="">secondary</option>
-                                <option value="">success</option>
-                                <option value="">warning</option>
-                                <option value="">danger</option>
-                            </select>
-                            <input type="color" class="min-w-fit" style="max-width: 46px">
-                            <input type="text" placeholder="color code: #007bec">
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="input-group ltr">
-                            <label>border hover</label>
-                            <select name="" id="" class="max-w-fit">
-                                <option value="">primary</option>
-                                <option value="">secondary</option>
-                                <option value="">success</option>
-                                <option value="">warning</option>
-                                <option value="">danger</option>
-                            </select>
-                            <input type="color" class="min-w-fit" style="max-width: 46px">
-                            <input type="text" placeholder="color code: #007bec">
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="input-group ltr">
-                            <label>border focus</label>
-                            <select name="" id="" class="max-w-fit">
-                                <option value="">primary</option>
-                                <option value="">secondary</option>
-                                <option value="">success</option>
-                                <option value="">warning</option>
-                                <option value="">danger</option>
-                            </select>
-                            <input type="color" class="min-w-fit" style="max-width: 46px">
-                            <input type="text" placeholder="color code: #007bec">
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="input-group ltr">
-                            <label>color</label>
-                            <select name="" id="" class="max-w-fit">
-                                <option value="">primary</option>
-                                <option value="">secondary</option>
-                                <option value="">success</option>
-                                <option value="">warning</option>
-                                <option value="">danger</option>
-                            </select>
-                            <input type="color" class="min-w-fit" style="max-width: 46px">
-                            <input type="text" placeholder="color code: #007bec">
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="input-group ltr">
-                            <label>color hover</label>
-                            <select name="" id="" class="max-w-fit">
-                                <option value="">primary</option>
-                                <option value="">secondary</option>
-                                <option value="">success</option>
-                                <option value="">warning</option>
-                                <option value="">danger</option>
-                            </select>
-                            <input type="color" class="min-w-fit" style="max-width: 46px">
-                            <input type="text" placeholder="color code: #007bec">
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="input-group ltr">
-                            <label>color focus</label>
-                            <select name="" id="" class="max-w-fit">
-                                <option value="">primary</option>
-                                <option value="">secondary</option>
-                                <option value="">success</option>
-                                <option value="">warning</option>
-                                <option value="">danger</option>
-                            </select>
-                            <input type="color" class="min-w-fit" style="max-width: 46px">
-                            <input type="text" placeholder="color code: #007bec">
-                        </div>
+                        <div class="line-separator">دکمه‌ها</div>
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
@@ -506,7 +346,7 @@
                         </div>
                     </div>
                     <div class="col">
-                        <div class="line-separator">ویرایش کامپوننت فرم</div>
+                        <div class="line-separator">شخصی‌سازی</div>
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
