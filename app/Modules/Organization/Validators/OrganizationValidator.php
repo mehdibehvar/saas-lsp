@@ -18,7 +18,7 @@ class OrganizationValidator extends EntityValidator
             'size' => 'required|in:'.OrganizationSize::PERSONAL->value.','.OrganizationSize::SMALL->value.','.OrganizationSize::MEDIUM->value.','.OrganizationSize::LARGE->value.','.OrganizationSize::ENTERPRISE->value,
             'description' => 'required|string',
             'supervisors_id' => 'required|array',
-            'supervisors_id.*' => 'exists:users.id',
+            'supervisors_id.*' => 'exists:users,id',
         ];
     }
 }

@@ -21,7 +21,7 @@ Route::prefix('app/organization')
             ->name('store');
 
         Route::get('{organization}/edit', [OrganizationController::class, 'edit'])
-            ->can('update', Organization::class)
+            ->can('update', 'organization')
             ->name('edit');
 
         Route::post('{organization}/edit', [OrganizationController::class, 'createOrUpdate'])

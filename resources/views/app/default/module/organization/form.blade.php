@@ -1,8 +1,8 @@
 @extends('app.default.layout.base')
-@section('title', 'افزودن تاپیک')
+@section('title', 'افزودن سازمان')
 @section('breadcrumb')
     @component('AppComponent::breadcrumbs')
-        @slot('items', [route('app.organization.list') => 'تاپیک های پشتیبانی', 'افزودن'])
+        @slot('items', [route('app.organization.list') => 'آموزش سازمانی', 'افزودن'])
     @endcomponent
 @endsection
 @section('content')
@@ -12,48 +12,87 @@
                 <div class="item active">
                     <i class="icon si-file-plus"></i>
                     <div class="text">
-                        <span class="title">افزودن تاپیک</span>
+                        <span class="title">افزودن سازمان</span>
                     </div>
                 </div>
             </div>
             <form class="content" enctype="multipart/form-data" method="post"
                   data-after-success="refresh" data-jsc="ajax-form"
-                  action="{{ route('app.organization.store') }}">
+                  action="{{ isset($organization) ? route('app.organization.update', $organization->id) : route('app.organization.store') }}">
                 @csrf
-                <input type="hidden" name="entity_type" value="personas">
-                <input type="hidden" name="entity_id" value="1">
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                 <input type="hidden" name="backurl" value="{{ route('app.organization.list') }}">
 
                 <div class="row padding-x pt-lg-5 justify-content-center">
-                    <div class="col-xl-9">
+                    <div class="col-xl-11">
                         <div class="row mt-2 mb-3 align-items-center">
-                            <div class="col-lg-6 col-12">
-                                <div class="input">
-                                    <input type="text" name="title" value="">
-                                    <label>عنوان</label>
+                            <div class="col-lg-4 col-md-6 col-12">
+                                <div class="input-group">
+                                    <label>نام فارسی</label>
+                                    <input type="text" name="name_fa" value="{{ $organization->name_fa ?? '' }}">
                                 </div>
                             </div>
-                            <div class="col-lg-6 col-12">
+                            <div class="col-lg-4 col-md-6 col-12">
                                 <div class="input-group">
-                                    <label>موضوع</label>
-                                    <select name="section" id="section">
+                                    <label>نام انگلیسی</label>
+                                    <input type="text" name="name_en" value="{{ $organization->name_en ?? '' }}">
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-12">
+                                <div class="input-group">
+                                    <input type="text" class="ltr" name="slug" value="{{ $organization->slug ?? '' }}">
+                                    <label class="ltr" style="min-width: 60px;">Slug</label>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-12">
+                                <div class="input-group">
+                                    <label>حداکثر درصد تخفیف</label>
+                                    <input type="text" name="max_discount_percent" value="{{ $organization->max_discount_percent ?? '' }}">
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-12">
+                                <div class="input-group">
+                                    <label>اندازه</label>
+                                    <select name="size" id="size">
                                         <option value="">انتخاب کنید ...</option>
-                                        @foreach(\App\Modules\Support\Enums\TopicSection::cases() as $case)
-                                            <option value="{{ $case->value }}">{{ $case->name }}</option>
+                                        @foreach(\App\Modules\Organization\Enums\OrganizationSize::cases() as $case)
+                                            <option
+                                                {{ isset($organization) && $organization->size == $case ? 'selected' : '' }} value="{{ $case->value }}">{{ $case->toPersian() }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-12">
+                                <div class="input-group">
+                                    <label for="parent_id">سازمان مادر</label>
+                                    <select name="parent_id" id="parent_id">
+                                        <option value="">انتخاب کنید ...</option>
+                                        @foreach($organizations as $id => $name_fa)
+                                            <option
+                                                {{ isset($organization) && $organization->parent_id == $id ? 'selected' : '' }} value="{{ $id }}">{{ $name_fa }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-12">
+                                <div class="input-group">
+                                    <label>ناظران سازمان</label>
+                                    <select name="supervisors_id" class="supervisors">
+                                        @foreach($users as $user)
+                                            <option value="{{ $user['id'] }}" {{ isset($organization->supervisors_id) && in_array($user['id'], $organization->supervisors_id) ? 'selected' : '' }}>{{ $user['display_name'].' - '.$user['email'] }}</option>
                                         @endforeach
                                     </select>
                                 </div>
                             </div>
                             <div class="col-lg-6 col-12">
-                                <label class="btn w-100 full position-relative" for="attachment">
-                                    <i class="si-paperclip-r"></i> پیوست
-                                    <input type="file" name="attachment" id="attachment" class="d-none">
+                                <label class="btn w-100 full position-relative" for="logo_url">
+                                    <i class="si-paperclip-r"></i> لوگو
+                                    <input type="file" name="logo_url" id="logo_url" class="d-none">
                                 </label>
                             </div>
                             <div class="col-12">
-                                <textarea name="content" rows="4"
-                                          placeholder="متن تاپیک"></textarea>
+                                <textarea name="description" rows="3"
+                                          placeholder="توضیحات">{!! $organization->description !!}</textarea>
                             </div>
                             <div class="col-4">
                                 <button type="submit" class="btn-primary w-100">ایجاد تاپیک
@@ -72,6 +111,11 @@
 @endsection
 
 @section('footer')
-    @include('AppScript::quill-editor-multiple')
     @include('AppScript::magic-suggest')
+    <script>
+        $('.supervisors').magicSuggest({
+            placeholder: 'انتخاب کنید ...',
+            cls: 'select-js w-100',
+        });
+    </script>
 @endsection

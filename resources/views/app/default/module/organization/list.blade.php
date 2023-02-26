@@ -13,20 +13,6 @@
                     <a class="btn-success sm w-100" href="{{ route('app.organization.add') }}">افزودن</a>
                 </div>
                 @include('AppComponent::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
-                <div class="col-lg-7 col-sm-9 col-8 ltr filter-content">
-                    <a href="{{ route('app.organization.list', array_merge(request()->query(), ['me' => 1])) }}"
-                       class="btn-circle m-0 sm si-user" title="تاپیک‌های ایجاد شده توسط من"></a>
-                    <a href="{{ route('app.organization.list', array_merge(request()->query(), ['status' => \App\Modules\Support\Enums\TopicStatus::RESOLVED->value])) }}"
-                       class="btn-circle m-0 sm si-check-circle text-success" title="حل شده"></a>
-                    <a href="{{ route('app.organization.list', array_merge(request()->query(), ['status' => \App\Modules\Support\Enums\TopicStatus::CLOSED->value])) }}"
-                       class="btn-circle m-0 sm si-folder text-danger" title="بسته شده"></a>
-                    <a href="{{ route('app.organization.list', array_merge(request()->query(), ['status' => \App\Modules\Support\Enums\TopicStatus::OWNER_REPLIED->value])) }}"
-                       class="btn-circle m-0 sm si-timer text-warning" title="پاسخ سوال‌کننده"></a>
-                    <a href="{{ route('app.organization.list', array_merge(request()->query(), ['status' => \App\Modules\Support\Enums\TopicStatus::OTHERS_REPLIED->value])) }}"
-                       class="btn-circle m-0 sm si-email text-primary" title="پاسخ داده‌شده"></a>
-                    <a href="{{ route('app.organization.list', array_merge(request()->query(), ['status' => \App\Modules\Support\Enums\TopicStatus::OPENED->value])) }}"
-                       class="btn-circle m-0 sm si-folder-open" title="باز شده"></a>
-                </div>
             </div>
             <div class="content">
                 @foreach($organizations as $organization)

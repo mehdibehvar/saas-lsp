@@ -2,6 +2,7 @@
 
 namespace App\Modules\Organization\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\User\Entities\User;
 use App\Modules\Organization\Enums\OrganizationSize;
 use Illuminate\Database\Eloquent\Model;
@@ -35,7 +36,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  */
 class Organization extends Model
 {
-    use HasFactory;
+    use HasFactory, HasAttachment;
 
     protected $guarded = ['id'];
 

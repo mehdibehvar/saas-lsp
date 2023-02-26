@@ -10,7 +10,7 @@ class OrganizationFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = Organization::query()->with(['owner', 'parent']);
+        $this->query = Organization::query()->with(['owner']);
     }
 
     public function search(string $searchKey = null): static
@@ -22,6 +22,13 @@ class OrganizationFilter extends EntityFilter
                 ->orWhere('name_fa', 'LIKE', "%$searchKey%")
                 ->orWhere('name_en', 'LIKE', "%$searchKey%");
         });
+
+        return $this;
+    }
+
+    public function parent($parent): static
+    {
+        $this->query->where('parent_id', '=', $parent);
 
         return $this;
     }

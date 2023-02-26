@@ -2,8 +2,10 @@
 
 namespace App\Modules\Organization\Http\Controllers;
 
+use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Entities\User;
 use App\Modules\Organization\Entities\Organization;
 use App\Modules\Organization\Http\Filters\OrganizationFilter;
 use App\Modules\Organization\Validators\OrganizationValidator;
@@ -17,6 +19,7 @@ class OrganizationController extends Controller
         $pageSize = $request->get('p') ?? config('pagination.default_per_page');
         $organizations = (new OrganizationFilter)
             ->search($request->get('s'))
+            ->parent($request->get('parent'))
             ->paginate($pageSize);
 
         return WebResponse::appView(
@@ -27,14 +30,20 @@ class OrganizationController extends Controller
 
     public function add()
     {
-        return WebResponse::appView('module.organization.form');
+        $organizations = Organization::query()->pluck('name_fa', 'id')->toArray();
+        $users = User::query()->select('id', 'email', 'display_name')->get()->toArray();
+
+        return WebResponse::appView('module.organization.form', compact('organizations', 'users'));
     }
 
     public function edit(Organization $organization)
     {
+        $organizations = Organization::query()->pluck('name_fa', 'id')->toArray();
+        $users = User::query()->select('id', 'email', 'display_name')->get()->toArray();
+
         return WebResponse::appView(
-            'module.core.notification.form',
-            compact('organization')
+            'module.organization.form',
+            compact('organization', 'organizations', 'users')
         );
     }
 
@@ -47,6 +56,7 @@ class OrganizationController extends Controller
                                      'description', 'supervisors_id',
                                  ]);
 
+        $organization->owner_id = auth()->id();
         $organization->parent_id = $data['parent_id'];
         $organization->max_discount_percent = $data['max_discount_percent'];
         $organization->slug = $data['slug'];
@@ -57,6 +67,16 @@ class OrganizationController extends Controller
         $organization->supervisors_id = $data['supervisors_id'];
         $organization->payload = null;
         $organization->save();
+
+        $fileData = json_decode($validator->get('logo_url'), true);
+        $image = Attachment::createOrUpdate($fileData, $organization->name_fa);
+        if ($image) {
+            $organization->logo_url = $image->url ?? null;
+            $organization->save();
+
+            $organization->attachments()->delete();
+            $organization->attachments()->sync($image);
+        }
 
         return JsonResponse::success('سازمان با موفقیت ذخیره شد.');
     }
