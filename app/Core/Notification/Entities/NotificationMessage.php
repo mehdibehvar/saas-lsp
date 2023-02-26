@@ -25,7 +25,7 @@ use Illuminate\Database\Eloquent\Model;
  *
  * @property-read Event $event
  */
-class NotificationTemplate extends Model
+class NotificationMessage extends Model
 {
     use HasEvent;
 

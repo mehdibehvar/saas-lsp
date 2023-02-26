@@ -1,13 +1,17 @@
 <div class="list-row">
     <div class="content align-items-center">
-        <div class="list-col lg">
-            <div class="title md" title="{{ $assignmentCondition->event->event }}">{{ $assignmentCondition->event->name_fa }}</div>
-            <span class="subtitle">{{ $assignmentCondition->event->name_en }}</span>
+        <div class="scrollable">
+            <div class="list-col full">
+                <div class="title md" title="{{ $assignmentCondition->event->event }}">{{ $assignmentCondition->event->name_fa }}</div>
+                <span class="subtitle">{{ $assignmentCondition->event->name_en }}</span>
+            </div>
         </div>
-        @if(\App\Modules\Gamification\Shared\Utilities\GamificationEventUtil::isAntiAction($assignmentCondition->event))
-            <div class="list-col xl">{{ \App\Modules\Gamification\Shared\Utilities\GamificationEventUtil::getLabelAntiAction($assignmentCondition->event) }}</div>
+        @if(\App\Core\Event\Utilities\BusinessEventUtil::isAntiAction($assignmentCondition->event))
+            <div
+                class="list-col xl">{{ \App\Core\Event\Utilities\BusinessEventUtil::getLabelAntiAction($assignmentCondition->event) }}</div>
         @else
-            <div class="list-col lg">{{ \App\Modules\Gamification\Shared\Utilities\GamificationEventUtil::getCommentUserIdColumn($assignmentCondition->event, $assignmentCondition->user_id_column) }}</div>
+            <div
+                class="list-col lg">{{ \App\Core\Event\Utilities\BusinessEventUtil::getCommentUserIdColumn($assignmentCondition->event, $assignmentCondition->user_id_column) }}</div>
             <div class="list-col sm">{{ $assignmentCondition->count }}</div>
             <div class="list-col sm">{{ $assignmentCondition->priority }}</div>
         @endif

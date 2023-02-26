@@ -23,7 +23,7 @@ class UnitAssignedToTheUser extends BaseBusinessEvent
         return 'unit';
     }
 
-    public static function gamificationConditions(): array
+    public static function conditions(): array
     {
         return [
             'unit_id' => [

@@ -590,7 +590,7 @@ if (!function_exists('routes')) {
                 ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core.shortlinks.list')],
                 ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar')],
                 ["icon" => "si-calendar-dates-r", "title" => "wp importer", "url" => route('core.wp.importer')],
-                ["icon" => "si-megaphone-r", "title" => "اطلاع رسانی", "url" => route('core.notificationTemplate.list')],
+                ["icon" => "si-megaphone-r", "title" => "اطلاع رسانی", "url" => route('core.notificationMessage.list')],
                 ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core.reports')],
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'core'])],
             ],
@@ -617,7 +617,7 @@ if (!function_exists('routes')) {
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'lms'])],
             ],
             "پشتیبانی" => [
-                ["icon" => "", "title" => "تاپیک ها", "url" => route('support.topic.list')],
+                ["icon" => "si-book-open-r", "title" => "تاپیک ها", "url" => route('support.topic.list')],
                 ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('support.reports')],
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'support'])],
             ],

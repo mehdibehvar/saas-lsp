@@ -3,7 +3,7 @@
 namespace App\Modules\Gamification\Gift\Http\Controllers;
 
 use App\Core\Event\Entities\Event;
-use App\Core\Event\Utilities\EventUtil;
+use App\Core\Event\Utilities\BusinessEventUtil;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -11,7 +11,6 @@ use App\Modules\Gamification\Gift\Entities\Gift;
 use App\Modules\Gamification\Gift\Http\Filters\GiftUnlockConditionFilter;
 use App\Modules\Gamification\Gift\Validators\GiftUnlockConditionValidator;
 use App\Modules\Gamification\Gift\Entities\GiftUnlockCondition;
-use App\Modules\Gamification\Shared\Utilities\GamificationEventUtil;
 use Illuminate\Http\Request;
 
 class GiftUnlockConditionsController
@@ -23,7 +22,7 @@ class GiftUnlockConditionsController
             ->search($request->get('s'))
             ->orderBy('created_at', 'desc')
             ->paginate($paginatePerPage);
-        $events = EventUtil::getEvents(BusinessEvent::class);
+        $events = BusinessEventUtil::getEvents(BusinessEvent::class);
 
         return WebResponse::appView(
             'module.gamification.gift.unlock-conditions',
@@ -33,12 +32,12 @@ class GiftUnlockConditionsController
 
     public function edit(Gift $gift, GiftUnlockCondition $giftUnlockCondition)
     {
-        $events = EventUtil::getEvents(BusinessEvent::class);
+        $events = BusinessEventUtil::getEvents(BusinessEvent::class);
         $event = $giftUnlockCondition->event;
-        if (! EventUtil::eventIsValid($event)) {
+        if (! BusinessEventUtil::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
-        $conditions = GamificationEventUtil::getRequiredConditions($event);
+        $conditions = BusinessEventUtil::getConditions($event);
         $columns = $event->payload['columns'] ?? [];
 
         return WebResponse::appView(
@@ -53,7 +52,7 @@ class GiftUnlockConditionsController
         $data = $validator->only(['event', 'title', 'user_id_column', 'priority', 'expired_at', 'conditions']);
 
         $event = Event::query()->find($data['event']);
-        if (! EventUtil::eventIsValid($event)) {
+        if (! BusinessEventUtil::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
@@ -63,7 +62,7 @@ class GiftUnlockConditionsController
         $giftUnlockCondition->priority = $data['priority'];
         $giftUnlockCondition->title = $data['title'];
         $giftUnlockCondition->expires_at = $data['expired_at'];
-        $giftUnlockCondition->condition = GamificationEventUtil::getConditionProperties($event, $request);
+        $giftUnlockCondition->condition = BusinessEventUtil::getConditionProperties($event, $request->all());
         $giftUnlockCondition->save();
 
         return JsonResponse::success('شرایط مورد نظر با موفقیت ذخیره شد.');
@@ -78,14 +77,14 @@ class GiftUnlockConditionsController
 
     public function updateForm(Gift $gift, Request $request)
     {
-        $events = EventUtil::getEvents(BusinessEvent::class);
+        $events = BusinessEventUtil::getEvents(BusinessEvent::class);
 
         $event = Event::query()->find($request->get('event'));
-        if (! EventUtil::eventIsValid($event)) {
+        if (! BusinessEventUtil::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
-        $conditions = GamificationEventUtil::getRequiredConditions($event);
+        $conditions = BusinessEventUtil::getConditions($event);
         $columns = $event->payload['columns'] ?? [];
         $html = WebResponse::appViewRender(
             'module.gamification.gift.partials._unlock-condition-form',

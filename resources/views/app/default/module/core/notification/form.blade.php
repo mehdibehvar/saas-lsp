@@ -1,9 +1,9 @@
 @extends('app.default.layout.base')
-@php($title = isset($notificationTemplate) ? 'ویرایش' : 'افزودن')
+@php($title = isset($notificationMessage) ? 'ویرایش' : 'افزودن')
 @section('title', $title)
 @section('breadcrumb')
     @component('AppComponent::breadcrumbs')
-        @slot('items', [route('core.notificationTemplate.list') => 'اطلاعیه‌ها', $title])
+        @slot('items', [route('core.notificationMessage.list') => 'اطلاعیه‌ها', $title])
     @endcomponent
 @endsection
 @section('content')
@@ -13,7 +13,7 @@
                 <div class="item active">
                     <i class="icon si-file-plus"></i>
                     <div class="text">
-                        <span class="title">{{ isset($notificationTemplate) ? ('ویرایش ' . $notificationTemplate->name) : 'افزودن اطلاعیه‌' }}</span>
+                        <span class="title">{{ isset($notificationMessage) ? ('ویرایش ' . $notificationMessage->name) : 'افزودن اطلاعیه‌' }}</span>
                     </div>
                 </div>
             </div>
@@ -35,13 +35,12 @@
 @section('footer')
     <script>
         $(document).on('change', '.channels input[type=checkbox]', function () {
-            let _this = $(this),
-                id = "content_"+_this.val();
+            let _this = $(this);
 
             if (this.checked == true) {
-                $('#'+id).parent().removeClass('d-none');
+                $('.'+_this.val()).removeClass('d-none');
             } else {
-                $('#'+id).parent().addClass('d-none');
+                $('.'+_this.val()).addClass('d-none');
             }
         });
     </script>
