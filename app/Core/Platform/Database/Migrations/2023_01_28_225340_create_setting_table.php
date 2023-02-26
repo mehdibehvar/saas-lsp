@@ -12,7 +12,7 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::create('settings', function (Blueprint $table) {
+        Schema::create('core_settings', function (Blueprint $table) {
             $table->id();
             $table->string('module', 256);
             $table->string('sub_module', 256)->nullable();
