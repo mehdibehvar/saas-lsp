@@ -7,7 +7,7 @@ input,textarea,select,.dropdown.select,#editorjs{
   border: solid 1px var(--input-border);
   border-radius: var(--input-radius);
   height: 46px;
-    background: var(--input-bg);
+    background-color: var(--input-bg);
     color: var(--base-color);
   &.sm{
     height: 40px;
@@ -23,7 +23,7 @@ input,textarea,select,.dropdown.select,#editorjs{
   outline: solid 1px transparent;
 }
 .input {
-  background: var(--input-bg);
+  background-color: var(--input-bg);
   gap: 8px;
   &.textarea{
     height: inherit;
@@ -59,7 +59,7 @@ input,textarea,select,.dropdown.select,#editorjs{
     &:before{
       content: '';
       position: absolute;
-      background: var(--input-bg);
+      background-color: var(--input-bg);
       height: calc(75% + 2px);
       right: 0;
       left: 0;
@@ -262,7 +262,10 @@ textarea,#editorjs{
   align-items: stretch;
     background: transparent;
     > * {
-        background: var(--input-bg);
+        background-color: var(--input-bg);
+    }
+    input[type='color']{
+        padding: 0;
     }
   > *:not(.badge, [class^="badge-"], [class*=" badge-"]) {
     border: none !important;
@@ -575,4 +578,9 @@ input[type='radio'].color-check{
             display: flex;
         }
     }
+}
+.input-group.ltr select, select.ltr {
+    padding-left: var(--input-padding-single) !important;
+    padding-right: 40px !important;
+    background-position-x: calc(100% - 18px);
 }
