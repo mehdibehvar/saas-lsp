@@ -90,7 +90,7 @@ class SubModuleGeneratorAdaptor extends ModuleGenerator
      */
     private function generateModuleJsonFile()
     {
-        $path = $this->module->getModulePath($this->getName()) . 'module.json';
+        $path = $this->module->getModulePath($this->getModuleName()) . $this->getSubModuleName() . DIRECTORY_SEPARATOR . 'module.json';
 
         $this->component->task("Generating file $path", function () use ($path) {
             if (!$this->filesystem->isDirectory($dir = dirname($path))) {
