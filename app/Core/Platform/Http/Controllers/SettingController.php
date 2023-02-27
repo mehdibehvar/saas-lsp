@@ -4,6 +4,7 @@ namespace App\Core\Platform\Http\Controllers;
 
 use App\Core\Platform\Entities\Module;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Platform\Enums\SettingType;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Core\Platform\Entities\Setting;
@@ -17,16 +18,19 @@ class SettingController extends Controller
         $settings = Setting::where('module', $request->get('module'))->get();
         $settings = $settings->groupBy('sub_module');
         if (sizeof($settings) == 0) return abort(404);
+        $modules = Module::select('slug', 'name_fa')->get();
+        $modules = $modules->pluck('name_fa', 'slug')->toArray();
 
-        return WebResponse::appView('module.core.platform.setting.list', compact('settings'));
+        return WebResponse::appView('module.core.platform.setting.list', compact('settings', 'modules'));
     }
 
     public function manage()
     {
         $modules = Module::all();
         $settings = json_encode(Setting::all());
+        $settingTypes = SettingType::cases();
 
-        return WebResponse::appView('module.core.platform.setting.manage', compact('modules', 'settings'));
+        return WebResponse::appView('module.core.platform.setting.manage', compact('modules', 'settings', 'settingTypes'));
     }
 
 

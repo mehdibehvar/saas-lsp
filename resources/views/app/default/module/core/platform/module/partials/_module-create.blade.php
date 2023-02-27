@@ -1,4 +1,5 @@
-<form class="ajax-form" method="post" action="{{ route('platform.module.store') }}">
+<form class="ajax-form" method="post" action="{{ route('platform.module.store') }}"
+      data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <div class="row mb-4 align-items-center">
         <div class="col-sm-4">
@@ -51,8 +52,12 @@
         </div>
         <div class="col-sm-4">
             <div class="input">
-                <input type="text" name="route_name" class="ltr">
-                <label>اسم روت تعریف شده ماژول را وارد کنید</label>
+                <select class="ltr select-js-route-names" name="route_name">
+                    <option value="">روت را انتخاب کنید</option>
+                    @foreach($routeNames as $routeName => $methods)
+                        <option value="{{ $routeName }}">{{{ $routeName . ' -> ' . $methods }}}</option>
+                    @endforeach
+                </select>
             </div>
         </div>
     </div>

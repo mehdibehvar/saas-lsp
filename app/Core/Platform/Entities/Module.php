@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Module extends Model
 {
+    protected $table = 'core_modules';
     protected $perPage = 20;
     protected $fillable = [
         'slug',

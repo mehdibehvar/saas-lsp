@@ -13,7 +13,7 @@
                 <a class="item">
                     <i class="icon si-box"></i>
                     <div class="text">
-                        <span class="title">داده تنظیمات</span>
+                        <span class="title">اکسپورت/ایمپورت تنظیمات</span>
                     </div>
                 </a>
             </div>
@@ -29,7 +29,7 @@
                             <select name="module">
                                 <option>انتخاب ماژول</option>
                                 @foreach($modules->where('parent_id',null) as $module)
-                                    <option value="{{ $module->name_en }}">{{ $module->name_fa }}</option>
+                                    <option value="{{ $module->slug }}">{{ $module->name_fa }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -42,7 +42,7 @@
                             <select name="sub_module">
                                 <option>انتخاب ساب ماژول</option>
                                 @foreach($modules->where('parent_id','!=',null) as $module)
-                                    <option value="{{ $module->name_en }}">{{ $module->name_fa }}</option>
+                                    <option value="{{ $module->slug }}">{{ $module->name_fa }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -65,7 +65,7 @@
                         <div class="col-sm-4">
                             <select name="type">
                                 <option>نوع ورودی فرم را وارد کنید</option>
-                                @foreach(\App\Core\Notification\Enums\SettingType::cases() as $type)
+                                @foreach($settingTypes as $type)
                                     <option
                                         value="{{ $type->value }}">{{ $type->toPersian() . ' : ' . $type->value }}</option>
                                 @endforeach
@@ -123,6 +123,19 @@
                             </div>
                         </div>
                     </div>
+				    <div class="my-3 mb-4 row align-items-center">
+						<div class="col-sm-4">
+							<label class="fs-20 fw-500 d-block">وضعیت</label>
+					</div>
+					<div class="col-sm-8">
+						<label class="ms-3">
+							<input type="hidden" name="hidden" value="0" checked="checked">
+							<input class="switch" type="checkbox" name="hidden"
+								value="1">
+							مخفی بودن
+						</label>
+						</div>
+					</div>
                     <div class="row my-3 align-items-center">
                         <div class="col-12">
                             <button type="submit" class="btn-primary px-5">ذخیره و ارسال</button>
@@ -175,6 +188,7 @@
                     <div class="my-3 mt-5 row align-items-center">
                         <div class="col-sm-4">
                             <label class="fs-20 fw-500 d-block">آپدیت تنظیمات تکراری</label>
+                            <span>بازنویسی رکوردهای از قبل ثبت شده</span>
                         </div>
                         <div class="col-sm-8">
                             <label class="ms-3">
