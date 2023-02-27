@@ -14,8 +14,8 @@ class OKBTopicValidator extends EntityValidator
         $required = request()->route('topic') ? 'nullable' : 'required';
 
         return [
-            'entity_type' => "$required|string|in:$models",
-            'entity_id' => "$required|exists:$entity_type,id",
+            'entity_type' => "nullable|string|in:$models",
+            'entity_id' => "nullable|exists:$entity_type,id",
             'custom_type' => "$required|exists:entity_custom_types,id",
             'title' => 'required|min:10|max:255',
             'content' => 'required|min:30',

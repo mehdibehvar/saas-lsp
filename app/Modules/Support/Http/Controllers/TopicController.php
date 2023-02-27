@@ -73,7 +73,6 @@ class TopicController
         $data = $topicValidator->only([
                                           'entity_type', 'entity_id', 'title',
                                           'content', 'is_anonymous', 'section',
-                                          'title',
                                       ]);
 
         if (! $topic->exists && isset($data['entity_type'])) {
