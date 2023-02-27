@@ -27,6 +27,11 @@
         </section>
     </div>
 @endsection
+
+@section('modals')
+    @include('AppComponent::action-modal')
+@endsection
+
 @section('footer')
     @include('AppScript::magic-suggest')
     <script>

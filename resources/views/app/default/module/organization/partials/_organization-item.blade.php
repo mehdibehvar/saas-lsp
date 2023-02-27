@@ -9,6 +9,9 @@
             </div>
         </div>
         <div class="list-col sm">{{ $organization->owner->display_name }}</div>
+        @if($organization->type)
+            <div class="list-col sm">{{ $organization->type->toPersian() }}</div>
+        @endif
         <div class="list-col sm">{{ $organization->size->toPersian() }}</div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-info" data-jsc="footer.footinfo"></span>
@@ -17,6 +20,8 @@
                    href="{{ route('app.organization.list', ['parent' => $organization->id]) }}"></a>
             @endif
             <a href="{{ route('app.organization.edit', $organization->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+            <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
+               data-modal='{"action":"{{ route('app.organization.delete', $organization->id) }}","backurl":"{{ route('app.organization.list') }}","header":"حذف سازمان","message":"آیا قصد دارید این سازمان را حذف کنید؟","btn":"حذف"}'></a>
         </div>
     </div>
     <div class="footer footinfo" style="display: none;">

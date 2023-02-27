@@ -4,6 +4,7 @@ namespace App\Modules\Organization\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
 use App\Modules\Organization\Enums\OrganizationSize;
+use App\Modules\Organization\Enums\OrganizationType;
 
 class OrganizationValidator extends EntityValidator
 {
@@ -16,6 +17,7 @@ class OrganizationValidator extends EntityValidator
             'name_en' => 'required|max:128',
             'name_fa' => 'required|max:256',
             'size' => 'required|in:'.OrganizationSize::PERSONAL->value.','.OrganizationSize::SMALL->value.','.OrganizationSize::MEDIUM->value.','.OrganizationSize::LARGE->value.','.OrganizationSize::ENTERPRISE->value,
+            'type' => 'nullable|in:'.OrganizationType::ORGANIZATION->value.','.OrganizationType::DEPARTMENT->value,
             'description' => 'required|string',
             'supervisors_id' => 'required|array',
             'supervisors_id.*' => 'exists:users,id',

@@ -26,6 +26,7 @@ return new class extends Migration
 
             $table->string('slug', 64);
             $table->enum('size', ['personal','small','medium','large','enterprise']);
+            $table->enum('type', ['organization','department']);
             $table->string('name_fa', 256);
             $table->string('name_en', 128);
             $table->string('logo_url', 256)->nullable();

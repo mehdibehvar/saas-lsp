@@ -30,16 +30,16 @@ class OrganizationController extends Controller
 
     public function add()
     {
-        $organizations = Organization::query()->pluck('name_fa', 'id')->toArray();
-        $users = User::query()->select('id', 'email', 'display_name')->get()->toArray();
+        $organizations = $this->getOrganizations();
+        $users = $this->getUsers();
 
         return WebResponse::appView('module.organization.form', compact('organizations', 'users'));
     }
 
     public function edit(Organization $organization)
     {
-        $organizations = Organization::query()->pluck('name_fa', 'id')->toArray();
-        $users = User::query()->select('id', 'email', 'display_name')->get()->toArray();
+        $organizations = $this->getOrganizations();
+        $users = $this->getUsers();
 
         return WebResponse::appView(
             'module.organization.form',
@@ -52,12 +52,13 @@ class OrganizationController extends Controller
         $validator = OrganizationValidator::validateOrFail($request->all());
         $data = $validator->only([
                                      'parent_id', 'max_discount_percent', 'slug',
-                                     'name_en', 'name_fa', 'size',
+                                     'name_en', 'name_fa', 'size', 'type',
                                      'description', 'supervisors_id',
                                  ]);
 
         $organization->owner_id = auth()->id();
         $organization->parent_id = $data['parent_id'];
+        $organization->type = $data['type'] ?? null;
         $organization->max_discount_percent = $data['max_discount_percent'];
         $organization->slug = $data['slug'];
         $organization->name_en = $data['name_en'];
@@ -86,5 +87,18 @@ class OrganizationController extends Controller
         $organization->delete();
 
         return JsonResponse::success('سازمان مورد نظر با موفقیت حذف شد.');
+    }
+
+    private function getOrganizations(): array
+    {
+        return Organization::query()
+            ->whereNull('parent')
+            ->pluck('name_fa', 'id')
+            ->toArray();
+    }
+
+    private function getUsers(): array
+    {
+        return User::query()->select('id', 'email', 'display_name')->get()->toArray();
     }
 }
