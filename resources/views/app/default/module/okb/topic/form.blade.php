@@ -20,8 +20,6 @@
                   data-after-success="refresh" data-jsc="ajax-form"
                   action="{{ route('okb.topic.store') }}">
                 @csrf
-                <input type="hidden" name="entity_type" value="personas">
-                <input type="hidden" name="entity_id" value="1">
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                 <input type="hidden" name="backurl" value="{{ route('okb.topic.list') }}">
 
@@ -45,29 +43,25 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-lg-6 col-12">
+                            <div class="col-12">
+                                <textarea name="content" rows="4" placeholder="متن تاپیک"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label>
+                                    <input class="switch" type="checkbox" name="is_public">
+                                    <span>قابل نمایش / غیرقابل نمایش</span>
+                                </label>
+                            </div>
+                            <div class="col-lg-2 col-4">
                                 <label class="btn w-100 full position-relative" for="attachment">
                                     <i class="si-paperclip-r"></i> پیوست
                                     <input type="file" name="attachment" id="attachment" class="d-none">
                                 </label>
                             </div>
-                            <div class="col-12">
-                                <textarea name="content" rows="4" placeholder="متن تاپیک"></textarea>
-                            </div>
-                            <div class="col-12">
-                                <div class="row">
-                                    <div class="col-8">
-                                        <label>
-                                            <input class="switch" type="checkbox" name="is_public">
-                                            <span>قابل نمایش / غیرقابل نمایش</span>
-                                        </label>
-                                    </div>
-                                    <div class="col-4">
-                                        <button type="submit" class="btn-primary w-100">ایجاد تاپیک
-                                            <i class="si-arrow-left-r"></i>
-                                        </button>
-                                    </div>
-                                </div>
+                            <div class="col-lg-3 col-4 d-flex me-auto">
+                                <button type="submit" class="btn-primary px-5 me-auto">ایجاد تاپیک
+                                    <i class="si-arrow-left-r"></i>
+                                </button>
                             </div>
                             <div class="col-12">
                                 <div class="ajax-response"></div>
