@@ -75,6 +75,8 @@ return [
         */
 
         'modules' => base_path('app/Modules'),
+
+        'core' => base_path('app/Core'),
         /*
         |--------------------------------------------------------------------------
         | modules assets path
@@ -232,6 +234,8 @@ return [
         Commands\ResourceMakeCommand::class,
         Commands\TestMakeCommand::class,
         Commands\LaravelModulesV6Migrator::class,
+
+        \App\Core\General\Commands\Module\PersistModulesToTheTableCommand::class,
     ],
 
     /*
