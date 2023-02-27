@@ -6,6 +6,7 @@ use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\Notification\Entities\NotificationMessage;
 use App\Core\User\Entities\User;
 
+// TODO: develop NotificationMessagePolicy.
 class NotificationMessagePolicy
 {
     // AccessResponse::deny('message', 'routeName');

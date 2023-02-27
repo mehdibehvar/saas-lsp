@@ -1,12 +1,34 @@
 <?php
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+use App\Modules\Organization\Entities\Organization;
+use App\Modules\Organization\Http\Controllers\OrganizationController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('app/organization')
+    ->middleware('auth')
+    ->name('app.organization.')
+    ->group(function () {
+        Route::get('list', [OrganizationController::class, 'list'])
+            ->can('viewAny', Organization::class)
+            ->name('list');
+
+        Route::get('add', [OrganizationController::class, 'add'])
+            ->can('create', Organization::class)
+            ->name('add');
+
+        Route::post('add', [OrganizationController::class, 'createOrUpdate'])
+            ->can('create', Organization::class)
+            ->name('store');
+
+        Route::get('{organization}/edit', [OrganizationController::class, 'edit'])
+            ->can('update', 'organization')
+            ->name('edit');
+
+        Route::post('{organization}/edit', [OrganizationController::class, 'createOrUpdate'])
+            ->can('update', 'organization')
+            ->name('update');
+
+        Route::post('{organization}/delete', [OrganizationController::class, 'delete'])
+            ->can('delete', 'organization')
+            ->name('delete');
+    });
