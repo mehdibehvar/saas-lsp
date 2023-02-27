@@ -70,25 +70,31 @@ class TopicController
     {
         $topicValidator = TopicValidator::validateOrFail($request->all());
         $user = UserService::user();
+        $data = $topicValidator->only([
+                                          'entity_type', 'entity_id', 'title',
+                                          'content', 'is_anonymous', 'section',
+                                          'title',
+                                      ]);
 
-        if (! $topic->exists) {
-            $modelData = config('support.model_map.'.$topicValidator->get('entity_type'));
-            $entity = $modelData['model']::query()->find($topicValidator->get('entity_id'));
-            $topic = new Topic;
-            $topic->creator()->associate($user);
+        if (! $topic->exists && isset($data['entity_type'])) {
+            $modelData = config('support.model_map.'.$data['entity_type']);
+            $entity = $modelData['model']::query()->find($data['entity_id']);
             $topic->entity()->associate($entity);
         }
 
-        $topic->title = $topicValidator->get('title');
-        $topic->content = $topicValidator->get('content');
+        if (! $topic->exists) {
+            $topic->creator()->associate($user);
+        }
+        $topic->title = $data['title'];
+        $topic->content = $data['content'];
         $topic->status = TopicStatus::OPENED;
-        $topic->is_anonymous = (bool) $topicValidator->get('is_anonymous');
-        $topic->section = $topicValidator->get('section') ?? TopicSection::TICKETING;
+        $topic->is_anonymous = (bool) ($data['is_anonymous'] ?? null);
+        $topic->section = $data['section'] ?? TopicSection::TICKETING;
         $topic->created_at = now();
         $topic->save();
 
         $fileData = json_decode($request->get('attachment'), true);
-        $attachment = Attachment::createOrUpdate($fileData, $topicValidator->get('title'));
+        $attachment = Attachment::createOrUpdate($fileData, $data['title']);
         if ($attachment instanceof Attachment) {
             $topic->attachments()->save($attachment);
         }
