@@ -141,25 +141,25 @@
             //--#{$color-name}-btn-border-focus: var(--secondary-30);
 
 
-            --#{$color-name}-btn-border: #{$code};
+            --#{$color-name}-btn-border: var(--#{$color-name});
             @if $color-name == 'warning' {
                 --#{$color-name}-btn-color: var(--secondary);
-                --#{$color-name}-btn-bg: #{$code};
+                --#{$color-name}-btn-bg: var(--#{$color-name});
             } @else if $color-name == 'white' {
                 --#{$color-name}-btn-color: var(--secondary);
-                --#{$color-name}-btn-bg: #{$code};
+                --#{$color-name}-btn-bg: var(--#{$color-name});
             } @else {
                 --#{$color-name}-btn-color: white;
-                --#{$color-name}-btn-bg: #{$code};
+                --#{$color-name}-btn-bg: var(--#{$color-name});
             }
             --#{$color-name}-btn-bg-hover: white;
             --#{$color-name}-btn-bg-focus: var(--#{$color-name}-5);
-            --#{$color-name}-btn-border-hover: #{$code};
-            --#{$color-name}-btn-border-focus: #{$code};
+            --#{$color-name}-btn-border-hover: var(--#{$color-name});
+            --#{$color-name}-btn-border-focus: var(--#{$color-name});
             @if $color-name == 'warning' {
                 --#{$color-name}-btn-color-hover: #3c4043;
             } @else {
-                --#{$color-name}-btn-color-hover: #{$code};
+                --#{$color-name}-btn-color-hover: var(--#{$color-name});
             }
 
 
@@ -198,13 +198,13 @@
     }
     @each $color-name, $code in $light-colors {
         &-light-#{$color-name} {
-            --#{$color-name}-btn-light-bg: #{$code};
+            --#{$color-name}-btn-light-bg: var(--#{$color-name});
             --#{$color-name}-btn-light-bg-hover: var(--#{$color-name}-20);
             --#{$color-name}-btn-light-bg-focus: var(--#{$color-name}-30);
             --#{$color-name}-btn-light-color: var(--secondary);
             --#{$color-name}-btn-light-color-hover: var(--secondary);
             --#{$color-name}-btn-light-color-focus: var(--secondary);
-            --#{$color-name}-btn-light-border: #{$code};
+            --#{$color-name}-btn-light-border: var(--#{$color-name});
             --#{$color-name}-btn-light-border-hover: var(--#{$color-name}-30);
             --#{$color-name}-btn-light-border-focus: var(--#{$color-name}-30);
 

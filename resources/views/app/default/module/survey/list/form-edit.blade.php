@@ -15,6 +15,7 @@
                 <form class="content padding ajax-form" method="post" action="{{route('survey.update',$survey->id)}}">
                     @csrf
                     <input type="hidden" name="id" value="{{ $survey->id }}">
+                    <input type="hidden" name="type" value="{{$survey->type}}">
                     <div class="row justify-content-center">
                         <div class="col-lg-10 padding-y">
                             @include("app.default.module.survey.list.partials._errors")
@@ -27,7 +28,15 @@
                                                    value="{{$survey->quiz_success_percent}}">
                                         </div>
                                     </div>
-                                @else
+                                    <div class="col-xl-5">
+                                        <div class="input-group">
+                                            <label>حداکثر زمان پاسخدهی</label>
+                                            <input type="number" name="max_answer_time"
+                                                   value="{{$survey->max_answer_time}}">
+                                            <label class="min-w-fit">دقیقه</label>
+                                        </div>
+                                    </div>
+                                @elseif($survey->type == \App\Modules\Survey\Enums\SurveyType::SmartForm->toInt())
                                     <div class="col-xl-4">
                                         <div class="input-group">
                                             <label>تعداد پیشنهادات</label>
@@ -69,17 +78,29 @@
                                     <div class="col-lg-12">
                                         <div class="input-group">
                                             <label>کاندیدا</label>
-{{--TODO:fix magic select--}}
+                                            {{--TODO:fix magic select--}}
                                             <select multiple name="candidates[]" class="select-js-candidate">
                                                 @foreach($candidates as $candidate)
                                                     <option value="{{ $candidate->id }}"
-                                                        @if(in_array($candidate->id, $survey->candidates->pluck('id')->all())) selected="selected" @endif
+                                                            @if(in_array($candidate->id, $survey->candidates->pluck('id')->all())) selected="selected" @endif
                                                     >{{$candidate->title}}</option>
                                                 @endforeach
                                             </select>
                                         </div>
                                     </div>
                                 @endisset
+                                <div class="col-lg-6">
+                                    <div class="input-group">
+                                        <label>نحوه نمایش</label>
+                                        <select name="show_type">
+                                            @foreach(\App\Modules\Survey\Enums\SurveyShowType::cases() as $surveyShowType)
+                                                <option
+                                                    @if($surveyShowType->value == $survey->show_type) selected="selected"
+                                                    @endif
+                                                    value="{{ $surveyShowType->value }}">{{ $surveyShowType->toPersian() }}</option>
+                                            @endforeach
+                                        </select></div>
+                                </div>
                                 <div class="col-lg-6">
                                     <div class="input-group">
                                         <label>آدرس بنر (سایز استاندارد لطفا)</label>
@@ -134,7 +155,7 @@
             </section>
             <v-survey-editor :survey-id='@json($survey->id)'
                              :survey-type='@json(\App\Modules\Survey\Enums\SurveyType::tryFrom($survey->type)->toEnglish())'
-            :candidates='@json($survey->candidates()->get())'
+                             :candidates='@json($survey->candidates()->get())'
             ></v-survey-editor>
         </section>
     </div>

@@ -7,6 +7,11 @@ $primary-colors: (
     "white":     #FFFFFF,
 ) !default;
 
+//:root{
+//    --primary-color: 213, 86%;
+//    --primary:  	hsl(var(--primary-color), calc(50% + (50% * .15)));
+//}
+
 $light-colors: (
     "primary":    var(--primary-15),
 ) !default;

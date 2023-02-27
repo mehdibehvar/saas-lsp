@@ -2,6 +2,7 @@
 
 namespace App\Modules\CMS\Http\Controllers;
 
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
@@ -19,6 +20,7 @@ use App\Modules\CMS\Http\Filters\PostFilter;
 use App\Modules\CMS\Validators\CreatePostValidator;
 use App\Modules\CMS\Validators\UpdatePostValidator;
 use App\Modules\CMS\Validators\PartialUpdatePostValidator;
+use Symfony\Component\HttpFoundation\Response;
 
 class PostController extends Controller
 {
@@ -118,7 +120,9 @@ class PostController extends Controller
         $this->prepareTerms(TermType::Tag, $createPostDTO->getTags());
         $post->terms()->sync($this->terms);
 
-        return WebResponse::redirectWithParameter('cms.post.edit', $post->id);
+        return JsonResponse::json('پست با موفقیت ایجاد شد!', Response::HTTP_ACCEPTED, [
+            'backUrl' => route('cms.post.edit', $post->id)
+        ]);
     }
 
     public function edit(Post $post)
@@ -169,14 +173,14 @@ class PostController extends Controller
             $post->terms()->sync($this->terms);
         }
         // TODO featured image
-        return WebResponse::redirectWithParameter('cms.post.edit', $post->id);
+        return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED);
     }
 
     public function delete(Post $post)
     {
         $post->delete();
 
-        return WebResponse::redirectSuccess('cms.posts.index', 'پست با موفقیت حذف شد.');
+        return JsonResponse::json('پست با موفقیت  حذف شد!', Response::HTTP_ACCEPTED);
     }
 
     public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void

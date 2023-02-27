@@ -12,7 +12,7 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::create('posts', function (Blueprint $table) {
+        Schema::create('cms_posts', function (Blueprint $table) {
             $table->id();
             $table->string('slug', 512)->unique();
             $table->enum('type', ['post', 'page', 'video', 'podcast', 'qa']);

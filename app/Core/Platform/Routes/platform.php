@@ -33,8 +33,12 @@ Route::prefix('app/platform/setting')->name('platform.setting.')->group(function
 });
 
 Route::get('app/platform/appearance', function () {
-    return 'appearance';
+    return app_view('module.core.platform.appearance.list');
 })->name('platform.appearance');
+
+Route::get('app/platform/appearance/{id}/edit', function () {
+    return app_view('module.core.platform.appearance.edit-form');
+})->name('platform.appearance.edit');
 
 Route::prefix('app/platform/module')->name('platform.module.')->group(function () {
 

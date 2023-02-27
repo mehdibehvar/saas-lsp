@@ -26,6 +26,8 @@
     height: 100vh;
     padding-bottom: 8px;
     flex-shrink: 0;
+      position: sticky;
+      top: 0;
     .sidebar-toggle-box{
       width: 100%;
       height: 64px;
@@ -74,8 +76,6 @@
     }
   }
   &-navbar, &-stickybar{
-    position: sticky;
-    top: 0;
     .sidebar-toggle {
       font-size: 28px;
       z-index: 2024;
@@ -210,7 +210,7 @@
         margin-right: 0;
         margin-left: 0;
         position: sticky;
-        top: var(--navbar-height);
+        top: 0;
         background: var(--section-bg);
         display: -webkit-flex;
         display: flex;
