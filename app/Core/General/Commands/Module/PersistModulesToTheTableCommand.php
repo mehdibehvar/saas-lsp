@@ -2,6 +2,7 @@
 
 namespace App\Core\General\Commands\Module;
 
+use App\Core\Platform\Entities\Module;
 use Illuminate\Console\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputOption;
@@ -27,7 +28,8 @@ class PersistModulesToTheTableCommand extends Command
     {
         $moduleName = $this->argument('name');
 
-        $this->persistModules();
+        $this->persistCoreModules($moduleName);
+        $this->persistModules($moduleName);
 
         return 1;
     }
@@ -50,46 +52,81 @@ class PersistModulesToTheTableCommand extends Command
         return [
 
         ];
-        /*return [
-            ['plain', 'p', InputOption::VALUE_NONE, 'Generate a plain module (without some resources).'],
-            ['api', null, InputOption::VALUE_NONE, 'Generate an api module.'],
-            ['web', null, InputOption::VALUE_NONE, 'Generate a web module.'],
-            ['disabled', 'd', InputOption::VALUE_NONE, 'Do not enable the module at creation.'],
-            ['force', null, InputOption::VALUE_NONE, 'Force the operation to run when the module already exists.'],
-        ];*/
     }
 
-    private function persistCoreModules()
+    private function persistCoreModules($specificModule)
     {
         $corePath = config('modules.paths.core');
         $scanDir = scandir($corePath);
+        unset($scanDir[0], $scanDir[1]);
 
         foreach ($scanDir as $file) {
-            if (!is_dir($file)) {
+            $fullModulePath = sprintf("%s%s%s", $corePath, DIRECTORY_SEPARATOR, $file);
+            if (!is_dir($fullModulePath) or in_array($scanDir, ['Providers'])) {
                 continue;
             }
 
-            //TODO: extract data from the directory
+            $moduleJsonFile = sprintf("%s%s%s", $fullModulePath, DIRECTORY_SEPARATOR, 'module.json');
+            $moduleJsonData = [];
+            if (file_exists($moduleJsonFile)) {
+                $moduleJsonData = json_decode(file_get_contents($moduleJsonFile, 'module.json'), true);
+            }
 
-            //TODO: Persist to database
+            $moduleJsonData = $this->persistData($file, $moduleJsonData);
+
+            file_put_contents($moduleJsonFile, json_encode($moduleJsonData));
 
         }
     }
 
-    private function persistModules()
+    private function persistModules($specificModule)
     {
         $modulesPath = config('modules.paths.modules');
         $scanDir = scandir($modulesPath);
+        unset($scanDir[0], $scanDir[1]);
 
         foreach ($scanDir as $file) {
-            if (!is_dir($file)) {
+            $fullModulePath = sprintf("%s%s%s", $modulesPath, DIRECTORY_SEPARATOR, $file);
+            if (!is_dir($fullModulePath)) {
                 continue;
             }
 
-            //TODO: extract data from the directory
+            $moduleJsonFile = sprintf("%s%s%s", $fullModulePath, DIRECTORY_SEPARATOR, 'module.json');
+            $moduleJsonData = [];
+            if (file_exists($moduleJsonFile)) {
+                $moduleJsonData = json_decode(file_get_contents($moduleJsonFile, 'module.json'), true);
+            }
 
-            //TODO: Persist to database
+            $moduleJsonData = $this->persistData($file, $moduleJsonData);
 
+            file_put_contents($moduleJsonFile, json_encode($moduleJsonData));
         }
+    }
+
+    private function persistData($file, $moduleData): array
+    {
+        $moduleData['type'] = 'module';
+        $moduleData['name'] = $file;
+        $moduleData['alias'] = strtolower($file);
+        $moduleData['slug'] = $moduleData['alias'];
+        $moduleData['name_en'] = $moduleData['name'];
+        $moduleData['name_fa'] = $moduleData['name_fa'] ?? '';
+        $moduleData['namespace'] = 'App\Core' . '\\' . $file;
+        $moduleData['icon_class'] = $moduleData['icon_class'] ?? '';
+        $moduleData['route_name'] = $moduleData['route_name'] ?? '';
+        $moduleData['is_active'] = $moduleData['is_active'] ?? 1;
+
+        Module::updateOrCreate(['slug' => $moduleData['slug']], [
+            'type' => $moduleData['type'],
+            'name_en' => $moduleData['name_en'],
+            'name_fa' => $moduleData['name_fa'],
+            'namespace' => $moduleData['namespace'],
+            'icon_class' => $moduleData['icon_class'],
+            'route_name' => $moduleData['route_name'],
+            'description' => $moduleData['description'] ?? '',
+            'is_active' => $moduleData['is_active'],
+        ]);
+
+        return $moduleData;
     }
 }
