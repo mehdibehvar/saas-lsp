@@ -62,7 +62,7 @@ class PersistModulesToTheTableCommand extends Command
 
         foreach ($scanDir as $file) {
             $fullModulePath = sprintf("%s%s%s", $corePath, DIRECTORY_SEPARATOR, $file);
-            if (!is_dir($fullModulePath) or in_array($scanDir, ['Providers'])) {
+            if (!is_dir($fullModulePath) or in_array($file, ['Providers'])) {
                 continue;
             }
 
