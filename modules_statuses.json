@@ -16,6 +16,5 @@
     "Tracking": true,
     "Survey": true,
     "OKB": true,
-    "Organization": true,
-    "NewSubmodule\/LMS": true
+    "Organization": true
 }

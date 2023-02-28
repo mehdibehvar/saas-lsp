@@ -13,11 +13,13 @@
                 </div>
             </div>
             <div class="content padding">
-                <form class="ajax-form" method="post" action="{{ route('platform.setting.update') }}">
+                <form class="ajax-form" method="post" action="{{ route('platform.setting.update') }}"
+                      data-jsc="ajax-form" data-after-success="refresh">
                     @csrf
                     <input type="hidden" name="module" value="{{ request()->get('module') }}">
                     @foreach($settings as $subModuleSlug => $subModuleSettings)
-                        <div class="line-separator @if($loop->first) first @endif ">{{ $modules[$subModuleSlug] }}</div>
+                        <div
+                            class="line-separator @if($loop->first) first @endif ">{{ $modules[$subModuleSlug] ?? 'تنظیمات کلی ماژول ' . $modules[request()->get('module')]}}</div>
                         @foreach($subModuleSettings as $setting)
                             <div class="row mb-3 align-items-center">
                                 <div class="col-sm-4">
