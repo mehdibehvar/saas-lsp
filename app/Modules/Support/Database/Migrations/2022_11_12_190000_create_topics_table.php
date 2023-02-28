@@ -27,8 +27,8 @@ return new class extends Migration
             $table->string('title', 255);
             $table->text('content');
 
-            $table->string('entity_type', 191);
-            $table->unsignedBigInteger('entity_id');
+            $table->string('entity_type', 191)->nullable();
+            $table->unsignedBigInteger('entity_id')->nullable();
             $table->index([
                                'entity_type',
                                'entity_id',

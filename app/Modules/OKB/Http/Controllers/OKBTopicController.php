@@ -29,7 +29,7 @@ class OKBTopicController
             $topics = $topics->creator($user);
         }
 
-        $topics = $topics->orderBy('creator_id', 'DESC')
+        $topics = $topics->orderBy('created_at', 'DESC')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
         return WebResponse::appView('module.okb.topic.list', compact('topics', 'customTypes'));
@@ -65,24 +65,31 @@ class OKBTopicController
     {
         $topicValidator = OKBTopicValidator::validateOrFail($request->all());
         $user = UserService::user();
+        $data = $topicValidator->only([
+                                          'entity_type', 'entity_id', 'title',
+                                          'content', 'is_public', 'section',
+                                          'custom_type'
+                                      ]);
 
         if (! $topic->exists) {
-            $modelData = config('support.model_map.'.$topicValidator->get('entity_type'));
-            $entity = $modelData['model']::query()->find($topicValidator->get('entity_id'));
-            $topic = new OKBTopic;
             $topic->creator()->associate($user);
+        }
+
+        if (! $topic->exists && isset($data['entity_type'])) {
+            $modelData = config('support.model_map.'.$data['entity_type']);
+            $entity = $modelData['model']::query()->find($data['entity_id']);
             $topic->entity()->associate($entity);
         }
 
-        $topic->custom_type_id = $topicValidator->get('custom_type') ?? $topic->custom_type_id;
-        $topic->title = $topicValidator->get('title');
-        $topic->content = $topicValidator->get('content');
-        $topic->is_public = $topicValidator->get('is_public') ?? 0;
+        $topic->custom_type_id = $data['custom_type'] ?? $topic->custom_type_id;
+        $topic->title = $data['title'];
+        $topic->content = $data['content'];
+        $topic->is_public = $data['is_public'] ?? 0;
         $topic->created_at = now();
         $topic->save();
 
         $fileData = json_decode($request->get('attachment'), true);
-        $attachment = Attachment::createOrUpdate($fileData, $topicValidator->get('title'));
+        $attachment = Attachment::createOrUpdate($fileData, $data['title']);
         if ($attachment instanceof Attachment) {
             $topic->attachments()->save($attachment);
         }

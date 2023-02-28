@@ -7,5 +7,13 @@
     "providers": [
         "App\\Modules\\Survey\\Providers\\SurveyServiceProvider"
     ],
-    "files": []
+    "files": [],
+    "type": "module",
+    "slug": "survey",
+    "name_en": "Survey",
+    "name_fa": "",
+    "namespace": "App\\Core\\Survey",
+    "icon_class": "",
+    "route_name": "",
+    "is_active": 1
 }

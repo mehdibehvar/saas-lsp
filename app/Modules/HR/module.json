@@ -1,11 +1,1 @@
-{
-    "name": "HR",
-    "alias": "hr",
-    "description": "",
-    "keywords": [],
-    "priority": 0,
-    "providers": [
-        "App\\Modules\\HR\\Providers\\HRServiceProvider"
-    ],
-    "files": []
-}
+{"name":"HR","alias":"hr","description":"","keywords":[],"priority":0,"providers":["App\\Modules\\HR\\Providers\\HRServiceProvider"],"files":[],"type":"module","slug":"hr","name_en":"HR","name_fa":"","namespace":"App\\Core\\HR","icon_class":"","route_name":"","is_active":1}

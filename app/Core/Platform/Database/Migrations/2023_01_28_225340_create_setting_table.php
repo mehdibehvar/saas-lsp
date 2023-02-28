@@ -12,10 +12,10 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::create('settings', function (Blueprint $table) {
+        Schema::create('core_settings', function (Blueprint $table) {
             $table->id();
             $table->string('module', 256);
-            $table->string('sub_module', 256);
+            $table->string('sub_module', 256)->nullable();
             $table->string('title', 256)->nullable();
             $table->enum('type', ['number', 'text', 'textarea', 'date', 'boolean', 'select', 'radio', 'checkbox']);
             $table->json('payload')->nullable()->comment('{"is_ltr:false"}');
@@ -23,6 +23,7 @@ return new class extends Migration {
             $table->text('value')->nullable();
             $table->json('options')->nullable();
             $table->text('description')->nullable();
+            $table->boolean('hidden')->default(false);
             $table->dateTime('created_at')->useCurrent();
             $table->dateTime('updated_at')->useCurrent();
         });

@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Core\Platform\Entities\Module;
+use Illuminate\Support\Facades\Route;
 use Symfony\Component\HttpFoundation\Response;
 
 class ModuleController extends Controller
@@ -14,21 +15,33 @@ class ModuleController extends Controller
     public function manage()
     {
         $modules = Module::all();
-        return WebResponse::appView('module.core.platform.module.manage', compact('modules'));
+        $routes = Route::getRoutes()->getRoutesByName();
+        foreach ($routes as $name => $collection)
+            $routeNames[$name] = implode(',', $collection->methods());
+
+        return WebResponse::appView('module.core.platform.module.manage', compact('modules', 'routeNames'));
     }
 
     public function store(Request $request)
     {
         $data = $request->all();
         $data['parent_id'] = $data['parent_id'] == '0' ? null : $data['parent_id'];
+        $data['route_name'] = $data['route_name'][0];
         $module = Module::create($data);
-        return WebResponse::redirectWithParameter('platform.module.edit', ['module' => $module->id]);
+
+        return JsonResponse::json('ماژول با موفقیت ایجاد شد', Response::HTTP_ACCEPTED, [
+            'backUrl' => \route('platform.module.edit', ['module' => $module->id])
+        ]);
     }
 
     public function edit(Module $module)
     {
         $modules = Module::all();
-        return WebResponse::appView('module.core.platform.module.edit', compact('module', 'modules'));
+        $routes = Route::getRoutes()->getRoutesByName();
+        foreach ($routes as $name => $collection)
+            $routeNames[$name] = implode(',', $collection->methods());
+
+        return WebResponse::appView('module.core.platform.module.edit', compact('module', 'modules', 'routeNames'));
     }
 
     public function update(Request $request, Module $module)

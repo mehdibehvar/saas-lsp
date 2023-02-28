@@ -20,8 +20,6 @@
                   data-after-success="refresh" data-jsc="ajax-form"
                   action="{{ route('support.topic.store') }}">
                 @csrf
-                <input type="hidden" name="entity_type" value="personas">
-                <input type="hidden" name="entity_id" value="1">
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                 <input type="hidden" name="backurl" value="{{ route('support.topic.list') }}">
 
@@ -36,27 +34,27 @@
                             </div>
                             <div class="col-lg-6 col-12">
                                 <div class="input-group">
-                                    <label>موضوع</label>
+                                    <label>محل انتشار</label>
                                     <select name="section" id="section">
                                         <option value="">انتخاب کنید ...</option>
                                         @foreach(\App\Modules\Support\Enums\TopicSection::cases() as $case)
-                                            <option value="{{ $case->value }}">{{ $case->name }}</option>
+                                            <option value="{{ $case->value }}">{{ $case->toPersian() }}</option>
                                         @endforeach
                                     </select>
                                 </div>
-                            </div>
-                            <div class="col-lg-6 col-12">
-                                <label class="btn w-100 full position-relative" for="attachment">
-                                    <i class="si-paperclip-r"></i> پیوست
-                                    <input type="file" name="attachment" id="attachment" class="d-none">
-                                </label>
                             </div>
                             <div class="col-12">
                                 <textarea name="content" rows="4"
                                           placeholder="متن تاپیک"></textarea>
                             </div>
-                            <div class="col-4">
-                                <button type="submit" class="btn-primary w-100">ایجاد تاپیک
+                            <div class="col-lg-2 col-md-4 col-4">
+                                <label class="btn w-100 full position-relative" for="attachment">
+                                    <i class="si-paperclip-r"></i> پیوست
+                                    <input type="file" name="attachment" id="attachment" class="d-none">
+                                </label>
+                            </div>
+                            <div class="col-4 col-4 me-auto d-flex">
+                                <button type="submit" class="btn-primary px-5 me-auto">ایجاد تاپیک
                                     <i class="si-arrow-left-r"></i>
                                 </button>
                             </div>
