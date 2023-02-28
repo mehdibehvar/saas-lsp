@@ -2,13 +2,18 @@
     position: relative;
     height: 16px;
     border-radius: 8px;
-    background: var(--secondary-15);
+    background: var(--secondary-10);
     color: white;
     display: block;
     width: 100%;
     overflow: hidden;
     --bg: var(--primary);
-
+    &.radius-0{
+        border-radius: 0;
+        > * {
+            border-radius: 0;
+        }
+    }
     > * {
         border-radius: 0 8px 8px 0;
         position: absolute;
@@ -38,6 +43,10 @@
             font-weight: 700;
             padding-top: 2px;
         }
+    }
+
+    &.sm {
+        height: 8px;
     }
 
     &-circle {
@@ -76,140 +85,6 @@
 
         &.xs {
             width: 32px;
-        }
-    }
-}
-
-.workflow-states {
-    display: -webkit-inline-flex;
-    display: inline-flex;
-    align-items: center;
-    --icon: "\ebad";
-
-    > * {
-        font-size: 15px;
-        line-height: 24px;
-        font-weight: 600;
-        background: var(--theme) !important;
-        padding: calc(var(--base-gutter) / 2) calc(var(--base-gutter) * 1.25);
-        margin-right: calc(var(--base-gutter) * -1);
-        position: relative;
-        display: -webkit-inline-flex;
-        display: inline-flex;
-        align-items: center;
-        gap: calc(var(--base-gutter) / 2);
-
-        i {
-            position: relative;
-            font-size: var(--base-gutter);
-            width: calc(var(--base-gutter) * 1.25);
-            height: calc(var(--base-gutter) * 1.25);
-            color: var(--secondary-60);
-            background: white;
-            border-radius: 50%;
-            display: -webkit-flex;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            left: calc((var(--base-gutter) * 1.875) / 2 * -1);
-            z-index: 1050;
-        }
-        &.dropdown{
-            cursor: pointer;
-            i{
-                display: -webkit-flex !important;
-                display: flex !important;
-                background: transparent;
-                left: calc(var(--base-gutter) / 2 * -1);
-                top: 2px;
-                color: var(--secondary-70);
-                &.first{
-                    font-size: 33px;
-                    left: 0;
-                    top: -12px;
-                    right: -8px;
-                }
-            }
-            &:hover{
-                i.first{
-                    color: var(--secondary-60);
-                }
-            }
-        }
-    }
-
-    &:not(.vertical) {
-        > *:not(:first-child) {
-            border-right: solid 2px rgba(255, 255, 255, .5);
-        }
-
-        > *:first-child {
-            border-bottom-right-radius: 8px;
-            border-top-right-radius: 8px;
-        }
-
-        > *:last-child {
-            border-top-left-radius: 40px;
-            border-bottom-left-radius: 40px;
-
-            i {
-                display: none;
-            }
-        }
-    }
-
-    &.vertical {
-        flex-direction: column;
-        width: 100%;
-        align-items: stretch;
-        gap: 4px;
-
-        .add {
-            margin-top: var(--base-gutter);
-            justify-content: center;
-            background: white !important;
-            border: solid 1px var(--success) !important;
-            color: var(--success) !important;
-
-            > * {
-                color: var(--success) !important;
-            }
-
-            &:hover {
-                background: var(--success) !important;
-                color: white !important;
-
-                > * {
-                    color: white !important;
-                }
-            }
-        }
-
-        > * {
-            padding: calc(var(--base-gutter) * .75) calc(var(--base-gutter) * 1.25);
-            gap: var(--base-gutter);
-            margin-right: 0;
-            &:first-of-type{
-                margin-top: 0 !important;
-            }
-        }
-
-        i {
-            font-size: calc(var(--base-gutter) * 1.25);
-            color: var(--secondary);
-            background: transparent;
-            left: inherit;
-        }
-
-        &.tabs {
-            > * {
-                cursor: pointer;
-                background: var(--secondary-3);
-
-                &.active, &:hover {
-                    background: var(--theme);
-                }
-            }
         }
     }
 }

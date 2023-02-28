@@ -39,6 +39,12 @@
         font-size: var(--btn-icon-font-size);
     }
 
+    img{
+        width: var(--btn-icon-font-size);
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
     &.sm {
         font-size: var(--btn-font-size-sm);
         line-height: var(--btn-line-height-sm);
@@ -198,15 +204,15 @@
     }
     @each $color-name, $code in $light-colors {
         &-light-#{$color-name} {
-            --#{$color-name}-btn-light-bg: var(--#{$color-name});
+            --#{$color-name}-btn-light-bg: #{$code};
             --#{$color-name}-btn-light-bg-hover: var(--#{$color-name}-20);
-            --#{$color-name}-btn-light-bg-focus: var(--#{$color-name}-30);
+            --#{$color-name}-btn-light-bg-focus: var(--#{$color-name}-15);
             --#{$color-name}-btn-light-color: var(--secondary);
             --#{$color-name}-btn-light-color-hover: var(--secondary);
             --#{$color-name}-btn-light-color-focus: var(--secondary);
-            --#{$color-name}-btn-light-border: var(--#{$color-name});
-            --#{$color-name}-btn-light-border-hover: var(--#{$color-name}-30);
-            --#{$color-name}-btn-light-border-focus: var(--#{$color-name}-30);
+            --#{$color-name}-btn-light-border: #{$code};
+            --#{$color-name}-btn-light-border-hover: var(--#{$color-name}-20);
+            --#{$color-name}-btn-light-border-focus: var(--#{$color-name}-15);
 
             --btn-bg: var(--#{$color-name}-btn-light-bg);
             --btn-bg-hover: var(--#{$color-name}-btn-light-bg-hover);

@@ -1,9 +1,9 @@
 $primary-colors: (
-    "primary":    #1273EB,
-    "secondary":  #08192B,
-    "success":    #2bc48a,
-    "warning":    #FCA120,
-    "danger":     #FB5252,
+    "primary": #428ded,
+    "secondary": #2a3554,
+    "success":    #37cfb1,
+    "warning": #ffc42f,
+    "danger": #ff2f52,
     "white":     #FFFFFF,
 ) !default;
 
@@ -13,7 +13,8 @@ $primary-colors: (
 //}
 
 $light-colors: (
-    "primary":    var(--primary-15),
+    "primary":    var(--primary-30),
+    "secondary":    var(--secondary-30),
 ) !default;
 
 $secondary-colors: (

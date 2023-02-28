@@ -24,9 +24,7 @@
     @import "components/media-gallery/xxxl";
     @import "components/vue/xxxl";
     //custom
-    @import "custom/enrollment-screen/xxxl";
-    @import "custom/auth/xxxl";
-    @import "custom/survey-modal/xxxl";
+    @import "custom/page-survey/xxxl";
 }
 
 @media (max-width: 1399.98px) {
@@ -55,9 +53,7 @@
     @import "components/media-gallery/xxl";
     @import "components/vue/xxl";
     //custom
-    @import "custom/enrollment-screen/xxl";
-    @import "custom/auth/xxl";
-    @import "custom/survey-modal/xxl";
+    @import "custom/page-survey/xxl";
 }
 
 @media (max-width: 1199.98px) {
@@ -86,9 +82,7 @@
     @import "components/media-gallery/xl";
     @import "components/vue/xl";
     //custom
-    @import "custom/enrollment-screen/xl";
-    @import "custom/auth/xl";
-    @import "custom/survey-modal/xl";
+    @import "custom/page-survey/xl";
 }
 
 @media (max-width: 991.98px) {
@@ -120,9 +114,7 @@
     @import "components/media-gallery/lg";
     @import "components/vue/lg";
     //custom
-    @import "custom/enrollment-screen/lg";
-    @import "custom/auth/lg";
-    @import "custom/survey-modal/lg";
+    @import "custom/page-survey/lg";
 }
 
 @media (max-width: 767.98px) {
@@ -153,9 +145,7 @@
     @import "components/media-gallery/md";
     @import "components/vue/md";
     //custom
-    @import "custom/enrollment-screen/md";
-    @import "custom/auth/md";
-    @import "custom/survey-modal/md";
+    @import "custom/page-survey/md";
 }
 
 @media (max-width: 575.98px) {
@@ -186,10 +176,7 @@
     @import "components/media-gallery/sm";
     @import "components/vue/sm";
     //custom
-    @import "custom/support/sm";
-    @import "custom/enrollment-screen/sm";
-    @import "custom/auth/sm";
-    @import "custom/survey-modal/sm";
+    @import "custom/page-survey/sm";
 }
 
 @media (max-width: 399.98px) {
@@ -218,7 +205,5 @@
     @import "components/media-gallery/xs";
     @import "components/vue/xs";
     //custom
-    @import "custom/enrollment-screen/xs";
-    @import "custom/auth/xs";
-    @import "custom/survey-modal/xs";
+    @import "custom/page-survey/xs";
 }

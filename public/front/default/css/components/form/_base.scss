@@ -60,11 +60,13 @@ input,textarea,select,.dropdown.select,#editorjs{
       content: '';
       position: absolute;
       background-color: var(--input-bg);
-      height: calc(75% + 2px);
+        height: calc(50% + 2px);
       right: 0;
       left: 0;
       bottom: 0;
       z-index: -1;
+        opacity: 0;
+        transition: all .3s cubic-bezier(0.4,0,0.2,1);
     }
   }
   &.focus{
@@ -77,6 +79,9 @@ input,textarea,select,.dropdown.select,#editorjs{
   &.focus, &.not_empty{
     label{
       transform: scale(0.8) translateY(-32px);
+        &:before{
+            opacity: 1;
+        }
     }
   }
   &.not_empty{
@@ -583,4 +588,52 @@ input[type='radio'].color-check{
     padding-left: var(--input-padding-single) !important;
     padding-right: 40px !important;
     background-position-x: calc(100% - 18px);
+}
+.star-rating, .star-rating label, .star-rating label:before{
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.star-rating{
+    input{
+        display: none;
+        &:hover ~ label {
+            &:before{
+                transform: rotate(20deg);
+            }
+        }
+        &:checked ~ label,&:hover ~ label {
+            &:before{
+                content: "\eac3";
+            }
+        }
+        &:checked ~ label {
+            &:before{
+                color: var(--warning)
+            }
+            &:hover{
+                &:before{
+                    color: var(--warning-70)
+                }
+            }
+        }
+    }
+    label{
+        flex-direction: column;
+        gap: 4px;
+        padding: 0 4px;
+        &:before{
+            font-family: 'sl-icon' !important;
+            content: "\ed57";
+            font-size: 42px;
+            color: var(--secondary);
+            width: 42px;
+            height: 42px;
+            transition: all ease-in-out .15s;
+        }
+        &:hover:before{
+            content: "\eac3"
+        }
+    }
 }

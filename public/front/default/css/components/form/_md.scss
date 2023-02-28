@@ -1,3 +1,23 @@
 .input-group > label {
   min-width: inherit;
 }
+.star-rating{
+    input{
+        display: none;
+        &:hover ~ label {
+            &:before{
+                transform: rotate(10deg);
+            }
+        }
+    }
+    label{
+        gap: 0;
+        padding: 0;
+        &:before{
+            font-size: 24px;
+            color: var(--secondary);
+            width: 24px;
+            height: 24px;
+        }
+    }
+}
