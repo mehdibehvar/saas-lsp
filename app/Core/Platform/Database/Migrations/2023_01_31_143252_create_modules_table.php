@@ -38,6 +38,6 @@ return new class extends Migration {
      */
     public function down()
     {
-        Schema::dropIfExists('modules');
+        Schema::dropIfExists('core_platform');
     }
 };
