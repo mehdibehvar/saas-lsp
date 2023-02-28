@@ -208,7 +208,8 @@
                     <div class="ajax-response mt-4"></div>
                 </form>
                 <div class="line-separator text-primary">حذف داده</div>
-                <form class="ajax-form" method="post" action="{{ route('platform.setting.flush') }}">
+                <form class="ajax-form" method="post" action="{{ route('platform.setting.flush') }}"
+                      data-jsc="ajax-form" data-after-success="refresh">
                     @csrf
                     <div class="row mb-5 align-items-center">
                         <div class="col-sm-4">

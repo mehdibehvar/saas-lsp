@@ -66,7 +66,7 @@ class SettingController extends Controller
             $value = is_array($value) ? json_encode($value) : $value;
             Setting::where('key', $key)->update(['value' => $value]);
         }
-        return WebResponse::redirectWithParameter('core.setting', ['module' => $request->get('module')]);
+        return JsonResponse::json('تنظیمات با موفقیت بروزرسانی شد!', Response::HTTP_ACCEPTED);
     }
 
     public function export(Request $request)
@@ -108,9 +108,9 @@ class SettingController extends Controller
 
     public function flush(Request $request)
     {
-        $exportData = Setting::whereIn('module', $request->only('modules')['modules'])
+        Setting::whereIn('module', $request->only('modules')['modules'])
             ->orWhereIn('sub_module', $request->only('modules')['modules'])
-            ->delete();
-        return WebResponse::redirect('platform.setting.manage');
+            ->get();
+        return JsonResponse::json('تنظیمات انتخابی پاک شد!', Response::HTTP_ACCEPTED);
     }
 }
