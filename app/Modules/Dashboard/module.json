@@ -11,7 +11,7 @@
     "slug": "dashboard",
     "name_en": "Dashboard",
     "name_fa": "",
-    "namespace": "App\\Core\\Dashboard",
+    "namespace": "App\\Modules\\Dashboard",
     "icon_class": "",
     "route_name": "",
     "is_active": 1

@@ -18,7 +18,8 @@
                 </a>
             </div>
             <div class="content tab-content padding active">
-                <form class="ajax-form" method="post" action="{{ route('platform.setting.store') }}">
+                <form class="ajax-form" method="post" action="{{ route('platform.setting.store') }}"
+                      data-jsc="ajax-form" data-after-success="refresh">
                     @csrf
 
                     <div class="row mb-4 align-items-center">
@@ -27,7 +28,7 @@
                         </div>
                         <div class="col-sm-4">
                             <select name="module">
-                                <option>انتخاب ماژول</option>
+                                <option value="">انتخاب ماژول</option>
                                 @foreach($modules->where('parent_id',null) as $module)
                                     <option value="{{ $module->slug }}">{{ $module->name_fa }}</option>
                                 @endforeach
@@ -40,7 +41,7 @@
                         </div>
                         <div class="col-sm-4">
                             <select name="sub_module">
-                                <option>انتخاب ساب ماژول</option>
+                                <option value="">انتخاب ساب ماژول</option>
                                 @foreach($modules->where('parent_id','!=',null) as $module)
                                     <option value="{{ $module->slug }}">{{ $module->name_fa }}</option>
                                 @endforeach
@@ -123,19 +124,19 @@
                             </div>
                         </div>
                     </div>
-				    <div class="my-3 mb-4 row align-items-center">
-						<div class="col-sm-4">
-							<label class="fs-20 fw-500 d-block">وضعیت</label>
-					</div>
-					<div class="col-sm-8">
-						<label class="ms-3">
-							<input type="hidden" name="hidden" value="0" checked="checked">
-							<input class="switch" type="checkbox" name="hidden"
-								value="1">
-							مخفی بودن
-						</label>
-						</div>
-					</div>
+                    <div class="my-3 mb-4 row align-items-center">
+                        <div class="col-sm-4">
+                            <label class="fs-20 fw-500 d-block">وضعیت</label>
+                        </div>
+                        <div class="col-sm-8">
+                            <label class="ms-3">
+                                <input type="hidden" name="hidden" value="0" checked="checked">
+                                <input class="switch" type="checkbox" name="hidden"
+                                       value="1">
+                                مخفی بودن
+                            </label>
+                        </div>
+                    </div>
                     <div class="row my-3 align-items-center">
                         <div class="col-12">
                             <button type="submit" class="btn-primary px-5">ذخیره و ارسال</button>
@@ -207,7 +208,8 @@
                     <div class="ajax-response mt-4"></div>
                 </form>
                 <div class="line-separator text-primary">حذف داده</div>
-                <form class="ajax-form" method="post" action="{{ route('platform.setting.flush') }}">
+                <form class="ajax-form" method="post" action="{{ route('platform.setting.flush') }}"
+                      data-jsc="ajax-form" data-after-success="refresh">
                     @csrf
                     <div class="row mb-5 align-items-center">
                         <div class="col-sm-4">

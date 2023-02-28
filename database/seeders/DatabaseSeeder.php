@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+ini_set('memory_limit', '-1');
+
 use App\Core\Persona\Database\Seeders\PersonaTableSeeder;
 use App\Modules\Gamification\Gift\Database\Seeders\GiftTableSeeder;
 use App\Modules\Gamification\Badge\Database\Seeders\BadgeTableSeeder;
@@ -21,18 +23,18 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         $this->call([
-                        RoleTableSeeder::class,
-                        UserSeeder::class,
-                        PersonaTableSeeder::class,
-                        SupportDatabaseSeeder::class,
-                        OKBDatabaseSeeder::class,
-                        BPMDatabaseSeeder::class,
-                        CMSDatabaseSeeder::class,
-                        OrganizationSeeder::class,
-                        UnitTableSeeder::class,
-                        BadgeTableSeeder::class,
-                        GiftTableSeeder::class,
-                        TermTableSeeder::class,
-                    ]);
+            RoleTableSeeder::class,
+            UserSeeder::class,
+            PersonaTableSeeder::class,
+            SupportDatabaseSeeder::class,
+            OKBDatabaseSeeder::class,
+            BPMDatabaseSeeder::class,
+            CMSDatabaseSeeder::class,
+            OrganizationSeeder::class,
+            UnitTableSeeder::class,
+            BadgeTableSeeder::class,
+            GiftTableSeeder::class,
+            TermTableSeeder::class,
+        ]);
     }
 }

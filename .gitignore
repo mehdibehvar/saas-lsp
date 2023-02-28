@@ -1,7 +1,6 @@
 /node_modules
 /public/build
 /public/hot
-/public/storage
 /storage/*.key
 /vendor
 .env
@@ -15,3 +14,6 @@ yarn-error.log
 /.idea
 /.vscode
 .DS_Store
+/public/strg/vendor
+/public/strg/database/uploader.db
+/public/strg/s/
