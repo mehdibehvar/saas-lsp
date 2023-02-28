@@ -136,7 +136,7 @@ class PersistModulesToTheTableCommand extends Command
 
                 $entitiesInDirectory = scandir($entityFullPath);
                 unset($entitiesInDirectory[0], $entitiesInDirectory[1]);
-                foreach ($entitiesInDirectory as $item){
+                foreach ($entitiesInDirectory as $item) {
                     $this->handleEntities(($entityFullPath . DIRECTORY_SEPARATOR . $item), ($subModuleNamespace . '\\' . $entity), $item);
                 }
 
@@ -159,6 +159,7 @@ class PersistModulesToTheTableCommand extends Command
         }
 
         [$moduleJsonData, $moduleJsonFile] = $this->createModuleJsonData($entityFullPath, self::ENTITY);
+        $entity = str_replace('.php', '', $entity);
 
         $namespace = $subModuleNamespace . '\\' . $entity;
         $moduleJsonData = $this->persistData($entity, $moduleJsonData, $namespace, self::ENTITY);
