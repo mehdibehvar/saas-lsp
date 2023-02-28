@@ -2,10 +2,8 @@
 
 namespace App\Modules\Survey\Entities;
 
-use App\Utilities\DateTime;
+use App\Core\General\Utilities\DateTime;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Candidate extends Model
 {
