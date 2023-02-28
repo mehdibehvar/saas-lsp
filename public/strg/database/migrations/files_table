@@ -1,0 +1,19 @@
+CREATE TABLE `files` (
+ 	`id` INTEGER PRIMARY KEY AUTOINCREMENT,
+ 	`name` varchar(255) NOT NULL,
+    `entity_type` varchar(32) DEFAULT NULL,
+    `entity_id` bigint UNSIGNED DEFAULT NULL,
+	`user_id` bigint UNSIGNED DEFAULT NULL,
+    `user_ip` varchar(32) DEFAULT NULL,
+    `type` varchar(32) DEFAULT NULL,
+  	`referer` varchar(1024) DEFAULT NULL,
+  	`host` varchar(127) DEFAULT NULL,
+  	`stream_id` varchar(100) DEFAULT NULL,
+  	`stream_service` varchar(64) DEFAULT NULL,
+  	`uri` varchar(100) NOT NULL,
+  	`size` bigint UNSIGNED NOT NULL,
+  	`duration` int UNSIGNED DEFAULT NULL,
+  	`mime_type` varchar(64) NOT NULL,
+  	`extension` varchar(32) NOT NULL,
+  	`created_at` timestamp NULL DEFAULT NULL
+);
