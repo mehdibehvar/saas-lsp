@@ -29,7 +29,7 @@ class ResourcesFilter extends EntityFilter
 
     public function type(string $type = null): static
     {
-        $entityType = config("modalMap.$type");
+        $entityType = config("modelMap.$type");
         $this->query->when($type, function (Builder $query) use ($entityType) {
             $query->where('entity_type', '=', $entityType);
         });

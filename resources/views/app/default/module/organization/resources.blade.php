@@ -16,8 +16,8 @@
                     <form action="" id="filter-type">
                         <select name="type" id="" class="type">
                             <option value="">انتخاب نوع منبع</option>
-                            @foreach(array_keys(config('modalMap') ?? []) as $type)
-                                <option value="{{ $type }}">{{ $type }}</option>
+                            @foreach(array_keys(config('modelMap') ?? []) as $type)
+                                <option {{ $type == request('type') ? 'selected' : '' }} value="{{ $type }}">{{ $type }}</option>
                             @endforeach
                         </select>
                     </form>
