@@ -16,8 +16,9 @@
                     <form action="" id="filter-type">
                         <select name="type" id="" class="type">
                             <option value="">انتخاب نوع منبع</option>
-                            @foreach(array_keys(config('modelMap') ?? []) as $type)
-                                <option {{ $type == request('type') ? 'selected' : '' }} value="{{ $type }}">{{ $type }}</option>
+                            @foreach($types as $type)
+                                @php($typeName = \App\Modules\Organization\Entities\OrganizationResource::typeName($type))
+                                <option {{ $typeName == request('type') ? 'selected' : '' }} value="{{ $typeName }}">{{ \App\Modules\Organization\Entities\OrganizationResource::typeToPersian($type) }}</option>
                             @endforeach
                         </select>
                     </form>
@@ -26,15 +27,7 @@
             </div>
             <div class="content">
                 @foreach($resources as $resource)
-                    @if($resource->entity_type == \App\Core\User\Entities\User::class)
-                        @include('app.default.module.core.user.partials._user-item', ['user' => $resource->entity])
-                    @elseif($resource->entity_type == \App\Modules\LMS\Product\Entities\Product::class)
-                        @include('app.default.module.lms.product.partials._product-item', ['product' => $resource->entity])
-                    @elseif($resource->entity_type == \App\Core\Persona\Entities\Persona::class)
-                        @include('app.default.module.core.persona.partials._persona-item', ['persona' => $resource->entity])
-                    @elseif($resource->entity_type == \App\Modules\Support\Entities\Topic::class)
-                        @include('app.default.module.support.topic.partials._topic-item', ['topic' => $resource->entity])
-                    @endif
+                    @relativeInclude('partials._resource-item')
                 @endforeach
                 <div class="row row-fix-m">
                     <div class="col-12 pt-4">

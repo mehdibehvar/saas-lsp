@@ -11,8 +11,7 @@ class ResourcesFilter extends EntityFilter
 {
     public function __construct(Organization $organization)
     {
-        $this->query = OrganizationResource::query()
-            ->with('entity')
+        $this->query = OrganizationResource::query()->with('entity')
             ->where('organization_id', '=', $organization->getKey());
     }
 
@@ -29,9 +28,10 @@ class ResourcesFilter extends EntityFilter
 
     public function type(string $type = null): static
     {
-        $entityType = config("modelMap.$type");
-        $this->query->when($type, function (Builder $query) use ($entityType) {
-            $query->where('entity_type', '=', $entityType);
+        $this->query->when($type, function (Builder $query) use ($type) {
+            $class = OrganizationResource::typeClass($type);
+
+            $query->where('entity_type', '=', $class);
         });
 
         return $this;

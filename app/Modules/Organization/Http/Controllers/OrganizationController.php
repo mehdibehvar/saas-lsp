@@ -114,14 +114,19 @@ class OrganizationController extends Controller
             ->search($request->get('s'))
             ->paginate($pageSize);
 
+        $types = OrganizationResource::query()
+            ->select('entity_type')
+            ->groupBy('entity_type')
+            ->pluck('entity_type')->toArray();
+
         return WebResponse::appView(
             'module.organization.resources',
-            compact('organization', 'resources')
+            compact('organization', 'resources', 'types')
         );
     }
 
     public function deleteResource(Organization $organization, OrganizationResource $organizationResource)
     {
-        
+
     }
 }
