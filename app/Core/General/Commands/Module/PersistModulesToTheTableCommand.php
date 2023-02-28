@@ -16,7 +16,7 @@ class PersistModulesToTheTableCommand extends Command
         '.', '..',
         'composer.json', 'module.json', 'package.json', 'Utilities',
         'webpack.mix.js', 'Tests', 'Shared', 'Providers', 'Config',
-        'Console', 'Database', 'Entities', 'Http', 'Resources', 'Routes', 'Unit', 'DTOs',
+        'Console', 'Database', 'Entities', 'Http', 'Resources', 'Routes', 'DTOs',
         'Enums', 'Events', 'Exception', 'Exceptions', 'Jobs', 'Listeners', 'Notifications',
         'Processors', 'Services', 'ThemeHelpers', 'Transformers', 'Validators', 'Policies',
     ];
