@@ -63,15 +63,15 @@ class SubModuleGeneratorAdaptor extends ModuleGenerator
         $this->generateModuleJsonFile();
 
         if ($this->type !== 'plain') {
-            $this->generateFiles();
-            $this->generateResources();
+//            $this->generateFiles();
+//            $this->generateResources();
         }
 
         if ($this->type === 'plain') {
             $this->cleanModuleJsonFile();
         }
 
-        $this->activator->setActiveByName($name, $this->isActive);
+//        $this->activator->setActiveByName($name, $this->isActive);
 
         $this->console->newLine(1);
 
