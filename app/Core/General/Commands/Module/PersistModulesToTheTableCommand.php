@@ -119,13 +119,12 @@ class PersistModulesToTheTableCommand extends Command
             file_put_contents($moduleJsonFile, json_encode($moduleJsonData));
 
             $pathToEntities = sprintf("%s%s%s", $fullSubmodulePath, DIRECTORY_SEPARATOR, 'Entities');
-            $this->insertEntitiesData($pathToEntities, $module, $namespace);
+            $this->insertEntitiesData($pathToEntities, $namespace);
         }
     }
 
     private function insertEntitiesData(string $pathToEntities, $subModuleNamespace)
     {
-        dd($subModuleNamespace);
         $entities = scandir($pathToEntities);
         //TODO: check if . and .. exists
         //Removing . and .
@@ -133,20 +132,36 @@ class PersistModulesToTheTableCommand extends Command
 
         foreach ($entities as $entity) {
             $entityFullPath = ($pathToEntities . DIRECTORY_SEPARATOR . $entity);
-            if (!file_exists($entityFullPath)) {
-                continue;
+            if (is_dir($entityFullPath)) {
+
+                $entitiesInDirectory = scandir($entityFullPath);
+                unset($entitiesInDirectory[0], $entitiesInDirectory[1]);
+                foreach ($entitiesInDirectory as $item){
+                    $this->handleEntities(($entityFullPath . DIRECTORY_SEPARATOR . $item), ($subModuleNamespace . '\\' . $entity), $item);
+                }
+
+            } else {
+                $this->handleEntities($entityFullPath, $subModuleNamespace, $entity);
             }
 
-            $entityContent = file_get_contents($entityFullPath);
-            if (!str_contains($entityContent, 'extends Model')) {
-                continue;
-            }
-
-            [$moduleJsonData, $moduleJsonFile] = $this->createModuleJsonData($entityFullPath, self::ENTITY);
-
-//            $namespace = $baseNamespace . '\\' . $module . '\\' . $submodule;
-//            $moduleJsonData = $this->persistData($submodule, $moduleJsonData, $namespace, self::SUB_MODULE);
         }
+    }
+
+    private function handleEntities($entityFullPath, $subModuleNamespace, $entity)
+    {
+        if (!file_exists($entityFullPath)) {
+            return;
+        }
+
+        $entityContent = file_get_contents($entityFullPath);
+        if (!str_contains($entityContent, 'extends Model')) {
+            return;
+        }
+
+        [$moduleJsonData, $moduleJsonFile] = $this->createModuleJsonData($entityFullPath, self::ENTITY);
+
+        $namespace = $subModuleNamespace . '\\' . $entity;
+        $moduleJsonData = $this->persistData($entity, $moduleJsonData, $namespace, self::ENTITY);
     }
 
     private function persistData($file, $moduleData, string $namespace, string $type): array
