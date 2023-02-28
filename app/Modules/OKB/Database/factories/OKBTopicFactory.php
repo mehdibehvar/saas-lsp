@@ -24,8 +24,6 @@ class OKBTopicFactory extends Factory
                 ->inRandomOrder()->first()->getKey(),
             'title' => $fakerFa->realText(rand(50, 150)),
             'content' => $fakerFa->realText(rand(500, 1500)),
-            'entity_type' => Persona::class,
-            'entity_id' => Persona::query()->inRandomOrder()->first()->getKey(),
             'is_public' => rand(0, 1),
         ];
     }
