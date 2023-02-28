@@ -1,5 +1,5 @@
 const $ = window.jQuery || window.$
-const UPLOAD_URL = 'http://uploader.localhost/';
+const UPLOAD_URL = 'http://ada.7learn.com/strg';
 
 $(document).ready(function ($) {
 
