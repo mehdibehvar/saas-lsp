@@ -12,11 +12,14 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::create('modules', function (Blueprint $table) {
+        Schema::create('core_platform', function (Blueprint $table) {
             $table->id();
+            $table->enum('type', ['module', 'sub_module', 'entity']);
             $table->string('slug', 256);
             $table->string('name_en', 512);
             $table->string('name_fa', 1024);
+            $table->json('alternative_names')->nullable();
+            $table->string('namespace', 512);
             $table->string('icon_class', 256);
             $table->string('route_name');
             $table->text('description');

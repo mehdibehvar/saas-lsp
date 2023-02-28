@@ -41,6 +41,7 @@
     <div class="my-3 mt-5 row align-items-center">
         <div class="col-sm-4">
             <label class="fs-20 fw-500 d-block">آپدیت ماژول تکراری</label>
+            <span>بازنویسی رکوردهای از قبل ثبت شده</span>
         </div>
         <div class="col-sm-8">
             <label class="ms-3">

@@ -19,7 +19,7 @@
                 <a class="item">
                     <i class="icon si-box"></i>
                     <div class="text">
-                        <span class="title">داده ماژول</span>
+                        <span class="title">اکسپورت/ایمپورت ماژول</span>
                     </div>
                 </a>
             </div>
@@ -38,5 +38,12 @@
 @section('footer')
     @include('AppScript::date-picker')
     @include('AppScript::magic-suggest')
+    <script>
+        $('.select-js-route-names').magicSuggest({
+            placeholder: 'انتخاب کنید ...',
+            cls: 'select-js w-100',
+            maxSelection: 1
+        });
+    </script>
 @endsection
 

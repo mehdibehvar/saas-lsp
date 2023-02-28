@@ -7,7 +7,8 @@
                 <div class="item active">
                     <i class="icon si-gear-2"></i>
                     <div class="text">
-                        <span class="title">تنظیمات ماژول {{ strtoupper(request()->get('module')) }}</span>
+                        <span
+                            class="title">تنظیمات ماژول {{ $modules[request()->get('module')] }}</span>
                     </div>
                 </div>
             </div>
@@ -15,8 +16,8 @@
                 <form class="ajax-form" method="post" action="{{ route('platform.setting.update') }}">
                     @csrf
                     <input type="hidden" name="module" value="{{ request()->get('module') }}">
-                    @foreach($settings as $subModuleName => $subModuleSettings)
-                        <div class="line-separator @if($loop->first) first @endif ">{{ $subModuleName }}</div>
+                    @foreach($settings as $subModuleSlug => $subModuleSettings)
+                        <div class="line-separator @if($loop->first) first @endif ">{{ $modules[$subModuleSlug] }}</div>
                         @foreach($subModuleSettings as $setting)
                             <div class="row mb-3 align-items-center">
                                 <div class="col-sm-4">

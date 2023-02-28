@@ -1,12 +1,1 @@
-{
-    "name": "BPM",
-    "alias": "bpm",
-    "description": "",
-    "keywords": [],
-    "priority": 0,
-    "providers": [
-        "App\\Modules\\BPM\\Providers\\BPMServiceProvider",
-        "App\\Modules\\BPM\\Providers\\EventServiceProvider"
-    ],
-    "files": []
-}
+{"name":"BPM","alias":"bpm","description":"","keywords":[],"priority":0,"providers":["App\\Modules\\BPM\\Providers\\BPMServiceProvider","App\\Modules\\BPM\\Providers\\EventServiceProvider"],"files":[],"type":"module","slug":"bpm","name_en":"BPM","name_fa":"","namespace":"App\\Core\\BPM","icon_class":"","route_name":"","is_active":1}

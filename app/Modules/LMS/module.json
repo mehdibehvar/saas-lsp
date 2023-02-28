@@ -1,11 +1,1 @@
-{
-    "name": "LMS",
-    "alias": "lms",
-    "description": "",
-    "keywords": [],
-    "priority": 0,
-    "providers": [
-        "App\\Modules\\LMS\\Providers\\LMSServiceProvider"
-    ],
-    "files": []
-}
+{"name":"LMS","alias":"lms","description":"","keywords":[],"priority":0,"providers":["App\\Modules\\LMS\\Providers\\LMSServiceProvider"],"files":[],"type":"module","slug":"lms","name_en":"LMS","name_fa":"","namespace":"App\\Core\\LMS","icon_class":"","route_name":"","is_active":1}
