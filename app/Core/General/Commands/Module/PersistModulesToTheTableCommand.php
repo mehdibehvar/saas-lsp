@@ -5,10 +5,13 @@ namespace App\Core\General\Commands\Module;
 use App\Core\Platform\Entities\Module;
 use Illuminate\Console\Command;
 use Symfony\Component\Console\Input\InputArgument;
-use Symfony\Component\Console\Input\InputOption;
 
 class PersistModulesToTheTableCommand extends Command
 {
+    protected $name = 'module:persist-to-table';
+
+    protected $description = 'Persist all module in the table';
+
     private array $submoduleNotNecessaryDirectories = [
         '.', '..',
         'composer.json', 'module.json', 'package.json', 'Utilities',
@@ -17,22 +20,6 @@ class PersistModulesToTheTableCommand extends Command
         'Enums', 'Events', 'Exception', 'Exceptions', 'Jobs', 'Listeners', 'Notifications',
         'Processors', 'Services', 'ThemeHelpers', 'Transformers', 'Validators', 'Policies',
     ];
-
-
-    /**
-     * The console command name.
-     *
-     * @var string
-     */
-    protected $name = 'module:persist-to-table';
-
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Persist all module in the table';
-
 
     public function handle(): int
     {
@@ -171,11 +158,6 @@ class PersistModulesToTheTableCommand extends Command
         return [$moduleJsonData, $moduleJsonFile];
     }
 
-    /**
-     * Get the console command arguments.
-     *
-     * @return array
-     */
     protected function getArguments()
     {
         return [
