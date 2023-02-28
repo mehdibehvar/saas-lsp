@@ -25,7 +25,7 @@ return new class extends Migration {
             $table->text('description');
             $table->boolean('is_active');
             $table->integer('parent_id')->nullable();
-            $table->integer('order');
+            $table->integer('order')->nullable();
             $table->dateTime('created_at')->useCurrent();
             $table->dateTime('updated_at')->useCurrent();
         });
