@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Modules\Organization\Database\Factories\OrganizationFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -36,6 +37,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read  self $parent
  * @property-read  User $owner
  * @property-read  MorphTo $users
+ * @property-read  HasMany $resources
  */
 class Organization extends Model
 {
@@ -64,8 +66,13 @@ class Organization extends Model
         return $this->belongsTo(self::class, 'parent_id');
     }
 
+    public function resources(): HasMany
+    {
+        return $this->hasMany(OrganizationResource::class, 'organization_id', 'id');
+    }
+
     public function users(): MorphTo
     {
-        return $this->morphedByMany(User::class, 'entity');
+        return $this->morphedByMany(User::class, 'entity', 'organization_resources');
     }
 }

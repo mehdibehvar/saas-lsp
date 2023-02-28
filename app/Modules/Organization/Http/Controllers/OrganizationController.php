@@ -6,8 +6,11 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
+use App\Core\User\Http\Filters\UsersFilter;
 use App\Modules\Organization\Entities\Organization;
+use App\Modules\Organization\Entities\OrganizationResource;
 use App\Modules\Organization\Http\Filters\OrganizationFilter;
+use App\Modules\Organization\Http\Filters\ResourcesFilter;
 use App\Modules\Organization\Validators\OrganizationValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -92,7 +95,7 @@ class OrganizationController extends Controller
     private function getOrganizations(): array
     {
         return Organization::query()
-            ->whereNull('parent')
+            ->whereNull('parent_id')
             ->pluck('name_fa', 'id')
             ->toArray();
     }
@@ -100,5 +103,25 @@ class OrganizationController extends Controller
     private function getUsers(): array
     {
         return User::query()->select('id', 'email', 'display_name')->get()->toArray();
+    }
+
+    public function resources(Organization $organization, Request $request)
+    {
+        $pageSize = $request->get('p') ?? config('pagination.default_per_page');
+
+        $resources = (new ResourcesFilter($organization))
+            ->type($request->get('type'))
+            ->search($request->get('s'))
+            ->paginate($pageSize);
+
+        return WebResponse::appView(
+            'module.organization.resources',
+            compact('organization', 'resources')
+        );
+    }
+
+    public function deleteResource(Organization $organization, OrganizationResource $organizationResource)
+    {
+        
     }
 }
