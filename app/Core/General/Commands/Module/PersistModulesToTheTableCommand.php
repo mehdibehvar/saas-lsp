@@ -41,8 +41,10 @@ class PersistModulesToTheTableCommand extends Command
         $coreModulePath = config('modules.paths.core');
         $coreModules = scandir($coreModulePath);
 
-        //Removing the . and ..
-        unset($coreModules[0], $coreModules[1]);
+        if (in_array('.', $coreModules) and in_array('..', $coreModules)) {
+            //Removing the . and ..
+            unset($coreModules[0], $coreModules[1]);
+        }
 
         $this->insertCoreModulesData($coreModules, $coreModulePath);
     }
@@ -52,8 +54,11 @@ class PersistModulesToTheTableCommand extends Command
         $modulesPath = config('modules.paths.modules');
         $modules = scandir($modulesPath);
 
-        //Removing the . and ..
-        unset($modules[0], $modules[1]);
+        if (in_array('.', $modules) and in_array('..', $modules)) {
+            //Removing the . and ..
+            unset($modules[0], $modules[1]);
+        }
+
 
         $this->insertModulesData($modules, $modulesPath);
     }
@@ -126,16 +131,21 @@ class PersistModulesToTheTableCommand extends Command
     private function insertEntitiesData(string $pathToEntities, $subModuleNamespace)
     {
         $entities = scandir($pathToEntities);
-        //TODO: check if . and .. exists
-        //Removing . and .
-        unset($entities[0], $entities[1]);
+        if (in_array('.', $entities) and in_array('..', $entities)) {
+            //Removing . and .
+            unset($entities[0], $entities[1]);
+        }
 
         foreach ($entities as $entity) {
             $entityFullPath = ($pathToEntities . DIRECTORY_SEPARATOR . $entity);
             if (is_dir($entityFullPath)) {
 
                 $entitiesInDirectory = scandir($entityFullPath);
-                unset($entitiesInDirectory[0], $entitiesInDirectory[1]);
+                if (in_array('.', $entitiesInDirectory) and in_array('..', $entitiesInDirectory)) {
+                    //Removing . and .
+                    unset($entitiesInDirectory[0], $entitiesInDirectory[1]);
+                }
+
                 foreach ($entitiesInDirectory as $item) {
                     $this->handleEntities(($entityFullPath . DIRECTORY_SEPARATOR . $item), ($subModuleNamespace . '\\' . $entity), $item);
                 }
