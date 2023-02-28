@@ -2,12 +2,15 @@
 
 namespace App\Core\Platform\Http\Controllers;
 
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Platform\Entities\Module;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Enums\SettingType;
+use App\Core\Platform\Validators\CreateSettingValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Core\Platform\Entities\Setting;
+use Symfony\Component\HttpFoundation\Response;
 
 class SettingController extends Controller
 {
@@ -36,6 +39,8 @@ class SettingController extends Controller
 
     public function store(Request $request)
     {
+        CreateSettingValidator::validateOrFail($request->all());
+
         $options = null;
         if (in_array($request->get('type'), ['radio', 'select', 'checkbox']) && !empty($request->get('options'))) {
             $optionsKeyValues = explode(PHP_EOL, $request->get('options'));
@@ -50,7 +55,9 @@ class SettingController extends Controller
         $data['key'] = "{$data['module']}_{$data['sub_module']}_{$data['key']}";
         Setting::create($data);
 
-        return WebResponse::redirectWithParameter('core.setting', ['module' => $request->get('module')]);
+        return JsonResponse::json('تنظیمات با موفقیت ابجاد شد!', Response::HTTP_ACCEPTED, [
+            'backUrl' => route('core.setting', ['module' => $request->get('module')])
+        ]);
     }
 
     public function update(Request $request)

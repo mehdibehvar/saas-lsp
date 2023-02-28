@@ -17,7 +17,8 @@
                     @csrf
                     <input type="hidden" name="module" value="{{ request()->get('module') }}">
                     @foreach($settings as $subModuleSlug => $subModuleSettings)
-                        <div class="line-separator @if($loop->first) first @endif ">{{ $modules[$subModuleSlug] }}</div>
+                        <div
+                            class="line-separator @if($loop->first) first @endif ">{{ $modules[$subModuleSlug] ?? $modules[request()->get('module')] }}</div>
                         @foreach($subModuleSettings as $setting)
                             <div class="row mb-3 align-items-center">
                                 <div class="col-sm-4">
