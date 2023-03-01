@@ -10,9 +10,9 @@ jobs:
         - name: testing deployment
           uses: appleboy/ssh-action@master
           with:
-            host: ada.7learn.com
+            host: 46.4.96.12
             username: root
-            key: ${{ secrets.ADA }}
+            key: ${{ secrets.ADA_PRIVATE }}
             port: 3031
             script: |
               cd /var/projects/7learn
