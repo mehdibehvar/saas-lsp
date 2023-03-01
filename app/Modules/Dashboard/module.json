@@ -1,18 +1,1 @@
-{
-    "name": "Dashboard",
-    "alias": "dashboard",
-    "description": "",
-    "keywords": [],
-    "priority": 0,
-    "providers": [
-        "App\\Modules\\Dashboard\\Providers\\DashboardServiceProvider"
-    ],
-    "type": "module",
-    "slug": "dashboard",
-    "name_en": "Dashboard",
-    "name_fa": "",
-    "namespace": "App\\Modules\\Dashboard",
-    "icon_class": "",
-    "route_name": "",
-    "is_active": 1
-}
+{"name":"Dashboard","alias":"dashboard","description":"","keywords":[],"priority":0,"providers":["App\\Modules\\Dashboard\\Providers\\DashboardServiceProvider"],"type":"module","slug":"dashboard","name_en":"Dashboard","name_fa":"","namespace":"App\\Modules\\Dashboard","icon_class":"","route_name":"","is_active":1}

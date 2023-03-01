@@ -10,6 +10,7 @@ class Module extends Model
     protected $perPage = 20;
     protected $fillable = [
         'slug',
+        'type',
         'name_en',
         'name_fa',
         'icon_class',
