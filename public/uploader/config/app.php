@@ -12,12 +12,12 @@ return [
 
     'authorization' => [
         'secret' => 'LSibA',
-        'allowed_domains' => ['7learn.com', 'liara.ir'],
+        'allowed_domains' => ['ada.7learn.com', '7learn.com'],
     ],
 
     'fileSystem' => [
         'path' => __DIR__.'/../s',
-        'baseUrl' => 'https://up.7learn.com/2022',
+        'baseUrl' => 'http://ada.7learn.com/uploader/',
         'allowed_file_types' => [
             'image/png', 'image/jpeg', 'image/jpg', 'image/svg+xml',
             'application/pdf', 'application/zip', 'application/vnd.rar',
