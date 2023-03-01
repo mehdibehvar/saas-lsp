@@ -1,19 +1,21 @@
-name: CD-Liara
+name: Deployment Workflow
 on:
   push:
     branches: [develop]
 jobs:
-  deploy:
+  job_one:
+    name: Deploy
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - name: testing deployment
+      - uses: appleboy/ssh-action@master
         with:
-          node-version: "16"
-      - name: update-liara
-        env:
-          LIARA_TOKEN: ${{ secrets.LIARA_API_TOKEN }}
-        run: |
-          npm i -g @liara/cli@3
-          liara deploy --app="7learn2022" --api-token="$LIARA_TOKEN" --detach
+          host: ada.7learn.com
+          username: root
+          key: ${{ secrets.ADA }}
+          port: 3031
+          script: |
+            cd /var/projects/7learn
+            git pull origin develop
+            docker-compose exec app php artisan migrate
+            docker-compose exec app composer install
