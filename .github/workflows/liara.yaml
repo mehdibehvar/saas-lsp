@@ -3,19 +3,19 @@ on:
   push:
     branches: [develop]
 jobs:
-  job_one:
-    name: Deploy
-    runs-on: ubuntu-latest
-    steps:
-      - name: testing deployment
-      - uses: appleboy/ssh-action@master
-        with:
-          host: ada.7learn.com
-          username: root
-          key: ${{ secrets.ADA }}
-          port: 3031
-          script: |
-            cd /var/projects/7learn
-            git pull origin develop
-            docker-compose exec app php artisan migrate
-            docker-compose exec app composer install
+    job_one:
+      name: Deploy
+      runs-on: ubuntu-latest
+      steps:
+        - name: testing deployment
+        - uses: appleboy/ssh-action@master
+          with:
+            host: ada.7learn.com
+            username: root
+            key: ${{ secrets.ADA }}
+            port: 3031
+            script: |
+              cd /var/projects/7learn
+              git pull origin develop
+              docker-compose exec app php artisan migrate
+              docker-compose exec app composer install
