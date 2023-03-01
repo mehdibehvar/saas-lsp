@@ -16,7 +16,7 @@ jobs:
             port: 3031
             script: |
               cd /var/projects/7learn
-              /bin/bash git reset --hard
-              /bin/bash git pull origin develop
+              git reset --hard
+              git pull origin develop
               docker-compose exec -T app php artisan migrate
               docker-compose exec -T app composer install
