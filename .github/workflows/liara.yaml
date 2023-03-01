@@ -15,8 +15,8 @@ jobs:
             key: ${{ secrets.ADA_PRIVATE }}
             port: 3031
             script: |
-              cd /var/projects/7learn
-              git reset --hard
-              git pull --all
-              docker-compose exec app php artisan migrate
-              docker-compose exec app composer install
+              sh cd /var/projects/7learn
+              sh git reset --hard
+              sh git pull --all
+              sh docker-compose exec app php artisan migrate
+              sh docker-compose exec app composer install
