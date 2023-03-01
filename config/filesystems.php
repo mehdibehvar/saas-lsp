@@ -33,7 +33,7 @@ return [
     'disks' => [
 
         'uploader' => [
-            'url' => env('APP_URL', 'http://localhost').'/uploader/s',
+            'url' => 'http://storage.7learn.com/s/',
         ],
 
         'local' => [

@@ -1,5 +1,5 @@
 const $ = window.jQuery || window.$
-const UPLOAD_URL = 'http://ada.7learn.com/uploader';
+const UPLOAD_URL = 'http://storage.7learn.com';
 
 $(document).ready(function ($) {
 
