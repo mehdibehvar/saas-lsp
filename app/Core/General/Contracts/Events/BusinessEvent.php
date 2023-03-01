@@ -9,4 +9,6 @@ interface BusinessEvent
     public static function entityVarName(): string;
 
     public static function conditions(): array;
+
+    public static function customVariables($event): array;
 }

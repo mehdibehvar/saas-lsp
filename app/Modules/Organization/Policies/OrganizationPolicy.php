@@ -5,6 +5,7 @@ namespace App\Modules\Organization\Policies;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
 use App\Modules\Organization\Entities\Organization;
+use App\Modules\Organization\Entities\OrganizationResource;
 
 // TODO: develop OrganizationPolicy.
 class OrganizationPolicy
@@ -31,6 +32,16 @@ class OrganizationPolicy
     }
 
     public function delete(User $user, Organization $organization): AccessResponse
+    {
+        return AccessResponse::allow();
+    }
+
+    public function resources(User $user, Organization $organization): AccessResponse
+    {
+        return AccessResponse::allow();
+    }
+
+    public function deleteResources(User $user, Organization $organization, OrganizationResource $organizationResource): AccessResponse
     {
         return AccessResponse::allow();
     }
