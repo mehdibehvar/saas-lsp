@@ -78,6 +78,9 @@ class PersistModulesToTheTableCommand extends Command
             $moduleJsonData = $this->persistData($module, $moduleJsonData, $moduleNamespace, self::MODULE);
 
             file_put_contents($moduleJsonFile, json_encode($moduleJsonData));
+
+            $pathToEntities = sprintf("%s%s%s", $fullModulePath, DIRECTORY_SEPARATOR, 'Entities');
+            $this->insertEntitiesData($pathToEntities, $moduleNamespace);
         }
     }
 
@@ -99,6 +102,10 @@ class PersistModulesToTheTableCommand extends Command
             $moduleJsonData = $this->persistData($module, $moduleJsonData, $moduleNamespace, self::MODULE);
 
             file_put_contents($moduleJsonFile, json_encode($moduleJsonData));
+
+
+            $pathToEntities = sprintf("%s%s%s", $fullModulePath, DIRECTORY_SEPARATOR, 'Entities');
+            $this->insertEntitiesData($pathToEntities, $moduleNamespace);
 
             $this->insertSubModulesData($fullModulePath, $module);
         }
@@ -130,6 +137,10 @@ class PersistModulesToTheTableCommand extends Command
 
     private function insertEntitiesData(string $pathToEntities, $subModuleNamespace)
     {
+        if (!is_dir($pathToEntities)) {
+            return;
+        }
+
         $entities = scandir($pathToEntities);
         if (in_array('.', $entities) and in_array('..', $entities)) {
             //Removing . and .
