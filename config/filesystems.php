@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'default' => env('FILESYSTEM_DISK', 'public'),
+    'default' => env('FILESYSTEM_DISK', 'uploader'),
 
     'jwt_secret' => 'LSibA',
 
@@ -31,6 +31,10 @@ return [
     */
 
     'disks' => [
+
+        'uploader' => [
+            'url' => env('APP_URL', 'http://localhost').'/uploader/s',
+        ],
 
         'local' => [
             'driver' => 'local',
