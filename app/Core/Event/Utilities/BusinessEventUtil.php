@@ -115,4 +115,19 @@ class BusinessEventUtil
     {
         return $roles && $user->hasRole($roles);
     }
+
+    public static function getCustomVariables(Event|BusinessEvent|string $event): array
+    {
+        $event = $event instanceof Event ? $event->event : $event;
+        if (! method_exists($event, 'customVariables')) {
+            return [];
+        }
+
+        return array_merge($event::customVariables(), $event::actorVariables());
+    }
+
+    public static function getCustomVariableKeys(Event|BusinessEvent|string $event): array
+    {
+        return array_keys(self::getCustomVariables($event));
+    }
 }

@@ -29,4 +29,16 @@ class TopicDeleted extends BaseBusinessEvent
             'label' => 'در صورت حذف تاپیک واحدهای اختصاص داده شده مرتبط حذف خواهند شد.',
         ];
     }
+
+    public static function customVariables(): array
+    {
+        return [
+            'topic.title' => function(self $event) {
+                return $event->topic->title;
+            },
+            'topic.creator.display_name' => function (self $event) {
+                return $event->topic->creator->display_name;
+            }
+        ];
+    }
 }

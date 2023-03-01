@@ -37,7 +37,7 @@ class NotificationSender implements ShouldQueue
                 continue;
             }
 
-            Notification::send($targetUser, new BusinessEventNotification($notificationMessage));
+            Notification::send($targetUser, new BusinessEventNotification($notificationEvent, $notificationMessage));
         }
     }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Core\Notification\Notifications;
 
+use App\Core\Event\Utilities\BusinessEventUtil;
+use App\Core\General\Contracts\Events\BusinessEvent;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use NotificationChannels\Telegram\TelegramMessage;
@@ -12,7 +14,7 @@ class BusinessEventNotification extends Notification
 {
     use Queueable;
 
-    public function __construct(protected NotificationMessage $notificationMessage)
+    public function __construct(protected BusinessEvent $notificationEvent, protected NotificationMessage $notificationMessage)
     {
     }
 
@@ -23,12 +25,12 @@ class BusinessEventNotification extends Notification
 
     public function toMail($notifiable)
     {
-        $content = $this->notificationMessage->content_mail;
+        $content = $this->compileContent($this->notificationMessage->content_mail);
         $lines = preg_split('/\n|\r/', $content, -1, PREG_SPLIT_NO_EMPTY);
 
         return (new MailMessage)
             ->from(config('mail.from.address'), config('mail.from.name'))
-            ->subject($this->notificationMessage->payload['title'])
+            ->subject($this->notificationMessage->payload['mail_title'])
             ->markdown('vendor.notifications.email', [
                 'level' => null,
                 'introLines' => $lines,
@@ -38,7 +40,7 @@ class BusinessEventNotification extends Notification
 
     public function toArray($notifiable)
     {
-        $content = $this->notificationMessage->content_app;
+        $content = $this->compileContent($this->notificationMessage->content_app);
 
         return [
             'content' => preg_split('/\n|\r/', $content, -1, PREG_SPLIT_NO_EMPTY),
@@ -59,11 +61,24 @@ class BusinessEventNotification extends Notification
 
     public function toTelegram($notifiable)
     {
-        $content = $this->notificationMessage->content_app;
+        $content = $this->compileContent($this->notificationMessage->content_telegram);
         $content = preg_split('/\n|\r/', $content, -1, PREG_SPLIT_NO_EMPTY);
 
         return TelegramMessage::create()
             ->to($notifiable->telegram_user_id)
             ->content($content);
+    }
+
+    private function compileContent($contentMessage)
+    {
+        $customVariables = BusinessEventUtil::getCustomVariables($this->notificationEvent);
+        foreach ($customVariables as $key => $callback) {
+            if (! is_callable($callback)) {
+                continue;
+            }
+            $contentMessage = str_replace("#$key#", $callback($this->notificationEvent), $contentMessage);
+        }
+
+        return $contentMessage;
     }
 }

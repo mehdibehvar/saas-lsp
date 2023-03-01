@@ -83,7 +83,9 @@
                             <div class="col-6 col-lg-3 col-sm-4">
                                 <div class="card-checked channels">
                                     <p class="text">{{ $channel->toPersian() }}</p>
-                                    <input class="hide" type="checkbox" {{ isset($notificationMessage) && in_array($channel->value, $notificationMessage->channels) ? 'checked' : '' }} name="channels[]" value="{{ $channel->value }}">
+                                    <input class="hide" type="checkbox"
+                                           {{ isset($notificationMessage) && in_array($channel->value, $notificationMessage->channels) ? 'checked' : '' }} name="channels[]"
+                                           value="{{ $channel->value }}">
                                 </div>
                             </div>
                         @endforeach
@@ -111,9 +113,18 @@
                     <label for="content_telegram">محتوای پیغام تلگرام</label>
                     <textarea name="content_telegram" id="content_telegram">{!! $notificationMessage->content_telegram ?? '' !!}</textarea>
                 </div>
+                @isset($customVariableKeys)
+                    <div class="col-12 vars">
+                        <p>شما می توانید از متغیرهای زیر در محتوای اطلاعیه استفاده کنید:</p>
+                        @foreach($customVariableKeys as $keys)
+                            <span class="ms-2 d-inline-block t-subtitle">#{{ $keys }}#</span>
+                        @endforeach
+                    </div>
+                @endisset
                 <div class="col-lg-10 col-sm-8 col-12">
                     <label>
-                        <input class="switch" {{ isset($notificationMessage) && $notificationMessage->is_active ? 'checked' : '' }} type="checkbox" name="is_active">
+                        <input class="switch" {{ isset($notificationMessage) && $notificationMessage->is_active ? 'checked' : '' }} type="checkbox"
+                               name="is_active">
                         وضعیت فعال / غیرفعال باشد
                     </label>
                 </div>
