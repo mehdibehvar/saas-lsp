@@ -33,7 +33,10 @@ return [
     'disks' => [
 
         'uploader' => [
+            'driver' => 'local',
             'url' => 'http://storage.7learn.com/s/',
+            'root' => public_path('uploader/s/'),
+            'throw' => false,
         ],
 
         'local' => [
