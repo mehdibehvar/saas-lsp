@@ -115,7 +115,7 @@
                 </div>
                 @isset($customVariableKeys)
                     <div class="col-12 vars">
-                        <p>شما می توانید از متغیرهای زیر در محتوای اطلاعیه استفاده کنید:</p>
+                        <p>شما می توانید از متغیرهای زیر در محتوای اطلاعیه و یا عنوان ایمیل استفاده کنید:</p>
                         @foreach($customVariableKeys as $keys)
                             <span class="ms-2 d-inline-block t-subtitle">#{{ $keys }}#</span>
                         @endforeach

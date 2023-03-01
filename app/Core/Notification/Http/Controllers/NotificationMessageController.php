@@ -44,10 +44,11 @@ class NotificationMessageController extends Controller
         }
         $columns = $event->payload['columns'] ?? [];
         $conditions = BusinessEventUtil::getConditions($event);
+        $customVariableKeys = BusinessEventUtil::getCustomVariableKeys($event);
 
         return WebResponse::appView(
             'module.core.notification.form',
-            compact('events', 'notificationMessage', 'event', 'columns', 'conditions')
+            compact('events', 'notificationMessage', 'event', 'columns', 'conditions', 'customVariableKeys')
         );
     }
 

@@ -25,12 +25,12 @@ class BusinessEventNotification extends Notification
 
     public function toMail($notifiable)
     {
-        $content = $this->compileContent($this->notificationMessage->content_mail);
+        $content = $this->compileMessage($this->notificationMessage->content_mail);
         $lines = preg_split('/\n|\r/', $content, -1, PREG_SPLIT_NO_EMPTY);
 
         return (new MailMessage)
             ->from(config('mail.from.address'), config('mail.from.name'))
-            ->subject($this->notificationMessage->payload['mail_title'])
+            ->subject($this->compileMessage($this->notificationMessage->payload['mail_title']))
             ->markdown('vendor.notifications.email', [
                 'level' => null,
                 'introLines' => $lines,
@@ -40,7 +40,7 @@ class BusinessEventNotification extends Notification
 
     public function toArray($notifiable)
     {
-        $content = $this->compileContent($this->notificationMessage->content_app);
+        $content = $this->compileMessage($this->notificationMessage->content_app);
 
         return [
             'content' => preg_split('/\n|\r/', $content, -1, PREG_SPLIT_NO_EMPTY),
@@ -61,7 +61,7 @@ class BusinessEventNotification extends Notification
 
     public function toTelegram($notifiable)
     {
-        $content = $this->compileContent($this->notificationMessage->content_telegram);
+        $content = $this->compileMessage($this->notificationMessage->content_telegram);
         $content = preg_split('/\n|\r/', $content, -1, PREG_SPLIT_NO_EMPTY);
 
         return TelegramMessage::create()
@@ -69,16 +69,16 @@ class BusinessEventNotification extends Notification
             ->content($content);
     }
 
-    private function compileContent($contentMessage)
+    private function compileMessage($message)
     {
         $customVariables = BusinessEventUtil::getCustomVariables($this->notificationEvent);
         foreach ($customVariables as $key => $callback) {
             if (! is_callable($callback)) {
                 continue;
             }
-            $contentMessage = str_replace("#$key#", $callback($this->notificationEvent), $contentMessage);
+            $message = str_replace("#$key#", $callback($this->notificationEvent), $message);
         }
 
-        return $contentMessage;
+        return $message;
     }
 }
