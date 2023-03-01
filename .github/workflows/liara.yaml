@@ -18,5 +18,5 @@ jobs:
               cd /var/projects/7learn
               /bin/bash git reset --hard
               /bin/bash git pull --all
-              docker-compose exec app php artisan migrate
-              docker-compose exec app composer install
+              docker-compose exec -it app php artisan migrate
+              docker-compose exec -it app composer install
