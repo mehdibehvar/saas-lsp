@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'default' => env('FILESYSTEM_DISK', 'public'),
+    'default' => env('FILESYSTEM_DISK', 'uploader'),
 
     'jwt_secret' => 'LSibA',
 
@@ -32,6 +32,13 @@ return [
 
     'disks' => [
 
+        'uploader' => [
+            'driver' => 'local',
+            'url' => 'http://storage.7learn.com/s/',
+            'root' => public_path('uploader/s/'),
+            'throw' => false,
+        ],
+
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app'),
@@ -41,7 +48,7 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => env('APP_URL', 'http://localhost').'/strg/s',
+            'url' => url('storage'),
             'visibility' => 'public',
             'throw' => false,
         ],

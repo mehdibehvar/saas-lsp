@@ -1,5 +1,4 @@
 up:
-	./entrypoint.sh
 	docker-compose up -d
 down:
 	docker-compose down
