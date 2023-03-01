@@ -46,8 +46,26 @@
                             </div>
                             <div class="col-lg-4 col-md-6 col-12">
                                 <div class="input-group">
-                                    <label>حداکثر درصد تخفیف</label>
-                                    <input type="text" name="max_discount_percent" value="{{ $organization->max_discount_percent ?? '' }}">
+                                    <label for="parent_id">سازمان مادر</label>
+                                    <select name="parent_id" id="parent_id">
+                                        <option value="">انتخاب کنید ...</option>
+                                        @foreach($organizations as $id => $name_fa)
+                                            <option
+                                                {{ isset($organization) && $organization->parent_id == $id ? 'selected' : '' }} value="{{ $id }}">{{ $name_fa }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-12">
+                                <div class="input-group">
+                                    <label>نوع</label>
+                                    <select name="type" id="type">
+                                        <option value="">انتخاب کنید ...</option>
+                                        @foreach(\App\Modules\Organization\Enums\OrganizationType::cases() as $case)
+                                            <option
+                                                {{ isset($organization) && $organization->type == $case ? 'selected' : '' }} value="{{ $case->value }}">{{ $case->toPersian() }}</option>
+                                        @endforeach
+                                    </select>
                                 </div>
                             </div>
                             <div class="col-lg-4 col-md-6 col-12">
@@ -62,19 +80,13 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-lg-4 col-md-6 col-12">
+                            <div class="col-lg-4 col-12">
                                 <div class="input-group">
-                                    <label for="parent_id">سازمان مادر</label>
-                                    <select name="parent_id" id="parent_id">
-                                        <option value="">انتخاب کنید ...</option>
-                                        @foreach($organizations as $id => $name_fa)
-                                            <option
-                                                {{ isset($organization) && $organization->parent_id == $id ? 'selected' : '' }} value="{{ $id }}">{{ $name_fa }}</option>
-                                        @endforeach
-                                    </select>
+                                    <label>حداکثر درصد تخفیف</label>
+                                    <input type="text" name="max_discount_percent" value="{{ $organization->max_discount_percent ?? '' }}">
                                 </div>
                             </div>
-                            <div class="col-md-6 col-12">
+                            <div class="col-lg-8 col-12">
                                 <div class="input-group">
                                     <label>ناظران سازمان</label>
                                     <select name="supervisors_id" class="supervisors">
@@ -84,18 +96,18 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-lg-6 col-12">
+                            <div class="col-12">
+                                <textarea name="description" rows="3"
+                                          placeholder="توضیحات">{!! $organization->description ?? '' !!}</textarea>
+                            </div>
+                            <div class="col-lg-2 col-md-4 col-6">
                                 <label class="btn w-100 full position-relative" for="logo_url">
                                     <i class="si-paperclip-r"></i> لوگو
                                     <input type="file" name="logo_url" id="logo_url" class="d-none">
                                 </label>
                             </div>
-                            <div class="col-12">
-                                <textarea name="description" rows="3"
-                                          placeholder="توضیحات">{!! $organization->description !!}</textarea>
-                            </div>
-                            <div class="col-4">
-                                <button type="submit" class="btn-primary w-100">ایجاد تاپیک
+                            <div class="col-lg-2 col-md-3 col-4 me-auto d-flex">
+                                <button type="submit" class="btn-primary px-5 me-auto">ایجاد تاپیک
                                     <i class="si-arrow-left-r"></i>
                                 </button>
                             </div>

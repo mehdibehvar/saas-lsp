@@ -25,7 +25,7 @@ return new class extends Migration{
 
             $table->json('payload')->nullable();
 
-            $table->timestamp('expired_at');
+            $table->timestamp('expired_at')->nullable();
             $table->timestamps();
         });
     }

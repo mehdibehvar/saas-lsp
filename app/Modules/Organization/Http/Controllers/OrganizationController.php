@@ -6,8 +6,11 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
+use App\Core\User\Http\Filters\UsersFilter;
 use App\Modules\Organization\Entities\Organization;
+use App\Modules\Organization\Entities\OrganizationResource;
 use App\Modules\Organization\Http\Filters\OrganizationFilter;
+use App\Modules\Organization\Http\Filters\ResourcesFilter;
 use App\Modules\Organization\Validators\OrganizationValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -30,16 +33,16 @@ class OrganizationController extends Controller
 
     public function add()
     {
-        $organizations = Organization::query()->pluck('name_fa', 'id')->toArray();
-        $users = User::query()->select('id', 'email', 'display_name')->get()->toArray();
+        $organizations = $this->getOrganizations();
+        $users = $this->getUsers();
 
         return WebResponse::appView('module.organization.form', compact('organizations', 'users'));
     }
 
     public function edit(Organization $organization)
     {
-        $organizations = Organization::query()->pluck('name_fa', 'id')->toArray();
-        $users = User::query()->select('id', 'email', 'display_name')->get()->toArray();
+        $organizations = $this->getOrganizations();
+        $users = $this->getUsers();
 
         return WebResponse::appView(
             'module.organization.form',
@@ -52,12 +55,13 @@ class OrganizationController extends Controller
         $validator = OrganizationValidator::validateOrFail($request->all());
         $data = $validator->only([
                                      'parent_id', 'max_discount_percent', 'slug',
-                                     'name_en', 'name_fa', 'size',
+                                     'name_en', 'name_fa', 'size', 'type',
                                      'description', 'supervisors_id',
                                  ]);
 
         $organization->owner_id = auth()->id();
         $organization->parent_id = $data['parent_id'];
+        $organization->type = $data['type'] ?? null;
         $organization->max_discount_percent = $data['max_discount_percent'];
         $organization->slug = $data['slug'];
         $organization->name_en = $data['name_en'];
@@ -86,5 +90,43 @@ class OrganizationController extends Controller
         $organization->delete();
 
         return JsonResponse::success('سازمان مورد نظر با موفقیت حذف شد.');
+    }
+
+    private function getOrganizations(): array
+    {
+        return Organization::query()
+            ->whereNull('parent_id')
+            ->pluck('name_fa', 'id')
+            ->toArray();
+    }
+
+    private function getUsers(): array
+    {
+        return User::query()->select('id', 'email', 'display_name')->get()->toArray();
+    }
+
+    public function resources(Organization $organization, Request $request)
+    {
+        $pageSize = $request->get('p') ?? config('pagination.default_per_page');
+
+        $resources = (new ResourcesFilter($organization))
+            ->type($request->get('type'))
+            ->search($request->get('s'))
+            ->paginate($pageSize);
+
+        $types = OrganizationResource::query()
+            ->select('entity_type')
+            ->groupBy('entity_type')
+            ->pluck('entity_type')->toArray();
+
+        return WebResponse::appView(
+            'module.organization.resources',
+            compact('organization', 'resources', 'types')
+        );
+    }
+
+    public function deleteResource(Organization $organization, OrganizationResource $organizationResource)
+    {
+
     }
 }
