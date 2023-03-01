@@ -15,7 +15,7 @@ class PersistModulesToTheTableCommand extends Command
     private array $ignoreDirectories = [
         '.', '..',
         'composer.json', 'module.json', 'package.json', 'Utilities',
-        'webpack.mix.js', 'Tests', 'Shared', 'Providers', 'Config',
+        'webpack.mix.js', 'Tests', 'Shared', 'Providers', 'Config', 'Traits',
         'Console', 'Database', 'Entities', 'Http', 'Resources', 'Routes', 'DTOs',
         'Enums', 'Events', 'Exception', 'Exceptions', 'Jobs', 'Listeners', 'Notifications',
         'Processors', 'Services', 'ThemeHelpers', 'Transformers', 'Validators', 'Policies',
@@ -188,7 +188,7 @@ class PersistModulesToTheTableCommand extends Command
         $moduleData['route_name'] = $moduleData['route_name'] ?? '';
         $moduleData['is_active'] = $moduleData['is_active'] ?? 1;
 
-        Module::updateOrCreate(['slug' => $moduleData['slug']], [
+        Module::updateOrCreate(['slug' => $moduleData['slug'], 'type' => $moduleData['type']], [
             'type' => $moduleData['type'],
             'name_en' => $moduleData['name_en'],
             'name_fa' => $moduleData['name_fa'],
