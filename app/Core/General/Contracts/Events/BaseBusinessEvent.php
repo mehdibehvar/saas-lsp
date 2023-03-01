@@ -8,4 +8,9 @@ abstract class BaseBusinessEvent implements BusinessEvent
     {
         return [];
     }
+
+    public static function customVariables($event): array
+    {
+        return [];
+    }
 }

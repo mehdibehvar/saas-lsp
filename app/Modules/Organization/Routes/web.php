@@ -31,4 +31,12 @@ Route::prefix('app/organization')
         Route::post('{organization}/delete', [OrganizationController::class, 'delete'])
             ->can('delete', 'organization')
             ->name('delete');
+
+        Route::get('{organization}/resources', [OrganizationController::class, 'resources'])
+            ->can('resources', 'organization')
+            ->name('resource.list');
+
+        Route::get('{organization}/{organizationResource}/delete', [OrganizationController::class, 'deleteResource'])
+            ->can('deleteResource', 'organization')
+            ->name('resource.delete');
     });
