@@ -4,6 +4,7 @@
 /storage/*.key
 /vendor
 /certificates
+/nginx/conf.d/*server.conf
 .env
 .env.backup
 .phpunit.result.cache
