@@ -25,6 +25,10 @@
                                           rows="10"></textarea>
                             </div>
                             <div class="content">
+                                <label class="fs-14 fw-700">متن دکمه</label>
+                                <input class="sm" v-model="fields.payload.cta_btn_text" type="text">
+                            </div>
+                            <div class="content">
                                 <label class="fs-14 fw-700">آدرس ویدیو</label>
                                 <input class="sm" v-model="fields.video" type="text" dir="ltr" placeholder="URL">
                             </div>
@@ -87,7 +91,10 @@ export default {
                     video: "",
                     validation_rules: {
                         is_required: true,
-                    }
+                    },
+                    payload: {
+                        cta_btn_text: 'مرحله بعد'
+                    },
                 }
             }
         },

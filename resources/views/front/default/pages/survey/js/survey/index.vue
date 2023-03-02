@@ -22,7 +22,12 @@
                         <p class="paragraph" v-html="item.description"></p>
                     </div>
                     <!--Inputs-->
-                    <div v-if="item.type === surveyItemType['ShortText']" class="input">
+                    <div v-if="
+item.type === surveyItemType['ShortText']
+|| item.type === surveyItemType['Email']
+|| item.type === surveyItemType['Number']
+|| item.type === surveyItemType['Url']
+" class="input">
                         <input type="text" v-model="form[index]">
                     </div>
                     <div v-if="item.type === surveyItemType['LongText']" class="input">

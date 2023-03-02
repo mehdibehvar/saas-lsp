@@ -11,7 +11,7 @@
                                 <span class="position-relative top-pos-2 me-1">{{ itemsCount + 1 }}</span>
                             </button>
                             متنی با پاسخ کوتاه
-                            <i class="close si-cross-r"  @click="isShow=false"></i>
+                            <i class="close si-cross-r" @click="isShow=false"></i>
                         </div>
                         <div class="card-form bg-secondary-3">
                             <div class="content">
@@ -24,6 +24,10 @@
                                           class="sm w-100"
                                           cols="10"
                                           rows="10"></textarea>
+                            </div>
+                            <div class="content">
+                                <label class="fs-14 fw-700">متن دکمه</label>
+                                <input class="sm" v-model="fields.payload.cta_btn_text" type="text">
                             </div>
                             <div class="content">
                                 <label class="fs-14 fw-700">آدرس ویدیو</label>
@@ -106,7 +110,10 @@ export default {
                         is_required: true,
                         min: '1',
                         max: '120',
-                    }
+                    },
+                    payload: {
+                        cta_btn_text: 'مرحله بعد'
+                    },
                 }
             }
         },
