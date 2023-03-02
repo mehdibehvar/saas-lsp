@@ -8,6 +8,7 @@ class NotificationMessageValidator extends EntityValidator
 {
     public function rules(): array
     {
+        // TODO: require content message if channels
         return [
             'event' => 'required|exists:events,id',
             'user_id_column' => 'required|string|max:128',

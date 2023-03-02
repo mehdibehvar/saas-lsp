@@ -44,13 +44,18 @@ class TopicVerified extends BaseBusinessEvent
         ];
     }
 
-    public static function customVariables($event): array
+    public static function customVariables(): array
     {
-        return function (self $event) {};
-
         return [
-            'topic:creator_name' => $event->reply->topic->creator->display_name,
-            ''
+            'topic.title' => function (self $event) {
+                return $event->reply->topic->title;
+            },
+            'topic.creator.display_name' => function (self $event) {
+                return $event->reply->topic->creator->display_name;
+            },
+            'reply.replier.display_name' => function (self $event) {
+                return $event->replier->display_name;
+            },
         ];
     }
 }

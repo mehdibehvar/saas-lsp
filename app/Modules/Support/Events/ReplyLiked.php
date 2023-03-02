@@ -47,4 +47,13 @@ class ReplyLiked extends BaseBusinessEvent
             ],
         ];
     }
+
+    public static function customVariables(): array
+    {
+        return [
+            'reply.topic.title' => function (self $event) {
+                return $event->reply->topic->title;
+            },
+        ];
+    }
 }

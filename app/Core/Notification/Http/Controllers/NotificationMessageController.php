@@ -44,10 +44,11 @@ class NotificationMessageController extends Controller
         }
         $columns = $event->payload['columns'] ?? [];
         $conditions = BusinessEventUtil::getConditions($event);
+        $customVariableKeys = BusinessEventUtil::getCustomVariableKeys($event);
 
         return WebResponse::appView(
             'module.core.notification.form',
-            compact('events', 'notificationMessage', 'event', 'columns', 'conditions')
+            compact('events', 'notificationMessage', 'event', 'columns', 'conditions', 'customVariableKeys')
         );
     }
 
@@ -99,10 +100,11 @@ class NotificationMessageController extends Controller
         }
 
         $conditions = BusinessEventUtil::getConditions($event);
+        $customVariableKeys = BusinessEventUtil::getCustomVariableKeys($event);
         $columns = $event->payload['columns'] ?? [];
         $html = WebResponse::appViewRender(
             'module.core.notification.partials._notification-form',
-            compact('event', 'events', 'columns', 'conditions')
+            compact('event', 'events', 'columns', 'conditions', 'customVariableKeys')
         );
 
         return JsonResponse::success('', ['html' => $html]);
