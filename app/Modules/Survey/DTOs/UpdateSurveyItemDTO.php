@@ -20,7 +20,7 @@ class UpdateSurveyItemDTO
         $updateSurveyItemDTO->type = $data['type'];
         $updateSurveyItemDTO->description = $data['description'] ?? null;
         $updateSurveyItemDTO->video = $data['video'] ?? null;
-        $updateSurveyItemDTO->score = $data['score'] ?? null;
+        $updateSurveyItemDTO->score = $data['score'] ?? 0;
         $updateSurveyItemDTO->validation_rules = $data['validation_rules'] ?? null;
         $updateSurveyItemDTO->payload = $data['payload'] ?? null;
         $updateSurveyItemDTO->options = $data['options'] ?? null;

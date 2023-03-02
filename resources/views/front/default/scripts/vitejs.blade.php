@@ -1,2 +1,1 @@
-@vite("resources/js/themes/".config("theme.app","default").".js")
-
+@vite("resources/js/front/themes/".config("theme.front","default").".js")

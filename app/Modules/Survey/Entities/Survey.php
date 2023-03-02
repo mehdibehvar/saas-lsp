@@ -16,17 +16,26 @@ class Survey extends Model
         'starts_at' => 'datetime',
         'ends_at' => 'datetime'
     ];
+    protected $dates = [
+        'starts_at',
+        'ends_at'
+    ];
 
     public function items(): HasMany
     {
         return $this->hasMany(SurveyItem::class);
     }
 
+    public function itemsSortByOrd()
+    {
+        return $this->hasMany(SurveyItem::class)->orderByRaw('-ord DESC');
+    }
+
     public function itemsByScore(): HasMany
     {
         return $this->hasMany(SurveyItem::class)
-            ->where('type', '!=',SurveyItemType::Payment->value)
-            ->where('type','!=',SurveyItemType::Page->value)
+            ->where('type', '!=', SurveyItemType::Payment->value)
+            ->where('type', '!=', SurveyItemType::Page->value)
             ->orderByRaw('-ord DESC');
     }
 

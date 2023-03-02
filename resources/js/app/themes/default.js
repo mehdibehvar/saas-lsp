@@ -1,4 +1,4 @@
-import '../bootstrap';
+import '../../bootstrap';
 import {createApp, defineAsyncComponent} from 'vue';
 import Toast, {useToast} from "vue-toastification";
 import "vue-toastification/dist/index.css";
@@ -11,8 +11,8 @@ import ConfirmationService from 'primevue/confirmationservice';
 
 const app = createApp({
     components: {
-        'v-candidate-form': defineAsyncComponent(() => import('@/default/module/survey/js/candidate/form.vue')),
-        'v-survey-editor': defineAsyncComponent(() => import('@/default/module/survey/js/survey-editor/index.vue')),
+        'v-candidate-form': defineAsyncComponent(() => import('@/app/default/module/survey/js/candidate/form.vue')),
+        'v-survey-editor': defineAsyncComponent(() => import('@/app/default/module/survey/js/survey-editor/index.vue')),
     },
 });
 app.use(Toast, {});

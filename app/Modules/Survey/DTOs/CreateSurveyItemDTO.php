@@ -20,7 +20,7 @@ class CreateSurveyItemDTO
         $createSurveyItemDTO->type = $data['type'];
         $createSurveyItemDTO->description = $data['description'] ?? null;
         $createSurveyItemDTO->video = $data['video'] ?? null;
-        $createSurveyItemDTO->score = $data['score'] ?? null;
+        $createSurveyItemDTO->score = $data['score'] ?? 0;
         $createSurveyItemDTO->validation_rules = $data['validation_rules'] ?? null;
         $createSurveyItemDTO->payload = $data['payload'] ?? null;
         $createSurveyItemDTO->options = $data['options'] ?? null;

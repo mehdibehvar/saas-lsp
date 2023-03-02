@@ -1,9 +1,10 @@
 <?php
 
+use App\Modules\Survey\Http\Controllers\Admin\CandidateController;
+use App\Modules\Survey\Http\Controllers\Admin\SurveyController;
+use App\Modules\Survey\Http\Controllers\Admin\SurveyItemController;
+use App\Modules\Survey\Http\Controllers\Front\SurveyController as FrontSurveyController;
 use Illuminate\Support\Facades\Route;
-use App\Modules\Survey\Http\Controllers\SurveyController;
-use App\Modules\Survey\Http\Controllers\CandidateController;
-use App\Modules\Survey\Http\Controllers\SurveyItemController;
 
 
 //Survey Module
@@ -36,6 +37,8 @@ Route::prefix('survey/item')->group(function () {
     Route::post('{survey}/delete', [SurveyItemController::class, 'delete'])->name('survey.item.delete');
 });
 
+
+
 Route::prefix('survey/answers')->group(function () {
     Route::get('list', function () {
         return app_view('module.survey.answers.list');
@@ -53,3 +56,7 @@ Route::prefix('survey')->group(function () {
         return app_view('module.survey.setting');
     })->name('survey-setting');
 });
+
+
+//Front Routes
+Route::get('frontend/survey/{slug}', [FrontSurveyController::class, 'index'])->name('front.survey.form');
