@@ -82,7 +82,7 @@ export default {
                     description: "",
                     video: "",
                     validation_rules: {
-                        required : false,
+                        is_required : false,
                     },
                     payload: {
                         cta_btn_text: 'مرحله بعد'

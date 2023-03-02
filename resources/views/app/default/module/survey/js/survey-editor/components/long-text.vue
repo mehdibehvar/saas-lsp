@@ -107,8 +107,8 @@ export default {
                     video: "",
                     validation_rules: {
                         is_required: true,
-                        min: '',
-                        max: '',
+                        min: '1',
+                        max: '20000',
                     },
                     payload: {
                         cta_btn_text: 'مرحله بعد'

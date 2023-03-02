@@ -28,15 +28,17 @@ item.type === surveyItemType['ShortText']
 || item.type === surveyItemType['Number']
 || item.type === surveyItemType['Url']
 " class="input">
-                        <input type="text" v-model="form[index]">
+                        <input type="text" v-model="form[index].value">
                     </div>
-                    <div v-if="item.type === surveyItemType['LongText']" class="input">
+                    <div v-else-if="item.type === surveyItemType['LongText']" class="input">
                         <div class="input textarea" style="height: 200px">
-                            <textarea name="" v-model="form[index]"></textarea>
+                            <textarea name="" v-model="form[index].value"></textarea>
                         </div>
                     </div>
                     <!--Inputs-->
-                    <button v-if="currentIndex + 1 !== fields.items.length" @click="nextItem(index,item)" class="btn-primary">{{ item.payload.cta_btn_text}}</button>
+                    <button v-if="currentIndex + 1 !== fields.items.length" @click="nextItem(index)"
+                            class="btn-primary">{{ item.payload.cta_btn_text }}
+                    </button>
                     <button v-else class="btn-primary">پایان و ذخیره</button>
                 </div>
             </template>
@@ -95,9 +97,9 @@ item.type === surveyItemType['ShortText']
         </div>
     </div>
     <!--ErrorBox-->
-    <div v-if="false" class="toast-top-right danger active">
+    <div v-if="hasErrors" class="toast-top-right danger active">
         <i class="si-alert-circle-r"></i>
-        وارد کردن نام اجباری می‌باشد
+        {{ errorMessages }}
     </div>
     <!--ErrorBox-->
 </template>
@@ -118,6 +120,8 @@ export default {
         return {
             isLoading: false,
             currentIndex: 0,
+            errorMessages: "",
+            hasErrors: false,
             fields: {
                 items: [],
             },
@@ -131,6 +135,14 @@ export default {
         axios.get(`/frontend/survey/${surveySlug}/?`).then(res => {
             self.isLoading = false;
             self.fields = res.data.data;
+            Object.entries(self.fields.items).map(([key, val], index) => {
+                self.form[index] = {
+                    id: val.id,
+                    type: val.type,
+                    value: '',
+                    validation_rules: val.validation_rules,
+                }
+            });
         }, res => {
             toast.error(res.response.data.message ?? 'خطایی رخ داده است');
         });
@@ -140,11 +152,81 @@ export default {
             let self = this;
             self.currentIndex--;
         },
-        nextItem(index, item = null) {
+        nextItem(index) {
             let self = this;
             if (index + 1 === self.fields.items.length) return;
-            self.currentIndex = index + 1;
-        }
+            let item = self.fields.items[index];
+            if (this.validate(index)) {
+                self.currentIndex = index + 1;
+            }
+        },
+        validate(index) {
+            let self = this;
+            self.hasErrors = false;
+            self.errorMessages = "";
+            let item = self.form[index];
+            console.log(item);
+            if (item !== undefined && item.validation_rules !== undefined) {
+                let validationRules = item.validation_rules;
+                console.log(validationRules.is_required !== undefined, validationRules.is_required, item.length);
+                if (validationRules.is_required !== undefined &&
+                    validationRules.is_required &&
+                    item.value.length === 0) {
+                    self.errorMessages = "لطفا فرم را کامل کنید";
+                    this.showError();
+                    return false;
+                } else if (item.type === self.surveyItemType['Email'] && !this.validateEmail(item.value)) {
+                    self.errorMessages = "فرمت ایمیل وارد شده اشتباه است";
+                    this.showError();
+                    return false;
+                } else if (item.type === self.surveyItemType['Url'] && !this.validateURL(item.value)) {
+                    self.errorMessages = "فرمت لینک وارد شده اشتباه است";
+                    this.showError();
+                    return false;
+                } else if (item.type === self.surveyItemType['Number'] && !this.validateNumber(item.value)) {
+                    self.errorMessages = "مقدار وارد شده حتما باید عددی باشد";
+                    this.showError();
+                    return false;
+                } else if (validationRules.min !== undefined &&
+                    item.value.length < validationRules.min) {
+                    self.errorMessages = `مقدار وارد شده باید حداقل ${validationRules.min} حرف داشته باشد`;
+                    this.showError();
+                    return false;
+                } else if (validationRules.max !== undefined &&
+                    item.value.length > validationRules.max) {
+                    self.errorMessages = `مقدار وارد شده باید حداکثر ${validationRules.max} حرف داشته باشد`;
+                    this.showError();
+                    return false;
+                }
+            }
+            return true;
+        },
+        showError() {
+            let self = this;
+            self.hasErrors = true;
+            setTimeout(function () {
+                self.hasErrors = false;
+            }, 3000);
+        },
+        validateEmail(email) {
+            return String(email)
+                .toLowerCase()
+                .match(
+                    /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+                );
+        },
+        validateNumber(string) {
+            return !/\D/.test(string);
+        },
+        validateURL(string) {
+            let url;
+            try {
+                url = new URL(string);
+            } catch (_) {
+                return false;
+            }
+            return url.protocol === "http:" || url.protocol === "https:";
+        },
     },
     computed: {
         progressBarPercent: function () {
