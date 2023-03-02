@@ -5,6 +5,7 @@
 @section('content')
     <v-survey-form
         :survey-slug='@json($survey->slug)'
+        :survey-item-type='@json($surveyItemType)'
     ></v-survey-form>
 @endsection
 @section('modals')@endsection

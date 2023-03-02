@@ -44,4 +44,14 @@ enum SurveyItemType: int
 
         return $list;
     }
+
+    public static function englishList(): array
+    {
+        $list = [];
+        foreach (self::cases() as $case) {
+            $list[$case->name] = $case->value;
+        }
+
+        return $list;
+    }
 }
