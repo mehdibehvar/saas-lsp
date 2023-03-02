@@ -20,7 +20,8 @@ class CreateSurveyItemValidator extends EntityValidator
             'video' => 'nullable|url',
             'type' => ['required', Rule::in($validSurveysTypes)],
             'validation_rules' => ['required', 'array'],
-            'payload' => 'nullable|array',
+            'payload' => 'required|array',
+            'payload.cta_btn_text' => 'required|string|max:50',
         ];
         if ($type == SurveyItemType::ShortText->value ||
             $type == SurveyItemType::LongText->value ||

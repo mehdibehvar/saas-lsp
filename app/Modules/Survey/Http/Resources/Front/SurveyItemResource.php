@@ -22,6 +22,7 @@ class SurveyItemResource extends JsonResource
             'validation_rules' => $this->validation_rules,
             'video' => $this->video,
             'description' => $this->description,
+            'payload' => $this->payload,
         ];
     }
 }

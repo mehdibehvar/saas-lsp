@@ -36,7 +36,8 @@ item.type === surveyItemType['ShortText']
                         </div>
                     </div>
                     <!--Inputs-->
-                    <button @click="nextItem(index,item)" class="btn-primary">شروع کنیم</button>
+                    <button v-if="currentIndex + 1 !== fields.items.length" @click="nextItem(index,item)" class="btn-primary">{{ item.payload.cta_btn_text}}</button>
+                    <button v-else class="btn-primary">پایان و ذخیره</button>
                 </div>
             </template>
             <!--                        <div class="content passed">
