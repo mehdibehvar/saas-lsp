@@ -34,7 +34,7 @@ return [
 
         'uploader' => [
             'driver' => 'local',
-            'url' => 'http://storage.7learn.com/s/',
+            'url' => 'https://storage.7learn.com/s/',
             'root' => public_path('uploader/s/'),
             'throw' => false,
         ],
