@@ -59,21 +59,15 @@ class Cart extends Model
 
     public function calculateTotalPrice()
     {
-        return $this->items->sum('price');
+        return $this->items->sum(function ($item) {
+            return $item->quantity * $item->price;
+        });
     }
 
     public function calculateFinalPrice(): float|int
     {
-        $totalPrice = $this->calculateTotalPrice();
-        $coupon = $this->coupon;
-        if (! $coupon) {
-            return $totalPrice;
-        }
-
-        if ($coupon->type == CouponType::PERCENT) {
-            return floor($totalPrice - (($totalPrice * $coupon->value) / 100));
-        }
-
-        return $totalPrice - $coupon->value;
+        return $this->items->sum(function ($item) {
+            return $item->quantity * $item->final_price;
+        });
     }
 }
