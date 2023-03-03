@@ -202,7 +202,7 @@ export default {
         submit() {
             let self = this;
             let surveySlug = this.$props.surveySlug;
-            let result = self.answers.filter(item => item.type !== self.surveyItemType['Page'] && item.value.length > 0);
+            let result = self.answers.filter(item => item.type !== self.surveyItemType['Page']);
             self.isLoading = true;
             axios.post(`/frontend/survey/${surveySlug}/create`, {
                 answers: result
