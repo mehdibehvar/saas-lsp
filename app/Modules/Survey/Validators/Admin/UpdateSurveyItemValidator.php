@@ -1,14 +1,12 @@
 <?php
 
-namespace App\Modules\Survey\Validators;
+namespace App\Modules\Survey\Validators\Admin;
 
-use App\Modules\Survey\Enums\SurveyItemType;
-use App\Modules\Survey\Enums\SurveyStatus;
-use App\Modules\Survey\Enums\SurveyType;
 use App\Core\General\Contracts\EntityValidator;
+use App\Modules\Survey\Enums\SurveyItemType;
 use Illuminate\Validation\Rule;
 
-class CreateSurveyItemValidator extends EntityValidator
+class UpdateSurveyItemValidator extends EntityValidator
 {
     public function rules(): array
     {

@@ -1,32 +1,31 @@
 <?php
 
-namespace App\Modules\Survey\Validators;
+namespace App\Modules\Survey\Validators\Admin;
 
+use App\Core\General\Contracts\EntityValidator;
 use App\Modules\Survey\Enums\SurveyShowType;
 use App\Modules\Survey\Enums\SurveyStatus;
 use App\Modules\Survey\Enums\SurveyType;
-use App\Core\General\Contracts\EntityValidator;
 use Illuminate\Validation\Rule;
 
-class CreateSurveyValidator extends EntityValidator
+class UpdateSurveyValidator extends EntityValidator
 {
     public function rules(): array
     {
-        $validSurveysTypes = collect(SurveyType::cases())->pluck('value')->toArray();
         $validSurveysStatuses = collect(SurveyStatus::cases())->pluck('value')->toArray();
         $validSurveysShowTypes = collect(SurveyShowType::cases())->pluck('value')->toArray();
         $validators = [
             'title' => 'required|min:2',
-            'slug' => 'required|regex:/^[A-Za-z0-9.-]+$/|unique:posts,slug',
+            'slug' => ['required', 'regex:/^[A-Za-z0-9.-]+$/', Rule::unique('surveys', 'slug')->ignore($this->get('id'))],
             'content' => 'required',
             'banner' => 'nullable|string',
-            'type' => ['required', Rule::in($validSurveysTypes)],
             'status' => ['required', Rule::in($validSurveysStatuses)],
             'show_type' => ['required', Rule::in($validSurveysShowTypes)],
             'allowed_roles' => 'nullable|array',
             'starts_at' => 'required|date',
             'ends_at' => 'required|date|after_or_equal:start_date',
         ];
+
         if ($this->get('type') == SurveyType::SmartForm->value) {
             $validators['max_recommendations'] = 'required|integer|min:0|max:100';
             $validators['delay_show_candidate'] = 'required|integer|min:0|max:100';

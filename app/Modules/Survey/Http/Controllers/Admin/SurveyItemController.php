@@ -11,8 +11,8 @@ use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Entities\SurveyItem;
 use App\Modules\Survey\Entities\SurveyOption;
 use App\Modules\Survey\Enums\SurveyItemType;
-use App\Modules\Survey\Validators\CreateSurveyItemValidator;
-use App\Modules\Survey\Validators\UpdateSurveyItemValidator;
+use App\Modules\Survey\Validators\Admin\CreateSurveyItemValidator;
+use App\Modules\Survey\Validators\Admin\UpdateSurveyItemValidator;
 use Illuminate\Http\Request;
 
 class SurveyItemController extends Controller
