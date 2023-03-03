@@ -193,10 +193,16 @@ export default {
         },
         nextItem(index) {
             let self = this;
+            let surveySlug = this.$props.surveySlug;
             if (index + 1 === self.fields.items.length) return;
             let item = self.fields.items[index];
             if (this.validate(index)) {
                 self.currentIndex = index + 1;
+                axios.post(`/frontend/survey/${surveySlug}/next`, {}).then(res => {
+                    console.log(res.data);
+                }, res => {
+                    toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                });
             }
         },
         submit() {

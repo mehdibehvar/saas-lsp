@@ -3,6 +3,7 @@
 namespace App\Modules\Survey\Http\Controllers\Front;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\User\Entities\User;
 use App\Http\Controllers\Controller;
 use App\Modules\Survey\DTOs\Front\CreateSurveyAnwsersheetDTO;
 use App\Modules\Survey\Entities\Survey;
@@ -38,5 +39,19 @@ class SurveyController extends Controller
 
 
         return JsonResponse::success('پرسشنامه با موفقیت ذخیره شد', []);
+    }
+
+    public function next(Request $request, $slug)
+    {
+        $survey = Survey::active($slug)->firstOrFail();
+        //$user = auth()->user();
+        $user = User::first();
+        $answersheet = SurveyAnswersheet::updateOrCreate([
+            'survey_id' => $survey->id,
+            'user_id' => $user->id,
+        ], [
+            'answers' => [],
+            'last_answer_at' => now(),
+        ]);
     }
 }

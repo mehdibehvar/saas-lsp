@@ -15,6 +15,9 @@ class SurveyAnswersheet extends Model
     protected $guarded = ['id'];
     protected $casts = [
         'answers' => 'array',
+        'last_answer_at' => 'timestamp',
+        'starts_at' => 'timestamp',
+        'ends_at' => 'timestamp',
     ];
 
     public function getCreatedAtInPersianAttribute(): string
