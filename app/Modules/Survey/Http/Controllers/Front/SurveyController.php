@@ -22,7 +22,7 @@ class SurveyController extends Controller
             $surveyItemType = SurveyItemType::englishList();
             return front_view('pages.survey.form', get_defined_vars());
         }
-        $survey->load('itemsSortByOrd');
+        $survey->load('itemsSortByOrd.options');
         return SurveyResource::make($survey);
     }
 }

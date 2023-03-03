@@ -23,6 +23,7 @@ class SurveyItemResource extends JsonResource
             'video' => $this->video,
             'description' => $this->description,
             'payload' => $this->payload,
+            'options' => SurveyOptionResource::collection($this->whenLoaded('options')),
         ];
     }
 }

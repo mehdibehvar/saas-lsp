@@ -21,7 +21,8 @@
                         </span>
                         <p class="paragraph" v-html="item.description"></p>
                     </div>
-                    <!--Inputs-->
+                    <!--Start Inputs-->
+                    <!--TextFields-->
                     <div v-if="
 item.type === surveyItemType['ShortText']
 || item.type === surveyItemType['Email']
@@ -30,48 +31,66 @@ item.type === surveyItemType['ShortText']
 " class="input">
                         <input type="text" v-model="form[index].value">
                     </div>
+                    <!--TextFields-->
+                    <!--LongText-->
                     <div v-else-if="item.type === surveyItemType['LongText']" class="input">
                         <div class="input textarea" style="height: 200px">
                             <textarea name="" v-model="form[index].value"></textarea>
                         </div>
                     </div>
-                    <!--Inputs-->
+                    <!--LongText-->
+                    <!--MultipleChoice-->
+                    <div v-else-if="item.type === surveyItemType['MultipleChoice']">
+                        <template v-for="(option,i) in item.options">
+                            <div class="card-checked simple mb-2">
+                                <div class="header">
+                                            <span class="title"><button
+                                                class="btn-circle btn-light-primary xs pt-1 m-0 ms-2">{{
+                                                    i + 1
+                                                }}</button>{{ option.title }}</span>
+                                </div>
+                                <input class="hide" type="radio" v-model="form[index].value"
+                                       :name="'item_'+item.id" :value="option.id">
+                            </div>
+                        </template>
+                    </div>
+                    <!--MultipleChoice-->
+                    <!--DropdownList-->
+                    <div v-else-if="item.type === surveyItemType['DropdownList']">
+                        <select name="" id="" v-model="form[index].value">
+                            <option value="" disabled selected hidden>پاسخ خود را انتخاب کنید ...</option>
+                            <template v-for="(option,index) in item.options">
+                                <option :value="option.id">{{ option.title }}</option>
+                            </template>
+                        </select>
+                    </div>
+                    <!--DropdownList-->
+                    <!--Rating-->
+                    <div v-else-if="item.type === surveyItemType['Rating']">
+                        <star-rating
+                            v-model:rating="form[index].value"
+                            class="mt-3 mb-3"
+                            v-bind:max-rating="item.payload.number_of_stars"
+                            :show-rating="false"
+                            dir="ltr"
+                            :key="form[index].value"
+                            star-size="30"
+                            active-color="#F3951A"
+                            border-color="#888888"
+                            inactive-color="white"
+                            active-border-color="#F3951A"
+                            :rounded-corners="true"
+                            border-width="4"
+                        ></star-rating>
+                    </div>
+                    <!--Rating-->
+                    <!--End Inputs-->
                     <button v-if="currentIndex + 1 !== fields.items.length" @click="nextItem(index)"
                             class="btn-primary">{{ item.payload.cta_btn_text }}
                     </button>
                     <button v-else class="btn-primary">پایان و ذخیره</button>
                 </div>
             </template>
-            <!--                        <div class="content passed">
-                                        <div class="header">
-                                            <span class="title sm"><span class="text-primary">* </span>۲- میزان رضایتت از شرایط فعلی کاریت رو از ۱ تا ۱۰ چند ارزیابی می کنی؟</span>
-                                            <p class="paragraph">لطفا میزان رضایت واقعی را کاملا صادقانه وارد نمایید</p>
-                                        </div>
-                                        <div class="star-rating">
-                                            <input type="radio" id="star10" name="rate" value="10"/>
-                                            <label for="star10" title="text">۱۰</label>
-                                            <input type="radio" id="star9" name="rate" value="9"/>
-                                            <label for="star9" title="text">۹</label>
-                                            <input type="radio" id="star8" name="rate" value="8"/>
-                                            <label for="star8" title="text">۸</label>
-                                            <input type="radio" id="star7" name="rate" value="7"/>
-                                            <label for="star7" title="text">۷</label>
-                                            <input type="radio" id="star6" name="rate" value="6"/>
-                                            <label for="star6" title="text">۶</label>
-                                            <input type="radio" id="star5" name="rate" value="5"/>
-                                            <label for="star5" title="text">۵</label>
-                                            <input type="radio" id="star4" name="rate" value="4"/>
-                                            <label for="star4" title="text">۴</label>
-                                            <input type="radio" id="star3" name="rate" value="3"/>
-                                            <label for="star3" title="text">۳</label>
-                                            <input type="radio" id="star2" name="rate" value="2"/>
-                                            <label for="star2" title="text">۲</label>
-                                            <input type="radio" id="star1" name="rate" value="1"/>
-                                            <label for="star1" title="text">۱</label>
-                                        </div>
-                                        <button class="btn-primary">تایید</button>
-                                    </div>
-                                  -->
         </div>
 
 
@@ -107,6 +126,7 @@ item.type === surveyItemType['ShortText']
 <script>
 import Loading from "vue-loading-overlay";
 import 'vue-loading-overlay/dist/vue-loading.css';
+import StarRating from 'vue-star-rating'
 
 export default {
     props: {
@@ -115,6 +135,7 @@ export default {
     },
     components: {
         'v-loading': Loading,
+        StarRating,
     },
     data() {
         return {
@@ -165,38 +186,52 @@ export default {
             self.hasErrors = false;
             self.errorMessages = "";
             let item = self.form[index];
-            console.log(item);
             if (item !== undefined && item.validation_rules !== undefined) {
                 let validationRules = item.validation_rules;
-                console.log(validationRules.is_required !== undefined, validationRules.is_required, item.length);
                 if (validationRules.is_required !== undefined &&
                     validationRules.is_required &&
                     item.value.length === 0) {
                     self.errorMessages = "لطفا فرم را کامل کنید";
                     this.showError();
                     return false;
-                } else if (item.type === self.surveyItemType['Email'] && !this.validateEmail(item.value)) {
+                } else if (item.type === self.surveyItemType['Email'] && !validateEmail(item.value)) {
                     self.errorMessages = "فرمت ایمیل وارد شده اشتباه است";
                     this.showError();
                     return false;
-                } else if (item.type === self.surveyItemType['Url'] && !this.validateURL(item.value)) {
+                } else if (item.type === self.surveyItemType['Url'] && !validateURL(item.value)) {
                     self.errorMessages = "فرمت لینک وارد شده اشتباه است";
                     this.showError();
                     return false;
-                } else if (item.type === self.surveyItemType['Number'] && !this.validateNumber(item.value)) {
+                } else if (item.type === self.surveyItemType['Number'] && !validateNumber(item.value)) {
                     self.errorMessages = "مقدار وارد شده حتما باید عددی باشد";
                     this.showError();
                     return false;
-                } else if (validationRules.min !== undefined &&
-                    item.value.length < validationRules.min) {
-                    self.errorMessages = `مقدار وارد شده باید حداقل ${validationRules.min} حرف داشته باشد`;
-                    this.showError();
-                    return false;
-                } else if (validationRules.max !== undefined &&
-                    item.value.length > validationRules.max) {
-                    self.errorMessages = `مقدار وارد شده باید حداکثر ${validationRules.max} حرف داشته باشد`;
-                    this.showError();
-                    return false;
+                }
+                if (validationRules.max !== undefined) {
+                    if (item.type === self.surveyItemType['Number']) {
+                        if (parseInt(item.value) > validationRules.max) {
+                            self.errorMessages = `مقدار وارد شده باید بیشتر از ${validationRules.max} باشد`;
+                            this.showError();
+                            return false;
+                        }
+                    } else if (item.value.length > validationRules.max) {
+                        self.errorMessages = `مقدار وارد شده باید حداکثر ${validationRules.max} حرف داشته باشد`;
+                        this.showError();
+                        return false;
+                    }
+                }
+                if (validationRules.min !== undefined) {
+                    if (item.type === self.surveyItemType['Number']) {
+                        if (parseInt(item.value) < validationRules.min) {
+                            self.errorMessages = `مقدار وارد شده باید کمتر از ${validationRules.min} باشد`;
+                            this.showError();
+                            return false;
+                        }
+                    } else if (item.value.length < validationRules.min) {
+                        self.errorMessages = `مقدار وارد شده باید حداقل ${validationRules.min} حرف داشته باشد`;
+                        this.showError();
+                        return false;
+                    }
                 }
             }
             return true;
@@ -207,25 +242,6 @@ export default {
             setTimeout(function () {
                 self.hasErrors = false;
             }, 3000);
-        },
-        validateEmail(email) {
-            return String(email)
-                .toLowerCase()
-                .match(
-                    /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
-                );
-        },
-        validateNumber(string) {
-            return !/\D/.test(string);
-        },
-        validateURL(string) {
-            let url;
-            try {
-                url = new URL(string);
-            } catch (_) {
-                return false;
-            }
-            return url.protocol === "http:" || url.protocol === "https:";
         },
     },
     computed: {

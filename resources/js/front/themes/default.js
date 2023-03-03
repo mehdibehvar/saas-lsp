@@ -1,4 +1,5 @@
 import '../../bootstrap';
+import '../../validations';
 import {createApp, defineAsyncComponent} from 'vue';
 import Toast, {useToast} from "vue-toastification";
 import "vue-toastification/dist/index.css";
