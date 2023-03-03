@@ -46,12 +46,20 @@ class SurveyController extends Controller
         $survey = Survey::active($slug)->firstOrFail();
         //$user = auth()->user();
         $user = User::first();
-        $answersheet = SurveyAnswersheet::updateOrCreate([
+        $answersheet = SurveyAnswersheet::firstOrNew([
             'survey_id' => $survey->id,
             'user_id' => $user->id,
         ], [
-            'answers' => [],
             'last_answer_at' => now(),
+            'starts_at' => now(),
+            'answers' => [],
+        ]);
+        if ($answersheet->exists()) {
+            $answersheet->last_answer_at = now();
+        }
+        $answersheet->save();
+        return JsonResponse::success('اطلاعات با موفقیت ذخیره شد', [
+            'answersheet_id' => $answersheet->id,
         ]);
     }
 }
