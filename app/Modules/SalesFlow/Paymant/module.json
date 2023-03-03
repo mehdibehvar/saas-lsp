@@ -1,0 +1,11 @@
+{
+    "name": "Paymant/SalesFlow",
+    "alias": "paymant/salesflow",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "App\\Modules\\Paymant/SalesFlow\\Providers\\Paymant/SalesFlowServiceProvider"
+    ],
+    "files": []
+}

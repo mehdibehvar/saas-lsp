@@ -634,10 +634,10 @@ if (!function_exists('routes')) {
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms'])],
             ],
             "سفارش‌ها" => [
-                ["icon" => "", "title" => "سبدهای خرید", "url" => route('salesflow-basket-list')],
-                ["icon" => "", "title" => "سفارشات", "url" => route('salesflow-cart-list')],
-                ["icon" => "", "title" => "پراداخت ها", "url" => route('salesflow-payment-list')],
-                ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('salesflow-reports')],
+                ["icon" => "", "title" => "سبدهای خرید", "url" => '#'],
+                ["icon" => "", "title" => "سفارشات", "url" => '#'],
+                ["icon" => "", "title" => "پراداخت ها", "url" => '#'],
+                ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => '#'],
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'salesflow'])],
             ],
             "مالی و حسابداری" => [
