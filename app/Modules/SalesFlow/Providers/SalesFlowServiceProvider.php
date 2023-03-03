@@ -12,21 +12,13 @@ class SalesFlowServiceProvider extends ServiceProvider
 
     public function boot()
     {
-        //$this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
+        $this->loadMigrationsFrom(module_path($this->moduleName, 'Cart/Database/Migrations'));
     }
 
     public function register()
     {
-        $this->app->register(RouteServiceProvider::class);
-    }
-
-    protected function registerConfig()
-    {
-        $this->publishes([
-            module_path($this->moduleName, 'Config/config.php') => config_path($this->moduleNameLower . '.php'),
-        ], 'config');
-        $this->mergeConfigFrom(
-            module_path($this->moduleName, 'Config/config.php'), $this->moduleNameLower
-        );
+        $this->app->register(SalesFlowRouteServiceProvider::class);
+        $this->app->register(SalesFlowEventsServiceProvider::class);
+        $this->app->register(SalesFlowPoliciesServiceProvider::class);
     }
 }

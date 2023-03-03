@@ -3,8 +3,9 @@
 namespace App\Modules\SalesFlow\Providers;
 
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Route;
 
-class RouteServiceProvider extends ServiceProvider
+class SalesFlowRouteServiceProvider extends ServiceProvider
 {
     public function boot()
     {
@@ -18,7 +19,7 @@ class RouteServiceProvider extends ServiceProvider
 
     protected function mapWebRoutes()
     {
-        //Route::middleware('web')
-        //    ->group(module_path('SalesFlow', '/Routes/web.php'));
+        Route::middleware('web')
+            ->group(module_path('SalesFlow', 'Cart/Routes/web.php'));
     }
 }
