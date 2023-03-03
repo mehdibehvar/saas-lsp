@@ -1,7 +1,9 @@
 <?php
 
 use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Http\Controllers\CartController;
+use App\Modules\SalesFlow\Cart\Http\Controllers\CouponController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('app/salesflow/cart')
@@ -14,5 +16,34 @@ Route::prefix('app/salesflow/cart')
 
         Route::post('{cart}/delete', [CartController::class, 'delete'])
             ->can('delete', 'cart')
+            ->name('delete');
+    });
+
+Route::prefix('app/salesflow/coupon')
+    ->middleware('auth')
+    ->name('salesflow.coupon.')
+    ->group(function () {
+        Route::get('list', [CouponController::class, 'list'])
+            ->can('viewAny', Coupon::class)
+            ->name('list');
+
+        Route::get('add', [CouponController::class, 'add'])
+            ->can('create', Coupon::class)
+            ->name('add');
+
+        Route::post('add', [CouponController::class, 'createOrUpdate'])
+            ->can('create', Coupon::class)
+            ->name('store');
+
+        Route::get('{coupon}/edit', [CouponController::class, 'edit'])
+            ->can('update', 'coupon')
+            ->name('edit');
+
+        Route::post('{coupon}/edit', [CouponController::class, 'createOrUpdate'])
+            ->can('update', 'coupon')
+            ->name('update');
+
+        Route::post('{coupon}/delete', [CouponController::class, 'delete'])
+            ->can('delete', 'coupon')
             ->name('delete');
     });

@@ -30,6 +30,15 @@ class CartFilter extends EntityFilter
         return $this;
     }
 
+    public function user($userId)
+    {
+        $this->query->when($userId, function (Builder $query) use ($userId) {
+            $query->where('user_id', '=', $userId);
+        });
+
+        return $this;
+    }
+
     public function status($status): static
     {
         $this->query->when($status, function (Builder $query) use ($status) {

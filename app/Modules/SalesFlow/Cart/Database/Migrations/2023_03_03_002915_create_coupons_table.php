@@ -30,7 +30,7 @@ return new class extends Migration{
             $table->unsignedInteger('capacity');
             $table->unsignedInteger('available_count');
             $table->unsignedInteger('min_cart_price')->nullable();
-            $table->boolean('is_grouped')->default(0);
+            $table->boolean('is_grouped')->default(0)->index();
 
             $table->json('applicable_entities')->nullable()
                 ->comment('[12:"product",35:"product_item"]');

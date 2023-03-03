@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Modules\SalesFlow\Cart\Http\Controllers;
+
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Facades\UserService;
+use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Http\Filters\CouponFilter;
+use App\Modules\SalesFlow\Cart\Validators\CouponValidator;
+use Illuminate\Http\Request;
+
+class CouponController
+{
+    public function list(Request $request)
+    {
+        $paginatePerPage = $request->get('p') ?? config('pagination.default_per_page');
+        $coupons = (new CouponFilter)
+            ->search($request->get('s'))
+            ->type($request->get('type'))
+            ->latest()
+            ->paginate($paginatePerPage);
+
+        return WebResponse::appView('module.salesflow.coupon.list', compact('coupons'));
+    }
+
+    public function add()
+    {
+        return WebResponse::appView('module.salesflow.coupon.form');
+    }
+
+    public function createOrUpdate(Request $request, Coupon $coupon)
+    {
+        $validator = CouponValidator::validateOrFail($request->all());
+        $user = UserService::user();
+        $data = $validator->only([
+                                     'label', 'type', 'value', 'capacity',
+                                     'is_grouped', 'expires_at', 'user_id',
+                                     'available_count', 'min_cart_price',
+                                     'applicable_entities', 'must_have_entities',
+                                 ]);
+
+        $coupon->creator_id = $user->id;
+        $coupon->user_id = $data['user_id'];
+        $coupon->label = $data['label'];
+        $coupon->type = $data['type'];
+        $coupon->value = $data['value'];
+        $coupon->capacity = $data['capacity'];
+        $coupon->available_count = $data['available_count'];
+        $coupon->min_cart_price = $data['min_cart_price'];
+        $coupon->expires_at = $data['expires_at'];
+        $coupon->is_grouped = $data['is_grouped'];
+        $coupon->applicable_entities = $data['applicable_entities'] ?? null;
+        $coupon->must_have_entities = $data['must_have_entities'] ?? null;
+        $coupon->save();
+
+        return JsonResponse::success('کوپن با موفقیت ذخیره شد.');
+    }
+
+    public function edit(Coupon $coupon)
+    {
+        return WebResponse::appView('module.salesflow.coupon.form', compact('coupon'));
+    }
+
+    public function delete(Coupon $coupon)
+    {
+        $coupon->delete();
+
+        return JsonResponse::success('کوپن با موفقیت حذف شد.');
+    }
+}

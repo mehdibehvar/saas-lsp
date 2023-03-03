@@ -15,6 +15,7 @@ class CartController
         $paginatePerPage = $request->get('p') ?? config('pagination.default_per_page');
         $carts = (new CartFilter)
             ->search($request->get('s'))
+            ->user($request->get('user'))
             ->status($request->get('status'))
             ->latest()
             ->paginate($paginatePerPage);

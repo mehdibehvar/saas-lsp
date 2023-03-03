@@ -19,8 +19,8 @@ use Illuminate\Support\Str;
  * @property CouponType $type
  * @property int $value
  * @property int $capacity
- * @property array $available_count
- * @property array $min_cart_price
+ * @property int $available_count
+ * @property int $min_cart_price
  *
  * @property json $applicable_entities
  * @property json $must_have_entities
