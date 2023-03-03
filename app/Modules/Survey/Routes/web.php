@@ -3,6 +3,7 @@
 use App\Modules\Survey\Http\Controllers\Admin\CandidateController;
 use App\Modules\Survey\Http\Controllers\Admin\SurveyController;
 use App\Modules\Survey\Http\Controllers\Admin\SurveyItemController;
+use App\Modules\Survey\Http\Controllers\Admin\SurveyAnswersheetController;
 use App\Modules\Survey\Http\Controllers\Front\SurveyController as FrontSurveyController;
 use Illuminate\Support\Facades\Route;
 
@@ -39,9 +40,7 @@ Route::prefix('survey/item')->group(function () {
 
 
 Route::prefix('survey/answers')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.survey.answers.list');
-    })->name('survey-answers-list');
+    Route::get('list', [SurveyAnswersheetController::class, 'list'])->name('survey-answers-list');
     Route::get('answer-sheet/{id}', function () {
         return app_view('module.survey.answers.answer-sheet');
     })->name('survey-answers-answer-sheet');

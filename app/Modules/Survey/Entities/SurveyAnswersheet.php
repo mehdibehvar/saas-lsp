@@ -2,6 +2,7 @@
 
 namespace App\Modules\Survey\Entities;
 
+use App\Core\General\Utilities\DateTime;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,6 +16,11 @@ class SurveyAnswersheet extends Model
     protected $casts = [
         'answers' => 'array',
     ];
+
+    public function getCreatedAtInPersianAttribute(): string
+    {
+        return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
+    }
 
     public function survey(): BelongsTo
     {
