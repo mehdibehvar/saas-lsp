@@ -40,10 +40,8 @@ Route::prefix('survey/item')->group(function () {
 
 
 Route::prefix('survey/answers')->group(function () {
-    Route::get('list', [SurveyAnswersheetController::class, 'list'])->name('survey-answers-list');
-    Route::get('answer-sheet/{id}', function () {
-        return app_view('module.survey.answers.answer-sheet');
-    })->name('survey-answers-answer-sheet');
+    Route::get('list', [SurveyAnswersheetController::class, 'list'])->name('survey.answers.list');
+    Route::get('{id}/show', [SurveyAnswersheetController::class, 'show'])->name('survey.answers.show');
 });
 
 /*Route::prefix('survey')->group(function () {

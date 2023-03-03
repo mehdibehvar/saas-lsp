@@ -48,6 +48,12 @@ class SurveyAnswersheetController extends Controller
 
     }
 
+    public function show($id)
+    {
+       $answersheet =  SurveyAnswersheet::findOrFail($id);
+       return WebResponse::appView('module.survey.answers.answer-sheet', get_defined_vars());
+    }
+
 
     public function delete(SurveyAnswersheet $answersheet)
     {

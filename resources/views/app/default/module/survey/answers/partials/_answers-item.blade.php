@@ -21,6 +21,6 @@
             @endif
         </div>
 
-        <a target="_blank" href="{{ route('survey-answers-answer-sheet', $answersheet->id) }}" class="row-icon btn-circle sm si-info" title="نمایش فرم"></a>
+        <a target="_blank" href="{{ route('survey.answers.show', $answersheet->id) }}" class="row-icon btn-circle sm si-info" title="نمایش فرم"></a>
     </div>
 </div>
