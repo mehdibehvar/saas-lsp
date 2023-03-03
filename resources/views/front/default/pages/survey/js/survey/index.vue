@@ -64,6 +64,20 @@ item.type === surveyItemType['ShortText']
                         </select>
                     </div>
                     <!--DropdownList-->
+                    <!--Upload-->
+                    <div v-else-if="item.type === surveyItemType['File']">
+                        <FileUpload name="demo[]" url="https://www.primefaces.org/upload.php"
+                                    @upload="onAdvancedUpload($event)" :multiple="false" accept="image/*"
+                                    chooseLabel="انتخاب"
+                                    uploadLabel="آپلود"
+                                    cancelLabel="لغو"
+                                    :maxFileSize="1000000">
+                            <template #empty>
+                                <p>لطفا فایل خود را اینجا رها کنید</p>
+                            </template>
+                        </FileUpload>
+                    </div>
+                    <!--Upload-->
                     <!--Rating-->
                     <div v-else-if="item.type === surveyItemType['Rating']">
                         <star-rating
@@ -87,7 +101,7 @@ item.type === surveyItemType['ShortText']
                     <button v-if="currentIndex + 1 !== fields.items.length" @click="nextItem(index)"
                             class="btn-primary">{{ item.payload.cta_btn_text }}
                     </button>
-                    <button v-else class="btn-primary">پایان و ذخیره</button>
+                    <button v-else @click="submit()" class="btn-primary">پایان و ذخیره</button>
                 </div>
             </template>
         </div>
@@ -126,6 +140,7 @@ item.type === surveyItemType['ShortText']
 import Loading from "vue-loading-overlay";
 import 'vue-loading-overlay/dist/vue-loading.css';
 import StarRating from 'vue-star-rating'
+import FileUpload from 'primevue/fileupload';
 
 export default {
     props: {
@@ -135,6 +150,7 @@ export default {
     components: {
         'v-loading': Loading,
         StarRating,
+        FileUpload,
     },
     data() {
         return {
@@ -158,12 +174,15 @@ export default {
             Object.entries(self.fields.items).map(([key, val], index) => {
                 self.form[index] = {
                     id: val.id,
+                    title : val.title,
                     type: val.type,
+                    score: val.score,
                     value: '',
                     validation_rules: val.validation_rules,
                 }
             });
         }, res => {
+            self.isLoading = false;
             toast.error(res.response.data.message ?? 'خطایی رخ داده است');
         });
     },
@@ -180,11 +199,25 @@ export default {
                 self.currentIndex = index + 1;
             }
         },
+        submit() {
+            let self = this;
+            let surveySlug = this.$props.surveySlug;
+            let result = self.form.filter(item => item.type !== self.surveyItemType['Page']);
+            self.isLoading = true;
+            axios.post(`/frontend/survey/${surveySlug}/create`, {...self.form}).then(res => {
+                self.isLoading = false;
+                console.log(res.data);
+            }, res => {
+                self.isLoading = false;
+                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+            });
+        },
         validate(index) {
             let self = this;
             self.hasErrors = false;
             self.errorMessages = "";
             let item = self.form[index];
+            console.log(item);
             if (item !== undefined && item.validation_rules !== undefined) {
                 let validationRules = item.validation_rules;
                 if (validationRules.is_required !== undefined &&

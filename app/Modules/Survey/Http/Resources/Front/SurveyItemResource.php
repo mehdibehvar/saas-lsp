@@ -21,6 +21,7 @@ class SurveyItemResource extends JsonResource
             'type' => $this->type,
             'validation_rules' => $this->validation_rules,
             'video' => $this->video,
+            'score' => $this->score,
             'description' => $this->description,
             'payload' => $this->payload,
             'options' => SurveyOptionResource::collection($this->whenLoaded('options')),

@@ -38,7 +38,6 @@ Route::prefix('survey/item')->group(function () {
 });
 
 
-
 Route::prefix('survey/answers')->group(function () {
     Route::get('list', function () {
         return app_view('module.survey.answers.list');
@@ -48,15 +47,18 @@ Route::prefix('survey/answers')->group(function () {
     })->name('survey-answers-answer-sheet');
 });
 
-Route::prefix('survey')->group(function () {
+/*Route::prefix('survey')->group(function () {
     Route::get('reports', function () {
         return app_view('module.survey.reports');
     })->name('survey-reports');
     Route::get('setting', function () {
         return app_view('module.survey.setting');
     })->name('survey-setting');
-});
+});*/
 
 
 //Front Routes
-Route::get('frontend/survey/{slug}', [FrontSurveyController::class, 'index'])->name('front.survey.form');
+Route::prefix('frontend')->group(function () {
+    Route::get('/survey/{slug}', [FrontSurveyController::class, 'index'])->name('front.survey.form');
+    Route::post('/survey/{slug}/create', [FrontSurveyController::class, 'create'])->name('front.survey.create');
+});

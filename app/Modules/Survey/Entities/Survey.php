@@ -3,6 +3,8 @@
 namespace App\Modules\Survey\Entities;
 
 use App\Modules\Survey\Enums\SurveyItemType;
+use App\Modules\Survey\Enums\SurveyStatus;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -45,6 +47,23 @@ class Survey extends Model
             //->where('type', SurveyItemType::MultipleChoice->value)
             //->orWhere('type', SurveyItemType::DropdownList->value)
             ->orderByRaw('-ord DESC')->with('options');
+    }
+
+    /**
+     * Scope a query to only include users of a given type.
+     *
+     * @param Builder $query
+     * @param string $slug
+     * @return Builder
+     */
+    public function scopeActive($query, $slug)
+    {
+        return $query
+            ->whereSlug($slug)
+            ->whereStatus(SurveyStatus::Published->value)
+            ->where('starts_at', '<=', now())
+            ->where('ends_at', '>=', now());
+
     }
 
     public function answersheets(): HasMany

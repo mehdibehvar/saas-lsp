@@ -21,6 +21,7 @@ return new class extends Migration {
             $table->json('answers');
             // Just for surveys type
             $table->json('candidate_scores')->nullable();
+            // Just for quiz type
             $table->integer('max_score')->nullable();
             // Just for quiz type
             $table->integer('score')->nullable();

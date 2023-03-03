@@ -13,16 +13,19 @@ class SurveyController extends Controller
 {
     public function index(Request $request, $slug)
     {
-        $survey = Survey::whereSlug($slug)
-            ->whereStatus(SurveyStatus::Published->value)
-            ->where('starts_at', '<=', now())
-            ->where('ends_at', '>=', now())
-            ->firstOrFail();
+        $survey = Survey::active($slug)->firstOrFail();
         if (!$request->ajax()) {
             $surveyItemType = SurveyItemType::englishList();
             return front_view('pages.survey.form', get_defined_vars());
         }
         $survey->load('itemsSortByOrd.options');
         return SurveyResource::make($survey);
+    }
+
+    public function create(Request $request, $slug)
+    {
+        $survey = Survey::active($slug)->firstOrFail();
+        return $request->all();
+
     }
 }
