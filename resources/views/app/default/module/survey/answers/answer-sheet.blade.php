@@ -6,23 +6,20 @@
             <div class="header p-0 card-info sticky-header">
                 <div class="item active">
                     <div class="text">
-                        <span class="title">{{ 'پاسخنامه '.FAKER('full_name').' برای '.FAKER('quiz') }}</span>
+                        <span
+                            class="title">{{ 'پاسخنامه '.$answersheet->user->display_name.' برای '.\App\Modules\Survey\Enums\SurveyType::tryFrom($answersheet->survey->type)->toPersian() ." ". $answersheet->survey->title}}</span>
                     </div>
                 </div>
             </div>
             <div class="content padding-x">
-                <h3 class="question fw-700 fs-20 mt-4 mb-3 pt-3">
-                    {{ PERSIAN_NUMBER(1).') '. 'نام شما' }}
-                </h3>
-                <span>{{ FAKER('full_name') }}</span>
-                <h3 class="question fw-700 fs-20 mt-4 mb-3 pt-3">
-                    {{ PERSIAN_NUMBER(2).') '. 'در مورد خودت بیشتر بنویس' }}
-                </h3>
-                <p class="t-text">{!! FAKER('comment') !!}</p>
-                <h3 class="question fw-700 fs-20 mt-4 mb-3 pt-3">
-                    {{ PERSIAN_NUMBER(3).') '. 'به چه حوزه‌ای علاقه مندی ؟' }}
-                </h3>
-                <div class="d-flex flex-column gap-2">
+                @forelse($answersheet->answers as $answer)
+                    <h3 class="question fw-700 fs-20 mt-4 mb-3 pt-3">
+                        {{$loop->iteration . ") ".$answer['title']}} {{$answersheet->survey->type == \App\Modules\Survey\Enums\SurveyType::Quiz->value ? "- نمره : ".$answer['score']:""}}
+                    </h3>
+                    <p class="t-text">{!! $answer['value'] !!}</p>
+                @empty
+                @endforelse
+<!--                <div class="d-flex flex-column gap-2">
                     <label>
                         <input type="radio"> فرانت‌اند
                     </label>
@@ -32,7 +29,7 @@
                     <label>
                         <input type="radio"> طراحی رابط کاربری
                     </label>
-                </div>
+                </div>-->
             </div>
         </section>
         <section class="sm parent">
@@ -72,8 +69,12 @@
                     <div class="list hoverable-list p-xs inline t-sm" style="max-height: 250px;">
                         @for($i=0;$i<=rand(3,6);$i++)
                             <label>
-                                <span class="d-flex align-items-center gap-2 truncate {{ $i<=2 ? 'text-primary fw-600' : 'text-secondary-50' }}"><i class="{{FAKER('course_icon')}}"></i>{{ FAKER('course') }}</span>
-                                <small class="info gap-1 {{ $i<=2 ? 'text-primary' : 'text-secondary-50' }}"><span class="position-relative top-pos-2">{{ PERSIAN_NUMBER(rand(40,200)) }}</span><i class="si-star"></i></small>
+                                <span
+                                    class="d-flex align-items-center gap-2 truncate {{ $i<=2 ? 'text-primary fw-600' : 'text-secondary-50' }}"><i
+                                        class="{{FAKER('course_icon')}}"></i>{{ FAKER('course') }}</span>
+                                <small class="info gap-1 {{ $i<=2 ? 'text-primary' : 'text-secondary-50' }}"><span
+                                        class="position-relative top-pos-2">{{ PERSIAN_NUMBER(rand(40,200)) }}</span><i
+                                        class="si-star"></i></small>
                             </label>
                         @endfor
                     </div>

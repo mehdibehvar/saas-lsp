@@ -51,6 +51,7 @@ class SurveyAnswersheetController extends Controller
     public function show($id)
     {
        $answersheet =  SurveyAnswersheet::findOrFail($id);
+       $answersheet->load(['user','survey']);
        return WebResponse::appView('module.survey.answers.answer-sheet', get_defined_vars());
     }
 
