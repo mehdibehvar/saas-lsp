@@ -6,12 +6,14 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use App\Http\Controllers\Controller;
 use App\Modules\Survey\DTOs\Front\CreateSurveyAnwsersheetDTO;
+use App\Modules\Survey\DTOs\Front\UpdateSurveyAnwsersheetDTO;
 use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Entities\SurveyAnswersheet;
 use App\Modules\Survey\Enums\SurveyItemType;
 use App\Modules\Survey\Enums\SurveyStatus;
 use App\Modules\Survey\Http\Resources\Front\SurveyResource;
 use App\Modules\Survey\Validators\Front\CreateSurveyAnswersheetValidator;
+use App\Modules\Survey\Validators\Front\UpdateSurveyAnswersheetValidator;
 use Illuminate\Http\Request;
 
 class SurveyController extends Controller
@@ -27,16 +29,14 @@ class SurveyController extends Controller
         return SurveyResource::make($survey);
     }
 
-    public function create(Request $request, $slug)
+    public function update(Request $request, $slug)
     {
         $survey = Survey::active($slug)->firstOrFail();
 
-        $answerSheetValidator = CreateSurveyAnswersheetValidator::validateOrFail($request->all());
-        $createAnswersheetDTO = CreateSurveyAnwsersheetDTO::fromRequest($answerSheetValidator->validated());
-
-        $surveyAnwsersheetItem = new SurveyAnswersheet($createAnswersheetDTO->getCreationData());
-        $survey->answersheets()->save($surveyAnwsersheetItem);
-
+        $answersheetValidator = UpdateSurveyAnswersheetValidator::validateOrFail($request->all());
+        $updateAnswersheetDTO = UpdateSurveyAnwsersheetDTO::fromRequest($answersheetValidator->validated());
+        $answersheetItem = SurveyAnswersheet::find($answersheetValidator->get('answersheet_id'));
+        $answersheetItem->update($updateAnswersheetDTO->getUpdateData());
 
         return JsonResponse::success('پرسشنامه با موفقیت ذخیره شد', []);
     }

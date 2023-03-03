@@ -58,5 +58,5 @@ Route::prefix('survey/answers')->group(function () {
 Route::prefix('frontend')->group(function () {
     Route::get('/survey/{slug}', [FrontSurveyController::class, 'index'])->name('front.survey.form');
     Route::post('/survey/{slug}/next', [FrontSurveyController::class, 'next'])->name('front.survey.next');
-    Route::post('/survey/{slug}/create', [FrontSurveyController::class, 'create'])->name('front.survey.create');
+    Route::post('/survey/{slug}/update', [FrontSurveyController::class, 'update'])->name('front.survey.update');
 });

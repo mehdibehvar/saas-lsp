@@ -162,6 +162,7 @@ export default {
                 items: [],
             },
             answers: [],
+            answersheet_id: null,
         }
     },
     mounted() {
@@ -199,7 +200,9 @@ export default {
             if (this.validate(index)) {
                 self.currentIndex = index + 1;
                 axios.post(`/frontend/survey/${surveySlug}/next`, {}).then(res => {
-                    console.log(res.data);
+                    self.answersheet_id = res.data.data.answersheet_id;
+                    console.log(res.data.data);
+                    console.log(self.answersheet_id);
                 }, res => {
                     toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                 });
@@ -210,11 +213,12 @@ export default {
             let surveySlug = this.$props.surveySlug;
             let result = self.answers.filter(item => item.type !== self.surveyItemType['Page']);
             self.isLoading = true;
-            axios.post(`/frontend/survey/${surveySlug}/create`, {
+            axios.post(`/frontend/survey/${surveySlug}/update`, {
+                answersheet_id: self.answersheet_id,
                 answers: result
             }).then(res => {
                 self.isLoading = false;
-                console.log(res.data);
+                toast.success(res.data.message);
             }, res => {
                 self.isLoading = false;
                 if (res.response.data.status === 422) {
