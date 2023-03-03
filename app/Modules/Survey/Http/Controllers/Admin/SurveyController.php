@@ -29,7 +29,7 @@ class SurveyController extends Controller
         $surveys = (new SurveyFilter)
             ->select(['id', 'title', 'slug', 'type', 'status', 'created_at'])
             ->search($request->get('s'))
-            ->withCount('items')
+            ->withCount(['items', 'answersheets'])
             ->latest()
             ->paginate();
         return WebResponse::appView('module.survey.list.list', get_defined_vars());

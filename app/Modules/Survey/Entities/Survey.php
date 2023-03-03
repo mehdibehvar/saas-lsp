@@ -44,8 +44,9 @@ class Survey extends Model
     public function itemsByCandidate(): HasMany
     {
         return $this->hasMany(SurveyItem::class)
-            //->where('type', SurveyItemType::MultipleChoice->value)
-            //->orWhere('type', SurveyItemType::DropdownList->value)
+            ->where(function ($query){
+                return $query->where('type',SurveyItemType::DropdownList->value)->orWhere('type',SurveyItemType::MultipleChoice->value);
+            })
             ->orderByRaw('-ord DESC')->with('options');
     }
 

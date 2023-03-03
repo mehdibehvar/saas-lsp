@@ -8,8 +8,8 @@
                 <span class="title">{{$survey->title}}</span>
             </div>
             <div class="separator"></div>
-            <div class="list-col sm">
-                <span class="title">{{$survey->items_count}} سوال </span>
+            <div class="list-col md">
+                <span class="title">{{$survey->items_count}} سوال | {{$survey->answersheets_count}} پاسخنامه </span>
             </div>
         </div>
         @if($survey->type == \App\Modules\Survey\Enums\SurveyType::Quiz->value)
