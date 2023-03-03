@@ -204,7 +204,7 @@ export default {
             let surveySlug = this.$props.surveySlug;
             let result = self.form.filter(item => item.type !== self.surveyItemType['Page']);
             self.isLoading = true;
-            axios.post(`/frontend/survey/${surveySlug}/create`, {...self.form}).then(res => {
+            axios.post(`/frontend/survey/${surveySlug}/create`, {...result}).then(res => {
                 self.isLoading = false;
                 console.log(res.data);
             }, res => {

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Survey\DTOs;
+namespace App\Modules\Survey\DTOs\Admin;
 
 class CreateSurveyItemDTO
 {

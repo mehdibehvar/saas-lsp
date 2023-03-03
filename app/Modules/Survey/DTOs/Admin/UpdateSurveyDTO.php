@@ -1,17 +1,15 @@
 <?php
 
-namespace App\Modules\Survey\DTOs;
+namespace App\Modules\Survey\DTOs\Admin;
 
 use App\Modules\Survey\Enums\SurveyShowType;
 use App\Modules\Survey\Enums\SurveyStatus;
-use App\Modules\Survey\Enums\SurveyType;
 use Illuminate\Support\Carbon;
 
-class CreateSurveyDTO
+class UpdateSurveyDTO
 {
     private string $title;
     private string $slug;
-    private int $type;
     private int $status;
     private int $show_type;
     private string $content;
@@ -27,31 +25,29 @@ class CreateSurveyDTO
 
     public static function fromRequest(array $data): self
     {
-        $createSurveyDTO = new self();
-        $createSurveyDTO->title = $data['title'];
-        $createSurveyDTO->slug = $data['slug'];
-        $createSurveyDTO->type = SurveyType::tryFrom($data['type'])->toInt() ?? null;
-        $createSurveyDTO->status = SurveyStatus::tryFrom($data['status'])->value ?? null;
-        $createSurveyDTO->show_type = SurveyShowType::tryFrom($data['show_type'])->value ?? null;
-        $createSurveyDTO->content = $data['content'];
-        $createSurveyDTO->banner = $data['banner'];
-        $createSurveyDTO->allowed_roles = $data['allowed_roles'] ?? null;
-        $createSurveyDTO->candidates = $data['candidates'] ?? null;
-        $createSurveyDTO->max_recommendations = $data['max_recommendations'] ?? null;
-        $createSurveyDTO->max_answer_time = $data['max_answer_time'] ?? null;
-        $createSurveyDTO->delay_show_candidate = $data['delay_show_candidate'] ?? null;
-        $createSurveyDTO->quiz_success_percent = $data['quiz_success_percent'] ?? null;
-        $createSurveyDTO->starts_at = Carbon::parse($data['starts_at']);
-        $createSurveyDTO->ends_at = Carbon::parse($data['ends_at']);
-        return $createSurveyDTO;
+        $updateSurveyDTO = new self();
+        $updateSurveyDTO->title = $data['title'];
+        $updateSurveyDTO->slug = $data['slug'];
+        $updateSurveyDTO->status = SurveyStatus::tryFrom($data['status'])->value ?? null;
+        $updateSurveyDTO->show_type = SurveyShowType::tryFrom($data['show_type'])->value ?? null;
+        $updateSurveyDTO->content = $data['content'];
+        $updateSurveyDTO->banner = $data['banner'];
+        $updateSurveyDTO->allowed_roles = $data['allowed_roles'] ?? null;
+        $updateSurveyDTO->candidates = $data['candidates'] ?? null;
+        $updateSurveyDTO->max_recommendations = $data['max_recommendations'] ?? null;
+        $updateSurveyDTO->max_answer_time = $data['max_answer_time'] ?? null;
+        $updateSurveyDTO->delay_show_candidate = $data['delay_show_candidate'] ?? null;
+        $updateSurveyDTO->quiz_success_percent = $data['quiz_success_percent'] ?? null;
+        $updateSurveyDTO->starts_at = Carbon::parse($data['starts_at']);
+        $updateSurveyDTO->ends_at = Carbon::parse($data['ends_at']);
+        return $updateSurveyDTO;
     }
 
-    public function getCreationData(): array
+    public function getUpdateData(): array
     {
         return [
             'title' => $this->getTitle(),
             'slug' => $this->getSlug(),
-            'type' => $this->getType(),
             'content' => $this->getContent(),
             'banner' => $this->getBanner(),
             'status' => $this->getStatus(),
@@ -85,14 +81,6 @@ class CreateSurveyDTO
     /**
      * @return int
      */
-    public function getType(): int
-    {
-        return $this->type;
-    }
-
-    /**
-     * @return int
-     */
     public function getStatus(): int
     {
         return $this->status;
@@ -105,6 +93,7 @@ class CreateSurveyDTO
     {
         return $this->show_type;
     }
+
 
     /**
      * @return string
