@@ -12,6 +12,9 @@ class SurveyAnswersheet extends Model
     use HasFactory;
 
     protected $guarded = ['id'];
+    protected $casts = [
+        'answers' => 'array',
+    ];
 
     public function survey(): BelongsTo
     {

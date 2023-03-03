@@ -12,11 +12,11 @@ class CreateSurveyAnswersheetValidator extends EntityValidator
     {
         $validSurveysTypes = collect(SurveyItemType::cases())->pluck('value')->toArray();
         return [
-            'id' => 'required|exists:survey_items,id',
-            'title' => 'required|string',
-            'type' => ['required', Rule::in($validSurveysTypes)],
-            'score' => 'required|integer',
-            'value' => 'required',
+            'answers.*.id' => 'required|exists:survey_items,id',
+            'answers.*.title' => 'required|string',
+            'answers.*.type' => ['required', Rule::in($validSurveysTypes)],
+            'answers.*.score'=> 'required|numeric',
+            'answers.*.value' => 'required',
         ];
     }
 }

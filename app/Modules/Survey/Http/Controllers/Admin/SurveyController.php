@@ -4,8 +4,8 @@ namespace App\Modules\Survey\Http\Controllers\Admin;
 
 use App\Core\Access\Facades\AccessService;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Modules\Survey\DTOs\CreateSurveyDTO;
-use App\Modules\Survey\DTOs\UpdateSurveyDTO;
+use App\Modules\Survey\DTOs\Admin\CreateSurveyDTO;
+use App\Modules\Survey\DTOs\Admin\UpdateSurveyDTO;
 use App\Modules\Survey\Entities\Candidate;
 use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Entities\SurveyItem;

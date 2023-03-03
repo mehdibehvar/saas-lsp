@@ -4,9 +4,9 @@ namespace App\Modules\Survey\Http\Controllers\Admin;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Http\Controllers\Controller;
-use App\Modules\Survey\DTOs\CreateSurveyItemDTO;
-use App\Modules\Survey\DTOs\UpdateSurveyItemDTO;
-use App\Modules\Survey\DTOs\UpdateSurveyOptionDTO;
+use App\Modules\Survey\DTOs\Admin\CreateSurveyItemDTO;
+use App\Modules\Survey\DTOs\Admin\UpdateSurveyItemDTO;
+use App\Modules\Survey\DTOs\Admin\UpdateSurveyOptionDTO;
 use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Entities\SurveyItem;
 use App\Modules\Survey\Entities\SurveyOption;

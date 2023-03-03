@@ -28,13 +28,13 @@ item.type === surveyItemType['ShortText']
 || item.type === surveyItemType['Email']
 || item.type === surveyItemType['Number']
 || item.type === surveyItemType['Url']" class="input">
-                        <input type="text" v-model="form[index].value">
+                        <input type="text" v-model="answers[index].value">
                     </div>
                     <!--TextFields-->
                     <!--LongText-->
                     <div v-else-if="item.type === surveyItemType['LongText']" class="input">
                         <div class="input textarea" style="height: 200px">
-                            <textarea name="" v-model="form[index].value"></textarea>
+                            <textarea name="" v-model="answers[index].value"></textarea>
                         </div>
                     </div>
                     <!--LongText-->
@@ -48,7 +48,7 @@ item.type === surveyItemType['ShortText']
                                                     i + 1
                                                 }}</button>{{ option.title }}</span>
                                 </div>
-                                <input class="hide" type="radio" v-model="form[index].value"
+                                <input class="hide" type="radio" v-model="answers[index].value"
                                        :name="'item_'+item.id" :value="option.id">
                             </div>
                         </template>
@@ -56,7 +56,7 @@ item.type === surveyItemType['ShortText']
                     <!--MultipleChoice-->
                     <!--DropdownList-->
                     <div v-else-if="item.type === surveyItemType['DropdownList']">
-                        <select name="" id="" v-model="form[index].value">
+                        <select name="" id="" v-model="answers[index].value">
                             <option value="" disabled selected hidden>پاسخ خود را انتخاب کنید ...</option>
                             <template v-for="(option,index) in item.options">
                                 <option :value="option.id">{{ option.title }}</option>
@@ -81,12 +81,12 @@ item.type === surveyItemType['ShortText']
                     <!--Rating-->
                     <div v-else-if="item.type === surveyItemType['Rating']">
                         <star-rating
-                            v-model:rating="form[index].value"
+                            v-model:rating="answers[index].value"
                             class="mt-3 mb-3"
                             v-bind:max-rating="item.payload.number_of_stars"
                             :show-rating="false"
                             dir="ltr"
-                            :key="form[index].value"
+                            :key="answers[index].value"
                             star-size="30"
                             active-color="#F3951A"
                             border-color="#888888"
@@ -161,7 +161,7 @@ export default {
             fields: {
                 items: [],
             },
-            form: [],
+            answers: [],
         }
     },
     mounted() {
@@ -172,9 +172,9 @@ export default {
             self.isLoading = false;
             self.fields = res.data.data;
             Object.entries(self.fields.items).map(([key, val], index) => {
-                self.form[index] = {
+                self.answers[index] = {
                     id: val.id,
-                    title : val.title,
+                    title: val.title,
                     type: val.type,
                     score: val.score,
                     value: '',
@@ -202,22 +202,30 @@ export default {
         submit() {
             let self = this;
             let surveySlug = this.$props.surveySlug;
-            let result = self.form.filter(item => item.type !== self.surveyItemType['Page']);
+            let result = self.answers.filter(item => item.type !== self.surveyItemType['Page'] && item.value.length > 0);
             self.isLoading = true;
-            axios.post(`/frontend/survey/${surveySlug}/create`, {...result}).then(res => {
+            axios.post(`/frontend/survey/${surveySlug}/create`, {
+                answers: result
+            }).then(res => {
                 self.isLoading = false;
                 console.log(res.data);
             }, res => {
                 self.isLoading = false;
-                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                if (res.response.data.status === 422) {
+                    let messages = res.response.data.message;
+                    for (const index in messages) {
+                        toast.error(messages[index][0]);
+                    }
+                } else {
+                    toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                }
             });
         },
         validate(index) {
             let self = this;
             self.hasErrors = false;
             self.errorMessages = "";
-            let item = self.form[index];
-            console.log(item);
+            let item = self.answers[index];
             if (item !== undefined && item.validation_rules !== undefined) {
                 let validationRules = item.validation_rules;
                 if (validationRules.is_required !== undefined &&
