@@ -27,8 +27,7 @@
 item.type === surveyItemType['ShortText']
 || item.type === surveyItemType['Email']
 || item.type === surveyItemType['Number']
-|| item.type === surveyItemType['Url']
-" class="input">
+|| item.type === surveyItemType['Url']" class="input">
                         <input type="text" v-model="form[index].value">
                     </div>
                     <!--TextFields-->
