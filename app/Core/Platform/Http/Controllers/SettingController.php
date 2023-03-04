@@ -27,7 +27,7 @@ class SettingController extends Controller
         return WebResponse::appView('module.core.platform.setting.list', compact('settings', 'modules'));
     }
 
-    public function manage()
+    public function management()
     {
         $modules = Platform::all();
         $settings = json_encode(Setting::all());

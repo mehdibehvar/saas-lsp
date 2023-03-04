@@ -1,9 +1,15 @@
 <div class="list-row type-text post approved hover-action">
     <div class="content">
         <div class="list-col">
-            <a href="{{ is_null($module->route_name) ?: route($module->route_name) }}"
+            <a href="{{ empty($module->route_name) ?: route($module?->route_name) }}"
                class="title sm fw-600 text-primary-dark"
-               title="{{ $module->name_en }}">{{ $module->name_fa }}</a>
+               title="{{ $module->name_en }}">
+                @if(!empty($module->icon_class))
+                    <i class="icon {{$module->icon_class}}"></i>
+                @else
+                    <span class="text-danger">بدون آیکون</span>
+                @endif
+                {{ empty($module->name_fa) ? 'بدون نام فارسی' : $module->name_fa }}</a>
             <div class="options ha-show">
                 <a href="{{ route('platform.module.edit', $module->id) }}">ویرایش</a>
                 <a class="text-secondary" data-jsc="ajax-request" data-after-success="refresh"
@@ -25,7 +31,7 @@
         </div>
         <div class="list-col sm ltr">
             <span class="subtitle text-secondary">
-                {{ is_null($module->parent_id) ? 'ماژول اصلی':  'ساب ماژول' }}
+                {{ \App\Core\Platform\Enums\PlatformType::tryFrom($module->type)->toPersian() }}
             </span>
         </div>
         <div class="list-col xs ltr">

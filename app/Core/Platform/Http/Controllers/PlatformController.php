@@ -4,22 +4,24 @@ namespace App\Core\Platform\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Platform\Enums\PlatformType;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Core\Platform\Entities\Platform;
 use Illuminate\Support\Facades\Route;
 use Symfony\Component\HttpFoundation\Response;
 
-class ModuleController extends Controller
+class PlatformController extends Controller
 {
-    public function manage()
+    public function management()
     {
         $modules = Platform::all();
         $routes = Route::getRoutes()->getRoutesByName();
+        $platformTypes = PlatformType::cases();
         foreach ($routes as $name => $collection)
             $routeNames[$name] = implode(',', $collection->methods());
 
-        return WebResponse::appView('module.core.platform.module.manage', compact('modules', 'routeNames'));
+        return WebResponse::appView('module.core.platform.module.manage', compact('modules', 'routeNames', 'platformTypes'));
     }
 
     public function store(Request $request)

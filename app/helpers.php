@@ -689,10 +689,10 @@ if (!function_exists('routes')) {
                 ["icon" => "si-box-r", "title" => "کاندیدا‌ها", "url" => route('survey.candidate.list')],
             ],
             "پلتفرم" => [
-                ["icon" => "si-wrench-r", "title" => "مدیریت تنظیمات", "url" => route('platform.setting.manage')],
-                ["icon" => "si-box-r", "title" => "مدیریت ماژول‌ها", "url" => route('platform.module.manage')],
+                ["icon" => "si-wrench-r", "title" => "مدیریت تنظیمات", "url" => route('platform.setting.management')],
+                ["icon" => "si-box-r", "title" => "مدیریت ماژول‌ها", "url" => route('platform.module.management')],
                 ["icon" => "si-brush-r", "title" => "تنظیمات ظاهری", "url" => route('platform.appearance')],
-                ["icon" => "si-chart-column-r", "title" => "مانیتورینگ", "url" => route('platform.monitoring.manage')],
+                ["icon" => "si-chart-column-r", "title" => "مانیتورینگ", "url" => route('platform.monitoring.management')],
             ],
         ];
     }
