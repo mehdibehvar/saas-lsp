@@ -2,7 +2,7 @@
     <v-loading v-model:active="isLoading" :can-cancel="false" opacity="1" :is-full-page="true"
                :background-color="'#fff'"
                :color="'#2196f3'"/>
-    <div class="survey-screen">
+    <div v-if="isShowSurveyBox" class="survey-screen">
         <div class="content-parent">
             <template v-for="(item,index) in fields.items">
                 <div class="content"
@@ -128,6 +128,16 @@ item.type === surveyItemType['ShortText']
             <!--ProgressBar-->
         </div>
     </div>
+    <div v-else class="survey-screen">
+        <div class="content-parent">
+            <div class="content align-items-center text-center active">
+                <div class="header">
+                    <span class="title">ممنونم، پرسشنامه شما با موفقیت ذخیره شد </span>
+                    <p class="paragraph">این پرسشنامه توسط سامانه آزمون ساز سون لرن ساخته شد</p>
+                </div>
+            </div>
+        </div>
+    </div>
     <!--ErrorBox-->
     <div v-if="hasErrors" class="toast-top-right danger active">
         <i class="si-alert-circle-r"></i>
@@ -155,6 +165,7 @@ export default {
     data() {
         return {
             isLoading: false,
+            isShowSurveyBox: true,
             currentIndex: 0,
             errorMessages: "",
             hasErrors: false,
@@ -217,7 +228,8 @@ export default {
                 answers: result
             }).then(res => {
                 self.isLoading = false;
-                toast.success(res.data.message);
+                //toast.success(res.data.message);
+                self.isShowSurveyBox = false;
             }, res => {
                 self.isLoading = false;
                 if (res.response.data.status === 422) {
