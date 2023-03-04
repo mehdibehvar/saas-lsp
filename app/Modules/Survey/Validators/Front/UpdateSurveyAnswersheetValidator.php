@@ -17,6 +17,7 @@ class UpdateSurveyAnswersheetValidator extends EntityValidator
             'answers.*.title' => 'required|string',
             'answers.*.type' => ['required', Rule::in($validSurveysTypes)],
             'answers.*.score' => 'required|numeric',
+            'answers.*.options' => 'nullable|array',
             'answers.*.value' => 'nullable',
         ];
     }

@@ -179,6 +179,7 @@ export default {
                     type: val.type,
                     score: val.score,
                     value: '',
+                    options: val.options,
                     validation_rules: val.validation_rules,
                 }
             });
@@ -201,8 +202,6 @@ export default {
                 self.currentIndex = index + 1;
                 axios.post(`/frontend/survey/${surveySlug}/next`, {}).then(res => {
                     self.answersheet_id = res.data.data.answersheet_id;
-                    console.log(res.data.data);
-                    console.log(self.answersheet_id);
                 }, res => {
                     toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                 });

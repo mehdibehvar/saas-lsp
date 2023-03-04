@@ -1,5 +1,5 @@
 @extends('app.default.layout.base')
-@section('title', 'پاسخنامه '.FAKER('full_name'))
+@section('title', 'پاسخنامه '.$answersheet->user->display_name)
 @section('content')
     <div class="dash-content">
         <section>
@@ -16,20 +16,20 @@
                     <h3 class="question fw-700 fs-20 mt-4 mb-3 pt-3">
                         {{$loop->iteration . ") ".$answer['title']}} {{$answersheet->survey->type == \App\Modules\Survey\Enums\SurveyType::Quiz->value ? "- نمره : ".$answer['score']:""}}
                     </h3>
-                    <p class="t-text">{{strlen($answer['value'])==0 ? 'بدون پاسخ':$answer['value']}}</p>
+                    @if(isset($answer['options']) && count($answer['options']))
+                        <div class="d-flex flex-column gap-2">
+                            @forelse($answer['options'] as $option)
+                                <label>
+                                    <input type="radio" disabled {{$option['id'] == $answer['value'] ? 'checked' : ''}}> {{$option['title']}}
+                                </label>
+                            @empty
+                            @endforelse
+                        </div>
+                    @else
+                        <p class="t-text">{{strlen($answer['value'])==0 ? 'بدون پاسخ':$answer['value']}}</p>
+                    @endif
                 @empty
                 @endforelse
-                <!--                <div class="d-flex flex-column gap-2">
-                    <label>
-                        <input type="radio"> فرانت‌اند
-                    </label>
-                    <label>
-                        <input type="radio"> بک‌اند
-                    </label>
-                    <label>
-                        <input type="radio"> طراحی رابط کاربری
-                    </label>
-                </div>-->
             </div>
         </section>
         <section class="sm parent">
