@@ -182,6 +182,24 @@ class GenerateMetaDataCommand extends Command
 
         $namespace = $subModuleNamespace . '\Entities\\' . $entity;
         $moduleJsonData = $this->persistData($entity, $moduleJsonData, $namespace, self::ENTITY);
+
+        $moduleDotJsonPath = (substr($entityFullPath, 0, strpos($entityFullPath, 'Entities'))) . 'module.json';
+
+        if (!file_exists($moduleDotJsonPath)) {
+            return;
+        }
+        $moduleDotJson = json_decode(file_get_contents($moduleDotJsonPath), true);
+
+        unset($moduleJsonData['type'], $moduleJsonData['namespace'], $moduleJsonData['alias'], $moduleJsonData['slug'], $moduleJsonData['name']);
+        $moduleJsonData['alternative_names'] = [];
+
+        if (!isset($moduleDotJson['entities'])) {
+            $moduleDotJson['entities'] = [ucfirst($moduleJsonData['name_en']) => $moduleJsonData];
+        } else {
+            $moduleDotJson['entities'] += [ucfirst($moduleJsonData['name_en']) => $moduleJsonData];
+        }
+
+        file_put_contents($moduleDotJsonPath, json_encode($moduleDotJson));
     }
 
     protected function persistData($file, $moduleData, string $namespace, string $type): array

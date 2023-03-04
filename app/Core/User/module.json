@@ -1,1 +1,1 @@
-{"type":"module","name":"User","alias":"user","slug":"user","name_en":"User","name_fa":"","namespace":"App\\Core\\User","icon_class":"","route_name":"","is_active":1}
+{"type":"module","name":"User","alias":"user","slug":"user","name_en":"User","name_fa":"","namespace":"App\\Core\\User","icon_class":"","route_name":"","is_active":1,"entities":{"UserRequest":{"name_en":"UserRequest","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[]}}}

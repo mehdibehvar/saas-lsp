@@ -1,1 +1,19 @@
-{"name":"SalesFlow","alias":"salesflow","description":"","keywords":[],"priority":0,"providers":["App\\Modules\\SalesFlow\\Providers\\SalesFlowServiceProvider"],"files":[],"type":"module","slug":"salesflow","name_en":"SalesFlow","name_fa":"","namespace":"App\\Modules\\SalesFlow","icon_class":"","route_name":"","is_active":1}
+{
+    "name": "SalesFlow",
+    "alias": "salesflow",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "App\\Modules\\SalesFlow\\Providers\\SalesFlowServiceProvider"
+    ],
+    "files": [],
+    "type": "module",
+    "slug": "salesflow",
+    "name_en": "SalesFlow",
+    "name_fa": "",
+    "namespace": "App\\Modules\\SalesFlow",
+    "icon_class": "",
+    "route_name": "",
+    "is_active": 1
+}
