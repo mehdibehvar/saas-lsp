@@ -49,7 +49,7 @@ class Gift extends Model
     ];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Gift', 'هدیه');
 	}
 
     protected static function newFactory()

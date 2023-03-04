@@ -20,7 +20,7 @@ class Term extends Model
     protected $guarded = [];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Term', 'عبارت');
 	}
 
     protected static function newFactory()

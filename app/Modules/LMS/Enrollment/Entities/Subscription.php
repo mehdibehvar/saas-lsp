@@ -95,7 +95,7 @@ class Subscription extends Model
     private const GIFT_SUBSCRIPTION_PERIOD = 1;
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Subscription', 'اشتراک');
 	}
 
     public static function free(Product $product, User $user, $forceFree = false): Subscription

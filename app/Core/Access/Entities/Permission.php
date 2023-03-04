@@ -24,7 +24,7 @@ class Permission extends Model
     public $incrementing = false;
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Permission', 'سطح دسترسی');
 	}
 
     public function getRouteKeyName()

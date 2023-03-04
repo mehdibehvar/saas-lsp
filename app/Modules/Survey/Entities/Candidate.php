@@ -19,7 +19,7 @@ class Candidate extends Model
 
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Candidate', 'کاندیدا');
 	}
 
     public function getCreatedAtInPersianAttribute(): string

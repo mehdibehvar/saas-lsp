@@ -46,7 +46,7 @@ class Reply extends Model
     ];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Reply', 'پاسخ');
 	}
 
     public static function new(Topic $topic, User $replier, string $content, ?Attachment $attachment = null): Reply

@@ -39,7 +39,7 @@ class Attachment extends Model
     ];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Attachment', 'پیوست');
 	}
 
     public static function createOrUpdate(?array $data, $title, ?self $attachment = null)

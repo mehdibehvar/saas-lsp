@@ -77,7 +77,7 @@ class Product extends Model
     protected $guarded = ['id'];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Product', 'محصول');
 	}
 
     public static function new(UpdateProductDTO $productDTO): Product

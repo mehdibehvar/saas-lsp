@@ -29,7 +29,7 @@ class Faculty extends Model
     ];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Faculty', 'هیئت علمی');
 	}
 
     public static function new(User $user, Product $product, Level $level, bool $isAssistant): self

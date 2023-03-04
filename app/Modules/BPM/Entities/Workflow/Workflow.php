@@ -33,7 +33,7 @@ class Workflow extends Model
     protected $guarded = [];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Workflow', 'فرایند');
 	}
 
     protected static function newFactory()
