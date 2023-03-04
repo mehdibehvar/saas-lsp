@@ -31,6 +31,7 @@ class SurveyAnswersheetController extends Controller
         $answersheets = (new AnswersheetFilter)
             ->select(['*'])
             ->search($request->get('s'))
+            ->bySurveyId($request->get('si'))
             ->with(['user', 'survey'])
             ->latest()
             ->paginate();

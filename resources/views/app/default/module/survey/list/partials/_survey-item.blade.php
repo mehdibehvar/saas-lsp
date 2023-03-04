@@ -21,6 +21,8 @@
                class="row-icon btn-circle sm si-star"
                title="امتیاز دهی به کاندیدا"></a>
         @endif
+        <a target="_blank" href="{{route('survey.answers.list',['si'=> $survey->id])}}"
+           class="row-icon btn-circle sm si-eye" title="نمایش پاسخنامه"></a>
         {{--        <a target="_blank" href="" class="row-icon btn-circle sm si-chart-pie" title="چارت"></a>--}}
         <a target="_blank" href="{{ route('survey.edit', $survey->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
     </div>
