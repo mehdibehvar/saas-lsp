@@ -63,6 +63,17 @@
                     </div>
                     <div class="row mb-4 align-items-center">
                         <div class="col-sm-4">
+                            <label class="fs-20 fw-500 d-block">نیم اسپیس</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="input">
+                                <input type="text" name="slug" class="ltr" value="{{ $module->namespace }}">
+                                <label>نیسم اسپیس را وارد کنید</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-4 align-items-center">
+                        <div class="col-sm-4">
                             <label class="fs-20 fw-500 d-block">اسم روت</label>
                         </div>
                         <div class="col-sm-4">
