@@ -2,11 +2,13 @@
 
 namespace App\Modules\Gamification\Gift\Entities;
 
-use App\Modules\Gamification\Gift\Database\Factories\UserGiftFactory;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Modules\Gamification\Gift\Database\Factories\UserGiftFactory;
 
 /**
  * @property-read int $id
@@ -24,6 +26,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class UserGift extends Model
 {
     use HasFactory;
+    use EntityHasMetadataTrait;
 
     protected $table = 'gamification_user_gifts';
 
@@ -32,6 +35,10 @@ class UserGift extends Model
     protected $casts = [
         'payload' => 'array',
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     protected static function newFactory()
     {

@@ -2,26 +2,28 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
-use App\Modules\LMS\Assessment\Entities\Form\FormField;
+use Entities\Review;
+use Illuminate\Support\Carbon;
+use App\Core\General\Utilities\Lang;
+use App\Modules\LMS\QC\Entities\Note;
+use App\Core\User\Facades\UserService;
+use App\Modules\Support\Entities\Topic;
+use Illuminate\Database\Eloquent\Model;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
-use App\Core\General\Utilities\Lang;
-use App\Core\User\Facades\UserService;
-use App\Modules\LMS\Entities\UserItem\UserItem;
-use App\Modules\LMS\Product\Entities\ProductItemGift;
-use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
-use App\Modules\Support\Entities\Topic;
-use App\Modules\LMS\QC\Entities\Note;
-use Entities\Review;
-use App\Modules\LMS\Product\Enums\ProductItemType;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Carbon;
+use App\Modules\LMS\Entities\UserItem\UserItem;
+use App\Modules\LMS\Product\Enums\ProductItemType;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Modules\LMS\Product\Entities\ProductItemGift;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Modules\LMS\Assessment\Entities\Form\FormField;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
 
 /**
  * @property int id
@@ -46,6 +48,8 @@ use Illuminate\Support\Carbon;
  */
 class ProductItem extends Model
 {
+    use EntityHasMetadataTrait;
+
     public $table = 'lms_product_items';
 
     const UPDATED_AT = null;
@@ -58,6 +62,10 @@ class ProductItem extends Model
         'type' => ProductItemType::class,
     ];
     protected $guarded = ['id'];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     public static function findWithAllData(int $item_id)
     {

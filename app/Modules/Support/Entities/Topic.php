@@ -2,21 +2,23 @@
 
 namespace App\Modules\Support\Entities;
 
-use App\Core\Attachment\Entities\Attachment;
-use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
-use App\Core\User\Entities\User;
-use App\Modules\Support\Database\Factories\TopicFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\MorphTo;
-use App\Core\Attachment\Traits\HasAttachment;
-use App\Core\General\Services\Like\Casts\LikesLogCast;
-use App\Modules\Support\Enums\TopicSection;
-use App\Modules\Support\Enums\TopicStatus;
 use Illuminate\Support\Carbon;
+use App\Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Model;
+use App\Modules\Support\Enums\TopicStatus;
+use App\Modules\Support\Enums\TopicSection;
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Core\General\Services\Like\Casts\LikesLogCast;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Modules\Support\Database\Factories\TopicFactory;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
 
 /**
  * @property-read int $id
@@ -57,6 +59,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Topic extends Model implements HasAttachmentContract
 {
     use SoftDeletes, HasAttachment, HasFactory;
+    use EntityHasMetadataTrait;
 
     protected $guarded = ['id'];
 
@@ -71,6 +74,10 @@ class Topic extends Model implements HasAttachmentContract
     protected $dates = [
         'closed_at', 'resolved_at', 'first_replied_at', 'last_replied_at',
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     protected static function newFactory()
     {

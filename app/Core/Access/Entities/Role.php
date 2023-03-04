@@ -2,10 +2,12 @@
 
 namespace App\Core\Access\Entities;
 
-use App\Core\Access\Database\Factories\RoleFactory;
-use App\Core\Access\Exceptions\Business\PermissionApplicationException;
 use Illuminate\Database\Eloquent\Model;
+use App\Core\Access\Database\Factories\RoleFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Core\Access\Exceptions\Business\PermissionApplicationException;
 
 /**
  * @property-read string name
@@ -18,10 +20,15 @@ class Role extends Model
 {
     //SoftDeletes
     use HasFactory;
+    use EntityHasMetadataTrait;
 
     public $table = 'user_roles';
     public $primaryKey = 'name_en';
     public $incrementing = false;
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     protected static function newFactory()
     {

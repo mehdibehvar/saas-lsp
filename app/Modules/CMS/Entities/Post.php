@@ -2,22 +2,25 @@
 
 namespace App\Modules\CMS\Entities;
 
-use App\Modules\CMS\Database\factories\PostFactory;
-use App\Core\General\Utilities\DateTime;
-use App\Core\General\Utilities\Lang;
-use App\Core\General\Utilities\StringUtility;
-use App\Core\Comment\Entities\Comment;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Enums\PostType;
+use App\Core\General\Utilities\Lang;
+use App\Modules\CMS\Enums\PostStatus;
+use App\Core\Comment\Entities\Comment;
+use Illuminate\Database\Eloquent\Model;
+use App\Core\General\Utilities\DateTime;
+use App\Core\General\Utilities\StringUtility;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Modules\CMS\Database\factories\PostFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 class Post extends Model
 {
     use HasFactory, SoftDeletes;
+    use EntityHasMetadataTrait;
 
     protected $table = 'cms_posts';
     protected $perPage = 20;
@@ -41,6 +44,10 @@ class Post extends Model
         'deadline',
         'persona_ids',
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     protected static function newFactory()
     {

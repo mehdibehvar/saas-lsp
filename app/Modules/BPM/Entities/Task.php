@@ -2,28 +2,30 @@
 
 namespace App\Modules\BPM\Entities;
 
-use App\Core\General\Utilities\DateTime;
-use App\Core\General\Utilities\Lang;
-use App\Core\User\Entities\User;
-use App\Modules\BPM\Database\Factories\TaskFactory;
-use App\Modules\BPM\Entities\Workflow\Workflow;
-use App\Modules\BPM\Entities\Workflow\WorkflowState;
-use App\Modules\BPM\Enums\FailureReason;
-use App\Modules\BPM\Enums\Source;
-use App\Modules\BPM\Enums\SuccessProbability;
-use App\Modules\BPM\Enums\TaskPriority;
-use App\Modules\BPM\Enums\WorkflowStateActionType;
-use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
-use App\Modules\BPM\Processors\TaskActionsProcessor;
-use Enrollment;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Carbon;
 use Product;
+use Enrollment;
+use Illuminate\Support\Carbon;
+use App\Core\User\Entities\User;
+use App\Modules\BPM\Enums\Source;
+use App\Core\General\Utilities\Lang;
+use App\Modules\BPM\Enums\TaskPriority;
+use Illuminate\Database\Eloquent\Model;
+use App\Core\General\Utilities\DateTime;
+use App\Modules\BPM\Enums\FailureReason;
+use App\Modules\BPM\Enums\SuccessProbability;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Modules\BPM\Entities\Workflow\Workflow;
+use App\Modules\BPM\Enums\WorkflowStateActionType;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use App\Modules\BPM\Database\Factories\TaskFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Modules\BPM\Entities\Workflow\WorkflowState;
+use App\Modules\BPM\Processors\TaskActionsProcessor;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property-read int id
@@ -63,6 +65,7 @@ use Product;
 class Task extends Model
 {
     use HasFactory, SoftDeletes;
+    use EntityHasMetadataTrait;
 
     protected $guarded = [];
     protected $dates = ['last_action_date', 'next_action_date', 'paid_at'];
@@ -74,6 +77,10 @@ class Task extends Model
         'success_probability' => SuccessProbability::class,
         'workflow_final_status' => WorkflowStatePositionStatusType::class,
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     protected static function newFactory()
     {

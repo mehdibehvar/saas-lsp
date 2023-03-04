@@ -2,18 +2,20 @@
 
 namespace App\Modules\LMS\Enrollment\Entities;
 
-use App\Core\General\Utilities\DateTime;
-use App\Core\General\Utilities\Lang;
+use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Enrollment\Enums\SubscriptionType;
-use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationException;
-use App\Modules\LMS\Enrollment\Utilities\SubscriptionHashGenerator;
+use App\Core\General\Utilities\Lang;
+use Illuminate\Database\Eloquent\Model;
+use App\Core\General\Utilities\DateTime;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Enums\ProductItemType;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Carbon;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Modules\LMS\Enrollment\Enums\SubscriptionType;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Modules\LMS\Enrollment\Utilities\SubscriptionHashGenerator;
+use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationException;
 
 /**
  * @property-read int id
@@ -61,6 +63,8 @@ use Illuminate\Support\Carbon;
  */
 class Subscription extends Model
 {
+    use EntityHasMetadataTrait;
+
     public $table = 'lms_subscriptions';
 
     protected $guarded = [];
@@ -89,6 +93,10 @@ class Subscription extends Model
      * In month
      */
     private const GIFT_SUBSCRIPTION_PERIOD = 1;
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     public static function free(Product $product, User $user, $forceFree = false): Subscription
     {

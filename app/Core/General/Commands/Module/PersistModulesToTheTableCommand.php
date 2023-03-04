@@ -103,7 +103,6 @@ class PersistModulesToTheTableCommand extends Command
 
             file_put_contents($moduleJsonFile, json_encode($moduleJsonData));
 
-
             $pathToEntities = sprintf("%s%s%s", $fullModulePath, DIRECTORY_SEPARATOR, 'Entities');
             $this->insertEntitiesData($pathToEntities, $moduleNamespace);
 
@@ -182,7 +181,7 @@ class PersistModulesToTheTableCommand extends Command
         [$moduleJsonData, $moduleJsonFile] = $this->createModuleJsonData($entityFullPath, self::ENTITY);
         $entity = str_replace('.php', '', $entity);
 
-        $namespace = $subModuleNamespace . '\\' . $entity;
+        $namespace = $subModuleNamespace . '\Entities\\' . $entity;
         $moduleJsonData = $this->persistData($entity, $moduleJsonData, $namespace, self::ENTITY);
     }
 

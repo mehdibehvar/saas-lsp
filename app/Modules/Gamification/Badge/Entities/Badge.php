@@ -2,10 +2,12 @@
 
 namespace App\Modules\Gamification\Badge\Entities;
 
-use App\Modules\Gamification\Badge\Database\Factories\BadgeFactory;
-use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\Model;
+use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Modules\Gamification\Badge\Database\Factories\BadgeFactory;
 
 /**
  * @property-read int $id
@@ -27,6 +29,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Badge extends Model
 {
     use HasFactory, HasAttachment;
+    use EntityHasMetadataTrait;
 
     protected $table = 'gamification_badges';
 
@@ -37,6 +40,10 @@ class Badge extends Model
         'payload' => 'array',
         'assignment_conditions' => 'array',
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     protected static function newFactory()
     {

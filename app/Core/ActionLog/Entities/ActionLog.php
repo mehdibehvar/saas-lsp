@@ -2,12 +2,14 @@
 
 namespace App\Core\ActionLog\Entities;
 
-use App\Core\ActionLog\Enums\ActionLogType;
-use App\Core\ActionLog\Utilities\ParseUserAgent;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Core\ActionLog\Enums\ActionLogType;
+use App\Core\ActionLog\Utilities\ParseUserAgent;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property int $id
@@ -27,11 +29,17 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  */
 class ActionLog extends Model
 {
+    use EntityHasMetadataTrait;
+
     protected $guarded = ['id'];
 
     protected $casts = [
         'action' => ActionLogType::class,
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     public static function add(int $user_id, Model $model, int $action, int $value = null): self
     {
