@@ -1,1 +1,1 @@
-{"type":"module","name":"Shortlink","alias":"shortlink","slug":"shortlink","name_en":"Shortlink","name_fa":"","namespace":"App\\Core\\Shortlink","icon_class":"","route_name":"","is_active":1}
+{"type":"module","name":"Shortlink","alias":"shortlink","slug":"shortlink","name_en":"Shortlink","name_fa":"","namespace":"App\\Core\\Shortlink","icon_class":"","route_name":"","is_active":1,"entities":{"Shortlink":{"name_en":"Shortlink","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[]}}}
