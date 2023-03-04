@@ -76,7 +76,7 @@ class Topic extends Model implements HasAttachmentContract
     ];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Topic', 'مبحث');
 	}
 
     protected static function newFactory()

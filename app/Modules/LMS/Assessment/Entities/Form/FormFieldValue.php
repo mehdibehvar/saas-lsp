@@ -20,7 +20,7 @@ class FormFieldValue extends Model
     protected $table = 'lms_form_field_values';
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Form field value', 'مقادیر فیلد فرم');
 	}
 
 

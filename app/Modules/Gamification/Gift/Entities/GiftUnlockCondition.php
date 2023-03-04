@@ -42,7 +42,7 @@ class GiftUnlockCondition extends Model
     protected $casts = ['condition' => 'array'];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Gift unlock condition', 'شرط آزاد شدن هدیه');
 	}
 
     protected static function newFactory()

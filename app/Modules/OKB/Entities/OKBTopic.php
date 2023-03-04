@@ -56,7 +56,7 @@ class OKBTopic extends Model implements HasAttachmentContract
     ];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('OKB topic', 'تاپیک OKB');
 	}
 
     public static function newFactory()

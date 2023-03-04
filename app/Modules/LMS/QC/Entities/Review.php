@@ -45,7 +45,7 @@ class Review extends Model
     ];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Review', 'ریویو');
 	}
 
     public static function productReviews(int $product_id, $status = null, $randomOrder = true)

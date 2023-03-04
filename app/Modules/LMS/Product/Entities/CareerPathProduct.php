@@ -17,7 +17,7 @@ class CareerPathProduct extends Model
     protected $guarded = [];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Career path product', 'مسیر شغلی محصول');
 	}
 
     public function product(): HasOne

@@ -17,7 +17,7 @@ class SurveyAnswersheet extends Model
     protected $guarded = ['id'];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Survey answer sheet', 'پاسخ نامه ارزیابی');
 	}
 
     public function survey(): BelongsTo

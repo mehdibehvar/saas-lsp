@@ -79,7 +79,7 @@ class Task extends Model
     ];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Task', 'تسک');
 	}
 
     protected static function newFactory()

@@ -64,7 +64,7 @@ class ProductItem extends Model
     protected $guarded = ['id'];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Product item', 'آیتم محصول');
 	}
 
     public static function findWithAllData(int $item_id)

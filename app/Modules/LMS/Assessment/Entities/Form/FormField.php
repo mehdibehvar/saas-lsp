@@ -31,7 +31,7 @@ class FormField extends Model
     protected $table = 'lms_form_fields';
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Form field', 'فیلد فرم');
 	}
 
     public static function new(ProductItem $item, string $type, string $title, int $order, string $subtitle = '', array $options = [], array $properties = []): self

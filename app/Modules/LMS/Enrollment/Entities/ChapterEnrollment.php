@@ -21,7 +21,7 @@ class ChapterEnrollment extends Model
     public $timestamps = false;
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Chapter enrollment', 'ثبت نام سرفصلی');
 	}
 
     public static function free(int $userId, int $chapterId, $forceTree = false): ChapterEnrollment
