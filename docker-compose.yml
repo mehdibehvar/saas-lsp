@@ -75,6 +75,8 @@ services:
             - PMA_HOST=${APP_NAME}_db
             - PMA_PORT=3306
             - MYSQL_ROOT_PASSWORD=${DB_PASSWORD}
+        volumes:
+            - ./phpmyadmin/config.user.inc.php:/etc/phpmyadmin/config.user.inc.php
         networks:
             - app-network
 
@@ -107,7 +109,7 @@ services:
         volumes:
             - ./:/var/www
         working_dir: /var/www
-        entrypoint: ['npm', '--no-bin-links']
+        entrypoint: [ 'npm', '--no-bin-links' ]
 
     #Sqlite
     sqlite:
