@@ -2,14 +2,16 @@
 
 namespace App\Modules\Gamification\Gift\Entities;
 
-use App\Modules\Gamification\Gift\Database\Factories\GiftFactory;
-use App\Modules\Gamification\Gift\Enums\GiftAccessMode;
-use App\Modules\Gamification\Gift\Enums\GiftType;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Modules\Gamification\Gift\Enums\GiftType;
 use App\Modules\Organization\Entities\Organization;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Modules\Gamification\Gift\Enums\GiftAccessMode;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Modules\Gamification\Gift\Database\Factories\GiftFactory;
 
 /**
  * @property-read int $id
@@ -33,6 +35,7 @@ use App\Modules\Organization\Entities\Organization;
 class Gift extends Model
 {
     use HasFactory;
+    use EntityHasMetadataTrait;
 
     protected $table = 'gamification_gifts';
 
@@ -44,6 +47,10 @@ class Gift extends Model
         'is_active' => 'boolean',
         'gift_meta' => 'array',
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('Gift', 'هدیه');
+	}
 
     protected static function newFactory()
     {

@@ -2,21 +2,23 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Certification;
 
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Model;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Entities\ProductItemGift;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Modules\LMS\Assessment\Entities\Kata\Question as KataQuestion;
+use App\Modules\LMS\Assessment\Entities\Quiz\Question as QuizQuestion;
 use App\Modules\LMS\Assessment\Enums\CertificationAssessmentStepStatus;
+use App\Modules\LMS\Assessment\Entities\Kata\AnswerSheet as KataAnswerSheet;
+use App\Modules\LMS\Assessment\Entities\Quiz\AnswerSheet as QuizAnswerSheet;
 use App\Modules\LMS\Assessment\StepsHandler\Statuses\AssessmentStepStatuses\AssessmentStatus;
 use App\Modules\LMS\Assessment\StepsHandler\Statuses\AssessmentStepStatuses\Statuses\ActionStatus;
 use App\Modules\LMS\Assessment\StepsHandler\Statuses\AssessmentStepStatuses\Statuses\ResultStatus;
 use App\Modules\LMS\Assessment\StepsHandler\Statuses\AssessmentStepStatuses\Statuses\WaitingStatus;
 use App\Modules\LMS\Assessment\StepsHandler\Statuses\AssessmentStepStatuses\Statuses\WelcomeStatus;
-use App\Modules\LMS\Product\Entities\ProductItem;
-use App\Modules\LMS\Product\Entities\ProductItemGift;
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Modules\LMS\Assessment\Entities\Kata\AnswerSheet as KataAnswerSheet;
-use App\Modules\LMS\Assessment\Entities\Kata\Question as KataQuestion;
-use App\Modules\LMS\Assessment\Entities\Quiz\Question as QuizQuestion;
-use App\Modules\LMS\Assessment\Entities\Quiz\AnswerSheet as QuizAnswerSheet;
 
 /**
  * @property-read int $step
@@ -42,11 +44,17 @@ use App\Modules\LMS\Assessment\Entities\Quiz\AnswerSheet as QuizAnswerSheet;
  * */
 class AssessmentStep extends Model
 {
+    use EntityHasMetadataTrait;
+
     public $table = 'lms_assessment_steps';
 
     protected $guarded = [];
     /** @var AssessmentStatus $status */
     private $status;
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('Assessment step', 'مراحل ارزیابی');
+	}
 
     public static function new(
         Assessment                        $assessment,

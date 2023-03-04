@@ -1,1 +1,1 @@
-{"type":"module","name":"ActionLog","alias":"actionlog","slug":"actionlog","name_en":"ActionLog","name_fa":"","namespace":"App\\Core\\ActionLog","icon_class":"","route_name":"","is_active":1}
+{"type":"module","name":"ActionLog","alias":"actionlog","slug":"actionlog","name_en":"ActionLog","name_fa":"","namespace":"App\\Core\\ActionLog","icon_class":"","route_name":"","is_active":1,"entities":{"ActionLog":{"name_en":"ActionLog","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[]}}}

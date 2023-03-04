@@ -4,10 +4,12 @@ namespace App\Modules\Gamification\Gift\Entities;
 
 use App\Core\Event\Entities\Event;
 use App\Core\Event\Traits\HasEvent;
-use App\Modules\Gamification\Gift\Database\Factories\GiftUnlockConditionFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Modules\Gamification\Gift\Database\Factories\GiftUnlockConditionFactory;
 
 /**
  * @property-read int $id
@@ -29,6 +31,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class GiftUnlockCondition extends Model
 {
     use HasFactory, HasEvent;
+    use EntityHasMetadataTrait;
 
     protected $table = 'gamification_gift_unlock_conditions';
 
@@ -37,6 +40,10 @@ class GiftUnlockCondition extends Model
     protected $dates = ['expires_at'];
 
     protected $casts = ['condition' => 'array'];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('Gift unlock condition', 'شرط آزاد شدن هدیه');
+	}
 
     protected static function newFactory()
     {

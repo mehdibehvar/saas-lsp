@@ -9,6 +9,7 @@ class TaskApplicationException extends BusinessException
 {
     public const THE_SAME_TASK_ALREADY_EXISTS = "قبلا یک تسک مشابه (%s:%s) در سیستم ثبت شده و (%s) پیگیرشه، باهاش هماهنگ باش.";
     public const COULD_NOT_UPDATE_THE_TASK = 'تسک بروزرسانی نشد';
+    public const CREATE_A_SALE_WORKFLOW = 'یک فرایند فروش ایجاد کنید';
 
     public static function theSameTaskAlreadyExists(Task $task): self
     {
@@ -18,5 +19,10 @@ class TaskApplicationException extends BusinessException
     public static function couldNotUpdateTheTask(): self
     {
         return new self(self::COULD_NOT_UPDATE_THE_TASK);
+    }
+
+    public static function createASaleWorkflow(): self
+    {
+        return new self(self::CREATE_A_SALE_WORKFLOW);
     }
 }

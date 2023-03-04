@@ -2,14 +2,16 @@
 
 namespace App\Modules\OKB\Entities;
 
-use App\Core\General\Services\Like\Casts\LikesLogCast;
+use App\Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Model;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
-use App\Core\User\Entities\User;
-use App\Modules\OKB\Database\factories\OKBReplyFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Core\General\Services\Like\Casts\LikesLogCast;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Modules\OKB\Database\factories\OKBReplyFactory;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property int id
@@ -29,6 +31,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class OKBReply extends Model
 {
     use HasAttachment, HasFactory;
+    use EntityHasMetadataTrait;
 
     protected $table = 'okb_replies';
 
@@ -37,6 +40,10 @@ class OKBReply extends Model
     protected $casts = [
         'likes_log' => LikesLogCast::class,
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('OKB reply', 'پاسخ OKB');
+	}
 
     public static function newFactory()
     {

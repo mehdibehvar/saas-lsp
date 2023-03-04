@@ -4,14 +4,21 @@ namespace App\Modules\Survey\Entities;
 
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 class SurveyAnswersheet extends Model
 {
     use HasFactory;
+    use EntityHasMetadataTrait;
 
     protected $guarded = ['id'];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('Survey answer sheet', 'پاسخ نامه ارزیابی');
+	}
 
     public function survey(): BelongsTo
     {

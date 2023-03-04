@@ -1,1 +1,1 @@
-{"type":"sub_module","name":"Faculty","alias":"faculty","slug":"faculty","name_en":"Faculty","name_fa":"","namespace":"App\\Modules\\LMS\\Faculty","icon_class":"","route_name":"","is_active":1}
+{"type":"sub_module","name":"Faculty","alias":"faculty","slug":"faculty","name_en":"Faculty","name_fa":"","namespace":"App\\Modules\\LMS\\Faculty","icon_class":"","route_name":"","is_active":1,"entities":{"Faculty":{"name_en":"Faculty","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[]}}}

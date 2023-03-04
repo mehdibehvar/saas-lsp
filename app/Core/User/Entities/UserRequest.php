@@ -2,11 +2,13 @@
 
 namespace App\Core\User\Entities;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Product;
+use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
-use Product;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property-read  int id
@@ -34,6 +36,7 @@ use Product;
 class UserRequest extends Model
 {
     use HasFactory;
+    use EntityHasMetadataTrait;
 
     protected $dates = ['expired_at', 'responded_at'];
 
@@ -41,6 +44,10 @@ class UserRequest extends Model
         'type' => UserRequestType::class,
         'status' => UserRequestStatus::class,
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('User request', 'درخواست کاربر');
+	}
 
     protected static function newFactory()
     {
