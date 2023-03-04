@@ -67,7 +67,7 @@
                         </div>
                         <div class="col-sm-4">
                             <div class="input">
-                                <input type="text" name="slug" class="ltr" value="{{ $module->namespace }}">
+                                <input type="text" name="namespace" class="ltr" value="{{ $module->namespace }}">
                                 <label>نیسم اسپیس را وارد کنید</label>
                             </div>
                         </div>
@@ -141,7 +141,7 @@
                     </div>
                     <div class="row my-3 align-items-center">
                         <div class="col-12">
-                            <button type="submit" class="btn-primary px-5">ایجاد ماژول</button>
+                            <button type="submit" class="btn-primary px-5">بروزرسانی ماژول</button>
                         </div>
                     </div>
                     <div class="ajax-response mt-4"></div>
