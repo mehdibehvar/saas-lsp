@@ -2,15 +2,17 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Certification;
 
+use Carbon\Carbon;
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Assessment\Enums\CertificationAssessmentStepStatus;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
+use Illuminate\Database\Eloquent\Model;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
-use Carbon\Carbon;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany};
-use Illuminate\Database\Eloquent\Model;
+use App\Modules\LMS\Assessment\Enums\CertificationAssessmentStepStatus;
 
 /**
  * @property-read int $user_id
@@ -26,6 +28,8 @@ use Illuminate\Database\Eloquent\Model;
  * */
 class Assessment extends Model
 {
+    use EntityHasMetadataTrait;
+
     public $table = 'lms_assessments';
 
     protected $guarded = [];
@@ -48,6 +52,11 @@ class Assessment extends Model
         $assessment->step = $step;
         return $assessment;
     }
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
+
 
     public static function findByUserAndProductAndEnrollment(int $userId, int $productId, int $enrollmentId)
     {

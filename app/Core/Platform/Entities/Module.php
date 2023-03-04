@@ -3,9 +3,13 @@
 namespace App\Core\Platform\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 class Module extends Model
 {
+    use EntityHasMetadataTrait;
+
     protected $table = 'core_platform';
     protected $perPage = 20;
     protected $fillable = [
@@ -22,4 +26,8 @@ class Module extends Model
         'order'
     ];
     protected $guarded = [];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 }

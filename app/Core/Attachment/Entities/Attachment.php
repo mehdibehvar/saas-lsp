@@ -2,15 +2,17 @@
 
 namespace App\Core\Attachment\Entities;
 
-use App\Core\User\Facades\UserService;
-use App\Core\Persona\Entities\Persona;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\MorphToMany;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Core\Attachment\Enums\AttachmentType;
 use Illuminate\Support\Facades\File;
+use App\Core\Persona\Entities\Persona;
+use App\Core\User\Facades\UserService;
+use Illuminate\Database\Eloquent\Model;
+use App\Core\Attachment\Enums\AttachmentType;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property int $id
@@ -28,12 +30,17 @@ use Illuminate\Support\Facades\File;
 class Attachment extends Model
 {
     use SoftDeletes;
+    use EntityHasMetadataTrait;
 
     protected $guarded = ['id'];
 
     protected $casts = [
         'type' => AttachmentType::class,
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     public static function createOrUpdate(?array $data, $title, ?self $attachment = null)
     {

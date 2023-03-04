@@ -2,17 +2,19 @@
 
 namespace App\Modules\Organization\Entities;
 
-use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\User\Entities\User;
-use App\Modules\Organization\Enums\OrganizationSize;
-use App\Modules\Organization\Enums\OrganizationType;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Modules\Organization\Database\Factories\OrganizationFactory;
+use App\Core\Attachment\Traits\HasAttachment;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Modules\Organization\Enums\OrganizationSize;
+use App\Modules\Organization\Enums\OrganizationType;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Modules\Organization\Database\Factories\OrganizationFactory;
 
 /**
  * @property-read int $id
@@ -42,6 +44,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Organization extends Model
 {
     use HasFactory, HasAttachment, SoftDeletes;
+    use EntityHasMetadataTrait;
 
     protected $guarded = ['id'];
 
@@ -50,6 +53,10 @@ class Organization extends Model
         'size' => OrganizationSize::class,
         'type' => OrganizationType::class,
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     protected static function newFactory()
     {

@@ -5,8 +5,10 @@ namespace App\Modules\BPM\Entities\Workflow;
 use App\Core\General\Utilities\Lang;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Modules\BPM\Database\Factories\WorkflowStateFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use App\Modules\BPM\Database\Factories\WorkflowStateFactory;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property-read int $id
@@ -25,6 +27,7 @@ use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
 class WorkflowState extends Model
 {
     use HasFactory;
+    use EntityHasMetadataTrait;
 
     public $table = 'bpm_workflow_states';
     protected $guarded = [];
@@ -32,6 +35,10 @@ class WorkflowState extends Model
     protected $casts = [
         'position_status' => WorkflowStatePositionStatusType::class,
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     protected static function newFactory()
     {

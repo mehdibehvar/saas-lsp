@@ -2,19 +2,21 @@
 
 namespace App\Modules\Support\Entities;
 
-use App\Core\Attachment\Entities\Attachment;
-use App\Core\Attachment\Traits\HasAttachment;
-use App\Core\General\Services\Like\Casts\LikesLogCast;
-use App\Modules\Support\Database\Factories\ReplyFactory;
-use App\Modules\Support\Events\ReplyCreated;
-use App\Modules\Support\Events\TopicVerified;
-use App\Modules\Support\Exceptions\ReplyVerificationException;
-use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
+use App\Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
+use App\Core\Attachment\Entities\Attachment;
+use App\Modules\Support\Events\ReplyCreated;
+use App\Core\Attachment\Traits\HasAttachment;
+use App\Modules\Support\Events\TopicVerified;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Core\General\Services\Like\Casts\LikesLogCast;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Modules\Support\Database\Factories\ReplyFactory;
+use App\Modules\Support\Exceptions\ReplyVerificationException;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property int $id
@@ -34,6 +36,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Reply extends Model
 {
     use HasAttachment, HasFactory;
+    use EntityHasMetadataTrait;
 
     public const MAX_HOURS_TO_EDIT = 24;
 
@@ -41,6 +44,10 @@ class Reply extends Model
     protected $casts = [
         'likes_log' => LikesLogCast::class,
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     public static function new(Topic $topic, User $replier, string $content, ?Attachment $attachment = null): Reply
     {

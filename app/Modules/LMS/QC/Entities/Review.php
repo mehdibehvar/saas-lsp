@@ -2,16 +2,18 @@
 
 namespace App\Modules\LMS\QC\Entities;
 
-use App\Core\General\Utilities\DateTime;
+use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Model;
+use App\Core\General\Utilities\DateTime;
+use App\Modules\LMS\QC\Enums\ReviewRate;
+use App\Modules\LMS\QC\Enums\ReviewType;
+use App\Modules\LMS\QC\Enums\ReviewStatus;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
-use App\Modules\LMS\QC\Enums\ReviewRate;
-use App\Modules\LMS\QC\Enums\ReviewStatus;
-use App\Modules\LMS\QC\Enums\ReviewType;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property int id
@@ -30,6 +32,7 @@ use Illuminate\Support\Carbon;
  */
 class Review extends Model
 {
+    use EntityHasMetadataTrait;
 
     public $table = 'lms_reviews';
     const UPDATED_AT = null;
@@ -41,6 +44,9 @@ class Review extends Model
         'status' => ReviewStatus::class,
     ];
 
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     public static function productReviews(int $product_id, $status = null, $randomOrder = true)
     {

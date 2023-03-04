@@ -2,16 +2,19 @@
 
 namespace App\Core\Comment\Entities;
 
-use App\Core\Comment\Database\Factories\CommentFactory;
-use App\Core\General\Utilities\DateTime;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Core\General\Utilities\DateTime;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\Comment\Database\Factories\CommentFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 class Comment extends Model
 {
     use HasFactory, SoftDeletes;
+    use EntityHasMetadataTrait;
 
     protected $table = 'core_comments';
     protected $perPage = 20;
@@ -29,6 +32,10 @@ class Comment extends Model
         'parent_id',
         'ip'
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     protected static function newFactory()
     {

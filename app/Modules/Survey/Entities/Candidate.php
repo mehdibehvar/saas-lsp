@@ -2,16 +2,25 @@
 
 namespace App\Modules\Survey\Entities;
 
-use App\Core\General\Utilities\DateTime;
 use Illuminate\Database\Eloquent\Model;
+use App\Core\General\Utilities\DateTime;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 class Candidate extends Model
 {
+    use EntityHasMetadataTrait;
+
     protected $table = "survey_candidates";
     protected $guarded = ['id'];
     protected $casts = [
         'custom_voices' => 'array',
     ];
+
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     public function getCreatedAtInPersianAttribute(): string
     {

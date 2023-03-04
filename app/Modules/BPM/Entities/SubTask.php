@@ -2,6 +2,8 @@
 
 namespace App\Modules\BPM\Entities;
 
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -25,6 +27,7 @@ use App\Modules\BPM\Enums\EntranceChannelType;
 class SubTask extends Model
 {
     use HasFactory;
+    use EntityHasMetadataTrait;
 
     protected $dates = ['next_action_date'];
     protected $table = 'bpm_subtasks';
@@ -53,4 +56,8 @@ class SubTask extends Model
     {
         return $this->belongsTo(Task::class, 'bpm_task_id');
     }
+
+	public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('sub-task', 'تسک پیگیری');
+	}
 }

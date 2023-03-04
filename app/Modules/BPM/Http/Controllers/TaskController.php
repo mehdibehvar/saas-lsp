@@ -29,19 +29,23 @@ class TaskController extends Controller
 {
     public function myTasks(Request $request)
     {
-        $currentUser = UserService::user();
-        $tasksFilter = new TasksFilter();
-        $tasksFilter->applyWorkflowAndWorkflowState($request->get('workflow_state'))
-            ->user($currentUser)
-            ->orderBy($request->get('order-by') ?? 'created_at')
-            ->showTasks($request->has('all'), $currentUser->isAManager())
-            ->search($request->get('s'))
-            ->product($request->get('product_id'))
-            ->failureReason($request->get('failure_reason'))
-            ->source($request->get('source'))
-            ->owner($request->get('owner'), $currentUser->isAManager());
+        try {
+            $currentUser = UserService::user();
+            $tasksFilter = new TasksFilter();
+            $tasksFilter->applyWorkflowAndWorkflowState($request->get('workflow_state'))
+                ->user($currentUser)
+                ->orderBy($request->get('order-by') ?? 'created_at')
+                ->showTasks($request->has('all'), $currentUser->isAManager())
+                ->search($request->get('s'))
+                ->product($request->get('product_id'))
+                ->failureReason($request->get('failure_reason'))
+                ->source($request->get('source'))
+                ->owner($request->get('owner'), $currentUser->isAManager());
 
-        $myTasksDTO = new MyTasksDTO($tasksFilter);
+            $myTasksDTO = new MyTasksDTO($tasksFilter);
+        } catch (TaskApplicationException $exception) {
+            return WebResponse::redirect('bpm.workflow.add-form');
+        }
 
         return WebResponse::appView('module.bpm.tasks.list', compact('myTasksDTO'));
     }

@@ -3,8 +3,10 @@
 namespace App\Core\WpImporter\Entities;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property-read int $id
@@ -19,9 +21,16 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  */
 class ImportLog extends Model
 {
+    use EntityHasMetadataTrait;
+
     protected $table = 'import_logs';
 
     protected $guarded = ['id'];
+
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     public function entity(): MorphTo
     {

@@ -2,11 +2,13 @@
 
 namespace App\Core\Shortlink\Entities;
 
+use App\Core\User\Entities\User;
 use App\Core\Shortlink\Facades\Link;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
-use App\Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property int $id
@@ -21,7 +23,13 @@ use App\Core\User\Entities\User;
  */
 class Shortlink extends Model
 {
+    use EntityHasMetadataTrait;
+
     protected $guarded = [];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     public static function new($url, int $created_by = null, array $data = [], Model $entity = null): self
     {

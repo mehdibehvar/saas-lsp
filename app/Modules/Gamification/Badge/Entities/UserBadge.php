@@ -2,11 +2,13 @@
 
 namespace App\Modules\Gamification\Badge\Entities;
 
-use App\Modules\Gamification\Badge\Database\Factories\UserBadgeFactory;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Modules\Gamification\Badge\Database\Factories\UserBadgeFactory;
 
 /**
  * @property-read int $id
@@ -22,10 +24,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class UserBadge extends Model
 {
     use HasFactory;
+    use EntityHasMetadataTrait;
 
     protected $table = 'gamification_user_badges';
 
     protected $guarded = ['id'];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     protected static function newFactory()
     {

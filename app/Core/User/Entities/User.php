@@ -2,24 +2,26 @@
 
 namespace App\Core\User\Entities;
 
-use App\Core\Notification\Traits\Notifiable;
-use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
-use App\Core\Access\Entities\Role;
-use App\Core\Access\Exceptions\Business\RoleApplicationException;
-use App\Core\General\Utilities\Lang;
-use App\Core\User\Database\Factories\UserFactory;
-use App\Core\User\Entities\Casts\UserAnswers;
-use App\Modules\LMS\QC\Entities\Note;
-use App\Modules\User\Enums\FunnelStatus;
-use Enrollment;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
-use Laravel\Sanctum\HasApiTokens;
 use Mentor;
 use Product;
+use Enrollment;
+use Illuminate\Support\Str;
+use Illuminate\Support\Carbon;
+use Laravel\Sanctum\HasApiTokens;
+use App\Core\Access\Entities\Role;
+use App\Core\General\Utilities\Lang;
+use Illuminate\Support\Facades\Hash;
+use App\Modules\LMS\QC\Entities\Note;
+use App\Modules\User\Enums\FunnelStatus;
+use App\Core\Notification\Traits\Notifiable;
+use App\Core\User\Entities\Casts\UserAnswers;
+use App\Core\User\Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Core\Access\Exceptions\Business\RoleApplicationException;
+use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 
 /**
  * @property-read int id
@@ -67,6 +69,7 @@ use Product;
 class User extends Authenticatable
 {
     use HasFactory, HasApiTokens, Notifiable;
+    use EntityHasMetadataTrait;
 
     public const SYSTEM_ID = 7;
     public $timestamps = false;
@@ -79,6 +82,10 @@ class User extends Authenticatable
     protected $casts = [
         'user_answer' => UserAnswers::class,
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('a', 'a');
+	}
 
     protected static function newFactory()
     {
