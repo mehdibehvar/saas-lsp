@@ -20,9 +20,9 @@ return new class extends Migration {
             $table->string('name_fa', 1024);
             $table->json('alternative_names')->nullable();
             $table->string('namespace', 512);
-            $table->string('icon_class', 256);
-            $table->string('route_name');
-            $table->text('description');
+            $table->string('icon_class', 256)->nullable();
+            $table->string('route_name')->nullable();
+            $table->text('description')->nullable();
             $table->boolean('is_active');
             $table->integer('parent_id')->nullable();
             $table->integer('order')->nullable();
