@@ -14,4 +14,12 @@ enum CouponType : string
             self::PERCENT => 'درصد',
         };
     }
+
+    public function toIcon(): string
+    {
+        return match ($this) {
+            self::AMOUNT => 'si-cash-r',
+            self::PERCENT => 'si-procent-circle-r',
+        };
+    }
 }

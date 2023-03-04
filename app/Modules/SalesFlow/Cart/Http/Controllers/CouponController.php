@@ -4,6 +4,7 @@ namespace App\Modules\SalesFlow\Cart\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Http\Filters\CouponFilter;
@@ -14,14 +15,15 @@ class CouponController
 {
     public function list(Request $request)
     {
+        $users = $this->getUsers();
         $paginatePerPage = $request->get('p') ?? config('pagination.default_per_page');
         $coupons = (new CouponFilter)
             ->search($request->get('s'))
             ->type($request->get('type'))
-            ->latest()
+            ->orderBy('created_at', 'DESC')
             ->paginate($paginatePerPage);
 
-        return WebResponse::appView('module.salesflow.coupon.list', compact('coupons'));
+        return WebResponse::appView('module.salesflow.coupon.list', compact('coupons', 'users'));
     }
 
     public function add()
@@ -41,7 +43,6 @@ class CouponController
                                  ]);
 
         $coupon->creator_id = $user->id;
-        $coupon->user_id = $data['user_id'];
         $coupon->label = $data['label'];
         $coupon->type = $data['type'];
         $coupon->value = $data['value'];
@@ -50,6 +51,7 @@ class CouponController
         $coupon->min_cart_price = $data['min_cart_price'];
         $coupon->expires_at = $data['expires_at'];
         $coupon->is_grouped = $data['is_grouped'];
+        $coupon->applicable_users = $data['applicable_users'] ?? null;
         $coupon->applicable_entities = $data['applicable_entities'] ?? null;
         $coupon->must_have_entities = $data['must_have_entities'] ?? null;
         $coupon->save();
@@ -67,5 +69,10 @@ class CouponController
         $coupon->delete();
 
         return JsonResponse::success('کوپن با موفقیت حذف شد.');
+    }
+
+    private function getUsers(): array
+    {
+        return User::query()->select('id', 'email', 'display_name')->get()->toArray();
     }
 }

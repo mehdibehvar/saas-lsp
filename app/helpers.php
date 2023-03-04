@@ -634,8 +634,8 @@ if (!function_exists('routes')) {
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms'])],
             ],
             "سفارش‌ها" => [
-                ["icon" => "", "title" => "سبدهای خرید", "url" => '#'],
-                ["icon" => "", "title" => "سفارشات", "url" => '#'],
+                ["icon" => "", "title" => "سفارشات", "url" => route('salesflow.cart.list')],
+                ["icon" => "", "title" => "کدهای تخفیف", "url" => route('salesflow.coupon.list')],
                 ["icon" => "", "title" => "پراداخت ها", "url" => '#'],
                 ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => '#'],
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'salesflow'])],

@@ -14,7 +14,6 @@ use Illuminate\Support\Str;
 /**
  * @property-read int $id
  * @property int $creator_id
- * @property int $user_id For what user?
  * @property string $label
  * @property CouponType $type
  * @property int $value
@@ -22,8 +21,9 @@ use Illuminate\Support\Str;
  * @property int $available_count
  * @property int $min_cart_price
  *
- * @property json $applicable_entities
- * @property json $must_have_entities
+ * @property array $applicable_users
+ * @property array $applicable_entities
+ * @property array $must_have_entities
  *
  * @property boolean $is_grouped
  *

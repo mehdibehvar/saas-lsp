@@ -16,13 +16,6 @@ return new class extends Migration{
                 ->references('id')
                 ->onDelete('no action');
 
-            $table->unsignedBigInteger('user_id')->nullable()
-                ->comment('For what user?');
-            $table->foreign('user_id')
-                ->on('users')
-                ->references('id')
-                ->onDelete('set null');
-
             $table->string('label', 50)->index();
             $table->enum('type', ['amount', 'percent'])->index();
 
@@ -34,6 +27,8 @@ return new class extends Migration{
 
             $table->json('applicable_entities')->nullable()
                 ->comment('[12:"product",35:"product_item"]');
+            $table->json('applicable_users')->nullable()
+                ->comment('For what user');
             $table->json('must_have_entities')->nullable()
                 ->comment('فعال برای کاربرانی که یکی از این محصولات را داشته باشند');
 

@@ -17,7 +17,7 @@ class CartController
             ->search($request->get('s'))
             ->user($request->get('user'))
             ->status($request->get('status'))
-            ->latest()
+            ->orderBy('created_at', 'DESC')
             ->paginate($paginatePerPage);
 
         return WebResponse::appView('module.salesflow.cart.list', compact('carts'));
