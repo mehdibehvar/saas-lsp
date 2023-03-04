@@ -58,6 +58,6 @@ class SubTask extends Model
     }
 
 	public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('sub-task', 'تسک پیگیری');
 	}
 }
