@@ -1,1 +1,32 @@
-{"type":"module","name":"Access","alias":"access","slug":"access","name_en":"Access","name_fa":"","namespace":"App\\Core\\Access","icon_class":"","route_name":"","is_active":1,"entities":{"Permission":{"name_en":"Permission","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[]},"Role":{"name_en":"Role","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[]}}}
+{
+    "type": "module",
+    "name": "Access",
+    "alias": "access",
+    "slug": "access",
+    "name_en": "Access",
+    "name_fa": "",
+    "namespace": "App\\Core\\Access",
+    "icon_class": "",
+    "route_name": "",
+    "is_active": 1,
+    "entities": {
+        "Permission": {
+            "name_en": "Permission",
+            "name_fa": "",
+            "icon_class": "",
+            "route_name": "",
+            "is_active": 1,
+            "alternative_names": [],
+            "description": "test description"
+        },
+        "Role": {
+            "name_en": "Role",
+            "name_fa": "",
+            "icon_class": "",
+            "route_name": "",
+            "is_active": 1,
+            "alternative_names": [],
+            "description": ""
+        }
+    }
+}

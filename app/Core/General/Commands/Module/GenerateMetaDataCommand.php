@@ -192,6 +192,7 @@ class GenerateMetaDataCommand extends Command
 
         unset($moduleJsonData['type'], $moduleJsonData['namespace'], $moduleJsonData['alias'], $moduleJsonData['slug'], $moduleJsonData['name']);
         $moduleJsonData['alternative_names'] = [];
+        $moduleJsonData['description'] = "";
 
         if (!isset($moduleDotJson['entities'])) {
             $moduleDotJson['entities'] = [ucfirst($moduleJsonData['name_en']) => $moduleJsonData];
