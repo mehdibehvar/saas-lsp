@@ -6,7 +6,7 @@ use App\Modules\Survey\Http\Controllers\CandidateController;
 use App\Modules\Survey\Http\Controllers\SurveyItemController;
 
 
-//Survey Module
+//Survey Platform
 Route::prefix('survey')->group(function () {
     Route::get('list', [SurveyController::class, "list"])->name('survey.list');
     Route::get('add', [SurveyController::class, 'add'])->name('survey.add');
