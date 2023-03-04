@@ -11,7 +11,9 @@ use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Entities\SurveyAnswersheet;
 use App\Modules\Survey\Enums\SurveyItemType;
 use App\Modules\Survey\Enums\SurveyStatus;
+use App\Modules\Survey\Enums\SurveyType;
 use App\Modules\Survey\Http\Resources\Front\SurveyResource;
+use App\Modules\Survey\Jobs\SmartFormCorrection;
 use App\Modules\Survey\Validators\Front\CreateSurveyAnswersheetValidator;
 use App\Modules\Survey\Validators\Front\UpdateSurveyAnswersheetValidator;
 use Illuminate\Http\Request;
@@ -38,6 +40,9 @@ class SurveyController extends Controller
         $answersheetItem = SurveyAnswersheet::find($answersheetValidator->get('answersheet_id'));
         $answersheetItem->update($updateAnswersheetDTO->getUpdateData());
 
+        if ($survey->type == SurveyType::SmartForm->value) {
+            SmartFormCorrection::dispatch($survey, $answersheetItem);
+        }
         return JsonResponse::success('پرسشنامه با موفقیت ذخیره شد', []);
     }
 

@@ -15,6 +15,7 @@ class SurveyAnswersheet extends Model
     protected $guarded = ['id'];
     protected $casts = [
         'answers' => 'array',
+        'candidate_scores' => 'array',
         'last_answer_at' => 'timestamp',
         'starts_at' => 'timestamp',
         'ends_at' => 'timestamp',
@@ -24,6 +25,17 @@ class SurveyAnswersheet extends Model
     {
         return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
     }
+
+    public function getStartsAtInPersianAttribute(): string
+    {
+        return DateTime::toPersianDate($this->attributes['starts_at'], 'Y-m-d H:i:s');
+    }
+
+    public function getEndsAtInPersianAttribute(): string
+    {
+        return DateTime::toPersianDate($this->attributes['ends_at'], 'Y-m-d H:i:s');
+    }
+
 
     public function survey(): BelongsTo
     {

@@ -31,7 +31,7 @@ class SurveyAnswersheetController extends Controller
         $answersheets = (new AnswersheetFilter)
             ->select(['*'])
             ->search($request->get('s'))
-            ->with(['user','survey'])
+            ->with(['user', 'survey'])
             ->latest()
             ->paginate();
         return WebResponse::appView('module.survey.answers.list', get_defined_vars());
@@ -50,9 +50,9 @@ class SurveyAnswersheetController extends Controller
 
     public function show($id)
     {
-       $answersheet =  SurveyAnswersheet::findOrFail($id);
-       $answersheet->load(['user','survey']);
-       return WebResponse::appView('module.survey.answers.answer-sheet', get_defined_vars());
+        $answersheet = SurveyAnswersheet::findOrFail($id);
+        $answersheet->load(['user', 'survey.items']);
+        return WebResponse::appView('module.survey.answers.answer-sheet', get_defined_vars());
     }
 
 
