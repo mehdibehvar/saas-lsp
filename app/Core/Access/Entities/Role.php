@@ -27,7 +27,7 @@ class Role extends Model
     public $incrementing = false;
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Role', 'تقش کاربری');
 	}
 
     protected static function newFactory()

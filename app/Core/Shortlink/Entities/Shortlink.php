@@ -28,7 +28,7 @@ class Shortlink extends Model
     protected $guarded = [];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('a', 'a');
+        return new EntityMetadata('Short link', 'لینک کوتاه');
 	}
 
     public static function new($url, int $created_by = null, array $data = [], Model $entity = null): self
