@@ -18,7 +18,7 @@
     <div class="list-row type-text">
         <div class="content flex-wrap align-items-center">
             <div class="list-col flex-grow-1">
-                <a href="{{ route('okb.topic.screen', $topic->id) }}" class="title text-primary-dark truncate">
+                <a href="{{ route('support.topic.screen', $topic->id) }}" class="title text-primary-dark truncate">
                     <i class="si-chart-bar"></i>
                     {{ $topic->title }}
                 </a>

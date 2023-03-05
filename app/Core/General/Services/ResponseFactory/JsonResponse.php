@@ -55,4 +55,9 @@ class JsonResponse
     {
         return self::json($msg, Response::HTTP_SERVICE_UNAVAILABLE, $data, $headers);
     }
+
+    public static function error(string $msg, array $data = [], array $headers = []): HttpJsonResponse
+    {
+        return self::json($msg, Response::HTTP_INTERNAL_SERVER_ERROR, $data, $headers);
+    }
 }

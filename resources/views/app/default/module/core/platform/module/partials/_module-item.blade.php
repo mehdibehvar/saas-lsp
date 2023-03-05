@@ -1,37 +1,40 @@
-<div class="list-row type-text post approved hover-action">
+<div class="list-row">
     <div class="content">
-        <div class="list-col">
-            <a href="{{ is_null($module->route_name) ?: route($module->route_name) }}"
-               class="title sm fw-600 text-primary-dark"
-               title="{{ $module->name_en }}">{{ $module->name_fa }}</a>
-            <div class="options ha-show">
-                <a href="{{ route('platform.module.edit', $module->id) }}">ویرایش</a>
-                <a class="text-secondary" data-jsc="ajax-request" data-after-success="refresh"
-                   data-ajax='{"route":"{{ route('platform.module.update', ["module" => $module->id]) }}","_token":"{{ csrf_token() }}","is_active":"{{$module->is_active == '1' ? '0' : '1'}}"}'>
-                    تغییر وضعیت
-                </a>
-                <a class="text-danger" href="#"
-                   data-jsc="ajax-request" data-after-success="refresh"
-                   data-ajax='{"route": "{{ route('platform.module.delete', ["module" => $module->id]) }}","_token":"{{ csrf_token() }}"}'>
-                    زباله‌دان
-                </a>
+        <div class="scrollable">
+            @if(!empty($module->icon_class))
+                <i class="icon {{$module->icon_class}}"></i>
+            @else
+                <i class="icon si-alert-circle-r"></i>
+            @endif
+            <div class="list-col full">
+                <span class="title md">{{ $module->name_fa }}</span>
+                <small class="subtitle">{{ $module->name_en }}</small>
             </div>
         </div>
-        <div class="list-col flex-grow-1">
-            <span class="subtitle text-secondary">
-                {{ $module?->description }}
-            </span>
-            <span class="subtitle t-subtitle sm">{{ $module->createdAtInPersian }}</span>
-        </div>
-        <div class="list-col sm ltr">
-            <span class="subtitle text-secondary">
-                {{ is_null($module->parent_id) ? 'ماژول اصلی':  'ساب ماژول' }}
-            </span>
-        </div>
-        <div class="list-col xs ltr">
-            <span class="subtitle text-{{ $module->is_active ? 'success':  'danger' }}">
-                {{ $module->is_active ? 'فعال':  'غیر فعال' }}
-            </span>
+        @if(!empty($module->parent_id))
+            <div class="list-col sm">{{ $module->parent->name_fa }}</div>
+        @else
+            <div class="list-col sm">ماژول اصلی</div>
+        @endif
+        @if($module->type)
+            <div class="list-col sm">{{ $module->type->toPersian() }}</div>
+        @endif
+        <div class="d-flex align-items-center">
+            <form action="{{ route('platform.module.update', $module->id) }}" method="post"
+                  data-jsc="ajax-form-onChange">
+                @csrf
+                <label class="btn btn-rounded sm ms-4">
+                    <input type="hidden" name="is_active" value="0">
+                    <input type="checkbox" class="switch" name="is_active" value="1"
+                           @if($module->is_active) checked="checked" @endif>
+                    فعال/غیرفعال
+                </label>
+            </form>
+
+            <a href="{{ route('platform.module.edit', $module->id) }}"
+               class="row-icon btn-circle sm si-edit-3"></a>
+            <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
+               data-modal='{"action":"{{ route('platform.module.delete', ["module" => $module->id]) }}","backurl":"{{ route('platform.module.management') }}","header":"حذف ماژول","message":"آیا قصد دارید این ماژول را حذف کنید؟","btn":"حذف"}'></a>
         </div>
     </div>
 </div>

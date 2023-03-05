@@ -1,0 +1,157 @@
+.list {
+    display: -webkit-flex;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    > * {
+        display: -webkit-flex;
+        display: flex;
+        gap: 0 12px;
+        @include typography('fs', '');
+        @include typography('fw', '');
+        line-height: 34px;
+        color: var(--secondary);
+        padding: 3px 0;
+        width: 100%;
+
+        > :not(.info,.icon) {
+            max-width: calc(100% - 36px);
+        }
+    }
+
+    .icon {
+        font-size: 20px;
+        height: 34px;
+        display: -webkit-flex;
+        display: flex;
+        align-items: center;
+
+        &.bigger {
+            font-size: 38px;
+            margin-top: 4px;
+            margin-bottom: 4px;
+        }
+    }
+
+    .info {
+        flex-shrink: 0;
+        color: var(--secondary-70);
+        font-size: 12px;
+        font-weight: 420;
+        width: 100%;
+        display: -webkit-flex;
+        display: flex;
+        gap: 16px;
+
+        i {
+            font-size: 14px;
+        }
+    }
+
+    a:hover, .active {
+        color: var(--primary);
+    }
+
+    &.hoverable-list {
+        --hover-bg: var(--primary-3);
+
+        > * {
+            padding: 8px 24px;
+
+            &:hover, .active {
+                background: var(--hover-bg);
+                color: var(--secondary);
+            }
+        }
+    }
+
+    &.borderable {
+        > * {
+            border-right: solid 3px transparent;
+
+            &:hover, &.active {
+                border-color: var(--primary);
+            }
+        }
+    }
+
+    &.inline {
+        > * {
+            align-items: center;
+        }
+
+        .info, .info > * {
+            width: fit-content;
+            display: -webkit-inline-flex;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .info {
+            margin-right: auto;
+
+            > * {
+                gap: 4px;
+            }
+        }
+    }
+
+    &.bordered {
+        border-radius: 4px;
+        border: solid 1px var(--secondary-10);
+
+        > * {
+            border-bottom: solid 1px var(--secondary-10);
+
+            &:last-child {
+                border-bottom: none;
+            }
+        }
+    }
+
+    &.lg {
+        &:not(.hoverable-list) {
+            > * {
+                padding: 12px 0;
+            }
+        }
+
+        > * {
+            font-weight: 700;
+
+            > .icon {
+                font-size: 24px;
+            }
+        }
+
+        .info {
+            font-size: 14px;
+        }
+    }
+
+    &.p-lg {
+        > * {
+            padding: 8px 24px;
+        }
+    }
+
+    &.p-sm {
+        > * {
+            padding: 4px 24px;
+        }
+    }
+
+    &.p-xs {
+        > * {
+            padding: 2px 24px;
+        }
+    }
+
+    &.t-sm {
+        > * {
+            font-size: 14px;
+            line-height: 28px;
+        }
+    }
+}

@@ -20,3 +20,4 @@ jobs:
               git pull origin develop
               docker-compose exec -T app php artisan migrate
               docker-compose exec -T app composer install
+              sudo chmod -R 777 /var/projects/7learn/

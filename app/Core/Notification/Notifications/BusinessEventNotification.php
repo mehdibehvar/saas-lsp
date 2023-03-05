@@ -2,7 +2,7 @@
 
 namespace App\Core\Notification\Notifications;
 
-use App\Core\Event\Utilities\BusinessEventUtil;
+use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;

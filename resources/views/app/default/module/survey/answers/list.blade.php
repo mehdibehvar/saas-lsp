@@ -12,9 +12,15 @@
                 </div>
             </div>
             <div class="content">
-                @for($i=1;$i<=9;$i++)
-                    @relativeInclude('partials._answers-item')
-                @endfor
+                @forelse($answersheets as $answersheet)
+                    @relativeInclude('partials._answers-item',['answersheet'=> $answersheet])
+                @empty
+                @endforelse
+            </div>
+            <div class="row row-fix-m">
+                <div class="col-12 pt-4">
+                    {{ $answersheets->appends(request()->all())->links('AppComponent::pagination') }}
+                </div>
             </div>
         </section>
     </div>

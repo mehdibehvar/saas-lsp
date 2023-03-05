@@ -7,14 +7,15 @@ export default defineConfig({
         vue(),
         laravel({
             input: [
-                'resources/js/themes/default.js',
+                'resources/js/app/themes/default.js',
+                'resources/js/front/themes/default.js',
             ],
             refresh: true,
         }),
     ],
     resolve: {
         alias: {
-            '@': '/resources/views/app',
+            '@': '/resources/views/',
             vue: 'vue/dist/vue.esm-bundler.js',
         }
     },
