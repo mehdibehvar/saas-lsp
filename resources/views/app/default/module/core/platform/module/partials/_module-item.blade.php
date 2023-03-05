@@ -20,10 +20,17 @@
             <div class="list-col sm">{{ $module->type->toPersian() }}</div>
         @endif
         <div class="d-flex align-items-center">
-            <label class="btn btn-rounded sm ms-4">
-                <input type="checkbox" class="switch" name="is_active" @if($module->is_active) checked="checked" @endif>
-                فعال/غیرفعال
-            </label>
+            <form action="{{ route('platform.module.update', $module->id) }}" method="post"
+                  data-jsc="ajax-form-onChange">
+                @csrf
+                <label class="btn btn-rounded sm ms-4">
+                    <input type="hidden" name="is_active" value="0">
+                    <input type="checkbox" class="switch" name="is_active" value="1"
+                           @if($module->is_active) checked="checked" @endif>
+                    فعال/غیرفعال
+                </label>
+            </form>
+
             <a href="{{ route('platform.module.edit', $module->id) }}"
                class="row-icon btn-circle sm si-edit-3"></a>
             <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
