@@ -18,7 +18,7 @@ class CouponValidator extends EntityValidator
             'type' => 'required|in:'.CouponType::AMOUNT->value.','.CouponType::PERCENT->value,
             'value' => 'required|numeric',
             'capacity' => 'required|numeric',
-            'min_cart_price' => 'required|numeric',
+            'min_cart_price' => 'nullable|numeric',
             'expires_at' => 'nullable',
             'is_grouped' => 'nullable|in:on',
             'applicable_entities' => 'nullable|array',

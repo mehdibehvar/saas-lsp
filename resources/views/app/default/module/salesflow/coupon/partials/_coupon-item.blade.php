@@ -10,7 +10,7 @@
             @if($coupon->type->isAmount())
                 <i class="si-cash-r fs-24"></i>
             @else
-                <i class="si-procent-circle-r"></i>
+                <i class="si-procent-circle-r fs-24"></i>
             @endif
             <div class="separator me-3"></div>
         </div>
@@ -22,7 +22,13 @@
 {{--        <div class="list-col md">test</div>--}}
         <div class="list-col xs d-inline-block {{ $coupon->isActive() ? 'text-success' : 'text-danger' }}">{{ $coupon->isActive() ? 'فعال' : 'غیرفعال' }}</div>
         <div class="d-flex align-items-center">
-            <a href="{{ route('salesflow.coupon.edit', $coupon->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+            <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form"></span>
+        </div>
+    </div>
+    <div class="footer edit-form" style="display: none;">
+        <div class="mt-3">
+            <h4 class="mb-3">ویرایش کدتخفیف</h4>
+            @relativeInclude('form', ['coupon' => $coupon])
         </div>
     </div>
 </div>

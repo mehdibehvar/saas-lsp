@@ -35,10 +35,6 @@ Route::prefix('app/salesflow/coupon')
             ->can('create', Coupon::class)
             ->name('store');
 
-        Route::get('{coupon}/edit', [CouponController::class, 'edit'])
-            ->can('update', 'coupon')
-            ->name('edit');
-
         Route::post('{coupon}/edit', [CouponController::class, 'createOrUpdate'])
             ->can('update', 'coupon')
             ->name('update');

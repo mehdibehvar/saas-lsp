@@ -1,4 +1,4 @@
-<form method="POST" action="{{ route('salesflow.coupon.store') }}" class="row"
+<form method="POST" action="{{ $coupon ? route('salesflow.coupon.update', $coupon->id) : route('salesflow.coupon.store') }}" class="row"
       data-jsc="ajax-form" data-after-success="refresh">
     @csrf
 
@@ -10,17 +10,21 @@
         </div>
     </div>
 
-    <div class="col-lg-4 col-md-6 col-12">
-        <div class="input-group">
-            <label for="type">نوع</label>
-            <select name="type" id="type">
-                @foreach(\App\Modules\SalesFlow\Cart\Enums\CouponType::cases() as $type)
-                    <option
-                        {{ isset($coupon) && $coupon->type == $type ? 'selected' : '' }} value="{{ $type->value }}">{{ $type->toPersian() }}</option>
-                @endforeach
-            </select>
+    @if(! $coupon)
+        <div class="col-lg-4 col-md-6 col-12">
+            <div class="input-group">
+                <label for="type">نوع</label>
+                <select name="type" id="type">
+                    @foreach(\App\Modules\SalesFlow\Cart\Enums\CouponType::cases() as $type)
+                        <option
+                            {{ $coupon && $coupon->type == $type ? 'selected' : '' }} value="{{ $type->value }}">{{ $type->toPersian() }}</option>
+                    @endforeach
+                </select>
+            </div>
         </div>
-    </div>
+    @else
+        <input type="hidden" name="type" value="{{ $coupon->type }}">
+    @endif
 
     <div class="col-lg-4 col-md-6 col-12">
         <div class="input-group">
@@ -29,17 +33,19 @@
         </div>
     </div>
 
-    <div class="col-12">
-        <div class="input-group">
-            <label for="applicable_users">فقط برای کاربران خاص</label>
-            <select name="applicable_users" id="applicable_users" class="select-js">
-                @foreach($users as $user)
-                    <option {{ isset($coupon) && in_array($user['id'], $coupon->applicable_users) ? 'selected' : '' }}
-                            value="{{ $user['id'] }}">{{ $user['display_name'].' - '.$user['email'] }}</option>
-                @endforeach
-            </select>
+    @if(! $coupon)
+        <div class="col-12">
+            <div class="input-group">
+                <label for="applicable_users">فقط برای کاربران خاص</label>
+                <select name="applicable_users" id="applicable_users" class="select-js">
+                    @foreach($users as $user)
+                        <option {{ $coupon && $coupon->applicable_users && in_array($user['id'], $coupon->applicable_users) ? 'selected' : '' }}
+                                value="{{ $user['id'] }}">{{ $user['display_name'].' - '.$user['email'] }}</option>
+                    @endforeach
+                </select>
+            </div>
         </div>
-    </div>
+    @endif
 
     <div class="col-lg-4 col-md-6 col-12">
         <div class="input-group">
@@ -57,15 +63,17 @@
 
     <div class="col-lg-4 col-md-6 col-12">
         <div class="input-group">
-            <label for="expires_at">تاریخ انقضا</label>
+            <label for="expires_at">انقضا</label>
             <input type="text" name="expires_at" id="expires_at" class="datepicker"
-                   value="{{ isset($coupon->expires_at) ? verta($coupon->expires_at)->format('Y-m-d') : '' }}">
+                   value="{{ $coupon?->expires_at->format('Y-m-d') }}">
         </div>
     </div>
 
-    <div class="col-12 mt-4 mb-5">
+    <div class="col-12 {{ ! $coupon ? 'mb-5 mt-4' : '' }}">
         <button class="btn-primary px-5">ذخیره</button>
     </div>
     <div class="col-lg-12 ajax-response"></div>
-    <div class="mb-5"></div>
+    @if(! $coupon)
+        <div class="mb-5"></div>
+    @endif
 </form>
