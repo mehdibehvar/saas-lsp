@@ -6,12 +6,12 @@
                 <span class="subtitle">{{ $assignmentCondition->event->name_en }}</span>
             </div>
         </div>
-        @if(\App\Core\Event\Utilities\BusinessEventUtil::isAntiAction($assignmentCondition->event))
+        @if(\App\Core\Platform\Event\Utilities\BusinessEventUtil::isAntiAction($assignmentCondition->event))
             <div
-                class="list-col xl">{{ \App\Core\Event\Utilities\BusinessEventUtil::getLabelAntiAction($assignmentCondition->event) }}</div>
+                class="list-col xl">{{ \App\Core\Platform\Event\Utilities\BusinessEventUtil::getLabelAntiAction($assignmentCondition->event) }}</div>
         @else
             <div
-                class="list-col lg">{{ \App\Core\Event\Utilities\BusinessEventUtil::getCommentUserIdColumn($assignmentCondition->event, $assignmentCondition->user_id_column) }}</div>
+                class="list-col lg">{{ \App\Core\Platform\Event\Utilities\BusinessEventUtil::getCommentUserIdColumn($assignmentCondition->event, $assignmentCondition->user_id_column) }}</div>
             <div class="list-col sm">{{ $assignmentCondition->count }}</div>
             <div class="list-col sm">{{ $assignmentCondition->priority }}</div>
         @endif

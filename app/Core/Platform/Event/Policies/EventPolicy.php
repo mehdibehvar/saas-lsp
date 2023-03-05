@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Event\Policies;
+namespace App\Core\Platform\Event\Policies;
 
 use App\Core\User\Entities\User;
 use Illuminate\Auth\Access\Response;

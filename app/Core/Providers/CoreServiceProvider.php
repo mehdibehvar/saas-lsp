@@ -2,7 +2,7 @@
 
 namespace App\Core\Providers;
 
-use App\Core\Event\Commands\FetchEvents;
+use App\Core\Platform\Event\Commands\FetchEvents;
 use App\Core\Notification\Channels\SmsChannel;
 use App\Core\Notification\Providers\NotificationEventServiceProvider;
 use Illuminate\Notifications\ChannelManager;
@@ -56,7 +56,7 @@ class CoreServiceProvider extends ServiceProvider
             'User/Database/Migrations',
             'WpImporter/Database/Migrations',
             'Platform/Database/Migrations',
-            'Event/Database/Migrations',
+            'Platform/Event/Database/Migrations',
             'Notification/Database/Migrations',
         ];
         foreach ($migrations as $migration) {

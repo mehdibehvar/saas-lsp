@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Core\Event\Http\Filters;
+namespace App\Core\Platform\Event\Http\Filters;
 
-use App\Core\Event\Entities\Event;
+use App\Core\Platform\Event\Entities\Event;
 use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
 

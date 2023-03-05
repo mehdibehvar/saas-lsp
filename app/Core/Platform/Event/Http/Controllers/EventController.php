@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Core\Event\Http\Controllers;
+namespace App\Core\Platform\Event\Http\Controllers;
 
-use App\Core\Event\Http\Filters\EventFilter;
-use App\Core\Event\Listeners\FetchEvents;
+use App\Core\Platform\Event\Http\Filters\EventFilter;
+use App\Core\Platform\Event\Listeners\FetchEvents;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
@@ -18,7 +18,7 @@ class EventController
             ->paginate($pageSize);
 
         return WebResponse::appView(
-            'module.core.event.list',
+            'module.core.platform.event.list',
             compact('events')
         );
     }

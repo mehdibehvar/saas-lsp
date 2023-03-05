@@ -583,7 +583,6 @@ if (!function_exists('routes')) {
                 ["icon" => "si-share-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category'])],
                 ["icon" => "si-tag-2-r", "title" => "برچسب ها", "url" => route('core.term.list', ['type' => 'tag'])],
                 ["icon" => "si-folder-r", "title" => "فایل منیجر", "url" => route('core.file.manager.list')],
-                ["icon" => "si-fire-r", "title" => "رویدادها", "url" => route('core.event.list')],
                 ["icon" => "si-webcam-r", "title" => "جلسات", "url" => route('core.meet.list')],
                 ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core.persona.list')],
                 ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => route('core.action.log.list')],
@@ -693,6 +692,7 @@ if (!function_exists('routes')) {
                 ["icon" => "si-box-r", "title" => "مدیریت ماژول‌ها", "url" => route('platform.module.management')],
                 ["icon" => "si-brush-r", "title" => "تنظیمات ظاهری", "url" => route('platform.appearance')],
                 ["icon" => "si-chart-column-r", "title" => "مانیتورینگ", "url" => route('platform.monitoring.management')],
+                ["icon" => "si-fire-r", "title" => "رویدادها", "url" => route('platform.event.list')],
             ],
         ];
     }

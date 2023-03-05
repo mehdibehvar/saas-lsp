@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Core\Event\Listeners;
+namespace App\Core\Platform\Event\Listeners;
 
-use App\Core\Event\Entities\Event;
+use App\Core\Platform\Event\Entities\Event;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use Exception;
 use Illuminate\Database\Eloquent\Model;
