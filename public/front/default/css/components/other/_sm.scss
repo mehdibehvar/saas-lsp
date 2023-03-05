@@ -1,0 +1,12 @@
+.course-tableau{
+  a {
+    width: 20px;
+    height: 20px;
+  }
+  &.help{
+    display: block;
+    .text {
+      width: 49%;
+    }
+  }
+}

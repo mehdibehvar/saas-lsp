@@ -237,7 +237,6 @@
                               data-after-success="refresh" enctype="multipart/form-data"
                               novalidate="novalidate">
                             <input type="hidden" name="api_key" value="<?= generateStorageJWTToken(1) ?>">
-
                             <div class="row align-items-center">
                                 <div class="col-lg-5 col-md-5 col-6">
                                     <div class="input">

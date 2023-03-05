@@ -1,0 +1,324 @@
+@use "../partials/colors";
+.rtl{
+  direction: rtl !important;
+}
+.ltr{
+  direction: ltr !important;
+  text-align: left !important;
+}
+.float-start{
+  float: left !important;
+}
+.float-end{
+  float: right !important;
+}
+.border-0{
+  border: none !important;
+}
+.bs-0{
+  border-left: none !important;
+}
+.be-0{
+  border-right: none !important;
+}
+.border-top{
+  border-top: solid 1px var(--secondary-10) !important;
+}
+.border-bottom{
+  border-bottom: solid 1px var(--secondary-10) !important;
+}
+.border-start{
+  border-left: solid 1px var(--secondary-10) !important;
+}
+.border-end{
+  border-right: solid 1px var(--secondary-10) !important;
+}
+.border-light{
+    border-color: var(--secondary-5) !important;
+}
+.border-white{
+    border-color: white !important;
+}
+.border-radius-0{
+    border-radius: 0 !important;
+}
+.text-start {
+  text-align: left !important; }
+
+.text-end {
+  text-align: right !important; }
+
+.text-center {
+  text-align: center !important; }
+
+.bg-white{
+  background-color: white !important;
+}
+.bg-transparent{
+  background-color: transparent !important;
+}
+.sticky-top, .sticky-bottom{
+    position: -webkit-sticky;
+    position: sticky;
+    z-index: 1020;
+}
+.sticky-top {
+  top: 0;
+}
+.sticky-bottom {
+  bottom: 0;
+}
+.position-absolute{
+  position: absolute !important;
+}
+.position-relative{
+  position: relative !important;
+}
+.start-0{
+  left: 0 !important;
+}
+.end-0{
+  right: 0 !important;
+}
+.top-0{
+  top: 0 !important;
+}
+.bottom-0{
+  bottom: 0 !important;
+}
+//Width
+$i:0;
+@while $i < 110 {
+  .w-#{$i} {
+    width: #{$i+'%'} !important;
+  }
+  $i:$i+10;
+}
+.w-25 {
+  width: 25% !important;
+}
+.w-50 {
+  width: 50% !important;
+}
+.w-75 {
+  width: 75% !important;
+}
+//font weight
+$i:100;
+@while $i < 1000  {
+  .fw-#{$i} {
+    font-weight: #{$i} !important;
+  }
+  $i:$i+100;
+}
+
+.h-100 {
+    height: 100% !important;
+}
+.w-max-content{
+  min-width: max-content !important;
+}
+.min-w-100{
+  min-width: 100% !important;
+}
+.min-w-fit{
+  min-width: fit-content !important;
+}
+.min-h-fit{
+  min-height: fit-content !important;
+}
+.min-w-0{
+  min-width: 0 !important;
+}
+.max-w-fit{
+  max-width: fit-content !important;
+}
+.max-w-100{
+  max-width: 100% !important;
+}
+.h-fit{
+  height: fit-content !important;
+}
+.w-fit{
+  width: fit-content !important;
+}
+
+.lh-1 {
+  line-height: 1 !important;
+}
+.lh-1-5 {
+  line-height: 1.5 !important;
+}
+.lh-1-75 {
+  line-height: 1.75 !important;
+}
+
+.hover-action{
+  .ha-show{
+    opacity: 0 !important;
+  }
+}
+
+.gap-0{
+  gap: 0 !important;
+}
+
+.overflow-hidden{
+  overflow: hidden !important;
+}
+.overflow-inherit{
+  overflow: inherit !important;
+}
+.overflow-x-auto{
+  overflow-x: auto !important;
+}
+
+//Positions
+@for $i from 0 through 10 {
+  .top-pos-#{$i} {
+    top: #{$i}px;
+  }
+  .top-neg-#{$i} {
+    top: -#{$i}px;
+  }
+  .bottom-pos-#{$i} {
+    bottom: #{$i}px;
+  }
+  .bottom-neg-#{$i} {
+    bottom: -#{$i}px;
+  }
+  .start-pos-#{$i} {
+    left: #{$i}px;
+  }
+  .start-neg-#{$i} {
+    left: -#{$i}px;
+  }
+  .end-pos-#{$i} {
+    right: #{$i}px;
+  }
+  .end-neg-#{$i} {
+    right: -#{$i}px;
+  }
+    .me-neg-#{$i} {
+        margin-right: -#{$i}px;
+    }
+    .ms-neg-#{$i} {
+        margin-left: -#{$i}px;
+    }
+    .mt-neg-#{$i} {
+        margin-top: -#{$i}px;
+    }
+    .mb-neg-#{$i} {
+        margin-bottom: -#{$i}px;
+    }
+}
+.scrollable{
+  overflow-y: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.gap-0 {
+  gap: 0 !important; }
+
+.gap-1 {
+  gap: 0.25rem !important; }
+
+.gap-2 {
+  gap: 0.5rem !important; }
+
+.gap-3 {
+  gap: 1rem !important; }
+
+.gap-4 {
+  gap: 1.5rem !important; }
+
+.gap-5 {
+  gap: 3rem !important; }
+
+//Opacity
+$i:0;
+$class_name:0;
+@while $i <= 1 {
+  .op-#{$class_name} {
+    opacity: #{$i} !important;
+  }
+  $i:$i+0.1;
+  $class_name:$class_name+10;
+}
+
+//Positions
+@for $i from 8 through 42 {
+  .fs-#{$i} {
+    font-size: #{$i}px !important;
+  }
+}
+
+.overflow-x-scroll{
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+//sm
+@media (min-width: 576px) {
+  .w-sm-100{
+    width: 100% !important;
+  }
+  .w-sm-fit{
+    width: fit-content !important;
+  }
+}
+//md
+@media (min-width: 768px) {
+  .w-md-100{
+    width: 100% !important;
+  }
+  .w-md-fit{
+    width: fit-content !important;
+  }
+}
+//lg
+@media (min-width: 992px) {
+  .hover-action{
+    &:hover{
+      .ha-show{
+        opacity: 1 !important;
+      }
+      .ha-d-none{
+        display: none !important;
+      }
+    }
+  }
+  .w-lg-100{
+    width: 100% !important;
+  }
+  .w-lg-fit{
+    width: fit-content !important;
+  }
+}
+//xl
+@media (min-width: 1200px) {
+  .w-xl-100{
+    width: 100% !important;
+  }
+  .w-xl-fit{
+    width: fit-content !important;
+  }
+}
+//xxl
+@media (min-width: 1400px) {
+  .w-xxl-100{
+    width: 100% !important;
+  }
+  .w-xxl-fit{
+    width: fit-content !important;
+  }
+}

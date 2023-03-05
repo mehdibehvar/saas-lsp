@@ -1,0 +1,189 @@
+<?php
+
+namespace App\Modules\Survey\DTOs\Admin;
+
+use App\Modules\Survey\Enums\SurveyShowType;
+use App\Modules\Survey\Enums\SurveyStatus;
+use App\Modules\Survey\Enums\SurveyType;
+use Illuminate\Support\Carbon;
+
+class CreateSurveyDTO
+{
+    private string $title;
+    private string $slug;
+    private int $type;
+    private int $status;
+    private int $show_type;
+    private string $content;
+    private ?string $banner;
+    private Carbon $starts_at;
+    private Carbon $ends_at;
+    private ?array $allowed_roles;
+    private ?array $candidates;
+    private ?int $max_recommendations;
+    private ?int $delay_show_candidate;
+    private ?int $quiz_success_percent;
+    private ?int $max_answer_time;
+
+    public static function fromRequest(array $data): self
+    {
+        $createSurveyDTO = new self();
+        $createSurveyDTO->title = $data['title'];
+        $createSurveyDTO->slug = $data['slug'];
+        $createSurveyDTO->type = SurveyType::tryFrom($data['type'])->toInt() ?? null;
+        $createSurveyDTO->status = SurveyStatus::tryFrom($data['status'])->value ?? null;
+        $createSurveyDTO->show_type = SurveyShowType::tryFrom($data['show_type'])->value ?? null;
+        $createSurveyDTO->content = $data['content'];
+        $createSurveyDTO->banner = $data['banner'];
+        $createSurveyDTO->allowed_roles = $data['allowed_roles'] ?? null;
+        $createSurveyDTO->candidates = $data['candidates'] ?? null;
+        $createSurveyDTO->max_recommendations = $data['max_recommendations'] ?? null;
+        $createSurveyDTO->max_answer_time = $data['max_answer_time'] ?? null;
+        $createSurveyDTO->delay_show_candidate = $data['delay_show_candidate'] ?? null;
+        $createSurveyDTO->quiz_success_percent = $data['quiz_success_percent'] ?? null;
+        $createSurveyDTO->starts_at = Carbon::parse($data['starts_at']);
+        $createSurveyDTO->ends_at = Carbon::parse($data['ends_at']);
+        return $createSurveyDTO;
+    }
+
+    public function getCreationData(): array
+    {
+        return [
+            'title' => $this->getTitle(),
+            'slug' => $this->getSlug(),
+            'type' => $this->getType(),
+            'content' => $this->getContent(),
+            'banner' => $this->getBanner(),
+            'status' => $this->getStatus(),
+            'show_type' => $this->getShowType(),
+            'allowed_roles' => $this->getAllowedRoles(),
+            'starts_at' => $this->getStartsAt(),
+            'ends_at' => $this->getEndsAt(),
+            'max_recommendations' => $this->getMaxRecommendations(),
+            'delay_show_candidate' => $this->getDelayShowCandidate(),
+            'quiz_success_percent' => $this->getQuizSuccessPercent(),
+            'max_answer_time' => $this->getMaxAnswerTime(),
+        ];
+    }
+
+    /**
+     * @return string
+     */
+    public function getTitle(): string
+    {
+        return $this->title;
+    }
+
+    /**
+     * @return string
+     */
+    public function getSlug(): string
+    {
+        return $this->slug;
+    }
+
+    /**
+     * @return int
+     */
+    public function getType(): int
+    {
+        return $this->type;
+    }
+
+    /**
+     * @return int
+     */
+    public function getStatus(): int
+    {
+        return $this->status;
+    }
+
+    /**
+     * @return int
+     */
+    public function getShowType(): int
+    {
+        return $this->show_type;
+    }
+
+    /**
+     * @return string
+     */
+    public function getContent(): string
+    {
+        return $this->content;
+    }
+
+    /**
+     * @return string|null
+     */
+    public function getBanner(): ?string
+    {
+        return $this->banner;
+    }
+
+    /**
+     * @return Carbon
+     */
+    public function getStartsAt(): Carbon
+    {
+        return $this->starts_at;
+    }
+
+    /**
+     * @return Carbon
+     */
+    public function getEndsAt(): Carbon
+    {
+        return $this->ends_at;
+    }
+
+    /**
+     * @return array|null
+     */
+    public function getAllowedRoles(): ?array
+    {
+        return $this->allowed_roles;
+    }
+
+    /**
+     * @return array|null
+     */
+    public function getCandidates(): ?array
+    {
+        return $this->candidates;
+    }
+
+    /**
+     * @return int|null
+     */
+    public function getMaxRecommendations(): ?int
+    {
+        return $this->max_recommendations;
+    }
+
+    /**
+     * @return int|null
+     */
+    public function getMaxAnswerTime(): ?int
+    {
+        return $this->max_answer_time;
+    }
+
+    /**
+     * @return int|null
+     */
+    public function getDelayShowCandidate(): ?int
+    {
+        return $this->delay_show_candidate;
+    }
+
+    /**
+     * @return int|null
+     */
+    public function getQuizSuccessPercent(): ?int
+    {
+        return $this->quiz_success_percent;
+    }
+
+}

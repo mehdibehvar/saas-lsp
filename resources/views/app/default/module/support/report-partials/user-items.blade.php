@@ -24,7 +24,7 @@
                     </span>
             </div>
             <div class="list-col">
-                <a href="{{ route('okb.topic.list', ['user_id' => $user['id']]) }}" class="title text-primary-dark">
+                <a href="{{ route('support.topic.list', ['user_id' => $user['id']]) }}" class="title text-primary-dark">
                     {{ $user['topics']->count().' تاپیک' }}
                 </a>
             </div>
