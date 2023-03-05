@@ -23,21 +23,21 @@ class Role extends Model
     use EntityHasMetadataTrait;
 
     public $table = 'user_roles';
-    public $primaryKey = 'name_en';
-    public $incrementing = false;
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+    protected $guarded = [];
+
+    protected $casts = [
+        'permissions' => 'array',
+    ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata
+    {
         return new EntityMetadata('Role', 'تقش کاربری');
-	}
+    }
 
     protected static function newFactory()
     {
         return RoleFactory::new();
-    }
-
-    public function getRouteKeyName()
-    {
-        return 'name_en';
     }
 
     /**
