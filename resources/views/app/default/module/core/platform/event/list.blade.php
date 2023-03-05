@@ -9,7 +9,7 @@
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
-                <a href="{{ route('core.event.list') }}" class="item active">
+                <a href="{{ route('platform.event.list') }}" class="item active">
                     <i class="icon si-fire-r"></i>
                     <div class="text">
                         <span class="title">رویدادها</span>
@@ -21,7 +21,7 @@
                 <div class="row row-fix-m pb-4 align-items-center">
                     <div class="col-lg-2 col-sm-3 col-6">
                         <button type="submit" class="btn btn-success" data-jsc="modal#action-modal"
-                                data-modal='{"action":"{{ route('core.event.fetch') }}","backurl":"{{ route('core.event.list') }}","header":"واکشی مجدد","message":"آیا قصد دارید رویداد ها را بروزرسانی کنید؟","btn":"واکشی مجدد"}'>
+                                data-modal='{"action":"{{ route('platform.event.fetch') }}","backurl":"{{ route('platform.event.list') }}","header":"واکشی مجدد","message":"آیا قصد دارید رویداد ها را بروزرسانی کنید؟","btn":"واکشی مجدد"}'>
                             <i class="si-repeat-r"></i>
                             <span>واکشی مجدد</span>
                         </button>

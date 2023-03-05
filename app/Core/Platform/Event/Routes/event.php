@@ -1,12 +1,12 @@
 <?php
 
-use App\Core\Event\Entities\Event;
-use App\Core\Event\Http\Controllers\EventController;
+use App\Core\Platform\Event\Entities\Event;
+use App\Core\Platform\Event\Http\Controllers\EventController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('app/core/event')
+Route::prefix('app/platform/event')
     ->middleware(['auth'])
-    ->name('core.event.')
+    ->name('platform.event.')
     ->group(function () {
         Route::get('list', [EventController::class, 'list'])
             ->can('viewAny', Event::class)

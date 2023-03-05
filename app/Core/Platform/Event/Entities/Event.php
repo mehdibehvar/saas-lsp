@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Event\Entities;
+namespace App\Core\Platform\Event\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Contracts\Entities\EntityMetadata;

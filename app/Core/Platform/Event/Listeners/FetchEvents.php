@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Core\Event\Listeners;
+namespace App\Core\Platform\Event\Listeners;
 
-use App\Core\Event\Entities\Event;
+use App\Core\Platform\Event\Entities\Event;
 use App\Core\General\Contracts\Events\BusinessEvent;
+use Exception;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Cache;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use ImanGhafoori\ComposerJson\ComposerJson;
 use ReflectionClass;
+use ReflectionException;
 use Symfony\Component\Finder\Finder;
 
 class FetchEvents
@@ -64,16 +66,25 @@ class FetchEvents
 
     protected function checkClassImplementInterface(string $class, string $interface): bool
     {
-        $reflection = (new ReflectionClass($class));
+        try {
+            $reflection = (new ReflectionClass($class));
 
-        return $reflection->implementsInterface($interface) && ! $reflection->isAbstract();
+            return $reflection->implementsInterface($interface) && ! $reflection->isAbstract();
+        }catch (Exception | ReflectionException $e) {
+            return false;
+        }
     }
 
     protected function getProperties($event): array
     {
         $properties = [];
         $columns = [];
-        $reflection = (new ReflectionClass($event))->getConstructor()->getParameters();
+        try {
+            $reflection = (new ReflectionClass($event))->getConstructor()->getParameters();
+        } catch (Exception | ReflectionException $e) {
+            return [];
+        }
+
         foreach ($reflection as $param) {
             $type = $param->getType();
             if (! class_exists($type->getName())) {
@@ -120,7 +131,7 @@ class FetchEvents
             'order', 'vote_sum', 'estimated_time', 'demo_items', 'order',
             'likes', 'views', 'tokenable_id', 'topic_id', 'zaya_id', 'entity_id',
             'domain_id', 'views', 'clicks', 'term_id', 'second', 'event_id',
-            'wallet_balance', 'payment_sum', 'payment_avg', 'reply_count'
+            'wallet_balance', 'payment_sum', 'payment_avg', 'reply_count',
         ];
         $columns = [];
         foreach ($DBColumns as $column => $comment) {

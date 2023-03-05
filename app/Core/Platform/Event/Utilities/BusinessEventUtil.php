@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Core\Event\Utilities;
+namespace App\Core\Platform\Event\Utilities;
 
-use App\Core\Event\Entities\Event;
+use App\Core\Platform\Event\Entities\Event;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\User\Entities\User;
 
