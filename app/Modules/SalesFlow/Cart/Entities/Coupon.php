@@ -59,6 +59,11 @@ class Coupon extends Model
         return Str::random(8);
     }
 
+    public function isActive()
+    {
+        return $this->expires_at > now() && $this->available_count > 0;
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');

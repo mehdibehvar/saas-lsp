@@ -3,24 +3,26 @@
 namespace App\Modules\SalesFlow\Cart\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
+use App\Modules\SalesFlow\Cart\Enums\CouponType;
 
 class CouponValidator extends EntityValidator
 {
     public function rules(): array
     {
+        $coupon = request()->route('coupon');
+
         return [
-            'creator_id' => '',
-            'applicable_users' => '',
-            'label' => '',
-            'type' => '',
-            'value' => '',
-            'capacity' => '',
-            'available_count' => '',
-            'min_cart_price' => '',
-            'expires_at' => '',
-            'is_grouped' => '',
-            'applicable_entities' => '',
-            'must_have_entities' => '',
+            'applicable_users' => 'nullable|array',
+            'applicable_users.*' => 'numeric|exists:users,id',
+            'label' => 'required|max:50|unique:coupons,label,'.($coupon->id ?? null),
+            'type' => 'required|in:'.CouponType::AMOUNT->value.','.CouponType::PERCENT->value,
+            'value' => 'required|numeric',
+            'capacity' => 'required|numeric',
+            'min_cart_price' => 'required|numeric',
+            'expires_at' => 'nullable',
+            'is_grouped' => 'nullable|in:on',
+            'applicable_entities' => 'nullable|array',
+            'must_have_entities' => 'nullable|array',
         ];
     }
 }

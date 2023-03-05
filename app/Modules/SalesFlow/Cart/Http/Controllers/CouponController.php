@@ -47,10 +47,9 @@ class CouponController
         $coupon->type = $data['type'];
         $coupon->value = $data['value'];
         $coupon->capacity = $data['capacity'];
-        $coupon->available_count = $data['available_count'];
+        $coupon->available_count = $data['capacity'];
         $coupon->min_cart_price = $data['min_cart_price'];
         $coupon->expires_at = $data['expires_at'];
-        $coupon->is_grouped = $data['is_grouped'];
         $coupon->applicable_users = $data['applicable_users'] ?? null;
         $coupon->applicable_entities = $data['applicable_entities'] ?? null;
         $coupon->must_have_entities = $data['must_have_entities'] ?? null;

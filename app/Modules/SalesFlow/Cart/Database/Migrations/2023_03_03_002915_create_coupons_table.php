@@ -16,7 +16,7 @@ return new class extends Migration{
                 ->references('id')
                 ->onDelete('no action');
 
-            $table->string('label', 50)->index();
+            $table->string('label', 50)->unique();
             $table->enum('type', ['amount', 'percent'])->index();
 
             $table->unsignedInteger('value');

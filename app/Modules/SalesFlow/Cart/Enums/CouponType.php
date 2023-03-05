@@ -7,6 +7,16 @@ enum CouponType : string
     case AMOUNT = 'amount';
     case PERCENT = 'percent';
 
+    public function isAmount()
+    {
+        return $this == self::AMOUNT;
+    }
+
+    public function isPercent()
+    {
+        return $this == self::PERCENT;
+    }
+
     public function toPersian(): string
     {
         return match ($this) {
