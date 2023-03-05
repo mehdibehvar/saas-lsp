@@ -5,20 +5,24 @@ namespace App\Core\Platform\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Enums\PlatformType;
+use App\Core\Platform\Http\Filters\ModuleFilter;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Core\Platform\Entities\Platform;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 
 class PlatformController extends Controller
 {
-    public function management()
+    public function management(Request $request)
     {
-        $modules = Platform::with('parent')->get();
-
-        return WebResponse::appView('module.core.platform.module.manage', compact('modules'));
+        $modules = (new ModuleFilter())
+            ->with('parent')
+            ->byType($request->get('type'))
+            ->get();
+        $platformTypes = PlatformType::cases();
+        return WebResponse::appView('module.core.platform.module.manage', compact('modules', 'platformTypes'));
     }
 
     public function edit(Platform $module)
