@@ -21,11 +21,9 @@ return new class extends Migration {
             $table->json('alternative_names')->nullable();
             $table->string('namespace', 512);
             $table->string('icon_class', 256)->nullable();
-            $table->string('route_name')->nullable();
             $table->text('description')->nullable();
             $table->boolean('is_active');
             $table->integer('parent_id')->nullable();
-            $table->integer('order')->nullable();
             $table->dateTime('created_at')->useCurrent();
             $table->dateTime('updated_at')->useCurrent();
         });
