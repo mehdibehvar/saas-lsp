@@ -36,9 +36,12 @@ class Survey extends Model
     public function itemsByScore(): HasMany
     {
         return $this->hasMany(SurveyItem::class)
-            ->where('type', '!=', SurveyItemType::Payment->value)
-            ->where('type', '!=', SurveyItemType::Page->value)
-            ->orderByRaw('-ord DESC');
+            ->whereNotIn('type', [
+                SurveyItemType::Payment->value,
+                SurveyItemType::Page->value,
+                SurveyItemType::WelcomePage->value,
+                SurveyItemType::ThanksPage->value
+            ])->orderByRaw('-ord DESC');
     }
 
     public function itemsByCandidate(): HasMany
