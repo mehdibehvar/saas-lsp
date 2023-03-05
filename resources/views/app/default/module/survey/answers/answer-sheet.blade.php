@@ -7,20 +7,32 @@
                 <div class="item active">
                     <div class="text">
                         <span
-                            class="title">{{ 'پاسخنامه '.$answersheet->user->display_name.' برای '.\App\Modules\Survey\Enums\SurveyType::tryFrom($answersheet->survey->type)->toPersian() ." ". $answersheet->survey->title}}</span>
+                            class="title">{{ 'پاسخنامه '.$answersheet->user->display_name.' برای '.$answersheet->survey->type_in_persian ." ". $answersheet->survey->title}}</span>
                     </div>
                 </div>
             </div>
             <div class="content padding-x">
-                @forelse($answersheet->answers as $answer)
-                    <h3 class="question fw-700 fs-20 mt-4 mb-3 pt-3">
-                        {{$loop->iteration . ") ".$answer['title']}} {{$answersheet->survey->type == \App\Modules\Survey\Enums\SurveyType::Quiz->value ? "- نمره : ".$answer['score']:""}}
-                    </h3>
+                @forelse($answersheet->real_answers as $answer)
+                    <div class="d-flex justify-content-between align-items-baseline">
+                        <h3 class="question fw-700 fs-20 mt-4 mb-3 pt-3">
+                            {{$loop->iteration . ") ".$answer['title']}} {{$answersheet->survey->is_quiz ? "- نمره : ".$answer['score']:""}}
+                        </h3>
+                        @if($answersheet->survey->is_quiz)
+                            <div class="list-col ms">
+                                <div class="input-group primary bg-white">
+                                    <span class="max-w-fit badge-primary-light">5</span>
+                                    <input name="items[]" class="item-score" type="range" min="0" max="10" step="1"
+                                           value="5">
+                                </div>
+                            </div>
+                        @endif
+                    </div>
                     @if(isset($answer['options']) && count($answer['options']))
                         <div class="d-flex flex-column gap-2">
                             @forelse($answer['options'] as $option)
                                 <label>
-                                    <input type="radio" disabled {{$option['id'] == $answer['value'] ? 'checked' : ''}}> {{$option['title']}}
+                                    <input type="radio"
+                                           disabled {{$option['id'] == $answer['value'] ? 'checked' : ''}}> {{$option['title']}}
                                 </label>
                             @empty
                             @endforelse
@@ -44,7 +56,7 @@
                         تعداد سوالات
                         <span class="info">{{$answersheet->survey->items()->count()}}</span>
                     </span>
-                        @if($answersheet->survey->type == \App\Modules\Survey\Enums\SurveyType::Quiz->value)
+                        @if($answersheet->survey->is_quiz)
                             <span>
                         <i class="si-star-r"></i>
                         نمره
@@ -63,7 +75,7 @@
                     </div>
                 </div>
             </section>
-            @if($answersheet->survey->type == \App\Modules\Survey\Enums\SurveyType::SmartForm->value)
+            @if($answersheet->survey->is_smart_form)
                 <section>
                     <div class="header">
                         <span class="title">کاندیداهای پیشنهادی :</span>

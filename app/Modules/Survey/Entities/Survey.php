@@ -4,6 +4,7 @@ namespace App\Modules\Survey\Entities;
 
 use App\Modules\Survey\Enums\SurveyItemType;
 use App\Modules\Survey\Enums\SurveyStatus;
+use App\Modules\Survey\Enums\SurveyType;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -22,6 +23,27 @@ class Survey extends Model
         'starts_at',
         'ends_at'
     ];
+
+
+    public function getIsQuizAttribute(): bool
+    {
+        return $this->attributes['type'] == SurveyType::Quiz->value;
+    }
+
+    public function getIsSmartFormAttribute(): bool
+    {
+        return $this->attributes['type'] == SurveyType::SmartForm->value;
+    }
+
+    public function getIsSimpleFormAttribute(): bool
+    {
+        return $this->attributes['type'] == SurveyType::SimpleForm->value;
+    }
+
+    public function getTypeInPersianAttribute(): string
+    {
+        return SurveyType::tryFrom($this->attributes['type'])->toPersian();
+    }
 
     public function items(): HasMany
     {
@@ -47,8 +69,8 @@ class Survey extends Model
     public function itemsByCandidate(): HasMany
     {
         return $this->hasMany(SurveyItem::class)
-            ->where(function ($query){
-                return $query->where('type',SurveyItemType::DropdownList->value)->orWhere('type',SurveyItemType::MultipleChoice->value);
+            ->where(function ($query) {
+                return $query->where('type', SurveyItemType::DropdownList->value)->orWhere('type', SurveyItemType::MultipleChoice->value);
             })
             ->orderByRaw('-ord DESC')->with('options');
     }
