@@ -61,7 +61,7 @@ $(document).ready(function ($) {
     });
 
     // Form ajax
-    $(document).on('submit', '[data-jsc=ajax-form]', function (e) {
+    $(document).on('submit', '[data-jsc=ajax-form], [data-jsc=ajax-form-onChange]', function (e) {
         e.preventDefault();
         let form = $(this);
         if (form.data('after-success') == 'replace') {
@@ -70,9 +70,9 @@ $(document).ready(function ($) {
         Utils.handleAjaxForm(form);
     });
 
-    $(document).on('submit', '[data-jsc=ajax-form-onChange]', function (e) {
+    $(document).on('change', '[data-jsc=ajax-form-onChange]', function (e) {
         e.preventDefault();
-        Utils.handleAjaxForm($(this));
+        $(this).trigger('submit')
     });
 
     // Copy text
