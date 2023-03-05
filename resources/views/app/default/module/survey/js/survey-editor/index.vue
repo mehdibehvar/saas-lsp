@@ -10,6 +10,17 @@
         <section class="md h-fit sticky-top bg-transparent">
             <div class="content bg-transparent">
                 <div class="row" style="--bs-gutter-x: 12px !important;gap: 12px 0 !important;">
+                    <div class="col-12">
+                        <button :disabled="isDisableWelcomePage"
+                                :class="{'disable-cursor' : isDisableWelcomePage}"
+                                @click="create('welcomePage')"
+                                class="w-100 justify-content-start"
+                                style="--border: white"
+                                data-jsc="modal#form-add-text">
+                            <i class="square me-neg-8 si-laptop-r" style="background: #f589af"></i>
+                            صفحه خوش‌آمد گویی
+                        </button>
+                    </div>
                     <div class="col-lg-6">
                         <button @click="create('shortText')" class="w-100 justify-content-start"
                                 style="--border: white">
@@ -82,6 +93,15 @@
                             پرداخت
                         </button>
                     </div>
+                    <div class="col-12">
+                        <button :disabled="isDisableThanksPage"
+                                :class="{'disable-cursor' : isDisableThanksPage}"
+                                @click="create('thanksPage')" class="w-100 justify-content-start"
+                                style="--border: white">
+                            <i class="square me-neg-8 si-laptop-r" style="background: #c1f589"></i>
+                            صفحه تشکر
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -125,6 +145,8 @@
     <cp-rating ref="rating" @store-item="storeItem" @update-item="updateItem"/>
     <cp-file ref="file" @store-item="storeItem" @update-item="updateItem"/>
     <cp-page ref="page" @store-item="storeItem" @update-item="updateItem"/>
+    <cp-welcome-page ref="welcomePage" @store-item="storeItem" @update-item="updateItem"/>
+    <cp-thanks-page ref="thanksPage" @store-item="storeItem" @update-item="updateItem"/>
     <!--    <cp-payment ref="url" @store-item="storeItem"/>-->
 </template>
 
@@ -142,6 +164,8 @@ import dropdownList from "./components/dropdown-list.vue";
 import rating from "./components/rating.vue";
 import file from './components/file.vue';
 import page from './components/page.vue';
+import welcomePage from './components/welcome-page.vue';
+import thanksPage from './components/thanks-page.vue';
 import draggable from 'vuedraggable'
 
 
@@ -149,6 +173,7 @@ export default {
     props: {
         surveyId: Number,
         surveyType: String,
+        surveyItemType: Object,
         candidates: Array,
     },
     components: {
@@ -162,6 +187,8 @@ export default {
         'cp-rating': rating,
         'cp-file': file,
         'cp-page': page,
+        'cp-welcome-page': welcomePage,
+        'cp-thanks-page': thanksPage,
         'v-loading': Loading,
         draggable,
         ConfirmDialog,
@@ -226,6 +253,16 @@ export default {
                     color: '#89b9f5',
                     ref: 'page',
                 },
+                '12': {
+                    icon: 'si-laptop-r',
+                    color: '#f589af',
+                    ref: 'welcomePage',
+                },
+                '13': {
+                    icon: 'si-laptop-r',
+                    color: '#c1f589',
+                    ref: 'thanksPage',
+                },
             }
 
         }
@@ -234,7 +271,7 @@ export default {
         console.log(this.$props);
         let self = this;
         self.isLoading = true;
-        axios.get(`/survey/item/${this.surveyId}/list`).then(res => {
+        axios.get(`/app/survey/item/${this.surveyId}/list`).then(res => {
             self.isLoading = false;
             let items = res.data.data.items;
             console.log(items);
@@ -256,11 +293,15 @@ export default {
         storeItem(fields, refName) {
             let self = this;
             self.isLoading = true;
-            axios.post(`/survey/item/${this.surveyId}/add`, {...fields}).then(res => {
+            axios.post(`/app/survey/item/${this.surveyId}/add`, {...fields}).then(res => {
                 self.isLoading = false;
                 toast.success(res.data.message);
                 fields.id = res.data.data.id;
-                self.items.push(fields);
+                if (refName === 'welcomePage') {
+                    self.items.unshift(fields);
+                } else {
+                    self.items.push(fields);
+                }
                 self.closeModal(refName);
             }, res => {
                 self.isLoading = false;
@@ -284,7 +325,7 @@ export default {
         updateItem(fields, listIndex, refName) {
             let self = this;
             self.isLoading = true;
-            axios.post(`/survey/item/${this.surveyId}/update`, {...fields}).then(res => {
+            axios.post(`/app/survey/item/${this.surveyId}/update`, {...fields}).then(res => {
                 self.isLoading = false;
                 self.items[listIndex].title = fields.title;
                 if (res.data.data.options !== undefined) {
@@ -313,7 +354,7 @@ export default {
                 icon: 'pi pi-exclamation-triangle',
                 accept: () => {
                     self.isLoading = true;
-                    axios.post(`/survey/item/${this.surveyId}/delete`, {
+                    axios.post(`/app/survey/item/${this.surveyId}/delete`, {
                         id: item.id
                     }).then(res => {
                         self.isLoading = false;
@@ -328,7 +369,7 @@ export default {
         },
         sortItems(evt) {
             let ids = this.items.map(item => item.id);
-            axios.post(`/survey/item/${this.surveyId}/reorder`, {
+            axios.post(`/app/survey/item/${this.surveyId}/reorder`, {
                 ids: ids
             }).then(res => {
 
@@ -336,10 +377,20 @@ export default {
                 toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             });
         }
+    },
+    computed: {
+        isDisableWelcomePage: function () {
+            return this.items.findIndex(item => item.type == this.$props.surveyItemType['WelcomePage']) > -1;
+        },
+        isDisableThanksPage: function () {
+            return this.items.findIndex(item => item.type == this.$props.surveyItemType['ThanksPage']) > -1;
+        },
     }
 }
 </script>
 
 <style scoped>
-
+.disable-cursor {
+    cursor: not-allowed !important;
+}
 </style>
