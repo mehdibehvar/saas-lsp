@@ -108,13 +108,16 @@
         <section>
             <div>
                 <ConfirmDialog></ConfirmDialog>
-                <draggable :list="items" item-key="id" handle=".handle" tag="div"
+                <draggable :list="items" item-key="id" filter=".ignore" handle=".handle" tag="div"
+                           @start="onStartDrag" @end="onEndDrag"
                            :component-data="{ as: 'transition-group' }" @sort="sortItems">
                     <template #item="{element,index}">
                         <div class="list-row sm">
                             <div class="content hover-action">
                                 <div class="scrollable">
-                                    <button class="justify-content-start ms-4 handle" style="--border: white">
+                                    <button class="justify-content-start ms-4"
+                                            :class="[item_details[element.type].draggableClass]"
+                                            style="--border: white">
                                         <i class="square me-neg-8"
                                            :class="[item_details[element.type].icon]"
                                            :style="{'background': item_details[element.type].color}"></i>
@@ -201,80 +204,91 @@ export default {
                 '1': {
                     icon: 'si-chart-bar-r',
                     color: '#89f5e1',
-                    ref: 'shortText'
+                    ref: 'shortText',
+                    draggableClass: 'handle',
                 },
                 '2': {
                     icon: 'si-chart-bar-r',
                     color: '#90f589',
                     ref: 'longText',
+                    draggableClass: 'handle',
                 },
                 '3': {
                     icon: 'si-list-unordered-2-r',
                     color: '#eef589',
                     ref: 'multipleChoice',
+                    draggableClass: 'handle',
                 },
                 '4': {
                     icon: 'si-email-r',
                     color: '#f589bf',
                     ref: 'dropdownList',
+                    draggableClass: 'handle',
                 },
                 '5': {
                     icon: 'si-at-r',
                     color: '#89f5bf',
                     ref: 'email',
+                    draggableClass: 'handle',
                 },
                 '6': {
                     icon: 'si-hashtag-r',
                     color: '#8d89f5',
                     ref: 'number',
+                    draggableClass: 'handle',
                 },
                 '7': {
                     icon: 'si-star-r',
                     color: '#f5e789',
                     ref: 'rating',
+                    draggableClass: 'handle',
                 },
                 '8': {
                     icon: 'si-paperclip-r',
                     color: '#f5af89',
                     ref: 'url',
+                    draggableClass: 'handle',
                 },
                 '9': {
                     icon: 'si-import-2-r',
                     color: '#f589af',
-                    ref: 'file'
+                    ref: 'file',
+                    draggableClass: 'handle',
                 },
                 '10': {
                     icon: 'si-credit-card-r',
                     color: '#89c8f5',
                     ref: 'payment',
+                    draggableClass: 'handle',
                 },
                 '11': {
                     icon: 'si-laptop-r',
                     color: '#89b9f5',
                     ref: 'page',
+                    draggableClass: 'handle',
                 },
                 '12': {
                     icon: 'si-laptop-r',
                     color: '#f589af',
                     ref: 'welcomePage',
+                    draggableClass: 'ignore',
                 },
                 '13': {
                     icon: 'si-laptop-r',
                     color: '#c1f589',
                     ref: 'thanksPage',
+                    draggableClass: 'ignore',
                 },
             }
 
         }
     },
     mounted() {
-        console.log(this.$props);
         let self = this;
         self.isLoading = true;
         axios.get(`/app/survey/item/${this.surveyId}/list`).then(res => {
             self.isLoading = false;
             let items = res.data.data.items;
-            console.log(items);
             self.items.push(...items);
         }, res => {
             self.isLoading = false;
@@ -308,7 +322,6 @@ export default {
                 if (res.response.data.status === 422) {
                     let messages = res.response.data.message;
                     for (const index in messages) {
-                        console.log(messages[index]);
                         toast.error(messages[index][0]);
                     }
                 } else {
@@ -338,7 +351,6 @@ export default {
                 if (res.response.data.status === 422) {
                     let messages = res.response.data.message;
                     for (const index in messages) {
-                        console.log(messages[index]);
                         toast.error(messages[index][0]);
                     }
                 } else {
@@ -376,6 +388,13 @@ export default {
             }, res => {
                 toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             });
+        },
+        onStartDrag(evt) {
+
+        },
+        onEndDrag(evt) {
+            console.log(evt);
+            evt.to.disabled = false;
         }
     },
     computed: {
