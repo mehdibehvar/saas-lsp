@@ -8,6 +8,7 @@ use App\Core\Platform\Enums\PlatformType;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Core\Platform\Entities\Platform;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -63,7 +64,7 @@ class PlatformController extends Controller
                 Platform::create($module);
 
         }
-        return WebResponse::redirect('platform.module.manage');
+        return WebResponse::redirect('platform.module.management');
     }
 
     public function delete(Platform $module)
@@ -75,6 +76,19 @@ class PlatformController extends Controller
     public function flush(Request $request)
     {
         $exportData = Platform::whereIn('id', $request->only('modules')['modules'])->delete();
-        return WebResponse::redirect('platform.module.manage');
+        return WebResponse::redirect('platform.module.management');
+    }
+
+    public function autoFetch()
+    {
+        Artisan::call('module:persist-to-table');
+        return JsonResponse::json('ماژول ها با موفقیت واکشی شدن', Response::HTTP_ACCEPTED);
+    }
+
+    public function resetFactory()
+    {
+        Platform::truncate();
+        Artisan::call('module:persist-to-table');
+        return JsonResponse::json('تمام ماژول ها به حالت پیشفرض بگشتند!', Response::HTTP_ACCEPTED);
     }
 }

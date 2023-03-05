@@ -54,6 +54,9 @@ Route::prefix('app/platform/module')->name('platform.module.')->group(function (
 
     Route::post('{module}/delete', [PlatformController::class, 'delete'])->name('delete');
     Route::post('flush', [PlatformController::class, 'flush'])->name('flush');
+
+    Route::post('auto-fetch', [PlatformController::class, 'autoFetch'])->name('auto.fetch');
+    Route::post('reset-factory', [PlatformController::class, 'resetFactory'])->name('reset.factory');
 });
 
 Route::prefix('app/platform/monitoring')->name('platform.monitoring.')->group(function () {
