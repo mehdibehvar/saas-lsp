@@ -5,19 +5,24 @@ namespace App\Core\Platform\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Enums\PlatformType;
+use App\Core\Platform\Http\Filters\ModuleFilter;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Core\Platform\Entities\Platform;
-use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 
 class PlatformController extends Controller
 {
-    public function management()
+    public function management(Request $request)
     {
-        $modules = Platform::with('parent')->get();
-
-        return WebResponse::appView('module.core.platform.module.manage', compact('modules'));
+        $modules = (new ModuleFilter())
+            ->with('parent')
+            ->byType($request->get('type'))
+            ->get();
+        $platformTypes = PlatformType::cases();
+        return WebResponse::appView('module.core.platform.module.manage', compact('modules', 'platformTypes'));
     }
 
     public function edit(Platform $module)
@@ -63,7 +68,7 @@ class PlatformController extends Controller
                 Platform::create($module);
 
         }
-        return WebResponse::redirect('platform.module.manage');
+        return WebResponse::redirect('platform.module.management');
     }
 
     public function delete(Platform $module)
@@ -75,6 +80,19 @@ class PlatformController extends Controller
     public function flush(Request $request)
     {
         $exportData = Platform::whereIn('id', $request->only('modules')['modules'])->delete();
-        return WebResponse::redirect('platform.module.manage');
+        return WebResponse::redirect('platform.module.management');
+    }
+
+    public function autoFetch()
+    {
+        Artisan::call('module:persist-to-table');
+        return JsonResponse::json('ماژول ها با موفقیت واکشی شدن', Response::HTTP_ACCEPTED);
+    }
+
+    public function resetFactory()
+    {
+        Platform::truncate();
+        Artisan::call('module:persist-to-table');
+        return JsonResponse::json('تمام ماژول ها به حالت پیشفرض بگشتند!', Response::HTTP_ACCEPTED);
     }
 }
