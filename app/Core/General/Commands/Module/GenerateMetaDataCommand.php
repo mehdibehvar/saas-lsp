@@ -2,6 +2,7 @@
 
 namespace App\Core\General\Commands\Module;
 
+use App\Core\Platform\Entities\Platform;
 use Illuminate\Console\Command;
 use Symfony\Component\Console\Input\InputArgument;
 
@@ -125,7 +126,7 @@ class GenerateMetaDataCommand extends Command
 
             $namespace = $baseNamespace . '\\' . $module . '\\' . $submodule;
             $moduleJsonData = $this->persistData($submodule, $moduleJsonData, $namespace, self::SUB_MODULE);
-
+            $this->updateParentId($moduleJsonData, $module);
             file_put_contents($moduleJsonFile, json_encode($moduleJsonData));
 
             $pathToEntities = sprintf("%s%s%s", $fullSubmodulePath, DIRECTORY_SEPARATOR, 'Entities');
@@ -231,6 +232,20 @@ class GenerateMetaDataCommand extends Command
         }
 
         return [$moduleJsonData, $moduleJsonFile];
+    }
+
+    protected function updateParentId($subModule, $module): void
+    {
+        $moduleEntity = Platform::where('slug', strtolower($module))->first();
+        if ($moduleEntity) {
+            $subModuleEntity = Platform::where('slug', $subModule['alias'])->first();
+
+            if ($subModuleEntity) {
+                $subModuleEntity->update([
+                    'parent_id' => $moduleEntity->id,
+                ]);
+            }
+        }
     }
 
     protected function getArguments()
