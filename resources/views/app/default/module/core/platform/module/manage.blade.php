@@ -37,4 +37,7 @@
         });
     </script>
 @endsection
+@section('modals')
+    @include('AppComponent::action-modal')
+@endsection
 

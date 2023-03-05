@@ -15,7 +15,7 @@ class PlatformController extends Controller
 {
     public function management()
     {
-        $modules = Platform::all();
+        $modules = Platform::with('parent')->get();
 
         return WebResponse::appView('module.core.platform.module.manage', compact('modules'));
     }
