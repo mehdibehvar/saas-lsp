@@ -1,5 +1,6 @@
 <template>
-    <Dialog v-model:visible="isShow" :breakpoints="{'960px': '75vw', '640px': '90vw'}" :style="{width: '100vw'}"   :showHeader="false" :closable="false" class="vue-dialog-fix-padding modal-survey">
+    <Dialog v-model:visible="isShow" :breakpoints="{'960px': '75vw', '640px': '90vw'}" :style="{width: '100vw'}"
+            :showHeader="false" :closable="false" class="vue-dialog-fix-padding modal-survey">
         <div class="card p-0">
             <div class="row flex-row px-0 mx-0">
                 <div class="col-lg-4 px-0">
@@ -10,7 +11,7 @@
                                 <span class="position-relative top-pos-2 me-1">{{ itemsCount + 1 }}</span>
                             </button>
                             لینک / وبسایت
-                            <i class="close si-cross-r"  @click="isShow=false"></i>
+                            <i class="close si-cross-r" @click="isShow=false"></i>
                         </div>
                         <div class="card-form bg-secondary-3">
                             <div class="content">
@@ -23,6 +24,10 @@
                                           class="sm w-100"
                                           cols="10"
                                           rows="10"></textarea>
+                            </div>
+                            <div class="content">
+                                <label class="fs-14 fw-700">متن دکمه</label>
+                                <input class="sm" v-model="fields.payload.cta_btn_text" type="text">
                             </div>
                             <div class="content">
                                 <label class="fs-14 fw-700">آدرس ویدیو</label>
@@ -87,7 +92,10 @@ export default {
                     video: "",
                     validation_rules: {
                         is_required: true,
-                    }
+                    },
+                    payload: {
+                        cta_btn_text: 'مرحله بعد'
+                    },
                 }
             }
         },

@@ -23,6 +23,10 @@
                                 <QuillEditor theme="snow" v-model:content="fields.description" contentType="html"/>
                             </div>
                             <div class="content">
+                                <label class="fs-14 fw-700">متن دکمه</label>
+                                <input class="sm" v-model="fields.payload.cta_btn_text" type="text">
+                            </div>
+                            <div class="content">
                                 <label class="fs-14 fw-700">آدرس ویدیو</label>
                                 <input class="sm" v-model="fields.video" type="text" dir="ltr" placeholder="URL">
                             </div>
@@ -78,8 +82,11 @@ export default {
                     description: "",
                     video: "",
                     validation_rules: {
-                        required : false,
-                    }
+                        is_required : false,
+                    },
+                    payload: {
+                        cta_btn_text: 'مرحله بعد'
+                    },
                 }
             }
         },

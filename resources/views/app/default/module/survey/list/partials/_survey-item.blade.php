@@ -8,8 +8,8 @@
                 <span class="title">{{$survey->title}}</span>
             </div>
             <div class="separator"></div>
-            <div class="list-col sm">
-                <span class="title">{{$survey->items_count}} سوال </span>
+            <div class="list-col md">
+                <span class="title">{{$survey->items_count}} سوال | {{$survey->answersheets_count}} پاسخنامه </span>
             </div>
         </div>
         @if($survey->type == \App\Modules\Survey\Enums\SurveyType::Quiz->value)
@@ -21,6 +21,8 @@
                class="row-icon btn-circle sm si-star"
                title="امتیاز دهی به کاندیدا"></a>
         @endif
+        <a target="_blank" href="{{route('survey.answers.list',['si'=> $survey->id])}}"
+           class="row-icon btn-circle sm si-eye" title="نمایش پاسخنامه"></a>
         {{--        <a target="_blank" href="" class="row-icon btn-circle sm si-chart-pie" title="چارت"></a>--}}
         <a target="_blank" href="{{ route('survey.edit', $survey->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
     </div>

@@ -1,9 +1,11 @@
 <?php
 
+use App\Modules\Survey\Http\Controllers\Admin\CandidateController;
+use App\Modules\Survey\Http\Controllers\Admin\SurveyController;
+use App\Modules\Survey\Http\Controllers\Admin\SurveyItemController;
+use App\Modules\Survey\Http\Controllers\Admin\SurveyAnswersheetController;
+use App\Modules\Survey\Http\Controllers\Front\SurveyController as FrontSurveyController;
 use Illuminate\Support\Facades\Route;
-use App\Modules\Survey\Http\Controllers\SurveyController;
-use App\Modules\Survey\Http\Controllers\CandidateController;
-use App\Modules\Survey\Http\Controllers\SurveyItemController;
 
 
 //Survey Platform
@@ -36,20 +38,25 @@ Route::prefix('survey/item')->group(function () {
     Route::post('{survey}/delete', [SurveyItemController::class, 'delete'])->name('survey.item.delete');
 });
 
+
 Route::prefix('survey/answers')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.survey.answers.list');
-    })->name('survey-answers-list');
-    Route::get('answer-sheet/{id}', function () {
-        return app_view('module.survey.answers.answer-sheet');
-    })->name('survey-answers-answer-sheet');
+    Route::get('list', [SurveyAnswersheetController::class, 'list'])->name('survey.answers.list');
+    Route::get('{id}/show', [SurveyAnswersheetController::class, 'show'])->name('survey.answers.show');
 });
 
-Route::prefix('survey')->group(function () {
+/*Route::prefix('survey')->group(function () {
     Route::get('reports', function () {
         return app_view('module.survey.reports');
     })->name('survey-reports');
     Route::get('setting', function () {
         return app_view('module.survey.setting');
     })->name('survey-setting');
+});*/
+
+
+//Front Routes
+Route::prefix('frontend')->group(function () {
+    Route::get('/survey/{slug}', [FrontSurveyController::class, 'index'])->name('front.survey.form');
+    Route::post('/survey/{slug}/next', [FrontSurveyController::class, 'next'])->name('front.survey.next');
+    Route::post('/survey/{slug}/update', [FrontSurveyController::class, 'update'])->name('front.survey.update');
 });

@@ -1,0 +1,229 @@
+table {
+    width: 100%;
+
+    caption {
+        caption-side: top;
+        text-align: right;
+        padding: 0 24px 12px;
+        color: var(--secondary-70);
+
+        .caption {
+            display: -webkit-flex;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    }
+
+    tr {
+
+        > :first-child {
+            padding-right: 24px;
+        }
+
+        > :last-child {
+            padding-left: 24px;
+        }
+    }
+
+    td, th, caption {
+        @include typography('fs', '');
+        @include typography('lh', '45px');
+        @include typography('fw', '');
+    }
+
+    td, th {
+        padding: 0 12px;
+
+        .avatar {
+            position: relative;
+            top: -1px;
+            margin-left: 8px;
+        }
+    }
+
+    th {
+        font-weight: 700
+    }
+
+    thead {
+        tr > * {
+            border-bottom: solid 1px var(--secondary-3);
+        }
+    }
+
+    tbody {
+        tr {
+            border-top: solid 1px var(--secondary-3);
+
+            &:first-of-type {
+                border-top: none;
+            }
+
+            > :first-child {
+                border-radius: 0 4px 4px 0;
+            }
+
+            > :last-child {
+                border-radius: 4px 0 0 4px;
+            }
+
+            &:hover {
+                td, th {
+                    background: var(--secondary-2);
+                }
+
+                &, & + tr {
+                    border-top-color: transparent;
+                }
+            }
+        }
+    }
+
+    .icon {
+        font-size: 24px !important;
+
+        &.sm {
+            font-size: 20px !important;
+        }
+    }
+
+    &.item-padding {
+        tbody {
+            td, th {
+                padding-top: 8px;
+                padding-bottom: 8px;
+            }
+        }
+        &.lg{
+            tbody {
+                td, th {
+                    padding-top: 12px;
+                    padding-bottom: 12px;
+                }
+            }
+        }
+    }
+
+    &.flex-align-item-center {
+        --gap: 16px;
+
+        td, th {
+            display: -webkit-flex;
+            display: flex;
+            align-items: center;
+            gap: var(--gap);
+        }
+
+        &.sm {
+            --gap: 8px;
+        }
+
+        &.gap-0 {
+            td, th {
+                gap: 0;
+            }
+        }
+    }
+
+    &.hoverless{
+        tbody tr:hover > * {
+            background: transparent;
+        }
+    }
+
+    &.hover-primary {
+        tbody {
+            tr {
+                &:hover {
+                    td, th {
+                        background: var(--primary-5);
+                    }
+                }
+            }
+        }
+    }
+
+    &.bordered{
+        thead{
+            > * > * {
+                border-bottom: solid 2px var(--secondary-70);
+            }
+        }
+        > :not(caption) > * > * {
+            border: solid 1px var(--secondary-5) !important;
+        }
+    }
+
+    &.bordered-tr{
+        thead{
+            > * > * {
+                border-bottom: solid 2px var(--secondary-70);
+            }
+        }
+        tbody{
+            > *:not(:last-of-type) {
+                border-bottom: solid 1px var(--secondary-5);
+            }
+        }
+    }
+
+    &.striped{
+        tbody{
+            tr:nth-of-type(2n+1) > * {
+                background: var(--secondary-3);
+            }
+        }
+        &.primary{
+            tbody{
+                tr:nth-of-type(2n+1) > * {
+                    background: var(--primary-3);
+                }
+            }
+        }
+    }
+
+    &.td-lh-normal{
+        td, th, caption {
+            line-height: 30px;
+        }
+    }
+
+    &.header-nowrap-fix{
+        thead{
+            > * > * {
+                white-space: inherit !important;
+                line-height: 28px;
+            }
+        }
+    }
+
+    &.hover-focus{
+
+        tbody{
+            &:hover{
+                > * {
+                    opacity: .2;
+                    &:hover{
+                        opacity: 1;
+                    }
+                }
+            }
+        }
+    }
+}
+.table-responsive-all{
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+    &::-webkit-scrollbar {
+        display: none;
+    }
+    table{
+        td, th {
+            white-space: nowrap;
+        }
+    }
+}

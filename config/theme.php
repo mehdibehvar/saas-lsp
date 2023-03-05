@@ -2,5 +2,5 @@
 
 return [
     'app' => 'default',
-    'front' => 'ada'
+    'front' => 'default'
 ];

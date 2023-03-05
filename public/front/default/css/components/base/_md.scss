@@ -1,0 +1,32 @@
+.dash {
+  &-navbar {
+    height: var(--navbar-height-md);
+  }
+  &-stickybar {
+    display: none;
+  }
+  &-sidebar{
+    > .header{
+      .sidebar-toggle{
+        width: 40px;
+        overflow: inherit;
+      }
+    }
+  }
+  &-content {
+    &:not(.p-stable) {
+      padding: 0;
+        --base-radius: 0;
+    }
+    section{
+      &.drawer-section{
+        min-width: 70% !important;
+        max-width: 70% !important;
+      }
+    }
+  }
+}
+.sidebar-toggle {
+  font-size: 24px !important;
+  margin-left: 12px !important;
+}
