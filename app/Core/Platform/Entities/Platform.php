@@ -2,6 +2,7 @@
 
 namespace App\Core\Platform\Entities;
 
+use App\Core\Platform\Enums\PlatformType;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
@@ -27,8 +28,18 @@ class Platform extends Model
     ];
     protected $guarded = [];
 
+    protected $casts = [
+        'type' => PlatformType::class
+    ];
+
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata
     {
         return new EntityMetadata('Platform', 'ماژول');
+    }
+
+    // relation for term parent
+    public function parent()
+    {
+        return $this->belongsTo(Platform::class, 'parent_id', 'id');
     }
 }
