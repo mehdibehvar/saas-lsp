@@ -11,12 +11,6 @@
                     </div>
                 </a>
                 <a class="item">
-                    <i class="icon si-plus-square"></i>
-                    <div class="text">
-                        <span class="title">ایجاد ماژول</span>
-                    </div>
-                </a>
-                <a class="item">
                     <i class="icon si-box"></i>
                     <div class="text">
                         <span class="title">اکسپورت/ایمپورت ماژول</span>
@@ -25,9 +19,6 @@
             </div>
             <div class="content tab-content padding active">
                 @relativeInclude('partials._module-list')
-            </div>
-            <div class="content tab-content padding">
-                @relativeInclude('partials._module-create')
             </div>
             <div class="content tab-content padding">
                 @relativeInclude('partials._module-data')

@@ -16,12 +16,8 @@ class PlatformController extends Controller
     public function management()
     {
         $modules = Platform::all();
-        $routes = Route::getRoutes()->getRoutesByName();
-        $platformTypes = PlatformType::cases();
-        foreach ($routes as $name => $collection)
-            $routeNames[$name] = implode(',', $collection->methods());
 
-        return WebResponse::appView('module.core.platform.module.manage', compact('modules', 'routeNames', 'platformTypes'));
+        return WebResponse::appView('module.core.platform.module.manage', compact('modules'));
     }
 
     public function store(Request $request)
