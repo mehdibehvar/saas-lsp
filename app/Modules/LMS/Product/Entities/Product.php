@@ -2,25 +2,27 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
-use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
-use App\Core\General\Utilities\Lang;
+use Illuminate\Support\Carbon;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
+use App\Core\General\Utilities\Lang;
 use App\Core\User\Facades\UserService;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
-use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
-use App\Modules\LMS\Product\Enums\ProductAccessType;
-use App\Modules\LMS\Product\Enums\ProductItemType;
-use App\Modules\LMS\Product\Enums\ProductStatus;
-use App\Modules\LMS\Product\Enums\ProductType;
-use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Modules\LMS\Product\Enums\ProductType;
+use App\Modules\LMS\Product\Enums\ProductStatus;
+use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Modules\LMS\Product\Enums\ProductAccessType;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Core\General\Contracts\Entities\EntityMetadata;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
-use Illuminate\Support\Carbon;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
+use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 
 /**
  * @property int id
@@ -57,6 +59,8 @@ use Illuminate\Support\Carbon;
  */
 class Product extends Model
 {
+    use EntityHasMetadataTrait;
+
     public $table = 'lms_products';
 
     protected $casts = [
@@ -71,6 +75,10 @@ class Product extends Model
     ];
     protected $dates = ['starts_at', 'sale_starts_at'];
     protected $guarded = ['id'];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('Product', 'محصول');
+	}
 
     public static function new(UpdateProductDTO $productDTO): Product
     {

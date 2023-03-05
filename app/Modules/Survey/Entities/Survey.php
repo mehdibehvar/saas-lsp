@@ -6,12 +6,16 @@ use App\Modules\Survey\Enums\SurveyItemType;
 use App\Modules\Survey\Enums\SurveyStatus;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Modules\Survey\Enums\SurveyItemType;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 class Survey extends Model
 {
     use HasFactory;
+    use EntityHasMetadataTrait;
 
     protected $guarded = ['id'];
     protected $casts = [
@@ -22,6 +26,11 @@ class Survey extends Model
         'starts_at',
         'ends_at'
     ];
+
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('Survey', 'ارزیابی');
+	}
 
     public function items(): HasMany
     {

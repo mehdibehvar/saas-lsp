@@ -9,6 +9,7 @@ use App\Modules\BPM\Entities\Workflow\Workflow;
 use App\Modules\BPM\Enums\EntranceChannelType;
 use App\Modules\BPM\Enums\TaskPriority;
 use App\Modules\BPM\Enums\WorkflowStatePositionStatusType;
+use App\Modules\BPM\Exception\Business\TaskApplicationException;
 use App\Modules\BPM\Http\Filters\TasksFilter;
 use App\Modules\LMS\Product\Facades\ProductService;
 use Illuminate\Database\Eloquent\Collection;
@@ -91,7 +92,9 @@ class MyTasksDTO
         $this->tasks = Task::paginate(20); // $tasksFilter->paginate(20);
 
         $saleWorkflow = Workflow::find(1);
-
+        if(!$saleWorkflow){
+            throw TaskApplicationException::createASaleWorkflow();
+        }
         $this->wonTasksStatistics = $clonedQuery->selectRaw('count(*) total,sum(income) sumIncome')
             ->where('workflow_id', $saleWorkflow->id)
             ->where('workflow_state_id', $saleWorkflow->states()->where('position_status', WorkflowStatePositionStatusType::FINAL_SUCCESS)->first()->id)

@@ -3,6 +3,8 @@
 namespace App\Core\Event\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property-read  int $id
@@ -18,9 +20,15 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Event extends Model
 {
+    use EntityHasMetadataTrait;
+
     protected $guarded = ['id'];
 
     protected $casts = [
         'payload' => 'array',
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('Event', 'رویداد');
+	}
 }

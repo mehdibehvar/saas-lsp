@@ -2,10 +2,12 @@
 
 namespace App\Core\Persona\Entities;
 
-use App\Core\Persona\Entities\Casts\QuestionOptions;
-use App\Core\Persona\Enums\UserQuestionCategory;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Collection;
+use App\Core\Persona\Enums\UserQuestionCategory;
+use App\Core\Persona\Entities\Casts\QuestionOptions;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property string $category
@@ -17,6 +19,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class UserQuestion extends Model
 {
+    use EntityHasMetadataTrait;
+
     protected $guarded = ['id'];
 
     protected $casts = [
@@ -25,6 +29,11 @@ class UserQuestion extends Model
         'is_descriptive' => 'boolean',
         'is_active' => 'boolean',
     ];
+
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('User question', 'سوالات کاربران');
+	}
 
     public static function getPersonaQuestions(): Collection|array
     {

@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Quiz;
 
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Modules\LMS\Assessment\Enums\QuizDifficultyLevel;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -29,6 +31,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Question extends Model
 {
+    use EntityHasMetadataTrait;
+
     protected $table = 'lms_quiz_questions';
     protected $casts = [
         'is_active' => 'boolean',
@@ -136,5 +140,10 @@ class Question extends Model
     public function answerSheet(): BelongsTo
     {
         return $this->belongsTo(AnswerSheet::class, 'quiz_id');
+    }
+
+    public function metadata(): EntityMetadata
+    {
+       return new EntityMetadata('Quiz question', 'سوال کوییز');
     }
 }

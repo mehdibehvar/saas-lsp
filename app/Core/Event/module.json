@@ -1,1 +1,1 @@
-{"type":"module","name":"Event","alias":"event","slug":"event","name_en":"Event","name_fa":"","namespace":"App\\Core\\Event","icon_class":"","route_name":"","is_active":1}
+{"type":"module","name":"Event","alias":"event","slug":"event","name_en":"Event","name_fa":"","namespace":"App\\Core\\Event","icon_class":"","route_name":"","is_active":1,"entities":{"Event":{"name_en":"Event","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[]}}}

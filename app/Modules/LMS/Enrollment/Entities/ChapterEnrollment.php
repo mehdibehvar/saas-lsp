@@ -4,17 +4,25 @@ namespace App\Modules\LMS\Enrollment\Entities;
 
 
 
-use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Model;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 class ChapterEnrollment extends Model
 {
+    use EntityHasMetadataTrait;
+
     protected $table = 'lms_chapter_enrollments';
 
     protected $guarded = [];
 
     public $timestamps = false;
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('Chapter enrollment', 'ثبت نام سرفصلی');
+	}
 
     public static function free(int $userId, int $chapterId, $forceTree = false): ChapterEnrollment
     {

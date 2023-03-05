@@ -3,10 +3,12 @@
 namespace App\Modules\BPM\Entities\Workflow;
 
 use App\Core\General\Utilities\Lang;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Modules\BPM\Database\Factories\WorkflowFactory;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property-read int $id
@@ -25,9 +27,14 @@ use App\Modules\BPM\Database\Factories\WorkflowFactory;
 class Workflow extends Model
 {
     use HasFactory;
+    use EntityHasMetadataTrait;
 
     public $table = 'bpm_workflows';
     protected $guarded = [];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('Workflow', 'فرایند');
+	}
 
     protected static function newFactory()
     {

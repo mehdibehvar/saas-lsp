@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Quiz;
 
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Assessment\Enums\QuizAnswerSheetStatus;
 use App\Modules\LMS\Assessment\Enums\QuizDifficultyLevel;
@@ -35,6 +37,8 @@ use Illuminate\Support\Carbon;
  */
 class AnswerSheet extends Model
 {
+    use EntityHasMetadataTrait;
+
     public $timestamps = false;
     protected $table = 'lms_quiz_answer_sheets';
     protected $dates = ['started_at', 'terminated_at', 'finished_at', 'modified_at'];
@@ -284,5 +288,10 @@ class AnswerSheet extends Model
     public function getStatusAttribute()
     {
         return QuizAnswerSheetStatus::from(strtoupper($this->attributes['status']));
+    }
+
+    public function metadata(): EntityMetadata
+    {
+        return new EntityMetadata('Quiz answer sheet', 'پاسخنامه سوال');
     }
 }

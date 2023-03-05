@@ -235,6 +235,7 @@ return [
         Commands\TestMakeCommand::class,
         Commands\LaravelModulesV6Migrator::class,
 
+        \App\Core\General\Commands\Module\GenerateMetaDataCommand::class,
         \App\Core\General\Commands\Module\PersistModulesToTheTableCommand::class,
     ],
 

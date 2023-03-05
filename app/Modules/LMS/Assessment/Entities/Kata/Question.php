@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Kata;
 
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Assessment\Enums\KataDifficultyLevel;
 use App\Modules\LMS\Product\Entities\Product;
@@ -32,6 +34,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Question extends Model
 {
+    use EntityHasMetadataTrait;
 
     protected $table = 'lms_kata_questions';
     protected $casts = [
@@ -127,5 +130,10 @@ class Question extends Model
         }
 
         return $maxXp;
+    }
+
+    public function metadata(): EntityMetadata
+    {
+        return new EntityMetadata('Kata question', 'سوال کاتا');
     }
 }

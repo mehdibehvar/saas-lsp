@@ -2,19 +2,21 @@
 
 namespace App\Modules\OKB\Entities;
 
-use App\Core\EntityCustomType\Entities\EntityCustomType;
-use App\Core\General\Services\Like\Casts\LikesLogCast;
-use App\Core\Attachment\Entities\Attachment;
-use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
 use App\Core\User\Entities\User;
-use App\Modules\OKB\Database\factories\OKBTopicFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\MorphTo;
+use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Core\General\Services\Like\Casts\LikesLogCast;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Modules\OKB\Database\factories\OKBTopicFactory;
+use App\Core\EntityCustomType\Entities\EntityCustomType;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
 
 /**
  * @property-read int $id
@@ -42,6 +44,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class OKBTopic extends Model implements HasAttachmentContract
 {
     use SoftDeletes, HasAttachment, HasFactory;
+    use EntityHasMetadataTrait;
 
     protected $table = 'okb_topics';
 
@@ -51,6 +54,10 @@ class OKBTopic extends Model implements HasAttachmentContract
         'is_public' => 'boolean',
         'likes_log' => LikesLogCast::class,
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('OKB topic', 'تاپیک OKB');
+	}
 
     public static function newFactory()
     {

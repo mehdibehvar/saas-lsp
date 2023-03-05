@@ -1,1 +1,1 @@
-{"type":"sub_module","name":"QC","alias":"qc","slug":"qc","name_en":"QC","name_fa":"","namespace":"App\\Modules\\LMS\\QC","icon_class":"","route_name":"","is_active":1}
+{"type":"sub_module","name":"QC","alias":"qc","slug":"qc","name_en":"QC","name_fa":"","namespace":"App\\Modules\\LMS\\QC","icon_class":"","route_name":"","is_active":1,"entities":{"Note":{"name_en":"Note","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[]},"Review":{"name_en":"Review","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[]}}}
