@@ -7,7 +7,7 @@ use Illuminate\Routing\Controller;
 
 class MonitoringController extends Controller
 {
-    public function manage()
+    public function management()
     {
         return WebResponse::appView('module.core.platform.monitoring.manage');
     }

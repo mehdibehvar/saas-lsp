@@ -4,22 +4,24 @@ namespace App\Core\Platform\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Platform\Enums\PlatformType;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use App\Core\Platform\Entities\Module;
+use App\Core\Platform\Entities\Platform;
 use Illuminate\Support\Facades\Route;
 use Symfony\Component\HttpFoundation\Response;
 
-class ModuleController extends Controller
+class PlatformController extends Controller
 {
-    public function manage()
+    public function management()
     {
-        $modules = Module::all();
+        $modules = Platform::all();
         $routes = Route::getRoutes()->getRoutesByName();
+        $platformTypes = PlatformType::cases();
         foreach ($routes as $name => $collection)
             $routeNames[$name] = implode(',', $collection->methods());
 
-        return WebResponse::appView('module.core.platform.module.manage', compact('modules', 'routeNames'));
+        return WebResponse::appView('module.core.platform.module.manage', compact('modules', 'routeNames', 'platformTypes'));
     }
 
     public function store(Request $request)
@@ -27,16 +29,16 @@ class ModuleController extends Controller
         $data = $request->all();
         $data['parent_id'] = $data['parent_id'] == '0' ? null : $data['parent_id'];
         $data['route_name'] = $data['route_name'][0];
-        $module = Module::create($data);
+        $module = Platform::create($data);
 
         return JsonResponse::json('ماژول با موفقیت ایجاد شد', Response::HTTP_ACCEPTED, [
             'backUrl' => \route('platform.module.edit', ['module' => $module->id])
         ]);
     }
 
-    public function edit(Module $module)
+    public function edit(Platform $module)
     {
-        $modules = Module::all();
+        $modules = Platform::all();
         $routes = Route::getRoutes()->getRoutesByName();
         foreach ($routes as $name => $collection)
             $routeNames[$name] = implode(',', $collection->methods());
@@ -44,7 +46,7 @@ class ModuleController extends Controller
         return WebResponse::appView('module.core.platform.module.edit', compact('module', 'modules', 'routeNames'));
     }
 
-    public function update(Request $request, Module $module)
+    public function update(Request $request, Platform $module)
     {
         $data = $request->all();
         if ($request->has('parent_id'))
@@ -55,7 +57,7 @@ class ModuleController extends Controller
 
     public function export(Request $request)
     {
-        $exportData = Module::whereIn('id', $request->only('modules')['modules'])->get();
+        $exportData = Platform::whereIn('id', $request->only('modules')['modules'])->get();
         $exportData = json_encode($exportData->toArray());
 
         $headers = [
@@ -72,23 +74,23 @@ class ModuleController extends Controller
     {
         $modules = json_decode($request->file('import')->getContent(), true);
         foreach ($modules as $module) {
-            $oldModule = Module::where('name_en', $module['name_en'])->orWhere('slug', $module['slug'])->first();
+            $oldModule = Platform::where('name_en', $module['name_en'])->orWhere('slug', $module['slug'])->first();
             unset($module['id'], $module['created_at'], $module['updated_at']);
 
             if ($request->get('update') == 'true' && !is_null($oldModule))
-                Module::where('id', $oldModule->id)->update($module);
+                Platform::where('id', $oldModule->id)->update($module);
 
             if (
                 $request->get('update') == 'false' && is_null($oldModule) ||
                 $request->get('update') == 'true' && is_null($oldModule)
             )
-                Module::create($module);
+                Platform::create($module);
 
         }
         return WebResponse::redirect('platform.module.manage');
     }
 
-    public function delete(Module $module)
+    public function delete(Platform $module)
     {
         $module->delete();
         return JsonResponse::json('ماژول با موفقیت حذف شد', Response::HTTP_ACCEPTED);
@@ -96,7 +98,7 @@ class ModuleController extends Controller
 
     public function flush(Request $request)
     {
-        $exportData = Module::whereIn('id', $request->only('modules')['modules'])->delete();
+        $exportData = Platform::whereIn('id', $request->only('modules')['modules'])->delete();
         return WebResponse::redirect('platform.module.manage');
     }
 }

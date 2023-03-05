@@ -2,7 +2,7 @@
 
 namespace App\Core\General\Commands\Module;
 
-use App\Core\Platform\Entities\Module;
+use App\Core\Platform\Entities\Platform;
 use Illuminate\Console\Command;
 use Symfony\Component\Console\Input\InputArgument;
 
@@ -25,7 +25,7 @@ class PersistModulesToTheTableCommand extends GenerateMetaDataCommand
         $moduleData['route_name'] = $moduleData['route_name'] ?? '';
         $moduleData['is_active'] = $moduleData['is_active'] ?? 1;
 
-        Module::updateOrCreate(['slug' => $moduleData['slug'], 'type' => $moduleData['type']], [
+        Platform::updateOrCreate(['slug' => $moduleData['slug'], 'type' => $moduleData['type']], [
             'type' => $moduleData['type'],
             'name_en' => $moduleData['name_en'],
             'name_fa' => $moduleData['name_fa'],

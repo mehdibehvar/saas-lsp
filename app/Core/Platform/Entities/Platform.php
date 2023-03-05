@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
-class Module extends Model
+class Platform extends Model
 {
     use EntityHasMetadataTrait;
 
@@ -27,7 +27,8 @@ class Module extends Model
     ];
     protected $guarded = [];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Module', 'ماژول');
-	}
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata
+    {
+        return new EntityMetadata('Platform', 'ماژول');
+    }
 }
