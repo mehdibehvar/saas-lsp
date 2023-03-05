@@ -20,34 +20,14 @@ class PlatformController extends Controller
         return WebResponse::appView('module.core.platform.module.manage', compact('modules'));
     }
 
-    public function store(Request $request)
-    {
-        $data = $request->all();
-        $data['parent_id'] = $data['parent_id'] == '0' ? null : $data['parent_id'];
-        $data['route_name'] = $data['route_name'][0];
-        $module = Platform::create($data);
-
-        return JsonResponse::json('ماژول با موفقیت ایجاد شد', Response::HTTP_ACCEPTED, [
-            'backUrl' => \route('platform.module.edit', ['module' => $module->id])
-        ]);
-    }
-
     public function edit(Platform $module)
     {
-        $modules = Platform::all();
-        $routes = Route::getRoutes()->getRoutesByName();
-        foreach ($routes as $name => $collection)
-            $routeNames[$name] = implode(',', $collection->methods());
-
-        return WebResponse::appView('module.core.platform.module.edit', compact('module', 'modules', 'routeNames'));
+        return WebResponse::appView('module.core.platform.module.edit', compact('module'));
     }
 
     public function update(Request $request, Platform $module)
     {
-        $data = $request->all();
-        if ($request->has('parent_id'))
-            $data['parent_id'] = $data['parent_id'] == '0' ? null : $data['parent_id'];
-        $module->update($data);
+        $module->update($request->all());
         return JsonResponse::json('ماژول با موفقیت بروزرسانی شد', Response::HTTP_ACCEPTED);
     }
 
