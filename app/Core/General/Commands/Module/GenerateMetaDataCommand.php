@@ -20,10 +20,10 @@ class GenerateMetaDataCommand extends Command
         'Processors', 'Services', 'ThemeHelpers', 'Transformers', 'Validators', 'Policies',
     ];
 
-    private const CORE = 'core';
-    private const MODULE = 'module';
-    private const SUB_MODULE = 'sub_module';
-    private const ENTITY = 'entity';
+    protected const CORE = 'core';
+    protected const MODULE = 'module';
+    protected const SUB_MODULE = 'sub_module';
+    protected const ENTITY = 'entity';
 
     public function handle(): int
     {
@@ -166,7 +166,7 @@ class GenerateMetaDataCommand extends Command
         }
     }
 
-    private function handleEntities($entityFullPath, $subModuleNamespace, $entity)
+    protected function handleEntities($entityFullPath, $subModuleNamespace, $entity)
     {
         if (!file_exists($entityFullPath)) {
             return;
@@ -188,6 +188,7 @@ class GenerateMetaDataCommand extends Command
         if (!file_exists($moduleDotJsonPath)) {
             return;
         }
+
         $moduleDotJson = json_decode(file_get_contents($moduleDotJsonPath), true);
 
         unset($moduleJsonData['type'], $moduleJsonData['namespace'], $moduleJsonData['alias'], $moduleJsonData['slug'], $moduleJsonData['name']);
@@ -199,6 +200,7 @@ class GenerateMetaDataCommand extends Command
         } else {
             $moduleDotJson['entities'] += [ucfirst($moduleJsonData['name_en']) => $moduleJsonData];
         }
+
 
         file_put_contents($moduleDotJsonPath, json_encode($moduleDotJson));
     }
@@ -219,7 +221,7 @@ class GenerateMetaDataCommand extends Command
         return $moduleData;
     }
 
-    private function createModuleJsonData(string $fullModulePath, string $type): array
+    protected function createModuleJsonData(string $fullModulePath, string $type): array
     {
         $moduleJsonFile = sprintf("%s%s%s", $fullModulePath, DIRECTORY_SEPARATOR, 'module.json');
 
