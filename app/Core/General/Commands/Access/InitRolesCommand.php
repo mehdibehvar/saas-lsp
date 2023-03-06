@@ -62,7 +62,7 @@ class InitRolesCommand extends Command
     {
         Role::updateOrCreate(['name_en' => ($module->slug . '_manager')], [
             'permissions' => [
-                PermissionType::MenuAccess,
+                PermissionType::Menu,
                 PermissionType::Manage,
                 PermissionType::Create,
                 PermissionType::Read,
@@ -80,7 +80,7 @@ class InitRolesCommand extends Command
     {
         Role::updateOrCreate(['name_en' => ($module->slug . '_supervisor')], [
             'permissions' => [
-                PermissionType::MenuAccess,
+                PermissionType::Menu,
                 PermissionType::Create,
                 PermissionType::Read,
                 PermissionType::Update,
@@ -97,7 +97,7 @@ class InitRolesCommand extends Command
     {
         Role::updateOrCreate(['name_en' => ($module->slug . '_editor')], [
             'permissions' => [
-                PermissionType::MenuAccess,
+                PermissionType::Menu,
                 PermissionType::Create,
                 PermissionType::Read,
                 PermissionType::Update,
@@ -113,7 +113,7 @@ class InitRolesCommand extends Command
     {
         Role::updateOrCreate(['name_en' => ($module->slug . '_author')], [
             'permissions' => [
-                PermissionType::MenuAccess,
+                PermissionType::Menu,
                 PermissionType::Create,
                 PermissionType::Read,
                 PermissionType::Update,
@@ -129,7 +129,7 @@ class InitRolesCommand extends Command
     {
         Role::updateOrCreate(['name_en' => ($module->slug . '_reader')], [
             'permissions' => [
-                PermissionType::MenuAccess,
+                PermissionType::Menu,
                 PermissionType::Read,
                 PermissionType::List,
             ],
