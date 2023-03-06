@@ -3,6 +3,7 @@
 namespace App\Modules\Survey\Http\Controllers\Admin;
 
 use App\Core\Access\Facades\AccessService;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\Survey\DTOs\Admin\CreateSurveyDTO;
 use App\Modules\Survey\DTOs\Admin\UpdateSurveyDTO;
@@ -128,7 +129,7 @@ class SurveyController extends Controller
             }
         }
 
-        return WebResponse::redirectBack(302);
+        return JsonResponse::success('اطلاعات با موفقیت ذخیره شد');
     }
 
 }
