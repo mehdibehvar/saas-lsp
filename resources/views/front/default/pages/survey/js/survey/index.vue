@@ -249,11 +249,11 @@ export default {
             }).then(res => {
                 self.isLoading = false;
                 //toast.success(res.data.message);
-                if (self.isHasThanksPage) {
+                /*if (self.isHasThanksPage) {
                     self.nextItem(self.currentIndex);
                 } else {
                     self.isShowSurveyBox = false;
-                }
+                }*/
             }, res => {
                 self.isLoading = false;
                 if (res.response.data.status === 422) {

@@ -12,36 +12,67 @@
                 </div>
             </div>
             <div class="content padding-x">
-                @forelse($answersheet->real_answers as $answer)
-                    <div class="d-flex justify-content-between align-items-baseline">
-                        <h3 class="question fw-700 fs-20 mt-4 mb-3 pt-3">
-                            {{$loop->iteration . ") ".$answer['title']}} {{$answersheet->survey->is_quiz ? "- نمره : ".$answer['score']:""}}
-                        </h3>
-                        @if($answersheet->survey->is_quiz)
-                            <div class="list-col ms">
-                                <div class="input-group primary bg-white">
-                                    <span class="max-w-fit badge-primary-light">5</span>
-                                    <input name="items[]" class="item-score" type="range" min="0" max="10" step="1"
-                                           value="5">
+                <form action="" method="post">
+                    @forelse($answersheet->real_answers as $answer)
+                        <div class="d-flex justify-content-between align-items-baseline">
+                            <h3 class="question fw-700 fs-20 mt-4 mb-3 pt-3">
+                                {{$loop->iteration . ") ".$answer['title']}}
+                                @isset($answer['is_correct'])
+                                    - <span
+                                        class="{{$answer['is_correct']? 'text-success': 'text-danger'}}">{{$answersheet->survey->is_quiz ? "نمره : ".$answer['score']:""}}</span>
+                                @endisset
+                            </h3>
+                            @if($answersheet->survey->is_quiz &&
+                               $answer['type'] != \App\Modules\Survey\Enums\SurveyItemType::MultipleChoice->value &&
+                               $answer['type'] != \App\Modules\Survey\Enums\SurveyItemType::DropdownList->value)
+                                <div class="list-col ms">
+                                    <div class="input-group primary bg-white">
+                                        <span class="max-w-fit badge-primary-light">0</span>
+                                        <input name="items[]" class="item-score" type="range" min="0" max="10" step="1"
+                                               value="0">
+                                    </div>
                                 </div>
-                            </div>
-                        @endif
-                    </div>
-                    @if(isset($answer['options']) && count($answer['options']))
-                        <div class="d-flex flex-column gap-2">
-                            @forelse($answer['options'] as $option)
-                                <label>
-                                    <input type="radio"
-                                           disabled {{$option['id'] == $answer['value'] ? 'checked' : ''}}> {{$option['title']}}
-                                </label>
-                            @empty
-                            @endforelse
+                            @endif
                         </div>
-                    @else
-                        <p class="t-text">{{strlen($answer['value'])==0 ? 'بدون پاسخ':$answer['value']}}</p>
+                        @if(isset($answer['options']) && count($answer['options']))
+                            <div class="d-flex flex-column gap-2">
+                                @forelse($answer['options'] as $option)
+                                    <label
+                                        class="{{isset($answer['correct_option_id']) && $answer['correct_option_id'] == $option['id'] ? 'text-success':''}}">
+                                        <input type="radio"
+                                               disabled {{$option['id'] == $answer['value'] ? 'checked' : ''}}> {{$option['title']}}
+                                        {{isset($answer['correct_option_id']) && $answer['correct_option_id'] == $option['id'] ? '- گزینه صحیح':''}}
+                                    </label>
+                                @empty
+                                @endforelse
+                            </div>
+                        @else
+                            <p class="t-text">{{strlen($answer['value'])==0 ? 'بدون پاسخ':$answer['value']}}</p>
+                        @endif
+                    @empty
+                    @endforelse
+                    @if($answersheet->survey->is_quiz)
+                        <div class="mt-2">
+                            <hr>
+                            <div class="textarea">
+                                <label for="">توضیحات</label>
+                                <textarea name="" class="input" id="" cols="30" rows="30"></textarea>
+                            </div>
+                            <div class="d-flex justify-content-between align-content-center align-items-center mt-5">
+                                <button class="btn btn-primary">
+                                    ثبت نمره
+                                </button>
+                                <span>
+                        <i class="si-star-r"></i>
+                        نمره
+                        <span class="info"><span id="from">{{$answersheet->score}}</span>از <span
+                                id="to">{{$answersheet->max_score}}</span>
+                        </span>
+                                </span>
+                            </div>
+                        </div>
                     @endif
-                @empty
-                @endforelse
+                </form>
             </div>
         </section>
         <section class="sm parent">
@@ -60,7 +91,8 @@
                             <span>
                         <i class="si-star-r"></i>
                         نمره
-                        <span class="info">{{ PERSIAN_NUMBER(rand(1,50)).' از '.PERSIAN_NUMBER(100) }}</span>
+                        <span class="info"><span id="from">{{$answersheet->score}}</span>از <span
+                                id="to">{{$answersheet->max_score}}</span></span>
                             @endif
                     </span>
                             <span>
@@ -104,4 +136,13 @@
 @endsection
 @section('footer')
     @include('AppScript::quill-editor-multiple')
+    <script>
+        $(function () {
+            $('.item-score').change(function () {
+                let score = $(this).val();
+                $(this).parent().find('span:first').text(score);
+               // currentScore =
+            });
+        })
+    </script>
 @endsection
