@@ -17,8 +17,8 @@
                     </div>
                 </a>
             </div>
-            <div class="content tab-content padding active">
-                <div class="header row">
+            <div class="content tab-content padding-y active">
+                <div class="header row padding-x">
                     <form action="{{ route('platform.module.management') }}" method="get" class="row">
                         <div class="col-lg-2">
                             <select name="type">
@@ -29,13 +29,28 @@
                                 @endforeach
                             </select>
                         </div>
-                        <button class="btn btn-secondary" type="submit">صافی</button>
+                        <button class="btn btn-outline-danger sm" type="submit">صافی</button>
                     </form>
 
                 </div>
                 @relativeInclude('partials._module-list')
             </div>
             <div class="content tab-content padding">
+                <div class="header row padding-x">
+                    <form action="{{ route('platform.module.management') }}" method="get" class="row">
+                        <div class="col-lg-2">
+                            <select name="type">
+                                <option value="">همه</option>
+                                @foreach($platformTypes as $type)
+                                    <option value="{{$type->value}}"
+                                            @if(request()->get('type') == $type->value) selected="selected" @endif>{{ $type->toPersian() }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <button class="btn btn-outline-danger sm" type="submit">صافی</button>
+                    </form>
+
+                </div>
                 @relativeInclude('partials._module-data')
             </div>
         </section>
