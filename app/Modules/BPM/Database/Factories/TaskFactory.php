@@ -13,7 +13,7 @@ class TaskFactory extends Factory
      *
      * @var string
      */
-    protected $model = \Modules\BPM\Entities\Task::class;
+    protected $model = App\Modules\BPM\Entities\Task::class;
 
     /**
      * Define the model's default state.
