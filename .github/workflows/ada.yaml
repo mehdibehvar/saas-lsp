@@ -7,7 +7,7 @@ jobs:
       name: Deploy
       runs-on: ubuntu-latest
       steps:
-        - name: testing deployment
+        - name: deployment
           uses: appleboy/ssh-action@master
           with:
             host: 46.4.96.12

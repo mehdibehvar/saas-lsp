@@ -14,9 +14,11 @@ return new class extends Migration
     public function up()
     {
         Schema::create('user_roles', function (Blueprint $table) {
-            $table->string('name_en')->primary();
-            $table->string('name_fa');
+            $table->id();
+            $table->string('name_en');
             $table->json('permissions')->nullable();
+            $table->unsignedBigInteger('module_id')->nullable();
+            $table->text('description')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

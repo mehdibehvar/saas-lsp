@@ -6,19 +6,20 @@
             @else
                 <i class="icon si-alert-circle-r"></i>
             @endif
-            <div class="list-col full">
+            <div class="list-col">
                 <span class="title md">{{ $module->name_fa }}</span>
                 <small class="subtitle">{{ $module->name_en }}</small>
             </div>
+            <div class="separator"></div>
+            @if(!empty($module->parent_id))
+                <div class="list-col sm">{{ $module->parent->name_fa }}</div>
+            @else
+                <div class="list-col sm">ماژول اصلی</div>
+            @endif
+            @if($module->type)
+                <div class="list-col sm">{{ $module->type->toPersian() }}</div>
+            @endif
         </div>
-        @if(!empty($module->parent_id))
-            <div class="list-col sm">{{ $module->parent->name_fa }}</div>
-        @else
-            <div class="list-col sm">ماژول اصلی</div>
-        @endif
-        @if($module->type)
-            <div class="list-col sm">{{ $module->type->toPersian() }}</div>
-        @endif
         <div class="d-flex align-items-center">
             <form action="{{ route('platform.module.update', $module->id) }}" method="post"
                   data-jsc="ajax-form-onChange">
