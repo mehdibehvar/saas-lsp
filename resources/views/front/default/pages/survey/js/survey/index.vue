@@ -66,8 +66,10 @@ item.type === surveyItemType['ShortText']
                     <!--DropdownList-->
                     <!--Upload-->
                     <div v-else-if="item.type === surveyItemType['File']">
-                        <FileUpload name="demo[]" url="https://www.primefaces.org/upload.php"
-                                    @upload="onAdvancedUpload($event)" :multiple="false" accept="image/*"
+                        <FileUpload name="file" url="/app/core/file-manager/add"
+                                    :multiple="false" accept="image/*"
+                                    @before-upload="beforeUpload"
+                                    @upload="onUpload($event,index)"
                                     chooseLabel="انتخاب"
                                     uploadLabel="آپلود"
                                     cancelLabel="لغو"
@@ -249,11 +251,11 @@ export default {
             }).then(res => {
                 self.isLoading = false;
                 //toast.success(res.data.message);
-                /*if (self.isHasThanksPage) {
+                if (self.isHasThanksPage) {
                     self.nextItem(self.currentIndex);
                 } else {
                     self.isShowSurveyBox = false;
-                }*/
+                }
             }, res => {
                 self.isLoading = false;
                 if (res.response.data.status === 422) {
@@ -328,6 +330,13 @@ export default {
                 self.hasErrors = false;
             }, 3000);
         },
+        beforeUpload(event) {
+            event.formData.append('title', 'survey-attachment');
+            event.formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
+        },
+        onUpload(event, index) {
+            console.log(event, index);
+        }
     },
     computed: {
         progressBarPercent: function () {
