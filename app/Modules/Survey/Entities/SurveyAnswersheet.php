@@ -4,6 +4,7 @@ namespace App\Modules\Survey\Entities;
 
 use App\Core\General\Utilities\DateTime;
 use App\Core\User\Entities\User;
+use App\Modules\Survey\Enums\SurveyAnswersheetType;
 use App\Modules\Survey\Enums\SurveyItemType;
 use App\Modules\Survey\Enums\SurveyType;
 use Illuminate\Database\Eloquent\Model;
@@ -45,6 +46,11 @@ class SurveyAnswersheet extends Model
                 $item['type'] != SurveyItemType::WelcomePage->value &&
                 $item['type'] != SurveyItemType::ThanksPage->value;
         })->toArray();
+    }
+
+    public function getStatusInPersianAttribute(): string
+    {
+        return SurveyAnswersheetType::tryFrom($this->attributes['status'])->toPersian();
     }
 
 

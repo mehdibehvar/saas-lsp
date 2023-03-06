@@ -42,6 +42,7 @@ Route::prefix('app/survey')->as('survey.')->middleware('auth')->group(function (
     Route::prefix('answer')->group(function () {
         Route::get('list', [SurveyAnswersheetController::class, 'list'])->name('answer.list');
         Route::get('{id}/show', [SurveyAnswersheetController::class, 'show'])->name('answer.show');
+        Route::post('{id}/update',[SurveyAnswersheetController::class,'update'])->name('answer.update');
     });
 });
 
