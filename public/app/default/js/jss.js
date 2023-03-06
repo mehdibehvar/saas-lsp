@@ -60,6 +60,11 @@ $(document).ready(function ($) {
         Utils.handleAjaxRequest($(this));
     });
 
+    $(document).on('change', '[data-jsc=submit-onChange]', function (e) {
+        e.preventDefault();
+        $(this).trigger('submit')
+    });
+
     // Form ajax
     $(document).on('submit', '[data-jsc=ajax-form], [data-jsc=ajax-form-onChange]', function (e) {
         e.preventDefault();
