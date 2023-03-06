@@ -4,9 +4,9 @@ namespace App\Core\Access\Enums;
 
 enum PermissionType: string
 {
-    case MenuAccess = 'menu access';
+    case Menu = 'menu';
     case Manage = 'manage';
-    case Create = 'Create';
+    case Create = 'create';
     case Read = 'read';
     case Update = 'update';
     case Delete = 'delete';
