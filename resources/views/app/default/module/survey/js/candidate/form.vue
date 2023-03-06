@@ -20,6 +20,24 @@
                                 <input type="text" name="title" v-model="fields.title">
                             </div>
                         </div>
+                        <div class="col-6">
+                            <div class="input-group">
+                                <label>نوع</label>
+                                <select class="select-js-add-voice">
+                                    <option>محصول</option>
+                                    <option>دوره</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="input-group">
+                                <label>انتخاب محصول</label>
+                                <select class="select-js-add-voice">
+                                    <option>محصول</option>
+                                    <option>دوره</option>
+                                </select>
+                            </div>
+                        </div>
                         <div class="col-12">
                             <div class="input-group">
                                 <label>لینک ویدیو معرفی</label>
