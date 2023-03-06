@@ -34,13 +34,9 @@
                                 <div class="line-separator">
                                     <div class="ms-2"><i class="si-mic-r fs-29 position-relative top-pos-4"></i></div>
                                     توصیه‌های صوتی
-                                    <a class="btn-success sm me-auto"
-                                       @click="hideAddVoice = !hideAddVoice">
-                                        <i class="si-plus-r"></i> افزودن
-                                    </a>
                                 </div>
                             </div>
-                            <div class="col-12 mx-0 form-add-voice" :class="{'d-none':hideAddVoice}">
+                            <div class="col-12 mx-0 form-add-voice">
                                 <div class="list-row-simple mx-0 row">
                                     <div class="col-lg-6 pe-0">
                                         <div class="input-group">
@@ -60,7 +56,7 @@
                                     </div>
                                     <div class="col-lg-2 ps-0">
                                         <a @click="addCustomVoice()" class="w-100 btn-success">
-                                            ذخیره
+                                            افزودن
                                         </a>
                                     </div>
                                 </div>
