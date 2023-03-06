@@ -45,7 +45,9 @@ class QuizCorrection implements ShouldQueue
                 }
             } else {
                 if (strlen($answer['value']) > 0) {
-                    $score += $answer['corrective_score'];
+                    if (isset($answer['corrective_score'])){
+                        $score += $answer['corrective_score'];
+                    }
                 }
             }
             $maxScore += (int)$answer['score'];
