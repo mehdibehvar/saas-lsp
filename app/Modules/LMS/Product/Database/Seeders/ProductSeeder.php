@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Modules\LMS\Product\Database\Seeders;
+
+use App\Modules\LMS\Product\Entities\Product;
+use Illuminate\Database\Seeder;
+
+class ProductSeeder extends Seeder
+{
+    public function run()
+    {
+        Product::factory()->count(3)->create();
+    }
+}
