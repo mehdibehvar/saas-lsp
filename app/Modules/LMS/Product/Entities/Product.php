@@ -76,7 +76,7 @@ class Product extends Model
         'faculty' => 'array'
     ];
     protected $dates = ['starts_at', 'sale_starts_at'];
-    protected $guarded = ['id'];
+    protected $guarded = [];
 
     protected static function newFactory()
     {
