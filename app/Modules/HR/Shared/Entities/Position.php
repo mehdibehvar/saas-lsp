@@ -8,5 +8,9 @@ class Position extends Model
 {
     public $table = 'hr_positions';
 
+    protected $casts = [
+        'team_ids' => 'array',
+    ];
+
     protected $guarded = [];
 }

@@ -8,5 +8,9 @@ class Employee extends Model
 {
     public $table = 'hr_employees';
 
+    protected $casts = [
+        'infos' => 'array'
+    ];
+
     protected $guarded = [];
 }

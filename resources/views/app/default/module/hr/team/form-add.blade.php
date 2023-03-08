@@ -11,7 +11,8 @@
                     </div>
                 </div>
             </div>
-            <form class="content ajax-form" enctype="multipart/form-data" method="post" action="">
+            <form class="content ajax-form" method="post" action="{{ route('hr.team.create-or-update') }}"
+                  data-jsc="ajax-form">
                 @csrf
                 <div class="row padding-x pt-lg-5 justify-content-center">
                     <div class="col-xl-7 col-lg-9">
@@ -83,6 +84,9 @@
                                         </ul>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="ajax-response"></div>
                             </div>
                             <div class="col-12">
                                 <div class="row">

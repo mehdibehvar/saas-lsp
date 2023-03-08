@@ -11,7 +11,8 @@
                     </div>
                 </div>
             </div>
-            <form class="content ajax-form" enctype="multipart/form-data" method="post" action="">
+            <form class="content ajax-form" enctype="multipart/form-data" method="post"
+                  action="{{ route('hr.employees.create-or-update') }}" data-jsc="ajax-form">
                 @csrf
                 <div class="row padding-x pt-lg-5 pt-4 justify-content-center">
                     <div class="col-lg-9">
@@ -22,37 +23,60 @@
                                     <label>انتخاب کاربر</label>
                                     <select name="user_id" id="" class="select-js-user_id">
                                         <option value="">انتخاب کن ...</option>
-                                        @for($i=0;$i<10;$i++)
-                                            <option value="{{ rand(1,100000) }}">{{ FAKER('full_name') }}</option>
-                                            @endfor
+                                        @foreach($users as $user)
+                                            <option value="{{ $user->id }}">{{ $user->real_name }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>نام نمایشی</label>
-                                    <input type="text" name="fullname" value="">
+                                    <input type="text" name="full_name" value="">
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>موبایل</label>
-                                    <input type="text" name="infos['mobile']" value="" class="ltr">
+                                    <input type="text" name="mobile" value="" class="ltr">
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>جنسیت</label>
-                                    <select name="sex" id="" class="select-js-sex">
+                                    <select name="gender" id="" class="select-js-sex">
                                         <option value="male">مرد</option>
                                         <option value="female">زن</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="input-group">
+                                    <label>شروع همکاری</label>
+                                    <input type="text" name="starts_at" value="" class="ltr">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="input-group">
+                                    <label>پایان همکاری</label>
+                                    <input type="text" name="ends_at" value="" class="ltr">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="input-group">
+                                    <label>وضعیت</label>
+                                    <select name="status" id="" class="select-js-department_id">
+                                        <option value="">انتخاب کن ...</option>
+                                        @foreach($statuses as $name => $persianName)
+                                            <option value="{{ $name }}">{{ $persianName }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
                             <div class="col-lg-12">
                                 <div class="input textarea">
                                     <label>آدرس</label>
-                                    <textarea type="text" name="infos['address']" rows="1"></textarea>
+                                    <textarea type="text" name="address" rows="1"></textarea>
                                 </div>
                             </div>
                             <div class="col-12">
@@ -67,12 +91,13 @@
                             <div class="line-separator">اطلاعات حقوقی</div>
                             <div class="col-sm-6">
                                 <div class="input-group">
-                                    <label>دپارتمان</label>
-                                    <select name="department_id" id="" class="select-js-department_id">
+                                    <label>تیم</label>
+                                    <select name="team_id" id="" class="select-js-department_id">
                                         <option value="">انتخاب کن ...</option>
-                                        @for($i=0;$i<10;$i++)
-                                            <option value="{{ rand(1,100000) }}">{{ FAKER('employees_position_fa') }}</option>
-                                        @endfor
+                                        @foreach($teams as $team)
+                                            <option
+                                                value="{{ $team->id }}">{{ $team->name_fa }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -81,9 +106,10 @@
                                     <label>پوزیشن شغلی</label>
                                     <select name="position_id" id="" class="select-js-position_id">
                                         <option value="">انتخاب کن ...</option>
-                                        @for($i=0;$i<10;$i++)
-                                            <option value="{{ rand(1,100000) }}">{{ FAKER('employees_position_fa') }}</option>
-                                        @endfor
+                                        @foreach($positions as $position)
+                                            <option
+                                                value="{{ $position->id }}">{{ $position->name_fa }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -98,9 +124,9 @@
                                     <label>نوع قرارداد</label>
                                     <select name="contract_type" id="" class="select-js-contract_type">
                                         <option value="">انتخاب کن ...</option>
-                                        <option value="1">قرارداد رسمی</option>
-                                        <option value="2">قرارداد موقت</option>
-                                        <option value="3">فریلنسر</option>
+                                        @foreach($contractTypes as $name => $persianName)
+                                            <option value="{{ $name }}">{{ $persianName }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -109,9 +135,9 @@
                                     <label>سرپرست</label>
                                     <select name="supervisor" id="" class="select-js-supervisor">
                                         <option value="">انتخاب کن ...</option>
-                                        @for($i=0;$i<10;$i++)
-                                            <option value="{{ rand(1,100000) }}">{{ FAKER('full_name') }}</option>
-                                        @endfor
+                                        @foreach($employees as $employee)
+                                            <option value="{{ $employee->id }}">{{ $employee->full_name }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -121,7 +147,9 @@
                                     <label>توضیحات ...</label>
                                 </div>
                             </div>
-
+                            <div class="col-12">
+                                <div class="ajax-response"></div>
+                            </div>
                             <div class="col-sm-3 me-auto mt-4">
                                 <button type="submit" class="btn-primary w-100">
                                     ذخیره
@@ -130,7 +158,8 @@
                             </div>
                             <div class="line-separator">محاسبه میزان شایستگی</div>
                             <div class="col-12">
-                                <div class="row justify-content-between align-items-lg-start align-items-center flex-column-reverse flex-lg-row">
+                                <div
+                                    class="row justify-content-between align-items-lg-start align-items-center flex-column-reverse flex-lg-row">
                                     <div class="col-xl-5 col-lg-6">
                                         <div class="row">
                                             <div class="col-lg-12 col-sm-6">
@@ -144,29 +173,41 @@
                                                             <li>
                                                                 <span>مهارت مذاکره</span>
                                                                 <div class="info">
-                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
-                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                    <output
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100"
+                                                                           style="width: 75px" value="0"
+                                                                           oninput="this.previousElementSibling.value = this.value">
                                                                 </div>
                                                             </li>
                                                             <li>
                                                                 <span>مهارت فروش</span>
                                                                 <div class="info">
-                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
-                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                    <output
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100"
+                                                                           style="width: 75px" value="0"
+                                                                           oninput="this.previousElementSibling.value = this.value">
                                                                 </div>
                                                             </li>
                                                             <li>
                                                                 <span>مهارت برنامه‌نویسی</span>
                                                                 <div class="info">
-                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
-                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                    <output
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100"
+                                                                           style="width: 75px" value="0"
+                                                                           oninput="this.previousElementSibling.value = this.value">
                                                                 </div>
                                                             </li>
                                                             <li>
                                                                 <span>مهارت سئو</span>
                                                                 <div class="info">
-                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
-                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                    <output
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100"
+                                                                           style="width: 75px" value="0"
+                                                                           oninput="this.previousElementSibling.value = this.value">
                                                                 </div>
                                                             </li>
                                                         </ul>
@@ -184,29 +225,41 @@
                                                             <li>
                                                                 <span>مهارت مذاکره</span>
                                                                 <div class="info">
-                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
-                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                    <output
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100"
+                                                                           style="width: 75px" value="0"
+                                                                           oninput="this.previousElementSibling.value = this.value">
                                                                 </div>
                                                             </li>
                                                             <li>
                                                                 <span>مهارت فروش</span>
                                                                 <div class="info">
-                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
-                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                    <output
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100"
+                                                                           style="width: 75px" value="0"
+                                                                           oninput="this.previousElementSibling.value = this.value">
                                                                 </div>
                                                             </li>
                                                             <li>
                                                                 <span>مهارت برنامه‌نویسی</span>
                                                                 <div class="info">
-                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
-                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                    <output
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100"
+                                                                           style="width: 75px" value="0"
+                                                                           oninput="this.previousElementSibling.value = this.value">
                                                                 </div>
                                                             </li>
                                                             <li>
                                                                 <span>مهارت سئو</span>
                                                                 <div class="info">
-                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
-                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                    <output
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100"
+                                                                           style="width: 75px" value="0"
+                                                                           oninput="this.previousElementSibling.value = this.value">
                                                                 </div>
                                                             </li>
                                                         </ul>
@@ -224,29 +277,41 @@
                                                             <li>
                                                                 <span>مهارت مذاکره</span>
                                                                 <div class="info">
-                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
-                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                    <output
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100"
+                                                                           style="width: 75px" value="0"
+                                                                           oninput="this.previousElementSibling.value = this.value">
                                                                 </div>
                                                             </li>
                                                             <li>
                                                                 <span>مهارت فروش</span>
                                                                 <div class="info">
-                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
-                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                    <output
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100"
+                                                                           style="width: 75px" value="0"
+                                                                           oninput="this.previousElementSibling.value = this.value">
                                                                 </div>
                                                             </li>
                                                             <li>
                                                                 <span>مهارت برنامه‌نویسی</span>
                                                                 <div class="info">
-                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
-                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                    <output
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100"
+                                                                           style="width: 75px" value="0"
+                                                                           oninput="this.previousElementSibling.value = this.value">
                                                                 </div>
                                                             </li>
                                                             <li>
                                                                 <span>مهارت سئو</span>
                                                                 <div class="info">
-                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
-                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                    <output
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100"
+                                                                           style="width: 75px" value="0"
+                                                                           oninput="this.previousElementSibling.value = this.value">
                                                                 </div>
                                                             </li>
                                                         </ul>
@@ -264,29 +329,41 @@
                                                             <li>
                                                                 <span>مهارت مذاکره</span>
                                                                 <div class="info">
-                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
-                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                    <output
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100"
+                                                                           style="width: 75px" value="0"
+                                                                           oninput="this.previousElementSibling.value = this.value">
                                                                 </div>
                                                             </li>
                                                             <li>
                                                                 <span>مهارت فروش</span>
                                                                 <div class="info">
-                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
-                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                    <output
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100"
+                                                                           style="width: 75px" value="0"
+                                                                           oninput="this.previousElementSibling.value = this.value">
                                                                 </div>
                                                             </li>
                                                             <li>
                                                                 <span>مهارت برنامه‌نویسی</span>
                                                                 <div class="info">
-                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
-                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                    <output
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100"
+                                                                           style="width: 75px" value="0"
+                                                                           oninput="this.previousElementSibling.value = this.value">
                                                                 </div>
                                                             </li>
                                                             <li>
                                                                 <span>مهارت سئو</span>
                                                                 <div class="info">
-                                                                    <output class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
-                                                                    <input type="range" min="1" max="100" style="width: 75px" value="0" oninput="this.previousElementSibling.value = this.value">
+                                                                    <output
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                    <input type="range" min="1" max="100"
+                                                                           style="width: 75px" value="0"
+                                                                           oninput="this.previousElementSibling.value = this.value">
                                                                 </div>
                                                             </li>
                                                         </ul>
@@ -296,7 +373,8 @@
                                         </div>
                                     </div>
                                     <div class="col-xl-6 col-lg-6 col-sm-8">
-                                        <canvas class="sticky-top" id="canvas" style="height: 400px; top: 170px"></canvas>
+                                        <canvas class="sticky-top" id="canvas"
+                                                style="height: 400px; top: 170px"></canvas>
                                     </div>
                                 </div>
                             </div>
