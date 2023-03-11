@@ -2,9 +2,11 @@
 
 namespace App\Core\Notification\Entities;
 
-use App\Core\Event\Entities\Event;
-use App\Core\Event\Traits\HasEvent;
+use App\Core\Platform\Event\Entities\Event;
+use App\Core\Platform\Event\Traits\HasEvent;
 use Illuminate\Database\Eloquent\Model;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property-read  int $id
@@ -27,6 +29,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class NotificationMessage extends Model
 {
+    use EntityHasMetadataTrait;
+
     use HasEvent;
 
     protected $casts = [
@@ -35,4 +39,9 @@ class NotificationMessage extends Model
         'channels' => 'array',
         'is_active' => 'boolean',
     ];
+
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('Notification message', 'پیام اطلاع رسانی');
+	}
 }

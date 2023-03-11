@@ -2,10 +2,12 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Form;
 
-use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property-read int $id
@@ -24,7 +26,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * */
 class FormField extends Model
 {
+    use EntityHasMetadataTrait;
+
     protected $table = 'lms_form_fields';
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('Form field', 'فیلد فرم');
+	}
 
     public static function new(ProductItem $item, string $type, string $title, int $order, string $subtitle = '', array $options = [], array $properties = []): self
     {

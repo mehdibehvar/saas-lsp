@@ -369,7 +369,7 @@ class ProductController extends Controller
      *                     type="string"
      *                 ),
      *                 @OA\Property(
-     *                     property="tsf",
+     *                     property="lms_product_supertype",
      *                     type="string"
      *                 ),
      *                 @OA\Property(
@@ -452,7 +452,7 @@ class ProductController extends Controller
      *                     property="teachers",
      *                     type="string"
      *                 ),
-     *                 example={"type": "2", "title": "PHP Expert", "age_range": "all", "support_type": "forum", "tsf": "t", "slug": "php-expert", "starts_at": "2023-01-01", "sale_starts_at": "2023-02-02", "access_type": 1, "category_id": 1, "pre_reqs": {{}}, "tags": {{}}, "gift_products": {{}}, "estimated_time": 2133213, "price": 1000000, "banner_file": "file-url", "catalogue_file": "file-url", "status":1, "prepayment": 500000, "installment_count": 2, "demo_items": {{}}, "is_on_sale": "true", "interviewer_ids": {{}}, "requires_crm": true, "teachers": {{}}, }
+     *                 example={"type": "2", "title": "PHP Expert", "age_range": "all", "support_type": "forum", "lms_product_supertype": "technical", "slug": "php-expert", "starts_at": "2023-01-01", "sale_starts_at": "2023-02-02", "access_type": 1, "category_id": 1, "pre_reqs": {{}}, "tags": {{}}, "gift_products": {{}}, "estimated_time": 2133213, "price": 1000000, "banner_file": "file-url", "catalogue_file": "file-url", "status":1, "prepayment": 500000, "installment_count": 2, "demo_items": {{}}, "is_on_sale": "true", "interviewer_ids": {{}}, "requires_crm": true, "teachers": {{}}, }
      *             )
      *         )
      *     ),
@@ -507,7 +507,7 @@ class ProductController extends Controller
             'slug' => $productInfo->getSlug(),
             'age_range' => $productInfo->getAgeRange(),
             'support_type' => $productInfo->getSupportType(),
-            'tsf' => $productInfo->getTsf(),
+            'lms_product_supertype' => $productInfo->getLmsProductSupertype(),
             'starts_at' => $productInfo->getStartsAt(),
             'sale_starts_at' => $productInfo->getSaleStartsAt(),
             'access_type' => ProductAccessType::from($productInfo->getAccessType()),

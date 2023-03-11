@@ -1,4 +1,15 @@
-<div class="line-separator first text-primary">اکسپورت ماژول</div>
+<div class="line-separator text-primary first">مدیریت ماژول</div>
+<div class="row justify-content-center">
+    <a href="#" class="btn btn-success m-1"
+       data-jsc="ajax-request" data-after-success="refresh"
+       data-ajax='{"route": "{{ route('platform.module.auto.fetch') }}","_token":"{{ csrf_token() }}"}'>واکشی
+        ماژول‌ها</a>
+    <a href="#" class="btn btn-danger m-1"
+       data-jsc="ajax-request" data-after-success="refresh"
+       data-ajax='{"route": "{{ route('platform.module.reset.factory') }}","_token":"{{ csrf_token() }}"}'>
+        بازگشت به پیشفرض‌ها</a>
+</div>
+<div class="line-separator text-primary">اکسپورت ماژول</div>
 <form class="ajax-form" method="post" action="{{ route('platform.module.export') }}">
     @csrf
     <div class="row mb-5 align-items-center">
@@ -10,7 +21,7 @@
                 <label class="ms-3">
                     <input type="checkbox" name="modules[]"
                            value="{{ $module->id }}" checked="checked">
-                    {{ $module->name_fa }}
+                    {{ $module->type->toPersian() . ': ' . $module->name_fa }}
                 </label>
             @endforeach
         </div>
@@ -71,7 +82,7 @@
                 <label class="ms-3">
                     <input type="checkbox" name="modules[]"
                            value="{{ $module->id }}">
-                    {{ $module->name_fa }}
+                    {{ $module->type->toPersian() . ': ' . $module->name_fa }}
                 </label>
             @endforeach
         </div>

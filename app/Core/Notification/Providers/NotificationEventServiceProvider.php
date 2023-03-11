@@ -2,7 +2,7 @@
 
 namespace App\Core\Notification\Providers;
 
-use App\Core\Event\Entities\Event;
+use App\Core\Platform\Event\Entities\Event;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Notification\Listeners\NotificationSender;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider;

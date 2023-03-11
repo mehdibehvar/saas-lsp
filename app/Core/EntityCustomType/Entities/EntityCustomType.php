@@ -2,11 +2,13 @@
 
 namespace App\Core\EntityCustomType\Entities;
 
-use App\Core\EntityCustomType\Database\Factories\EntityCustomTypeFactory;
 use App\Core\User\Entities\User;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Core\EntityCustomType\Database\Factories\EntityCustomTypeFactory;
 
 /**
  * @property int $id
@@ -24,6 +26,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class EntityCustomType extends Model
 {
     use HasFactory;
+    use EntityHasMetadataTrait;
 
     protected $table = 'entity_custom_types';
 
@@ -32,6 +35,10 @@ class EntityCustomType extends Model
     protected $casts = [
         'payload' => 'array',
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('Entity custom type', 'نوع موجودیت');
+	}
 
     public static function newFactory()
     {

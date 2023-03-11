@@ -2,18 +2,22 @@
 
 namespace App\Modules\LMS\Faculty\Entities;
 
-use App\Modules\Support\Entities\Reply;
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Faculty\Enums\Type;
+use App\Modules\Support\Entities\Reply;
+use Illuminate\Database\Eloquent\Model;
 use App\Modules\LMS\Faculty\Enums\Level;
 use App\Modules\LMS\Faculty\Enums\Status;
-use App\Modules\LMS\Faculty\Enums\Type;
 use App\Modules\LMS\Product\Entities\Product;
-use App\Modules\LMS\Faculty\Exceptions\Business\MentorApplicationException;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Modules\LMS\Faculty\Exceptions\Business\MentorApplicationException;
 
 class Faculty extends Model
 {
+    use EntityHasMetadataTrait;
+
     public $table = 'lms_faculty';
 
     protected $guarded = [];
@@ -23,6 +27,10 @@ class Faculty extends Model
         'type' => Type::class,
         'status' => Status::class,
     ];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('Faculty', 'هیئت علمی');
+	}
 
     public static function new(User $user, Product $product, Level $level, bool $isAssistant): self
     {

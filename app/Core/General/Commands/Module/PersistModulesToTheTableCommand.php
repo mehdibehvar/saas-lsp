@@ -2,162 +2,17 @@
 
 namespace App\Core\General\Commands\Module;
 
-use App\Core\Platform\Entities\Module;
+use App\Core\Platform\Entities\Platform;
 use Illuminate\Console\Command;
 use Symfony\Component\Console\Input\InputArgument;
 
-class PersistModulesToTheTableCommand extends Command
+class PersistModulesToTheTableCommand extends GenerateMetaDataCommand
 {
     protected $name = 'module:persist-to-table';
 
-    protected $description = 'Persist all module in the table';
+    protected $description = 'Persists all modules to core_platform table';
 
-    private array $ignoreDirectories = [
-        '.', '..',
-        'composer.json', 'module.json', 'package.json', 'Utilities',
-        'webpack.mix.js', 'Tests', 'Shared', 'Providers', 'Config', 'Traits',
-        'Console', 'Database', 'Entities', 'Http', 'Resources', 'Routes', 'DTOs',
-        'Enums', 'Events', 'Exception', 'Exceptions', 'Jobs', 'Listeners', 'Notifications',
-        'Processors', 'Services', 'ThemeHelpers', 'Transformers', 'Validators', 'Policies',
-    ];
-
-    private const CORE = 'core';
-    private const MODULE = 'module';
-    private const SUB_MODULE = 'sub_module';
-    private const ENTITY = 'entity';
-
-    public function handle(): int
-    {
-        $moduleName = $this->argument('name');
-
-        $this->persistCoreModules($moduleName);
-        $this->persistModules($moduleName);
-
-        return 1;
-    }
-
-    private function persistCoreModules($specificModule)
-    {
-        $coreModulePath = config('modules.paths.core');
-        $coreModules = scandir($coreModulePath);
-
-        if (in_array('.', $coreModules) and in_array('..', $coreModules)) {
-            //Removing the . and ..
-            unset($coreModules[0], $coreModules[1]);
-        }
-
-        $this->insertCoreModulesData($coreModules, $coreModulePath);
-    }
-
-    private function persistModules($specificModule)
-    {
-        $modulesPath = config('modules.paths.modules');
-        $modules = scandir($modulesPath);
-
-        if (in_array('.', $modules) and in_array('..', $modules)) {
-            //Removing the . and ..
-            unset($modules[0], $modules[1]);
-        }
-
-
-        $this->insertModulesData($modules, $modulesPath);
-    }
-
-    private function insertCoreModulesData(array $coreModules, string $coreModulePath): void
-    {
-        $baseModuleNamespace = 'App\\Core';
-        foreach ($coreModules as $module) {
-            $fullModulePath = sprintf("%s%s%s", $coreModulePath, DIRECTORY_SEPARATOR, $module);
-            if (!is_dir($fullModulePath) or in_array($module, ['Providers'])) {
-                continue;
-            }
-
-            [$moduleJsonData, $moduleJsonFile] = $this->createModuleJsonData($fullModulePath, self::CORE);
-
-            $moduleNamespace = $baseModuleNamespace . '\\' . $module;
-            $moduleJsonData = $this->persistData($module, $moduleJsonData, $moduleNamespace, self::MODULE);
-
-            file_put_contents($moduleJsonFile, json_encode($moduleJsonData));
-        }
-    }
-
-    private function insertModulesData(array $modules, string $modulesPath): void
-    {
-        $baseModuleNamespace = config('modules.namespace');
-
-        foreach ($modules as $module) {
-
-            $fullModulePath = sprintf("%s%s%s", $modulesPath, DIRECTORY_SEPARATOR, $module);
-
-            if (!is_dir($fullModulePath)) {
-                continue;
-            }
-
-            [$moduleJsonData, $moduleJsonFile] = $this->createModuleJsonData($fullModulePath, self::MODULE);
-
-            $moduleNamespace = $baseModuleNamespace . '\\' . $module;
-            $moduleJsonData = $this->persistData($module, $moduleJsonData, $moduleNamespace, self::MODULE);
-
-            file_put_contents($moduleJsonFile, json_encode($moduleJsonData));
-
-            $this->insertSubModulesData($fullModulePath, $module);
-        }
-    }
-
-    private function insertSubModulesData(string $fullModulePath, string $module): void
-    {
-        $baseNamespace = config('modules.namespace');
-
-        $moduleInnerDirectories = scandir($fullModulePath);
-
-        foreach ($moduleInnerDirectories as $submodule) {
-            if (in_array($submodule, $this->ignoreDirectories)) {
-                continue;
-            }
-
-            $fullSubmodulePath = sprintf("%s%s%s", $fullModulePath, DIRECTORY_SEPARATOR, $submodule);
-            [$moduleJsonData, $moduleJsonFile] = $this->createModuleJsonData($fullSubmodulePath, self::SUB_MODULE);
-
-            $namespace = $baseNamespace . '\\' . $module . '\\' . $submodule;
-            $moduleJsonData = $this->persistData($submodule, $moduleJsonData, $namespace, self::SUB_MODULE);
-
-            file_put_contents($moduleJsonFile, json_encode($moduleJsonData));
-
-            $pathToEntities = sprintf("%s%s%s", $fullSubmodulePath, DIRECTORY_SEPARATOR, 'Entities');
-            $this->insertEntitiesData($pathToEntities, $namespace);
-        }
-    }
-
-    private function insertEntitiesData(string $pathToEntities, $subModuleNamespace)
-    {
-        $entities = scandir($pathToEntities);
-        if (in_array('.', $entities) and in_array('..', $entities)) {
-            //Removing . and .
-            unset($entities[0], $entities[1]);
-        }
-
-        foreach ($entities as $entity) {
-            $entityFullPath = ($pathToEntities . DIRECTORY_SEPARATOR . $entity);
-            if (is_dir($entityFullPath)) {
-
-                $entitiesInDirectory = scandir($entityFullPath);
-                if (in_array('.', $entitiesInDirectory) and in_array('..', $entitiesInDirectory)) {
-                    //Removing . and .
-                    unset($entitiesInDirectory[0], $entitiesInDirectory[1]);
-                }
-
-                foreach ($entitiesInDirectory as $item) {
-                    $this->handleEntities(($entityFullPath . DIRECTORY_SEPARATOR . $item), ($subModuleNamespace . '\\' . $entity), $item);
-                }
-
-            } else {
-                $this->handleEntities($entityFullPath, $subModuleNamespace, $entity);
-            }
-
-        }
-    }
-
-    private function handleEntities($entityFullPath, $subModuleNamespace, $entity)
+    protected function handleEntities($entityFullPath, $subModuleNamespace, $entity)
     {
         if (!file_exists($entityFullPath)) {
             return;
@@ -171,11 +26,46 @@ class PersistModulesToTheTableCommand extends Command
         [$moduleJsonData, $moduleJsonFile] = $this->createModuleJsonData($entityFullPath, self::ENTITY);
         $entity = str_replace('.php', '', $entity);
 
-        $namespace = $subModuleNamespace . '\\' . $entity;
+        $namespace = $subModuleNamespace . '\Entities\\' . $entity;
         $moduleJsonData = $this->persistData($entity, $moduleJsonData, $namespace, self::ENTITY);
+
+        $moduleDotJsonPath = (substr($entityFullPath, 0, strpos($entityFullPath, 'Entities'))) . 'module.json';
+
+        if (!file_exists($moduleDotJsonPath)) {
+            return;
+        }
+
+        $moduleDotJson = json_decode(file_get_contents($moduleDotJsonPath), true);
+
+        unset($moduleJsonData['type'], $moduleJsonData['namespace'], $moduleJsonData['alias'], $moduleJsonData['slug'], $moduleJsonData['name']);
+        $moduleJsonData['alternative_names'] = [];
+        $moduleJsonData['description'] = "";
+
+        if (!isset($moduleDotJson['entities'])) {
+            $moduleDotJson['entities'] = [ucfirst($moduleJsonData['name_en']) => $moduleJsonData];
+        } else {
+            $moduleDotJson['entities'] += [ucfirst($moduleJsonData['name_en']) => $moduleJsonData];
+        }
+
+
+        file_put_contents($moduleDotJsonPath, json_encode($moduleDotJson));
+
+        foreach ($moduleDotJson['entities'] as $entity) {
+            Platform::updateOrCreate(['slug' => strtolower($entity['name_en']), 'type' => self::ENTITY], [
+                'type' => self::ENTITY,
+                'name_en' => $entity['name_en'],
+                'name_fa' => $entity['name_fa'],
+                'icon_class' => $entity['icon_class'],
+                'route_name' => $entity['route_name'],
+                'description' => $entity['description'] ?? '',
+                'namespace' => $namespace,
+                'is_active' => $entity['is_active'],
+                'alternative_names' => $entity['alternative_names'],
+            ]);
+        }
     }
 
-    private function persistData($file, $moduleData, string $namespace, string $type): array
+    protected function persistData($file, $moduleData, string $namespace, string $type): array
     {
         $moduleData['type'] = $type;
         $moduleData['name'] = $file;
@@ -188,7 +78,7 @@ class PersistModulesToTheTableCommand extends Command
         $moduleData['route_name'] = $moduleData['route_name'] ?? '';
         $moduleData['is_active'] = $moduleData['is_active'] ?? 1;
 
-        Module::updateOrCreate(['slug' => $moduleData['slug'], 'type' => $moduleData['type']], [
+        Platform::firstOrCreate(['slug' => $moduleData['slug'], 'type' => $moduleData['type']], [
             'type' => $moduleData['type'],
             'name_en' => $moduleData['name_en'],
             'name_fa' => $moduleData['name_fa'],
@@ -200,31 +90,5 @@ class PersistModulesToTheTableCommand extends Command
         ]);
 
         return $moduleData;
-    }
-
-    private function createModuleJsonData(string $fullModulePath, string $type): array
-    {
-        $moduleJsonFile = sprintf("%s%s%s", $fullModulePath, DIRECTORY_SEPARATOR, 'module.json');
-
-        $moduleJsonData = [];
-        if (file_exists($moduleJsonFile)) {
-            $moduleJsonData = json_decode(file_get_contents($moduleJsonFile, 'module.json'), true);
-        }
-
-        return [$moduleJsonData, $moduleJsonFile];
-    }
-
-    protected function getArguments()
-    {
-        return [
-            ['name', InputArgument::OPTIONAL, 'The name of module to persist.'],
-        ];
-    }
-
-    protected function getOptions()
-    {
-        return [
-
-        ];
     }
 }

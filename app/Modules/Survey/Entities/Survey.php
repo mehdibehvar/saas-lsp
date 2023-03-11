@@ -7,12 +7,15 @@ use App\Modules\Survey\Enums\SurveyStatus;
 use App\Modules\Survey\Enums\SurveyType;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 class Survey extends Model
 {
     use HasFactory;
+    use EntityHasMetadataTrait;
 
     protected $guarded = ['id'];
     protected $casts = [
@@ -44,6 +47,11 @@ class Survey extends Model
     {
         return SurveyType::tryFrom($this->attributes['type'])->toPersian();
     }
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('Survey', 'ارزیابی');
+	}
+
 
     public function items(): HasMany
     {

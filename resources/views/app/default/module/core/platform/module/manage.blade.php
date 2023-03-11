@@ -11,25 +11,46 @@
                     </div>
                 </a>
                 <a class="item">
-                    <i class="icon si-plus-square"></i>
-                    <div class="text">
-                        <span class="title">ایجاد ماژول</span>
-                    </div>
-                </a>
-                <a class="item">
                     <i class="icon si-box"></i>
                     <div class="text">
                         <span class="title">اکسپورت/ایمپورت ماژول</span>
                     </div>
                 </a>
             </div>
-            <div class="content tab-content padding active">
+            <div class="content tab-content padding-y active">
+                <div class="header row padding-x">
+                    <form action="{{ route('platform.module.management') }}" method="get" class="row">
+                        <div class="col-lg-2">
+                            <select name="type">
+                                <option value="">همه</option>
+                                @foreach($platformTypes as $type)
+                                    <option value="{{$type->value}}"
+                                            @if(request()->get('type') == $type->value) selected="selected" @endif>{{ $type->toPersian() }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <button class="btn btn-outline-danger sm" type="submit">صافی</button>
+                    </form>
+
+                </div>
                 @relativeInclude('partials._module-list')
             </div>
             <div class="content tab-content padding">
-                @relativeInclude('partials._module-create')
-            </div>
-            <div class="content tab-content padding">
+                <div class="header row padding-x">
+                    <form action="{{ route('platform.module.management') }}" method="get" class="row">
+                        <div class="col-lg-2">
+                            <select name="type">
+                                <option value="">همه</option>
+                                @foreach($platformTypes as $type)
+                                    <option value="{{$type->value}}"
+                                            @if(request()->get('type') == $type->value) selected="selected" @endif>{{ $type->toPersian() }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <button class="btn btn-outline-danger sm" type="submit">صافی</button>
+                    </form>
+
+                </div>
                 @relativeInclude('partials._module-data')
             </div>
         </section>
@@ -45,5 +66,8 @@
             maxSelection: 1
         });
     </script>
+@endsection
+@section('modals')
+    @include('AppComponent::action-modal')
 @endsection
 

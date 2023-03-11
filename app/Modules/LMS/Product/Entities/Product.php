@@ -2,25 +2,29 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
-use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
-use App\Core\General\Utilities\Lang;
+use App\Modules\LMS\Product\Database\Factories\ProductFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Carbon;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
+use App\Core\General\Utilities\Lang;
 use App\Core\User\Facades\UserService;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
-use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
-use App\Modules\LMS\Product\Enums\ProductAccessType;
-use App\Modules\LMS\Product\Enums\ProductItemType;
-use App\Modules\LMS\Product\Enums\ProductStatus;
-use App\Modules\LMS\Product\Enums\ProductType;
-use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Modules\LMS\Product\Enums\ProductType;
+use App\Modules\LMS\Product\Enums\ProductStatus;
+use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Modules\LMS\Product\Enums\ProductAccessType;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Core\General\Contracts\Entities\EntityMetadata;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
-use Illuminate\Support\Carbon;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
+use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 
 /**
  * @property int id
@@ -57,6 +61,8 @@ use Illuminate\Support\Carbon;
  */
 class Product extends Model
 {
+    use HasFactory;
+
     public $table = 'lms_products';
 
     protected $casts = [
@@ -70,7 +76,12 @@ class Product extends Model
         'faculty' => 'array'
     ];
     protected $dates = ['starts_at', 'sale_starts_at'];
-    protected $guarded = ['id'];
+    protected $guarded = [];
+
+    protected static function newFactory()
+    {
+        return ProductFactory::new();
+    }
 
     public static function new(UpdateProductDTO $productDTO): Product
     {
@@ -85,7 +96,7 @@ class Product extends Model
             'slug' => $productDTO->getSlug(),
             'age_range' => $productDTO->getAgeRange(),
             'support_type' => $productDTO->getSupportType(),
-            'tsf' => $productDTO->getTsf(),
+            'lms_product_supertype' => $productDTO->getLmsProductSupertype(),
             'starts_at' => $productDTO->getStartsAt(),
             'sale_starts_at' => $productDTO->getSaleStartsAt(),
             'access_type' => ProductAccessType::from($productDTO->getAccessType()),
@@ -95,11 +106,11 @@ class Product extends Model
             'gift_products' => $productDTO->getGiftProducts(),
             'estimated_time' => $productDTO->getEstimatedTime(),
             'price' => $productDTO->getPrice(),
-            'banner_file' => $productDTO->getBannerFile(),
-            'catalogue_file' => $productDTO->getCatalogueFile(),
+            'banner_url' => $productDTO->getBannerFile(),
+            'catalogue_url' => $productDTO->getCatalogueFile(),
             'status' => ProductStatus::from($productDTO->getStatus()),
-            'prepayment' => $productDTO->getPrepayment(),
-            'installment_count' => $productDTO->getInstallmentCount(),
+//            'prepayment' => $productDTO->getPrepayment(),
+//            'installment_count' => $productDTO->getInstallmentCount(),
             'demo_items' => $productDTO->getDemoItems(),
             'creator_id' => UserService::userId(),
             'is_on_sale' => $productDTO->getIsOnSale(),

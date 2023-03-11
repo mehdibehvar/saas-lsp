@@ -12,7 +12,7 @@
 */
 
 use Illuminate\Support\Facades\Route;
-use App\Core\Platform\Http\Controllers\ModuleController;
+use App\Core\Platform\Http\Controllers\PlatformController;
 use App\Core\Platform\Http\Controllers\MonitoringController;
 use App\Core\Platform\Http\Controllers\SettingController;
 
@@ -20,7 +20,7 @@ Route::get('app/core/setting', [SettingController::class, 'list'])->name('core.s
 
 Route::prefix('app/platform/setting')->name('platform.setting.')->group(function () {
 
-    Route::get('manage', [SettingController::class, 'manage'])->name('manage');
+    Route::get('manage', [SettingController::class, 'management'])->name('management');
 
     Route::post('store', [SettingController::class, 'store'])->name('store');
 
@@ -42,20 +42,23 @@ Route::get('app/platform/appearance/{id}/edit', function () {
 
 Route::prefix('app/platform/module')->name('platform.module.')->group(function () {
 
-    Route::get('manage', [ModuleController::class, 'manage'])->name('manage');
+    Route::get('management', [PlatformController::class, 'management'])->name('management');
 
-    Route::post('store', [ModuleController::class, 'store'])->name('store');
+    Route::post('store', [PlatformController::class, 'store'])->name('store');
 
-    Route::post('export', [ModuleController::class, 'export'])->name('export');
-    Route::post('import', [ModuleController::class, 'import'])->name('import');
+    Route::post('export', [PlatformController::class, 'export'])->name('export');
+    Route::post('import', [PlatformController::class, 'import'])->name('import');
 
-    Route::get('{module}/edit', [ModuleController::class, 'edit'])->name('edit');
-    Route::post('{module}/update', [ModuleController::class, 'update'])->name('update');
+    Route::get('{module}/edit', [PlatformController::class, 'edit'])->name('edit');
+    Route::post('{module}/update', [PlatformController::class, 'update'])->name('update');
 
-    Route::post('{module}/delete', [ModuleController::class, 'delete'])->name('delete');
-    Route::post('flush', [ModuleController::class, 'flush'])->name('flush');
+    Route::post('{module}/delete', [PlatformController::class, 'delete'])->name('delete');
+    Route::post('flush', [PlatformController::class, 'flush'])->name('flush');
+
+    Route::post('auto-fetch', [PlatformController::class, 'autoFetch'])->name('auto.fetch');
+    Route::post('reset-factory', [PlatformController::class, 'resetFactory'])->name('reset.factory');
 });
 
 Route::prefix('app/platform/monitoring')->name('platform.monitoring.')->group(function () {
-    Route::get('manage', [MonitoringController::class, 'manage'])->name('manage');
+    Route::get('manage', [MonitoringController::class, 'management'])->name('management');
 });

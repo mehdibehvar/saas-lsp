@@ -158,7 +158,7 @@
                                 <label class="ms-3">
                                     <input type="checkbox" name="modules[]"
                                            value="{{ $module->name_en }}" checked="checked">
-                                    {{ $module->name_fa }}
+                                    {{ $module->type->toPersian() . ': ' .  $module->name_fa }}
                                 </label>
                             @endforeach
                         </div>
@@ -220,7 +220,7 @@
                                 <label class="ms-3">
                                     <input type="checkbox" name="modules[]"
                                            value="{{ $module->name_en }}">
-                                    {{ $module->name_fa }}
+                                    {{ $module->type->toPersian() . ': ' .  $module->name_fa }}
                                 </label>
                             @endforeach
                         </div>

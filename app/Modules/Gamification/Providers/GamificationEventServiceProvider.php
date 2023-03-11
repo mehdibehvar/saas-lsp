@@ -2,7 +2,7 @@
 
 namespace App\Modules\Gamification\Providers;
 
-use App\Core\Event\Entities\Event;
+use App\Core\Platform\Event\Entities\Event;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Modules\Gamification\Gift\Listeners\GiftAssignment;
 use App\Modules\Gamification\Unit\Events\UnitAssignedToTheUser;

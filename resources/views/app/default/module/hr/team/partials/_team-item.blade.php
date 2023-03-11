@@ -1,19 +1,19 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <i class="icon {{ FAKER('course_icon') }}" style="color: {{ FAKER('color') }}"></i>
+            <i class="icon {{ $team->icon }}" style="color: {{ FAKER('color') }}"></i>
             <div class="list-col md">
                 <span class="title">{{ FAKER('department_fa') }}</span>
                 <small class="subtitle">{{ FAKER('department_en') }}</small>
             </div>
             <img class="avatar lg" src="<?=app_asset_url('img/demo/avatar').'/'.FAKER('avatar') ?>" alt="">
             <div class="list-col">
-                <span class="title">{{ FAKER('full_name') }}</span>
+                <span class="title">{{ $team->manager->full_name }}</span>
                 <small class="subtitle">مدیر تیم</small>
             </div>
             <div class="separator si-users-r"></div>
             <div class="list-col">
-                <span class="title">{{ PERSIAN_NUMBER(rand(20,1000)).' کارمند' }}</span>
+                <span class="title">{{ $team->employees_count_in_persian .' کارمند' }}</span>
                 <small class="subtitle">{{ PERSIAN_NUMBER(rand(2,100)).' موقعیت شغلی' }}</small>
             </div>
         </div>

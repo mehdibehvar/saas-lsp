@@ -2,18 +2,26 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
-use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
+use App\Core\General\Utilities\Lang;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Core\General\Contracts\Entities\EntityMetadata;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 class CareerPath extends Model
 {
+    use EntityHasMetadataTrait;
+
     public $table = 'lms_career_paths';
 
     protected $guarded = [];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('Career path', 'مسیر شغلی');
+	}
 
     /*Relations*/
     public function careerPaths(): HasMany

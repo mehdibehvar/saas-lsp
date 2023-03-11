@@ -2,8 +2,8 @@
 
 namespace App\Modules\Gamification\Unit\Entities;
 
-use App\Core\Event\Entities\Event;
-use App\Core\Event\Traits\HasEvent;
+use App\Core\Platform\Event\Entities\Event;
+use App\Core\Platform\Event\Traits\HasEvent;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

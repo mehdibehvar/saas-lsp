@@ -2,26 +2,31 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
-use App\Modules\LMS\Assessment\Entities\Form\FormField;
+use App\Modules\LMS\Assessment\Entities\Kata\Question as KataQuestion;
+use App\Modules\LMS\Assessment\Entities\Quiz\Question as QuizQuestion;
+use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
+use App\Modules\LMS\QC\Entities\Review;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Carbon;
+use App\Core\General\Utilities\Lang;
+use App\Modules\LMS\QC\Entities\Note;
+use App\Core\User\Facades\UserService;
+use App\Modules\Support\Entities\Topic;
+use Illuminate\Database\Eloquent\Model;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
-use App\Core\General\Utilities\Lang;
-use App\Core\User\Facades\UserService;
-use App\Modules\LMS\Entities\UserItem\UserItem;
-use App\Modules\LMS\Product\Entities\ProductItemGift;
-use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
-use App\Modules\Support\Entities\Topic;
-use App\Modules\LMS\QC\Entities\Note;
-use Entities\Review;
-use App\Modules\LMS\Product\Enums\ProductItemType;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Carbon;
+use App\Modules\LMS\Product\Enums\ProductItemType;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Modules\LMS\Product\Entities\ProductItemGift;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Modules\LMS\Assessment\Entities\Form\FormField;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
 
 /**
  * @property int id
@@ -46,6 +51,8 @@ use Illuminate\Support\Carbon;
  */
 class ProductItem extends Model
 {
+    use HasFactory;
+
     public $table = 'lms_product_items';
 
     const UPDATED_AT = null;
@@ -57,7 +64,12 @@ class ProductItem extends Model
     protected $casts = [
         'type' => ProductItemType::class,
     ];
-    protected $guarded = ['id'];
+    protected $guarded = [];
+
+    protected static function newFactory()
+    {
+        return ProductItemFactory::new();
+    }
 
     public static function findWithAllData(int $item_id)
     {
@@ -211,20 +223,18 @@ class ProductItem extends Model
 
     public function persianPublishDate(): string
     {
-        if(!$this->published_at)
-        {
+        if (!$this->published_at) {
             return 'نامشخص';
         }
-        return Lang::toPersian($this->published_at,'%d %B %Y');
+        return Lang::toPersian($this->published_at, '%d %B %Y');
     }
 
     public function persianScheduleDate(): string
     {
-        if(!$this->scheduled_for)
-        {
+        if (!$this->scheduled_for) {
             return 'نامشخص';
         }
-        return Lang::toPersian($this->scheduled_for,'%d %B %Y');
+        return Lang::toPersian($this->scheduled_for, '%d %B %Y');
     }
 
 
@@ -336,7 +346,7 @@ class ProductItem extends Model
 
     public function kataQuestion(): HasOne
     {
-        return $this->hasOne(\App\Modules\LMS\Entities\Product\KataQuestion::class, 'product_item_id');
+        return $this->hasOne(KataQuestion::class, 'product_item_id');
     }
 
     public function quizQuestions()
@@ -344,7 +354,7 @@ class ProductItem extends Model
         $quizProductItem = self::where('parent_id', $this->id)
             ->orWhere('id', $this->id)
             ->where('type', ProductItemType::Quiz)->orderBy('order', 'asc')->pluck('id')->toArray();
-        return \App\Modules\LMS\Entities\Product\QuizQuestion::whereIn('product_item_id', $quizProductItem);
+        return QuizQuestion::whereIn('product_item_id', $quizProductItem);
     }
 
     public function fields(): HasMany

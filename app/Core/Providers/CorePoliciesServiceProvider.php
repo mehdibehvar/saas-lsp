@@ -3,8 +3,8 @@
 namespace App\Core\Providers;
 
 use App\Core\Attachment\Policies\AttachmentPolicy;
-use App\Core\Event\Entities\Event;
-use App\Core\Event\Policies\EventPolicy;
+use App\Core\Platform\Event\Entities\Event;
+use App\Core\Platform\Event\Policies\EventPolicy;
 use App\Core\Notification\Entities\NotificationMessage;
 use App\Core\Notification\Policies\NotificationMessagePolicy;
 use App\Core\Persona\Policies\PersonaPolicy;

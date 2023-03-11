@@ -8,12 +8,15 @@ use App\Modules\Survey\Enums\SurveyAnswersheetType;
 use App\Modules\Survey\Enums\SurveyItemType;
 use App\Modules\Survey\Enums\SurveyType;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 class SurveyAnswersheet extends Model
 {
     use HasFactory;
+    use EntityHasMetadataTrait;
 
     protected $guarded = ['id'];
     protected $casts = [
@@ -53,6 +56,10 @@ class SurveyAnswersheet extends Model
         return SurveyAnswersheetType::tryFrom($this->attributes['status'])->toPersian();
     }
 
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('Survey answer sheet', 'پاسخ نامه ارزیابی');
+	}
 
     public function survey(): BelongsTo
     {

@@ -3,10 +3,12 @@
 namespace App\Modules\Organization\Entities;
 
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Support\Entities\Topic;
 use Illuminate\Database\Eloquent\Model;
+use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property-read int $id
@@ -24,7 +26,13 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  */
 class OrganizationResource extends Model
 {
+    use EntityHasMetadataTrait;
+
     protected $guarded = ['id'];
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('Organization resource', 'منبع سازمان');
+	}
 
     public static function typeToPersian($class): string
     {

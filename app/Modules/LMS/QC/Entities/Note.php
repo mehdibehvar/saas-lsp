@@ -3,10 +3,12 @@
 namespace App\Modules\LMS\QC\Entities;
 
 use App\Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Model;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Core\General\Contracts\Entities\EntityMetadata;
+use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property int id
@@ -19,11 +21,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Note extends Model
 {
+    use EntityHasMetadataTrait;
+
     public $table = 'lms_notes';
 
     protected $guarded = [];
 
     /*Functions*/
+
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+        return new EntityMetadata('Note', 'نکته');
+	}
 
     /*Accessors*/
     public function getFormattedSecondAttribute(): string

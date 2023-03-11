@@ -2,15 +2,15 @@
     <div class="content">
         <div class="scrollable">
             <img class="avatar lg" src="{{ app_asset_url('img/demo/avatar').'/'.FAKER('avatar') }}"
-                 alt="{{ FAKER('full_name') }}">
+                 alt="{{ $employee->full_name }}">
             <div class="list-col">
-                <span class="title">{{ FAKER('full_name') }}</span>
-                <small class="subtitle">{{ 'تاریخ ورورد: '.FAKER('date') }}</small>
+                <span class="title">{{ $employee->full_name }}</span>
+                <small class="subtitle">{{ 'تاریخ ورورد: '.$employee->created_at_in_persian }}</small>
             </div>
             <div class="separator"></div>
             <div class="list-col md">
-                <span class="title">{{ FAKER('employees_position_fa') }}</span>
-                <small class="subtitle"><?= FAKER('employees_contract') .' ('.PERSIAN_NUMBER(rand(4, 20)) . ' میلیون تومان'.')' ?></small>
+                <span class="title">{{ $employee->position->name_fa }}</span>
+                <small class="subtitle"><?= $employee->contract_type->toPersian() .' ('.$employee->salary_in_persian . ' میلیون تومان'.')' ?></small>
             </div>
             <div class="list-col lg">
                 <span class="title">
@@ -41,10 +41,10 @@
         </div>
         @include('AppComponent::progress-circle', ['percent' => rand(1,100)])
         <span class="title text-success d-none d-md-flex">فعال</span>
-        <a href="tel:{{ FAKER('mobile') }}" class="row-icon btn-circle sm si-phone"
-           title="<?='موبایل: '.FAKER('mobile') ?>"></a>
+        <a href="tel:{{ $employee->mobile_in_persian }}" class="row-icon btn-circle sm si-phone"
+           title="<?='موبایل: '.$employee->mobile_in_persian ?>"></a>
         <button class="row-icon btn-circle sm si-trophy" data-jsc="footer.footer-competency"></button>
-        <a href="{{ route('hr.employees.edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a >
+        <a href="{{ route('hr.employees.edit', $employee->id) }}" class="row-icon btn-circle sm si-edit-3"></a >
     </div>
     <div class="footer footer-competency">
         <form class="card-inline row justify-content-between align-items-lg-start align-items-center flex-column flex-lg-row">

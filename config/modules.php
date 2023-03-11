@@ -7,7 +7,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Module Namespace
+    | Platform Namespace
     |--------------------------------------------------------------------------
     |
     | Default module namespace.
@@ -18,7 +18,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Module Stubs
+    | Platform Stubs
     |--------------------------------------------------------------------------
     |
     | Default module stubs.
@@ -235,7 +235,9 @@ return [
         Commands\TestMakeCommand::class,
         Commands\LaravelModulesV6Migrator::class,
 
+        \App\Core\General\Commands\Module\GenerateMetaDataCommand::class,
         \App\Core\General\Commands\Module\PersistModulesToTheTableCommand::class,
+        \App\Core\General\Commands\Access\InitRolesCommand::class,
     ],
 
     /*
