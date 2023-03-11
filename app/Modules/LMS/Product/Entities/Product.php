@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Modules\LMS\Product\Database\Factories\ProductFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -59,7 +61,7 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
  */
 class Product extends Model
 {
-    use EntityHasMetadataTrait;
+    use HasFactory;
 
     public $table = 'lms_products';
 
@@ -76,9 +78,10 @@ class Product extends Model
     protected $dates = ['starts_at', 'sale_starts_at'];
     protected $guarded = ['id'];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Product', 'محصول');
-	}
+    protected static function newFactory()
+    {
+        return ProductFactory::new();
+    }
 
     public static function new(UpdateProductDTO $productDTO): Product
     {
