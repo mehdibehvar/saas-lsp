@@ -29,6 +29,8 @@ return new class extends Migration {
             $table->text('pre_reqs');
             $table->text('tags');
             $table->text('gift_products')->nullable();
+            $table->json('teachers')->nullable();
+            $table->json('mentors')->nullable();
             $table->unsignedInteger('estimated_time');
             $table->json('faculty')->nullable();
             $table->unsignedBigInteger('price');
