@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Authentication\Strategies;
+namespace App\Core\General\Services\Authentication\Strategies;
 
 use App\Core\General\Services\Authentication\Contracts\AuthBasic;
 use App\Core\General\Services\Authentication\Contracts\WithOtp;
