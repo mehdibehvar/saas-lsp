@@ -20,9 +20,6 @@ return new class extends Migration {
             $table->string('icon')->nullable();
             $table->string('color')->nullable();
 
-            $table->unsignedBigInteger('manger_id');
-            $table->foreign('manger_id')->on('hr_employees')->references('id')->cascadeOnDelete();
-
             $table->timestamps();
         });
     }

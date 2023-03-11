@@ -6,6 +6,7 @@ use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
+use App\Utilities\Str;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ProductFactory extends Factory
@@ -16,13 +17,12 @@ class ProductFactory extends Factory
 
     public function definition()
     {
-        $tsf = ['t', 's', 'f'];
         $ageRange = ['all', 'kids', 'adult'];
         $supportType = ['no-support', 'forum', 'ticketing', 'ticketing-and-forum'];
 
         return [
             'type' => ProductType::cases()[rand(0, count(ProductType::cases()) - 1)],
-            'tsf' => $tsf[count($tsf) - 1],
+            'tsf' => $this->faker->randomLetter,
             'age_range' => $ageRange[count($ageRange) - 1],
             'support_type' => $supportType[count($supportType) - 1],
             'slug' => $this->faker->slug,

@@ -2,6 +2,7 @@
 
 namespace App\Core\Platform\Database\Seeders;
 
+use App\Core\Platform\Entities\Setting;
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -14,8 +15,14 @@ class PlatformDatabaseSeeder extends Seeder
      */
     public function run()
     {
-        Model::unguard();
-
-        // $this->call("OthersTableSeeder");
+        Setting::firstOrCreate(['module' => 'product', 'sub_module' => 'product', 'key' => 'product_product_lms_product_supertype'], [
+            'module' => 'product',
+            'sub_module' => 'product',
+            'title' => 'سوپرتایپ محصول آموزشی',
+            'type' => 'select',
+            'key' => 'product_product_lms_product_supertype',
+            'options' => '{"softskill": "مهارت نرم\r","functional": "کاربردی","technical": "تخصصی\r"}',
+            'hidden' => 0,
+        ]);
     }
 }

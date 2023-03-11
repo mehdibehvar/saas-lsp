@@ -6,8 +6,8 @@ use App\Modules\LMS\Product\Http\Controllers\CareerPathController;
 
 Route::prefix('lms/product')->middleware('auth')->group(function () {
     Route::get('list', [ProductController::class, 'list'])->name('lms.product.list');
-    Route::get('add', [ProductController::class, 'add'])->name('lms.product.add');
-    Route::get('{product:id}/edit', [ProductController::class, 'edit'])->name('lms.product.edit');
+    Route::get('add', [ProductController::class, 'addOrEdit'])->name('lms.product.add');
+    Route::get('{product:id}/edit', [ProductController::class, 'addOrEdit'])->name('lms.product.edit');
     Route::get('{slug}/editor', [ProductController::class, 'productItemsEditor'])->name('lms.product.editor');
     Route::get('{id}/payment_plans', function () {
         return app_view('module.lms.product.product-payment-plans');
