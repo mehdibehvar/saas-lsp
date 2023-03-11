@@ -2,8 +2,10 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Modules\LMS\Assessment\Entities\Kata\Question as KataQuestion;
+use App\Modules\LMS\Assessment\Entities\Quiz\Question as QuizQuestion;
 use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
-use Entities\Review;
+use App\Modules\LMS\QC\Entities\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
 use App\Core\General\Utilities\Lang;
@@ -15,7 +17,6 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Modules\LMS\Entities\UserItem\UserItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -345,7 +346,7 @@ class ProductItem extends Model
 
     public function kataQuestion(): HasOne
     {
-        return $this->hasOne(\App\Modules\LMS\Entities\Product\KataQuestion::class, 'product_item_id');
+        return $this->hasOne(KataQuestion::class, 'product_item_id');
     }
 
     public function quizQuestions()
@@ -353,7 +354,7 @@ class ProductItem extends Model
         $quizProductItem = self::where('parent_id', $this->id)
             ->orWhere('id', $this->id)
             ->where('type', ProductItemType::Quiz)->orderBy('order', 'asc')->pluck('id')->toArray();
-        return \App\Modules\LMS\Entities\Product\QuizQuestion::whereIn('product_item_id', $quizProductItem);
+        return QuizQuestion::whereIn('product_item_id', $quizProductItem);
     }
 
     public function fields(): HasMany

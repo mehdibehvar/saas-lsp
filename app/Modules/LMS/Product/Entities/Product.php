@@ -96,7 +96,7 @@ class Product extends Model
             'slug' => $productDTO->getSlug(),
             'age_range' => $productDTO->getAgeRange(),
             'support_type' => $productDTO->getSupportType(),
-            'tsf' => $productDTO->getTsf(),
+            'lms_product_supertype' => $productDTO->getLmsProductSupertype(),
             'starts_at' => $productDTO->getStartsAt(),
             'sale_starts_at' => $productDTO->getSaleStartsAt(),
             'access_type' => ProductAccessType::from($productDTO->getAccessType()),

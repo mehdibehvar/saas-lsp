@@ -507,7 +507,7 @@ class ProductController extends Controller
             'slug' => $productInfo->getSlug(),
             'age_range' => $productInfo->getAgeRange(),
             'support_type' => $productInfo->getSupportType(),
-            'tsf' => $productInfo->getTsf(),
+            'lms_product_supertype' => $productInfo->getLmsProductSupertype(),
             'starts_at' => $productInfo->getStartsAt(),
             'sale_starts_at' => $productInfo->getSaleStartsAt(),
             'access_type' => ProductAccessType::from($productInfo->getAccessType()),

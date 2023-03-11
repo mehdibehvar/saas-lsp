@@ -15,7 +15,7 @@ return new class extends Migration {
         Schema::create('lms_products', function (Blueprint $table) {
             $table->id();
             $table->unsignedTinyInteger('type');
-            $table->enum('tsf', ['t', 's', 'f'])->nullable();
+            $table->string('lms_product_supertype')->nullable();
             $table->enum('age_range', ['all', 'kids', 'adult']);
             $table->enum('support_type', ['no-support', 'forum', 'ticketing', 'ticketing-and-forum']);
             $table->string('slug', 100);

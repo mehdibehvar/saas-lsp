@@ -32,13 +32,13 @@ class DatabaseSeeder extends Seeder
             OKBDatabaseSeeder::class,
             BPMDatabaseSeeder::class,
             CMSDatabaseSeeder::class,
-            ProductSeeder::class,
-            ProductItemSeeder::class,
             OrganizationSeeder::class,
             UnitTableSeeder::class,
             BadgeTableSeeder::class,
             GiftTableSeeder::class,
             TermTableSeeder::class,
+            ProductSeeder::class,
+            ProductItemSeeder::class,
         ]);
     }
 }
