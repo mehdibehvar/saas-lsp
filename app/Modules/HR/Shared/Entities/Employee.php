@@ -8,8 +8,6 @@ use App\Core\General\Utilities\Lang;
 use App\Modules\HR\Shared\DTOs\EmployeeContractType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\Builder;
 
 class Employee extends Model
 {
@@ -28,9 +26,10 @@ class Employee extends Model
 
         $positions = Position::whereNotNull('roles')->get();
         $managerPositions = [];
+
         foreach ($positions as $position) {
             if (in_array($position->roles[0], $roles)) {
-                $managerPositions[] = $position->roles[0];
+                $managerPositions[] = $position->id;
             }
         }
 

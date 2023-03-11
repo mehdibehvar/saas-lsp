@@ -14,6 +14,7 @@
             <form class="content ajax-form" method="POST" action="{{ route('hr.team.create-or-update') }}"
                   data-jsc="ajax-form">
                 @csrf
+                <input type="hidden" name="team_id" value="{{ $team->id ?? '' }}">
                 <div class="row padding-x pt-lg-5 justify-content-center">
                     <div class="col-xl-7 col-lg-9">
                         <div class="row mt-2 mb-3 align-items-center">
