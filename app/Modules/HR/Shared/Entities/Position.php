@@ -12,6 +12,7 @@ class Position extends Model
     protected $casts = [
         'team_ids' => 'array',
         'meta' => 'array',
+        'roles' => 'array',
     ];
 
     protected $guarded = [];

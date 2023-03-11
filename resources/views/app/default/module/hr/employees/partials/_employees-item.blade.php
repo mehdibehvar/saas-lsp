@@ -44,7 +44,7 @@
         <a href="tel:{{ $employee->mobile_in_persian }}" class="row-icon btn-circle sm si-phone"
            title="<?='موبایل: '.$employee->mobile_in_persian ?>"></a>
         <button class="row-icon btn-circle sm si-trophy" data-jsc="footer.footer-competency"></button>
-        <a href="{{ route('hr.employees.edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a >
+        <a href="{{ route('hr.employees.edit', $employee->id) }}" class="row-icon btn-circle sm si-edit-3"></a >
     </div>
     <div class="footer footer-competency">
         <form class="card-inline row justify-content-between align-items-lg-start align-items-center flex-column flex-lg-row">

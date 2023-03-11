@@ -14,6 +14,7 @@
             <form class="content ajax-form" enctype="multipart/form-data" method="post"
                   action="{{ route('hr.employees.create-or-update') }}" data-jsc="ajax-form">
                 @csrf
+                <input type="hidden" name="employee_id" value="{{ $employee->id ?? '' }}">
                 <div class="row padding-x pt-lg-5 pt-4 justify-content-center">
                     <div class="col-lg-9">
                         <div class="row mb-3 align-items-center">
@@ -24,7 +25,8 @@
                                     <select name="user_id" id="" class="select-js-user_id">
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($users as $user)
-                                            <option value="{{ $user->id }}">{{ $user->real_name }}</option>
+                                            <option
+                                                value="{{ $user->id }}" {{ $employee->user_id == $user->id ? 'selected' : '' }}>{{ $user->real_name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -32,34 +34,37 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>نام نمایشی</label>
-                                    <input type="text" name="full_name" value="">
+                                    <input type="text" name="full_name" value="{{ $employee?->full_name }}">
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>موبایل</label>
-                                    <input type="text" name="mobile" value="" class="ltr">
+                                    <input type="text" name="mobile" value="{{ $employee?->mobile }}" class="ltr">
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>جنسیت</label>
                                     <select name="gender" id="" class="select-js-sex">
-                                        <option value="male">مرد</option>
-                                        <option value="female">زن</option>
+                                        <option value="male" {{ $employee?->gender == 'male' ? 'selected' : '' }}>مرد
+                                        </option>
+                                        <option value="female" {{ $employee?->gender == 'female' ? 'selected' : '' }} >
+                                            زن
+                                        </option>
                                     </select>
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>شروع همکاری</label>
-                                    <input type="text" name="starts_at" value="" class="ltr">
+                                    <input type="text" name="starts_at" value="{{ $employee?->starts_at }}" class="ltr">
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>پایان همکاری</label>
-                                    <input type="text" name="ends_at" value="" class="ltr">
+                                    <input type="text" name="ends_at" value="{{ $employee?->ends_at }}" class="ltr">
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -68,7 +73,8 @@
                                     <select name="status" id="" class="select-js-department_id">
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($statuses as $name => $persianName)
-                                            <option value="{{ $name }}">{{ $persianName }}</option>
+                                            <option
+                                                value="{{ $name }}" {{ $employee?->status == $name ? 'selected' : '' }}>{{ $persianName }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -76,7 +82,8 @@
                             <div class="col-lg-12">
                                 <div class="input textarea">
                                     <label>آدرس</label>
-                                    <textarea type="text" name="address" rows="1"></textarea>
+                                    <textarea type="text" name="address"
+                                              rows="1">{{ $employee?->description }}</textarea>
                                 </div>
                             </div>
                             <div class="col-12">
@@ -108,7 +115,7 @@
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($positions as $position)
                                             <option
-                                                value="{{ $position->id }}">{{ $position->name_fa }}</option>
+                                                value="{{ $position->id }}" {{ $employee->position_id == $position->id ? 'selected' : '' }}>{{ $position->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -116,7 +123,7 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>حقوق</label>
-                                    <input type="text" name="salary" value="" class="ltr">
+                                    <input type="text" name="salary" value="{{ $employee?->salary }}" class="ltr">
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -125,7 +132,8 @@
                                     <select name="contract_type" id="" class="select-js-contract_type">
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($contractTypes as $name => $persianName)
-                                            <option value="{{ $name }}">{{ $persianName }}</option>
+                                            <option
+                                                value="{{ $name }}" {{ $employee?->contract_type == $name  ? 'selected' : '' }}>{{ $persianName }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -135,15 +143,16 @@
                                     <label>سرپرست</label>
                                     <select name="supervisor" id="" class="select-js-supervisor">
                                         <option value="">انتخاب کن ...</option>
-                                        @foreach($employees as $employee)
-                                            <option value="{{ $employee->id }}">{{ $employee->full_name }}</option>
+                                        @foreach($employees as $employeeItem)
+                                            <option
+                                                value="{{ $employeeItem->id }}" {{ $employee?->id == $employeeItem->id ? 'selected' :''  }}>{{ $employeeItem->full_name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="input textarea">
-                                    <textarea name="description"></textarea>
+                                    <textarea name="description">{{ $employee?->description }}</textarea>
                                     <label>توضیحات ...</label>
                                 </div>
                             </div>

@@ -17,9 +17,9 @@ Route::prefix('hr/organizational-chart')->group(function () {
 
 Route::prefix('hr/employees')->group(function () {
     Route::get('list', [EmployeeController::class, 'index'])->name('hr.employees.list');
-    Route::get('add', [EmployeeController::class, 'add'])->name('hr.employees.add');
+    Route::get('add', [EmployeeController::class, 'addOrEditForm'])->name('hr.employees.add');
     Route::post('create-or-update', [EmployeeController::class, 'createOrUpdate'])->name('hr.employees.create-or-update');
-    Route::get('{id}/edit', [EmployeeController::class, 'edit'])->name('hr.employees.edit');
+    Route::get('{employee:id?}/edit', [EmployeeController::class, 'addOrEditForm'])->name('hr.employees.edit');
 });
 
 Route::prefix('hr/position')->group(function () {

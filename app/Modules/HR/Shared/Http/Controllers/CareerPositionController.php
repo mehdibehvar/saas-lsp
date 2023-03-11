@@ -2,6 +2,7 @@
 
 namespace App\Modules\HR\Shared\Http\Controllers;
 
+use App\Core\Access\Entities\Role;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Http\Controllers\Controller;
@@ -23,8 +24,9 @@ class CareerPositionController extends Controller
     {
         $positions = Position::all();
         $teams = Team::all();
+        $roles = Role::all();
 
-        return WebResponse::appView('module.hr.position.form-add', compact('positions', 'teams', 'position'));
+        return WebResponse::appView('module.hr.position.form-add', compact('positions', 'teams', 'position', 'roles'));
     }
 
     public function createOrUpdate(Request $request)
@@ -36,7 +38,6 @@ class CareerPositionController extends Controller
                 'name_fa' => $addCareerPositionValidator->get('name_fa'),
                 'name_en' => $addCareerPositionValidator->get('name_en'),
                 'team_ids' => $addCareerPositionValidator->get('team_ids'),
-                'parent' => $addCareerPositionValidator->get('parent_id')[0],
                 'meta' => [
                     'icon' => $addCareerPositionValidator->get('icon')[0],
                     'color' => $addCareerPositionValidator->get('color')[0],
@@ -44,8 +45,13 @@ class CareerPositionController extends Controller
                     'max_salary' => $addCareerPositionValidator->get('min_salary'),
                     'work_hours' => $addCareerPositionValidator->get('work_hours'),
                 ],
-                'is_hiring' => $addCareerPositionValidator->get('is_hiring') == 'on'
+                'is_hiring' => $addCareerPositionValidator->get('is_hiring') == 'on',
+                'roles' => $addCareerPositionValidator->get('roles'),
             ];
+
+            if (!is_null($addCareerPositionValidator->get('parent_id'))) {
+                $data['parent'] = $addCareerPositionValidator->get('parent_id');
+            }
 
             if ($addCareerPositionValidator->get('position_id')) {
                 Position::find($addCareerPositionValidator->get('position_id'))->update($data);

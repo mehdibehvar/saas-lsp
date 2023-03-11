@@ -75,6 +75,17 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="col-sm-6 col-xl-3">
+                                <div class="input-group">
+                                    <label>نقش ها</label>
+                                    <select name="roles" class="select-js-color">
+                                        @foreach($roles as $role)
+                                            <option class="" style="background: red"
+                                                    value="{{ $role->id }}">{{ $role->name_en }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
                             <div class="col-sm-6">
                                 <label>
                                     <input class="switch" type="checkbox" name="is_hiring" {{ $position?->is_hiring == 1 ? 'checked' : '' }}>

@@ -21,7 +21,7 @@ class TeamController extends Controller
 
     public function add(Request $request)
     {
-        $managers = Employee::all();
+        $managers = Employee::managers();
 
         return WebResponse::appView('module.hr.team.form-add', compact('managers'));
     }

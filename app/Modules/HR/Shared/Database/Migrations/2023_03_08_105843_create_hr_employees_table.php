@@ -17,7 +17,7 @@ return new class extends Migration {
 
             $table->json('infos')->nullable();
             $table->string('full_name');
-            $table->json('competency_items');
+            $table->json('competency_items')->nullable();
             $table->unsignedBigInteger('salary');
             $table->enum('contract_type', ['full_time', 'part_time', 'freelancing']);
             $table->text('description')->nullable();
@@ -28,7 +28,7 @@ return new class extends Migration {
             $table->unsignedBigInteger('supervisor_employee_id')->nullable();
             $table->foreign('supervisor_employee_id')->on('hr_employees')->references('id')->cascadeOnDelete();
 
-            $table->unsignedBigInteger('team_id');
+            $table->unsignedBigInteger('team_id')->nullable();
             $table->foreign('team_id')->on('hr_teams')->references('id')->cascadeOnDelete();
 
             $table->unsignedBigInteger('position_id');

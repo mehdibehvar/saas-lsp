@@ -2,6 +2,7 @@
 
 namespace App\Modules\HR\Shared\Validators;
 
+use App\Core\Access\Entities\Role;
 use App\Core\General\Contracts\EntityValidator;
 use App\Modules\HR\Shared\Entities\Team;
 
@@ -21,6 +22,7 @@ class AddCareerPositionValidator extends EntityValidator
             'max_salary' => 'required|numeric',
             'work_hours' => 'required|numeric',
             'is_hiring' => 'nullable|in:on',
+            'roles' => 'required|array',
         ];
     }
 
@@ -29,6 +31,14 @@ class AddCareerPositionValidator extends EntityValidator
         foreach ($this->requestData['team_ids'] ?? [] as $id) {
             if (!Team::find($id)) {
                 $this->setError('تیم انتخاب شده نادرست است');
+
+                return true;
+            }
+        }
+
+        foreach ($this->requestData['roles'] as $role) {
+            if(!Role::find($role)){
+                $this->setError('نقش انتخاب شده نادرست است');
 
                 return true;
             }

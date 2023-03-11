@@ -2,11 +2,14 @@
 
 namespace App\Modules\HR\Shared\Entities;
 
+use App\Core\Access\Entities\Role;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\Lang;
 use App\Modules\HR\Shared\DTOs\EmployeeContractType;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Builder;
 
 class Employee extends Model
 {
@@ -19,9 +22,24 @@ class Employee extends Model
 
     protected $guarded = [];
 
-    public function position(): HasOne
+    public static function managers()
     {
-        return $this->hasOne(Position::class);
+        $roles = Role::where('name_en', 'like', "%manager%")->pluck('id')->toArray();
+
+        $positions = Position::whereNotNull('roles')->get();
+        $managerPositions = [];
+        foreach ($positions as $position) {
+            if (in_array($position->roles[0], $roles)) {
+                $managerPositions[] = $position->roles[0];
+            }
+        }
+
+        return self::whereIn('position_id', $managerPositions)->get();
+    }
+
+    public function position(): BelongsTo
+    {
+        return $this->belongsTo(Position::class);
     }
 
     public function getCreatedAtInPersianAttribute(): string
@@ -31,16 +49,26 @@ class Employee extends Model
 
     public function getSalaryInPersianAttribute(): string
     {
-        return Lang::toPersianPrice($this->attributes['created_at']);
+        return Lang::toPersianPrice($this->attributes['salary']);
+    }
+
+    public function getMobileAttribute(): string
+    {
+        return isset($this->getInfos()['mobile']) ? $this->getInfos()['mobile'] : '';
     }
 
     public function getMobileInPersianAttribute(): string
     {
-        return isset($this->getInfos()['mobile']) ? Lang::toPersian($this->getInfos()['mobile']) : '';
+        return Lang::toPersian($this->getMobileAttribute());
+    }
+
+    public function getGenderAttribute(): string
+    {
+        return $this->getInfos()['gender'] ?? '';
     }
 
     private function getInfos(): array
     {
-        return json_decode($this->attributes['infos']) ?? [];
+        return json_decode($this->attributes['infos'] ?? '', true) ?? [];
     }
 }
