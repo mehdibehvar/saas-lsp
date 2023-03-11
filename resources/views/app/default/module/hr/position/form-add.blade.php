@@ -11,9 +11,11 @@
                     </div>
                 </div>
             </div>
-            <form class="content ajax-form" method="post" action="{{ route('hr.position.create-or-update') }}"
+            <form class="content ajax-form" method="post"
+                  action="{{ route('hr.position.create-or-update') }}"
                   data-jsc="ajax-form">
                 @csrf
+                <input type="hidden" name="position_id" value="{{ $position?->id }}">
                 <div class="row padding-x pt-lg-5 pt-4 justify-content-center">
                     <div class="col-12">
                         <div class="row mb-3 align-items-center">
@@ -21,21 +23,22 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>نام فارسی</label>
-                                    <input type="text" name="name_fa">
+                                    <input type="text" name="name_fa" value="{{ $position->name_fa  ?? ''}}">
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group ltr">
                                     <label>Name latin</label>
-                                    <input type="text" name="name_fa">
+                                    <input type="text" name="name_en" value="{{ $position->name_en  ?? '' }}">
                                 </div>
                             </div>
                             <div class="col-sm-6 col-xl-3">
                                 <div class="input-group">
                                     <label>والد</label>
                                     <select name="parent_id" class="select-js-parent">
-                                        @foreach($positions as $position)
-                                            <option value="{{ $position->id }}">{{ $position->name_fa }}</option>
+                                        @foreach($positions as $positionItem)
+                                            <option
+                                                value="{{ $positionItem->id }}" {{ $position?->id == $positionItem->id ? 'selected' : '' }}>{{ $positionItem->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -46,7 +49,7 @@
                                     <select name="team" class="select-js-department">
                                         @foreach($teams as $team)
                                             <option
-                                                value="{{ $team->id }}">{{ $team->name_fa }}</option>
+                                                value="{{ $team->id }}" {{ $position?->team_id == $team->id ? 'selected' : '' }}>{{ $team->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -54,9 +57,9 @@
                             <div class="col-sm-6 col-xl-3">
                                 <div class="input-group">
                                     <label>آیکن</label>
-                                    <select name="meta['icon']" class="select-js-icon">
+                                    <select name="icon" class="select-js-icon">
                                         @for($i=0;$i<10;$i++)
-                                            <option value="{{ rand(1,100000) }}">{{ FAKER('course_icon') }}</option>
+                                            <option value="{{ rand(1,100000) }}" >{{ FAKER('course_icon') }}</option>
                                         @endfor
                                     </select>
                                 </div>
@@ -64,7 +67,7 @@
                             <div class="col-sm-6 col-xl-3">
                                 <div class="input-group">
                                     <label>رنگ</label>
-                                    <select name="meta['color']" class="select-js-color">
+                                    <select name="color" class="select-js-color">
                                         @for($i=0;$i<10;$i++)
                                             <option class="" style="background: red"
                                                     value="{{ rand(1,100000) }}">{{ FAKER('color') }}</option>
@@ -72,23 +75,29 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="col-sm-6">
+                                <label>
+                                    <input class="switch" type="checkbox" name="is_hiring" {{ $position?->is_hiring == 1 ? 'checked' : '' }}>
+                                    در حال استخدام
+                                </label>
+                            </div>
                             <div class="line-separator">اطلاعات حقوقی</div>
                             <div class="col-sm-6 col-xl-4">
                                 <div class="input-group">
                                     <label>حداقل حقوق (تومان)</label>
-                                    <input type="number" name=min_salary" class="ltr">
+                                    <input type="number" name="min_salary" class="ltr" value="{{ $position?->min_salary }}">
                                 </div>
                             </div>
                             <div class="col-sm-6 col-xl-4">
                                 <div class="input-group">
                                     <label>حداکثر حقوق (تومان)</label>
-                                    <input type="number" name="max_salary" class="ltr">
+                                    <input type="number" name="max_salary" class="ltr" value="{{ $position?->max_salary }}">
                                 </div>
                             </div>
                             <div class="col-sm-6 col-xl-4">
                                 <div class="input-group">
                                     <label>تعداد ساعت کاری</label>
-                                    <input type="number" name="work_hours" class="ltr">
+                                    <input type="number" name="work_hours" class="ltr" value="{{ $position?->work_hours }}">
                                 </div>
                             </div>
                             <div class="line-separator">مدل شایستگی (مهارت و ویژگی‌های مورد نیاز جایگاه شغلی)</div>

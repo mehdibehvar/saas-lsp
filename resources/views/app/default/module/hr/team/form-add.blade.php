@@ -11,7 +11,7 @@
                     </div>
                 </div>
             </div>
-            <form class="content ajax-form" method="post" action="{{ route('hr.team.create-or-update') }}"
+            <form class="content ajax-form" method="POST" action="{{ route('hr.team.create-or-update') }}"
                   data-jsc="ajax-form">
                 @csrf
                 <div class="row padding-x pt-lg-5 justify-content-center">
@@ -33,9 +33,9 @@
                                 <div class="input-group">
                                     <label>مدیر</label>
                                     <select name="manger_id" class="select-js-manger_id">
-                                        @for($i=0;$i<10;$i++)
-                                            <option value="{{ rand(1,100000) }}">{{ FAKER('full_name') }}</option>
-                                        @endfor
+                                        @foreach($managers as $manager)
+                                            <option value="{{ $manager->id }}">{{ $manager->full_name }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -47,7 +47,7 @@
                                         <ul class="menu">
                                             @for($i=0;$i<10;$i++)
                                                 <label>
-                                                    <input type="radio" name="meta['icon']">
+                                                    <input type="radio" name="icon">
                                                     <i class="{{ FAKER('course_icon') }}"></i>{{ FAKER('course_icon') }}
                                                 </label>
                                             @endfor
@@ -62,23 +62,23 @@
                                         <input type="text" placeholder="انتخاب کنید ...">
                                         <ul class="menu">
                                             <label>
-                                                <input type="radio" name="meta['color']">
+                                                <input type="radio" name="color">
                                                 <i class="si-sticker" style="color: blue"></i> blue
                                             </label>
                                             <label>
-                                                <input type="radio" name="meta['color']">
+                                                <input type="radio" name="color">
                                                 <i class="si-sticker" style="color: rosybrown"></i> rosybrown
                                             </label>
                                             <label>
-                                                <input type="radio" name="meta['color']">
+                                                <input type="radio" name="color">
                                                 <i class="si-sticker" style="color: purple"></i> purple
                                             </label>
                                             <label>
-                                                <input type="radio" name="meta['color']">
+                                                <input type="radio" name="color">
                                                 <i class="si-sticker" style="color: lightseagreen"></i> lightseagreen
                                             </label>
                                             <label>
-                                                <input type="radio" name="meta['color']">
+                                                <input type="radio" name="color">
                                                 <i class="si-sticker" style="color: saddlebrown"></i> saddlebrown
                                             </label>
                                         </ul>

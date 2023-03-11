@@ -14,7 +14,9 @@ class TeamController extends Controller
 {
     public function index(Request $request)
     {
-        return WebResponse::appView('module.hr.team.list');
+        $teams = Team::all();
+
+        return WebResponse::appView('module.hr.team.list', compact('teams'));
     }
 
     public function add(Request $request)

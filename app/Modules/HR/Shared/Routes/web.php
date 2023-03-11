@@ -24,9 +24,9 @@ Route::prefix('hr/employees')->group(function () {
 
 Route::prefix('hr/position')->group(function () {
     Route::get('list', [CareerPositionController::class, 'index'])->name('hr.position.list');
-    Route::get('add', [CareerPositionController::class, 'add'])->name('hr.position.add');
-    Route::post('create-or-update', [CareerPositionController::class, 'add'])->name('hr.position.create-or-update');
-    Route::get('{id}/edit', [CareerPositionController::class, 'edit'])->name('hr.position.edit');
+    Route::get('add', [CareerPositionController::class, 'addOrEdit'])->name('hr.position.add');
+    Route::post('create-or-update', [CareerPositionController::class, 'createOrUpdate'])->name('hr.position.create-or-update');
+    Route::get('{position:id}/edit', [CareerPositionController::class, 'addOrEdit'])->name('hr.position.edit');
 });
 
 Route::prefix('hr/competency')->group(function () {
@@ -41,7 +41,7 @@ Route::prefix('hr/competency')->group(function () {
 Route::prefix('hr/team')->group(function () {
     Route::get('list', [TeamController::class, 'index'])->name('hr.team.list');
     Route::get('add', [TeamController::class, 'add'])->name('hr.team.add');
-    Route::get('create-or-update', [TeamController::class, 'createOrUpdate'])->name('hr.team.create-or-update');
+    Route::post('create-or-update', [TeamController::class, 'createOrUpdate'])->name('hr.team.create-or-update');
     Route::get('{id}/edit', [TeamController::class, 'edit'])->name('hr.team.edit');
 });
 

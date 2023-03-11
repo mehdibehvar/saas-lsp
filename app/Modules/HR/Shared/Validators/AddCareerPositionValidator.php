@@ -10,6 +10,7 @@ class AddCareerPositionValidator extends EntityValidator
     public function rules(): array
     {
         return [
+            'position_id' => 'nullable|exists:hr_positions,id',
             'name_fa' => 'required|string',
             'name_en' => 'required|string',
             'team_ids' => 'nullable|array',
@@ -19,6 +20,7 @@ class AddCareerPositionValidator extends EntityValidator
             'min_salary' => 'required|numeric',
             'max_salary' => 'required|numeric',
             'work_hours' => 'required|numeric',
+            'is_hiring' => 'nullable|in:on',
         ];
     }
 

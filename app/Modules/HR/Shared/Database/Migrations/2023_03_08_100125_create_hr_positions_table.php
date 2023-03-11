@@ -21,7 +21,7 @@ return new class extends Migration
             $table->json('team_ids')->nullable();
             $table->json('competency_model')->nullable();
             $table->json('duties')->nullable();
-            $table->unsignedBigInteger('parent');
+            $table->unsignedBigInteger('parent')->nullable();
             $table->boolean('is_hiring');
             $table->json('meta');
             $table->json('roles')->nullable();

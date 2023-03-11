@@ -14,44 +14,51 @@ class CareerPositionController extends Controller
 {
     public function index(Request $request)
     {
-        return WebResponse::appView('module.hr.position.list');
+        $positions = Position::all();
+
+        return WebResponse::appView('module.hr.position.list', compact('positions'));
     }
 
-    public function add(Request $request)
+    public function addOrEdit(Request $request, Position $position)
     {
         $positions = Position::all();
         $teams = Team::all();
 
-        return WebResponse::appView('module.hr.position.form-add', compact('positions', 'teams'));
+        return WebResponse::appView('module.hr.position.form-add', compact('positions', 'teams', 'position'));
     }
 
-    public function create(Request $request)
+    public function createOrUpdate(Request $request)
     {
         $addCareerPositionValidator = AddCareerPositionValidator::validateOrFail($request->all());
 
         try {
-            Position::create([
+            $data = [
                 'name_fa' => $addCareerPositionValidator->get('name_fa'),
                 'name_en' => $addCareerPositionValidator->get('name_en'),
                 'team_ids' => $addCareerPositionValidator->get('team_ids'),
-                'parent_id' => $addCareerPositionValidator->get('parent_id'),
-                'icon' => $addCareerPositionValidator->get('icon')[0],
-                'color' => $addCareerPositionValidator->get('color')[0],
+                'parent' => $addCareerPositionValidator->get('parent_id')[0],
                 'meta' => [
+                    'icon' => $addCareerPositionValidator->get('icon')[0],
+                    'color' => $addCareerPositionValidator->get('color')[0],
                     'min_salary' => $addCareerPositionValidator->get('min_salary'),
                     'max_salary' => $addCareerPositionValidator->get('min_salary'),
                     'work_hours' => $addCareerPositionValidator->get('work_hours'),
                 ],
-            ]);
+                'is_hiring' => $addCareerPositionValidator->get('is_hiring') == 'on'
+            ];
+
+            if ($addCareerPositionValidator->get('position_id')) {
+                Position::find($addCareerPositionValidator->get('position_id'))->update($data);
+
+                return JsonResponse::success('عنوان شغلی بروزرسانی شد');
+            }
+
+            Position::create($data);
+
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
         return JsonResponse::successfullyCreated('فرصت شغلی ایجاد شد');
-    }
-
-    public function edit(Request $request)
-    {
-        return WebResponse::appView('module.hr.position.form-add');
     }
 }

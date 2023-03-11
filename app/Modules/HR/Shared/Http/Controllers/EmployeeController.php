@@ -17,10 +17,12 @@ class EmployeeController extends Controller
 {
     public function index(Request $request)
     {
-        return WebResponse::appView('module.hr.employees.list');
+        $employees = Employee::all();
+
+        return WebResponse::appView('module.hr.employees.list', compact('employees'));
     }
 
-    public function add(Request $request)
+    public function addOrEditForm(Request $request)
     {
         $users = User::all();
         $teams = Team::all();
@@ -50,10 +52,5 @@ class EmployeeController extends Controller
             'supervisor_employee_id' => $addEmployeeValidator->get('supervisor_employee_id'),
             'description' => $addEmployeeValidator->get('description'),
         ]);
-    }
-
-    public function edit(Request $request)
-    {
-        return WebResponse::appView('module.hr.employees.form-add');
     }
 }

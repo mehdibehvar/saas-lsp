@@ -13,9 +13,9 @@
                 </div>
             </div>
             <div class="content">
-                @for($i=1;$i<=22;$i++)
+                @foreach($positions as $position)
                     @relativeInclude('partials._position-item')
-                @endfor
+                @endforeach
                     <div class="row row-fix-m">
                         <div class="col-12 pt-4">
                             {{--@include('AppComponent::pagination')--}}
