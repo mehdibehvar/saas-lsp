@@ -63,7 +63,7 @@ class PostController extends Controller
                     ->orWhere('meta', 'LIKE', "%$searchKey%");
             });
 
-        $postsCount = $postsCount->get();
+        $postsCount = $postsCount->toBase()->get();
         $allPostsCount = $postsCount->where('status', '!=', 'trash')->pluck('total', 'status');
         $postsCount = $postsCount->pluck('total', 'status');
 

@@ -8,13 +8,9 @@
                 <input type="hidden" name="id" value="{{ $post->id }}">
                 <div class="row d-lg-none">
                     <div class="col-12 d-flex align-items-center">
-                        <button class="btn-primary sm me-auto">
-                            <i class="si-diskette d-none d-sm-inline-flex"></i>
-                            ذخیره
-                        </button>
                         <button class="btn-success sm me-2">
                             <i class="si-check-circle d-none d-sm-inline-flex"></i>
-                            انتشار نهایی
+                            ذخیره
                         </button>
                         <button class="btn-circle sm si-filter-2 me-2 filter-btn drawer-section-btn"></button>
                     </div>
@@ -25,23 +21,16 @@
                         <i class="icon si-edit-3"></i>
                         ویرایش محتوا</span>
                         <div class="me-auto mt-2 mt-sm-0 d-none d-lg-inline-flex">
-                            <div class="input-group">
-                                <label>وضعیت مقاله</label>
-                                <select name="status">
-                                    @foreach(\App\Modules\CMS\Enums\PostStatus::cases() as $postStatus)
-                                        <option value="{{ $postStatus->value }}"
-                                                @if($postStatus->value == $post->status) selected="selected" @endif>{{ $postStatus->toPersian() }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
+                            <select name="status">
+                                @foreach(\App\Modules\CMS\Enums\PostStatus::cases() as $postStatus)
+                                    <option value="{{ $postStatus->value }}"
+                                            @if($postStatus->value == $post->status) selected="selected" @endif>{{ $postStatus->toPersian() }}</option>
+                                @endforeach
+                            </select>
                         </div>
-                        <button class="btn-primary sm me-2 mt-2 mt-sm-0 d-none d-lg-inline-flex">
+                        <button class="btn-success me-2 mt-2 mt-sm-0 d-none d-lg-inline-flex">
                             <i class="si-diskette"></i>
                             ذخیره
-                        </button>
-                        <button class="btn-success sm me-2 mt-2 mt-sm-0 d-none d-lg-inline-flex">
-                            <i class="si-check-circle"></i>
-                            انتشار نهایی
                         </button>
                     </div>
                     <div class="content padding-x">
@@ -410,10 +399,10 @@
         </section>
         <section class="parent radius sm drawer-lg drawer-section">
             <section style="padding: calc(var(--gutter) * 1.25) calc(var(--gutter) * 1.5) !important;">
-                <div class="row g-0">
+                <div class="row g-0 p-3">
                     <div class="col-4">
                         <span
-                            class="t-subtitle fw-700 text-primary">{{ \App\Modules\CMS\Enums\PostStatus::tryFrom($post->status)->toPersian() }}</span>
+                            class="t-subtitle fw-700 text-primary">{{ $post->status->toPersian() }}</span>
                     </div>
                     <div class="col-8 me-auto text-start">
                         <span class="t-subtitle sm">
@@ -432,9 +421,14 @@
                     <p class="padding-x t-subtitle lh-1-75">{{ $post->note }}</p>
                 </div>
             </section>
-            <section class="collapse">
+            <section class="collapse @if(!is_null($post->type)) collapsed @endif">
                 <div class="header">
-                    <span class="title">نوع مقاله</span>
+                    <span class="title">
+                        نوع مقاله
+                        @if(!is_null($post->type))
+                            <span class="badge-primary-light sm me-2">{{ $post->type->toPersian() }}</span>
+                        @endif
+                    </span>
                     <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
                           onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                 </div>
@@ -446,7 +440,7 @@
                             @foreach(\App\Modules\CMS\Enums\PostType::cases() as $postType)
                                 <label>
                                     <input type="radio" name="type" value="{{ $postType }}"
-                                           @if($postType->value == $post->type) checked="checked" @endif>
+                                           @if($postType->value == $post->type->value) checked="checked" @endif>
                                     {{ $postType->toPersian() }}
                                     <i class="icon {{ $postType->icon() }} me-auto ms-0"></i>
                                 </label>
@@ -462,9 +456,16 @@
             <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form">
                 @csrf
                 <input type="hidden" name="id" value="{{ $post->id }}">
-                <section class="collapse">
+                <section class="collapse  @if($post->terms->where('type','category')->count() != 0) collapsed @endif">
                     <div class="header">
-                        <span class="title">دسته‌بندی</span>
+                        <span class="title">
+                            دسته‌بندی
+                            @if($post->terms->where('type','category')->count() != 0)
+                                <span
+                                    class="badge-primary-light sm me-2"
+                                    title="{{ implode(' | ', $post->terms->where('type', 'category')->pluck('name_fa')->toArray()) }}">{{ $post->terms->where('type','category')->count() }} عدد</span>
+                            @endif
+                        </span>
                         <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
                               onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                     </div>
@@ -487,9 +488,16 @@
                         </button>
                     </div>
                 </section>
-                <section class="collapse mt-3">
+                <section class="collapse mt-3 @if($post->terms->where('type','tag')->count() != 0) collapsed @endif">
                     <div class="header">
-                        <span class="title">برچسب‌ها</span>
+                        <span class="title">
+                            برچسب‌ها
+                            @if($post->terms->where('type','tag')->count() != 0)
+                                <span
+                                    class="badge-primary-light sm me-2"
+                                    title="{{ implode(' | ', $post->terms->where('type', 'tag')->pluck('name_fa')->toArray()) }}">{{ $post->terms->where('type','tag')->count() }} عدد</span>
+                            @endif
+                        </span>
                         <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
                               onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                     </div>
@@ -509,7 +517,7 @@
                     </div>
                 </section>
             </form>
-            <section class="collapse">
+            <section class="collapse @if(!is_null($post->thumbnail)) collapsed @endif">
                 <div class="header">
                     <span class="title">تصویر شاخص</span>
                     <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
