@@ -4,6 +4,7 @@ namespace App\Modules\Survey\Entities;
 
 use App\Modules\Survey\Enums\SurveyItemType;
 use App\Modules\Survey\Enums\SurveyStatus;
+use App\Modules\Survey\Enums\SurveyType;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -27,9 +28,30 @@ class Survey extends Model
     ];
 
 
+    public function getIsQuizAttribute(): bool
+    {
+        return $this->attributes['type'] == SurveyType::Quiz->value;
+    }
+
+    public function getIsSmartFormAttribute(): bool
+    {
+        return $this->attributes['type'] == SurveyType::SmartForm->value;
+    }
+
+    public function getIsSimpleFormAttribute(): bool
+    {
+        return $this->attributes['type'] == SurveyType::SimpleForm->value;
+    }
+
+    public function getTypeInPersianAttribute(): string
+    {
+        return SurveyType::tryFrom($this->attributes['type'])->toPersian();
+    }
+
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
         return new EntityMetadata('Survey', 'ارزیابی');
 	}
+
 
     public function items(): HasMany
     {
@@ -44,16 +66,19 @@ class Survey extends Model
     public function itemsByScore(): HasMany
     {
         return $this->hasMany(SurveyItem::class)
-            ->where('type', '!=', SurveyItemType::Payment->value)
-            ->where('type', '!=', SurveyItemType::Page->value)
-            ->orderByRaw('-ord DESC');
+            ->whereNotIn('type', [
+                SurveyItemType::Payment->value,
+                SurveyItemType::Page->value,
+                SurveyItemType::WelcomePage->value,
+                SurveyItemType::ThanksPage->value
+            ])->orderByRaw('-ord DESC');
     }
 
     public function itemsByCandidate(): HasMany
     {
         return $this->hasMany(SurveyItem::class)
-            ->where(function ($query){
-                return $query->where('type',SurveyItemType::DropdownList->value)->orWhere('type',SurveyItemType::MultipleChoice->value);
+            ->where(function ($query) {
+                return $query->where('type', SurveyItemType::DropdownList->value)->orWhere('type', SurveyItemType::MultipleChoice->value);
             })
             ->orderByRaw('-ord DESC')->with('options');
     }

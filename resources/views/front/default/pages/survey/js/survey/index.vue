@@ -9,8 +9,8 @@
                      :class="{
                     'active' : currentIndex === index,
                     'passed' : currentIndex !==index,
-                    'align-items-center': item.type === surveyItemType['Page'],
-                     'text-center': item.type === surveyItemType['Page'],
+                    'align-items-center': item.type === surveyItemType['WelcomePage'] || item.type === surveyItemType['ThanksPage'],
+                     'text-center': item.type === surveyItemType['WelcomePage'] || item.type === surveyItemType['ThanksPage'],
                     }">
                     <video v-if="item.video !== null" width="600" controls>
                         <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
@@ -66,8 +66,10 @@ item.type === surveyItemType['ShortText']
                     <!--DropdownList-->
                     <!--Upload-->
                     <div v-else-if="item.type === surveyItemType['File']">
-                        <FileUpload name="demo[]" url="https://www.primefaces.org/upload.php"
-                                    @upload="onAdvancedUpload($event)" :multiple="false" accept="image/*"
+                        <FileUpload name="file" url="/app/core/file-manager/add"
+                                    :multiple="false" accept="image/*"
+                                    @before-upload="beforeUpload"
+                                    @upload="onUpload($event,index)"
                                     chooseLabel="انتخاب"
                                     uploadLabel="آپلود"
                                     cancelLabel="لغو"
@@ -98,10 +100,24 @@ item.type === surveyItemType['ShortText']
                     </div>
                     <!--Rating-->
                     <!--End Inputs-->
-                    <button v-if="currentIndex + 1 !== fields.items.length" @click="nextItem(index)"
-                            class="btn-primary">{{ item.payload.cta_btn_text }}
-                    </button>
-                    <button v-else @click="submit()" class="btn-primary">پایان و ذخیره</button>
+                    <template v-if="isHasThanksPage">
+                        <div v-if="currentIndex+1 === fields.items.length"></div>
+                        <button v-else-if="currentIndex + 1 === fields.items.length-1"
+                                @click="submit()"
+                                class="btn-primary">پایان و ذخیره
+                        </button>
+                        <button v-else-if="currentIndex + 1 !== fields.items.length"
+                                @click="nextItem(index)"
+                                class="btn-primary">{{ item.payload.cta_btn_text }}
+                        </button>
+                    </template>
+                    <template v-else>
+                        <button v-if="currentIndex + 1 !== fields.items.length" @click="nextItem(index)"
+                                class="btn-primary">{{ item.payload.cta_btn_text }}
+                        </button>
+                        <button v-else @click="submit()" class="btn-primary">پایان و ذخیره</button>
+                    </template>
+
                 </div>
             </template>
         </div>
@@ -166,6 +182,7 @@ export default {
         return {
             isLoading: false,
             isShowSurveyBox: true,
+            isHasThanksPage: false,
             currentIndex: 0,
             errorMessages: "",
             hasErrors: false,
@@ -180,7 +197,7 @@ export default {
         let self = this;
         let surveySlug = this.$props.surveySlug;
         self.isLoading = true;
-        axios.get(`/frontend/survey/${surveySlug}/?`).then(res => {
+        axios.get(`/survey/${surveySlug}/?`).then(res => {
             self.isLoading = false;
             self.fields = res.data.data;
             Object.entries(self.fields.items).map(([key, val], index) => {
@@ -194,6 +211,7 @@ export default {
                     validation_rules: val.validation_rules,
                 }
             });
+            self.isHasThanksPage = self.fields.items[self.fields.items.length - 1].type == this.$props.surveyItemType['ThanksPage'];
         }, res => {
             self.isLoading = false;
             toast.error(res.response.data.message ?? 'خطایی رخ داده است');
@@ -211,7 +229,7 @@ export default {
             let item = self.fields.items[index];
             if (this.validate(index)) {
                 self.currentIndex = index + 1;
-                axios.post(`/frontend/survey/${surveySlug}/next`, {}).then(res => {
+                axios.post(`/survey/${surveySlug}/next`, {}).then(res => {
                     self.answersheet_id = res.data.data.answersheet_id;
                 }, res => {
                     toast.error(res.response.data.message ?? 'خطایی رخ داده است');
@@ -221,15 +239,23 @@ export default {
         submit() {
             let self = this;
             let surveySlug = this.$props.surveySlug;
-            let result = self.answers.filter(item => item.type !== self.surveyItemType['Page']);
+            let result = self.answers.filter(item =>
+                item.type !== self.surveyItemType['Page'] ||
+                item.type !== self.surveyItemType['WelcomePage'] ||
+                item.type !== self.surveyItemType['ThanksPage']
+            );
             self.isLoading = true;
-            axios.post(`/frontend/survey/${surveySlug}/update`, {
+            axios.post(`/survey/${surveySlug}/update`, {
                 answersheet_id: self.answersheet_id,
                 answers: result
             }).then(res => {
                 self.isLoading = false;
                 //toast.success(res.data.message);
-                self.isShowSurveyBox = false;
+                if (self.isHasThanksPage) {
+                    self.nextItem(self.currentIndex);
+                } else {
+                    self.isShowSurveyBox = false;
+                }
             }, res => {
                 self.isLoading = false;
                 if (res.response.data.status === 422) {
@@ -304,6 +330,13 @@ export default {
                 self.hasErrors = false;
             }, 3000);
         },
+        beforeUpload(event) {
+            event.formData.append('title', 'survey-attachment');
+            event.formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
+        },
+        onUpload(event, index) {
+            console.log(event, index);
+        }
     },
     computed: {
         progressBarPercent: function () {

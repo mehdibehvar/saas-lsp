@@ -4,6 +4,9 @@ namespace App\Modules\Survey\Entities;
 
 use App\Core\General\Utilities\DateTime;
 use App\Core\User\Entities\User;
+use App\Modules\Survey\Enums\SurveyAnswersheetType;
+use App\Modules\Survey\Enums\SurveyItemType;
+use App\Modules\Survey\Enums\SurveyType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -37,6 +40,20 @@ class SurveyAnswersheet extends Model
     public function getEndsAtInPersianAttribute(): string
     {
         return DateTime::toPersianDate($this->attributes['ends_at'], 'Y-m-d H:i:s');
+    }
+
+    public function getRealAnswersAttribute(): array
+    {
+        return collect($this->answers)->filter(function ($item) {
+            return $item['type'] != SurveyItemType::Page->value &&
+                $item['type'] != SurveyItemType::WelcomePage->value &&
+                $item['type'] != SurveyItemType::ThanksPage->value;
+        })->toArray();
+    }
+
+    public function getStatusInPersianAttribute(): string
+    {
+        return SurveyAnswersheetType::tryFrom($this->attributes['status'])->toPersian();
     }
 
 

@@ -14,6 +14,7 @@ use App\Modules\Survey\Entities\SurveyOption;
 use App\Modules\Survey\Enums\SurveyType;
 use App\Modules\Survey\Http\Filters\AnswersheetFilter;
 use App\Modules\Survey\Http\Filters\SurveyFilter;
+use App\Modules\Survey\Jobs\QuizCorrection;
 use App\Modules\Survey\Validators\Admin\CreateSurveyValidator;
 use App\Modules\Survey\Validators\Admin\UpdateSurveyValidator;
 use Illuminate\Contracts\Support\Renderable;
@@ -44,9 +45,22 @@ class SurveyAnswersheetController extends Controller
 
     }
 
-    public function update(Request $request, SurveyAnswersheet $answersheet)
+    public function update(Request $request, $id)
     {
-
+        $answersheet = SurveyAnswersheet::findOrFail($id);
+        $itemsScore = $request->get('items');
+        $answers = $answersheet->answers;
+        $updatedAnswers = collect($answers)->transform(function ($answer) use ($itemsScore) {
+            if (array_key_exists($answer['id'], $itemsScore)) {
+                $answer['corrective_score'] = $itemsScore[$answer['id']];
+            }
+            return $answer;
+        });
+        $answersheet->answers = $updatedAnswers->toArray();
+        $answersheet->notes = $request->get('notes');
+        $answersheet->save();
+        QuizCorrection::dispatchSync($answersheet->survey, $answersheet, true);
+        return WebResponse::redirectBack(301);
     }
 
     public function show($id)
