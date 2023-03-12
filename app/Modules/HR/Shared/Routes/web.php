@@ -6,7 +6,7 @@ use App\Modules\HR\Shared\Http\Controllers\CareerPositionController;
 use App\Modules\HR\Shared\Http\Controllers\TeamController;
 
 Route::prefix('hr')->group(function () {
-    Route::get('/', [HRController::class, 'index']);
+//    Route::get('/', [HRController::class, 'index']);
 });
 
 Route::prefix('hr/organizational-chart')->group(function () {
