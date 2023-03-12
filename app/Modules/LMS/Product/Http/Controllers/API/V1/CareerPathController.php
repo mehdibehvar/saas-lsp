@@ -14,7 +14,10 @@ class CareerPathController extends Controller
 
     public function saveInfo(Request $request)
     {
-        $saveCareerPathValidator = SaveCareerPathValidator::validateOrFail($request->all());
+        $saveCareerPathValidator = SaveCareerPathValidator::fromRequest($request->all());
+        if ($saveCareerPathValidator->hasErrors() or $saveCareerPathValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity('', $saveCareerPathValidator->errors());
+        }
 
         try {
             if (!is_null($saveCareerPathValidator->get('career_path_id'))) {
@@ -24,7 +27,6 @@ class CareerPathController extends Controller
                     'name_en' => $saveCareerPathValidator->get('name_en'),
                     'slug' => $saveCareerPathValidator->get('slug'),
                     'days_to_complete' => $saveCareerPathValidator->get('days_to_complete'),
-                    'is_template' => $saveCareerPathValidator->get('is_template') == 'on'
                 ]);
 
                 return JsonResponse::success('بروزرسانی شد');
@@ -35,7 +37,6 @@ class CareerPathController extends Controller
                 'name_en' => $saveCareerPathValidator->get('name_en'),
                 'slug' => $saveCareerPathValidator->get('slug'),
                 'days_to_complete' => $saveCareerPathValidator->get('days_to_complete'),
-                'is_template' => $saveCareerPathValidator->get('is_template') == 'on',
                 'created_by' => UserService::userId(),
             ]);
         } catch (\Exception $exception) {
