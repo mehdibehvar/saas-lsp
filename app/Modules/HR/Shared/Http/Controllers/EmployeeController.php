@@ -2,9 +2,12 @@
 
 namespace App\Modules\HR\Shared\Http\Controllers;
 
+use App\Core\Access\Entities\Role;
+use App\Core\Access\Events\UserAccessUpdated;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\HR\Shared\DTOs\EmployeeContractType;
 use App\Modules\HR\Shared\DTOs\EmployeeStatus;
@@ -61,10 +64,14 @@ class EmployeeController extends Controller
             if ($addEmployeeValidator->get('employee_id')) {
                 Employee::find($addEmployeeValidator->get('employee_id'))->update($data);
 
+                UserAccessUpdated::dispatch($addEmployeeValidator->get('user_id')[0], Position::find($addEmployeeValidator->get('position_id')[0])->roles);
+
                 return JsonResponse::success('کارمند بروزرسانی شد');
             }
 
             Employee::create($data);
+
+            UserAccessUpdated::dispatch($addEmployeeValidator->get('user_id')[0], Position::find($addEmployeeValidator->get('position_id')[0])->roles);
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }

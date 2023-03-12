@@ -4,6 +4,9 @@ use App\Core\User\Http\Controllers\AuthenticationController;
 use App\Core\User\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('test', function () {
+    dd(has_access('access', 'publish'));
+});
 
 Route::prefix('app/core/user')->group(function () {
     Route::get('list', [UserController::class, 'list'])->name('core.user.list');

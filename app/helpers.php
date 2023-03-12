@@ -1,5 +1,25 @@
 <?php
 
+if (!function_exists('has_access')) {
+    function has_access(string $module, string $permission, \App\Core\User\Entities\User $user = null): bool
+    {
+        if (!is_null($user)) {
+            $userPermissions = $user->permissions;
+        } else {
+            $user = \App\Core\User\Facades\UserService::user();
+            $userPermissions = $user->permissions;
+        }
+
+        foreach ($userPermissions as $roleId => $moduleAndPermissions) {
+            if ($moduleAndPermissions[0] == strtolower($module) and $moduleAndPermissions[1] == $permission) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
 if (!function_exists('to_persian')) {
     function to_persian(string $number)
     {
