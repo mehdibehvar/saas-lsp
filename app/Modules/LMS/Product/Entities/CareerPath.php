@@ -10,9 +10,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class CareerPath extends Model
 {
+    use SoftDeletes;
+
     public $table = 'lms_career_paths';
 
     protected $casts = [

@@ -72,4 +72,15 @@ class CareerPathController extends Controller
         return JsonResponse::successfullyCreated('اضافه شد.');
     }
 
+    public function removeProduct(Request $request, CareerPath $careerPath)
+    {
+        if (!$request->has('product_id')) {
+            return JsonResponse::unprocessableEntity('آیدی محصول اجباری است');
+        }
+
+        $careerPath->delete();
+
+        return JsonResponse::successfullyCreated('اضافه شد.');
+    }
+
 }

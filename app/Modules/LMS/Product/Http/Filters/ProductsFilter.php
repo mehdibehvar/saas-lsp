@@ -36,4 +36,15 @@ class ProductsFilter extends EntityFilter
 
         return $this;
     }
+
+    public function superType(?string $supertype = null): self
+    {
+        if (is_null($supertype) or empty($supertype)) {
+            return $this;
+        }
+
+        $this->query->where('lms_product_supertype', 'like', "%$supertype%");
+
+        return $this;
+    }
 }

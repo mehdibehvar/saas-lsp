@@ -4,6 +4,7 @@ namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
+use App\Core\Platform\Entities\Setting;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
@@ -15,6 +16,7 @@ use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ChaptersFilter;
+use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Validators\Product\AddChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\AddItemValidator;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
@@ -26,6 +28,19 @@ use Mentor;
 
 class ProductController extends Controller
 {
+    public function search(Request $request)
+    {
+        $productsFilter = new ProductsFilter();
+        $products = $productsFilter
+            ->applyRequestFilters($request)
+            ->search($request->get('s'))
+            ->superType($request->get('supertype'))
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return JsonResponse::success('', $products->toArray());
+    }
+
     public function list(Request $request)
     {
         $user = UserService::user();
@@ -484,6 +499,17 @@ class ProductController extends Controller
 
                 return JsonResponse::success('با موفقیت انجام شد');
             });
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+    }
+
+    public function superTypes(Request $request)
+    {
+        try {
+            $productSuperTypeSetting = json_decode(Setting::where('key', 'product_product_lms_product_supertype')->first()->options ?? '', true) ?? [];
+
+            return JsonResponse::success('', $productSuperTypeSetting);
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
