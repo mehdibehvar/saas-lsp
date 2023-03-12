@@ -13,15 +13,14 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 class CareerPath extends Model
 {
-    use EntityHasMetadataTrait;
-
     public $table = 'lms_career_paths';
 
-    protected $guarded = [];
+    protected $casts = [
+        'notes' => 'array',
+        'meta' => 'array',
+    ];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Career path', 'مسیر شغلی');
-	}
+    protected $guarded = [];
 
     /*Relations*/
     public function careerPaths(): HasMany

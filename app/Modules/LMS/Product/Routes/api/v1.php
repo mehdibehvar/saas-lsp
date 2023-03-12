@@ -28,6 +28,7 @@ Route::prefix('v1/lms/product-item/{productItem:id}')->name('api.lms.product-ite
 });
 
 Route::prefix('v1/lms/career-path')->name('api.lms.career-path')->group(function (){
-    Route::post('update-info', [CareerPathController::class, 'updateInfo'])->name('update-info');
+    Route::get('{careerPath:id}', [CareerPathController::class, 'show'])->name('show');
+    Route::post('save-info', [CareerPathController::class, 'saveInfo'])->name('save-info');
     Route::post('{careerPath:id}/add-product', [CareerPathController::class, 'addProduct'])->name('add-product');
 });
