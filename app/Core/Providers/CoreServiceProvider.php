@@ -20,6 +20,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->register(CoreRouteServiceProvider::class);
         $this->app->register(CorePoliciesServiceProvider::class);
         $this->app->register(NotificationEventServiceProvider::class);
+        $this->app->register(CoreEventServiceProvider::class);
     }
 
     public function boot()

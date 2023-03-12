@@ -32,6 +32,7 @@ return new class extends Migration {
             $table->enum('gender', ['m', 'f', 'n'])->nullable();
             $table->date('birth_date')->nullable();
             $table->unsignedSmallInteger('city')->nullable();
+            $table->json('permissions')->nullable();
             $table->string('activation_key')->nullable();
             $table->json('meta')->nullable();
             $table->unsignedSmallInteger('payment_count')->default(0);

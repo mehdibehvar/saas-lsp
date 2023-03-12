@@ -51,14 +51,11 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
  */
 class ProductItem extends Model
 {
-    use HasFactory;
+    use HasFactory, HasAttachment, SoftDeletes;
 
     public $table = 'lms_product_items';
 
     const UPDATED_AT = null;
-
-    use HasAttachment;
-    use SoftDeletes;
 
     protected $dates = ['published_at', 'scheduled_for'];
     protected $casts = [

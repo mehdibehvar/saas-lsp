@@ -2,7 +2,9 @@
 
 namespace App\Modules\LMS\Product\Database\Factories;
 
+use App\Core\Platform\Entities\Setting;
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
@@ -12,17 +14,18 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 class ProductFactory extends Factory
 {
 
-    protected $model = \App\Modules\LMS\Product\Entities\Product::class;
+    protected $model = Product::class;
 
 
     public function definition()
     {
         $ageRange = ['all', 'kids', 'adult'];
         $supportType = ['no-support', 'forum', 'ticketing', 'ticketing-and-forum'];
+        $productSuperTypeSetting = json_decode(Setting::where('key', 'product_product_lms_product_supertype')->first()->options ?? '', true) ?? [];
 
         return [
             'type' => ProductType::cases()[rand(0, count(ProductType::cases()) - 1)],
-            'tsf' => $this->faker->randomLetter,
+            'lms_product_supertype' => $productSuperTypeSetting[rand(0, count($productSuperTypeSetting) - 1)] ?? 'test',
             'age_range' => $ageRange[count($ageRange) - 1],
             'support_type' => $supportType[count($supportType) - 1],
             'slug' => $this->faker->slug,
