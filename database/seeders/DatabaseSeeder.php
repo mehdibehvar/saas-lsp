@@ -12,6 +12,7 @@ use App\Modules\Gamification\Unit\Database\Seeders\UnitTableSeeder;
 use App\Core\Access\Database\Seeders\RoleTableSeeder;
 use App\Core\Term\Database\Seeders\TermTableSeeder;
 use App\Core\User\Database\Seeders\UserSeeder;
+use App\Modules\LMS\Faculty\Database\Seeders\FacultySeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductItemSeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductSeeder;
 use App\Modules\OKB\Database\Seeders\OKBDatabaseSeeder;
@@ -39,6 +40,7 @@ class DatabaseSeeder extends Seeder
             BadgeTableSeeder::class,
             GiftTableSeeder::class,
             TermTableSeeder::class,
+            FacultySeeder::class,
             ProductSeeder::class,
             ProductItemSeeder::class,
         ]);

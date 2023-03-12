@@ -23,6 +23,7 @@ return new class extends Migration {
             $table->text('value')->nullable();
             $table->json('options')->nullable();
             $table->text('description')->nullable();
+            $table->json('meta')->nullable();
             $table->boolean('hidden')->default(false);
             $table->dateTime('created_at')->useCurrent();
             $table->dateTime('updated_at')->useCurrent();

@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Faculty\Entities;
 
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Faculty\Database\Factories\FacultyFactory;
 use App\Modules\LMS\Faculty\Enums\Type;
 use App\Modules\Support\Entities\Reply;
 use Illuminate\Database\Eloquent\Model;
@@ -13,10 +14,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Modules\LMS\Faculty\Exceptions\Business\MentorApplicationException;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Faculty extends Model
 {
-    use EntityHasMetadataTrait;
+    use HasFactory;
 
     public $table = 'lms_faculty';
 
@@ -28,9 +30,10 @@ class Faculty extends Model
         'status' => Status::class,
     ];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Faculty', 'هیئت علمی');
-	}
+    protected static function newFactory()
+    {
+        return FacultyFactory::new();
+    }
 
     public static function new(User $user, Product $product, Level $level, bool $isAssistant): self
     {
