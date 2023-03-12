@@ -6,12 +6,54 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Product\Entities\CareerPath;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Validators\CareerPath\SaveCareerPathValidator;
 use Illuminate\Http\Request;
 
 class CareerPathController extends Controller
 {
 
+    /**
+     * @OA\Post(
+     *     path="/api/v1/lms/career-path/save-info",
+     *     summary="Adds or update a product",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="career_path_id",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="name_fa",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="name_en",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="slug",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="days_to_complete",
+     *                     type="int"
+     *                 ),
+     *                 example={"career_path_id": "2(it's nullable)","name_fa": "تست", "name_en": "test", "slug": "test-1", "days_to_complete": 2}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "ایجاد شد", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function saveInfo(Request $request)
     {
         $saveCareerPathValidator = SaveCareerPathValidator::fromRequest($request->all());
@@ -43,9 +85,22 @@ class CareerPathController extends Controller
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
-        return JsonResponse::success('ایجاد شد');
+        return JsonResponse::successfullyCreated('ایجاد شد');
     }
 
+    /**
+     * @OA\Get(
+     *     path="/api/v1/lms/career-path/{careerPath:id}",
+     *     summary="Show career path detail",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {"slug": "", "name_fa": "", "name_en": "", "description": "", "notes": "", "days_to_complete": 1, "meta": "{}", "created_by": 1,}}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function show(Request $request, CareerPath $careerPath)
     {
         return JsonResponse::success('', [
@@ -60,28 +115,82 @@ class CareerPathController extends Controller
         ]);
     }
 
+    /**
+     * @OA\Post(
+     *     path="/api/v1/lms/career-path/{careerPath:id}/add-product",
+     *     summary="Add a product to career path",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="product_id",
+     *                     type="int"
+     *                 ),
+     *                 example={"product_id": "1"}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "اضافه شد", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function addProduct(Request $request, CareerPath $careerPath)
     {
         if (!$request->has('product_id')) {
             return JsonResponse::unprocessableEntity('آیدی محصول اجباری است');
         }
 
+        if(!Product::find($request->get('product_id'))){
+            return JsonResponse::unprocessableEntity('محصول یافت نشد');
+        }
+
         $careerPath->careerPaths()->create([
             'product_id' => $request->get('product_id'),
         ]);
 
-        return JsonResponse::successfullyCreated('اضافه شد.');
+        return JsonResponse::successfullyCreated('اضافه شد');
     }
 
+    /**
+     * @OA\Delete(
+     *     path="/api/v1/lms/career-path/{careerPath:id}/remove-product",
+     *     summary="Remove a product to career path",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="product_id",
+     *                     type="int"
+     *                 ),
+     *                 example={"product_id": "1"}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "حذف شد", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function removeProduct(Request $request, CareerPath $careerPath)
     {
         if (!$request->has('product_id')) {
             return JsonResponse::unprocessableEntity('آیدی محصول اجباری است');
         }
 
-        $careerPath->delete();
+        $careerPath->careerPaths()->find($request->get('product_id'))->delete();
 
-        return JsonResponse::successfullyCreated('اضافه شد.');
+        return JsonResponse::successfullyCreated('حذف شد');
     }
 
 }
