@@ -10,18 +10,20 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class CareerPath extends Model
 {
-    use EntityHasMetadataTrait;
+    use SoftDeletes;
 
     public $table = 'lms_career_paths';
 
-    protected $guarded = [];
+    protected $casts = [
+        'notes' => 'array',
+        'meta' => 'array',
+    ];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Career path', 'مسیر شغلی');
-	}
+    protected $guarded = [];
 
     /*Relations*/
     public function careerPaths(): HasMany

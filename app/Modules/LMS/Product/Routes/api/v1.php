@@ -7,6 +7,7 @@ use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductItemController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1/lms/product')->name('api.lms.product.')->group(function () {
+    Route::get('search', [ProductController::class, 'search'])->name('search');
     Route::post('save', [ProductController::class, 'save'])->name('save');
     Route::get('{product:id}/chapters', [ProductController::class, 'chapters'])->name('chapters');
     Route::post('{product:id}/chapter', [ProductController::class, 'addChapter'])->name('chapter.add');
@@ -14,6 +15,7 @@ Route::prefix('v1/lms/product')->name('api.lms.product.')->group(function () {
     Route::post('{product:id}/item', [ProductController::class, 'addItem'])->name('item.add');
     Route::put('{product:id}/sort', [ProductController::class, 'sort'])->name('sort');
     Route::get('{product:id}/stats', [ProductController::class, 'stats'])->name('stats');
+    Route::get('super-types', [ProductController::class, 'superTypes'])->name('super-types');
 });
 
 Route::prefix('v1/lms/product-item/{productItem:id}')->name('api.lms.product-item.')->group(function () {
@@ -27,7 +29,9 @@ Route::prefix('v1/lms/product-item/{productItem:id}')->name('api.lms.product-ite
     Route::delete('attachments', [ProductItemAttachmentController::class, 'delete'])->name('attachments.delete');
 });
 
-Route::prefix('v1/lms/career-path')->name('api.lms.career-path')->group(function (){
-    Route::post('update-info', [CareerPathController::class, 'updateInfo'])->name('update-info');
+Route::prefix('v1/lms/career-path')->name('api.lms.career-path')->group(function () {
+    Route::get('{careerPath:id}', [CareerPathController::class, 'show'])->name('show');
+    Route::post('save-info', [CareerPathController::class, 'saveInfo'])->name('save-info');
     Route::post('{careerPath:id}/add-product', [CareerPathController::class, 'addProduct'])->name('add-product');
+    Route::delete('{careerPath:id}/remove-product', [CareerPathController::class, 'removeProduct'])->name('remove-product');
 });

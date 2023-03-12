@@ -12,33 +12,51 @@ use Illuminate\Http\Request;
 class CareerPathController extends Controller
 {
 
-    public function updateInfo(Request $request)
+    public function saveInfo(Request $request)
     {
         $saveCareerPathValidator = SaveCareerPathValidator::validateOrFail($request->all());
 
-        if (!is_null($saveCareerPathValidator->get('career_path_id'))) {
-            $careerPath = CareerPath::find($saveCareerPathValidator->get('career_path_id'));
-            $careerPath->update([
+        try {
+            if (!is_null($saveCareerPathValidator->get('career_path_id'))) {
+                $careerPath = CareerPath::find($saveCareerPathValidator->get('career_path_id'));
+                $careerPath->update([
+                    'name_fa' => $saveCareerPathValidator->get('name_fa'),
+                    'name_en' => $saveCareerPathValidator->get('name_en'),
+                    'slug' => $saveCareerPathValidator->get('slug'),
+                    'days_to_complete' => $saveCareerPathValidator->get('days_to_complete'),
+                    'is_template' => $saveCareerPathValidator->get('is_template') == 'on'
+                ]);
+
+                return JsonResponse::success('بروزرسانی شد');
+            }
+
+            CareerPath::create([
                 'name_fa' => $saveCareerPathValidator->get('name_fa'),
                 'name_en' => $saveCareerPathValidator->get('name_en'),
                 'slug' => $saveCareerPathValidator->get('slug'),
                 'days_to_complete' => $saveCareerPathValidator->get('days_to_complete'),
-                'is_template' => $saveCareerPathValidator->get('is_template') == 'on'
+                'is_template' => $saveCareerPathValidator->get('is_template') == 'on',
+                'created_by' => UserService::userId(),
             ]);
-
-            return JsonResponse::success('بروزرسانی شد');
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
-        CareerPath::create([
-            'name_fa' => $saveCareerPathValidator->get('name_fa'),
-            'name_en' => $saveCareerPathValidator->get('name_en'),
-            'slug' => $saveCareerPathValidator->get('slug'),
-            'days_to_complete' => $saveCareerPathValidator->get('days_to_complete'),
-            'is_template' => $saveCareerPathValidator->get('is_template') == 'on',
-            'created_by' => UserService::userId(),
-        ]);
-
         return JsonResponse::success('ایجاد شد');
+    }
+
+    public function show(Request $request, CareerPath $careerPath)
+    {
+        return JsonResponse::success('', [
+            'slug' => $careerPath->slug,
+            'name_fa' => $careerPath->name_fa,
+            'name_en' => $careerPath->name_en,
+            'description' => $careerPath->description,
+            'notes' => $careerPath->notes,
+            'days_to_complete' => $careerPath->days_to_complete,
+            'meta' => $careerPath->meta,
+            'created_by' => $careerPath->createdBy->id,
+        ]);
     }
 
     public function addProduct(Request $request, CareerPath $careerPath)
@@ -50,6 +68,17 @@ class CareerPathController extends Controller
         $careerPath->careerPaths()->create([
             'product_id' => $request->get('product_id'),
         ]);
+
+        return JsonResponse::successfullyCreated('اضافه شد.');
+    }
+
+    public function removeProduct(Request $request, CareerPath $careerPath)
+    {
+        if (!$request->has('product_id')) {
+            return JsonResponse::unprocessableEntity('آیدی محصول اجباری است');
+        }
+
+        $careerPath->delete();
 
         return JsonResponse::successfullyCreated('اضافه شد.');
     }
