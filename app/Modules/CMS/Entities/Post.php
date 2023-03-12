@@ -26,7 +26,9 @@ class Post extends Model
     protected $perPage = 20;
     protected $guarded = [];
     protected $casts = [
-        'seo' => 'array'
+        'seo' => 'array',
+        'type' => PostType::class,
+        'status' => PostStatus::class
     ];
     protected $fillable = [
         'slug',
@@ -45,9 +47,10 @@ class Post extends Model
         'persona_ids',
     ];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata
+    {
         return new EntityMetadata('Post', 'پست');
-	}
+    }
 
     protected static function newFactory()
     {
