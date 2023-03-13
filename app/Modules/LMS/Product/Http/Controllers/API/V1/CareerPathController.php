@@ -115,7 +115,28 @@ class CareerPathController extends Controller
             'days_to_complete' => $careerPath->days_to_complete,
             'meta' => $careerPath->meta,
             'created_by' => $careerPath->createdBy->id,
+            'created_at' => $careerPath->created_at,
         ]);
+    }
+
+    /**
+     * @OA\Get(
+     *     path="/api/v1/lms/career-path/{careerPath:id}/items",
+     *     summary="Show career path's items",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {{{ "id": 2, "career_path_id": 1, "item_type": "product", "item_id": 1, "ord": 1, "created_at": "2023-03-13T09:01:11.000000Z" }}}}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function showItems(Request $request, CareerPath $careerPath)
+    {
+        $items = $careerPath->careerPathItems()->get(['id', 'career_path_id', 'item_type', 'item_id', 'ord', 'created_at'])->toArray();
+
+        return JsonResponse::success('', $items);
     }
 
     /**
@@ -130,7 +151,11 @@ class CareerPathController extends Controller
      *                     property="item_id",
      *                     type="int"
      *                 ),
-     *                 example={"product_id": "1"}
+     *                 @OA\Property(
+     *                     property="item_type",
+     *                     type="string"
+     *                 ),
+     *                 example={"item_id": "1", "item_type": "product|product_item"}
      *             )
      *         )
      *     ),
@@ -165,17 +190,21 @@ class CareerPathController extends Controller
 
     /**
      * @OA\Delete(
-     *     path="/api/v1/lms/career-path/{careerPath:id}/remove-product",
+     *     path="/api/v1/lms/career-path/{careerPath:id}/remove-item",
      *     summary="Remove a product to career path",
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
      *             @OA\Schema(
      *                 @OA\Property(
-     *                     property="product_id",
+     *                     property="item_id",
      *                     type="int"
      *                 ),
-     *                 example={"product_id": "1"}
+     *                 @OA\Property(
+     *                     property="item_type",
+     *                     type="string"
+     *                 ),
+     *                 example={"item_id": "1", "item_type": "product|product_item"}
      *             )
      *         )
      *     ),

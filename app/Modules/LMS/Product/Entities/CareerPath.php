@@ -43,7 +43,7 @@ class CareerPath extends Model
 
     public function createdBy(): BelongsTo
     {
-        return $this->belongsTo(BelongsTo::class);
+        return $this->belongsTo(User::class, 'created_by', 'id');
     }
 
 /*    public function technicalProducts()
