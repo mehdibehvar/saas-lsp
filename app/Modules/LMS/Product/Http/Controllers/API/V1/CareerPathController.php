@@ -104,6 +104,7 @@ class CareerPathController extends Controller
     public function show(Request $request, CareerPath $careerPath)
     {
         return JsonResponse::success('', [
+            'id' => $careerPath->id,
             'slug' => $careerPath->slug,
             'name_fa' => $careerPath->name_fa,
             'name_en' => $careerPath->name_en,
@@ -146,7 +147,7 @@ class CareerPathController extends Controller
             return JsonResponse::unprocessableEntity('آیدی محصول اجباری است');
         }
 
-        if(!Product::find($request->get('product_id'))){
+        if (!Product::find($request->get('product_id'))) {
             return JsonResponse::unprocessableEntity('محصول یافت نشد');
         }
 
