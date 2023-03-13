@@ -3,9 +3,7 @@
 namespace App\Core\User\Entities;
 
 use App\Modules\LMS\Enrollment\Entities\Subscription;
-use Mentor;
-use Product;
-use Enrollment;
+use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Laravel\Sanctum\HasApiTokens;
@@ -13,7 +11,6 @@ use App\Core\Access\Entities\Role;
 use App\Core\General\Utilities\Lang;
 use Illuminate\Support\Facades\Hash;
 use App\Modules\LMS\QC\Entities\Note;
-use App\Modules\User\Enums\FunnelStatus;
 use App\Core\Notification\Traits\Notifiable;
 use App\Core\User\Entities\Casts\UserAnswers;
 use App\Core\User\Database\Factories\UserFactory;
@@ -56,11 +53,6 @@ use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
  * @property Carbon created_at
  * @property Carbon updated_at
  *
- * relations
- * @property-read \App\Modules\Sale\Cart\Cart[]|\Illuminate\Database\Eloquent\Collection carts
- * @property-read \App\Modules\Gamification\Models\Coin[]|\Illuminate\Database\Eloquent\Collection coins
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Modules\Enrollment\Enrollment[] $enrollments
- *
  * accessor
  * @property-read array permissions
  * @property-read int total_spent
@@ -82,7 +74,7 @@ class User extends Authenticatable
     protected $casts = [
         'user_answer' => UserAnswers::class,
         'permissions' => 'array',
-     ];
+    ];
 
     protected static function newFactory()
     {
@@ -191,9 +183,14 @@ class User extends Authenticatable
     }
 
     /*Methods*/
-    public function can($abilities, $arguments = [])
+    public function regeneratePermissions()
     {
-        return in_array($abilities, $this->permissions);
+
+    }
+
+    public function hasAccess(string $permission, string $module)
+    {
+        return has_access($permission, $module);
     }
 
     public function isAManager(): bool

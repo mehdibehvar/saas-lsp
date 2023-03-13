@@ -185,6 +185,32 @@
                 }
             }
         },
+        "/api/v1/lms/product/search": {
+            "get": {
+                "summary": "Search products",
+                "operationId": "f639d1d02e3791e08afa234392edf551",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "",
+                                            "data": []
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/v1/lms/product/{product:id}/chapters": {
             "get": {
                 "summary": "Get product's chapters",
@@ -567,6 +593,32 @@
                                             "success": true,
                                             "message": "با موفقیت انجام شد",
                                             "data": ""
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product/super-types": {
+            "get": {
+                "summary": "Get product super types",
+                "operationId": "ebacf28d5cca6bcefc69f15b5460fb57",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "",
+                                            "data": []
                                         }
                                     }
                                 }
