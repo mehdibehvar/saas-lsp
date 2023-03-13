@@ -33,7 +33,7 @@ class CareerPath extends Model
 
     public function products(): HasManyThrough
     {
-        return $this->HasManyThrough(Product::class, CareerPathItem::class, 'career_path_id', 'id', 'id', 'product_id');
+        return $this->HasManyThrough(Product::class, CareerPathItem::class, 'career_path_id', 'id', 'id', 'item_id');
     }
 
     public function user(): BelongsTo

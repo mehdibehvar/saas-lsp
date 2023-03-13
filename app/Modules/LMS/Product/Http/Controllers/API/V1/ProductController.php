@@ -33,13 +33,13 @@ class ProductController extends Controller
      *     path="/api/v1/lms/product/search",
      *     summary="Search products",
      *     @OA\Property(
-     * 		    property="s",
-     * 		    type="string"
-     * 	    ),
+     *            property="s",
+     *            type="string"
+     *        ),
      *     @OA\Property(
-     * 		    property="supertype",
-     * 		    type="string"
-     * 	    ),
+     *            property="supertype",
+     *            type="string"
+     *        ),
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -541,7 +541,7 @@ class ProductController extends Controller
     public function superTypes(Request $request)
     {
         try {
-            $productSuperTypeSetting = json_decode(Setting::where('key', 'product_product_lms_product_supertype')->first()->options ?? '', true) ?? [];
+            $productSuperTypeSetting = json_decode(str_replace('\r', '', Setting::where('key', 'product_product_lms_product_supertype')->first()->options ?? ''), true) ?? [];
 
             return JsonResponse::success('', $productSuperTypeSetting);
         } catch (\Exception $exception) {

@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\Platform\Entities\Setting;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Product\Entities\CareerPath;
@@ -134,7 +135,15 @@ class CareerPathController extends Controller
      */
     public function showItems(Request $request, CareerPath $careerPath)
     {
-        $items = $careerPath->careerPathItems()->get(['id', 'career_path_id', 'item_type', 'item_id', 'ord', 'created_at'])->toArray();
+        $productSuperTypeSetting = json_decode(str_replace('\r', '', Setting::where('key', 'product_product_lms_product_supertype')->first()->options ?? ''), true) ?? [];
+
+        $items = [];
+        foreach ($productSuperTypeSetting as $supertypeEn => $supertypePersian) {
+            $items[$supertypeEn] = $careerPath->careerPathItems()
+                ->join('lms_products', 'lms_career_path_items.item_id', '=', 'lms_products.id')
+                ->where('lms_product_supertype', $supertypeEn)
+                ->get(['lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at'])->toArray();
+        }
 
         return JsonResponse::success('', $items);
     }
