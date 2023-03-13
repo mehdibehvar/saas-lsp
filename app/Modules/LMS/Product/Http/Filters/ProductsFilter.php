@@ -26,7 +26,7 @@ class ProductsFilter extends EntityFilter
 
     public function applyRequestFilters(Request $request): self
     {
-        $filters = ['teacher_id' => ['=', 'teacher_id'], 'category' => ['=', 'category_id'], 'price_min' => ['>=', 'price'], 'price_max' => ['<=', 'price'], 'status' => ['=', 'status']];
+        $filters = ['category' => ['=', 'category_id'], 'price_min' => ['>=', 'price'], 'price_max' => ['<=', 'price'], 'status' => ['=', 'status']];
 
         foreach ($filters as $query_param => [$operator, $product_field]) {
             if ($request->query->has($query_param)) {

@@ -27,19 +27,20 @@ class UpdateUserPermissions
      */
     public function handle($event)
     {
+        //TODO:
         $user = UserService::find($event->userId);
-        $userPermissions = $user->permissions;
+        $userPermissions = $user->permissions ?? [];
         $rolesIds = $event->rolesIds;
         $roles = Role::findMany($rolesIds);
 
         $permissions = [];
         foreach ($roles as $role) {
             foreach ($role->permissions as $permission) {
-                if (isset($userPermissions[$role->id]) and $userPermissions[$role->id][0] == $role->module_id and $userPermissions[$role->id][1] == $permission) {
+                $moduleName = strtolower(explode('_', $role->name_en)[0]);
+                if (in_array("$moduleName:$permission", $userPermissions)) {
                     continue;
-                } else {
-                    $permissions[$role->id] = [strtolower(explode('_', $role->name_en)[0]), $permission];
                 }
+                $permissions = ["$moduleName:$permission"];
             }
         }
 

@@ -5,6 +5,212 @@
         "version": "1.0"
     },
     "paths": {
+        "/api/v1/lms/career-path/save-info": {
+            "post": {
+                "summary": "Adds or update a product",
+                "operationId": "05f657d0d527aee1acd2e8fc9111513b",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "career_path_id": {
+                                        "type": "integer"
+                                    },
+                                    "name_fa": {
+                                        "type": "string"
+                                    },
+                                    "name_en": {
+                                        "type": "string"
+                                    },
+                                    "slug": {
+                                        "type": "string"
+                                    },
+                                    "days_to_complete": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "career_path_id": "2(it's nullable)",
+                                    "name_fa": "تست",
+                                    "name_en": "test",
+                                    "slug": "test-1",
+                                    "days_to_complete": 2
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "ایجاد شد",
+                                            "data": ""
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/career-path/{careerPath:id}": {
+            "get": {
+                "summary": "Show career path detail",
+                "operationId": "225a485266a53f72053c2ba36f3e7131",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "",
+                                            "data": {
+                                                "slug": "",
+                                                "name_fa": "",
+                                                "name_en": "",
+                                                "description": "",
+                                                "notes": "",
+                                                "days_to_complete": 1,
+                                                "meta": "{}",
+                                                "created_by": 1
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/career-path/{careerPath:id}/add-product": {
+            "post": {
+                "summary": "Add a product to career path",
+                "operationId": "eb88f0e6471f0a4f87a34a0d4c8a75d7",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "product_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "product_id": "1"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "اضافه شد",
+                                            "data": ""
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/career-path/{careerPath:id}/remove-product": {
+            "delete": {
+                "summary": "Remove a product to career path",
+                "operationId": "e4772b1232290d546d9302146c643cb4",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "product_id": {
+                                        "type": "integer"
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "product_id": "1"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "حذف شد",
+                                            "data": ""
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product/search": {
+            "get": {
+                "summary": "Search products",
+                "operationId": "f639d1d02e3791e08afa234392edf551",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "",
+                                            "data": []
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/v1/lms/product/{product:id}/chapters": {
             "get": {
                 "summary": "Get product's chapters",
@@ -387,6 +593,32 @@
                                             "success": true,
                                             "message": "با موفقیت انجام شد",
                                             "data": ""
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/lms/product/super-types": {
+            "get": {
+                "summary": "Get product super types",
+                "operationId": "ebacf28d5cca6bcefc69f15b5460fb57",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "",
+                                            "data": []
                                         }
                                     }
                                 }

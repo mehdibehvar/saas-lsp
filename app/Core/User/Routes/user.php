@@ -5,7 +5,7 @@ use App\Core\User\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('test', function () {
-    dd(has_access('access', 'publish'));
+    dd(user_can('publish', 'access'));
 });
 
 Route::prefix('app/core/user')->group(function () {

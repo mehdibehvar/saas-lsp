@@ -5,7 +5,7 @@ namespace App\Core\Access\Events;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class UserAccessUpdated
+class UserPositionUpdated
 {
     use SerializesModels, Dispatchable;
 

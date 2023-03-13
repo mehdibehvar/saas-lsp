@@ -24,10 +24,31 @@ use App\Modules\LMS\Product\Validators\Product\UpdateOrdersValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Mentor;
 
 class ProductController extends Controller
 {
+
+    /**
+     * @OA\Get(
+     *     path="/api/v1/lms/product/search",
+     *     summary="Search products",
+     *     @OA\Property(
+     * 		    property="s",
+     * 		    type="string"
+     * 	    ),
+     *     @OA\Property(
+     * 		    property="supertype",
+     * 		    type="string"
+     * 	    ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {}}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function search(Request $request)
     {
         $productsFilter = new ProductsFilter();
@@ -504,6 +525,19 @@ class ProductController extends Controller
         }
     }
 
+    /**
+     * @OA\Get(
+     *     path="/api/v1/lms/product/super-types",
+     *     summary="Get product super types",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {}}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function superTypes(Request $request)
     {
         try {

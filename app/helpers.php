@@ -1,17 +1,18 @@
 <?php
 
 if (!function_exists('has_access')) {
-    function has_access(string $module, string $permission, \App\Core\User\Entities\User $user = null): bool
+    function has_access(string $permission, string $module, \App\Core\User\Entities\User $user = null): bool
     {
         if (!is_null($user)) {
-            $userPermissions = $user->permissions;
+            $userPermissions = $user->permissions ?? [];
         } else {
             $user = \App\Core\User\Facades\UserService::user();
-            $userPermissions = $user->permissions;
+            $userPermissions = $user->permissions ?? [];
         }
 
-        foreach ($userPermissions as $roleId => $moduleAndPermissions) {
-            if ($moduleAndPermissions[0] == strtolower($module) and $moduleAndPermissions[1] == $permission) {
+        foreach ($userPermissions as $modulePermission) {
+            [$moduleName, $permissionName] = explode(':', $modulePermission);
+            if ($moduleName == $module and $permissionName == $permission) {
                 return true;
             }
         }
