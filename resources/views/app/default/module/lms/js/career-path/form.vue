@@ -45,9 +45,6 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-12">
-                    <div class="ajax-response"></div>
-                </div>
             </div>
         </form>
     </section>
@@ -56,6 +53,7 @@
 <script>
 import Loading from 'vue-loading-overlay';
 import 'vue-loading-overlay/dist/vue-loading.css';
+import Number from "../../../survey/js/survey-editor/components/number.vue";
 
 export default {
     components: {
@@ -63,6 +61,7 @@ export default {
     },
     props: {
         actionForm: String,
+        careerPathId: Number,
     },
     data() {
         return {
@@ -75,15 +74,28 @@ export default {
             }
         }
     },
+    mounted() {
+        let self = this;
+        if (this.$props.actionForm === 'update') {
+            self.isLoading = true;
+            axios.get(`/api/v1/lms/career-path/${this.$props.careerPathId}/`).then(res => {
+                self.isLoading = false;
+                self.fields = res.data.data;
+            }, res => {
+                self.isLoading = false;
+                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+            });
+        }
+    },
     methods: {
         save() {
             let self = this;
             self.isLoading = true;
             // updating...
             if (this.$props.actionForm === 'update') {
-
+                self.fields.career_path_id = this.$props.careerPathId;
             }
-            // inserting...
+            // saving ...
             axios.post('/api/v1/lms/career-path/save-info', {...this.fields}).then((res) => {
                 toast.success(res.data.message)
                 self.isLoading = false;
