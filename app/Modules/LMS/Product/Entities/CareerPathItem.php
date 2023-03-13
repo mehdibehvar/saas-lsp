@@ -9,11 +9,11 @@ use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class CareerPathProduct extends Model
+class CareerPathItem extends Model
 {
     use SoftDeletes;
 
-    public $table = 'lms_career_path_products';
+    public $table = 'lms_career_path_items';
 
     protected $guarded = [];
 

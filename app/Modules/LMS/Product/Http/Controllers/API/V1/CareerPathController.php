@@ -7,6 +7,8 @@ use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Product\Entities\CareerPath;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Validators\CareerPath\AddItemCareerPathValidator;
+use App\Modules\LMS\Product\Validators\CareerPath\RemoveCareerPathValidator;
 use App\Modules\LMS\Product\Validators\CareerPath\SaveCareerPathValidator;
 use Illuminate\Http\Request;
 
@@ -118,14 +120,14 @@ class CareerPathController extends Controller
 
     /**
      * @OA\Post(
-     *     path="/api/v1/lms/career-path/{careerPath:id}/add-product",
-     *     summary="Add a product to career path",
+     *     path="/api/v1/lms/career-path/{careerPath:id}/add-item",
+     *     summary="Add an item to career path",
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
      *             @OA\Schema(
      *                 @OA\Property(
-     *                     property="product_id",
+     *                     property="item_id",
      *                     type="int"
      *                 ),
      *                 example={"product_id": "1"}
@@ -141,19 +143,22 @@ class CareerPathController extends Controller
      *     )
      * )
      */
-    public function addProduct(Request $request, CareerPath $careerPath)
+    public function addItem(Request $request, CareerPath $careerPath)
     {
-        if (!$request->has('product_id')) {
-            return JsonResponse::unprocessableEntity('آیدی محصول اجباری است');
+        $addItemCareerPathValidator = AddItemCareerPathValidator::fromRequest($request->all());
+        if ($addItemCareerPathValidator->hasErrors() or $addItemCareerPathValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity('', $addItemCareerPathValidator->errors());
         }
 
-        if (!Product::find($request->get('product_id'))) {
-            return JsonResponse::unprocessableEntity('محصول یافت نشد');
+        try {
+            $careerPath->careerPathItems()->create([
+                'item_type' => $addItemCareerPathValidator->get('item_type'),
+                'item_id' => $addItemCareerPathValidator->get('item_id'),
+                'ord' => $careerPath->careerPathItems()->latest()->first()?->ord + 1,
+            ]);
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
-
-        $careerPath->careerPaths()->create([
-            'product_id' => $request->get('product_id'),
-        ]);
 
         return JsonResponse::successfullyCreated('اضافه شد');
     }
@@ -183,13 +188,21 @@ class CareerPathController extends Controller
      *     )
      * )
      */
-    public function removeProduct(Request $request, CareerPath $careerPath)
+    public function removeItem(Request $request, CareerPath $careerPath)
     {
-        if (!$request->has('product_id')) {
-            return JsonResponse::unprocessableEntity('آیدی محصول اجباری است');
+        $removeCareerPathValidator = RemoveCareerPathValidator::fromRequest($request->all());
+        if ($removeCareerPathValidator->hasErrors() or $removeCareerPathValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity('', $removeCareerPathValidator->errors());
         }
 
-        $careerPath->careerPaths()->find($request->get('product_id'))->delete();
+        try {
+            $careerPath->careerPathItems()
+                ->where('item_type', $removeCareerPathValidator->get('item_type'))
+                ->where('item_id', $removeCareerPathValidator->get('item_id'))
+                ->delete();
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
 
         return JsonResponse::successfullyCreated('حذف شد');
     }

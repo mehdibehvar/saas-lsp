@@ -26,14 +26,14 @@ class CareerPath extends Model
     protected $guarded = [];
 
     /*Relations*/
-    public function careerPaths(): HasMany
+    public function careerPathItems(): HasMany
     {
-        return $this->hasMany(CareerPathProduct::class);
+        return $this->hasMany(CareerPathItem::class);
     }
 
     public function products(): HasManyThrough
     {
-        return $this->HasManyThrough(Product::class, CareerPathProduct::class, 'career_path_id', 'id', 'id', 'product_id');
+        return $this->HasManyThrough(Product::class, CareerPathItem::class, 'career_path_id', 'id', 'id', 'product_id');
     }
 
     public function user(): BelongsTo
@@ -46,7 +46,7 @@ class CareerPath extends Model
         return $this->belongsTo(BelongsTo::class);
     }
 
-    public function technicalProducts()
+/*    public function technicalProducts()
     {
         return $this->products->where('tsf', 't');
     }
@@ -59,10 +59,10 @@ class CareerPath extends Model
     public function functionalProducts()
     {
         return $this->products->where('tsf', 'f');
-    }
+    }*/
 
     /*Accessors*/
-    public function getFunctionalProductsCountAttribute()
+    /*public function getFunctionalProductsCountAttribute()
     {
         return $this->functionalProducts()->count();
     }
@@ -90,5 +90,5 @@ class CareerPath extends Model
     public function getSoftSkillProductsCountInPersianAttribute(): string
     {
         return Lang::toPersian($this->getSoftSkillProductsCountAttribute());
-    }
+    }*/
 }
