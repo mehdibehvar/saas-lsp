@@ -16,7 +16,7 @@ class FacultyFactory extends Factory
     public function definition()
     {
         return [
-            'user_id' => rand(0, User::all()->count()),
+            'user_id' => rand(1, User::all()->count()),
             'type' => Type::cases()[rand(0, (count(Type::cases()) - 1))],
             'level' => Level::cases()[rand(0, count(Level::cases()) - 1)],
             'status' => Status::cases()[rand(0, count(Status::cases()) - 1)],
