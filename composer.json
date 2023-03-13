@@ -17,7 +17,7 @@
         "james-heinrich/getid3": "^1.9",
         "laravel-notification-channels/telegram": "3.*",
         "laravel/framework": "^9.19",
-        "laravel/sanctum": "^3.0",
+        "laravel/sanctum": "^3.2",
         "laravel/socialite": "^5.5",
         "laravel/tinker": "^2.7",
         "nwidart/laravel-modules": "^9.0",

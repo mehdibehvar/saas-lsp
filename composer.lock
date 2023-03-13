@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8259ed20d283d4f8cb691b51b22f4277",
+    "content-hash": "672a0fbd46a8fa3412cacaeace77dab8",
     "packages": [
         {
             "name": "brick/math",
@@ -7382,16 +7382,16 @@
         },
         {
             "name": "imanghafoori/laravel-microscope",
-            "version": "v1.0.295",
+            "version": "v1.0.296",
             "source": {
                 "type": "git",
                 "url": "https://github.com/imanghafoori1/laravel-microscope.git",
-                "reference": "e7a27d43238bf53e703e1ffc99ab3b5aa0885964"
+                "reference": "6fba812662694b03e3275ccc080cb455f9742d1d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/imanghafoori1/laravel-microscope/zipball/e7a27d43238bf53e703e1ffc99ab3b5aa0885964",
-                "reference": "e7a27d43238bf53e703e1ffc99ab3b5aa0885964",
+                "url": "https://api.github.com/repos/imanghafoori1/laravel-microscope/zipball/6fba812662694b03e3275ccc080cb455f9742d1d",
+                "reference": "6fba812662694b03e3275ccc080cb455f9742d1d",
                 "shasum": ""
             },
             "require": {
@@ -7444,9 +7444,9 @@
             ],
             "support": {
                 "issues": "https://github.com/imanghafoori1/laravel-microscope/issues",
-                "source": "https://github.com/imanghafoori1/laravel-microscope/tree/v1.0.295"
+                "source": "https://github.com/imanghafoori1/laravel-microscope/tree/v1.0.296"
             },
-            "time": "2023-03-10T18:47:33+00:00"
+            "time": "2023-03-12T21:29:24+00:00"
         },
         {
             "name": "imanghafoori/php-abstract-filesystem",
