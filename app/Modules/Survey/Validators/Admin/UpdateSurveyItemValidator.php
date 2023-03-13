@@ -18,6 +18,7 @@ class UpdateSurveyItemValidator extends EntityValidator
             'video' => 'nullable|url',
             'type' => ['required', Rule::in($validSurveysTypes)],
             'validation_rules' => ['required', 'array'],
+            'ord' => 'nullable|integer',
             'payload' => 'required|array',
             'payload.cta_btn_text' => 'required|string|max:50',
         ];

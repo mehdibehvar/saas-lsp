@@ -5,12 +5,15 @@ namespace Database\Seeders;
 ini_set('memory_limit', '-1');
 
 use App\Core\Persona\Database\Seeders\PersonaTableSeeder;
+use App\Core\Platform\Database\Seeders\PlatformDatabaseSeeder;
 use App\Modules\Gamification\Gift\Database\Seeders\GiftTableSeeder;
 use App\Modules\Gamification\Badge\Database\Seeders\BadgeTableSeeder;
 use App\Modules\Gamification\Unit\Database\Seeders\UnitTableSeeder;
 use App\Core\Access\Database\Seeders\RoleTableSeeder;
 use App\Core\Term\Database\Seeders\TermTableSeeder;
 use App\Core\User\Database\Seeders\UserSeeder;
+use App\Modules\LMS\Faculty\Database\Seeders\FacultySeeder;
+use App\Modules\LMS\Product\Database\Seeders\ProductItemSeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductSeeder;
 use App\Modules\OKB\Database\Seeders\OKBDatabaseSeeder;
 use App\Modules\Support\Database\Seeders\SupportDatabaseSeeder;
@@ -24,6 +27,7 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         $this->call([
+            PlatformDatabaseSeeder::class,
             RoleTableSeeder::class,
             UserSeeder::class,
             PersonaTableSeeder::class,
@@ -31,12 +35,14 @@ class DatabaseSeeder extends Seeder
             OKBDatabaseSeeder::class,
             BPMDatabaseSeeder::class,
             CMSDatabaseSeeder::class,
-            ProductSeeder::class,
             OrganizationSeeder::class,
             UnitTableSeeder::class,
             BadgeTableSeeder::class,
             GiftTableSeeder::class,
             TermTableSeeder::class,
+            FacultySeeder::class,
+            ProductSeeder::class,
+            ProductItemSeeder::class,
         ]);
     }
 }

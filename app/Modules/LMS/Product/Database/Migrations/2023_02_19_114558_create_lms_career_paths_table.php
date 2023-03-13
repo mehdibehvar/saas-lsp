@@ -25,6 +25,7 @@ return new class extends Migration {
             $table->unsignedBigInteger('created_by');
             $table->foreign('created_by')->on('users')->references('id')->onDelete('cascade');
 
+            $table->softDeletes();
             $table->timestamps();
         });
     }

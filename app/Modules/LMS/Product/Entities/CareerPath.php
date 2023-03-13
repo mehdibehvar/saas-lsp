@@ -10,28 +10,30 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class CareerPath extends Model
 {
-    use EntityHasMetadataTrait;
+    use SoftDeletes;
 
     public $table = 'lms_career_paths';
 
+    protected $casts = [
+        'notes' => 'array',
+        'meta' => 'array',
+    ];
+
     protected $guarded = [];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Career path', 'مسیر شغلی');
-	}
-
     /*Relations*/
-    public function careerPaths(): HasMany
+    public function careerPathItems(): HasMany
     {
-        return $this->hasMany(CareerPathProduct::class);
+        return $this->hasMany(CareerPathItem::class);
     }
 
     public function products(): HasManyThrough
     {
-        return $this->HasManyThrough(Product::class, CareerPathProduct::class, 'career_path_id', 'id', 'id', 'product_id');
+        return $this->HasManyThrough(Product::class, CareerPathItem::class, 'career_path_id', 'id', 'id', 'item_id');
     }
 
     public function user(): BelongsTo
@@ -41,10 +43,10 @@ class CareerPath extends Model
 
     public function createdBy(): BelongsTo
     {
-        return $this->belongsTo(BelongsTo::class);
+        return $this->belongsTo(User::class, 'created_by', 'id');
     }
 
-    public function technicalProducts()
+/*    public function technicalProducts()
     {
         return $this->products->where('tsf', 't');
     }
@@ -57,10 +59,10 @@ class CareerPath extends Model
     public function functionalProducts()
     {
         return $this->products->where('tsf', 'f');
-    }
+    }*/
 
     /*Accessors*/
-    public function getFunctionalProductsCountAttribute()
+    /*public function getFunctionalProductsCountAttribute()
     {
         return $this->functionalProducts()->count();
     }
@@ -88,5 +90,5 @@ class CareerPath extends Model
     public function getSoftSkillProductsCountInPersianAttribute(): string
     {
         return Lang::toPersian($this->getSoftSkillProductsCountAttribute());
-    }
+    }*/
 }

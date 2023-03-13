@@ -4,6 +4,7 @@ namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
+use App\Core\Platform\Entities\Setting;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
@@ -15,6 +16,7 @@ use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ChaptersFilter;
+use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Validators\Product\AddChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\AddItemValidator;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
@@ -22,10 +24,44 @@ use App\Modules\LMS\Product\Validators\Product\UpdateOrdersValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Mentor;
 
 class ProductController extends Controller
 {
+
+    /**
+     * @OA\Get(
+     *     path="/api/v1/lms/product/search",
+     *     summary="Search products",
+     *     @OA\Property(
+     *            property="s",
+     *            type="string"
+     *        ),
+     *     @OA\Property(
+     *            property="supertype",
+     *            type="string"
+     *        ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {}}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function search(Request $request)
+    {
+        $productsFilter = new ProductsFilter();
+        $products = $productsFilter
+            ->applyRequestFilters($request)
+            ->search($request->get('s'))
+            ->superType($request->get('supertype'))
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return JsonResponse::success('', $products->toArray());
+    }
+
     public function list(Request $request)
     {
         $user = UserService::user();
@@ -369,7 +405,7 @@ class ProductController extends Controller
      *                     type="string"
      *                 ),
      *                 @OA\Property(
-     *                     property="tsf",
+     *                     property="lms_product_supertype",
      *                     type="string"
      *                 ),
      *                 @OA\Property(
@@ -452,7 +488,7 @@ class ProductController extends Controller
      *                     property="teachers",
      *                     type="string"
      *                 ),
-     *                 example={"type": "2", "title": "PHP Expert", "age_range": "all", "support_type": "forum", "tsf": "t", "slug": "php-expert", "starts_at": "2023-01-01", "sale_starts_at": "2023-02-02", "access_type": 1, "category_id": 1, "pre_reqs": {{}}, "tags": {{}}, "gift_products": {{}}, "estimated_time": 2133213, "price": 1000000, "banner_file": "file-url", "catalogue_file": "file-url", "status":1, "prepayment": 500000, "installment_count": 2, "demo_items": {{}}, "is_on_sale": "true", "interviewer_ids": {{}}, "requires_crm": true, "teachers": {{}}, }
+     *                 example={"type": "2", "title": "PHP Expert", "age_range": "all", "support_type": "forum", "lms_product_supertype": "technical", "slug": "php-expert", "starts_at": "2023-01-01", "sale_starts_at": "2023-02-02", "access_type": 1, "category_id": 1, "pre_reqs": {{}}, "tags": {{}}, "gift_products": {{}}, "estimated_time": 2133213, "price": 1000000, "banner_file": "file-url", "catalogue_file": "file-url", "status":1, "prepayment": 500000, "installment_count": 2, "demo_items": {{}}, "is_on_sale": "true", "interviewer_ids": {{}}, "requires_crm": true, "teachers": {{}}, }
      *             )
      *         )
      *     ),
@@ -489,6 +525,30 @@ class ProductController extends Controller
         }
     }
 
+    /**
+     * @OA\Get(
+     *     path="/api/v1/lms/product/super-types",
+     *     summary="Get product super types",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {}}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function superTypes(Request $request)
+    {
+        try {
+            $productSuperTypeSetting = json_decode(str_replace('\r', '', Setting::where('key', 'product_product_lms_product_supertype')->first()->options ?? ''), true) ?? [];
+
+            return JsonResponse::success('', $productSuperTypeSetting);
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+    }
+
     private function updateProduct(Request $request, UpdateProductDTO $productInfo)
     {
         $product = Product::find($request->get('product_id'));
@@ -507,7 +567,7 @@ class ProductController extends Controller
             'slug' => $productInfo->getSlug(),
             'age_range' => $productInfo->getAgeRange(),
             'support_type' => $productInfo->getSupportType(),
-            'tsf' => $productInfo->getTsf(),
+            'lms_product_supertype' => $productInfo->getLmsProductSupertype(),
             'starts_at' => $productInfo->getStartsAt(),
             'sale_starts_at' => $productInfo->getSaleStartsAt(),
             'access_type' => ProductAccessType::from($productInfo->getAccessType()),

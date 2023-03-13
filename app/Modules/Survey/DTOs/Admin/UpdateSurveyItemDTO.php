@@ -9,6 +9,7 @@ class UpdateSurveyItemDTO
     private ?string $description;
     private ?string $video;
     private ?float $score;
+    private ?int $ord;
     private ?array $validation_rules;
     private ?array $payload;
     private ?array $options;
@@ -21,6 +22,7 @@ class UpdateSurveyItemDTO
         $updateSurveyItemDTO->description = $data['description'] ?? null;
         $updateSurveyItemDTO->video = $data['video'] ?? null;
         $updateSurveyItemDTO->score = $data['score'] ?? 0;
+        $updateSurveyItemDTO->ord = $data['ord'] ?? null;
         $updateSurveyItemDTO->validation_rules = $data['validation_rules'] ?? null;
         $updateSurveyItemDTO->payload = $data['payload'] ?? null;
         $updateSurveyItemDTO->options = $data['options'] ?? null;
@@ -35,6 +37,7 @@ class UpdateSurveyItemDTO
             'description' => $this->getDescription(),
             'video' => $this->getVideo(),
             'score' => $this->getScore(),
+            'ord' => $this->getOrd(),
             'validation_rules' => $this->getValidationRules(),
             'payload' => $this->getPayload(),
             'options' => $this->getOptions(),
@@ -103,5 +106,13 @@ class UpdateSurveyItemDTO
     public function getOptions(): ?array
     {
         return $this->options;
+    }
+
+    /**
+     * @return int|null
+     */
+    public function getOrd(): ?int
+    {
+        return $this->ord;
     }
 }

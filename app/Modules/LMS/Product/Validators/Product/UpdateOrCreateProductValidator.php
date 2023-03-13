@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Product\Validators\Product;
 
 use App\Core\General\Contracts\EntityValidator;
+use App\Core\Platform\Entities\Setting;
 use Carbon\Carbon;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
@@ -18,7 +19,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'title' => 'required|string',
             'age_range' => 'required|in:all,kids,adult',
             'support_type' => 'required|in:no-support,forum,ticketing,ticketing-and-forum',
-            'tsf' => 'required|in:t,s,f',
+            'lms_product_supertype' => 'required|string',
             'slug' => 'required|string',
             'starts_at' => 'required|date',
             'sale_starts_at' => 'nullable|date',
@@ -66,6 +67,18 @@ class UpdateOrCreateProductValidator extends EntityValidator
 
         if (Carbon::parse($this->requestData['sale_starts_at'])->lt(Carbon::now())) {
             $this->setError('تاریخ شروع فروش باید جلو تر از تاریخ کنونی باشد');
+            return true;
+        }
+
+        $lmsProductSupertype = Setting::where('key', 'product_product_lms_product_supertype')->first();
+        if ($lmsProductSupertype) {
+            $options = json_decode(str_replace('\r', '', $lmsProductSupertype->options ?? ''), true);
+            if (!in_array($this->requestData['lms_product_supertype'], array_flip($options))) {
+                $this->setError('سوپر تایپ محصولات آموزشی انتخاب شده نادرست است');
+                return true;
+            }
+        }else{
+            $this->setError('سوپر تایپ محصولات آموزشی را از بخش تنطیمات فعال کنید');
             return true;
         }
 

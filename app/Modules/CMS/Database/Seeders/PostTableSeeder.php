@@ -11,7 +11,7 @@ class PostTableSeeder extends Seeder
 {
     public function run()
     {
-        foreach (range(1, rand(50, 150)) as $i) {
+        foreach (range(1, rand(10, 20)) as $i) {
             $post = Post::factory()
                 ->has(Comment::factory()->count(rand(1, 5)))
                 ->create();

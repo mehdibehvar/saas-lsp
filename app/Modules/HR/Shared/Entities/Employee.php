@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Modules\HR\Shared\Entities;
+
+use App\Core\Access\Entities\Role;
+use App\Core\General\Utilities\DateTime;
+use App\Core\General\Utilities\Lang;
+use App\Modules\HR\Shared\DTOs\EmployeeContractType;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Employee extends Model
+{
+    public $table = 'hr_employees';
+
+    protected $casts = [
+        'infos' => 'array',
+        'contract_type' => EmployeeContractType::class,
+    ];
+
+    protected $guarded = [];
+
+    public static function managers()
+    {
+        $roles = Role::where('name_en', 'like', "%manager%")->pluck('id')->toArray();
+
+        $positions = Position::whereNotNull('roles')->get();
+        $managerPositions = [];
+
+        foreach ($positions as $position) {
+            if (in_array($position->roles[0], $roles)) {
+                $managerPositions[] = $position->id;
+            }
+        }
+
+        return self::whereIn('position_id', $managerPositions)->get();
+    }
+
+    public function position(): BelongsTo
+    {
+        return $this->belongsTo(Position::class);
+    }
+
+    public function getCreatedAtInPersianAttribute(): string
+    {
+        return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
+    }
+
+    public function getSalaryInPersianAttribute(): string
+    {
+        return Lang::toPersianPrice($this->attributes['salary']);
+    }
+
+    public function getMobileAttribute(): string
+    {
+        return isset($this->getInfos()['mobile']) ? $this->getInfos()['mobile'] : '';
+    }
+
+    public function getMobileInPersianAttribute(): string
+    {
+        return Lang::toPersian($this->getMobileAttribute());
+    }
+
+    public function getGenderAttribute(): string
+    {
+        return $this->getInfos()['gender'] ?? '';
+    }
+
+    private function getInfos(): array
+    {
+        return json_decode($this->attributes['infos'] ?? '', true) ?? [];
+    }
+}

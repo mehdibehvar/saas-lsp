@@ -1,5 +1,26 @@
 <?php
 
+if (!function_exists('has_access')) {
+    function has_access(string $permission, string $module, \App\Core\User\Entities\User $user = null): bool
+    {
+        if (!is_null($user)) {
+            $userPermissions = $user->permissions ?? [];
+        } else {
+            $user = \App\Core\User\Facades\UserService::user();
+            $userPermissions = $user->permissions ?? [];
+        }
+
+        foreach ($userPermissions as $modulePermission) {
+            [$moduleName, $permissionName] = explode(':', $modulePermission);
+            if ($moduleName == $module and $permissionName == $permission) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
 if (!function_exists('to_persian')) {
     function to_persian(string $number)
     {
@@ -684,7 +705,7 @@ if (!function_exists('routes')) {
             ],
             "پرسشنامه" => [
                 ["icon" => "si-comment-text-r", "title" => "پرسشنامه‌ها", "url" => route('survey.list')],
-                ["icon" => "si-comment-2-text-r", "title" => "پاسخنامه‌ها", "url" => route('survey.answers.list')],
+                ["icon" => "si-comment-2-text-r", "title" => "پاسخنامه‌ها", "url" => route('survey.answer.list')],
                 ["icon" => "si-box-r", "title" => "کاندیدا‌ها", "url" => route('survey.candidate.list')],
             ],
             "پلتفرم" => [

@@ -13,6 +13,7 @@ use App\Modules\Survey\Enums\SurveyItemType;
 use App\Modules\Survey\Enums\SurveyStatus;
 use App\Modules\Survey\Enums\SurveyType;
 use App\Modules\Survey\Http\Resources\Front\SurveyResource;
+use App\Modules\Survey\Jobs\QuizCorrection;
 use App\Modules\Survey\Jobs\SmartFormCorrection;
 use App\Modules\Survey\Validators\Front\CreateSurveyAnswersheetValidator;
 use App\Modules\Survey\Validators\Front\UpdateSurveyAnswersheetValidator;
@@ -40,8 +41,10 @@ class SurveyController extends Controller
         $answersheetItem = SurveyAnswersheet::find($answersheetValidator->get('answersheet_id'));
         $answersheetItem->update($updateAnswersheetDTO->getUpdateData());
 
-        if ($survey->type == SurveyType::SmartForm->value) {
+        if ($survey->is_smart_form) {
             SmartFormCorrection::dispatch($survey, $answersheetItem);
+        } else if ($survey->is_quiz) {
+            QuizCorrection::dispatch($survey, $answersheetItem);
         }
         return JsonResponse::success('پرسشنامه با موفقیت ذخیره شد', []);
     }

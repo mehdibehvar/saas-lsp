@@ -52,12 +52,12 @@
 
                                 <div class="col-xl-6">
                                     <div class="input-group">
-                                        <label>tfs</label>
-                                        <select name="tsf" id="">
+                                        <label>سوپر تایپ محصولات آموزشی </label>
+                                        <select name="lms_product_suportype" id="">
                                             <option value="">انتخاب کنید ...</option>
-                                            <option value="t">t</option>
-                                            <option value="s">s</option>
-                                            <option value="f">f</option>
+                                            @foreach($productSuperTypeSetting as $name => $setting)
+                                                <option value="{{ $name }}">{{ $setting }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>
