@@ -7,6 +7,7 @@ use App\Core\General\Services\Darbaan\DarbaanService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\Ip;
+use App\Core\Platform\Entities\Setting;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
@@ -46,26 +47,16 @@ class ProductController extends Controller
         return WebResponse::appView('module.lms.product.forms.payment-plans', compact('product'));
     }
 
-    public function add(Request $request)
+    public function addOrEdit(Request $request, Product $product)
     {
         $productTypes = ProductType::persianList();
         $accessTypes = ProductAccessType::persianList();
         $productStatuses = ProductStatus::persianList();
         $ageRange = ProductAgeRange::persianList();
         $supportType = ProductSupportType::persianList();
+        $productSuperTypeSetting = json_decode(Setting::where('key', 'product_product_lms_product_supertype')->first()->options ?? '', true) ?? [];
 
-        return WebResponse::appView('module.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType'));
-    }
-
-    public function edit(Request $request, Product $product)
-    {
-        $productTypes = ProductType::persianList();
-        $accessTypes = ProductAccessType::persianList();
-        $productStatuses = ProductStatus::persianList();
-        $ageRange = ProductAgeRange::persianList();
-        $supportType = ProductSupportType::persianList();
-
-        return WebResponse::appView('module.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product'));
+        return WebResponse::appView('module.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting'));
     }
 
     public function importChapters(Request $request, Product $product)

@@ -20,6 +20,24 @@
                                 <input type="text" name="title" v-model="fields.title">
                             </div>
                         </div>
+                        <div class="col-6">
+                            <div class="input-group">
+                                <label>نوع</label>
+                                <select class="select-js-add-voice">
+                                    <option>محصول</option>
+                                    <option>دوره</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="input-group">
+                                <label>انتخاب محصول</label>
+                                <select class="select-js-add-voice">
+                                    <option>محصول</option>
+                                    <option>دوره</option>
+                                </select>
+                            </div>
+                        </div>
                         <div class="col-12">
                             <div class="input-group">
                                 <label>لینک ویدیو معرفی</label>
@@ -34,13 +52,9 @@
                                 <div class="line-separator">
                                     <div class="ms-2"><i class="si-mic-r fs-29 position-relative top-pos-4"></i></div>
                                     توصیه‌های صوتی
-                                    <a class="btn-success sm me-auto"
-                                       @click="hideAddVoice = !hideAddVoice">
-                                        <i class="si-plus-r"></i> افزودن
-                                    </a>
                                 </div>
                             </div>
-                            <div class="col-12 mx-0 form-add-voice" :class="{'d-none':hideAddVoice}">
+                            <div class="col-12 mx-0 form-add-voice">
                                 <div class="list-row-simple mx-0 row">
                                     <div class="col-lg-6 pe-0">
                                         <div class="input-group">
@@ -60,7 +74,7 @@
                                     </div>
                                     <div class="col-lg-2 ps-0">
                                         <a @click="addCustomVoice()" class="w-100 btn-success">
-                                            ذخیره
+                                            افزودن
                                         </a>
                                     </div>
                                 </div>
@@ -132,10 +146,10 @@ export default {
             this.isLoading = true;
             // updating...
             if (this.$props.actionForm === 'update' && this.$props.candidate) {
-                axios.post(`/survey/candidate/${this.fields.id}/update`, {...this.fields}).then((res) => {
+                axios.post(`/app/survey/candidate/${this.fields.id}/update`, {...this.fields}).then((res) => {
                     // toast.success(res.data.message)
                     this.isLoading = false;
-                    window.location.href = '/survey/candidate/list'
+                    window.location.href = '/app/survey/candidate/list'
                 }).catch((res) => {
                     //this._handleValidationErrors(res);
                     // toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
@@ -145,10 +159,10 @@ export default {
                 return;
             }
             // inserting...
-            axios.post('/survey/candidate/create', {...this.fields}).then((res) => {
+            axios.post('/app/survey/candidate/create', {...this.fields}).then((res) => {
                 //toast.success(res.data.message)
                 this.isLoading = false;
-                window.location.href = '/survey/candidate/list'
+                window.location.href = '/app/survey/candidate/list'
             }).catch((res) => {
                 //this._handleValidationErrors(res);
                 //toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))

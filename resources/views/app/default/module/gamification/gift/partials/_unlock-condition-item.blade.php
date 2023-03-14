@@ -7,7 +7,7 @@
             </div>
         </div>
         <div
-            class="list-col lg">{{ \App\Core\Event\Utilities\BusinessEventUtil::getCommentUserIdColumn($unlockCondition->event, $unlockCondition->user_id_column) }}</div>
+            class="list-col lg">{{ \App\Core\Platform\Event\Utilities\BusinessEventUtil::getCommentUserIdColumn($unlockCondition->event, $unlockCondition->user_id_column) }}</div>
         <div class="list-col">{{ $unlockCondition->title }}</div>
         <div class="list-col sm">{{ $unlockCondition->priority }}</div>
         <div class="d-flex align-items-center">

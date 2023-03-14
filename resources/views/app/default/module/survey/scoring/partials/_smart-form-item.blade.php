@@ -10,6 +10,7 @@
     </div>
     <div class="footer footedit" style="display: none;">
         <form method="post" action="{{route('survey.scoring.update',$survey->id)}}" novalidate
+              data-jsc="ajax-form" data-after-success="reset"
               class="card-inline table-responsive-all pt-0">
             @csrf
             <table class="bordered hoverless hover-focuss header-nowrap-fix text-center bg-white">

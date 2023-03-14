@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Modules\LMS\Product\Database\Factories\ProductFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -59,7 +61,7 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
  */
 class Product extends Model
 {
-    use EntityHasMetadataTrait;
+    use HasFactory;
 
     public $table = 'lms_products';
 
@@ -74,11 +76,12 @@ class Product extends Model
         'faculty' => 'array'
     ];
     protected $dates = ['starts_at', 'sale_starts_at'];
-    protected $guarded = ['id'];
+    protected $guarded = [];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Product', 'محصول');
-	}
+    protected static function newFactory()
+    {
+        return ProductFactory::new();
+    }
 
     public static function new(UpdateProductDTO $productDTO): Product
     {
@@ -93,7 +96,7 @@ class Product extends Model
             'slug' => $productDTO->getSlug(),
             'age_range' => $productDTO->getAgeRange(),
             'support_type' => $productDTO->getSupportType(),
-            'tsf' => $productDTO->getTsf(),
+            'lms_product_supertype' => $productDTO->getLmsProductSupertype(),
             'starts_at' => $productDTO->getStartsAt(),
             'sale_starts_at' => $productDTO->getSaleStartsAt(),
             'access_type' => ProductAccessType::from($productDTO->getAccessType()),
@@ -103,11 +106,11 @@ class Product extends Model
             'gift_products' => $productDTO->getGiftProducts(),
             'estimated_time' => $productDTO->getEstimatedTime(),
             'price' => $productDTO->getPrice(),
-            'banner_file' => $productDTO->getBannerFile(),
-            'catalogue_file' => $productDTO->getCatalogueFile(),
+            'banner_url' => $productDTO->getBannerFile(),
+            'catalogue_url' => $productDTO->getCatalogueFile(),
             'status' => ProductStatus::from($productDTO->getStatus()),
-            'prepayment' => $productDTO->getPrepayment(),
-            'installment_count' => $productDTO->getInstallmentCount(),
+//            'prepayment' => $productDTO->getPrepayment(),
+//            'installment_count' => $productDTO->getInstallmentCount(),
             'demo_items' => $productDTO->getDemoItems(),
             'creator_id' => UserService::userId(),
             'is_on_sale' => $productDTO->getIsOnSale(),

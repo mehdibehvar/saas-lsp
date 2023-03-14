@@ -2,9 +2,8 @@
 
 namespace App\Core\User\Entities;
 
-use Mentor;
-use Product;
-use Enrollment;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Laravel\Sanctum\HasApiTokens;
@@ -12,7 +11,6 @@ use App\Core\Access\Entities\Role;
 use App\Core\General\Utilities\Lang;
 use Illuminate\Support\Facades\Hash;
 use App\Modules\LMS\QC\Entities\Note;
-use App\Modules\User\Enums\FunnelStatus;
 use App\Core\Notification\Traits\Notifiable;
 use App\Core\User\Entities\Casts\UserAnswers;
 use App\Core\User\Database\Factories\UserFactory;
@@ -55,11 +53,6 @@ use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
  * @property Carbon created_at
  * @property Carbon updated_at
  *
- * relations
- * @property-read \App\Modules\Sale\Cart\Cart[]|\Illuminate\Database\Eloquent\Collection carts
- * @property-read \App\Modules\Gamification\Models\Coin[]|\Illuminate\Database\Eloquent\Collection coins
- * @property-read \Illuminate\Database\Eloquent\Collection|\App\Modules\Enrollment\Enrollment[] $enrollments
- *
  * accessor
  * @property-read array permissions
  * @property-read int total_spent
@@ -69,7 +62,6 @@ use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 class User extends Authenticatable
 {
     use HasFactory, HasApiTokens, Notifiable;
-    use EntityHasMetadataTrait;
 
     public const SYSTEM_ID = 7;
     public $timestamps = false;
@@ -81,11 +73,8 @@ class User extends Authenticatable
 
     protected $casts = [
         'user_answer' => UserAnswers::class,
+        'permissions' => 'array',
     ];
-
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('User', 'کاربر');
-	}
 
     protected static function newFactory()
     {
@@ -170,7 +159,7 @@ class User extends Authenticatable
 
     public function enrollments()
     {
-        return $this->hasMany(Enrollment::class, 'user_id', 'id');
+        return $this->hasMany(Subscription::class, 'user_id', 'id');
     }
 
     public function notes()
@@ -194,9 +183,14 @@ class User extends Authenticatable
     }
 
     /*Methods*/
-    public function can($abilities, $arguments = [])
+    public function regeneratePermissions()
     {
-        return in_array($abilities, $this->permissions);
+
+    }
+
+    public function hasAccess(string $permission, string $module)
+    {
+        return has_access($permission, $module);
     }
 
     public function isAManager(): bool
@@ -229,7 +223,7 @@ class User extends Authenticatable
     public function hasRole(string|array $role, $operator = 'or'): bool
     {
         if ($operator == 'or') {
-            foreach ((array) $role as $roleItem) {
+            foreach ((array)$role as $roleItem) {
                 if (in_array($roleItem, $this->roles)) {
                     return true;
                 }
@@ -238,8 +232,8 @@ class User extends Authenticatable
             return false;
         }
 
-        foreach ((array) $role as $roleItem) {
-            if (! in_array($roleItem, $this->roles)) {
+        foreach ((array)$role as $roleItem) {
+            if (!in_array($roleItem, $this->roles)) {
                 return false;
             }
         }
@@ -381,7 +375,7 @@ class User extends Authenticatable
         return implode(', ', $this->getRolesAttribute());
     }
 
-    public function getPermissionsAttribute(): array
+    /*public function getPermissionsAttribute(): array
     {
         $roles = $this->roles;
 
@@ -390,7 +384,7 @@ class User extends Authenticatable
             $permissions += Role::where('name', $role)->first()->permissions;
         }
         return $permissions;
-    }
+    }*/
 
     public function getCreatedAtInPersianAttribute(): string
     {

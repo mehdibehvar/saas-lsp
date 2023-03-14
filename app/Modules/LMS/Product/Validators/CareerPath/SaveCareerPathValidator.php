@@ -14,7 +14,6 @@ class SaveCareerPathValidator extends EntityValidator
             'name_en' => 'required|string|min:3',
             'slug' => 'required|string|unique:lms_career_paths,slug',
             'days_to_complete' => 'required|numeric',
-            'is_template' => 'nullable|in:on'
         ];
     }
 }

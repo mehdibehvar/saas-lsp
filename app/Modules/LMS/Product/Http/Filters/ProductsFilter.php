@@ -11,6 +11,7 @@ class ProductsFilter extends EntityFilter
     public function __construct()
     {
         $this->query = Product::query();
+        $this->query->with('items');
     }
 
     public function search(?string $keyword): self
@@ -26,13 +27,24 @@ class ProductsFilter extends EntityFilter
 
     public function applyRequestFilters(Request $request): self
     {
-        $filters = ['teacher_id' => ['=', 'teacher_id'], 'category' => ['=', 'category_id'], 'price_min' => ['>=', 'price'], 'price_max' => ['<=', 'price'], 'status' => ['=', 'status']];
+        $filters = ['category' => ['=', 'category_id'], 'price_min' => ['>=', 'price'], 'price_max' => ['<=', 'price'], 'status' => ['=', 'status']];
 
         foreach ($filters as $query_param => [$operator, $product_field]) {
             if ($request->query->has($query_param)) {
                 $this->query->where($product_field, $operator, $request->query->get($query_param));
             }
         }
+
+        return $this;
+    }
+
+    public function superType(?string $supertype = null): self
+    {
+        if (is_null($supertype) or empty($supertype)) {
+            return $this;
+        }
+
+        $this->query->where('lms_product_supertype', 'like', "%$supertype%");
 
         return $this;
     }

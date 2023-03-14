@@ -1,5 +1,26 @@
 <?php
 
+if (!function_exists('has_access')) {
+    function has_access(string $permission, string $module, \App\Core\User\Entities\User $user = null): bool
+    {
+        if (!is_null($user)) {
+            $userPermissions = $user->permissions ?? [];
+        } else {
+            $user = \App\Core\User\Facades\UserService::user();
+            $userPermissions = $user->permissions ?? [];
+        }
+
+        foreach ($userPermissions as $modulePermission) {
+            [$moduleName, $permissionName] = explode(':', $modulePermission);
+            if ($moduleName == $module and $permissionName == $permission) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+
 if (!function_exists('to_persian')) {
     function to_persian(string $number)
     {
@@ -583,7 +604,6 @@ if (!function_exists('routes')) {
                 ["icon" => "si-share-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category'])],
                 ["icon" => "si-tag-2-r", "title" => "برچسب ها", "url" => route('core.term.list', ['type' => 'tag'])],
                 ["icon" => "si-folder-r", "title" => "فایل منیجر", "url" => route('core.file.manager.list')],
-                ["icon" => "si-fire-r", "title" => "رویدادها", "url" => route('core.event.list')],
                 ["icon" => "si-webcam-r", "title" => "جلسات", "url" => route('core.meet.list')],
                 ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core.persona.list')],
                 ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => route('core.action.log.list')],
@@ -660,12 +680,12 @@ if (!function_exists('routes')) {
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => '#'],
             ],
             "منابع انسانی" => [
-                ["icon" => "si-share-r", "title" => "چارت سازمانی", "url" => route('hr.organizational.chart.list')],
                 ["icon" => "si-user-r", "title" => "کارکنان", "url" => route('hr.employees.list')],
+                ["icon" => "si-briefcase-r", "title" => "عناوین شغلی", "url" => route('hr.position.list')],
+                ["icon" => "si-share-r", "title" => "چارت سازمانی", "url" => route('hr.organizational.chart.list')],
                 ["icon" => "si-box-r", "title" => "تیم‌ها", "url" => route('hr.team.list')],
-                ["icon" => "si-briefcase-r", "title" => "پوزیشن‌های شغلی", "url" => route('hr.position.list')],
                 ["icon" => "si-award-r", "title" => "شایستگی‌ها", "url" => route('hr.competency.list')],
-                ["icon" => "", "title" => "پایگاه استخدامی", "url" => route('hr-recruitment-list')],
+                ["icon" => "", "title" => "پایگاه جذب", "url" => route('hr-recruitment-list')],
                 ["icon" => "", "title" => "سیبا", "url" => route('hr-siba-list')],
                 ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('hr-reports')],
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'hr'])],
@@ -685,7 +705,7 @@ if (!function_exists('routes')) {
             ],
             "پرسشنامه" => [
                 ["icon" => "si-comment-text-r", "title" => "پرسشنامه‌ها", "url" => route('survey.list')],
-                ["icon" => "si-comment-2-text-r", "title" => "پاسخنامه‌ها", "url" => route('survey.answers.list')],
+                ["icon" => "si-comment-2-text-r", "title" => "پاسخنامه‌ها", "url" => route('survey.answer.list')],
                 ["icon" => "si-box-r", "title" => "کاندیدا‌ها", "url" => route('survey.candidate.list')],
             ],
             "پلتفرم" => [
@@ -693,6 +713,7 @@ if (!function_exists('routes')) {
                 ["icon" => "si-box-r", "title" => "مدیریت ماژول‌ها", "url" => route('platform.module.management')],
                 ["icon" => "si-brush-r", "title" => "تنظیمات ظاهری", "url" => route('platform.appearance')],
                 ["icon" => "si-chart-column-r", "title" => "مانیتورینگ", "url" => route('platform.monitoring.management')],
+                ["icon" => "si-fire-r", "title" => "رویدادها", "url" => route('platform.event.list')],
             ],
         ];
     }

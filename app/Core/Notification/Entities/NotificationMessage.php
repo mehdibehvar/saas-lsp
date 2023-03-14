@@ -2,8 +2,8 @@
 
 namespace App\Core\Notification\Entities;
 
-use App\Core\Event\Entities\Event;
-use App\Core\Event\Traits\HasEvent;
+use App\Core\Platform\Event\Entities\Event;
+use App\Core\Platform\Event\Traits\HasEvent;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;

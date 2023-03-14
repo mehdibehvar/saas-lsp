@@ -2,7 +2,7 @@
 
 namespace App\Modules\Gamification\Badge\Listeners;
 
-use App\Core\Event\Utilities\BusinessEventUtil;
+use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Badge\Entities\Badge;
 use App\Modules\Gamification\Unit\Entities\Unit;

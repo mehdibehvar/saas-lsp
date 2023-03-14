@@ -2,7 +2,7 @@
 
 namespace App\Core\Notification\Listeners;
 
-use App\Core\Event\Utilities\BusinessEventUtil;
+use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Notification\Entities\NotificationMessage;
 use App\Core\Notification\Notifications\BusinessEventNotification;
