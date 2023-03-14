@@ -22,7 +22,7 @@
                     <form action="{{ route('platform.module.management') }}" method="get" class="row">
                         <div class="col-lg-2">
                             <select name="type">
-                                <option value="">همه</option>
+                                <option value="">همه ({{ $platformCounts->sum() }} عدد)</option>
                                 @foreach($platformTypes as $type)
                                     <option value="{{$type->value}}"
                                             @if(request()->get('type') == $type->value) selected="selected" @endif>{{ $type->toPersian() . " ({$platformCounts[$type->value]} عدد)"}}</option>
@@ -40,7 +40,7 @@
                     <form action="{{ route('platform.module.management') }}" method="get" class="row">
                         <div class="col-lg-2">
                             <select name="type">
-                                <option value="">همه</option>
+                                <option value="">همه ({{ $platformCounts->sum() }} عدد)</option>
                                 @foreach($platformTypes as $type)
                                     <option value="{{$type->value}}"
                                             @if(request()->get('type') == $type->value) selected="selected" @endif>{{ $type->toPersian() . " ({$platformCounts[$type->value]} عدد)"}}</option>
