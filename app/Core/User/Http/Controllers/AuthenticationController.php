@@ -39,6 +39,9 @@ class AuthenticationController extends Controller
     public function loginForm(Request $request)
     {
 //        UserService::loginUsingId(User::first()->id);
+        if (config('user.authentication_method') == AuthType::PasswordBased->value) {
+            return WebResponse::appView('pages.auth.login-password');
+        }
         return WebResponse::appView('pages.auth.login');
     }
 

@@ -116,13 +116,14 @@ class Authenticator
         return $this;
     }
 
-    public function checkEmailVerified(): self
+    public function checkEmailVerified(): bool
     {
-        if (!$this->user->emailVerified()) {
-            throw UserApplicationException::emailIsNotVerified();
-        }
+        return $this->user->emailVerified();
+    }
 
-        return $this;
+    public function checkMobileVerified(): bool
+    {
+        return $this->user->mobileVerified();
     }
 
     public function passwordMatches(): self

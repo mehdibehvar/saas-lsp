@@ -19,17 +19,29 @@ class PasswordBased extends AuthBasic implements WithOtp
     {
         $loginValidator = LoginValidator::fromRequest($request->all());
         if ($loginValidator->hasErrors()) {
-            return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
-                'errors' => $loginValidator->errors(),
-            ]);
+            return Response::send($loginValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         try {
-            Authenticator::validatedData($loginValidator->all())->checkEmailVerified()->passwordMatches()->login();
+            $authenticator = Authenticator::validatedData($loginValidator->all());
+
+            if (!$authenticator->findUser()) {
+                throw UserApplicationException::userDoesNotExist();
+            }
+            if (is_valid_mobile($loginValidator->get('mobile_email'))) {
+                if (!$authenticator->checkMobileVerified()) {
+                    throw UserApplicationException::mobileIsNotVerified();
+                }
+            } elseif (is_valid_email($loginValidator->get('mobile_email'))) {
+                if (!$authenticator->checkEmailVerified()) {
+                    throw UserApplicationException::emailIsNotVerified();
+                }
+            }
+
+            $authenticator->passwordMatches();
+            setcookie('token', $authenticator->login(), (time() + (3600 * 24)), '/');
         } catch (UserApplicationException $exception) {
-            return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
-                'errors' => [$exception->getMessage()],
-            ]);
+            return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         return Response::send('شما با موفقیت لاگین شدید', StatusCode::HTTP_OK);
@@ -39,9 +51,7 @@ class PasswordBased extends AuthBasic implements WithOtp
     {
         $registerValidator = RegisterValidator::fromRequest($request->all());
         if ($registerValidator->hasErrors()) {
-            return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
-                'errors' => $registerValidator->errors(),
-            ]);
+            return Response::send($registerValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         try {
@@ -49,14 +59,12 @@ class PasswordBased extends AuthBasic implements WithOtp
             $user = $authenticator->findUser();
 
             if ($user and $user->otpExpired()) {
-                $authenticator->sendOtpNotification();
+                $authenticator->sendOtpNotification($authenticator->setOtpForUserEntity());
             } else {
-                $authenticator->register()->sendOtpNotification();
+                $authenticator->register()->sendOtpNotification($authenticator->setOtpForUserEntity());
             }
         } catch (UserApplicationException $exception) {
-            return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
-                'errors' => [$exception->getMessage()],
-            ]);
+            return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         return Response::send('کد احراز هویت برای شما ارسال شد', StatusCode::HTTP_OK, []);
@@ -66,18 +74,17 @@ class PasswordBased extends AuthBasic implements WithOtp
     {
         $sendOtpValidator = SendOtpValidator::fromRequest($request->all());
         if ($sendOtpValidator->hasErrors()) {
-            return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
-                'errors' => $sendOtpValidator->errors(),
-            ]);
+            return Response::send($sendOtpValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         try {
-            Authenticator::validatedData($sendOtpValidator->all())->emailMustNotBeVerified()->latestOtpMustNotBeExpired()->sendOtpNotification();
+            $authenticator = Authenticator::validatedData($sendOtpValidator->all())
+                ->emailMustNotBeVerified()
+                ->latestOtpMustNotBeExpired();
 
+            $authenticator->sendOtpNotification($authenticator->setOtpForUserEntity());
         } catch (UserApplicationException $exception) {
-            return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
-                'errors' => [$exception->getMessage()],
-            ]);
+            return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         return Response::send('کد احراز هویت ارسال شد', StatusCode::HTTP_OK);
@@ -87,17 +94,13 @@ class PasswordBased extends AuthBasic implements WithOtp
     {
         $verifyOtpValidator = VerifyOtpValidator::fromRequest($request->all());
         if ($verifyOtpValidator->hasErrors()) {
-            return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
-                'errors' => $verifyOtpValidator->errors(),
-            ]);
+            return Response::send($verifyOtpValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         try {
             Authenticator::validatedData($verifyOtpValidator->all())->verifyOtp()->verifyEmail()->login();
         } catch (UserApplicationException $exception) {
-            return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
-                'errors' => [$exception->getMessage()],
-            ]);
+            return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         return Response::send('', StatusCode::HTTP_OK, []);

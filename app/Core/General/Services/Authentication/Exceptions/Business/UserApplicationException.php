@@ -12,6 +12,7 @@ class UserApplicationException extends BusinessException
     public const EMAIL_IS_ALREADY_VERIFIED = 'ایمیل احراز هویت شده است';
     public const EMAIL_OR_MOBILE_IS_ALREADY_VERIFIED = 'ایمیل یا شماره موبایل احراز هویت شده است';
     public const MOBILE_OR_EMAIL_ALREADY_EXISTS = 'موبایل یا ایمیل از قبل ثبت شده اند';
+    public const MOBILE_IS_NOT_VERIFIED = 'موبایل احراز هویت نشده است';
     public const USER_EXISTS = 'کاربر وجود دارد';
     public const USER_DOES_NOT_EXIST = 'کاربری با این مشخصات وجود ندارد.';
     public const OTP_HAS_EXPIRED = 'کد احراز هویت منقضی شده است';
@@ -47,6 +48,11 @@ class UserApplicationException extends BusinessException
     public static function mobileOrEmailAlreadyExists(): self
     {
         return new self(self::MOBILE_OR_EMAIL_ALREADY_EXISTS);
+    }
+
+    public static function mobileIsNotVerified(): self
+    {
+        return new self(self::MOBILE_IS_NOT_VERIFIED);
     }
 
     public static function userDoesNotExist(): self
