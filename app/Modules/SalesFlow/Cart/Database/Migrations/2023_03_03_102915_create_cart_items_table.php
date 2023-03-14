@@ -16,7 +16,7 @@ return new class extends Migration{
                 ->references('id')
                 ->onDelete('cascade');
 
-            $table->unsignedBigInteger('coupon_id');
+            $table->unsignedBigInteger('coupon_id')->nullable();
             $table->foreign('coupon_id')
                 ->on('coupons')
                 ->references('id')

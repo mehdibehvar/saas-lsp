@@ -6,6 +6,7 @@ use App\Modules\SalesFlow\Cart\Http\Controllers\CartController;
 use App\Modules\SalesFlow\Cart\Http\Controllers\CouponController;
 use Illuminate\Support\Facades\Route;
 
+// Orders
 Route::prefix('app/salesflow/cart')
     ->middleware('auth')
     ->name('salesflow.cart.')
@@ -17,8 +18,17 @@ Route::prefix('app/salesflow/cart')
         Route::post('{cart}/delete', [CartController::class, 'delete'])
             ->can('delete', 'cart')
             ->name('delete');
+
+        // For Test :
+        Route::post('add', [CartController::class, 'createOrUpdate'])
+            ->name('store');
+
+        Route::post('add/item/{cart}', [CartController::class, 'addItem'])
+            ->name('addItem');
     });
 
+
+// Coupon
 Route::prefix('app/salesflow/coupon')
     ->middleware('auth')
     ->name('salesflow.coupon.')

@@ -10,7 +10,7 @@ class CartFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = Cart::query();
+        $this->query = Cart::query()->with(['user', 'items']);
     }
 
     public function search($searchKey): static

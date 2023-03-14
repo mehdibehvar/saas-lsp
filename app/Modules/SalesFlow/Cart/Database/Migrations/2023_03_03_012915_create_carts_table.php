@@ -30,6 +30,7 @@ return new class extends Migration{
             $table->enum('status', ['draft', 'pending', 'expired', 'paid', 'failed', 'canceled'])->index();
             $table->string('ip', 64);
 
+            $table->softDeletes();
             $table->timestamps();
         });
     }

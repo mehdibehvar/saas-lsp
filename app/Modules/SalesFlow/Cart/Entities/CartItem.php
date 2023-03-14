@@ -2,10 +2,7 @@
 
 namespace App\Modules\SalesFlow\Cart\Entities;
 
-use App\Core\User\Entities\User;
-use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartItemFactory;
-use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -38,17 +35,24 @@ class CartItem extends Model
         return CartItemFactory::new();
     }
 
-    public static function calculateFinalPrice($price, ?Coupon $coupon): float|int
+    public static function newItem(Cart $cart, Model $entity, $quantity): self
     {
-        if (! $coupon) {
-            return $price;
-        }
+        $item = new CartItem();
+        $item->cart_id = $cart->id;
+        $item->coupon_id = $cart->coupon_id;
+        $item->entity_type = get_class($entity);
+        $item->entity_id = $entity->id;
+        $item->price = $entity->price;
+        $item->final_price = $item->calculateFinalPrice();
+        $item->quantity = $quantity;
+        $item->save();
 
-        if ($coupon->type == CouponType::PERCENT) {
-            return floor($price - (($price * $coupon->value) / 100));
-        }
+        return $item;
+    }
 
-        return $price - $coupon->value;
+    public function entity()
+    {
+        return $this->morphTo(self::class, 'entity_type', 'entity_id');
     }
 
     public function cart(): BelongsTo
@@ -59,5 +63,18 @@ class CartItem extends Model
     public function coupon(): BelongsTo
     {
         return $this->belongsTo(Coupon::class, 'coupon_id');
+    }
+
+    public function calculateFinalPrice(): float|int
+    {
+        if (! $this->coupon) {
+            return $this->price;
+        }
+
+        if ($this->coupon->type == CouponType::PERCENT) {
+            return floor($this->price - (($this->price * $this->coupon->value) / 100));
+        }
+
+        return $this->price - $this->coupon->value;
     }
 }

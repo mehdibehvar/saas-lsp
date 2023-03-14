@@ -5,9 +5,9 @@ namespace App\Modules\SalesFlow\Cart\Entities;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
-use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
@@ -40,6 +40,14 @@ class Cart extends Model
     protected static function newFactory(): CartFactory
     {
         return CartFactory::new();
+    }
+
+    public function findItem(Model $entity): ?CartItem
+    {
+        return $this->items()
+            ->where('entity_type', '=', get_class($entity))
+            ->where('entity_id', '=', $entity->id)
+            ->first();
     }
 
     public function user(): BelongsTo

@@ -33,6 +33,7 @@ return new class extends Migration{
                 ->comment('فعال برای کاربرانی که یکی از این محصولات را داشته باشند');
 
             $table->timestamp('expires_at')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }
