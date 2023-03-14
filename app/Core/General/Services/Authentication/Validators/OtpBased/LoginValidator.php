@@ -9,8 +9,19 @@ class LoginValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'mobile' => 'nullable|mobile',
-            'email' => 'required_without:mobile|email',
+            'mobile_email' => 'required',
         ];
+    }
+
+    public function hasCustomError(): bool
+    {
+        if (!is_valid_email($this->requestData['mobile_email']) and !is_valid_mobile($this->requestData['mobile_email'])) {
+            $this->setError('موبایل یا ایمیل وارد شده نامعتبر است');
+
+            return true;
+        }
+
+
+        return false;
     }
 }

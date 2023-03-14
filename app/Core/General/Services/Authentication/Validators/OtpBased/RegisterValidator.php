@@ -10,18 +10,30 @@ class RegisterValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'mobile' => 'nullable|mobile',
-            'email' => 'required_without:mobile|email',
+            'mobile_email' => 'required',
         ];
     }
 
-    public function checkMobileIsUnique(): bool
+    public function hasCustomError(): bool
     {
-        return User::findByMobile($this->requestData['mobile'] ?? '') == null;
-    }
+        if (!is_valid_email($this->requestData['mobile_email']) and !is_valid_mobile($this->requestData['mobile_email'])) {
+            $this->setError('موبایل یا ایمیل وارد شده نامعتبر است');
 
-    public function checkEmailIsUnique(): bool
-    {
-        return User::findByEmail($this->requestData['email'] ?? '') == null;
+            return true;
+        }
+
+        if (User::findByMobile($this->requestData['mobile_email'])) {
+            $this->setError('موبایل رزرو شده است');
+
+            return true;
+        }
+
+        if (User::findByEmail($this->requestData['mobile_email'])) {
+            $this->setError('ایمیل رزرو شده است');
+
+            return true;
+        }
+
+        return false;
     }
 }

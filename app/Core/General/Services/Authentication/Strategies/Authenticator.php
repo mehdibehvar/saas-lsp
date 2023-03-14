@@ -43,12 +43,12 @@ class Authenticator
         }
 
         $userRegistrationData = [];
-        if (!is_null($this->validatedData['mobile'] ?? null)) {
-            $userRegistrationData['mobile'] = $this->validatedData['mobile'];
+        if (is_valid_mobile($this->validatedData['mobile_email'])) {
+            $userRegistrationData['mobile'] = $this->validatedData['mobile_email'];
         }
 
-        if (!is_null($this->validatedData['email'] ?? null)) {
-            $userRegistrationData['email'] = $this->validatedData['email'];
+        if (is_valid_email($this->validatedData['mobile_email'])) {
+            $userRegistrationData['email'] = $this->validatedData['mobile_email'];
         }
 
         if (!is_null($this->validatedData['display_name'] ?? null)) {
@@ -152,8 +152,8 @@ class Authenticator
 
     public function findUser()
     {
-        return User::where('mobile', $this->validatedData['mobile'] ?? '')
-            ->orWhere('email', $this->validatedData['email'] ?? '')->first();
+        return User::where('mobile', $this->validatedData['mobile_email'] ?? '')
+            ->orWhere('email', $this->validatedData['mobile_email'] ?? '')->first();
     }
 
     public function latestOtpMustNotBeExpired(): self
