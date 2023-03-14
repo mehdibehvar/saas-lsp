@@ -16,7 +16,7 @@ class Authenticate extends Middleware
     protected function redirectTo($request)
     {
         if (isset($_COOKIE['token'])) {
-            if (!PersonalAccessToken::findToken($_COOKIE['token'])->tokenable) {
+            if (!PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable) {
                 return route('auth.login.form');
             }
         }

@@ -41,7 +41,7 @@ if (!function_exists('current_user')) {
     function current_user(): ?\App\Core\User\Entities\User
     {
         if (isset($_COOKIE['token'])) {
-            return PersonalAccessToken::findToken($_COOKIE['token'])->tokenable;
+            return PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable;
         }
 
         return null;

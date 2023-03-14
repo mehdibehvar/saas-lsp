@@ -29,7 +29,7 @@ class RedirectIfAuthenticated
         }
 
         if (isset($_COOKIE['token'])) {
-            if (PersonalAccessToken::findToken($_COOKIE['token'])->tokenable) {
+            if (PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable) {
                 return redirect(RouteServiceProvider::HOME);
             }
         }
