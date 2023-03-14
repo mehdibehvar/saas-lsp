@@ -269,6 +269,7 @@ class CareerPathController extends Controller
             $careerPath->careerPathItems()
                 ->where('item_type', $removeCareerPathValidator->get('item_type'))
                 ->where('item_id', $removeCareerPathValidator->get('item_id'))
+                ->first()
                 ->delete();
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
