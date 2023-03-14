@@ -107,7 +107,8 @@ class OtpBased extends AuthBasic implements WithOtp
 
         try {
             $authenticator = Authenticator::validatedData($verifyOtpValidator->all())
-                ->verifyOtp();
+                ->verifyOtp()
+                ->setRequest($request);
 
             if (is_valid_mobile($verifyOtpValidator->get('mobile_email'))) {
                 $authenticator->verifyMobile();
@@ -115,7 +116,7 @@ class OtpBased extends AuthBasic implements WithOtp
                 $authenticator->verifyEmail();
             }
 
-            $authenticator->login();
+            setcookie('token', $authenticator->login(), (time() + (3600 * 24)), '/');
             if (isset($_COOKIE['user_mobile_email'])) {
                 unset($_COOKIE['user_mobile_email']);
             }

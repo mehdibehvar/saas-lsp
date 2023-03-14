@@ -15,7 +15,10 @@ abstract class AuthBasic
 
     public function logout(): Response
     {
-        if(!Auth::check()){
+        if (isset($_COOKIE['token'])) {
+            unset($_COOKIE['token']);
+        }
+        if (!Auth::check()) {
             return Response::send('با موفقیت خارج شدید', StatusCode::HTTP_OK);
         }
 

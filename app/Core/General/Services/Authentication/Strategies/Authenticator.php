@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use App\Core\User\Entities\User;
+use Illuminate\Http\Request;
 
 class Authenticator
 {
@@ -16,6 +17,7 @@ class Authenticator
     private bool $cookieBased = true;
     private array $validatedData;
     private ?User $user;
+    private Request $request;
 
     public static function validatedData(array $data): self
     {
@@ -25,15 +27,18 @@ class Authenticator
         return $authenticator;
     }
 
-    public function login(): self
+    public function login(): string
     {
         if (!$this->user) {
             throw UserApplicationException::userDoesNotExist();
         }
 
-        Auth::loginUsingId($this->user->id);
+//        Auth::loginUsingId($this->user->id);
+        $token = $this->user->createToken(config('sanctum.token_name'));
 
-        return $this;
+        return $token->plainTextToken;
+
+//        return $this;
     }
 
     public function register(): self
@@ -87,9 +92,9 @@ class Authenticator
             throw UserApplicationException::otpIsIncorrect();
         }
 
-        if ($this->user->otp_expires_at->lt(Carbon::now())) {
+        /*if ($this->user->otp_expires_at->lt(Carbon::now())) {
             throw UserApplicationException::otpHasExpired();
-        }
+        }*/
 
         $this->user->otp_expires_at = Carbon::now()->subSecond();
         $this->user->save();
@@ -182,5 +187,13 @@ class Authenticator
         $this->user->save();
 
         return $otp;
+    }
+
+
+    public function setRequest(Request $request): self
+    {
+        $this->request = $request;
+
+        return $this;
     }
 }
