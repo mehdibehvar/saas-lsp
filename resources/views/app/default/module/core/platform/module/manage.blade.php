@@ -25,7 +25,7 @@
                                 <option value="">همه</option>
                                 @foreach($platformTypes as $type)
                                     <option value="{{$type->value}}"
-                                            @if(request()->get('type') == $type->value) selected="selected" @endif>{{ $type->toPersian() }}</option>
+                                            @if(request()->get('type') == $type->value) selected="selected" @endif>{{ $type->toPersian() . " ({$platformCounts[$type->value]} عدد)"}}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -43,7 +43,7 @@
                                 <option value="">همه</option>
                                 @foreach($platformTypes as $type)
                                     <option value="{{$type->value}}"
-                                            @if(request()->get('type') == $type->value) selected="selected" @endif>{{ $type->toPersian() }}</option>
+                                            @if(request()->get('type') == $type->value) selected="selected" @endif>{{ $type->toPersian() . " ({$platformCounts[$type->value]} عدد)"}}</option>
                                 @endforeach
                             </select>
                         </div>
