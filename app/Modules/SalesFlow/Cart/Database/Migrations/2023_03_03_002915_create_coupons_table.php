@@ -26,7 +26,7 @@ return new class extends Migration{
             $table->boolean('is_grouped')->default(0)->index();
 
             $table->json('applicable_entities')->nullable()
-                ->comment('[12:"product",35:"product_item"]');
+                ->comment('["table_name":[1,2,3],"table_name2":[4,56]]');
             $table->json('applicable_users')->nullable()
                 ->comment('For what user');
             $table->json('must_have_entities')->nullable()

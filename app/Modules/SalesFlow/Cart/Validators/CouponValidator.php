@@ -14,6 +14,10 @@ class CouponValidator extends EntityValidator
         return [
             'applicable_users' => 'nullable|array',
             'applicable_users.*' => 'numeric|exists:users,id',
+            'applicable_entities' => 'nullable|array',
+            'applicable_products.lms_products.*' => 'numeric|exists:lms_products ,id',
+            'must_have_entities' => 'nullable|array',
+            'must_have_products.lms_products.*' => 'numeric|exists:lms_products ,id',
             'label' => 'required|max:50|unique:coupons,label,'.($coupon->id ?? null),
             'type' => 'required|in:'.CouponType::AMOUNT->value.','.CouponType::PERCENT->value,
             'value' => 'required|numeric',
@@ -21,8 +25,6 @@ class CouponValidator extends EntityValidator
             'min_cart_price' => 'nullable|numeric',
             'expires_at' => 'nullable',
             'is_grouped' => 'nullable|in:on',
-            'applicable_entities' => 'nullable|array',
-            'must_have_entities' => 'nullable|array',
         ];
     }
 }
