@@ -90,12 +90,12 @@
                 واکشی
                 ماژول‌ها
             </button>
-            <span>دریافت اطلاعات ماژول های حدید که در جدول ماژول نیست</span>
+            <span>دریافت اطلاعات ماژول های جدید که در جدول ماژول نیست</span>
         </div>
         <div class="justify-content-end">
             <button href="#" class="btn btn-danger m-1"
-                    data-jsc="ajax-request" data-after-success="refresh"
-                    data-ajax='{"route": "{{ route('platform.module.reset.factory') }}","_token":"{{ csrf_token() }}"}'>
+                    data-jsc="modal#action-modal" data-after-success="refresh"
+                    data-modal='{"action":"{{ route('platform.module.reset.factory') }}","backurl":"{{ route('platform.module.management') }}","header":"بازگشت به پیشفرض ها","message":"آیا قصد دارید تمام ماژول ها رو حذف و مجددا واکشی کنید؟","btn":"حذف و واکشی مجدد"}'>
                 بازگشت به پیشفرض‌ها
             </button>
             <span>پاک شدن تمام ماژول ها و واکشی مجدید ماژول های جدید</span>
