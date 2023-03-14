@@ -7,6 +7,7 @@ use App\Core\Platform\Entities\Setting;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Product\Entities\CareerPath;
+use App\Modules\LMS\Product\Entities\CareerPathItem;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Validators\CareerPath\AddItemCareerPathValidator;
 use App\Modules\LMS\Product\Validators\CareerPath\RemoveCareerPathValidator;
@@ -85,7 +86,7 @@ class CareerPathController extends Controller
                 'created_by' => UserService::userId(),
             ]);
         } catch (\Exception $exception) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
+            return JsonResponse::badRequest($exception->getMessage());
         }
 
         return JsonResponse::successfullyCreated('ایجاد شد');
@@ -153,14 +154,14 @@ class CareerPathController extends Controller
         }
 
         foreach ($productSuperTypeSetting as $supertypeEn => $supertypePersian) {
-            if(isset($items[$supertypeEn])){
+            if (isset($items[$supertypeEn])) {
                 $items[$supertypeEn] += $careerPath->careerPathItems()
                     ->join('lms_products', 'lms_career_path_items.item_id', '=', 'lms_products.id')
                     ->join('lms_product_items', 'lms_career_path_items.item_id', '=', 'lms_product_items.id')
                     ->where('lms_products.lms_product_supertype', $supertypeEn)
                     ->where('lms_product_items.product_id', 'lms_products.id')
                     ->get(['lms_product_items.title', 'lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at'])->toArray();
-            }else{
+            } else {
                 $items[$supertypeEn] = $careerPath->careerPathItems()
                     ->join('lms_products', 'lms_career_path_items.item_id', '=', 'lms_products.id')
                     ->join('lms_product_items', 'lms_career_path_items.item_id', '=', 'lms_product_items.id')
@@ -213,7 +214,7 @@ class CareerPathController extends Controller
             $itemExists = $careerPath->careerPathItems()->where('item_type', $addItemCareerPathValidator->get('item_type'))
                 ->where('item_id', $addItemCareerPathValidator->get('item_id'))->first();
             if ($itemExists) {
-                return JsonResponse::unprocessableEntity('آیتم از قبل وجود دارد');
+                return JsonResponse::badRequest('آیتم از قبل وجود دارد');
             }
 
             $careerPath->careerPathItems()->create([
@@ -222,7 +223,7 @@ class CareerPathController extends Controller
                 'ord' => $careerPath->careerPathItems()->latest()->first()?->ord + 1,
             ]);
         } catch (\Exception $exception) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
+            return JsonResponse::badRequest($exception->getMessage());
         }
 
         return JsonResponse::successfullyCreated('اضافه شد');
@@ -276,4 +277,28 @@ class CareerPathController extends Controller
         return JsonResponse::successfullyCreated('حذف شد');
     }
 
+    /**
+     * @OA\Put(
+     *     path="/api/v1/lms/career-path/{careerPath:id}/reorder",
+     *     summary="Reorder career path items",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {}}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function reOrder(Request $request, CareerPath $careerPath)
+    {
+        $ids = $request->get('ids');
+        foreach ($ids as $sortOrder => $id) {
+            $careerPathItem = CareerPathItem::find($id);
+            $careerPathItem->ord = $sortOrder + 1;
+            $careerPathItem->save();
+        }
+
+        return JsonResponse::success('');
+    }
 }
