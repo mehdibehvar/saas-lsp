@@ -58,19 +58,23 @@
                                                     {{ type }}
                                                 </div>
                                                 <div class="px-2">
-                                                    <div>
-                                                        <div class="accordion">
-                                                            <template v-for="(item,index) in fields?.items[key]">
+                                                    <draggable :list="fields?.items[key]" :item-key="index"
+                                                               handle=".handle" tag="div"
+                                                               @sort="sortItems(key)">
+                                                        <template #item="{element,i}">
+                                                            <div class="accordion">
                                                                 <div class="label">
-                                                                    <i class="icon hoverable si-arrows-move-2-r"></i>
+                                                                    <i class="icon handle hoverable si-arrows-move-2-r"></i>
                                                                     <span
-                                                                        class="truncate fw-700">{{ item.title }}</span>
-                                                                    <i @click="removeProduct(key,item,index)"
+                                                                        class="truncate fw-700">{{
+                                                                            element.title
+                                                                        }}</span>
+                                                                    <i @click="removeProduct(key,element,i)"
                                                                        class="icon si-trash"></i>
                                                                 </div>
-                                                            </template>
-                                                        </div>
-                                                    </div>
+                                                            </div>
+                                                        </template>
+                                                    </draggable>
                                                 </div>
                                                 <div class="footer mt-auto">
                                                     <AutoComplete
@@ -165,6 +169,7 @@ import 'vue-loading-overlay/dist/vue-loading.css';
 import Number from "../../../survey/js/survey-editor/components/number.vue";
 import AutoComplete from "primevue/autocomplete";
 import ConfirmDialog from 'primevue/confirmdialog';
+import draggable from 'vuedraggable'
 
 
 export default {
@@ -172,6 +177,7 @@ export default {
         'v-loading': Loading,
         AutoComplete,
         ConfirmDialog,
+        draggable,
     },
     props: {
         actionForm: String,
@@ -263,12 +269,12 @@ export default {
             let self = this;
             if (self.product_id[type].length === undefined) {
                 let itemId = self.product_id[type].id;
-                let itemType = self.product_id[type].type;
+                let itemType = self.product_id[type].item_type;
                 console.log(self.product_id[type]);
                 self.isLoading = true;
                 axios.post(`/api/v1/lms/career-path/${this.$props.careerPathId}/add-item`, {
                     item_id: itemId,
-                    item_type: 'product'
+                    item_type: itemType
                 }).then((res) => {
                     self.fields.items[type].push(self.product_id[type]);
                     toast.success(res.data.message)
@@ -299,7 +305,7 @@ export default {
                     axios.delete(`/api/v1/lms/career-path/${this.$props.careerPathId}/remove-item`, {
                         data: {
                             item_id: item.id,
-                            item_type: 'product',
+                            item_type: item.item_type,
                         }
                     }).then(res => {
                         self.isLoading = false;
@@ -311,6 +317,17 @@ export default {
                     });
                 },
             });
+        },
+        sortItems(key) {
+            let ids = this.fields.items[key].map(item => item.id);
+            console.log(ids);
+            /*axios.post(`/app/survey/item/${this.surveyId}/reorder`, {
+                ids: ids
+            }).then(res => {
+
+            }, res => {
+                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+            });*/
         }
     }
 }
