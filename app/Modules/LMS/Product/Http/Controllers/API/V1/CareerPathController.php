@@ -292,6 +292,10 @@ class CareerPathController extends Controller
      */
     public function reOrder(Request $request, CareerPath $careerPath)
     {
+        if (!$request->has('ids')) {
+            return JsonResponse::badRequest('آیدی آیتم ها اجباری است');
+        }
+
         $ids = $request->get('ids');
         foreach ($ids as $sortOrder => $id) {
             $careerPathItem = CareerPathItem::find($id);
