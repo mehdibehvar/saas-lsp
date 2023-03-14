@@ -14,7 +14,7 @@
                             </a>
                             <a class="item left">
                                 <div class="text d-flex">
-                                    <span class="title">عضویت در سایت</span>
+                                    <span class="title">کد احراز هویت</span>
                                 </div>
                             </a>
                         </div>
@@ -45,8 +45,8 @@
                             <input type="hidden" name="mobile_email" value="{{ $_COOKIE['user_mobile_email'] ?? '' }}">
                             <i class="icon si-comment-text-r"></i>
                             <h3 class="title">کد تایید را وارد کنید</h3>
-                            <span class="subtitle mb-0">کد ۶ رقمی به {{ is_valid_mobile($_COOKIE['user_mobile_email']) ? 'موبایل' :'ایمیل'  }} {{ isset($_COOKIE['user_mobile_email']) ? to_persian($_COOKIE['user_mobile_email']) : '' }} ارسال شد.</span>
-                            <a href="#" class="badge-primary-light hoverable mx-auto mb-4">اصلاح شماره موبایل</a>
+                            <span class="subtitle mb-0">کد ۶ رقمی به {{ is_valid_mobile($_COOKIE['user_mobile_email'] ?? '') ? 'موبایل' :'ایمیل'  }} {{ isset($_COOKIE['user_mobile_email']) ? to_persian($_COOKIE['user_mobile_email']) : '' }} ارسال شد.</span>
+                            <a href="#" class="badge-primary-light hoverable mx-auto mb-4">اصلاح {{ is_valid_mobile($_COOKIE['user_mobile_email'] ?? '') ? 'شماره موبایل' : 'ایمیل'}}</a>
                             <div class="inputs number">
                                 <div class="input lg">
                                     <input type="text" name="otp_1">
