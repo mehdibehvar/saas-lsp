@@ -8,7 +8,7 @@
             </div>
             {!! rand(1,100) % 2 == 0 ? '<div class="separator si-layers-r text-success" title="این یک تمپلیت است"></div>' : '<div class="separator si-layers-r"></div>' !!}
             <div class="list-col sm">
-                <span class="title">{{ to_persian($careerPath->careerPaths()->count()) . ' دوره ' }}</span>
+                <span class="title">{{ to_persian($careerPath->careerPathItems()->count()) . ' دوره ' }}</span>
             </div>
             <div class="list-col md">
                 <span class="title">

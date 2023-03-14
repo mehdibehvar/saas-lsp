@@ -10,7 +10,7 @@ class UserService
 {
     public function user($guard = null): Authenticatable|null
     {
-        return auth($guard)->user();
+        return  auth($guard)->user();
     }
 
     public function userId($guard = null): int

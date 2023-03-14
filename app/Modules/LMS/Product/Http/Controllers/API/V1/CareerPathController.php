@@ -13,6 +13,7 @@ use App\Modules\LMS\Product\Validators\CareerPath\AddItemCareerPathValidator;
 use App\Modules\LMS\Product\Validators\CareerPath\RemoveCareerPathValidator;
 use App\Modules\LMS\Product\Validators\CareerPath\SaveCareerPathValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 class CareerPathController extends Controller
 {
@@ -144,11 +145,13 @@ class CareerPathController extends Controller
                 $items[$supertypeEn] += $careerPath->careerPathItems()
                     ->join('lms_products', 'lms_career_path_items.item_id', '=', 'lms_products.id')
                     ->where('lms_product_supertype', $supertypeEn)
+                    ->where('lms_career_path_items.item_type', '=', 'product')
                     ->get(['lms_products.title', 'lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at'])->toArray();
             } else {
                 $items[$supertypeEn] = $careerPath->careerPathItems()
                     ->join('lms_products', 'lms_career_path_items.item_id', '=', 'lms_products.id')
                     ->where('lms_product_supertype', $supertypeEn)
+                    ->where('lms_career_path_items.item_type', '=', 'product')
                     ->get(['lms_products.title', 'lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at'])->toArray();
             }
         }
@@ -159,14 +162,17 @@ class CareerPathController extends Controller
                     ->join('lms_products', 'lms_career_path_items.item_id', '=', 'lms_products.id')
                     ->join('lms_product_items', 'lms_career_path_items.item_id', '=', 'lms_product_items.id')
                     ->where('lms_products.lms_product_supertype', $supertypeEn)
-                    ->where('lms_product_items.product_id', 'lms_products.id')
+                    ->where('lms_product_items.product_id', '=', 'lms_products.id')
+                    ->where('lms_career_path_items.item_type', '=', 'product_item')
                     ->get(['lms_product_items.title', 'lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at'])->toArray();
+
             } else {
                 $items[$supertypeEn] = $careerPath->careerPathItems()
                     ->join('lms_products', 'lms_career_path_items.item_id', '=', 'lms_products.id')
                     ->join('lms_product_items', 'lms_career_path_items.item_id', '=', 'lms_product_items.id')
                     ->where('lms_products.lms_product_supertype', $supertypeEn)
-                    ->where('lms_product_items.product_id', 'lms_products.id')
+                    ->where('lms_product_items.product_id', '=', 'lms_products.id')
+                    ->where('lms_career_path_items.item_type', '=', 'product_item')
                     ->get(['lms_product_items.title', 'lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at'])->toArray();
             }
         }
@@ -302,6 +308,19 @@ class CareerPathController extends Controller
             $careerPathItem = CareerPathItem::find($id);
             $careerPathItem->ord = $sortOrder + 1;
             $careerPathItem->save();
+        }
+
+        return JsonResponse::success('');
+    }
+
+    public function addAttachment(Request $request, CareerPath $careerPath)
+    {
+        try {
+            Http::post(config('services.uploader.url'), [
+                'token' => generateStorageJWTToken(UserService::user())
+            ]);
+        } catch (\Exception $exception) {
+            return JsonResponse::badRequest($exception->getMessage());
         }
 
         return JsonResponse::success('');
