@@ -86,6 +86,71 @@
                                     </template>
                                 </div>
                             </div>
+                            <div class="col-12">
+                                <div class="line-separator mb-5">
+                                    فایل‌های صوتی و متنی
+                                    <button class="sm btn-success me-auto">
+                                        <i class="si-plus-r"></i>
+                                        متن
+                                    </button>
+                                    <button class="sm btn-success me-3">
+                                        <i class="si-plus-r"></i>
+                                        صوت
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="list-row">
+                                    <div class="content">
+                                        <div class="scrollable">
+                                            <img class="avatar lg"
+                                                 src="#"
+                                                 alt="">
+                                            <div class="list-col">
+                                                <span class="title">رضا قاسم زاده</span>
+                                                <small class="subtitle">
+                                                    1399/10/23
+                                                </small>
+                                            </div>
+                                            <div class="separator si-mic"></div>
+                                            <div class="list-col">
+        <span class="title">
+            <audio controls=""><source
+                src="https://up.7learn.com/m/c/1-Is-there-a-special-prerequisite-for-learning-Flutter-programming-gpe.mp3"
+                type="audio/mpeg"></audio>
+        </span>
+                                            </div>
+                                        </div>
+                                        <a target="_blank" href="#"
+                                           class="row-icon btn-circle sm si-edit-3"></a>
+                                        <a target="_blank" href="#"
+                                           class="row-icon btn-circle sm si-trash"></a>
+                                    </div>
+                                </div>
+                                <div class="list-row">
+                                    <div class="content">
+                                        <div class="scrollable">
+                                            <img class="avatar lg"
+                                                 src="#"
+                                                 alt="">
+                                            <div class="list-col">
+                                                <span class="title">رضا قاسم زاده</span>
+                                                <small class="subtitle">
+                                                    1399/10/23
+                                                </small>
+                                            </div>
+                                            <div class="separator si-comment-text"></div>
+                                            <div class="list-col xl">
+                                                <span class="title">adsasdasddsa</span>
+                                            </div>
+                                        </div>
+                                        <a target="_blank" href="#"
+                                           class="row-icon btn-circle sm si-edit-3"></a>
+                                        <a target="_blank" href="#"
+                                           class="row-icon btn-circle sm si-trash"></a>
+                                    </div>
+                                </div>
+                            </div>
                         </template>
                     </div>
                 </div>
