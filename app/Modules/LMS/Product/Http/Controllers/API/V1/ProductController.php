@@ -16,6 +16,7 @@ use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ChaptersFilter;
+use App\Modules\LMS\Product\Http\Filters\ProductItemsFilter;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Validators\Product\AddChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\AddItemValidator;
@@ -52,6 +53,8 @@ class ProductController extends Controller
     public function search(Request $request)
     {
         $productsFilter = new ProductsFilter();
+        $productItemsFiler = new ProductItemsFilter();
+
         $products = $productsFilter
             ->applyRequestFilters($request)
             ->search($request->get('s'))
@@ -59,7 +62,22 @@ class ProductController extends Controller
             ->orderBy('created_at', 'desc')
             ->get();
 
-        return JsonResponse::success('', $products->toArray());
+        $products->each(function ($product) {
+            $product->item_type = 'product';
+        });
+
+        $productItems = $productItemsFiler
+            ->search($request->get('s'))
+            ->superType($request->get('supertype'))
+            ->orderBy('lms_product_items.created_at', 'desc')
+            ->get();
+
+        $productItems->each(function ($productItem) {
+            $productItem->item_type = 'product_item';
+        });
+
+
+        return JsonResponse::success('', array_merge($products->toArray(), $productItems->toArray()));
     }
 
     public function list(Request $request)
