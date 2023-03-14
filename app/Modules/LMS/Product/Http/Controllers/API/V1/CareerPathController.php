@@ -139,10 +139,35 @@ class CareerPathController extends Controller
 
         $items = [];
         foreach ($productSuperTypeSetting as $supertypeEn => $supertypePersian) {
-            $items[$supertypeEn] = $careerPath->careerPathItems()
-                ->join('lms_products', 'lms_career_path_items.item_id', '=', 'lms_products.id')
-                ->where('lms_product_supertype', $supertypeEn)
-                ->get(['lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at'])->toArray();
+            if (isset($items[$supertypeEn])) {
+                $items[$supertypeEn] += $careerPath->careerPathItems()
+                    ->join('lms_products', 'lms_career_path_items.item_id', '=', 'lms_products.id')
+                    ->where('lms_product_supertype', $supertypeEn)
+                    ->get(['lms_products.title', 'lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at'])->toArray();
+            } else {
+                $items[$supertypeEn] = $careerPath->careerPathItems()
+                    ->join('lms_products', 'lms_career_path_items.item_id', '=', 'lms_products.id')
+                    ->where('lms_product_supertype', $supertypeEn)
+                    ->get(['lms_products.title', 'lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at'])->toArray();
+            }
+        }
+
+        foreach ($productSuperTypeSetting as $supertypeEn => $supertypePersian) {
+            if(isset($items[$supertypeEn])){
+                $items[$supertypeEn] += $careerPath->careerPathItems()
+                    ->join('lms_products', 'lms_career_path_items.item_id', '=', 'lms_products.id')
+                    ->join('lms_product_items', 'lms_career_path_items.item_id', '=', 'lms_product_items.id')
+                    ->where('lms_products.lms_product_supertype', $supertypeEn)
+                    ->where('lms_product_items.product_id', 'lms_products.id')
+                    ->get(['lms_product_items.title', 'lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at'])->toArray();
+            }else{
+                $items[$supertypeEn] = $careerPath->careerPathItems()
+                    ->join('lms_products', 'lms_career_path_items.item_id', '=', 'lms_products.id')
+                    ->join('lms_product_items', 'lms_career_path_items.item_id', '=', 'lms_product_items.id')
+                    ->where('lms_products.lms_product_supertype', $supertypeEn)
+                    ->where('lms_product_items.product_id', 'lms_products.id')
+                    ->get(['lms_product_items.title', 'lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at'])->toArray();
+            }
         }
 
         return JsonResponse::success('', $items);
@@ -185,6 +210,12 @@ class CareerPathController extends Controller
         }
 
         try {
+            $itemExists = $careerPath->careerPathItems()->where('item_type', $addItemCareerPathValidator->get('item_type'))
+                ->where('item_id', $addItemCareerPathValidator->get('item_id'))->first();
+            if ($itemExists) {
+                return JsonResponse::unprocessableEntity('آیتم از قبل وجود دارد');
+            }
+
             $careerPath->careerPathItems()->create([
                 'item_type' => $addItemCareerPathValidator->get('item_type'),
                 'item_id' => $addItemCareerPathValidator->get('item_id'),
