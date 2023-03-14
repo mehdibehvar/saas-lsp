@@ -1,7 +1,7 @@
 @extends('app.default.layout.base')
-@section('title', 'افزودن/ویرایش مسیر شغلی')
+@section('title', 'ویرایش مسیر شغلی')
 @section('content')
-    <div class="dash-content">
+    <div class="dash-content" id="app">
         <v-career-path-form
             action-form="update"
             :career-path-id='@json($careerPath->id)'
@@ -20,4 +20,6 @@
             cls: 'select-js w-100'
         });
     </script>
+    @include("AppScript::vitejs")
+
 @endsection

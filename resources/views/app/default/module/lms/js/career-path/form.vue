@@ -1,4 +1,5 @@
 <template>
+    <ConfirmDialog></ConfirmDialog>
     <section>
         <div class="header p-0 card-info sticky-header">
             <div class="item active">
@@ -43,6 +44,49 @@
                             <button type="submit" class="btn-primary px-5 w-100 w-sm-fit float-start">ذخیره
                             </button>
                         </div>
+                        <template v-if="actionForm === 'update'">
+                            <div class="col-12">
+                                <div class="line-separator">مسیر های شغلی</div>
+                            </div>
+                            <div class="col-12">
+                                <div class="row">
+                                    <template v-for="(type,key,index) in super_types">
+                                        <div class="col-xl-4">
+                                            <div class="card text-pattern primary h-100">
+                                                <div class="header">
+                                                    <i class="si-star"></i>
+                                                    {{ type }}
+                                                </div>
+                                                <div class="px-2">
+                                                    <div>
+                                                        <div class="accordion">
+                                                            <template v-for="(item,index) in fields?.items[key]">
+                                                                <div class="label">
+                                                                    <i class="icon hoverable si-arrows-move-2-r"></i>
+                                                                    <span
+                                                                        class="truncate fw-700">{{ item.title }}</span>
+                                                                    <i @click="removeProduct(key,item,index)"
+                                                                       class="icon si-trash"></i>
+                                                                </div>
+                                                            </template>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="footer mt-auto">
+                                                    <AutoComplete
+                                                        option-label="title"
+                                                        v-model="product_id[key]"
+                                                        :suggestions="products[key]"
+                                                        @complete="searchProducts($event,key)"/>
+                                                    <button type="button" @click="addProduct(key)"
+                                                            class="btn fs-22 si-plus-r float-start"></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
                     </div>
                 </div>
             </div>
@@ -54,10 +98,15 @@
 import Loading from 'vue-loading-overlay';
 import 'vue-loading-overlay/dist/vue-loading.css';
 import Number from "../../../survey/js/survey-editor/components/number.vue";
+import AutoComplete from "primevue/autocomplete";
+import ConfirmDialog from 'primevue/confirmdialog';
+
 
 export default {
     components: {
         'v-loading': Loading,
+        AutoComplete,
+        ConfirmDialog,
     },
     props: {
         actionForm: String,
@@ -66,21 +115,44 @@ export default {
     data() {
         return {
             isLoading: false,
+            super_types: [],
+            product_id: [],
+            products: [],
             fields: {
                 name_fa: "",
                 name_en: "",
                 slug: "",
                 days_to_complete: "",
+                items: [],
             }
         }
     },
-    mounted() {
+    created() {
         let self = this;
         if (this.$props.actionForm === 'update') {
             self.isLoading = true;
             axios.get(`/api/v1/lms/career-path/${this.$props.careerPathId}/`).then(res => {
                 self.isLoading = false;
                 self.fields = res.data.data;
+            }, res => {
+                self.isLoading = false;
+                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+            });
+            self.isLoading = true;
+            axios.get(`/api/v1/lms/product/super-types/`).then(res => {
+                self.isLoading = false;
+                self.super_types = res.data.data;
+            }, res => {
+                self.isLoading = false;
+                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+            });
+            axios.get(`/api/v1/lms/career-path/${this.$props.careerPathId}/items`).then(res => {
+                self.isLoading = false;
+                self.fields.items = res.data.data;
+                Object.entries(self.super_types).map(([key, val], index) => {
+                    self.products[key] = [];
+                    self.product_id[key] = [];
+                });
             }, res => {
                 self.isLoading = false;
                 toast.error(res.response.data.message ?? 'خطایی رخ داده است');
@@ -104,7 +176,6 @@ export default {
                 self.isLoading = false;
                 if (res.response.status === 422) {
                     let messages = res.response.data.data;
-                    console.log(messages);
                     for (const index in messages) {
                         toast.error(messages[index][0]);
                     }
@@ -112,6 +183,69 @@ export default {
                     toast.error('خطایی رخ داده است');
                 }
             })
+        },
+        searchProducts(event, type) {
+            let self = this;
+            let query = event.query;
+            axios.get(`/api/v1/lms/product/search?s=${query}`).then(res => {
+                self.products[type] = res.data.data;
+                console.log(self.products);
+            }, res => {
+                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+            });
+        },
+        addProduct(type) {
+            let self = this;
+            if (self.product_id[type].length === undefined) {
+                let itemId = self.product_id[type].id;
+                let itemType = self.product_id[type].type;
+                console.log(self.product_id[type]);
+                self.isLoading = true;
+                axios.post(`/api/v1/lms/career-path/${this.$props.careerPathId}/add-item`, {
+                    item_id: itemId,
+                    item_type: 'product'
+                }).then((res) => {
+                    self.fields.items[type].push(self.product_id[type]);
+                    toast.success(res.data.message)
+                    self.isLoading = false;
+                }).catch((res) => {
+                    self.isLoading = false;
+                    if (res.response.status === 422) {
+                        let messages = res.response.data.data;
+                        for (const index in messages) {
+                            toast.error(messages[index][0]);
+                        }
+                    } else {
+                        toast.error('خطایی رخ داده است');
+                    }
+                })
+            }
+        },
+        removeProduct(type, item, index) {
+            console.log("hello");
+            let self = this;
+            this.$confirm.require({
+                message: 'آیا می خواهید این سوال را حذف کنید ؟',
+                header: 'حدف',
+                icon: 'pi pi-exclamation-triangle',
+                accept: () => {
+                    self.isLoading = true;
+                    console.log(item);
+                    axios.delete(`/api/v1/lms/career-path/${this.$props.careerPathId}/remove-item`, {
+                        data: {
+                            item_id: item.id,
+                            item_type: 'product',
+                        }
+                    }).then(res => {
+                        self.isLoading = false;
+                        toast.success(res.data.message);
+                        self.fields.items[type].splice(index, 1);
+                    }, res => {
+                        self.isLoading = false;
+                        toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                    });
+                },
+            });
         }
     }
 }
