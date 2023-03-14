@@ -1,15 +1,4 @@
-<div class="line-separator text-primary first">مدیریت ماژول</div>
-<div class="row justify-content-center">
-    <a href="#" class="btn btn-success m-1"
-       data-jsc="ajax-request" data-after-success="refresh"
-       data-ajax='{"route": "{{ route('platform.module.auto.fetch') }}","_token":"{{ csrf_token() }}"}'>واکشی
-        ماژول‌ها</a>
-    <a href="#" class="btn btn-danger m-1"
-       data-jsc="ajax-request" data-after-success="refresh"
-       data-ajax='{"route": "{{ route('platform.module.reset.factory') }}","_token":"{{ csrf_token() }}"}'>
-        بازگشت به پیشفرض‌ها</a>
-</div>
-<div class="line-separator text-primary">اکسپورت ماژول</div>
+<div class="line-separator text-primary first">اکسپورت ماژول</div>
 <form class="ajax-form" method="post" action="{{ route('platform.module.export') }}">
     @csrf
     <div class="row mb-5 align-items-center">
@@ -90,6 +79,26 @@
     <div class="row my-3 align-items-center">
         <div class="col-12 ltr">
             <button type="submit" class="btn-danger px-5">حذف ماژول ها</button>
+        </div>
+    </div>
+    <div class="line-separator text-primary">مدیریت ماژول</div>
+    <div class="row">
+        <div class="justify-content-end">
+            <button href="#" class="btn btn-success m-1"
+                    data-jsc="ajax-request" data-after-success="refresh"
+                    data-ajax='{"route": "{{ route('platform.module.auto.fetch') }}","_token":"{{ csrf_token() }}"}'>
+                واکشی
+                ماژول‌ها
+            </button>
+            <span>دریافت اطلاعات ماژول های حدید که در جدول ماژول نیست</span>
+        </div>
+        <div class="justify-content-end">
+            <button href="#" class="btn btn-danger m-1"
+                    data-jsc="ajax-request" data-after-success="refresh"
+                    data-ajax='{"route": "{{ route('platform.module.reset.factory') }}","_token":"{{ csrf_token() }}"}'>
+                بازگشت به پیشفرض‌ها
+            </button>
+            <span>پاک شدن تمام ماژول ها و واکشی مجدید ماژول های جدید</span>
         </div>
     </div>
     <div class="ajax-response mt-4"></div>
