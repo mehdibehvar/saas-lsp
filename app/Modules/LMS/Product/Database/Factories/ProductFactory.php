@@ -26,7 +26,7 @@ class ProductFactory extends Factory
 
         return [
             'type' => ProductType::cases()[rand(0, count(ProductType::cases()) - 1)],
-            'lms_product_supertype' => $productSuperTypeSetting[rand(0, count($productSuperTypeSetting) - 1)] ?? 'test',
+            'lms_product_supertype' => array_rand($productSuperTypeSetting) ?? 'test',
             'age_range' => $ageRange[count($ageRange) - 1],
             'support_type' => $supportType[count($supportType) - 1],
             'slug' => $this->faker->slug,
