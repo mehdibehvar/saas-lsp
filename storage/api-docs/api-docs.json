@@ -230,6 +230,32 @@
                 }
             }
         },
+        "/api/v1/lms/career-path/{careerPath:id}/reorder": {
+            "put": {
+                "summary": "Reorder career path items",
+                "operationId": "5cafe5ba553fa4856742290450cf82bd",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "",
+                                            "data": []
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/v1/lms/product/search": {
             "get": {
                 "summary": "Search products",
