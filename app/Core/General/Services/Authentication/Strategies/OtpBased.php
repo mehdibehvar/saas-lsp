@@ -31,7 +31,13 @@ class OtpBased extends AuthBasic implements WithOtp
                 throw UserApplicationException::otpHasSent();
             }
 
-            $authenticator->sendOtpNotification();
+            if (!$user) {
+                $this->register($request);
+            }
+
+            $authenticator->sendOtpNotification($authenticator->setOtpForUserEntity());
+
+            setcookie('user_mobile', $loginValidator->get('mobile'), time() + (3600 * 2), '/');
         } catch (UserApplicationException $exception) {
             return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
                 'errors' => [$exception->getMessage()],
@@ -55,9 +61,9 @@ class OtpBased extends AuthBasic implements WithOtp
             $user = $authenticator->findUser();
 
             if ($user and $user->otpExpired()) {
-                $authenticator->sendOtpNotification();
+                $authenticator->sendOtpNotification($authenticator->setOtpForUserEntity());
             } else if ($registerValidator->checkMobileIsUnique() and $registerValidator->checkEmailIsUnique()) {
-                $authenticator->register()->sendOtpNotification();
+                $authenticator->register()->sendOtpNotification($authenticator->setOtpForUserEntity());
             } else {
                 throw UserApplicationException::mobileOrEmailAlreadyExists();
             }
@@ -98,26 +104,38 @@ class OtpBased extends AuthBasic implements WithOtp
 
     public function verify(Request $request): Response
     {
+        $otp = sprintf("%s%s%s%s%s%s",
+            $request->get('otp_6'),
+            $request->get('otp_5'),
+            $request->get('otp_4'),
+            $request->get('otp_3'),
+            $request->get('otp_2'),
+            $request->get('otp_1'),
+        );
+
+        $request->request->add(['otp' => $otp]);
+
         $verifyOtpValidator = VerifyOtpValidator::fromRequest($request->all());
         if ($verifyOtpValidator->hasErrors()) {
-            return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
-                'errors' => $verifyOtpValidator->errors(),
-            ]);
+            return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, ['errors' => $verifyOtpValidator->errors()]);
         }
 
         try {
-            $authenticator = Authenticator::validatedData($verifyOtpValidator->all())->verifyOtp();
+            $authenticator = Authenticator::validatedData($verifyOtpValidator->all())
+                ->verifyOtp();
 
-            if (!is_null($verifyOtpValidator->get('mobile')))
+            if (!is_null($verifyOtpValidator->get('mobile'))) {
                 $authenticator->verifyMobile();
-            else
+            } else {
                 $authenticator->verifyEmail();
+            }
 
             $authenticator->login();
+            if (isset($_COOKIE['user_mobile'])) {
+                unset($_COOKIE['user_mobile']);
+            }
         } catch (UserApplicationException $exception) {
-            return Response::send('', StatusCode::HTTP_UNPROCESSABLE_ENTITY, [
-                'errors' => [$exception->getMessage()],
-            ]);
+            return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         return Response::send('', StatusCode::HTTP_OK, []);

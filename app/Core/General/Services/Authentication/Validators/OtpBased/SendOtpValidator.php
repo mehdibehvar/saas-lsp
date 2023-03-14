@@ -6,18 +6,11 @@ use App\Core\General\Contracts\EntityValidator;
 
 class SendOtpValidator extends EntityValidator
 {
-    public function hasErrors(): bool
+    public function rules(): array
     {
-        $validator = $this->validator::make($this->requestData, [
+        return [
             'mobile' => 'nullable|mobile',
             'email' => 'required_without:mobile|email',
-        ]);
-
-        if ($validator->fails()) {
-            $this->errors += $validator->errors()->all();
-            return true;
-        }
-
-        return false;
+        ];
     }
 }

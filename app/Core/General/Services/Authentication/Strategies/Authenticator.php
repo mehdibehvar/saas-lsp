@@ -4,8 +4,6 @@ namespace App\Core\General\Services\Authentication\Strategies;
 
 use App\Core\General\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Core\General\Services\Authentication\Utilities\OtpGenerator;
-use App\Core\General\Services\Notification\NotificationService;
-use App\Core\General\Services\Notification\NotificationServiceType;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -85,12 +83,12 @@ class Authenticator
             throw UserApplicationException::userDoesNotExist();
         }
 
-        if ($this->user->otp_expires_at->lt(Carbon::now())) {
-            throw UserApplicationException::otpHasExpired();
-        }
-
         if ($this->user->otp != $this->validatedData['otp']) {
             throw UserApplicationException::otpIsIncorrect();
+        }
+
+        if ($this->user->otp_expires_at->lt(Carbon::now())) {
+            throw UserApplicationException::otpHasExpired();
         }
 
         $this->user->otp_expires_at = Carbon::now()->subSecond();
@@ -131,7 +129,7 @@ class Authenticator
         return $this;
     }
 
-    public function sendOtpNotification(): void
+    public function sendOtpNotification(string|int $otp): void
     {
         if (!$this->user) {
             throw UserApplicationException::userDoesNotExist();
@@ -139,7 +137,7 @@ class Authenticator
 
         $this->twoFactor = true;
 
-        $notificationService = new NotificationService();
+        /*$notificationService = new NotificationService();
 
         if (!is_null($this->user->email)) {
             $via = $this->user->email;
@@ -149,7 +147,7 @@ class Authenticator
             $notificationService->setNotificationType(NotificationServiceType::Sms->value);
         }
 
-        $notificationService->send($via, ['otp' => $this->setOtpForUserEntity()]);
+        $notificationService->send($via, ['otp' => $this->setOtpForUserEntity()]);*/
     }
 
     public function findUser()
@@ -176,7 +174,7 @@ class Authenticator
         return $this;
     }
 
-    private function setOtpForUserEntity(): string|int
+    public function setOtpForUserEntity(): string|int
     {
         $otp = OtpGenerator::generateNumber();
         $this->user->otp = $otp;

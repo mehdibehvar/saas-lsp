@@ -4,9 +4,7 @@ use App\Core\User\Http\Controllers\AuthenticationController;
 use App\Core\User\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('test', function () {
-    dd(user_can('publish', 'access'));
-});
+Route::get('login', [AuthenticationController::class, 'loginForm'])->name('login.form')->middleware('guest');
 
 Route::prefix('app/core/user')->group(function () {
     Route::get('list', [UserController::class, 'list'])->name('core.user.list');
@@ -16,7 +14,6 @@ Route::prefix('app/core/user')->group(function () {
 });
 
 Route::prefix('app/core/auth')->name('auth.')->group(function () {
-    Route::get('login', [AuthenticationController::class, 'loginForm'])->name('login.form');
     Route::post('login', [AuthenticationController::class, 'login'])->name('login')->middleware('guest');
     Route::post('register', [AuthenticationController::class, 'register'])->name('register')->middleware('guest');
     Route::post('verify-otp', [AuthenticationController::class, 'verifyOTP'])->name('verify-otp')->middleware('guest');
