@@ -58,7 +58,7 @@
         </div>
         <div class="col-12">
             <div class="input-group">
-                <label for="must_have_products">فقط برای کاربران این محصولات را داشته باشند</label>
+                <label for="must_have_products">فقط برای کاربران دارنده این محصولات</label>
                 <select name="must_have_entities[lms_products]" id="must_have_products" class="select-js">
                     @foreach($products as $id => $title)
                         <option {{ isset($coupon->must_have_entities['lms_products']) && in_array($id, $coupon->must_have_entities['lms_products']) ? 'selected' : '' }}
@@ -86,7 +86,7 @@
     <div class="col-lg-4 col-md-6 col-12">
         <div class="input-group">
             <label for="expires_at">انقضا</label>
-            <input type="text" name="expires_at" id="expires_at" class="datepicker"
+            <input type="text" name="expires_at" id="expires_at" class="datepicker-end"
                    value="{{ $coupon?->expires_at?->format('Y-m-d') }}">
         </div>
     </div>

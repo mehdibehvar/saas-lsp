@@ -78,7 +78,7 @@ class CartController
             $cart->status = CartStatus::DRAFT;
             $cart->save();
 
-            $item = CartItem::newItem($cart, $product, rand(1,3));
+            $item = CartItem::newItem($cart, $product, $coupon, rand(1,3));
             event(new AddedItemToCart($cart, $item));
             event(new CartCreated($cart));
         }catch (Exception $e) {

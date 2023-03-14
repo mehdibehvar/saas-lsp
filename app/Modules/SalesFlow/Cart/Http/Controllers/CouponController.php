@@ -46,7 +46,7 @@ class CouponController
                                  ]);
 
         $coupon->creator_id = $user->id;
-        $coupon->label = $data['label'];
+        $coupon->label = strtolower($data['label']);
         $coupon->type = $data['type'];
         $coupon->value = $data['value'];
         $coupon->capacity = $data['capacity'];
@@ -68,6 +68,10 @@ class CouponController
 
     public function delete(Coupon $coupon)
     {
+        if ($coupon->items()->exists() || $coupon->carts()->exists()) {
+            return JsonResponse::error('این کدتخفیف را نمی توانید حذف کنید.');
+        }
+
         $coupon->delete();
 
         return JsonResponse::success('کوپن با موفقیت حذف شد.');

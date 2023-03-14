@@ -9,6 +9,7 @@ use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
@@ -34,6 +35,8 @@ use Illuminate\Support\Str;
  *
  * @property User $creator
  * @property User $user
+ * @property HasMany $carts
+ * @property HasMany $items
  */
 class Coupon extends Model
 {
@@ -58,7 +61,7 @@ class Coupon extends Model
 
     public static function newLabel(): string
     {
-        return Str::random(8);
+        return strtolower(Str::random(8));
     }
 
     public function isActive()
@@ -74,5 +77,15 @@ class Coupon extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'creator_id');
+    }
+
+    public function carts(): HasMany
+    {
+        return $this->hasMany(Cart::class, 'coupon_id');
+    }
+
+    public function items(): HasMany
+    {
+        return $this->hasMany(CartItem::class, 'coupon_id');
     }
 }

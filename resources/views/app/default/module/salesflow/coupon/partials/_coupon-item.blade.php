@@ -23,6 +23,8 @@
         <div class="list-col xs d-inline-block fs-13 fw-600 {{ $coupon->isActive() ? 'text-success' : 'text-danger' }}">{{ $coupon->isActive() ? 'فعال' : 'غیرفعال' }}</div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form"></span>
+            <span class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
+                  data-modal='{"action":"{{ route('salesflow.coupon.delete', $coupon->id) }}","header":"حذف کدتخفیف","message":"آیا قصد دارید این کدتخفیف را حذف کنید؟","btn":"حذف"}'></span>
         </div>
     </div>
     <div class="footer edit-form" style="display: none;">

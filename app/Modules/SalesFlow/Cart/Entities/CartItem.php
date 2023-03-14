@@ -4,6 +4,7 @@ namespace App\Modules\SalesFlow\Cart\Entities;
 
 use App\Modules\SalesFlow\Cart\Database\Factories\CartItemFactory;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
+use App\Modules\SalesFlow\Cart\Utilities\CartUtil;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -35,11 +36,13 @@ class CartItem extends Model
         return CartItemFactory::new();
     }
 
-    public static function newItem(Cart $cart, Model $entity, $quantity): self
+    public static function newItem(Cart $cart, Model $entity, ?Coupon $coupon, $quantity): self
     {
         $item = new CartItem();
         $item->cart_id = $cart->id;
-        $item->coupon_id = $cart->coupon_id;
+        if ($coupon && CartUtil::doesCouponBelongToProduct($coupon, $entity)) {
+            $item->coupon_id = $coupon->id;
+        }
         $item->entity_type = get_class($entity);
         $item->entity_id = $entity->id;
         $item->price = $entity->price;

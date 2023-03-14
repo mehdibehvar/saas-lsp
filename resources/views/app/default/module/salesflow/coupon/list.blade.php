@@ -17,7 +17,9 @@
                     @include('AppComponent::search-box', ['parent_class' => ' position-relative','input_class' => ''])
                 </div>
                 <div class="col-2 ltr filter-content">
-                    <a href="#" data-jsc="modal#createCoupon" class="si-plus-r btn-outline-secondary sm btn-circle"></a>
+                    <a href="#" data-jsc="modal#createCoupon" class="btn-outline-secondary sm btn-success">
+                        ایجاد کوپن جدید
+                    </a>
                 </div>
             </div>
             <div class="content">
@@ -35,6 +37,7 @@
 @endsection
 
 @section('modals')
+    @include('AppComponent::action-modal')
     <div class="modal stable lg" id="createCoupon">
         <div class="card">
             <div class="header">
@@ -48,6 +51,7 @@
         </div>
     </div>
 @endsection
+
 @section('footer')
     @include('AppScript::magic-suggest')
     @include('AppScript::date-picker')
@@ -59,4 +63,3 @@
         });
     </script>
 @endsection
-

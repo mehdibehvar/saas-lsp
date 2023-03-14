@@ -22,14 +22,39 @@
                     <span>{{ number_format($cart->final_price) }} تومان</span>
                 </small>
             </div>
+            <div class="list-col-md">
+                <span class="text-primary" title="">{{ $cart->coupon->label ?? '' }}</span>
+            </div>
         </div>
         <span class="title d-none d-xl-flex">{{ $cart->status->toPersian() }}</span>
         <a href="" class="row-icon btn-circle sm si-book-open"></a>
         <a href="" class="row-icon btn-circle sm si-credit-card"></a>
-        <a href="" class="row-icon btn-circle sm si-info"></a>
+        <span data-jsc="footer.footinfo" class="row-icon btn-circle sm si-info"></span>
         <form action="{{ route('salesflow.cart.addItem', $cart->id) }}" method="post" data-jsc="ajax-form" data-after-success="refresh">
             @csrf
             <button class="row-icon btn-circle sm si-plus-circle"></button>
         </form>
+    </div>
+    <div class="footer footinfo" style="display: none;">
+        <div class="mt-3">
+            <div class="list-row">
+                <div class="content">
+                    <div class="scrollable">نام محصول</div>
+                    <div class="list-col md">قیمت</div>
+                    <div class="list-col md">تعداد</div>
+                </div>
+            </div>
+            @foreach($cart->items as $item)
+                <div class="list-row">
+                    <div class="content">
+                        <div class="scrollable">
+                            {{ $item->entity->title ?? 'نامشخص' }}
+                        </div>
+                        <div class="list-col md">{{ number_format($item->price) }} تومان</div>
+                        <div class="list-col md">{{ $item->quantity }}</div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
     </div>
 </div>
