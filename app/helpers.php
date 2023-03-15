@@ -48,6 +48,32 @@ if (!function_exists('current_user')) {
     }
 }
 
+if (!function_exists('upload_file')) {
+    function upload_file(\Illuminate\Http\UploadedFile $file, int $userId): array
+    {
+        $curl = curl_init();
+        curl_setopt_array($curl, [CURLOPT_URL => config('services.uploader.url'),
+            CURLOPT_RETURNTRANSFER => true, CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10, CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true, CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST', CURLOPT_POSTFIELDS => ['file' => new \CURLFILE($file->getRealPath()), 'api_key' => generateStorageJWTToken($userId)],
+        ]);
+        $response = curl_exec($curl);
+
+        curl_close($curl);
+
+        if ($response == false) {
+            throw new RuntimeException('Could not upload the file');
+        }
+
+        if (str_contains($response, '<br')) {
+            return json_decode(substr($response, strpos($response, '{'), strpos($response, '}', -1)), true) ?? [];
+        }
+
+        return json_decode($response, true) ?? [];
+    }
+}
+
 if (!function_exists('to_persian')) {
     function to_persian(string $number)
     {

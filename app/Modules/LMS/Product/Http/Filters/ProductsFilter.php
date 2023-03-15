@@ -11,7 +11,7 @@ class ProductsFilter extends EntityFilter
     public function __construct()
     {
         $this->query = Product::query();
-        $this->query->with('items');
+//        $this->query->with('items');
     }
 
     public function search(?string $keyword): self
