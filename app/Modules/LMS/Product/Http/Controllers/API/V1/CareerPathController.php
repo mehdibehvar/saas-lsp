@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Modules\LMS\Product\Entities\CareerPath;
 use App\Modules\LMS\Product\Entities\CareerPathItem;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Enums\CareerPathAttachmentType;
 use App\Modules\LMS\Product\Validators\CareerPath\AddAttachmentValidator;
 use App\Modules\LMS\Product\Validators\CareerPath\AddItemCareerPathValidator;
 use App\Modules\LMS\Product\Validators\CareerPath\RemoveCareerPathValidator;
@@ -318,27 +319,32 @@ class CareerPathController extends Controller
     public function addAttachment(Request $request, CareerPath $careerPath)
     {
         $addAttachmentValidator = AddAttachmentValidator::fromRequest($request->all());
-        if ($addAttachmentValidator->hasErrors()) {
-            return JsonResponse::badRequest($addAttachmentValidator->errorsForApi()[0], []);
+        if ($addAttachmentValidator->hasErrors() or $addAttachmentValidator->hasCustomError()) {
+            return JsonResponse::badRequest($addAttachmentValidator->errorsForApi()[0]);
         }
 
         try {
-            $response = Http::post(config('services.uploader.url'), [
-                'api_key' => generateStorageJWTToken(UserService::user()->id),
-                'file' => $addAttachmentValidator->get('file'),
-            ]);
+            $attachmentData = null;
+            if ($addAttachmentValidator->get('type') == CareerPathAttachmentType::Voice->value) {
+                $attachmentData = upload_file($request->file('content'), UserService::userId());
 
-            dd($response);
+                if (!$attachmentData['data']['success']) {
+                    return JsonResponse::badRequest('پیوست اضافه نشد لطفا دوباره امتحان کنید');
+                }
 
-            if (!$response->ok()) {
-
+                $attachmentData = $attachmentData['data']['data'];
+            } else {
+                $attachmentData = [
+                    'content' => $addAttachmentValidator->get('content'),
+                    'user_id' => UserService::userId(),
+                ];
             }
 
-            $careerPath->addAttachment();
+            $careerPath->addAttachment($attachmentData, $addAttachmentValidator->get('type'));
         } catch (\Exception $exception) {
             return JsonResponse::badRequest($exception->getMessage());
         }
 
-        return JsonResponse::success('');
+        return JsonResponse::success('پیوست اضافه شد');
     }
 }
