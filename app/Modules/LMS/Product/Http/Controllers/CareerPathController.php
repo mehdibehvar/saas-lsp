@@ -38,10 +38,6 @@ class CareerPathController extends Controller
         $users = User::all();
         $products = Product::all();
 
-        $technicalProducts = $careerPath->technicalProducts();
-        $functionalProducts = $careerPath->functionalProducts();
-        $softSkillProducts = $careerPath->softSkillProducts();
-
-        return WebResponse::appView('module.lms.career-path.add-form', compact('careerPath', 'careerPaths', 'users', 'technicalProducts', 'functionalProducts', 'softSkillProducts', 'products'));
+        return WebResponse::appView('module.lms.career-path.add-form', compact('careerPath', 'careerPaths', 'users', 'products'));
     }
 }
