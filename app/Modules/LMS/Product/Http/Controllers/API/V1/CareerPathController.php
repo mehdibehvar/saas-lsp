@@ -319,7 +319,7 @@ class CareerPathController extends Controller
     /**
      * @OA\Post(
      *     path="/api/v1/lms/career-path/{careerPath:id}/add-attachment",
-     *     summary="Remove a product to career path",
+     *     summary="Add or update an attachment to a career path",
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -345,7 +345,7 @@ class CareerPathController extends Controller
      *     )
      * )
      */
-    public function addAttachment(Request $request, CareerPath $careerPath)
+    public function addOrUpdateAttachment(Request $request, CareerPath $careerPath)
     {
         $addAttachmentValidator = AddAttachmentValidator::fromRequest($request->all());
         if ($addAttachmentValidator->hasErrors() or $addAttachmentValidator->hasCustomError()) {
@@ -353,6 +353,7 @@ class CareerPathController extends Controller
         }
 
         try {
+
             $attachmentData = null;
             if ($addAttachmentValidator->get('type') == CareerPathAttachmentType::Voice->value) {
                 $attachmentData = upload_file($request->file('content'), UserService::userId());
@@ -369,11 +370,66 @@ class CareerPathController extends Controller
                 ];
             }
 
-            $careerPath->addAttachment($attachmentData, $addAttachmentValidator->get('type'));
+            if (!is_null($addAttachmentValidator->get('attachment_id'))) {
+                $careerPath->updateAttachment($addAttachmentValidator->get('attachment_id'), $attachmentData, $addAttachmentValidator->get('type'));
+
+                return JsonResponse::success('پیوست بروزرسانی شد');
+
+            } else {
+                $careerPath->addAttachment($attachmentData, $addAttachmentValidator->get('type'));
+            }
+
         } catch (\Exception $exception) {
             return JsonResponse::badRequest($exception->getMessage());
         }
 
         return JsonResponse::success('پیوست اضافه شد');
+    }
+
+    /**
+     * @OA\Delete(
+     *     path="/api/v1/lms/career-path/{careerPath:id}/remove-attachment",
+     *     summary="Remove an attachment of a career path",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="content",
+     *                     type="file|text"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="type",
+     *                     type="string"
+     *                 ),
+     *                 example={"content": "test text", "type": "voice|text"}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "پیوست حذف شد", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function removeAttachment(Request $request, CareerPath $careerPath, $id)
+    {
+        $notes = $careerPath->notes ?? [];
+
+        foreach ($notes as $key => $note) {
+            if ($note['id'] == $id) {
+                unset($notes[$key]);
+
+                $careerPath->notes = array_values($notes);
+                $careerPath->save();
+
+                return JsonResponse::success('پیوست حذف شد');
+            }
+        }
+
+        return JsonResponse::badRequest('پیوست یافت نشد');
     }
 }

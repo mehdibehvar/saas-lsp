@@ -35,11 +35,15 @@ if (!function_exists('upload_file')) {
 
         curl_close($curl);
 
-        if (str_contains($response, '<br')) {
-            return json_decode(substr($response, strpos($response, '{'), strpos($response, '}', -1)), true);
+        if ($response == false) {
+            throw new RuntimeException('Could not upload the file');
         }
 
-        return json_decode($response, true);
+        if (str_contains($response, '<br')) {
+            return json_decode(substr($response, strpos($response, '{'), strpos($response, '}', -1)), true) ?? [];
+        }
+
+        return json_decode($response, true) ?? [];
     }
 }
 

@@ -36,7 +36,6 @@ Route::prefix('v1/lms/career-path')->name('api.lms.career-path')->group(function
     Route::post('{careerPath:id}/add-item', [CareerPathController::class, 'addItem'])->name('add-item');
     Route::delete('{careerPath:id}/remove-item', [CareerPathController::class, 'removeItem'])->name('remove-product');
     Route::put('{careerPath:id}/reorder', [CareerPathController::class, 'reOrder'])->name('reorder');
-    Route::post('{careerPath:id}/add-attachment', [CareerPathController::class, 'addAttachment'])->name('add-attachment');
-    Route::post('{careerPath:id}/remove-attachment', [CareerPathController::class, 'removeAttachment'])->name('remove-attachment');
-    Route::post('{careerPath:id}/update-attachment', [CareerPathController::class, 'updateAttachment'])->name('update-attachment');
+    Route::post('{careerPath:id}/add-attachment', [CareerPathController::class, 'addOrUpdateAttachment'])->name('add-or-update-attachment');
+    Route::delete('{careerPath:id}/attachment/{id}/remove', [CareerPathController::class, 'removeAttachment'])->name('remove-attachment');
 });

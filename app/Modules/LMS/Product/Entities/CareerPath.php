@@ -31,10 +31,11 @@ class CareerPath extends Model
     /*Functions*/
     public function addAttachment(array $data, string $type)
     {
-        $notes = $this->notes;
+        $notes = $this->notes ?? [];
 
         if (CareerPathAttachmentType::Voice->value == $type) {
             $notes[] = [
+                'id' => count($notes) + 1,
                 'user_id' => $data['user_id'],
                 'full_name' => User::find($data['user_id'])->real_name,
                 'created_at' => Carbon::now()->format('Y-m-d H:i:s'),
@@ -45,6 +46,7 @@ class CareerPath extends Model
             ];
         } elseif (CareerPathAttachmentType::Text->value == $type) {
             $notes[] = [
+                'id' => count($notes) + 1,
                 'user_id' => $data['user_id'],
                 'full_name' => User::find($data['user_id'])->real_name,
                 'created_at' => Carbon::now()->format('Y-m-d H:i:s'),
@@ -58,6 +60,31 @@ class CareerPath extends Model
         $this->attributes['notes'] = json_encode($notes);
 
         $this->save();
+    }
+
+
+    public function updateAttachment(int $id, $data, string $type)
+    {
+        $notes = $this->notes ?? [];
+
+        foreach ($notes as $key => $note) {
+            if ($note['id'] == $id) {
+                if ($note['type'] != $type) {
+                    throw new \InvalidArgumentException('نوع پیوست نمیتواند متفاوت باشد');
+                }
+                $notes[$key]['content'] = $data['content'];
+                if (CareerPathAttachmentType::Voice->value == $type) {
+                    $notes[$key]['size'] = $data['size'];
+                    $notes[$key]['type'] = CareerPathAttachmentType::Voice->value;
+                } else {
+                    $notes[$key]['size'] = strlen($data['content']);
+                    $notes[$key]['type'] = CareerPathAttachmentType::Text->value;
+                }
+
+                $this->notes = array_values($notes);
+                $this->save();
+            }
+        }
     }
 
     /*Relations*/
