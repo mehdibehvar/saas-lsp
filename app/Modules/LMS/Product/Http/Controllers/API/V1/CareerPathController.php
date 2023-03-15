@@ -7,11 +7,16 @@ use App\Core\Platform\Entities\Setting;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Product\Entities\CareerPath;
+use App\Modules\LMS\Product\Entities\CareerPathItem;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Enums\CareerPathAttachmentType;
+use App\Modules\LMS\Product\Validators\CareerPath\AddAttachmentValidator;
 use App\Modules\LMS\Product\Validators\CareerPath\AddItemCareerPathValidator;
 use App\Modules\LMS\Product\Validators\CareerPath\RemoveCareerPathValidator;
 use App\Modules\LMS\Product\Validators\CareerPath\SaveCareerPathValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
 
 class CareerPathController extends Controller
 {
@@ -85,7 +90,7 @@ class CareerPathController extends Controller
                 'created_by' => UserService::userId(),
             ]);
         } catch (\Exception $exception) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
+            return JsonResponse::badRequest($exception->getMessage());
         }
 
         return JsonResponse::successfullyCreated('ایجاد شد');
@@ -143,29 +148,34 @@ class CareerPathController extends Controller
                 $items[$supertypeEn] += $careerPath->careerPathItems()
                     ->join('lms_products', 'lms_career_path_items.item_id', '=', 'lms_products.id')
                     ->where('lms_product_supertype', $supertypeEn)
+                    ->where('lms_career_path_items.item_type', '=', 'product')
                     ->get(['lms_products.title', 'lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at'])->toArray();
             } else {
                 $items[$supertypeEn] = $careerPath->careerPathItems()
                     ->join('lms_products', 'lms_career_path_items.item_id', '=', 'lms_products.id')
                     ->where('lms_product_supertype', $supertypeEn)
+                    ->where('lms_career_path_items.item_type', '=', 'product')
                     ->get(['lms_products.title', 'lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at'])->toArray();
             }
         }
 
         foreach ($productSuperTypeSetting as $supertypeEn => $supertypePersian) {
-            if(isset($items[$supertypeEn])){
+            if (isset($items[$supertypeEn])) {
                 $items[$supertypeEn] += $careerPath->careerPathItems()
                     ->join('lms_products', 'lms_career_path_items.item_id', '=', 'lms_products.id')
                     ->join('lms_product_items', 'lms_career_path_items.item_id', '=', 'lms_product_items.id')
                     ->where('lms_products.lms_product_supertype', $supertypeEn)
-                    ->where('lms_product_items.product_id', 'lms_products.id')
+                    ->where('lms_product_items.product_id', '=', 'lms_products.id')
+                    ->where('lms_career_path_items.item_type', '=', 'product_item')
                     ->get(['lms_product_items.title', 'lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at'])->toArray();
-            }else{
+
+            } else {
                 $items[$supertypeEn] = $careerPath->careerPathItems()
                     ->join('lms_products', 'lms_career_path_items.item_id', '=', 'lms_products.id')
                     ->join('lms_product_items', 'lms_career_path_items.item_id', '=', 'lms_product_items.id')
                     ->where('lms_products.lms_product_supertype', $supertypeEn)
-                    ->where('lms_product_items.product_id', 'lms_products.id')
+                    ->where('lms_product_items.product_id', '=', 'lms_products.id')
+                    ->where('lms_career_path_items.item_type', '=', 'product_item')
                     ->get(['lms_product_items.title', 'lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at'])->toArray();
             }
         }
@@ -213,7 +223,7 @@ class CareerPathController extends Controller
             $itemExists = $careerPath->careerPathItems()->where('item_type', $addItemCareerPathValidator->get('item_type'))
                 ->where('item_id', $addItemCareerPathValidator->get('item_id'))->first();
             if ($itemExists) {
-                return JsonResponse::unprocessableEntity('آیتم از قبل وجود دارد');
+                return JsonResponse::badRequest('آیتم از قبل وجود دارد');
             }
 
             $careerPath->careerPathItems()->create([
@@ -222,7 +232,7 @@ class CareerPathController extends Controller
                 'ord' => $careerPath->careerPathItems()->latest()->first()?->ord + 1,
             ]);
         } catch (\Exception $exception) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
+            return JsonResponse::badRequest($exception->getMessage());
         }
 
         return JsonResponse::successfullyCreated('اضافه شد');
@@ -268,6 +278,7 @@ class CareerPathController extends Controller
             $careerPath->careerPathItems()
                 ->where('item_type', $removeCareerPathValidator->get('item_type'))
                 ->where('item_id', $removeCareerPathValidator->get('item_id'))
+                ->first()
                 ->delete();
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
@@ -276,4 +287,149 @@ class CareerPathController extends Controller
         return JsonResponse::successfullyCreated('حذف شد');
     }
 
+    /**
+     * @OA\Put(
+     *     path="/api/v1/lms/career-path/{careerPath:id}/reorder",
+     *     summary="Reorder career path items",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {}}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function reOrder(Request $request, CareerPath $careerPath)
+    {
+        if (!$request->has('ids')) {
+            return JsonResponse::badRequest('آیدی آیتم ها اجباری است');
+        }
+
+        $ids = $request->get('ids');
+        foreach ($ids as $sortOrder => $id) {
+            $careerPathItem = CareerPathItem::find($id);
+            $careerPathItem->ord = $sortOrder + 1;
+            $careerPathItem->save();
+        }
+
+        return JsonResponse::success('');
+    }
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/lms/career-path/{careerPath:id}/add-attachment",
+     *     summary="Add or update an attachment to a career path",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="content",
+     *                     type="file|text"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="type",
+     *                     type="string"
+     *                 ),
+     *                 example={"content": "test text", "type": "voice|text"}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "پیوست اضافه شد", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function addOrUpdateAttachment(Request $request, CareerPath $careerPath)
+    {
+        $addAttachmentValidator = AddAttachmentValidator::fromRequest($request->all());
+        if ($addAttachmentValidator->hasErrors() or $addAttachmentValidator->hasCustomError()) {
+            return JsonResponse::badRequest($addAttachmentValidator->errorsForApi()[0]);
+        }
+
+        try {
+
+            $attachmentData = null;
+            if ($addAttachmentValidator->get('type') == CareerPathAttachmentType::Voice->value) {
+                $attachmentData = upload_file($request->file('content'), UserService::userId());
+
+                if (!$attachmentData['data']['success']) {
+                    return JsonResponse::badRequest('پیوست اضافه نشد لطفا دوباره امتحان کنید');
+                }
+
+                $attachmentData = $attachmentData['data']['data'];
+            } else {
+                $attachmentData = [
+                    'content' => $addAttachmentValidator->get('content'),
+                    'user_id' => UserService::userId(),
+                ];
+            }
+
+            if (!is_null($addAttachmentValidator->get('attachment_id'))) {
+                $careerPath->updateAttachment($addAttachmentValidator->get('attachment_id'), $attachmentData, $addAttachmentValidator->get('type'));
+
+                return JsonResponse::success('پیوست بروزرسانی شد');
+
+            } else {
+                $careerPath->addAttachment($attachmentData, $addAttachmentValidator->get('type'));
+            }
+
+        } catch (\Exception $exception) {
+            return JsonResponse::badRequest($exception->getMessage());
+        }
+
+        return JsonResponse::success('پیوست اضافه شد');
+    }
+
+    /**
+     * @OA\Delete(
+     *     path="/api/v1/lms/career-path/{careerPath:id}/remove-attachment",
+     *     summary="Remove an attachment of a career path",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="content",
+     *                     type="file|text"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="type",
+     *                     type="string"
+     *                 ),
+     *                 example={"content": "test text", "type": "voice|text"}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "پیوست حذف شد", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function removeAttachment(Request $request, CareerPath $careerPath, $id)
+    {
+        $notes = $careerPath->notes ?? [];
+
+        foreach ($notes as $key => $note) {
+            if ($note['id'] == $id) {
+                unset($notes[$key]);
+
+                $careerPath->notes = array_values($notes);
+                $careerPath->save();
+
+                return JsonResponse::success('پیوست حذف شد');
+            }
+        }
+
+        return JsonResponse::badRequest('پیوست یافت نشد');
+    }
 }

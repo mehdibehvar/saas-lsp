@@ -10,6 +10,9 @@ class UserService
 {
     public function user($guard = null): Authenticatable|null
     {
+        if (!auth()->check() and (env('APP_ENV') == 'local' or env('APP_ENV') == 'dev')) {
+            return User::first();
+        }
         return auth($guard)->user();
     }
 

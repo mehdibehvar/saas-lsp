@@ -62,19 +62,21 @@
                             </div>
                         </div>
                     </div>
-                    <div class="my-3 mb-4 row align-items-center">
-                        <div class="col-sm-4">
-                            <label class="fs-20 fw-500 d-block">وضعیت</label>
+                    @if($module->type->value != 'entity')
+                        <div class="my-3 mb-4 row align-items-center">
+                            <div class="col-sm-4">
+                                <label class="fs-20 fw-500 d-block">وضعیت</label>
+                            </div>
+                            <div class="col-sm-8">
+                                <label class="ms-3">
+                                    <input type="hidden" name="is_active" value="0" checked="checked">
+                                    <input class="switch" type="checkbox" name="is_active"
+                                           value="1" @if($module->is_active == '1') checked="checked" @endif()>
+                                    فعال و غیرفعال
+                                </label>
+                            </div>
                         </div>
-                        <div class="col-sm-8">
-                            <label class="ms-3">
-                                <input type="hidden" name="is_active" value="0" checked="checked">
-                                <input class="switch" type="checkbox" name="is_active"
-                                       value="1" @if($module->is_active == '1') checked="checked" @endif()>
-                                فعال و غیرفعال
-                            </label>
-                        </div>
-                    </div>
+                    @endif
                     <div class="row my-3 mt-3 align-items-center">
                         <div class="col-12">
                             <button type="submit" class="btn-primary px-5">بروزرسانی ماژول</button>
