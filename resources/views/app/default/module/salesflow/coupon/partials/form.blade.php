@@ -72,7 +72,7 @@
     <div class="col-lg-4 col-md-6 col-12">
         <div class="input-group">
             <label for="capacity">تعداد قابل استفاده</label>
-            <input type="number" name="capacity" id="capacity" value="{{ $coupon->available_count ?? '' }}">
+            <input type="number" name="capacity" id="capacity" value="{{ $coupon->capacity ?? '' }}">
         </div>
     </div>
 

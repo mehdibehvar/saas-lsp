@@ -14,17 +14,16 @@ class CartItemFactory extends Factory
     public function definition()
     {
         $cart = Cart::query()->inRandomOrder()->first();
-        $coupon = $cart->coupon;
         $entity = Product::query()->inRandomOrder()->first();
 
         return [
             'cart_id' => $cart->getKey(),
-            'coupon_id' => $coupon->id ?? null,
+            'coupon_id' => null,
             'entity_type' => Product::class,
             'entity_id' => $entity->getKey(),
             'price' => $entity->price,
-            'final_price' => CartItem::calculateFinalPrice($entity->price, $coupon),
-            'quantity' => rand(1, 5),
+            'quantity' => $quantity = rand(1, 5),
+            'final_price' => $entity->price * $quantity,
         ];
     }
 }
