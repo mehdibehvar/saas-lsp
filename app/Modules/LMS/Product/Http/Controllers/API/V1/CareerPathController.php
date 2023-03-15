@@ -316,6 +316,35 @@ class CareerPathController extends Controller
         return JsonResponse::success('');
     }
 
+    /**
+     * @OA\Post(
+     *     path="/api/v1/lms/career-path/{careerPath:id}/add-attachment",
+     *     summary="Remove a product to career path",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="content",
+     *                     type="file|text"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="type",
+     *                     type="string"
+     *                 ),
+     *                 example={"content": "test text", "type": "voice|text"}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "پیوست اضافه شد", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function addAttachment(Request $request, CareerPath $careerPath)
     {
         $addAttachmentValidator = AddAttachmentValidator::fromRequest($request->all());
