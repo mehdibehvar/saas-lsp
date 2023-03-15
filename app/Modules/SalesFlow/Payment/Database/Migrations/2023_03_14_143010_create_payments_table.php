@@ -10,6 +10,7 @@ return new class extends Migration
     {
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
+
             $table->unsignedBigInteger('cart_id');
             $table->foreign('cart_id')
                 ->on('carts')
@@ -21,6 +22,8 @@ return new class extends Migration
                 ->on('payment_gateways')
                 ->references('id')
                 ->onDelete('no action');
+
+            $table->string('transaction_id', 512)->nullable();
 
             $table->unsignedBigInteger('amount');
             $table->string('authority', 255)->nullable();

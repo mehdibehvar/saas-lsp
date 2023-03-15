@@ -12,8 +12,6 @@ use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
-use App\Modules\SalesFlow\Cart\Events\CalculateCartItemFinalPrice;
-use App\Modules\SalesFlow\Cart\Events\CalculateCartTotalPrice;
 use App\Modules\SalesFlow\Cart\Events\CartCreated;
 use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
 use App\Modules\SalesFlow\Cart\Http\Filters\CartFilter;
@@ -71,17 +69,17 @@ class CartController
             if (! $product) {
                 return JsonResponse::error('محصولی یافت نشد.');
             }
-
-            $cart->user_id = User::query()->inRandomOrder()->first()->id;
+            $user = User::query()->inRandomOrder()->first();
+            $cart->user_id = $user->id;
             $cart->coupon_id = $coupon->id ?? null;
             $cart->ip = $request->ip();
             $cart->status = CartStatus::DRAFT;
             $cart->save();
 
-            $item = CartItem::newItem($cart, $product, $coupon, rand(1,3));
-            event(new AddedItemToCart($cart, $item));
-            event(new CartCreated($cart));
-        }catch (Exception $e) {
+            $item = CartItem::newItem($cart, $product, $coupon, rand(1, 3));
+            event(new AddedItemToCart($cart, $item, $user));
+            event(new CartCreated($cart, $user));
+        } catch (Exception $e) {
             DB::rollBack();
         }
         DB::commit();
@@ -102,14 +100,14 @@ class CartController
         DB::beginTransaction();
         try {
             $item = $cart->findItem($product);
-            if ($item){
+            if ($item) {
                 ++$item->quantity;
                 $item->save();
-            }else {
-                $item = CartItem::newItem($cart, $product, rand(1,3));
+            } else {
+                $item = CartItem::newItem($cart, $product, rand(1, 3));
             }
             event(new AddedItemToCart($cart, $item));
-        }catch (Exception $e) {
+        } catch (Exception $e) {
             DB::rollBack();
         }
         DB::commit();

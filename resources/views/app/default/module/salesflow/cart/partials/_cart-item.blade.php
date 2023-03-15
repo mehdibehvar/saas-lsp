@@ -27,7 +27,7 @@
             </div>
         </div>
         <span class="title d-none d-xl-flex">{{ $cart->status->toPersian() }}</span>
-        <a href="" class="row-icon btn-circle sm si-book-open"></a>
+        <a href="{{ route('salesflow.pay.request', $cart->id) }}" class="row-icon btn-circle sm si-book-open"></a>
         <a href="" class="row-icon btn-circle sm si-credit-card"></a>
         <span data-jsc="footer.footinfo" class="row-icon btn-circle sm si-info"></span>
         <form action="{{ route('salesflow.cart.addItem', $cart->id) }}" method="post" data-jsc="ajax-form" data-after-success="refresh">

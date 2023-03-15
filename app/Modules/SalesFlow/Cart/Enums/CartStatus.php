@@ -11,6 +11,11 @@ enum CartStatus: string
     case FAILED = 'failed';
     case CANCELED = 'canceled';
 
+    public function is($status)
+    {
+        return $this == $status;
+    }
+
     public function toPersian(): string
     {
         return match ($this) {

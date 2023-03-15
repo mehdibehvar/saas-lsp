@@ -1,8 +1,10 @@
 <?php
 
 // Payments
+use App\Http\Middleware\VerifyCsrfToken;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Http\Controllers\GatewayController;
+use App\Modules\SalesFlow\Payment\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('app/salesflow/gateway')
@@ -28,4 +30,17 @@ Route::prefix('app/salesflow/gateway')
         Route::post('{gateway}/delete', [GatewayController::class, 'delete'])
             ->can('delete', 'gateway')
             ->name('delete');
+    });
+
+Route::prefix('app/salesflow/pay')
+    ->middleware('auth')
+    ->name('salesflow.pay.')
+    ->group(function () {
+        Route::get('request/{cart}', [PaymentController::class, 'requestPay'])
+            ->name('request');
+
+        Route::get('response/{payment}', [PaymentController::class, 'responsePay'])
+            ->name('response');
+
+        Route::post('response/{payment}', [PaymentController::class, 'responsePay']);
     });

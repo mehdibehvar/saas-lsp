@@ -3,13 +3,16 @@
 namespace App\Modules\SalesFlow\Payment\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
+use Illuminate\Validation\Rule;
 
 class GatewayValidator extends EntityValidator
 {
     public function rules(): array
     {
+        $gateway = request()->route('gateway');
+
         return [
-            'name_en' => 'required|string|max:128',
+            'name_en' => ['required', 'string', 'max:128', Rule::unique('payment_gateways', 'name_en')->ignore($gateway->id ?? null)],
             'name_fa' => 'required|string|max:256',
             'driver' => 'required|in:'. implode(',',array_keys(config('payment.persian_map'))),
             'is_active' => 'nullable|in:on',

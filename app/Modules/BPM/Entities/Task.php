@@ -2,6 +2,7 @@
 
 namespace App\Modules\BPM\Entities;
 
+use App\Modules\SalesFlow\Cart\Entities\Cart;
 use Product;
 use Enrollment;
 use Illuminate\Support\Carbon;

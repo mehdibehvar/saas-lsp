@@ -3,7 +3,6 @@
 namespace App\Modules\SalesFlow\Providers;
 
 use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
-use App\Modules\SalesFlow\Cart\Listeners\UpdateCartFinalPrice;
 use App\Modules\SalesFlow\Cart\Listeners\UpdateCartPricing;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider;
 

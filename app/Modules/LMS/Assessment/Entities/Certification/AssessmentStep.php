@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Certification;
 
+use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use App\Modules\LMS\Product\Entities\ProductItem;
