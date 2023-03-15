@@ -13,6 +13,7 @@ class SalesFlowServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Cart/Database/Migrations'));
+        $this->loadMigrationsFrom(module_path($this->moduleName, 'Payment/Database/Migrations'));
     }
 
     public function register()

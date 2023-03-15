@@ -21,5 +21,8 @@ class SalesFlowRouteServiceProvider extends ServiceProvider
     {
         Route::middleware('web')
             ->group(module_path('SalesFlow', 'Cart/Routes/web.php'));
+
+        Route::middleware('web')
+            ->group(module_path('SalesFlow', 'Payment/Routes/web.php'));
     }
 }

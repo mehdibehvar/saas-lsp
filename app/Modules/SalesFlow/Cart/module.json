@@ -4,8 +4,5 @@
     "description": "",
     "keywords": [],
     "priority": 0,
-    "providers": [
-        "App\\Modules\\Cart/SalesFlow\\Providers\\Cart/SalesFlowServiceProvider"
-    ],
     "files": []
 }
