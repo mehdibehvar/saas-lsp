@@ -14,6 +14,8 @@ use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
+use App\Modules\SalesFlow\Payment\Exceptions\Technical\GatewayException;
+use Exception;
 use Illuminate\Http\Request;
 use Shetabit\Multipay\Exceptions\InvalidPaymentException;
 use Shetabit\Multipay\Invoice;
@@ -46,11 +48,15 @@ class PaymentController
             $payment->save();
         };
 
-        return Payment::via($gateway->driver)
-            ->config($gateway->auth_info)
-            ->callbackUrl(route('salesflow.pay.response', $payment->id))
-            ->purchase((new Invoice)->amount($payment->amount), $callback)
-            ->pay()->render();
+        try {
+            return Payment::via($gateway->driver)
+                ->config($gateway->auth_info)
+                ->callbackUrl(route('salesflow.pay.response', $payment->id))
+                ->purchase((new Invoice)->amount($payment->amount), $callback)
+                ->pay()->render();
+        }catch (Exception $e) {
+            GatewayException::communicationFailed();
+        }
     }
 
     public function responsePay(PaymentModel $payment, Request $request)

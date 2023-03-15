@@ -49,4 +49,14 @@ class GatewayController
 
         return JsonResponse::success('درگاه با موفقیت حذف شد.');
     }
+
+    public function selectDefault(Gateway $gateway)
+    {
+        Gateway::query()->update(['is_default' => 0]);
+
+        $gateway->is_default = true;
+        $gateway->save();
+
+        return JsonResponse::success('درگاه مورد نظر به عنوان درگاه پیشفرض انتخاب شد.');
+    }
 }

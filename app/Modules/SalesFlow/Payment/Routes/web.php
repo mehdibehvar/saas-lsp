@@ -30,6 +30,10 @@ Route::prefix('app/salesflow/gateway')
         Route::post('{gateway}/delete', [GatewayController::class, 'delete'])
             ->can('delete', 'gateway')
             ->name('delete');
+
+        Route::post('{gateway}/select-default', [GatewayController::class, 'selectDefault'])
+            ->can('update', 'gateway')
+            ->name('selectDefault');
     });
 
 Route::prefix('app/salesflow/pay')

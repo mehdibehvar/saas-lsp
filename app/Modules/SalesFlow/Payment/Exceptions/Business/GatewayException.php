@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\SalesFlow\Payment\Exceptions\Technical;
+namespace App\Modules\SalesFlow\Payment\Exceptions\Business;
 
 use App\Core\General\Contracts\Exceptions\TechnicalException;
 

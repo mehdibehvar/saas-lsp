@@ -2,8 +2,7 @@
 
 namespace App\Modules\SalesFlow\Payment\Entities;
 
-use App\Modules\SalesFlow\Payment\Entities\Payment;
-use App\Modules\SalesFlow\Payment\Exceptions\Technical\GatewayException;
+use App\Modules\SalesFlow\Payment\Exceptions\Business\GatewayException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
