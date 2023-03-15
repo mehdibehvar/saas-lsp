@@ -9,10 +9,12 @@ use App\Http\Controllers\Controller;
 use App\Modules\LMS\Product\Entities\CareerPath;
 use App\Modules\LMS\Product\Entities\CareerPathItem;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Validators\CareerPath\AddAttachmentValidator;
 use App\Modules\LMS\Product\Validators\CareerPath\AddItemCareerPathValidator;
 use App\Modules\LMS\Product\Validators\CareerPath\RemoveCareerPathValidator;
 use App\Modules\LMS\Product\Validators\CareerPath\SaveCareerPathValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 
 class CareerPathController extends Controller
@@ -315,10 +317,24 @@ class CareerPathController extends Controller
 
     public function addAttachment(Request $request, CareerPath $careerPath)
     {
+        $addAttachmentValidator = AddAttachmentValidator::fromRequest($request->all());
+        if ($addAttachmentValidator->hasErrors()) {
+            return JsonResponse::badRequest($addAttachmentValidator->errorsForApi()[0], []);
+        }
+
         try {
-            Http::post(config('services.uploader.url'), [
-                'token' => generateStorageJWTToken(UserService::user())
+            $response = Http::post(config('services.uploader.url'), [
+                'api_key' => generateStorageJWTToken(UserService::user()->id),
+                'file' => $addAttachmentValidator->get('file'),
             ]);
+
+            dd($response);
+
+            if (!$response->ok()) {
+
+            }
+
+            $careerPath->addAttachment();
         } catch (\Exception $exception) {
             return JsonResponse::badRequest($exception->getMessage());
         }

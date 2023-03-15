@@ -9,7 +9,8 @@ class AddAttachmentValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'file' => 'required|file'
+            'file' => 'required|file',
+            'type' => 'required|in:voice,text',
         ];
     }
 }
