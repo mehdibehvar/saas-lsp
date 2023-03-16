@@ -321,13 +321,13 @@ export default {
         sortItems(key) {
             let ids = this.fields.items[key].map(item => item.id);
             console.log(ids);
-            /*axios.post(`/app/survey/item/${this.surveyId}/reorder`, {
+            axios.put(`/api/v1/lms/career-path/${this.$props.careerPathId}/reorder`, {
                 ids: ids
             }).then(res => {
 
             }, res => {
                 toast.error(res.response.data.message ?? 'خطایی رخ داده است');
-            });*/
+            });
         }
     }
 }
