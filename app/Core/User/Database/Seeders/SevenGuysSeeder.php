@@ -29,5 +29,45 @@ class SevenGuysSeeder extends Seeder
             'password' => Hash::make('password'),
             'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true}'
         ]);
+
+        User::firstOrCreate(['mobile' => '09125029564', 'email' => 'mgazori@gmai.com',], [
+            'real_name' => 'محمد گازری',
+            'display_name' => 'محمد گازری',
+            'code' => User::generateCode(),
+            'email' => 'mgazori@gmail.com',
+            'mobile' => '09125029564',
+            'password' => Hash::make('password'),
+            'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true}'
+        ]);
+
+        User::firstOrCreate(['mobile' => '09168167426', 'email' => 'milad.boshagh@gmai.com',], [
+            'real_name' => 'میلاد بسحاق',
+            'display_name' => 'میلاد مسحاق',
+            'code' => User::generateCode(),
+            'email' => 'mgazori@gmail.com',
+            'mobile' => '09168167426',
+            'password' => Hash::make('password'),
+            'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true}'
+        ]);
+
+        User::firstOrCreate(['mobile' => '09391216509', 'email' => 'reza.ghz@gmai.com',], [
+            'real_name' => 'رضا',
+            'display_name' => 'رضا',
+            'code' => User::generateCode(),
+            'email' => 'reza.ghz@gmail.com',
+            'mobile' => '09391216509',
+            'password' => Hash::make('password'),
+            'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true}'
+        ]);
+
+        User::firstOrCreate(['mobile' => '09398561672', 'email' => 'ali.khosravi@gmai.com',], [
+            'real_name' => 'علی خصروی',
+            'display_name' => 'علی خصروی',
+            'code' => User::generateCode(),
+            'email' => 'ali.khosravi@gmail.com',
+            'mobile' => '09398561672',
+            'password' => Hash::make('password'),
+            'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true}'
+        ]);
     }
 }

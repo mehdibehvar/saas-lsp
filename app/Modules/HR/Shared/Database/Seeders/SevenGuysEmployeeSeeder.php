@@ -41,5 +41,46 @@ class SevenGuysEmployeeSeeder extends Seeder
             'status' => EmployeeStatus::Hired->value,
             'position_id' => $position->id,
         ]);
+
+        $mohammadGazori = User::findByMobile('09125029564');
+        Employee::firstOrCreate(['user_id' => $mohammadGazori->id], [
+            'full_name' => $mohammadGazori->real_name,
+            'user_id' => $mohammadGazori->id,
+            'salary' => 1000000,
+            'contract_type' => EmployeeContractType::FullTime->value,
+            'status' => EmployeeStatus::Hired->value,
+            'position_id' => $position->id,
+        ]);
+
+        $miladBoshagh = User::findByMobile('09168167426');
+        Employee::firstOrCreate(['user_id' => $miladBoshagh->id], [
+            'full_name' => $miladBoshagh->real_name,
+            'user_id' => $miladBoshagh->id,
+            'salary' => 1000000,
+            'contract_type' => EmployeeContractType::FullTime->value,
+            'status' => EmployeeStatus::Hired->value,
+            'position_id' => $position->id,
+        ]);
+
+        $reza = User::findByMobile('09391216509');
+        Employee::firstOrCreate(['user_id' => $reza->id], [
+            'full_name' => $reza->real_name,
+            'user_id' => $reza->id,
+            'salary' => 1000000,
+            'contract_type' => EmployeeContractType::FullTime->value,
+            'status' => EmployeeStatus::Hired->value,
+            'position_id' => $position->id,
+        ]);
+
+
+        $aliKhosravi = User::findByMobile('09398561672');
+        Employee::firstOrCreate(['user_id' => $aliKhosravi->id], [
+            'full_name' => $aliKhosravi->real_name,
+            'user_id' => $aliKhosravi->id,
+            'salary' => 1000000,
+            'contract_type' => EmployeeContractType::FullTime->value,
+            'status' => EmployeeStatus::Hired->value,
+            'position_id' => $position->id,
+        ]);
     }
 }
