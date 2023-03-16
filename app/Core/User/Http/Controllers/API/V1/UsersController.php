@@ -22,7 +22,6 @@ class UsersController extends Controller
 {
 
     public function __construct(private readonly AuthenticationService $authenticationService,
-                                private readonly Notification          $notificationService,
                                 private readonly Task                  $task)
     {
         $this->authenticationService->setAuthType(AuthType::from(config('user.authentication_method')));
