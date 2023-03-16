@@ -16,6 +16,7 @@ return new class extends Migration
         Schema::create('user_roles', function (Blueprint $table) {
             $table->id();
             $table->string('name_en');
+            $table->string('name_fa')->nullable();
             $table->json('permissions')->nullable();
             $table->unsignedBigInteger('module_id')->nullable();
             $table->text('description')->nullable();
