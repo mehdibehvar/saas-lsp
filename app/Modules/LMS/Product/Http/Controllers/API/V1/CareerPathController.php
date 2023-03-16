@@ -146,8 +146,7 @@ class CareerPathController extends Controller
             ->join('lms_product_items', 'lms_career_path_items.item_id', '=', 'lms_product_items.id')
             ->join('lms_products', 'lms_product_items.product_id', '=', 'lms_products.id')
             ->orderBy('ord')
-            ->get(['lms_product_items.title', 'lms_products.lms_product_supertype', 'lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at'])
-            ;
+            ->get(['lms_product_items.title', 'lms_products.lms_product_supertype', 'lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at']);
 
         return JsonResponse::success('', $careerPathProductItems->groupBy('lms_product_supertype')->toArray());
     }
@@ -189,8 +188,11 @@ class CareerPathController extends Controller
         }
 
         try {
-            $itemExists = $careerPath->careerPathItems()->where('item_type', $addItemCareerPathValidator->get('item_type'))
-                ->where('item_id', $addItemCareerPathValidator->get('item_id'))->first();
+            $itemExists = $careerPath->careerPathItems()
+                ->where('item_type', $addItemCareerPathValidator->get('item_type'))
+                ->where('item_id', $addItemCareerPathValidator->get('item_id'))
+                ->first();
+
             if ($itemExists) {
                 return JsonResponse::badRequest('آیتم از قبل وجود دارد');
             }
@@ -325,7 +327,7 @@ class CareerPathController extends Controller
 
             $attachmentData = null;
             if ($addAttachmentValidator->get('type') == CareerPathAttachmentType::Voice->value) {
-                $attachmentData = upload_file($request->file('content'), UserService::userId());
+                $attachmentData = upload_file($request->file('content'), $addAttachmentValidator->get('user_id'));
 
                 if (!$attachmentData['data']['success']) {
                     return JsonResponse::badRequest('پیوست اضافه نشد لطفا دوباره امتحان کنید');
@@ -335,7 +337,7 @@ class CareerPathController extends Controller
             } else {
                 $attachmentData = [
                     'content' => $addAttachmentValidator->get('content'),
-                    'user_id' => UserService::userId(),
+                    'user_id' => $addAttachmentValidator->get('user_id'),
                 ];
             }
 
