@@ -279,7 +279,10 @@ class CareerPathController extends Controller
 
         $ids = $request->get('ids');
         foreach ($ids as $sortOrder => $id) {
-            $careerPathItem = CareerPathItem::find($id);
+            $careerPathItem = CareerPathItem::where('item_id', $id['id'])->where('item_type', $id['type'])->first();
+            if (!$careerPathItem) {
+                continue;
+            }
             $careerPathItem->ord = $sortOrder + 1;
             $careerPathItem->save();
         }
