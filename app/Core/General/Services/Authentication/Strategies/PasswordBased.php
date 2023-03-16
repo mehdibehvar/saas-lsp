@@ -19,7 +19,7 @@ class PasswordBased extends AuthBasic implements WithOtp
     {
         $loginValidator = LoginValidator::fromRequest($request->all());
         if ($loginValidator->hasErrors()) {
-            return Response::send($loginValidator->errors()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
+            return Response::send($loginValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         try {
@@ -69,7 +69,7 @@ class PasswordBased extends AuthBasic implements WithOtp
 
         setcookie('user_mobile_email', $registerValidator->get('mobile_email'), time() + (3600 * 2), '/');
 
-        return Response::send('کد احراز هویت برای شما ارسال شد', StatusCode::HTTP_OK, []);
+        return Response::send('کد احراز هویت برای شما ارسال شد', StatusCode::HTTP_OK, ['backurl' => route('auth.verify-form')]);
     }
 
     public function send(Request $request): Response
@@ -127,6 +127,6 @@ class PasswordBased extends AuthBasic implements WithOtp
             return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        return Response::send('', StatusCode::HTTP_OK, []);
+        return Response::send('در حال ورود ...', StatusCode::HTTP_OK, []);
     }
 }

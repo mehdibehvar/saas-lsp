@@ -20,7 +20,8 @@ class IsAEmployeeMiddleware
     {
         if ($request->has('mobile_email')) {
             $user = User::orWhere('mobile', $request->get('mobile_email'))
-                ->orWhere('email', $request->get('mobile_email'))->first();
+                ->orWhere('email', $request->get('mobile_email'))
+                ->first();
 
             if ($user) {
                 if (!Employee::where('user_id', $user->id)->first()) {

@@ -17,6 +17,7 @@ class SevenGuysSeeder extends Seeder
             'email' => 'avand.loghman@gmail.com',
             'mobile' => '09171490166',
             'password' => Hash::make('password'),
+            'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true}'
         ]);
 
         User::firstOrCreate(['mobile' => '09392126508', 'email' => 'isamirsalehi@gmai.com',], [
@@ -26,6 +27,7 @@ class SevenGuysSeeder extends Seeder
             'email' => 'isamirsalehi@gmail.com',
             'mobile' => '09392126508',
             'password' => Hash::make('password'),
+            'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true}'
         ]);
     }
 }

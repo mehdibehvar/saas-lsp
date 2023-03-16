@@ -20,7 +20,7 @@ Route::prefix('app/core/auth')->name('auth.')->group(function () {
     Route::post('register', [AuthenticationController::class, 'register'])->name('register')->middleware('guest');
     Route::post('verify-otp', [AuthenticationController::class, 'verifyOTP'])->name('verify-otp')->middleware('guest');
     Route::post('send-otp', [AuthenticationController::class, 'sendOTP'])->name('send-otp')->middleware('guest');
-    Route::get('logout', [AuthenticationController::class, 'logout'])->name('logout')->middleware('dash.auth');
+    Route::post('logout', [AuthenticationController::class, 'logout'])->name('logout')->middleware('dash.auth');
 
     Route::get('redirect', [AuthenticationController::class, 'redirect'])->name('redirect')->middleware('guest');
     Route::get('google-callback', [AuthenticationController::class, 'googleCallback'])->name('google-redirect')->middleware('guest');

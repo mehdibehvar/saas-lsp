@@ -2,8 +2,10 @@
 
 namespace App\Core\User\Entities;
 
+use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Product\Entities\Product;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Laravel\Sanctum\HasApiTokens;
@@ -180,6 +182,11 @@ class User extends Authenticatable
     public function mentors()
     {
         return $this->hasMany(Mentor::class, 'user_id');
+    }
+
+    public function employee(): HasOne
+    {
+        return $this->hasOne(Employee::class);
     }
 
     /*Methods*/

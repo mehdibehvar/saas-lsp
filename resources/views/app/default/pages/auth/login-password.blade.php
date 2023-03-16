@@ -22,7 +22,7 @@
                               method="post" data-jsc="ajax-form" data-after-success="refresh">
                             @csrf
                             <i class="icon si-tablet-r"></i>
-                                <h3 class="title"> ورود با رمز عبور </h3>
+                            <h3 class="title"> ورود با رمز عبور </h3>
                             <div class="inputs">
                                 <div class="input lg">
                                     <input type="text" name="mobile_email" class="ltr">
@@ -46,8 +46,9 @@
                             </div>
                         </form>
                         <form class="content tab-content ajax-form" action="{{ route('auth.register') }}"
-                              method="post" data-jsc="ajax-form"  data-after-success="refresh">
+                              method="post" data-jsc="ajax-form" data-after-success="refresh">
                             @csrf
+                            <input type="hidden" name="backurl" value="{{ route('auth.verify-form') }}">
                             <i class="icon si-tablet-r"></i>
                             <div class="inputs">
                                 <div class="input lg">
