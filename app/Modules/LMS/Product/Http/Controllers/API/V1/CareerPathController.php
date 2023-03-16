@@ -303,7 +303,15 @@ class CareerPathController extends Controller
      *                     property="type",
      *                     type="string"
      *                 ),
-     *                 example={"content": "test text", "type": "voice|text"}
+     *                 @OA\Property(
+     *                     property="user_id",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="attachment_id",
+     *                     type="nullable|int"
+     *                 ),
+     *                 example={"content": "test text", "type": "voice|text", "user_id": 1, "attachment_id": "nullable| pass it if want to update"}
      *             )
      *         )
      *     ),
