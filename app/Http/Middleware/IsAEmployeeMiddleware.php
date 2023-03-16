@@ -18,6 +18,7 @@ class IsAEmployeeMiddleware
      */
     public function handle(Request $request, Closure $next)
     {
+        //TODO: check if status is hired, test
         if ($request->has('mobile_email')) {
             $user = User::orWhere('mobile', $request->get('mobile_email'))
                 ->orWhere('email', $request->get('mobile_email'))

@@ -21,7 +21,10 @@ class DashAuthMiddleware
             if (!PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable) {
                 return redirect(route('auth.login.form'));
             }
+        }else{
+            return redirect(route('auth.login.form'));
         }
+
         return $next($request);
     }
 }

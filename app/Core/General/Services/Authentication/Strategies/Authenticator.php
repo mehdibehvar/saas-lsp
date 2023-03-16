@@ -33,12 +33,9 @@ class Authenticator
             throw UserApplicationException::userDoesNotExist();
         }
 
-//        Auth::loginUsingId($this->user->id);
         $token = $this->user->createToken(config('sanctum.token_name'));
 
         return $token->plainTextToken;
-
-//        return $this;
     }
 
     public function register(): self

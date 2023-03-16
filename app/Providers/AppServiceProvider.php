@@ -25,8 +25,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        //TODO: $request->current_user
         view()->composer('*', function ($view) {
-            $view->with('user', Auth::user());
+            $view->with('current_user', current_user());
         });
 
         if ($this->app->environment('production')) {

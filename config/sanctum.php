@@ -5,7 +5,7 @@ use Laravel\Sanctum\Sanctum;
 return [
 
 
-    'token_name' => '7learn_dashboard',
+    'token_name' => 'auth',
 
     /*
     |--------------------------------------------------------------------------

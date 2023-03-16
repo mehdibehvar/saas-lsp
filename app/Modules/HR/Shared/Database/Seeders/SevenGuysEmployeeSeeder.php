@@ -18,7 +18,7 @@ class SevenGuysEmployeeSeeder extends Seeder
             'name_fa' => 'مدیر عامل',
             'name_en' => 'manager',
             'is_hiring' => 0,
-            'meta' => '{}',
+            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
             'roles' => Role::all()->pluck('id')->toArray(),
         ]);
 
