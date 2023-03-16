@@ -5,6 +5,56 @@
         "version": "1.0"
     },
     "paths": {
+        "/api/v1/users": {
+            "get": {
+                "summary": "List of users",
+                "operationId": "922a8c3bf0f2f297c356f264bdec3223",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "s": {
+                                        "type": ""
+                                    }
+                                },
+                                "type": "object",
+                                "example": {
+                                    "s": "1"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {},
+                                "examples": {
+                                    "result": {
+                                        "summary": "An result object.",
+                                        "value": {
+                                            "success": true,
+                                            "message": "",
+                                            "data": {
+                                                "0": "id",
+                                                "1": 1,
+                                                "2": "real_name",
+                                                "3": "amir",
+                                                "email": "amir@gmail.com",
+                                                "mobile": "09121112222"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/v1/lms/career-path/save-info": {
             "post": {
                 "summary": "Adds or update a product",
