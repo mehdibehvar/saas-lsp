@@ -34,7 +34,7 @@ class SevenGuysSeeder extends Seeder
             'real_name' => 'محمد گازری',
             'display_name' => 'محمد گازری',
             'code' => User::generateCode(),
-            'email' => 'mgazori@gmail.com',
+            'email' => 'mgazori@gmai.com',
             'mobile' => '09125029564',
             'password' => Hash::make('password'),
             'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true}'
@@ -44,7 +44,7 @@ class SevenGuysSeeder extends Seeder
             'real_name' => 'میلاد بسحاق',
             'display_name' => 'میلاد مسحاق',
             'code' => User::generateCode(),
-            'email' => 'mgazori@gmail.com',
+            'email' => 'milad.boshagh@gmai.com',
             'mobile' => '09168167426',
             'password' => Hash::make('password'),
             'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true}'
