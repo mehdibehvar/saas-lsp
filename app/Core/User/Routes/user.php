@@ -4,7 +4,6 @@ use App\Core\User\Http\Controllers\AuthenticationController;
 use App\Core\User\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('login', [AuthenticationController::class, 'loginForm'])->name('auth.login.form')->middleware('guest');
 
 Route::prefix('app/core/user')->group(function () {
     Route::get('list', [UserController::class, 'list'])->name('core.user.list');
@@ -12,6 +11,9 @@ Route::prefix('app/core/user')->group(function () {
     Route::get('login-as={user:id}', [UserController::class, 'loginAsAnotherUser'])->name('core.user.login-as');
     Route::get('login-as-yourself', [UserController::class, 'loginAsYourself'])->name('core.user.login-as-yourself');
 });
+
+Route::get('login', [AuthenticationController::class, 'loginForm'])->name('auth.login.form')->middleware('guest');
+Route::get('verify', [AuthenticationController::class, 'verifyForm'])->name('auth.verify-form')->middleware('guest');
 
 Route::prefix('app/core/auth')->name('auth.')->group(function () {
     Route::post('login', [AuthenticationController::class, 'login'])->name('login')->middleware('guest');

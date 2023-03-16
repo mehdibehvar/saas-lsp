@@ -52,6 +52,11 @@ class AuthenticationController extends Controller
         return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
+    public function verifyForm(Request $request)
+    {
+        return WebResponse::appView('pages.auth.verify');
+    }
+
     public function verifyOTP(Request $request)
     {
         $response = $this->authenticationService->verify($request);
