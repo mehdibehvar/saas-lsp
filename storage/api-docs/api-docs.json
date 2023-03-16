@@ -320,12 +320,20 @@
                                     },
                                     "type": {
                                         "type": "string"
+                                    },
+                                    "user_id": {
+                                        "type": "integer"
+                                    },
+                                    "attachment_id": {
+                                        "type": "nullable|int"
                                     }
                                 },
                                 "type": "object",
                                 "example": {
                                     "content": "test text",
-                                    "type": "voice|text"
+                                    "type": "voice|text",
+                                    "user_id": 1,
+                                    "attachment_id": "nullable| pass it if want to update"
                                 }
                             }
                         }

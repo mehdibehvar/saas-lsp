@@ -76,9 +76,13 @@ class CareerPath extends Model
                 if (CareerPathAttachmentType::Voice->value == $type) {
                     $notes[$key]['size'] = $data['size'];
                     $notes[$key]['type'] = CareerPathAttachmentType::Voice->value;
+                    $notes[$key]['user_id'] = $data['user_id'];
+                    $notes[$key]['full_name'] = User::find($data['user_id'])->real_name;
                 } else {
                     $notes[$key]['size'] = strlen($data['content']);
                     $notes[$key]['type'] = CareerPathAttachmentType::Text->value;
+                    $notes[$key]['user_id'] = $data['user_id'];
+                    $notes[$key]['full_name'] = User::find($data['user_id'])->real_name;
                 }
 
                 $this->notes = array_values($notes);
