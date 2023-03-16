@@ -16,7 +16,6 @@ abstract class AuthBasic
     public function logout(): Response
     {
         current_user()?->tokens()->delete();
-
         if (isset($_COOKIE['token'])) {
             unset($_COOKIE['token']);
         }
