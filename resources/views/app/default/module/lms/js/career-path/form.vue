@@ -57,7 +57,7 @@
                                                     <i class="si-star"></i>
                                                     {{ type }}
                                                 </div>
-                                                <div class="px-2">
+                                                <div class="px-2" v-if="showCareerPathBox">
                                                     <draggable :list="fields?.items[key]" :item-key="index"
                                                                handle=".handle" tag="div"
                                                                @sort="sortItems(key)">
@@ -186,6 +186,7 @@ export default {
     data() {
         return {
             isLoading: false,
+            showCareerPathBox: false,
             super_types: [],
             product_id: [],
             products: [],
@@ -198,7 +199,7 @@ export default {
             }
         }
     },
-    created() {
+    async mounted() {
         let self = this;
         if (this.$props.actionForm === 'update') {
             self.isLoading = true;
@@ -209,21 +210,35 @@ export default {
                 self.isLoading = false;
                 toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             });
-            self.isLoading = true;
-            axios.get(`/api/v1/lms/product/super-types/`).then(res => {
+            try {
+                const res = await axios.get(`/api/v1/lms/career-path/${this.$props.careerPathId}/`);
                 self.isLoading = false;
+                self.fields = res.data.data;
+                self.fields['items'] = [];
+            } catch (err) {
+                // Handle Error Here
+                console.error(err);
+            }
+            try {
+                const res = await axios.get(`/api/v1/lms/product/super-types/`);
                 self.super_types = res.data.data;
-            }, res => {
-                self.isLoading = false;
-                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
-            });
-            axios.get(`/api/v1/lms/career-path/${this.$props.careerPathId}/items`).then(res => {
-                self.isLoading = false;
-                self.fields.items = res.data.data;
                 Object.entries(self.super_types).map(([key, val], index) => {
+                    console.log(key);
+                    self.fields.items[key] = [];
                     self.products[key] = [];
                     self.product_id[key] = [];
                 });
+            } catch (err) {
+                // Handle Error Here
+                console.error(err);
+            }
+            axios.get(`/api/v1/lms/career-path/${this.$props.careerPathId}/items`).then(res => {
+                self.isLoading = false;
+                console.log(res.data.data, self.fields);
+                if (res.data.data.length !== 0) {
+                    self.fields.items = res.data.data;
+                }
+                self.showCareerPathBox = true;
             }, res => {
                 self.isLoading = false;
                 toast.error(res.response.data.message ?? 'خطایی رخ داده است');
@@ -319,8 +334,12 @@ export default {
             });
         },
         sortItems(key) {
-            let ids = this.fields.items[key].map(item => item.id);
-            console.log(ids);
+            let ids = this.fields.items[key].map((item) => {
+                return {
+                    id: item.id,
+                    type: item.item_type,
+                }
+            });
             axios.put(`/api/v1/lms/career-path/${this.$props.careerPathId}/reorder`, {
                 ids: ids
             }).then(res => {
