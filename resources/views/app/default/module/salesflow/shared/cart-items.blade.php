@@ -1,4 +1,4 @@
-<div class="list-row" style="background: var(--list-row-bg-hover-active);">
+<div class="list-row">
     <div class="content">
         <div class="scrollable">نام محصول</div>
         <div class="list-col md">کدتخفیف</div>
@@ -7,7 +7,7 @@
     </div>
 </div>
 @foreach($items as $item)
-    <div class="list-row" style="background: var(--list-row-bg-hover-active);">
+    <div class="list-row">
         <div class="content">
             <div class="scrollable">
                 {{ $item->entity->title ?? 'نامشخص' }}

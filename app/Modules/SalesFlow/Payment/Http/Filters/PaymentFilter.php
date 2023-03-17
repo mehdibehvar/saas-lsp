@@ -11,7 +11,12 @@ class PaymentFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = Payment::query()->with(['cart', 'cart.items', 'cart.items.entity', 'cart.items.coupon', 'cart.coupon', 'cart.user', 'gateway']);
+        $this->query = Payment::query()
+            ->with([
+                       'cart', 'cart.items', 'cart.items.entity',
+                       'cart.items.coupon', 'cart.coupon',
+                       'cart.user', 'gateway',
+                   ]);
     }
 
     public function search($searchKey): self

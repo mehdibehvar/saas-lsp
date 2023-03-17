@@ -28,16 +28,25 @@
         </div>
         <span class="title d-none d-xl-flex fs-14 {{ $cart->status->toClass() }}">{{ $cart->status->toPersian() }}</span>
         <a href="{{ route('salesflow.payment.request', $cart->id) }}" class="row-icon btn-circle sm si-book-open"></a>
-        <a href="" class="row-icon btn-circle sm si-credit-card"></a>
-        <span data-jsc="footer.footinfo" class="row-icon btn-circle sm si-info"></span>
+        @if($cart->payments->count() > 0)
+            <span data-jsc="footer.payments" class="row-icon btn-circle sm si-credit-card"></span>
+        @endif
+        <span data-jsc="footer.items" class="row-icon btn-circle sm si-info"></span>
         <form action="{{ route('salesflow.cart.addItem', $cart->id) }}" method="post" data-jsc="ajax-form" data-after-success="refresh">
             @csrf
             <button class="row-icon btn-circle sm si-plus-circle"></button>
         </form>
     </div>
-    <div class="footer footinfo" style="display: none;">
+    <div class="footer items" style="display: none;">
         <div class="mt-3">
             @include('app.default.module.salesflow.shared.cart-items', ['items' => $cart->items])
         </div>
     </div>
+    @if($cart->payments->count() > 0)
+        <div class="footer payments" style="display: none;">
+            <div class="mt-3">
+                @include('app.default.module.salesflow.shared.cart-payments', ['payments' => $cart->payments])
+            </div>
+        </div>
+    @endif
 </div>

@@ -5,6 +5,7 @@ namespace App\Modules\SalesFlow\Cart\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -104,9 +105,9 @@ class CartController
                 ++$item->quantity;
                 $item->save();
             } else {
-                $item = CartItem::newItem($cart, $product, rand(1, 3));
+                $item = CartItem::newItem($cart, $product, $cart->coupon, rand(1, 3));
             }
-            event(new AddedItemToCart($cart, $item));
+            event(new AddedItemToCart($cart, $item, UserService::user()));
         } catch (Exception $e) {
             DB::rollBack();
         }
