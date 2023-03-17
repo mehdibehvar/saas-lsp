@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $authority
  * @property string $card_number
  * @property string $ref_id
- * @property int $error_code
+ * @property string $error_message
  * @property PaymentStatus $status
  * @property string $description
  * @property int $verified_by

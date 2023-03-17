@@ -11,4 +11,20 @@ enum PaymentStatus: int
     {
         return $this == self::PAID;
     }
+
+    public function toPersian()
+    {
+        return match ($this) {
+            self::UNPAID => 'پرداخت نشده',
+            self::PAID => 'پرداخت شده',
+        };
+    }
+
+    public function toClass()
+    {
+        return match ($this) {
+            self::UNPAID => 'text-danger',
+            self::PAID => 'text-success',
+        };
+    }
 }

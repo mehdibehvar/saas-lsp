@@ -27,4 +27,14 @@ enum CartStatus: string
             self::EXPIRED => 'منقضی شده'
         };
     }
+
+    public function toClass(): string
+    {
+        return match ($this) {
+            self::PENDING, self::DRAFT => 'text-secondary',
+            self::FAILED => 'text-danger',
+            self::PAID => 'text-success',
+            self::CANCELED, self::EXPIRED => 'text-warning'
+        };
+    }
 }

@@ -15,6 +15,7 @@ use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
 use App\Modules\SalesFlow\Payment\Exceptions\Technical\GatewayException;
+use App\Modules\SalesFlow\Payment\Http\Filters\PaymentFilter;
 use Exception;
 use Illuminate\Http\Request;
 use Shetabit\Multipay\Exceptions\InvalidPaymentException;
@@ -23,7 +24,18 @@ use Shetabit\Payment\Facade\Payment;
 
 class PaymentController
 {
-    public function requestPay(Cart $cart, Request $request)
+    public function list(Request $request)
+    {
+        $pageSize = $request->get('p') ?? config('pagination.default_per_page');
+        $payments = (new PaymentFilter)
+            ->search($request->get('s'))
+            ->orderBy('created_at', 'desc')
+            ->paginate($pageSize);
+
+        return WebResponse::appView('module.salesflow.payment.list', compact('payments'));
+    }
+
+    public function payRequest(Cart $cart, Request $request)
     {
         if ($cart->status->is(CartStatus::CANCELED) || $cart->status->is(CartStatus::EXPIRED)
             || $cart->status->is(CartStatus::PAID)) {
@@ -51,7 +63,7 @@ class PaymentController
         try {
             return Payment::via($gateway->driver)
                 ->config($gateway->auth_info)
-                ->callbackUrl(route('salesflow.pay.response', $payment->id))
+                ->callbackUrl(route('salesflow.payment.response', $payment->id))
                 ->purchase((new Invoice)->amount($payment->amount), $callback)
                 ->pay()->render();
         }catch (Exception $e) {
@@ -59,7 +71,7 @@ class PaymentController
         }
     }
 
-    public function responsePay(PaymentModel $payment, Request $request)
+    public function payResponse(PaymentModel $payment, Request $request)
     {
         $user = UserService::user();
         $gateway = $payment->gateway;
@@ -70,6 +82,7 @@ class PaymentController
                 ->transactionId($payment->transaction_id)
                 ->verify();
         } catch (InvalidPaymentException $exception) {
+            $payment->error_message = $exception->getMessage();
             event(new PaymentFailed($payment, $user));
 
             $payment->cart->status = CartStatus::FAILED;

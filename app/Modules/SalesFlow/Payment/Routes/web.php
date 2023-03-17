@@ -1,8 +1,8 @@
 <?php
 
 // Payments
-use App\Http\Middleware\VerifyCsrfToken;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
+use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Http\Controllers\GatewayController;
 use App\Modules\SalesFlow\Payment\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Route;
@@ -36,15 +36,19 @@ Route::prefix('app/salesflow/gateway')
             ->name('selectDefault');
     });
 
-Route::prefix('app/salesflow/pay')
+Route::prefix('app/salesflow/payment')
     ->middleware('auth')
-    ->name('salesflow.pay.')
+    ->name('salesflow.payment.')
     ->group(function () {
-        Route::get('request/{cart}', [PaymentController::class, 'requestPay'])
+        Route::get('list', [PaymentController::class, 'list'])
+            ->can('viewAny', Payment::class)
+            ->name('list');
+
+        // Request to gateway
+        Route::get('request/{cart}', [PaymentController::class, 'payRequest'])
             ->name('request');
 
-        Route::get('response/{payment}', [PaymentController::class, 'responsePay'])
+        // Response Gateway
+        Route::get('response/{payment}', [PaymentController::class, 'payResponse'])
             ->name('response');
-
-        Route::post('response/{payment}', [PaymentController::class, 'responsePay']);
     });

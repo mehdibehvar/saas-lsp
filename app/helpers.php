@@ -656,7 +656,7 @@ if (!function_exists('routes')) {
             "سفارش‌ها" => [
                 ["icon" => "si-shopping-cart-r", "title" => "سفارشات", "url" => route('salesflow.cart.list')],
                 ["icon" => "si-procent-circle-r", "title" => "کدهای تخفیف", "url" => route('salesflow.coupon.list')],
-                ["icon" => "si-dollar-circle-r", "title" => "پراداخت ها", "url" => '#'],
+                ["icon" => "si-dollar-circle-r", "title" => "پراداخت ها", "url" => route('salesflow.payment.list')],
                 ["icon" => "si-ticket-r", "title" => "درگاه ها", "url" => route('salesflow.gateway.list')],
                 ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => '#'],
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'salesflow'])],

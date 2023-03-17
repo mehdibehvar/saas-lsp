@@ -11,7 +11,7 @@ class CouponFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = Coupon::query();
+        $this->query = Coupon::query()->with('creator');
     }
 
     public function search($searchKey): static

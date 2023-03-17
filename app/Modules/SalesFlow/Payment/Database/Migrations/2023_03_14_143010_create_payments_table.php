@@ -29,7 +29,7 @@ return new class extends Migration
             $table->string('authority', 255)->nullable();
             $table->string('card_number', 255)->nullable();
             $table->string('ref_id', 255)->nullable();
-            $table->integer('error_code')->nullable();
+            $table->string('error_message', 512)->nullable();
             $table->unsignedTinyInteger('status')->nullable();
             $table->text('description')->nullable();
             $table->string('ip', 64);
