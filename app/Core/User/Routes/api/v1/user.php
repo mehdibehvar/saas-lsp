@@ -11,7 +11,11 @@ Route::prefix('users')->group(function () {
     Route::post('set-roles', [UsersController::class, 'setRoles']);
 });
 
-Route::prefix('app')->group(function (){
+Route::prefix('app')->group(function () {
     Route::post('request/add-and-verify', [UserRequestsController::class, 'addAndVerify']);
     Route::get('create-new-user', [UsersController::class, 'create']);
+});
+
+Route::prefix('users')->group(function () {
+    Route::get('', [\App\Core\User\Http\Controllers\API\V1\UserController::class, 'list']);
 });
