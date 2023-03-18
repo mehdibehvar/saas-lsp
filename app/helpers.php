@@ -688,9 +688,9 @@ if (!function_exists('routes')) {
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'salesflow'])],
             ],
             "مالی و حسابداری" => [
-                ["icon" => "", "title" => "حقوق کارکنان", "url" => route('accounting-staff-salaries-list')],
-                ["icon" => "", "title" => "لیست تراکنش ها", "url" => route('accounting-transaction-list')],
-                ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('accounting-reports')],
+                ["icon" => "", "title" => "اسناد حسابداری", "url" => route('accounting.accountingRecord.list')],
+                ["icon" => "", "title" => "کدینگ حسابداری", "url" => route('accounting.accountingCoding.list')],
+                ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => '#'],
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'accounting'])],
             ],
             "پایگاه دانش سازمان" => [

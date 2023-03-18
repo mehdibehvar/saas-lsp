@@ -37,10 +37,6 @@ Route::prefix('app/salesflow/coupon')
             ->can('viewAny', Coupon::class)
             ->name('list');
 
-        Route::get('add', [CouponController::class, 'add'])
-            ->can('create', Coupon::class)
-            ->name('add');
-
         Route::post('add', [CouponController::class, 'createOrUpdate'])
             ->can('create', Coupon::class)
             ->name('store');

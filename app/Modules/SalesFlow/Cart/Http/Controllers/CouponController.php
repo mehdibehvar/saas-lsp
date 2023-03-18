@@ -28,11 +28,6 @@ class CouponController
         return WebResponse::appView('module.salesflow.coupon.list', compact('coupons', 'users', 'products'));
     }
 
-    public function add()
-    {
-        return WebResponse::appView('module.salesflow.coupon.form');
-    }
-
     public function createOrUpdate(Request $request, Coupon $coupon)
     {
         $validator = CouponValidator::validateOrFail($request->all());
