@@ -6,9 +6,9 @@ use App\Modules\Accounting\Http\Controllers\AccountingCodingController;
 use App\Modules\Accounting\Http\Controllers\AccountingRecordController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('app/accounting/accountingCoding')
+Route::prefix('app/accounting/coding')
     ->middleware('auth')
-    ->name('accounting.accountingCoding.')
+    ->name('accounting.coding.')
     ->group(function () {
         Route::get('list', [AccountingCodingController::class, 'list'])
             ->can('viewAny', AccountingCoding::class)
@@ -27,9 +27,9 @@ Route::prefix('app/accounting/accountingCoding')
             ->name('delete');
     });
 
-Route::prefix('app/accounting/accountingRecord')
+Route::prefix('app/accounting/record')
     ->middleware('auth')
-    ->name('accounting.accountingRecord.')
+    ->name('accounting.record.')
     ->group(function () {
         Route::get('list', [AccountingRecordController::class, 'list'])
             ->can('viewAny', AccountingRecord::class)

@@ -20,7 +20,7 @@ class AccountingRecordController
             ->paginate($perPage);
 
         return WebResponse::appView(
-            'module.accounting.accountingRecords.list',
+            'module.accounting.records.list',
             compact('accountingRecords')
         );
     }

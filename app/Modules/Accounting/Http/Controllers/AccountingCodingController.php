@@ -15,14 +15,15 @@ class AccountingCodingController
     public function list(Request $request)
     {
         $perPage = $request->get('p') ?? config('pagination.default_per_page');
-        $accountingCodings = (new AccountingCodingFilter)
+        $codings = (new AccountingCodingFilter)
             ->search($request->get('s'))
+            ->group($request->get('group'))
             ->orderBy('created_at', 'desc')
             ->paginate($perPage);
 
         return WebResponse::appView(
-            'module.accounting.accountingCoding.list',
-            compact('accountingCodings')
+            'module.accounting.coding.list',
+            compact('codings')
         );
     }
 

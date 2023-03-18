@@ -29,4 +29,13 @@ class AccountingCodingFilter extends EntityFilter
 
         return $this;
     }
+
+    public function group($group)
+    {
+        $this->query->when($group, function (Builder $query) use ($group) {
+            $query->where('account_group', '=', $group);
+        });
+
+        return $this;
+    }
 }
