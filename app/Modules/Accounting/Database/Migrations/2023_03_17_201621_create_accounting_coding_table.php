@@ -17,9 +17,9 @@ return new class extends Migration
                 ->references('id')
                 ->onDelete('cascade');
 
-            $table->integer('account_id');
+            $table->integer('account_group')->index();
 
-            $table->integer('account_group');
+            $table->integer('account_id')->unique();
             $table->string('account_name', 512);
 
             $table->softDeletes();

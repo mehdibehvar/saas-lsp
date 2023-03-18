@@ -13,7 +13,7 @@
                     <form action="{{ route('accounting.coding.list') }}" class="ms-3" data-jsc="submit-onChange">
                         <select name="group" id="group" class="sm">
                             <option value="">فیلتر وضعیت</option>
-                            @foreach(\App\Modules\Accounting\Enums\AccountGroups::cases() as $group)
+                            @foreach(\App\Modules\Accounting\Enums\CodingGroups::cases() as $group)
                                 <option value="{{ $group->value }}"
                                     {{ request('group') == $group->value ? 'selected' : '' }}>{{ $group->toPersian() }}</option>
                             @endforeach
@@ -55,16 +55,4 @@
             </div>
         </div>
     </div>
-@endsection
-
-@section('footer')
-    @include('AppScript::magic-suggest')
-    @include('AppScript::date-picker')
-    <script>
-        $('.select-js').magicSuggest({
-            placeholder: 'انتخاب کنید',
-            cls: 'select-js w-100',
-            single: true
-        });
-    </script>
 @endsection

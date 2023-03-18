@@ -2,7 +2,7 @@
 
 namespace App\Modules\Accounting\Enums;
 
-enum AccountRecordStatus: string
+enum RecordStatus: string
 {
     case TEMPORARY = 'temporary';
     case PERMANENT = 'permanent';

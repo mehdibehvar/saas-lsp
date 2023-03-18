@@ -6,7 +6,7 @@
         <div class="input-group">
             <label for="driver">گروه کدینگ</label>
             <select name="account_group" id="account_group">
-                @foreach(\App\Modules\Accounting\Enums\AccountGroups::cases() as $group)
+                @foreach(\App\Modules\Accounting\Enums\CodingGroups::cases() as $group)
                     <option
                         {{ isset($coding) && $coding->account_group == $group ? 'selected' : '' }} value="{{ $group->value }}">{{ $group->toPersian() }}</option>
                 @endforeach

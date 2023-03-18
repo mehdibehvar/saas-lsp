@@ -4,8 +4,8 @@ namespace App\Modules\Accounting\Entities;
 
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
-use App\Modules\Accounting\Enums\AccountRecordStatus;
-use App\Modules\Accounting\Enums\AccountRecordType;
+use App\Modules\Accounting\Enums\RecordStatus;
+use App\Modules\Accounting\Enums\RecordType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -23,8 +23,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $entity_type
  *
  * @property integer $amount
- * @property AccountRecordType $type
- * @property AccountRecordStatus $status
+ * @property RecordType $type
+ * @property RecordStatus $status
  * @property string $description
  *
  * @property \Illuminate\Support\Carbon $refunded_at
@@ -43,8 +43,8 @@ class AccountingRecord extends Model
     use SoftDeletes;
 
     protected $casts = [
-        'status' => AccountRecordStatus::class,
-        'type' => AccountRecordType::class,
+        'status' => RecordStatus::class,
+        'type' => RecordType::class,
     ];
 
     protected $dates = ['refunded_at'];

@@ -2,7 +2,7 @@
 
 namespace App\Modules\Accounting\Enums;
 
-enum AccountRecordType: string
+enum RecordType: string
 {
     case INCOME = 'income';
     case EXPENSE = 'expense';

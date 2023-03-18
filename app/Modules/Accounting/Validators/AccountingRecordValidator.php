@@ -3,24 +3,25 @@
 namespace App\Modules\Accounting\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Modules\Accounting\Enums\AccountRecordStatus;
-use App\Modules\Accounting\Enums\AccountRecordType;
+use App\Modules\Accounting\Enums\RecordStatus;
+use App\Modules\Accounting\Enums\RecordType;
 
 class AccountingRecordValidator extends EntityValidator
 {
     public function rules(): array
     {
         return [
-            'coding_id' => 'required|numeric|exists:id,accounting_coding',
-            'payment_id' => 'required|numeric|exists:id,payments',
-            'parent_id' => 'nullable|numeric|exists:id,accounting_records',
-            'from_id' => 'nullable|numeric|exists:id,users',
-            'to_id' => 'nullable|numeric|exists:id,users',
-            'entity_type' => 'required|string',
-            'entity_id' => 'required|numeric',
-            'type' => 'nullable|in:'.AccountRecordType::EXPENSE->value.'.'.AccountRecordType::INCOME->value,
-            'status' => 'nullable|in:'.AccountRecordStatus::PERMANENT->value.'.'.AccountRecordStatus::TEMPORARY->value,
+            'coding_id' => 'required|numeric|exists:accounting_coding,id',
+            'payment_id' => 'nullable|numeric|exists:payments,id',
+            'parent_id' => 'nullable|numeric|exists:accounting_records,id',
+            'from_id' => 'nullable|exists:users,id',
+            'to_id' => 'nullable|exists:users,id',
+            'entity_type' => 'nullable|string',
+            'entity_id' => 'nullable|numeric',
+            'type' => 'nullable|in:'.RecordType::EXPENSE->value.','.RecordType::INCOME->value,
+            'status' => 'required|in:'.RecordStatus::PERMANENT->value.','.RecordStatus::TEMPORARY->value,
             'description' => 'nullable|string',
+            'amount' => 'required|numeric',
         ];
     }
 }

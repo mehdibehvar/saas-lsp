@@ -36,4 +36,22 @@ class AccountingRecordFilter extends EntityFilter
 
         return $this;
     }
+
+    public function type($type): self
+    {
+        $this->query->when($type, function (Builder $query) use ($type) {
+            $query->where('type', '=', $type);
+        });
+
+        return $this;
+    }
+
+    public function status($status): self
+    {
+        $this->query->when($status, function (Builder $query) use ($status) {
+            $query->where('status', '=', $status);
+        });
+
+        return $this;
+    }
 }

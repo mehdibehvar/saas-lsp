@@ -2,7 +2,7 @@
 
 namespace App\Modules\Accounting\Enums;
 
-enum AccountGroups: int
+enum CodingGroups: int
 {
     case INCOME = 1;
     case EXPENSE = 2;

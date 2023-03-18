@@ -29,7 +29,7 @@ return new class extends Migration
                 ->references('id')
                 ->onDelete('no action');
 
-            $table->unsignedBigInteger('payment_id');
+            $table->unsignedBigInteger('payment_id')->nullable();
             $table->foreign('payment_id')
                 ->on('payments')
                 ->references('id')
