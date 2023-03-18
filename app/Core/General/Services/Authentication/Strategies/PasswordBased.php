@@ -18,7 +18,7 @@ class PasswordBased extends AuthBasic implements WithOtp
     public function login(Request $request): Response
     {
         $loginValidator = LoginValidator::fromRequest($request->all());
-        if ($loginValidator->hasErrors()) {
+        if ($loginValidator->hasErrors() or $loginValidator->hasCustomError()) {
             return Response::send($loginValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
