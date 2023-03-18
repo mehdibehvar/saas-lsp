@@ -7,7 +7,7 @@
         <div class="list-col md">{{ $record->coding->account_id.'.'.$record->coding->account_name }}</div>
         <div class="list-col sm">{{ $record->type->toPersian() }}</div>
         <div class="list-col sm">{{ $record->status->toPersian() }}</div>
-        <div class="list-col sm">{{ $record->amount }}</div>
+        <div class="list-col sm">{{ number_format($record->amount) }} تومان</div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form"></span>
             <span class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
