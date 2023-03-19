@@ -23,7 +23,7 @@
                 </div>
                 <div class="col-2 ltr filter-content">
                     <a href="#" data-jsc="modal#createCoding" class="btn-outline-secondary sm btn-success">
-                        ایجاد کدینگ جدید
+                        ایجاد حساب جدید
                     </a>
                 </div>
             </div>
@@ -47,7 +47,7 @@
         <div class="card">
             <div class="header">
                 <i class="icon si-plus-square"></i>
-                <span>افزودن کدینگ</span>
+                <span>افزودن</span>
                 <i class="close si-cross-r"></i>
             </div>
             <div class="content">

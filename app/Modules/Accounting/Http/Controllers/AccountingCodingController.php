@@ -38,13 +38,13 @@ class AccountingCodingController
         $accountingCoding->account_name = $data['account_name'];
         $accountingCoding->save();
 
-        return JsonResponse::success('کدینگ با موفقیت ذخیره شد.');
+        return JsonResponse::success('حساب با موفقیت ذخیره شد.');
     }
 
     public function delete(AccountingCoding $accountingCoding)
     {
         $accountingCoding->delete();
 
-        return JsonResponse::success('کدینگ با موفقیت حذف شد.');
+        return JsonResponse::success('حساب با موفقیت حذف شد.');
     }
 }

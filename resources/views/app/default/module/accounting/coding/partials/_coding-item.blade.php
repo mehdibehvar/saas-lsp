@@ -13,7 +13,7 @@
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form"></span>
             <span class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
-                  data-modal='{"action":"{{ route('accounting.coding.delete', $coding->id) }}","header":"حذف کدینگ","message":"آیا قصد دارید این کدینگ را حذف کنید؟","btn":"حذف"}'></span>
+                  data-modal='{"action":"{{ route('accounting.coding.delete', $coding->id) }}","header":"حذف حساب","message":"آیا قصد دارید این حساب را حذف کنید؟","btn":"حذف"}'></span>
         </div>
     </div>
     <div class="footer edit-form" style="display: none;">

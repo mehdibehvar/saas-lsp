@@ -4,7 +4,7 @@
 
     <div class="col-md-6 col-12">
         <div class="input-group">
-            <label for="driver">گروه کدینگ</label>
+            <label for="driver">گروه حساب</label>
             <select name="account_group" id="account_group">
                 @foreach(\App\Modules\Accounting\Enums\CodingGroups::cases() as $group)
                     <option
@@ -16,7 +16,7 @@
 
     <div class="col-md-6 col-12">
         <div class="input-group">
-            <label for="type">شناسه کدینگ</label>
+            <label for="type">شناسه حساب</label>
             <input type="number" name="account_id" id="account_id"
                    value="{{ $coding->account_id ?? null }}">
         </div>
@@ -24,7 +24,7 @@
 
     <div class="col-lg-12 col-md-6 col-12">
         <div class="input-group">
-            <label for="label">عنوان کدینگ</label>
+            <label for="label">عنوان حساب</label>
             <input type="text" name="account_name" id="account_name"
                    value="{{ $coding->account_name ?? null }}">
         </div>

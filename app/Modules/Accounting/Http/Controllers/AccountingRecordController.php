@@ -54,13 +54,13 @@ class AccountingRecordController
         $accountingRecord->refunded_at = $data['refunded_at'] ?? null;
         $accountingRecord->save();
 
-        return JsonResponse::success('رکورد با موفقیت ذخیره شد.');
+        return JsonResponse::success('سند با موفقیت ذخیره شد.');
     }
 
     public function delete(AccountingRecord $accountingRecord)
     {
         $accountingRecord->delete();
 
-        return JsonResponse::success('رکورد با موفقیت حذف شد.');
+        return JsonResponse::success('سند با موفقیت حذف شد.');
     }
 }

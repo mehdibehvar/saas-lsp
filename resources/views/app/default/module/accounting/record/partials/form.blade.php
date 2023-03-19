@@ -16,7 +16,7 @@
 
     <div class="col-md-6 col-12">
         <div class="input-group">
-            <label for="coding_id">کدینگ</label>
+            <label for="coding_id">حساب</label>
             <select name="coding_id" id="coding_id" class="">
                 @foreach($codings as $coding)
                     <option {{ isset($record->coding_id) && $coding['id'] == $record->coding_id ? 'selected' : '' }}
