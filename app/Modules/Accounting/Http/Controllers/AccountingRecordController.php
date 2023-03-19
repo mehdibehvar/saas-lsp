@@ -2,6 +2,7 @@
 
 namespace App\Modules\Accounting\Http\Controllers;
 
+use App\Core\General\Enums\EntityType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
@@ -45,7 +46,7 @@ class AccountingRecordController
         $accountingRecord->parent_id = $data['parent_id'] ?? null;
         $accountingRecord->from_id = $data['from_id'] ?? null;
         $accountingRecord->to_id = $data['to_id'] ?? null;
-        $accountingRecord->entity_type = $data['entity_type'] ?? null;
+        $accountingRecord->entity_type = $data['entity_type'] ? EntityType::find($data['entity_type'])->getNamespace() : null;
         $accountingRecord->entity_id = $data['entity_id'] ?? null;
         $accountingRecord->type = $data['type'];
         $accountingRecord->status = $data['status'];

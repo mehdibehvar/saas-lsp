@@ -12,8 +12,7 @@ class AccountingCodingValidator extends EntityValidator
         return [
             'account_name' => 'required|string|max:512',
             'account_id' => 'required|numeric',
-            'account_group' => 'required|in:'.CodingGroups::INCOME->value.','.CodingGroups::ASSET->value.','.
-                CodingGroups::DEBT->value.','.CodingGroups::EQUITY->value.','.CodingGroups::EXPENSE->value,
+            'account_group' => 'required|in:'.implode(',', array_column(CodingGroups::cases(), 'value')),
         ];
     }
 }

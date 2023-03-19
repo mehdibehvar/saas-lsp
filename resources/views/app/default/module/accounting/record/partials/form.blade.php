@@ -1,5 +1,5 @@
-<form method="POST" action="{{ $record ? route('accounting.record.update', $record->id) : route('accounting.record.store') }}" class="row"
-      data-jsc="ajax-form" data-after-success="refresh">
+<form method="POST" action="{{ $record ? route('accounting.record.update', $record->id) : route('accounting.record.store') }}"
+      class="row" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
 
     <div class="col-md-6 col-12">
@@ -73,15 +73,36 @@
 
     <div class="col-md-6 col-12">
         <div class="input-group">
-            <label for="refunded_at">تاریخ بازپرداخت</label>
+            <label for="refunded_at">تاریخ عودت وجه</label>
             <input type="text" name="refunded_at" id="refunded_at" class="datepicker"
                    value="{{ $record?->refunded_at?->format('Y-m-d') }}">
         </div>
     </div>
 
+    <div class="col-md-6 col-12">
+        <div class="input-group">
+            <label for="entity_type">آیتم مربوطه</label>
+            <select name="entity_type" id="entity_type" data-jsc="ajax-request-onChange" data-after-success="replace" data-target="#items"
+                    data-ajax='{"route":"{{ route('general.fetchEntities', ['gift' => $gift->id ?? null]) }}","_token":"{{ csrf_token() }}","name":"entity_id"}'>
+                <option value="">انتخاب نوع آیتم</option>
+                @foreach(\App\Core\General\Enums\EntityType::cases() as $type)
+                    <option {{ isset($record->entity_type) && $type->getNamespace() == $record->entity_type ? 'selected' : '' }}
+                            value="{{ $type->value }}">{{ $type->value }}</option>
+                @endforeach
+            </select>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="row" id="items">
+            @isset($record->entity_type)
+                @include('AppComponent::dynamic-inputs', ['inputs' => \App\Core\General\Enums\EntityType::findByNamespace($record->entity_type)->getInputs(), 'default' => $record->entity_id])
+            @endif
+        </div>
+    </div>
+
     <div class="col-12 mb-5">
         <label for="description">توضیحات</label>
-        <textarea name="description" id="description" >{!! $record->description ?? '' !!}</textarea>
+        <textarea name="description" id="description">{!! $record->description ?? '' !!}</textarea>
     </div>
 
     <div class="col-12">
