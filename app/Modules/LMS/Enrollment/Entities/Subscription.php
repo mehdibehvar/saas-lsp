@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Enrollment\Entities;
 
+use App\Modules\SalesFlow\Cart\Entities\Cart;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
 use App\Core\General\Utilities\Lang;

@@ -16,6 +16,7 @@ use App\Modules\LMS\Faculty\Database\Seeders\FacultySeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductItemSeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductSeeder;
 use App\Modules\OKB\Database\Seeders\OKBDatabaseSeeder;
+use App\Modules\SalesFlow\Cart\Database\Seeders\CartDatabaseSeeder;
 use App\Modules\Support\Database\Seeders\SupportDatabaseSeeder;
 use Illuminate\Database\Seeder;
 use App\Modules\BPM\Database\Seeders\BPMDatabaseSeeder;
@@ -27,22 +28,23 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         $this->call([
-            PlatformDatabaseSeeder::class,
-            RoleTableSeeder::class,
-            UserSeeder::class,
-            PersonaTableSeeder::class,
-            SupportDatabaseSeeder::class,
-            OKBDatabaseSeeder::class,
-            BPMDatabaseSeeder::class,
-            CMSDatabaseSeeder::class,
-            OrganizationSeeder::class,
-            UnitTableSeeder::class,
-            BadgeTableSeeder::class,
-            GiftTableSeeder::class,
-            TermTableSeeder::class,
-            FacultySeeder::class,
-            ProductSeeder::class,
-            ProductItemSeeder::class,
-        ]);
+                        PlatformDatabaseSeeder::class,
+                        RoleTableSeeder::class,
+                        UserSeeder::class,
+                        PersonaTableSeeder::class,
+                        SupportDatabaseSeeder::class,
+                        OKBDatabaseSeeder::class,
+                        BPMDatabaseSeeder::class,
+                        CMSDatabaseSeeder::class,
+                        OrganizationSeeder::class,
+                        UnitTableSeeder::class,
+                        BadgeTableSeeder::class,
+                        GiftTableSeeder::class,
+                        TermTableSeeder::class,
+                        FacultySeeder::class,
+                        ProductSeeder::class,
+                        ProductItemSeeder::class,
+                        CartDatabaseSeeder::class,
+                    ]);
     }
 }

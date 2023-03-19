@@ -1,0 +1,83 @@
+<?php
+
+namespace App\Modules\SalesFlow\Cart\Entities;
+
+use App\Modules\SalesFlow\Cart\Database\Factories\CartItemFactory;
+use App\Modules\SalesFlow\Cart\Enums\CouponType;
+use App\Modules\SalesFlow\Cart\Utilities\CartUtil;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+/**
+ * @property-read int $id
+ * @property int $cart_id
+ * @property int $coupon_id
+ * @property string $entity_type
+ * @property id $entity_id
+ * @property int $price
+ * @property int $final_price
+ * @property int $quantity
+ *
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
+ *
+ * @property Cart $cart
+ * @property Coupon $coupon
+ */
+class CartItem extends Model
+{
+    use HasFactory;
+
+    protected $guarded = ['id'];
+
+    protected static function newFactory(): CartItemFactory
+    {
+        return CartItemFactory::new();
+    }
+
+    public static function newItem(Cart $cart, Model $entity, ?Coupon $coupon, $quantity): self
+    {
+        $item = new CartItem();
+        $item->cart_id = $cart->id;
+        if ($coupon && CartUtil::doesCouponBelongToProduct($coupon, $entity)) {
+            $item->coupon_id = $coupon->id;
+        }
+        $item->entity_type = get_class($entity);
+        $item->entity_id = $entity->id;
+        $item->price = $entity->price;
+        $item->final_price = $item->calculateFinalPrice();
+        $item->quantity = $quantity;
+        $item->save();
+
+        return $item;
+    }
+
+    public function entity()
+    {
+        return $this->morphTo(self::class, 'entity_type', 'entity_id');
+    }
+
+    public function cart(): BelongsTo
+    {
+        return $this->belongsTo(Cart::class, 'cart_id');
+    }
+
+    public function coupon(): BelongsTo
+    {
+        return $this->belongsTo(Coupon::class, 'coupon_id');
+    }
+
+    public function calculateFinalPrice(): float|int
+    {
+        if (! $this->coupon) {
+            return $this->price;
+        }
+
+        if ($this->coupon->type == CouponType::PERCENT) {
+            return floor($this->price - (($this->price * $this->coupon->value) / 100));
+        }
+
+        return $this->price - $this->coupon->value;
+    }
+}

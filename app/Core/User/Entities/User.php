@@ -2,6 +2,7 @@
 
 namespace App\Core\User\Entities;
 
+use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Support\Str;
