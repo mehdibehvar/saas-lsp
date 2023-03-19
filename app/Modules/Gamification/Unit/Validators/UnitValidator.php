@@ -12,7 +12,7 @@ class UnitValidator extends EntityValidator
         return [
             'name_fa' => 'required|string|max:512',
             'name_en' => 'required|string|max:256',
-            'type' => 'required|in:'.UnitType::COIN->value.','.UnitType::POINT->value,
+            'type' => 'required|in:'.implode(',', array_column(UnitType::cases(), 'value')),
             'is_buyable' => 'required|in:0,1',
             'is_cashable' => 'required|in:0,1',
             'is_active' => 'nullable|in:on',

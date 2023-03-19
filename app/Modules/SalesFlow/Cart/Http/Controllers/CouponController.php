@@ -16,7 +16,7 @@ class CouponController
 {
     public function list(Request $request)
     {
-        $users = $this->getUsers();
+        $users = User::getUsersForSelect();
         $products = Product::query()->pluck('title', 'id')->toArray();
         $paginatePerPage = $request->get('p') ?? config('pagination.default_per_page');
         $coupons = (new CouponFilter)
@@ -26,11 +26,6 @@ class CouponController
             ->paginate($paginatePerPage);
 
         return WebResponse::appView('module.salesflow.coupon.list', compact('coupons', 'users', 'products'));
-    }
-
-    public function add()
-    {
-        return WebResponse::appView('module.salesflow.coupon.form');
     }
 
     public function createOrUpdate(Request $request, Coupon $coupon)
@@ -75,10 +70,5 @@ class CouponController
         $coupon->delete();
 
         return JsonResponse::success('کوپن با موفقیت حذف شد.');
-    }
-
-    private function getUsers(): array
-    {
-        return User::query()->select('id', 'email', 'display_name')->get()->toArray();
     }
 }

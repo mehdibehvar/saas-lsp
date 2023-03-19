@@ -131,6 +131,11 @@ class User extends Authenticatable
         return Str::random(6);
     }
 
+    public static function getUsersForSelect()
+    {
+        return User::query()->select('id', 'email', 'display_name')->get()->toArray();
+    }
+
     /*Scopes*/
     public function scopeAdmins($query)
     {
