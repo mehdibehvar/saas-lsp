@@ -2,8 +2,10 @@
 
 namespace App\Core\User\Entities;
 
+use App\Modules\CMS\Entities\Post;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Product\Entities\Product;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Laravel\Sanctum\HasApiTokens;
@@ -65,7 +67,7 @@ class User extends Authenticatable
 
     public const SYSTEM_ID = 7;
     public $timestamps = false;
-    protected $guarded = [];
+    protected $guarded = ['password'];
     protected $primaryKey = 'id';
     protected $dates = [
         'user_registered'
@@ -139,7 +141,7 @@ class User extends Authenticatable
     /*Relations*/
     public function products()
     {
-        return $this->hasMany(Product::class, 'teacher_id');
+        return $this->hasMany(Product::class, 'creator_id');
     }
 
     public function assessments()
@@ -180,6 +182,11 @@ class User extends Authenticatable
     public function mentors()
     {
         return $this->hasMany(Mentor::class, 'user_id');
+    }
+
+    public function posts(): HasMany
+    {
+        return $this->hasMany(Post::class, 'author_id');
     }
 
     /*Methods*/

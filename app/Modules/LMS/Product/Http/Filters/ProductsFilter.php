@@ -20,7 +20,10 @@ class ProductsFilter extends EntityFilter
             return $this;
         }
 
-        $this->query->where('title', 'like', "%$keyword%");
+        $this->query
+            ->orWhere('id', 'like', "%$keyword%")
+            ->orWhere('slug', 'like', "%$keyword%")
+            ->orWhere('title', 'like', "%$keyword%");
 
         return $this;
     }

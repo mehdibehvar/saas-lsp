@@ -19,8 +19,12 @@ class UsersFilter extends EntityFilter
         return $this;
     }
 
-    public function search(?string $keyword): self
+    public function search(?string $keyword = null): self
     {
+        if (is_null($keyword) or empty($keyword)) {
+            return $this;
+        }
+
         $this->query->orWhere('id', 'like', "%{$keyword}%")
             ->orWhere('mobile', 'like', "%{$keyword}%")
             ->orWhere('email', 'like', "%{$keyword}%")
@@ -28,6 +32,19 @@ class UsersFilter extends EntityFilter
             ->orWhere('real_name', 'like', "%{$keyword}%")
             ->orWhere('slug', 'like', "%{$keyword}%")
             ->orWhere('city', 'like', "%{$keyword}%");
+
+        return $this;
+    }
+
+    public function filter(array $keyValues = []): self
+    {
+        if (empty($keyValues)) {
+            return $this;
+        }
+
+        foreach ($keyValues as $column => $value) {
+            $this->query->where($column, $value);
+        }
 
         return $this;
     }

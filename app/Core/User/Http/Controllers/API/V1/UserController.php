@@ -3,6 +3,7 @@
 namespace App\Core\User\Http\Controllers\API\V1;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\User\Entities\User;
 use App\Core\User\Http\Filters\UsersFilter;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -36,12 +37,37 @@ class UserController extends Controller
      */
     public function list(Request $request)
     {
-        $usersFilter = new UsersFilter();
+        $with = json_decode($request->get('with') ?? '', true) ?? [];
+        $filter = json_decode($request->get('filter') ?? '', true) ?? [];
+        $columns = json_decode($request->get('columns') ?? '', true) ?? [];
+        $columns = empty($columns) ? ['*'] : $columns;
 
+
+        $usersFilter = new UsersFilter();
         $users = $usersFilter
             ->search($request->get('s'))
-            ->get(['id', 'real_name', 'email', 'mobile']);
+            ->with($with)
+            ->filter($filter)
+            ->cloneQuery();
+
+        if ($request->has('order_by')) {
+            $users = $users->orderBy('id', $request->get('order_by'));
+        }
+
+        $users = $users->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $columns);
 
         return JsonResponse::success('', $users->toArray());
+    }
+
+    public function find(Request $request, $id)
+    {
+        $with = json_decode($request->get('with') ?? '', true) ?? [];
+        $usersFilter = new UsersFilter();
+        $user = $usersFilter
+            ->with($with)
+            ->cloneQuery()
+            ->find($id);
+
+        return JsonResponse::success('', $user->toArray());
     }
 }
