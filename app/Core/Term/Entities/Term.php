@@ -13,15 +13,10 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 class Term extends Model
 {
     use HasFactory, SoftDeletes;
-    use EntityHasMetadataTrait;
 
     protected $table = 'core_terms';
     protected $perPage = 20;
     protected $guarded = [];
-
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Term', 'عبارت');
-	}
 
     protected static function newFactory()
     {
