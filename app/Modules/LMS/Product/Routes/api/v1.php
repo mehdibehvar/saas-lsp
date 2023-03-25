@@ -16,6 +16,8 @@ Route::prefix('v1/lms/product')->name('api.lms.product.')->group(function () {
     Route::put('{product:id}/sort', [ProductController::class, 'sort'])->name('sort');
     Route::get('{product:id}/stats', [ProductController::class, 'stats'])->name('stats');
     Route::get('super-types', [ProductController::class, 'superTypes'])->name('super-types');
+    Route::get('', [ProductController::class, 'list']);
+    Route::get('{id}', [ProductController::class, 'find']);
 });
 
 Route::prefix('v1/lms/product-item/{productItem:id}')->name('api.lms.product-item.')->group(function () {

@@ -23,7 +23,11 @@ class ProductsFilter extends EntityFilter
         $this->query
             ->orWhere('id', 'like', "%$keyword%")
             ->orWhere('slug', 'like', "%$keyword%")
-            ->orWhere('title', 'like', "%$keyword%");
+            ->orWhere('title', 'like', "%$keyword%")
+            ->orWhere('lms_product_supertype', 'like', "%$keyword%")
+            ->orWhere('stream_service', 'like', "%$keyword%")
+            ->orWhere('price', 'like', "%$keyword%")
+            ->orWhere('age_range', 'like', "%$keyword%");
 
         return $this;
     }
