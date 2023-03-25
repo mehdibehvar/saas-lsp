@@ -35,17 +35,4 @@ class UsersFilter extends EntityFilter
 
         return $this;
     }
-
-    public function filter(array $keyValues = []): self
-    {
-        if (empty($keyValues)) {
-            return $this;
-        }
-
-        foreach ($keyValues as $column => $value) {
-            $this->query->where($column, $value);
-        }
-
-        return $this;
-    }
 }

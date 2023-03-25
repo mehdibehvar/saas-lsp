@@ -20,7 +20,6 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 class Post extends Model
 {
     use HasFactory, SoftDeletes;
-    use EntityHasMetadataTrait;
 
     protected $table = 'cms_posts';
     protected $perPage = 20;
@@ -47,16 +46,30 @@ class Post extends Model
         'persona_ids',
     ];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata
-    {
-        return new EntityMetadata('Post', 'پست');
-    }
-
     protected static function newFactory()
     {
         return PostFactory::new();
     }
 
+    /*Functions*/
+    public function signal(string $type, int $value): self
+    {
+        $meta = $this->getMetaAsArray();
+
+        match ($type) {
+            'visit' => isset($meta['visit']) ? $meta['visit'] += $value : $meta['visit'] = $value,
+            'rate' => isset($meta['rate']) ? $meta['rate'] += $value : $meta['rate'] = $value,
+            'like' => isset($meta['like']) ? $meta['like'] += $value : $meta['like'] = $value,
+            'dislike' => isset($meta['dislike']) ? $meta['dislike'] += $value : $meta['dislike'] = $value,
+            'bookmark' => isset($meta['bookmark']) ? $meta['bookmark'] += $value : $meta['bookmark'] = $value,
+        };
+
+        $this->attributes['meta'] = json_encode($meta);
+
+        return $this;
+    }
+
+    /*Relations*/
     public function terms()
     {
         return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
@@ -72,6 +85,8 @@ class Post extends Model
         return $this->belongsTo(User::class, 'author_id');
     }
 
+
+    /*Accessor*/
     public function getCreatedAtInPersianAttribute(): string
     {
         return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
@@ -107,5 +122,10 @@ class Post extends Model
     public function getPostContentWordCountAttribute(): bool|int|string
     {
         return Lang::toPersian(StringUtility::wordCount($this->attributes['content'] ?? ''));
+    }
+
+    public function getMetaAsArray(): array
+    {
+        return json_decode($this->attributes['meta'] ?? '', true) ?? [];
     }
 }
