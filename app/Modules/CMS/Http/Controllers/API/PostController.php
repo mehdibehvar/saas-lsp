@@ -24,7 +24,7 @@ class PostController extends Controller
 
         $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
 
-        return JsonResponse::success('', $posts->toArray());
+        return JsonResponse::success('', ($posts?->toArray() ?? []));
     }
 
     public function find(Request $request, $id)
@@ -37,7 +37,7 @@ class PostController extends Controller
             ->cloneQuery()
             ->find($id);
 
-        return JsonResponse::success('', $posts->toArray());
+        return JsonResponse::success('', ($posts?->toArray() ?? []));
     }
 
     public function signal(Request $request, Post $post)

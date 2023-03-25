@@ -48,7 +48,7 @@ class UserController extends Controller
 
         $users = $users->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
 
-        return JsonResponse::success('', $users->toArray());
+        return JsonResponse::success('', ($users?->toArray() ?? []));
     }
 
     public function find(Request $request, $id)
@@ -60,6 +60,6 @@ class UserController extends Controller
             ->cloneQuery()
             ->find($id);
 
-        return JsonResponse::success('', $user->toArray());
+        return JsonResponse::success('', ($user?->toArray() ?? []));
     }
 }

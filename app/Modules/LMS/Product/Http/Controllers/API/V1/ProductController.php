@@ -92,7 +92,7 @@ class ProductController extends Controller
 
         $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDto->getColumns());
 
-        return JsonResponse::success('', $products->toArray());
+        return JsonResponse::success('', ($products?->toArray() ?? []));
     }
 
     /**
@@ -561,7 +561,7 @@ class ProductController extends Controller
             ->cloneQuery()
             ->find($id);
 
-        return JsonResponse::success('', $product->toArray());
+        return JsonResponse::success('', ($product?->toArray() ?? []));
     }
 
     private function updateProduct(Request $request, UpdateProductDTO $productInfo)
