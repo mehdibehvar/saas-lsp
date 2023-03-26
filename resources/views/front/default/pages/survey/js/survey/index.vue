@@ -135,7 +135,7 @@ item.type === surveyItemType['ShortText']
             <!--Controls Items-->
             <!--Footer Message-->
             <a href="#" class="btn transparent p-0 sm me-auto d-none d-md-flex">
-                <img src="/front/default/img/logo-icon.svg" alt="">
+                <img src="" alt="">
                 ساخته‌شده توسط پرسشنامه سون‌لرن
             </a>
             <!--Footer Message-->

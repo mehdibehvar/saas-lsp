@@ -18,4 +18,5 @@ Route::prefix('app')->group(function () {
 
 Route::prefix('users')->group(function () {
     Route::get('', [\App\Core\User\Http\Controllers\API\V1\UserController::class, 'list']);
+    Route::get('{id}', [\App\Core\User\Http\Controllers\API\V1\UserController::class, 'find']);
 });

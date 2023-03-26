@@ -60,6 +60,11 @@ $(document).ready(function ($) {
         Utils.handleAjaxRequest($(this));
     });
 
+    $(document).on('change', '[data-jsc=submit-onChange]', function (e) {
+        e.preventDefault();
+        $(this).trigger('submit')
+    });
+
     // Form ajax
     $(document).on('submit', '[data-jsc=ajax-form], [data-jsc=ajax-form-onChange]', function (e) {
         e.preventDefault();
@@ -580,6 +585,9 @@ const Utils = {
         }
 
         let target = tag.closest(tag.data('target'));
+        if (target.length == 0) {
+            target = tag.closest('form').find(tag.data('target'));
+        }
 
         if (tag.data('confirm') === 1) {
             if (!confirm('آیا از انجام این مورد مطمئن هستید؟')) {

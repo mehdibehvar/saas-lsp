@@ -34,7 +34,7 @@ class OrganizationController extends Controller
     public function add()
     {
         $organizations = $this->getOrganizations();
-        $users = $this->getUsers();
+        $users = User::getUsersForSelect();
 
         return WebResponse::appView('module.organization.form', compact('organizations', 'users'));
     }
@@ -42,7 +42,7 @@ class OrganizationController extends Controller
     public function edit(Organization $organization)
     {
         $organizations = $this->getOrganizations();
-        $users = $this->getUsers();
+        $users = User::getUsersForSelect();
 
         return WebResponse::appView(
             'module.organization.form',
@@ -98,11 +98,6 @@ class OrganizationController extends Controller
             ->whereNull('parent_id')
             ->pluck('name_fa', 'id')
             ->toArray();
-    }
-
-    private function getUsers(): array
-    {
-        return User::query()->select('id', 'email', 'display_name')->get()->toArray();
     }
 
     public function resources(Organization $organization, Request $request)

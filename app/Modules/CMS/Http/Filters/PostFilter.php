@@ -17,6 +17,10 @@ class PostFilter extends EntityFilter
 
     public function search(string $searchKey = null): static
     {
+        if (is_null($searchKey) or empty($searchKey)) {
+            return $this;
+        }
+
         $this->query->where(function (Builder $query) use ($searchKey) {
             $query->where('title', 'LIKE', "%$searchKey%")
                 ->orWhere('slug', 'LIKE', "%$searchKey%")

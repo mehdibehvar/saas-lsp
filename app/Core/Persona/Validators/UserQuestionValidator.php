@@ -10,7 +10,7 @@ class UserQuestionValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'category' => 'required|in:'.UserQuestionCategory::PERSONA->value.','.UserQuestionCategory::MBTI->value,
+            'category' => 'required|in:'.implode(',', array_column(UserQuestionCategory::cases(), 'value')),
             'question' => 'required|string|max:4096',
             // [OptionsShape(['int' => "string", '1' => "option text"])]
             'options' => 'required_if:is_descriptive,0|array',

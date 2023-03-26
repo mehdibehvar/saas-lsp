@@ -21,7 +21,7 @@ class TopicValidator extends EntityValidator
             'attachment' => 'nullable',
             'is_anonymous' => 'nullable|in:0,1',
             //'category' => 'nullable|numeric|exists:terms,id',
-            'section' => 'nullable|in:'.TopicSection::COMMUNITY->value.','.TopicSection::TICKETING->value.','.TopicSection::EXPERIENCE->value,
+            'section' => 'nullable|in:'.implode(',', array_column(TopicSection::cases(), 'value')),
         ];
     }
 

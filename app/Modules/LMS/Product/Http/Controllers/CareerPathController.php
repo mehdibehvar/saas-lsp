@@ -35,6 +35,6 @@ class CareerPathController extends Controller
         $users = User::all();
         $products = Product::all();
 
-        return WebResponse::appView('module.lms.career-path.add-form', compact('careerPath', 'careerPaths', 'users', 'products'));
+        return WebResponse::appView('module.lms.career-path.edit-form', compact('careerPath', 'careerPaths', 'users', 'products'));
     }
 }

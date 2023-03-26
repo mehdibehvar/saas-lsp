@@ -18,6 +18,7 @@ use App\Modules\LMS\Faculty\Database\Seeders\FacultySeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductItemSeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductSeeder;
 use App\Modules\OKB\Database\Seeders\OKBDatabaseSeeder;
+use App\Modules\SalesFlow\Cart\Database\Seeders\CartDatabaseSeeder;
 use App\Modules\Support\Database\Seeders\SupportDatabaseSeeder;
 use Illuminate\Database\Seeder;
 use App\Modules\BPM\Database\Seeders\BPMDatabaseSeeder;
