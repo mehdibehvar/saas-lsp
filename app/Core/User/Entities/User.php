@@ -3,6 +3,7 @@
 namespace App\Core\User\Entities;
 
 use App\Modules\CMS\Entities\Post;
+use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -130,6 +131,11 @@ class User extends Authenticatable
     public static function generateRandomPassword(): string
     {
         return Str::random(6);
+    }
+
+    public static function getUsersForSelect()
+    {
+        return User::query()->select('id', 'email', 'display_name')->get()->toArray();
     }
 
     /*Scopes*/

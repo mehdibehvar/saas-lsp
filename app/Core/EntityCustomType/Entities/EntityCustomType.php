@@ -36,7 +36,8 @@ class EntityCustomType extends Model
         'payload' => 'array',
     ];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+    public function metadata(): EntityMetadata
+    {
         return new EntityMetadata('Entity custom type', 'نوع موجودیت');
 	}
 

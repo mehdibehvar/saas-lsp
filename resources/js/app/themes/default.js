@@ -12,6 +12,7 @@ import ConfirmationService from 'primevue/confirmationservice';
 const app = createApp({
     components: {
         'v-candidate-form': defineAsyncComponent(() => import('@/app/default/module/survey/js/candidate/form.vue')),
+        'v-career-path-form': defineAsyncComponent(() => import('@/app/default/module/lms/js/career-path/form.vue')),
         'v-survey-editor': defineAsyncComponent(() => import('@/app/default/module/survey/js/survey-editor/index.vue')),
     },
 });

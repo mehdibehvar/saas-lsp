@@ -1,9 +1,28 @@
 @extends('app.default.layout.base')
-@section('title', 'پرداخت‌ها')
+@section('title', 'پرداخت ها')
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', ['پرداخت ها'])
+    @endcomponent
+@endsection
 @section('content')
-    <div class="dash-content p-stable">
+    <div class="dash-content">
         <section>
-            <?=SCREEN_ALERT('si-plug-slash-r','۴۰۴','صفحه مورد نظر یافت نشد') ?>
+            <div class="header row">
+                <div class="col-10 d-flex align-items-center">
+                    @include('AppComponent::search-box', ['parent_class' => ' position-relative','input_class' => ''])
+                </div>
+            </div>
+            <div class="content">
+                @foreach($payments as $payment)
+                    @relativeInclude('partials._payment-item')
+                @endforeach
+                <div class="row row-fix-m">
+                    <div class="col-12 pt-4">
+                        {{ $payments->appends(request()->all())->links('AppComponent::pagination') }}
+                    </div>
+                </div>
+            </div>
         </section>
     </div>
 @endsection

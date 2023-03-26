@@ -19,6 +19,7 @@ class ProductFactory extends Factory
 
     public function definition()
     {
+        $fakerFa = \Faker\Factory::create('fa_IR');
         $ageRange = ['all', 'kids', 'adult'];
         $supportType = ['no-support', 'forum', 'ticketing', 'ticketing-and-forum'];
         $productSuperTypeSetting = json_decode(Setting::where('key', 'product_product_lms_product_supertype')->first()->options ?? '', true) ?? [];
@@ -29,7 +30,7 @@ class ProductFactory extends Factory
             'age_range' => $ageRange[count($ageRange) - 1],
             'support_type' => $supportType[count($supportType) - 1],
             'slug' => $this->faker->slug,
-            'title' => $this->faker->title,
+            'title' => $fakerFa->realText(rand(25, 75)),
             'stream_service' => $this->faker->name,
             'stream_id' => $this->faker->randomNumber(1, 20),
             'starts_at' => $this->faker->dateTime,

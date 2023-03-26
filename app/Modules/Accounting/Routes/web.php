@@ -1,31 +1,49 @@
 <?php
 
+use App\Modules\Accounting\Entities\AccountingCoding;
+use App\Modules\Accounting\Entities\AccountingRecord;
+use App\Modules\Accounting\Http\Controllers\AccountingCodingController;
+use App\Modules\Accounting\Http\Controllers\AccountingRecordController;
 use Illuminate\Support\Facades\Route;
 
-use App\Modules\Accounting\Http\Controllers\AccountingController;
+Route::prefix('app/accounting/coding')
+    ->middleware('auth')
+    ->name('accounting.coding.')
+    ->group(function () {
+        Route::get('list', [AccountingCodingController::class, 'list'])
+            ->can('viewAny', AccountingCoding::class)
+            ->name('list');
 
-Route::prefix('accounting')->group(function() {
-    Route::get('/', [AccountingController::class, 'index']);
-});
+        Route::post('add', [AccountingCodingController::class, 'createOrUpdate'])
+            ->can('create', AccountingCoding::class)
+            ->name('store');
 
-Route::prefix('accounting/staff-salaries')->group(function () {
-    Route::get('list', function () {
-        abort(404);
-        return app_view('module.accounting.staff-salaries.list');
-    })->name('accounting-staff-salaries-list');
-});
+        Route::post('{accountingCoding}/edit', [AccountingCodingController::class, 'createOrUpdate'])
+            ->can('update', 'accountingCoding')
+            ->name('update');
 
-Route::prefix('accounting/transaction')->group(function () {
-    Route::get('list', function () {
-        return app_view('module.accounting.transactions.list');
-    })->name('accounting-transaction-list');
-});
+        Route::post('{accountingCoding}/delete', [AccountingCodingController::class, 'delete'])
+            ->can('delete', 'accountingCoding')
+            ->name('delete');
+    });
 
-Route::prefix('accounting')->group(function () {
-    Route::get('reports', function () {
-        return app_view('module.accounting.reports');
-    })->name('accounting-reports');
-    Route::get('setting', function () {
-        return app_view('module.accounting.setting');
-    })->name('accounting-setting');
-});
+Route::prefix('app/accounting/record')
+    ->middleware('auth')
+    ->name('accounting.record.')
+    ->group(function () {
+        Route::get('list', [AccountingRecordController::class, 'list'])
+            ->can('viewAny', AccountingRecord::class)
+            ->name('list');
+
+        Route::post('add', [AccountingRecordController::class, 'createOrUpdate'])
+            ->can('create', AccountingRecord::class)
+            ->name('store');
+
+        Route::post('{accountingRecord}/edit', [AccountingRecordController::class, 'createOrUpdate'])
+            ->can('update', 'accountingRecord')
+            ->name('update');
+
+        Route::post('{accountingRecord}/delete', [AccountingRecordController::class, 'delete'])
+            ->can('delete', 'accountingRecord')
+            ->name('delete');
+    });
