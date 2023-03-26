@@ -3,19 +3,29 @@
 namespace App\Core\General\Services\Authentication\Validators\PasswordBased;
 
 use App\Core\General\Contracts\EntityValidator;
+use App\Core\User\Entities\User;
 
 class RegisterValidator extends EntityValidator
 {
-    public function hasErrors(): bool
+    public function rules(): array
     {
-        $validator = $this->validator::make($this->requestData, [
-            'display_name' => 'required|string|min:2|max:255',
-            'email' => 'required|email',
+        return [
+            'mobile_email' => 'required',
             'password' => 'required|confirmed',
-        ]);
+        ];
+    }
 
-        if ($validator->fails()) {
-            $this->errors += $validator->errors()->all();
+    public function hasCustomError(): bool
+    {
+        if (User::findByMobile($this->requestData['mobile_email'])) {
+            $this->setError('موبایل رزور شده است');
+
+            return true;
+        }
+
+        if (User::findByEmail($this->requestData['mobile_email'])) {
+            $this->setError('ایمیل رزور شده است');
+
             return true;
         }
 

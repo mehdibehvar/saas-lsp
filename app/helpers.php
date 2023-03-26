@@ -1,5 +1,7 @@
 <?php
 
+use Laravel\Sanctum\PersonalAccessToken;
+
 if (!function_exists('has_access')) {
     function has_access(string $permission, string $module, \App\Core\User\Entities\User $user = null): bool
     {
@@ -18,6 +20,31 @@ if (!function_exists('has_access')) {
         }
 
         return false;
+    }
+}
+
+if (!function_exists('is_valid_email')) {
+    function is_valid_email(string $email): bool
+    {
+        return filter_var($email, FILTER_VALIDATE_EMAIL);
+    }
+}
+
+if (!function_exists('is_valid_mobile')) {
+    function is_valid_mobile(string $mobile): bool
+    {
+        return preg_match("/((\+98|0)?9\d{9})|((\+)?\d{10,12})/", $mobile);
+    }
+}
+
+if (!function_exists('current_user')) {
+    function current_user(): ?\App\Core\User\Entities\User
+    {
+        if (isset($_COOKIE['token'])) {
+            return PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable;
+        }
+
+        return null;
     }
 }
 

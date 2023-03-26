@@ -4,6 +4,9 @@ use Laravel\Sanctum\Sanctum;
 
 return [
 
+
+    'token_name' => 'auth',
+
     /*
     |--------------------------------------------------------------------------
     | Stateful Domains

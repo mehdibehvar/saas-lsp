@@ -4,13 +4,12 @@ namespace App\Core\General\Services\Authentication\Strategies;
 
 use App\Core\General\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Core\General\Services\Authentication\Utilities\OtpGenerator;
-use App\Core\General\Services\Notification\NotificationService;
-use App\Core\General\Services\Notification\NotificationServiceType;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use App\Core\User\Entities\User;
+use Illuminate\Http\Request;
 
 class Authenticator
 {
@@ -18,6 +17,7 @@ class Authenticator
     private bool $cookieBased = true;
     private array $validatedData;
     private ?User $user;
+    private Request $request;
 
     public static function validatedData(array $data): self
     {
@@ -27,15 +27,15 @@ class Authenticator
         return $authenticator;
     }
 
-    public function login(): self
+    public function login(): string
     {
         if (!$this->user) {
             throw UserApplicationException::userDoesNotExist();
         }
 
-        Auth::loginUsingId($this->user->id);
+        $token = $this->user->createToken(config('sanctum.token_name'));
 
-        return $this;
+        return $token->plainTextToken;
     }
 
     public function register(): self
@@ -45,12 +45,12 @@ class Authenticator
         }
 
         $userRegistrationData = [];
-        if (!is_null($this->validatedData['mobile'] ?? null)) {
-            $userRegistrationData['mobile'] = $this->validatedData['mobile'];
+        if (is_valid_mobile($this->validatedData['mobile_email'])) {
+            $userRegistrationData['mobile'] = $this->validatedData['mobile_email'];
         }
 
-        if (!is_null($this->validatedData['email'] ?? null)) {
-            $userRegistrationData['email'] = $this->validatedData['email'];
+        if (is_valid_email($this->validatedData['mobile_email'])) {
+            $userRegistrationData['email'] = $this->validatedData['mobile_email'];
         }
 
         if (!is_null($this->validatedData['display_name'] ?? null)) {
@@ -85,13 +85,13 @@ class Authenticator
             throw UserApplicationException::userDoesNotExist();
         }
 
-        if ($this->user->otp_expires_at->lt(Carbon::now())) {
-            throw UserApplicationException::otpHasExpired();
-        }
-
         if ($this->user->otp != $this->validatedData['otp']) {
             throw UserApplicationException::otpIsIncorrect();
         }
+
+        /*if ($this->user->otp_expires_at->lt(Carbon::now())) {
+            throw UserApplicationException::otpHasExpired();
+        }*/
 
         $this->user->otp_expires_at = Carbon::now()->subSecond();
         $this->user->save();
@@ -113,13 +113,14 @@ class Authenticator
         return $this;
     }
 
-    public function checkEmailVerified(): self
+    public function checkEmailVerified(): bool
     {
-        if (!$this->user->emailVerified()) {
-            throw UserApplicationException::emailIsNotVerified();
-        }
+        return $this->user->emailVerified();
+    }
 
-        return $this;
+    public function checkMobileVerified(): bool
+    {
+        return $this->user->mobileVerified();
     }
 
     public function passwordMatches(): self
@@ -131,7 +132,7 @@ class Authenticator
         return $this;
     }
 
-    public function sendOtpNotification(): void
+    public function sendOtpNotification(string|int $otp): void
     {
         if (!$this->user) {
             throw UserApplicationException::userDoesNotExist();
@@ -139,7 +140,7 @@ class Authenticator
 
         $this->twoFactor = true;
 
-        $notificationService = new NotificationService();
+        /*$notificationService = new NotificationService();
 
         if (!is_null($this->user->email)) {
             $via = $this->user->email;
@@ -149,13 +150,13 @@ class Authenticator
             $notificationService->setNotificationType(NotificationServiceType::Sms->value);
         }
 
-        $notificationService->send($via, ['otp' => $this->setOtpForUserEntity()]);
+        $notificationService->send($via, ['otp' => $this->setOtpForUserEntity()]);*/
     }
 
     public function findUser()
     {
-        return User::where('mobile', $this->validatedData['mobile'] ?? '')
-            ->orWhere('email', $this->validatedData['email'] ?? '')->first();
+        return User::where('mobile', $this->validatedData['mobile_email'] ?? '')
+            ->orWhere('email', $this->validatedData['mobile_email'] ?? '')->first();
     }
 
     public function latestOtpMustNotBeExpired(): self
@@ -176,7 +177,7 @@ class Authenticator
         return $this;
     }
 
-    private function setOtpForUserEntity(): string|int
+    public function setOtpForUserEntity(): string|int
     {
         $otp = OtpGenerator::generateNumber();
         $this->user->otp = $otp;
@@ -184,5 +185,13 @@ class Authenticator
         $this->user->save();
 
         return $otp;
+    }
+
+
+    public function setRequest(Request $request): self
+    {
+        $this->request = $request;
+
+        return $this;
     }
 }

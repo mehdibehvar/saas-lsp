@@ -6,6 +6,7 @@ use App\Providers\RouteServiceProvider;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Laravel\Sanctum\PersonalAccessToken;
 
 class RedirectIfAuthenticated
 {
@@ -23,6 +24,12 @@ class RedirectIfAuthenticated
 
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
+                return redirect(RouteServiceProvider::HOME);
+            }
+        }
+
+        if (isset($_COOKIE['token'])) {
+            if (PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable) {
                 return redirect(RouteServiceProvider::HOME);
             }
         }

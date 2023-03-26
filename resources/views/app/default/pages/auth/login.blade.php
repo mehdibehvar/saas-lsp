@@ -14,52 +14,67 @@
                             </a>
                             <a class="item left">
                                 <div class="text d-flex">
-                                    <span class="title">عضویت در سایت</span>
+                                    <span class="title">کد احراز هویت</span>
                                 </div>
                             </a>
                         </div>
-                        <div class="content tab-content active">
+                        <form class="content tab-content active ajax-form" action="{{ route('auth.login') }}"
+                              method="post" data-jsc="ajax-form" data-after-success="refresh">
+                            @csrf
                             <i class="icon si-tablet-r"></i>
-                            <h3 class="title"> ورود با شماره موبایل </h3>
+                            <h3 class="title"> ورود با شماره موبایل یا ایمیل </h3>
                             <span class="subtitle"> برای ادامه شماره موبایل خود را وارد کنید. </span>
                             <div class="inputs">
                                 <div class="input lg">
-                                    <input type="text" class="ltr">
-                                    <label>شماره موبایل</label>
+                                    <input type="text" name="mobile_email" class="ltr">
+                                    <label>شماره موبایل یا ایمیل</label>
                                 </div>
                             </div>
+
                             <button class="btn-primary w-100">
                                 تایید و دریافت کد
                                 <i class="si-arrow-left-r"></i>
                             </button>
-                        </div>
-                        <div class="content tab-content">
+                            <div class="col-12">
+                                <div class="ajax-response"></div>
+                            </div>
+                        </form>
+                        <form class="content tab-content ajax-form" action="{{ route('auth.verify-otp') }}"
+                              method="post" data-jsc="ajax-form"  data-after-success="refresh">
+                            @csrf
+                            <input type="hidden" name="mobile_email" value="{{ $_COOKIE['user_mobile_email'] ?? '' }}">
                             <i class="icon si-comment-text-r"></i>
                             <h3 class="title">کد تایید را وارد کنید</h3>
-                            <span class="subtitle mb-0">کد ۵ رقمی به شماره {{ PERSIAN_NUMBER(FAKER('mobile')) }} ارسال شد.</span>
-                            <a href="#" class="badge-primary-light hoverable mx-auto mb-4">اصلاح شماره موبایل</a>
+                            <span class="subtitle mb-0">کد ۶ رقمی به {{ is_valid_mobile($_COOKIE['user_mobile_email'] ?? '') ? 'موبایل' :'ایمیل'  }} {{ isset($_COOKIE['user_mobile_email']) ? to_persian($_COOKIE['user_mobile_email']) : '' }} ارسال شد.</span>
+                            <a href="{{ route('auth.login.form') }}" class="badge-primary-light hoverable mx-auto mb-4">اصلاح {{ is_valid_mobile($_COOKIE['user_mobile_email'] ?? '') ? 'شماره موبایل' : 'ایمیل'}}</a>
                             <div class="inputs number">
                                 <div class="input lg">
-                                    <input type="text">
+                                    <input type="text" name="otp_1">
                                 </div>
                                 <div class="input lg">
-                                    <input type="text">
+                                    <input type="text" name="otp_2">
                                 </div>
                                 <div class="input lg">
-                                    <input type="text">
+                                    <input type="text" name="otp_3">
                                 </div>
                                 <div class="input lg">
-                                    <input type="text">
+                                    <input type="text" name="otp_4">
                                 </div>
                                 <div class="input lg">
-                                    <input type="text">
+                                    <input type="text" name="otp_5">
+                                </div>
+                                <div class="input lg">
+                                    <input type="text" name="otp_6">
                                 </div>
                             </div>
                             <button class="btn-primary w-100">
                                 تایید و ادامه
                                 <i class="si-arrow-left-r"></i>
                             </button>
-                        </div>
+                            <div class="col-12">
+                                <div class="ajax-response"></div>
+                            </div>
+                        </form>
                     </div>
 
                 </div>
@@ -71,10 +86,10 @@
 @endsection
 @section('footer')
     <script>
-        $( ".item.right" ).click(function() {
+        $(".item.right").click(function () {
             $('.section-auth').addClass('bg-right').removeClass('bg-left');
         });
-        $( ".item.left" ).click(function() {
+        $(".item.left").click(function () {
             $('.section-auth').addClass('bg-left').removeClass('bg-right');
         });
     </script>

@@ -2,6 +2,7 @@
 
 namespace App\Core\User\Http\Controllers;
 
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\Authentication\AuthenticationService;
 use App\Core\General\Services\Authentication\Enums\AuthType;
@@ -11,6 +12,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
 
 class AuthenticationController extends Controller
@@ -36,7 +38,11 @@ class AuthenticationController extends Controller
 
     public function loginForm(Request $request)
     {
-        UserService::loginUsingId(User::first()->id);
+//        UserService::loginUsingId(User::first()->id);
+        if (config('user.authentication_method') == AuthType::PasswordBased->value) {
+            return WebResponse::appView('pages.auth.login-password');
+        }
+        return WebResponse::appView('pages.auth.login');
     }
 
     public function logout(Request $request)
@@ -44,6 +50,11 @@ class AuthenticationController extends Controller
         $response = $this->authenticationService->logout();
 
         return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+    }
+
+    public function verifyForm(Request $request)
+    {
+        return WebResponse::appView('pages.auth.verify');
     }
 
     public function verifyOTP(Request $request)

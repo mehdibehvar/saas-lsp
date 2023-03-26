@@ -3,20 +3,28 @@
 namespace App\Core\General\Services\Authentication\Validators\OtpBased;
 
 use App\Core\General\Contracts\EntityValidator;
+use App\Core\User\Entities\User;
 
 class VerifyOtpValidator extends EntityValidator
 {
-
-    public function hasErrors(): bool
+    public function rules(): array
     {
-       $validator = $this->validator::make($this->requestData, [
-           'mobile' => 'nullable|mobile',
-           'email' => 'required_without:mobile|email',
-           'otp' => 'required|numeric',
-       ]);
+        return [
+            'mobile_email' => 'required',
+            'otp_1' => 'required|numeric',
+            'otp_2' => 'required|numeric',
+            'otp_3' => 'required|numeric',
+            'otp_4' => 'required|numeric',
+            'otp_5' => 'required|numeric',
+            'otp_6' => 'required|numeric',
+        ];
+    }
 
-        if ($validator->fails()) {
-            $this->errors += $validator->errors()->all();
+    public function hasCustomError(): bool
+    {
+        if (!User::findByEmail($this->requestData['mobile_email']) and !User::findByMobile($this->requestData['mobile_email'])) {
+            $this->setError('کاربر یافت نشد');
+
             return true;
         }
 

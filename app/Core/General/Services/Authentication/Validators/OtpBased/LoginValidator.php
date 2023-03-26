@@ -6,17 +6,21 @@ use App\Core\General\Contracts\EntityValidator;
 
 class LoginValidator extends EntityValidator
 {
-    public function hasErrors(): bool
+    public function rules(): array
     {
-        $validator = $this->validator::make($this->requestData, [
-            'mobile' => 'nullable|mobile',
-            'email' => 'required_without:mobile|email',
-        ]);
+        return [
+            'mobile_email' => 'required',
+        ];
+    }
 
-        if ($validator->fails()) {
-            $this->errors += $validator->errors()->all();
+    public function hasCustomError(): bool
+    {
+        if (!is_valid_email($this->requestData['mobile_email']) and !is_valid_mobile($this->requestData['mobile_email'])) {
+            $this->setError('موبایل یا ایمیل وارد شده نامعتبر است');
+
             return true;
         }
+
 
         return false;
     }

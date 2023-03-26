@@ -2,8 +2,8 @@
 
 namespace App\Core\General\Services\Authentication\Enums;
 
-use App\Services\Authentication\Strategies\OtpBased;
-use App\Services\Authentication\Strategies\PasswordBased;
+use App\Core\General\Services\Authentication\Strategies\OtpBased;
+use App\Core\General\Services\Authentication\Strategies\PasswordBased;
 use App\Core\General\Services\Authentication\Strategies\SocialBased;
 
 enum AuthType: string

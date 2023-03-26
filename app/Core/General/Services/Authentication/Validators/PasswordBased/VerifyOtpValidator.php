@@ -6,18 +6,16 @@ use App\Core\General\Contracts\EntityValidator;
 
 class VerifyOtpValidator extends EntityValidator
 {
-    public function hasErrors(): bool
+    public function rules(): array
     {
-        $validator = $this->validator::make($this->requestData, [
-            'email' => 'required|email',
-            'otp' => 'required|numeric',
-        ]);
-
-        if ($validator->fails()) {
-            $this->errors += $validator->errors()->all();
-            return true;
-        }
-
-        return false;
+        return [
+            'mobile_email' => 'required',
+            'otp_1' => 'required|numeric',
+            'otp_2' => 'required|numeric',
+            'otp_3' => 'required|numeric',
+            'otp_4' => 'required|numeric',
+            'otp_5' => 'required|numeric',
+            'otp_6' => 'required|numeric',
+        ];
     }
 }

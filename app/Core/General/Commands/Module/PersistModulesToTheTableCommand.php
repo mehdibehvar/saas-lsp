@@ -12,6 +12,8 @@ class PersistModulesToTheTableCommand extends GenerateMetaDataCommand
 
     protected $description = 'Persists all modules to core_platform table';
 
+    private array $e = [];
+
     protected function handleEntities($entityFullPath, $subModuleNamespace, $entity)
     {
         if (!file_exists($entityFullPath)) {
@@ -27,6 +29,8 @@ class PersistModulesToTheTableCommand extends GenerateMetaDataCommand
         $entity = str_replace('.php', '', $entity);
 
         $namespace = $subModuleNamespace . '\Entities\\' . $entity;
+        $moduleName = explode('\\', $namespace)[array_search('Entities', explode('\\', $namespace)) - 1];
+        $this->updateEntityParentId($entity, $moduleName);
         $moduleJsonData = $this->persistData($entity, $moduleJsonData, $namespace, self::ENTITY);
 
         $moduleDotJsonPath = (substr($entityFullPath, 0, strpos($entityFullPath, 'Entities'))) . 'module.json';
@@ -62,6 +66,23 @@ class PersistModulesToTheTableCommand extends GenerateMetaDataCommand
                 'is_active' => $entity['is_active'],
                 'alternative_names' => $entity['alternative_names'],
             ]);
+        }
+    }
+
+
+    protected function updateEntityParentId($entityName, $moduleName)
+    {
+        $module = Platform::where('slug', strtolower($moduleName))
+            ->whereIn('type', ['module', 'sub_module'])
+            ->first();
+
+        if ($module) {
+            $entity = Platform::where('type', 'entity')->where('slug', strtolower($entityName))->first();
+            if ($entity) {
+                $entity->update([
+                    'parent_id' => $module->id,
+                ]);
+            }
         }
     }
 

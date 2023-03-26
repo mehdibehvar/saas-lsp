@@ -2,10 +2,12 @@
 
 namespace App\Core\User\Entities;
 
-use App\Modules\CMS\Entities\Post;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Product\Entities\Product;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use App\Modules\CMS\Entities\Post;
+use App\Modules\SalesFlow\Cart\Entities\Cart;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
@@ -18,9 +20,7 @@ use App\Core\Notification\Traits\Notifiable;
 use App\Core\User\Entities\Casts\UserAnswers;
 use App\Core\User\Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Core\Access\Exceptions\Business\RoleApplicationException;
 use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 
@@ -188,6 +188,11 @@ class User extends Authenticatable
     public function mentors()
     {
         return $this->hasMany(Mentor::class, 'user_id');
+    }
+
+    public function employee(): HasOne
+    {
+        return $this->hasOne(Employee::class);
     }
 
     public function posts(): HasMany
