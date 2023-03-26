@@ -2,7 +2,9 @@
 
 namespace App\Core\User\Http\Controllers\API\V1;
 
+use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\User\Entities\User;
 use App\Core\User\Http\Filters\UsersFilter;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -36,12 +38,28 @@ class UserController extends Controller
      */
     public function list(Request $request)
     {
+        $apiDTO = APIDTO::fromRequest($request);
+
+        $users = $apiDTO->filterInstance(new UsersFilter());
+
+        if ($request->has('order_by')) {
+            $users = $users->orderBy('id', $request->get('order_by'));
+        }
+
+        $users = $users->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
+
+        return JsonResponse::success('', ($users?->toArray() ?? []));
+    }
+
+    public function find(Request $request, $id)
+    {
+        $with = json_decode($request->get('with') ?? '', true) ?? [];
         $usersFilter = new UsersFilter();
+        $user = $usersFilter
+            ->with($with)
+            ->cloneQuery()
+            ->find($id);
 
-        $users = $usersFilter
-            ->search($request->get('s'))
-            ->get(['id', 'real_name', 'email', 'mobile']);
-
-        return JsonResponse::success('', $users->toArray());
+        return JsonResponse::success('', ($user?->toArray() ?? []));
     }
 }

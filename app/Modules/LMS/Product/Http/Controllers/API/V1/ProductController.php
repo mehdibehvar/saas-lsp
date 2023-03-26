@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
+use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
 use App\Core\Platform\Entities\Setting;
@@ -82,32 +83,16 @@ class ProductController extends Controller
 
     public function list(Request $request)
     {
-        $user = UserService::user();
+        $apiDto = APIDTO::fromRequest($request);
+        $products = $apiDto->filterInstance(new ProductsFilter());
 
-        if ($user->can(['use_crm', 'publish_posts'])) {
-            $products = Product::courses()->get(['id', 'title as name', 'title as text']);
-
-        } elseif ($user->is(['teacher', 'mentor'])) {
-            $mentorProductIDs = Mentor::where('user_id', $user->id)->pluck('product_id')->toArray();
-            $teacherProductIDs = Product::whereJsonContains('teachers', [$user->id])->pluck('id')->toArray();
-            $products = Product::whereIn('id', array_merge($mentorProductIDs, $teacherProductIDs))->get(['id', 'title as name', 'title as text']);
-
-        } elseif ($user->isTeamMember()) {
-            $products = Product::courses()->get(['id', 'title as name', 'title as text']);
-
-        } else {
-            $productIDs = Subscription::query()
-                ->where('user_id', $user->id)
-                ->pluck('product_id')
-                ->toArray();
-
-            $products = Product::query()
-                ->whereIn('id', $productIDs)
-                ->get(['id', 'title as name', 'title as text']);
-
+        if ($request->has('order_by')) {
+            $products = $products->orderBy('id', $request->get('order_by'));
         }
 
-        return JsonResponse::success('', $products->toArray());
+        $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDto->getColumns());
+
+        return JsonResponse::success('', ($products?->toArray() ?? []));
     }
 
     /**
@@ -565,6 +550,18 @@ class ProductController extends Controller
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
+    }
+
+    public function find(Request $request, $id)
+    {
+        $apiDTO = APIDTO::fromRequest($request);
+        $productsFilter = new ProductsFilter();
+        $product = $productsFilter
+            ->with($apiDTO->getWith())
+            ->cloneQuery()
+            ->find($id);
+
+        return JsonResponse::success('', ($product?->toArray() ?? []));
     }
 
     private function updateProduct(Request $request, UpdateProductDTO $productInfo)
