@@ -7700,15 +7700,9 @@
             ],
             "support": {
                 "issues": "https://github.com/imanghafoori1/laravel-microscope/issues",
-<<<<<<< HEAD
-                "source": "https://github.com/imanghafoori1/laravel-microscope/tree/v1.0.296"
-            },
-            "time": "2023-03-12T21:29:24+00:00"
-=======
                 "source": "https://github.com/imanghafoori1/laravel-microscope/tree/v1.0.298"
             },
             "time": "2023-03-14T11:10:40+00:00"
->>>>>>> develop
         },
         {
             "name": "imanghafoori/php-abstract-filesystem",

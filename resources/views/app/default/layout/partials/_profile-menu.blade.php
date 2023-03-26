@@ -41,7 +41,12 @@
                 بازکشت به حساب کابری خود
             </a>
         @endif
-        <form action="{{ route('auth.logout') }}" class="ajax-form" method="post" data-jsc="ajax-form"
+
+{{--        <a href="{{ route('auth.logout') }}" class="text-danger">--}}
+{{--            <i class="icon si-sign-out text-danger"></i>--}}
+{{--            خروج از سایت--}}
+{{--        </a>--}}
+        <form action="{{ route('auth.logout') }}" class="ajax-form" method="get" data-jsc="ajax-form"
               data-after-success="refresh">
             @csrf
             <button class="text-danger">
