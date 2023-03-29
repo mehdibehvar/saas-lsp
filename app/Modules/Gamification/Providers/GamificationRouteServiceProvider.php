@@ -7,6 +7,9 @@ use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvi
 
 class GamificationRouteServiceProvider extends ServiceProvider
 {
+    private string $badgeNamespace = 'modules\Gamification\Badge\Http\Controllers';
+    private string $giftNamespace = 'modules\Gamification\Gift\Http\Controllers';
+
     public function boot()
     {
         parent::boot();
@@ -14,7 +17,7 @@ class GamificationRouteServiceProvider extends ServiceProvider
 
     public function map()
     {
-        //$this->mapApiRoutes();
+        $this->mapApiRoutes();
         $this->mapWebRoutes();
     }
 
@@ -31,5 +34,18 @@ class GamificationRouteServiceProvider extends ServiceProvider
 
         Route::middleware('web')
             ->group(module_path('Gamification', '/Badge/Routes/web.php'));
+    }
+
+    public function mapApiRoutes()
+    {
+        Route::prefix('api')
+            ->middleware('api')
+            ->namespace($this->badgeNamespace)
+            ->group(module_path('Gamification', 'Badge/Routes/api/v1.php'));
+
+        Route::prefix('api')
+            ->middleware('api')
+            ->namespace($this->giftNamespace)
+            ->group(module_path('Gamification', 'Gift/Routes/api/v1.php'));
     }
 }
