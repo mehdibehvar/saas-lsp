@@ -22,7 +22,7 @@ class SevenGuysEmployeeSeeder extends Seeder
             'roles' => Role::all()->pluck('id')->toArray(),
         ]);
 
-        $loghmanAvand = User::findByMobile('09171490166');
+        $loghmanAvand = User::findByMobile('09129619077');
         Employee::firstOrCreate(['user_id' => $loghmanAvand->id], [
             'full_name' => $loghmanAvand->real_name,
             'user_id' => $loghmanAvand->id,
