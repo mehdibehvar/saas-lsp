@@ -4,7 +4,7 @@ use App\Modules\LMS\Product\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 use App\Modules\LMS\Product\Http\Controllers\CareerPathController;
 
-Route::prefix('lms/product')->middleware('auth')->group(function () {
+Route::prefix('lms/product')->group(function () {
     Route::get('list', [ProductController::class, 'list'])->name('lms.product.list');
     Route::get('add', [ProductController::class, 'addOrEdit'])->name('lms.product.add');
     Route::get('{product:id}/edit', [ProductController::class, 'addOrEdit'])->name('lms.product.edit');
