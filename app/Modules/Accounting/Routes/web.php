@@ -7,7 +7,6 @@ use App\Modules\Accounting\Http\Controllers\AccountingRecordController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('app/accounting/coding')
-    ->middleware('auth')
     ->name('accounting.coding.')
     ->group(function () {
         Route::get('list', [AccountingCodingController::class, 'list'])
@@ -28,7 +27,6 @@ Route::prefix('app/accounting/coding')
     });
 
 Route::prefix('app/accounting/record')
-    ->middleware('auth')
     ->name('accounting.record.')
     ->group(function () {
         Route::get('list', [AccountingRecordController::class, 'list'])

@@ -5,7 +5,6 @@ use App\Core\Notification\Http\Controllers\NotificationMessageController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('app/core/notification-templates')
-    ->middleware('auth')
     ->name('core.notificationMessage.')
     ->group(function () {
         Route::get('list', [NotificationMessageController::class, 'list'])

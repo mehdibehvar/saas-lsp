@@ -5,7 +5,6 @@ use App\Core\EntityCustomType\Http\Controllers\EntityCustomTypeController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('app/core/entity-custom-types')
-    ->middleware('auth')
     ->name('core.entityCustomTypes.')
     ->group(function () {
         Route::get('list', [EntityCustomTypeController::class, 'list'])

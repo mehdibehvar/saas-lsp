@@ -6,7 +6,6 @@ use App\Modules\Gamification\Gift\Http\Controllers\GiftController;
 
 Route::prefix('gamification/gift')
     ->name('gamification.gift.')
-    ->middleware(['auth'])
     ->group(function () {
         Route::get('list', [GiftController::class, 'list'])
             ->name('list');
@@ -33,7 +32,6 @@ Route::prefix('gamification/gift')
 // Unit assignment conditions route
 Route::prefix('gamification/gift/unlock-conditions')
     ->name('gamification.giftUnlockCondition.')
-    ->middleware(['auth'])
     ->group(function () {
         Route::get('{gift}', [GiftUnlockConditionsController::class, 'list'])
             ->name('list');

@@ -8,7 +8,6 @@ use App\Modules\Support\Http\Controllers\ReplyController;
 use App\Modules\Support\Http\Controllers\TopicController;
 
 Route::prefix('app/support/topic')
-    ->middleware('auth')
     ->name('support.topic.')
     ->group(function () {
         Route::get('list', [TopicController::class, 'list'])
@@ -45,7 +44,6 @@ Route::prefix('app/support/topic')
     });
 
 Route::prefix('app/support')
-    ->middleware('auth')
     ->group(function () {
     Route::get('reports', [SupportReportController::class, 'screen'])
         ->name('support.reports');
@@ -69,7 +67,6 @@ Route::prefix('app/support')
 
 // Replies routes
 Route::prefix('app/support/topic/{topic}')
-    ->middleware('auth')
     ->name('support.topic.')
     ->group(function () {
         Route::post('reply', [ReplyController::class, 'reply'])
