@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Route;
 
 class SalesFlowRouteServiceProvider extends ServiceProvider
 {
+
+    private string $cartNamespace = 'modules\SalesFlow\Cart\Http\Controllers';
+
     public function boot()
     {
         parent::boot();
@@ -15,6 +18,7 @@ class SalesFlowRouteServiceProvider extends ServiceProvider
     public function map()
     {
         $this->mapWebRoutes();
+        $this->mapApiRoutes();
     }
 
     protected function mapWebRoutes()
@@ -24,5 +28,13 @@ class SalesFlowRouteServiceProvider extends ServiceProvider
 
         Route::middleware('web')
             ->group(module_path('SalesFlow', 'Payment/Routes/web.php'));
+    }
+
+    protected function mapApiRoutes()
+    {
+        Route::prefix('api')
+            ->middleware('api')
+            ->namespace($this->cartNamespace)
+            ->group(module_path('SalesFlow', 'Cart/Routes/api/v1.php'));
     }
 }
