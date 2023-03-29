@@ -2,24 +2,36 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
+use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Platform\Entities\Setting;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Product\Entities\CareerPath;
 use App\Modules\LMS\Product\Entities\CareerPathItem;
-use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Enums\CareerPathAttachmentType;
+use App\Modules\LMS\Product\Http\Filters\CareerPathsFilter;
 use App\Modules\LMS\Product\Validators\CareerPath\AddAttachmentValidator;
 use App\Modules\LMS\Product\Validators\CareerPath\AddItemCareerPathValidator;
 use App\Modules\LMS\Product\Validators\CareerPath\RemoveCareerPathValidator;
 use App\Modules\LMS\Product\Validators\CareerPath\SaveCareerPathValidator;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Http;
 
 class CareerPathController extends Controller
 {
+    public function list(Request $request)
+    {
+        $apiDto = APIDTO::fromRequest($request);
+        $careerPaths = $apiDto->filterInstance(new CareerPathsFilter());
+
+        if ($request->has('order_by')) {
+            $careerPaths = $careerPaths->orderBy('id', $request->get('order_by'));
+        }
+
+        $careerPaths = $careerPaths->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDto->getColumns());
+
+        return JsonResponse::success('', ($careerPaths?->toArray() ?? []));
+    }
 
     /**
      * @OA\Post(
@@ -109,20 +121,16 @@ class CareerPathController extends Controller
      *     )
      * )
      */
-    public function show(Request $request, CareerPath $careerPath)
+    public function show(Request $request, $id)
     {
-        return JsonResponse::success('', [
-            'id' => $careerPath->id,
-            'slug' => $careerPath->slug,
-            'name_fa' => $careerPath->name_fa,
-            'name_en' => $careerPath->name_en,
-            'description' => $careerPath->description,
-            'notes' => $careerPath->notes,
-            'days_to_complete' => $careerPath->days_to_complete,
-            'meta' => $careerPath->meta,
-            'created_by' => $careerPath->createdBy->id,
-            'created_at' => $careerPath->created_at,
-        ]);
+        $apiDto = APIDTO::fromRequest($request);
+        $careerPathFilter = new CareerPathsFilter();
+        $careerPath = $careerPathFilter->
+        with($apiDto->getWith())
+            ->cloneQuery()
+            ->find($id);
+
+        return JsonResponse::success('', ($careerPath?->toArray() ?? []));
     }
 
     /**
