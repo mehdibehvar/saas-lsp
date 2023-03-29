@@ -4,7 +4,7 @@ use App\Core\Comment\Http\Controllers\CommentController;
 use Illuminate\Support\Facades\Route;
 
 
-Route::prefix('app/core/comment')->middleware('auth')->name('core.comment.')->group(function () {
+Route::prefix('app/core/comment')->name('core.comment.')->group(function () {
     Route::get('list', [CommentController::class, 'list'])->name('list');
 
     Route::post('create', [CommentController::class, 'create'])->name('create');

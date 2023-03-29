@@ -5,7 +5,6 @@ use App\Modules\Organization\Http\Controllers\OrganizationController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('app/organization')
-    ->middleware('auth')
     ->name('app.organization.')
     ->group(function () {
         Route::get('list', [OrganizationController::class, 'list'])

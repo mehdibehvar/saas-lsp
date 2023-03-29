@@ -4,7 +4,6 @@ use App\Modules\Gamification\Badge\Http\Controllers\BadgeController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('gamification/badge')
-    ->middleware('auth')
     ->name('gamification.badge.')
     ->group(function () {
         Route::get('list', [BadgeController::class, 'list'])

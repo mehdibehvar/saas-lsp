@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Route;
 
 // Orders
 Route::prefix('app/salesflow/cart')
-    ->middleware('auth')
     ->name('salesflow.cart.')
     ->group(function () {
         Route::get('list', [CartController::class, 'list'])
@@ -30,7 +29,6 @@ Route::prefix('app/salesflow/cart')
 
 // Coupon
 Route::prefix('app/salesflow/coupon')
-    ->middleware('auth')
     ->name('salesflow.coupon.')
     ->group(function () {
         Route::get('list', [CouponController::class, 'list'])

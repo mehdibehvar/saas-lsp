@@ -7,7 +7,7 @@ use App\Modules\Survey\Http\Controllers\Admin\SurveyAnswersheetController;
 use App\Modules\Survey\Http\Controllers\Front\SurveyController as FrontSurveyController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('app/survey')->as('survey.')->middleware('auth')->group(function () {
+Route::prefix('app/survey')->as('survey.')->group(function () {
 
     Route::get('list', [SurveyController::class, "list"])->name('list');
     Route::get('add', [SurveyController::class, 'add'])->name('add');
@@ -48,7 +48,7 @@ Route::prefix('app/survey')->as('survey.')->middleware('auth')->group(function (
 });
 
 //Front Routes
-Route::as('front.survey.')->prefix('survey')->middleware('auth')->group(function () {
+Route::as('front.survey.')->prefix('survey')->group(function () {
     Route::get('{slug}', [FrontSurveyController::class, 'index'])->name('form');
     Route::post('{slug}/next', [FrontSurveyController::class, 'next'])->name('next');
     Route::post('{slug}/update', [FrontSurveyController::class, 'update'])->name('update');

@@ -8,7 +8,6 @@ use App\Modules\SalesFlow\Payment\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('app/salesflow/gateway')
-    ->middleware('auth')
     ->name('salesflow.gateway.')
     ->group(function () {
         Route::get('list', [GatewayController::class, 'list'])
@@ -37,7 +36,6 @@ Route::prefix('app/salesflow/gateway')
     });
 
 Route::prefix('app/salesflow/payment')
-    ->middleware('auth')
     ->name('salesflow.payment.')
     ->group(function () {
         Route::get('list', [PaymentController::class, 'list'])

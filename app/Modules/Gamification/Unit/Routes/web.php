@@ -6,7 +6,6 @@ use App\Modules\Gamification\Unit\Http\Controllers\UnitController;
 
 Route::prefix('gamification/unit')
     ->name('gamification.unit.')
-    ->middleware(['auth'])
     ->group(function () {
         Route::get('list', [UnitController::class, 'list'])
             ->name('list');
@@ -30,7 +29,6 @@ Route::prefix('gamification/unit')
 // Unit assignment conditions route
 Route::prefix('gamification/unit/assignment-conditions')
     ->name('gamification.unitAssignmentCondition.')
-    ->middleware(['auth'])
     ->group(function () {
         Route::get('{unit}', [UnitAssignmentConditionsController::class, 'list'])
             ->name('list');
