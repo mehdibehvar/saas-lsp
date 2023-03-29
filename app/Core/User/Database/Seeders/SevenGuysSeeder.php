@@ -15,7 +15,7 @@ class SevenGuysSeeder extends Seeder
             'display_name' => 'لقمان آوند',
             'code' => User::generateCode(),
             'email' => 'avand.loghman@gmail.com',
-            'mobile' => '09129619077',
+            'mobile' => '09171490166',
             'password' => Hash::make('password'),
             'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true}'
         ]);
@@ -61,8 +61,8 @@ class SevenGuysSeeder extends Seeder
         ]);
 
         User::firstOrCreate(['mobile' => '09398561672', 'email' => 'ali.khosravi@gmai.com',], [
-            'real_name' => 'علی خصروی',
-            'display_name' => 'علی خصروی',
+            'real_name' => 'علی خسروی',
+            'display_name' => 'علی خسروی',
             'code' => User::generateCode(),
             'email' => 'ali.khosravi@gmail.com',
             'mobile' => '09398561672',
