@@ -15,7 +15,7 @@ class SevenGuysSeeder extends Seeder
             'display_name' => 'لقمان آوند',
             'code' => User::generateCode(),
             'email' => 'avand.loghman@gmail.com',
-            'mobile' => '09171490166',
+            'mobile' => '09129619077',
             'password' => Hash::make('password'),
             'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true}'
         ]);
