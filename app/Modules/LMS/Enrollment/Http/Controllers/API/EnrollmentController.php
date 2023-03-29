@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Modules\LMS\Enrollment\Http\Controllers\API;
+
+use App\Core\General\DTOs\APIDTO;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Http\Controllers\Controller;
+use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
+use Illuminate\Http\Request;
+
+class EnrollmentController extends Controller
+{
+    public function list(Request $request)
+    {
+        $apiDto = APIDTO::fromRequest($request);
+        $enrollments = $apiDto->filterInstance(new EnrollmentFilter());
+
+        if ($request->has('order_by')) {
+            $enrollments = $enrollments->orderBy('id', $request->get('order_by'));
+        }
+
+        $enrollments = $enrollments->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDto->getColumns());
+
+        return JsonResponse::success('', ($enrollments?->toArray() ?? []));
+    }
+
+    public function find(Request $request, $id)
+    {
+        $apiDto = APIDTO::fromRequest($request);
+        $enrollmentFilter = new EnrollmentFilter();
+        $enrollments = $enrollmentFilter->
+        with($apiDto->getWith())
+            ->cloneQuery()
+            ->find($id);
+
+        return JsonResponse::success('', ($enrollments?->toArray() ?? []));
+    }
+}
