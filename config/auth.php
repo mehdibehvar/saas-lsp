@@ -14,7 +14,7 @@ return [
     */
 
     'defaults' => [
-        'guard' => 'web',
+        'guard' => 'token_based',
         'passwords' => 'users',
     ],
 
@@ -40,6 +40,9 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        'token_based' => [
+            'driver' => 'token_based',
+        ]
     ],
 
     /*
