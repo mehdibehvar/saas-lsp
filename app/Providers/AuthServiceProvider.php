@@ -28,9 +28,8 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        Auth::viaRequest('token_based', function (Request $request){
-//            return $request->current_user;
-            return PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable;
+        Auth::viaRequest('token_based', function (Request $request) {
+            return isset($_COOKIE['token']) ? PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable : null;
         });
     }
 }
