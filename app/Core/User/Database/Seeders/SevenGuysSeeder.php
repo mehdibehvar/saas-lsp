@@ -10,7 +10,7 @@ class SevenGuysSeeder extends Seeder
 {
     public function run()
     {
-        User::firstOrCreate(['mobile' => '09171490166', 'email' => 'avand.loghman@gmail.com',], [
+        User::firstOrCreate(['mobile' => '09129619077', 'email' => 'avand.loghman@gmail.com',], [
             'real_name' => 'لقمان آوند',
             'display_name' => 'لقمان آوند',
             'code' => User::generateCode(),
@@ -61,8 +61,8 @@ class SevenGuysSeeder extends Seeder
         ]);
 
         User::firstOrCreate(['mobile' => '09398561672', 'email' => 'ali.khosravi@gmai.com',], [
-            'real_name' => 'علی خصروی',
-            'display_name' => 'علی خصروی',
+            'real_name' => 'علی خسروی',
+            'display_name' => 'علی خسروی',
             'code' => User::generateCode(),
             'email' => 'ali.khosravi@gmail.com',
             'mobile' => '09398561672',

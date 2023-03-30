@@ -4,13 +4,14 @@ namespace App\Core\General\Services\User;
 
 use App\Core\User\Entities\User;
 use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 
 class UserService
 {
     public function user($guard = null): Authenticatable|null
     {
-        if (!auth()->check() and (env('APP_ENV') == 'local' or env('APP_ENV') == 'dev')) {
+        if (!auth()->check() && ! App::isProduction()) {
             return User::first();
         }
         return auth($guard)->user();
@@ -18,7 +19,7 @@ class UserService
 
     public function userId($guard = null): int
     {
-        if (!auth()->check() and (env('APP_ENV') == 'local' or env('APP_ENV') == 'dev')) {
+        if (!auth()->check() and ! App::isProduction()) {
             return User::first()->id;
         }
         return auth($guard)->user()->id;
