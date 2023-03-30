@@ -4,12 +4,6 @@ use App\Core\User\Http\Controllers\AuthenticationController;
 use App\Core\User\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-
-Route::get('a', function (){
-    dd(auth()->user());
-    dd('a');
-});
-
 Route::prefix('app/core/user')->group(function () {
     Route::get('list', [UserController::class, 'list'])->name('core.user.list');
     Route::post('create', [UserController::class, 'create'])->name('core.user.create');
