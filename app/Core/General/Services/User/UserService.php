@@ -11,7 +11,7 @@ class UserService
 {
     public function user($guard = null): Authenticatable|null
     {
-        if (!current_user() && !App::isProduction()) {
+        if (!auth()->check() && !App::isProduction()) {
             return User::first();
         }
         return current_user();
@@ -19,7 +19,7 @@ class UserService
 
     public function userId($guard = null): int
     {
-        if (!current_user() and !App::isProduction()) {
+        if (!auth()->check() and !App::isProduction()) {
             return User::first()->id;
         }
         return current_user()->id;
