@@ -46,6 +46,7 @@ class DashAuthMiddleware
     private function isInIgnoredRouteList(string $url): bool
     {
         return in_array($url, [
+            url('api/documentation'),
             route('auth.login.form'),
             route('auth.login'),
             route('auth.register'),
