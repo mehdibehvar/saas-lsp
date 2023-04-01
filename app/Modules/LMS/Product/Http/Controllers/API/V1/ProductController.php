@@ -29,7 +29,6 @@ use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
-
     /**
      * @OA\Get(
      *     path="/api/v1/lms/product/search",

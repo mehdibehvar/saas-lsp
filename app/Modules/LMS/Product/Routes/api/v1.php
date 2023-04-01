@@ -4,9 +4,11 @@ use App\Modules\LMS\Product\Http\Controllers\API\V1\CareerPathController;
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductController;
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductItemAttachmentController;
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductItemController;
+use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductEditorController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1/lms/product')->name('api.lms.product.')->group(function () {
+    Route::get('{product:id}/editor', [ProductEditorController::class, 'editor'])->name('editor');
     Route::get('search', [ProductController::class, 'search'])->name('search');
     Route::post('save', [ProductController::class, 'save'])->name('save');
     Route::get('{product:id}/chapters', [ProductController::class, 'chapters'])->name('chapters');
