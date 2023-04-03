@@ -3,11 +3,11 @@
 namespace App\Modules\Support\Http\Controllers;
 
 use App\Modules\Support\Entities\Community;
+use App\Core\Attachment\Entities\Attachment;
 use App\Modules\Support\Validators\CommunityValidator;
 use App\Modules\Support\Http\Filters\CommunitiesFilter;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
-use App\Modules\Support\Http\Filters\TopicsFilter;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 
 class CommunityController
@@ -41,11 +41,18 @@ class CommunityController
         $community->slug = $data['slug'];
         $community->name_en = $data['name_en'];
         $community->name_fa = $data['name_fa'];
-        $community->icon_image = $data['icon_image'] ?? null;
         $community->icon_code = $data['icon_code'];
         $community->description = $data['description'];
         $community->is_active = isset($data['is_active']);
         $community->save();
+
+        $fileData = isset($data['icon_image']) ? json_decode($data['icon_image'], true) : null;
+        $image = Attachment::createOrUpdate($fileData, $data['name_fa']);
+        if ($image) {
+            $community->icon_image = $image->url ?? null;
+            $community->save();
+            $community->attachments()->sync($image);
+        }
 
         return JsonResponse::success('موضوع با موفقیت ذخیره شد.');
     }

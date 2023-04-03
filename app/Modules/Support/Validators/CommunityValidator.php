@@ -2,14 +2,20 @@
 
 namespace App\Modules\Support\Validators;
 
+use Illuminate\Validation\Rule;
 use App\Core\General\Contracts\EntityValidator;
 
 class CommunityValidator extends EntityValidator
 {
     public function rules(): array
     {
+        $community = request()->route('community');
+
         return [
-            'slug' => 'required|string|max:256',
+            'slug' => [
+                'required', 'max:256',
+                Rule::unique('support_communities', 'slug')->ignore($community->id ?? null),
+            ],
             'name_en' => 'required|string|max:256',
             'name_fa' => 'required|string|max:512',
             'icon_code' => 'required|string|max:4096',

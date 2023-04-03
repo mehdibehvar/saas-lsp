@@ -2,6 +2,7 @@
 
 namespace App\Modules\Support\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Modules\Support\Database\Factories\CommunityFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -23,7 +24,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  */
 class Community extends Model
 {
-    use SoftDeletes, HasFactory;
+    use SoftDeletes, HasFactory, HasAttachment;
 
     protected $table = 'support_communities';
 
@@ -34,6 +35,13 @@ class Community extends Model
     protected static function newFactory()
     {
         return CommunityFactory::new();
+    }
+
+    public static function getCommunities()
+    {
+        return Community::query()
+            ->where('is_active', '=', 1)
+            ->pluck('slug', 'id')->toArray();
     }
 
     public function topics(): HasMany

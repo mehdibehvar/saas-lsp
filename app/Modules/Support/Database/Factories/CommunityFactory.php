@@ -19,7 +19,7 @@ class CommunityFactory extends Factory
             'name_fa' => $fakerFa->name,
             'icon_image' => 'None',
             'icon_code' => 'None',
-            'description' => $fakerFa->paragraph,
+            'description' => $fakerFa->realText,
             'is_active' => rand(0,1),
         ];
     }

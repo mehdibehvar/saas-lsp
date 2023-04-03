@@ -23,6 +23,7 @@ use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
 /**
  * @property-read int $id
  * @property int $creator_id
+ * @property int $community_id
  * @property TopicSection $section
  * @property boolean $hide_in_community
  * @property string $title
@@ -53,6 +54,7 @@ use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
  * relations
  * @property Reply[]|\Illuminate\Database\Eloquent\Collection $replies
  * @property User $creator
+ * @property Community $community
  * @property User|null $latestReplier
  * @property Model $entity
  */
@@ -77,7 +79,8 @@ class Topic extends Model implements HasAttachmentContract
         'closed_at', 'resolved_at', 'first_replied_at', 'last_replied_at',
     ];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+    public function metadata(): EntityMetadata
+    {
         return new EntityMetadata('Topic', 'مبحث');
 	}
 
@@ -99,6 +102,11 @@ class Topic extends Model implements HasAttachmentContract
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'creator_id');
+    }
+
+    public function community(): BelongsTo
+    {
+        return $this->belongsTo(Community::class, 'community_id');
     }
 
     public function entity(): MorphTo

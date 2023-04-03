@@ -2,6 +2,7 @@
       data-after-success="refresh" data-jsc="ajax-form"
       action="{{ $community ? route('support.community.update', $community->id) : route('support.community.store') }}">
     @csrf
+    <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
     <input type="hidden" name="backurl" value="{{ route('support.community.list') }}">
 
     <div class="col-lg-4 col-12">

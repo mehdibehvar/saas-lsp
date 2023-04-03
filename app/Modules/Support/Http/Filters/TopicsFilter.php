@@ -18,7 +18,7 @@ class TopicsFilter extends EntityFilter
     public function __construct()
     {
         $this->query = Topic::query()
-            ->with(['creator', 'replies', 'replies.replier', 'attachments']);
+            ->with(['creator', 'replies', 'replies.replier', 'attachments', 'community']);
     }
 
     public function status($status): self
