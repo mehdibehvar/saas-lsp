@@ -16,9 +16,6 @@ class ProductEditorController extends Controller
         //TODO: Gather all headings, chapters, items nested
         $allItems = $this->getAllItems($product);
 
-        //TODO: Gather stats
-        $stats = $this->getStats();
-
         //TODO: Gather the finial assessment
         $assessment = $this->getAssessment();
 
@@ -67,19 +64,32 @@ class ProductEditorController extends Controller
         $headings = ProductItem::query()->where('product_id', $product->id)->where('type', ProductItemType::Heading)->whereNull('root_item')->get()->toArray();
         $nextHeading = null;
         $items = [];
+        $stats = [
+            'headings_count' => count($headings),
+            'chapters_count' => 0,
+            'items_count' => 0,
+            'katas_count' => 0,
+            'quiz_count' => 0,
+            'webinars_count' => 0,
+            'videos_count' => 0,
+        ];
 
         foreach ($productItems as $item) {
             if ($item->type == ProductItemType::Heading) {
                 $nextHeading = next($headings);
-                $item['chapters'] = $this->getChaptersOfHeading($product, $item, $nextHeading);
+                $item['chapters'] = $this->getChaptersOfHeading($product, $item, $nextHeading, $stats);
                 $items['headings'][] = $item;
+
+                $stats['chapters_count'] += count($item['chapters']);
             }
         }
+
+        $items['stats'] = $stats;
 
         return $items;
     }
 
-    private function getChaptersOfHeading(Product $product, ProductItem $item, $nextHeading): array
+    private function getChaptersOfHeading(Product $product, ProductItem $item, $nextHeading, &$stats): array
     {
         $chaptersOfHeading = ProductItem::where('product_id', $product->id)
             ->where('type', ProductItemType::Chapter)
@@ -92,24 +102,37 @@ class ProductEditorController extends Controller
 
         foreach ($chaptersOfHeading as $key => $chapter) {
             $chaptersOfHeading[$key]['items'] = $this->getItemsOfChapter($product, $chapter);
+            $stats['items_count'] += count($chaptersOfHeading[$key]['items']);
+
+            $this->getDifferentItemsCount($chaptersOfHeading[$key]['items'], $stats);
         }
 
         return $chaptersOfHeading;
     }
 
+    private function getDifferentItemsCount(array $items, &$stats)
+    {
+        foreach ($items as $productItem) {
+            switch ($productItem['type']) {
+                case ProductItemType::Webinar->value:
+                    $stats['webinars_count'] += 1;
+                    break;
+                case ProductItemType::Quiz->value :
+                    $stats['quiz_count'] += 1;
+                    break;
+                case ProductItemType::Kata->value :
+                    $stats['katas_count'] += 1;
+                    break;
+                case ProductItemType::Video->value :
+                    $stats['videos_count'] += 1;
+                    break;
+            };
+        }
+    }
+
     private function getItemsOfChapter(Product $product, array $chapter): array
     {
         return ProductItem::where('product_id', $product->id)->where('parent_id', $chapter['id'])->get()->toArray();
-    }
-
-    private function getStats(): array
-    {
-        /*$chapters['stats'] = [
-            'chapters_count' => $chaptersQueryResult->count(),
-            'headings_count' => $headingsQueryResult->count(),
-        ];*/
-
-        return [];
     }
 
     private function getAssessment(): array
