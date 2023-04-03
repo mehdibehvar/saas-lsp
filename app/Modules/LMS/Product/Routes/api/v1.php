@@ -27,8 +27,7 @@ Route::prefix('v1/lms/product-item/{productItem:id}')->name('api.lms.product-ite
     Route::delete('delete', [ProductItemController::class, 'delete'])->name('delete');
     Route::put('update', [ProductItemController::class, 'update'])->name('update');
     Route::get('attachments', [ProductItemAttachmentController::class, 'list'])->name('attachments');
-    Route::post('attachments', [ProductItemAttachmentController::class, 'create'])->name('attachments.add');
-    Route::put('attachments', [ProductItemAttachmentController::class, 'update'])->name('attachments.update');
+    Route::post('attachments/create-or-update', [ProductItemAttachmentController::class, 'createOrUpdate'])->name('attachments.create-or-update');
     Route::delete('attachments', [ProductItemAttachmentController::class, 'delete'])->name('attachments.delete');
 });
 

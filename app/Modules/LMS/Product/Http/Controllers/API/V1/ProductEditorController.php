@@ -163,11 +163,6 @@ class ProductEditorController extends Controller
         return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
     }
 
-    public function addAttachment()
-    {
-
-    }
-
     public function addAssessment(Request $request, Product $product)
     {
         $addAssessmentValidator = AddAssessmentValidator::fromRequest($request->all());
@@ -199,11 +194,6 @@ class ProductEditorController extends Controller
         }
 
         return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
-    }
-
-    public function updateItem()
-    {
-
     }
 
     /**
