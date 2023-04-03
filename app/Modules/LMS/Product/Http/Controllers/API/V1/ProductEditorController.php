@@ -3,34 +3,202 @@
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
+use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Validators\Product\AddChapterValidator;
+use App\Modules\LMS\Product\Validators\Product\AddItemValidator;
+use App\Modules\LMS\Product\Validators\Product\UpdateOrdersValidator;
+use App\Modules\LMS\Product\Validators\ProductItem\AddAssessmentValidator;
 use Illuminate\Http\Request;
 
 class ProductEditorController extends Controller
 {
     public function editor(Request $request, Product $product)
     {
-        //TODO: Gather all headings, chapters, items nested
         $allItems = $this->getAllItems($product);
+        $assessment = $this->getAssessment($product);
 
-        //TODO: Gather the finial assessment
-        $assessment = $this->getAssessment();
+        $allItems['items_type'] = ProductItemType::casesWithName();
+        $allItems['assessment'] = $assessment;
 
         return JsonResponse::success('', $allItems);
     }
 
+    /**
+     * @OA\Post(
+     *     path="/api/v1/lms/product/{product:id}/item",
+     *     summary="Adds a new item",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="chapter_id",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="type",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="title",
+     *                     type="int"
+     *                 ),
+     *                 example={"type": "2", "title": "New episode", "description": "This is a new episode"}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "با موفقیت ایجاد گردید", "data": {"title": "", "description": "", "type": ""}}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function addItem(Request $request, Product $product)
+    {
+        $addItemValidator = AddItemValidator::fromRequest($request->all());
+        if ($addItemValidator->hasErrors() or $addItemValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity('', $addItemValidator->errors());
+        }
+
+        $chapter = ProductItem::find($addItemValidator->get('chapter_id'));
+        if (in_array($chapter->type, [ProductItemType::Contest, ProductItemType::Assessment])) {
+            $nextItemOrder = ProductItem::where('parent_id', $chapter->id)->count();
+            if ($nextItemOrder > 0) {
+                $nextItemOrder += 1;
+            }
+            $productItem = new ProductItem([
+                'type' => ProductItemType::from($addItemValidator->get('type')),
+                'title' => $addItemValidator->get('title'),
+                'creator_id' => UserService::userId(),
+                'parent_id' => intval($chapter->id),
+                'order' => $nextItemOrder,
+            ]);
+        } else {
+            $productItem = new ProductItem([
+                'type' => ProductItemType::from($addItemValidator->get('type')),
+                'title' => $addItemValidator->get('title'),
+                'creator_id' => UserService::userId(),
+                'parent_id' => intval($addItemValidator->get('chapter_id'))
+            ]);
+        }
+
+        $product->items()->save($productItem);
+        Subscription::updateMainItemsCount($product);
+
+        return JsonResponse::successfullyCreated('با موفقیت اضافه شد', [
+            'title' => $productItem->title,
+            'description' => $productItem->description,
+            'type' => $productItem->type->name
+        ]);
+    }
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/lms/product/{product:id}/chapter",
+     *     summary="Adds a new chapter",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="type",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="title",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="description",
+     *                     type="string"
+     *                 ),
+     *                 example={"type": "2", "title": "New episode", "description": "This is a new episode"}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "با موفقیت ایجاد گردید", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function addChapter(Request $request, Product $product)
+    {
+        $addChapterValidator = AddChapterValidator::fromRequest($request->all());
+        if ($addChapterValidator->hasErrors() or $addChapterValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity('', $addChapterValidator->errors());
+        }
+
+        $orderValue = $product->items->max('order') + 1;
+
+        $type = $addChapterValidator->get('type') ?
+            ProductItemType::from($addChapterValidator->get('type')) :
+            ProductItemType::Chapter;
+
+        $params = [
+            'type' => $type,
+            'title' => $addChapterValidator->get('title'),
+            'order' => $orderValue,
+            'creator_id' => UserService::userId(),
+            'description' => $addChapterValidator->get('description'),
+            'is_wrapper' => 1,
+        ];
+
+        $productItem = $product->items()->create($params);
+        if ($productItem) {
+            return JsonResponse::successfullyCreated('با موفقیت ایجاد گردید');
+        }
+
+        return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
+    }
 
     public function addAttachment()
     {
 
     }
 
-    public function remove()
+    public function addAssessment(Request $request, Product $product)
     {
+        $addAssessmentValidator = AddAssessmentValidator::fromRequest($request->all());
+        if ($addAssessmentValidator->hasErrors() or $addAssessmentValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity('', $addAssessmentValidator->errors());
+        }
 
+        $finialAssessmentChapterExists = ProductItem::where('product_id', $product->id)->whereIn('type', [ProductItemType::Assessment, ProductItemType::Contest])->first();
+        if ($addAssessmentValidator->get('type') == ProductItemType::Assessment->value and $finialAssessmentChapterExists) {
+            return JsonResponse::forbidden('سرفصل آزمون پایانی وجود دارد');
+        }
+
+        $orderValue = $product->items->max('order') + 1;
+        $type = $addAssessmentValidator->get('type');
+
+        $params = [
+            'type' => $type,
+            'title' => $addAssessmentValidator->get('title'),
+            'order' => $orderValue,
+            'creator_id' => UserService::userId(),
+            'description' => $addAssessmentValidator->get('description'),
+            'is_wrapper' => 1,
+        ];
+
+        $productItem = $product->items()->create($params);
+        if ($productItem) {
+            $this->addDefaultAssessmentItems($request, $product, $productItem, $type);
+            return JsonResponse::successfullyCreated('با موفقیت ایجاد گردید');
+        }
+
+        return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
     }
 
     public function updateItem()
@@ -38,12 +206,42 @@ class ProductEditorController extends Controller
 
     }
 
-    public function sort()
+    /**
+     * @OA\Get(
+     *     path="/api/v1/lms/product/{product:id}/sort",
+     *     summary="Sort product's items",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "اطلاعات با موفقیت به روز رسانی شد", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function sort(Request $request, Product $product)
     {
+        $updateOrdersValidator = UpdateOrdersValidator::fromRequest($request->all());
+        if ($updateOrdersValidator->hasErrors() or $updateOrdersValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity('', $updateOrdersValidator->errors());
+        }
 
+        foreach ($updateOrdersValidator->get('items') as $position => $productItemId) {
+            ProductItem::query()
+                ->where('product_id', $product->id)
+                ->where('id', $productItemId)
+                ->update(['order' => intval($position) + 1]);
+        }
+
+        if ($updateOrdersValidator->get('item_id') && $updateOrdersValidator->get('new_chapter_id')) {
+            ProductItem::find($updateOrdersValidator->get('item_id'))
+                ->update(['parent_id' => $updateOrdersValidator->get('new_chapter_id')]);
+        }
+
+        return JsonResponse::success('اطلاعات با موفقیت به روز رسانی شد');
     }
 
-    public function addAssessment()
+    public function remove()
     {
 
     }
@@ -135,8 +333,46 @@ class ProductEditorController extends Controller
         return ProductItem::where('product_id', $product->id)->where('parent_id', $chapter['id'])->get()->toArray();
     }
 
-    private function getAssessment(): array
+    private function getAssessment(Product $product): array
     {
-        return [];
+        return [
+            'final_assessment_exists' => ProductItem::where('product_id', $product->id)->whereIn('type', [ProductItemType::Assessment, ProductItemType::Contest])->count()
+        ];
+    }
+
+    private function addDefaultAssessmentItems(Request $request, Product $product, ProductItem $chapter, $type)
+    {
+        $certificationItems = ProductItemType::certificationDefaultItems();
+
+        if (in_array($type, [ProductItemType::Assessment->value, ProductItemType::Contest->value])) {
+            $request->request->add(['course_id' => $product->id]);
+
+            foreach ($certificationItems as $order => $item) {
+                if ($item['type'] == 'quiz') {
+                    if (in_array($item['type'] . $order, $request->get('certification_items'))) {
+                        $request->request->add([
+                            'type' => $item['type'],
+                            'title' => $item['title'],
+                            'chapter_id' => $chapter->id
+                        ]);
+
+                        $this->addItem($request, $product);
+                    }
+
+                } else {
+
+                    if (in_array($item['type'], $request->get('certification_items'))) {
+                        $request->request->add([
+                            'type' => $item['type'],
+                            'title' => $item['title'],
+                            'chapter_id' => $chapter->id
+                        ]);
+                        $this->addItem($request, $product);
+                    }
+
+                }
+            }
+
+        }
     }
 }

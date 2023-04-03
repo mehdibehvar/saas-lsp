@@ -9,14 +9,13 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1/lms/product')->name('api.lms.product.')->group(function () {
     Route::get('{product:id}/editor', [ProductEditorController::class, 'editor'])->name('editor');
+    Route::post('{product:id}/chapter', [ProductEditorController::class, 'addChapter'])->name('chapter.add');
+    Route::post('{product:id}/item', [ProductEditorController::class, 'addItem'])->name('item.add');
+    Route::put('{product:id}/sort', [ProductEditorController::class, 'sort'])->name('sort');
+    Route::post('{product:id}/assessment', [ProductEditorController::class, 'addAssessment'])->name('assessment.add');
+
     Route::get('search', [ProductController::class, 'search'])->name('search');
     Route::post('save', [ProductController::class, 'save'])->name('save');
-    Route::get('{product:id}/chapters', [ProductController::class, 'chapters'])->name('chapters');
-    Route::post('{product:id}/chapter', [ProductController::class, 'addChapter'])->name('chapter.add');
-    Route::get('{product:id}/items', [ProductController::class, 'items'])->name('items');
-    Route::post('{product:id}/item', [ProductController::class, 'addItem'])->name('item.add');
-    Route::put('{product:id}/sort', [ProductController::class, 'sort'])->name('sort');
-    Route::get('{product:id}/stats', [ProductController::class, 'stats'])->name('stats');
     Route::get('super-types', [ProductController::class, 'superTypes'])->name('super-types');
     Route::get('', [ProductController::class, 'list']);
     Route::get('{id}', [ProductController::class, 'find']);
