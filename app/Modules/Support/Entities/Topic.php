@@ -61,6 +61,8 @@ class Topic extends Model implements HasAttachmentContract
     use SoftDeletes, HasAttachment, HasFactory;
     use EntityHasMetadataTrait;
 
+    protected $table = 'support_topics';
+
     protected $guarded = ['id'];
 
     protected $casts = [

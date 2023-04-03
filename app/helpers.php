@@ -691,6 +691,7 @@ if (!function_exists('routes')) {
             ],
             "پشتیبانی" => [
                 ["icon" => "si-book-open-r", "title" => "تاپیک ها", "url" => route('support.topic.list')],
+                ["icon" => "si-book-open-r", "title" => "موضوعات", "url" => route('support.community.list')],
                 ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('support.reports')],
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'support'])],
             ],

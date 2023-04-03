@@ -1,5 +1,7 @@
 <?php
 
+use App\Modules\Support\Entities\Community;
+use App\Modules\Support\Http\Controllers\CommunityController;
 use App\Modules\Support\Http\Controllers\SupportReportController;
 use Illuminate\Support\Facades\Route;
 use App\Modules\Support\Entities\Reply;
@@ -88,4 +90,28 @@ Route::prefix('app/support/topic/{topic}')
         Route::post('{reply}/like', [ReplyController::class, 'like'])
             ->can('like', Reply::class.',topic,reply')
             ->name('reply.like');
+    });
+
+Route::prefix('app/support/community')
+    ->name('support.community.')
+    ->group(function () {
+        Route::get('list', [CommunityController::class, 'list'])
+            ->can('viewAny', Community::class)
+            ->name('list');
+
+        Route::get('add', [CommunityController::class, 'add'])
+            ->can('create', Community::class)
+            ->name('add');
+
+        Route::post('add', [CommunityController::class, 'createOrUpdate'])
+            ->can('create', Community::class)
+            ->name('store');
+
+        Route::post('{community}/edit', [CommunityController::class, 'createOrUpdate'])
+            ->can('update', 'community')
+            ->name('update');
+
+        Route::post('{community}/delete', [CommunityController::class, 'delete'])
+            ->can('delete', 'community')
+            ->name('delete');
     });

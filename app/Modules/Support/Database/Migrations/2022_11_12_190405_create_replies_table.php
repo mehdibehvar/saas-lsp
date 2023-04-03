@@ -6,14 +6,9 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
     public function up()
     {
-        Schema::create('replies', function (Blueprint $table) {
+        Schema::create('support_replies', function (Blueprint $table) {
             $table->id();
 
             $table->unsignedBigInteger('replier_id')->comment('پاسخ دهنده');
@@ -24,7 +19,7 @@ return new class extends Migration
 
             $table->unsignedBigInteger('topic_id');
             $table->foreign('topic_id')
-                ->on('topics')
+                ->on('support_topics')
                 ->references('id')
                 ->onDelete('cascade');
 

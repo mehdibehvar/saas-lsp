@@ -33,7 +33,7 @@ class TopicController
             $topics = $topics->creator($user);
         }
 
-        $topics = $topics->orderBy('creator_id', 'DESC')
+        $topics = $topics->orderBy('created_at', 'DESC')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
         return WebResponse::appView('module.support.topic.list', compact('topics'));
