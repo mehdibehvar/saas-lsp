@@ -12,6 +12,7 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Http\Filters\ProductItemsFilter;
 use App\Modules\LMS\Product\Validators\Product\AddChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\AddItemValidator;
+use App\Modules\LMS\Product\Validators\Product\ImportChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrdersValidator;
 use App\Modules\LMS\Product\Validators\ProductItem\AddAssessmentValidator;
 use Illuminate\Http\Request;
@@ -292,9 +293,39 @@ class ProductEditorController extends Controller
         return JsonResponse::success('', $chapters);
     }
 
+    /**
+     * @OA\Post(
+     *     path="/api/v1/lms/product/{product:id}/import-chpater",
+     *     summary="Adds a new chapter",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="chapter_ids",
+     *                     type="array"
+     *                 ),
+     *                 example={"type": "[1,2,3]"}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function importChapter(Request $request, Product $product)
     {
-        $chapterIDs = $request->get('chapter_ids');
+        $importChapterValidator = ImportChapterValidator::fromRequest($request->all());
+        if ($importChapterValidator->hasErrors()) {
+            return JsonResponse::unprocessableEntity('', $importChapterValidator->errors());
+        }
+
+        $chapterIDs = $importChapterValidator->get('chapter_ids');
         $chapters = ProductItem::whereIn('id', $chapterIDs)->get();
         foreach ($chapters as $sourceChapter) {
             $params = [
@@ -325,7 +356,6 @@ class ProductEditorController extends Controller
                 foreach ($sourceItem->attachments as $attachment) {
                     $newItem->attachments()->save($attachment);
                 }
-
             }
         }
 
