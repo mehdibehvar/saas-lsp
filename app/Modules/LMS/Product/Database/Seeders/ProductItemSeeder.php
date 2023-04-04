@@ -9,6 +9,6 @@ class ProductItemSeeder extends Seeder
 {
     public function run()
     {
-        ProductItem::factory()->count(3)->create();
+//        ProductItem::factory()->count(3)->create();
     }
 }
