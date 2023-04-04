@@ -333,7 +333,7 @@ class ProductEditorController extends Controller
                 'type' => $sourceChapter->type,
                 'title' => $sourceChapter->title,
                 'order' => $product->items->max('order') + 1,
-                'created_by' => $sourceChapter->created_by,
+                'creator_id' => $sourceChapter->creator_id,
                 'description' => $sourceChapter->description
             ];
             $newChapter = $product->items()->create($params);
@@ -347,7 +347,7 @@ class ProductEditorController extends Controller
                     'type' => $sourceItem->type,
                     'title' => $sourceItem->title,
                     'order' => $product->items->max('order') + ($i++),
-                    'created_by' => $sourceItem->created_by,
+                    'creator_id' => $sourceItem->creator_id,
                     'description' => $sourceItem->description
                 ];
                 $newItem = $product->items()->create($params);
