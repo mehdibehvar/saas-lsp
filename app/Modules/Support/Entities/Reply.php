@@ -40,7 +40,10 @@ class Reply extends Model
 
     public const MAX_HOURS_TO_EDIT = 24;
 
+    protected $table = 'support_replies';
+
     protected $guarded = ['id'];
+
     protected $casts = [
         'likes_log' => LikesLogCast::class,
     ];

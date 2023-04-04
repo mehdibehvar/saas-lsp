@@ -16,6 +16,11 @@
                 </small>
             </div>
         </div>
+        @if($topic->community)
+            <div class="list-col sm subtitle">
+                <span class="badge-success sm px-3">{{ $topic->community->slug ?? null }}</span>
+            </div>
+        @endif
         @if($topic->replies->count() > 0)
             @php($lastReply = $topic->replies->first())
             <span class="subtitle d-none d-lg-flex" title="{{ $lastReply->replier->display_name }}">

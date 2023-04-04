@@ -55,7 +55,6 @@ class PersonaController
             $persona->image = $image->url ?? null;
             $persona->save();
 
-            $persona->attachments()->delete();
             $persona->attachments()->sync($image);
         }
 

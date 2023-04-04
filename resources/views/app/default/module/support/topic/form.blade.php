@@ -27,9 +27,9 @@
                     <div class="col-xl-9">
                         <div class="row mt-2 mb-3 align-items-center">
                             <div class="col-lg-6 col-12">
-                                <div class="input">
-                                    <input type="text" name="title" value="">
+                                <div class="input-group">
                                     <label>عنوان</label>
+                                    <input type="text" name="title" value="">
                                 </div>
                             </div>
                             <div class="col-lg-6 col-12">
@@ -43,9 +43,30 @@
                                     </select>
                                 </div>
                             </div>
+                            <div class="col-lg-6 col-12">
+                                <div class="input-group">
+                                    <label>موضوع تاپیک</label>
+                                    <select name="community" id="community">
+                                        <option value="">انتخاب کنید ...</option>
+                                        @foreach($communities as $id => $slug)
+                                            <option value="{{ $id }}">{{ $slug }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-12">
+                                <div class="input-group">
+                                    <label>دپارتمان</label>
+                                    <select name="department" id="department">
+                                        <option value="">انتخاب کنید ...</option>
+                                        @foreach($departments as $id => $name_fa)
+                                            <option value="{{ $id }}">{{ $name_fa }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
                             <div class="col-12">
-                                <textarea name="content" rows="4"
-                                          placeholder="متن تاپیک"></textarea>
+                                <textarea name="content" rows="3" placeholder="متن تاپیک"></textarea>
                             </div>
                             <div class="col-lg-2 col-md-4 col-4">
                                 <label class="btn w-100 full position-relative" for="attachment">

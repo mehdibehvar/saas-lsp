@@ -2,14 +2,16 @@
 
 namespace App\Modules\Support\Database\Seeders;
 
+ini_set('memory_limit', '-1');
+
 use Illuminate\Database\Seeder;
-use Illuminate\Database\Eloquent\Model;
 
 class SupportDatabaseSeeder extends Seeder
 {
     public function run()
     {
         $this->call([
+                        CommunityTableSeeder::class,
                         TopicTableSeeder::class,
                         ReplyTableSeeder::class,
                     ]);

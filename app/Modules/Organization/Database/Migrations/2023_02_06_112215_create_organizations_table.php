@@ -24,7 +24,7 @@ return new class extends Migration
                 ->onDelete('set null');
             $table->integer('max_discount_percent')->default(20);
 
-            $table->string('slug', 64);
+            $table->string('slug', 64)->unique();
             $table->enum('size', ['personal','small','medium','large','enterprise']);
             $table->enum('type', ['organization','department']);
             $table->string('name_fa', 256);

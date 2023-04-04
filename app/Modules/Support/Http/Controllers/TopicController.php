@@ -2,10 +2,12 @@
 
 namespace App\Modules\Support\Http\Controllers;
 
+use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Events\TopicDisliked;
 use App\Modules\Support\Events\TopicLiked;
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\Like\StoreLike;
+use App\Modules\Organization\Entities\Organization;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Attachment\Entities\Attachment;
 use App\Modules\Support\Events\TopicClosed;
@@ -18,6 +20,7 @@ use App\Modules\Support\Events\TopicCreated;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use App\Modules\Support\Validators\TopicValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Modules\Organization\Entities\OrganizationResource;
 
 class TopicController
 {
@@ -33,7 +36,7 @@ class TopicController
             $topics = $topics->creator($user);
         }
 
-        $topics = $topics->orderBy('creator_id', 'DESC')
+        $topics = $topics->orderBy('created_at', 'DESC')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
         return WebResponse::appView('module.support.topic.list', compact('topics'));
@@ -63,7 +66,13 @@ class TopicController
 
     public function add()
     {
-        return WebResponse::appView('module.support.topic.form');
+        $communities = Community::getCommunities();
+        $departments = Organization::query()
+            ->where('parent_id', '=', 1)
+            ->pluck('name_en', 'id')
+            ->toArray();
+
+        return WebResponse::appView('module.support.topic.form', compact('communities', 'departments'));
     }
 
     public function createOrUpdate(Request $request, Topic $topic)
@@ -73,6 +82,7 @@ class TopicController
         $data = $topicValidator->only([
                                           'entity_type', 'entity_id', 'title',
                                           'content', 'is_anonymous', 'section',
+                                          'community', 'department',
                                       ]);
 
         if (! $topic->exists && isset($data['entity_type'])) {
@@ -89,8 +99,16 @@ class TopicController
         $topic->status = TopicStatus::OPENED;
         $topic->is_anonymous = (bool) ($data['is_anonymous'] ?? null);
         $topic->section = $data['section'] ?? TopicSection::TICKETING;
+        $topic->community_id = $data['community'];
         $topic->created_at = now();
         $topic->save();
+
+        if ($data['department']) {
+            OrganizationResource::query()->updateOrCreate(['organization_id' => $data['department']], [
+                'entity_type' => Topic::class,
+                'entity_id' => $topic->id
+            ]);
+        }
 
         $fileData = json_decode($request->get('attachment'), true);
         $attachment = Attachment::createOrUpdate($fileData, $data['title']);

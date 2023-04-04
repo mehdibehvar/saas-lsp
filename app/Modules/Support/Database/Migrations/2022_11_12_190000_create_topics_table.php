@@ -6,19 +6,20 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
     public function up()
     {
-        Schema::create('topics', function (Blueprint $table) {
+        Schema::create('support_topics', function (Blueprint $table) {
             $table->id();
 
             $table->unsignedBigInteger('creator_id')->comment('ایجاد کننده تاپیک');
             $table->foreign('creator_id')
                 ->on('users')
+                ->references('id')
+                ->onDelete('cascade');
+
+            $table->unsignedBigInteger('community_id')->nullable();
+            $table->foreign('community_id')
+                ->on('support_communities')
                 ->references('id')
                 ->onDelete('cascade');
 
@@ -72,13 +73,13 @@ return new class extends Migration
 
             $table->timestamp('creator_last_seen_at')->nullable();
 
-            $table->softDeletes();
             $table->unsignedBigInteger('deleted_by')->nullable()->comment('کاربری که تیکت را حذف کرده');
             $table->foreign('deleted_by')
                 ->on('users')
                 ->references('id')
                 ->onDelete('set null');
 
+            $table->softDeletes();
             $table->timestamps();
         });
     }
