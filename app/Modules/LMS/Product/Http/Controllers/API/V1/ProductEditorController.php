@@ -292,9 +292,44 @@ class ProductEditorController extends Controller
         return JsonResponse::success('', $chapters);
     }
 
-    public function generateFakeEditorData()
+    public function importChapter(Request $request, Product $product)
     {
+        $chapterIDs = $request->get('chapter_ids');
+        $chapters = ProductItem::whereIn('id', $chapterIDs)->get();
+        foreach ($chapters as $sourceChapter) {
+            $params = [
+                'root_item' => $sourceChapter->id,
+                'type' => $sourceChapter->type,
+                'title' => $sourceChapter->title,
+                'order' => $product->items->max('order') + 1,
+                'created_by' => $sourceChapter->created_by,
+                'description' => $sourceChapter->description
+            ];
+            $newChapter = $product->items()->create($params);
 
+            # add items
+            $i = 1;
+            foreach ($sourceChapter->items as $sourceItem) {
+                $params = [
+                    'root_item' => $sourceItem->id,
+                    'parent_id' => $newChapter->id,
+                    'type' => $sourceItem->type,
+                    'title' => $sourceItem->title,
+                    'order' => $product->items->max('order') + ($i++),
+                    'created_by' => $sourceItem->created_by,
+                    'description' => $sourceItem->description
+                ];
+                $newItem = $product->items()->create($params);
+
+                # add attachments
+                foreach ($sourceItem->attachments as $attachment) {
+                    $newItem->attachments()->save($attachment);
+                }
+
+            }
+        }
+
+        return JsonResponse::success('');
     }
 
     private function getAllItems(Product $product): array

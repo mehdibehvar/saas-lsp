@@ -104,14 +104,21 @@ class ProductItemAttachmentController extends Controller
                 ]);
 
             } else {
+                $attachmentData = upload_file($createAttachmentValidator->get('file'), UserService::userId());
+                if (!$attachmentData['data']['success']) {
+                    return JsonResponse::badRequest('پیوست اضافه نشد لطفا دوباره امتحان کنید');
+                }
+
+                $attachmentData = $attachmentData['data']['data'];
+
                 $attachment = new Attachment([
                     'title' => $createAttachmentValidator->get('title'),
-                    'stream_service' => $createAttachmentValidator->get('stream_service'),
-                    'stream_id' => $createAttachmentValidator->get('stream_id'),
-                    'url' => $createAttachmentValidator->get('uri'),
-                    'size' => $createAttachmentValidator->get('size'),
-                    'duration' => intval($createAttachmentValidator->get('duration')),
-                    'type' => AttachmentType::from($createAttachmentValidator->get('type')),
+                    'stream_service' => $attachmentData['stream_service'],
+                    'stream_id' => $attachmentData['stream_id'],
+                    'url' => $attachmentData['url'],
+                    'size' => $attachmentData['size'],
+                    'duration' => intval($attachmentData['duration']),
+                    'type' => AttachmentType::getTypeByName($attachmentData['type']),
                     'created_by' => UserService::userId(),
                 ]);
 

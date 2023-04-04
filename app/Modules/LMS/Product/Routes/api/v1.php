@@ -14,7 +14,7 @@ Route::prefix('v1/lms/product')->name('api.lms.product.')->group(function () {
     Route::put('{product:id}/sort', [ProductEditorController::class, 'sort'])->name('sort');
     Route::post('{product:id}/assessment', [ProductEditorController::class, 'addAssessment'])->name('assessment.add');
     Route::get('{product:id}/search-chapters', [ProductEditorController::class, 'searchThroughTheChapters'])->name('chapter.search');
-//    Route::get('add');
+    Route::get('{product:id}/import-chapter', [ProductEditorController::class, 'importChapter'])->name('chapter.import');
 
     Route::get('search', [ProductController::class, 'search'])->name('search');
     Route::post('save', [ProductController::class, 'save'])->name('save');
@@ -29,7 +29,7 @@ Route::prefix('v1/lms/product-item/{productItem:id}')->name('api.lms.product-ite
     Route::delete('delete', [ProductItemController::class, 'delete'])->name('delete');
     Route::put('update', [ProductItemController::class, 'update'])->name('update');
     Route::get('attachments', [ProductItemAttachmentController::class, 'list'])->name('attachments');
-    Route::post('attachments/create-or-update', [ProductItemAttachmentController::class, 'createOrUpdate'])->name('attachments.create-or-update');
+    Route::post('attachments', [ProductItemAttachmentController::class, 'createOrUpdate'])->name('attachments.create-or-update');
     Route::delete('attachments', [ProductItemAttachmentController::class, 'delete'])->name('attachments.delete');
 });
 
