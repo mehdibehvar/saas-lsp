@@ -9,6 +9,7 @@ use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Http\Filters\ProductItemsFilter;
 use App\Modules\LMS\Product\Validators\Product\AddChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\AddItemValidator;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrdersValidator;
@@ -17,7 +18,7 @@ use Illuminate\Http\Request;
 
 class ProductEditorController extends Controller
 {
-    public function editor(Request $request, Product $product)
+    public function rich(Request $request, Product $product)
     {
         $allItems = $this->getAllItems($product);
         $assessment = $this->getAssessment($product);
@@ -120,7 +121,7 @@ class ProductEditorController extends Controller
      *                     property="description",
      *                     type="string"
      *                 ),
-     *                 example={"type": "2", "title": "New episode", "description": "This is a new episode"}
+     *                 example={"type": "1|8", "title": "New episode", "description": "This is a new episode"}
      *             )
      *         )
      *     ),
@@ -163,6 +164,39 @@ class ProductEditorController extends Controller
         return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
     }
 
+    /**
+     * @OA\Post(
+     *     path="/api/v1/lms/product/{product:id}/chapter",
+     *     summary="Adds a new chapter",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 @OA\Property(
+     *                     property="type",
+     *                     type="int"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="title",
+     *                     type="string"
+     *                 ),
+     *                 @OA\Property(
+     *                     property="description",
+     *                     type="string"
+     *                 ),
+     *                 example={"type": "10|11", "title": "New episode", "description": "This is a new assessment"}
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "با موفقیت ایجاد گردید", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
     public function addAssessment(Request $request, Product $product)
     {
         $addAssessmentValidator = AddAssessmentValidator::fromRequest($request->all());
@@ -231,14 +265,31 @@ class ProductEditorController extends Controller
         return JsonResponse::success('اطلاعات با موفقیت به روز رسانی شد');
     }
 
-    public function remove()
+    /**
+     * @OA\Get(
+     *     path="/api/v1/lms/product/search-chapters",
+     *     summary="Search throgh all chapters",
+     *     @OA\Response(
+     *         response=200,
+     *         description="OK",
+     *         @OA\JsonContent(
+     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": ""}, summary="An result object."),
+     *         )
+     *     )
+     * )
+     */
+    public function searchThroughTheChapters(Request $request, Product $product)
     {
+        $productItemsFiler = new ProductItemsFilter();
 
-    }
+        $chapters = $productItemsFiler->search($request->get('s'))
+            ->cloneQuery()
+            ->where('type', ProductItemType::Chapter)
+            ->where('product_id', '!=', $product->id)
+            ->get()
+            ->toArray();
 
-    public function searchThroughTheChapters()
-    {
-
+        return JsonResponse::success('', $chapters);
     }
 
     public function generateFakeEditorData()

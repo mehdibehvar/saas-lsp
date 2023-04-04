@@ -154,9 +154,9 @@ class CareerPathController extends Controller
             ->join('lms_product_items', 'lms_career_path_items.item_id', '=', 'lms_product_items.id')
             ->join('lms_products', 'lms_product_items.product_id', '=', 'lms_products.id')
             ->orderBy('ord')
-            ->get(['lms_product_items.title', 'lms_products.lms_product_supertype', 'lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at']);
+            ->get(['lms_product_items.title', 'lms_products.supertype', 'lms_career_path_items.id', 'lms_career_path_items.career_path_id', 'lms_career_path_items.item_type', 'lms_career_path_items.item_id', 'lms_career_path_items.ord', 'lms_career_path_items.created_at']);
 
-        return JsonResponse::success('', $careerPathProductItems->groupBy('lms_product_supertype')->toArray());
+        return JsonResponse::success('', $careerPathProductItems->groupBy('supertype')->toArray());
     }
 
     /**

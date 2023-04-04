@@ -8,11 +8,13 @@ use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductEditorController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1/lms/product')->name('api.lms.product.')->group(function () {
-    Route::get('{product:id}/editor', [ProductEditorController::class, 'editor'])->name('editor');
+    Route::get('{product:id}/rich', [ProductEditorController::class, 'rich'])->name('editor');
     Route::post('{product:id}/chapter', [ProductEditorController::class, 'addChapter'])->name('chapter.add');
     Route::post('{product:id}/item', [ProductEditorController::class, 'addItem'])->name('item.add');
     Route::put('{product:id}/sort', [ProductEditorController::class, 'sort'])->name('sort');
     Route::post('{product:id}/assessment', [ProductEditorController::class, 'addAssessment'])->name('assessment.add');
+    Route::get('{product:id}/search-chapters', [ProductEditorController::class, 'searchThroughTheChapters'])->name('chapter.search');
+//    Route::get('add');
 
     Route::get('search', [ProductController::class, 'search'])->name('search');
     Route::post('save', [ProductController::class, 'save'])->name('save');

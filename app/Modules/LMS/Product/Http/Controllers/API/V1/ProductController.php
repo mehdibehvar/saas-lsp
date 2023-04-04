@@ -171,42 +171,6 @@ class ProductController extends Controller
     }
 
     /**
-     * @OA\Get(
-     *     path="/api/v1/lms/product/{product:id}/stats",
-     *     summary="Get product's stats",
-     *     @OA\Response(
-     *         response=200,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {"items_count": 100, "students_count": 425, "teachers_count": 3, "sales_sum": 657000000, "length_in_hour": 41, "attachments_count": 71}}, summary="An result object."),
-     *         )
-     *     )
-     * )
-     */
-    public function stats(Request $request, Product $product)
-    {
-        $productItemsCount = $product->items()->count();
-        $productStudentCount = $product->enrollments()->groupBy('user_id')->count();
-        $productTeachersCount = count($product->teachers);
-        $productSalesSum = $product->enrollments()->sum('current_paid');
-//        $productKatasCount = $product->items()->kataQuestion()->count();
-//        $productQuizzesCount = $product->items()->quizQuestions()->count();
-//        $productLengthInHour = $product->items()->with('attachments')->sum('duration');
-//        $productAttachmentsCount = $product->items()->with('attachments')->attachments->count();
-
-        return JsonResponse::success('', [
-            'items_count' => $productItemsCount,
-            'students_count' => $productStudentCount,
-            'teachers_count' => $productTeachersCount,
-            'sales_sum' => $productSalesSum,
-//            'katas_count' => $productKatasCount,
-//            'quizzes_count' => $productQuizzesCount,
-//            'length_in_hour' => $productLengthInHour,
-//            'attachments_count' => $productAttachmentsCount,
-        ]);
-    }
-
-    /**
      * @OA\Post(
      *     path="/api/v1/lms/product/{product:id}/save",
      *     summary="Adds or update a product",
@@ -231,7 +195,7 @@ class ProductController extends Controller
      *                     type="string"
      *                 ),
      *                 @OA\Property(
-     *                     property="lms_product_supertype",
+     *                     property="supertype",
      *                     type="string"
      *                 ),
      *                 @OA\Property(
@@ -314,7 +278,7 @@ class ProductController extends Controller
      *                     property="teachers",
      *                     type="string"
      *                 ),
-     *                 example={"type": "2", "title": "PHP Expert", "age_range": "all", "support_type": "forum", "lms_product_supertype": "technical", "slug": "php-expert", "starts_at": "2023-01-01", "sale_starts_at": "2023-02-02", "access_type": 1, "category_id": 1, "pre_reqs": {{}}, "tags": {{}}, "gift_products": {{}}, "estimated_time": 2133213, "price": 1000000, "banner_file": "file-url", "catalogue_file": "file-url", "status":1, "prepayment": 500000, "installment_count": 2, "demo_items": {{}}, "is_on_sale": "true", "interviewer_ids": {{}}, "requires_crm": true, "teachers": {{}}, }
+     *                 example={"type": "2", "title": "PHP Expert", "age_range": "all", "support_type": "forum", "supertype": "technical", "slug": "php-expert", "starts_at": "2023-01-01", "sale_starts_at": "2023-02-02", "access_type": 1, "category_id": 1, "pre_reqs": {{}}, "tags": {{}}, "gift_products": {{}}, "estimated_time": 2133213, "price": 1000000, "banner_file": "file-url", "catalogue_file": "file-url", "status":1, "prepayment": 500000, "installment_count": 2, "demo_items": {{}}, "is_on_sale": "true", "interviewer_ids": {{}}, "requires_crm": true, "teachers": {{}}, }
      *             )
      *         )
      *     ),
@@ -405,7 +369,7 @@ class ProductController extends Controller
             'slug' => $productInfo->getSlug(),
             'age_range' => $productInfo->getAgeRange(),
             'support_type' => $productInfo->getSupportType(),
-            'lms_product_supertype' => $productInfo->getLmsProductSupertype(),
+            'supertype' => $productInfo->getLmsProductSupertype(),
             'starts_at' => $productInfo->getStartsAt(),
             'sale_starts_at' => $productInfo->getSaleStartsAt(),
             'access_type' => ProductAccessType::from($productInfo->getAccessType()),

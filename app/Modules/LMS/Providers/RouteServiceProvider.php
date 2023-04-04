@@ -12,7 +12,7 @@ class RouteServiceProvider extends ServiceProvider
      *
      * @var string
      */
-    protected $moduleNamespace = 'modules\LMS\Http\Controllers';
+    protected $sharedNamespace = 'modules\LMS\Shared\Http\Controllers';
     protected $productNamesapce = 'modules\LMS\Product\Http\Controllers';
     protected $assessmentNamespace = 'modules\LMS\Assessment\Http\Controllers';
     protected $enrollmentNamespace = 'modules\LMS\Enrollment\Http\Controllers';
@@ -71,6 +71,10 @@ class RouteServiceProvider extends ServiceProvider
         Route::middleware('web')
             ->namespace($this->qcNamespace)
             ->group(module_path('LMS', 'QC/Routes/web.php'));
+
+        Route::middleware('web')
+            ->namespace($this->sharedNamespace)
+            ->group(module_path('LMS', 'Shared/Routes/web.php'));
     }
 
     /**
@@ -106,5 +110,10 @@ class RouteServiceProvider extends ServiceProvider
             ->middleware('api')
             ->namespace($this->productNamesapce)
             ->group(module_path('LMS', 'QC/Routes/api/v1.php'));
+
+        Route::prefix('api')
+            ->middleware('api')
+            ->namespace($this->sharedNamespace)
+            ->group(module_path('LMS', 'Shared/Routes/api.php'));
     }
 }
