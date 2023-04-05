@@ -87,7 +87,7 @@ class ProductItemAttachmentController extends Controller
     public function createOrUpdate(Request $request, ProductItem $productItem)
     {
         $createAttachmentValidator = CreateOrUpdateAttachmentValidator::fromRequest($request->all());
-        if ($createAttachmentValidator->hasErrors()) {
+        if ($createAttachmentValidator->hasErrors() or $createAttachmentValidator->hasCustomError()) {
             return JsonResponse::unprocessableEntity('', $createAttachmentValidator->errors());
         }
 
@@ -118,7 +118,7 @@ class ProductItemAttachmentController extends Controller
                     'url' => $attachmentData['url'],
                     'size' => $attachmentData['size'],
                     'duration' => intval($attachmentData['duration']),
-                    'type' => AttachmentType::getTypeByName($attachmentData['type']),
+                    'type' => AttachmentType::from($createAttachmentValidator->get('type')),
                     'created_by' => UserService::userId(),
                 ]);
 

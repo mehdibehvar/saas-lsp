@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
@@ -26,6 +27,7 @@ class ProductEditorController extends Controller
 
         $allItems['items_type'] = ProductItemType::casesWithName();
         $allItems['assessment'] = $assessment;
+        $allItems['upload_types'] = AttachmentType::casesWithName();
 
         return JsonResponse::success('', $allItems);
     }

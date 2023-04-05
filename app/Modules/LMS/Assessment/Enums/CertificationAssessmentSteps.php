@@ -4,14 +4,14 @@ namespace App\Modules\LMS\Assessment\Enums;
 
 enum CertificationAssessmentSteps: int
 {
-    /*case INTRO = 0;
-    case QUIZ_1 = 1;
-    case QUIZ_2 = 2;
-    case QUIZ_3 = 3;
-    case QUIZ_4 = 4;
-    case KATA_1 = 5;
-    case INTERVIEW_1 = 6;
-    case CERTIFICATION = 7;*/
+    case Intro = 0;
+    case Quiz1 = 1;
+    case Quiz2 = 2;
+    case Quiz3 = 3;
+    case Quiz4 = 4;
+    case Kata1 = 5;
+    case Interview1 = 6;
+    case Certification = 7;
 
 
     public static function nextStep($value): int
