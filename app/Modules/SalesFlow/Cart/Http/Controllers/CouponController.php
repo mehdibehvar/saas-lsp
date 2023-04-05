@@ -16,7 +16,7 @@ class CouponController
 {
     public function list(Request $request)
     {
-        $users = User::getUsersForSelect();
+        $users = User::getForSelect();
         $products = Product::query()->pluck('title', 'id')->toArray();
         $paginatePerPage = $request->get('p') ?? config('pagination.default_per_page');
         $coupons = (new CouponFilter)

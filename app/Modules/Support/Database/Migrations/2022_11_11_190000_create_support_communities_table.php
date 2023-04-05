@@ -11,8 +11,14 @@ return new class extends Migration
         Schema::create('support_communities', function (Blueprint $table) {
             $table->id();
 
+            $table->unsignedBigInteger('parent_id')->index()->nullable();
+            $table->foreign('parent_id')
+                ->on('support_communities')
+                ->references('id')
+                ->onDelete('set null');
+
             $table->string('slug', 256)->index();
-            $table->string('name_en', 256)->index();
+            $table->string('name_en', 256);
             $table->string('name_fa', 512);
             $table->string('icon_image', 512)->nullable()->comment('256x256');
             $table->string('icon_code', 4096)->nullable();

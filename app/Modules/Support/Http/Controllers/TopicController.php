@@ -66,7 +66,7 @@ class TopicController
 
     public function add()
     {
-        $communities = Community::getCommunities();
+        $communities = Community::getForSelect();
         $departments = Organization::query()
             ->where('parent_id', '=', 1)
             ->pluck('name_en', 'id')

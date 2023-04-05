@@ -4,7 +4,9 @@ namespace App\Modules\Support\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Modules\Support\Database\Factories\CommunityFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -14,13 +16,19 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property string $slug
  * @property string $name_en
  * @property string $name_fa
+ * @property int $parent_id
  * @property string $icon_image
  * @property string $icon_code
  * @property string $description
  * @property boolean $is_active
  *
+ * @property \Illuminate\Support\Carbon $deleted_at
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
+ *
  * relations
  * @property \Illuminate\Database\Eloquent\Collection $topics
+ * @property self $parent
  */
 class Community extends Model
 {
@@ -37,15 +45,22 @@ class Community extends Model
         return CommunityFactory::new();
     }
 
-    public static function getCommunities()
+    public static function getForSelect($justActive = true)
     {
         return Community::query()
-            ->where('is_active', '=', 1)
+            ->when($justActive, function (Builder $query) {
+                $query->where('is_active', '=', 1);
+            })
             ->pluck('slug', 'id')->toArray();
     }
 
     public function topics(): HasMany
     {
         return $this->hasMany(Topic::class, 'community_id');
+    }
+
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'parent_id');
     }
 }

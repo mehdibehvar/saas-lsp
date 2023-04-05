@@ -24,6 +24,18 @@
         </div>
     </div>
     <div class="col-12">
+        <div class="input-group">
+            <label for="parent">جامعه والد</label>
+            <select name="parent" id="parent">
+                <option value="">انتخاب کنید ...</option>
+                @foreach($selectCommunities as $id => $slug)
+                    <option {{ isset($community->parent_id) && $community->parent_id == $id ? 'selected' : '' }}
+                            value="{{ $id }}">{{ $slug }}</option>
+                @endforeach
+            </select>
+        </div>
+    </div>
+    <div class="col-12">
         <textarea name="description" rows="3" placeholder="توضیحات">{!! $community->description ?? '' !!}</textarea>
     </div>
     <div class="col-12">
