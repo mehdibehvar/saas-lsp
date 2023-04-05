@@ -43,7 +43,7 @@ class UpdateProductDTO
         $updateProduct->slug = $data['slug'] ?? '';
         $updateProduct->ageRange = $data['age_range'];
         $updateProduct->supportType = $data['support_type'];
-        $updateProduct->lmsProductSupertype = $data['lms_product_supertype'];
+        $updateProduct->lmsProductSupertype = $data['supertype'];
         $updateProduct->startsAt = Carbon::parse($data['starts_at']);
         $updateProduct->saleStartsAt = Carbon::parse($data['sale_starts_at']);
         $updateProduct->accessType = $data['access_type'] ?? '';

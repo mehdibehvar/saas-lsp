@@ -29,7 +29,6 @@ use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
-
     /**
      * @OA\Get(
      *     path="/api/v1/lms/product/search",
@@ -172,218 +171,6 @@ class ProductController extends Controller
     }
 
     /**
-     * @OA\Get(
-     *     path="/api/v1/lms/product/{product:id}/sort",
-     *     summary="Sort product's items",
-     *     @OA\Response(
-     *         response=200,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "اطلاعات با موفقیت به روز رسانی شد", "data": ""}, summary="An result object."),
-     *         )
-     *     )
-     * )
-     */
-    public function sort(Request $request, Product $product)
-    {
-        $updateOrdersValidator = UpdateOrdersValidator::fromRequest($request->all());
-        if ($updateOrdersValidator->hasErrors() or $updateOrdersValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity('', $updateOrdersValidator->errors());
-        }
-
-        foreach ($updateOrdersValidator->get('items') as $position => $productItemId) {
-            ProductItem::query()
-                ->where('product_id', $product->id)
-                ->where('id', $productItemId)
-                ->update(['order' => intval($position) + 1]);
-        }
-
-        if ($updateOrdersValidator->get('item_id') && $updateOrdersValidator->get('new_chapter_id')) {
-            ProductItem::find($updateOrdersValidator->get('item_id'))
-                ->update(['parent_id' => $updateOrdersValidator->get('new_chapter_id')]);
-        }
-
-        return JsonResponse::success('اطلاعات با موفقیت به روز رسانی شد');
-    }
-
-    /**
-     * @OA\Post(
-     *     path="/api/v1/lms/product/{product:id}/chapter",
-     *     summary="Adds a new chapter",
-     *     @OA\RequestBody(
-     *         @OA\MediaType(
-     *             mediaType="application/json",
-     *             @OA\Schema(
-     *                 @OA\Property(
-     *                     property="type",
-     *                     type="int"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="title",
-     *                     type="string"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="description",
-     *                     type="string"
-     *                 ),
-     *                 example={"type": "2", "title": "New episode", "description": "This is a new episode"}
-     *             )
-     *         )
-     *     ),
-     *     @OA\Response(
-     *         response=201,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "با موفقیت ایجاد گردید", "data": ""}, summary="An result object."),
-     *         )
-     *     )
-     * )
-     */
-    public function addChapter(Request $request, Product $product)
-    {
-        $addChapterValidator = AddChapterValidator::fromRequest($request->all());
-        if ($addChapterValidator->hasErrors() or $addChapterValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity('', $addChapterValidator->errors());
-        }
-
-        $orderValue = $product->items->max('order') + 1;
-
-        $finialAssessmentChapterExists = ProductItem::where('product_id', $product->id)->whereIn('type', [ProductItemType::Assessment, ProductItemType::Contest])->first();
-        if ($addChapterValidator->get('type') == ProductItemType::Assessment->value and $finialAssessmentChapterExists) {
-            return JsonResponse::forbidden('سرفصل آزمون پایانی وجود دارد');
-        }
-
-        $type = $addChapterValidator->get('type') ?
-            ProductItemType::from($addChapterValidator->get('type')) :
-            ProductItemType::Chapter;
-
-        $params = [
-            'type' => $type,
-            'title' => $addChapterValidator->get('title'),
-            'order' => $orderValue,
-            'creator_id' => UserService::userId(),
-            'description' => $addChapterValidator->get('description'),
-            'is_wrapper' => 1,
-        ];
-
-        $productItem = $product->items()->create($params);
-        if ($productItem) {
-//            $this->addDefaultItemsIfItIsAssessment($request, $product, $productItem, $type);
-            return JsonResponse::successfullyCreated('با موفقیت ایجاد گردید');
-        }
-
-        return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
-    }
-
-    /**
-     * @OA\Post(
-     *     path="/api/v1/lms/product/{product:id}/item",
-     *     summary="Adds a new item",
-     *     @OA\RequestBody(
-     *         @OA\MediaType(
-     *             mediaType="application/json",
-     *             @OA\Schema(
-     *                 @OA\Property(
-     *                     property="chapter_id",
-     *                     type="int"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="type",
-     *                     type="int"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="title",
-     *                     type="int"
-     *                 ),
-     *                 example={"type": "2", "title": "New episode", "description": "This is a new episode"}
-     *             )
-     *         )
-     *     ),
-     *     @OA\Response(
-     *         response=201,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "با موفقیت ایجاد گردید", "data": {"title": "", "description": "", "type": ""}}, summary="An result object."),
-     *         )
-     *     )
-     * )
-     */
-    public function addItem(Request $request, Product $product)
-    {
-        $addItemValidator = AddItemValidator::fromRequest($request->all());
-        if ($addItemValidator->hasErrors() or $addItemValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity('', $addItemValidator->errors());
-        }
-
-        $chapter = ProductItem::find($addItemValidator->get('chapter_id'));
-        if (in_array($chapter->type, [ProductItemType::Contest, ProductItemType::Assessment])) {
-            $nextItemOrder = ProductItem::where('parent_id', $chapter->id)->count();
-            if ($nextItemOrder > 0) {
-                $nextItemOrder += 1;
-            }
-            $productItem = new ProductItem([
-                'type' => ProductItemType::from($addItemValidator->get('type')),
-                'title' => $addItemValidator->get('title'),
-                'creator_id' => UserService::userId(),
-                'parent_id' => intval($chapter->id),
-                'order' => $nextItemOrder,
-            ]);
-        } else {
-            $productItem = new ProductItem([
-                'type' => ProductItemType::from($addItemValidator->get('type')),
-                'title' => $addItemValidator->get('title'),
-                'creator_id' => UserService::userId(),
-                'parent_id' => intval($addItemValidator->get('chapter_id'))
-            ]);
-        }
-
-        $product->items()->save($productItem);
-        Subscription::updateMainItemsCount($product);
-
-        return JsonResponse::successfullyCreated('با موفقیت اضافه شد', [
-            'title' => $productItem->title,
-            'description' => $productItem->description,
-            'type' => $productItem->type->name
-        ]);
-    }
-
-    /**
-     * @OA\Get(
-     *     path="/api/v1/lms/product/{product:id}/stats",
-     *     summary="Get product's stats",
-     *     @OA\Response(
-     *         response=200,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "", "data": {"items_count": 100, "students_count": 425, "teachers_count": 3, "sales_sum": 657000000, "length_in_hour": 41, "attachments_count": 71}}, summary="An result object."),
-     *         )
-     *     )
-     * )
-     */
-    public function stats(Request $request, Product $product)
-    {
-        $productItemsCount = $product->items()->count();
-        $productStudentCount = $product->enrollments()->groupBy('user_id')->count();
-        $productTeachersCount = count($product->teachers);
-        $productSalesSum = $product->enrollments()->sum('current_paid');
-//        $productKatasCount = $product->items()->kataQuestion()->count();
-//        $productQuizzesCount = $product->items()->quizQuestions()->count();
-//        $productLengthInHour = $product->items()->with('attachments')->sum('duration');
-//        $productAttachmentsCount = $product->items()->with('attachments')->attachments->count();
-
-        return JsonResponse::success('', [
-            'items_count' => $productItemsCount,
-            'students_count' => $productStudentCount,
-            'teachers_count' => $productTeachersCount,
-            'sales_sum' => $productSalesSum,
-//            'katas_count' => $productKatasCount,
-//            'quizzes_count' => $productQuizzesCount,
-//            'length_in_hour' => $productLengthInHour,
-//            'attachments_count' => $productAttachmentsCount,
-        ]);
-    }
-
-    /**
      * @OA\Post(
      *     path="/api/v1/lms/product/{product:id}/save",
      *     summary="Adds or update a product",
@@ -408,7 +195,7 @@ class ProductController extends Controller
      *                     type="string"
      *                 ),
      *                 @OA\Property(
-     *                     property="lms_product_supertype",
+     *                     property="supertype",
      *                     type="string"
      *                 ),
      *                 @OA\Property(
@@ -491,7 +278,7 @@ class ProductController extends Controller
      *                     property="teachers",
      *                     type="string"
      *                 ),
-     *                 example={"type": "2", "title": "PHP Expert", "age_range": "all", "support_type": "forum", "lms_product_supertype": "technical", "slug": "php-expert", "starts_at": "2023-01-01", "sale_starts_at": "2023-02-02", "access_type": 1, "category_id": 1, "pre_reqs": {{}}, "tags": {{}}, "gift_products": {{}}, "estimated_time": 2133213, "price": 1000000, "banner_file": "file-url", "catalogue_file": "file-url", "status":1, "prepayment": 500000, "installment_count": 2, "demo_items": {{}}, "is_on_sale": "true", "interviewer_ids": {{}}, "requires_crm": true, "teachers": {{}}, }
+     *                 example={"type": "2", "title": "PHP Expert", "age_range": "all", "support_type": "forum", "supertype": "technical", "slug": "php-expert", "starts_at": "2023-01-01", "sale_starts_at": "2023-02-02", "access_type": 1, "category_id": 1, "pre_reqs": {{}}, "tags": {{}}, "gift_products": {{}}, "estimated_time": 2133213, "price": 1000000, "banner_file": "file-url", "catalogue_file": "file-url", "status":1, "prepayment": 500000, "installment_count": 2, "demo_items": {{}}, "is_on_sale": "true", "interviewer_ids": {{}}, "requires_crm": true, "teachers": {{}}, }
      *             )
      *         )
      *     ),
@@ -582,7 +369,7 @@ class ProductController extends Controller
             'slug' => $productInfo->getSlug(),
             'age_range' => $productInfo->getAgeRange(),
             'support_type' => $productInfo->getSupportType(),
-            'lms_product_supertype' => $productInfo->getLmsProductSupertype(),
+            'supertype' => $productInfo->getLmsProductSupertype(),
             'starts_at' => $productInfo->getStartsAt(),
             'sale_starts_at' => $productInfo->getSaleStartsAt(),
             'access_type' => ProductAccessType::from($productInfo->getAccessType()),

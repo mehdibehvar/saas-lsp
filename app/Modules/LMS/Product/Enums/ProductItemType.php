@@ -51,4 +51,16 @@ enum ProductItemType: int
             ],
         ];
     }
+
+    public static function casesWithName(): array
+    {
+        $items = [];
+        $cases = self::cases();
+
+        foreach ($cases as $case) {
+            $items += [$case->name => $case->value];
+        }
+
+        return $items;
+    }
 }

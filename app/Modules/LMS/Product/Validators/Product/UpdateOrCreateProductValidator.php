@@ -19,7 +19,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'title' => 'required|string',
             'age_range' => 'required|in:all,kids,adult',
             'support_type' => 'required|in:no-support,forum,ticketing,ticketing-and-forum',
-            'lms_product_supertype' => 'required|string',
+            'supertype' => 'required|string',
             'slug' => 'required|string',
             'starts_at' => 'required|date',
             'sale_starts_at' => 'nullable|date',
@@ -73,7 +73,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
         $lmsProductSupertype = Setting::where('key', 'product_product_lms_product_supertype')->first();
         if ($lmsProductSupertype) {
             $options = json_decode(str_replace('\r', '', $lmsProductSupertype->options ?? ''), true);
-            if (!in_array($this->requestData['lms_product_supertype'], array_flip($options))) {
+            if (!in_array($this->requestData['supertype'], array_flip($options))) {
                 $this->setError('سوپر تایپ محصولات آموزشی انتخاب شده نادرست است');
                 return true;
             }
