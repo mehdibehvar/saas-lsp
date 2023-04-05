@@ -4,23 +4,24 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use App\Modules\Accounting\Enums\CodingNodeType;
-use App\Modules\Accounting\Enums\CodingNodeBesOrBed;
+use App\Modules\Accounting\Enums\CodingNodeSide;
 
-return new class extends Migration
-{
+return new class extends Migration{
     public function up()
     {
         Schema::create('accounting_coding_nodes', function (Blueprint $table) {
-            $table->id();
+            $table->string('code', 32)->primary();
 
-            $table->enum('type', [CodingNodeType::GROUP->value, CodingNodeType::KOL->value,
-                CodingNodeType::MOEIN1->value, CodingNodeType::MOEIN2->value, CodingNodeType::MOEIN3->value]);
-            $table->string('code', 32);
+            $table->enum('type', [
+                CodingNodeType::GROUP->value, CodingNodeType::KOL->value,
+                CodingNodeType::MOEIN1->value, CodingNodeType::MOEIN2->value,
+            ]);
             $table->string('title', 256);
-            $table->enum('bed_or_bes', [CodingNodeBesOrBed::FROM->value, CodingNodeBesOrBed::TO->value])->nullable();
+            $table->enum('side', array_column(CodingNodeSide::cases(), 'value'))->nullable();
             $table->boolean('editable')->default(0);
+            $table->string('parent_code', 23)->nullable();
 
-            $table->unsignedBigInteger('created_by');
+            $table->unsignedBigInteger('created_by')->nullable();
             $table->foreign('created_by')
                 ->on('users')
                 ->references('id')

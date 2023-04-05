@@ -30,11 +30,12 @@
 
     <div class="col-md-4 col-12">
         <div class="input-group">
-            <label for="bed_or_bes">بستانکار یا بدهکار</label>
-            <select name="bed_or_bes" id="bed_or_bes">
-                @foreach(\App\Modules\Accounting\Enums\CodingNodeBesOrBed::cases() as $besOrBed)
-                    <option {{ isset($node) && $node->bed_or_bes == $besOrBed ? 'selected' : '' }}
-                            value="{{ $besOrBed->value }}">{{ $besOrBed->toPersian() }}</option>
+            <label for="side">بستانکار یا بدهکار</label>
+            <select name="side" id="side">
+                <option value="">نامشخص</option>
+                @foreach(\App\Modules\Accounting\Enums\CodingNodeSide::cases() as $side)
+                    <option {{ isset($node) && $node->side == $side ? 'selected' : '' }}
+                            value="{{ $side->value }}">{{ $side->toPersian() }}</option>
                 @endforeach
             </select>
         </div>

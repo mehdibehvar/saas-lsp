@@ -16,18 +16,6 @@
 
     <div class="col-md-6 col-12">
         <div class="input-group">
-            <label for="coding_id">حساب</label>
-            <select name="coding_id" id="coding_id" class="select-js">
-                @foreach($codings as $coding)
-                    <option {{ isset($record->coding_id) && $coding['id'] == $record->coding_id ? 'selected' : '' }}
-                            value="{{ $coding['id'] }}">{{ $coding['account_id'].' - '.$coding['account_name'] }}</option>
-                @endforeach
-            </select>
-        </div>
-    </div>
-
-    <div class="col-md-6 col-12">
-        <div class="input-group">
             <label for="from_id">از کدام کاربر</label>
             <select name="from_id" id="from_id" class="select-js">
                 <option value="">انتخاب کنید ...</option>

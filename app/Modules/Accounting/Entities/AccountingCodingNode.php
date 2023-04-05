@@ -5,7 +5,7 @@ namespace App\Modules\Accounting\Entities;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use App\Modules\Accounting\Enums\CodingNodeType;
-use App\Modules\Accounting\Enums\CodingNodeBesOrBed;
+use App\Modules\Accounting\Enums\CodingNodeSide;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -15,8 +15,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $code
  * @property string $title
  * @property boolean $editable
+ * @property string $parent_code
  * @property CodingNodeType $type
- * @property CodingNodeBesOrBed $bed_or_bes
+ * @property CodingNodeSide $side
  *
  * @property \Illuminate\Support\Carbon $deleted_at
  * @property \Illuminate\Support\Carbon $created_at
@@ -30,14 +31,21 @@ class AccountingCodingNode extends Model
 
     protected $table = 'accounting_coding_nodes';
 
+    protected $primaryKey = 'code';
+
     protected $casts = [
         'type' => CodingNodeType::class,
-        'bed_or_bes' => CodingNodeBesOrBed::class,
+        'bed_or_bes' => CodingNodeSide::class,
         'editable' => 'boolean',
     ];
 
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'parent_code');
     }
 }

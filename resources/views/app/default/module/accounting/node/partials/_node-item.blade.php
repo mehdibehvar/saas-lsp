@@ -7,8 +7,7 @@
         </div>
         <div class="list-col sm">{{ $node->code }}</div>
         <div class="list-col sm">{{ $node->type->toPersian() }}</div>
-        <div class="list-col sm">{{ $node->bed_or_bes->toPersian() }}</div>
-        <div class="list-col sm fs-13">{{ $node->editable ? 'قابل ویرایش' : 'غیرقابل ویرایش' }}</div>
+        <div class="list-col sm">{{ $node->side->toPersian() }}</div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form"></span>
             <span class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"

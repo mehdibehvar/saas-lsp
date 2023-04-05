@@ -8,16 +8,14 @@ enum CodingNodeType: string
     case KOL = 'kol';
     case MOEIN1= 'moein1';
     case MOEIN2 = 'moein2';
-    case MOEIN3 = 'moein3';
 
     public function toPersian()
     {
         return match ($this) {
             self::GROUP => 'گروه',
             self::KOL => 'کل',
-            self::MOEIN1 => 'معین یک',
-            self::MOEIN2 => 'معین دو',
-            self::MOEIN3 => 'معین سه',
+            self::MOEIN1 => 'معین سطح یک',
+            self::MOEIN2 => 'معین سطح دو',
         };
     }
 }

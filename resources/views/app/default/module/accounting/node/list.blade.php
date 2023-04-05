@@ -1,8 +1,8 @@
 @extends('app.default.layout.base')
-@section('title', 'نودهای حسابداری')
+@section('title', 'درختواره حساب‌ها')
 @section('breadcrumb')
     @component('AppComponent::breadcrumbs')
-        @slot('items', ['نودهای حسابداری'])
+        @slot('items', ['درختواره حساب‌ها'])
     @endcomponent
 @endsection
 @section('content')
@@ -10,30 +10,7 @@
         <section>
             <div class="header row">
                 <div class="col-10 d-flex align-items-center">
-                    <form action="{{ route('accounting.node.list') }}" class="ms-3" data-jsc="submit-onChange">
-                        <select name="type" id="type" class="sm">
-                            <option value="">فیلتر نوع</option>
-                            @foreach(\App\Modules\Accounting\Enums\CodingNodeType::cases() as $type)
-                                <option value="{{ $type->value }}"
-                                    {{ request('type') == $type->value ? 'selected' : '' }}>{{ $type->toPersian() }}</option>
-                            @endforeach
-                        </select>
-                    </form>
-                    <form action="{{ route('accounting.node.list') }}" class="ms-3" data-jsc="submit-onChange">
-                        <select name="bedOrBes" id="bedOrBes" class="sm">
-                            <option value="">انتخاب کنید</option>
-                            @foreach(\App\Modules\Accounting\Enums\CodingNodeBesOrBed::cases() as $bedOrBes)
-                                <option value="{{ $bedOrBes->value }}"
-                                    {{ request('bedOrBes') == $bedOrBes->value ? 'selected' : '' }}>{{ $bedOrBes->toPersian() }}</option>
-                            @endforeach
-                        </select>
-                    </form>
                     @include('AppComponent::search-box', ['parent_class' => ' position-relative','input_class' => ''])
-                </div>
-                <div class="col-2 ltr filter-content">
-                    <a href="#" data-jsc="modal#createNode" class="btn-outline-secondary sm btn-success">
-                        ایجاد حساب جدید
-                    </a>
                 </div>
             </div>
             <div class="content">

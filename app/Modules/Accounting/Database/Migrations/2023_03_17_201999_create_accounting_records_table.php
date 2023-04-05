@@ -1,5 +1,7 @@
 <?php
 
+use App\Modules\Accounting\Enums\RecordStatus;
+use App\Modules\Accounting\Enums\RecordType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -23,12 +25,6 @@ return new class extends Migration
                 ->references('id')
                 ->onDelete('no action');
 
-            $table->unsignedBigInteger('coding_id');
-            $table->foreign('coding_id')
-                ->on('accounting_coding')
-                ->references('id')
-                ->onDelete('no action');
-
             $table->unsignedBigInteger('payment_id')->nullable();
             $table->foreign('payment_id')
                 ->on('payments')
@@ -48,8 +44,8 @@ return new class extends Migration
                               'entity_id',
                           ], 'accounting_records_entity_type_entity_id_index');
 
-            $table->enum('type', ['income', 'expense'])->nullable()->index();
-            $table->enum('status', ['temporary', 'permanent'])->index();
+            $table->enum('type', array_column(RecordType::cases(), 'value'))->nullable()->index();
+            $table->enum('status', array_column(RecordStatus::cases(), 'value'))->index();
             $table->unsignedBigInteger('amount');
             $table->mediumText('description')->nullable();
             $table->timestamp('refunded_at')->nullable();

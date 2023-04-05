@@ -15,7 +15,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read int $id
  * @property integer $from_id
  * @property integer $to_id
- * @property integer $coding_id
  * @property integer $payment_id
  * @property integer $parent_id
  *
@@ -32,7 +31,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property \Illuminate\Support\Carbon $updated_at
  *
  * @property-read Model $entity
- * @property-read AccountingCoding $coding
  * @property-read Payment $payment
  * @property-read AccountingRecord $parent
  * @property-read User $form
@@ -48,11 +46,6 @@ class AccountingRecord extends Model
     ];
 
     protected $dates = ['refunded_at'];
-
-    public function coding(): BelongsTo
-    {
-        return $this->belongsTo(AccountingCoding::class, 'coding_id');
-    }
 
     public function payment(): BelongsTo
     {

@@ -18,7 +18,6 @@ class AccountingRecordController
     {
         $perPage = $request->get('p') ?? config('pagination.default_per_page');
         $users = User::getForSelect();
-        $codings = AccountingCoding::query()->select(['id', 'account_id', 'account_name'])->get()->toArray();
         $records = (new AccountingRecordFilter)
             ->search($request->get('s'))
             ->type($request->get('type'))
@@ -28,7 +27,7 @@ class AccountingRecordController
 
         return WebResponse::appView(
             'module.accounting.record.list',
-            compact('records', 'users', 'codings')
+            compact('records', 'users')
         );
     }
 
