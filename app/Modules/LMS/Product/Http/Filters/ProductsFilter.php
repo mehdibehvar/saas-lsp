@@ -24,7 +24,7 @@ class ProductsFilter extends EntityFilter
             ->orWhere('id', 'like', "%$keyword%")
             ->orWhere('slug', 'like', "%$keyword%")
             ->orWhere('title', 'like', "%$keyword%")
-            ->orWhere('lms_product_supertype', 'like', "%$keyword%")
+            ->orWhere('supertype', 'like', "%$keyword%")
             ->orWhere('stream_service', 'like', "%$keyword%")
             ->orWhere('price', 'like', "%$keyword%")
             ->orWhere('age_range', 'like', "%$keyword%");
@@ -51,7 +51,7 @@ class ProductsFilter extends EntityFilter
             return $this;
         }
 
-        $this->query->where('lms_product_supertype', 'like', "%$supertype%");
+        $this->query->where('supertype', 'like', "%$supertype%");
 
         return $this;
     }

@@ -83,7 +83,7 @@ class ProductItem extends Model
     public function addAttachment(Attachment $attachment)
     {
         if ($this->hasMainVideo() && $attachment->isMainVideo()) {
-            throw new \App\Modules\LMS\Entities\Product\DuplicateVideoException('یک آیتم نمی تواند بیش از یک ویدیوی اصلی داشته باشد');
+            throw ProductItemApplicationException::duplicateVideo();
         }
         $this->attachments()->save($attachment);
     }

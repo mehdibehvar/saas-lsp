@@ -21,8 +21,6 @@ class AddChapterValidator extends EntityValidator
         if (!in_array($this->requestData['type'], [
             ProductItemType::Chapter->value,
             ProductItemType::Heading->value,
-            ProductItemType::Assessment->value,
-            ProductItemType::Contest->value
         ])) {
             $this->setError('نوع وارد شده نامعتبر است');
             return true;

@@ -9,6 +9,7 @@ use App\Modules\Gamification\Unit\Events\UnitAssignedToTheUser;
 use App\Modules\Gamification\Badge\Listeners\BadgeAssignment;
 use App\Modules\Gamification\Unit\Listeners\UnitAssignment;
 use Exception;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider;
 use Illuminate\Support\Facades\Cache;
 
@@ -24,7 +25,7 @@ class GamificationEventServiceProvider extends EventServiceProvider
                     ->pluck('event')
                     ->toArray();
             });
-        } catch (Exception $e) {
+        } catch (Exception|QueryException $e) {
             $events = [];
         }
 

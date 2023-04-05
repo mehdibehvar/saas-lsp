@@ -31,7 +31,7 @@ class ProductItemsFilter extends EntityFilter
         }
 
         $this->query->join('lms_products', 'lms_product_items.product_id', '=', 'lms_products.id')
-            ->where('lms_products.lms_product_supertype', 'like', "%$supertype%");
+            ->where('lms_products.supertype', 'like', "%$supertype%");
 
         return $this;
     }

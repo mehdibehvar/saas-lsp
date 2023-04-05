@@ -19,4 +19,14 @@ enum AttachmentType: int
             }
         }
     }
+
+    public static function casesWithName(): array
+    {
+        return [
+            'MainVideo' => self::MAIN_VIDEO,
+            'Voice' => self::VOICE,
+            'Attachment' => self::ATTACHMENT,
+            'Answer' => self::ANSWER,
+        ];
+    }
 }
