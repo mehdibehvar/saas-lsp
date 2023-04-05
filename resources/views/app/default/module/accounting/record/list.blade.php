@@ -70,4 +70,5 @@
 
 @section('footer')
     @include('AppScript::date-picker')
+    @include('AppScript::magic-suggest')
 @endsection

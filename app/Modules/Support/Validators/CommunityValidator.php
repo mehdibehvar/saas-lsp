@@ -18,7 +18,8 @@ class CommunityValidator extends EntityValidator
             ],
             'name_en' => 'required|string|max:256',
             'name_fa' => 'required|string|max:512',
-            'icon_code' => 'required|string|max:4096',
+            'parent' => 'nullable|integer|exists:support_communities,id',
+            'icon_code' => 'nullable|string|max:4096',
             'description' => 'nullable|string',
             'is_active' => 'nullable|in:on',
         ];

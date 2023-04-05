@@ -41,7 +41,7 @@ class TopicValidator extends EntityValidator
             'title' => 'عنوان',
             'content' => 'محتوا',
             'attachment' => 'فایل ضمیمه',
-            'subject' => 'موضوع',
+            'subject' => 'جامعه',
         ];
     }
 }

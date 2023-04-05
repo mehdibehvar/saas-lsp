@@ -45,7 +45,7 @@
                             </div>
                             <div class="col-lg-6 col-12">
                                 <div class="input-group">
-                                    <label>موضوع تاپیک</label>
+                                    <label>جامعه تاپیک</label>
                                     <select name="community" id="community">
                                         <option value="">انتخاب کنید ...</option>
                                         @foreach($communities as $id => $slug)

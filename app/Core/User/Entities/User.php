@@ -133,7 +133,7 @@ class User extends Authenticatable
         return Str::random(6);
     }
 
-    public static function getUsersForSelect()
+    public static function getForSelect()
     {
         return User::query()->select('id', 'email', 'display_name')->get()->toArray();
     }
