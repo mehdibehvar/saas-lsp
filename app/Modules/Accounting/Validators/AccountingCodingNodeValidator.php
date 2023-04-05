@@ -16,8 +16,9 @@ class AccountingCodingNodeValidator extends EntityValidator
         return [
             'code' => [
                 'required', 'string', 'max:32',
-                Rule::unique('accounting_coding_nodes', 'code')->ignore($node->code, 'code'),
+                Rule::unique('accounting_coding_nodes', 'code')->ignore($node->code ?? null, 'code'),
             ],
+            'parent_code' => 'nullable|exists:accounting_coding_nodes,code',
             'title' => 'required|string|max:256',
             'editable' => 'nullable|in:on',
             'type' => 'required|in:'.implode(',', array_column(CodingNodeType::cases(), 'value')),

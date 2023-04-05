@@ -1,19 +1,23 @@
-<form method="POST" action="{{ $node ? route('accounting.node.update', $node->code) : route('accounting.node.store') }}" class="row"
-      data-jsc="ajax-form" data-after-success="refresh">
+<form method="POST" action="{{ $node ? route('accounting.node.update', $node->code) : route('accounting.node.store') }}"
+      class="row" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
-    <input type="hidden" name="type" value="{{ $node->type ?? ($currentType ?? \App\Modules\Accounting\Enums\CodingNodeType::GROUP) }}">
+    <input value="{{ $node->type ?? ($currentType ?? \App\Modules\Accounting\Enums\CodingNodeType::GROUP) }}"
+           type="hidden" name="type">
+    <input type="hidden" name="parent_code" value="{{ $node->parent_code ?? ($parentCode ?? null) }}">
 
     <div class="col-md-4 col-12">
         <div class="input-group">
             <label for="type">شناسه حساب</label>
-            <input type="text" class="ltr" name="code" id="code" value="{{ $node->code ?? null }}">
+            <input type="text" class="ltr" name="code" id="code"
+                   value="{{ $node->code ?? ($currentCode ?? null) }}">
         </div>
     </div>
 
     <div class="col-md-4 col-12">
         <div class="input-group">
             <label for="type">عنوان</label>
-            <input type="text" name="title" id="title" value="{{ $node->title ?? null }}">
+            <input type="text" name="title" id="title"
+                   value="{{ $node->title ?? null }}">
         </div>
     </div>
 

@@ -34,12 +34,13 @@ class AccountingCodingNodeController
         $validator = AccountingCodingNodeValidator::validateOrFail($request->all());
         $data = $validator->only([
                                      'title', 'code', 'editable',
-                                     'type', 'side',
+                                     'type', 'side', 'parent_code',
                                  ]);
 
+        $accountingCodingNode->code = $data['code'];
+        $accountingCodingNode->parent_code = $data['parent_code'];
         $accountingCodingNode->created_by = UserService::userId();
         $accountingCodingNode->title = $data['title'];
-        $accountingCodingNode->code = $data['code'];
         $accountingCodingNode->type = $data['type'];
         $accountingCodingNode->editable = isset($data['editable']);
         $accountingCodingNode->side = $data['side'] ?? null;
@@ -57,6 +58,5 @@ class AccountingCodingNodeController
 
     public function ordering(Request $request)
     {
-
     }
 }

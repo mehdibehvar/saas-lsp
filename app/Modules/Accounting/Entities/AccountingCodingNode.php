@@ -40,6 +40,19 @@ class AccountingCodingNode extends Model
         'editable' => 'boolean',
     ];
 
+    public function newCode()
+    {
+        $latestNode = self::query()
+            ->where('parent_code', '=', $this->code)
+            ->orderByDesc('code')
+            ->first();
+        if ($latestNode) {
+            return ++$latestNode->code;
+        }
+
+        return $this->code.'01';
+    }
+
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');

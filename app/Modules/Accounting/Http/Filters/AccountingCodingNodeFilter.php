@@ -3,7 +3,6 @@
 namespace App\Modules\Accounting\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
-use App\Modules\Accounting\Entities\AccountingRecord;
 use Illuminate\Database\Eloquent\Builder;
 use App\Modules\Accounting\Entities\AccountingCodingNode;
 
@@ -11,7 +10,8 @@ class AccountingCodingNodeFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = AccountingCodingNode::query();
+        $this->query = AccountingCodingNode::query()
+            ->with('children');
     }
 
     public function search($searchKey): self
@@ -35,10 +35,10 @@ class AccountingCodingNodeFilter extends EntityFilter
         return $this;
     }
 
-    public function bedOrBes($bedOrBes): self
+    public function bedOrBes($side): self
     {
-        $this->query->when($bedOrBes, function (Builder $query) use ($bedOrBes) {
-            $query->where('bed_or_bes', '=', $bedOrBes);
+        $this->query->when($side, function (Builder $query) use ($side) {
+            $query->where('side', '=', $side);
         });
 
         return $this;

@@ -67,13 +67,21 @@
         }
 
         .dd-item .plus-icon {
-            left: 15px;
+            left: 35px;
             font-size: 20px !important;
             font-weight: bold;
         }
 
+        .dd-item .delete-icon {
+            left: 12px;
+        }
+
         .dd-item .edit-icon {
-            left: 45px;
+            left: 60px;
+        }
+
+        .dd-item .collapse-icon {
+            left: 85px;
         }
 
         .dd-item .box {
@@ -227,5 +235,4 @@
 
         /*-----------End nestable----------------*/
     </style>
-    <script src="{{ asset('app/default/js/nestable.min.js') }}"></script>
 @endsection
