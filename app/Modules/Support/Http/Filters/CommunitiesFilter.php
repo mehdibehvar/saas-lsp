@@ -10,7 +10,9 @@ class CommunitiesFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = Community::query()->with('parent');
+        $this->query = Community::query()
+            ->withCount('topics')
+            ->with('parent');
     }
 
     public function search($searchKey): self

@@ -10,7 +10,8 @@
             </div>
         </div>
         <div class="list-col md fs-14 {{ $community->is_active ? 'text-success' : 'text-danger' }}">{{ $community->is_active ? 'فعال' : 'غیرفعال' }}</div>
-        <div class="list-col md">{{ $community->parent->name_fa ?? '' }}</div>
+        <div class="list-col sm">{{ $community->parent->name_fa ?? '' }}</div>
+        <div class="list-col sm">{{ $community->topics_count }}</div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form"></span>
             <span class="row-icon btn-circle sm si-info" data-jsc="footer.info"></span>
