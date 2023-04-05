@@ -48,7 +48,6 @@ return new class extends Migration
             $table->enum('status', array_column(RecordStatus::cases(), 'value'))->index();
             $table->unsignedBigInteger('amount');
             $table->mediumText('description')->nullable();
-            $table->timestamp('refunded_at')->nullable();
 
             $table->softDeletes();
             $table->timestamps();

@@ -152,6 +152,27 @@ $(document).ready(function ($) {
         }
     });
 
+    $(document).on('click', '.dd-item > .action-icon', function () {
+        let _this = $(this),
+            target = _this.data('target'),
+            boxes = _this.parent().find('.box');
+        let box = _this.parent().find('.box' + target);
+
+        if (box.css('display') == 'none') {
+            boxes.hide();
+            box.slideDown();
+            _this.parent().find('.active').removeClass('active');
+            box.css({"border-radius": "0 0 4px 4px"});
+            _this.addClass('active');
+        } else {
+            box.slideUp();
+            setTimeout(function () {
+                box.removeAttr('style');
+            }, 500)
+            _this.removeClass('active');
+        }
+    });
+
     // Gallery
     $(document).on('click', '[data-jsc=gallery]', function (e) {
         let gallery = $(this);

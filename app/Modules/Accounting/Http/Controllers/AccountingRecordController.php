@@ -40,7 +40,6 @@ class AccountingRecordController
                                      'type', 'status', 'description', 'amount',
                                  ]);
 
-        $accountingRecord->coding_id = $data['coding_id'];
         $accountingRecord->payment_id = $data['payment_id'] ?? null;
         $accountingRecord->parent_id = $data['parent_id'] ?? null;
         $accountingRecord->from_id = $data['from_id'] ?? null;
@@ -51,7 +50,6 @@ class AccountingRecordController
         $accountingRecord->status = $data['status'];
         $accountingRecord->amount = $data['amount'];
         $accountingRecord->description = $data['description'] ?? null;
-        $accountingRecord->refunded_at = $data['refunded_at'] ?? null;
         $accountingRecord->save();
 
         return JsonResponse::success('سند با موفقیت ذخیره شد.');

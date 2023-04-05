@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Modules\Accounting\Enums\CodingNodeType;
 use App\Modules\Accounting\Enums\CodingNodeSide;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -35,7 +36,7 @@ class AccountingCodingNode extends Model
 
     protected $casts = [
         'type' => CodingNodeType::class,
-        'bed_or_bes' => CodingNodeSide::class,
+        'side' => CodingNodeSide::class,
         'editable' => 'boolean',
     ];
 
@@ -47,5 +48,11 @@ class AccountingCodingNode extends Model
     public function parent(): BelongsTo
     {
         return $this->belongsTo(self::class, 'parent_code');
+    }
+
+    public function children(): HasMany
+    {
+        return $this->hasMany(self::class, 'parent_code')
+            ->orderBy('code', 'ASC');
     }
 }

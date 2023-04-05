@@ -29,4 +29,9 @@ class AccountingCodingNodePolicies
     {
         return AccessResponse::allow();
     }
+
+    public function ordering(User $user)
+    {
+        return AccessResponse::allow();
+    }
 }

@@ -20,12 +20,11 @@ class AccountingCodingNodeController
 {
     public function list(Request $request)
     {
-        $perPage = $request->get('p') ?? config('pagination.default_per_page');
         $nodes = (new AccountingCodingNodeFilter)->search($request->get('s'))
             ->type($request->get('type'))
             ->bedOrBes($request->get('bedOrBes'))
             ->orderBy('created_at', 'desc')
-            ->paginate($perPage);
+            ->get();
 
         return WebResponse::appView('module.accounting.node.list', compact('nodes'));
     }
@@ -35,7 +34,7 @@ class AccountingCodingNodeController
         $validator = AccountingCodingNodeValidator::validateOrFail($request->all());
         $data = $validator->only([
                                      'title', 'code', 'editable',
-                                     'type', 'bed_or_bes',
+                                     'type', 'side',
                                  ]);
 
         $accountingCodingNode->created_by = UserService::userId();
@@ -43,7 +42,7 @@ class AccountingCodingNodeController
         $accountingCodingNode->code = $data['code'];
         $accountingCodingNode->type = $data['type'];
         $accountingCodingNode->editable = isset($data['editable']);
-        $accountingCodingNode->bed_or_bes = $data['bed_or_bes'] ?? null;
+        $accountingCodingNode->side = $data['side'] ?? null;
         $accountingCodingNode->save();
 
         return JsonResponse::success('سند با موفقیت ذخیره شد.');
@@ -54,5 +53,10 @@ class AccountingCodingNodeController
         $accountingCodingNode->delete();
 
         return JsonResponse::success('نود با موفقیت حذف شد.');
+    }
+
+    public function ordering(Request $request)
+    {
+
     }
 }
