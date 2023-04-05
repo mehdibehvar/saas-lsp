@@ -13,11 +13,12 @@ return new class extends Migration
         Schema::create('accounting_coding_nodes', function (Blueprint $table) {
             $table->id();
 
-            $table->enum('type', [CodingNodeType::GROUP, CodingNodeType::KOL, CodingNodeType::MOEIN1, CodingNodeType::MOEIN2, CodingNodeType::MOEIN3]);
+            $table->enum('type', [CodingNodeType::GROUP->value, CodingNodeType::KOL->value,
+                CodingNodeType::MOEIN1->value, CodingNodeType::MOEIN2->value, CodingNodeType::MOEIN3->value]);
             $table->string('code', 32);
             $table->string('title', 256);
-            $table->enum('bed_or_bes', [CodingNodeBesOrBed::FROM, CodingNodeBesOrBed::TO])->nullable();
-            $table->boolean('editable');
+            $table->enum('bed_or_bes', [CodingNodeBesOrBed::FROM->value, CodingNodeBesOrBed::TO->value])->nullable();
+            $table->boolean('editable')->default(0);
 
             $table->unsignedBigInteger('created_by');
             $table->foreign('created_by')

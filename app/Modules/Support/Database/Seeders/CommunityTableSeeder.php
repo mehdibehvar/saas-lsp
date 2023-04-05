@@ -12,7 +12,7 @@ class CommunityTableSeeder extends Seeder
     {
         $fakerFa = Factory::create('fa_IR');
 
-        Community::query()->firstOrCreate(['slug' => 'PHP'], [
+        $php = Community::query()->firstOrCreate(['slug' => 'PHP'], [
             'name_en' => 'php',
             'name_fa' => 'پی اچ پی',
             'description' => $fakerFa->realText,
@@ -23,6 +23,7 @@ class CommunityTableSeeder extends Seeder
             'name_fa' => 'لاراول',
             'description' => $fakerFa->realText,
             'is_active' => 1,
+            'parent_id' => $php->id,
         ]);
         Community::query()->firstOrCreate(['slug' => 'Python'], [
             'name_en' => 'Python',

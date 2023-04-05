@@ -3,6 +3,7 @@
 namespace App\Modules\Accounting\Http\Controllers;
 
 use App\Core\General\Enums\EntityType;
+use App\Core\User\Facades\UserService;
 use App\Modules\Accounting\Entities\AccountingCodingNode;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -29,7 +30,7 @@ class AccountingCodingNodeController
         return WebResponse::appView('module.accounting.node.list', compact('nodes'));
     }
 
-    public function createOrUpdate(Request $request, AccountingCodingNode $accounting_coding_node)
+    public function createOrUpdate(Request $request, AccountingCodingNode $accountingCodingNode)
     {
         $validator = AccountingCodingNodeValidator::validateOrFail($request->all());
         $data = $validator->only([
@@ -37,19 +38,20 @@ class AccountingCodingNodeController
                                      'type', 'bed_or_bes',
                                  ]);
 
-        $accounting_coding_node->title = $data['title'];
-        $accounting_coding_node->code = $data['code'];
-        $accounting_coding_node->type = $data['type'];
-        $accounting_coding_node->editable = isset($data['editable']);
-        $accounting_coding_node->bed_or_bes = $data['bed_or_bes'] ?? null;
-        $accounting_coding_node->save();
+        $accountingCodingNode->created_by = UserService::userId();
+        $accountingCodingNode->title = $data['title'];
+        $accountingCodingNode->code = $data['code'];
+        $accountingCodingNode->type = $data['type'];
+        $accountingCodingNode->editable = isset($data['editable']);
+        $accountingCodingNode->bed_or_bes = $data['bed_or_bes'] ?? null;
+        $accountingCodingNode->save();
 
         return JsonResponse::success('سند با موفقیت ذخیره شد.');
     }
 
-    public function delete(AccountingCodingNode $accounting_coding_node)
+    public function delete(AccountingCodingNode $accountingCodingNode)
     {
-        $accounting_coding_node->delete();
+        $accountingCodingNode->delete();
 
         return JsonResponse::success('نود با موفقیت حذف شد.');
     }

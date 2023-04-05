@@ -4,7 +4,7 @@ namespace App\Modules\Accounting\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
-use App\Modules\Accounting\Entities\AccountingCoding;
+use App\Modules\Accounting\Entities\AccountingCodingNode;
 
 // TODO: develop AccountingCodingNodePolicies.
 class AccountingCodingNodePolicies
@@ -20,12 +20,12 @@ class AccountingCodingNodePolicies
         return AccessResponse::allow();
     }
 
-    public function update(User $user, AccountingCoding $accountingCoding): AccessResponse
+    public function update(User $user, AccountingCodingNode $accountingCodingNode): AccessResponse
     {
         return AccessResponse::allow();
     }
 
-    public function delete(User $user, AccountingCoding $accountingCoding): AccessResponse
+    public function delete(User $user, AccountingCodingNode $accountingCodingNode): AccessResponse
     {
         return AccessResponse::allow();
     }
