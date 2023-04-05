@@ -17,7 +17,7 @@
     <div class="col-md-6 col-12">
         <div class="input-group">
             <label for="coding_id">حساب</label>
-            <select name="coding_id" id="coding_id" class="">
+            <select name="coding_id" id="coding_id" class="select-js">
                 @foreach($codings as $coding)
                     <option {{ isset($record->coding_id) && $coding['id'] == $record->coding_id ? 'selected' : '' }}
                             value="{{ $coding['id'] }}">{{ $coding['account_id'].' - '.$coding['account_name'] }}</option>
@@ -29,7 +29,7 @@
     <div class="col-md-6 col-12">
         <div class="input-group">
             <label for="from_id">از کدام کاربر</label>
-            <select name="from_id" id="from_id">
+            <select name="from_id" id="from_id" class="select-js">
                 <option value="">انتخاب کنید ...</option>
                 @foreach($users as $user)
                     <option {{ isset($record->from_id) && $record->from_id == $user['id'] ? 'selected' : '' }}
@@ -42,7 +42,7 @@
     <div class="col-md-6 col-12">
         <div class="input-group">
             <label for="to_id">به کدام کاربر</label>
-            <select name="to_id" id="to_id">
+            <select name="to_id" id="to_id" class="select-js">
                 <option value="">انتخاب کنید ...</option>
                 @foreach($users as $user)
                     <option {{ isset($record->to_id) && $record->to_id == $user['id'] ? 'selected' : '' }}

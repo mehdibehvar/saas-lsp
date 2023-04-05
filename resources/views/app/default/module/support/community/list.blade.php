@@ -1,8 +1,8 @@
 @extends('app.default.layout.base')
-@section('title', 'موضوعات')
+@section('title', 'جامعه ها')
 @section('breadcrumb')
     @component('AppComponent::breadcrumbs')
-        @slot('items', ['موضوعات'])
+        @slot('items', ['جامعه ها'])
     @endcomponent
 @endsection
 @section('content')
@@ -26,9 +26,6 @@
             </div>
         </section>
     </div>
-@endsection
-@section('footer')
-
 @endsection
 @section('modals')
     @include('AppComponent::action-modal')
