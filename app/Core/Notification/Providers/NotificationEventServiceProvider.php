@@ -5,6 +5,7 @@ namespace App\Core\Notification\Providers;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Notification\Listeners\NotificationSender;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider;
 use Illuminate\Support\Facades\Cache;
 
@@ -19,7 +20,7 @@ class NotificationEventServiceProvider extends EventServiceProvider
                     ->pluck('event')
                     ->toArray();
             });
-        } catch (Exception $e) {
+        } catch (Exception|QueryException $e) {
             $events = [];
         }
 
