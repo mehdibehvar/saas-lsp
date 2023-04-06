@@ -4,13 +4,13 @@ namespace App\Modules\Accounting\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
-use App\Modules\Accounting\Entities\AccountingCodingNode;
+use App\Modules\Accounting\Entities\AccountingAccount;
 
-class AccountingCodingNodeFilter extends EntityFilter
+class AccountFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = AccountingCodingNode::query()
+        $this->query = AccountingAccount::query()
             ->with('children');
     }
 

@@ -2,7 +2,7 @@
 
 namespace App\Modules\Accounting\Enums;
 
-enum CodingNodeType: string
+enum AccountType: string
 {
     case GROUP = 'group';
     case KOL = 'kol';

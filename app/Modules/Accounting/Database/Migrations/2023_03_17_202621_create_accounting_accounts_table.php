@@ -3,21 +3,21 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use App\Modules\Accounting\Enums\CodingNodeType;
-use App\Modules\Accounting\Enums\CodingNodeSide;
+use App\Modules\Accounting\Enums\AccountType;
+use App\Modules\Accounting\Enums\AccountSide;
 
 return new class extends Migration{
     public function up()
     {
-        Schema::create('accounting_coding_nodes', function (Blueprint $table) {
+        Schema::create('accounting_accounts', function (Blueprint $table) {
             $table->string('code', 32)->primary();
 
             $table->enum('type', [
-                CodingNodeType::GROUP->value, CodingNodeType::KOL->value,
-                CodingNodeType::MOEIN1->value, CodingNodeType::MOEIN2->value,
+                AccountType::GROUP->value, AccountType::KOL->value,
+                AccountType::MOEIN1->value, AccountType::MOEIN2->value,
             ]);
             $table->string('title', 256);
-            $table->enum('side', array_column(CodingNodeSide::cases(), 'value'))->nullable();
+            $table->enum('side', array_column(AccountSide::cases(), 'value'))->nullable();
             $table->boolean('editable')->default(0);
             $table->string('parent_code', 23)->nullable();
 
@@ -34,6 +34,6 @@ return new class extends Migration{
 
     public function down()
     {
-        Schema::dropIfExists('accounting_coding_nodes');
+        Schema::dropIfExists('accounting_accounts');
     }
 };

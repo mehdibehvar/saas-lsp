@@ -4,8 +4,8 @@ namespace App\Modules\Accounting\Entities;
 
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
-use App\Modules\Accounting\Enums\CodingNodeType;
-use App\Modules\Accounting\Enums\CodingNodeSide;
+use App\Modules\Accounting\Enums\AccountType;
+use App\Modules\Accounting\Enums\AccountSide;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -17,8 +17,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $title
  * @property boolean $editable
  * @property string $parent_code
- * @property CodingNodeType $type
- * @property CodingNodeSide $side
+ * @property AccountType $type
+ * @property AccountSide $side
  *
  * @property \Illuminate\Support\Carbon $deleted_at
  * @property \Illuminate\Support\Carbon $created_at
@@ -26,17 +26,17 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property User $creator
  */
-class AccountingCodingNode extends Model
+class AccountingAccount extends Model
 {
     use SoftDeletes, SoftDeletes;
 
-    protected $table = 'accounting_coding_nodes';
+    protected $table = 'accounting_accounts';
 
     protected $primaryKey = 'code';
 
     protected $casts = [
-        'type' => CodingNodeType::class,
-        'side' => CodingNodeSide::class,
+        'type' => AccountType::class,
+        'side' => AccountSide::class,
         'editable' => 'boolean',
     ];
 

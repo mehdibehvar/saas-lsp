@@ -13,7 +13,7 @@
     <a href="#" class="si-trash action-icon delete-icon" data-jsc="modal#action-modal"
        data-modal='{"action":"{{ route('accounting.node.delete', $node->code) }}","backurl":"{{ route('accounting.node.list') }}","header":"حذف نود","message":"آیا قصد دارید این نود را حذف کنید؟","btn":"حذف"}'></a>
 
-    @if(! $node->type->is(\App\Modules\Accounting\Enums\CodingNodeType::MOEIN2))
+    @if(! $node->type->is(\App\Modules\Accounting\Enums\AccountType::MOEIN2))
         <i class="si-plus-r action-icon plus-icon" data-target=".add-box"></i>
         <div class="box add-box p-3">
             @relativeInclude('form', [

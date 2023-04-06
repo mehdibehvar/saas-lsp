@@ -1,28 +1,28 @@
 <?php
 
 use App\Modules\Accounting\Entities\AccountingRecord;
-use App\Modules\Accounting\Entities\AccountingCodingNode;
+use App\Modules\Accounting\Entities\AccountingAccount;
 use App\Modules\Accounting\Http\Controllers\AccountingRecordController;
 use Illuminate\Support\Facades\Route;
-use App\Modules\Accounting\Http\Controllers\AccountingCodingNodeController;
+use App\Modules\Accounting\Http\Controllers\AccountController;
 
 Route::prefix('app/accounting/node')
     ->name('accounting.node.')
     ->group(function () {
-        Route::get('list', [AccountingCodingNodeController::class, 'list'])
-            ->can('viewAny', AccountingCodingNode::class)
+        Route::get('list', [AccountController::class, 'list'])
+            ->can('viewAny', AccountingAccount::class)
             ->name('list');
 
-        Route::post('add', [AccountingCodingNodeController::class, 'createOrUpdate'])
-            ->can('create', AccountingCodingNode::class)
+        Route::post('add', [AccountController::class, 'createOrUpdate'])
+            ->can('create', AccountingAccount::class)
             ->name('store');
 
-        Route::post('{accountingCodingNode}/edit', [AccountingCodingNodeController::class, 'createOrUpdate'])
-            ->can('update', 'accountingCodingNode')
+        Route::post('{accountingAccount}/edit', [AccountController::class, 'createOrUpdate'])
+            ->can('update', 'accountingAccount')
             ->name('update');
 
-        Route::post('{accountingCodingNode}/delete', [AccountingCodingNodeController::class, 'delete'])
-            ->can('delete', 'accountingCodingNode')
+        Route::post('{accountingAccount}/delete', [AccountController::class, 'delete'])
+            ->can('delete', 'accountingAccount')
             ->name('delete');
     });
 

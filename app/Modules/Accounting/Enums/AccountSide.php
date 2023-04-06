@@ -2,7 +2,7 @@
 
 namespace App\Modules\Accounting\Enums;
 
-enum CodingNodeSide: string
+enum AccountSide: string
 {
     case CREDITOR = 'creditor';
     case DEBTOR = 'debtor';
