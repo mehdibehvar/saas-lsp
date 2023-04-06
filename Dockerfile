@@ -55,6 +55,7 @@ COPY --chown=www:www . /var/www
 USER www
 
 RUN yarn install
+RUN yarn build
 
 ENTRYPOINT [ "./entrypoint.sh" ]
 
