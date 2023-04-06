@@ -178,7 +178,7 @@ $(document).ready(function ($) {
 
     $(document).on('click', '.dd-item > .collapse-icon', function () {
         let _this = $(this),
-            wrapper = _this.parent().find('ol.dd-list');
+            wrapper = _this.parent().find('> ol.dd-list');
 
         if (wrapper.css('display') == 'none') {
             _this.addClass('si-chevron-down-r').removeClass('si-chevron-left-r')
@@ -187,7 +187,7 @@ $(document).ready(function ($) {
             _this.removeClass('si-chevron-down-r').addClass('si-chevron-left-r')
             wrapper.hide();
         }
-    })
+    });
 
     // Gallery
     $(document).on('click', '[data-jsc=gallery]', function (e) {

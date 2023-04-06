@@ -24,10 +24,6 @@ Route::prefix('app/accounting/node')
         Route::post('{accountingCodingNode}/delete', [AccountingCodingNodeController::class, 'delete'])
             ->can('delete', 'accountingCodingNode')
             ->name('delete');
-
-        Route::post('ordering', [AccountingCodingNodeController::class, 'ordering'])
-            ->can('ordering', AccountingCodingNode::class)
-            ->name('ordering');
     });
 
 Route::prefix('app/accounting/record')

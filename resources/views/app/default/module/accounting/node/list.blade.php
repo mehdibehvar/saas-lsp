@@ -10,7 +10,7 @@
         <section>
             <div class="header row">
                 <div class="col-10 d-flex align-items-center">
-                    @include('AppComponent::search-box', ['parent_class' => ' position-relative','input_class' => ''])
+                    @include('AppComponent::search-box', ['parent_class' => 'position-relative search-js','input_class' => ''])
                 </div>
             </div>
             <div class="content">
@@ -222,7 +222,7 @@
         }
 
         .dd-list .dd-list {
-            padding-left: 30px;
+            padding-right: 30px;
         }
 
         .dd-handle {
@@ -235,4 +235,32 @@
 
         /*-----------End nestable----------------*/
     </style>
+    <script>
+        $(document).on('submit', '.search-js', function (e) {
+            e.preventDefault();
+        });
+        $(document).on('keyup', '.search-js input[name=s]', function (e) {
+            e.preventDefault();
+            let _this = $(this),
+                searchKey = _this.val();
+            let elements = $('.dd-handle > div:first-child:contains("' + searchKey + '")').parent().parent();
+
+            $('#nestable .dd-item').hide();
+            $.each(elements, function (index, item) {
+                let _item = $(item);
+                _item.show();
+                let id = _item.data('id').toString()
+
+                $('.dd-item[data-id='+id+']').show()
+                while (id.length > 2) {
+                    id = id.substring(0, id.length - 2);
+                    item = $('.dd-item[data-id='+id+']');
+                    let listItem = item.find('> ol.dd-list');
+                    item.find('.collapse-icon').removeClass('si-chevron-left-r').addClass('si-chevron-down-r')
+                    listItem.show();
+                    $('.dd-item[data-id='+id+']').show();
+                }
+            });
+        });
+    </script>
 @endsection

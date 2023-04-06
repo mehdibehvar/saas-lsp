@@ -12,10 +12,6 @@
                     @endif
                 </ol>
             </div>
-            <form action="{{ route('accounting.node.ordering') }}" method="POST" data-jsc="ajax-form">
-                @csrf
-                <input type="hidden" id="nestable-output" name="output" value="">
-            </form>
         </div>
     </div>
 </div>

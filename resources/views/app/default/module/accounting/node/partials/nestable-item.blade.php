@@ -26,8 +26,8 @@
     @endif
 
     @if($node->children->count() > 0)
-        <i class="si-chevron-down-r action-icon collapse-icon fw-600"></i>
-        <ol class="dd-list">
+        <i class="si-chevron-left-r action-icon collapse-icon fw-600"></i>
+        <ol class="dd-list" style="display: none">
             @foreach($node->children as $child)
                 @relativeInclude('nestable-item', ['node' => $child])
             @endforeach

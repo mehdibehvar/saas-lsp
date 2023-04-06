@@ -18,9 +18,8 @@ class AccountingCodingNodeFilter extends EntityFilter
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $searchKey = str_replace(' ', '%', $searchKey);
-            $query->where('id', '=', $searchKey)
-                ->orWhere('title', '=', "%$searchKey%")
-                ->orWhere('code', '=', "%$searchKey%");
+            $query->where('code', '=', $searchKey)
+                ->orWhere('title', '=', "%$searchKey%");
         });
 
         return $this;

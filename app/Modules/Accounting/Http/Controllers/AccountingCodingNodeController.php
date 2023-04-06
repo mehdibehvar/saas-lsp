@@ -43,7 +43,7 @@ class AccountingCodingNodeController
         $accountingCodingNode->title = $data['title'];
         $accountingCodingNode->type = $data['type'];
         $accountingCodingNode->editable = isset($data['editable']);
-        $accountingCodingNode->side = $data['side'] ?? null;
+        $accountingCodingNode->side = $data['side'] && ! empty($data['side']) ? $data['side'] : null;
         $accountingCodingNode->save();
 
         return JsonResponse::success('سند با موفقیت ذخیره شد.');
@@ -54,9 +54,5 @@ class AccountingCodingNodeController
         $accountingCodingNode->delete();
 
         return JsonResponse::success('نود با موفقیت حذف شد.');
-    }
-
-    public function ordering(Request $request)
-    {
     }
 }
