@@ -1,4 +1,5 @@
 <template>
+    <ConfirmDialog/>
     <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
                :color="'#1a77f3'"/>
     <section class="md drawer-lg drawer-section no-header min-h-fit sticky-top">
@@ -62,12 +63,13 @@
         </div>
         <div class="content">
             <template v-for="(heading,headingIndex) in fields.headings">
-                <div class="mr-3 overflow-x-scroll">
+                <div class="d-flex m-3 align-items-center">
                     <i class="icon sm si-arrows-move-2-r"></i>
                     <input type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
-                    <span class="title lg">{{ heading.title }}</span>
-                    <a target="_blank" href="add.php" class="row-icon btn-circle sm si-edit-3 me-auto"></a>
-                    <a target="_blank" href="" class="row-icon btn-circle sm si-trash-2"></a>
+                    <span class="title lg font-weight-bold">{{ heading.title }}</span>
+                    <a target="_blank" class="row-icon btn-circle sm si-edit-3 me-auto"></a>
+                    <a target="_blank" @click="remove('heading',heading,headingIndex)"
+                       class="row-icon btn-circle sm si-trash-2"></a>
                 </div>
                 <template v-for="(chapter,chapterIndex) in heading.chapters">
                     <div @click="currentChapterIndex = chapterIndex" class="list-row cu-pointer"
@@ -76,8 +78,9 @@
                             <i class="icon sm si-arrows-move-2-r"></i>
                             <input type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
                             <span class="title lg">{{ chapter.title }}</span>
-                            <a target="_blank" href="add.php" class="row-icon btn-circle sm si-edit-3 me-auto"></a>
-                            <a target="_blank" href="" class="row-icon btn-circle sm si-trash-2"></a>
+                            <a target="_blank" class="row-icon btn-circle sm si-edit-3 me-auto"></a>
+                            <a target="_blank" @click="remove('chapter',chapter,headingIndex,chapterIndex)"
+                               class="row-icon btn-circle sm si-trash-2"></a>
                         </div>
                         <div class="footer" :class="{'active' : currentChapterIndex === chapterIndex}">
                             <div class="card-inline padding-0 table-responsive overflow-x-scroll">
@@ -186,12 +189,15 @@ import Loading from 'vue-loading-overlay';
 import 'vue-loading-overlay/dist/vue-loading.css';
 import headingModal from "./components/editor/heading-modal.vue";
 import chapterModal from "./components/editor/chapter-modal.vue";
+import ConfirmDialog from 'primevue/confirmdialog';
+
 
 export default {
     components: {
         'v-loading': Loading,
         'cp-heading-modal': headingModal,
         'cp-chapter-modal': chapterModal,
+        ConfirmDialog,
     },
     props: {
         productId: Number
@@ -229,13 +235,47 @@ export default {
     methods: {
         showModal(el) {
             this.$refs[el + '-modal'].show();
-        }
+        },
+        remove(type, item, headingIndex = null, chapterIndex = null, itemIndex = null) {
+            let self = this;
+            this.$confirm.require({
+                message: 'آیا می خواهید حذف کنید ؟',
+                header: 'حدف',
+                icon: 'pi pi-exclamation-triangle',
+                accept: () => {
+                    self.isLoading = true;
+                    axios.delete(`/api/v1/lms/product-item/${item.id}/delete`, {
+                        data: {
+                            "confirmation_text": "imsure"
+                        }
+                    }).then(res => {
+                        self.isLoading = false;
+                        switch (type) {
+                            case 'heading':
+                                self.fields.headings.splice(headingIndex, 1);
+                                break;
+                            case  'chapter':
+                                self.fields.headings[headingIndex].chapters.splice(chapterIndex, 1);
+                        }
+
+                    }, res => {
+                        self.isLoading = false;
+                        toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                    });
+                },
+            });
+        },
+
     }
 }
 </script>
 
-<style scoped>
+<style>
 .cu-pointer {
     cursor: pointer;
+}
+
+span.p-confirm-dialog-message {
+    margin-right: 1rem !important;
 }
 </style>

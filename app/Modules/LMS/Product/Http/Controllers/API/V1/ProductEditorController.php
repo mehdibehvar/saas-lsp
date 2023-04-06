@@ -161,7 +161,9 @@ class ProductEditorController extends Controller
 
         $productItem = $product->items()->create($params);
         if ($productItem) {
-            return JsonResponse::successfullyCreated('با موفقیت ایجاد گردید');
+            return JsonResponse::successfullyCreated('با موفقیت ایجاد گردید', [
+                'product_item' => $productItem
+            ]);
         }
 
         return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
