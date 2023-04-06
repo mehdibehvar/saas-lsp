@@ -7,7 +7,6 @@
 @endsection
 @section('modals')
     @relativeInclude('partials._product-editor-modal-attachments')
-    @relativeInclude('partials._product-editor-modal-edit-chapter')
     @relativeInclude('partials._product-editor-modal-edit-video')
     @relativeInclude('partials._product-editor-modal-kata')
 @endsection

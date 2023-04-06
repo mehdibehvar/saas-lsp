@@ -67,8 +67,9 @@
                     <i class="icon sm si-arrows-move-2-r"></i>
                     <input type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
                     <span class="title lg font-weight-bold">{{ heading.title }}</span>
-                    <a target="_blank" class="row-icon btn-circle sm si-edit-3 me-auto"></a>
-                    <a target="_blank" @click="remove('heading',heading,headingIndex)"
+                    <a @click="edit('heading',heading,headingIndex)"
+                       class="row-icon btn-circle sm si-edit-3 me-auto"></a>
+                    <a @click="remove('heading',heading,headingIndex)"
                        class="row-icon btn-circle sm si-trash-2"></a>
                 </div>
                 <template v-for="(chapter,chapterIndex) in heading.chapters">
@@ -78,8 +79,9 @@
                             <i class="icon sm si-arrows-move-2-r"></i>
                             <input type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
                             <span class="title lg">{{ chapter.title }}</span>
-                            <a target="_blank" class="row-icon btn-circle sm si-edit-3 me-auto"></a>
-                            <a target="_blank" @click="remove('chapter',chapter,headingIndex,chapterIndex)"
+                            <a @click="edit('chapter',chapter,headingIndex,chapterIndex)"
+                               class="row-icon btn-circle sm si-edit-3 me-auto"></a>
+                            <a @click="remove('chapter',chapter,headingIndex,chapterIndex)"
                                class="row-icon btn-circle sm si-trash-2"></a>
                         </div>
                         <div class="footer" :class="{'active' : currentChapterIndex === chapterIndex}">
@@ -233,8 +235,13 @@ export default {
         })
     },
     methods: {
-        showModal(el) {
-            this.$refs[el + '-modal'].show();
+        showModal(refName) {
+            this.$refs[refName + '-modal'].forceRender();
+            this.$refs[refName + '-modal'].show();
+        },
+        edit(refName, item, headingIndex, chapterIndex = null) {
+            this.$refs[refName + '-modal'].forceRender();
+            this.$refs[refName + '-modal'].assignEditFields(item, headingIndex, chapterIndex);
         },
         remove(type, item, headingIndex = null, chapterIndex = null, itemIndex = null) {
             let self = this;
@@ -257,7 +264,6 @@ export default {
                             case  'chapter':
                                 self.fields.headings[headingIndex].chapters.splice(chapterIndex, 1);
                         }
-
                     }, res => {
                         self.isLoading = false;
                         toast.error(res.response.data.message ?? 'خطایی رخ داده است');

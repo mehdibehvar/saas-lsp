@@ -13,7 +13,8 @@
                     <label>عنوان را وارد کنید</label>
                 </div>
                 <div class="editor-box">
-                    <QuillEditor theme="snow" v-model:content="fields.description" contentType="html"/>
+                    <QuillEditor v-if="showEditor" theme="snow" v-model:content="fields.description"
+                                 contentType="html"/>
                 </div>
             </div>
             <div class="footer">
@@ -32,15 +33,22 @@ export default {
         QuillEditor,
     },
     data() {
-        return {
-            fields: {
-                title: '',
-                description: '',
-                type: 1,
-            }
-        }
+        return this.initialState();
     },
     methods: {
+        initialState() {
+            return {
+                actionForm: 'create',
+                showEditor: false,
+                headingIndex: 0,
+                chapterIndex: 0,
+                fields: {
+                    title: '',
+                    description: null,
+                    type: 1,
+                }
+            }
+        },
         show() {
             let modal = $('#chapter-modal');
             if (modal.hasClass('show')) {
@@ -52,17 +60,40 @@ export default {
         store() {
             let self = this;
             let modal = $('#chapter-modal');
-            self.$parent.$data.isLoading = true;
+            let parentData = self.$parent.$data;
+            parentData.isLoading = true;
+            if (this.actionForm === 'edit') {
+                axios.put(`/api/v1/lms/product-item/${self.fields.id}/update`, {...this.fields}).then((res) => {
+                    let productItem = res.data.data.product_item;
+                    parentData.isLoading = false;
+                    parentData.fields.headings[self.headingIndex].chapters[self.chapterIndex].title = productItem.title;
+                    parentData.fields.headings[self.headingIndex].chapters[self.chapterIndex].description = productItem.description;
+                    modal.hide();
+                }, res => {
+                    parentData.isLoading = false;
+                    if (res.response.status === 422) {
+                        let messages = res.response.data.data;
+                        for (const index in messages) {
+                            toast.error(messages[index][0]);
+                        }
+                    } else {
+                        toast.error('خطایی رخ داده است');
+                    }
+                })
+                return;
+            }
+
+
             axios.post(`/api/v1/lms/product/${self.$parent.$props.productId}/chapter`, {...this.fields}).then(res => {
-                self.$parent.$data.isLoading = false;
-                let heading = self.$parent.$data.fields.headings.at(-1);
+                parentData.isLoading = false;
+                let heading = parentData.fields.headings.at(-1);
                 if (heading.chapters === undefined) {
                     heading.chapters = [];
                 }
                 heading.chapters.push(res.data.data.product_item);
                 modal.hide();
             }, res => {
-                self.$parent.$data.isLoading = false;
+                parentData.isLoading = false;
                 if (res.response.status === 422) {
                     let messages = res.response.data.data;
                     for (const index in messages) {
@@ -72,6 +103,18 @@ export default {
                     toast.error('خطایی رخ داده است');
                 }
             })
+        },
+        async forceRender() {
+            Object.assign(this.$data, this.initialState());
+            await this.$nextTick();
+            this.showEditor = true;
+        },
+        assignEditFields(fields, headingIndex, chapterIndex) {
+            this.show();
+            this.actionForm = 'edit';
+            Object.assign(this.$data.fields, fields);
+            this.headingIndex = headingIndex;
+            this.chapterIndex = chapterIndex;
         }
     }
 }
