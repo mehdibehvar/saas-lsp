@@ -14,6 +14,7 @@ const app = createApp({
         'v-candidate-form': defineAsyncComponent(() => import('@/app/default/module/survey/js/candidate/form.vue')),
         'v-career-path-form': defineAsyncComponent(() => import('@/app/default/module/lms/js/career-path/form.vue')),
         'v-survey-editor': defineAsyncComponent(() => import('@/app/default/module/survey/js/survey-editor/index.vue')),
+        'v-product-editor': defineAsyncComponent(() => import('@/app/default/module/lms/js/product/editor.vue')),
     },
 });
 app.use(Toast, {});

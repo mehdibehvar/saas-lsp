@@ -308,7 +308,6 @@ export default {
             }
         },
         removeProduct(type, item, index) {
-            console.log("hello");
             let self = this;
             this.$confirm.require({
                 message: 'آیا می خواهید این سوال را حذف کنید ؟',

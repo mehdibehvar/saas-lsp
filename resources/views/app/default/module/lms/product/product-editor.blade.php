@@ -1,14 +1,16 @@
 @extends('app.default.layout.base')
 @section('title', 'ادیتور دوره '.FAKER('course'))
 @section('content')
-    <div class="dash-content position-relative">
+    <div class="dash-content position-relative" id="app">
         <section class="md drawer-lg drawer-section no-header min-h-fit sticky-top">
             <div class="content padding-x">
                 <div class="list">
-                    <?php for($i=1;$i<=rand(3,25);$i++): ?>
+                    <?php for ($i = 1;
+                               $i <= rand(3, 25);
+                               $i++): ?>
                     <a href="#">
                         <i class="icon si-chart-bar-r"></i>
-                        <span class="truncate"><?=FAKER('lesson')?></span>
+                        <span class="truncate"><?= FAKER('lesson') ?></span>
                     </a>
                     <?php endfor; ?>
                 </div>
@@ -385,4 +387,5 @@
             cls: 'select-js w-100'
         });
     </script>
+    @include("AppScript::vitejs")
 @endsection
