@@ -61,6 +61,7 @@ services:
             - db
         ports:
             - "8081:80"
+            - "4433:443"
         environment:
             - PMA_ARBITRARY=1
             - PMA_HOST=${APP_NAME}_db
