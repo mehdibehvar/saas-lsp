@@ -26,6 +26,7 @@ services:
         tty: true
         ports:
             - "8080:80"
+            - "4433:443"
         volumes:
             - ./:/var/www
             - ./nginx/conf.d/:/etc/nginx/conf.d/
@@ -61,7 +62,6 @@ services:
             - db
         ports:
             - "8081:80"
-            - "4433:443"
         environment:
             - PMA_ARBITRARY=1
             - PMA_HOST=${APP_NAME}_db
