@@ -63,7 +63,7 @@
         </div>
         <div class="content">
             <draggable :list="fields.headings" item-key="id" filter=".ignore" handle=".handle" tag="div"
-                       :component-data="{ as: 'transition-group' }" group="headings">
+                       :component-data="{ as: 'transition-group' }" group="headings" @sort="sort($event,'headings')">
                 <template #item="{element:heading,index:headingIndex}">
                     <div>
                         <div class="d-flex m-3 align-items-center">
@@ -77,6 +77,7 @@
                                class="row-icon btn-circle sm si-trash-2"></a>
                         </div>
                         <draggable :list="heading.chapters" item-key="id" filter=".ignore" handle=".handle" tag="div"
+                                   @sort="sort($event,'chapters',headingIndex)"
                                    :component-data="{ as: 'transition-group' }" group="chapters">
                             <template #item="{element:chapter,index:chapterIndex}">
                                 <div @click="currentChapterIndex = chapter.id" class="list-row cu-pointer"
@@ -94,7 +95,9 @@
                                     <div class="footer" :class="{'active' : currentChapterIndex === chapter.id}">
                                         <div class="card-inline padding-0 table-responsive overflow-x-scroll">
                                             <table class="flex-align-item-center gap-0 item-padding">
-                                                <draggable :list="chapter.items" item-key="id" filter=".ignore"
+                                                <draggable @sort="sort($event,'items',headingIndex,chapterIndex)"
+                                                           :list="chapter.items"
+                                                           item-key="id" filter=".ignore"
                                                            handle=".handle"
                                                            tag="tbody"
                                                            group="items">
@@ -328,6 +331,35 @@ export default {
                 item.is_published = !item.is_published;
                 toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             })
+        },
+        sort(evt, type, headingIndex = null, chapterIndex = null) {
+            let fields = {};
+            if (type === 'headings') {
+                let ids = this.fields.headings.map(item => item.id);
+                fields.type = 'heading';
+                fields.items = ids;
+            } else if (type === 'chapters') {
+                let heading = this.fields.headings[headingIndex];
+                let ids = heading.chapters.map(item => item.id);
+                fields.type = 'chapter';
+                fields.items = ids;
+                fields.heading_id = heading.id;
+            } else if (type === 'items') {
+                let chapter = this.fields.headings[headingIndex].chapters[chapterIndex];
+                let heading = this.fields.headings[headingIndex];
+                let ids = chapter.items.map(item => item.id);
+                fields.type = 'items';
+                fields.items = ids;
+                fields.heading_id = heading.id;
+                fields.chapter_id = chapter.id;
+            }
+            console.log(fields);
+            /*axios.put(`/api/v1/lms/product/${this.$props.productId}/sort`, {...fields})
+                .then(res => {
+                    console.log(res.data);
+                }, res => {
+                    toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                });*/
         },
         storeItem(chapterId, headingIndex, chapterIndex) {
             let self = this;
