@@ -112,24 +112,18 @@
                                     </template>
                                     </tbody>
                                 </table>
-                                <form class="item-save-form input-group m-4 mt-0"
-                                      action="https://dev.7learn.com/app/product/items" method="post"
-                                      autocomplete="off">
-                                    <input type="hidden" name="course_id" value="60">
-                                    <input type="hidden" name="chapter_id" value="6967">
-                                    <select name="type" class="max-w-fit">
-                                        <option value="video" selected="">افزودن جلسه ویدیویی</option>
-                                        <option value="podcast">افزودن جلسه صوتی</option>
-                                        <option value="text">افزودن جلسه متنی</option>
-                                        <option value="kata">افزودن تمرین</option>
-                                        <option value="quiz">افزودن آزمون</option>
-                                        <option value="form">افزودن فرم (جمع آوری اطلاعات)</option>
-                                        <option value="webinar">افزودن وبینار</option>
+                                <div class="item-save-form input-group m-4 mt-0">
+                                    <select v-model="item.type" name="type" class="max-w-fit">
+                                        <option value="" disabled selected>نوع جلسه را انتخاب کنید</option>
+                                        <template v-for="(value,type,index) in fields.items_type">
+                                            <option :value="value">افزودن {{ type }}</option>
+                                        </template>
                                     </select>
-                                    <input type="text"
+                                    <input type="text" v-model="item.title"
                                            placeholder="یک عنوان گویا بین ۱۰ تا ۱۰۰ حرف برای جلسه بنویسید...">
-                                    <button type="submit" class="si-plus-r"></button>
-                                </form>
+                                    <button class="si-plus-r"
+                                            @click="storeItem(chapter.id,headingIndex,chapterIndex)"></button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -210,6 +204,10 @@ export default {
         return {
             isLoading: false,
             currentChapterIndex: null,
+            item: {
+                title: '',
+                type: '',
+            },
             fields: {
                 headings: [],
                 stats: {
@@ -221,6 +219,7 @@ export default {
                     webinars_count: 0,
                     videos_count: 0
                 },
+                items_type: [],
             }
         }
     },
@@ -277,7 +276,34 @@ export default {
                 },
             });
         },
-
+        storeItem(chapterId, headingIndex, chapterIndex) {
+            let self = this;
+            self.isLoading = true;
+            axios.post(`/api/v1/lms/product/${self.$props.productId}/item`, {
+                chapter_id: chapterId,
+                title: self.item.title,
+                type: self.item.type,
+            }).then(res => {
+                self.isLoading = false;
+                let currentChapter = self.fields.headings[headingIndex].chapters[chapterIndex];
+                if (currentChapter.items === undefined) {
+                    currentChapter.items = [];
+                }
+                currentChapter.items.push(res.data.data.product_item);
+                self.item.title = '';
+                self.item.type = '';
+            }, res => {
+                self.isLoading = false;
+                if (res.response.status === 422) {
+                    let messages = res.response.data.data;
+                    for (const index in messages) {
+                        toast.error(messages[index][0]);
+                    }
+                } else {
+                    toast.error('خطایی رخ داده است');
+                }
+            })
+        }
     }
 }
 </script>

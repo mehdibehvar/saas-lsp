@@ -83,6 +83,7 @@ class ProductEditorController extends Controller
                 'title' => $addItemValidator->get('title'),
                 'creator_id' => UserService::userId(),
                 'parent_id' => intval($chapter->id),
+                'is_demo' => false,
                 'order' => $nextItemOrder,
             ]);
         } else {
@@ -90,6 +91,7 @@ class ProductEditorController extends Controller
                 'type' => ProductItemType::from($addItemValidator->get('type')),
                 'title' => $addItemValidator->get('title'),
                 'creator_id' => UserService::userId(),
+                'is_demo' => false,
                 'parent_id' => intval($addItemValidator->get('chapter_id'))
             ]);
         }
@@ -100,7 +102,8 @@ class ProductEditorController extends Controller
         return JsonResponse::successfullyCreated('با موفقیت اضافه شد', [
             'title' => $productItem->title,
             'description' => $productItem->description,
-            'type' => $productItem->type->name
+            'type' => $productItem->type->name,
+            'product_item' => $productItem,
         ]);
     }
 
