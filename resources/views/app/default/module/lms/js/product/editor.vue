@@ -62,95 +62,105 @@
             </div>
         </div>
         <div class="content">
-            <template v-for="(heading,headingIndex) in fields.headings">
-                <div class="d-flex m-3 align-items-center">
-                    <i class="icon sm si-arrows-move-2-r"></i>
-                    <input @change="toggle(heading)" v-model="heading.is_published" type="checkbox"
-                           class="switch ms-2 ms-sm-4 me-sm-2">
-                    <span class="title lg font-weight-bold">{{ heading.title }}</span>
-                    <a @click="edit('heading',heading,headingIndex)"
-                       class="row-icon btn-circle sm si-edit-3 me-auto"></a>
-                    <a @click="remove('heading',heading,headingIndex)"
-                       class="row-icon btn-circle sm si-trash-2"></a>
-                </div>
-                <template v-for="(chapter,chapterIndex) in heading.chapters">
-                    <div @click="currentChapterIndex = chapter.id" class="list-row cu-pointer"
-                         :class="{'active' : currentChapterIndex === chapter.id}">
-                        <div class="content overflow-x-scroll">
-                            <i class="icon sm si-arrows-move-2-r"></i>
-                            <input @change="toggle(chapter)" v-model="chapter.is_published" type="checkbox"
+            <draggable :list="fields.headings" item-key="id" filter=".ignore" handle=".handle" tag="div"
+                       :component-data="{ as: 'transition-group' }" group="headings">
+                <template #item="{element:heading,index:headingIndex}">
+                    <div>
+                        <div class="d-flex m-3 align-items-center">
+                            <i class="icon sm si-arrows-move-2-r handle"></i>
+                            <input @change="toggle(item)" v-model="item.is_published" type="checkbox"
                                    class="switch ms-2 ms-sm-4 me-sm-2">
-                            <span class="title lg">{{ chapter.title }}</span>
-                            <a @click="edit('chapter',chapter,headingIndex,chapterIndex)"
+                            <span class="title lg font-weight-bold">{{ heading.title }}</span>
+                            <a @click="edit('heading',heading,headingIndex)"
                                class="row-icon btn-circle sm si-edit-3 me-auto"></a>
-                            <a @click="remove('chapter',chapter,headingIndex,chapterIndex)"
+                            <a @click="remove('heading',heading,headingIndex)"
                                class="row-icon btn-circle sm si-trash-2"></a>
                         </div>
-                        <div class="footer" :class="{'active' : currentChapterIndex === chapter.id}">
-                            <div class="card-inline padding-0 table-responsive overflow-x-scroll">
-                                <table class="flex-align-item-center gap-0 item-padding">
-                                    <tbody>
-                                    <template v-for="(item,itemIndex) in chapter.items">
-                                        <tr>
-                                            <td class="hover-action">
-                                                <i class="icon si-arrows-move-2-r text-secondary-70"></i>
-                                                <input @change="toggle(item)" v-model="item.is_published"
-                                                       type="checkbox" class="switch mx-sm-4 mx-3">
-                                                <!-- Start Schedule-->
-                                                <template v-if="item.published_at !== null">
-                                                    <i class="icon sm si-clock ms-sm-4 text-primary
+                        <draggable :list="heading.chapters" item-key="id" filter=".ignore" handle=".handle" tag="div"
+                                   :component-data="{ as: 'transition-group' }" group="chapters">
+                            <template #item="{element:chapter,index:chapterIndex}">
+                                <div @click="currentChapterIndex = chapter.id" class="list-row cu-pointer"
+                                     :class="{'active' : currentChapterIndex === chapter.id}">
+                                    <div class="content overflow-x-scroll">
+                                        <i class="icon sm si-arrows-move-2-r handle"></i>
+                                        <input @change="toggle(chapter)" v-model="chapter.is_published" type="checkbox"
+                                               class="switch ms-2 ms-sm-4 me-sm-2">
+                                        <span class="title lg">{{ chapter.title }}</span>
+                                        <a @click="edit('chapter',chapter,headingIndex,chapterIndex)"
+                                           class="row-icon btn-circle sm si-edit-3 me-auto"></a>
+                                        <a @click="remove('chapter',chapter,headingIndex,chapterIndex)"
+                                           class="row-icon btn-circle sm si-trash-2"></a>
+                                    </div>
+                                    <div class="footer" :class="{'active' : currentChapterIndex === chapter.id}">
+                                        <div class="card-inline padding-0 table-responsive overflow-x-scroll">
+                                            <table class="flex-align-item-center gap-0 item-padding">
+                                                <draggable :list="chapter.items" item-key="id" filter=".ignore"
+                                                           handle=".handle"
+                                                           tag="tbody"
+                                                           group="items">
+                                                    <template #item="{element:item,index:itemIndex}">
+                                                        <tr>
+                                                            <td class="hover-action">
+                                                                <i class="handle icon si-arrows-move-2-r text-secondary-70"></i>
+                                                                <input @change="toggle(item)"
+                                                                       v-model="item.is_published"
+                                                                       type="checkbox" class="switch mx-sm-4 mx-3">
+                                                                <template v-if="item.published_at !== null">
+                                                                    <i class="icon sm si-clock ms-sm-4 text-primary
                                                      text-secondary-70 cu-not-allowed"
-                                                       :title="'منتشر شده در '+item.published_at"></i>
-                                                </template>
-                                                <template v-else>
-                                                    <date-picker
-                                                        v-model="item.scheduled_for"
-                                                        format="YYYY-MM-DD HH:mm:00"
-                                                        display-format="jYYYY-jMM-jDD HH:mm"
-                                                        :custom-input="'.custom-input'+item.id"
-                                                        @change="scheduledItem(item)"
-                                                        type="datetime"
-                                                    />
-                                                    <i class="icon sm si-clock ms-sm-4 text-primary"
-                                                       :class="['custom-input'+item.id]"></i>
-                                                </template>
-                                                <!-- End Schedule-->
-                                                <i class="icon sm si-play me-4 ms-2 text-secondary-70"></i>
-                                                <span class="fw-600">{{ item.title }}</span>
-                                                <a @click="showModalAttachment(item)"
-                                                   class="btn sm ms-3 ha-show me-auto">
-                                                    <i class="si-export-r"></i>
-                                                    <span class="d-none d-lg-inline-flex">آپلود</span>
-                                                </a>
-                                                <a @click="edit('item',item,headingIndex,chapterIndex,itemIndex)"
-                                                   class="ha-show btn-circle xs si-edit-3 text-warning"></a>
-                                                <a @click="remove('item',item,headingIndex,chapterIndex,itemIndex)"
-                                                   class="ha-show btn-circle xs si-trash-2 text-danger"></a>
-                                                <span class="badge-success sm ha-d-none me-2 me-lg-0">
+                                                                       :title="'منتشر شده در '+item.published_at"></i>
+                                                                </template>
+                                                                <template v-else>
+                                                                    <date-picker
+                                                                        v-model="item.scheduled_for"
+                                                                        format="YYYY-MM-DD HH:mm:00"
+                                                                        display-format="jYYYY-jMM-jDD HH:mm"
+                                                                        :custom-input="'.custom-input'+item.id"
+                                                                        @change="scheduledItem(item)"
+                                                                        type="datetime"
+                                                                    />
+                                                                    <i class="icon sm si-clock ms-sm-4 text-primary"
+                                                                       :class="['custom-input'+item.id]"></i>
+                                                                </template>
+                                                                <i class="icon sm si-play me-4 ms-2 text-secondary-70"></i>
+                                                                <span class="fw-600">{{ item.title }}</span>
+                                                                <a @click="showModalAttachment(item)"
+                                                                   class="btn sm ms-3 ha-show me-auto">
+                                                                    <i class="si-export-r"></i>
+                                                                    <span class="d-none d-lg-inline-flex">آپلود</span>
+                                                                </a>
+                                                                <a @click="edit('item',item,headingIndex,chapterIndex,itemIndex)"
+                                                                   class="ha-show btn-circle xs si-edit-3 text-warning"></a>
+                                                                <a @click="remove('item',item,headingIndex,chapterIndex,itemIndex)"
+                                                                   class="ha-show btn-circle xs si-trash-2 text-danger"></a>
+                                                                <span class="badge-success sm ha-d-none me-2 me-lg-0">
                                             25 <i class="si-play-circle"></i>
                                         </span>
-                                            </td>
-                                        </tr>
-                                    </template>
-                                    </tbody>
-                                </table>
-                                <div class="item-save-form input-group m-4 mt-0">
-                                    <select v-model="item.type" name="type" class="max-w-fit">
-                                        <option value="" disabled selected>نوع جلسه را انتخاب کنید</option>
-                                        <template v-for="(value,type,index) in fields.items_type">
-                                            <option :value="value">افزودن {{ type }}</option>
-                                        </template>
-                                    </select>
-                                    <input type="text" v-model="item.title"
-                                           placeholder="یک عنوان گویا بین ۱۰ تا ۱۰۰ حرف برای جلسه بنویسید...">
-                                    <button class="si-plus-r"
-                                            @click="storeItem(chapter.id,headingIndex,chapterIndex)"></button>
+                                                            </td>
+                                                        </tr>
+                                                    </template>
+                                                </draggable>
+                                            </table>
+                                            <div class="item-save-form input-group m-4 mt-0">
+                                                <select v-model="item.type" name="type" class="max-w-fit">
+                                                    <option value="" disabled selected>نوع جلسه را انتخاب کنید</option>
+                                                    <template v-for="(value,type,index) in fields.items_type">
+                                                        <option :value="value">افزودن {{ type }}</option>
+                                                    </template>
+                                                </select>
+                                                <input type="text" v-model="item.title"
+                                                       placeholder="یک عنوان گویا بین ۱۰ تا ۱۰۰ حرف برای جلسه بنویسید...">
+                                                <button class="si-plus-r"
+                                                        @click="storeItem(chapter.id,headingIndex,chapterIndex)"></button>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
+                            </template>
+                        </draggable>
                     </div>
                 </template>
-            </template>
+            </draggable>
             <div class="container">
                 <div class="row mt-4 px-0 px-md-4">
                     <div class="col-xxl-3 col-xl-4 col-lg-6 col-sm-4 col-6 me-auto">
@@ -212,6 +222,7 @@ import attachmentModal from "./components/editor/attachment-modal.vue";
 import itemModal from "./components/editor/item-modal.vue";
 import DatePicker from 'vue3-persian-datetime-picker'
 import ConfirmDialog from 'primevue/confirmdialog';
+import draggable from 'vuedraggable'
 
 
 export default {
@@ -222,6 +233,7 @@ export default {
         'cp-attachment-modal': attachmentModal,
         'cp-item-modal': itemModal,
         DatePicker,
+        draggable,
         ConfirmDialog,
     },
     props: {
@@ -247,7 +259,7 @@ export default {
                     videos_count: 0
                 },
                 items_type: [],
-                upload_types : [],
+                upload_types: [],
                 min_date: null,
             }
         }
@@ -374,7 +386,12 @@ export default {
 span.p-confirm-dialog-message {
     margin-right: 1rem !important;
 }
+
 .p-dialog-mask.p-component-overlay.p-component-overlay-enter {
     z-index: 100000000000 !important;
+}
+
+.handle {
+    cursor: move !important;
 }
 </style>

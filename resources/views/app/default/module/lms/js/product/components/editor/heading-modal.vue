@@ -65,7 +65,7 @@ export default {
                 axios.put(`/api/v1/lms/product-item/${self.fields.id}/update`, {...this.fields}).then((res) => {
                     let productItem = res.data.data.product_item;
                     parentData.isLoading = false;
-                    parentData.fields.headings[self.headingIndex] = productItem;
+                    parentData.fields.headings[self.headingIndex].title = productItem.title;
                     modal.hide();
                 }, res => {
                     parentData.isLoading = false;
