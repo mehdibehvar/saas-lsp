@@ -6,6 +6,7 @@ use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
+use App\Modules\LMS\Assessment\Enums\CertificationAssessmentSteps;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -28,6 +29,7 @@ class ProductEditorController extends Controller
         $allItems['items_type'] = ProductItemType::casesWithName();
         $allItems['assessment'] = $assessment;
         $allItems['upload_types'] = AttachmentType::caseWithPersianName();
+        $allItems['assessment_types'] = CertificationAssessmentSteps::casesWithName();
 
         return JsonResponse::success('', $allItems);
     }

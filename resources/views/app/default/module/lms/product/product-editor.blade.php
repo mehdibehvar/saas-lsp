@@ -7,9 +7,6 @@
         ></v-product-editor>
     </div>
 @endsection
-@section('modals')
-    @relativeInclude('partials._product-editor-modal-kata')
-@endsection
 @section('footer')
     @include('AppScript::magic-suggest')
     @include('AppScript::quill-editor-multiple')

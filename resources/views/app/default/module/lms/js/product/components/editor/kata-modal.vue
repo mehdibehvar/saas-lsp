@@ -1,0 +1,102 @@
+<template>
+    <div class="modal" id="kata-modal">
+        <div class="card">
+            <div class="header">
+                <i class="icon si-plus-square"></i>
+                آزمون پایانی
+                <i class="close si-cross-r"></i>
+            </div>
+            <div>
+                <div class="input">
+                    <input type="text" v-model="fields.title" name="title">
+                    <label>عنوان را وارد کنید</label>
+                </div>
+                <div class="input-group">
+                    <label>آیتم های آزمون</label>
+                    <MultiSelect v-model="fields.certification_items" :options="assessment_types" optionLabel="label"
+                                 optionValue="id" class="w-full md:w-20rem"/>
+                </div>
+                <div class="editor-box">
+                    <QuillEditor v-if="showEditor" theme="snow" v-model:content="fields.description"
+                                 contentType="html"/>
+                </div>
+            </div>
+            <div class="footer">
+                <button @click="save()" class="btn-primary px-5 me-auto">افزودن</button>
+            </div>
+        </div>
+    </div>
+
+</template>
+
+<script>
+import {QuillEditor} from '@vueup/vue-quill'
+import '@vueup/vue-quill/dist/vue-quill.snow.css';
+import MultiSelect from 'primevue/multiselect';
+
+export default {
+    components: {
+        QuillEditor,
+        MultiSelect,
+    },
+    data() {
+        return this.initialState();
+    },
+    methods: {
+        initialState() {
+            return {
+                actionForm: 'create',
+                showEditor: false,
+                assessment_types: [],
+                fields: {
+                    title: '',
+                    description: '',
+                    certification_items: [],
+                    type: 11,
+                }
+            }
+        },
+        show() {
+            let modal = $('#kata-modal');
+            if (modal.hasClass('show')) {
+                modal.removeClass('show');
+            }
+            modal.addClass('show');
+            modal.show();
+        },
+        save() {
+            let self = this;
+            let modal = $('#kata-modal');
+            let parentData = self.$parent.$data;
+            parentData.isLoading = true;
+            axios.post(`/api/v1/lms/product/${self.$parent.$props.productId}/assessment`, {...this.fields}).then(res => {
+                parentData.isLoading = false;
+                toast.success(res.data.message);
+                modal.hide();
+            }, res => {
+                parentData.isLoading = false;
+                if (res.response.status === 422) {
+                    let messages = res.response.data.data;
+                    for (const index in messages) {
+                        toast.error(messages[index][0]);
+                    }
+                } else {
+                    toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                }
+            })
+        },
+        async forceRender() {
+            Object.assign(this.$data, this.initialState());
+            await this.$nextTick();
+            this.showEditor = true;
+            this.assessment_types = this.$parent.$data.fields.assessment_types;
+        },
+    }
+}
+</script>
+
+<style>
+.p-multiselect-panel.p-component {
+    z-index: 10000000000000 !important;
+}
+</style>

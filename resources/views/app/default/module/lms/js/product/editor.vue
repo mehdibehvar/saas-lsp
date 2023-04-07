@@ -179,10 +179,11 @@
                         </a>
                     </div>
                     <div class="col-xxl-3 col-xl-4  col-lg-12 col-sm-4">
-                        <a href="add.php" class="btn-secondary w-100">
+                        <button @click="showModal('kata')"
+                                class="btn-secondary w-100">
                             <i class="si-tv-r icon"></i>
                             افزودن آزمون پایانی
-                        </a>
+                        </button>
                     </div>
                     <div class="col-12 d-flex align-items-center mt-md-4">
                         <form class="card" style="background: var(--primary-5)"
@@ -214,6 +215,7 @@
     <cp-chapter-modal ref="chapter-modal"/>
     <cp-attachment-modal ref="attachment-modal"/>
     <cp-item-modal ref="item-modal"/>
+    <cp-kata-modal ref="kata-modal"/>
 </template>
 
 <script>
@@ -222,6 +224,7 @@ import 'vue-loading-overlay/dist/vue-loading.css';
 import headingModal from "./components/editor/heading-modal.vue";
 import chapterModal from "./components/editor/chapter-modal.vue";
 import attachmentModal from "./components/editor/attachment-modal.vue";
+import kataModal from "./components/editor/kata-modal.vue";
 import itemModal from "./components/editor/item-modal.vue";
 import DatePicker from 'vue3-persian-datetime-picker'
 import ConfirmDialog from 'primevue/confirmdialog';
@@ -235,6 +238,7 @@ export default {
         'cp-chapter-modal': chapterModal,
         'cp-attachment-modal': attachmentModal,
         'cp-item-modal': itemModal,
+        'cp-kata-modal': kataModal,
         DatePicker,
         draggable,
         ConfirmDialog,
@@ -263,7 +267,10 @@ export default {
                 },
                 items_type: [],
                 upload_types: [],
-                min_date: null,
+                assessment_types: [],
+                assessment: {
+                    final_assessment_exists: 0
+                },
             }
         }
     },
