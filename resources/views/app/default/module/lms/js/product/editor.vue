@@ -97,7 +97,7 @@
                                                    title="منتشر شده در ۰۱ مرداد ۱۴۰۱"></i>
                                                 <i class="icon sm si-play me-4 ms-2 text-secondary-70"></i>
                                                 <span class="fw-600">{{ item.title }}</span>
-                                                <a href="" class="btn sm ms-3 ha-show me-auto">
+                                                <a @click="showModal('attachment')" class="btn sm ms-3 ha-show me-auto">
                                                     <i class="si-export-r"></i>
                                                     <span class="d-none d-lg-inline-flex">آپلود</span>
                                                 </a>
@@ -183,6 +183,7 @@
     </section>
     <cp-heading-modal ref="heading-modal"/>
     <cp-chapter-modal ref="chapter-modal"/>
+    <cp-attachment-modal ref="attachment-modal"/>
 </template>
 
 <script>
@@ -190,6 +191,7 @@ import Loading from 'vue-loading-overlay';
 import 'vue-loading-overlay/dist/vue-loading.css';
 import headingModal from "./components/editor/heading-modal.vue";
 import chapterModal from "./components/editor/chapter-modal.vue";
+import attachmentModal from "./components/editor/attachment-modal.vue";
 import ConfirmDialog from 'primevue/confirmdialog';
 
 
@@ -198,6 +200,7 @@ export default {
         'v-loading': Loading,
         'cp-heading-modal': headingModal,
         'cp-chapter-modal': chapterModal,
+        'cp-attachment-modal': attachmentModal,
         ConfirmDialog,
     },
     props: {
