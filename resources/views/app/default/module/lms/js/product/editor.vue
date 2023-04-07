@@ -65,7 +65,8 @@
             <template v-for="(heading,headingIndex) in fields.headings">
                 <div class="d-flex m-3 align-items-center">
                     <i class="icon sm si-arrows-move-2-r"></i>
-                    <input type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
+                    <input @change="toggle(heading)" v-model="heading.is_published" type="checkbox"
+                           class="switch ms-2 ms-sm-4 me-sm-2">
                     <span class="title lg font-weight-bold">{{ heading.title }}</span>
                     <a @click="edit('heading',heading,headingIndex)"
                        class="row-icon btn-circle sm si-edit-3 me-auto"></a>
@@ -77,7 +78,7 @@
                          :class="{'active' : currentChapterIndex === chapter.id}">
                         <div class="content overflow-x-scroll">
                             <i class="icon sm si-arrows-move-2-r"></i>
-                            <input type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
+                            <input @change="toggle(chapter)" v-model="chapter.is_published" type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
                             <span class="title lg">{{ chapter.title }}</span>
                             <a @click="edit('chapter',chapter,headingIndex,chapterIndex)"
                                class="row-icon btn-circle sm si-edit-3 me-auto"></a>
@@ -92,7 +93,7 @@
                                         <tr>
                                             <td class="hover-action">
                                                 <i class="icon si-arrows-move-2-r text-secondary-70"></i>
-                                                <input type="checkbox" class="switch mx-sm-4 mx-3">
+                                                <input @change="toggle(item)" v-model="item.is_published" type="checkbox" class="switch mx-sm-4 mx-3">
                                                 <!-- Start Schedule-->
                                                 <template v-if="item.published_at !== null">
                                                     <i class="icon sm si-clock ms-sm-4 text-primary
@@ -300,6 +301,15 @@ export default {
                     });
                 },
             });
+        },
+        toggle(item) {
+            let self = this;
+            axios.put(`/api/v1/lms/product-item/${item.id}/toggle`).then(res => {
+
+            }, res => {
+                item.is_published = !item.is_published;
+                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+            })
         },
         storeItem(chapterId, headingIndex, chapterIndex) {
             let self = this;

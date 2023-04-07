@@ -61,6 +61,9 @@ class ProductItem extends Model
     protected $casts = [
         'type' => ProductItemType::class,
     ];
+    protected $appends = [
+        'is_published'
+    ];
     protected $guarded = [];
 
     protected static function newFactory()
