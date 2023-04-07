@@ -93,11 +93,29 @@
                                             <td class="hover-action">
                                                 <i class="icon si-arrows-move-2-r text-secondary-70"></i>
                                                 <input type="checkbox" class="switch mx-sm-4 mx-3">
-                                                <i class="icon sm si-clock ms-sm-4 text-secondary-70"
-                                                   title="منتشر شده در ۰۱ مرداد ۱۴۰۱"></i>
+                                                <!-- Start Schedule-->
+                                                <template v-if="item.published_at !== null">
+                                                    <i class="icon sm si-clock ms-sm-4 text-primary
+                                                     text-secondary-70 cu-not-allowed"
+                                                       :title="'منتشر شده در '+item.published_at"></i>
+                                                </template>
+                                                <template v-else>
+                                                    <date-picker
+                                                        v-model="item.scheduled_for"
+                                                        format="YYYY-MM-DD HH:mm:00"
+                                                        display-format="jYYYY-jMM-jDD HH:mm"
+                                                        :custom-input="'.custom-input'+item.id"
+                                                        @change="scheduledItem(item)"
+                                                        type="datetime"
+                                                    />
+                                                    <i class="icon sm si-clock ms-sm-4 text-primary"
+                                                       :class="['custom-input'+item.id]"></i>
+                                                </template>
+                                                <!-- End Schedule-->
                                                 <i class="icon sm si-play me-4 ms-2 text-secondary-70"></i>
                                                 <span class="fw-600">{{ item.title }}</span>
-                                                <a @click="showModal('attachment')" class="btn sm ms-3 ha-show me-auto">
+                                                <a @click="showModal('attachment')"
+                                                   class="btn sm ms-3 ha-show me-auto">
                                                     <i class="si-export-r"></i>
                                                     <span class="d-none d-lg-inline-flex">آپلود</span>
                                                 </a>
@@ -189,6 +207,7 @@ import headingModal from "./components/editor/heading-modal.vue";
 import chapterModal from "./components/editor/chapter-modal.vue";
 import attachmentModal from "./components/editor/attachment-modal.vue";
 import itemModal from "./components/editor/item-modal.vue";
+import DatePicker from 'vue3-persian-datetime-picker'
 import ConfirmDialog from 'primevue/confirmdialog';
 
 
@@ -199,10 +218,11 @@ export default {
         'cp-chapter-modal': chapterModal,
         'cp-attachment-modal': attachmentModal,
         'cp-item-modal': itemModal,
+        DatePicker,
         ConfirmDialog,
     },
     props: {
-        productId: Number
+        productId: Number,
     },
     data() {
         return {
@@ -224,6 +244,7 @@ export default {
                     videos_count: 0
                 },
                 items_type: [],
+                min_date: null,
             }
         }
     },
@@ -307,6 +328,18 @@ export default {
                     toast.error('خطایی رخ داده است');
                 }
             })
+        },
+        scheduledItem(item) {
+            let self = this;
+            self.isLoading = true;
+            axios.put(`/api/v1/lms/product-item/${item.id}/schedule`, {
+                schedule_date: item.scheduled_for
+            }).then(res => {
+                toast.success(res.data.message);
+            }, res => {
+                self.isLoading = false;
+                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+            })
         }
     }
 }
@@ -315,6 +348,10 @@ export default {
 <style>
 .cu-pointer {
     cursor: pointer;
+}
+
+.cu-not-allowed {
+    cursor: not-allowed;
 }
 
 span.p-confirm-dialog-message {
