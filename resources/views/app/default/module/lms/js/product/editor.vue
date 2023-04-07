@@ -101,9 +101,8 @@
                                                     <i class="si-export-r"></i>
                                                     <span class="d-none d-lg-inline-flex">آپلود</span>
                                                 </a>
-                                                <a target="_blank" href="add.php"
-                                                   class="ha-show btn-circle xs si-edit-3 text-warning"></a>
-                                                <a target="_blank" href=""
+                                                <a class="ha-show btn-circle xs si-edit-3 text-warning"></a>
+                                                <a @click="remove('item',item,headingIndex,chapterIndex,itemIndex)"
                                                    class="ha-show btn-circle xs si-trash-2 text-danger"></a>
                                                 <span class="badge-success sm ha-d-none me-2 me-lg-0">
                                             25 <i class="si-play-circle"></i>
@@ -263,6 +262,10 @@ export default {
                                 break;
                             case  'chapter':
                                 self.fields.headings[headingIndex].chapters.splice(chapterIndex, 1);
+                                break;
+                            case 'item':
+                                self.fields.headings[headingIndex].chapters[chapterIndex].items.splice(itemIndex, 1);
+                                break;
                         }
                     }, res => {
                         self.isLoading = false;

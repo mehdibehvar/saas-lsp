@@ -156,6 +156,7 @@ class ProductEditorController extends Controller
             'order' => $orderValue,
             'creator_id' => UserService::userId(),
             'description' => $addChapterValidator->get('description'),
+            'is_demo' => false,
             'is_wrapper' => 1,
         ];
 
