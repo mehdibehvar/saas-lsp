@@ -101,7 +101,8 @@
                                                     <i class="si-export-r"></i>
                                                     <span class="d-none d-lg-inline-flex">آپلود</span>
                                                 </a>
-                                                <a class="ha-show btn-circle xs si-edit-3 text-warning"></a>
+                                                <a @click="edit('item',item,headingIndex,chapterIndex,itemIndex)"
+                                                   class="ha-show btn-circle xs si-edit-3 text-warning"></a>
                                                 <a @click="remove('item',item,headingIndex,chapterIndex,itemIndex)"
                                                    class="ha-show btn-circle xs si-trash-2 text-danger"></a>
                                                 <span class="badge-success sm ha-d-none me-2 me-lg-0">
@@ -178,6 +179,7 @@
     <cp-heading-modal ref="heading-modal"/>
     <cp-chapter-modal ref="chapter-modal"/>
     <cp-attachment-modal ref="attachment-modal"/>
+    <cp-item-modal ref="item-modal"/>
 </template>
 
 <script>
@@ -186,6 +188,7 @@ import 'vue-loading-overlay/dist/vue-loading.css';
 import headingModal from "./components/editor/heading-modal.vue";
 import chapterModal from "./components/editor/chapter-modal.vue";
 import attachmentModal from "./components/editor/attachment-modal.vue";
+import itemModal from "./components/editor/item-modal.vue";
 import ConfirmDialog from 'primevue/confirmdialog';
 
 
@@ -195,6 +198,7 @@ export default {
         'cp-heading-modal': headingModal,
         'cp-chapter-modal': chapterModal,
         'cp-attachment-modal': attachmentModal,
+        'cp-item-modal': itemModal,
         ConfirmDialog,
     },
     props: {
@@ -240,9 +244,9 @@ export default {
             this.$refs[refName + '-modal'].forceRender();
             this.$refs[refName + '-modal'].show();
         },
-        edit(refName, item, headingIndex, chapterIndex = null) {
+        edit(refName, item, headingIndex, chapterIndex = null, itemIndex = null) {
             this.$refs[refName + '-modal'].forceRender();
-            this.$refs[refName + '-modal'].assignEditFields(item, headingIndex, chapterIndex);
+            this.$refs[refName + '-modal'].assignEditFields(item, headingIndex, chapterIndex, itemIndex);
         },
         remove(type, item, headingIndex = null, chapterIndex = null, itemIndex = null) {
             let self = this;
