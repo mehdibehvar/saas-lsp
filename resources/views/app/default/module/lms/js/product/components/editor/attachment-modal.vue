@@ -5,35 +5,26 @@
                 <i class="icon si-paperclip-r"></i>
                 <span class="truncate">
                 پیوست ها:
-            <span class="text-secondary">ویدیوی وبینار</span>
+            <span class="text-secondary">{{ fields.title }}</span>
             </span>
                 <i class="close si-cross-r"></i>
             </div>
             <div>
                 <div class="row">
                     <div class="col-12">
-                        <label class="ms-3" onclick="$('#ati').val('ویدیوی وبینار')">
-                            <input type="radio" name="file_type" value="main_video" checked="">
-                            ویدیو اصلی
-                        </label>
-                        <label class="ms-3" onclick="$('#ati').val('')">
-                            <input type="radio" name="file_type" value="voice">
-                            فایل صوتی
-                        </label>
-                        <label class="ms-3" onclick="$('#ati').val('')">
-                            <input type="radio" name="file_type" value="attachment">
-                            پیوست
-                        </label>
-                        <label class="ms-3" onclick="$('#ati').val('پاسخ تمرین: ویدیوی وبینار')">
-                            <input type="radio" name="file_type" value="answer">
-                            پاسخ تمرین
-                        </label>
+                        <template v-for="(upload_type,key,index) in this.$parent.$data.fields.upload_types">
+                            <label class="ms-3" onclick="$('#ati').val('')">
+                                <input type="radio" name="file_type" :value="upload_type" v-model="attachment.type">
+                                {{ key}}
+                            </label>
+                        </template>
+
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6 col-sm-4">
                         <div class="input">
-                            <input type="text" name="title" id="ati" value="ویدیوی وبینار" autocomplete="off">
+                            <input type="text" name="title" id="ati" v-model="attachment.title" autocomplete="off">
                             <label>عنوان پیوست</label>
                         </div>
                     </div>
@@ -44,9 +35,15 @@
                         </label>
                     </div>
                     <div class="col-md-3 col-sm-4 col-6">
-                        <button class="btn-success w-100" id="upload-attachment-file">
+                        <button @click="upload()" class="btn-success w-100" id="upload-attachment-file">
                             <i class="si-export-r"></i> شروع آپلود
                         </button>
+                    </div>
+                    <div class="col-md-12" v-if="uploadPercent>0">
+                        <div class="progress me-auto w-100">
+                            <div class="progress-bar" style="--bg:var(--primary)"
+                                 :style="{width:uploadPercent + '%'}"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -54,26 +51,19 @@
                 <span class="px-4">فایل های الصاق شده:</span>
                 <table class="flex-align-item-center sm">
                     <tbody>
-                    <tr class="text-secondary-70">
-                        <td>
-                            <i class="icon sm si-video-camera-r d-none d-md-inline"></i>
-                            <span>آزمون سطح متوسط</span>
-                            <div class="progress me-auto w-40">
-                                <div class="progress-bar" style="--bg:var(--danger);width: 25%"></div>
-                            </div>
-                            <i class="btn-circle sm si-trash-2"></i>
-                        </td>
-                    </tr>
-                    <tr class="text-secondary-70">
-                        <td>
-                            <i class="icon sm si-video-camera-r d-none d-md-inline"></i>
-                            <span>آزمون سطح متوسط</span>
-                            <div class="progress me-auto w-40">
-                                <div class="progress-bar" style="--bg:var(--primary);width: 74%"></div>
-                            </div>
-                            <i class="btn-circle sm si-trash-2"></i>
-                        </td>
-                    </tr>
+                    <template v-for="(attach,index) in attachments">
+                        <tr class="text-secondary-70">
+                            <td class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center">
+                                    <i class="icon sm si-video-camera-r"></i>
+                                    <span style="margin-right:10px;">{{ attach.title }}</span>
+                                </div>
+                                <div>
+                                    <i @click="removeAttachment(attach,index)" class="btn-circle sm si-trash-2"></i>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
                     </tbody>
                 </table>
             </div>
@@ -88,7 +78,19 @@ export default {
     },
     methods: {
         initialState() {
-            return {}
+            return {
+                productItemId: null,
+                uploadPercent: 0,
+                attachment: {
+                    title: '',
+                    type: 1,
+                },
+                attachments: [],
+                fields: {
+                    id: 0,
+                    title: '',
+                }
+            }
         },
         show() {
             let modal = $('#attachment-modal');
@@ -98,9 +100,91 @@ export default {
             modal.addClass('show');
             modal.show();
         },
+        upload() {
+            const onUploadProgress = (progressEvent) => {
+                const {loaded, total} = progressEvent;
+                let percent = Math.floor((loaded * 100) / total);
+                if (percent <= 100) {
+                    console.log(`${loaded} bytes of ${total} bytes. ${percent}%`);
+                    this.uploadPercent = percent;
+                }
+            };
+            let self = this;
+            if (self.attachment.title.length === 0) {
+                toast.error("لطفا عنوان پیوست را وارد کنید");
+                return false;
+            }
+            const file = document.getElementById("file-input").files[0];
+            const formData = new FormData();
+            formData.append("file", file);
+            formData.append("title", self.attachment.title);
+            formData.append("type", self.attachment.type);
+            axios.post(`/api/v1/lms/product-item/${self.fields.id}/attachments`, formData, {
+                headers: {
+                    "Content-Type": "multipart/form-data",
+                },
+                onUploadProgress,
+            }).then(res => {
+                self.uploadPercent = 0;
+                toast.success(res.data.message);
+                self.attachment.title = "";
+                file.value = null;
+                self.attachments.push(res.data.data.attachment);
+            }, res => {
+                self.uploadPercent = 0;
+                if (res.response.status === 422) {
+                    let messages = res.response.data.data;
+                    for (const index in messages) {
+                        toast.error(messages[index][0]);
+                    }
+                } else {
+                    toast.error('خطایی رخ داده است');
+                }
+            });
+        },
         async forceRender() {
             Object.assign(this.$data, this.initialState());
         },
+        assignEditFields(fields) {
+            this.show();
+            Object.assign(this.$data.fields, fields);
+            this.getAttachments();
+        },
+        getAttachments() {
+            let self = this;
+            let parentData = self.$parent.$data;
+            parentData.isLoading = true;
+            axios.get(`/api/v1/lms/product-item/${self.fields.id}/attachments`).then((res) => {
+                parentData.isLoading = false;
+                self.attachments = res.data.data;
+            }, res => {
+                parentData.isLoading = false;
+                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+            })
+        },
+        removeAttachment(attachment, index) {
+            let self = this;
+            this.$confirm.require({
+                message: 'آیا می خواهید حذف کنید ؟',
+                header: 'حدف',
+                icon: 'pi pi-exclamation-triangle',
+                accept: () => {
+                    let parentData = self.$parent.$data;
+                    parentData.isLoading = true;
+                    axios.delete(`/api/v1/lms/product-item/${self.fields.id}/attachments`, {
+                        data: {
+                            attachment_id: attachment.id
+                        }
+                    }).then((res) => {
+                        parentData.isLoading = false;
+                        self.attachments.splice(index, 1);
+                    }, res => {
+                        parentData.isLoading = false;
+                        toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                    })
+                },
+            });
+        }
     }
 }
 </script>

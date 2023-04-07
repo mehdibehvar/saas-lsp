@@ -29,4 +29,14 @@ enum AttachmentType: int
             'Answer' => self::ANSWER,
         ];
     }
+
+    public static function caseWithPersianName(): array
+    {
+        return [
+            'ویدیو اصلی' => self::MAIN_VIDEO,
+            'فایل صوتی' => self::VOICE,
+            'پیوست' => self::ATTACHMENT,
+            'پاسخ تمرین' => self::ANSWER,
+        ];
+    }
 }

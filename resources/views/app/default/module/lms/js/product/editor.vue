@@ -78,7 +78,8 @@
                          :class="{'active' : currentChapterIndex === chapter.id}">
                         <div class="content overflow-x-scroll">
                             <i class="icon sm si-arrows-move-2-r"></i>
-                            <input @change="toggle(chapter)" v-model="chapter.is_published" type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
+                            <input @change="toggle(chapter)" v-model="chapter.is_published" type="checkbox"
+                                   class="switch ms-2 ms-sm-4 me-sm-2">
                             <span class="title lg">{{ chapter.title }}</span>
                             <a @click="edit('chapter',chapter,headingIndex,chapterIndex)"
                                class="row-icon btn-circle sm si-edit-3 me-auto"></a>
@@ -93,7 +94,8 @@
                                         <tr>
                                             <td class="hover-action">
                                                 <i class="icon si-arrows-move-2-r text-secondary-70"></i>
-                                                <input @change="toggle(item)" v-model="item.is_published" type="checkbox" class="switch mx-sm-4 mx-3">
+                                                <input @change="toggle(item)" v-model="item.is_published"
+                                                       type="checkbox" class="switch mx-sm-4 mx-3">
                                                 <!-- Start Schedule-->
                                                 <template v-if="item.published_at !== null">
                                                     <i class="icon sm si-clock ms-sm-4 text-primary
@@ -115,7 +117,7 @@
                                                 <!-- End Schedule-->
                                                 <i class="icon sm si-play me-4 ms-2 text-secondary-70"></i>
                                                 <span class="fw-600">{{ item.title }}</span>
-                                                <a @click="showModal('attachment')"
+                                                <a @click="showModalAttachment(item)"
                                                    class="btn sm ms-3 ha-show me-auto">
                                                     <i class="si-export-r"></i>
                                                     <span class="d-none d-lg-inline-flex">آپلود</span>
@@ -245,6 +247,7 @@ export default {
                     videos_count: 0
                 },
                 items_type: [],
+                upload_types : [],
                 min_date: null,
             }
         }
@@ -265,6 +268,10 @@ export default {
         showModal(refName) {
             this.$refs[refName + '-modal'].forceRender();
             this.$refs[refName + '-modal'].show();
+        },
+        showModalAttachment(item) {
+            this.$refs['attachment-modal'].forceRender();
+            this.$refs['attachment-modal'].assignEditFields(item);
         },
         edit(refName, item, headingIndex, chapterIndex = null, itemIndex = null) {
             this.$refs[refName + '-modal'].forceRender();
@@ -305,7 +312,6 @@ export default {
         toggle(item) {
             let self = this;
             axios.put(`/api/v1/lms/product-item/${item.id}/toggle`).then(res => {
-
             }, res => {
                 item.is_published = !item.is_published;
                 toast.error(res.response.data.message ?? 'خطایی رخ داده است');
@@ -345,6 +351,7 @@ export default {
             axios.put(`/api/v1/lms/product-item/${item.id}/schedule`, {
                 schedule_date: item.scheduled_for
             }).then(res => {
+                self.isLoading = false;
                 toast.success(res.data.message);
             }, res => {
                 self.isLoading = false;
@@ -366,5 +373,8 @@ export default {
 
 span.p-confirm-dialog-message {
     margin-right: 1rem !important;
+}
+.p-dialog-mask.p-component-overlay.p-component-overlay-enter {
+    z-index: 100000000000 !important;
 }
 </style>

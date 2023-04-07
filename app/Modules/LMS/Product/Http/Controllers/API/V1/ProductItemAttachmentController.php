@@ -104,14 +104,25 @@ class ProductItemAttachmentController extends Controller
                 ]);
 
             } else {
-                $attachmentData = upload_file($createAttachmentValidator->get('file'), UserService::userId());
+                /*$attachmentData = upload_file($createAttachmentValidator->get('file'), UserService::userId());
                 if (!$attachmentData['data']['success']) {
                     return JsonResponse::badRequest('پیوست اضافه نشد لطفا دوباره امتحان کنید');
-                }
+                }*/
 
-                $attachmentData = $attachmentData['data']['data'];
+                //$attachmentData = $attachmentData['data']['data'];
 
                 $attachment = new Attachment([
+                    'title' => $createAttachmentValidator->get('title'),
+                    'stream_service' => "test",
+                    'stream_id' => "23",
+                    'url' => "http://localhost:8080/lms/product/js%20expert/editor",
+                    'size' => "2456465",
+                    'duration' => "123123",
+                    'type' => 2,
+                    'created_by' => UserService::userId(),
+                ]);
+
+                /*$attachment = new Attachment([
                     'title' => $createAttachmentValidator->get('title'),
                     'stream_service' => $attachmentData['stream_service'],
                     'stream_id' => $attachmentData['stream_id'],
@@ -120,7 +131,7 @@ class ProductItemAttachmentController extends Controller
                     'duration' => intval($attachmentData['duration']),
                     'type' => AttachmentType::from($createAttachmentValidator->get('type')),
                     'created_by' => UserService::userId(),
-                ]);
+                ]);*/
 
                 $productItem->addAttachment($attachment);
             }
@@ -128,7 +139,9 @@ class ProductItemAttachmentController extends Controller
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
-        return JsonResponse::successfullyCreated('فایل ضمیمه با موفقیت ذخیره شد');
+        return JsonResponse::successfullyCreated('فایل ضمیمه با موفقیت ذخیره شد', [
+            'attachment' => $attachment,
+        ]);
     }
 
     /**

@@ -27,7 +27,7 @@ class ProductEditorController extends Controller
 
         $allItems['items_type'] = ProductItemType::casesWithName();
         $allItems['assessment'] = $assessment;
-        $allItems['upload_types'] = AttachmentType::casesWithName();
+        $allItems['upload_types'] = AttachmentType::caseWithPersianName();
 
         return JsonResponse::success('', $allItems);
     }
@@ -83,6 +83,8 @@ class ProductEditorController extends Controller
                 'title' => $addItemValidator->get('title'),
                 'creator_id' => UserService::userId(),
                 'parent_id' => intval($chapter->id),
+                'published_at' => null,
+                'scheduled_for' => null,
                 'is_demo' => false,
                 'order' => $nextItemOrder,
             ]);
@@ -91,6 +93,8 @@ class ProductEditorController extends Controller
                 'type' => ProductItemType::from($addItemValidator->get('type')),
                 'title' => $addItemValidator->get('title'),
                 'creator_id' => UserService::userId(),
+                'published_at' => null,
+                'scheduled_for' => null,
                 'is_demo' => false,
                 'parent_id' => intval($addItemValidator->get('chapter_id'))
             ]);
@@ -160,6 +164,8 @@ class ProductEditorController extends Controller
             'creator_id' => UserService::userId(),
             'description' => $addChapterValidator->get('description'),
             'is_demo' => false,
+            'published_at' => null,
+            'scheduled_for' => null,
             'is_wrapper' => 1,
         ];
 
