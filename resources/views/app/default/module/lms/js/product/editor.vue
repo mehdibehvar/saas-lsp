@@ -73,8 +73,8 @@
                        class="row-icon btn-circle sm si-trash-2"></a>
                 </div>
                 <template v-for="(chapter,chapterIndex) in heading.chapters">
-                    <div @click="currentChapterIndex = chapterIndex" class="list-row cu-pointer"
-                         :class="{'active' : currentChapterIndex === chapterIndex}">
+                    <div @click="currentChapterIndex = chapter.id" class="list-row cu-pointer"
+                         :class="{'active' : currentChapterIndex === chapter.id}">
                         <div class="content overflow-x-scroll">
                             <i class="icon sm si-arrows-move-2-r"></i>
                             <input type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
@@ -84,7 +84,7 @@
                             <a @click="remove('chapter',chapter,headingIndex,chapterIndex)"
                                class="row-icon btn-circle sm si-trash-2"></a>
                         </div>
-                        <div class="footer" :class="{'active' : currentChapterIndex === chapterIndex}">
+                        <div class="footer" :class="{'active' : currentChapterIndex === chapter.id}">
                             <div class="card-inline padding-0 table-responsive overflow-x-scroll">
                                 <table class="flex-align-item-center gap-0 item-padding">
                                     <tbody>
