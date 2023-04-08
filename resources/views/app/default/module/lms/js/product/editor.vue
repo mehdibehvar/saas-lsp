@@ -5,11 +5,17 @@
     <section class="md drawer-lg drawer-section no-header min-h-fit sticky-top">
         <div class="content padding-x">
             <div class="list">
-                <a href="#" v-for="heading in fields.headings">
-                    <i class="icon si-chart-bar-r"></i>
-                    <span class="truncate">
+                <template v-for="heading in fields.headings">
+                    <a href="#">
+                        <span class="truncate">
 {{ heading.title }}</span>
-                </a>
+                    </a>
+                    <a v-for="chapter in heading.chapters">
+                        <i class="icon si-chart-bar-r"></i>
+                        <span class="truncate">
+{{ chapter.title }}</span>
+                    </a>
+                </template>
             </div>
         </div>
     </section>
