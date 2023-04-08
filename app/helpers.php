@@ -1,5 +1,7 @@
 <?php
 
+use App\Modules\HR\Shared\Entities\Employee;
+use Illuminate\Support\Facades\Cache;
 use Laravel\Sanctum\PersonalAccessToken;
 
 if (!function_exists('has_access')) {
@@ -40,11 +42,22 @@ if (!function_exists('is_valid_mobile')) {
 if (!function_exists('current_user')) {
     function current_user(): ?\App\Core\User\Entities\User
     {
-        if (isset($_COOKIE['token'])) {
-            return PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable;
-        }
+        $currentUser = Cache::get('current_user');
+        if (isset($_COOKIE['token']) and !is_null($currentUser)) {
+            return Cache::get('current_user');
+        } elseif (isset($_COOKIE['token']) and is_null($currentUser)) {
+            $currentUser = PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable;
+            if (is_null($currentUser)) {
+                return null;
+            }
 
-        return null;
+            Cache::forever('current_user', $currentUser);
+            Cache::forever('is_employee', Employee::where('user_id', $currentUser->id)->count());
+
+            return $currentUser;
+        } else {
+            return null;
+        }
     }
 }
 

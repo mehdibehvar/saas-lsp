@@ -89,16 +89,18 @@ class OtpBased extends AuthBasic implements WithOtp
 
     public function verify(Request $request): Response
     {
-        $otp = sprintf("%s%s%s%s%s%s",
-            $request->get('otp_6'),
-            $request->get('otp_5'),
-            $request->get('otp_4'),
-            $request->get('otp_3'),
-            $request->get('otp_2'),
-            $request->get('otp_1'),
-        );
+        if ($request->has('otp_1')) {
+            $otp = sprintf("%s%s%s%s%s%s",
+                $request->get('otp_6'),
+                $request->get('otp_5'),
+                $request->get('otp_4'),
+                $request->get('otp_3'),
+                $request->get('otp_2'),
+                $request->get('otp_1'),
+            );
 
-        $request->request->add(['otp' => $otp]);
+            $request->request->add(['otp' => $otp]);
+        }
 
         $verifyOtpValidator = VerifyOtpValidator::fromRequest($request->all());
         if ($verifyOtpValidator->hasErrors()) {
@@ -115,8 +117,8 @@ class OtpBased extends AuthBasic implements WithOtp
             } else {
                 $authenticator->verifyEmail();
             }
-
-            setcookie('token', $authenticator->login(), (time() + (3600 * 24)), '/');
+            $token = $authenticator->login();
+            setcookie('token', $token, (time() + (3600 * 24)), '/');
             if (isset($_COOKIE['user_mobile_email'])) {
                 unset($_COOKIE['user_mobile_email']);
             }
@@ -124,6 +126,6 @@ class OtpBased extends AuthBasic implements WithOtp
             return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        return Response::send('', StatusCode::HTTP_OK, []);
+        return Response::send('', StatusCode::HTTP_OK, ['token' => $token]);
     }
 }

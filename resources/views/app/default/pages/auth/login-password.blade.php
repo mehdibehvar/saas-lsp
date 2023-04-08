@@ -22,6 +22,7 @@
                               method="post" data-jsc="ajax-form" data-after-success="refresh">
                             @csrf
                             <i class="icon si-tablet-r"></i>
+                            <input type="hidden" name="auth_method" value="PasswordBased">
                             <h3 class="title"> ورود با رمز عبور </h3>
                             <div class="inputs">
                                 <div class="input lg">
@@ -48,6 +49,7 @@
                         <form class="content tab-content ajax-form" action="{{ route('auth.register') }}"
                               method="post" data-jsc="ajax-form" data-after-success="refresh">
                             @csrf
+                            <input type="hidden" name="auth_method" value="PasswordBased">
                             <input type="hidden" name="backurl" value="{{ route('auth.verify-form') }}">
                             <i class="icon si-tablet-r"></i>
                             <div class="inputs">
