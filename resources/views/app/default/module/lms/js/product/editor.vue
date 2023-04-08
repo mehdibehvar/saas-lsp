@@ -351,8 +351,17 @@ export default {
             })
         },
         sort(evt, type, headingIndex = null, chapterIndex = null) {
-            let fields = {};
-            if (type === 'headings') {
+            let items = [];
+            this.fields.headings.forEach(heading => {
+                items.push(heading.id);
+                heading.chapters.forEach(chapter => {
+                    items.push(chapter.id);
+                    chapter.items.forEach(item => {
+                        items.push(item.id);
+                    })
+                });
+            });
+            /*if (type === 'headings') {
                 let ids = this.fields.headings.map(item => item.id);
                 fields.type = 'heading';
                 fields.items = ids;
@@ -370,14 +379,15 @@ export default {
                 fields.items = ids;
                 fields.heading_id = heading.id;
                 fields.chapter_id = chapter.id;
-            }
-            console.log(fields);
-            /*axios.put(`/api/v1/lms/product/${this.$props.productId}/sort`, {...fields})
+            }*/
+            axios.put(`/api/v1/lms/product/${this.$props.productId}/sort`, {
+                items: items,
+            })
                 .then(res => {
                     console.log(res.data);
                 }, res => {
                     toast.error(res.response.data.message ?? 'خطایی رخ داده است');
-                });*/
+                });
         },
         storeItem(chapterId, headingIndex, chapterIndex) {
             let self = this;
