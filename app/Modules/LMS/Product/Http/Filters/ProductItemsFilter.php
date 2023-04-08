@@ -19,7 +19,7 @@ class ProductItemsFilter extends EntityFilter
             return $this;
         }
 
-        $this->query->where('title', 'like', "%$keyword%");
+        $this->query->where('lms_product_items.title', 'like', "%$keyword%");
 
         return $this;
     }
