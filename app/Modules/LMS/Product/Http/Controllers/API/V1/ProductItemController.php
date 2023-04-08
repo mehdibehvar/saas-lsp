@@ -104,7 +104,9 @@ class ProductItemController extends Controller
         $productItem->remove();
         Subscription::updateMainItemsCount($productItem->product);
 
-        return JsonResponse::success('جلسه حذف شد');
+        return JsonResponse::success('جلسه حذف شد',[
+            'stats'=> (new ProductEditorController())->getAllItems($productItem->product)['stats']
+        ]);
     }
 
     /**

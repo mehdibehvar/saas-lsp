@@ -325,12 +325,14 @@ export default {
                         switch (type) {
                             case 'heading':
                                 self.fields.headings.splice(headingIndex, 1);
+                                self.fields.stats.headings_count--;
                                 break;
                             case  'chapter':
                                 self.fields.headings[headingIndex].chapters.splice(chapterIndex, 1);
                                 break;
                             case 'item':
                                 self.fields.headings[headingIndex].chapters[chapterIndex].items.splice(itemIndex, 1);
+                                self.fields.stats = res.data.data.stats;
                                 break;
                         }
                     }, res => {
@@ -393,6 +395,7 @@ export default {
                 currentChapter.items.push(res.data.data.product_item);
                 self.item.title = '';
                 self.item.type = '';
+                self.fields.stats = res.data.data.stats;
             }, res => {
                 self.isLoading = false;
                 if (res.response.status === 422) {

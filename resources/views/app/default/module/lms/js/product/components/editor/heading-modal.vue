@@ -83,6 +83,7 @@ export default {
             axios.post(`/api/v1/lms/product/${self.$parent.$props.productId}/chapter`, {...this.fields}).then(res => {
                 parentData.isLoading = false;
                 parentData.fields.headings.push(res.data.data.product_item);
+                parentData.fields.stats.headings_count++;
                 modal.hide();
             }, res => {
                 parentData.isLoading = false;

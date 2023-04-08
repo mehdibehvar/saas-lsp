@@ -110,6 +110,7 @@ class ProductEditorController extends Controller
             'description' => $productItem->description,
             'type' => $productItem->type->name,
             'product_item' => $productItem,
+            'stats'=> $this->getAllItems($product)['stats']
         ]);
     }
 
@@ -388,7 +389,7 @@ class ProductEditorController extends Controller
         ]);
     }
 
-    private function getAllItems(Product $product): array
+    public function getAllItems(Product $product): array
     {
         $productItems = $product->items()->get();
         $headings = ProductItem::query()->where('product_id', $product->id)->where('type', ProductItemType::Heading)->whereNull('root_item')->get()->toArray();
