@@ -16,7 +16,7 @@ return new class extends Migration {
         Schema::table('surveys', function (Blueprint $table) {
             $table->tinyInteger('show_type')->default(SurveyShowType::MassShow->value)->after('status');
             // only for quiz
-            $table->unsignedInteger('max_answer_time')->nullable('status');
+            $table->unsignedInteger('max_answer_time')->after('quiz_success_percent')->nullable('status');
         });
     }
 

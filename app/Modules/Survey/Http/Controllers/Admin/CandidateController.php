@@ -6,6 +6,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Modules\Survey\Database\Seeders\SurveyCandidateSeeder;
+use App\Modules\Survey\Database\Seeders\SurveySeeder;
 use App\Modules\Survey\Entities\Candidate;
 use App\Modules\Survey\Http\Filters\CandidateFilter;
 use App\Modules\Survey\Validators\Admin\CreateCandidateValidator;
