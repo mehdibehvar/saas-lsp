@@ -664,8 +664,8 @@ if (!function_exists('routes')) {
     function routes()
     {
         return [
-            "داشبورد (هسته)" => [
-                ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core.user.list')],
+            "داشبورد" => [
+                ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core.user.list'), 'access' => '', 'module' => ''],
                 ["icon" => "si-shield-r", "title" => "نقش ها", "url" => route('core.role.list')],
                 ["icon" => "si-share-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category'])],
                 ["icon" => "si-tag-2-r", "title" => "برچسب ها", "url" => route('core.term.list', ['type' => 'tag'])],
