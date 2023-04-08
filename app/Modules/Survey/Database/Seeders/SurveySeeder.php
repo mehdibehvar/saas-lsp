@@ -5,7 +5,7 @@ namespace App\Modules\Survey\Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
 
-class SurveyDatabaseSeeder extends Seeder
+class SurveySeeder extends Seeder
 {
     /**
      * Run the database seeds.
