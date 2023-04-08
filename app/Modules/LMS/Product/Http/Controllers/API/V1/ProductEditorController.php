@@ -343,6 +343,7 @@ class ProductEditorController extends Controller
 
         $chapterIDs = $importChapterValidator->get('chapter_ids');
         $chapters = ProductItem::whereIn('id', $chapterIDs)->get();
+        $newChapters = [];
         foreach ($chapters as $sourceChapter) {
             $params = [
                 'root_item' => $sourceChapter->id,
@@ -350,7 +351,10 @@ class ProductEditorController extends Controller
                 'title' => $sourceChapter->title,
                 'order' => $product->items->max('order') + 1,
                 'creator_id' => $sourceChapter->creator_id,
-                'description' => $sourceChapter->description
+                'description' => $sourceChapter->description,
+                'published_at' => null,
+                'scheduled_for' => null,
+                'is_demo' => false,
             ];
             $newChapter = $product->items()->create($params);
 
@@ -364,7 +368,10 @@ class ProductEditorController extends Controller
                     'title' => $sourceItem->title,
                     'order' => $product->items->max('order') + ($i++),
                     'creator_id' => $sourceItem->creator_id,
-                    'description' => $sourceItem->description
+                    'description' => $sourceItem->description,
+                    'published_at' => null,
+                    'scheduled_for' => null,
+                    'is_demo' => false,
                 ];
                 $newItem = $product->items()->create($params);
 
@@ -373,9 +380,12 @@ class ProductEditorController extends Controller
                     $newItem->attachments()->save($attachment);
                 }
             }
+            $newChapters[] = $newChapter->load('items');
         }
 
-        return JsonResponse::success('');
+        return JsonResponse::success('', [
+            'new_chapters' => $newChapters,
+        ]);
     }
 
     private function getAllItems(Product $product): array

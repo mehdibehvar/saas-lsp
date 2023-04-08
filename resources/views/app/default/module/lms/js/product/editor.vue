@@ -186,26 +186,29 @@
                         </button>
                     </div>
                     <div class="col-12 d-flex align-items-center mt-md-4">
-                        <form class="card" style="background: var(--primary-5)"
-                              action="/app/product/60/import-chapters" method="post"
-                              data-after-success="refre111sh">
+                        <div class="card" style="background: var(--primary-5)">
                                 <span class="header"
                                       style="background: var(--primary-3)">افزودن سرفصل از دوره های دیگر</span>
                             <div>
                                 <div class="row">
                                     <div class="col-xl-8">
-                                        <div class="input-group">
+                                        <div class="d-flex align-items-stretch">
                                             <label>جستجو در سرفصل ها</label>
-                                            <select name="" id="" class="select-js-add">
-                                            </select>
+                                            <AutoComplete option-label="title" class="w-100"
+                                                          v-model="importedChapters.selected"
+                                                          multiple
+                                                          :suggestions="importedChapters.chapters"
+                                                          @complete="searchChapters"/>
                                         </div>
                                     </div>
                                     <div class="col-xl-4">
-                                        <button class="btn-primary w-100">افزودن سرفصل ها به دوره</button>
+                                        <button class="btn-primary w-100" @click="importChapters()">افزودن سرفصل ها به
+                                            دوره
+                                        </button>
                                     </div>
                                 </div>
                             </div>
-                        </form>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -229,6 +232,7 @@ import itemModal from "./components/editor/item-modal.vue";
 import DatePicker from 'vue3-persian-datetime-picker'
 import ConfirmDialog from 'primevue/confirmdialog';
 import draggable from 'vuedraggable'
+import AutoComplete from 'primevue/autocomplete';
 
 
 export default {
@@ -242,6 +246,7 @@ export default {
         DatePicker,
         draggable,
         ConfirmDialog,
+        AutoComplete,
     },
     props: {
         productId: Number,
@@ -250,6 +255,10 @@ export default {
         return {
             isLoading: false,
             currentChapterIndex: null,
+            importedChapters: {
+                selected: [],
+                chapters: [],
+            },
             item: {
                 title: '',
                 type: '',
@@ -408,6 +417,35 @@ export default {
                 self.isLoading = false;
                 toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             })
+        },
+        searchChapters(event) {
+            let self = this;
+            let query = event.query;
+            axios.get(`/api/v1/lms/product/${this.$props.productId}/search-chapters?s=${query}`).then(res => {
+                self.importedChapters.chapters = res.data.data;
+            }, res => {
+                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+            });
+        },
+        importChapters() {
+            let self = this;
+            let ids = self.importedChapters.selected.map(item => item.id);
+            self.isLoading = true;
+            axios.post(`/api/v1/lms/product/${this.$props.productId}/import-chapter`, {
+                chapter_ids: ids,
+            }).then(res => {
+                self.isLoading = false;
+                let heading = self.fields.headings.at(-1);
+                if (heading.chapters === undefined) {
+                    heading.chapters = [];
+                }
+                heading.chapters = [...heading.chapters, ...res.data.data.new_chapters];
+                self.importedChapters.selected = [];
+                self.importedChapters.chapters = [];
+            }, res => {
+                self.isLoading = false;
+                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+            });
         }
     }
 }
