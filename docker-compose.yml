@@ -1,7 +1,5 @@
-version: '2.4'
+version: '3'
 services:
-
-    #PHP Service
     app:
         build:
             context: .
@@ -20,8 +18,6 @@ services:
             - ./php/local.ini:/usr/local/etc/php/conf.d/local.ini
         networks:
             - app-network
-
-    #Nginx Service
     webserver:
         image: nginx:1.22
         #        platform: linux/arm64/v8
@@ -36,8 +32,6 @@ services:
             - ./nginx/conf.d/:/etc/nginx/conf.d/
         networks:
             - app-network
-
-    #MySQL Service
     db:
         image: mysql:latest
         #        platform: linux/arm64/v8
@@ -57,8 +51,6 @@ services:
             - ./mysql/my.cnf:/etc/mysql/my.cnf
         networks:
             - app-network
-
-    #Phpmyadmin Service
     phpmyadmin:
         image: phpmyadmin:latest
         #        platform: linux/arm64/v8
@@ -79,8 +71,6 @@ services:
             - ./phpmyadmin/config.user.inc.php:/etc/phpmyadmin/config.user.inc.php
         networks:
             - app-network
-
-    #Redis Service
     redis:
         image: redis:latest
         #        platform: linux/arm64/v8
@@ -88,8 +78,8 @@ services:
         command: redis-server --appendonly yes --requirepass "${REDIS_PASSWORD}"
         ports:
             - "6380:6379"
-
-    #Queue Service
+        networks:
+            - app-network
     queue:
         build:
             context: .
@@ -102,16 +92,17 @@ services:
         working_dir: /var/www
         volumes:
             - ./:/var/www
-
+        networks:
+            - app-network
     npm:
         image: node:latest
         container_name: ${APP_NAME}_npm
         volumes:
             - ./:/var/www
         working_dir: /var/www
-        entrypoint: [ 'npm', '--no-bin-links' ]
-
-    #Sqlite
+        command: sh -c "yarn dev & tail -f /dev/null"
+        networks:
+            - app-network
     sqlite:
         image: nouchka/sqlite3:latest
         container_name: ${APP_NAME}_sqlite
@@ -119,12 +110,9 @@ services:
         tty: true
         volumes:
             - ./db/:/root/db/
-
-#Docker Networks
 networks:
     app-network:
         driver: bridge
-#Volumes
 volumes:
     dbdata:
         driver: local
