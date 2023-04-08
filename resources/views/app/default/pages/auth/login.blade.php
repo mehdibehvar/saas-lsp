@@ -21,6 +21,7 @@
                         <form class="content tab-content active ajax-form" action="{{ route('auth.login') }}"
                               method="post" data-jsc="ajax-form" data-after-success="refresh">
                             @csrf
+                            <input type="hidden" name="auth_method" value="OtpBased">
                             <i class="icon si-tablet-r"></i>
                             <h3 class="title"> ورود با شماره موبایل یا ایمیل </h3>
                             <span class="subtitle"> برای ادامه شماره موبایل خود را وارد کنید. </span>
@@ -42,6 +43,7 @@
                         <form class="content tab-content ajax-form" action="{{ route('auth.verify-otp') }}"
                               method="post" data-jsc="ajax-form"  data-after-success="refresh">
                             @csrf
+                            <input type="hidden" name="auth_method" value="OtpBased">
                             <input type="hidden" name="mobile_email" value="{{ $_COOKIE['user_mobile_email'] ?? '' }}">
                             <i class="icon si-comment-text-r"></i>
                             <h3 class="title">کد تایید را وارد کنید</h3>

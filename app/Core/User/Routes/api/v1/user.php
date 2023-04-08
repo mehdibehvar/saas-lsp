@@ -2,6 +2,7 @@
 
 use App\Core\User\Http\Controllers\API\V1\UserRequestsController;
 use App\Core\User\Http\Controllers\API\V1\UsersController;
+use App\Core\User\Http\Controllers\AuthenticationController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('users')->group(function () {
@@ -19,4 +20,13 @@ Route::prefix('app')->group(function () {
 Route::prefix('users')->group(function () {
     Route::get('', [\App\Core\User\Http\Controllers\API\V1\UserController::class, 'list']);
     Route::get('{id}', [\App\Core\User\Http\Controllers\API\V1\UserController::class, 'find']);
+});
+
+Route::prefix('auth')->name('api.auth.')->group(function () {
+    Route::post('login', [AuthenticationController::class, 'login'])->name('login')->middleware('guest');
+    Route::post('register', [AuthenticationController::class, 'register'])->name('register')->middleware('guest');
+    Route::post('verify-otp', [AuthenticationController::class, 'verifyOTP'])->name('verify-otp')->middleware('guest');
+    Route::post('send-otp', [AuthenticationController::class, 'sendOTP'])->name('send-otp')->middleware('guest');
+    Route::get('logout', [AuthenticationController::class, 'logout'])->name('logout')->middleware('auth:sanctum');
+    Route::get('methods', [AuthenticationController::class, 'getAuthMethod'])->name('auth-methods');
 });

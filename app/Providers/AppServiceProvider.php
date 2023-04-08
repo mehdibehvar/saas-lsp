@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Core\General\Services\Authentication\CustomRequestValidation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -29,7 +30,13 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind('Illuminate\Http\Request', function () {
             $request = Request::capture();
 
-            $request->current_user = current_user();
+            $currentUser = Cache::get('current_user');
+
+            if ($currentUser) {
+                $request->current_user = $currentUser;
+            } else {
+                $request->current_user = current_user();
+            }
 
             return $request;
         });

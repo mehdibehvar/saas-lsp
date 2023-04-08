@@ -11,12 +11,13 @@ class VerifyOtpValidator extends EntityValidator
     {
         return [
             'mobile_email' => 'required',
-            'otp_1' => 'required|numeric',
-            'otp_2' => 'required|numeric',
-            'otp_3' => 'required|numeric',
-            'otp_4' => 'required|numeric',
-            'otp_5' => 'required|numeric',
-            'otp_6' => 'required|numeric',
+//            'otp_1' => 'required|numeric',
+//            'otp_2' => 'required|numeric',
+//            'otp_3' => 'required|numeric',
+//            'otp_4' => 'required|numeric',
+//            'otp_5' => 'required|numeric',
+//            'otp_6' => 'required|numeric',
+            'otp' => 'required|numeric'
         ];
     }
 

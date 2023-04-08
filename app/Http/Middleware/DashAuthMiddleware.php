@@ -5,6 +5,8 @@ namespace App\Http\Middleware;
 use App\Modules\HR\Shared\Entities\Employee;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Redis;
 use Laravel\Sanctum\PersonalAccessToken;
 
 class DashAuthMiddleware
@@ -28,11 +30,20 @@ class DashAuthMiddleware
 
         //TODO: Replace it with current_user in request object
         if (isset($_COOKIE['token'])) {
-            $user = PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable;
+            $user = Cache::get('current_user');
+            if (!$user) {
+                $user = PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable;
+                if (!$user) {
+                    return redirect(route('auth.login.form'));
+                }
+
+                Cache::forever('current_user', $user);
+                Cache::forever('is_employee', Employee::where('user_id', $user->id)->count());
+            }
             if (!$user) {
                 return redirect(route('auth.login.form'));
             } else {
-                if (!Employee::where('user_id', $user->id)->first()) {
+                if (!Cache::get('is_employee')) {
                     return redirect()->route('auth.login.form')->with(['failed' => 'باید عضوی از کارمندان سازمان باشید']);
                 }
             }
