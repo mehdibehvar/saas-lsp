@@ -27,6 +27,7 @@ class ProductEditorController extends Controller
         $assessment = $this->getAssessment($product);
 
         $allItems['items_type'] = ProductItemType::casesWithName();
+        $allItems['items_type_in_persian'] = ProductItemType::englishNameAndPersianValue();
         $allItems['assessment'] = $assessment;
         $allItems['upload_types'] = AttachmentType::caseWithPersianName();
         $allItems['assessment_types'] = CertificationAssessmentSteps::casesWithName();

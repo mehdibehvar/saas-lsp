@@ -10,8 +10,8 @@ class UpdateOrdersValidator extends EntityValidator
     {
         return [
             'items' => 'required|array',
-            'item_id' => 'nullable|numeric',
-            'new_chapter_id' => 'nullable|numeric',
+//            'item_id' => 'nullable|numeric',
+//            'new_chapter_id' => 'nullable|numeric',
         ];
     }
 }
