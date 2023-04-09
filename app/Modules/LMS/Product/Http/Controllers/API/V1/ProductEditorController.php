@@ -27,9 +27,11 @@ class ProductEditorController extends Controller
         $assessment = $this->getAssessment($product);
 
         $allItems['items_type'] = ProductItemType::casesWithName();
+        $allItems['items_type_in_persian'] = ProductItemType::englishNameAndPersianValue();
         $allItems['assessment'] = $assessment;
         $allItems['upload_types'] = AttachmentType::caseWithPersianName();
         $allItems['assessment_types'] = CertificationAssessmentSteps::casesWithName();
+        $allItems['assessment_types_in_persian'] = CertificationAssessmentSteps::englishNameWithPersianValue();
 
         return JsonResponse::success('', $allItems);
     }
@@ -110,7 +112,7 @@ class ProductEditorController extends Controller
             'description' => $productItem->description,
             'type' => $productItem->type->name,
             'product_item' => $productItem,
-            'stats'=> $this->getAllItems($product)['stats']
+            'stats' => $this->getAllItems($product)['stats']
         ]);
     }
 
@@ -463,7 +465,17 @@ class ProductEditorController extends Controller
 
     private function getItemsOfChapter(Product $product, array $chapter): array
     {
-        return ProductItem::where('product_id', $product->id)->where('parent_id', $chapter['id'])->get()->toArray();
+        return ProductItem::query()->with('attachments')->where('product_id', $product->id)->where('parent_id', $chapter['id'])->get()->each(function ($item) {
+            $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : verta($item->scheduled_for?->format('Y-m-d H:i:s'))->format('Y-m-d H:i:s');
+            $attachments = $item->attachments;
+            $attachmentsCount = [];
+            foreach ($attachments as $attachment) {
+                isset($attachmentsCount[$attachment->type->value]) ?
+                    $attachmentsCount[$attachment->type->name] += 1 :
+                    $attachmentsCount[$attachment->type->name] = 1;
+            }
+            $item->attachments_count = $attachmentsCount;
+        })->toArray();
     }
 
     private function getAssessment(Product $product): array

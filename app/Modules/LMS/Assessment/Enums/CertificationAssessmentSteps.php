@@ -2,8 +2,12 @@
 
 namespace App\Modules\LMS\Assessment\Enums;
 
+use App\Core\General\Contracts\EnumHasPersianListTrait;
+
 enum CertificationAssessmentSteps: int
 {
+    use EnumHasPersianListTrait;
+
     case Intro = 0;
     case Quiz1 = 1;
     case Quiz2 = 2;
@@ -13,6 +17,20 @@ enum CertificationAssessmentSteps: int
     case Interview1 = 6;
     case Certification = 7;
 
+
+    public function toPersian(): string
+    {
+        return match ($this) {
+            self::Intro => 'معرفی',
+            self::Quiz1 => 'آزمون سطح ساده',
+            self::Quiz2 => 'آزمون سطح متوسط',
+            self::Quiz3 => 'آزمون سطح سخت',
+            self::Quiz4 => 'آزمون سطح چالشی',
+            self::Kata1 => 'کاتا سطح چالشی',
+            self::Interview1 => 'مصاحبه',
+            self::Certification => 'گواهی',
+        };
+    }
 
     public static function nextStep($value): int
     {
@@ -37,10 +55,20 @@ enum CertificationAssessmentSteps: int
         $cases = self::cases();
 
         foreach ($cases as $case) {
-            $items[]= [
+            $items[] = [
                 'id' => $case->value,
                 'label' => $case->name,
             ];
+        }
+
+        return $items;
+    }
+
+    public static function englishNameWithPersianValue(): array
+    {
+        $items = [];
+        foreach (self::cases() as $case) {
+            $items[$case->name] = $case->toPersian();
         }
 
         return $items;
