@@ -186,7 +186,7 @@ class ProductEditorController extends Controller
 
     /**
      * @OA\Post(
-     *     path="/api/v1/lms/product/{product:id}/chapter",
+     *     path="/api/v1/lms/product/{product:id}/assessment",
      *     summary="Adds a new chapter",
      *     @OA\RequestBody(
      *         @OA\MediaType(
@@ -322,7 +322,10 @@ class ProductEditorController extends Controller
      *             @OA\Schema(
      *                 @OA\Property(
      *                     property="chapter_ids",
-     *                     type="array"
+     *                     type="array",
+     *                      @OA\Items(
+     *
+     *                      )
      *                 ),
      *                 example={"type": "[1,2,3]"}
      *             )
