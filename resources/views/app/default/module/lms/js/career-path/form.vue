@@ -10,7 +10,7 @@
             </div>
         </div>
         <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
-                   :color="'#000'"/>
+                   :color="'#1a77f3'"/>
         <form @submit.prevent="save()" class="content padding ajax-form" method="post" action="">
             <div class="row justify-content-center">
                 <div class="col-lg-10 padding-y">
@@ -302,13 +302,12 @@ export default {
                             toast.error(messages[index][0]);
                         }
                     } else {
-                        toast.error('خطایی رخ داده است');
+                        toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                     }
                 })
             }
         },
         removeProduct(type, item, index) {
-            console.log("hello");
             let self = this;
             this.$confirm.require({
                 message: 'آیا می خواهید این سوال را حذف کنید ؟',

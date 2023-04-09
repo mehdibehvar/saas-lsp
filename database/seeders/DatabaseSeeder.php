@@ -20,6 +20,8 @@ use App\Modules\LMS\Product\Database\Seeders\ProductSeeder;
 use App\Modules\OKB\Database\Seeders\OKBDatabaseSeeder;
 use App\Modules\SalesFlow\Cart\Database\Seeders\CartDatabaseSeeder;
 use App\Modules\Support\Database\Seeders\SupportDatabaseSeeder;
+use App\Modules\Survey\Database\Seeders\SurveyCandidateSeeder;
+use App\Modules\Survey\Database\Seeders\SurveySeeder;
 use Illuminate\Database\Seeder;
 use App\Modules\BPM\Database\Seeders\BPMDatabaseSeeder;
 use App\Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
@@ -48,6 +50,8 @@ class DatabaseSeeder extends Seeder
             FacultySeeder::class,
             ProductSeeder::class,
             ProductItemSeeder::class,
+            SurveyCandidateSeeder::class,
+            SurveySeeder::class,
         ]);
     }
 }

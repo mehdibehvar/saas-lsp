@@ -30,4 +30,19 @@ enum CertificationAssessmentSteps: int
 
         return strtolower(substr($key, 0, strpos($key, '_')));
     }
+
+    public static function casesWithName(): array
+    {
+        $items = [];
+        $cases = self::cases();
+
+        foreach ($cases as $case) {
+            $items[]= [
+                'id' => $case->value,
+                'label' => $case->name,
+            ];
+        }
+
+        return $items;
+    }
 }

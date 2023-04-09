@@ -6,6 +6,7 @@ use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
+use App\Modules\LMS\Assessment\Enums\CertificationAssessmentSteps;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -27,7 +28,8 @@ class ProductEditorController extends Controller
 
         $allItems['items_type'] = ProductItemType::casesWithName();
         $allItems['assessment'] = $assessment;
-        $allItems['upload_types'] = AttachmentType::casesWithName();
+        $allItems['upload_types'] = AttachmentType::caseWithPersianName();
+        $allItems['assessment_types'] = CertificationAssessmentSteps::casesWithName();
 
         return JsonResponse::success('', $allItems);
     }
@@ -83,6 +85,9 @@ class ProductEditorController extends Controller
                 'title' => $addItemValidator->get('title'),
                 'creator_id' => UserService::userId(),
                 'parent_id' => intval($chapter->id),
+                'published_at' => null,
+                'scheduled_for' => null,
+                'is_demo' => false,
                 'order' => $nextItemOrder,
             ]);
         } else {
@@ -90,6 +95,9 @@ class ProductEditorController extends Controller
                 'type' => ProductItemType::from($addItemValidator->get('type')),
                 'title' => $addItemValidator->get('title'),
                 'creator_id' => UserService::userId(),
+                'published_at' => null,
+                'scheduled_for' => null,
+                'is_demo' => false,
                 'parent_id' => intval($addItemValidator->get('chapter_id'))
             ]);
         }
@@ -100,7 +108,9 @@ class ProductEditorController extends Controller
         return JsonResponse::successfullyCreated('با موفقیت اضافه شد', [
             'title' => $productItem->title,
             'description' => $productItem->description,
-            'type' => $productItem->type->name
+            'type' => $productItem->type->name,
+            'product_item' => $productItem,
+            'stats'=> $this->getAllItems($product)['stats']
         ]);
     }
 
@@ -156,12 +166,17 @@ class ProductEditorController extends Controller
             'order' => $orderValue,
             'creator_id' => UserService::userId(),
             'description' => $addChapterValidator->get('description'),
+            'is_demo' => false,
+            'published_at' => null,
+            'scheduled_for' => null,
             'is_wrapper' => 1,
         ];
 
         $productItem = $product->items()->create($params);
         if ($productItem) {
-            return JsonResponse::successfullyCreated('با موفقیت ایجاد گردید');
+            return JsonResponse::successfullyCreated('با موفقیت ایجاد گردید', [
+                'product_item' => $productItem
+            ]);
         }
 
         return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
@@ -329,6 +344,7 @@ class ProductEditorController extends Controller
 
         $chapterIDs = $importChapterValidator->get('chapter_ids');
         $chapters = ProductItem::whereIn('id', $chapterIDs)->get();
+        $newChapters = [];
         foreach ($chapters as $sourceChapter) {
             $params = [
                 'root_item' => $sourceChapter->id,
@@ -336,7 +352,10 @@ class ProductEditorController extends Controller
                 'title' => $sourceChapter->title,
                 'order' => $product->items->max('order') + 1,
                 'creator_id' => $sourceChapter->creator_id,
-                'description' => $sourceChapter->description
+                'description' => $sourceChapter->description,
+                'published_at' => null,
+                'scheduled_for' => null,
+                'is_demo' => false,
             ];
             $newChapter = $product->items()->create($params);
 
@@ -350,7 +369,10 @@ class ProductEditorController extends Controller
                     'title' => $sourceItem->title,
                     'order' => $product->items->max('order') + ($i++),
                     'creator_id' => $sourceItem->creator_id,
-                    'description' => $sourceItem->description
+                    'description' => $sourceItem->description,
+                    'published_at' => null,
+                    'scheduled_for' => null,
+                    'is_demo' => false,
                 ];
                 $newItem = $product->items()->create($params);
 
@@ -359,12 +381,15 @@ class ProductEditorController extends Controller
                     $newItem->attachments()->save($attachment);
                 }
             }
+            $newChapters[] = $newChapter->load('items');
         }
 
-        return JsonResponse::success('');
+        return JsonResponse::success('', [
+            'new_chapters' => $newChapters,
+        ]);
     }
 
-    private function getAllItems(Product $product): array
+    public function getAllItems(Product $product): array
     {
         $productItems = $product->items()->get();
         $headings = ProductItem::query()->where('product_id', $product->id)->where('type', ProductItemType::Heading)->whereNull('root_item')->get()->toArray();

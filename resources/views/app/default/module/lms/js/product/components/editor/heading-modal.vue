@@ -1,0 +1,117 @@
+<template>
+    <div class="modal" id="heading-modal">
+        <div class="card">
+            <input type="hidden" name="type" value="8">
+            <div class="header">
+                <i class="icon si-plus-square"></i>
+                افزودن سرتیتر <span class="d-none d-sm-inline">(جداکننده بخش ها)</span>
+                <i class="close si-cross-r"></i>
+            </div>
+            <div>
+                <div class="input">
+                    <input type="text" v-model="fields.title" name="title">
+                    <label>عنوان را وارد کنید</label>
+                </div>
+                <div class="editor-box">
+                    <QuillEditor v-if="showEditor" theme="snow" v-model:content="fields.description"
+                                 contentType="html"/>
+                </div>
+            </div>
+            <div class="footer">
+                <button @click="save()" class="btn-primary px-5 me-auto">ذخیره</button>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script>
+import {QuillEditor} from '@vueup/vue-quill'
+import '@vueup/vue-quill/dist/vue-quill.snow.css';
+
+export default {
+    components: {
+        QuillEditor,
+    },
+    data() {
+        return this.initialState();
+    },
+    methods: {
+        initialState() {
+            return {
+                actionForm: 'create',
+                showEditor: false,
+                headingIndex: 0,
+                fields: {
+                    title: '',
+                    description: null,
+                    type: 8,
+                }
+            }
+        },
+        show() {
+            let modal = $('#heading-modal');
+            if (modal.hasClass('show')) {
+                modal.removeClass('show');
+            }
+            modal.addClass('show');
+            modal.show();
+        },
+        save() {
+            let self = this;
+            let modal = $('#heading-modal');
+            let parentData = self.$parent.$data;
+            parentData.isLoading = true;
+            if (this.actionForm === 'edit') {
+                axios.put(`/api/v1/lms/product-item/${self.fields.id}/update`, {...this.fields}).then((res) => {
+                    let productItem = res.data.data.product_item;
+                    parentData.isLoading = false;
+                    parentData.fields.headings[self.headingIndex].title = productItem.title;
+                    modal.hide();
+                }, res => {
+                    parentData.isLoading = false;
+                    if (res.response.status === 422) {
+                        let messages = res.response.data.data;
+                        for (const index in messages) {
+                            toast.error(messages[index][0]);
+                        }
+                    } else {
+                        toast.error('خطایی رخ داده است');
+                    }
+                })
+                return;
+            }
+            axios.post(`/api/v1/lms/product/${self.$parent.$props.productId}/chapter`, {...this.fields}).then(res => {
+                parentData.isLoading = false;
+                parentData.fields.headings.push(res.data.data.product_item);
+                parentData.fields.stats.headings_count++;
+                modal.hide();
+            }, res => {
+                parentData.isLoading = false;
+                if (res.response.status === 422) {
+                    let messages = res.response.data.data;
+                    for (const index in messages) {
+                        toast.error(messages[index][0]);
+                    }
+                } else {
+                    toast.error('خطایی رخ داده است');
+                }
+            })
+        },
+        async forceRender() {
+            Object.assign(this.$data, this.initialState());
+            await this.$nextTick();
+            this.showEditor = true;
+        },
+        assignEditFields(fields, headingIndex) {
+            this.show();
+            this.actionForm = 'edit';
+            Object.assign(this.$data.fields, fields);
+            this.headingIndex = headingIndex;
+        }
+    }
+}
+</script>
+
+<style scoped>
+
+</style>
