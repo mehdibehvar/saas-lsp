@@ -82,7 +82,7 @@ enum ProductItemType: int
             self::Form => 'فرم',
             self::Contest => 'مسابقه',
             self::Assessment => 'ارزیابی',
-            self::Intro => 'مقدمه',
+            self::Intro => 'معرفی',
             self::Interview => 'مصاحبه',
         };
     }
