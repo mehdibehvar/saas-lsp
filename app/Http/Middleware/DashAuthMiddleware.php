@@ -28,7 +28,6 @@ class DashAuthMiddleware
             return $next($request);
         }
 
-        //TODO: Replace it with current_user in request object
         if (isset($_COOKIE['token'])) {
             $user = Cache::get('current_user');
             if (!$user) {
