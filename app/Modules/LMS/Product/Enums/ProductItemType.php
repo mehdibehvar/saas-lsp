@@ -98,4 +98,12 @@ enum ProductItemType: int
 
         return $cases;
     }
+
+    public static function englishNameAndPersianValueExceptHeadingAndChapter(): array
+    {
+        $cases = self::englishNameAndPersianValue();
+        unset($cases['Heading']);
+        unset($cases['Chapter']);
+        return $cases;
+    }
 }
