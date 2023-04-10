@@ -1,8 +1,1 @@
-{
-    "name": "Payment/SalesFlow",
-    "alias": "payment/salesflow",
-    "description": "",
-    "keywords": [],
-    "priority": 0,
-    "files": []
-}
+{"name":"Payment","alias":"payment","description":"","keywords":[],"priority":0,"files":[],"type":"sub_module","slug":"payment","name_en":"Payment","name_fa":"","namespace":"App\\Modules\\SalesFlow\\Payment","icon_class":"","route_name":"","is_active":1,"entities":{"Gateway":{"name_en":"Gateway","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""},"Payment":{"name_en":"Payment","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""}}}
