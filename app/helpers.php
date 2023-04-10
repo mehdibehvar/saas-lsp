@@ -663,7 +663,7 @@ if (!function_exists('FAKER')) {
 if (!function_exists('routes')) {
     function routes()
     {
-        return include_once __DIR__ . '/routes.php';
+        return include_once __DIR__ . '/menu.php';
     }
 }
 
