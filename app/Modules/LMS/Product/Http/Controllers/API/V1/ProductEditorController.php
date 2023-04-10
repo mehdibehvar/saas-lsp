@@ -271,17 +271,11 @@ class ProductEditorController extends Controller
         }
 
         foreach ($updateOrdersValidator->get('items') as $position => $productItemId) {
-            ProductItem::find($productItemId)
-                ->where('product_id', $product->id)
-                ->update([
-                    'order' => intval($position) + 1
-                ]);
-
-            /*ProductItem::where('product_id', $product->id)
+            ProductItem::where('product_id', $product->id)
                 ->where('id', $productItemId)
                 ->update([
                     'order' => intval($position) + 1
-                ]);*/
+                ]);
         }
 
         /*if ($updateOrdersValidator->get('item_id') && $updateOrdersValidator->get('new_chapter_id')) {
