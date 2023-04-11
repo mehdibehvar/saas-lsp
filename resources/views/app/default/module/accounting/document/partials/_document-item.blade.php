@@ -1,0 +1,67 @@
+<div class="list-row">
+    <div class="content">
+        <div class="scrollable">
+            @if($document->creator)
+                <img class="avatar lg" src="{{ Storage::url($document->creator->image) }}" alt="{{ $document->creator->name }}">
+                <div class="list-col md">
+                    <span class="title">{{ $document->creator->display_name }}</span>
+                </div>
+            @endif
+            <div class="list-col lg d-none d-md-flex">
+                <span class="subtitle">{!! $document->description1 !!}</span>
+            </div>
+        </div>
+        <div class="list-col sm">{{ $document->type->toPersian() }}</div>
+        <div class="list-col sm {{ $document->is_temporary ? 'text-danger' : 'text-success' }}">{{ $document->is_temporary ? 'موقت' : 'دائمی' }}</div>
+        <div class="list-col sm">{{ number_format($document->sum_amount) }} تومان</div>
+        <div class="d-flex align-items-center">
+            <span class="row-icon btn-circle sm si-layers" data-jsc="footer.records"></span>
+            <a href="{{ route('accounting.document.edit', $document->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+            <span class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
+                  data-modal='{"action":"{{ route('accounting.document.delete', $document->id) }}","header":"حذف سند","message":"آیا قصد دارید این سند را حذف کنید؟","btn":"حذف"}'></span>
+        </div>
+    </div>
+    <div class="footer records" style="display: none;">
+        <div class="mt-3">
+            <div class="content">
+                <div class="row mx-0">
+                    <div class="col overflow-x-scroll px-0">
+                        <div class="list-row head">
+                            <div class="content align-items-center">
+                                <div class="list-col md">
+                                    <span class="title">کدمعین</span>
+                                </div>
+                                <div class="list-col flex-grow-1">
+                                    <span class="title">شرح</span>
+                                </div>
+                                <div class="list-col sm">
+                                    <span class="title">بدهکار</span>
+                                </div>
+                                <div class="list-col sm">
+                                    <span class="title">بستانکار</span>
+                                </div>
+                            </div>
+                        </div>
+                        @foreach($document->records as $record)
+                            @relativeInclude('_record-item')
+                        @endforeach
+                        <div class="list-row bg-primary-3">
+                            <div class="content align-items-center">
+                                <div class="list-col md">
+                                    <span class="title">Σ:</span>
+                                </div>
+                                <div class="list-col flex-grow-1"></div>
+                                <div class="list-col sm">
+                                    <span class="title text-danger">{{ number_format($document->sumDebtorAmountRecords()) }}</span>
+                                </div>
+                                <div class="list-col sm">
+                                    <span class="title text-success">{{ number_format($document->sumCreditorAmountRecords()) }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
