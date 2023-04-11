@@ -716,7 +716,7 @@ if (!function_exists('routes')) {
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'salesflow'])],
             ],
             "مالی و حسابداری" => [
-                ["icon" => "", "title" => "اسناد حسابداری", "url" => route('accounting.record.list')],
+                ["icon" => "", "title" => "اسناد حسابداری", "url" => route('accounting.document.list')],
                 ["icon" => "", "title" => "درختواره حساب‌ها", "url" => route('accounting.node.list')],
                 ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => '#'],
                 ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'accounting'])],

@@ -11,7 +11,7 @@ class AccountValidator extends EntityValidator
 {
     public function rules(): array
     {
-        $node = request()->route('accountingCodingNode');
+        $node = request()->route('accountingAccount');
 
         return [
             'code' => [

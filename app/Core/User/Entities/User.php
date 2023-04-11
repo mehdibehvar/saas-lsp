@@ -135,7 +135,7 @@ class User extends Authenticatable
 
     public static function getForSelect()
     {
-        return User::query()->select('id', 'email', 'display_name')->get()->toArray();
+        return self::query()->select('id', 'email', 'display_name')->get()->toArray();
     }
 
     /*Scopes*/

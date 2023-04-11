@@ -1,8 +1,9 @@
 <?php
 
-use App\Modules\Accounting\Entities\AccountingRecord;
+use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\Accounting\Entities\AccountingAccount;
-use App\Modules\Accounting\Http\Controllers\AccountingRecordController;
+use App\Modules\Accounting\Entities\AccountingRecord;
+use App\Modules\Accounting\Http\Controllers\DocumentController;
 use Illuminate\Support\Facades\Route;
 use App\Modules\Accounting\Http\Controllers\AccountController;
 
@@ -26,22 +27,38 @@ Route::prefix('app/accounting/node')
             ->name('delete');
     });
 
-Route::prefix('app/accounting/record')
-    ->name('accounting.record.')
+Route::prefix('app/accounting/document')
+    ->name('accounting.document.')
     ->group(function () {
-        Route::get('list', [AccountingRecordController::class, 'list'])
-            ->can('viewAny', AccountingRecord::class)
+        Route::get('list', [DocumentController::class, 'list'])
+            ->can('viewAny', AccountingDocument::class)
             ->name('list');
 
-        Route::post('add', [AccountingRecordController::class, 'createOrUpdate'])
-            ->can('create', AccountingRecord::class)
+        Route::get('add', [DocumentController::class, 'add'])
+            ->can('create', AccountingDocument::class)
+            ->name('add');
+
+        Route::post('add', [DocumentController::class, 'createOrUpdate'])
+            ->can('create', AccountingDocument::class)
             ->name('store');
 
-        Route::post('{accountingRecord}/edit', [AccountingRecordController::class, 'createOrUpdate'])
-            ->can('update', 'accountingRecord')
+        Route::get('{accountingDocument}/edit', [DocumentController::class, 'edit'])
+            ->can('update', 'accountingDocument')
+            ->name('edit');
+
+        Route::post('{accountingDocument}/edit', [DocumentController::class, 'createOrUpdate'])
+            ->can('update', 'accountingDocument')
             ->name('update');
 
-        Route::post('{accountingRecord}/delete', [AccountingRecordController::class, 'delete'])
-            ->can('delete', 'accountingRecord')
+        Route::post('{accountingDocument}/delete', [DocumentController::class, 'delete'])
+            ->can('delete', 'accountingDocument')
             ->name('delete');
+
+        Route::post('{accountingDocument}/add-record', [RecordController::class, 'createOrUpdate'])
+            ->can('create', AccountingRecord::class)
+            ->name('record.store');
+
+        Route::post('{accountingDocument}/edit-record/{accountingRecord}', [RecordController::class, 'createOrUpdate'])
+            ->can('update', 'accountingRecord')
+            ->name('record.update');
     });

@@ -40,9 +40,16 @@ class AccountingAccount extends Model
         'editable' => 'boolean',
     ];
 
+    public static function getForSelect()
+    {
+        return self::query()
+            ->where('type', '=', AccountType::MOEIN1)
+            ->pluck('title', 'code')->toArray();
+    }
+
     public function newCode()
     {
-        $latestNode = self::query()
+        $latestNode = self::withTrashed()
             ->where('parent_code', '=', $this->code)
             ->orderByDesc('code')
             ->first();

@@ -1,6 +1,6 @@
 <li class="dd-item" data-id="{{ $node->code }}">
     <div class="dd-handle d-flex">
-        <div class="col-3">{{ $node->code.'. '.$node->title }}</div>
+        <div class="col-5">{{ $node->code.'. '.$node->title }}</div>
         <div class="col-2">{{ $node->type?->toPersian() }}</div>
         <div class="col-2">{{ $node->side?->toPersian() }}</div>
     </div>
