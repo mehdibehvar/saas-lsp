@@ -7,7 +7,6 @@ ini_set('memory_limit', '-1');
 use App\Core\Persona\Database\Seeders\PersonaTableSeeder;
 use App\Core\Platform\Database\Seeders\PlatformDatabaseSeeder;
 use App\Core\User\Database\Seeders\SevenGuysSeeder;
-use App\Modules\Accounting\Database\Seeders\AccountingAccountsTableSeeder;
 use App\Modules\Gamification\Gift\Database\Seeders\GiftTableSeeder;
 use App\Modules\Gamification\Badge\Database\Seeders\BadgeTableSeeder;
 use App\Modules\Gamification\Unit\Database\Seeders\UnitTableSeeder;
@@ -19,7 +18,10 @@ use App\Modules\LMS\Faculty\Database\Seeders\FacultySeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductItemSeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductSeeder;
 use App\Modules\OKB\Database\Seeders\OKBDatabaseSeeder;
+use App\Modules\SalesFlow\Cart\Database\Seeders\CartDatabaseSeeder;
 use App\Modules\Support\Database\Seeders\SupportDatabaseSeeder;
+use App\Modules\Survey\Database\Seeders\SurveyCandidateSeeder;
+use App\Modules\Survey\Database\Seeders\SurveySeeder;
 use Illuminate\Database\Seeder;
 use App\Modules\BPM\Database\Seeders\BPMDatabaseSeeder;
 use App\Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
@@ -48,7 +50,8 @@ class DatabaseSeeder extends Seeder
             FacultySeeder::class,
             ProductSeeder::class,
             ProductItemSeeder::class,
-            AccountingAccountsTableSeeder::class,
+            SurveyCandidateSeeder::class,
+            SurveySeeder::class,
         ]);
     }
 }

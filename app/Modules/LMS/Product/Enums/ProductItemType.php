@@ -2,8 +2,12 @@
 
 namespace App\Modules\LMS\Product\Enums;
 
+use App\Core\General\Contracts\EnumHasPersianListTrait;
+
 enum ProductItemType: int
 {
+    use EnumHasPersianListTrait;
+
     case Chapter = 1;
     case Video = 2;
     case Podcast = 3;
@@ -62,5 +66,44 @@ enum ProductItemType: int
         }
 
         return $items;
+    }
+
+    public function toPersian(): string
+    {
+        return match ($this) {
+            self::Chapter => 'سرفصل',
+            self::Video => 'ویدیو',
+            self::Podcast => 'پادکست',
+            self::Text => 'متن',
+            self::Quiz => 'آزمون',
+            self::Webinar => 'وبینار',
+            self::Kata => 'تمرین',
+            self::Heading => 'عنوان',
+            self::Form => 'فرم',
+            self::Contest => 'مسابقه',
+            self::Assessment => 'ارزیابی',
+            self::Intro => 'معرفی',
+            self::Interview => 'مصاحبه',
+        };
+    }
+
+
+    public static function englishNameAndPersianValue(): array
+    {
+        $cases = [];
+
+        foreach (self::cases() as $case) {
+            $cases[$case->name] = $case->toPersian();
+        }
+
+        return $cases;
+    }
+
+    public static function englishNameAndPersianValueExceptHeadingAndChapter(): array
+    {
+        $cases = self::englishNameAndPersianValue();
+        unset($cases['Heading']);
+        unset($cases['Chapter']);
+        return $cases;
     }
 }

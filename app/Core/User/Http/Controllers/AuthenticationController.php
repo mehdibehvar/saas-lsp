@@ -10,20 +10,29 @@ use App\Core\General\Services\Authentication\Exceptions\Business\UserApplication
 use App\Core\General\Services\Authentication\Utilities\Response;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
+use App\Core\User\Validators\AuthenticationMethodValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Laravel\Socialite\Facades\Socialite;
 
 class AuthenticationController extends Controller
 {
     public function __construct(private readonly AuthenticationService $authenticationService)
     {
-        $this->authenticationService->setAuthType(AuthType::from(config('user.authentication_method')));
+//        $this->authenticationService->setAuthType(AuthType::from(config('user.authentication_method')));
     }
 
     public function register(Request $request)
     {
+        $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
+        if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
+            return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+        }
+
+        $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
+
         $response = $this->authenticationService->register($request);
 
         return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
@@ -31,6 +40,13 @@ class AuthenticationController extends Controller
 
     public function login(Request $request)
     {
+        $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
+        if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
+            return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+        }
+
+        $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
+
         $response = $this->authenticationService->login($request);
 
         return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
@@ -38,27 +54,57 @@ class AuthenticationController extends Controller
 
     public function loginForm(Request $request)
     {
-//        UserService::loginUsingId(User::first()->id);
-        if (config('user.authentication_method') == AuthType::PasswordBased->value) {
-            return WebResponse::appView('pages.auth.login-password');
-        }
-        return WebResponse::appView('pages.auth.login');
+//        $this->authenticationService->setAuthType(AuthType::PasswordBased);
+
+//        if ($request->get('auth_method') == AuthType::PasswordBased->value) {
+        return WebResponse::appView('pages.auth.login-password');
+//        }
+//        return WebResponse::appView('pages.auth.login');
     }
 
     public function logout(Request $request)
     {
-        $response = $this->authenticationService->logout();
+        /*$authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
+        if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
+            return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+        }
 
-        return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+        $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
+
+        $response = $this->authenticationService->logout();*/
+
+        current_user()?->tokens()->delete();
+        if (isset($_COOKIE['token'])) {
+            unset($_COOKIE['token']);
+        }
+
+        Cache::forget('current_user');
+        Cache::forget('is_employee');
+
+        return JsonResponse::json('در حال خروج', 200, []);
     }
 
     public function verifyForm(Request $request)
     {
+        $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
+        if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
+            return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+        }
+
+        $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
+
         return WebResponse::appView('pages.auth.verify');
     }
 
     public function verifyOTP(Request $request)
     {
+        $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
+        if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
+            return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+        }
+
+        $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
+
         $response = $this->authenticationService->verify($request);
 
         return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
@@ -66,9 +112,21 @@ class AuthenticationController extends Controller
 
     public function sendOTP(Request $request)
     {
+        $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
+        if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
+            return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+        }
+
+        $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
+
         $response = $this->authenticationService->send($request);
 
         return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+    }
+
+    public function getAuthMethod(Request $request)
+    {
+        return JsonResponse::success('', AuthType::cases());
     }
 
     public function redirect(Request $request)

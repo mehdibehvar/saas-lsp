@@ -14,7 +14,7 @@ Route::prefix('v1/lms/product')->name('api.lms.product.')->group(function () {
     Route::put('{product:id}/sort', [ProductEditorController::class, 'sort'])->name('sort');
     Route::post('{product:id}/assessment', [ProductEditorController::class, 'addAssessment'])->name('assessment.add');
     Route::get('{product:id}/search-chapters', [ProductEditorController::class, 'searchThroughTheChapters'])->name('chapter.search');
-    Route::get('{product:id}/import-chapter', [ProductEditorController::class, 'importChapter'])->name('chapter.import');
+    Route::post('{product:id}/import-chapter', [ProductEditorController::class, 'importChapter'])->name('chapter.import');
 
     Route::get('search', [ProductController::class, 'search'])->name('search');
     Route::post('save', [ProductController::class, 'save'])->name('save');

@@ -256,7 +256,7 @@ class CareerPathController extends Controller
         try {
             $careerPath->careerPathItems()
                 ->where('item_type', $removeCareerPathValidator->get('item_type'))
-                ->where('item_id', $removeCareerPathValidator->get('item_id'))
+                ->where('id', $removeCareerPathValidator->get('item_id'))
                 ->first()
                 ->delete();
         } catch (\Exception $exception) {

@@ -63,7 +63,9 @@ class ProductItemController extends Controller
         $productItem->is_demo = $updateProductItemValidator->get('is_demo');
         $productItem->save();
 
-        return JsonResponse::success('جلسه با موفقیت به روز رسانی شد');
+        return JsonResponse::success('جلسه با موفقیت به روز رسانی شد', [
+            'product_item' => $productItem,
+        ]);
     }
 
     /**
@@ -102,7 +104,9 @@ class ProductItemController extends Controller
         $productItem->remove();
         Subscription::updateMainItemsCount($productItem->product);
 
-        return JsonResponse::success('جلسه حذف شد');
+        return JsonResponse::success('جلسه حذف شد',[
+            'stats'=> (new ProductEditorController())->getAllItems($productItem->product)['stats']
+        ]);
     }
 
     /**
@@ -139,7 +143,7 @@ class ProductItemController extends Controller
     public function schedule(Request $request, ProductItem $productItem)
     {
         try {
-            if(!$request->has('schedule_date')){
+            if (!$request->has('schedule_date')) {
                 return JsonResponse::unprocessableEntity('تاریخ زمان بندی اجباری است');
             }
 
