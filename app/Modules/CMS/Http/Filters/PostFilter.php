@@ -22,7 +22,7 @@ class PostFilter extends EntityFilter
         }
 
         $this->query->where(function (Builder $query) use ($searchKey) {
-            $query->where('title', 'LIKE', "%$searchKey%")
+            $query->orWhere('title', 'LIKE', "%$searchKey%")
                 ->orWhere('slug', 'LIKE', "%$searchKey%")
                 ->orWhere('note', 'LIKE', "%$searchKey%")
                 ->orWhere('content', 'LIKE', "%$searchKey%")
