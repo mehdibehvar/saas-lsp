@@ -273,6 +273,7 @@ class ProductEditorController extends Controller
         foreach ($updateOrdersValidator->get('items') as $position => $productItemId) {
             ProductItem::where('id', $productItemId)
                 ->where('product_id', $product->id)
+                ->first()
                 ->update([
                     'order' => intval($position) + 1
                 ]);
