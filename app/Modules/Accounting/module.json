@@ -1,11 +1,1 @@
-{
-    "name": "Accounting",
-    "alias": "accounting",
-    "description": "",
-    "keywords": [],
-    "priority": 0,
-    "providers": [
-        "App\\Modules\\Accounting\\Providers\\AccountingServiceProvider"
-    ],
-    "files": []
-}
+{"name":"Accounting","alias":"accounting","description":"","keywords":[],"priority":0,"providers":["App\\Modules\\Accounting\\Providers\\AccountingServiceProvider"],"files":[],"type":"module","slug":"accounting","name_en":"Accounting","name_fa":"","namespace":"App\\Modules\\Accounting","icon_class":"","route_name":"","is_active":1,"entities":{"AccountingCoding":{"name_en":"AccountingCoding","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""},"AccountingCodingNode":{"name_en":"AccountingCodingNode","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""},"AccountingRecord":{"name_en":"AccountingRecord","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""}}}

@@ -1,8 +1,1 @@
-{
-    "name": "Cart/SalesFlow",
-    "alias": "cart/salesflow",
-    "description": "",
-    "keywords": [],
-    "priority": 0,
-    "files": []
-}
+{"name":"Cart","alias":"cart","description":"","keywords":[],"priority":0,"files":[],"type":"sub_module","slug":"cart","name_en":"Cart","name_fa":"","namespace":"App\\Modules\\SalesFlow\\Cart","icon_class":"","route_name":"","is_active":1,"entities":{"Cart":{"name_en":"Cart","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""},"CartItem":{"name_en":"CartItem","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""},"Coupon":{"name_en":"Coupon","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""}}}
