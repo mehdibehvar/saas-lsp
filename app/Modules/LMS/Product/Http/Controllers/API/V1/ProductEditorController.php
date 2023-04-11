@@ -27,7 +27,7 @@ class ProductEditorController extends Controller
         $assessment = $this->getAssessment($product);
 
         $allItems['items_type'] = ProductItemType::casesWithName();
-        $allItems['items_type_in_persian'] = ProductItemType::englishNameAndPersianValue();
+        $allItems['items_type_in_persian'] = ProductItemType::englishNameAndPersianValueExceptHeadingAndChapter();
         $allItems['assessment'] = $assessment;
         $allItems['upload_types'] = AttachmentType::caseWithPersianName();
         $allItems['assessment_types'] = CertificationAssessmentSteps::casesWithName();
@@ -271,16 +271,18 @@ class ProductEditorController extends Controller
         }
 
         foreach ($updateOrdersValidator->get('items') as $position => $productItemId) {
-            ProductItem::query()
+            ProductItem::where('id', $productItemId)
                 ->where('product_id', $product->id)
-                ->where('id', $productItemId)
-                ->update(['order' => intval($position) + 1]);
+                ->first()
+                ->update([
+                    'order' => intval($position) + 1
+                ]);
         }
 
-        if ($updateOrdersValidator->get('item_id') && $updateOrdersValidator->get('new_chapter_id')) {
+        /*if ($updateOrdersValidator->get('item_id') && $updateOrdersValidator->get('new_chapter_id')) {
             ProductItem::find($updateOrdersValidator->get('item_id'))
                 ->update(['parent_id' => $updateOrdersValidator->get('new_chapter_id')]);
-        }
+        }*/
 
         return JsonResponse::success('اطلاعات با موفقیت به روز رسانی شد');
     }

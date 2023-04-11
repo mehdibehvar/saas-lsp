@@ -12,12 +12,20 @@
             </div>
             <div class="separator"></div>
             @if(!empty($module->parent_id))
-                <div class="list-col sm">{{ $module->parent->name_fa }}</div>
+                <div class="list-col sm">{{ 'والد: ' . $module->parent->name_en }}</div>
             @else
                 <div class="list-col sm">ماژول اصلی</div>
             @endif
             @if($module->type)
-                <div class="list-col sm">{{ $module->type->toPersian() }}</div>
+                <div class="list-col sm">
+                    @if($module->type->value == 'module')
+                        <span class="badge-primary-light">{{ $module->type->toPersian() }}</span>
+                    @elseif($module->type->value == 'sub_module')
+                        <span class="badge-success-light">{{ $module->type->toPersian() }}</span>
+                    @elseif($module->type->value == 'entity')
+                        <span class="badge-secondary-light">{{ $module->type->toPersian() }}</span>
+                    @endif
+                </div>
             @endif
         </div>
         <div class="d-flex align-items-center">

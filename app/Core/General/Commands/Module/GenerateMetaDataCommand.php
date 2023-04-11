@@ -41,12 +41,23 @@ class GenerateMetaDataCommand extends Command
         $coreModulePath = config('modules.paths.core');
         $coreModules = scandir($coreModulePath);
 
+        $core = Platform::firstOrCreate(['slug' => 'Core', 'type' => self::MODULE], [
+            'type' => self::MODULE,
+            'name_en' => 'core',
+            'name_fa' => 'هسته',
+            'namespace' => 'App\\Core',
+            'icon_class' => '',
+            'route_name' => '',
+            'description' => '',
+            'is_active' => 1,
+        ]);
+
         if (in_array('.', $coreModules) and in_array('..', $coreModules)) {
             //Removing the . and ..
             unset($coreModules[0], $coreModules[1]);
         }
 
-        $this->insertCoreModulesData($coreModules, $coreModulePath);
+        $this->insertCoreModulesData($coreModules, $coreModulePath, $core);
     }
 
     private function persistModules($specificModule)
@@ -63,7 +74,7 @@ class GenerateMetaDataCommand extends Command
         $this->insertModulesData($modules, $modulesPath);
     }
 
-    private function insertCoreModulesData(array $coreModules, string $coreModulePath): void
+    private function insertCoreModulesData(array $coreModules, string $coreModulePath, Platform $parent): void
     {
         $baseModuleNamespace = 'App\\Core';
         foreach ($coreModules as $module) {
@@ -75,7 +86,7 @@ class GenerateMetaDataCommand extends Command
             [$moduleJsonData, $moduleJsonFile] = $this->createModuleJsonData($fullModulePath, self::CORE);
 
             $moduleNamespace = $baseModuleNamespace . '\\' . $module;
-            $moduleJsonData = $this->persistData($module, $moduleJsonData, $moduleNamespace, self::MODULE);
+            $moduleJsonData = $this->persistData($module, $moduleJsonData, $moduleNamespace, self::SUB_MODULE, $parent);
 
             file_put_contents($moduleJsonFile, json_encode($moduleJsonData));
 
@@ -206,7 +217,7 @@ class GenerateMetaDataCommand extends Command
         file_put_contents($moduleDotJsonPath, json_encode($moduleDotJson));
     }
 
-    protected function persistData($file, $moduleData, string $namespace, string $type): array
+    protected function persistData($file, $moduleData, string $namespace, string $type, Platform $parent = null): array
     {
         $moduleData['type'] = $type;
         $moduleData['name'] = $file;

@@ -86,7 +86,7 @@ class PersistModulesToTheTableCommand extends GenerateMetaDataCommand
         }
     }
 
-    protected function persistData($file, $moduleData, string $namespace, string $type): array
+    protected function persistData($file, $moduleData, string $namespace, string $type, Platform $parent = null): array
     {
         $moduleData['type'] = $type;
         $moduleData['name'] = $file;
@@ -108,6 +108,7 @@ class PersistModulesToTheTableCommand extends GenerateMetaDataCommand
             'route_name' => $moduleData['route_name'],
             'description' => $moduleData['description'] ?? '',
             'is_active' => $moduleData['is_active'],
+            'parent_id' => !is_null($parent) ? $parent->id : null,
         ]);
 
         return $moduleData;

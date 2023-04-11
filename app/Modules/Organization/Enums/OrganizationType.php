@@ -4,14 +4,18 @@ namespace App\Modules\Organization\Enums;
 
 enum OrganizationType: string
 {
-    case ORGANIZATION = 'organization';
-    case DEPARTMENT = 'department';
+    case Organization = 'organization';
+    case Department = 'department';
+    case Branch = 'branch';
+    case Affiliate = 'affiliate';
 
     public function toPersian()
     {
         return match ($this) {
-            self::ORGANIZATION => 'سازمان',
-            self::DEPARTMENT => 'دپارتمان',
+            self::Organization => 'سازمان',
+            self::Department => 'دپارتمان',
+            self::Branch => 'شعبه',
+            self::Affiliate => 'نماینده فروش',
         };
     }
 }
