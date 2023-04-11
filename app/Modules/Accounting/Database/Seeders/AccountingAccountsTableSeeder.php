@@ -17,8 +17,8 @@ class AccountingAccountsTableSeeder extends Seeder
                 [
                     'title' => 'دارایی‌های جاری',
                     'editable' => 1,
-                    'type' => AccountType::GROUP,
-                    'side' => AccountSide::DEBTOR,
+                    'type' => AccountType::Group,
+                    'side' => AccountSide::Debtor,
                 ]
             );
 
@@ -28,8 +28,8 @@ class AccountingAccountsTableSeeder extends Seeder
                 [
                     'title' => 'دارایی‌های غیرجاری',
                     'editable' => 1,
-                    'type' => AccountType::GROUP,
-                    'side' => AccountSide::DEBTOR,
+                    'type' => AccountType::Group,
+                    'side' => AccountSide::Debtor,
                 ]
             );
 
@@ -39,8 +39,8 @@ class AccountingAccountsTableSeeder extends Seeder
                 [
                     'title' => 'بدهی‌های غیرجاری',
                     'editable' => 1,
-                    'type' => AccountType::GROUP,
-                    'side' => AccountSide::CREDITOR,
+                    'type' => AccountType::Group,
+                    'side' => AccountSide::Creditor,
                 ]
             );
 
@@ -50,8 +50,8 @@ class AccountingAccountsTableSeeder extends Seeder
                 [
                     'title' => 'حقوق صاحبان سهام',
                     'editable' => 1,
-                    'type' => AccountType::GROUP,
-                    'side' => AccountSide::CREDITOR,
+                    'type' => AccountType::Group,
+                    'side' => AccountSide::Creditor,
                 ]
             );
 
@@ -61,8 +61,8 @@ class AccountingAccountsTableSeeder extends Seeder
                 [
                     'title' => 'درآمدها',
                     'editable' => 1,
-                    'type' => AccountType::GROUP,
-                    'side' => AccountSide::CREDITOR,
+                    'type' => AccountType::Group,
+                    'side' => AccountSide::Creditor,
                 ]
             );
 
@@ -72,8 +72,8 @@ class AccountingAccountsTableSeeder extends Seeder
                 [
                     'title' => 'هزینه‌ها',
                     'editable' => 1,
-                    'type' => AccountType::GROUP,
-                    'side' => AccountSide::DEBTOR,
+                    'type' => AccountType::Group,
+                    'side' => AccountSide::Debtor,
                 ]
             );
     }

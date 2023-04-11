@@ -12,10 +12,7 @@ return new class extends Migration{
         Schema::create('accounting_accounts', function (Blueprint $table) {
             $table->string('code', 32)->primary();
 
-            $table->enum('type', [
-                AccountType::GROUP->value, AccountType::KOL->value,
-                AccountType::MOEIN1->value, AccountType::MOEIN2->value,
-            ]);
+            $table->enum('type', array_column(AccountType::cases(), 'value'));
             $table->string('title', 256);
             $table->enum('side', array_column(AccountSide::cases(), 'value'))->nullable();
             $table->boolean('editable')->default(0);

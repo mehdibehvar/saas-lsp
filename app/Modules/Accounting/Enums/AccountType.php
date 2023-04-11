@@ -4,10 +4,10 @@ namespace App\Modules\Accounting\Enums;
 
 enum AccountType: string
 {
-    case GROUP = 'group';
-    case KOL = 'kol';
-    case MOEIN1= 'moein1';
-    case MOEIN2 = 'moein2';
+    case Group = 'group';
+    case Kol = 'kol';
+    case Moein1= 'moein1';
+    case Moein2 = 'moein2';
 
     public function is($type)
     {
@@ -17,20 +17,20 @@ enum AccountType: string
     public function toPersian()
     {
         return match ($this) {
-            self::GROUP => 'گروه',
-            self::KOL => 'کل',
-            self::MOEIN1 => 'معین سطح یک',
-            self::MOEIN2 => 'معین سطح دو',
+            self::Group => 'گروه',
+            self::Kol => 'کل',
+            self::Moein1 => 'معین سطح یک',
+            self::Moein2 => 'معین سطح دو',
         };
     }
 
     public function getSubType()
     {
         return match ($this) {
-            self::GROUP => self::KOL,
-            self::KOL => self::MOEIN1,
-            self::MOEIN1 => self::MOEIN2,
-            self::MOEIN2 => null,
+            self::Group => self::Kol,
+            self::Kol => self::Moein1,
+            self::Moein1 => self::Moein2,
+            self::Moein2 => null,
         };
     }
 }

@@ -1,7 +1,7 @@
 <form method="POST" action="{{ $node ? route('accounting.node.update', $node->code) : route('accounting.node.store') }}"
       class="row" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
-    <input value="{{ $node->type ?? ($currentType ?? \App\Modules\Accounting\Enums\AccountType::GROUP) }}"
+    <input value="{{ $node->type ?? ($currentType ?? \App\Modules\Accounting\Enums\AccountType::Group) }}"
            type="hidden" name="type">
     <input type="hidden" name="parent_code" value="{{ $node->parent_code ?? ($parentCode ?? null) }}">
 

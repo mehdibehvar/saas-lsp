@@ -43,7 +43,7 @@ class AccountingAccount extends Model
     public static function getForSelect()
     {
         return self::query()
-            ->where('type', '=', AccountType::MOEIN1)
+            ->where('type', '=', AccountType::Moein1)
             ->pluck('title', 'code')->toArray();
     }
 

@@ -4,10 +4,10 @@ namespace App\Modules\Accounting\Enums;
 
 enum DocumentType: string
 {
-    case GENERAL = 'general';
-    case SALE = 'sale';
-    case TEACHER_SHARE = 'teacher_share';
-    case AFFILIATE_SHARE = 'affiliate_share';
+    case General = 'general';
+    case Sale = 'sale';
+    case TeacherShare = 'teacher_share';
+    case AffiliateShare = 'affiliate_share';
 
     public function is($type)
     {
@@ -17,10 +17,10 @@ enum DocumentType: string
     public function toPersian()
     {
         return match ($this) {
-            self::GENERAL => 'عمومی',
-            self::SALE => 'فروش',
-            self::TEACHER_SHARE => 'سهم مدرس',
-            self::AFFILIATE_SHARE => 'سهم نماینده فروش',
+            self::General => 'عمومی',
+            self::Sale => 'فروش',
+            self::TeacherShare => 'سهم مدرس',
+            self::AffiliateShare => 'سهم نماینده فروش',
         };
     }
 }

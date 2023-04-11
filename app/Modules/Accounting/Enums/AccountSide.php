@@ -4,14 +4,14 @@ namespace App\Modules\Accounting\Enums;
 
 enum AccountSide: string
 {
-    case CREDITOR = 'creditor';
-    case DEBTOR = 'debtor';
+    case Creditor = 'creditor';
+    case Debtor = 'debtor';
 
     public function toPersian()
     {
         return match ($this) {
-            self::CREDITOR => 'بستانکار',
-            self::DEBTOR => 'بدهکار',
+            self::Creditor => 'بستانکار',
+            self::Debtor => 'بدهکار',
         };
     }
 }
