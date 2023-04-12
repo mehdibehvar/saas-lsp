@@ -319,7 +319,7 @@
                         </div>
                     </div>
                     <div class="col">
-                        <div class="line-separator">تنظیمات پنل</div>
+                        <div class="line-separator">تنظیمات ظاهری</div>
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
