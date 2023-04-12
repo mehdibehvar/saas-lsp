@@ -323,7 +323,7 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label>background</label>
+                            <label>base background</label>
                             <select name="" id="" class="max-w-fit">
                                 <option value="">primary</option>
                                 <option value="">secondary</option>
@@ -331,8 +331,8 @@
                                 <option value="">warning</option>
                                 <option value="">danger</option>
                             </select>
-                            <input type="color" class="min-w-fit" style="max-width: 46px">
-                            <input type="text" placeholder="color code: #007bec">
+                            <input type="color" class="min-w-fit" style="max-width: 46px" value="var(--base-bg)">
+                            <input type="text" placeholder="color code: #007bec" value="var(--base-bg)">
                         </div>
                     </div>
                     <div class="col">
