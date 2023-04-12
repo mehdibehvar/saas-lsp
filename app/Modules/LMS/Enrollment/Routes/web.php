@@ -3,7 +3,7 @@
 use App\Modules\LMS\Enrollment\Http\Controllers\EnrollmentController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('lms/subscription')->name('lms.enrollment.')->group(function () {
+Route::prefix('lms/assessment')->name('lms.enrollment.')->group(function () {
     Route::get('list', [EnrollmentController::class, 'index'])->name('list');
     Route::put('{subscription:id}/update-activation', [EnrollmentController::class, 'updateActivation'])->name('update-activation');
     Route::put('{subscription:id}/transfer-enrollment', [EnrollmentController::class, 'transferEnrollment'])->name('transfer');
