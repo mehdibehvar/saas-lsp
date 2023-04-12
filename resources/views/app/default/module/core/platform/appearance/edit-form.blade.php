@@ -287,70 +287,43 @@
                         <div class="input-group ltr">
                             <label>primary</label>
                             <input type="color" class="min-w-fit" style="max-width: 46px" value="#2978a0">
-                            <input type="text" placeholder="color code: #007bec">
+                            <input type="text" placeholder="color code: #007bec" value="#2978a0">
                         </div>
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
                             <label>secondary</label>
                             <input type="color" class="min-w-fit" style="max-width: 46px" value="#253031">
-                            <input type="text" placeholder="color code: #007bec">
+                            <input type="text" placeholder="color code: #007bec" value="#253031">
                         </div>
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
                             <label>success</label>
                             <input type="color" class="min-w-fit" style="max-width: 46px" value="#315659">
-                            <input type="text" placeholder="color code: #007bec">
+                            <input type="text" placeholder="color code: #007bec" value="#315659">
                         </div>
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
                             <label>warning</label>
                             <input type="color" class="min-w-fit" style="max-width: 46px" value="#bcab79">
-                            <input type="text" placeholder="color code: #007bec">
+                            <input type="text" placeholder="color code: #007bec" value="#bcab79">
                         </div>
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
                             <label>danger</label>
                             <input type="color" class="min-w-fit" style="max-width: 46px" value="#bc7979">
-                            <input type="text" placeholder="color code: #007bec">
+                            <input type="text" placeholder="color code: #007bec" value="#bc7979">
                         </div>
                     </div>
                     <div class="col">
-                        <div class="line-separator">دکمه‌ها</div>
+                        <div class="line-separator">تنظیمات پنل</div>
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label>border radius</label>
-                            <input type="text" placeholder="4px">
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="input-group ltr">
-                            <label>transition</label>
-                            <input type="text" placeholder="css code: 0 0 1px rgba(0,0,0,.1)">
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="input-group ltr">
-                            <label>padding</label>
-                            <input type="text" placeholder="0 16px">
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="input-group ltr">
-                            <label>font-size</label>
-                            <input type="text" placeholder="16px">
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="line-separator">شخصی‌سازی</div>
-                    </div>
-                    <div class="col">
-                        <div class="input-group ltr">
-                            <label>background</label>
+                            <label>base background</label>
                             <select name="" id="" class="max-w-fit">
                                 <option value="">primary</option>
                                 <option value="">secondary</option>
@@ -358,8 +331,8 @@
                                 <option value="">warning</option>
                                 <option value="">danger</option>
                             </select>
-                            <input type="color" class="min-w-fit" style="max-width: 46px">
-                            <input type="text" placeholder="color code: #007bec">
+                            <input name="--base-bg" type="color" class="min-w-fit" style="max-width: 46px" value="var(--primary-7)">
+                            <input name="--base-bg" type="text" placeholder="color code: #007bec" value="var(--primary-7)">
                         </div>
                     </div>
                     <div class="col">

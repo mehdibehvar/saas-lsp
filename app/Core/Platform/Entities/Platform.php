@@ -29,7 +29,8 @@ class Platform extends Model
     protected $guarded = [];
 
     protected $casts = [
-        'type' => PlatformType::class
+        'type' => PlatformType::class,
+        'alternative_names' => 'array'
     ];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata
