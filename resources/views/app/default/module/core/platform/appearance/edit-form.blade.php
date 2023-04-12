@@ -331,8 +331,8 @@
                                 <option value="">warning</option>
                                 <option value="">danger</option>
                             </select>
-                            <input type="color" class="min-w-fit" style="max-width: 46px" value="var(--base-bg)">
-                            <input type="text" placeholder="color code: #007bec" value="var(--base-bg)">
+                            <input name="--base-bg" type="color" class="min-w-fit" style="max-width: 46px" value="var(--primary-7)">
+                            <input name="--base-bg" type="text" placeholder="color code: #007bec" value="var(--primary-7)">
                         </div>
                     </div>
                     <div class="col">
