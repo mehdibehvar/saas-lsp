@@ -1574,6 +1574,12 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
+                            <label class="w-50">base radius & gutter</label>
+                            <input name="--base-gutter" type="text" placeholder="1rem" value="1rem">
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="input-group ltr">
                             <label class="w-50">btn radius</label>
                             <input name="--btn-radius" type="text" placeholder="4px" value="4px">
                         </div>
