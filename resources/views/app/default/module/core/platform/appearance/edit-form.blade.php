@@ -401,6 +401,7 @@
                                 <option value="--danger-2">danger-2</option>
                                 <option value="--danger-1">danger-1</option>
                             </select>
+                            <label style="background: var(--base-bg);flex-grow: 1;"></label>
                         </div>
                     </div>
                     <div class="col">
