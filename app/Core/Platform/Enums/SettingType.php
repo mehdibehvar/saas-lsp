@@ -28,6 +28,11 @@ enum SettingType: string
         };
     }
 
+    public function is($type)
+    {
+        return $this == $type;
+    }
+
     public static function list(): array
     {
         $list = [];

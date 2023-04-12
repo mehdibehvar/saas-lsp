@@ -8,7 +8,7 @@
                     <i class="icon si-gear-2"></i>
                     <div class="text">
                         <span
-                            class="title">تنظیمات ماژول {{ $modules[request()->get('module')] }}</span>
+                            class="title">تنظیمات ماژول {{ $modules[$module] }}</span>
                     </div>
                 </div>
             </div>
@@ -19,25 +19,25 @@
                     <input type="hidden" name="module" value="{{ request()->get('module') }}">
                     @foreach($settings as $subModuleSlug => $subModuleSettings)
                         <div
-                            class="line-separator @if($loop->first) first @endif ">{{ $modules[$subModuleSlug] ?? 'تنظیمات کلی ماژول ' . $modules[request()->get('module')]}}</div>
+                            class="line-separator @if($loop->first) first @endif ">{{ $modules[$subModuleSlug] ?? 'تنظیمات کلی ماژول ' . $modules[$module]}}</div>
                         @foreach($subModuleSettings as $setting)
                             <div class="row mb-3 align-items-center">
                                 <div class="col-sm-4">
                                     <label class="fs-20 fw-700 d-block">{{ $setting->title }}</label>
                                     <span>{{ $setting->description }}</span>
                                 </div>
-                                @if($setting->type == 'text' or $setting->type == 'number')
+                                @if($setting->type->is(\App\Core\Platform\Enums\SettingType::Text) or $setting->type->is(\App\Core\Platform\Enums\SettingType::Number))
                                     <div
                                         class="col-sm-{{ $setting->type == 'number' ? '2' : '4' }}">
                                         <div class="input">
                                             <input type="{{ $setting->type }}" name="{{ $setting->key }}"
                                                    value="{{ $setting->value }}"
-                                                   class="@if($setting->settingPayload?->is_ltr) ltr @endif">
+                                                   class="@if($setting->payload?->is_ltr) ltr @endif">
                                             <label>{{ $setting->title }}</label>
                                         </div>
                                     </div>
                                 @endif
-                                @if($setting->type == 'date')
+                                @if($setting->type->is(\App\Core\Platform\Enums\SettingType::Date))
                                     <div class="col-sm-4">
                                         <div class="input">
                                             <input type="text" name="{{ $setting->key }}"
@@ -46,32 +46,32 @@
                                         </div>
                                     </div>
                                 @endif
-                                @if($setting->type == 'textarea')
+                                @if($setting->type->is(\App\Core\Platform\Enums\SettingType::TextArea))
                                     <div class="col-lg-4">
                                         <div class="input textarea">
-                                            <textarea class="@if($setting->settingPayload?->is_ltr) ltr @endif"
+                                            <textarea class="@if($setting->payload?->is_ltr) ltr @endif"
                                                       name="{{ $setting->key }}" id="" cols="30"
                                                       rows="3">{{ $setting->value }}</textarea>
                                             <label>{{ $setting->title }}</label>
                                         </div>
                                     </div>
                                 @endif
-                                @if($setting->type == 'select')
+                                @if($setting->type->is(\App\Core\Platform\Enums\SettingType::Select))
                                     <div class="col-sm-4">
-                                        <select class="@if($setting->settingPayload?->is_ltr) ltr @endif"
+                                        <select class="@if($setting->payload?->is_ltr) ltr @endif"
                                                 name="{{ $setting->key }}">
                                             <option>انتخاب کنید ...</option>
-                                            @foreach($setting->settingOptions as $key => $value)
+                                            @foreach($setting->options as $key => $value)
                                                 <option value="{{$key}}"
                                                         @if($key == $setting->value) selected="selected" @endif>{{ $value }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                 @endif
-                                @if($setting->type == 'radio')
+                                @if($setting->type->is(\App\Core\Platform\Enums\SettingType::Radio))
                                     <div class="col-sm-8">
-                                        @foreach($setting->settingOptions as $key => $value)
-                                            <label class="ms-3 @if($setting->settingPayload?->is_ltr) ltr @endif">
+                                        @foreach($setting->options as $key => $value)
+                                            <label class="ms-3 @if($setting->payload?->is_ltr) ltr @endif">
                                                 <input type="{{$setting->type}}" name="{{ $setting->key }}"
                                                        value="{{ $key }}"
                                                        @if($key == $setting->value) checked="checked" @endif>
@@ -80,10 +80,10 @@
                                         @endforeach
                                     </div>
                                 @endif
-                                @if($setting->type == 'checkbox')
+                                @if($setting->type->is(\App\Core\Platform\Enums\SettingType::CheckBox))
                                     <div class="col-sm-8">
-                                        @foreach($setting->settingOptions as $key => $value)
-                                            <label class="ms-3 @if($setting->settingPayload?->is_ltr) ltr @endif">
+                                        @foreach($setting->options as $key => $value)
+                                            <label class="ms-3 @if($setting->payload?->is_ltr) ltr @endif">
                                                 <input type="{{$setting->type}}" name="{{ $setting->key }}[]"
                                                        value="{{ $key }}"
                                                        @if(in_array($key,json_decode($setting->value, true))) checked="checked" @endif>
@@ -92,9 +92,9 @@
                                         @endforeach
                                     </div>
                                 @endif
-                                @if($setting->type == 'boolean')
+                                @if($setting->type->is(\App\Core\Platform\Enums\SettingType::Boolean))
                                     <div class="col-sm-8">
-                                        <label class="ms-3 @if($setting->settingPayload?->is_ltr) ltr @endif">
+                                        <label class="ms-3 @if($setting->payload?->is_ltr) ltr @endif">
                                             <input type="hidden" name="{{ $setting->key }}" value="0"
                                                    @if($setting->value) checked="checked" @endif>
                                             <input class="switch" type="checkbox" name="{{ $setting->key }}"
