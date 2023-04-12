@@ -19,21 +19,25 @@ class Setting extends Model
 
     protected $casts = [
         'type' => SettingType::class,
-        'payload' => 'array',
+        'payload' => 'object',
         'options' => 'array',
     ];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Setting', 'تنظیمات');
-	}
-
-    public function getSettingPayloadAttribute(): object|null
+    public function metadata(): EntityMetadata
     {
-        return json_decode($this->attributes['payload']);
+        return new EntityMetadata('Setting', 'تنظیمات');
     }
 
-    public function getSettingOptionsAttribute(): object|null
+    public function separatedValues()
     {
-        return json_decode($this->attributes['options']);
+        if (! $this->value) {
+            return null;
+        }
+        $values = json_decode($this->value, true);
+        if (empty($values)) {
+            return null;
+        }
+
+        return implode("\n", $values);
     }
 }

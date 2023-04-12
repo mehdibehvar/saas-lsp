@@ -2,6 +2,7 @@
 
 namespace App\Core\Platform\Http\Controllers;
 
+use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Platform\Entities\Platform;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -11,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Core\Platform\Entities\Setting;
 use Symfony\Component\HttpFoundation\Response;
+use function PHPUnit\Framework\isEmpty;
 
 class SettingController extends Controller
 {
@@ -59,9 +61,25 @@ class SettingController extends Controller
 
     public function update(Request $request)
     {
-        foreach ($request->all() as $key => $value) {
+        $module = $request->get('module');
+        $params = Setting::query()
+            ->select(['id', 'key', 'type'])
+            ->where('module', '=', $module)
+            ->get();
+        foreach ($request->only($params->pluck('key')->toArray()) as $key => $value) {
+            $param = $params->where('key', '=', $key)->first();
+            if ($param->type->is(SettingType::File)) {
+                $file = Attachment::createOrUpdate(json_decode($value, true), $key);
+                $value = $file->url ?? null;
+            }
+            if ($param->type->is(SettingType::Json)) {
+                if (empty($value)) {
+                    continue;
+                }
+                $value = array_filter(preg_split('/\n|\r/', $value, -1, PREG_SPLIT_NO_EMPTY));
+            }
             $value = is_array($value) ? json_encode($value) : $value;
-            Setting::where('key', $key)->update(['value' => $value]);
+            Setting::query()->where('key', $key)->update(['value' => $value]);
         }
         return JsonResponse::json('تنظیمات با موفقیت بروزرسانی شد!', Response::HTTP_ACCEPTED);
     }
