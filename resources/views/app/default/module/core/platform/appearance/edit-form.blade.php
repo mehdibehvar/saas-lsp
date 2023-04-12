@@ -281,7 +281,7 @@
             <div class="content padding">
                 <form class="row flex-column ajax-form" data-jsc="ajax-form" method="post" action="" data-after-success="refresh">
                     <div class="col">
-                        <div class="line-separator first">رنگ‌های پایه</div>
+                        <div class="line-separator first">رنگ‌های پایه ۲</div>
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
