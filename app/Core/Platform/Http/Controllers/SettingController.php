@@ -14,17 +14,14 @@ use Symfony\Component\HttpFoundation\Response;
 
 class SettingController extends Controller
 {
-    public function list(Request $request)
+    public function list(Request $request, $module)
     {
-        if (!$request->has('module')) return abort(404, 'ماژول مورد نظر یافت نشد');
-
-        $settings = Setting::where('module', $request->get('module'))->get();
+        $settings = Setting::query()
+            ->where('module', $module)->get();
         $settings = $settings->groupBy('sub_module');
-        if (sizeof($settings) == 0) return abort(404);
-        $modules = Platform::select('slug', 'name_fa')->get();
-        $modules = $modules->pluck('name_fa', 'slug')->toArray();
+        $modules = Platform::query()->pluck('name_fa', 'name_en')->toArray();
 
-        return WebResponse::appView('module.core.platform.setting.list', compact('settings', 'modules'));
+        return WebResponse::appView('module.core.platform.setting.list', compact('settings', 'modules', 'module'));
     }
 
     public function management()
