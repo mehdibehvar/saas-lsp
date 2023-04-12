@@ -489,18 +489,6 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">btn radius</label>
-                            <input name="--btn-radius" type="text" placeholder="4px" value="4px">
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="input-group ltr">
-                            <label class="w-40">input radius</label>
-                            <input name="--input-radius" type="text" placeholder="4px" value="4px">
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="input-group ltr">
                             <label class="w-40">stickybar background</label>
                             <select name="--stickybar-bg" id="" class="max-w-fit">
                                 <option value="--primary">primary</option>
@@ -1582,6 +1570,18 @@
                                 <option value="--danger-1">danger-1</option>
                             </select>
                             <label style="background: var(--auth-bg-over);flex-grow: 1;"></label>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="input-group ltr">
+                            <label class="w-40">btn radius</label>
+                            <input name="--btn-radius" type="text" placeholder="4px" value="4px">
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="input-group ltr">
+                            <label class="w-40">input radius</label>
+                            <input name="--input-radius" type="text" placeholder="4px" value="4px">
                         </div>
                     </div>
                     <div class="col">
