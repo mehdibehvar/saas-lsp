@@ -489,8 +489,14 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">base radius</label>
-                            <input name="--base-radius" type="text" placeholder="16px" value="1rem">
+                            <label class="w-40">btn radius</label>
+                            <input name="--btn-radius" type="text" placeholder="4px" value="4px">
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="input-group ltr">
+                            <label class="w-40">input radius</label>
+                            <input name="--input-radius" type="text" placeholder="4px" value="4px">
                         </div>
                     </div>
                     <div class="col">
