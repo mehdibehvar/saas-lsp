@@ -21,7 +21,7 @@ class SettingsTableSeeder extends Seeder
                 'title' => 'سوپرتایپ محصول آموزشی',
                 'type' => 'select',
                 'key' => 'product_product_lms_product_supertype',
-                'options' => '{"softskill": "مهارت نرم\r","functional": "کاربردی","technical": "تخصصی\r"}',
+                'options' => ['softskill' => 'مهارت نرم', 'functional' => 'کاربردی', 'technical' => 'تخصصی'],
                 'hidden' => 0,
             ]);
 
