@@ -323,7 +323,7 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">base background</label>
+                            <label class="w-50">base background</label>
                             <select name="--base-bg" id="" class="max-w-fit">
                                 <option value="--primary">primary</option>
                                 <option value="--primary-85">primary-85</option>
@@ -406,7 +406,7 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">base color</label>
+                            <label class="w-50">base color</label>
                             <select name="--base-color" id="" class="max-w-fit">
                                 <option value="--primary">primary</option>
                                 <option value="--primary-85">primary-85</option>
@@ -489,7 +489,7 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">stickybar background</label>
+                            <label class="w-50">stickybar background</label>
                             <select name="--stickybar-bg" id="" class="max-w-fit">
                                 <option value="--primary">primary</option>
                                 <option value="--primary-85">primary-85</option>
@@ -572,7 +572,7 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">stickybar item color</label>
+                            <label class="w-50">stickybar item color</label>
                             <select name="--stickybar-item-color" id="" class="max-w-fit">
                                 <option value="--primary">primary</option>
                                 <option value="--primary-85">primary-85</option>
@@ -655,7 +655,7 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">stickybar item color hover</label>
+                            <label class="w-50">stickybar item color hover</label>
                             <select name="--stickybar-item-color-hover" id="" class="max-w-fit">
                                 <option value="--primary">primary</option>
                                 <option value="--primary-85">primary-85</option>
@@ -738,7 +738,7 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">stickybar item bg hover</label>
+                            <label class="w-50">stickybar item bg hover</label>
                             <select name="--stickybar-item-bg-hover" id="" class="max-w-fit">
                                 <option value="--primary">primary</option>
                                 <option value="--primary-85">primary-85</option>
@@ -821,7 +821,7 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">sidebar background</label>
+                            <label class="w-50">sidebar background</label>
                             <select name="--sidebar-bg" id="" class="max-w-fit">
                                 <option value="--primary">primary</option>
                                 <option value="--primary-85">primary-85</option>
@@ -904,7 +904,7 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">sidebar accordion label color</label>
+                            <label class="w-50">sidebar accordion label color</label>
                             <select name="--sidebar-accordion-label-color" id="" class="max-w-fit">
                                 <option value="--primary">primary</option>
                                 <option value="--primary-85">primary-85</option>
@@ -987,7 +987,7 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">sidebar accordion label color hover</label>
+                            <label class="w-50">sidebar accordion label color hover</label>
                             <select name="--sidebar-accordion-label-color-hover" id="" class="max-w-fit">
                                 <option value="--primary">primary</option>
                                 <option value="--primary-85">primary-85</option>
@@ -1070,7 +1070,7 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">sidebar accordion links color</label>
+                            <label class="w-50">sidebar accordion links color</label>
                             <select name="--sidebar-accordion-links-color" id="" class="max-w-fit">
                                 <option value="--primary">primary</option>
                                 <option value="--primary-85">primary-85</option>
@@ -1153,13 +1153,13 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">sidebar accordion links radius</label>
+                            <label class="w-50">sidebar accordion links radius</label>
                             <input name="--sidebar-accordion-links-radius" type="text" placeholder="20px" value="20px">
                         </div>
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">sidebar accordion links bg hover</label>
+                            <label class="w-50">sidebar accordion links bg hover</label>
                             <select name="--sidebar-accordion-links-bg-hover" id="" class="max-w-fit">
                                 <option value="--primary">primary</option>
                                 <option value="--primary-85">primary-85</option>
@@ -1242,7 +1242,7 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">sidebar accordion links hover icon color</label>
+                            <label class="w-50">sidebar accordion links hover icon color</label>
                             <select name="--sidebar-accordion-links-hover-icon-color" id="" class="max-w-fit">
                                 <option value="--primary">primary</option>
                                 <option value="--primary-85">primary-85</option>
@@ -1325,7 +1325,7 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">section background</label>
+                            <label class="w-50">section background</label>
                             <select name="--section-bg" id="" class="max-w-fit">
                                 <option value="--primary">primary</option>
                                 <option value="--primary-85">primary-85</option>
@@ -1408,7 +1408,7 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">auth background</label>
+                            <label class="w-50">auth background</label>
                             <select name="--auth-bg" id="" class="max-w-fit">
                                 <option value="--primary">primary</option>
                                 <option value="--primary-85">primary-85</option>
@@ -1491,7 +1491,7 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">auth background over</label>
+                            <label class="w-50">auth background over</label>
                             <select name="--auth-bg-over" id="" class="max-w-fit">
                                 <option value="--primary">primary</option>
                                 <option value="--primary-85">primary-85</option>
@@ -1574,13 +1574,13 @@
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">btn radius</label>
+                            <label class="w-50">btn radius</label>
                             <input name="--btn-radius" type="text" placeholder="4px" value="4px">
                         </div>
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
-                            <label class="w-40">input radius</label>
+                            <label class="w-50">input radius</label>
                             <input name="--input-radius" type="text" placeholder="4px" value="4px">
                         </div>
                     </div>
