@@ -1,7 +1,9 @@
 <?php
 return [
     "داشبورد" => [
-        ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core.user.list'), 'access' => '', 'module' => ''],
+        ["module" => 'core'],
+
+        ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core.user.list'), 'sub_module' => 'user'],
         ["icon" => "si-shield-r", "title" => "نقش ها", "url" => route('core.role.list')],
         ["icon" => "si-share-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category'])],
         ["icon" => "si-tag-2-r", "title" => "برچسب ها", "url" => route('core.term.list', ['type' => 'tag'])],
@@ -17,6 +19,8 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'core'])],
     ],
     "وبلاگ" => [
+        ["module" => 'cms'],
+
         ["icon" => "si-chart-bar-r", "title" => "مقالات", "url" => route('cms.post.list')],
         ["icon" => " si-note-text-r", "title" => "برگه ها", "url" => route('cms.post.list', ['type' => 'page'])],
         ["icon" => "si-calendar-note-r", "title" => "تقویم محتوا", "url" => route('cms.content.calendar.list')],
@@ -25,11 +29,13 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms'])],
     ],
     "آموزش" => [
+        ['module' => 'lms'],
+
         ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms.product.list')],
         ["icon" => "si-layers-r", "title" => "مسیر شغلی", "url" => route('lms.career-path.list')],
-        ["icon" => "si-users-r", "title" => "دانشجویان", "url" => route('lms.enrollment.list')],
-        ["icon" => "", "title" => "تمرینات", "url" => route('lms.kata.list')],
-        ["icon" => "", "title" => "آزمون ها", "url" => route('lms.quiz.list')],
+        ["icon" => "si-users-r", "title" => "دانشجویان", "url" => route('lms.enrollment.list'), 'sub_module' => 'assessment'],
+        ["icon" => "", "title" => "تمرینات", "url" => route('lms.kata.list'), 'sub_module' => 'assessment'],
+        ["icon" => "", "title" => "آزمون ها", "url" => route('lms.quiz.list'), 'sub_module' => 'assessment'],
         ["icon" => "si-users-r", "title" => "مدرسین", "url" => route('lms.teacher.list')],
         ["icon" => "", "title" => "منتورها", "url" => route('lms.mentor.list')],
         ["icon" => "", "title" => "کنترل کیفیت", "url" => route('lms-qc-list')],
@@ -39,12 +45,16 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'lms'])],
     ],
     "پشتیبانی" => [
+        ['module' => 'support'],
+
         ["icon" => "si-book-open-r", "title" => "تاپیک ها", "url" => route('support.topic.list')],
         ["icon" => "si-book-open-r", "title" => "جامعه ها", "url" => route('support.community.list')],
         ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('support.reports')],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'support'])],
     ],
     "مارکتینگ" => [
+        ['module' => 'marketing'],
+
         ["icon" => "", "title" => "کد تخفیف", "url" => route('marketing-coupon-list')],
         ["icon" => "", "title" => "کمپین ها", "url" => route('marketing-campaign-list')],
         ["icon" => "", "title" => "پیج بیلدر", "url" => route('marketing-page-builder-list')],
@@ -57,6 +67,8 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms'])],
     ],
     "سفارش‌ها" => [
+        ['module' => 'salesflow'],
+
         ["icon" => "si-shopping-cart-r", "title" => "سفارشات", "url" => route('salesflow.cart.list')],
         ["icon" => "si-procent-circle-r", "title" => "کدهای تخفیف", "url" => route('salesflow.coupon.list')],
         ["icon" => "si-dollar-circle-r", "title" => "پراداخت ها", "url" => route('salesflow.payment.list')],
@@ -65,18 +77,24 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'salesflow'])],
     ],
     "مالی و حسابداری" => [
+        ['module' => 'accounting'],
+
         ["icon" => "", "title" => "اسناد حسابداری", "url" => route('accounting.document.list')],
         ["icon" => "", "title" => "درختواره حساب‌ها", "url" => route('accounting.node.list')],
         ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => '#'],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'accounting'])],
     ],
     "پایگاه دانش سازمان" => [
+        ['module' => 'okb'],
+
         ["icon" => "si-book-open-r", "title" => "پایگاه دانش", "url" => route('okb.topic.list')],
         ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('okb.reports')],
         ["icon" => "si-layers-r", "title" => "تایپ ها", "url" => route('core.entityCustomTypes.list', ['et' => 'OKBTopic'])],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'okb'])],
     ],
     "آموزش سازمانی" => [
+        ['module' => 'organization'],
+
         ["icon" => "si-home-r", "title" => "مدیریت سازمان‌ها", "url" => route('app.organization.list')],
         ["icon" => "si-users-r", "title" => "ثبت نامی‌ها", "url" => '#'],
         ["icon" => "si-shopping-cart-2-r", "title" => "خرید جدید", "url" => '#'],
@@ -84,6 +102,8 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => '#'],
     ],
     "منابع انسانی" => [
+        ['module' => 'hr'],
+
         ["icon" => "si-user-r", "title" => "کارکنان", "url" => route('hr.employees.list')],
         ["icon" => "si-briefcase-r", "title" => "عناوین شغلی", "url" => route('hr.position.list')],
         ["icon" => "si-share-r", "title" => "چارت سازمانی", "url" => route('hr.organizational.chart.list')],
@@ -95,12 +115,16 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'hr'])],
     ],
     "فرایندها" => [
+        ['module' => 'bpm'],
+
         ["icon" => "si-clipboard-text-r", "title" => "کارهای من", "url" => route('bpm.task.list')],
         ["icon" => "si-activity-r", "title" => "فرایندها", "url" => route('bpm.workflow.list')],
         ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('bpm.reports')],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'bpm'])],
     ],
     "گیمیفیکیشن" => [
+        ['module' => 'gamification'],
+
         ["icon" => "si-dollar-r", "title" => "واحد‌های امتیازی", "url" => route('gamification.unit.list')],
         ["icon" => "si-award-r", "title" => "نشان‌ها", "url" => route('gamification.badge.list')],
         ["icon" => "si-gift-r", "title" => "هدایا", "url" => route('gamification.gift.list')],
@@ -108,11 +132,14 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'gamification'])],
     ],
     "پرسشنامه" => [
+        ['module' => 'survey'],
+
         ["icon" => "si-comment-text-r", "title" => "پرسشنامه‌ها", "url" => route('survey.list')],
         ["icon" => "si-comment-2-text-r", "title" => "پاسخنامه‌ها", "url" => route('survey.answer.list')],
         ["icon" => "si-box-r", "title" => "کاندیدا‌ها", "url" => route('survey.candidate.list')],
     ],
     "پلتفرم" => [
+        ['module' => 'platform'],
         ["icon" => "si-wrench-r", "title" => "مدیریت تنظیمات", "url" => route('platform.setting.management')],
         ["icon" => "si-box-r", "title" => "مدیریت ماژول‌ها", "url" => route('platform.module.management')],
         ["icon" => "si-brush-r", "title" => "تنظیمات ظاهری", "url" => route('platform.appearance')],
