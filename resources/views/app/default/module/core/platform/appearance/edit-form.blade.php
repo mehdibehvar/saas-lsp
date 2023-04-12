@@ -324,15 +324,83 @@
                     <div class="col">
                         <div class="input-group ltr">
                             <label>base background</label>
-                            <select name="" id="" class="max-w-fit">
-                                <option value="">primary</option>
+                            <select name="--base-bg" id="" class="max-w-fit">
+                                <option value="--primary">primary</option>
+                                <option value="--primary-85">primary-85</option>
+                                <option value="--primary-70">primary-70</option>
+                                <option value="--primary-60">primary-60</option>
+                                <option value="--primary-50">primary-50</option>
+                                <option value="--primary-40">primary-40</option>
+                                <option value="--primary-30">primary-30</option>
+                                <option value="--primary-20">primary-20</option>
+                                <option value="--primary-15">primary-15</option>
+                                <option value="--primary-10">primary-10</option>
+                                <option value="--primary-7">primary-7</option>
+                                <option value="--primary-5">primary-5</option>
+                                <option value="--primary-3">primary-3</option>
+                                <option value="--primary-2">primary-2</option>
+                                <option value="--primary-1">primary-1</option>
                                 <option value="">secondary</option>
+                                <option value="--secondary-85">secondary-85</option>
+                                <option value="--secondary-70">secondary-70</option>
+                                <option value="--secondary-60">secondary-60</option>
+                                <option value="--secondary-50">secondary-50</option>
+                                <option value="--secondary-40">secondary-40</option>
+                                <option value="--secondary-30">secondary-30</option>
+                                <option value="--secondary-20">secondary-20</option>
+                                <option value="--secondary-15">secondary-15</option>
+                                <option value="--secondary-10">secondary-10</option>
+                                <option value="--secondary-7">secondary-7</option>
+                                <option value="--secondary-5">secondary-5</option>
+                                <option value="--secondary-3">secondary-3</option>
+                                <option value="--secondary-2">secondary-2</option>
+                                <option value="--secondary-1">secondary-1</option>
                                 <option value="">success</option>
+                                <option value="--success-85">success-85</option>
+                                <option value="--success-70">success-70</option>
+                                <option value="--success-60">success-60</option>
+                                <option value="--success-50">success-50</option>
+                                <option value="--success-40">success-40</option>
+                                <option value="--success-30">success-30</option>
+                                <option value="--success-20">success-20</option>
+                                <option value="--success-15">success-15</option>
+                                <option value="--success-10">success-10</option>
+                                <option value="--success-7">success-7</option>
+                                <option value="--success-5">success-5</option>
+                                <option value="--success-3">success-3</option>
+                                <option value="--success-2">success-2</option>
+                                <option value="--success-1">success-1</option>
                                 <option value="">warning</option>
+                                <option value="--warning-85">warning-85</option>
+                                <option value="--warning-70">warning-70</option>
+                                <option value="--warning-60">warning-60</option>
+                                <option value="--warning-50">warning-50</option>
+                                <option value="--warning-40">warning-40</option>
+                                <option value="--warning-30">warning-30</option>
+                                <option value="--warning-20">warning-20</option>
+                                <option value="--warning-15">warning-15</option>
+                                <option value="--warning-10">warning-10</option>
+                                <option value="--warning-7">warning-7</option>
+                                <option value="--warning-5">warning-5</option>
+                                <option value="--warning-3">warning-3</option>
+                                <option value="--warning-2">warning-2</option>
+                                <option value="--warning-1">warning-1</option>
                                 <option value="">danger</option>
+                                <option value="--danger-85">danger-85</option>
+                                <option value="--danger-70">danger-70</option>
+                                <option value="--danger-60">danger-60</option>
+                                <option value="--danger-50">danger-50</option>
+                                <option value="--danger-40">danger-40</option>
+                                <option value="--danger-30">danger-30</option>
+                                <option value="--danger-20">danger-20</option>
+                                <option value="--danger-15">danger-15</option>
+                                <option value="--danger-10">danger-10</option>
+                                <option value="--danger-7">danger-7</option>
+                                <option value="--danger-5">danger-5</option>
+                                <option value="--danger-3">danger-3</option>
+                                <option value="--danger-2">danger-2</option>
+                                <option value="--danger-1">danger-1</option>
                             </select>
-                            <input name="--base-bg" type="color" class="min-w-fit" style="max-width: 46px" value="var(--primary-7)">
-                            <input name="--base-bg" type="text" placeholder="color code: #007bec" value="var(--primary-7)">
                         </div>
                     </div>
                     <div class="col">
