@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
@@ -61,7 +62,7 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
  */
 class Product extends Model
 {
-    use HasFactory;
+    use HasFactory, HasAttachment;
 
     public $table = 'lms_products';
 
