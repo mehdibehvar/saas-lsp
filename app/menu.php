@@ -15,7 +15,7 @@ return [
         ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar')],
         ["icon" => "si-calendar-dates-r", "title" => "wp importer", "url" => route('core.wp.importer'), 'sub_module' => 'wpimporter'],
         ["icon" => "si-megaphone-r", "title" => "اطلاع رسانی", "url" => route('core.notificationMessage.list'), 'sub_module' => 'notification'],
-        ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core.reports')],
+        ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core.reports'), 'min_access' => 'supervisor'],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'core'])],
     ],
     "وبلاگ" => [
@@ -29,10 +29,11 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms'])],
     ],
     "آموزش" => [
+//        'access' => ['lms_*'] as default
         ['module' => 'lms'],
 
-        ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms.product.list'), 'sub_module' => 'product'],
-        ["icon" => "si-layers-r", "title" => "مسیر شغلی", "url" => route('lms.career-path.list'), 'sub_module' => 'product'],
+        ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms.product.list'), 'sub_module' => 'product', 'min_access' => 'lms_editor'],
+        ["icon" => "si-layers-r", "title" => "مسیر شغلی", "url" => route('lms.career-path.list'), 'sub_module' => 'product', 'min_access'],
         ["icon" => "si-users-r", "title" => "دانشجویان", "url" => route('lms.enrollment.list'), 'sub_module' => 'assessment'],
         ["icon" => "", "title" => "تمرینات", "url" => route('lms.kata.list'), 'sub_module' => 'assessment'],
         ["icon" => "", "title" => "آزمون ها", "url" => route('lms.quiz.list'), 'sub_module' => 'assessment'],
