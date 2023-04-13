@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Product\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Comment\Entities\Comment;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
@@ -529,5 +530,10 @@ class Product extends Model
     public function enrollments(): HasMany
     {
         return $this->hasMany(Subscription::class);
+    }
+
+    public function comments()
+    {
+        return $this->morphMany(Comment::class, 'entity');
     }
 }

@@ -346,7 +346,9 @@ class ProductController extends Controller
         $product = $productsFilter
             ->with($apiDTO->getWith())
             ->cloneQuery()
-            ->find($id);
+            ->orWhere('slug', $id)
+            ->orWhere('id', $id)
+            ->first();
 
         return JsonResponse::success('', ($product?->toArray() ?? []));
     }

@@ -33,7 +33,9 @@ class SurveyController extends Controller
         $surveys = $surveysFilter
             ->with($apiDTO->getWith())
             ->cloneQuery()
-            ->find($id);
+            ->orWhere('slug', $id)
+            ->orWhere('id', $id)
+            ->first();
 
         return JsonResponse::success('', ($surveys?->toArray() ?? []));
     }
