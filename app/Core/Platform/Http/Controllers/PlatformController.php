@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Core\Platform\Entities\Platform;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -35,6 +36,10 @@ class PlatformController extends Controller
     public function update(Request $request, Platform $module)
     {
         $module->update($request->all());
+
+        Cache::delete('platform_modules');
+        Cache::forever('platform_modules', Platform::all());
+
         return JsonResponse::json('ماژول با موفقیت بروزرسانی شد', Response::HTTP_ACCEPTED);
     }
 
