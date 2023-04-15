@@ -16,7 +16,8 @@
                 <form class="ajax-form" method="post" action="{{ route('platform.setting.update') }}"
                       data-jsc="ajax-form" data-after-success="refresh">
                     @csrf
-                    <input type="hidden" name="module" value="{{ request()->get('module') }}">
+                    <input type="hidden" name="module" value="{{ $module }}">
+                    <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                     @foreach($settings as $subModuleSlug => $subModuleSettings)
                         <div
                             class="line-separator @if($loop->first) first @endif ">{{ $modules[$subModuleSlug] ?? 'تنظیمات کلی ماژول ' . $modules[$module]}}</div>
@@ -26,44 +27,41 @@
                                     <label class="fs-20 fw-700 d-block">{{ $setting->title }}</label>
                                     <span>{{ $setting->description }}</span>
                                 </div>
-                                @if($setting->type->is(\App\Core\Platform\Enums\SettingType::Text) or $setting->type->is(\App\Core\Platform\Enums\SettingType::Number))
+                                @if($setting->type->is(\App\Core\Platform\Enums\SettingType::Text) || $setting->type->is(\App\Core\Platform\Enums\SettingType::Number) || $setting->type->is(\App\Core\Platform\Enums\SettingType::Email))
                                     <div
                                         class="col-sm-{{ $setting->type == 'number' ? '2' : '4' }}">
                                         <div class="input">
                                             <input type="{{ $setting->type }}" name="{{ $setting->key }}"
-                                                   value="{{ $setting->value }}"
+                                                   value="{{ $setting->value }}" placeholder="{{ $setting->title }}"
                                                    class="@if($setting->payload?->is_ltr) ltr @endif">
-                                            <label>{{ $setting->title }}</label>
                                         </div>
                                     </div>
                                 @endif
                                 @if($setting->type->is(\App\Core\Platform\Enums\SettingType::Date))
                                     <div class="col-sm-4">
                                         <div class="input">
-                                            <input type="text" name="{{ $setting->key }}"
+                                            <input type="text" name="{{ $setting->key }}" placeholder="{{ $setting->title }}"
                                                    value="{{ $setting->value }}" class="datepicker ltr pdp-el">
-                                            <label>{{ $setting->title }}</label>
                                         </div>
                                     </div>
                                 @endif
-                                @if($setting->type->is(\App\Core\Platform\Enums\SettingType::TextArea))
+                                @if($setting->type->is(\App\Core\Platform\Enums\SettingType::TextArea) || $setting->type->is(\App\Core\Platform\Enums\SettingType::Json))
                                     <div class="col-lg-4">
                                         <div class="input textarea">
                                             <textarea class="@if($setting->payload?->is_ltr) ltr @endif"
-                                                      name="{{ $setting->key }}" id="" cols="30"
-                                                      rows="3">{{ $setting->value }}</textarea>
-                                            <label>{{ $setting->title }}</label>
+                                                      name="{{ $setting->key }}" id="" cols="30" placeholder="{{ $setting->title }}"
+                                                      rows="3">{{ $setting->type->is(\App\Core\Platform\Enums\SettingType::Json) ? $setting->separatedValues() : $setting->value }}</textarea>
                                         </div>
                                     </div>
                                 @endif
                                 @if($setting->type->is(\App\Core\Platform\Enums\SettingType::Select))
                                     <div class="col-sm-4">
-                                        <select class="@if($setting->payload?->is_ltr) ltr @endif"
-                                                name="{{ $setting->key }}">
+                                        <select class="@if(($setting->payload->is_ltr ?? false)) ltr @endif {{ ($setting->payload->is_multiple ?? false) ? 'select2' : '' }}"
+                                            {{ ($setting->payload->is_multiple ?? false) ? 'multiple="multiple"' : '' }} name="{{ $setting->key }}{{ ($setting->payload->is_multiple ?? false) ? '[]' : '' }}">
                                             <option>انتخاب کنید ...</option>
                                             @foreach($setting->options as $key => $value)
-                                                <option value="{{$key}}"
-                                                        @if($key == $setting->value) selected="selected" @endif>{{ $value }}</option>
+                                                @php($isSelected = ($setting->payload->is_multiple ?? false) ? in_array($key, json_decode($setting->value, true)) : $key == $setting->value)
+                                                <option value="{{$key}}" {{ $isSelected ? 'selected' : '' }}>{{ $value }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -86,10 +84,23 @@
                                             <label class="ms-3 @if($setting->payload?->is_ltr) ltr @endif">
                                                 <input type="{{$setting->type}}" name="{{ $setting->key }}[]"
                                                        value="{{ $key }}"
-                                                       @if(in_array($key,json_decode($setting->value, true))) checked="checked" @endif>
+                                                       @if($setting->value && in_array($key,json_decode($setting->value, true))) checked="checked" @endif>
                                                 {{ $value }}
                                             </label>
                                         @endforeach
+                                    </div>
+                                @endif
+                                @if($setting->type->is(\App\Core\Platform\Enums\SettingType::File))
+                                    <div class="col-sm-4">
+                                        <label class="btn sm w-100" for="{{ $setting->key }}">
+                                            <i class="{{ $setting->payload?->icon }}"></i>
+                                            <span>{{ $setting->title }}</span>
+                                            <input type="file" name="{{ $setting->key }}" id="{{ $setting->key }}" class="d-none">
+                                        </label>
+                                        @if($setting->value)
+                                            <a target="_blank" href="{{ \Illuminate\Support\Facades\Storage::url($setting->value) }}"
+                                               class="fs-13 text-secondary-70">{{ \Illuminate\Support\Facades\Storage::url($setting->value) }}</a>
+                                        @endif
                                     </div>
                                 @endif
                                 @if($setting->type->is(\App\Core\Platform\Enums\SettingType::Boolean))
@@ -120,6 +131,6 @@
 @endsection
 @section('footer')
     @include('AppScript::date-picker')
-    @include('AppScript::magic-suggest')
+    @include('AppScript::select2')
 @endsection
 

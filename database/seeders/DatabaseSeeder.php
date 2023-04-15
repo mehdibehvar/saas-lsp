@@ -8,6 +8,7 @@ use App\Core\Persona\Database\Seeders\PersonaTableSeeder;
 use App\Core\Platform\Database\Seeders\PlatformDatabaseSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\User\Database\Seeders\SevenGuysSeeder;
+use App\Modules\Accounting\Database\Seeders\AccountingAccountsTableSeeder;
 use App\Modules\Gamification\Gift\Database\Seeders\GiftTableSeeder;
 use App\Modules\Gamification\Badge\Database\Seeders\BadgeTableSeeder;
 use App\Modules\Gamification\Unit\Database\Seeders\UnitTableSeeder;
@@ -53,6 +54,7 @@ class DatabaseSeeder extends Seeder
             ProductItemSeeder::class,
             SurveyCandidateSeeder::class,
             SurveySeeder::class,
+            AccountingAccountsTableSeeder::class,
         ]);
     }
 }

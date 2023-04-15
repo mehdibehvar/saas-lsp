@@ -33,13 +33,14 @@ class SettingsTableSeeder extends Seeder
             ->orWhere('type', '=', PlatformType::SubModule)
             ->get();
         foreach ($modules as $module) {
-            $moduleName = $module->parent_id ? $module->parent->name_en : $module->name_en;
+            $moduleName = $module->parent_id ? $module->parent->slug : $module->slug;
+            $submodule = $module->parent_id ? $module->slug : null;
             $type = SettingType::cases()[rand(0, 7)];
             $isSelectable = in_array($type, [SettingType::Select, SettingType::CheckBox, SettingType::Radio]);
             Setting::query()->updateOrCreate([
                                                  'module' => $moduleName,
-                                                 'sub_module' => $module->sub_module,
-                                                 'key' => $module->sub_module ? "{$module->sub_module}_test" : "{$moduleName}_test",
+                                                 'sub_module' => $submodule,
+                                                 'key' => $submodule ? "{$submodule}_test" : "{$moduleName}_test",
                                              ], [
                                                  'type' => $type,
                                                  'title' => "تست $module->name_fa",
