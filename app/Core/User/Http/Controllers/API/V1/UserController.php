@@ -58,7 +58,9 @@ class UserController extends Controller
         $user = $usersFilter
             ->with($with)
             ->cloneQuery()
-            ->find($id);
+            ->orWhere('slug', $id)
+            ->orWhere('id', $id)
+            ->first();
 
         return JsonResponse::success('', ($user?->toArray() ?? []));
     }

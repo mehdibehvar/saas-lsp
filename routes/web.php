@@ -1,10 +1,11 @@
 <?php
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/tiny', function () {
-    dd(\App\Core\User\Facades\UserService::user());
+    dd(modules());
 });
 
 Route::view('uikit', 'app.default.uikit');

@@ -18,7 +18,9 @@ jobs:
               cd /var/projects/7learn
               git reset --hard
               git pull origin develop
+              sudo chmod -R 777 /var/projects/7learn/
               docker-compose exec -T app composer install
               docker-compose exec -T app php artisan migrate:fresh --seed
-              make swagger-generate
-              sudo chmod -R 777 /var/projects/7learn/
+              docker-compose exec -T app php artisan module:persist-to-table
+              docker-compose exec -T app php artisan module:persist-to-table
+              docker-compose exec -T app php artisan l5-swagger:generate

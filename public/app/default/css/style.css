@@ -11604,6 +11604,10 @@ textarea, #editorjs {
     border-radius: 0 var(--input-radius) var(--input-radius) 0 !important; }
   .input-group > :last-child:not(.badge, [class^="badge-"], [class*=" badge-"]) {
     border-radius: var(--input-radius) 0 0 var(--input-radius) !important; }
+  .input-group.ltr > :first-child:not(.badge, [class^="badge-"], [class*=" badge-"]) {
+    border-radius: var(--input-radius) 0 0 var(--input-radius) !important; }
+  .input-group.ltr > :last-child:not(.badge, [class^="badge-"], [class*=" badge-"]) {
+    border-radius: 0 var(--input-radius) var(--input-radius) 0 !important; }
   .input-group > :last-child {
     border-left: none !important; }
   .input-group > input[type='range'] {
