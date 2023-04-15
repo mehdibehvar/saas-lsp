@@ -6,6 +6,7 @@ use App\Core\General\Services\Authentication\CustomRequestValidation;
 use App\Core\Platform\Entities\Platform;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -72,6 +73,9 @@ class AppServiceProvider extends ServiceProvider
 
     private function cachePlatformModules(): void
     {
+        if (!Schema::hasTable('core_platform')) {
+            return;
+        }
         if (!Cache::get('platform_modules')) {
             if (Platform::all()->count() > 1) {
                 Cache::forever('platform_modules', Platform::all());
