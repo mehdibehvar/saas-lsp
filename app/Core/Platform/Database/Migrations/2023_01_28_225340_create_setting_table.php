@@ -1,5 +1,6 @@
 <?php
 
+use App\Core\Platform\Enums\SettingType;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
@@ -13,9 +14,9 @@ return new class extends Migration{
             $table->string('module', 256);
             $table->string('sub_module', 256)->nullable();
             $table->string('title', 256)->nullable();
-            $table->enum('type', ['number', 'text', 'textarea', 'date', 'boolean', 'select', 'radio', 'checkbox']);
+            $table->enum('type', array_column(SettingType::cases(), 'value'));
             $table->json('payload')->nullable()->comment('{"is_ltr:false"}');
-            $table->string('key', 64);
+            $table->string('key', 64)->index();
             $table->text('value')->nullable();
             $table->json('options')->nullable();
             $table->text('description')->nullable();

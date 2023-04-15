@@ -8,11 +8,14 @@ enum SettingType: string
     case Number = 'number';
     case Text = 'text';
     case TextArea = 'textarea';
+    case Json = 'json';
     case Date = 'date';
     case Boolean = 'boolean';
     case Select = 'select';
     case Radio = 'radio';
     case CheckBox = 'checkbox';
+    case Email = 'email';
+    case File = 'file';
 
     public function toPersian(): string
     {
@@ -20,11 +23,14 @@ enum SettingType: string
             SettingType::Number => 'عددی',
             SettingType::Text => 'متنی',
             SettingType::TextArea => 'باکس متن',
+            SettingType::Json => 'جیسون',
             SettingType::Date => 'زمان',
             SettingType::Boolean => 'سوئیچ خاموش و روشن',
             SettingType::Select => 'چند انتخابی',
             SettingType::Radio => 'تک انتخابی',
             SettingType::CheckBox => 'چک باکس',
+            SettingType::Email => 'ایمیل',
+            SettingType::File => 'فایل',
         };
     }
 
