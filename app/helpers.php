@@ -4,6 +4,17 @@ use App\Modules\HR\Shared\Entities\Employee;
 use Illuminate\Support\Facades\Cache;
 use Laravel\Sanctum\PersonalAccessToken;
 
+if (!function_exists('modules')) {
+    function modules(string $slug = null)
+    {
+        $modules = Cache::get('platform_modules');
+        if (!is_null($slug)) {
+            return $modules->where('slug', $slug)->first();
+        }
+        return $modules;
+    }
+}
+
 if (!function_exists('has_access')) {
     function has_access(string $permission, string $module, \App\Core\User\Entities\User $user = null): bool
     {

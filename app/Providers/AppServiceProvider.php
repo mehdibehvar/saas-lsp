@@ -73,7 +73,9 @@ class AppServiceProvider extends ServiceProvider
     private function cachePlatformModules(): void
     {
         if (!Cache::get('platform_modules')) {
-            Cache::forever('platform_modules', Platform::all());
+            if (Platform::all()->count() > 1) {
+                Cache::forever('platform_modules', Platform::all());
+            }
         }
     }
 }
