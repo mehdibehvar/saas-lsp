@@ -7,7 +7,7 @@
     @foreach(routes() as $menuTitle => $subMenus)
         <div class="accordion"><!-- expanded -->
             @if(isset($subMenus[0]['module']))
-                @if(modules($subMenus[0]['module'])->is_active)
+                @if(!is_null(modules($subMenus[0]['module'])) and modules($subMenus[0]['module'])->is_active)
                     <div class="label"><?= $menuTitle ?></div>
 
                     @foreach($subMenus as $menu)
