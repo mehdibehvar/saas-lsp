@@ -23,4 +23,4 @@ jobs:
               docker-compose exec -T app php artisan migrate:fresh --seed
               docker-compose exec -T app php artisan module:persist-to-table
               docker-compose exec -T app php artisan module:persist-to-table
-              make swagger-generate
+              docker-compose exec -T app php artisan l5-swagger:generate
