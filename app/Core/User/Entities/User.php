@@ -333,7 +333,7 @@ class User extends Authenticatable
     {
         $roles = $this->roles;
         foreach ($newRoles as $role) {
-            if (!Role::where('name', $role)->first()) {
+            if (!Role::where('name_en', $role)->first()) {
                 throw RoleApplicationException::roleDoesNotExist();
             }
             if (!in_array($role, $roles)) {

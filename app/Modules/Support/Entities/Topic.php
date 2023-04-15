@@ -137,7 +137,7 @@ class Topic extends Model implements HasAttachmentContract
     public function addViews(): self
     {
         $this->views++;
-        $this->save();
+//        $this->save();
 
         return $this;
     }
@@ -167,6 +167,9 @@ class Topic extends Model implements HasAttachmentContract
 
     public function resolve($reply): self
     {
+        if(TopicStatus::CLOSED === $this->status){
+            throw new \RuntimeException('Closed topic can not be resolved!');
+        }
         $this->status = TopicStatus::RESOLVED;
         $this->resolved_at = Carbon::now();
         $this->resolved_by = $reply->replier_id;

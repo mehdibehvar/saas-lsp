@@ -45,7 +45,7 @@ class Community extends Model
         return CommunityFactory::new();
     }
 
-    public static function getForSelect($justActive = true)
+    public static function getForSelect($justActive = true): array
     {
         return Community::query()
             ->when($justActive, function (Builder $query) {
