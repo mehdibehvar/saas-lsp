@@ -21,7 +21,8 @@ jobs:
               docker-compose exec -T app composer install
               docker-compose exec -T app php artisan migrate:fresh 
               docker-compose exec -T app php artisan db:seed
+              sudo chmod -R 777 /var/projects/7learn/
               docker-compose exec -T app php artisan module:persist-to-table
               docker-compose exec -T app php artisan module:persist-to-table
               make swagger-generate
-              sudo chmod -R 777 /var/projects/7learn/
+              
