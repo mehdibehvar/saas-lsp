@@ -31,7 +31,9 @@ class TermController extends Controller
         $term = $termsFilter
             ->with($apiDto->getWith())
             ->cloneQuery()
-            ->find($id);
+            ->orWhere('slug', $id)
+            ->orWhere('id', $id)
+            ->first();
 
         return JsonResponse::success('', $term->toArray());
     }

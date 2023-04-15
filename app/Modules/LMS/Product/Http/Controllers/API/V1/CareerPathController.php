@@ -128,7 +128,9 @@ class CareerPathController extends Controller
         $careerPath = $careerPathFilter->
         with($apiDto->getWith())
             ->cloneQuery()
-            ->find($id);
+            ->orWhere('slug', $id)
+            ->orWhere('id', $id)
+            ->first();
 
         return JsonResponse::success('', ($careerPath?->toArray() ?? []));
     }

@@ -296,12 +296,20 @@ textarea,#editorjs{
   [class^="btn-"], [class*=" btn-"], button, .btn{
     max-width: fit-content;
   }
-  > :first-child:not(.badge, [class^="badge-"], [class*=" badge-"]){
-    border-radius: 0 var(--input-radius) var(--input-radius) 0 !important;
-  }
-  > :last-child:not(.badge, [class^="badge-"], [class*=" badge-"]){
-    border-radius: var(--input-radius) 0 0 var(--input-radius) !important;
-  }
+    > :first-child:not(.badge, [class^="badge-"], [class*=" badge-"]){
+        border-radius: 0 var(--input-radius) var(--input-radius) 0 !important;
+    }
+    > :last-child:not(.badge, [class^="badge-"], [class*=" badge-"]){
+        border-radius: var(--input-radius) 0 0 var(--input-radius) !important;
+    }
+    &.ltr {
+        > :first-child:not(.badge, [class^="badge-"], [class*=" badge-"]){
+            border-radius: var(--input-radius) 0 0 var(--input-radius) !important;
+        }
+        > :last-child:not(.badge, [class^="badge-"], [class*=" badge-"]){
+            border-radius: 0 var(--input-radius) var(--input-radius) 0 !important;
+        }
+    }
   > :last-child{
       border-left: none !important;
   }

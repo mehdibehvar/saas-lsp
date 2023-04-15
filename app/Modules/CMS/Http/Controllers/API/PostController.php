@@ -35,7 +35,9 @@ class PostController extends Controller
         $posts = $postsFilter
             ->with($apiDTO->getWith())
             ->cloneQuery()
-            ->find($id);
+            ->orWhere('slug', $id)
+            ->orWhere('id', $id)
+            ->first();
 
         return JsonResponse::success('', ($posts?->toArray() ?? []));
     }

@@ -41,7 +41,7 @@ class GenerateMetaDataCommand extends Command
         $coreModulePath = config('modules.paths.core');
         $coreModules = scandir($coreModulePath);
 
-        $core = Platform::firstOrCreate(['slug' => 'Core', 'type' => self::MODULE], [
+        $core = Platform::firstOrCreate(['slug' => 'core', 'type' => self::MODULE], [
             'type' => self::MODULE,
             'name_en' => 'core',
             'name_fa' => 'هسته',
