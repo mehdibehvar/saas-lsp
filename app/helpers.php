@@ -8,6 +8,12 @@ if (!function_exists('modules')) {
     function modules(string $slug = null)
     {
         $modules = Cache::get('platform_modules');
+        if (is_null($modules)) {
+            exec("sudo docker-compose exec app php artisan module:persist-to-table");
+            exec("sudo docker-compose exec app php artisan module:persist-to-table");
+            $modules = \App\Core\Platform\Entities\Platform::all();
+            Cache::forever('platform_modules', $modules);
+        }
         if (!is_null($slug)) {
             return $modules->where('slug', $slug)->first();
         }
