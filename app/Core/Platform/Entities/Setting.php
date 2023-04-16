@@ -16,7 +16,7 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
  * @property string $key
  * @property string $value
  * @property string $description
- * @property array $payload
+ * @property object $payload
  * @property array $options
  * @property array $meta
  * @property boolean $hidden
@@ -36,7 +36,7 @@ class Setting extends Model
 
     protected $casts = [
         'type' => SettingType::class,
-        'payload' => 'array',
+        'payload' => 'object',
         'options' => 'array',
         'hidden' => 'boolean',
     ];
