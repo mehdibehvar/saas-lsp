@@ -53,12 +53,14 @@ class TermController extends Controller
     public function edit(Term $term)
     {
         $terms = Term::where('type', $term->type)->select(['id', 'name_en', 'name_fa', 'type'])->latest()->get();
-        return WebResponse::appView('module.core.term.edit', compact('term', 'terms'));
+        $modules = TermModule::cases();
+        return WebResponse::appView('module.core.term.edit', compact('term', 'terms', 'modules'));
     }
 
     public function update(Term $term, Request $request)
     {
         $updateTermValidator = UpdateTermValidator::validateOrFail($request->all())->all();
+        $updateTermValidator['parent_id'] = empty($updateTermValidator['parent_id']) ? null : $updateTermValidator['parent_id'];
         $term->update($updateTermValidator);
         return JsonResponse::json('بروزرسانی با موفیت انجام شد', Response::HTTP_ACCEPTED);
     }
