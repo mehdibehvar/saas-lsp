@@ -287,35 +287,35 @@
                         <div class="input-group ltr">
                             <label>primary</label>
                             <input type="color" class="min-w-fit" style="max-width: 46px" value="#2978a0">
-                            <input type="text" placeholder="color code: #007bec" value="#2978a0">
+                            <input type="text" class="color" name="primary" value="#2978a0">
                         </div>
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
                             <label>secondary</label>
                             <input type="color" class="min-w-fit" style="max-width: 46px" value="#253031">
-                            <input type="text" placeholder="color code: #007bec" value="#253031">
+                            <input type="text" class="color" name="secondary" value="#253031">
                         </div>
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
                             <label>success</label>
                             <input type="color" class="min-w-fit" style="max-width: 46px" value="#315659">
-                            <input type="text" placeholder="color code: #007bec" value="#315659">
+                            <input type="text" class="color" name="success" value="#315659">
                         </div>
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
                             <label>warning</label>
                             <input type="color" class="min-w-fit" style="max-width: 46px" value="#bcab79">
-                            <input type="text" placeholder="color code: #007bec" value="#bcab79">
+                            <input type="text" class="color" name="warning" value="#bcab79">
                         </div>
                     </div>
                     <div class="col">
                         <div class="input-group ltr">
                             <label>danger</label>
                             <input type="color" class="min-w-fit" style="max-width: 46px" value="#bc7979">
-                            <input type="text" placeholder="color code: #007bec" value="#bc7979">
+                            <input type="text" class="color" name="danger" value="#bc7979">
                         </div>
                     </div>
                     <div class="col">
@@ -1600,4 +1600,35 @@
 @endsection
 @section('footer')
     @include('AppScript::date-picker')
+    <script>
+        var r = document.querySelector(':root'),
+            rs = getComputedStyle(r);
+
+        $(document).on('change', '.min-w-fit', function () {
+            let _this = $(this),
+                color = _this.val()
+            _this.parent().find('input[type=text]').val(color).trigger('change')
+        });
+
+        $(document).on('change', 'input.color', function () {
+            let _this = $(this)
+
+            r.style.setProperty('--'+_this.attr('name'), $(this).val());
+            r.style.setProperty('--'+_this.attr('name')+'-85', '#{mix('+$(this).val()+', white, 85%)}');
+            r.style.setProperty('--'+_this.attr('name')+'-70', '#{mix('+$(this).val()+', white, 70%)}');
+            r.style.setProperty('--'+_this.attr('name')+'-60', '#{mix('+$(this).val()+', white, 60%)}');
+            r.style.setProperty('--'+_this.attr('name')+'-50', '#{mix('+$(this).val()+', white, 50%)}');
+            r.style.setProperty('--'+_this.attr('name')+'-40', '#{mix('+$(this).val()+', white, 40%)}');
+            r.style.setProperty('--'+_this.attr('name')+'-30', '#{mix('+$(this).val()+', white, 30%)}');
+            r.style.setProperty('--'+_this.attr('name')+'-20', '#{mix('+$(this).val()+', white, 20%)}');
+            r.style.setProperty('--'+_this.attr('name')+'-15', '#{mix('+$(this).val()+', white, 15%)}');
+            r.style.setProperty('--'+_this.attr('name')+'-10', '#{mix('+$(this).val()+', white, 10%)}');
+            r.style.setProperty('--'+_this.attr('name')+'-7', '#{mix('+$(this).val()+', white, 7%)}');
+            r.style.setProperty('--'+_this.attr('name')+'-5', '#{mix('+$(this).val()+', white, 5%)}');
+            r.style.setProperty('--'+_this.attr('name')+'-3', '#{mix('+$(this).val()+', white, 3%)}');
+            r.style.setProperty('--'+_this.attr('name')+'-2', '#{mix('+$(this).val()+', white, 2%)}');
+            r.style.setProperty('--'+_this.attr('name')+'-1', '#{mix('+$(this).val()+', white, 1%)}');
+        });
+
+    </script>
 @endsection

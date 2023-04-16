@@ -3,6 +3,7 @@
 namespace App\Core\Providers;
 
 use App\Core\Attachment\Policies\AttachmentPolicy;
+use App\Core\Platform\Entities\Theme;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Policies\EventPolicy;
 use App\Core\Notification\Entities\NotificationMessage;
@@ -12,6 +13,7 @@ use App\Core\Persona\Policies\UserQuestionPolicy;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Persona\Entities\UserQuestion;
+use App\Core\Platform\Policies\ThemePolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider;
 
 class CorePoliciesServiceProvider extends AuthServiceProvider
@@ -22,6 +24,7 @@ class CorePoliciesServiceProvider extends AuthServiceProvider
         Attachment::class => AttachmentPolicy::class,
         Event::class => EventPolicy::class,
         NotificationMessage::class => NotificationMessagePolicy::class,
+        Theme::class => ThemePolicy::class,
     ];
 
     public function boot()
