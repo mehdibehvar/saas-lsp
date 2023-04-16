@@ -35,10 +35,21 @@
                 </select>
             </div>
         </div>
-        <div class="col-md-6 col-12">
+        <div class="col-md-3 col-6">
             <div class="input textarea">
                 <textarea name="content" id=""></textarea>
                 <label>توضیحات</label>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="input-group">
+                <label>انتخاب ماژول</label>
+                <select name="module" id="">
+                    <option value="">انتخاب کنید</option>
+                    @foreach($modules as $module)
+                        <option value="{{ $module->value }}">{{ $module->toPersian() }}</option>
+                    @endforeach
+                </select>
             </div>
         </div>
         <div class="col-md-3 col-7">

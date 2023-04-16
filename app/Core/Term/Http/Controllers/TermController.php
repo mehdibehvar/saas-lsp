@@ -3,6 +3,7 @@
 namespace App\Core\Term\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Validators\CreateTermValidator;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Term\Entities\Term;
@@ -31,7 +32,9 @@ class TermController extends Controller
             ->latest()
             ->get();
 
-        return WebResponse::appView('module.core.term.list', compact('paginateTerms', 'allTerms'));
+        $modules = TermModule::cases();
+
+        return WebResponse::appView('module.core.term.list', compact('paginateTerms', 'allTerms', 'modules'));
     }
 
     public function create(Request $request)

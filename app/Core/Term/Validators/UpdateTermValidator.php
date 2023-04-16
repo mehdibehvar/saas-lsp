@@ -3,6 +3,7 @@
 namespace App\Core\Term\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
+use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Enums\TermType;
 use Illuminate\Validation\Rule;
 
@@ -21,6 +22,7 @@ class UpdateTermValidator extends EntityValidator
             'meta' => 'nullable',
             'is_tech' => 'nullable',
             'parent_id' => ['nullable', Rule::exists('core_terms', 'id')->where('type', $this->requestData['type'])],
+            'module' => 'required',
         ];
     }
 
@@ -28,6 +30,12 @@ class UpdateTermValidator extends EntityValidator
     {
         if (!TermType::tryFrom($this->requestData['type']) instanceof TermType) {
             $this->setError('تایپ معتبر نیست!');
+
+            return true;
+        }
+
+        if (!TermModule::tryFrom($this->requestData['module']) instanceof TermModule) {
+            $this->setError('ماژول انتخابی معتبر نیست!');
 
             return true;
         }
