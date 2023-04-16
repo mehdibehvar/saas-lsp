@@ -231,8 +231,10 @@
                 </div>
                 <div class="content collapse-content padding-x padding-bottom">
 
-                    <form method="POST" action="{{ route('cms.post.partial.update', $post->id) }}" data-jsc="ajax-form">
+                    <form method="POST" action="{{ route('cms.post.partial.update', $post->id) }}" data-jsc="ajax-form"
+                          data-after-success="refresh">
                         @csrf
+                        <input type="hidden" name="id" value="{{ $post->id }}">
                         <label class="btn sm w-100" for="file-thumbnail">
                             <i class="si-image-download"></i>
                             قرار دادن به‌عنوان تصویر شاخص
@@ -242,11 +244,15 @@
                         <input type="hidden" name="backurl" value="">
 
                         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
+                        <img class="mt-3 radius-3" width="250"
+                             src="{{ \Illuminate\Support\Facades\Storage::url($post->thumbnail) }}" alt="">
+                        <button type="submit" class="btn btn-primary mt-2">ارسال</button>
 
-                        <span class="t-subtitle mt-4">
-                        <i class="si-info fs-18"></i>
-                         حداکثر اندازه پرونده برای بارگذاری: 500 مگابایت.
-                    </span>
+                        {{--                        <span class="t-subtitle mt-4 ltr">--}}
+                        {{--                        <i class="si-info fs-18"></i>--}}
+                        {{--                                                     حداکثر اندازه پرونده برای بارگذاری: 500 مگابایت.--}}
+                        {{--                        </span>--}}
+
                     </form>
                 </div>
             </section>
