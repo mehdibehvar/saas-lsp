@@ -1,5 +1,4 @@
 const $ = window.jQuery || window.$
-const UPLOAD_URL = 'https://storage.7learn.com';
 
 $(document).ready(function ($) {
 

@@ -34,7 +34,8 @@ return [
 
         'uploader' => [
             'driver' => 'local',
-            'url' => 'https://storage.7learn.com/s/',
+            'base_url' => $base = env('UPLOADER_BASE_URL', 'https://storage.7learn.com'),
+            'url' => "$base/s/",
             'root' => public_path('uploader/s/'),
             'throw' => false,
         ],
