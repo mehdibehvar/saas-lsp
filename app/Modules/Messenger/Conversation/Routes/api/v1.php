@@ -1,7 +1,5 @@
 <?php
 
-use App\Modules\Messenger\Conversation\Http\Controllers\Api\Microservice\ConversationController as ConversationControllerMicroservice;
-use App\Modules\Messenger\Conversation\Http\Controllers\Api\Microservice\ConversationUserController;
 use App\Modules\Messenger\Conversation\Http\Controllers\Api\V1\ConversationController as ConversationControllerV1;
 use Illuminate\Support\Facades\Route;
 

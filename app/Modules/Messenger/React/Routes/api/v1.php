@@ -1,6 +1,6 @@
 <?php
 
-use App\Modules\React\Controllers\Api\V1\ReactController;
+use App\Modules\Messenger\React\Http\Controllers\Api\V1\ReactController;
 use Illuminate\Support\Facades\Route;
 
 //

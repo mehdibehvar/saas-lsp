@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\React\Requests\Api\V1;
+namespace App\Modules\Messenger\React\Requests\Api\V1;
 
 use Illuminate\Foundation\Http\FormRequest;
 

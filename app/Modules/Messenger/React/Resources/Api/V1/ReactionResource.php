@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\React\Resources\Api\V1;
+namespace App\Modules\Messenger\React\Resources\Api\V1;
 
 use App\Modules\User\Resources\Api\V1\UserResource;
 use Illuminate\Http\Resources\Json\JsonResource;

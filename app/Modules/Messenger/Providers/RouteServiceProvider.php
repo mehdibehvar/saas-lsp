@@ -13,10 +13,10 @@ class RouteServiceProvider extends ServiceProvider
      * @var string
      */
     protected $conversationNamespace = 'modules\Messenger\Conversation\Http\Controllers';
-    protected $messageNamespace = 'modules\Messenger\Message\Http\Controllers';
-    protected $reactNamespace = 'modules\Messenger\React\Http\Controllers';
-    protected $reportNamespace = 'modules\Messenger\Report\Http\Controllers';
-    protected $sharedNamespace = 'modules\Messenger\Shared\Http\Controllers';
+    protected $messageNamespace = 'Modules\Messenger\Message\Http\Controllers';
+    protected $reactNamespace = 'Modules\Messenger\React\Http\Controllers';
+    protected $reportNamespace = 'Modules\Messenger\Report\Http\Controllers';
+    protected $sharedNamespace = 'Modules\Messenger\Shared\Http\Controllers';
 
     /**
      * Called before routes are registered.
@@ -65,22 +65,22 @@ class RouteServiceProvider extends ServiceProvider
     {
         Route::prefix('api')
             ->middleware('api')
-            ->namespace($this->messageNamespace)
+           ->namespace($this->conversationNamespace)
             ->group(module_path('Messenger', 'Conversation/Routes/api/v1.php'));
 
-        Route::prefix('api')
+        /*Route::prefix('api')
             ->middleware('api')
             ->namespace($this->messageNamespace)
             ->group(module_path('Messenger', 'Message/Routes/api/v1.php'));
 
         Route::prefix('api')
             ->middleware('api')
-            ->namespace($this->messageNamespace)
+            ->namespace($this->reactNamespace)
             ->group(module_path('Messenger', 'React/Routes/api/v1.php'));
 
         Route::prefix('api')
             ->middleware('api')
-            ->namespace($this->messageNamespace)
-            ->group(module_path('Messenger', 'Report/Routes/api/v1.php'));
+            ->namespace($this->reportNamespace)
+            ->group(module_path('Messenger', 'Report/Routes/api/v1.php'));*/
     }
 }

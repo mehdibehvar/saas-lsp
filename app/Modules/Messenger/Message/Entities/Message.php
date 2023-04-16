@@ -7,8 +7,8 @@ use App\Modules\Messenger\Conversation\Entities\Conversation;
 use App\Modules\Messenger\Report\Contracts\ReportableInterface;
 use App\Modules\Messenger\Report\Traits\Reportable;
 use Illuminate\Database\Eloquent\Model;
-use Qirolab\Laravel\Reactions\Contracts\ReactableInterface;
-use Qirolab\Laravel\Reactions\Traits\Reactable;
+use App\Modules\Messenger\React\Contracts\ReactableInterface;
+use App\Modules\Messenger\React\Traits\Reactable;
 
 class Message extends Model implements ReactableInterface, ReportableInterface
 {

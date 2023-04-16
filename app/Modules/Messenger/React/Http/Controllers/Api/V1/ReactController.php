@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Modules\React\Controllers\Api\V1;
+namespace App\Modules\Messenger\React\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Messenger\Message\Events\Reacted;
 use App\Modules\Messenger\Message\Entities\Message;
-use App\Modules\React\Requests\Api\V1\ReactRequest;
+use App\Modules\Messenger\React\Requests\Api\V1\ReactRequest;
 
 class ReactController extends Controller
 {
