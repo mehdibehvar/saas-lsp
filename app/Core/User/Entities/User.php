@@ -26,6 +26,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use App\Core\Access\Exceptions\Business\RoleApplicationException;
 use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
+use App\Modules\Messenger\React\Contracts\ReactsInterface as MessengerReactsInterface;
+use App\Modules\Messenger\Report\Contracts\ReportsInterface as MessengerReportsInterface;
+use App\Modules\Messenger\React\Traits\Reacts as MessengerReacts;
+use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
 
 /**
  * @property-read int id
@@ -65,9 +69,13 @@ use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
  * @property-read string aff_id
  * @property-read string avatar
  */
-class User extends Authenticatable
+class User extends Authenticatable implements MessengerReactsInterface, MessengerReportsInterface
 {
-    use HasFactory, HasApiTokens, Notifiable;
+    use HasFactory,
+        HasApiTokens,
+        MessengerReacts,
+        MessengerReports,
+        Notifiable;
 
     public const SYSTEM_ID = 7;
     public $timestamps = false;

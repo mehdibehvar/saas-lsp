@@ -68,7 +68,7 @@ class RouteServiceProvider extends ServiceProvider
            ->namespace($this->conversationNamespace)
             ->group(module_path('Messenger', 'Conversation/Routes/api/v1.php'));
 
-        /*Route::prefix('api')
+        Route::prefix('api')
             ->middleware('api')
             ->namespace($this->messageNamespace)
             ->group(module_path('Messenger', 'Message/Routes/api/v1.php'));
@@ -81,6 +81,6 @@ class RouteServiceProvider extends ServiceProvider
         Route::prefix('api')
             ->middleware('api')
             ->namespace($this->reportNamespace)
-            ->group(module_path('Messenger', 'Report/Routes/api/v1.php'));*/
+            ->group(module_path('Messenger', 'Report/Routes/api/v1.php'));
     }
 }
