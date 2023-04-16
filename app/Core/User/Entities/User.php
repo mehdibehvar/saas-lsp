@@ -5,6 +5,9 @@ namespace App\Core\User\Entities;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\Messenger\Conversation\Entities\Conversation;
+use App\Modules\Messenger\Conversation\Entities\Pivot\ConversationUserPivot;
+use App\Modules\Messenger\Message\Entities\Message;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -198,6 +201,26 @@ class User extends Authenticatable
     public function posts(): HasMany
     {
         return $this->hasMany(Post::class, 'author_id');
+    }
+
+    public function conversations()
+    {
+        return $this->belongsToMany(Conversation::class, 'messenger_conversations_users')
+            ->withPivot([
+                'is_admin',
+                'permissions',
+                'status',
+                'latest_delivery_at',
+                'latest_seen_at',
+            ])
+            //->has('messages')
+            ->using(ConversationUserPivot::class)
+            ->withTimestamps();
+    }
+
+    public function messages()
+    {
+        return $this->hasMany(Message::class);
     }
 
     /*Methods*/
