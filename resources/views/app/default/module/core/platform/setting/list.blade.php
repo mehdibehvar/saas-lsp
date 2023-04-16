@@ -50,7 +50,7 @@
                                         <div class="input textarea">
                                             <textarea class="@if($setting->payload?->is_ltr) ltr @endif"
                                                       name="{{ $setting->key }}" id="" cols="30" placeholder="{{ $setting->title }}"
-                                                      rows="3">{{ $setting->type->is(\App\Core\Platform\Enums\SettingType::Json) ? $setting->separatedValues() : $setting->value }}</textarea>
+                                                      rows="3">{!! $setting->value !!}</textarea>
                                         </div>
                                     </div>
                                 @endif
