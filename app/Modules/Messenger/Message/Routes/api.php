@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 Route::group([
     'prefix' => 'v1',
     'as' => 'api.v1.',
-    'middleware' => 'auth:api',
+    'middleware' => 'auth:sanctum',
 ], static function () {
     Route::get('/messages/{conversation_id}', [MessageController::class, 'show']);
     Route::post('/messages/{conversation_id}', [MessageController::class, 'store']);

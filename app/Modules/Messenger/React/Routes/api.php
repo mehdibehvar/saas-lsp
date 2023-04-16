@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 Route::group([
     'prefix' => 'v1',
     'as' => 'api.v1.',
-    'middleware' => 'auth:api',
+    'middleware' => 'auth:sanctum',
 ], static function () {
     Route::post('reacts/{message}', [ReactController::class, 'store']);
     Route::delete('reacts/{message}', [ReactController::class, 'destroy']);
