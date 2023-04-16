@@ -24,6 +24,8 @@ return new class extends Migration {
             $table->json('meta')->nullable();
             $table->boolean('is_tech')->default(false);
             $table->integer('parent_id')->nullable();
+            $table->enum('module', ['cms', 'lms', 'shop'])->nullable();
+            $table->json('related')->nullable();
             $table->dateTime('created_at')->useCurrent();
             $table->dateTime('updated_at')->useCurrent();
             $table->softDeletes();
