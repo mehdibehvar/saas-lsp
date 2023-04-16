@@ -23,6 +23,9 @@
         <div class="list-col sm">
             <a href="#" class="subtitle">{{ $term->term->name_fa ?? 'ندارد' }}</a>
         </div>
+        <div class="list-col align-items-center md">
+            <span class="subtitle">{{ $term->module->toPersian() }}</span>
+        </div>
         <div class="list-col xs align-items-center">
             <a href="#"
                class="badge-message after-none">{{ \App\Core\General\Utilities\Lang::toPersian($term->posts->count()) }}</a>
