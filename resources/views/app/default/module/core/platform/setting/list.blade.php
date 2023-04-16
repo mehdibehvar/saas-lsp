@@ -50,7 +50,7 @@
                                         <div class="input textarea">
                                             <textarea class="@if($setting->payload?->is_ltr) ltr @endif"
                                                       name="{{ $setting->key }}" id="" cols="30" placeholder="{{ $setting->title }}"
-                                                      rows="3">{{ $setting->type->is(\App\Core\Platform\Enums\SettingType::Json) ? $setting->separatedValues() : $setting->value }}</textarea>
+                                                      rows="3">{!! $setting->value !!}</textarea>
                                         </div>
                                     </div>
                                 @endif
@@ -60,7 +60,7 @@
                                             {{ ($setting->payload->is_multiple ?? false) ? 'multiple="multiple"' : '' }} name="{{ $setting->key }}{{ ($setting->payload->is_multiple ?? false) ? '[]' : '' }}">
                                             <option>انتخاب کنید ...</option>
                                             @foreach($setting->options as $key => $value)
-                                                @php($isSelected = ($setting->payload->is_multiple ?? false) ? in_array($key, json_decode($setting->value, true)) : $key == $setting->value)
+                                                @php($isSelected = ($setting->payload->is_multiple ?? false) && $setting->value ? in_array($key, json_decode($setting->value, true)) : $key == $setting->value)
                                                 <option value="{{$key}}" {{ $isSelected ? 'selected' : '' }}>{{ $value }}</option>
                                             @endforeach
                                         </select>
