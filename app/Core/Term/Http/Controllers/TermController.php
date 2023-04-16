@@ -42,6 +42,7 @@ class TermController extends Controller
         $createTermValidator = CreateTermValidator::validateOrFail($request->all())->all();
         $createTermValidator['is_tech'] = (bool)($createTermValidator['is_tech'] ?? false);
         $createTermValidator['meta'] = json_encode([]); // TODO complete this later
+        $createTermValidator['parent_id'] = empty($createTermValidator['parent_id']) ? null : $createTermValidator['parent_id'];
 
         $result = Term::create($createTermValidator);
         return JsonResponse::json('عملیات ایجاد با موفیت انجام شد', Response::HTTP_ACCEPTED, [
