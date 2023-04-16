@@ -40,6 +40,9 @@
                     <div class="list-col sm">
                         <span class="title">والد</span>
                     </div>
+                    <div class="list-col md align-items-center">
+                        <span class="title">ماژول</span>
+                    </div>
                     <div class="list-col xs">
                         <span class="title justify-content-center">تعداد</span>
                     </div>

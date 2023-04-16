@@ -2,6 +2,7 @@
 
 namespace App\Core\Term\Database\Factories;
 
+use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Enums\TermType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
@@ -36,6 +37,8 @@ class TermFactory extends Factory
             'meta' => null,
             'is_tech' => $this->faker->boolean(),
             'parent_id' => null,
+            'module' => $this->faker->randomElement(TermModule::cases())->value,
+            'related' => null
         ];
     }
 }
