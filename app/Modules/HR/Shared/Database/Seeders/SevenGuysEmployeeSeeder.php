@@ -3,6 +3,8 @@
 namespace App\Modules\HR\Shared\Database\Seeders;
 
 use App\Core\Access\Entities\Role;
+use App\Core\Access\Enums\RoleLevel;
+use App\Core\General\Commands\Access\InitRolesCommand;
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\DTOs\EmployeeContractType;
 use App\Modules\HR\Shared\DTOs\EmployeeStatus;
@@ -14,12 +16,14 @@ class SevenGuysEmployeeSeeder extends Seeder
 {
     public function run()
     {
+        (new InitRolesCommand())->runInline();
+
         $position = Position::create([
             'name_fa' => 'مدیر عامل',
             'name_en' => 'manager',
             'is_hiring' => 0,
             'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::all()->pluck('id')->toArray(),
+            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
         ]);
 
         $loghmanAvand = User::findByMobile('09129619077');
@@ -82,5 +86,7 @@ class SevenGuysEmployeeSeeder extends Seeder
             'status' => EmployeeStatus::Hired->value,
             'position_id' => $position->id,
         ]);
+
+        User::updateUserRolesWhoHasThePosition($position, $position->roles);
     }
 }

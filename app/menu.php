@@ -1,22 +1,26 @@
 <?php
+
+use App\Core\Access\Enums\RoleLevel;
+
 return [
     "داشبورد" => [
+        //Check menu permission instead of _*
         ["module" => 'core'],
 
-        ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core.user.list'), 'sub_module' => 'user'],
-        ["icon" => "si-shield-r", "title" => "نقش ها", "url" => route('core.role.list'), 'sub_module' => 'access'],
-        ["icon" => "si-share-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category']), 'sub_module' => 'term'],
-        ["icon" => "si-tag-2-r", "title" => "برچسب ها", "url" => route('core.term.list', ['type' => 'tag']), 'sub_module' => 'term'],
-        ["icon" => "si-folder-r", "title" => "فایل منیجر", "url" => route('core.file.manager.list')],
-        ["icon" => "si-webcam-r", "title" => "جلسات", "url" => route('core.meet.list')],
-        ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core.persona.list'), 'sub_module' => 'persona'],
-        ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => route('core.action.log.list'), 'sub_module' => 'actionlog'],
-        ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core.shortlinks.list'), 'sub_module' => 'shortlink'],
-        ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar')],
-        ["icon" => "si-calendar-dates-r", "title" => "wp importer", "url" => route('core.wp.importer'), 'sub_module' => 'wpimporter'],
-        ["icon" => "si-megaphone-r", "title" => "اطلاع رسانی", "url" => route('core.notificationMessage.list'), 'sub_module' => 'notification'],
-        ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core.reports'), 'min_access' => 'supervisor'],
-        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'core'])],
+        ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core.user.list'), 'sub_module' => 'user', 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-shield-r", "title" => "نقش ها", "url" => route('core.role.list'), 'sub_module' => 'access', 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-share-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category']), 'sub_module' => 'term', 'min_access' => RoleLevel::Editor],
+        ["icon" => "si-tag-2-r", "title" => "برچسب ها", "url" => route('core.term.list', ['type' => 'tag']), 'sub_module' => 'term', 'min_access' => RoleLevel::Editor],
+        ["icon" => "si-folder-r", "title" => "فایل منیجر", "url" => route('core.file.manager.list'), 'min_access' => RoleLevel::Reader],
+        ["icon" => "si-webcam-r", "title" => "جلسات", "url" => route('core.meet.list'), 'min_access' => RoleLevel::Reader],
+        ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core.persona.list'), 'sub_module' => 'persona', 'min_access' => RoleLevel::Supervisor],
+        ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => route('core.action.log.list'), 'sub_module' => 'actionlog', 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core.shortlinks.list'), 'sub_module' => 'shortlink', 'min_access' => RoleLevel::Reader],
+        ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar'), 'min_access' => RoleLevel::Editor],
+        ["icon" => "si-calendar-dates-r", "title" => "wp importer", "url" => route('core.wp.importer'), 'sub_module' => 'wpimporter', 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-megaphone-r", "title" => "اطلاع رسانی", "url" => route('core.notificationMessage.list'), 'sub_module' => 'notification', 'min_access' => RoleLevel::Supervisor],
+        ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core.reports'), 'min_access' => RoleLevel::Supervisor],
+        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'core']), 'min_access' => RoleLevel::Manager],
     ],
     "وبلاگ" => [
         ["module" => 'cms'],
@@ -29,11 +33,10 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms'])],
     ],
     "آموزش" => [
-//        'access' => ['lms_*'] as default
         ['module' => 'lms'],
 
-        ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms.product.list'), 'sub_module' => 'product', 'min_access' => 'lms_editor'],
-        ["icon" => "si-layers-r", "title" => "مسیر شغلی", "url" => route('lms.career-path.list'), 'sub_module' => 'product', 'min_access'],
+        ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms.product.list'), 'sub_module' => 'product', 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-layers-r", "title" => "مسیر شغلی", "url" => route('lms.career-path.list'), 'sub_module' => 'product', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-users-r", "title" => "دانشجویان", "url" => route('lms.enrollment.list'), 'sub_module' => 'assessment'],
         ["icon" => "", "title" => "تمرینات", "url" => route('lms.kata.list'), 'sub_module' => 'assessment'],
         ["icon" => "", "title" => "آزمون ها", "url" => route('lms.quiz.list'), 'sub_module' => 'assessment'],

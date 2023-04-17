@@ -50,6 +50,9 @@ class Position extends Model
 
     private function getMeta(): array
     {
-        return json_decode($this->attributes['meta'] ?? '', true) ?? [];
+        if (is_array($this->meta)) {
+            return $this->meta;
+        }
+        return json_decode($this->meta ?? '', true) ?? [];
     }
 }

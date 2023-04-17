@@ -3,6 +3,41 @@
 use App\Modules\HR\Shared\Entities\Employee;
 use Illuminate\Support\Facades\Cache;
 use Laravel\Sanctum\PersonalAccessToken;
+use App\Core\Access\Enums\RoleLevel;
+
+if (!function_exists('has_min_access')) {
+    function has_min_access(RoleLevel $roleLevel, string $module): bool
+    {
+        $user = current_user();
+        $userPermissions = collect($user->permissions);
+
+        $filteredModulePermission = $userPermissions->filter(function ($item) use ($module) {
+            [$currentModule, $currentPermission] = explode(':', $item);
+            if ($currentModule == $module) {
+                return $item;
+            }
+        })->values()->toArray();
+
+        $modulePermissions = [];
+        foreach ($filteredModulePermission as $permission) {
+            [$moduleName, $permissionName] = explode(':', $permission);
+
+            $modulePermissions[] = $permissionName;
+        }
+
+        $roleLevelByPermission = RoleLevel::getRoleLevelByPermissions($modulePermissions);
+
+        if (is_null($roleLevelByPermission)) {
+            return false;
+        }
+
+        if ($roleLevelByPermission->value >= $roleLevel->value) {
+            return true;
+        }
+
+        return false;
+    }
+}
 
 if (!function_exists('modules')) {
     function modules(string $slug = null)
@@ -30,6 +65,15 @@ if (!function_exists('has_access')) {
             $user = current_user();
             $userPermissions = $user->permissions ?? [];
         }
+
+        /*if (str_contains($permission, '_*')) {
+            [$moduleName, $permissionStar] = explode('_*', $permission);
+            foreach ($userPermissions as $modulePermission) {
+                if (str_contains($modulePermission, $moduleName)) {
+                    return true;
+                }
+            }
+        }*/
 
         foreach ($userPermissions as $modulePermission) {
             [$moduleName, $permissionName] = explode(':', $modulePermission);

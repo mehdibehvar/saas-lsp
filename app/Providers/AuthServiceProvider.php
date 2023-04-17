@@ -31,19 +31,7 @@ class AuthServiceProvider extends ServiceProvider
         $this->registerPolicies();
 
         Auth::viaRequest('token_based', function (Request $request) {
-
             return current_user();
-            /*            $currentUser = Cache::get('current_user');
-                        if (isset($_COOKIE['token']) and !is_null($currentUser)) {
-                            return Cache::get('current_user');
-                        } elseif (isset($_COOKIE['token']) and is_null($currentUser)) {
-                            Cache::forever('current_user', $currentUser);
-                            Cache::forever('is_employee', Employee::where('user_id', $currentUser->id)->count());
-
-                            return PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable;
-                        } else {
-                            return null;
-                        }*/
         });
     }
 }

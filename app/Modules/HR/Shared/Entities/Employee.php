@@ -5,6 +5,7 @@ namespace App\Modules\HR\Shared\Entities;
 use App\Core\Access\Entities\Role;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\Lang;
+use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\DTOs\EmployeeContractType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -39,6 +40,11 @@ class Employee extends Model
     public function position(): BelongsTo
     {
         return $this->belongsTo(Position::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function getCreatedAtInPersianAttribute(): string

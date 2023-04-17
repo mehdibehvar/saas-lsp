@@ -20,7 +20,7 @@ class AddEmployeeValidator extends EntityValidator
             'position_id' => 'required|exists:hr_positions,id',
             'salary' => 'required|numeric',
             'contract_type' => 'required|array',
-            'supervisor_employee_id' => 'nullable|exists:hr_employees,id',
+            'supervisor' => 'nullable|exists:hr_employees,id',
             'starts_at' => 'required|date',
             'ends_at' => 'required|date',
         ];

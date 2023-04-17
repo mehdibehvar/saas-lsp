@@ -2,6 +2,7 @@
 
 namespace App\Core\Access\Entities;
 
+use App\Core\Access\Enums\RoleLevel;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\Access\Database\Factories\RoleFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -28,6 +29,7 @@ class Role extends Model
 
     protected $casts = [
         'permissions' => 'array',
+        'level' => RoleLevel::class,
     ];
 
     public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata

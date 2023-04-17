@@ -4,6 +4,7 @@ namespace App\Core\General\Commands\Access;
 
 use App\Core\Access\Entities\Role;
 use App\Core\Access\Enums\PermissionType;
+use App\Core\Access\Enums\RoleLevel;
 use App\Core\Platform\Entities\Platform;
 use Illuminate\Console\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -35,6 +36,27 @@ class InitRolesCommand extends Command
 
         return 1;
     }
+
+
+    public function runInline(): bool
+    {
+        $modules = Platform::where('type', 'module')->get();
+        $subModules = Platform::where('type', 'sub_module')->get();
+        if (!$modules and !$subModules) {
+            return false;
+        }
+
+        if ($modules) {
+            $this->insertRolesForModules($modules);
+        }
+
+        if ($subModules) {
+            $this->insertRolesForSubModule($subModules);
+        }
+
+        return true;
+    }
+
 
     private function insertRolesForModules($modules): void
     {
@@ -72,6 +94,7 @@ class InitRolesCommand extends Command
                 PermissionType::Publish,
             ],
             'module_id' => $module->id,
+            'level' => RoleLevel::Manager->value,
             'description' => '',
         ]);
     }
@@ -89,6 +112,7 @@ class InitRolesCommand extends Command
                 PermissionType::Publish,
             ],
             'module_id' => $module->id,
+            'level' => RoleLevel::Supervisor->value,
             'description' => '',
         ]);
     }
@@ -105,6 +129,7 @@ class InitRolesCommand extends Command
                 PermissionType::List,
             ],
             'module_id' => $module->id,
+            'level' => RoleLevel::Editor->value,
             'description' => '',
         ]);
     }
@@ -121,6 +146,7 @@ class InitRolesCommand extends Command
                 PermissionType::List,
             ],
             'module_id' => $module->id,
+            'level' => RoleLevel::Author->value,
             'description' => '',
         ]);
     }
@@ -134,6 +160,7 @@ class InitRolesCommand extends Command
                 PermissionType::List,
             ],
             'module_id' => $module->id,
+            'level' => RoleLevel::Reader->value,
             'description' => '',
         ]);
     }
