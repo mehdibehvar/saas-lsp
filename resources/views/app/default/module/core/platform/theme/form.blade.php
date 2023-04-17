@@ -1,5 +1,11 @@
 @extends('app.default.layout.base')
-@section('title', isset($theme) ? 'ویرایش تم' : 'افزودن تم')
+@php($title = isset($theme) ? 'ویرایش تم' : 'افزودن تم')
+@section('title', $title)
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', [route('platform.theme.list') => 'تم‌‌های سیستم', $title])
+    @endcomponent
+@endsection
 @section('content')
     <style>
         :root {
@@ -104,7 +110,9 @@
     </style>
 
     <div class="dash-content">
-        <form class="row px-2" data-jsc="ajax-form" method="post" action="" data-after-success="refresh">
+        <form class="row px-2" data-jsc="ajax-form" method="post" data-after-success="refresh"
+              action="{{ isset($theme) ? route('platform.theme.update', $theme->id) : route('platform.theme.store') }}">
+            @csrf
             <div class="col-12 ">
                 <section>
                     <div class="header p-0 card-info position-relative">

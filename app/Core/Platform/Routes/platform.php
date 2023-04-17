@@ -1,7 +1,7 @@
 <?php
 
 use App\Core\Platform\Entities\Theme;
-use App\Core\Platform\Http\Controllers\AppearanceController;
+use App\Core\Platform\Http\Controllers\ThemeController;
 use Illuminate\Support\Facades\Route;
 use App\Core\Platform\Http\Controllers\PlatformController;
 use App\Core\Platform\Http\Controllers\MonitoringController;
@@ -33,23 +33,31 @@ Route::prefix('app/platform/setting')
 Route::prefix('app/platform/theme')
     ->name('platform.theme.')
     ->group(function () {
-        Route::get('list', [AppearanceController::class, 'list'])
+        Route::get('list', [ThemeController::class, 'list'])
             ->can('viewAny', Theme::class)
             ->name('list');
 
-        Route::get('add', [AppearanceController::class, 'add'])
+        Route::get('add', [ThemeController::class, 'add'])
             ->can('create', Theme::class)
             ->name('add');
-        Route::post('store', [AppearanceController::class, 'store'])
+        Route::post('store', [ThemeController::class, 'createOrUpdate'])
             ->can('create', Theme::class)
             ->name('store');
 
-        Route::get('{theme}/edit', [AppearanceController::class, 'edit'])
+        Route::get('{theme}/edit', [ThemeController::class, 'edit'])
             ->can('update', 'theme')
             ->name('edit');
-        Route::post('{theme}/update', [AppearanceController::class, 'update'])
+        Route::post('{theme}/update', [ThemeController::class, 'createOrUpdate'])
             ->can('update', 'theme')
             ->name('update');
+
+        Route::post('{theme}/current-change', [ThemeController::class, 'currentChange'])
+            ->can('currentChange', 'theme')
+            ->name('currentChange');
+
+        Route::post('{theme}/delete', [ThemeController::class, 'delete'])
+            ->can('delete', 'theme')
+            ->name('delete');
     });
 
 Route::prefix('app/platform/module')->name('platform.module.')->group(function () {

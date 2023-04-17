@@ -24,9 +24,9 @@ return new class extends Migration{
             $table->json('variables');
             $table->text('rendered_css')->nullable();
             $table->boolean('is_current')->default(0);
-            $table->boolean('is_selectable')->default(0);
             $table->integer('version')->default(1);
 
+            $table->softDeletes();
             $table->timestamps();
         });
     }

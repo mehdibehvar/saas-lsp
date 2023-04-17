@@ -25,6 +25,11 @@ class ThemePolicy
         return AccessResponse::allow();
     }
 
+    public function currentChange(User $user, Theme $topic): AccessResponse
+    {
+        return AccessResponse::allow();
+    }
+
     public function delete(User $user, Theme $topic): AccessResponse
     {
         return AccessResponse::allow();

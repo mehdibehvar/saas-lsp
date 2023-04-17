@@ -4,8 +4,8 @@ namespace App\Core\Platform\Enums;
 
 enum ThemeMode: string
 {
-    case Dark = 'dark';
     case Light = 'light';
+    case Dark = 'dark';
 
     public function toPersian()
     {
@@ -13,5 +13,10 @@ enum ThemeMode: string
             self::Dark => 'تیره',
             self::Light => 'روشن',
         };
+    }
+
+    public function isDark()
+    {
+        return $this == self::Dark;
     }
 }
