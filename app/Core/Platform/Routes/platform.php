@@ -30,8 +30,8 @@ Route::prefix('app/platform/setting')
             ->name('flush');
     });
 
-Route::prefix('app/platform/appearance')
-    ->name('platform.appearance.')
+Route::prefix('app/platform/theme')
+    ->name('platform.theme.')
     ->group(function () {
         Route::get('list', [AppearanceController::class, 'list'])
             ->can('viewAny', Theme::class)

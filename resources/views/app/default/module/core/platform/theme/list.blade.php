@@ -6,7 +6,7 @@
             <div class="header row">
                 @include('AppComponent::search-box', ['parent_class' => 'col-lg-3 col-3','input_class' => ''])
                 <div class="col-xl-2 col-lg-3 col-sm-5 col-9 me-auto">
-                    <a href="{{ route('platform.appearance.add') }}" class="btn-success sm w-100 float-start">
+                    <a href="{{ route('platform.theme.add') }}" class="btn-success sm w-100 float-start">
                         <i class="si-plus-r icon"></i>
                         افزودن تم
                     </a>
@@ -38,7 +38,7 @@
                             <input type="checkbox" class="switch">
                             قابل انتخاب
                         </label>
-                        <a href="{{ route('platform.appearance.edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
+                        <a href="{{ route('platform.theme.edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
                     </div>
                 </div>
                 <div class="list-row">
@@ -65,7 +65,7 @@
                             <input type="checkbox" class="switch">
                             قابل انتخاب
                         </label>
-                        <a href="{{ route('platform.appearance.edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
+                        <a href="{{ route('platform.theme.edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
                     </div>
                 </div>
                 <div class="list-row">
@@ -92,7 +92,7 @@
                             <input type="checkbox" class="switch">
                             قابل انتخاب
                         </label>
-                        <a href="{{ route('platform.appearance.edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
+                        <a href="{{ route('platform.theme.edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
                     </div>
                 </div>
                 <div class="list-row">
@@ -119,7 +119,7 @@
                             <input type="checkbox" class="switch">
                             قابل انتخاب
                         </label>
-                        <a href="{{ route('platform.appearance.edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
+                        <a href="{{ route('platform.theme.edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
                     </div>
                 </div>
                 <div class="list-row">
@@ -146,7 +146,7 @@
                             <input type="checkbox" class="switch">
                             قابل انتخاب
                         </label>
-                        <a href="{{ route('platform.appearance.edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
+                        <a href="{{ route('platform.theme.edit', rand(1,100)) }}" class="row-icon btn-circle sm si-edit-3"></a>
                     </div>
                 </div>
             </div>

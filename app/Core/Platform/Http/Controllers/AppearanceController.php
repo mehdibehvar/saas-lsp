@@ -11,18 +11,18 @@ class AppearanceController
 {
     public function list()
     {
-        return WebResponse::appView('module.core.platform.appearance.list');
+        return WebResponse::appView('module.core.platform.theme.list');
     }
 
     public function add()
     {
-        return WebResponse::appView('module.core.platform.appearance.form');
+        return WebResponse::appView('module.core.platform.theme.form');
     }
 
     public function edit(Theme $theme)
     {
         return WebResponse::appView(
-            'module.core.platform.appearance.form',
+            'module.core.platform.theme.form',
             compact('theme')
         );
     }
