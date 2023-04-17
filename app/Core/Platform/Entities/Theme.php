@@ -2,8 +2,10 @@
 
 namespace App\Core\Platform\Entities;
 
+use App\Core\Platform\Database\Factories\ThemeFactory;
 use App\Core\Platform\Enums\ThemeMode;
 use App\Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -25,7 +27,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Theme extends Model
 {
-    //use SoftDeletes;
+    use SoftDeletes, HasFactory;
 
     protected $guarded = 'id';
 
@@ -34,6 +36,11 @@ class Theme extends Model
         'is_current' => 'boolean',
         'variables' => 'object',
     ];
+
+    protected static function newFactory()
+    {
+        return ThemeFactory::new();
+    }
 
     public function creator()
     {

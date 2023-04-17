@@ -201,23 +201,36 @@
         var setColor = function (name, color) {
             let white = 'ffffff',
                 code = color.replace('#', '')
-            console.log(name, color)
 
             r.style.setProperty('--' + name, color);
             r.style.setProperty('--' + name + '-85', mix(code, white, 85));
+            $('input[name='+name+'_85]').val(mix(code, white, 85));
             r.style.setProperty('--' + name + '-70', mix(code, white, 70));
+            $('input[name='+name+'_70]').val(mix(code, white, 70));
             r.style.setProperty('--' + name + '-60', mix(code, white, 60));
+            $('input[name='+name+'_60]').val(mix(code, white, 60));
             r.style.setProperty('--' + name + '-50', mix(code, white, 50));
+            $('input[name='+name+'_50]').val(mix(code, white, 50));
             r.style.setProperty('--' + name + '-40', mix(code, white, 40));
+            $('input[name='+name+'_40]').val(mix(code, white, 40));
             r.style.setProperty('--' + name + '-30', mix(code, white, 30));
+            $('input[name='+name+'_30]').val(mix(code, white, 30));
             r.style.setProperty('--' + name + '-20', mix(code, white, 20));
+            $('input[name='+name+'_20]').val(mix(code, white, 20));
             r.style.setProperty('--' + name + '-15', mix(code, white, 15));
+            $('input[name='+name+'_15]').val(mix(code, white, 15));
             r.style.setProperty('--' + name + '-10', mix(code, white, 10));
+            $('input[name='+name+'_10]').val(mix(code, white, 10));
             r.style.setProperty('--' + name + '-7', mix(code, white, 7));
+            $('input[name='+name+'_7]').val(mix(code, white, 7));
             r.style.setProperty('--' + name + '-5', mix(code, white, 5));
+            $('input[name='+name+'_5]').val(mix(code, white, 5));
             r.style.setProperty('--' + name + '-3', mix(code, white, 3));
+            $('input[name='+name+'_3]').val(mix(code, white, 3));
             r.style.setProperty('--' + name + '-2', mix(code, white, 2));
+            $('input[name='+name+'_2]').val(mix(code, white, 2));
             r.style.setProperty('--' + name + '-1', mix(code, white, 1));
+            $('input[name='+name+'_1]').val(mix(code, white, 1));
         };
 
         $(document).on('change', 'input.color', function () {

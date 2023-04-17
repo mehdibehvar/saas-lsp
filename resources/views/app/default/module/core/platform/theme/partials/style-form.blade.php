@@ -7,6 +7,20 @@
             <label>primary</label>
             <input type="color" class="min-w-fit color" style="max-width: 46px" value="{{ $theme->variables->primary ?? '#2978a0' }}">
             <input type="text" class="base-color" name="primary" value="{{ $theme->variables->primary ?? '#2978a0' }}">
+            <input type="hidden" name="primary_85" value="{{ $theme->variables->primary_85 ?? '' }}">
+            <input type="hidden" name="primary_70" value="{{ $theme->variables->primary_70 ?? '' }}">
+            <input type="hidden" name="primary_60" value="{{ $theme->variables->primary_60 ?? '' }}">
+            <input type="hidden" name="primary_50" value="{{ $theme->variables->primary_50 ?? '' }}">
+            <input type="hidden" name="primary_40" value="{{ $theme->variables->primary_40 ?? '' }}">
+            <input type="hidden" name="primary_30" value="{{ $theme->variables->primary_30 ?? '' }}">
+            <input type="hidden" name="primary_20" value="{{ $theme->variables->primary_20 ?? '' }}">
+            <input type="hidden" name="primary_15" value="{{ $theme->variables->primary_15 ?? '' }}">
+            <input type="hidden" name="primary_10" value="{{ $theme->variables->primary_10 ?? '' }}">
+            <input type="hidden" name="primary_7" value="{{ $theme->variables->primary_7 ?? '' }}">
+            <input type="hidden" name="primary_5" value="{{ $theme->variables->primary_5 ?? '' }}">
+            <input type="hidden" name="primary_3" value="{{ $theme->variables->primary_3 ?? '' }}">
+            <input type="hidden" name="primary_2" value="{{ $theme->variables->primary_2 ?? '' }}">
+            <input type="hidden" name="primary_1" value="{{ $theme->variables->primary_1 ?? '' }}">
         </div>
     </div>
     <div class="col">
@@ -14,6 +28,20 @@
             <label>secondary</label>
             <input type="color" class="min-w-fit color" style="max-width: 46px" value="{{ $theme->variables->secondary ?? '#253031' }}">
             <input type="text" class="base-color" name="secondary" value="{{ $theme->variables->secondary ?? '#253031' }}">
+            <input type="hidden" name="secondary_85" value="{{ $theme->variables->secondary_85 ?? '' }}">
+            <input type="hidden" name="secondary_70" value="{{ $theme->variables->secondary_70 ?? '' }}">
+            <input type="hidden" name="secondary_60" value="{{ $theme->variables->secondary_60 ?? '' }}">
+            <input type="hidden" name="secondary_50" value="{{ $theme->variables->secondary_50 ?? '' }}">
+            <input type="hidden" name="secondary_40" value="{{ $theme->variables->secondary_40 ?? '' }}">
+            <input type="hidden" name="secondary_30" value="{{ $theme->variables->secondary_30 ?? '' }}">
+            <input type="hidden" name="secondary_20" value="{{ $theme->variables->secondary_20 ?? '' }}">
+            <input type="hidden" name="secondary_15" value="{{ $theme->variables->secondary_15 ?? '' }}">
+            <input type="hidden" name="secondary_10" value="{{ $theme->variables->secondary_10 ?? '' }}">
+            <input type="hidden" name="secondary_7" value="{{ $theme->variables->secondary_7 ?? '' }}">
+            <input type="hidden" name="secondary_5" value="{{ $theme->variables->secondary_5 ?? '' }}">
+            <input type="hidden" name="secondary_3" value="{{ $theme->variables->secondary_3 ?? '' }}">
+            <input type="hidden" name="secondary_2" value="{{ $theme->variables->secondary_2 ?? '' }}">
+            <input type="hidden" name="secondary_1" value="{{ $theme->variables->secondary_1 ?? '' }}">
         </div>
     </div>
     <div class="col">
@@ -21,6 +49,20 @@
             <label>success</label>
             <input type="color" class="min-w-fit color" style="max-width: 46px" value="{{ $theme->variables->success ?? '#315659' }}">
             <input type="text" class="base-color" name="success" value="{{ $theme->variables->success ?? '#315659' }}">
+            <input type="hidden" name="success_85" value="{{ $theme->variables->success_85 ?? '' }}">
+            <input type="hidden" name="success_70" value="{{ $theme->variables->success_70 ?? '' }}">
+            <input type="hidden" name="success_60" value="{{ $theme->variables->success_60 ?? '' }}">
+            <input type="hidden" name="success_50" value="{{ $theme->variables->success_50 ?? '' }}">
+            <input type="hidden" name="success_40" value="{{ $theme->variables->success_40 ?? '' }}">
+            <input type="hidden" name="success_30" value="{{ $theme->variables->success_30 ?? '' }}">
+            <input type="hidden" name="success_20" value="{{ $theme->variables->success_20 ?? '' }}">
+            <input type="hidden" name="success_15" value="{{ $theme->variables->success_15 ?? '' }}">
+            <input type="hidden" name="success_10" value="{{ $theme->variables->success_10 ?? '' }}">
+            <input type="hidden" name="success_7" value="{{ $theme->variables->success_7 ?? '' }}">
+            <input type="hidden" name="success_5" value="{{ $theme->variables->success_5 ?? '' }}">
+            <input type="hidden" name="success_3" value="{{ $theme->variables->success_3 ?? '' }}">
+            <input type="hidden" name="success_2" value="{{ $theme->variables->success_2 ?? '' }}">
+            <input type="hidden" name="success_1" value="{{ $theme->variables->success_1 ?? '' }}">
         </div>
     </div>
     <div class="col">
@@ -28,6 +70,20 @@
             <label>warning</label>
             <input type="color" class="min-w-fit color" style="max-width: 46px" value="{{ $theme->variables->warning ?? '#bcab79' }}">
             <input type="text" class="base-color" name="warning" value="{{ $theme->variables->warning ?? '#bcab79' }}">
+            <input type="hidden" name="warning_85" value="{{ $theme->variables->warning_85 ?? '' }}">
+            <input type="hidden" name="warning_70" value="{{ $theme->variables->warning_70 ?? '' }}">
+            <input type="hidden" name="warning_60" value="{{ $theme->variables->warning_60 ?? '' }}">
+            <input type="hidden" name="warning_50" value="{{ $theme->variables->warning_50 ?? '' }}">
+            <input type="hidden" name="warning_40" value="{{ $theme->variables->warning_40 ?? '' }}">
+            <input type="hidden" name="warning_30" value="{{ $theme->variables->warning_30 ?? '' }}">
+            <input type="hidden" name="warning_20" value="{{ $theme->variables->warning_20 ?? '' }}">
+            <input type="hidden" name="warning_15" value="{{ $theme->variables->warning_15 ?? '' }}">
+            <input type="hidden" name="warning_10" value="{{ $theme->variables->warning_10 ?? '' }}">
+            <input type="hidden" name="warning_7" value="{{ $theme->variables->warning_7 ?? '' }}">
+            <input type="hidden" name="warning_5" value="{{ $theme->variables->warning_5 ?? '' }}">
+            <input type="hidden" name="warning_3" value="{{ $theme->variables->warning_3 ?? '' }}">
+            <input type="hidden" name="warning_2" value="{{ $theme->variables->warning_2 ?? '' }}">
+            <input type="hidden" name="warning_1" value="{{ $theme->variables->warning_1 ?? '' }}">
         </div>
     </div>
     <div class="col">
@@ -35,6 +91,20 @@
             <label>danger</label>
             <input type="color" class="min-w-fit color" style="max-width: 46px" value="{{ $theme->variables->danger ?? '#bc7979' }}">
             <input type="text" class="base-color" name="danger" value="{{ $theme->variables->danger ?? '#bc7979' }}">
+            <input type="hidden" name="danger_85" value="{{ $theme->variables->danger_85 ?? '' }}">
+            <input type="hidden" name="danger_70" value="{{ $theme->variables->danger_70 ?? '' }}">
+            <input type="hidden" name="danger_60" value="{{ $theme->variables->danger_60 ?? '' }}">
+            <input type="hidden" name="danger_50" value="{{ $theme->variables->danger_50 ?? '' }}">
+            <input type="hidden" name="danger_40" value="{{ $theme->variables->danger_40 ?? '' }}">
+            <input type="hidden" name="danger_30" value="{{ $theme->variables->danger_30 ?? '' }}">
+            <input type="hidden" name="danger_20" value="{{ $theme->variables->danger_20 ?? '' }}">
+            <input type="hidden" name="danger_15" value="{{ $theme->variables->danger_15 ?? '' }}">
+            <input type="hidden" name="danger_10" value="{{ $theme->variables->danger_10 ?? '' }}">
+            <input type="hidden" name="danger_7" value="{{ $theme->variables->danger_7 ?? '' }}">
+            <input type="hidden" name="danger_5" value="{{ $theme->variables->danger_5 ?? '' }}">
+            <input type="hidden" name="danger_3" value="{{ $theme->variables->danger_3 ?? '' }}">
+            <input type="hidden" name="danger_2" value="{{ $theme->variables->danger_2 ?? '' }}">
+            <input type="hidden" name="danger_1" value="{{ $theme->variables->danger_1 ?? '' }}">
         </div>
     </div>
     <div class="col">
