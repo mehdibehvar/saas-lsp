@@ -8,7 +8,7 @@
                     <i class="icon si-gear-2"></i>
                     <div class="text">
                         <span
-                            class="title">تنظیمات ماژول {{ $modules[$module] }}</span>
+                            class="title">تنظیمات ماژول {{ $modules[$module] ?? '' }}</span>
                     </div>
                 </div>
             </div>
@@ -19,8 +19,7 @@
                     <input type="hidden" name="module" value="{{ $module }}">
                     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                     @foreach($settings as $subModuleSlug => $subModuleSettings)
-                        <div
-                            class="line-separator @if($loop->first) first @endif ">{{ $modules[$subModuleSlug] ?? 'تنظیمات کلی ماژول ' . $modules[$module]}}</div>
+                        <div class="line-separator @if($loop->first) first @endif ">{{ $modules[$subModuleSlug] ?? ''}}</div>
                         @foreach($subModuleSettings as $setting)
                             <div class="row mb-3 align-items-center">
                                 <div class="col-sm-4">

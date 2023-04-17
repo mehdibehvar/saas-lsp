@@ -17,7 +17,7 @@ class ProjectSettingsSeeder extends Seeder
             'title' => 'نوع وبسایت',
             'options' => ['educational' => 'آموزشی', 'store' => 'فروشگاهی', 'consulting' => 'مشاوره', 'real estate' => 'املاک'],
         ]);
-        Setting::query()->firstOrCreate(['key' => 'site_name'], [
+        Setting::query()->firstOrCreate(['key' => '_env_app_name'], [
             'module' => 'Platform',
             'hidden' => 1,
             'type' => SettingType::Text,
@@ -36,14 +36,14 @@ class ProjectSettingsSeeder extends Seeder
             'title' => 'نام برند (انگلیسی)',
             'payload' => ['is_ltr' => 1],
         ]);
-        Setting::query()->firstOrCreate(['key' => 'site_url'], [
+        Setting::query()->firstOrCreate(['key' => '_env_app_url'], [
             'module' => 'Platform',
             'hidden' => 1,
             'type' => SettingType::Text,
             'title' => 'آدرس وبسایت',
             'payload' => ['is_ltr' => 1],
         ]);
-        Setting::query()->firstOrCreate(['key' => 'storage_url'], [
+        Setting::query()->firstOrCreate(['key' => '_env_uploader_base_url'], [
             'module' => 'Platform',
             'hidden' => 1,
             'type' => SettingType::Text,
@@ -56,24 +56,24 @@ class ProjectSettingsSeeder extends Seeder
             'type' => SettingType::TextArea,
             'title' => 'توضیحات وبسایت (سئو)',
         ]);
-        Setting::query()->firstOrCreate(['key' => 'admin_email'], [
+        Setting::query()->firstOrCreate(['key' => '_env_mail_from_address'], [
             'module' => 'Platform',
             'hidden' => 1,
             'type' => SettingType::Text,
-            'title' => 'ایمیل وبسایت',
+            'title' => 'ایمیل ادمین وبسایت',
         ]);
         Setting::query()->firstOrCreate(['key' => 'logo_url'], [
             'module' => 'Platform',
             'hidden' => 1,
             'type' => SettingType::File,
-            'title' => 'لوگو وبسایت',
+            'title' => 'لوگو کامل وبسایت',
             'payload' => ['icon' => 'si-image']
         ]);
         Setting::query()->firstOrCreate(['key' => 'logo_icon_url'], [
             'module' => 'Platform',
             'hidden' => 1,
             'type' => SettingType::File,
-            'title' => 'ایکون لوگو وبسایت',
+            'title' => 'نماد برند (بدون لوگوتایپ)',
         ]);
         Setting::query()->firstOrCreate(['key' => 'favicon_urls'], [
             'module' => 'Platform',
@@ -82,12 +82,12 @@ class ProjectSettingsSeeder extends Seeder
             'title' => 'آدرس favicon های وبسایت',
             'payload' => ['is_ltr' => 1],
         ]);
-        Setting::query()->firstOrCreate(['key' => 'language'], [
+        Setting::query()->firstOrCreate(['key' => '_env_locale'], [
             'module' => 'Platform',
             'hidden' => 1,
             'type' => SettingType::Select,
             'title' => 'زبان',
-            'options' => ['persian' => 'فارسی', 'english' => 'انگلیسی', 'arabic' => 'عربی'],
+            'options' => ['fa' => 'فارسی', 'en' => 'انگلیسی', 'ar' => 'عربی'],
         ]);
         Setting::query()->firstOrCreate(['key' => 'social_links'], [
             'module' => 'Platform',
