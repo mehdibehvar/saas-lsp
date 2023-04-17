@@ -17,7 +17,7 @@ return [
 
     'fileSystem' => [
         'path' => __DIR__.'/../s',
-        'baseUrl' => 'http://ada.7learn.com/uploader/',
+        'baseUrl' => 'https://storage.7learn.com',
         'allowed_file_types' => [
             'image/png', 'image/jpeg', 'image/jpg', 'image/svg+xml',
             'application/pdf', 'application/zip', 'application/vnd.rar',

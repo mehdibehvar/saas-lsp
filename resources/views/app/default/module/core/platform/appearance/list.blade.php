@@ -1,14 +1,14 @@
 @extends('app.default.layout.base')
-@section('title', 'دیزاین‌سیستم')
+@section('title', 'تم های سیستم')
 @section('content')
     <div class="dash-content">
         <section>
             <div class="header row">
                 @include('AppComponent::search-box', ['parent_class' => 'col-lg-3 col-3','input_class' => ''])
                 <div class="col-xl-2 col-lg-3 col-sm-5 col-9 me-auto">
-                    <a href="http://localhost:8080/lms/product/add" class="btn-success sm w-100 float-start">
+                    <a href="{{ route('platform.appearance.add') }}" class="btn-success sm w-100 float-start">
                         <i class="si-plus-r icon"></i>
-                        افزودن دیزاین‌سیستم
+                        افزودن تم
                     </a>
                 </div>
             </div>

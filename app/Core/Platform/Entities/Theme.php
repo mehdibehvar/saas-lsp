@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $name_fa
  * @property string $name_en
  * @property string $rendered_css
- * @property json $variables
+ * @property object $variables
  * @property boolean $is_current
  * @property boolean $is_selectable
  *
@@ -30,6 +30,7 @@ class Theme extends Model
         'mode' => ThemeMode::class,
         'is_current' => 'boolean',
         'is_selectable' => 'boolean',
+        'variables' => 'object',
     ];
 
     public function creator()
