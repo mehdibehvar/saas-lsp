@@ -11,9 +11,9 @@ enum TermModule: string
     public function toPersian(): string
     {
         return match ($this) {
-            TermModule::CMS => 'سیستم مدیریت محتوا',
-            TermModule::LMS => 'سسیتم مدیریت آموزش',
-            TermModule::Shop => 'فروشگاه',
+            TermModule::CMS => 'مقالات وبلاگ',
+            TermModule::LMS => 'دوره‌های آموزشی',
+            TermModule::Shop => 'محصولات فروشگاه',
         };
     }
 
