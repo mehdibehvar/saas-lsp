@@ -1,33 +1,4 @@
-<form class="row flex-column ajax-form" data-jsc="ajax-form" method="post" action="" data-after-success="refresh">
-    <div class="col">
-        <div class="line-separator first">اطلاعات تم</div>
-    </div>
-    <div class="row">
-        <div class="col-lg-6 col-12">
-            <div class="input-group">
-                <label>نام فارسی</label>
-                <input type="text" name="name_fa" value="{{ $theme->name_fa ?? '' }}">
-            </div>
-        </div>
-        <div class="col-lg-6 col-12">
-            <div class="input-group">
-                <input type="text" class="ltr" name="name_fa" value="{{ $theme->name_en ?? '' }}">
-                <label class="ltr">نام انگلیسی</label>
-            </div>
-        </div>
-        <div class="col-lg-6 col-12">
-            <div class="input-group">
-                <label>مود تم</label>
-                <select name="type" id="type" class="sm">
-                    @foreach(\App\Core\Platform\Enums\ThemeMode::cases() as $mode)
-                        <option value="{{ $mode->value }}"
-                            {{ isset($theme) && $theme->mode == $mode->value ? 'selected' : '' }}>{{ $mode->toPersian() }}</option>
-                    @endforeach
-                </select>
-            </div>
-        </div>
-    </div>
-
+<div class="row flex-column">
     <div class="col">
         <div class="line-separator first">رنگ‌های پایه</div>
     </div>
@@ -62,8 +33,8 @@
     <div class="col">
         <div class="input-group ltr">
             <label>danger</label>
-            <input type="color" class="min-w-fit" style="max-width: 46px" value="{{ $theme->variables->danger ?? '#bc7979' }}">
-            <input type="text" class="color" name="danger" value="{{ $theme->variables->danger ?? '#bc7979' }}">
+            <input type="color" class="min-w-fit color" style="max-width: 46px" value="{{ $theme->variables->danger ?? '#bc7979' }}">
+            <input type="text" class="base-color" name="danger" value="{{ $theme->variables->danger ?? '#bc7979' }}">
         </div>
     </div>
     <div class="col">
@@ -206,6 +177,6 @@
         </div>
     </div>
     <div class="col">
-        <button type="submit" class="btn-primary px-5 float-start mt-4">ذخیره</button>
+        <button type="submit" class="btn-primary px-5">ذخیره</button>
     </div>
-</form>
+</div>

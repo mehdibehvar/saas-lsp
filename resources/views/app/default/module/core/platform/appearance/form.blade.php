@@ -103,22 +103,56 @@
         }
     </style>
 
-    <div class="dash-content p-stable">
-        @relativeInclude('partials.preview')
-        <section>
-            <div class="header p-0 card-info">
-                <div class="item active">
-                    <i class="icon si-edit-3"></i>
-                    <div class="text">
-                        <span class="title">ویرایش</span>
+    <div class="dash-content">
+        <form class="row px-2" data-jsc="ajax-form" method="post" action="" data-after-success="refresh">
+            <div class="col-12 ">
+                <section>
+                    <div class="header p-0 card-info position-relative">
+                        <div class="item active">
+                            <i class="icon si-brush"></i>
+                            <div class="text">
+                                <span class="title">اطلاعات تم</span>
+                            </div>
+                        </div>
                     </div>
-                </div>
+                    <div class="content padding">
+                        @relativeInclude('partials.basic-form')
+                    </div>
+                </section>
             </div>
-            <div class="content padding">
-                @relativeInclude('partials.form')
+            <div class="col-md-6 col-12 mb-4">
+                <section>
+                    <div class="header p-0 card-info position-relative">
+                        <div class="item active">
+                            <i class="icon si-brush"></i>
+                            <div class="text">
+                                <span class="title">پیشنمایش تم</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content padding">
+                        @relativeInclude('partials.preview')
+                    </div>
+                </section>
             </div>
-        </section>
+            <div class="col-md-6 col-12 mb-4">
+                <section>
+                    <div class="header p-0 card-info">
+                        <div class="item active">
+                            <i class="icon si-edit-3"></i>
+                            <div class="text">
+                                <span class="title">ویرایش</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content padding">
+                        @relativeInclude('partials.style-form')
+                    </div>
+                </section>
+            </div>
+        </form>
     </div>
+
 @endsection
 @section('footer')
     @include('AppScript::date-picker')
@@ -159,6 +193,7 @@
         var setColor = function (name, color) {
             let white = 'ffffff',
                 code = color.replace('#', '')
+            console.log(name, color)
 
             r.style.setProperty('--' + name, color);
             r.style.setProperty('--' + name + '-85', mix(code, white, 85));
@@ -197,7 +232,7 @@
                 color = $(this).val();
             name = name.replace('_', '-')
             if (color.includes('--')) {
-                color = 'var('+color+')';
+                color = 'var(' + color + ')';
             }
 
             _this.parent().find('label:last-child').css('background', color);
