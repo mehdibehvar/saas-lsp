@@ -1,5 +1,4 @@
 const $ = window.jQuery || window.$
-const UPLOAD_URL = 'http://uploader.localhost/';
 
 $(document).ready(function ($) {
 

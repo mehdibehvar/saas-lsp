@@ -16,7 +16,7 @@ class PartialUpdatePostValidator extends EntityValidator
             'slug' => ['nullable', 'regex:/^[A-Za-z0-9.-]+$/', Rule::unique('cms_posts', 'slug')->ignore($this->requestData['id'])],
             'type' => ['nullable', Rule::in($validPostsTypes)],
             'content' => 'nullable',
-            'thumbnail' => 'nullable|mimes:jpg,jpeg,png|max:20000', // max 20mb filesize
+            'thumbnail' => 'nullable', // max 20mb filesize
             'media' => 'nullable|mimes:mp3,mp4|max:200000', // max 200mb filesize
             'media_name' => 'required_with:media',
             'tags' => 'nullable|exists:core_terms,id',

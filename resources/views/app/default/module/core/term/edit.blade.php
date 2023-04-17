@@ -69,7 +69,7 @@
                     </div>
                     <div class="row mb-4 align-items-center">
                         <div class="col-sm-4">
-                            <label class="fs-20 fw-500 d-block">انتخاب ماژول</label>
+                            <label class="fs-20 fw-500 d-block">مربوط به</label>
                         </div>
                         <div class="col-sm-4">
                             <select name="module">

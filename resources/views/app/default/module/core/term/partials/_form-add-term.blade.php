@@ -43,7 +43,7 @@
         </div>
         <div class="col-md-3 col-sm-6">
             <div class="input-group">
-                <label>انتخاب ماژول</label>
+                <label>مربوط به</label>
                 <select name="module" id="">
                     <option value="">انتخاب کنید</option>
                     @foreach($modules as $module)
