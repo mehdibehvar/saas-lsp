@@ -73,7 +73,7 @@ class SettingController extends Controller
                 $envSettings[str_replace('_env_', '', $key)] = $value;
             }
             $param = $params->where('key', '=', $key)->first();
-            if ($param->type->is(SettingType::File)) {
+            if ($param->type->isFile()) {
                 $file = Attachment::createOrUpdate(json_decode($value, true), $key);
                 $value = $file->url ? Storage::url($file->url) : null;
             }
