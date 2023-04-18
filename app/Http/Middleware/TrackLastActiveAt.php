@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Messenger\Shared\Http\Middleware;
+namespace App\Http\Middleware;
 
 use Carbon\Carbon;
 use Closure;
