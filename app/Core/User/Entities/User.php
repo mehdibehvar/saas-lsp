@@ -88,6 +88,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     protected $casts = [
         'user_answer' => UserAnswers::class,
         'permissions' => 'array',
+        'last_active_at' => 'datetime',
     ];
 
     protected static function newFactory()
