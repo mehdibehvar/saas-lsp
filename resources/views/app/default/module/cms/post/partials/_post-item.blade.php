@@ -48,29 +48,14 @@
                         جزئیات سئو:
                     </div>
                     <div class="separator"></div>
+                    <span><span>کلمه کلیدی:</span><span class="subtitle lh-1">تنظیم نشده</span></span>
+                    <span><span>طرحواره:</span><span class="subtitle lh-1">{{ $post->postTypeInPersian }}</span></span>
                     <span>
-                                    <span>کلمه کلیدی:</span>
-                                    <span class="subtitle lh-1">تنظیم نشده</span>
-                                </span>
-                    <span>
-                                    <span>طرحواره:</span>
-                                    <span class="subtitle lh-1">{{ $post->postTypeInPersian }}</span>
-                                </span>
-                    <span>
-                                    <span>پیوندها:</span>
-                                    <span class="subtitle lh-1 ps-2">
-                                        <i class="sm si-link-2-r"></i>
-                                        ۱۲
-                                    </span>
-                                    <span class="subtitle lh-1 ps-2">
-                                        <i class="sm si-arrow-top-right-r"></i>
-                                        ۱۲
-                                    </span>
-                                    <span class="subtitle lh-1">
-                                        <i class="sm si-arrow-bottom-left-r"></i>
-                                        ۱۲
-                                    </span>
-                                </span>
+                        <span>پیوندها:</span>
+                        <span class="subtitle lh-1 ps-2"><i class="sm si-link-2-r"></i>۱۲</span>
+                        <span class="subtitle lh-1 ps-2"><i class="sm si-arrow-top-right-r"></i>۱۲</span>
+                        <span class="subtitle lh-1"><i class="sm si-arrow-bottom-left-r"></i>۱۲</span>
+                    </span>
                 </div>
             </div>
         </div>

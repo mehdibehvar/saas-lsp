@@ -6,6 +6,8 @@ use App\Core\Platform\Enums\SettingType;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * @property int $id
@@ -44,5 +46,29 @@ class Setting extends Model
     public function metadata(): EntityMetadata
     {
         return new EntityMetadata('Setting', 'تنظیمات');
-	}
+    }
+
+    public static function allCached()
+    {
+        return Cache::remember('settings.all:'.App::getLocale(), 60 * 60 * 24 * 7, function () {
+            return self::query()->pluck('value', 'key');
+        });
+    }
+
+    public static function forgetCache()
+    {
+        Cache::forget('settings.all:'.App::getLocale());
+    }
+
+    public static function setMany($settings)
+    {
+        foreach ($settings as $key => $value) {
+            self::set($key, $value);
+        }
+    }
+
+    public static function set($key, $value)
+    {
+        static::query()->updateOrCreate(['key' => $key], ['value' => $value]);
+    }
 }

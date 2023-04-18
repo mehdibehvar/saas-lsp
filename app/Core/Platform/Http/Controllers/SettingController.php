@@ -12,6 +12,7 @@ use App\Core\Platform\Validators\CreateSettingValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Core\Platform\Entities\Setting;
+use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response;
 
 class SettingController extends Controller
@@ -74,12 +75,13 @@ class SettingController extends Controller
             $param = $params->where('key', '=', $key)->first();
             if ($param->type->is(SettingType::File)) {
                 $file = Attachment::createOrUpdate(json_decode($value, true), $key);
-                $value = $file->url ?? null;
+                $value = $file->url ? Storage::url($file->url) : null;
             }
             $value = is_array($value) ? json_encode($value) : $value;
             Setting::query()->where('key', $key)->update(['value' => $value]);
         }
         $dotEnv->write($envSettings);
+        Setting::forgetCache();
 
         return JsonResponse::json('تنظیمات با موفقیت بروزرسانی شد!', Response::HTTP_ACCEPTED);
     }

@@ -2,6 +2,8 @@
 
 namespace App\Core\Providers;
 
+use App\Core\Platform\Entities\Setting;
+use App\Core\Platform\Entities\SettingStore;
 use App\Core\Platform\Event\Commands\FetchEvents;
 use App\Core\Notification\Channels\SmsChannel;
 use App\Core\Notification\Providers\NotificationEventServiceProvider;
@@ -24,6 +26,10 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->register(CorePoliciesServiceProvider::class);
         $this->app->register(NotificationEventServiceProvider::class);
         $this->app->register(CoreEventServiceProvider::class);
+
+        $this->app->singleton('setting', function () {
+            return new SettingStore(Setting::allCached());
+        });
     }
 
     public function boot()
