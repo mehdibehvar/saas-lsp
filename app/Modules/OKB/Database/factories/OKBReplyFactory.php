@@ -2,11 +2,8 @@
 
 namespace App\Modules\OKB\Database\factories;
 
-use App\Core\EntityCustomType\Entities\EntityCustomType;
-use App\Core\Persona\Entities\Persona;
 use App\Core\User\Entities\User;
 use App\Modules\OKB\Entities\OKBReply;
-use App\Modules\OKB\Entities\OKBTopic;
 use App\Modules\Support\Entities\Topic;
 use Illuminate\Database\Eloquent\Factories\Factory;
 

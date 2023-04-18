@@ -12,8 +12,8 @@ Route::prefix('lms/product')->group(function () {
     Route::get('{id}/payment_plans', function () {
         return app_view('module.lms.product.product-payment-plans');
     })->name('lms.product.payment.plans');
-    Route::put('orders', [ProductController::class, 'updateOrders'])->name('lms.product.orders.update');
-    Route::post('chapter', [ProductController::class, 'addChapter'])->name('lms.product.chapter.add');
+    //Route::put('orders', [ProductController::class, 'updateOrders'])->name('lms.product.orders.update');
+    //Route::post('chapter', [ProductController::class, 'addChapter'])->name('lms.product.chapter.add');
 });
 
 

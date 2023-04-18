@@ -3,8 +3,6 @@
 namespace App\Core\General\Commands\Module;
 
 use App\Core\Platform\Entities\Platform;
-use Illuminate\Console\Command;
-use Symfony\Component\Console\Input\InputArgument;
 
 class PersistModulesToTheTableCommand extends GenerateMetaDataCommand
 {

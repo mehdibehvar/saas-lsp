@@ -4,7 +4,6 @@ namespace App\Modules\Survey\Jobs;
 
 use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Entities\SurveyAnswersheet;
-use App\Modules\Survey\Entities\SurveyItem;
 use App\Modules\Survey\Entities\SurveyOption;
 use App\Modules\Survey\Enums\SurveyItemType;
 use Illuminate\Contracts\Queue\ShouldQueue;

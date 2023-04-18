@@ -3,7 +3,6 @@
 namespace App\Http\Middleware;
 
 use Illuminate\Auth\Middleware\Authenticate as Middleware;
-use Laravel\Sanctum\PersonalAccessToken;
 
 class Authenticate extends Middleware
 {

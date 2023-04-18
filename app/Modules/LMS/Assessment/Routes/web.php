@@ -3,13 +3,9 @@
 use Illuminate\Support\Facades\Route;
 
 use App\Modules\LMS\Assessment\Http\Controllers\Kata\PanelQuestionController as KataPanelQuestionController;
-use App\Modules\LMS\Assessment\Http\Controllers\Kata\PanelAnswerSheetController as KataPanelAnswerSheetController;
 use App\Modules\LMS\Assessment\Http\Controllers\Kata\UserAnswerSheetController as KataUserAnswerSheetController;
 use App\Modules\LMS\Assessment\Http\Controllers\Quiz\PanelQuestionController as QuizPanelQuestionController;
-use App\Modules\LMS\Assessment\Http\Controllers\Quiz\UserAnswerSheetController as QuizUserAnswerSheetController;
-use App\Modules\LMS\Assessment\Http\Controllers\Form\PanelFormFieldController as FormPanelFormFieldController;
 use App\Modules\LMS\Assessment\Http\Controllers\Form\UserFormFieldController as FormUserFormFieldController;
-use App\Modules\LMS\Assessment\Http\Controllers\Certification\PanelCertificationController as CertificationPanelCertificationController;
 use App\Modules\LMS\Assessment\Http\Controllers\Certification\UserCertificationController as CertificationUserCertificationController;
 
 Route::prefix('lms/kata')->name('lms.kata.')->group(function () {

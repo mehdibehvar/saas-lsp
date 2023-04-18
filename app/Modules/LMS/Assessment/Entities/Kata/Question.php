@@ -10,7 +10,6 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
@@ -22,8 +21,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read bool $has_score
  * @property-read int|null $max_score
  * @property-read int created_by
- * @property-read Carbon updated_at
- * @property-read Carbon created_at
+ * @property-read \Illuminate\Support\Carbon updated_at
+ * @property-read \Illuminate\Support\Carbon created_at
  *
  * relations
  * @property-read User $creator

@@ -4,8 +4,6 @@ namespace App\Core\Access\Listeners;
 
 use App\Core\Access\Entities\Role;
 use App\Core\User\Facades\UserService;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Contracts\Queue\ShouldQueue;
 
 class UpdateUserPermissions
 {

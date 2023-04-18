@@ -5,7 +5,6 @@ namespace App\Modules\LMS\Assessment\StepsHandler\Processors;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Assessment\DTOs\AssessmentDTO;
 use App\Modules\LMS\Assessment\DTOs\QuizDTO;
-use App\Modules\LMS\Assessment\Entities\Quiz\AnswerSheet;
 use App\Modules\LMS\Assessment\Entities\Quiz\Question;
 use App\Modules\LMS\Assessment\Enums\CertificationAssessmentStepStatus;
 use App\Modules\LMS\Assessment\Enums\QuizAnswerSheetStatus;
@@ -92,7 +91,7 @@ class QuizStepsProcessor implements StepsInterface, HasActionInterface, HasWaiti
     public function getStatusWaitingData(): StepsDTOInterface
     {
         $data = $this->getQuizProductItemAndQuestions();
-        /**@var AnswerSheet $answerSheet */
+        /**@var \App\Modules\LMS\Assessment\Entities\Quiz\AnswerSheet $answerSheet */
         $answerSheet = QuizService::findAnswerSheet($data['questions'], $data['currentQuizProductItem'], UserService::user());
         if ($answerSheet->status == QuizAnswerSheetStatus::Pending and is_null($answerSheet->answers)) {
             $answerSheet->status = QuizAnswerSheetStatus::Failed;

@@ -3,7 +3,6 @@
 namespace App\Modules\Survey\Http\Filters;
 
 use App\Modules\Survey\Entities\Survey;
-use App\Modules\Survey\Enums\SurveyStatus;
 use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
 

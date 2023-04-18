@@ -4,7 +4,6 @@ namespace App\Core\General\Services\Authentication\Contracts;
 
 use App\Core\General\Services\Authentication\Utilities\Response;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 
 abstract class AuthBasic

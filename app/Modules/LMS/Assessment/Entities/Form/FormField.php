@@ -2,7 +2,6 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Form;
 
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -18,8 +17,8 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
  * @property-read Option[] $options
  * @property-read Properties[] $properties
  * @property-read int $order
- * @property-read Carbon $created_at
- * @property-read Carbon $updated_at
+ * @property-read \Illuminate\Support\Carbon $created_at
+ * @property-read \Illuminate\Support\Carbon $updated_at
  *
  * relations
  * @property-read ProductItem $form

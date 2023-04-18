@@ -14,8 +14,6 @@ use App\Core\General\Utilities\StringUtility;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Modules\CMS\Database\factories\PostFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 class Post extends Model
 {

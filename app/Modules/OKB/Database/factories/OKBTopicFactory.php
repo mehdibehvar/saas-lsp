@@ -3,7 +3,6 @@
 namespace App\Modules\OKB\Database\factories;
 
 use App\Core\EntityCustomType\Entities\EntityCustomType;
-use App\Core\Persona\Entities\Persona;
 use App\Core\User\Entities\User;
 use App\Modules\OKB\Entities\OKBTopic;
 use Illuminate\Database\Eloquent\Factories\Factory;

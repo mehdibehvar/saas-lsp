@@ -2,7 +2,6 @@
 
 namespace App\Modules\Support\Database\Factories;
 
-use App\Core\Persona\Entities\Persona;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 use Illuminate\Database\Eloquent\Factories\Factory;
