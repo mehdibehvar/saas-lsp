@@ -66,15 +66,6 @@ if (!function_exists('has_access')) {
             $userPermissions = $user->permissions ?? [];
         }
 
-        /*if (str_contains($permission, '_*')) {
-            [$moduleName, $permissionStar] = explode('_*', $permission);
-            foreach ($userPermissions as $modulePermission) {
-                if (str_contains($modulePermission, $moduleName)) {
-                    return true;
-                }
-            }
-        }*/
-
         foreach ($userPermissions as $modulePermission) {
             [$moduleName, $permissionName] = explode(':', $modulePermission);
             if ($moduleName == $module and $permissionName == $permission) {
@@ -103,17 +94,17 @@ if (!function_exists('is_valid_mobile')) {
 if (!function_exists('current_user')) {
     function current_user(): ?\App\Core\User\Entities\User
     {
-        $currentUser = Cache::get('current_user');
+        $currentUser = Cache::get('current_user_' . ($_COOKIE['token'] ?? ''));
         if (isset($_COOKIE['token']) and !is_null($currentUser)) {
-            return Cache::get('current_user');
+            return Cache::get('current_user_' . $_COOKIE['token']);
         } elseif (isset($_COOKIE['token']) and is_null($currentUser)) {
             $currentUser = PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable;
             if (is_null($currentUser)) {
                 return null;
             }
 
-            Cache::forever('current_user', $currentUser);
-            Cache::forever('is_employee', Employee::where('user_id', $currentUser->id)->count());
+            Cache::put('current_user_' . $_COOKIE['token'], $currentUser, now()->addMinutes(10));
+            Cache::put('is_employee_' . $_COOKIE['token'], Employee::where('user_id', $currentUser->id)->count(), $currentUser, now()->addMinutes(10));
 
             return $currentUser;
         } else {

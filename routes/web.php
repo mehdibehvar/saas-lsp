@@ -4,8 +4,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/tiny', function () {
-
-    \Illuminate\Support\Facades\Cache::delete('current_user');
+//    \Illuminate\Support\Facades\Cache::flush();
 //    current_user();
 
     /*foreach (routes() as $menuTitle => $subMenus) {

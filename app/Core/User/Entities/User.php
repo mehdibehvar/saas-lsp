@@ -404,17 +404,6 @@ class User extends Authenticatable
         return implode(', ', $this->getRolesAttribute());
     }
 
-    /*public function getPermissionsAttribute(): array
-    {
-        $roles = $this->roles;
-
-        $permissions = [];
-        foreach ($roles as $role) {
-            $permissions += Role::where('name', $role)->first()->permissions;
-        }
-        return $permissions;
-    }*/
-
     public function getCreatedAtInPersianAttribute(): string
     {
         $createdAtInPersian = verta($this->attributes['created_at']);

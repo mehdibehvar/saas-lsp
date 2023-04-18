@@ -30,12 +30,11 @@ class UpdateUserPermissions
      */
     public function handle($event)
     {
-
         $user = UserService::find($event->userId);
         $userPrevPermissions = $user->permissions ?? [];
         $rolesIds = $event->rolesIds;
         $roles = Role::findMany($rolesIds);
-        $permissions = $userPrevPermissions;
+        $permissions = [];
         foreach ($roles as $role) {
             foreach ($role->permissions as $permission) {
                 $moduleName = strtolower(explode('_', $role->name_en)[0]);
@@ -50,19 +49,5 @@ class UpdateUserPermissions
         $user->update([
             'permissions' => $permissions,
         ]);
-
-
-        $this->renewUserInCache($user);
-    }
-
-
-    private function renewUserInCache(User $user): void
-    {
-        $updatedUser = User::find($user->id);
-        Cache::delete('current_user');
-        Cache::delete('is_employee');
-
-        Cache::forever('current_user', $updatedUser);
-        Cache::forever('is_employee', Employee::where('user_id', $updatedUser->id)->count());
     }
 }

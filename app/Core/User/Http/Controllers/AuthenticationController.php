@@ -75,11 +75,10 @@ class AuthenticationController extends Controller
 
         current_user()?->tokens()->delete();
         if (isset($_COOKIE['token'])) {
+            Cache::forget('current_user_' . $_COOKIE['token']);
+            Cache::forget('is_employee_' . $_COOKIE['token']);
             unset($_COOKIE['token']);
         }
-
-        Cache::forget('current_user');
-        Cache::forget('is_employee');
 
         return JsonResponse::json('در حال خروج', 200, []);
     }

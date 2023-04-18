@@ -72,6 +72,11 @@ class Employee extends Model
         return $this->getInfos()['gender'] ?? '';
     }
 
+    public function getAddressAttribute(): string
+    {
+        return $this->getInfos()['address'] ?? '';
+    }
+
     private function getInfos(): array
     {
         return json_decode($this->attributes['infos'] ?? '', true) ?? [];

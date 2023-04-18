@@ -34,6 +34,7 @@ class SevenGuysEmployeeSeeder extends Seeder
             'contract_type' => EmployeeContractType::FullTime->value,
             'status' => EmployeeStatus::Hired->value,
             'position_id' => $position->id,
+//            'infos' => '{"mobile":"09129619077"}',
         ]);
 
         $amirSalehi = User::findByMobile('09392126508');
@@ -44,6 +45,7 @@ class SevenGuysEmployeeSeeder extends Seeder
             'contract_type' => EmployeeContractType::FullTime->value,
             'status' => EmployeeStatus::Hired->value,
             'position_id' => $position->id,
+//            'infos' => '{"mobile":"09392126508"}',
         ]);
 
         $mohammadGazori = User::findByMobile('09125029564');
@@ -54,6 +56,7 @@ class SevenGuysEmployeeSeeder extends Seeder
             'contract_type' => EmployeeContractType::FullTime->value,
             'status' => EmployeeStatus::Hired->value,
             'position_id' => $position->id,
+//            'infos' => '{"mobile":"09125029564"}',
         ]);
 
         $miladBoshagh = User::findByMobile('09168167426');
