@@ -12,7 +12,7 @@ class RouteServiceProvider extends ServiceProvider
      *
      * @var string
      */
-    protected $conversationNamespace = 'modules\Messenger\Conversation\Http\Controllers';
+    protected $conversationNamespace = 'Modules\Messenger\Conversation\Http\Controllers';
     protected $messageNamespace = 'Modules\Messenger\Message\Http\Controllers';
     protected $reactNamespace = 'Modules\Messenger\React\Http\Controllers';
     protected $reportNamespace = 'Modules\Messenger\Report\Http\Controllers';
@@ -53,6 +53,11 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function mapWebRoutes()
     {
+
+    }
+
+
+    protected function mapChannelRoutes(){
 
     }
 
