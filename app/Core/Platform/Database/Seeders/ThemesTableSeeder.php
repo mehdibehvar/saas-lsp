@@ -6,11 +6,15 @@ use App\Core\Platform\Entities\Theme;
 use App\Core\Platform\Enums\ThemeMode;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Cache;
 
 class ThemesTableSeeder extends Seeder
 {
     public function run()
     {
+        Cache::forget('current-theme-'.ThemeMode::Light->value);
+        Cache::forget('current-theme-'.ThemeMode::Dark->value);
+        Cache::forget('is-show-theme-changer');
         Theme::factory()->create([
                                      'created_by' => User::query()->inRandomOrder()->first()->getKey(),
                                      'mode' => ThemeMode::Light,

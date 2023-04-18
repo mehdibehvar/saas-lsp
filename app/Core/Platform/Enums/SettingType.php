@@ -20,23 +20,73 @@ enum SettingType: string
     public function toPersian(): string
     {
         return match ($this) {
-            SettingType::Number => 'عددی',
-            SettingType::Text => 'متنی',
-            SettingType::TextArea => 'باکس متن',
-            SettingType::Json => 'جیسون',
-            SettingType::Date => 'زمان',
-            SettingType::Boolean => 'سوئیچ خاموش و روشن',
-            SettingType::Select => 'چند انتخابی',
-            SettingType::Radio => 'تک انتخابی',
-            SettingType::CheckBox => 'چک باکس',
-            SettingType::Email => 'ایمیل',
-            SettingType::File => 'فایل',
+            self::Number => 'عددی',
+            self::Text => 'متنی',
+            self::TextArea => 'باکس متن',
+            self::Json => 'جیسون',
+            self::Date => 'زمان',
+            self::Boolean => 'سوئیچ خاموش و روشن',
+            self::Select => 'چند انتخابی',
+            self::Radio => 'تک انتخابی',
+            self::CheckBox => 'چک باکس',
+            self::Email => 'ایمیل',
+            self::File => 'فایل',
         };
     }
 
-    public function is($type)
+    public function isNumber()
     {
-        return $this == $type;
+        return $this == self::Number;
+    }
+
+    public function isText()
+    {
+        return $this == self::Text;
+    }
+
+    public function isTextarea()
+    {
+        return $this == self::TextArea;
+    }
+
+    public function isJson()
+    {
+        return $this == self::Json;
+    }
+
+    public function isDate()
+    {
+        return $this == self::Date;
+    }
+
+    public function isBoolean()
+    {
+        return $this == self::Boolean;
+    }
+
+    public function isSelect()
+    {
+        return $this == self::Select;
+    }
+
+    public function isRadio()
+    {
+        return $this == self::Radio;
+    }
+
+    public function isCheckbox()
+    {
+        return $this == self::CheckBox;
+    }
+
+    public function isEmail()
+    {
+        return $this == self::Email;
+    }
+
+    public function isFile()
+    {
+        return $this == self::File;
     }
 
     public static function list(): array

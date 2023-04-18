@@ -14,6 +14,8 @@ class SettingsTableSeeder extends Seeder
 {
     public function run()
     {
+        Setting::forgetCache();
+
         Setting::query()
             ->firstOrCreate(['module' => 'product', 'sub_module' => 'product', 'key' => 'product_product_lms_product_supertype'], [
                 'module' => 'product',
