@@ -84,7 +84,7 @@
                                     <div class="content" v-for="(voice,index) in fields.custom_voices">
                                         <div class="scrollable">
                                             <img class="avatar lg"
-                                                 src="http://localhost:8080/app/default/img/demo/avatar/22.png">
+                                                 src="/app/default/img/demo/avatar/22.png">
                                             <div class="list-col full">
                                                 <span class="title">{{ voice.user.display_name }}</span>
                                             </div>

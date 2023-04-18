@@ -368,14 +368,16 @@ class CareerPathController extends Controller
                 return JsonResponse::success('پیوست بروزرسانی شد');
 
             } else {
-                $careerPath->addAttachment($attachmentData, $addAttachmentValidator->get('type'));
+                $attachmentItem = $careerPath->addAttachment($attachmentData, $addAttachmentValidator->get('type'));
             }
 
         } catch (\Exception $exception) {
             return JsonResponse::badRequest($exception->getMessage());
         }
 
-        return JsonResponse::success('پیوست اضافه شد');
+        return JsonResponse::success('پیوست اضافه شد', [
+            'notes' => $attachmentItem->notes,
+        ]);
     }
 
     /**
