@@ -7,7 +7,7 @@ use App\Modules\Messenger\Conversation\Entities\Conversation;
 use App\Modules\Messenger\Conversation\Http\Resources\Api\V1\ConversationResource;
 use App\Modules\Messenger\Message\Entities\Message;
 use App\Modules\Messenger\Message\Http\Resources\Api\V1\MessageResource;
-use App\Modules\User\Resources\Api\V1\UserResource;
+use App\Core\User\Http\Resources\Api\V1\UserResource;
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Broadcasting\PresenceChannel;

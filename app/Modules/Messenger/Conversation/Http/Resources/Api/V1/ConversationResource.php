@@ -4,7 +4,7 @@ namespace App\Modules\Messenger\Conversation\Http\Resources\Api\V1;
 
 use App\Modules\Messenger\Conversation\Enums\ConversationType;
 use App\Modules\Messenger\Message\Http\Resources\Api\V1\MessageResource;
-use App\Modules\User\Resources\Api\V1\UserResource;
+use App\Core\User\Http\Resources\Api\V1\UserResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class ConversationResource extends JsonResource
