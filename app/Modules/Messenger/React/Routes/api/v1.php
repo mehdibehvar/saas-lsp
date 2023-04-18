@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 
 //
 Route::group([
-    'prefix' => 'v1',
+    'prefix' => 'v1/messenger',
     'as' => 'api.v1.',
     'middleware' => 'auth:sanctum',
 ], static function () {
