@@ -176,7 +176,7 @@ class ProductSeeder extends Seeder
 
         $ageRange = ['all', 'kids', 'adult'];
         $supportType = ['no-support', 'forum', 'ticketing', 'ticketing-and-forum'];
-        $productSuperTypeSetting = json_decode(Setting::where('key', 'product_product_lms_product_supertype')->first()->options ?? '', true) ?? [];
+        $productSuperTypeSetting = Setting::query()->where('key', 'product_product_lms_product_supertype')->first()->options ?? [];
 
         $phpExpert = Product::create([
             'type' => ProductType::ExpertCourse->value,
@@ -338,7 +338,7 @@ class ProductSeeder extends Seeder
 
         $ageRange = ['all', 'kids', 'adult'];
         $supportType = ['no-support', 'forum', 'ticketing', 'ticketing-and-forum'];
-        $productSuperTypeSetting = json_decode(Setting::where('key', 'product_product_lms_product_supertype')->first()->options ?? '', true) ?? [];
+        $productSuperTypeSetting = Setting::query()->where('key', 'product_product_lms_product_supertype')->first()->options ?? [];
 
         $jsExpert = Product::create([
             'type' => ProductType::ExpertCourse->value,

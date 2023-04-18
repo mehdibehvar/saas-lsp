@@ -6,7 +6,26 @@ use App\Core\Platform\Enums\SettingType;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Cache;
 
+/**
+ * @property int $id
+ * @property SettingType $type
+ * @property string $module
+ * @property string $sub_module
+ * @property string $title
+ * @property string $key
+ * @property string $value
+ * @property string $description
+ * @property object $payload
+ * @property array $options
+ * @property array $meta
+ * @property boolean $hidden
+ *
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $deleted_at
+ */
 class Setting extends Model
 {
     use EntityHasMetadataTrait;
@@ -21,6 +40,7 @@ class Setting extends Model
         'type' => SettingType::class,
         'payload' => 'object',
         'options' => 'array',
+        'hidden' => 'boolean',
     ];
 
     public function metadata(): EntityMetadata
@@ -28,16 +48,27 @@ class Setting extends Model
         return new EntityMetadata('Setting', 'تنظیمات');
     }
 
-    public function separatedValues()
+    public static function allCached()
     {
-        if (! $this->value) {
-            return null;
-        }
-        $values = json_decode($this->value, true);
-        if (empty($values)) {
-            return null;
-        }
+        return Cache::remember('settings.all:'.App::getLocale(), 60 * 60 * 24 * 7, function () {
+            return self::query()->pluck('value', 'key');
+        });
+    }
 
-        return implode("\n", $values);
+    public static function forgetCache()
+    {
+        Cache::forget('settings.all:'.App::getLocale());
+    }
+
+    public static function setMany($settings)
+    {
+        foreach ($settings as $key => $value) {
+            self::set($key, $value);
+        }
+    }
+
+    public static function set($key, $value)
+    {
+        static::query()->updateOrCreate(['key' => $key], ['value' => $value]);
     }
 }

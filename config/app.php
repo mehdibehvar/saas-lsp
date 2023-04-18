@@ -41,7 +41,7 @@ return [
     |
     */
 
-    'debug' => (bool)env('APP_DEBUG', false),
+    'debug' => (bool) env('APP_DEBUG', false),
 
     /*
     |--------------------------------------------------------------------------
@@ -82,7 +82,7 @@ return [
     |
     */
 
-    'locale' => 'fa',
+    'locale' => env('LOCALE', 'fa'),
 
     /*
     |--------------------------------------------------------------------------
@@ -211,11 +211,12 @@ return [
     |
     */
 
-    'aliases' => Facade::defaultAliases()->merge([
-        // 'ExampleClass' => App\Example\ExampleClass::class,
-        'Socialite' => Laravel\Socialite\Facades\Socialite::class,
-        'UserService' => \App\Core\User\Facades\UserService::class,
-        'AccessService' => \App\Core\Access\Facades\AccessService::class,
-    ])->toArray(),
+    'aliases' => Facade::defaultAliases()
+        ->merge([
+                    // 'ExampleClass' => App\Example\ExampleClass::class,
+                    'Socialite' => \Laravel\Socialite\Facades\Socialite::class,
+                    'UserService' => \App\Core\User\Facades\UserService::class,
+                    'AccessService' => \App\Core\Access\Facades\AccessService::class,
+                ])->toArray(),
 
 ];
