@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Report\Controllers\Api\V1;
+namespace App\Modules\Messenger\Report\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Messenger\Message\Entities\Message;

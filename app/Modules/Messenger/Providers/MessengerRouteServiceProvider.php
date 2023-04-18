@@ -12,11 +12,11 @@ class MessengerRouteServiceProvider extends ServiceProvider
      *
      * @var string
      */
-    protected $conversationNamespace = 'Modules\Messenger\Conversation\Http\Controllers';
-    protected $messageNamespace = 'Modules\Messenger\Message\Http\Controllers';
-    protected $reactNamespace = 'Modules\Messenger\React\Http\Controllers';
-    protected $reportNamespace = 'Modules\Messenger\Report\Http\Controllers';
-    protected $sharedNamespace = 'Modules\Messenger\Shared\Http\Controllers';
+    protected $conversationNamespace = 'App\Modules\Messenger\Conversation\Http\Controllers';
+    protected $messageNamespace = 'App\Modules\Messenger\Message\Http\Controllers';
+    protected $reactNamespace = 'App\Modules\Messenger\React\Http\Controllers';
+    protected $reportNamespace = 'App\Modules\Messenger\Report\Http\Controllers';
+    protected $sharedNamespace = 'App\Modules\Messenger\Shared\Http\Controllers';
 
     /**
      * Called before routes are registered.
@@ -66,7 +66,7 @@ class MessengerRouteServiceProvider extends ServiceProvider
     {
         Route::prefix('api')
             ->middleware('api')
-           ->namespace($this->conversationNamespace)
+            ->namespace($this->conversationNamespace)
             ->group(module_path('Messenger', 'Conversation/Routes/api/v1.php'));
 
         Route::prefix('api')

@@ -2,6 +2,7 @@
 
 namespace App\Core\Term\Entities;
 
+use App\Core\Term\Enums\TermModule;
 use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -17,6 +18,9 @@ class Term extends Model
     protected $table = 'core_terms';
     protected $perPage = 20;
     protected $guarded = [];
+    protected $casts = [
+        'module' => TermModule::class,
+    ];
 
     protected static function newFactory()
     {

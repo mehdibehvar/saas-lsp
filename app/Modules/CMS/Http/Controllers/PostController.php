@@ -2,6 +2,7 @@
 
 namespace App\Modules\CMS\Http\Controllers;
 
+use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Persona\Entities\Persona;
@@ -166,7 +167,17 @@ class PostController extends Controller
     public function partialUpdate(Request $request, Post $post)
     {
         PartialUpdatePostValidator::validateOrFail($request->all());
-        $post->update($request->all());
+        if ($request->has('thumbnail')) {
+            $thumbnail = json_decode($request->get('thumbnail'), true);
+            $attachmentThumbnail = Attachment::createOrUpdate($thumbnail, $post->title);
+        }
+        $post->update(
+            array_merge(
+                $request->all(),
+                ['thumbnail' => $attachmentThumbnail->url ?? $post->thumbnail]
+            )
+        );
+
         if ($request->has('categories') and $request->has('tags')) {
             $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('main_category'));
             $this->prepareTerms(TermType::Tag, $request->get('tags'));
@@ -175,6 +186,7 @@ class PostController extends Controller
         // TODO featured image
         return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED);
     }
+
 
     public function delete(Post $post)
     {
