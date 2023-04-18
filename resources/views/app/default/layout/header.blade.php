@@ -6,6 +6,8 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>@yield('title')</title>
     <link rel="stylesheet" href="<?=app_asset_url('css/style.css')?>">
+    <x-current-theme />
+
     @yield('header')
 </head>
 

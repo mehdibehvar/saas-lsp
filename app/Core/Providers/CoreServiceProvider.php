@@ -5,8 +5,11 @@ namespace App\Core\Providers;
 use App\Core\Platform\Event\Commands\FetchEvents;
 use App\Core\Notification\Channels\SmsChannel;
 use App\Core\Notification\Providers\NotificationEventServiceProvider;
+use App\Core\Platform\View\CurrentTheme;
+use App\Core\Platform\View\ThemeChanger;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\Channels\DatabaseChannel;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\ServiceProvider;
 
@@ -27,6 +30,8 @@ class CoreServiceProvider extends ServiceProvider
     {
         $this->LoadMigrations();
         $this->commands(FetchEvents::class);
+        Blade::component('current-theme', CurrentTheme::class);
+        Blade::component('theme-changer', ThemeChanger::class);
     }
 
     private function registerConfigs(): void

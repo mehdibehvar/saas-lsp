@@ -23,14 +23,13 @@ class UnitsFilter extends EntityFilter
         return $this;
     }
 
-    public function search($searchKey): self
+    public function search($searchKey): static
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $searchKey = str_replace(' ', '%', $searchKey);
-            $query->where('id', 'LIKE', $searchKey)
+            $query->where('id', '=', $searchKey)
                 ->orWhere('name_en', 'LIKE', "%$searchKey%")
-                ->orWhere('name_fa', 'LIKE', "%$searchKey%")
-                ->orWhere('payload', 'LIKE', "%$searchKey%");
+                ->orWhere('name_fa', 'LIKE', "%$searchKey%");
         });
 
         return $this;
