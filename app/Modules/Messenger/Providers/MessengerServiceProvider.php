@@ -3,7 +3,9 @@
 namespace App\Modules\Messenger\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Database\Eloquent\Factory;
+use App\Modules\Messenger\Providers\MessengerRouteServiceProvider;
+use App\Modules\Messenger\Providers\MessengerEventsServiceProvider;
+use App\Modules\Messenger\Providers\MessengerBroadcastServiceProvider;
 
 class MessengerServiceProvider extends ServiceProvider
 {
@@ -37,6 +39,8 @@ class MessengerServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        $this->app->register(RouteServiceProvider::class);
+        $this->app->register(MessengerRouteServiceProvider::class);
+        $this->app->register(MessengerEventsServiceProvider::class);
+        $this->app->register(MessengerBroadcastServiceProvider::class);
     }
 }

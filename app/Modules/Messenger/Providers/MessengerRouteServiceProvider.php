@@ -5,7 +5,7 @@ namespace App\Modules\Messenger\Providers;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 
-class RouteServiceProvider extends ServiceProvider
+class MessengerRouteServiceProvider extends ServiceProvider
 {
     /**
      * The module namespace to assume when generating URLs to actions.
@@ -41,7 +41,6 @@ class RouteServiceProvider extends ServiceProvider
 
         $this->mapWebRoutes();
 
-        $this->mapChannelRoutes();
     }
 
     /**
@@ -53,11 +52,6 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function mapWebRoutes()
     {
-
-    }
-
-
-    protected function mapChannelRoutes(){
 
     }
 
