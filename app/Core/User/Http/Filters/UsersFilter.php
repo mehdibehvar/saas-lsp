@@ -4,6 +4,7 @@ namespace App\Core\User\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
 use App\Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Builder;
 
 class UsersFilter extends EntityFilter
 {
@@ -14,24 +15,24 @@ class UsersFilter extends EntityFilter
 
     public function role(?array $role): self
     {
-        $this->query->whereJsonContains('roles', $role);
+        $this->query->when($role, function (Builder $query) use ($role) {
+            $query->whereJsonContains('roles', $role);
+        });
 
         return $this;
     }
 
     public function search(?string $keyword = null): self
     {
-        if (is_null($keyword) or empty($keyword)) {
-            return $this;
-        }
-
-        $this->query->orWhere('id', 'like', "%{$keyword}%")
-            ->orWhere('mobile', 'like', "%{$keyword}%")
-            ->orWhere('email', 'like', "%{$keyword}%")
-            ->orWhere('display_name', 'like', "%{$keyword}%")
-            ->orWhere('real_name', 'like', "%{$keyword}%")
-            ->orWhere('slug', 'like', "%{$keyword}%")
-            ->orWhere('city', 'like', "%{$keyword}%");
+        $this->query->when($keyword, function (Builder $query) use ($keyword) {
+            $query->orWhere('id', 'like', "%$keyword%")
+                ->orWhere('mobile', 'like', "%$keyword%")
+                ->orWhere('email', 'like', "%$keyword%")
+                ->orWhere('display_name', 'like', "%$keyword%")
+                ->orWhere('real_name', 'like', "%$keyword%")
+                ->orWhere('slug', 'like', "%$keyword%")
+                ->orWhere('city', 'like', "%$keyword%");
+        });
 
         return $this;
     }
