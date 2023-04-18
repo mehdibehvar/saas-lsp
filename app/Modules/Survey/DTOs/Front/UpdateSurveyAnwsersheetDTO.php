@@ -2,12 +2,7 @@
 
 namespace App\Modules\Survey\DTOs\Front;
 
-use App\Core\User\Entities\User;
 use App\Modules\Survey\Enums\SurveyAnswersheetType;
-use App\Modules\Survey\Enums\SurveyShowType;
-use App\Modules\Survey\Enums\SurveyStatus;
-use App\Modules\Survey\Enums\SurveyType;
-use Illuminate\Support\Carbon;
 
 class UpdateSurveyAnwsersheetDTO
 {

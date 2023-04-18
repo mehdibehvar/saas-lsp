@@ -5,7 +5,6 @@ namespace App\Core\General\Services\Authentication\Strategies;
 use App\Core\General\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Core\General\Services\Authentication\Utilities\OtpGenerator;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use App\Core\User\Entities\User;

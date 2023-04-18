@@ -4,7 +4,6 @@ namespace App\Modules\SalesFlow\Payment\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Http\Filters\GatewayFilter;
 use App\Modules\SalesFlow\Payment\Validators\GatewayValidator;

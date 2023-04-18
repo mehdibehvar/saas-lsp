@@ -5,8 +5,6 @@ namespace App\Modules\Survey\Http\Controllers\Admin;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
-use App\Modules\Survey\Database\Seeders\SurveyCandidateSeeder;
-use App\Modules\Survey\Database\Seeders\SurveySeeder;
 use App\Modules\Survey\Entities\Candidate;
 use App\Modules\Survey\Http\Filters\CandidateFilter;
 use App\Modules\Survey\Validators\Admin\CreateCandidateValidator;
@@ -14,7 +12,6 @@ use App\Modules\Survey\Validators\Admin\UpdateCandidateValidator;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Artisan;
 
 class CandidateController extends Controller
 {

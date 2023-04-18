@@ -2,7 +2,6 @@
 
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\Accounting\Entities\AccountingAccount;
-use App\Modules\Accounting\Entities\AccountingRecord;
 use App\Modules\Accounting\Http\Controllers\DocumentController;
 use Illuminate\Support\Facades\Route;
 use App\Modules\Accounting\Http\Controllers\AccountController;
@@ -53,12 +52,4 @@ Route::prefix('app/accounting/document')
         Route::post('{accountingDocument}/delete', [DocumentController::class, 'delete'])
             ->can('delete', 'accountingDocument')
             ->name('delete');
-
-        Route::post('{accountingDocument}/add-record', [RecordController::class, 'createOrUpdate'])
-            ->can('create', AccountingRecord::class)
-            ->name('record.store');
-
-        Route::post('{accountingDocument}/edit-record/{accountingRecord}', [RecordController::class, 'createOrUpdate'])
-            ->can('update', 'accountingRecord')
-            ->name('record.update');
     });

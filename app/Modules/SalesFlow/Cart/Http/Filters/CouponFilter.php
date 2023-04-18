@@ -3,7 +3,6 @@
 namespace App\Modules\SalesFlow\Cart\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use Illuminate\Database\Eloquent\Builder;
 

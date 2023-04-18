@@ -3,17 +3,14 @@
 namespace App\Core\User\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Facades\UserService;
 use App\Core\General\Services\Authentication\AuthenticationService;
 use App\Core\General\Services\Authentication\Enums\AuthType;
 use App\Core\General\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Core\General\Services\Authentication\Utilities\Response;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Entities\User;
 use App\Core\User\Validators\AuthenticationMethodValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Laravel\Socialite\Facades\Socialite;
 

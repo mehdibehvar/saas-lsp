@@ -2,21 +2,10 @@
 
 namespace App\Modules\Survey\Http\Controllers\Admin;
 
-use App\Core\Access\Facades\AccessService;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Modules\Survey\DTOs\Admin\CreateSurveyDTO;
-use App\Modules\Survey\DTOs\Admin\UpdateSurveyDTO;
-use App\Modules\Survey\Entities\Candidate;
-use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Entities\SurveyAnswersheet;
-use App\Modules\Survey\Entities\SurveyItem;
-use App\Modules\Survey\Entities\SurveyOption;
-use App\Modules\Survey\Enums\SurveyType;
 use App\Modules\Survey\Http\Filters\AnswersheetFilter;
-use App\Modules\Survey\Http\Filters\SurveyFilter;
 use App\Modules\Survey\Jobs\QuizCorrection;
-use App\Modules\Survey\Validators\Admin\CreateSurveyValidator;
-use App\Modules\Survey\Validators\Admin\UpdateSurveyValidator;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;

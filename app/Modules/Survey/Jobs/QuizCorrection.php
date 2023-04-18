@@ -7,7 +7,6 @@ use App\Modules\Survey\Entities\SurveyAnswersheet;
 use App\Modules\Survey\Entities\SurveyOption;
 use App\Modules\Survey\Enums\SurveyAnswersheetType;
 use App\Modules\Survey\Enums\SurveyItemType;
-use App\Modules\Survey\Enums\SurveyStatus;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;

@@ -11,8 +11,6 @@ use App\Modules\LMS\Faculty\Enums\Level;
 use App\Modules\LMS\Faculty\Enums\Status;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Modules\LMS\Faculty\Exceptions\Business\MentorApplicationException;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 

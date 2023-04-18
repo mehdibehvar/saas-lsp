@@ -8,7 +8,6 @@ use App\Modules\Survey\Enums\SurveyShowType;
 use App\Modules\Survey\Enums\SurveyStatus;
 use App\Modules\Survey\Enums\SurveyType;
 use Illuminate\Database\Seeder;
-use Illuminate\Database\Eloquent\Model;
 
 class SurveySeeder extends Seeder
 {

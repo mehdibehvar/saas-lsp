@@ -64,8 +64,8 @@ Route::prefix('app/platform/module')->name('platform.module.')->group(function (
     Route::get('management', [PlatformController::class, 'management'])
         ->name('management');
 
-    Route::post('store', [PlatformController::class, 'store'])
-        ->name('store');
+    //Route::post('store', [PlatformController::class, 'store'])
+    //    ->name('store');
 
     Route::post('export', [PlatformController::class, 'export'])
         ->name('export');

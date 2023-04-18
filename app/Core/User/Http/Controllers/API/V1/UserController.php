@@ -4,7 +4,6 @@ namespace App\Core\User\Http\Controllers\API\V1;
 
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Entities\User;
 use App\Core\User\Http\Filters\UsersFilter;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;

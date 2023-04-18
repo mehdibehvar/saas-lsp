@@ -2,12 +2,10 @@
 
 namespace App\Modules\HR\Shared\Http\Controllers;
 
-use App\Core\Access\Entities\Role;
 use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\HR\Shared\DTOs\EmployeeContractType;
 use App\Modules\HR\Shared\DTOs\EmployeeStatus;

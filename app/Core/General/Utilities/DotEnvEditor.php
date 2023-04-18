@@ -4,7 +4,7 @@ namespace App\Core\General\Utilities;
 
 use Dotenv\Dotenv;
 use Dotenv\Repository\AdapterRepository;
-use Str;
+use Illuminate\Support\Str;
 
 class DotEnvEditor
 {

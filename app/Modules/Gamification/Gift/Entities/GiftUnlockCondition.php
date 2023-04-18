@@ -2,7 +2,6 @@
 
 namespace App\Modules\Gamification\Gift\Entities;
 
-use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Traits\HasEvent;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -26,7 +25,6 @@ use App\Modules\Gamification\Gift\Database\Factories\GiftUnlockConditionFactory;
  * @property \Illuminate\Support\Carbon $updated_at
  *
  * @property-read  Gift $gift
- * @property-read  Event $event
  */
 class GiftUnlockCondition extends Model
 {
