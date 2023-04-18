@@ -3,7 +3,6 @@
 namespace App\Modules\Messenger\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Database\Eloquent\Factory;
 
 class MessengerServiceProvider extends ServiceProvider
 {
