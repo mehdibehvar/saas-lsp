@@ -1,0 +1,48 @@
+<?php
+
+namespace App\Modules\Marketing\PageMeta\Enums;
+
+enum MetaType: string
+{
+    case Html = 'html';
+    case Richedit = 'richedit';
+    case Image = 'image';
+    case Video = 'video';
+    case Json = 'json';
+
+    public function toPersian()
+    {
+        return match ($this) {
+            self::Html => 'اچ تی ام ال',
+            self::Richedit => 'ریچ ادیتور',
+            self::Image => 'عکس',
+            self::Video => 'ویدئو',
+            self::Json => 'جیسون',
+        };
+    }
+
+    public function isHtml()
+    {
+        return $this == self::Html;
+    }
+
+    public function isRichedit()
+    {
+        return $this == self::Richedit;
+    }
+
+    public function isImage()
+    {
+        return $this == self::Image;
+    }
+
+    public function isVideo()
+    {
+        return $this == self::Video;
+    }
+
+    public function isJson()
+    {
+        return $this == self::Json;
+    }
+}

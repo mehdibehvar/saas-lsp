@@ -28,7 +28,7 @@ return new class extends Migration
             $table->foreign('created_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->onDelete('set null');
 
             $table->timestamps();
         });

@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Modules\Marketing\PageMeta\Http\Controllers;
+
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Modules\Marketing\PageMeta\Entities\PageMeta;
+use App\Modules\Marketing\PageMeta\Validators\PageMetaValidator;
+use Illuminate\Http\Request;
+
+class PageMetaController
+{
+    public function createOrUpdate(Request $request, PageMeta $pageMeta)
+    {
+        $validator = PageMetaValidator::validateOrFail($request->all());
+        $data = $validator->only(['route_name']);
+
+        $pageMeta->route_name = $data['route_name'];
+        $pageMeta->save();
+
+        return JsonResponse::success('اطلاعات صفحه با موفقیت ذخیره شدند.');
+    }
+}

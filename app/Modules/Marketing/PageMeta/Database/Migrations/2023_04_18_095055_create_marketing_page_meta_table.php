@@ -1,0 +1,41 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+return new class extends Migration{
+    public function up()
+    {
+        Schema::create('marketing_page_meta', function (Blueprint $table) {
+            $table->id();
+
+            $table->string('route_name', 128);
+            $table->string('entity_type', 128);
+            $table->unsignedBigInteger('entity_id');
+            $table->primary(['route_name', 'entity_type', 'entity_id'], 'marketing_page_meta_unique_key');
+
+            $table->enum('meta_type', ['html', 'richedit', 'image', 'video', 'json']);
+            $table->string('meta_key', 64);
+            $table->json('meta_value');
+
+            $table->unsignedBigInteger('created_by');
+            $table->foreign('created_by')
+                ->on('users')
+                ->references('id')
+                ->onDelete('no action');
+            $table->unsignedBigInteger('updated_by');
+            $table->foreign('updated_by')
+                ->on('users')
+                ->references('id')
+                ->onDelete('no action');
+
+            $table->timestamps();
+        });
+    }
+
+    public function down()
+    {
+        Schema::dropIfExists('marketing_page_meta');
+    }
+};
