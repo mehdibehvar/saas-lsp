@@ -7,6 +7,8 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Http\Filters\PostFilter;
+use App\Modules\CMS\Http\Resources\PostCollection;
+use App\Modules\CMS\Http\Resources\PostResource;
 use App\Modules\CMS\Validators\SignalValidator;
 use Illuminate\Http\Request;
 
@@ -24,7 +26,7 @@ class PostController extends Controller
 
         $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
 
-        return JsonResponse::success('', ($posts?->toArray() ?? []));
+        return (new PostCollection($posts))->toArray($request);
     }
 
     public function find(Request $request, $id)
@@ -32,14 +34,15 @@ class PostController extends Controller
         $apiDTO = APIDTO::fromRequest($request);
 
         $postsFilter = new PostFilter();
-        $posts = $postsFilter
+        $post = $postsFilter
             ->with($apiDTO->getWith())
             ->cloneQuery()
             ->orWhere('slug', $id)
             ->orWhere('id', $id)
             ->first();
 
-        return JsonResponse::success('', ($posts?->toArray() ?? []));
+        return PostResource::make($post)
+            ->additional(['success' => 'true', 'message' => 'حالشو ببر']);
     }
 
     public function signal(Request $request, Post $post)
