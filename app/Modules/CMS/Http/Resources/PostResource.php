@@ -13,6 +13,8 @@ class PostResource extends JsonResource
             [
                 'mainCategory' => $this->mainCategory,
                 'readingTime' => $this->readingTime,
+                'commentsCount' => $this->comments->count(),
+                'comments' => $this->commentsWithChildren,
             ]
         );
     }
