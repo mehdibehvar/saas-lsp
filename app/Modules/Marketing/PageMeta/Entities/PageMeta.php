@@ -8,9 +8,6 @@ use App\Modules\Marketing\PageMeta\Enums\MetaType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
-use App\Modules\Marketing\PageMeta\Database\Factories\UserBadgeFactory;
 
 /**
  * @property-read int $id

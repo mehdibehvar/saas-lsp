@@ -13,10 +13,10 @@ return new class extends Migration{
             $table->string('route_name', 128);
             $table->string('entity_type', 128);
             $table->unsignedBigInteger('entity_id');
-            $table->primary(['route_name', 'entity_type', 'entity_id'], 'marketing_page_meta_unique_key');
+            $table->string('meta_key', 64);
+            $table->unique(['route_name', 'entity_type', 'entity_id', 'meta_key'], 'marketing_page_meta_unique_key');
 
             $table->enum('meta_type', ['html', 'richedit', 'image', 'video', 'json']);
-            $table->string('meta_key', 64);
             $table->json('meta_value');
 
             $table->unsignedBigInteger('created_by');
