@@ -122,6 +122,12 @@ class Post extends Model
         return Lang::toPersian(StringUtility::wordCount($this->attributes['content'] ?? ''));
     }
 
+    public function getReadingTimeAttribute(): int
+    {
+        $wordPerMinute = 200;
+        return ceil(StringUtility::wordCount($this->attributes['content'])/$wordPerMinute);
+    }
+
     public function getMetaAsArray(): array
     {
         return json_decode($this->attributes['meta'] ?? '', true) ?? [];
