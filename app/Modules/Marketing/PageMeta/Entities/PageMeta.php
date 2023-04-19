@@ -11,12 +11,16 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * @property-read int $id
+ *
  * @property int $created_by
  * @property int $updated_by
+ *
+ * @property MetaType $meta_type
  * @property string $route_name
  * @property string $entity_type
  * @property int $entity_id
- * @property MetaType $meta_type
+ * @property object $meta_value
+ * @property string $meta_key
  *
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
@@ -32,7 +36,10 @@ class PageMeta extends Model
 
     protected $guarded = ['id'];
 
-    protected $casts = ['meta_type' => MetaType::class];
+    protected $casts = [
+        'meta_type' => MetaType::class,
+        'meta_value' => 'object',
+    ];
 
     protected static function newFactory()
     {
