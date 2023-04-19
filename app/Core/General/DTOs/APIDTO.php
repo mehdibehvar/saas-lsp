@@ -11,6 +11,7 @@ class APIDTO
     private array $with;
     private array $filter;
     private array $columns;
+    private array $params;
     private Request $request;
 
     public static function fromRequest(Request $request): self
@@ -20,6 +21,7 @@ class APIDTO
 
         $apiDTO->with = json_decode($request->get('with') ?? '', true) ?? [];
         $apiDTO->filter = json_decode($request->get('filter') ?? '', true) ?? [];
+        $apiDTO->params = json_decode($request->get('params') ?? '', true) ?? [];
         $columns = json_decode($request->get('columns') ?? '', true) ?? [];
         $apiDTO->columns = empty($columns) ? ['*'] : $columns;
 
@@ -46,6 +48,11 @@ class APIDTO
     }
 
     public function getColumns(): array
+    {
+        return $this->columns;
+    }
+
+    public function getParams(): array
     {
         return $this->columns;
     }

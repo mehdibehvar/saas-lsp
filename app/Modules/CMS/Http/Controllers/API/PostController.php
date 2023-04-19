@@ -8,7 +8,6 @@ use App\Http\Controllers\Controller;
 use App\Modules\CMS\CMSResource;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Http\Filters\PostFilter;
-use App\Modules\CMS\Http\Resources\PostCollection;
 use App\Modules\CMS\Http\Resources\PostResource;
 use App\Modules\CMS\Validators\SignalValidator;
 use Illuminate\Http\Request;
@@ -46,6 +45,17 @@ class PostController extends Controller
 
         return PostResource::make($post)
             ->additional(['success' => 'true', 'message' => 'حالشو ببر']);
+    }
+
+    public function param(Request $request)
+    {
+        dd('adsasdj');
+        $posts = (new PostFilter())
+            ->with($request->get('with'))
+            ->queryParams($request->get('params'))
+            ->get();
+
+        return JsonResponse::success('', ($posts?->toArray() ?? []));
     }
 
     public function signal(Request $request, Post $post)
