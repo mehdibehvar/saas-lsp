@@ -57,6 +57,7 @@ class CareerPath extends Model
         $this->attributes['notes'] = json_encode($notes);
 
         $this->save();
+        return $this;
     }
 
 
