@@ -130,7 +130,7 @@
                                                 <span class="title">{{ note.content }}</span>
                                             </div>
                                         </div>
-                                        <a @click="removeAttachment(index)"
+                                        <a @click="removeAttachment(note,index)"
                                            class="row-icon btn-circle sm si-trash"></a>
                                     </div>
                                 </div>
@@ -209,7 +209,6 @@ export default {
                 self.isLoading = false;
                 self.super_types = res.data.data;
                 Object.entries(self.super_types).map(([key, val], index) => {
-                    console.log(key);
                     self.fields.items[key] = [];
                     self.products[key] = [];
                     self.product_id[key] = [];
@@ -222,7 +221,6 @@ export default {
             self.isLoading = true;
             axios.get(`/api/v1/lms/career-path/${this.$props.careerPathId}/items`).then(res => {
                 self.isLoading = false;
-                console.log(res.data.data, self.fields);
                 if (res.data.data.length !== 0) {
                     self.fields.items = res.data.data;
                 }
@@ -238,8 +236,24 @@ export default {
             this.$refs['attachment-modal'].forceRender(type);
             this.$refs['attachment-modal'].show();
         },
-        removeAttachment(index) {
-            this.fields.notes.splice(index, 1);
+        removeAttachment(note, index) {
+            let self = this;
+            this.$confirm.require({
+                message: 'آیا می خواهید حذف کنید ؟',
+                header: 'حدف',
+                icon: 'pi pi-exclamation-triangle',
+                accept: () => {
+                    self.isLoading = true;
+                    axios.delete(`/api/v1/lms/career-path/${this.$props.careerPathId}/attachment/${note.id}/remove`).then(res => {
+                        self.isLoading = false;
+                        toast.success(res.data.message);
+                        self.fields.notes.splice(index, 1);
+                    }, res => {
+                        self.isLoading = false;
+                        toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                    });
+                },
+            });
         },
         save() {
             let self = this;
@@ -270,7 +284,6 @@ export default {
             let query = event.query;
             axios.get(`/api/v1/lms/product/search?s=${query}&supertype=${type}`).then(res => {
                 self.products[type] = res.data.data;
-                console.log(self.products);
             }, res => {
                 toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             });
@@ -280,7 +293,6 @@ export default {
             if (self.product_id[type].length === undefined) {
                 let itemId = self.product_id[type].id;
                 let itemType = self.product_id[type].item_type;
-                console.log(self.product_id[type]);
                 self.isLoading = true;
                 axios.post(`/api/v1/lms/career-path/${this.$props.careerPathId}/add-item`, {
                     item_id: itemId,
@@ -305,12 +317,11 @@ export default {
         removeProduct(type, item, index) {
             let self = this;
             this.$confirm.require({
-                message: 'آیا می خواهید این سوال را حذف کنید ؟',
+                message: 'آیا می خواهید حذف کنید ؟',
                 header: 'حدف',
                 icon: 'pi pi-exclamation-triangle',
                 accept: () => {
                     self.isLoading = true;
-                    console.log(item);
                     axios.delete(`/api/v1/lms/career-path/${this.$props.careerPathId}/remove-item`, {
                         data: {
                             item_id: item.id,
