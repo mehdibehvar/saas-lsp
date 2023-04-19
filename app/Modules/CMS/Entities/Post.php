@@ -132,4 +132,21 @@ class Post extends Model
     {
         return json_decode($this->attributes['meta'] ?? '', true) ?? [];
     }
+
+    public function getCommentsWithChildrenAttribute()
+    {
+        $parents = $this->comments->where('parent_id', null);
+        $comments = $this->findChildren($parents);
+        return $comments->toArray();
+    }
+
+    public function findChildren($comments)
+    {
+         $comments->each(function ($comment){
+            $children = $this->comments->where('parent_id',$comment->id);
+            $children = $this->findChildren($children);
+            $comment['children'] = $children->toArray();
+        });
+        return $comments;
+    }
 }
