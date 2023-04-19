@@ -15,8 +15,8 @@ class PostTableSeeder extends Seeder
             $post = Post::factory()
                 ->has(Comment::factory()->count(rand(1, 5)))
                 ->create();
-            $categories = (Term::factory()->count(rand(2, 5))->create(['type' => 'category']))->toArray();
-            $tags = (Term::factory()->count(rand(2, 5))->create(['type' => 'tag']))->toArray();
+            $categories = (Term::factory()->count(rand(2, 5))->create(['type' => 'category', 'module'=>'cms']))->toArray();
+            $tags = (Term::factory()->count(rand(2, 5))->create(['type' => 'tag', 'module'=>'cms']))->toArray();
             $terms = array_merge($categories, $tags);
 
             $syncTerms = null;
