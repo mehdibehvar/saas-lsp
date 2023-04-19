@@ -5,6 +5,7 @@ namespace App\Modules\CMS\Http\Controllers\API;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Http\Controllers\Controller;
+use App\Modules\CMS\CMSResource;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Http\Filters\PostFilter;
 use App\Modules\CMS\Http\Resources\PostCollection;
@@ -26,7 +27,9 @@ class PostController extends Controller
 
         $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
 
-        return (new PostCollection($posts))->toArray($request);
+        CMSResource::collection($posts);
+
+        return JsonResponse::success('', ($posts?->toArray() ?? []));
     }
 
     public function find(Request $request, $id)
