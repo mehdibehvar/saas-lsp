@@ -27,7 +27,7 @@ class PostController extends Controller
 
         $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
 
-        CMSResource::collection($posts);
+        PostResource::collection($posts);
 
         return JsonResponse::success('', ($posts?->toArray() ?? []));
     }
