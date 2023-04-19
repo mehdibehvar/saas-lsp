@@ -11,7 +11,8 @@ class PostResource extends JsonResource
         return  array_merge(
             $this->resource->toArray(),
             [
-                'mainCategory' => $this->mainCategory
+                'mainCategory' => $this->mainCategory,
+                'readingTime' => $this->readingTime,
             ]
         );
     }
