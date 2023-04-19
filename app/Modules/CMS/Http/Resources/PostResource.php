@@ -9,14 +9,19 @@ class PostResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param  \Illuminate\Http\Request
+     * @param \Illuminate\Http\Request
      * @return array
      */
     public function toArray($request)
     {
-        return [
-            'id' => $this->id,
-            'title' => $this->title
-        ];
+        return array_merge(
+            $this->resource->toArray(),
+            [
+                'mainCategory' => $this->mainCategory,
+                'readingTime' => $this->readingTime,
+                'commentsCount' => $this->comments->count(),
+                'comments' => $this->commentsWithChildren,
+            ]
+        );
     }
 }

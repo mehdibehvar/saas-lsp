@@ -47,7 +47,7 @@ class PostController extends Controller
         }
 
         return PostResource::make($post)
-            ->additional(['success' => 'true', 'message' => 'حالشو ببر']);
+            ->additional(['success' => 'true', 'message' => '']);
     }
 
     public function param(Request $request)
@@ -57,7 +57,7 @@ class PostController extends Controller
             ->queryParams($request->except('with') ?? [])
             ->get();
 
-//        PostResource::collection($posts);
+        PostResource::collection($posts);
 
         return JsonResponse::success('', ($posts?->toArray() ?? []));
     }

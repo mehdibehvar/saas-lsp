@@ -68,7 +68,7 @@ abstract class EntityFilter
             if ($param == 's') {
                 $this->search($value);
             } else {
-                $this->query->whereRaw($param, $value);
+                $this->query->where($param, $value);
             }
         }
 
