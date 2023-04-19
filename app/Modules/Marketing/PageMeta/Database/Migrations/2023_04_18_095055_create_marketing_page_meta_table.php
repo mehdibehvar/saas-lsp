@@ -11,8 +11,8 @@ return new class extends Migration{
             $table->id();
 
             $table->string('route_name', 128);
-            $table->string('entity_type', 128);
-            $table->unsignedBigInteger('entity_id');
+            $table->string('entity_type', 128)->nullable();
+            $table->unsignedBigInteger('entity_id')->nullable();
             $table->string('meta_key', 64);
             $table->unique(['route_name', 'entity_type', 'entity_id', 'meta_key'], 'marketing_page_meta_unique_key');
 
