@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Modules\CMS;
+namespace App\Modules\CMS\Http\Resources;
 
 use Illuminate\Http\Resources\Json\ResourceCollection;
 
-class CMSCollection extends ResourceCollection
+class PostCollection extends ResourceCollection
 {
     /**
      * Transform the resource collection into an array.

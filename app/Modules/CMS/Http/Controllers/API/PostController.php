@@ -5,7 +5,6 @@ namespace App\Modules\CMS\Http\Controllers\API;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Http\Controllers\Controller;
-use App\Modules\CMS\CMSResource;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Http\Filters\PostFilter;
 use App\Modules\CMS\Http\Resources\PostResource;
@@ -26,7 +25,7 @@ class PostController extends Controller
 
         $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
 
-        CMSResource::collection($posts);
+        PostResource::collection($posts);
 
         return JsonResponse::success('', ($posts?->toArray() ?? []));
     }
@@ -43,17 +42,22 @@ class PostController extends Controller
             ->orWhere('id', $id)
             ->first();
 
+        if (is_null($post)) {
+            return JsonResponse::notFound('');
+        }
+
         return PostResource::make($post)
             ->additional(['success' => 'true', 'message' => 'حالشو ببر']);
     }
 
     public function param(Request $request)
     {
-        dd('adsasdj');
         $posts = (new PostFilter())
-            ->with($request->get('with'))
-            ->queryParams($request->get('params'))
+            ->with($request->get('with') ?? [])
+            ->queryParams($request->except('with') ?? [])
             ->get();
+
+//        PostResource::collection($posts);
 
         return JsonResponse::success('', ($posts?->toArray() ?? []));
     }

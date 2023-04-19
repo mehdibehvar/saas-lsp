@@ -64,11 +64,11 @@ abstract class EntityFilter
             return $this;
         }
 
-        foreach ($params as $column => $value) {
-            if ($column == 's') {
+        foreach ($params as $param => $value) {
+            if ($param == 's') {
                 $this->search($value);
             } else {
-                $this->query->whereRaw($column, $value);
+                $this->query->whereRaw($param, $value);
             }
         }
 

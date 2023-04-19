@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Modules\CMS;
+namespace App\Modules\CMS\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class CMSResource extends JsonResource
+class PostResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
