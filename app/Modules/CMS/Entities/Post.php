@@ -137,7 +137,7 @@ class Post extends Model
     {
         $parents = $this->comments->where('parent_id', null);
         $comments = $this->findChildren($parents);
-        return $comments->toArray();
+        return $comments;
     }
 
     public function findChildren($comments)
@@ -145,7 +145,7 @@ class Post extends Model
          $comments->each(function ($comment){
             $children = $this->comments->where('parent_id',$comment->id);
             $children = $this->findChildren($children);
-            $comment['children'] = $children->toArray();
+            $comment['children'] = $children;
         });
         return $comments;
     }
