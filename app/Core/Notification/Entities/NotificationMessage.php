@@ -2,7 +2,6 @@
 
 namespace App\Core\Notification\Entities;
 
-use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Traits\HasEvent;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Contracts\Entities\EntityMetadata;
@@ -24,8 +23,6 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
  *
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
- *
- * @property-read Event $event
  */
 class NotificationMessage extends Model
 {

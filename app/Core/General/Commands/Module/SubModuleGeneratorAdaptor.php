@@ -3,7 +3,6 @@
 namespace App\Core\General\Commands\Module;
 
 use Nwidart\Modules\Generators\ModuleGenerator;
-use Nwidart\Modules\Support\Config\GenerateConfigReader;
 
 class SubModuleGeneratorAdaptor extends ModuleGenerator
 {

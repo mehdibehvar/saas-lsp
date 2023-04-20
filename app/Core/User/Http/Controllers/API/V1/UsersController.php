@@ -5,7 +5,6 @@ namespace App\Core\User\Http\Controllers\API\V1;
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\Authentication\AuthenticationService;
 use App\Core\General\Services\Authentication\Enums\AuthType;
-use App\Core\General\Services\Notification\Notification;
 use App\Core\General\Services\Notification\NotificationServiceType;
 use App\Core\General\Utilities\ResponseFactory;
 use App\Core\User\Entities\User;

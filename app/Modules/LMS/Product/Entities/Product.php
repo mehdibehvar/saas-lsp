@@ -22,9 +22,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
-use App\Core\General\Contracts\Entities\EntityMetadata;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 

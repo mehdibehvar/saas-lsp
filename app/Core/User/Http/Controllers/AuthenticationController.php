@@ -3,17 +3,14 @@
 namespace App\Core\User\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Facades\UserService;
 use App\Core\General\Services\Authentication\AuthenticationService;
 use App\Core\General\Services\Authentication\Enums\AuthType;
 use App\Core\General\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Core\General\Services\Authentication\Utilities\Response;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Entities\User;
 use App\Core\User\Validators\AuthenticationMethodValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Laravel\Socialite\Facades\Socialite;
 
@@ -54,25 +51,11 @@ class AuthenticationController extends Controller
 
     public function loginForm(Request $request)
     {
-//        $this->authenticationService->setAuthType(AuthType::PasswordBased);
-
-//        if ($request->get('auth_method') == AuthType::PasswordBased->value) {
         return WebResponse::appView('pages.auth.login-password');
-//        }
-//        return WebResponse::appView('pages.auth.login');
     }
 
     public function logout(Request $request)
     {
-        /*$authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
-        if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
-            return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
-        }
-
-        $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
-
-        $response = $this->authenticationService->logout();*/
-
         current_user()?->tokens()->delete();
         if (isset($_COOKIE['token'])) {
             Cache::forget('current_user_' . $_COOKIE['token']);

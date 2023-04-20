@@ -2,7 +2,6 @@
 
 namespace App\Modules\LMS\Assessment\Entities\Certification;
 
-use Carbon\Carbon;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -17,8 +16,8 @@ use App\Modules\LMS\Assessment\Enums\CertificationInterviewAnswerSheetStatus;
  * @property-read int product_item_id
  * @property-read string description
  * @property-read CertificationInterviewAnswerSheetStatus $status
- * @property-read Carbon updated_at
- * @property-read Carbon created_at
+ * @property-read \Illuminate\Support\Carbon updated_at
+ * @property-read \Illuminate\Support\Carbon created_at
  * */
 class InterviewAnswerSheet extends Model
 {

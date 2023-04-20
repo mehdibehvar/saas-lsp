@@ -6,7 +6,6 @@ use App\Modules\HR\Shared\Entities\Employee;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Redis;
 use Laravel\Sanctum\PersonalAccessToken;
 
 class DashAuthMiddleware

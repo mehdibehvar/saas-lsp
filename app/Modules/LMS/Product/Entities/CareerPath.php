@@ -4,14 +4,11 @@ namespace App\Modules\LMS\Product\Entities;
 
 use App\Core\General\Utilities\DateTime;
 use App\Core\User\Entities\User;
-use App\Core\General\Utilities\Lang;
 use App\Modules\LMS\Product\Enums\CareerPathAttachmentType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Core\General\Contracts\Entities\EntityMetadata;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
@@ -60,6 +57,7 @@ class CareerPath extends Model
         $this->attributes['notes'] = json_encode($notes);
 
         $this->save();
+        return $this;
     }
 
 

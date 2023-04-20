@@ -8,7 +8,6 @@ use App\Modules\LMS\Assessment\Enums\QuizDifficultyLevel;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
@@ -20,8 +19,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read string|null $correct_answer_description
  * @property-read QuizDifficultyLevel $difficulty_level
  * @property-read bool $is_active
- * @property-read Carbon created_at
- * @property-read Carbon updated_at
+ * @property-read \Illuminate\Support\Carbon created_at
+ * @property-read \Illuminate\Support\Carbon updated_at
  *
  * relations
  * @property-read Product $product

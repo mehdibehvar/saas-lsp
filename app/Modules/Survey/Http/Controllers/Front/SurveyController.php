@@ -5,17 +5,13 @@ namespace App\Modules\Survey\Http\Controllers\Front;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use App\Http\Controllers\Controller;
-use App\Modules\Survey\DTOs\Front\CreateSurveyAnwsersheetDTO;
 use App\Modules\Survey\DTOs\Front\UpdateSurveyAnwsersheetDTO;
 use App\Modules\Survey\Entities\Survey;
 use App\Modules\Survey\Entities\SurveyAnswersheet;
 use App\Modules\Survey\Enums\SurveyItemType;
-use App\Modules\Survey\Enums\SurveyStatus;
-use App\Modules\Survey\Enums\SurveyType;
 use App\Modules\Survey\Http\Resources\Front\SurveyResource;
 use App\Modules\Survey\Jobs\QuizCorrection;
 use App\Modules\Survey\Jobs\SmartFormCorrection;
-use App\Modules\Survey\Validators\Front\CreateSurveyAnswersheetValidator;
 use App\Modules\Survey\Validators\Front\UpdateSurveyAnswersheetValidator;
 use Illuminate\Http\Request;
 

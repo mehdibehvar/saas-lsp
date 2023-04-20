@@ -6,7 +6,6 @@ use App\Core\General\Utilities\DateTime;
 use App\Core\User\Entities\User;
 use App\Modules\Survey\Enums\SurveyAnswersheetType;
 use App\Modules\Survey\Enums\SurveyItemType;
-use App\Modules\Survey\Enums\SurveyType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

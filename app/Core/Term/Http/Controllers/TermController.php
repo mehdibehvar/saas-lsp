@@ -3,6 +3,7 @@
 namespace App\Core\Term\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Validators\CreateTermValidator;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Term\Entities\Term;
@@ -31,7 +32,9 @@ class TermController extends Controller
             ->latest()
             ->get();
 
-        return WebResponse::appView('module.core.term.list', compact('paginateTerms', 'allTerms'));
+        $modules = TermModule::cases();
+
+        return WebResponse::appView('module.core.term.list', compact('paginateTerms', 'allTerms', 'modules'));
     }
 
     public function create(Request $request)
@@ -39,6 +42,7 @@ class TermController extends Controller
         $createTermValidator = CreateTermValidator::validateOrFail($request->all())->all();
         $createTermValidator['is_tech'] = (bool)($createTermValidator['is_tech'] ?? false);
         $createTermValidator['meta'] = json_encode([]); // TODO complete this later
+        $createTermValidator['parent_id'] = empty($createTermValidator['parent_id']) ? null : $createTermValidator['parent_id'];
 
         $result = Term::create($createTermValidator);
         return JsonResponse::json('عملیات ایجاد با موفیت انجام شد', Response::HTTP_ACCEPTED, [
@@ -49,12 +53,14 @@ class TermController extends Controller
     public function edit(Term $term)
     {
         $terms = Term::where('type', $term->type)->select(['id', 'name_en', 'name_fa', 'type'])->latest()->get();
-        return WebResponse::appView('module.core.term.edit', compact('term', 'terms'));
+        $modules = TermModule::cases();
+        return WebResponse::appView('module.core.term.edit', compact('term', 'terms', 'modules'));
     }
 
     public function update(Term $term, Request $request)
     {
         $updateTermValidator = UpdateTermValidator::validateOrFail($request->all())->all();
+        $updateTermValidator['parent_id'] = empty($updateTermValidator['parent_id']) ? null : $updateTermValidator['parent_id'];
         $term->update($updateTermValidator);
         return JsonResponse::json('بروزرسانی با موفیت انجام شد', Response::HTTP_ACCEPTED);
     }

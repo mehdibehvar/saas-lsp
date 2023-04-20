@@ -67,6 +67,21 @@
                             </select>
                         </div>
                     </div>
+                    <div class="row mb-4 align-items-center">
+                        <div class="col-sm-4">
+                            <label class="fs-20 fw-500 d-block">مربوط به</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <select name="module">
+                                <option value="" @if(is_null($term->module)) selected="selected" @endif>انتخاب کنید
+                                </option>
+                                @foreach($modules as $module)
+                                    <option value="{{ $module->value }}"
+                                            @if($module->value == $term->module->value) selected="selected" @endif>{{ $module->toPersian() }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
                     <div class="my-3 mb-4 row align-items-center">
                         <div class="col-sm-4">
                             <label class="fs-20 fw-500 d-block">توضیحات</label>

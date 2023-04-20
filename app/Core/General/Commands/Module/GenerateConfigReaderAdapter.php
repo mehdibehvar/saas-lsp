@@ -3,7 +3,6 @@
 namespace App\Core\General\Commands\Module;
 
 use Nwidart\Modules\Support\Config\GenerateConfigReader;
-use Nwidart\Modules\Support\Config\GeneratorPath;
 
 class GenerateConfigReaderAdapter extends GenerateConfigReader
 {

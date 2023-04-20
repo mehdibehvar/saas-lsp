@@ -2,7 +2,6 @@
 
 namespace App\Core\Access\Database\Seeders;
 
-use App\Core\Access\Entities\Role;
 use Illuminate\Database\Seeder;
 
 class RoleTableSeeder extends Seeder

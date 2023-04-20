@@ -2,7 +2,6 @@
 
 namespace App\Modules\Gamification\Unit\Entities;
 
-use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Traits\HasEvent;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -22,8 +21,7 @@ use App\Modules\Gamification\Unit\Database\Factories\UnitAssignmentConditionFact
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  *
- * @property-read  Unit $unit
- * @property-read  Event $event
+ * @property-read Unit $unit
  */
 class UnitAssignmentCondition extends Model
 {

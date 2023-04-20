@@ -3,12 +3,7 @@
 namespace App\Core\Access\Listeners;
 
 use App\Core\Access\Entities\Role;
-use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
-use App\Modules\HR\Shared\Entities\Employee;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Support\Facades\Cache;
 
 class UpdateUserPermissions
 {

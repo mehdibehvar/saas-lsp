@@ -14,8 +14,6 @@ use App\Core\General\Utilities\StringUtility;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Modules\CMS\Database\factories\PostFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 class Post extends Model
 {
@@ -124,8 +122,31 @@ class Post extends Model
         return Lang::toPersian(StringUtility::wordCount($this->attributes['content'] ?? ''));
     }
 
+    public function getReadingTimeAttribute(): int
+    {
+        $wordPerMinute = 200;
+        return ceil(StringUtility::wordCount($this->attributes['content'])/$wordPerMinute);
+    }
+
     public function getMetaAsArray(): array
     {
         return json_decode($this->attributes['meta'] ?? '', true) ?? [];
+    }
+
+    public function getCommentsWithChildrenAttribute()
+    {
+        $parents = $this->comments->where('parent_id', null);
+        $comments = $this->findChildren($parents);
+        return $comments;
+    }
+
+    public function findChildren($comments)
+    {
+         $comments->each(function ($comment){
+            $children = $this->comments->where('parent_id',$comment->id);
+            $children = $this->findChildren($children);
+            $comment['children'] = $children;
+        });
+        return $comments;
     }
 }

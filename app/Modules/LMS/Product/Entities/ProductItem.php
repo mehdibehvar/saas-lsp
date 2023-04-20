@@ -20,12 +20,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Modules\LMS\Product\Entities\ProductItemGift;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Modules\LMS\Assessment\Entities\Form\FormField;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
 
 /**

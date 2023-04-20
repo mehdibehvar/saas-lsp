@@ -5,7 +5,6 @@ namespace App\Modules\Support\Policies;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Community;
-use App\Modules\Support\Entities\Topic;
 
 // TODO: develop CommunityPolicy.
 class CommunityPolicy

@@ -3,7 +3,6 @@
 namespace App\Modules\LMS\Faculty\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
-use App\Core\User\Entities\User;
 use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Faculty\Enums\Type;
 
