@@ -54,8 +54,8 @@ class PostController extends Controller
     {
         $posts = (new PostFilter())
             ->with($request->get('with') ?? [])
-            ->queryParams($request->except('with') ?? [])
-            ->get();
+            ->queryParams($request->except(['with', 'per_page']) ?? [])
+            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
 
         PostResource::collection($posts);
 
