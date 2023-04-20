@@ -52,7 +52,7 @@ class EmployeeController extends Controller
                 'team_id' => $addEmployeeValidator->get('team_id'),
                 'position_id' => $addEmployeeValidator->get('position_id')[0],
                 'contract_type' => $addEmployeeValidator->get('contract_type')[0],
-                'supervisor_employee_id' => $addEmployeeValidator->get('supervisor_employee_id'),
+                'supervisor_employee_id' => $addEmployeeValidator->get('supervisor')[0],
                 'description' => $addEmployeeValidator->get('description'),
                 'salary' => $addEmployeeValidator->get('salary'),
                 'starts_at' => $addEmployeeValidator->get('starts_at'),
@@ -62,7 +62,6 @@ class EmployeeController extends Controller
             if ($addEmployeeValidator->get('employee_id')) {
                 Employee::find($addEmployeeValidator->get('employee_id'))->update($data);
 
-                //TODO: User position updated => when position is updated also user access must be updated
                 UserPositionUpdated::dispatch($addEmployeeValidator->get('user_id')[0], Position::find($addEmployeeValidator->get('position_id')[0])->roles);
 
                 return JsonResponse::success('کارمند بروزرسانی شد');
@@ -70,7 +69,6 @@ class EmployeeController extends Controller
 
             Employee::firstOrCreate(['user_id' => $data['user_id']], $data);
 
-            //TODO: User position updated => when position is updated also user access must be updated
             UserPositionUpdated::dispatch($addEmployeeValidator->get('user_id')[0], Position::find($addEmployeeValidator->get('position_id')[0])->roles);
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());

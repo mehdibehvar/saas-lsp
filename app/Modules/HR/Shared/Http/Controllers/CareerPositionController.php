@@ -5,6 +5,7 @@ namespace App\Modules\HR\Shared\Http\Controllers;
 use App\Core\Access\Entities\Role;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Entities\User;
 use App\Http\Controllers\Controller;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Entities\Team;
@@ -50,16 +51,21 @@ class CareerPositionController extends Controller
             ];
 
             if (!is_null($addCareerPositionValidator->get('parent_id'))) {
-                $data['parent'] = $addCareerPositionValidator->get('parent_id');
+                $data['parent'] = $addCareerPositionValidator->get('parent_id')[0];
             }
 
             if ($addCareerPositionValidator->get('position_id')) {
-                Position::find($addCareerPositionValidator->get('position_id'))->update($data);
+                $position = Position::find($addCareerPositionValidator->get('position_id'));
+                $position->update($data);
+                $updatedPosition = Position::find($addCareerPositionValidator->get('position_id'));
+                User::updateUserRolesWhoHasThePosition($updatedPosition, $updatedPosition->roles);
 
                 return JsonResponse::success('عنوان شغلی بروزرسانی شد');
             }
 
-            Position::create($data);
+            $position = Position::create($data);
+
+            User::updateUserRolesWhoHasThePosition($position, $addCareerPositionValidator->get('roles'));
 
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
