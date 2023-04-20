@@ -28,20 +28,24 @@ class DashAuthMiddleware
         }
 
         if (isset($_COOKIE['token'])) {
-            $user = Cache::get('current_user');
+            $user = Cache::get('current_user_' . $_COOKIE['token']);
             if (!$user) {
                 $user = PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable;
                 if (!$user) {
                     return redirect(route('auth.login.form'));
                 }
 
-                Cache::forever('current_user', $user);
-                Cache::forever('is_employee', Employee::where('user_id', $user->id)->count());
+                Cache::put('current_user_' . $_COOKIE['token'], $user, now()->addMinutes(10));
+                Cache::put('is_employee_' . $_COOKIE['token'], Employee::where('user_id', $user->id)->count(), now()->addMinutes(10));
             }
             if (!$user) {
                 return redirect(route('auth.login.form'));
             } else {
-                if (!Cache::get('is_employee')) {
+                if (!Cache::get('is_employee_' . $_COOKIE['token'])) {
+                    Cache::put('is_employee_' . $_COOKIE['token'], Employee::where('user_id', $user->id)->count(), now()->addMinutes(10));
+                }
+
+                if (!Cache::get('is_employee_' . $_COOKIE['token'])) {
                     return redirect()->route('auth.login.form')->with(['failed' => 'باید عضوی از کارمندان سازمان باشید']);
                 }
             }
