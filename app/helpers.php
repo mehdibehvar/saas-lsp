@@ -3,6 +3,41 @@
 use App\Modules\HR\Shared\Entities\Employee;
 use Illuminate\Support\Facades\Cache;
 use Laravel\Sanctum\PersonalAccessToken;
+use App\Core\Access\Enums\RoleLevel;
+
+if (!function_exists('has_min_access')) {
+    function has_min_access(RoleLevel $roleLevel, string $module): bool
+    {
+        $user = current_user();
+        $userPermissions = collect($user->permissions);
+
+        $filteredModulePermission = $userPermissions->filter(function ($item) use ($module) {
+            [$currentModule, $currentPermission] = explode(':', $item);
+            if ($currentModule == $module) {
+                return $item;
+            }
+        })->values()->toArray();
+
+        $modulePermissions = [];
+        foreach ($filteredModulePermission as $permission) {
+            [$moduleName, $permissionName] = explode(':', $permission);
+
+            $modulePermissions[] = $permissionName;
+        }
+
+        $roleLevelByPermission = RoleLevel::getRoleLevelByPermissions($modulePermissions);
+
+        if (is_null($roleLevelByPermission)) {
+            return false;
+        }
+
+        if ($roleLevelByPermission->value >= $roleLevel->value) {
+            return true;
+        }
+
+        return false;
+    }
+}
 
 if (!function_exists('modules')) {
     function modules(string $slug = null)
@@ -59,17 +94,17 @@ if (!function_exists('is_valid_mobile')) {
 if (!function_exists('current_user')) {
     function current_user(): ?\App\Core\User\Entities\User
     {
-        $currentUser = Cache::get('current_user');
+        $currentUser = Cache::get('current_user_' . ($_COOKIE['token'] ?? ''));
         if (isset($_COOKIE['token']) and !is_null($currentUser)) {
-            return Cache::get('current_user');
+            return Cache::get('current_user_' . $_COOKIE['token']);
         } elseif (isset($_COOKIE['token']) and is_null($currentUser)) {
             $currentUser = PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable;
             if (is_null($currentUser)) {
                 return null;
             }
 
-            Cache::forever('current_user', $currentUser);
-            Cache::forever('is_employee', Employee::where('user_id', $currentUser->id)->count());
+            Cache::put('current_user_' . $_COOKIE['token'], $currentUser, now()->addMinutes(10));
+            Cache::put('is_employee_' . $_COOKIE['token'], Employee::where('user_id', $currentUser->id)->count(), $currentUser, now()->addMinutes(10));
 
             return $currentUser;
         } else {

@@ -39,15 +39,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->bind('Illuminate\Http\Request', function () {
             $request = Request::capture();
-
-            $currentUser = Cache::get('current_user');
-
-            if ($currentUser) {
-                $request->current_user = $currentUser;
-            } else {
-                $request->current_user = current_user();
-            }
-
+            $request->current_user = current_user();
             return $request;
         });
     }
