@@ -44,7 +44,7 @@ RUN groupadd -g 1000 www \
     && useradd -u 1000 -ms /bin/bash -g www www
 
 # Copy application files
-COPY . /var/www
+COPY . ./
 
 # Set permissions
 RUN chown -R www:www /var/www \
@@ -55,14 +55,10 @@ RUN chown -R www:www /var/www \
 USER www
 
 # Run yarn install and build
-RUN yarn install \
-    && yarn build
+
 
 # Copy entrypoint script
 COPY ./entrypoint.sh /
-
-# Set permissions
-RUN chmod +x /entrypoint.sh
 
 # Expose port 9000 and start PHP-FPM server
 EXPOSE 9000
