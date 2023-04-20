@@ -25,6 +25,9 @@ class ProductionSeeder extends Seeder
         // *****
         // EVERYTHING SHOULD BE firstOrCreate
         // *****
+        Artisan::call('module:persist-to-table');
+        Artisan::call('module:persist-to-table');
+        Artisan::call('module:init-roles');
 
         $god = User::firstOrCreate(['mobile' => '09129619077', 'email' => 'god@loghman.solutions',], [
             'real_name' => 'خدای پلتفرم',
@@ -36,7 +39,7 @@ class ProductionSeeder extends Seeder
             'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true}'
         ]);
 
-        $position = Position::firstOrCreate(['name_en' => 'platform_owner'],[
+        $position = Position::firstOrCreate(['name_en' => 'platform_owner'], [
             'name_fa' => 'مالک پلتفرم',
             'name_en' => 'platform_owner',
             'is_hiring' => 0,
@@ -53,7 +56,5 @@ class ProductionSeeder extends Seeder
             'status' => EmployeeStatus::Hired->value,
             'position_id' => $position->id,
         ]);
-
-        Artisan::call('module:persist-to-table');
     }
 }
