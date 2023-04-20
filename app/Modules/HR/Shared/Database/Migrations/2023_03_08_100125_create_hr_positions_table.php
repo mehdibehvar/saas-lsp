@@ -23,6 +23,7 @@ return new class extends Migration
             $table->json('duties')->nullable();
             $table->unsignedBigInteger('parent')->nullable();
             $table->boolean('is_hiring');
+            $table->boolean('hidden')->default(false);
             $table->json('meta');
             $table->json('roles')->nullable();
 
