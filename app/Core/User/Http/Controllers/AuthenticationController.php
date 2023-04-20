@@ -51,32 +51,17 @@ class AuthenticationController extends Controller
 
     public function loginForm(Request $request)
     {
-//        $this->authenticationService->setAuthType(AuthType::PasswordBased);
-
-//        if ($request->get('auth_method') == AuthType::PasswordBased->value) {
         return WebResponse::appView('pages.auth.login-password');
-//        }
-//        return WebResponse::appView('pages.auth.login');
     }
 
     public function logout(Request $request)
     {
-        /*$authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
-        if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
-            return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
-        }
-
-        $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
-
-        $response = $this->authenticationService->logout();*/
-
         current_user()?->tokens()->delete();
         if (isset($_COOKIE['token'])) {
+            Cache::forget('current_user_' . $_COOKIE['token']);
+            Cache::forget('is_employee_' . $_COOKIE['token']);
             unset($_COOKIE['token']);
         }
-
-        Cache::forget('current_user');
-        Cache::forget('is_employee');
 
         return JsonResponse::json('در حال خروج', 200, []);
     }

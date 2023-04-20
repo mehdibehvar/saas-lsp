@@ -4,7 +4,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/tiny', function () {
-    dd(modules());
+
 });
 
 Route::view('uikit', 'app.default.uikit');

@@ -2,7 +2,9 @@
 
 namespace App\Core\User\Entities;
 
+use App\Core\Access\Events\UserPositionUpdated;
 use App\Modules\HR\Shared\Entities\Employee;
+use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -126,6 +128,15 @@ class User extends Authenticatable
             self::generateCode();
         }
         return $randomGeneratedCode;
+    }
+
+    public static function updateUserRolesWhoHasThePosition(Position $position, $roles): void
+    {
+        $employees = Employee::with('user')->where('position_id', $position->id)->get();
+
+        foreach ($employees as $employee) {
+            UserPositionUpdated::dispatch($employee->user->id, $roles);
+        }
     }
 
     public static function generateRandomPassword(): string
@@ -392,17 +403,6 @@ class User extends Authenticatable
     {
         return implode(', ', $this->getRolesAttribute());
     }
-
-    /*public function getPermissionsAttribute(): array
-    {
-        $roles = $this->roles;
-
-        $permissions = [];
-        foreach ($roles as $role) {
-            $permissions += Role::where('name', $role)->first()->permissions;
-        }
-        return $permissions;
-    }*/
 
     public function getCreatedAtInPersianAttribute(): string
     {
