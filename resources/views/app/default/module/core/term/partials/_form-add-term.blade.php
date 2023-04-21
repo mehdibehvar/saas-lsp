@@ -4,6 +4,7 @@
     <div class="col-12 mb-3">
         <div class="ajax-response"></div>
     </div>
+    <input type="hidden" name="module" value="{{ request()->get('module') ?? '' }}">
     <input type="hidden" name="type" value="{{ request()->get('type') ?? ''}}">
     <div class="row align-items-center">
         <div class="col-md-3 col-sm-6">
@@ -35,21 +36,10 @@
                 </select>
             </div>
         </div>
-        <div class="col-md-3 col-6">
+        <div class="col-md-6 col-12">
             <div class="input textarea">
                 <textarea name="content" id=""></textarea>
                 <label>توضیحات</label>
-            </div>
-        </div>
-        <div class="col-md-3 col-sm-6">
-            <div class="input-group">
-                <label>مربوط به</label>
-                <select name="module" id="">
-                    <option value="">انتخاب کنید</option>
-                    @foreach($modules as $module)
-                        <option value="{{ $module->value }}">{{ $module->toPersian() }}</option>
-                    @endforeach
-                </select>
             </div>
         </div>
         <div class="col-md-3 col-7">
