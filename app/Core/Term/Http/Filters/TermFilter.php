@@ -4,6 +4,7 @@ namespace App\Core\Term\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
 use App\Core\Term\Entities\Term;
+use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Enums\TermType;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -34,6 +35,13 @@ class TermFilter extends EntityFilter
     {
         if (!is_null($type) and !is_null(TermType::tryFrom($type)))
             $this->query->where('type', $type);
+        return $this;
+    }
+
+    public function byModule(string $module = null): static
+    {
+        if (!is_null($module) and !is_null(TermModule::tryFrom($module)))
+            $this->query->where('module', $module);
         return $this;
     }
 

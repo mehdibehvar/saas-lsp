@@ -8,8 +8,6 @@ return [
 
         ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core.user.list'), 'sub_module' => 'user', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-shield-r", "title" => "نقش ها", "url" => route('core.role.list'), 'sub_module' => 'access', 'min_access' => RoleLevel::Manager],
-        ["icon" => "si-share-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category']), 'sub_module' => 'term', 'min_access' => RoleLevel::Editor],
-        ["icon" => "si-tag-2-r", "title" => "برچسب ها", "url" => route('core.term.list', ['type' => 'tag']), 'sub_module' => 'term', 'min_access' => RoleLevel::Editor],
         ["icon" => "si-folder-r", "title" => "فایل منیجر", "url" => route('core.file.manager.list'), 'min_access' => RoleLevel::Reader],
         ["icon" => "si-webcam-r", "title" => "جلسات", "url" => route('core.meet.list'), 'min_access' => RoleLevel::Reader],
         ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core.persona.list'), 'sub_module' => 'persona', 'min_access' => RoleLevel::Supervisor],
@@ -27,6 +25,7 @@ return [
         ["icon" => "si-chart-bar-r", "title" => "مقالات", "url" => route('cms.post.list')],
         ["icon" => " si-note-text-r", "title" => "برگه ها", "url" => route('cms.post.list', ['type' => 'page'])],
         ["icon" => "si-calendar-note-r", "title" => "تقویم محتوا", "url" => route('cms.content.calendar.list')],
+        ["icon" => "si-share-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category','module'=>'cms'])],
         ["icon" => "si-comment-text-r", "title" => "نظرات", "url" => route('core.comment.list', ['et' => 'post'])],
         ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('cms.reports'), 'min_access' => RoleLevel::Manager],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms']), 'min_access' => RoleLevel::Manager],
@@ -35,6 +34,7 @@ return [
         ['module' => 'lms'],
 
         ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms.product.list'), 'sub_module' => 'product', 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-share-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category','module'=>'lms'])],
         ["icon" => "si-layers-r", "title" => "مسیر شغلی", "url" => route('lms.career-path.list'), 'sub_module' => 'product', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-users-r", "title" => "دانشجویان", "url" => route('lms.enrollment.list'), 'sub_module' => 'assessment'],
         ["icon" => "", "title" => "تمرینات", "url" => route('lms.kata.list'), 'sub_module' => 'assessment'],
