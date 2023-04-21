@@ -24,3 +24,7 @@ Route::prefix('dashboard')->group(function () {
         return app_view('module.dashboard.mentor');
     })->name('dashboard.mentor');
 });
+
+Route::get('/', function (){
+    return app_view('module.dashboard.subscriber');
+});

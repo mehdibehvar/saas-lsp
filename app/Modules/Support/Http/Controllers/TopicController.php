@@ -99,15 +99,16 @@ class TopicController
         $topic->status = TopicStatus::OPENED;
         $topic->is_anonymous = (bool) ($data['is_anonymous'] ?? null);
         $topic->section = $data['section'] ?? TopicSection::TICKETING;
-        $topic->community_id = $data['community'];
+        $topic->community_id = is_numeric($data['community']) ? $data['community'] : null;
         $topic->created_at = now();
         $topic->save();
 
         if ($data['department']) {
-            OrganizationResource::query()->updateOrCreate(['organization_id' => $data['department']], [
-                'entity_type' => Topic::class,
-                'entity_id' => $topic->id
-            ]);
+            OrganizationResource::query()->updateOrCreate([
+                                                              'organization_id' => $data['department'],
+                                                              'entity_type' => Topic::class,
+                                                              'entity_id' => $topic->id,
+                                                          ]);
         }
 
         $fileData = json_decode($request->get('attachment'), true);

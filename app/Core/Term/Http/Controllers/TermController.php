@@ -19,8 +19,12 @@ class TermController extends Controller
 
     public function list(Request $request)
     {
+        if (!$request->has('type') || !$request->has('module'))
+            abort(401);
+
         $paginateTerms = (new TermFilter)
             ->byType($request->get('type'))
+            ->byModule($request->get('module'))
             ->search($request->get('s'))
             ->with(['posts', 'term'])
             ->latest()
@@ -29,6 +33,7 @@ class TermController extends Controller
         $allTerms = (new TermFilter)
             ->select(['id', 'name_en', 'name_fa', 'type'])
             ->byType($request->get('type'))
+            ->byModule($request->get('module'))
             ->latest()
             ->get();
 
@@ -46,7 +51,7 @@ class TermController extends Controller
 
         $result = Term::create($createTermValidator);
         return JsonResponse::json('عملیات ایجاد با موفیت انجام شد', Response::HTTP_ACCEPTED, [
-            'backUrl' => route('core.term.list', ['type' => $createTermValidator['type']])
+            'backUrl' => route('core.term.list', ['type' => $createTermValidator['type'], 'module' => $createTermValidator['module']])
         ]);
     }
 
