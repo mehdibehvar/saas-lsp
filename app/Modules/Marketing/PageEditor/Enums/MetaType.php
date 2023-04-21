@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Marketing\PageMeta\Enums;
+namespace App\Modules\Marketing\PageEditor\Enums;
 
 enum MetaType: string
 {

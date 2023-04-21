@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Modules\Marketing\PageMeta\Http\Controllers;
+namespace App\Modules\Marketing\PageEditor\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Modules\Marketing\PageMeta\Entities\PageMeta;
-use App\Modules\Marketing\PageMeta\Validators\PageMetaValidator;
+use App\Modules\Marketing\PageEditor\Entities\PageMeta;
+use App\Modules\Marketing\PageEditor\Validators\PageMetaValidator;
 use Illuminate\Http\Request;
 
 class PageMetaController

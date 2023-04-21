@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Modules\Marketing\PageMeta\Http\Filters;
+namespace App\Modules\Marketing\PageEditor\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
-use App\Modules\Marketing\PageMeta\Entities\PageMeta;
+use App\Modules\Marketing\PageEditor\Entities\PageMeta;
 use Illuminate\Database\Eloquent\Builder;
 
 class PageMetaFilter extends EntityFilter

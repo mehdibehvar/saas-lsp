@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Marketing\PageMeta\Validators;
+namespace App\Modules\Marketing\PageEditor\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
 

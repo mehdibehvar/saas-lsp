@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Marketing\PageMeta\Database\Seeders;
+namespace App\Modules\Marketing\PageEditor\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 

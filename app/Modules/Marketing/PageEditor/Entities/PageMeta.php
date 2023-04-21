@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Modules\Marketing\PageMeta\Entities;
+namespace App\Modules\Marketing\PageEditor\Entities;
 
 use App\Core\User\Entities\User;
-use App\Modules\Marketing\PageMeta\Database\Factories\PageMetaFactory;
-use App\Modules\Marketing\PageMeta\Enums\MetaType;
+use App\Modules\Marketing\PageEditor\Database\Factories\PageMetaFactory;
+use App\Modules\Marketing\PageEditor\Enums\MetaType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

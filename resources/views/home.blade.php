@@ -1,6 +1,6 @@
 <?php
 
-use App\Modules\Marketing\PageMeta\Entities\PageMeta;
+use App\Modules\Marketing\PageEditor\Entities\PageMeta;
 use Illuminate\Support\Facades\Route;
 
 $metadata = PageMeta::query()
