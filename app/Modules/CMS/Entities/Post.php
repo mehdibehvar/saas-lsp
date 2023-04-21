@@ -125,7 +125,7 @@ class Post extends Model
     public function getReadingTimeAttribute(): int
     {
         $wordPerMinute = 200;
-        return ceil(StringUtility::wordCount($this->attributes['content'])/$wordPerMinute);
+        return ceil(StringUtility::wordCount($this->attributes['content']) / $wordPerMinute);
     }
 
     public function getMetaAsArray(): array
@@ -136,14 +136,13 @@ class Post extends Model
     public function getCommentsWithChildrenAttribute()
     {
         $parents = $this->comments->where('parent_id', null);
-        $comments = $this->findChildren($parents);
-        return $comments;
+        return $this->findChildren($parents);
     }
 
     public function findChildren($comments)
     {
-         $comments->each(function ($comment){
-            $children = $this->comments->where('parent_id',$comment->id);
+        $comments->each(function ($comment) {
+            $children = $this->comments->where('parent_id', $comment->id);
             $children = $this->findChildren($children);
             $comment['children'] = $children;
         });

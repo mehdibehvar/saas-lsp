@@ -4,6 +4,7 @@ namespace App\Core\Term\Entities;
 
 use App\Core\Term\Enums\TermModule;
 use App\Modules\CMS\Entities\Post;
+use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Core\Term\Database\Factories\TermFactory;
@@ -28,6 +29,11 @@ class Term extends Model
     public function posts()
     {
         return $this->morphedByMany(Post::class, 'entity', 'termmables');
+    }
+
+    public function products()
+    {
+        return $this->morphedByMany(Product::class, 'entity', 'termmables');
     }
 
     // relation for term children

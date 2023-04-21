@@ -56,4 +56,22 @@ abstract class EntityFilter
 
         return $this;
     }
+
+
+    public function queryParams(array $params = []): self
+    {
+        if (empty($params)) {
+            return $this;
+        }
+
+        foreach ($params as $param => $value) {
+            if ($param == 's') {
+                $this->search($value);
+            } else {
+                $this->query->where($param, $value);
+            }
+        }
+
+        return $this;
+    }
 }

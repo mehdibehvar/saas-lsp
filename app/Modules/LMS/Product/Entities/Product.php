@@ -510,10 +510,15 @@ class Product extends Model
         return $this->items()->whereNotNull('published_at');
     }
 
-    public function category(): HasOneThrough
+    public function terms()
+    {
+        return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
+    }
+
+   /* public function category(): HasOneThrough
     {
         return $this->hasOneThrough(Term::class, \App\Modules\LMS\Entities\Product\Taxonomy::class, 'term_id', 'term_id', 'category_id', 'term_id');
-    }
+    }*/
 
     public function assessment(): HasOne
     {
