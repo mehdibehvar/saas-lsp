@@ -65,7 +65,7 @@ class DocumentController
         $accountingDocument->created_by = UserService::userId();
         $accountingDocument->doc_id = $data['doc_id'];
         $accountingDocument->type = $data['type'] ?? null;
-        $accountingDocument->parent_id = ! empty($data['parent_id']) ? $data['parent_id'] : null;
+        $accountingDocument->parent_id = is_numeric($data['parent_id']) ? $data['parent_id'] : null;
         $accountingDocument->payment_id = $data['payment_id'] ?? null;
         $accountingDocument->user_id = $data['user_id'] ?? null;
         $accountingDocument->entity_type = $data['entity_type'] ?? null;
@@ -73,7 +73,7 @@ class DocumentController
         $accountingDocument->description1 = $data['description1'] ?? null;
         $accountingDocument->description2 = $data['description2'] ?? null;
         $accountingDocument->is_temporary = $data['is_temporary'];
-        $accountingDocument->paid_at = isset($data['paid_at']) && ! empty($data['paid_at']) ? $data['paid_at'] : null;
+        $accountingDocument->paid_at = ! empty($data['paid_at']) ? $data['paid_at'] : null;
         $accountingDocument->save();
 
         $accountingDocument->records()->forceDelete();
