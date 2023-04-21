@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Accounting\Enums\AccountRelatedEntity;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -13,6 +14,7 @@ return new class extends Migration{
             $table->string('code', 32)->primary();
 
             $table->enum('type', array_column(AccountType::cases(), 'value'));
+            $table->enum('account_related_entity', array_column(AccountRelatedEntity::cases(), 'value'))->nullable();
             $table->string('title', 256);
             $table->enum('side', array_column(AccountSide::cases(), 'value'))->nullable();
             $table->boolean('editable')->default(0);

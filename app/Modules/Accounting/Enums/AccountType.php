@@ -6,21 +6,16 @@ enum AccountType: string
 {
     case Group = 'group';
     case Kol = 'kol';
-    case Moein1= 'moein1';
-    case Moein2 = 'moein2';
-
-    public function is($type)
-    {
-        return $type == $this;
-    }
+    case Moein = 'moein';
+    case Tafsili = 'tafsili';
 
     public function toPersian()
     {
         return match ($this) {
             self::Group => 'گروه',
             self::Kol => 'کل',
-            self::Moein1 => 'معین سطح یک',
-            self::Moein2 => 'معین سطح دو',
+            self::Moein => 'معین',
+            self::Tafsili => 'تفصیلی',
         };
     }
 
@@ -28,9 +23,29 @@ enum AccountType: string
     {
         return match ($this) {
             self::Group => self::Kol,
-            self::Kol => self::Moein1,
-            self::Moein1 => self::Moein2,
-            self::Moein2 => null,
+            self::Kol => self::Moein,
+            self::Moein => self::Tafsili,
+            self::Tafsili => null,
         };
+    }
+
+    public function isGroup()
+    {
+        return self::Group == $this;
+    }
+
+    public function isKol()
+    {
+        return self::Kol == $this;
+    }
+
+    public function isMoein()
+    {
+        return self::Moein == $this;
+    }
+
+    public function isTafsili()
+    {
+        return self::Tafsili == $this;
     }
 }

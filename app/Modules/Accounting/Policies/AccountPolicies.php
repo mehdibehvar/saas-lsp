@@ -30,6 +30,16 @@ class AccountPolicies
         return AccessResponse::allow();
     }
 
+    public function export(User $user): AccessResponse
+    {
+        return AccessResponse::allow();
+    }
+
+    public function import(User $user): AccessResponse
+    {
+        return AccessResponse::allow();
+    }
+
     public function ordering(User $user)
     {
         return AccessResponse::allow();

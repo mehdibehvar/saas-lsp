@@ -6,8 +6,8 @@ use App\Modules\Accounting\Http\Controllers\DocumentController;
 use Illuminate\Support\Facades\Route;
 use App\Modules\Accounting\Http\Controllers\AccountController;
 
-Route::prefix('app/accounting/node')
-    ->name('accounting.node.')
+Route::prefix('app/accounting/account')
+    ->name('accounting.account.')
     ->group(function () {
         Route::get('list', [AccountController::class, 'list'])
             ->can('viewAny', AccountingAccount::class)
@@ -24,6 +24,14 @@ Route::prefix('app/accounting/node')
         Route::post('{accountingAccount}/delete', [AccountController::class, 'delete'])
             ->can('delete', 'accountingAccount')
             ->name('delete');
+
+        Route::post('export', [AccountController::class, 'export'])
+            ->can('export', AccountingAccount::class)
+            ->name('export');
+
+        Route::post('import', [AccountController::class, 'import'])
+            ->can('import', AccountingAccount::class)
+            ->name('import');
     });
 
 Route::prefix('app/accounting/document')
@@ -40,6 +48,10 @@ Route::prefix('app/accounting/document')
         Route::post('add', [DocumentController::class, 'createOrUpdate'])
             ->can('create', AccountingDocument::class)
             ->name('store');
+
+        Route::post('get-related-entities', [DocumentController::class, 'getRelatedEntities'])
+            ->can('create', AccountingDocument::class)
+            ->name('getRelatedEntities');
 
         Route::get('{accountingDocument}/edit', [DocumentController::class, 'edit'])
             ->can('update', 'accountingDocument')
