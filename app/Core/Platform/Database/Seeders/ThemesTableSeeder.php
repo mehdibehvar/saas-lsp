@@ -20,7 +20,7 @@ class ThemesTableSeeder extends Seeder
                                      'mode' => ThemeMode::Light,
                                      'name_fa' => 'قرمزته',
                                      'name_en' => 'It\'s your red',
-                                     'is_current' => true,
+                                     'is_current' => false,
                                      'variables' => [
                                          'danger' => '#bc7979',
                                          'auth_bg' => '--secondary',
@@ -123,7 +123,7 @@ class ThemesTableSeeder extends Seeder
                                      'mode' => ThemeMode::Dark,
                                      'name_fa' => 'قرمز دارکته',
                                      'name_en' => 'It\'s your Dark red',
-                                     'is_current' => true,
+                                     'is_current' => false,
                                      'variables' => [
                                          'danger' => '#bc7979',
                                          'auth_bg' => '--secondary',
