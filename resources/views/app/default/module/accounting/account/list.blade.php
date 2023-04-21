@@ -15,6 +15,17 @@
             </div>
             <div class="content">
                 @relativeInclude('partials.nestable')
+                <div class="mt-4 d-flex padding">
+                    <div class="me-auto d-flex align-items-center">
+                        <form action="{{ route('accounting.account.export') }}" class="ms-2" method="post">
+                            @csrf
+                            <button class="btn-primary sm">اکسپورت اطلاعات</button>
+                        </form>
+                        <button type="button" class="btn-warning sm" data-jsc="modal#import">
+                            <span>ایمپورت اطلاعات</span>
+                        </button>
+                    </div>
+                </div>
             </div>
         </section>
     </div>
@@ -22,6 +33,7 @@
 
 @section('modals')
     @include('AppComponent::action-modal')
+    @relativeInclude('partials._modal-import-form')
 @endsection
 
 @section('footer')
@@ -222,11 +234,13 @@
         }
 
         .dd-list .dd-list {
-            padding-right: 30px;
+            padding-right: 20px;
+            padding-left: 20px;
         }
 
         .dd-handle {
             padding: 7px 10px 7px 58px;
+            cursor: pointer;
         }
 
         .dd-item > button {
@@ -251,14 +265,14 @@
                 _item.show();
                 let id = _item.data('id').toString()
 
-                $('.dd-item[data-id='+id+']').show()
+                $('.dd-item[data-id=' + id + ']').show()
                 while (id.length > 2) {
                     id = id.substring(0, id.length - 2);
-                    item = $('.dd-item[data-id='+id+']');
+                    item = $('.dd-item[data-id=' + id + ']');
                     let listItem = item.find('> ol.dd-list');
                     item.find('.collapse-icon').removeClass('si-chevron-left-r').addClass('si-chevron-down-r')
                     listItem.show();
-                    $('.dd-item[data-id='+id+']').show();
+                    $('.dd-item[data-id=' + id + ']').show();
                 }
             });
         });

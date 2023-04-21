@@ -3,6 +3,7 @@
 namespace App\Modules\Accounting\Entities;
 
 use App\Core\User\Entities\User;
+use App\Modules\Accounting\Enums\AccountRelatedEntity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -11,6 +12,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read int $id
  * @property integer $document_id
  * @property integer $account_id
+ * @property AccountRelatedEntity $related_entity
+ * @property int $related_id
  * @property integer $user_id
  * @property integer $creditor_amount
  * @property integer $debtor_amount
@@ -28,6 +31,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class AccountingRecord extends Model
 {
     use SoftDeletes;
+
+    protected $casts = ['related_entity' => AccountRelatedEntity::class];
 
     public function user(): BelongsTo
     {

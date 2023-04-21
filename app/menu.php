@@ -79,9 +79,8 @@ return [
     ],
     "مالی و حسابداری" => [
         ['module' => 'accounting'],
-
         ["icon" => "", "title" => "اسناد حسابداری", "url" => route('accounting.document.list')],
-        ["icon" => "", "title" => "درختواره حساب‌ها", "url" => route('accounting.node.list')],
+        ["icon" => "", "title" => "درختواره حساب‌ها", "url" => route('accounting.account.list')],
         ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => '#'],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'Accounting'])],
     ],
