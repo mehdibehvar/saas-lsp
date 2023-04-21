@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Core\Access\Enums\RoleLevel;
+use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -45,7 +47,7 @@ class ProductionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden' => true,
             'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::all()->pluck('id')->toArray(),
+            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
         ]);
 
         Employee::firstOrCreate(['user_id' => $god->id], [
@@ -56,5 +58,7 @@ class ProductionSeeder extends Seeder
             'status' => EmployeeStatus::Hired->value,
             'position_id' => $position->id,
         ]);
+
+        UserPositionUpdated::dispatch($god->id, Position::find($position->id)->roles);
     }
 }
