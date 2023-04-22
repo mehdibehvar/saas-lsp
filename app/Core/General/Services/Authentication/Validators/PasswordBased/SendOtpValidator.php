@@ -6,14 +6,19 @@ use App\Core\General\Contracts\EntityValidator;
 
 class SendOtpValidator extends EntityValidator
 {
-    public function hasErrors(): bool
-    {
-        $validator = $this->validator::make($this->requestData, [
-            'email' => 'required|email',
-        ]);
 
-        if ($validator->fails()) {
-            $this->errors += $validator->errors()->all();
+    public function rules(): array
+    {
+        return [
+            'input' => 'required',
+        ];
+    }
+
+    public function hasCustomError(): bool
+    {
+        if (!is_valid_email($this->requestData['input']) and !is_valid_mobile($this->requestData['input'])) {
+            $this->setError('موبایل یا ایمیل وارد شده نامعتبر است');
+
             return true;
         }
 

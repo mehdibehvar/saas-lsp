@@ -12,17 +12,14 @@ use Illuminate\Http\Request;
 
 class Authenticator
 {
-    private bool $twoFactor = false;
-    private bool $cookieBased = true;
     private array $validatedData;
     private ?User $user;
-    private Request $request;
 
-    public static function validatedData(array $data): self
+    public static function data(array $data): self
     {
         $authenticator = new self();
         $authenticator->validatedData = $data;
-        $authenticator->user = $authenticator->findUser();
+        $authenticator->user = $authenticator->user();
         return $authenticator;
     }
 
@@ -44,12 +41,12 @@ class Authenticator
         }
 
         $userRegistrationData = [];
-        if (is_valid_mobile($this->validatedData['mobile_email'])) {
-            $userRegistrationData['mobile'] = $this->validatedData['mobile_email'];
+        if (is_valid_mobile($this->validatedData['input'])) {
+            $userRegistrationData['mobile'] = $this->validatedData['input'];
         }
 
-        if (is_valid_email($this->validatedData['mobile_email'])) {
-            $userRegistrationData['email'] = $this->validatedData['mobile_email'];
+        if (is_valid_email($this->validatedData['input'])) {
+            $userRegistrationData['email'] = $this->validatedData['input'];
         }
 
         if (!is_null($this->validatedData['display_name'] ?? null)) {
@@ -64,21 +61,14 @@ class Authenticator
             $userRegistrationData['display_name'] = $this->validatedData['name'];
         }
 
-        $userRegistrationData['code'] = Str::random(6);
+        $userRegistrationData['code'] = User::generateCode();
 
         $this->user = User::create($userRegistrationData);
 
         return $this;
     }
 
-    public function jwtBased(): self
-    {
-        $this->cookieBased = false;
-
-        return $this;
-    }
-
-    public function verifyOtp(): self
+    public function verifyOtp(): bool
     {
         if (!$this->user) {
             throw UserApplicationException::userDoesNotExist();
@@ -88,14 +78,14 @@ class Authenticator
             throw UserApplicationException::otpIsIncorrect();
         }
 
-        /*if ($this->user->otp_expires_at->lt(Carbon::now())) {
+        if ($this->user->otp_expires_at->lt(Carbon::now())) {
             throw UserApplicationException::otpHasExpired();
-        }*/
+        }
 
         $this->user->otp_expires_at = Carbon::now()->subSecond();
         $this->user->save();
 
-        return $this;
+        return true;
     }
 
     public function verifyEmail(): self
@@ -110,16 +100,6 @@ class Authenticator
         $this->user->verifyMobile()->save();
 
         return $this;
-    }
-
-    public function checkEmailVerified(): bool
-    {
-        return $this->user->emailVerified();
-    }
-
-    public function checkMobileVerified(): bool
-    {
-        return $this->user->mobileVerified();
     }
 
     public function passwordMatches(): self
@@ -152,10 +132,11 @@ class Authenticator
         $notificationService->send($via, ['otp' => $this->setOtpForUserEntity()]);*/
     }
 
-    public function findUser()
+    public function user(): ?User
     {
-        return User::where('mobile', $this->validatedData['mobile_email'] ?? '')
-            ->orWhere('email', $this->validatedData['mobile_email'] ?? '')->first();
+        return User::where('mobile', $this->validatedData['input'] ?? '')
+            ->orWhere('email', $this->validatedData['input'] ?? '')
+            ->first();
     }
 
     public function latestOtpMustNotBeExpired(): self
@@ -176,7 +157,7 @@ class Authenticator
         return $this;
     }
 
-    public function setOtpForUserEntity(): string|int
+    public function setOtpForUser(): string|int
     {
         $otp = OtpGenerator::generateNumber();
         $this->user->otp = $otp;
@@ -184,13 +165,5 @@ class Authenticator
         $this->user->save();
 
         return $otp;
-    }
-
-
-    public function setRequest(Request $request): self
-    {
-        $this->request = $request;
-
-        return $this;
     }
 }

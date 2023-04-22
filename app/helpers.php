@@ -8,7 +8,7 @@ use App\Core\Access\Enums\RoleLevel;
 if (!function_exists('has_min_access')) {
     function has_min_access(RoleLevel $roleLevel, string $module): bool
     {
-        $user = current_user();
+        $user = \Illuminate\Support\Facades\Auth::user();
         $userPermissions = collect($user->permissions);
 
         $filteredModulePermission = $userPermissions->filter(function ($item) use ($module) {
@@ -62,7 +62,7 @@ if (!function_exists('has_access')) {
         if (!is_null($user)) {
             $userPermissions = $user->permissions ?? [];
         } else {
-            $user = current_user();
+            $user = \Illuminate\Support\Facades\Auth::user();
             $userPermissions = $user->permissions ?? [];
         }
 
@@ -90,28 +90,28 @@ if (!function_exists('is_valid_mobile')) {
         return preg_match("/((\+98|0)?9\d{9})|((\+)?\d{10,12})/", $mobile);
     }
 }
-
-if (!function_exists('current_user')) {
-    function current_user(): ?\App\Core\User\Entities\User
-    {
-        $currentUser = Cache::get('current_user_' . ($_COOKIE['token'] ?? ''));
-        if (isset($_COOKIE['token']) and !is_null($currentUser)) {
-            return Cache::get('current_user_' . $_COOKIE['token']);
-        } elseif (isset($_COOKIE['token']) and is_null($currentUser)) {
-            $currentUser = PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable;
-            if (is_null($currentUser)) {
-                return null;
-            }
-
-            Cache::put('current_user_' . $_COOKIE['token'], $currentUser, now()->addMinutes(10));
-            Cache::put('is_employee_' . $_COOKIE['token'], Employee::where('user_id', $currentUser->id)->count(), $currentUser, now()->addMinutes(10));
-
-            return $currentUser;
-        } else {
-            return null;
-        }
-    }
-}
+//
+//if (!function_exists('current_user')) {
+//    function current_user(): ?\App\Core\User\Entities\User
+//    {
+//        $currentUser = Cache::get('current_user_' . ($_COOKIE['token'] ?? ''));
+//        if (isset($_COOKIE['token']) and !is_null($currentUser)) {
+//            return Cache::get('current_user_' . $_COOKIE['token']);
+//        } elseif (isset($_COOKIE['token']) and is_null($currentUser)) {
+//            $currentUser = PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable;
+//            if (is_null($currentUser)) {
+//                return null;
+//            }
+//
+//            Cache::put('current_user_' . $_COOKIE['token'], $currentUser, now()->addMinutes(10));
+//            Cache::put('is_employee_' . $_COOKIE['token'], Employee::where('user_id', $currentUser->id)->count(), $currentUser, now()->addMinutes(10));
+//
+//            return $currentUser;
+//        } else {
+//            return null;
+//        }
+//    }
+//}
 
 if (!function_exists('upload_file')) {
     function upload_file(\Illuminate\Http\UploadedFile $file, int $userId): array
@@ -773,7 +773,7 @@ if (!function_exists('SCREEN_ALERT')) {
     }
 }
 
-if (! function_exists('setting')) {
+if (!function_exists('setting')) {
     function setting($key = null, $default = null)
     {
         if (is_null($key)) {

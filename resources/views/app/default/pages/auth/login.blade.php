@@ -27,7 +27,7 @@
                             <span class="subtitle"> برای ادامه شماره موبایل خود را وارد کنید. </span>
                             <div class="inputs">
                                 <div class="input lg">
-                                    <input type="text" name="mobile_email" class="ltr">
+                                    <input type="text" name="input" class="ltr">
                                     <label>شماره موبایل یا ایمیل</label>
                                 </div>
                             </div>
@@ -44,11 +44,11 @@
                               method="post" data-jsc="ajax-form"  data-after-success="refresh">
                             @csrf
                             <input type="hidden" name="auth_method" value="OtpBased">
-                            <input type="hidden" name="mobile_email" value="{{ $_COOKIE['user_mobile_email'] ?? '' }}">
+                            <input type="hidden" name="input" value="{{ $_COOKIE['user-authentication-input'] ?? '' }}">
                             <i class="icon si-comment-text-r"></i>
                             <h3 class="title">کد تایید را وارد کنید</h3>
-                            <span class="subtitle mb-0">کد ۶ رقمی به {{ is_valid_mobile($_COOKIE['user_mobile_email'] ?? '') ? 'موبایل' :'ایمیل'  }} {{ isset($_COOKIE['user_mobile_email']) ? to_persian($_COOKIE['user_mobile_email']) : '' }} ارسال شد.</span>
-                            <a href="{{ route('auth.login.form') }}" class="badge-primary-light hoverable mx-auto mb-4">اصلاح {{ is_valid_mobile($_COOKIE['user_mobile_email'] ?? '') ? 'شماره موبایل' : 'ایمیل'}}</a>
+                            <span class="subtitle mb-0">کد ۶ رقمی به {{ is_valid_mobile($_COOKIE['user-authentication-input'] ?? '') ? 'موبایل' :'ایمیل'  }} {{ isset($_COOKIE['user-authentication-input']) ? to_persian($_COOKIE['user-authentication-input']) : '' }} ارسال شد.</span>
+                            <a href="{{ route('auth.login.form') }}" class="badge-primary-light hoverable mx-auto mb-4">اصلاح {{ is_valid_mobile($_COOKIE['user-authentication-input'] ?? '') ? 'شماره موبایل' : 'ایمیل'}}</a>
                             <div class="inputs number">
                                 <div class="input lg">
                                     <input type="text" name="otp_1">
