@@ -20,7 +20,6 @@ class UpdateTermValidator extends EntityValidator
             'content' => 'required',
             'media' => 'nullable',
             'meta' => 'nullable',
-            'is_tech' => 'nullable',
             'parent_id' => ['nullable', Rule::exists('core_terms', 'id')->where('type', $this->requestData['type'])],
             'module' => 'required',
         ];
