@@ -56,4 +56,9 @@ class WebResponse
     {
         return self::redirect($toRoute, ['error' => $msg], Response::HTTP_FORBIDDEN);
     }
+
+    public static function download($file, $name = null, array $headers = [], $disposition = 'attachment')
+    {
+        return \response()->download($file, $name, $headers, $disposition);
+    }
 }

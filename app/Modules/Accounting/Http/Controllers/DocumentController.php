@@ -65,24 +65,29 @@ class DocumentController
         $accountingDocument->created_by = UserService::userId();
         $accountingDocument->doc_id = $data['doc_id'];
         $accountingDocument->type = $data['type'] ?? null;
-        $accountingDocument->parent_id = ! empty($data['parent_id']) ? $data['parent_id'] : null;
+        $accountingDocument->parent_id = is_numeric($data['parent_id']) ? $data['parent_id'] : null;
         $accountingDocument->payment_id = $data['payment_id'] ?? null;
         $accountingDocument->user_id = $data['user_id'] ?? null;
         $accountingDocument->entity_type = $data['entity_type'] ?? null;
         $accountingDocument->entity_id = $data['entity_id'] ?? null;
         $accountingDocument->description1 = $data['description1'] ?? null;
         $accountingDocument->description2 = $data['description2'] ?? null;
-        $accountingDocument->is_temporary = isset($data['is_temporary']);
-        $accountingDocument->paid_at = $data['paid_at'];
+        $accountingDocument->is_temporary = $data['is_temporary'];
+        $accountingDocument->paid_at = ! empty($data['paid_at']) ? $data['paid_at'] : null;
         $accountingDocument->save();
 
-        $accountingDocument->records()->delete();
+        $accountingDocument->records()->forceDelete();
         $records = [];
+        $accounts = AccountingAccount::query()
+            ->whereIn('code', collect($data['records'])->pluck('account_id')->toArray())
+            ->get();
         foreach ($data['records'] as $record) {
             if (! $record['account_id']) {
                 continue;
             }
             $record['document_id'] = $accountingDocument->id;
+            $record['related_entity'] = $accounts->where('code', '=', $record['account_id'])->first()->account_related_entity ?? null;
+            $record['related_id'] = isset($record['related_id']) && $record['related_id'] != '' ? $record['related_id'] : null;
             $records[] = $record;
         }
         AccountingRecord::query()->insert($records);
@@ -101,5 +106,29 @@ class DocumentController
         $accountingDocument->delete();
 
         return JsonResponse::success('سند با موفقیت حذف شد.');
+    }
+
+    public function getRelatedEntities(Request $request)
+    {
+        $accountCode = null;
+        foreach ($request->get('records') as $item) {
+            $accountCode = $item['account_id'];
+        }
+        if (! $accountCode || ! is_numeric($accountCode)) {
+            return JsonResponse::success('', []);
+        }
+        $account = AccountingAccount::query()
+            ->where('code', '=', $accountCode)
+            ->first();
+        if (! $account) {
+            return JsonResponse::success('', []);
+        }
+        $entities = $account->account_related_entity->getEntities();
+        $html = '<option value="">نامشخص</option>';
+        foreach ($entities as $id => $column) {
+            $html .= "<option value='$id'>$column</option>";
+        }
+
+        return JsonResponse::success('', compact('html'));
     }
 }
