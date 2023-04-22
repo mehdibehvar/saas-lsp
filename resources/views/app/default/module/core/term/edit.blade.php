@@ -16,6 +16,7 @@
                       action="{{ route('core.term.update', $term->id) }}"
                       data-jsc="ajax-form">
                     @csrf
+                    <input type="hidden" name="module" value="{{ $term->module }}">
                     <input type="hidden" name="type" value="{{ $term->type }}">
                     <input type="hidden" name="id" value="{{ $term->id }}">
                     <div class="row mb-4 align-items-center">
@@ -63,21 +64,6 @@
                                 @foreach($terms as $parentTerm)
                                     <option value="{{ $parentTerm->id }}"
                                             @if($term->parent_id == $parentTerm->id) selected="selected" @endif>{{ $parentTerm->name_fa }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-                    <div class="row mb-4 align-items-center">
-                        <div class="col-sm-4">
-                            <label class="fs-20 fw-500 d-block">مربوط به</label>
-                        </div>
-                        <div class="col-sm-4">
-                            <select name="module">
-                                <option value="" @if(is_null($term->module)) selected="selected" @endif>انتخاب کنید
-                                </option>
-                                @foreach($modules as $module)
-                                    <option value="{{ $module->value }}"
-                                            @if($module->value == $term->module->value) selected="selected" @endif>{{ $module->toPersian() }}</option>
                                 @endforeach
                             </select>
                         </div>

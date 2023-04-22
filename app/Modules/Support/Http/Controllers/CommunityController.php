@@ -46,7 +46,7 @@ class CommunityController
         $community->icon_code = $data['icon_code'];
         $community->description = $data['description'];
         $community->is_active = isset($data['is_active']);
-        $community->parent_id = $data['parent'];
+        $community->parent_id = is_numeric($data['parent']) ? $data['parent'] : null ;
         $community->save();
 
         $fileData = isset($data['icon_image']) ? json_decode($data['icon_image'], true) : null;

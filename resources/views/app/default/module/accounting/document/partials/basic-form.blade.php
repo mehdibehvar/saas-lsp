@@ -25,7 +25,7 @@
         <div class="col-lg-2 col-md-6 col-12">
             <div class="input-group">
                 <label style="min-width: auto">وضعیت</label>
-                <select name="is_temporary" id="is_temporary" class="sm" disabled="disabled">
+                <select name="is_temporary" id="is_temporary" class="sm">
                     <option value="0" {{ ! isset($accountingDocument) || ! $accountingDocument->is_temporary ? 'selected' : '' }}>موقت</option>
                     <option value="1" {{ isset($accountingDocument) && $accountingDocument->is_temporary ? 'selected' : '' }}>دائمی</option>
                 </select>
@@ -71,11 +71,12 @@
         <div class="records row px-0">
             <div class="head">
                 <div class="content align-items-center row px-0">
-                    <div class="col-1 fw-600">ردیف</div>
-                    <div class="col-2 fw-600">کدمعین</div>
-                    <div class="col-4 fw-600">شرح</div>
-                    <div class="col-2 fw-600">بدهکار</div>
-                    <div class="col-2 fw-600">بستانکار</div>
+                    <div class="col-1 px-1 fw-600">ردیف</div>
+                    <div class="col-2 px-1 fw-600">حساب</div>
+                    <div class="col-2 px-1 fw-600">مرتبط با</div>
+                    <div class="col-4 px-1 fw-600">شرح</div>
+                    <div class="col-1 px-1 fw-600">بدهکار</div>
+                    <div class="col-1 px-1 fw-600">بستانکار</div>
                 </div>
             </div>
 
@@ -89,12 +90,13 @@
 
             <div class="footer">
                 <div class="content align-items-center row px-0">
-                    <div class="col-1">Σ:</div>
-                    <div class="col-2"></div>
-                    <div class="col-4"></div>
-                    <div class="col-2 fw-600  text-danger"
+                    <div class="col-1 px-1"><span class="fs-13 text-secondary-85">مجموع</span>: <span class="record-count">{{ isset($accountingDocument) && $accountingDocument->records->count() ?? 1 }}</span></div>
+                    <div class="col-2 px-1"></div>
+                    <div class="col-2 px-1"></div>
+                    <div class="col-4 px-1"></div>
+                    <div class="col-1 px-1 fw-600  text-danger"
                          id="sum_debtor">{{ isset($accountingDocument) ? number_format($accountingDocument->sumDebtorAmountRecords()) : 0 }}</div>
-                    <div class="col-2 fw-600 text-success"
+                    <div class="col-1 px-1 fw-600 text-success"
                          id="sum_creditor">{{ isset($accountingDocument) ? number_format($accountingDocument->sumCreditorAmountRecords()) : 0 }}</div>
                 </div>
             </div>
@@ -105,7 +107,7 @@
 
 
         <div class="col-12">
-            <button type="submit" class="btn-primary px-5">ذخیره
+            <button type="submit" id="formSubmit" class="btn-primary px-5">ذخیره
                 <i class="si-arrow-left-r"></i>
             </button>
         </div>

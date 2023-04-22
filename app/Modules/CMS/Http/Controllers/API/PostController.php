@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Http\Filters\PostFilter;
+use App\Modules\CMS\Http\Resources\PostResource;
 use App\Modules\CMS\Validators\SignalValidator;
 use Illuminate\Http\Request;
 
@@ -24,6 +25,8 @@ class PostController extends Controller
 
         $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
 
+        PostResource::collection($posts);
+
         return JsonResponse::success('', ($posts?->toArray() ?? []));
     }
 
@@ -32,12 +35,29 @@ class PostController extends Controller
         $apiDTO = APIDTO::fromRequest($request);
 
         $postsFilter = new PostFilter();
-        $posts = $postsFilter
+        $post = $postsFilter
             ->with($apiDTO->getWith())
             ->cloneQuery()
             ->orWhere('slug', $id)
             ->orWhere('id', $id)
             ->first();
+
+        if (is_null($post)) {
+            return JsonResponse::notFound('');
+        }
+
+        return PostResource::make($post)
+            ->additional(['success' => 'true', 'message' => '']);
+    }
+
+    public function param(Request $request)
+    {
+        $posts = (new PostFilter())
+            ->with($request->get('with') ?? [])
+            ->queryParams($request->except(['with', 'per_page']) ?? [])
+            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
+
+        PostResource::collection($posts);
 
         return JsonResponse::success('', ($posts?->toArray() ?? []));
     }

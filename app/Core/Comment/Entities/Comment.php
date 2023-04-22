@@ -68,4 +68,16 @@ class Comment extends Model
     {
         return $this->{Comment::class} ?? null;
     }
+
+    // relation for comment children
+    public function children()
+    {
+        return $this->hasMany(Comment::class, 'parent_id', 'id');
+    }
+
+    // relation for comment parent
+    public function parent()
+    {
+        return $this->belongsTo(Comment::class, 'parent_id', 'id');
+    }
 }

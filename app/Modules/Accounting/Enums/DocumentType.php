@@ -6,12 +6,15 @@ enum DocumentType: string
 {
     case General = 'general';
     case Sale = 'sale';
-    case TeacherShare = 'teacher_share';
-    case AffiliateShare = 'affiliate_share';
 
-    public function is($type)
+    public function isGeneral()
     {
-        return $type == $this;
+        return self::General == $this;
+    }
+
+    public function isSale()
+    {
+        return self::Sale == $this;
     }
 
     public function toPersian()
@@ -19,8 +22,6 @@ enum DocumentType: string
         return match ($this) {
             self::General => 'عمومی',
             self::Sale => 'فروش',
-            self::TeacherShare => 'سهم مدرس',
-            self::AffiliateShare => 'سهم نماینده فروش',
         };
     }
 }

@@ -122,8 +122,30 @@ class Post extends Model
         return Lang::toPersian(StringUtility::wordCount($this->attributes['content'] ?? ''));
     }
 
+    public function getReadingTimeAttribute(): int
+    {
+        $wordPerMinute = 200;
+        return ceil(StringUtility::wordCount($this->attributes['content']) / $wordPerMinute);
+    }
+
     public function getMetaAsArray(): array
     {
         return json_decode($this->attributes['meta'] ?? '', true) ?? [];
+    }
+
+    public function getCommentsWithChildrenAttribute()
+    {
+        $parents = $this->comments->where('parent_id', null);
+        return $this->findChildren($parents);
+    }
+
+    public function findChildren($comments)
+    {
+        $comments->each(function ($comment) {
+            $children = $this->comments->where('parent_id', $comment->id);
+            $children = $this->findChildren($children);
+            $comment['children'] = $children;
+        });
+        return $comments;
     }
 }

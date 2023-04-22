@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Accounting\Enums\AccountRelatedEntity;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -23,6 +24,9 @@ return new class extends Migration
                 ->on('accounting_accounts')
                 ->references('code')
                 ->onDelete('no action');
+
+            $table->enum('related_entity', array_column(AccountRelatedEntity::cases(), 'value'))->nullable();
+            $table->unsignedBigInteger('related_id')->nullable();
 
             $table->unsignedBigInteger('user_id')->nullable()
                 ->comment('اگر مربوط به کاربری بود مثلا مدرس کاربر');

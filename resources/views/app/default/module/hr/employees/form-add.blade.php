@@ -83,7 +83,7 @@
                                 <div class="input textarea">
                                     <label>آدرس</label>
                                     <textarea type="text" name="address"
-                                              rows="1">{{ $employee?->description }}</textarea>
+                                              rows="1">{{ $employee?->address }}</textarea>
                                 </div>
                             </div>
                             <div class="col-12">

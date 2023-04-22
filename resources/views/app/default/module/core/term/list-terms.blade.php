@@ -41,7 +41,7 @@
                         <span class="title">والد</span>
                     </div>
                     <div class="list-col md align-items-center">
-                        <span class="title">ماژول</span>
+                        <span class="title">مربوط به</span>
                     </div>
                     <div class="list-col xs">
                         <span class="title justify-content-center">تعداد</span>

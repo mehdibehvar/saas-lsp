@@ -175,15 +175,16 @@ $(document).ready(function ($) {
         }
     });
 
-    $(document).on('click', '.dd-item > .collapse-icon', function () {
+    $(document).on('click', '.dd-item > .collapse-icon, .dd-item > .dd-handle', function () {
         let _this = $(this),
-            wrapper = _this.parent().find('> ol.dd-list');
+            wrapper = _this.parent().find('> ol.dd-list'),
+            collapseBtn = _this.parent().find('> .collapse-icon');
 
         if (wrapper.css('display') == 'none') {
-            _this.addClass('si-chevron-down-r').removeClass('si-chevron-left-r')
+            collapseBtn.addClass('si-chevron-down-r').removeClass('si-chevron-left-r')
             wrapper.removeAttr('style');
         } else {
-            _this.removeClass('si-chevron-down-r').addClass('si-chevron-left-r')
+            collapseBtn.removeClass('si-chevron-down-r').addClass('si-chevron-left-r')
             wrapper.hide();
         }
     });
