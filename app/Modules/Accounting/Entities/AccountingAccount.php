@@ -3,6 +3,8 @@
 namespace App\Modules\Accounting\Entities;
 
 use App\Core\User\Entities\User;
+use App\Modules\Accounting\Enums\AccountRelatedEntity;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use App\Modules\Accounting\Enums\AccountType;
 use App\Modules\Accounting\Enums\AccountSide;
@@ -18,6 +20,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property boolean $editable
  * @property string $parent_code
  * @property AccountType $type
+ * @property AccountRelatedEntity $account_related_entity
  * @property AccountSide $side
  *
  * @property \Illuminate\Support\Carbon $deleted_at
@@ -37,13 +40,20 @@ class AccountingAccount extends Model
     protected $casts = [
         'type' => AccountType::class,
         'side' => AccountSide::class,
+        'account_related_entity' => AccountRelatedEntity::class,
         'editable' => 'boolean',
+        'created_at' => 'datetime:Y-m-d H:i:s',
+        'updated_at' => 'datetime:Y-m-d H:i:s',
     ];
 
     public static function getForSelect()
     {
         return self::query()
-            ->where('type', '=', AccountType::Moein1)
+            ->where('type', '=', AccountType::Tafsili)
+            ->orWhere(function (Builder $query) {
+                $query->where('type', '=', AccountType::Moein)
+                    ->doesntHave('children');
+            })
             ->pluck('title', 'code')->toArray();
     }
 
