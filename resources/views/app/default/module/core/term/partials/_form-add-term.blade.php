@@ -36,14 +36,11 @@
                 </select>
             </div>
         </div>
-        <div class="col-md-6 col-12">
+        <div class="col-md-9 col-12">
             <div class="input textarea">
                 <textarea name="content" id=""></textarea>
                 <label>توضیحات</label>
             </div>
-        </div>
-        <div class="col-md-3 col-7">
-            <label><input class="switch" type="checkbox" name="is_tech" value="true"> تکنولوژی هست</label>
         </div>
         <div class="col-md-3 col-5">
             <button class="w-100 btn-success" type="submit">افزودن</button>

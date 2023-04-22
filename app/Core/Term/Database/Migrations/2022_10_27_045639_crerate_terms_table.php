@@ -22,7 +22,6 @@ return new class extends Migration {
             $table->text('content');
             $table->json('media')->nullable();
             $table->json('meta')->nullable();
-            $table->boolean('is_tech')->default(false);
             $table->integer('parent_id')->nullable();
             $table->enum('module', ['cms', 'lms', 'shop']);
             $table->json('related')->nullable();
