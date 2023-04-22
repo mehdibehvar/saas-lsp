@@ -35,7 +35,6 @@ class TermFactory extends Factory
             'content' => $faker_fa->realText(rand(50, 200)),
             'media' => null,
             'meta' => null,
-            'is_tech' => $this->faker->boolean(),
             'parent_id' => null,
             'module' => $this->faker->randomElement(TermModule::cases())->value,
             'related' => null
