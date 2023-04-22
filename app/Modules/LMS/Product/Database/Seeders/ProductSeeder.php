@@ -12,6 +12,7 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Arr;
 
 class ProductSeeder extends Seeder
 {
@@ -189,14 +190,14 @@ class ProductSeeder extends Seeder
 //            'stream_id' => $this->faker->randomNumber(1, 20),
             'starts_at' => '2023-04-04 10:51:28',
             'sale_starts_at' => '2023-04-04 10:51:28',
-            'access_type' => ProductAccessType::cases()[rand(0, count(ProductAccessType::cases()) - 1)],
+            'access_type' => Arr::random(ProductAccessType::cases())->value,
             'category_id' => 1,
             'pre_reqs' => '{}',
             'tags' => '{}',
             'estimated_time' => rand(1000, 9000),
             'price' => 3200000,
             'max_discount_percent' => 50,
-            'status' => ProductStatus::cases()[rand(0, count(ProductStatus::cases()) - 1)],
+            'status' => Arr::random(ProductStatus::cases())->value,
             'is_on_sale' => rand(0, 1),
             'creator_id' => User::inRandomOrder()->first()->id,
         ]);
@@ -351,14 +352,14 @@ class ProductSeeder extends Seeder
 //            'stream_id' => $this->faker->randomNumber(1, 20),
             'starts_at' => '2023-04-04 10:51:28',
             'sale_starts_at' => '2023-04-04 10:51:28',
-            'access_type' => ProductAccessType::cases()[rand(0, count(ProductAccessType::cases()) - 1)],
+            'access_type' => Arr::random(ProductAccessType::cases())->value,
             'category_id' => 1,
             'pre_reqs' => '{}',
             'tags' => '{}',
             'estimated_time' => rand(1000, 9000),
             'price' => 3200000,
             'max_discount_percent' => 50,
-            'status' => ProductStatus::cases()[rand(0, count(ProductStatus::cases()) - 1)],
+            'status' => Arr::random(ProductStatus::cases())->value,
             'is_on_sale' => rand(0, 1),
             'creator_id' => User::inRandomOrder()->first()->id,
         ]);

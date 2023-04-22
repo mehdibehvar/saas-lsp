@@ -19,7 +19,7 @@ class ProductItemFactory extends Factory
         return [
             'product_id' => rand(0, Product::all()->count()),
             'teacher_id' => rand(0, Faculty::all()->count()),
-            'type' => ProductType::cases()[rand(0, count(ProductType::cases()) - 1)],
+            'type' => $this->faker->randomElement(ProductType::cases())->value,
             'title' => $this->faker->title,
             'is_demo' => rand(0, 1),
             'is_wrapper' => rand(0, 1),
