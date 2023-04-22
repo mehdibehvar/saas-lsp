@@ -27,4 +27,4 @@ Route::prefix('dashboard')->group(function () {
 
 Route::get('/', function (){
     return app_view('module.dashboard.subscriber');
-});
+})->name('index');
