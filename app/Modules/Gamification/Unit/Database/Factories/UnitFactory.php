@@ -15,7 +15,7 @@ class UnitFactory extends Factory
         $fakerFa = \Faker\Factory::create('fa_IR');
 
         return [
-            'type' => UnitType::cases()[rand(0, count(UnitType::cases()) -1)],
+            'type' => $this->faker->randomElement(UnitType::cases())->value,
             'name_en' => $this->faker->unique()->name,
             'name_fa' => $fakerFa->name,
             'icon_image' => 'test',

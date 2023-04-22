@@ -33,7 +33,8 @@ class Comment extends Model
         'ip'
     ];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+    public function metadata(): EntityMetadata
+    {
         return new EntityMetadata('Comment', 'دیدگاه');
 	}
 

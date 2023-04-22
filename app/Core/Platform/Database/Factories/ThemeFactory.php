@@ -16,7 +16,7 @@ class ThemeFactory extends Factory
 
         return [
             'created_by' => 1,
-            'mode' => ThemeMode::cases()[rand(0,1)],
+            'mode' => $this->faker->randomElement(ThemeMode::cases())->value,
             'version' => 1,
             'name_fa' => $fakerFa->realText(rand(50, 150)),
             'name_en' => $this->faker->title,

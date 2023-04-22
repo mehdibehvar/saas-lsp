@@ -7,15 +7,8 @@ use App\Modules\BPM\Entities\Workflow\WorkflowState;
 
 class WorkflowStateSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     *
-     * @return void
-     */
     public function run()
     {
-        foreach (range(1, 4) as $item) {
-            WorkflowState::factory()->count(4)->create();
-        }
+        WorkflowState::factory()->count(rand(5, 15))->create();
     }
 }

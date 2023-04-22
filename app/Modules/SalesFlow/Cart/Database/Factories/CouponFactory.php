@@ -15,10 +15,11 @@ class CouponFactory extends Factory
 
     public function definition()
     {
+
         return [
             'creator_id' => User::query()->inRandomOrder()->first()->getKey(),
             'label' => Coupon::newLabel(),
-            'type' => $type = CouponType::cases()[rand(0, 1)],
+            'type' => $type = $this->faker->randomElement(CouponType::cases())->value,
             'value' => $type == CouponType::PERCENT ? rand(10, 100) : Faker::RialPrice(100000, 350000),
             'capacity' => $capacity = rand(1, 50),
             'available_count' => rand(0, $capacity),

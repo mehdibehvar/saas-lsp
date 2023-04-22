@@ -2,9 +2,7 @@
 
 namespace App\Modules\Support\Database\Factories;
 
-use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
-use App\Modules\Support\Entities\Topic;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ReplyFactory extends Factory
@@ -16,8 +14,8 @@ class ReplyFactory extends Factory
         $fakerFa = \Faker\Factory::create('fa_IR');
 
         return [
-            'replier_id' => User::query()->inRandomOrder()->first()->getKey(),
-            'topic_id' => Topic::query()->inRandomOrder()->first()->getKey(),
+            'replier_id' => 0,
+            'topic_id' => 0,
             'content' => $fakerFa->realText(rand(500, 1500)),
         ];
     }

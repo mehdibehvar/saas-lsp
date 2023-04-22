@@ -17,9 +17,9 @@ class FacultyFactory extends Factory
     {
         return [
             'user_id' => User::query()->inRandomOrder()->first()->getKey(),
-            'type' => Type::cases()[rand(0, (count(Type::cases()) - 1))],
-            'level' => Level::cases()[rand(0, count(Level::cases()) - 1)],
-            'status' => Status::cases()[rand(0, count(Status::cases()) - 1)],
+            'type' => $this->faker->randomElement(Type::cases())->value,
+            'level' => $this->faker->randomElement(Level::cases())->value,
+            'status' => $this->faker->randomElement(Status::cases())->value,
         ];
     }
 }

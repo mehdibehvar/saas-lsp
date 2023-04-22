@@ -32,7 +32,8 @@ class Workflow extends Model
     public $table = 'bpm_workflows';
     protected $guarded = [];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+    public function metadata(): EntityMetadata
+    {
         return new EntityMetadata('Workflow', 'فرایند');
 	}
 

@@ -18,7 +18,7 @@ class CartFactory extends Factory
             'user_id' => User::query()->inRandomOrder()->first()->getKey(),
             'coupon_id' => Coupon::query()->inRandomOrder()->first()->getKey(),
             'ip' => $this->faker->ipv4,
-            'status' => CartStatus::cases()[rand(0, 5)],
+            'status' => $this->faker->randomElement(CartStatus::cases())->value,
         ];
     }
 }

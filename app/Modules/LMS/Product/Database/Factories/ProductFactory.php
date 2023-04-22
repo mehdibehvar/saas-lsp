@@ -25,7 +25,7 @@ class ProductFactory extends Factory
         $productSuperTypeSetting = Setting::query()->where('key', 'product_product_lms_product_supertype')->first()->options ?? [];
 
         return [
-            'type' => ProductType::cases()[rand(0, count(ProductType::cases()) - 1)],
+            'type' => $this->faker->randomElement(ProductType::cases())->value,
             'supertype' => array_rand($productSuperTypeSetting) ?? 'test',
             'age_range' => $ageRange[count($ageRange) - 1],
             'support_type' => $supportType[count($supportType) - 1],
@@ -35,14 +35,14 @@ class ProductFactory extends Factory
             'stream_id' => $this->faker->randomNumber(1, 20),
             'starts_at' => $this->faker->dateTime,
             'sale_starts_at' => $this->faker->dateTime,
-            'access_type' => ProductAccessType::cases()[rand(0, count(ProductAccessType::cases()) - 1)],
+            'access_type' => $this->faker->randomElement(ProductAccessType::cases())->value,
             'category_id' => $this->faker->numberBetween(1, 50),
             'pre_reqs' => '{}',
             'tags' => '{}',
             'estimated_time' => rand(1000, 9000),
             'price' => $this->faker->numberBetween(100000, 99999999),
             'max_discount_percent' => $this->faker->numberBetween(1, 100),
-            'status' => ProductStatus::cases()[rand(0, count(ProductStatus::cases()) - 1)],
+            'status' => $this->faker->randomElement(ProductStatus::cases())->value,
             'is_on_sale' => rand(0, 1),
             'creator_id' => User::inRandomOrder()->first()->id,
         ];

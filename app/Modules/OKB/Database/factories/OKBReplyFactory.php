@@ -2,9 +2,7 @@
 
 namespace App\Modules\OKB\Database\factories;
 
-use App\Core\User\Entities\User;
 use App\Modules\OKB\Entities\OKBReply;
-use App\Modules\Support\Entities\Topic;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class OKBReplyFactory extends Factory
@@ -17,8 +15,8 @@ class OKBReplyFactory extends Factory
         $fakerFa = \Faker\Factory::create('fa_IR');
 
         return [
-            'replier_id' => User::query()->inRandomOrder()->first()->getKey(),
-            'okb_topic_id' => Topic::query()->inRandomOrder()->first()->getKey(),
+            'replier_id' => 0,
+            'okb_topic_id' => 0,
             'content' => $fakerFa->realText(rand(500, 1500)),
         ];
     }
