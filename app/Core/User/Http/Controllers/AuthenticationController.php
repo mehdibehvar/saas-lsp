@@ -11,14 +11,13 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Validators\AuthenticationMethodValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
 
 class AuthenticationController extends Controller
 {
     public function __construct(private readonly AuthenticationService $authenticationService)
     {
-//        $this->authenticationService->setAuthType(AuthType::from(config('user.authentication_method')));
     }
 
     public function register(Request $request)
@@ -56,14 +55,13 @@ class AuthenticationController extends Controller
 
     public function logout(Request $request)
     {
-        current_user()?->tokens()->delete();
-        if (isset($_COOKIE['token'])) {
-            Cache::forget('current_user_' . $_COOKIE['token']);
-            Cache::forget('is_employee_' . $_COOKIE['token']);
-            unset($_COOKIE['token']);
+        if ($request->is('api/*')) {
+            Auth::user()->tokens()->delete();
+        } else {
+            Auth::logout();
         }
 
-        return JsonResponse::json('در حال خروج', 200, []);
+        return JsonResponse::json('', 200, []);
     }
 
     public function verifyForm(Request $request)

@@ -9,7 +9,7 @@ class VerifyOtpValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'mobile_email' => 'required',
+            'input' => 'required',
             'otp_1' => 'nullable|numeric',
             'otp_2' => 'nullable|numeric',
             'otp_3' => 'nullable|numeric',
