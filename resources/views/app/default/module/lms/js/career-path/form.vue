@@ -109,7 +109,7 @@
                                     <div class="content">
                                         <div class="scrollable">
                                             <img class="avatar lg"
-                                                 src="/app/default/img/demo/avatar/22.png"
+                                                 src="/public/app/default/img/demo/avatar/22.png"
                                                  alt="">
                                             <div class="list-col">
                                                 <span class="title">{{ note.full_name }}</span>
