@@ -63,4 +63,10 @@ class UserController extends Controller
 
         return JsonResponse::success('', ($user?->toArray() ?? []));
     }
+
+
+    public function me(Request $request)
+    {
+        return JsonResponse::success('', $request->user()->toArray());
+    }
 }

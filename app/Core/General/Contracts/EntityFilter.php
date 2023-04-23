@@ -67,6 +67,8 @@ abstract class EntityFilter
         foreach ($params as $param => $value) {
             if ($param == 's') {
                 $this->search($value);
+            } elseif (is_array($value)) {
+                $this->query->whereIn($param, $value);
             } else {
                 $this->query->where($param, $value);
             }
