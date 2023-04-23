@@ -19,10 +19,11 @@ class PostFactory extends Factory
         $faker_fa = \Faker\Factory::create('fa_IR');
         $name_en = $this->faker->unique()->realText(rand(30, 150));
         $name_fa = $faker_fa->realText(rand(30, 150));
+
         return [
             'slug' => Str::slug($name_en),
             'type' => $this->faker->randomElement(PostType::cases())->value,
-            'author_id' => User::factory()->create(), // (User::factory()->create())->id, TODO Complete this after user module
+            'author_id' => 0,
             'title' => $name_fa,
             'content' => $faker_fa->realText(800),
             'thumbnail' => '/post-thumbnail.jpg',
@@ -32,9 +33,9 @@ class PostFactory extends Factory
             'properties' => json_encode([]),
             'status' => $this->faker->randomElement(PostStatus::cases())->value,
             'note' => $faker_fa->realText(100),
-            'deadline' => Carbon::now()->addDay(1, 10),
+            'deadline' => Carbon::now()->addDays(1, 10),
             'persona_ids' => json_encode([]),
-            'published_at' => Carbon::now()->addDay(rand(11, 16)),
+            'published_at' => Carbon::now()->addDays(rand(11, 16)),
         ];
     }
 }

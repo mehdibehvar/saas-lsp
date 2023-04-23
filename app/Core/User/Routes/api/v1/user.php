@@ -5,6 +5,10 @@ use App\Core\User\Http\Controllers\API\V1\UsersController;
 use App\Core\User\Http\Controllers\AuthenticationController;
 use Illuminate\Support\Facades\Route;
 
+Route::prefix('user')->group(function () {
+    Route::get('me', [\App\Core\User\Http\Controllers\API\V1\UserController::class, 'me'])->middleware('auth:sanctum');
+});
+
 Route::prefix('users')->group(function () {
     Route::post('verify/mobile', [UsersController::class, 'verifyMobile']);
     Route::post('change/password', [UsersController::class, 'changePassword']);

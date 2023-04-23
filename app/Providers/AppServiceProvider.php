@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Core\General\Services\Authentication\CustomRequestValidation;
 use App\Core\Platform\Entities\Platform;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
@@ -28,7 +29,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->addCurrentUserToRequestInstance();
+//        $this->addCurrentUserToRequestInstance();
         $this->loadCurrentUserVariableInViews();
         $this->cachePlatformModules();
         $this->forceHttps();
@@ -47,7 +48,7 @@ class AppServiceProvider extends ServiceProvider
     private function loadCurrentUserVariableInViews(): void
     {
         view()->composer('*', function ($view) {
-            $view->with('current_user', current_user());
+            $view->with('current_user', Auth::user());
         });
     }
 

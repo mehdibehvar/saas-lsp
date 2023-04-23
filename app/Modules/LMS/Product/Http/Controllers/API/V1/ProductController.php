@@ -349,6 +349,16 @@ class ProductController extends Controller
         return JsonResponse::success('', ($product?->toArray() ?? []));
     }
 
+    public function param(Request $request)
+    {
+        $products = (new ProductsFilter())
+            ->with($request->get('with') ?? [])
+            ->queryParams($request->except(['with', 'per_page']) ?? [])
+            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
+
+        return JsonResponse::success('', ($products?->toArray() ?? []));
+    }
+
     private function updateProduct(Request $request, UpdateProductDTO $productInfo)
     {
         $product = Product::find($request->get('product_id'));

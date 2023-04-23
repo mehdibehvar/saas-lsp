@@ -26,7 +26,7 @@
                             <h3 class="title"> ورود با رمز عبور </h3>
                             <div class="inputs">
                                 <div class="input lg">
-                                    <input type="text" name="mobile_email" class="ltr">
+                                    <input type="text" name="input" class="ltr">
                                     <label>شماره موبایل یا ایمیل</label>
                                 </div>
                             </div>
@@ -54,7 +54,7 @@
                             <i class="icon si-tablet-r"></i>
                             <div class="inputs">
                                 <div class="input lg">
-                                    <input type="text" name="mobile_email" class="ltr">
+                                    <input type="text" name="input" class="ltr">
                                     <label>موبایل یا ایمیل</label>
                                 </div>
                             </div>

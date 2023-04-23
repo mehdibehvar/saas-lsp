@@ -15,7 +15,7 @@ services:
         working_dir: /var/www
         volumes:
             - ./:/var/www
-            - ./php/local.ini:/usr/local/etc/php/conf.d/local.ini
+            - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
         networks:
             - app-network
     webserver:
@@ -29,7 +29,7 @@ services:
             - "4433:443"
         volumes:
             - ./:/var/www
-            - ./nginx/conf.d/:/etc/nginx/conf.d/
+            - ./docker/nginx/conf.d/:/etc/nginx/conf.d/
         networks:
             - app-network
     db:
@@ -48,7 +48,7 @@ services:
             SERVICE_NAME: ${DB_DATABASE}
         volumes:
             - dbdata:/var/lib/mysql/
-            - ./mysql/my.cnf:/etc/mysql/my.cnf
+            - ./docker/mysql/my.cnf:/etc/mysql/my.cnf
         networks:
             - app-network
     phpmyadmin:
@@ -68,7 +68,7 @@ services:
             - PMA_PORT=3306
             - MYSQL_ROOT_PASSWORD=${DB_PASSWORD}
         volumes:
-            - ./phpmyadmin/config.user.inc.php:/etc/phpmyadmin/config.user.inc.php
+            - ./docker/phpmyadmin/config.user.inc.php:/etc/phpmyadmin/config.user.inc.php
         networks:
             - app-network
 
@@ -122,7 +122,7 @@ services:
         stdin_open: true
         tty: true
         volumes:
-            - ./db/:/root/db/
+            - ./docker/sqlite/:/root/db/
 networks:
     app-network:
         driver: bridge

@@ -8,7 +8,7 @@ use App\Core\Access\Enums\RoleLevel;
 if (!function_exists('has_min_access')) {
     function has_min_access(RoleLevel $roleLevel, string $module): bool
     {
-        $user = current_user();
+        $user = \Illuminate\Support\Facades\Auth::user();
         $userPermissions = collect($user->permissions);
 
         $filteredModulePermission = $userPermissions->filter(function ($item) use ($module) {
@@ -62,7 +62,7 @@ if (!function_exists('has_access')) {
         if (!is_null($user)) {
             $userPermissions = $user->permissions ?? [];
         } else {
-            $user = current_user();
+            $user = \Illuminate\Support\Facades\Auth::user();
             $userPermissions = $user->permissions ?? [];
         }
 
@@ -773,7 +773,7 @@ if (!function_exists('SCREEN_ALERT')) {
     }
 }
 
-if (! function_exists('setting')) {
+if (!function_exists('setting')) {
     function setting($key = null, $default = null)
     {
         if (is_null($key)) {

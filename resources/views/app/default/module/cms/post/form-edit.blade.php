@@ -50,9 +50,10 @@
                                 </div>
                             </div>
                             <div class="col-12 mt-4">
-                                {{--                            <div class="editor" name="content" style="min-height: 650px"></div>--}}
-                                <textarea name="content" id="" cols="30" rows="10"
-                                          style="min-height: 650px">{{ $post->content }}</textarea>
+                                <textarea name="content" class="editor" cols="30" rows="10"
+                                          style="min-height: 650px">
+                                    {{ $post->content }}
+                                </textarea>
                             </div>
                         </div>
                     </div>
@@ -266,7 +267,7 @@
 @section('footer')
     @include('AppScript::magic-suggest')
     @include('AppScript::date-picker')
-
+    @include('AppScript::ckeditor')
     <script>
         $('.select-js-tag').magicSuggest({
             placeholder: 'انتخاب کنید ...',
