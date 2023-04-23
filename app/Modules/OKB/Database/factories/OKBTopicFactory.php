@@ -17,10 +17,8 @@ class OKBTopicFactory extends Factory
         $fakerFa = \Faker\Factory::create('fa_IR');
 
         return [
-            'creator_id' => User::query()->inRandomOrder()->first()->getKey(),
-            'custom_type_id' => EntityCustomType::query()
-                ->where('entity', '=', OKBTopic::class)
-                ->inRandomOrder()->first()->getKey(),
+            'creator_id' => 1,
+            'custom_type_id' => 1,
             'title' => $fakerFa->realText(rand(50, 150)),
             'content' => $fakerFa->realText(rand(500, 1500)),
             'is_public' => rand(0, 1),

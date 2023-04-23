@@ -14,7 +14,7 @@ return [
     */
 
     'defaults' => [
-        'guard' => 'token_based',
+        'guard' => 'web',
         'passwords' => 'users',
     ],
 

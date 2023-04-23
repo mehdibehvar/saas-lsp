@@ -8,6 +8,7 @@ use App\Core\Platform\Enums\PlatformType;
 use App\Core\Platform\Enums\SettingType;
 use Faker\Factory;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Artisan;
 
 class SettingsTableSeeder extends Seeder
@@ -27,7 +28,6 @@ class SettingsTableSeeder extends Seeder
                 'hidden' => 0,
             ]);
 
-        Artisan::call('module:persist-to-table');
         $fakerFa = Factory::create('fa_IR');
         $modules = Platform::query()
             ->with(['parent'])
@@ -37,7 +37,7 @@ class SettingsTableSeeder extends Seeder
         foreach ($modules as $module) {
             $moduleName = $module->parent_id ? $module->parent->slug : $module->slug;
             $submodule = $module->parent_id ? $module->slug : null;
-            $type = SettingType::cases()[rand(0, 7)];
+            $type = Arr::random(SettingType::cases())->value;
             $isSelectable = in_array($type, [SettingType::Select, SettingType::CheckBox, SettingType::Radio]);
             Setting::query()->updateOrCreate([
                                                  'module' => $moduleName,

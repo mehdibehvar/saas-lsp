@@ -7,11 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class InitialSettingSeederTableSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     *
-     * @return void
-     */
     public function run()
     {
         Model::unguard();

@@ -2,6 +2,7 @@
 
 namespace App\Core\Term\Database\Factories;
 
+use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Enums\TermType;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -9,18 +10,8 @@ use Illuminate\Support\Str;
 
 class TermFactory extends Factory
 {
-    /**
-     * The name of the factory's corresponding model.
-     *
-     * @var string
-     */
-    protected $model = \App\Core\Term\Entities\Term::class;
+    protected $model = Term::class;
 
-    /**
-     * Define the model's default state.
-     *
-     * @return array
-     */
     public function definition()
     {
         $faker_fa = \Faker\Factory::create('fa_IR');
@@ -35,7 +26,6 @@ class TermFactory extends Factory
             'content' => $faker_fa->realText(rand(50, 200)),
             'media' => null,
             'meta' => null,
-            'is_tech' => $this->faker->boolean(),
             'parent_id' => null,
             'module' => $this->faker->randomElement(TermModule::cases())->value,
             'related' => null

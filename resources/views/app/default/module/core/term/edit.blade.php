@@ -80,19 +80,6 @@
                             </div>
                         </div>
                     </div>
-                    <div class="my-3 mb-4 row align-items-center">
-                        <div class="col-sm-4">
-                            <label class="fs-20 fw-500 d-block">تکنولوژی هست؟</label>
-                        </div>
-                        <div class="col-sm-8">
-                            <label class="ms-3">
-                                <input type="hidden" name="is_tech" value="0" checked="checked">
-                                <input class="switch" type="checkbox" name="is_tech"
-                                       value="1" @if($term?->is_active == '1') checked="checked" @endif()>
-                                فعال و غیرفعال
-                            </label>
-                        </div>
-                    </div>
                     <div class="row my-3 align-items-center">
                         <div class="col-12">
                             <button type="submit" class="btn-primary px-5">بروزرسانی</button>

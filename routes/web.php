@@ -4,6 +4,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/tiny', function () {
+    \Illuminate\Support\Facades\Auth::logout();
 });
 
 Route::view('uikit', 'app.default.uikit');

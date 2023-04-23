@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'default' => env('FILESYSTEM_DISK', 'uploader'),
+    'default' => 'uploader',
 
     'jwt_secret' => 'LSibA',
 

@@ -18,7 +18,6 @@ class UpdateCategoryValidator extends EntityValidator
             'content' => 'required',
             'media' => 'nullable',
             'meta' => 'nullable',
-            'is_tech' => 'nullable',
             'parent_id' => ['nullable', Rule::exists('core_terms', 'id')->where('type', TermType::Category->value)],
         ];
     }

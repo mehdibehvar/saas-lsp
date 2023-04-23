@@ -11,31 +11,32 @@ use App\Core\General\Services\Authentication\Validators\OtpBased\RegisterValidat
 use App\Core\General\Services\Authentication\Validators\OtpBased\SendOtpValidator;
 use App\Core\General\Services\Authentication\Validators\OtpBased\VerifyOtpValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 
 class OtpBased extends AuthBasic implements WithOtp
 {
     public function login(Request $request): Response
     {
-        $loginValidator = LoginValidator::fromRequest($request->all());
-        if ($loginValidator->hasErrors() or $loginValidator->hasCustomError()) {
-            return Response::send($loginValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
-        }
+        $loginValidator = LoginValidator::validateOrFail($request->all());
 
         try {
-            $authenticator = Authenticator::validatedData($loginValidator->all());
-            $user = $authenticator->findUser();
+            $authenticator = Authenticator::data($loginValidator->all());
+            $user = $authenticator->user();
+
             if (!$user) {
-                $this->register($request);
-            } else {
-                if ($user and !$user->otpExpired()) {
-                    throw UserApplicationException::otpHasSent();
-                }
+                return $this->register($request);
             }
 
-            $authenticator->sendOtpNotification($authenticator->setOtpForUserEntity());
+            if (!$user->otpExpired()) {
+                throw UserApplicationException::otpHasSent();
+            }
 
-            setcookie('user_mobile_email', $loginValidator->get('mobile_email'), time() + (3600 * 2), '/');
+            $authenticator->sendOtpNotification($authenticator->setOtpForUser());
+
+            if (!$request->is('api/*')) {
+                setcookie($this->userInputCookieName, $loginValidator->get('input'), $this->userInputExpirationTimeForCookie, '/');
+            }
         } catch (UserApplicationException $exception) {
             return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
@@ -45,19 +46,17 @@ class OtpBased extends AuthBasic implements WithOtp
 
     public function register(Request $request): Response
     {
-        $registerValidator = RegisterValidator::fromRequest($request->all());
-        if ($registerValidator->hasErrors()) {
-            return Response::send($registerValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
-        }
+        $registerValidator = RegisterValidator::validateOrFail($request->all());
 
         try {
-            $authenticator = Authenticator::validatedData($registerValidator->all());
-            $user = $authenticator->findUser();
+            $authenticator = Authenticator::data($registerValidator->all());
+            $user = $authenticator->user();
             if ($user and $user->otpExpired()) {
-                $authenticator->sendOtpNotification($authenticator->setOtpForUserEntity());
+                $authenticator->sendOtpNotification($authenticator->setOtpForUser());
+                return Response::send('کد احراز هویت ارسال شد', StatusCode::HTTP_OK);
             }
 
-            $authenticator->register()->sendOtpNotification($authenticator->setOtpForUserEntity());
+            $authenticator->register()->sendOtpNotification($authenticator->setOtpForUser());
         } catch (UserApplicationException $exception) {
             return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
@@ -67,65 +66,20 @@ class OtpBased extends AuthBasic implements WithOtp
 
     public function send(Request $request): Response
     {
-        $sendOtpValidator = SendOtpValidator::fromRequest($request->all());
-        if ($sendOtpValidator->hasErrors()) {
-            return Response::send($sendOtpValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
-        }
+        $sendOtpValidator = SendOtpValidator::validateOrFail($request->all());
 
         try {
-            $authenticator = Authenticator::validatedData($sendOtpValidator->all());
-            $user = $authenticator->findUser();
+            $authenticator = Authenticator::data($sendOtpValidator->all());
+            $user = $authenticator->user();
             if ($user and !$user->otpExpired()) {
                 throw UserApplicationException::otpHasSent();
             }
 
-            $authenticator->sendOtpNotification($authenticator->setOtpForUserEntity());
+            $authenticator->sendOtpNotification($authenticator->setOtpForUser());
         } catch (UserApplicationException $exception) {
             return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         return Response::send('کد احراز هویت ارسال شد', StatusCode::HTTP_OK, []);
-    }
-
-    public function verify(Request $request): Response
-    {
-        if ($request->has('otp_1')) {
-            $otp = sprintf("%s%s%s%s%s%s",
-                $request->get('otp_6'),
-                $request->get('otp_5'),
-                $request->get('otp_4'),
-                $request->get('otp_3'),
-                $request->get('otp_2'),
-                $request->get('otp_1'),
-            );
-
-            $request->request->add(['otp' => $otp]);
-        }
-
-        $verifyOtpValidator = VerifyOtpValidator::fromRequest($request->all());
-        if ($verifyOtpValidator->hasErrors()) {
-            return Response::send($verifyOtpValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
-        }
-
-        try {
-            $authenticator = Authenticator::validatedData($verifyOtpValidator->all())
-                ->verifyOtp()
-                ->setRequest($request);
-
-            if (is_valid_mobile($verifyOtpValidator->get('mobile_email'))) {
-                $authenticator->verifyMobile();
-            } else {
-                $authenticator->verifyEmail();
-            }
-            $token = $authenticator->login();
-            setcookie('token', $token, (time() + (3600 * 24)), '/');
-            if (isset($_COOKIE['user_mobile_email'])) {
-                unset($_COOKIE['user_mobile_email']);
-            }
-        } catch (UserApplicationException $exception) {
-            return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
-        }
-
-        return Response::send('', StatusCode::HTTP_OK, ['token' => $token]);
     }
 }
