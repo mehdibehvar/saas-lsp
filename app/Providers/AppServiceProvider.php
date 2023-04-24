@@ -29,20 +29,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-//        $this->addCurrentUserToRequestInstance();
         $this->loadCurrentUserVariableInViews();
         $this->cachePlatformModules();
         $this->forceHttps();
         $this->registerCustomValidations();
-    }
-
-    private function addCurrentUserToRequestInstance(): void
-    {
-        $this->app->bind('Illuminate\Http\Request', function () {
-            $request = Request::capture();
-            $request->current_user = current_user();
-            return $request;
-        });
     }
 
     private function loadCurrentUserVariableInViews(): void
