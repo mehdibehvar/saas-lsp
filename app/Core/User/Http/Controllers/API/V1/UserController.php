@@ -5,6 +5,7 @@ namespace App\Core\User\Http\Controllers\API\V1;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Http\Filters\UsersFilter;
+use App\Core\User\Validators\API\UpdateUserValidator;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
@@ -68,5 +69,25 @@ class UserController extends Controller
     public function me(Request $request)
     {
         return JsonResponse::success('', $request->user()->toArray());
+    }
+
+    public function update(Request $request)
+    {
+        $updateUserValidator = UpdateUserValidator::fromRequest($request->all());
+        if ($updateUserValidator->hasErrors()) {
+            return JsonResponse::unprocessableEntity($updateUserValidator->errorsForApi()[0]);
+        }
+
+        try {
+            $updatedUser = $request->user()->update($updateUserValidator->all());
+            if (!$updatedUser) {
+                throw new \InvalidArgumentException('لطفا دوباره تلاش کنید');
+            }
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+
+        return JsonResponse::success('اطلاعات کابر بروزرسانی شد');
     }
 }
