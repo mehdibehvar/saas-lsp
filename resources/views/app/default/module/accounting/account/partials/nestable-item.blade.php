@@ -16,7 +16,7 @@
                 </div>
             </div>
             @if($account->children->count() > 0)
-                <button class="row-icon btn-circle sm si-arrow-bottom-circle" onclick="$(this).toggleClass('active').closest('.nestable').find('.children').eq(0).toggleClass('d-none')"></button>
+                    <button class="row-icon btn-circle sm si-arrow-bottom-circle" onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active')"></button>
             @endif
             @if($account->editable)
                 <button class="row-icon btn-circle sm si-edit-3" data-jsc="footer.footer-edit"></button>
@@ -47,9 +47,7 @@
 
     @if($account->children->count() > 0)
         @foreach($account->children as $child)
-            <div class="children d-none">
-                @relativeInclude('nestable-item', ['account' => $child])
-            </div>
+            @relativeInclude('nestable-item', ['account' => $child])
         @endforeach
     @endif
 
