@@ -23,6 +23,10 @@ class DashAuthMiddleware
             return $next($request);
         }
 
+        if ($this->isInIgnoredRouteList($request->fullUrl())) {
+            return $next($request);
+        }
+
         if (!Auth::check()) {
             return redirect(route('auth.login.form'));
         }
@@ -39,5 +43,22 @@ class DashAuthMiddleware
         }
 
         return $next($request);
+    }
+
+    private function isInIgnoredRouteList(string $url): bool
+    {
+        return in_array($url, [
+            url('api/documentation'),
+            route('auth.login.form'),
+            route('auth.login'),
+            route('auth.register'),
+            route('auth.verify-form'),
+            route('auth.verify-otp'),
+            route('auth.send-otp'),
+            route('auth.redirect'),
+            route('auth.github-redirect'),
+            route('auth.google-redirect'),
+            route('auth.linkedin-redirect'),
+        ]);
     }
 }
