@@ -14,7 +14,6 @@
                 </div>
             </div>
             <div class="content">
-                <div class="ajax-response toast-top active success">با موفقیت ذخیره شد</div>
                 @relativeInclude('partials.nestable')
                 <div class="mt-4 d-flex padding">
                     <div class="me-auto d-flex align-items-center">
