@@ -55,4 +55,21 @@ class ProductsFilter extends EntityFilter
 
         return $this;
     }
+
+    public function terms(?array $terms = []): self
+    {
+        if (empty($terms) or is_null($terms)) {
+            return $this;
+        }
+
+        $this->query->join('termmables', 'termmables.entity_id', '=', 'lms_products.id')
+            ->where('termmables.entity_type', '=', 'App\Modules\LMS\Product\Entities\Product')
+            ->whereIn('termmables.id', $terms);
+
+        /*$this->query->join('core_terms', 'core_terms.module', '=', 'lms')
+            ->select('*')
+            ->whereIn('core_terms.id', $terms);*/
+
+        return $this;
+    }
 }
