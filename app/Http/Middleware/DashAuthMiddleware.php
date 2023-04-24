@@ -5,8 +5,8 @@ namespace App\Http\Middleware;
 use App\Modules\HR\Shared\Entities\Employee;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
-use Laravel\Sanctum\PersonalAccessToken;
 
 class DashAuthMiddleware
 {
@@ -27,29 +27,18 @@ class DashAuthMiddleware
             return $next($request);
         }
 
-        if (isset($_COOKIE['token'])) {
-            $user = Cache::get('current_user_' . $_COOKIE['token']);
-            if (!$user) {
-                $user = PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable;
-                if (!$user) {
-                    return redirect(route('auth.login.form'));
-                }
+        if (!Auth::check()) {
+            return redirect(route('auth.login.form'));
+        }
 
-                Cache::put('current_user_' . $_COOKIE['token'], $user, now()->addMinutes(10));
-                Cache::put('is_employee_' . $_COOKIE['token'], Employee::where('user_id', $user->id)->count(), now()->addMinutes(10));
-            }
-            if (!$user) {
-                return redirect(route('auth.login.form'));
-            } else {
-                if (!Cache::get('is_employee_' . $_COOKIE['token'])) {
-                    Cache::put('is_employee_' . $_COOKIE['token'], Employee::where('user_id', $user->id)->count(), now()->addMinutes(10));
-                }
+        $user = Auth::user();
+        $isUserAnEmployee = Cache::get("user_{$user->id}_is_employee");
+        if (is_null($isUserAnEmployee)) {
+            $isUserAnEmployee = Employee::where('user_id', $user->id)->count();
+            Cache::put("user_{$user->id}_is_employee", $isUserAnEmployee, now()->addMinutes(10));
+        }
 
-                if (!Cache::get('is_employee_' . $_COOKIE['token'])) {
-                    return redirect()->route('auth.login.form')->with(['failed' => 'باید عضوی از کارمندان سازمان باشید']);
-                }
-            }
-        } else {
+        if (!$isUserAnEmployee) {
             return redirect(route('auth.login.form'));
         }
 
