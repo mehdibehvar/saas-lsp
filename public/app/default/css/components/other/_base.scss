@@ -284,27 +284,42 @@ $pink: #f65c8a;
     }
 }
 .nestable{
-    .children{
-        position: relative;
+    > .children > .nestable:after, .list-row:before, .list-row:after{
+        position: absolute;
+        content: '';
+        background: var(--secondary-5);
+        right: calc(var(--base-gutter) * .75 * -1);
+    }
+    > .children > .nestable{
         padding-right: calc(var(--base-gutter) * 1.5);
         padding-left: calc(var(--base-gutter) * 1.5);
-        &:before{
-            position: absolute;
-            content: '';
-            height: 2px;
-            right: calc(var(--base-gutter) * .75);
-            width: calc(var(--base-gutter) * .75);
-            top: 30px;
-            background: var(--secondary-5);
-        }
+        position: relative;
         &:after{
-            position: absolute;
-            content: '';
             width: 2px;
-            right: calc(var(--base-gutter) * .75);
+            right: calc((var(--base-gutter) * .75) + 1px);
             top: -12px;
-            bottom: calc( 100% - 30px);
-            background: var(--secondary-5);
+            bottom: 31px;
+        }
+        &:not(:first-of-type){
+            .list-row:after{
+                top: -100%;
+            }
+        }
+        &:last-of-type:after{
+            bottom: calc(100% - 31px)
+        }
+        .list-row{
+            position: relative;
+            &:before{
+                height: 2px;
+                width: calc(var(--base-gutter) * .75);
+                top: 30px;
+            }
+            &:after{
+                width: 2px;
+                top: -12px;
+                bottom: calc( 100% - 30px);
+            }
         }
     }
 }
