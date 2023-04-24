@@ -186,24 +186,26 @@ $pink: #f65c8a;
     }
 }
 .upload-progress {
-    width: 100%;
     position: absolute;
-    height: 46px;
+    inset: 0;
     background-color: #fff;
     .progress-percent {
         position: absolute;
-        width: 100%;
-        height: 46px;
-        text-align: center;
-        line-height: 46px;
+        inset: 0;
         z-index: 9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: 700;
     }
     .progress {
         position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 46px;
+        inset: 0;
+        border-radius: 0;
+        height: 100%;
+        > * {
+            border-radius: 0;
+        }
     }
 }
 [data-jsc=gallery] {
@@ -278,6 +280,31 @@ $pink: #f65c8a;
                 color: white;
                 opacity: .75;
             }
+        }
+    }
+}
+.nestable{
+    .children{
+        position: relative;
+        padding-right: calc(var(--base-gutter) * 1.5);
+        padding-left: calc(var(--base-gutter) * 1.5);
+        &:before{
+            position: absolute;
+            content: '';
+            height: 2px;
+            right: calc(var(--base-gutter) * .75);
+            width: calc(var(--base-gutter) * .75);
+            top: 30px;
+            background: var(--secondary-5);
+        }
+        &:after{
+            position: absolute;
+            content: '';
+            width: 2px;
+            right: calc(var(--base-gutter) * .75);
+            top: -12px;
+            bottom: calc( 100% - 30px);
+            background: var(--secondary-5);
         }
     }
 }

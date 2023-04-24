@@ -1,36 +1,56 @@
-<li class="dd-item" data-id="{{ $account->code }}">
-    <div class="dd-handle d-flex">
-        <div class="col-5">{{ $account->code.'. '.$account->title }}</div>
-        <div class="col-2">{{ $account->type?->toPersian() }}</div>
-        <div class="col-2">{{ $account->side?->toPersian() }}</div>
-    </div>
+<div class="nestable">
+    <div class="list-row sm grid">
+        <div class="content">
+            <div class="scrollable">
+                <div class="list-col lg">
+                <span class="title fw-700">
+                    <span class="badge-message after-none ms-2">{{ $account->code }}</span>
+                    {{ $account->title }}</span>
+                </div>
+                <i class="separator si-chart-bar-r"></i>
+                <div class="list-col sm">
+                    <span class="title fw-700">{{ $account->type?->toPersian() }}</span>
+                </div>
+                <div class="list-col sm">
+                    <span class="title fw-700">{{ $account->side?->toPersian() }}</span>
+                </div>
+            </div>
+            @if($account->children->count() > 0)
+                <button class="row-icon btn-circle sm si-arrow-bottom-circle" onclick="$(this).toggleClass('active').closest('.nestable').find('.children').eq(0).toggleClass('d-none')"></button>
+            @endif
+            @if($account->editable)
+                <button class="row-icon btn-circle sm si-edit-3" data-jsc="footer.footer-edit"></button>
+            @endif
 
-    @if($account->editable)
-        <i class="si-edit-r action-icon edit-icon" data-target=".edit-box" data-toggle="tooltip" title="ویرایش"></i>
-        <div class="box edit-box p-3">@relativeInclude('form', ['node' => $account])</div>
-    @endif
-
-    <a href="#" class="si-trash action-icon delete-icon" data-jsc="modal#action-modal"
-       data-modal='{"action":"{{ route('accounting.account.delete', $account->code) }}","backurl":"{{ route('accounting.account.list') }}","header":"حذف نود","message":"آیا قصد دارید این نود را حذف کنید؟","btn":"حذف"}'></a>
-
-    @if(! $account->type->isTafsili())
-        <i class="si-plus-r action-icon plus-icon" data-target=".add-box"></i>
-        <div class="box add-box p-3">
-            @relativeInclude('form', [
+            @if(! $account->type->isTafsili())
+                <button class="row-icon btn-circle sm si-plus-circle" data-jsc="footer.footer-tafsili"></button>
+            @endif
+            <a href="" class="row-icon btn-circle sm si-trash-2" data-jsc="modal#action-modal"
+               data-modal='{"action":"{{ route('accounting.account.delete', $account->code) }}","backurl":"{{ route('accounting.account.list') }}","header":"حذف نود","message":"آیا قصد دارید این نود را حذف کنید؟","btn":"حذف"}'></a>
+        </div>
+        @if($account->editable)
+            <div class="footer footer-edit">
+                @relativeInclude('form', ['node' => $account])
+            </div>
+        @endif
+        @if(! $account->type->isTafsili())
+            <div class="footer footer-tafsili">
+                @relativeInclude('form', [
                 'node' => null,
                 'currentType' => $account->type->getSubType(),
                 'currentCode' => $account->newCode(),
                 'parentCode' => $account->code
-            ])
-        </div>
-    @endif
+                ])
+            </div>
+        @endif
+    </div>
 
     @if($account->children->count() > 0)
-        <i class="si-chevron-left-r action-icon collapse-icon fw-600"></i>
-        <ol class="dd-list" style="display: none">
-            @foreach($account->children as $child)
+        @foreach($account->children as $child)
+            <div class="children d-none">
                 @relativeInclude('nestable-item', ['account' => $child])
-            @endforeach
-        </ol>
+            </div>
+        @endforeach
     @endif
-</li>
+
+</div>
