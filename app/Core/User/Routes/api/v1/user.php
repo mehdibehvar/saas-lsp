@@ -1,12 +1,14 @@
 <?php
 
 use App\Core\User\Http\Controllers\API\V1\UserRequestsController;
+use App\Core\User\Http\Controllers\API\V1\UserController as ApiUserController;
 use App\Core\User\Http\Controllers\API\V1\UsersController;
 use App\Core\User\Http\Controllers\AuthenticationController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('user')->group(function () {
-    Route::get('me', [\App\Core\User\Http\Controllers\API\V1\UserController::class, 'me'])->middleware('auth:sanctum');
+Route::prefix('user')->middleware('auth:sanctum')->group(function () {
+    Route::get('me', [ApiUserController::class, 'me']);
+    Route::put('', [ApiUserController::class, 'update']);
 });
 
 Route::prefix('users')->group(function () {
