@@ -8,13 +8,14 @@
     box-sizing: border-box;
     cursor: pointer;
     display: block;
-    height: 28px;
+      height: 46px;
     user-select: none;
     -webkit-user-select: none; }
     .select2-container .select2-selection--single .select2-selection__rendered {
-      display: block;
-      padding-left: 8px;
-      padding-right: 20px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+      padding: var(--input-padding) !important;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap; }
@@ -58,15 +59,16 @@
       -webkit-appearance: none; }
 
 .select2-dropdown {
-  background-color: white;
-  border: 1px solid #aaa;
-  border-radius: 4px;
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--input-radius);
   box-sizing: border-box;
   display: block;
   position: absolute;
   left: -100000px;
   width: 100%;
-  z-index: 1051; }
+  z-index: 1051;
+overflow: hidden}
 
 .select2-results {
   display: block; }
@@ -77,7 +79,7 @@
   padding: 0; }
 
 .select2-results__option {
-  padding: 6px;
+  padding: calc(var(--input-padding-single) / 1.5) var(--input-padding-single) !important;
   user-select: none;
   -webkit-user-select: none; }
 
@@ -101,7 +103,7 @@
   display: block;
   padding: 4px; }
   .select2-search--dropdown .select2-search__field {
-    padding: 4px;
+    padding: var(--input-padding) !important;
     width: 100%;
     box-sizing: border-box; }
     .select2-search--dropdown .select2-search__field::-webkit-search-cancel-button {
@@ -139,12 +141,15 @@
   white-space: nowrap !important; }
 
 .select2-container--default .select2-selection--single {
-  background-color: #fff;
-  border: 1px solid #aaa;
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
   border-radius: 4px; }
   .select2-container--default .select2-selection--single .select2-selection__rendered {
-    color: #444;
-    line-height: 28px; }
+    color: var(--secondary);
+      line-height: 46px;
+      font-weight: 420;
+      font-size: 16px;
+  }
   .select2-container--default .select2-selection--single .select2-selection__clear {
     cursor: pointer;
     float: right;
@@ -155,22 +160,22 @@
   .select2-container--default .select2-selection--single .select2-selection__placeholder {
     color: #999; }
   .select2-container--default .select2-selection--single .select2-selection__arrow {
-    height: 26px;
-    position: absolute;
-    top: 1px;
-    right: 1px;
-    width: 20px; }
-    .select2-container--default .select2-selection--single .select2-selection__arrow b {
-      border-color: #888 transparent transparent transparent;
-      border-style: solid;
-      border-width: 5px 4px 0 4px;
-      height: 0;
-      left: 50%;
-      margin-left: -4px;
-      margin-top: -2px;
+      height: 45px;
       position: absolute;
-      top: 50%;
-      width: 0; }
+      top: 1px;
+      right: 1px;
+      width: 50px; }
+    .select2-container--default .select2-selection--single .select2-selection__arrow b {
+        border-color: var(--secondary) transparent transparent transparent;
+        border-style: solid;
+        border-width: 6px 6px 0 6px;
+        height: 0;
+        left: 50%;
+        margin-left: -4px;
+        margin-top: -2px;
+        position: absolute;
+        top: 50%;
+        width: 0; }
 
 .select2-container--default[dir="rtl"] .select2-selection--single .select2-selection__clear {
   float: left; }
@@ -288,7 +293,7 @@
   border-bottom-right-radius: 0; }
 
 .select2-container--default .select2-search--dropdown .select2-search__field {
-  border: 1px solid #aaa; }
+    border: 1px solid var(--input-border); }
 
 .select2-container--default .select2-search--inline .select2-search__field {
   background: transparent;
@@ -328,10 +333,10 @@
   color: #999; }
 
 .select2-container--default .select2-results__option--selected {
-  background-color: #ddd; }
+  background-color: white; }
 
 .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
-  background-color: #5897fb;
+  background-color: var(--primary);
   color: white; }
 
 .select2-container--default .select2-results__group {
