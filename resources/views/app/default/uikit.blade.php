@@ -109,6 +109,13 @@
                                     خطا در پردازش
                                 </span>
                             </div>
+                            <div class="col-lg-2">
+                                <button class="btn-success w-100 ltr" onclick="$('.toast-top.lg').toggleClass('active')">toast lg (click)</button>
+                                <span class="toast-top success lg">
+                                    <i class="si-alert-circle-r"></i>
+                                    خطا در پردازش
+                                </span>
+                            </div>
                         </div>
                         <div class="row mb-3">
                             <div class="col-lg-2">
@@ -158,7 +165,9 @@
                         </div>
                         <div class="row">
                             <label class="fw-600 mt-4">برای نمایش toast باید کلاس <span class="text-primary">active</span> را پاس دهید</label>
-                            <label class="fw-600 text-secondary-70">می‌توانید کلاس ajax-response را به toast پاس بدهید تا response های ajax خود را بصورت toast نمایش دهید</label>
+                            <label class="fw-600">با استفاده از کلاس <span class="text-primary">lg</span> می‌توانید سایز toast را بزرگتر کنید</label>
+                            <label class="fw-600">برای تولید toast با زمینه دلخواه، کافیست از کلاس‌های سری <span class="text-primary">bg</span> استفاده کنید یا رنگ background را بصورت <span class="text-primary">inline</span> وارد کنید</label>
+                            <label class="fw-600">می‌توانید کلاس <span class="text-primary">ajax-response</span> را به toast پاس بدهید تا response های ajax خود را بصورت toast نمایش دهید</label>
                         </div>
                     </div>
                 </section>
