@@ -12603,30 +12603,31 @@ table.fix-x, .table-responsive-all.fix-x {
     color: white;
     opacity: .75; }
 
-.nestable .children:after, .nestable .list-row:before, .nestable .list-row:after {
+.nestable > .children > .nestable:after, .nestable .list-row:before, .nestable .list-row:after {
   position: absolute;
   content: '';
   background: var(--secondary-5);
   right: calc(var(--base-gutter) * .75 * -1); }
-.nestable .children {
+.nestable > .children > .nestable {
   padding-right: calc(var(--base-gutter) * 1.5);
   padding-left: calc(var(--base-gutter) * 1.5);
   position: relative; }
-  .nestable .children:after {
-    position: absolute;
-    content: '';
+  .nestable > .children > .nestable:after {
     width: 2px;
     right: calc((var(--base-gutter) * .75) + 1px);
     top: -12px;
-    bottom: 31px;
-    background: var(--secondary-5); }
-  .nestable .children .list-row {
+    bottom: 31px; }
+  .nestable > .children > .nestable:not(:first-of-type) .list-row:after {
+    top: -100%; }
+  .nestable > .children > .nestable:last-of-type:after {
+    bottom: calc(100% - 31px); }
+  .nestable > .children > .nestable .list-row {
     position: relative; }
-    .nestable .children .list-row:before {
+    .nestable > .children > .nestable .list-row:before {
       height: 2px;
       width: calc(var(--base-gutter) * .75);
       top: 30px; }
-    .nestable .children .list-row:after {
+    .nestable > .children > .nestable .list-row:after {
       width: 2px;
       top: -12px;
       bottom: calc( 100% - 30px); }
