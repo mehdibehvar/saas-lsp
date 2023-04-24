@@ -980,7 +980,7 @@
     }
     &.grid{
         border: solid 1px var(--secondary-5) !important;
-        margin-bottom: 12px;
+        margin-bottom: calc(var(--base-gutter) * .75);
         border-radius: calc(var(--base-radius) / 2);
     }
 }

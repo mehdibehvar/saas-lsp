@@ -11291,7 +11291,7 @@ a.badge {
     padding: calc(var(--base-gutter) / 2 ) var(--base-gutter); }
   .list-row.grid {
     border: solid 1px var(--secondary-5) !important;
-    margin-bottom: 12px;
+    margin-bottom: calc(var(--base-gutter) * .75);
     border-radius: calc(var(--base-radius) / 2); }
 
 .list-row-simple {
@@ -12603,34 +12603,34 @@ table.fix-x, .table-responsive-all.fix-x {
     color: white;
     opacity: .75; }
 
-.nestable > .children > .nestable:after, .nestable .list-row:before, .nestable .list-row:after {
-  position: absolute;
-  content: '';
-  background: var(--secondary-5);
-  right: calc(var(--base-gutter) * .75 * -1); }
-.nestable > .children > .nestable {
+.nestable > .nestable {
   padding-right: calc(var(--base-gutter) * 1.5);
   padding-left: calc(var(--base-gutter) * 1.5);
   position: relative; }
-  .nestable > .children > .nestable:after {
+  .nestable > .nestable:after {
+    position: absolute;
+    content: '';
+    background: var(--secondary-5);
     width: 2px;
-    right: calc((var(--base-gutter) * .75) + 1px);
-    top: -12px;
-    bottom: 31px; }
-  .nestable > .children > .nestable:not(:first-of-type) .list-row:after {
-    top: -100%; }
-  .nestable > .children > .nestable:last-of-type:after {
-    bottom: calc(100% - 31px); }
-  .nestable > .children > .nestable .list-row {
+    right: calc(var(--base-gutter) * .75);
+    top: calc(var(--base-gutter) * .75 * -1);
+    bottom: 0; }
+  .nestable > .nestable:last-of-type:after {
+    bottom: calc(100% - 30px); }
+  .nestable > .nestable > .list-row {
     position: relative; }
-    .nestable > .children > .nestable .list-row:before {
+    .nestable > .nestable > .list-row:before {
+      position: absolute;
+      content: '';
+      background: var(--secondary-5);
       height: 2px;
       width: calc(var(--base-gutter) * .75);
-      top: 30px; }
-    .nestable > .children > .nestable .list-row:after {
-      width: 2px;
-      top: -12px;
-      bottom: calc( 100% - 30px); }
+      top: 30px;
+      right: calc(var(--base-gutter) * .75 * -1); }
+    .nestable > .nestable > .list-row:first-of-type:after {
+      top: 0; }
+.nestable > .nestable:not(.active) {
+  display: none; }
 
 .t-title, .t-subtitle, .t-text {
   display: -webkit-inline-flex;
