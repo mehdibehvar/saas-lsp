@@ -12616,7 +12616,7 @@ table.fix-x, .table-responsive-all.fix-x {
     top: calc(var(--base-gutter) * .75 * -1);
     bottom: 0; }
   .nestable > .nestable:last-of-type:after {
-    bottom: calc(100% - 30px); }
+    bottom: calc(100% - (var(--base-gutter) * 2.25) + 3px); }
   .nestable > .nestable > .list-row {
     position: relative; }
     .nestable > .nestable > .list-row:before {

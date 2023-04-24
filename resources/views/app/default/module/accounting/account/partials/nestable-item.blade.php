@@ -47,7 +47,9 @@
 
     @if($account->children->count() > 0)
         @foreach($account->children as $child)
-            @relativeInclude('nestable-item', ['account' => $child])
+            @for($i=0;$i<=rand(1,4);$i++)
+                @relativeInclude('nestable-item', ['account' => $child])
+                @endfor
         @endforeach
     @endif
 
