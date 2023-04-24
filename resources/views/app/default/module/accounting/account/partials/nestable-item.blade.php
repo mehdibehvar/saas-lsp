@@ -49,6 +49,8 @@
         @foreach($account->children as $child)
             <div class="children d-none">
                 @relativeInclude('nestable-item', ['account' => $child])
+                @relativeInclude('nestable-item', ['account' => $child])
+                @relativeInclude('nestable-item', ['account' => $child])
             </div>
         @endforeach
     @endif
