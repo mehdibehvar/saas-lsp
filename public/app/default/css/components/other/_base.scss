@@ -291,7 +291,7 @@ $pink: #f65c8a;
         &:after{
             position: absolute;
             content: '';
-            background: var(--secondary-5);
+            background: var(--primary-10);
             width: 2px;
             right: calc(var(--base-gutter) * .75);
             top: calc(var(--base-gutter) * .75 * -1);
@@ -307,7 +307,7 @@ $pink: #f65c8a;
             &:before{
                 position: absolute;
                 content: '';
-                background: var(--secondary-5);
+                background: var(--primary-10);
                 height: 2px;
                 width: calc(var(--base-gutter) * .75);
                 top: 30px;
@@ -323,5 +323,18 @@ $pink: #f65c8a;
     }
     > .nestable:not(.active){
         display: none;
+    }
+    &.active-nestable{
+        .list-row {
+            background: var(--list-row-bg-hover-active);
+            border-color: var(--primary-20) !important;;
+        }
+        .badge-message{
+            background: var(--primary-85);
+        }
+        .separator{
+            border-left-color: var(--primary-30);
+            color: var(--primary-70);
+        }
     }
 }
