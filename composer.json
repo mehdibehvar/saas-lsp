@@ -15,6 +15,7 @@
         "hekmatinasser/verta": "^8.1",
         "imanghafoori/composer-json": "^1.0",
         "james-heinrich/getid3": "^1.9",
+        "kavenegar/php": "*",
         "laravel-notification-channels/telegram": "3.*",
         "laravel/framework": "^9.19",
         "laravel/sanctum": "^3.2",
