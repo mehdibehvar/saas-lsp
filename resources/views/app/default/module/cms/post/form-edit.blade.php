@@ -24,7 +24,7 @@
                             <select name="status">
                                 @foreach(\App\Modules\CMS\Enums\PostStatus::cases() as $postStatus)
                                     <option value="{{ $postStatus->value }}"
-                                            @if($postStatus->value == $post->status) selected="selected" @endif>{{ $postStatus->toPersian() }}</option>
+                                            @if($postStatus->value == $post->status->value) selected="selected" @endif>{{ $postStatus->toPersian() }}</option>
                                 @endforeach
                             </select>
                         </div>
