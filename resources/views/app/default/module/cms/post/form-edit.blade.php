@@ -16,7 +16,7 @@
                     </div>
                 </div>
                 <section>
-                    <div class="header padding-bottom flex-wrap">
+                    <div class="header padding-bottom flex-wrap position-relative">
                     <span class="title w-100 w-sm-fit">
                         <i class="icon si-edit-3"></i>
                         ویرایش محتوا</span>
@@ -50,9 +50,10 @@
                                 </div>
                             </div>
                             <div class="col-12 mt-4">
-                                {{--                            <div class="editor" name="content" style="min-height: 650px"></div>--}}
-                                <textarea name="content" id="" cols="30" rows="10"
-                                          style="min-height: 650px">{{ $post->content }}</textarea>
+                                <textarea name="content" class="editor" cols="30" rows="10"
+                                          style="min-height: 650px">
+                                    {{ $post->content }}
+                                </textarea>
                             </div>
                         </div>
                     </div>
@@ -138,7 +139,7 @@
                     <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
                           onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                 </div>
-                <div class="content collapse-content">
+                <div class="content collapse-content pb-0">
                     <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form">
                         @csrf
                         <input type="hidden" name="id" value="{{ $post->id }}">
@@ -152,10 +153,12 @@
                                 </label>
                             @endforeach
                         </div>
-                        <button class="btn-primary sm me-auto">
-                            <i class="si-diskette d-none d-sm-inline-flex"></i>
-                            ذخیره
-                        </button>
+                        <div class="padding">
+                            <button class="btn-primary sm w-100">
+                                <i class="si-diskette d-none d-sm-inline-flex"></i>
+                                ذخیره
+                            </button>
+                        </div>
                     </form>
                 </div>
             </section>
@@ -175,7 +178,7 @@
                         <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
                               onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                     </div>
-                    <div class="content collapse-content">
+                    <div class="content collapse-content pb-0">
                         <div action="" class="padding-x mb-2 mb-sm-4">
                             <div class="input-group sm">
                                 <input class="sm" type="text" placeholder="جستجو...">
@@ -188,10 +191,12 @@
                                 'allCategories' => $categories
                             ])
                         </div>
-                        <button class="btn-primary sm me-auto">
-                            <i class="si-diskette d-none d-sm-inline-flex"></i>
-                            ذخیره
-                        </button>
+                        <div class="padding">
+                            <button class="btn-primary sm w-100">
+                                <i class="si-diskette d-none d-sm-inline-flex"></i>
+                                ذخیره
+                            </button>
+                        </div>
                     </div>
                 </section>
                 <section class="collapse mt-3 @if($post->terms->where('type','tag')->count() != 0) collapsed @endif">
@@ -207,7 +212,7 @@
                         <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
                               onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                     </div>
-                    <div class="content collapse-content padding-x padding-bottom">
+                    <div class="content collapse-content padding-x pb-0">
                         <div class="input-group">
                             <select name="tags" class="select-js-tag">
                                 @foreach($tags as $tag)
@@ -216,10 +221,12 @@
                                 @endforeach
                             </select>
                         </div>
-                        <button class="btn-primary sm me-auto mt-2">
-                            <i class="si-diskette d-none d-sm-inline-flex"></i>
-                            ذخیره
-                        </button>
+                        <div class="padding-y">
+                            <button class="btn-primary sm w-100">
+                                <i class="si-diskette d-none d-sm-inline-flex"></i>
+                                ذخیره
+                            </button>
+                        </div>
                     </div>
                 </section>
             </form>
@@ -229,13 +236,13 @@
                     <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
                           onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                 </div>
-                <div class="content collapse-content padding-x padding-bottom">
+                <div class="content collapse-content padding-x pb-0">
 
                     <form method="POST" action="{{ route('cms.post.partial.update', $post->id) }}" data-jsc="ajax-form"
                           data-after-success="refresh">
                         @csrf
                         <input type="hidden" name="id" value="{{ $post->id }}">
-                        <label class="btn sm w-100" for="file-thumbnail">
+                        <label class="btn sm w-100 position-relative" for="file-thumbnail">
                             <i class="si-image-download"></i>
                             قرار دادن به‌عنوان تصویر شاخص
                             <input type="file" name="thumbnail" id="file-thumbnail" class="d-none">
@@ -246,7 +253,10 @@
                         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                         <img class="mt-3 radius-3" width="250"
                              src="{{ \Illuminate\Support\Facades\Storage::url($post->thumbnail) }}" alt="">
-                        <button type="submit" class="btn btn-primary mt-2">ارسال</button>
+
+                        <div class="padding-y">
+                            <button type="submit" class="btn-primary sm w-100">ارسال</button>
+                        </div>
 
                         {{--                        <span class="t-subtitle mt-4 ltr">--}}
                         {{--                        <i class="si-info fs-18"></i>--}}
@@ -266,7 +276,7 @@
 @section('footer')
     @include('AppScript::magic-suggest')
     @include('AppScript::date-picker')
-
+    @include('AppScript::ckeditor')
     <script>
         $('.select-js-tag').magicSuggest({
             placeholder: 'انتخاب کنید ...',

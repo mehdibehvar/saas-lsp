@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Product\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
+use App\Core\Term\Entities\Term;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Http\Request;
 
@@ -52,6 +53,24 @@ class ProductsFilter extends EntityFilter
         }
 
         $this->query->where('supertype', 'like', "%$supertype%");
+
+        return $this;
+    }
+
+    public function terms(?array $terms = []): self
+    {
+        if (empty($terms) or is_null($terms)) {
+            return $this;
+        }
+
+        $this->query->join('termmables', 'termmables.entity_id', '=', 'lms_products.id')
+            ->where('termmables.entity_type', '=', 'App\Modules\LMS\Product\Entities\Product')
+            ->where('term_type', '=', 'category')
+            ->whereIn('termmables.term_id', $terms);
+
+        /*$this->query->join('core_terms', 'core_terms.module', '=', 'lms')
+            ->select('*')
+            ->whereIn('core_terms.id', $terms);*/
 
         return $this;
     }

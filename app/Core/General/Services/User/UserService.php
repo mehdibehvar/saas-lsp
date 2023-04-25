@@ -14,7 +14,7 @@ class UserService
         if (!auth()->check() && !App::isProduction()) {
             return User::first();
         }
-        return current_user();
+        return Auth::guard($guard)->user();
     }
 
     public function userId($guard = null): int
@@ -22,15 +22,12 @@ class UserService
         if (!auth()->check() and !App::isProduction()) {
             return User::first()->id;
         }
-        return current_user()->id;
+        return Auth::guard($guard)->user()->id;
     }
 
     public function logout(): void
     {
-        current_user()?->tokens()->delete();
-        if (isset($_COOKIE['token'])) {
-            unset($_COOKIE['token']);
-        }
+        Auth::guard($guard)->logout();
     }
 
     public function loginUsingId(int $id, string $guard = null): Authenticatable|bool

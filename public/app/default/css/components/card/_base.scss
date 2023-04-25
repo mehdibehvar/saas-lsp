@@ -978,6 +978,11 @@
             padding: calc(var(--base-gutter) / 2 ) var(--base-gutter);
         }
     }
+    &.grid{
+        border: solid 1px var(--secondary-5) !important;
+        margin-bottom: calc(var(--base-gutter) * .75);
+        border-radius: calc(var(--base-radius) / 2);
+    }
 }
 
 .list-row-simple {
