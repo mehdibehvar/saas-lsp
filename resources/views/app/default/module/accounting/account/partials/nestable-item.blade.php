@@ -48,9 +48,6 @@
     @if($account->children->count() > 0)
         @foreach($account->children as $child)
             @relativeInclude('nestable-item', ['account' => $child])
-            @relativeInclude('nestable-item', ['account' => $child])
-            @relativeInclude('nestable-item', ['account' => $child])
-            @relativeInclude('nestable-item', ['account' => $child])
         @endforeach
     @endif
 
