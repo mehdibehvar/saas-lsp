@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Product\Database\Seeders;
 
 use App\Core\Platform\Entities\Setting;
+use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Entities\Product;
@@ -20,7 +21,7 @@ class ProductSeeder extends Seeder
     {
         $this->generatePhpExpertData();
         $this->generateJsExpertData();
-//        Product::factory()->count(3)->create();
+        $this->relateTermsToCreatedProducts();
     }
 
     private function generatePhpExpertData()
@@ -406,5 +407,25 @@ class ProductSeeder extends Seeder
                 }
             }
         }
+    }
+
+    private function relateTermsToCreatedProducts()
+    {
+        $products = Product::all();
+
+        $categories = Term::factory(3)->create([
+            'module' => 'lms',
+            'type' => 'category'
+        ]);
+
+        $tags = Term::factory(3)->create([
+            'module' => 'lms',
+            'type' => 'tag'
+        ]);
+
+        $products->each(function (Product $product) use ($categories, $tags) {
+            $product->terms()->attach($categories->take(1));
+            $product->terms()->attach($tags->take(1));
+        });
     }
 }
