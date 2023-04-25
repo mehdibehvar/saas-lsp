@@ -12610,7 +12610,7 @@ table.fix-x, .table-responsive-all.fix-x {
   .nestable > .nestable:after {
     position: absolute;
     content: '';
-    background: var(--secondary-5);
+    background: var(--primary-10);
     width: 2px;
     right: calc(var(--base-gutter) * .75);
     top: calc(var(--base-gutter) * .75 * -1);
@@ -12622,7 +12622,7 @@ table.fix-x, .table-responsive-all.fix-x {
     .nestable > .nestable > .list-row:before {
       position: absolute;
       content: '';
-      background: var(--secondary-5);
+      background: var(--primary-10);
       height: 2px;
       width: calc(var(--base-gutter) * .75);
       top: 30px;
@@ -12631,6 +12631,14 @@ table.fix-x, .table-responsive-all.fix-x {
       top: 0; }
 .nestable > .nestable:not(.active) {
   display: none; }
+.nestable.active-nestable .list-row {
+  background: var(--list-row-bg-hover-active);
+  border-color: var(--primary-20) !important; }
+.nestable.active-nestable .badge-message {
+  background: var(--primary-85); }
+.nestable.active-nestable .separator {
+  border-left-color: var(--primary-30);
+  color: var(--primary-70); }
 
 .t-title, .t-subtitle, .t-text {
   display: -webkit-inline-flex;

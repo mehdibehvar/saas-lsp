@@ -1,7 +1,8 @@
 @php($row = $record->row_order ?? 1)
 <tr class="record">
     <td>
-        <input type="number" class="row_id sm" name="records[{{ $row }}][row_order]" value="{{ $row }}">
+        {{ $row }}
+        <input type="hidden" class="row_id" name="records[{{ $row }}][row_order]" value="{{ $row }}">
     </td>
     <td>
         <select name="records[{{ $row }}][account_id]" id="account_id{{ $row }}"

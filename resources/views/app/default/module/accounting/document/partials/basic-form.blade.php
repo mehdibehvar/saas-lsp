@@ -64,10 +64,10 @@
                 </div>
                 <div class="col-12">
                     <div class="table-responsive-all fix-x">
-                        <table class="records item-padding hover-focus">
+                        <table class="records item-padding">
                             <thead>
                             <tr>
-                                <th style="min-width: 110px">ردیف</th>
+                                <th style="min-width: 50px">ردیف</th>
                                 <th style="min-width: 160px">حساب</th>
                                 <th style="min-width: 160px">مرتبط با</th>
                                 <th style="min-width: 300px">شرح</th>
@@ -85,21 +85,18 @@
                                 @relativeInclude('record-form', ['record' => null])
                             @endif
                             <tr class="footer">
-                                <td>
+                                <th colspan="4">
                                     مجموع
                                     <span class="record-count">{{ isset($accountingDocument) && $accountingDocument->records->count() ?? 1 }}</span>
-                                </td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td id="sum_debtor">
+                                    <span id="balance" class="me-4">
+                                        (اختلاف‌ : <span>{{ isset($accountingDocument) ? number_format($accountingDocument->balanceAmount()) : 0 }}</span>)
+                                    </span>
+                                </th>
+                                <td id="sum_debtor" class="text-danger ltr">
                                     {{ isset($accountingDocument) ? number_format($accountingDocument->sumDebtorAmountRecords()) : 0 }}
                                 </td>
-                                <td id="sum_creditor">
+                                <td id="sum_creditor" class="text-success ltr">
                                     {{ isset($accountingDocument) ? number_format($accountingDocument->sumCreditorAmountRecords()) : 0 }}
-                                </td>
-                                <td id="balance">
-                                    اختلاف‌ : <span>{{ isset($accountingDocument) ? number_format($accountingDocument->balanceAmount()) : 0 }}</span>
                                 </td>
                             </tr>
                             </tbody>
