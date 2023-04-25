@@ -21,6 +21,16 @@ enum MetaType: string
         };
     }
 
+    public function keys()
+    {
+        return match ($this) {
+            self::Richedit, self::Html => ['content'],
+            self::Image => ['classes', 'image', 'alt'],
+            self::Video => ['classes', 'width', 'height', 'video', 'type'],
+            self::Json => [],
+        };
+    }
+
     public function isHtml()
     {
         return $this == self::Html;

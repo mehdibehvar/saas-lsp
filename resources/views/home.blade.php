@@ -30,27 +30,22 @@ $metadata = PageMeta::query()
             left: 10px;
             cursor: pointer;
             background: #aaa;
-            padding: 0 5px;
             border-radius: 4px;
             z-index: 999;
-            width: auto;
-            height: auto;
-        }
-
-        #editor {
-            position: fixed;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            height: 100%;
-            width: 350px;
-            background: #fff;
-            z-index: 999999;
-            -webkit-box-shadow: 0 19px 38px 0 rgba(0, 19, 118, .07);
-            -o-box-shadow: 0 19px 38px 0 rgba(0, 19, 118, .07);
-            -moz-box-shadow: 0 19px 38px 0 rgba(0, 19, 118, .07);
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            font-size: 18px;
+            font-weight: bold;
         }
     </style>
+
+    <meta name="_token" content="{{ csrf_token() }}">
+    <meta name="updateFormUrl" content="{{ route('marketing.pageMeta.updateForm') }}">
+    <meta name="route_name" content="{{ Route::current()->getName() }}">
+    <meta name="entity_id" content="">
+    <meta name="entity_type" content="">
+
 </head>
 <body>
 <section class="pt-5" id="portfolios">
@@ -59,14 +54,16 @@ $metadata = PageMeta::query()
             <div class="col-md-4 col-sm-6 col-12 mb-3">
                 <div class="card h-100 border-0 justify-content-center d-flex">
                     <img data-e="image:top_image" class="{{ $metadata['top_image']->classes ?? 'card-img-top' }}"
-                         src="{{ $metadata['top_image']->url ?? app_asset_url('img/logo.svg') }}" alt="{{ $metadata['top_image']->alt ?? 'Card image cap' }}">
+                         src="{{ isset($metadata['top_image']->image) ? \Illuminate\Support\Facades\Storage::url($metadata['top_image']->image) : app_asset_url('img/logo.svg') }}"
+                         alt="{{ $metadata['top_image']->alt ?? 'Card image cap' }}">
                 </div>
             </div>
             <div class="col-md-4 col-sm-6 col-12 mb-3">
-                <div class="card h-100">
-                    <video data-e="video:top_video" class="{{ $metadata['top_video']->classes ?? '' }}" width="{{ $metadata['top_video']->width ?? '100%' }}"
-                           height="{{ $metadata['top_video']->height ?? '100%' }}" controls>
-                        <source src="{{ $metadata['top_video']->src ?? front_asset_url('chaii.mp4') }}"
+                <div class="card h-100 w-100">
+                    <video data-e="video:top_video" controls class="{{ $metadata['top_video']->classes ?? '' }}"
+                           width="{{ $metadata['top_video']->width ?? '100%' }}"
+                           height="{{ $metadata['top_video']->height ?? '100%' }}">
+                        <source src="{{ isset($metadata['top_video']->video) ? \Illuminate\Support\Facades\Storage::url($metadata['top_video']->video) : front_asset_url('chaii.mp4') }}"
                                 type="{{ $metadata['top_video']->type ?? 'video/mp4' }}">
                         Your browser does not support the video tag.
                     </video>
@@ -79,8 +76,8 @@ $metadata = PageMeta::query()
 <section class="article">
     <div class="container">
         <div data-e="html:content">
-            @isset($metadata['main_content']->content)
-                {!! $metadata['main_content']->content !!}
+            @isset($metadata['content']->content)
+                {!! $metadata['content']->content !!}
             @else
                 <div class="content">
                     <p>همانطور که در دنیای واقعی انگلیسی به زبان بین المللی و مشترک میان افراد مختلف تبدیل شده است، در جهان فناوری و کامپیوتر هم <strong>برنامه
@@ -125,18 +122,52 @@ $metadata = PageMeta::query()
     </div>
 </section>
 
-<section id="editor">
-    <div class="text-center mt-4">
-        <h4>ویرایشگر صفحه</h4>
-    </div>
-</section>
-@include('AppScript::jquery')
-<script>
-    const $ = window.jQuery || window.$
+<div class="modal" id="modal-editor">
 
+</div>
+
+@include('AppScript::jquery')
+@include('AppScript::ckeditor')
+@include('AppScript::jss')
+<script>
     $(document).ready(function () {
-        $('[data-e]').after('<div class="data-e btn sm">Edit</div>').parent().css({position: 'relative'});
-    })
+        $('[data-e]').each(function (index, elm) {
+            let _elm = $(elm),
+                data = _elm.data('e'),
+                type = data.split(':')[0],
+                key = data.split(':')[1];
+
+            _elm.after('<div class="data-e btn si-edit-r" data-meta_type="' + type + '" data-key="' + key + '"></div>');
+            _elm.parent().css({position: 'relative'})
+        })
+    });
+
+    $(document).on('click', '.data-e', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        let _this = $(this),
+            modal = $('#modal-editor'),
+            data = _this.data();
+        data._token = Utils.getCsrfToken();
+        data.route_name = $('meta[name=route_name]').attr('content');
+        data.entity_type = $('meta[name=entity_type]').attr('content');
+        data.entity_id = $('meta[name=entity_id]').attr('content');
+
+        $.ajax({
+            url: $('meta[name=updateFormUrl]').attr('content'),
+            data: _this.data(),
+            method: 'POST',
+            success: function (response) {
+                $('#modal-editor').html(response.data.html);
+                Utils.closeAllModals();
+                modal.fadeIn(200).css('display', 'flex');
+            },
+            error: function (response) {
+                alert(response.responseJSON.message);
+            }
+        })
+    });
 </script>
 </body>
 </html>

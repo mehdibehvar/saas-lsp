@@ -24,7 +24,7 @@ return new class extends Migration{
                 ->on('users')
                 ->references('id')
                 ->onDelete('no action');
-            $table->unsignedBigInteger('updated_by');
+            $table->unsignedBigInteger('updated_by')->nullable();
             $table->foreign('updated_by')
                 ->on('users')
                 ->references('id')

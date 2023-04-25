@@ -6,6 +6,9 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('marketing/page-meta')
     ->name('marketing.pageMeta.')
     ->group(function () {
+        Route::post('updateForm', [PageMetaController::class, 'updateForm'])
+            ->name('updateForm');
+
         Route::post('add', [PageMetaController::class, 'createOrUpdate'])
             ->name('store');
 
