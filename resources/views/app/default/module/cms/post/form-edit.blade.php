@@ -239,7 +239,7 @@
                 <div class="content collapse-content padding-x pb-0">
 
                     <form method="POST" action="{{ route('cms.post.partial.update', $post->id) }}" data-jsc="ajax-form"
-                          data-after-success="refresh">
+                          data-after-success="replace" data-target="#thumbnail-container">
                         @csrf
                         <input type="hidden" name="id" value="{{ $post->id }}">
                         <label class="btn sm w-100 position-relative" for="file-thumbnail">
@@ -251,8 +251,10 @@
                         <input type="hidden" name="backurl" value="">
 
                         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-                        <img class="mt-3 radius-3" width="250"
-                             src="{{ \Illuminate\Support\Facades\Storage::url($post->thumbnail) }}" alt="">
+                        <div id="thumbnail-container">
+                            <img class="mt-3 radius-3" width="250"
+                                 src="{{ \Illuminate\Support\Facades\Storage::url($post->thumbnail) }}" alt="">
+                        </div>
 
                         <div class="padding-y">
                             <button type="submit" class="btn-primary sm w-100">ارسال</button>
