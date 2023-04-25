@@ -28,6 +28,9 @@
   &.primary{
     border-bottom-color: var(--primary-30);
   }
+  &.secondary{
+    border-bottom-color: var(--secondary-30);
+  }
   &.mt-xl{
     margin-top: calc(var(--base-gutter) * 8);
   }

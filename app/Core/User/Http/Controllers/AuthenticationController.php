@@ -61,7 +61,7 @@ class AuthenticationController extends Controller
             Auth::logout();
         }
 
-        return JsonResponse::json('', 200, []);
+        return JsonResponse::success('');
     }
 
     public function verifyForm(Request $request)

@@ -186,24 +186,26 @@ $pink: #f65c8a;
     }
 }
 .upload-progress {
-    width: 100%;
     position: absolute;
-    height: 46px;
+    inset: 0;
     background-color: #fff;
     .progress-percent {
         position: absolute;
-        width: 100%;
-        height: 46px;
-        text-align: center;
-        line-height: 46px;
+        inset: 0;
         z-index: 9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: 700;
     }
     .progress {
         position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 46px;
+        inset: 0;
+        border-radius: 0;
+        height: 100%;
+        > * {
+            border-radius: 0;
+        }
     }
 }
 [data-jsc=gallery] {
@@ -278,6 +280,61 @@ $pink: #f65c8a;
                 color: white;
                 opacity: .75;
             }
+        }
+    }
+}
+.nestable{
+    > .nestable {
+        padding-right: calc(var(--base-gutter) * 1.5);
+        padding-left: calc(var(--base-gutter) * 1.5);
+        position: relative;
+        &:after{
+            position: absolute;
+            content: '';
+            background: var(--primary-10);
+            width: 2px;
+            right: calc(var(--base-gutter) * .75);
+            top: calc(var(--base-gutter) * .75 * -1);
+            bottom: 0;
+        }
+        &:last-of-type{
+            &:after{
+                bottom: calc(100% - (var(--base-gutter) * 2.25) + 3px);
+            }
+        }
+        > .list-row {
+            position: relative;
+            &:before{
+                position: absolute;
+                content: '';
+                background: var(--primary-10);
+                height: 2px;
+                width: calc(var(--base-gutter) * .75);
+                top: 30px;
+                right: calc(var(--base-gutter) * .75 * -1)
+            }
+            &:first-of-type{
+                &:after{
+                    top: 0;
+                }
+            }
+        }
+
+    }
+    > .nestable:not(.active){
+        display: none;
+    }
+    &.active-nestable{
+        .list-row {
+            background: var(--list-row-bg-hover-active);
+            border-color: var(--primary-20) !important;;
+        }
+        .badge-message{
+            background: var(--primary-85);
+        }
+        .separator{
+            border-left-color: var(--primary-30);
+            color: var(--primary-70);
         }
     }
 }

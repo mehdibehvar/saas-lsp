@@ -198,17 +198,17 @@
     }
     @each $color-name, $code in $light-colors {
         &-light-#{$color-name} {
-            --#{$color-name}-btn-light-bg: var(--#{$color-name});
-            --#{$color-name}-btn-light-bg-hover: var(--#{$color-name}-20);
-            --#{$color-name}-btn-light-bg-focus: var(--#{$color-name}-30);
+            --#{$color-name}-btn-light-bg: var(--#{$color-name}-5);
+            --#{$color-name}-btn-light-bg-hover: var(--#{$color-name}-10);
+            --#{$color-name}-btn-light-bg-focus: var(--#{$color-name}-20);
             --#{$color-name}-btn-light-color: var(--secondary);
             --#{$color-name}-btn-light-color-hover: var(--secondary);
             --#{$color-name}-btn-light-color-focus: var(--secondary);
-            --#{$color-name}-btn-light-border: var(--#{$color-name});
-            --#{$color-name}-btn-light-border-hover: var(--#{$color-name}-30);
-            --#{$color-name}-btn-light-border-focus: var(--#{$color-name}-30);
+            --#{$color-name}-btn-light-border: var(--#{$color-name}-5);
+            --#{$color-name}-btn-light-border-hover: var(--#{$color-name}-10);
+            --#{$color-name}-btn-light-border-focus: var(--#{$color-name}-20);
 
-            --btn-bg: var(--#{$color-name}-btn-light-bg);
+            --btn-bg: var(--#{$color-name}-btn-light-bg) !important;
             --btn-bg-hover: var(--#{$color-name}-btn-light-bg-hover);
             --btn-bg-focus: var(--#{$color-name}-btn-light-bg-focus);
             --btn-color: var(--#{$color-name}-btn-light-color);

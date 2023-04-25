@@ -10574,16 +10574,16 @@ a.badge {
   --btn-border-hover: var(--white-btn-outline-border-hover);
   --btn-border-focus: var(--white-btn-outline-border-focus); }
 .btn-light-primary {
-  --primary-btn-light-bg: var(--primary);
-  --primary-btn-light-bg-hover: var(--primary-20);
-  --primary-btn-light-bg-focus: var(--primary-30);
+  --primary-btn-light-bg: var(--primary-5);
+  --primary-btn-light-bg-hover: var(--primary-10);
+  --primary-btn-light-bg-focus: var(--primary-20);
   --primary-btn-light-color: var(--secondary);
   --primary-btn-light-color-hover: var(--secondary);
   --primary-btn-light-color-focus: var(--secondary);
-  --primary-btn-light-border: var(--primary);
-  --primary-btn-light-border-hover: var(--primary-30);
-  --primary-btn-light-border-focus: var(--primary-30);
-  --btn-bg: var(--primary-btn-light-bg);
+  --primary-btn-light-border: var(--primary-5);
+  --primary-btn-light-border-hover: var(--primary-10);
+  --primary-btn-light-border-focus: var(--primary-20);
+  --btn-bg: var(--primary-btn-light-bg) !important;
   --btn-bg-hover: var(--primary-btn-light-bg-hover);
   --btn-bg-focus: var(--primary-btn-light-bg-focus);
   --btn-color: var(--primary-btn-light-color);
@@ -10592,6 +10592,25 @@ a.badge {
   --btn-border: var(--primary-btn-light-border);
   --btn-border-hover: var(--primary-btn-light-border-hover);
   --btn-border-focus: var(--primary-btn-light-border-focus); }
+.btn-light-secondary {
+  --secondary-btn-light-bg: var(--secondary-5);
+  --secondary-btn-light-bg-hover: var(--secondary-10);
+  --secondary-btn-light-bg-focus: var(--secondary-20);
+  --secondary-btn-light-color: var(--secondary);
+  --secondary-btn-light-color-hover: var(--secondary);
+  --secondary-btn-light-color-focus: var(--secondary);
+  --secondary-btn-light-border: var(--secondary-5);
+  --secondary-btn-light-border-hover: var(--secondary-10);
+  --secondary-btn-light-border-focus: var(--secondary-20);
+  --btn-bg: var(--secondary-btn-light-bg) !important;
+  --btn-bg-hover: var(--secondary-btn-light-bg-hover);
+  --btn-bg-focus: var(--secondary-btn-light-bg-focus);
+  --btn-color: var(--secondary-btn-light-color);
+  --btn-color-hover: var(--secondary-btn-light-color-hover);
+  --btn-color-focus: var(--secondary-btn-light-color-focus);
+  --btn-border: var(--secondary-btn-light-border);
+  --btn-border-hover: var(--secondary-btn-light-border-hover);
+  --btn-border-focus: var(--secondary-btn-light-border-focus); }
 
 .card, .card > * {
   display: -webkit-flex;
@@ -11270,6 +11289,10 @@ a.badge {
       border-bottom: solid 1px var(--secondary-10); }
   .list-row.sm > .content {
     padding: calc(var(--base-gutter) / 2 ) var(--base-gutter); }
+  .list-row.grid {
+    border: solid 1px var(--secondary-5) !important;
+    margin-bottom: calc(var(--base-gutter) * .75);
+    border-radius: calc(var(--base-radius) / 2); }
 
 .list-row-simple {
   background: var(--list-row-simple-bg);
@@ -12055,9 +12078,9 @@ table {
   table.header-nowrap-fix thead > * > * {
     white-space: inherit !important;
     line-height: 28px; }
-  table.hover-focus tbody:hover > * {
+  table.hover-focus tbody:hover > *:not(.footer) {
     opacity: .2; }
-    table.hover-focus tbody:hover > *:hover {
+    table.hover-focus tbody:hover > *:not(.footer):hover {
       opacity: 1; }
 
 .table-responsive-all {
@@ -12070,6 +12093,11 @@ table {
     display: none; }
   .table-responsive-all table td, .table-responsive-all table th {
     white-space: nowrap; }
+
+table.fix-x, .table-responsive-all.fix-x {
+  margin-right: -24px;
+  margin-left: -24px;
+  width: calc(100% + 48px); }
 
 .pagination {
   width: 100%;
@@ -12181,6 +12209,8 @@ table {
     padding: 0; }
   .line-separator.primary {
     border-bottom-color: var(--primary-30); }
+  .line-separator.secondary {
+    border-bottom-color: var(--secondary-30); }
   .line-separator.mt-xl {
     margin-top: calc(var(--base-gutter) * 8); }
   .line-separator.mt-sm {
@@ -12494,23 +12524,24 @@ table {
     color: var(--secondary-50); }
 
 .upload-progress {
-  width: 100%;
   position: absolute;
-  height: 46px;
+  inset: 0;
   background-color: #fff; }
   .upload-progress .progress-percent {
     position: absolute;
-    width: 100%;
-    height: 46px;
-    text-align: center;
-    line-height: 46px;
-    z-index: 9; }
+    inset: 0;
+    z-index: 9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700; }
   .upload-progress .progress {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 46px; }
+    inset: 0;
+    border-radius: 0;
+    height: 100%; }
+    .upload-progress .progress > * {
+      border-radius: 0; }
 
 [data-jsc=gallery] .screen.spinner-center {
   background-color: rgba(0, 0, 0, 0.75); }
@@ -12571,6 +12602,43 @@ table {
     right: calc( 50% - 14px);
     color: white;
     opacity: .75; }
+
+.nestable > .nestable {
+  padding-right: calc(var(--base-gutter) * 1.5);
+  padding-left: calc(var(--base-gutter) * 1.5);
+  position: relative; }
+  .nestable > .nestable:after {
+    position: absolute;
+    content: '';
+    background: var(--primary-10);
+    width: 2px;
+    right: calc(var(--base-gutter) * .75);
+    top: calc(var(--base-gutter) * .75 * -1);
+    bottom: 0; }
+  .nestable > .nestable:last-of-type:after {
+    bottom: calc(100% - (var(--base-gutter) * 2.25) + 3px); }
+  .nestable > .nestable > .list-row {
+    position: relative; }
+    .nestable > .nestable > .list-row:before {
+      position: absolute;
+      content: '';
+      background: var(--primary-10);
+      height: 2px;
+      width: calc(var(--base-gutter) * .75);
+      top: 30px;
+      right: calc(var(--base-gutter) * .75 * -1); }
+    .nestable > .nestable > .list-row:first-of-type:after {
+      top: 0; }
+.nestable > .nestable:not(.active) {
+  display: none; }
+.nestable.active-nestable .list-row {
+  background: var(--list-row-bg-hover-active);
+  border-color: var(--primary-20) !important; }
+.nestable.active-nestable .badge-message {
+  background: var(--primary-85); }
+.nestable.active-nestable .separator {
+  border-left-color: var(--primary-30);
+  color: var(--primary-70); }
 
 .t-title, .t-subtitle, .t-text {
   display: -webkit-inline-flex;
