@@ -6,6 +6,7 @@ use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
 use App\Core\Platform\Entities\Setting;
+use App\Core\Term\Entities\Term;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
@@ -351,13 +352,13 @@ class ProductController extends Controller
 
     public function param(Request $request)
     {
-        $products = (new ProductsFilter())
-            ->with($request->get('with') ?? [])
-            ->queryParams($request->except(['with', 'per_page', 'page', 'categories']) ?? [])
-            ->terms($request->get('categories'))
-            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
+         $products = (new ProductsFilter())
+             ->with($request->get('with') ?? [])
+             ->queryParams($request->except(['with', 'per_page', 'page', 'categories']) ?? [])
+             ->terms($request->get('categories'))
+             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
 
-        return JsonResponse::success('', ($products?->toArray() ?? []));
+         return JsonResponse::success('', ($products?->toArray() ?? []));
     }
 
     private function updateProduct(Request $request, UpdateProductDTO $productInfo)
