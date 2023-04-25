@@ -14,7 +14,7 @@ class MarketingServiceProvider extends ServiceProvider
     {
         $this->registerConfig();
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
-        $this->loadMigrationsFrom(module_path($this->moduleName, 'PageMeta/Database/Migrations'));
+        $this->loadMigrationsFrom(module_path($this->moduleName, 'PageEditor/Database/Migrations'));
     }
 
     public function register()
