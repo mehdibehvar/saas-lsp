@@ -21,6 +21,7 @@ use App\Modules\CMS\Http\Filters\PostFilter;
 use App\Modules\CMS\Validators\CreatePostValidator;
 use App\Modules\CMS\Validators\UpdatePostValidator;
 use App\Modules\CMS\Validators\PartialUpdatePostValidator;
+use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response;
 
 class PostController extends Controller
@@ -170,6 +171,8 @@ class PostController extends Controller
         if ($request->has('thumbnail')) {
             $thumbnail = json_decode($request->get('thumbnail'), true);
             $attachmentThumbnail = Attachment::createOrUpdate($thumbnail, $post->title);
+            $thumbnailFullUrl = Storage::url($attachmentThumbnail->url);
+            $returnHtml = ['html' => "<img class='mt-3 radius-3' width='250' src='$thumbnailFullUrl'>"];
         }
         $post->update(
             array_merge(
@@ -184,7 +187,7 @@ class PostController extends Controller
             $post->terms()->sync($this->terms);
         }
         // TODO featured image
-        return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED);
+        return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED, $returnHtml);
     }
 
 
