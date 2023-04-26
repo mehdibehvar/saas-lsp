@@ -53,7 +53,7 @@ class UpdateProductDTO
         $updateProduct->interviewerIds = $data['interviewer_ids'] ?? [];
         $updateProduct->giftProducts = $data['gift_products'] ?? [];
         $updateProduct->estimatedTime = $data['estimated_time'] ?? 0;
-        $updateProduct->teachers = $data['teachers'];
+        $updateProduct->teachers = $data['teachers'] ?? [];
         $updateProduct->demoItems = $data['demo_items'] ?? 0;
         $updateProduct->bannerFile = $data['banner_file'] ?? '';
         $updateProduct->catalogueFile = $data['catalogue_file'] ?? '';

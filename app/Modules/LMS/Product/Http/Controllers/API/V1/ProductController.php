@@ -292,7 +292,7 @@ class ProductController extends Controller
     {
         $addProductValidator = UpdateOrCreateProductValidator::fromRequest($request->all());
         if ($addProductValidator->hasErrors() or $addProductValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity('', $addProductValidator->errors());
+            return JsonResponse::unprocessableEntity($addProductValidator->errors()[0]);
         }
 
         $productInfo = $addProductValidator->asDTO();
@@ -352,14 +352,18 @@ class ProductController extends Controller
 
     public function param(Request $request)
     {
-         $products = (new ProductsFilter())
-             ->with($request->get('with') ?? [])
-             ->queryParams($request->except(['with', 'per_page', 'page', 'categories', 'order-by']) ?? [])
-             ->terms($request->get('categories'))
-             ->orderBy($request->get('order-by'), $request->get('dir') ?? 'asc')
-             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
+        $products = (new ProductsFilter())
+            ->with($request->get('with') ?? [])
+            ->queryParams($request->except(['with', 'per_page', 'page', 'categories', 'order-by']) ?? [])
+            ->terms($request->get('categories'));
 
-         return JsonResponse::success('', ($products?->toArray() ?? []));
+        if ($request->has('order-by')) {
+            $products = $products->orderBy($request->get('order-by'), $request->get('dir') ?? 'asc');
+        }
+
+        $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
+
+        return JsonResponse::success('', ($products?->toArray() ?? []));
     }
 
     private function updateProduct(Request $request, UpdateProductDTO $productInfo)
