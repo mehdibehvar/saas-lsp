@@ -292,7 +292,7 @@ class ProductController extends Controller
     {
         $addProductValidator = UpdateOrCreateProductValidator::fromRequest($request->all());
         if ($addProductValidator->hasErrors() or $addProductValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity('', $addProductValidator->errors());
+            return JsonResponse::unprocessableEntity($addProductValidator->errors()[0]);
         }
 
         $productInfo = $addProductValidator->asDTO();
