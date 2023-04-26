@@ -354,8 +354,9 @@ class ProductController extends Controller
     {
          $products = (new ProductsFilter())
              ->with($request->get('with') ?? [])
-             ->queryParams($request->except(['with', 'per_page', 'page', 'categories']) ?? [])
+             ->queryParams($request->except(['with', 'per_page', 'page', 'categories', 'order-by']) ?? [])
              ->terms($request->get('categories'))
+             ->orderBy($request->get('order-by'), $request->get('dir') ?? 'asc')
              ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
 
          return JsonResponse::success('', ($products?->toArray() ?? []));
