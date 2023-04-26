@@ -24,3 +24,6 @@
         </div>
     </div>
 </form>
+
+@include('AppScript::ckeditor')
+@include('AppScript::highlight')

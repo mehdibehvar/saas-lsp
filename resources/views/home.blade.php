@@ -222,10 +222,6 @@ $inEditMode = request('mode') == 'edit';
 </div>
 
 @include('AppScript::jquery')
-@if($inEditMode)
-{{--    @include('AppScript::ckeditor')--}}
-    @include('AppScript::highlight')
-@endif
 @include('AppScript::jss')
 @if($inEditMode)
     <script>
