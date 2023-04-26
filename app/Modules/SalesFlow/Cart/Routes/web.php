@@ -7,7 +7,7 @@ use App\Modules\SalesFlow\Cart\Http\Controllers\CouponController;
 use Illuminate\Support\Facades\Route;
 
 // Orders
-Route::prefix('app/salesflow/cart')
+Route::prefix('salesflow/cart')
     ->name('salesflow.cart.')
     ->group(function () {
         Route::get('list', [CartController::class, 'list'])
@@ -28,7 +28,7 @@ Route::prefix('app/salesflow/cart')
 
 
 // Coupon
-Route::prefix('app/salesflow/coupon')
+Route::prefix('salesflow/coupon')
     ->name('salesflow.coupon.')
     ->group(function () {
         Route::get('list', [CouponController::class, 'list'])

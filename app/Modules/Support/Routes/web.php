@@ -9,7 +9,7 @@ use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Http\Controllers\ReplyController;
 use App\Modules\Support\Http\Controllers\TopicController;
 
-Route::prefix('app/support/topic')
+Route::prefix('support/topic')
     ->name('support.topic.')
     ->group(function () {
         Route::get('list', [TopicController::class, 'list'])
@@ -45,7 +45,7 @@ Route::prefix('app/support/topic')
             ->name('like');
     });
 
-Route::prefix('app/support')
+Route::prefix('support')
     ->group(function () {
     Route::get('reports', [SupportReportController::class, 'screen'])
         ->name('support.reports');
@@ -68,7 +68,7 @@ Route::prefix('app/support')
 });
 
 // Replies routes
-Route::prefix('app/support/topic/{topic}')
+Route::prefix('support/topic/{topic}')
     ->name('support.topic.')
     ->group(function () {
         Route::post('reply', [ReplyController::class, 'reply'])
@@ -92,7 +92,7 @@ Route::prefix('app/support/topic/{topic}')
             ->name('reply.like');
     });
 
-Route::prefix('app/support/community')
+Route::prefix('support/community')
     ->name('support.community.')
     ->group(function () {
         Route::get('list', [CommunityController::class, 'list'])
