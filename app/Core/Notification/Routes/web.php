@@ -4,7 +4,7 @@ use App\Core\Notification\Entities\NotificationMessage;
 use App\Core\Notification\Http\Controllers\NotificationMessageController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('app/core/notification-templates')
+Route::prefix('core/notification-templates')
     ->name('core.notificationMessage.')
     ->group(function () {
         Route::get('list', [NotificationMessageController::class, 'list'])

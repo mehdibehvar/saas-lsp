@@ -10,7 +10,7 @@ use App\Core\Platform\Http\Controllers\SettingController;
 Route::get('app/core/setting/{module}', [SettingController::class, 'list'])
     ->name('core.setting');
 
-Route::prefix('app/platform/setting')
+Route::prefix('platform/setting')
     ->name('platform.setting.')
     ->group(function () {
         Route::get('manage', [SettingController::class, 'management'])
@@ -30,7 +30,7 @@ Route::prefix('app/platform/setting')
             ->name('flush');
     });
 
-Route::prefix('app/platform/theme')
+Route::prefix('platform/theme')
     ->name('platform.theme.')
     ->group(function () {
         Route::get('list', [ThemeController::class, 'list'])
@@ -60,7 +60,7 @@ Route::prefix('app/platform/theme')
             ->name('delete');
     });
 
-Route::prefix('app/platform/module')->name('platform.module.')->group(function () {
+Route::prefix('platform/module')->name('platform.module.')->group(function () {
     Route::get('management', [PlatformController::class, 'management'])
         ->name('management');
 
@@ -88,6 +88,6 @@ Route::prefix('app/platform/module')->name('platform.module.')->group(function (
         ->name('reset.factory');
 });
 
-Route::prefix('app/platform/monitoring')->name('platform.monitoring.')->group(function () {
+Route::prefix('platform/monitoring')->name('platform.monitoring.')->group(function () {
     Route::get('manage', [MonitoringController::class, 'management'])->name('management');
 });

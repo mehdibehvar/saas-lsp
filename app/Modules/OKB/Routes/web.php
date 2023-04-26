@@ -8,7 +8,7 @@ use App\Modules\OKB\Http\Controllers\OKBReplyController;
 use App\Modules\OKB\Http\Controllers\OKBTopicController;
 use App\Modules\OKB\Entities\OKBTopic;
 
-Route::prefix('app/okb/topic')
+Route::prefix('okb/topic')
     ->name('okb.topic.')
     ->group(function () {
         Route::get('list', [OKBTopicController::class, 'list'])
@@ -44,7 +44,7 @@ Route::prefix('app/okb/topic')
             ->name('like');
     });
 
-Route::prefix('app/okb')
+Route::prefix('okb')
     ->group(function () {
         Route::get('reports', [OKBReportController::class, 'screen'])
             ->name('okb.reports');
@@ -66,7 +66,7 @@ Route::prefix('app/okb')
     });
 
 // Replies routes
-Route::prefix('app/okb/topic/{topic}')
+Route::prefix('okb/topic/{topic}')
     ->name('okb.topic.')
     ->group(function () {
         Route::post('reply', [OKBReplyController::class, 'reply'])

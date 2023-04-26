@@ -6,7 +6,7 @@ use App\Core\Persona\Http\Controllers\PersonaController;
 use App\Core\Persona\Http\Controllers\UserQuestionController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('app/core/persona')
+Route::prefix('core/persona')
     ->name('core.persona.')
     ->group(function () {
         Route::get('list', [PersonaController::class, 'list'])
@@ -34,7 +34,7 @@ Route::prefix('app/core/persona')
             ->name('delete');
     });
 
-Route::prefix('app/core/question')
+Route::prefix('core/question')
     ->name('core.question.')
     ->group(function () {
     Route::get('list', [UserQuestionController::class, 'list'])
@@ -56,7 +56,7 @@ Route::prefix('app/core/question')
         ->name('delete');
 });
 
-Route::prefix('app/core/persona')
+Route::prefix('core/persona')
     ->name('core.persona.')
     ->group(function () {
     Route::get('quiz/{persona}', [PersonaController::class, 'showQuiz'])
