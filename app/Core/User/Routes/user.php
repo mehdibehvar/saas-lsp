@@ -4,7 +4,7 @@ use App\Core\User\Http\Controllers\AuthenticationController;
 use App\Core\User\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('app/core/user')->group(function () {
+Route::prefix('core/user')->group(function () {
     Route::get('list', [UserController::class, 'list'])->name('core.user.list');
     Route::post('create', [UserController::class, 'create'])->name('core.user.create');
     Route::get('login-as={user:id}', [UserController::class, 'loginAsAnotherUser'])->name('core.user.login-as');
@@ -14,7 +14,7 @@ Route::prefix('app/core/user')->group(function () {
 Route::get('login', [AuthenticationController::class, 'loginForm'])->name('auth.login.form')->middleware('guest');
 Route::get('verify', [AuthenticationController::class, 'verifyForm'])->name('auth.verify-form')->middleware('guest');
 
-Route::prefix('app/core/auth')->name('auth.')->group(function () {
+Route::prefix('core/auth')->name('auth.')->group(function () {
     Route::post('login', [AuthenticationController::class, 'login'])->name('login')->middleware('guest');
     Route::post('register', [AuthenticationController::class, 'register'])->name('register')->middleware('guest');
     Route::post('verify-otp', [AuthenticationController::class, 'verifyOTP'])->name('verify-otp')->middleware('guest');

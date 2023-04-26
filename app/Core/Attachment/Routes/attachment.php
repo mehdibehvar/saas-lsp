@@ -4,7 +4,7 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Http\Controllers\AttachmentController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('app/core/file-manager')
+Route::prefix('core/file-manager')
     ->name('core.file.manager.')
     ->group(function () {
         Route::get('list', [AttachmentController::class, 'list'])
