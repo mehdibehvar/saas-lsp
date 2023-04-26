@@ -53,7 +53,7 @@
                                 <div class="col-xl-6">
                                     <div class="input-group">
                                         <label>سوپر تایپ محصولات آموزشی </label>
-                                        <select name="lms_product_suportype" id="">
+                                        <select name="supertype" id="">
                                             <option value="">انتخاب کنید ...</option>
                                             @foreach($productSuperTypeSetting as $name => $setting)
                                                 <option value="{{ $name }}">{{ $setting }}</option>
@@ -324,9 +324,6 @@
                             </div>
                             <div class="ajax-response mt-4"></div>
                         </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="ajax-response"></div>
                     </div>
                 </div>
             </form>
