@@ -154,8 +154,7 @@ $inEditMode = request('mode') == 'edit';
                             @isset($metadata['modam_title']->content)
                                 {!! $metadata['modam_title']->content !!}
                             @else
-                                <h1 class="title d-block d-lg-flex">
-                                    فاصله شما تا دنیای
+                                <h1 class="title d-block d-lg-flex">فاصله شما تا دنیای
                                     <span class="sm fix-in-lg">کیک های خوشمزه یک کلیکه!</span>
                                 </h1>
                             @endisset
