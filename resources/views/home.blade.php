@@ -9,6 +9,7 @@ $metadata = PageMeta::query()
     ->where('entity_id', '=', null)
     ->pluck('meta_value', 'meta_key')
     ->toArray();
+$inEditMode = request('mode') == 'edit';
 ?>
     <!doctype html>
 <html dir="rtl" lang="fa">
@@ -38,33 +39,45 @@ $metadata = PageMeta::query()
             font-size: 18px;
             font-weight: bold;
         }
+        .btn-edit-mode {
+            position: fixed;
+            left: 15px;
+            top: 15px;
+        }
     </style>
 
-    <meta name="_token" content="{{ csrf_token() }}">
-    <meta name="updateFormUrl" content="{{ route('marketing.pageMeta.updateForm') }}">
-    <meta name="route_name" content="{{ Route::current()->getName() }}">
-    <meta name="entity_id" content="">
-    <meta name="entity_type" content="">
+    @if($inEditMode)
+        <meta name="_token" content="{{ csrf_token() }}">
+        <meta name="updateFormUrl" content="{{ route('marketing.pageMeta.updateForm') }}">
+        <meta name="route_name" content="{{ Route::current()->getName() }}">
+        <meta name="entity_id" content="">
+        <meta name="entity_type" content="">
+    @endif
 
 </head>
 <body>
+@if(! $inEditMode)
+    <a href="{{ route(Route::current()->getName(), ['mode' => 'edit']) }}"
+       class="btn-primary sm si-edit-r fs-20 font-weight-bold icon btn-edit-mode"></a>
+@endif
 <section class="pt-5" id="portfolios">
     <div class="container">
         <div class="row">
             <div class="col-md-4 col-sm-6 col-12 mb-3">
                 <div class="card h-100 border-0 justify-content-center d-flex">
-                    <img data-e="image:top_image" class="{{ $metadata['top_image']->classes ?? 'card-img-top' }}"
+                    <img {{ $inEditMode ? 'data-e=image:top_image' : '' }} class="{{ $metadata['top_image']->classes ?? 'card-img-top' }}"
                          src="{{ isset($metadata['top_image']->image) ? \Illuminate\Support\Facades\Storage::url($metadata['top_image']->image) : app_asset_url('img/logo.svg') }}"
                          alt="{{ $metadata['top_image']->alt ?? 'Card image cap' }}">
                 </div>
             </div>
             <div class="col-md-4 col-sm-6 col-12 mb-3">
                 <div class="card h-100 w-100">
-                    <video data-e="video:top_video" controls class="{{ $metadata['top_video']->classes ?? '' }}"
+                    <video {{ $inEditMode ? 'data-e=video:top_video' : '' }} controls class="{{ $metadata['top_video']->classes ?? '' }}"
                            width="{{ $metadata['top_video']->width ?? '100%' }}"
                            height="{{ $metadata['top_video']->height ?? '100%' }}">
-                        <source src="{{ isset($metadata['top_video']->video) ? \Illuminate\Support\Facades\Storage::url($metadata['top_video']->video) : front_asset_url('chaii.mp4') }}"
-                                type="{{ $metadata['top_video']->type ?? 'video/mp4' }}">
+                        <source
+                            src="{{ isset($metadata['top_video']->video) ? \Illuminate\Support\Facades\Storage::url($metadata['top_video']->video) : front_asset_url('chaii.mp4') }}"
+                            type="{{ $metadata['top_video']->type ?? 'video/mp4' }}">
                         Your browser does not support the video tag.
                     </video>
                 </div>
@@ -75,7 +88,7 @@ $metadata = PageMeta::query()
 
 <section class="article">
     <div class="container">
-        <div data-e="html:content">
+        <div {{ $inEditMode ? 'data-e=html:content' : '' }}>
             @isset($metadata['content']->content)
                 {!! $metadata['content']->content !!}
             @else
@@ -127,47 +140,51 @@ $metadata = PageMeta::query()
 </div>
 
 @include('AppScript::jquery')
-@include('AppScript::ckeditor')
+@if($inEditMode)
+    @include('AppScript::ckeditor')
+@endif
 @include('AppScript::jss')
-<script>
-    $(document).ready(function () {
-        $('[data-e]').each(function (index, elm) {
-            let _elm = $(elm),
-                data = _elm.data('e'),
-                type = data.split(':')[0],
-                key = data.split(':')[1];
+@if($inEditMode)
+    <script>
+        $(document).ready(function () {
+            $('[data-e]').each(function (index, elm) {
+                let _elm = $(elm),
+                    data = _elm.data('e'),
+                    type = data.split(':')[0],
+                    key = data.split(':')[1];
 
-            _elm.after('<div class="data-e btn si-edit-r" data-meta_type="' + type + '" data-key="' + key + '"></div>');
-            _elm.parent().css({position: 'relative'})
-        })
-    });
+                _elm.after('<div class="data-e btn si-edit-r" data-meta_type="' + type + '" data-key="' + key + '"></div>');
+                _elm.parent().css({position: 'relative'})
+            })
+        });
 
-    $(document).on('click', '.data-e', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
+        $(document).on('click', '.data-e', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
 
-        let _this = $(this),
-            modal = $('#modal-editor'),
-            data = _this.data();
-        data._token = Utils.getCsrfToken();
-        data.route_name = $('meta[name=route_name]').attr('content');
-        data.entity_type = $('meta[name=entity_type]').attr('content');
-        data.entity_id = $('meta[name=entity_id]').attr('content');
+            let _this = $(this),
+                modal = $('#modal-editor'),
+                data = _this.data();
+            data._token = Utils.getCsrfToken();
+            data.route_name = $('meta[name=route_name]').attr('content');
+            data.entity_type = $('meta[name=entity_type]').attr('content');
+            data.entity_id = $('meta[name=entity_id]').attr('content');
 
-        $.ajax({
-            url: $('meta[name=updateFormUrl]').attr('content'),
-            data: _this.data(),
-            method: 'POST',
-            success: function (response) {
-                $('#modal-editor').html(response.data.html);
-                Utils.closeAllModals();
-                modal.fadeIn(200).css('display', 'flex');
-            },
-            error: function (response) {
-                alert(response.responseJSON.message);
-            }
-        })
-    });
-</script>
+            $.ajax({
+                url: $('meta[name=updateFormUrl]').attr('content'),
+                data: _this.data(),
+                method: 'POST',
+                success: function (response) {
+                    $('#modal-editor').html(response.data.html);
+                    Utils.closeAllModals();
+                    modal.fadeIn(200).css('display', 'flex');
+                },
+                error: function (response) {
+                    alert(response.responseJSON.message);
+                }
+            })
+        });
+    </script>
+@endif
 </body>
 </html>
