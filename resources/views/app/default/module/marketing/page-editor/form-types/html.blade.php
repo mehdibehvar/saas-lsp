@@ -1,17 +1,17 @@
-<div class="col-12">
-    <textarea name="{{ $key }}" class="editor">{!! $metadata->meta_value->$key ?? '' !!}</textarea>
+<div class="col-12 ltr">
+    <textarea name="content" rows="3" class="ltr d-none hljs-content">{!! $metadata->meta_value->content ?? ($default_value ?? null) !!}</textarea>
+    <pre><code contenteditable="true" class="hljs language-html" style="unicode-bidi:unset">{{ $metadata->meta_value->content ?? ($default_value ?? null) }}</code></pre>
 </div>
-<script>ClassicEditor
-        .create(document.querySelector('.editor'), {
-            licenseKey: '',
-        })
-        .then(editor => {
-            window.editor = editor;
-        })
-        .catch(error => {
-            console.error('Oops, something went wrong!');
-            console.error('Please, report the following error on https://github.com/ckeditor/ckeditor5/issues with the build id and the error stack trace:');
-            console.warn('Build id: fw95tag3enc5-8dxiimgmkatk');
-            console.error(error);
+<script>
+    jQuery(document).ready(function () {
+        document.querySelectorAll('pre code').forEach((el) => {
+            hljs.highlightElement(el);
         });
+
+        $(document).on('keyup', '.hljs', function () {
+            let _this = $(this),
+                content = _this.clone().text();
+            $('.hljs-content').html(content);
+        })
+    })
 </script>

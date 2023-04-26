@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Marketing\PageEditor\Enums\MetaType;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
@@ -16,7 +17,7 @@ return new class extends Migration{
             $table->string('meta_key', 64);
             $table->unique(['route_name', 'entity_type', 'entity_id', 'meta_key'], 'marketing_page_meta_unique_key');
 
-            $table->enum('meta_type', ['html', 'richedit', 'image', 'video', 'json']);
+            $table->enum('meta_type', array_column(MetaType::cases(), 'value'));
             $table->json('meta_value');
 
             $table->unsignedBigInteger('created_by');

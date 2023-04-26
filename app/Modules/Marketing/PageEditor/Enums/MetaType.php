@@ -4,6 +4,7 @@ namespace App\Modules\Marketing\PageEditor\Enums;
 
 enum MetaType: string
 {
+    case Textarea = 'textarea';
     case Html = 'html';
     case Richedit = 'richedit';
     case Image = 'image';
@@ -13,6 +14,7 @@ enum MetaType: string
     public function toPersian()
     {
         return match ($this) {
+            self::Textarea => 'متن',
             self::Html => 'اچ تی ام ال',
             self::Richedit => 'ریچ ادیتور',
             self::Image => 'عکس',
@@ -24,11 +26,16 @@ enum MetaType: string
     public function keys()
     {
         return match ($this) {
-            self::Richedit, self::Html => ['content'],
+            self::Textarea, self::Richedit, self::Html => ['content'],
             self::Image => ['classes', 'image', 'alt'],
             self::Video => ['classes', 'width', 'height', 'video', 'type'],
             self::Json => [],
         };
+    }
+
+    public function isTextarea()
+    {
+        return $this == self::Textarea;
     }
 
     public function isHtml()

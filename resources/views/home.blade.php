@@ -27,8 +27,8 @@ $inEditMode = request('mode') == 'edit';
 
         .data-e {
             position: absolute;
-            top: 10px;
-            left: 10px;
+            top: 0;
+            left: 0;
             cursor: pointer;
             background: #aaa;
             border-radius: 4px;
@@ -39,6 +39,7 @@ $inEditMode = request('mode') == 'edit';
             font-size: 18px;
             font-weight: bold;
         }
+
         .btn-edit-mode {
             position: fixed;
             left: 15px;
@@ -62,10 +63,11 @@ $inEditMode = request('mode') == 'edit';
 @endif
 <section class="pt-5" id="portfolios">
     <div class="container">
+        <h1 {{ $inEditMode ? 'data-e=textarea:heedTitle' : '' }} class="mb-3">{{ $metadata['heedTitle']->content ?? 'آموزش برنامه نویسی با سون لرن' }}</h1>
         <div class="row">
             <div class="col-md-4 col-sm-6 col-12 mb-3">
                 <div class="card h-100 border-0 justify-content-center d-flex">
-                    <img {{ $inEditMode ? 'data-e=image:top_image' : '' }} class="{{ $metadata['top_image']->classes ?? 'card-img-top' }}"
+                    <img {{ $inEditMode ? 'data-e=image:top_image' : '' }} class="card-img-top {{ $metadata['top_image']->classes ?? '' }}"
                          src="{{ isset($metadata['top_image']->image) ? \Illuminate\Support\Facades\Storage::url($metadata['top_image']->image) : app_asset_url('img/logo.svg') }}"
                          alt="{{ $metadata['top_image']->alt ?? 'Card image cap' }}">
                 </div>
@@ -86,9 +88,9 @@ $inEditMode = request('mode') == 'edit';
     </div>
 </section>
 
-<section class="article">
+<section class="article mb-4">
     <div class="container">
-        <div {{ $inEditMode ? 'data-e=html:content' : '' }}>
+        <div {{ $inEditMode ? 'data-e=richedit:content' : '' }}>
             @isset($metadata['content']->content)
                 {!! $metadata['content']->content !!}
             @else
@@ -135,13 +137,94 @@ $inEditMode = request('mode') == 'edit';
     </div>
 </section>
 
+<section>
+    <div class="container">
+        <div class="col-12 hero-content">
+            <div class="row">
+                <div class="col-lg-5">
+                    <div class="content-timeline">
+                        <div {{ $inEditMode ? 'data-e=html:modam_badge' : '' }}>
+                            @isset($metadata['modam_badge']->content)
+                                {!! $metadata['modam_badge']->content !!}
+                            @else
+                                <span class="subtitle-badge">بیش از ۱۰۰۰۰ دانشجو با مادام کیک همراه شدند!</span>
+                            @endisset
+                        </div>
+                        <div {{ $inEditMode ? 'data-e=html:modam_title' : '' }}>
+                            @isset($metadata['modam_title']->content)
+                                {!! $metadata['modam_title']->content !!}
+                            @else
+                                <h1 class="title d-block d-lg-flex">
+                                    فاصله شما تا دنیای
+                                    <span class="sm fix-in-lg">کیک های خوشمزه یک کلیکه!</span>
+                                </h1>
+                            @endisset
+                        </div>
+                        <div {{ $inEditMode ? 'data-e=html:modam_btn' : '' }}>
+                            @isset($metadata['modam_btn']->content)
+                                {!! $metadata['modam_btn']->content !!}
+                            @else
+                                <a href="https://new.madamcakes.com/courses" class="btn-primary sm">مشاهده دوره ها</a>
+                            @endisset
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7 col-md-6">
+                    <img {{ $inEditMode ? 'data-e=image:modam_image' : '' }} class="{{ $metadata['modam_image']->classes ?? 'thumbnail d-none d-lg-block' }}"
+                         src="{{ isset($metadata['modam_image']->image) ? \Illuminate\Support\Facades\Storage::url($metadata['modam_image']->image) : 'https://new.madamcakes.com/assets/img/hero/home-thumbnail.png' }}"
+                         alt="{{ $metadata['modam_image']->alt ?? 'Madam Cakes' }}">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<style>
+    .content-timeline {
+        display: -webkit-flex;
+        display: flex;
+        flex-direction: column;
+        --gap: 44px;
+        gap: var(--gap);
+        position: relative;
+        padding: 150px 40px 0 0;
+    }
+
+    .content-timeline > *,
+    .content-timeline .title {
+        position: relative;
+        display: -webkit-flex;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .content-timeline .subtitle-badge {
+        font-weight: 300;
+        font-size: 16px;
+        line-height: 25px;
+        border: 1px solid rgba(151, 151, 151, 0.216537);
+        width: fit-content;
+        padding: 4px 8px 2px 10px;
+    }
+
+    .content-timeline .title {
+        font-weight: 700;
+        font-size: 42px;
+        line-height: 52px;
+        letter-spacing: -3px;
+    }
+
+</style>
+
 <div class="modal" id="modal-editor">
 
 </div>
 
 @include('AppScript::jquery')
 @if($inEditMode)
-    @include('AppScript::ckeditor')
+{{--    @include('AppScript::ckeditor')--}}
+    @include('AppScript::highlight')
 @endif
 @include('AppScript::jss')
 @if($inEditMode)
@@ -151,10 +234,16 @@ $inEditMode = request('mode') == 'edit';
                 let _elm = $(elm),
                     data = _elm.data('e'),
                     type = data.split(':')[0],
-                    key = data.split(':')[1];
+                    key = data.split(':')[1],
+                    html = '<div class="data-e btn si-edit-r" data-meta_type="' + type + '" data-key="' + key + '"></div>';
 
-                _elm.after('<div class="data-e btn si-edit-r" data-meta_type="' + type + '" data-key="' + key + '"></div>');
-                _elm.parent().css({position: 'relative'})
+                if (type == 'image' || type == 'video') {
+                    _elm.after(html);
+                    _elm.parent().css({position: 'relative'})
+                } else {
+                    _elm.append(html);
+                    _elm.css({position: 'relative'})
+                }
             })
         });
 
@@ -164,11 +253,20 @@ $inEditMode = request('mode') == 'edit';
 
             let _this = $(this),
                 modal = $('#modal-editor'),
-                data = _this.data();
+                data = _this.data(),
+                content = null;
+
             data._token = Utils.getCsrfToken();
             data.route_name = $('meta[name=route_name]').attr('content');
             data.entity_type = $('meta[name=entity_type]').attr('content');
             data.entity_id = $('meta[name=entity_id]').attr('content');
+
+            if (!(data.meta_type == 'image' || data.meta_type == 'video')) {
+                content = _this.parent().clone();
+                content.find('.data-e').remove();
+                content = content.html();
+            }
+            data.default_value = content;
 
             $.ajax({
                 url: $('meta[name=updateFormUrl]').attr('content'),

@@ -15,7 +15,7 @@ return new class extends Migration{
             $table->unsignedBigInteger('entity_id')->nullable();
             $table->string('meta_key', 64);
 
-            $table->enum('meta_type', ['html', 'richedit', 'image', 'video', 'json']);
+            $table->enum('meta_type', array_column(MetaType::cases(), 'value'));
             $table->json('meta_value');
 
             $table->unsignedBigInteger('created_by');

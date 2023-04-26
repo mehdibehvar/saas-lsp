@@ -19,8 +19,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property string $route_name
  * @property string $entity_type
  * @property int $entity_id
- * @property object $meta_value
  * @property string $meta_key
+ * @property object $meta_value
  *
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at

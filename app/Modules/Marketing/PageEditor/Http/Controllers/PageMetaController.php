@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
 use App\Modules\Marketing\PageEditor\Entities\PageMeta;
+use App\Modules\Marketing\PageEditor\Entities\PageMetaHistory;
 use App\Modules\Marketing\PageEditor\Validators\PageMetaValidator;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -19,15 +20,14 @@ class PageMetaController
             ->where('route_name', '=', $request->get('route_name'))
             ->where('entity_type', '=', $request->get('entity_type'))
             ->where('entity_id', '=', $request->get('entity_id'))
+            ->where('meta_key', '=', $request->get('key'))
             ->first();
-        $html = WebResponse::appView('module.marketing.page-editor.index', [
-            'metadata' => $metadata,
-            'route_name' => $request->get('route_name'),
-            'entity_type' => $request->get('entity_type'),
-            'entity_id' => $request->get('entity_id'),
-            'meta_type' => $request->get('meta_type'),
-            'key' => $request->get('key'),
-        ])->render();
+        $data = $request->only([
+                                   'route_name', 'entity_type', 'entity_id',
+                                   'meta_type', 'key', 'default_value',
+                               ]);
+        $data['metadata'] = $metadata;
+        $html = WebResponse::appView('module.marketing.page-editor.index', $data)->render();
 
         return JsonResponse::json('', Response::HTTP_OK, compact('html'));
     }
@@ -37,28 +37,37 @@ class PageMetaController
         $validator = PageMetaValidator::validateOrFail($request->all());
         $data = $validator->only(['route_name', 'meta_type', 'entity_type', 'entity_id', 'meta_key']);
 
-
-        $pageMeta->created_by = UserService::userId();
+        if (! $pageMeta->exists) {
+            $pageMeta->created_by = UserService::userId();
+        } else {
+            $pageMeta->updated_by = UserService::userId();
+        }
         $pageMeta->route_name = $data['route_name'];
         $pageMeta->meta_type = $data['meta_type'];
         $pageMeta->entity_type = $data['entity_type'];
         $pageMeta->meta_key = $data['meta_key'];
         $pageMeta->entity_id = $data['entity_id'];
-        $pageMeta->meta_value = $this->normalizeMetaValue($request->only($pageMeta->meta_type->keys()));
+        $pageMeta->meta_value = $this->normalizeMetaValue($request->only($pageMeta->meta_type->keys()), $pageMeta);
         $pageMeta->save();
+
+        PageMetaHistory::recordHistory($pageMeta);
 
         return JsonResponse::success('اطلاعات صفحه با موفقیت ذخیره شدند.');
     }
 
-    private function normalizeMetaValue(array $data): array
+    private function normalizeMetaValue(array $data, PageMeta $pageMeta): array
     {
         if (isset($data['video'])) {
             $attachment = Attachment::createOrUpdate(json_decode($data['video'], true));
             $data['video'] = $attachment->url;
+        } else {
+            $data['video'] = $pageMeta->meta_value->video ?? null;
         }
         if (isset($data['image'])) {
             $attachment = Attachment::createOrUpdate(json_decode($data['image'], true));
             $data['image'] = $attachment->url;
+        } else {
+            $data['image'] = $pageMeta->meta_value->image ?? null;
         }
 
         return $data;
