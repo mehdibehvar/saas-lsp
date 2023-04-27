@@ -67,7 +67,7 @@ $inEditMode = request('mode') == 'edit';
         <div class="row">
             <div class="col-md-4 col-sm-6 col-12 mb-3">
                 <div class="card h-100 border-0 justify-content-center d-flex">
-                    <img {{ $inEditMode ? 'data-e=image:top_image' : '' }} class="card-img-top {{ $metadata['top_image']->classes ?? '' }}"
+                    <img {{ $inEditMode ? 'data-e=image:top_image' : '' }} class="{{ $metadata['top_image']->classes ?? 'card-img-top' }}"
                          src="{{ isset($metadata['top_image']->image) ? \Illuminate\Support\Facades\Storage::url($metadata['top_image']->image) : app_asset_url('img/logo.svg') }}"
                          alt="{{ $metadata['top_image']->alt ?? 'Card image cap' }}">
                 </div>
@@ -248,20 +248,29 @@ $inEditMode = request('mode') == 'edit';
 
             let _this = $(this),
                 modal = $('#modal-editor'),
-                data = _this.data(),
-                content = null;
+                data = _this.data();
 
             data._token = Utils.getCsrfToken();
             data.route_name = $('meta[name=route_name]').attr('content');
             data.entity_type = $('meta[name=entity_type]').attr('content');
             data.entity_id = $('meta[name=entity_id]').attr('content');
 
-            if (!(data.meta_type == 'image' || data.meta_type == 'video')) {
-                content = _this.parent().clone();
-                content.find('.data-e').remove();
-                content = content.html();
+            let wrapper = _this.parent().clone();
+            wrapper.find('.data-e').remove();
+
+            if (data.meta_type == 'image') {
+                data.image_classes = wrapper.find('img').attr('class');
+                data.image_src = wrapper.find('img').attr('src');
+                data.image_alt = wrapper.find('img').attr('alt');
+            } else if (data.meta_type == 'video') {
+                data.video_classes = wrapper.find('video').attr('class');
+                data.video_width = wrapper.find('video').attr('width');
+                data.video_height = wrapper.find('video').attr('height');
+                data.video_src = wrapper.find('video source').attr('src');
+                data.video_type = wrapper.find('video source').attr('type');
+            } else {
+                data.default_value = wrapper.html();
             }
-            data.default_value = content;
 
             $.ajax({
                 url: $('meta[name=updateFormUrl]').attr('content'),

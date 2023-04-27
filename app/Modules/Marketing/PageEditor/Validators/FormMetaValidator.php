@@ -15,7 +15,6 @@ class FormMetaValidator extends EntityValidator
             'entity_id' => 'nullable|numeric',
             'meta_type' => 'required|in:'.implode(',', array_column(MetaType::cases(), 'value')),
             'key' => 'required|string',
-            'default_value' => 'nullable',
         ];
     }
 }

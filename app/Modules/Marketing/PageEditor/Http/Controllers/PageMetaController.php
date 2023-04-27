@@ -21,6 +21,11 @@ class PageMetaController
         $data = $validator->only([
                                      'route_name', 'entity_type', 'entity_id',
                                      'meta_type', 'key', 'default_value',
+                                     // image default data
+                                     'image_src', 'image_classes', 'image_alt',
+                                     // video default data
+                                     'video_height', 'video_classes', 'video_type',
+                                     'video_width', 'video_src',
                                  ]);
         $data['metadata'] = PageMeta::query()
             ->where('route_name', '=', $data['route_name'])
