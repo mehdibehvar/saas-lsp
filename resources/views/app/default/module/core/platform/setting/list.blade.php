@@ -1,5 +1,10 @@
 @extends('app.default.layout.base')
-@section('title', 'تنظیمات ماژول ' . strtoupper(request()->get('module')))
+@section('title', 'تنظیمات ماژول ' . $modules[$module] ?? '')
+@section('breadcrumb')
+    @component('AppComponent::breadcrumbs')
+        @slot('items', ['تنظیمات '.($modules[$module] ?? '')])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content p-stable">
         <section>

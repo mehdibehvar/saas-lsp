@@ -286,7 +286,7 @@ export default {
     mounted() {
         let self = this;
         self.isLoading = true;
-        axios.get(`/app/survey/item/${this.surveyId}/list`).then(res => {
+        axios.get(`/survey/item/${this.surveyId}/list`).then(res => {
             self.isLoading = false;
             let items = res.data.data.items;
             self.items.push(...items);
@@ -307,7 +307,7 @@ export default {
         storeItem(fields, refName) {
             let self = this;
             self.isLoading = true;
-            axios.post(`/app/survey/item/${this.surveyId}/add`, {...fields}).then(res => {
+            axios.post(`/survey/item/${this.surveyId}/add`, {...fields}).then(res => {
                 self.isLoading = false;
                 toast.success(res.data.message);
                 fields.id = res.data.data.id;
@@ -338,7 +338,7 @@ export default {
         updateItem(fields, listIndex, refName) {
             let self = this;
             self.isLoading = true;
-            axios.post(`/app/survey/item/${this.surveyId}/update`, {...fields}).then(res => {
+            axios.post(`/survey/item/${this.surveyId}/update`, {...fields}).then(res => {
                 self.isLoading = false;
                 self.items[listIndex].title = fields.title;
                 if (res.data.data.options !== undefined) {
@@ -366,7 +366,7 @@ export default {
                 icon: 'pi pi-exclamation-triangle',
                 accept: () => {
                     self.isLoading = true;
-                    axios.post(`/app/survey/item/${this.surveyId}/delete`, {
+                    axios.post(`/survey/item/${this.surveyId}/delete`, {
                         id: item.id
                     }).then(res => {
                         self.isLoading = false;
@@ -381,7 +381,7 @@ export default {
         },
         sortItems(evt) {
             let ids = this.items.map(item => item.id);
-            axios.post(`/app/survey/item/${this.surveyId}/reorder`, {
+            axios.post(`/survey/item/${this.surveyId}/reorder`, {
                 ids: ids
             }).then(res => {
 
