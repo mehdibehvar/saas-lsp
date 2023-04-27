@@ -19,6 +19,7 @@ class Survey extends Model
 
     protected $guarded = ['id'];
     protected $casts = [
+        'allowed_roles'=> 'array',
         'starts_at' => 'datetime',
         'ends_at' => 'datetime'
     ];
