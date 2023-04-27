@@ -580,15 +580,15 @@ const Utils = {
         }
         ajaxForm.beforeFilesUpload(function () {
             ajaxForm.form.find('button[type=submit]').addClass('spinner-left');
-            console.log('before files upload');
         });
         ajaxForm.onFailedFileUpload(function (error) {
+            console.log(error)
             let response = JSON.parse(error.response),
                 msg = error.name + ' به دلیل ' + '" ' + response.message + ' "' + ' آپلود نشد.';
             ajaxForm.responseWrapper.addClass('text-danger').html(msg)
         });
         ajaxForm.afterFileUpload(function () {
-            console.log('after files upload');
+            // after files upload
         });
         ajaxForm.onSuccess(function (response) {
             ajaxForm.form.find('button[type=submit]').removeClass('spinner-left');
@@ -764,6 +764,9 @@ const Utils = {
     closeAllDropdown: function () {
         $('.dropdown').removeClass('show')
     },
+    getCsrfToken: function () {
+        return $('meta[name=_token]').attr('content');
+    }
 };
 
 const GalleryUtils = {
