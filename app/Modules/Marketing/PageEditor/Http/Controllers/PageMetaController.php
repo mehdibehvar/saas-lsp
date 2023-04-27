@@ -8,6 +8,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
 use App\Modules\Marketing\PageEditor\Entities\PageMeta;
 use App\Modules\Marketing\PageEditor\Entities\PageMetaHistory;
+use App\Modules\Marketing\PageEditor\Validators\FormMetaValidator;
 use App\Modules\Marketing\PageEditor\Validators\PageMetaValidator;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,17 +17,17 @@ class PageMetaController
 {
     public function updateForm(Request $request)
     {
-        $metadata = PageMeta::query()
-            ->where('route_name', '=', $request->get('route_name'))
-            ->where('entity_type', '=', $request->get('entity_type'))
-            ->where('entity_id', '=', $request->get('entity_id'))
-            ->where('meta_key', '=', $request->get('key'))
+        $validator = FormMetaValidator::validateOrFail($request->all());
+        $data = $validator->only([
+                                     'route_name', 'entity_type', 'entity_id',
+                                     'meta_type', 'key', 'default_value',
+                                 ]);
+        $data['metadata'] = PageMeta::query()
+            ->where('route_name', '=', $data['route_name'])
+            ->where('entity_type', '=', $data['entity_type'])
+            ->where('entity_id', '=', $data['entity_id'])
+            ->where('meta_key', '=', $data['key'])
             ->first();
-        $data = $request->only([
-                                   'route_name', 'entity_type', 'entity_id',
-                                   'meta_type', 'key', 'default_value',
-                               ]);
-        $data['metadata'] = $metadata;
         $html = WebResponse::appView('module.marketing.page-editor.index', $data)->render();
 
         return JsonResponse::json('', Response::HTTP_OK, compact('html'));
@@ -37,11 +38,8 @@ class PageMetaController
         $validator = PageMetaValidator::validateOrFail($request->all());
         $data = $validator->only(['route_name', 'meta_type', 'entity_type', 'entity_id', 'meta_key']);
 
-        if (! $pageMeta->exists) {
-            $pageMeta->created_by = UserService::userId();
-        } else {
-            $pageMeta->updated_by = UserService::userId();
-        }
+        $column = $pageMeta->exists ? 'updated_by' : 'created_by';
+        $pageMeta->$column = UserService::userId();
         $pageMeta->route_name = $data['route_name'];
         $pageMeta->meta_type = $data['meta_type'];
         $pageMeta->entity_type = $data['entity_type'];
