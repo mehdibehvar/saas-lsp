@@ -2,7 +2,9 @@
 
 namespace App\Modules\Support\Database\Factories;
 
+use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Reply;
+use App\Modules\Support\Entities\Topic;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ReplyFactory extends Factory
