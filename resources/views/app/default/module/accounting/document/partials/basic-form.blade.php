@@ -86,8 +86,8 @@
                             @endif
                             <tr class="footer">
                                 <th colspan="4">
-                                    مجموع
-                                    <span class="record-count">{{ isset($accountingDocument) && $accountingDocument->records->count() ?? 1 }}</span>
+                                    <span>مجموع: </span>
+                                    <span class="record-count">{{ isset($accountingDocument) ? $accountingDocument->records->count() : 1 }}</span>
                                     <span id="balance" class="me-4">
                                         (اختلاف‌ : <span>{{ isset($accountingDocument) ? number_format($accountingDocument->balanceAmount()) : 0 }}</span>)
                                     </span>
