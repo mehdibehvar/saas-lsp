@@ -1,6 +1,6 @@
 <div class="padding-x">
     @if($accounts->count() > 0)
-        @foreach($accounts->where('parent_code', null) as $account)
+        @foreach($accounts as $account)
             @relativeInclude('nestable-item', ['account' => $account])
         @endforeach
     @else

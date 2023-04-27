@@ -63,4 +63,10 @@ class Community extends Model
     {
         return $this->belongsTo(self::class, 'parent_id');
     }
+
+    public function children(): HasMany
+    {
+        return $this->hasMany(self::class, 'parent_id')
+            ->withCount('topics');
+    }
 }

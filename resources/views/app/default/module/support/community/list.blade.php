@@ -15,13 +15,14 @@
                 @include('AppComponent::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
             </div>
             <div class="content">
-                @foreach($communities as $community)
-                    @relativeInclude('partials._community-item')
-                @endforeach
-                <div class="row row-fix-m">
-                    <div class="col-12 pt-4">
-                        {{ $communities->appends(request()->all())->links('AppComponent::pagination') }}
-                    </div>
+                <div class="padding-x">
+                    @if($communities->count() > 0)
+                        @foreach($communities as $community)
+                            @relativeInclude('partials._community-item')
+                        @endforeach
+                    @else
+                        آیتمی یافت نشد!
+                    @endif
                 </div>
             </div>
         </section>
