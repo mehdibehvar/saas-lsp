@@ -12,7 +12,6 @@ use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationException;
-use App\Modules\LMS\Entities\UserItem\UserItem;
 use App\Modules\LMS\Product\DTOs\ProductScreenDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -54,7 +53,7 @@ class ProductController extends Controller
         $productStatuses = ProductStatus::persianList();
         $ageRange = ProductAgeRange::persianList();
         $supportType = ProductSupportType::persianList();
-        $productSuperTypeSetting = json_decode(Setting::where('key', 'product_product_lms_product_supertype')->first()->options ?? '', true) ?? [];
+        $productSuperTypeSetting = Setting::where('key', 'product_product_lms_product_supertype')->first()->options ?? [];
 
         return WebResponse::appView('module.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting'));
     }

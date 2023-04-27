@@ -7,7 +7,7 @@ use App\Modules\SalesFlow\Payment\Http\Controllers\GatewayController;
 use App\Modules\SalesFlow\Payment\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('app/salesflow/gateway')
+Route::prefix('salesflow/gateway')
     ->name('salesflow.gateway.')
     ->group(function () {
         Route::get('list', [GatewayController::class, 'list'])
@@ -35,7 +35,7 @@ Route::prefix('app/salesflow/gateway')
             ->name('selectDefault');
     });
 
-Route::prefix('app/salesflow/payment')
+Route::prefix('salesflow/payment')
     ->name('salesflow.payment.')
     ->group(function () {
         Route::get('list', [PaymentController::class, 'list'])

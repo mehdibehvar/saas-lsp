@@ -3,7 +3,7 @@
 use App\Core\Shortlink\Http\Controllers\ShortlinkController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('app/core/shortlinks')
+Route::prefix('core/shortlinks')
     ->name('core.shortlinks.')
     ->group(function () {
         Route::get('list', [ShortlinkController::class, 'list'])

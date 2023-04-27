@@ -4,7 +4,7 @@ use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Http\Controllers\EventController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('app/platform/event')
+Route::prefix('platform/event')
     ->middleware(['auth'])
     ->name('platform.event.')
     ->group(function () {

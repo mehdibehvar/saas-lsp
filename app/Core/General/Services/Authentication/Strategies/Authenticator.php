@@ -2,13 +2,13 @@
 
 namespace App\Core\General\Services\Authentication\Strategies;
 
+use App\Core\General\Services\Authentication\Events\TwoFaEvent;
 use App\Core\General\Services\Authentication\Exceptions\Business\UserApplicationException;
+use App\Core\General\Services\Authentication\Notifications\TwoFaOtpNotification;
 use App\Core\General\Services\Authentication\Utilities\OtpGenerator;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 use App\Core\User\Entities\User;
-use Illuminate\Http\Request;
 
 class Authenticator
 {
@@ -119,17 +119,7 @@ class Authenticator
 
         $this->twoFactor = true;
 
-        /*$notificationService = new NotificationService();
-
-        if (!is_null($this->user->email)) {
-            $via = $this->user->email;
-            $notificationService->setNotificationType(NotificationServiceType::Email->value);
-        } else {
-            $via = $this->user->mobile;
-            $notificationService->setNotificationType(NotificationServiceType::Sms->value);
-        }
-
-        $notificationService->send($via, ['otp' => $this->setOtpForUserEntity()]);*/
+        $this->user->notify(new TwoFaOtpNotification($otp));
     }
 
     public function user(): ?User

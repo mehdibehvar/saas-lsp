@@ -6,6 +6,7 @@ use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
 use App\Core\Platform\Entities\Setting;
+use App\Core\Term\Entities\Term;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
@@ -291,7 +292,7 @@ class ProductController extends Controller
     {
         $addProductValidator = UpdateOrCreateProductValidator::fromRequest($request->all());
         if ($addProductValidator->hasErrors() or $addProductValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity('', $addProductValidator->errors());
+            return JsonResponse::unprocessableEntity($addProductValidator->errors()[0]);
         }
 
         $productInfo = $addProductValidator->asDTO();
@@ -353,9 +354,14 @@ class ProductController extends Controller
     {
         $products = (new ProductsFilter())
             ->with($request->get('with') ?? [])
-            ->queryParams($request->except(['with', 'per_page', 'page', 'categories']) ?? [])
-            ->terms($request->get('categories'))
-            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
+            ->queryParams($request->except(['with', 'per_page', 'page', 'categories', 'order-by']) ?? [])
+            ->terms($request->get('categories'));
+
+        if ($request->has('order-by')) {
+            $products = $products->orderBy($request->get('order-by'), $request->get('dir') ?? 'asc');
+        }
+
+        $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
 
         return JsonResponse::success('', ($products?->toArray() ?? []));
     }

@@ -7,7 +7,7 @@ use App\Modules\Survey\Http\Controllers\Admin\SurveyAnswersheetController;
 use App\Modules\Survey\Http\Controllers\Front\SurveyController as FrontSurveyController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('app/survey')->as('survey.')->group(function () {
+Route::prefix('survey')->as('survey.')->group(function () {
 
     Route::get('list', [SurveyController::class, "list"])->name('list');
     Route::get('add', [SurveyController::class, 'add'])->name('add');

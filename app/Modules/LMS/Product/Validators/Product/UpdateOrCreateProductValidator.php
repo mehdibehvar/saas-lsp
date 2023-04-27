@@ -24,7 +24,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'starts_at' => 'required|date',
             'sale_starts_at' => 'nullable|date',
             'access_type' => 'required|numeric',
-            'category_id' => 'required|numeric',
+            'category_id' => 'nullable|numeric',
             'pre_reqs' => 'nullable|numeric',
             'tags' => 'nullable|array',
             'gift_products' => 'nullable|array',
@@ -35,11 +35,11 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'status' => 'required|numeric',
             'prepayment' => 'nullable|numeric',
             'installment_count' => 'nullable|numeric',
-            'demo_items' => 'nullable|array',
+            'demo_items' => 'nullable|numeric',
             'is_on_sale' => 'nullable|in:on',
             'interviewer_ids' => 'nullable|array',
             'requires_crm' => 'nullable|in:on',
-            'teachers' => 'required|array',
+            'teachers' => 'nullable|array',
         ];
     }
 
@@ -72,12 +72,12 @@ class UpdateOrCreateProductValidator extends EntityValidator
 
         $lmsProductSupertype = Setting::where('key', 'product_product_lms_product_supertype')->first();
         if ($lmsProductSupertype) {
-            $options = json_decode(str_replace('\r', '', $lmsProductSupertype->options ?? ''), true);
+            $options = $lmsProductSupertype->options ?? [];
             if (!in_array($this->requestData['supertype'], array_flip($options))) {
                 $this->setError('سوپر تایپ محصولات آموزشی انتخاب شده نادرست است');
                 return true;
             }
-        }else{
+        } else {
             $this->setError('سوپر تایپ محصولات آموزشی را از بخش تنطیمات فعال کنید');
             return true;
         }

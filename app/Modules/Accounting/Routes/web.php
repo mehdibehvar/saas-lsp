@@ -6,7 +6,7 @@ use App\Modules\Accounting\Http\Controllers\DocumentController;
 use Illuminate\Support\Facades\Route;
 use App\Modules\Accounting\Http\Controllers\AccountController;
 
-Route::prefix('app/accounting/account')
+Route::prefix('accounting/account')
     ->name('accounting.account.')
     ->group(function () {
         Route::get('list', [AccountController::class, 'list'])
@@ -34,7 +34,7 @@ Route::prefix('app/accounting/account')
             ->name('import');
     });
 
-Route::prefix('app/accounting/document')
+Route::prefix('accounting/document')
     ->name('accounting.document.')
     ->group(function () {
         Route::get('list', [DocumentController::class, 'list'])

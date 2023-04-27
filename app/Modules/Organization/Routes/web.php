@@ -4,7 +4,7 @@ use App\Modules\Organization\Entities\Organization;
 use App\Modules\Organization\Http\Controllers\OrganizationController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('app/organization')
+Route::prefix('organization')
     ->name('app.organization.')
     ->group(function () {
         Route::get('list', [OrganizationController::class, 'list'])
