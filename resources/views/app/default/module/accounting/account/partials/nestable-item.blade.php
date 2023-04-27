@@ -1,7 +1,7 @@
-<div class="nestable">
+<div class="nestable" data-id="{{ $account->code }}">
     <div class="list-row sm grid">
         <div class="content">
-            <div class="scrollable">
+            <div class="scrollable" onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')">
                 <div class="list-col lg">
                 <span class="title fw-700">
                     <span class="badge-message after-none ms-2">{{ $account->code }}</span>
@@ -16,7 +16,8 @@
                 </div>
             </div>
             @if($account->children->count() > 0)
-                    <button class="row-icon btn-circle sm si-arrow-bottom-circle" onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"></button>
+                <button class="row-icon btn-circle sm si-arrow-bottom-circle"
+                        onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"></button>
             @endif
             @if($account->editable)
                 <button class="row-icon btn-circle sm si-edit-3" data-jsc="footer.footer-edit"></button>

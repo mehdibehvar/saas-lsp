@@ -49,22 +49,36 @@
             e.preventDefault();
             let _this = $(this),
                 searchKey = _this.val();
-            let elements = $('.dd-handle > div:first-child:contains("' + searchKey + '")').parent().parent();
 
-            $('#nestable .dd-item').hide();
+            if (searchKey == '') {
+                $('.content .padding-x > .nestable').show();
+                $('.content .nestable').removeClass('active').removeClass('active-nestable');
+                return;
+            }
+
+            let elements = $('.nestable > .list-row .scrollable div:first-child .title:contains("' + searchKey + '")')
+                .parent().parent().parent().parent().parent();
+
+            $('.content > .padding-x > .nestable').hide();
+            $('.content .nestable').removeClass('active').removeClass('active-nestable');
             $.each(elements, function (index, item) {
                 let _item = $(item);
-                _item.show();
-                let id = _item.data('id').toString()
+                let id = _item.data('id').toString();
 
-                $('.dd-item[data-id=' + id + ']').show()
+                if(id.length <= 2) {
+                    $('.nestable[data-id=' + id + ']').show()
+                }
+
                 while (id.length > 2) {
                     id = id.substring(0, id.length - 2);
-                    item = $('.dd-item[data-id=' + id + ']');
-                    let listItem = item.find('> ol.dd-list');
-                    item.find('.collapse-icon').removeClass('si-chevron-left-r').addClass('si-chevron-down-r')
-                    listItem.show();
-                    $('.dd-item[data-id=' + id + ']').show();
+                    item = $('.nestable[data-id=' + id + ']');
+                    item.addClass('active');
+                    item.addClass('active-nestable');
+                    if(id.length <= 2) {
+                        item.show();
+                    }
+                    let listItem = item.find('> .nestable');
+                    listItem.addClass('active');
                 }
             });
         });

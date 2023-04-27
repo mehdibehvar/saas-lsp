@@ -151,44 +151,6 @@ $(document).ready(function ($) {
         }
     });
 
-    $(document).on('click', '.dd-item > .action-icon', function () {
-        let _this = $(this),
-            target = _this.data('target'),
-            boxes = _this.parent().find('> .box'),
-            handle = _this.parent().find('> .dd-handle');
-        let box = _this.parent().find('> .box' + target);
-
-        if (box.css('display') == 'none') {
-            boxes.hide();
-            box.slideDown();
-            _this.parent().find('.active').removeClass('active');
-            box.css({"border-radius": "0 0 4px 4px"});
-            handle.css({"border-radius": "4px 4px 0 0"});
-            _this.addClass('active');
-        } else {
-            box.slideUp();
-            setTimeout(function () {
-                box.removeAttr('style');
-                handle.removeAttr('style');
-            }, 500)
-            _this.removeClass('active');
-        }
-    });
-
-    $(document).on('click', '.dd-item > .collapse-icon, .dd-item > .dd-handle', function () {
-        let _this = $(this),
-            wrapper = _this.parent().find('> ol.dd-list'),
-            collapseBtn = _this.parent().find('> .collapse-icon');
-
-        if (wrapper.css('display') == 'none') {
-            collapseBtn.addClass('si-chevron-down-r').removeClass('si-chevron-left-r')
-            wrapper.removeAttr('style');
-        } else {
-            collapseBtn.removeClass('si-chevron-down-r').addClass('si-chevron-left-r')
-            wrapper.hide();
-        }
-    });
-
     // Gallery
     $(document).on('click', '[data-jsc=gallery]', function (e) {
         let gallery = $(this);

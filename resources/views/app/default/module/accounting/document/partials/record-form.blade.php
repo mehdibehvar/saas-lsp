@@ -1,7 +1,7 @@
 @php($row = $record->row_order ?? 1)
 <tr class="record">
     <td>
-        {{ $row }}
+        <span class="text-row-id">{{ $row }}</span>
         <input type="hidden" class="row_id" name="records[{{ $row }}][row_order]" value="{{ $row }}">
     </td>
     <td>
