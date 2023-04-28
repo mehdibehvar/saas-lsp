@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Marketing\PageEditor\Http\Controllers;
+namespace App\Modules\Marketing\PageEditor\Http\Controllers\API;
 
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -15,6 +15,16 @@ use Symfony\Component\HttpFoundation\Response;
 
 class PageMetaController
 {
+    public function getMetadata(Request $request)
+    {
+        return PageMeta::query()
+            ->where('route_name', '=', $request->get('route_name'))
+            ->where('entity_type', '=', $request->get('entity_type'))
+            ->where('entity_id', '=', $request->get('entity_id'))
+            ->pluck('meta_value', 'meta_key')
+            ->toArray();
+    }
+
     public function updateForm(Request $request)
     {
         $validator = FormMetaValidator::validateOrFail($request->all());

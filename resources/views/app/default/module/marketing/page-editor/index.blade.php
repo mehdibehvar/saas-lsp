@@ -1,5 +1,5 @@
 <form method="POST" data-jsc="ajax-form" data-after-success="refresh" enctype="multipart/form-data"
-      action="{{ $metadata ? route('marketing.pageMeta.update', $metadata->id) : route('marketing.pageMeta.store') }}">
+      action="{{ $metadata ? url('api/v1/marketing/page-meta/'.$metadata->id.'/edit') : url('api/v1/marketing/page-meta/add') }}">
     @csrf
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
     <input type="hidden" name="route_name" value="{{ $route_name }}">
