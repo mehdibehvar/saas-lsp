@@ -1,6 +1,7 @@
 <?php
 
-use Illuminate\Support\Facades\Http;use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Route;
 
 $pageMeta = Http::get(url('api/v1/marketing/page-meta/getMetadata'), [
     'route_name' => Route::current()->getName(),
@@ -19,32 +20,6 @@ $inEditMode = request('mode') == 'edit';
     <title>@yield('title') - {{ setting('brand_name_'.config('app.locale')) }}</title>
     <meta name="description" content="{{ setting('site_description') }}">
     <link rel="stylesheet" href="<?=app_asset_url('css/style.css')?>">
-    <style>
-        .data-e {
-            position: relative;
-        }
-
-        .data-e {
-            position: absolute;
-            top: 0;
-            left: 0;
-            cursor: pointer;
-            background: #aaa;
-            border-radius: 4px;
-            z-index: 999;
-            width: 30px;
-            height: 30px;
-            padding: 0;
-            font-size: 18px;
-            font-weight: bold;
-        }
-
-        .btn-edit-mode {
-            position: fixed;
-            left: 15px;
-            top: 15px;
-        }
-    </style>
 
     @if($inEditMode)
         <meta name="_token" content="{{ csrf_token() }}">
@@ -177,6 +152,31 @@ $inEditMode = request('mode') == 'edit';
     </div>
 </section>
 <style>
+    .data-e {
+        position: relative;
+    }
+
+    .data-e {
+        position: absolute;
+        top: 0;
+        left: 0;
+        cursor: pointer;
+        background: #aaa;
+        border-radius: 4px;
+        z-index: 999;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .btn-edit-mode {
+        position: fixed;
+        left: 15px;
+        top: 15px;
+    }
+
     .content-timeline {
         display: -webkit-flex;
         display: flex;
@@ -212,79 +212,14 @@ $inEditMode = request('mode') == 'edit';
         line-height: 52px;
         letter-spacing: -3px;
     }
-
 </style>
 
-<div class="modal" id="modal-editor">
-
-</div>
+<div class="modal" id="modal-editor"></div>
 
 @include('AppScript::jquery')
 @include('AppScript::jss')
 @if($inEditMode)
-    <script>
-        $(document).ready(function () {
-            $('[data-e]').each(function (index, elm) {
-                let _elm = $(elm),
-                    data = _elm.data('e'),
-                    type = data.split(':')[0],
-                    key = data.split(':')[1],
-                    html = '<div class="data-e btn si-edit-r" data-meta_type="' + type + '" data-key="' + key + '"></div>';
-
-                if (type == 'image' || type == 'video') {
-                    _elm.after(html);
-                    _elm.parent().css({position: 'relative'})
-                } else {
-                    _elm.append(html);
-                    _elm.css({position: 'relative'})
-                }
-            })
-        });
-
-        $(document).on('click', '.data-e', function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-
-            let _this = $(this),
-                modal = $('#modal-editor'),
-                data = _this.data();
-
-            data._token = Utils.getCsrfToken();
-            data.route_name = $('meta[name=route_name]').attr('content');
-            data.entity_type = $('meta[name=entity_type]').attr('content');
-            data.entity_id = $('meta[name=entity_id]').attr('content');
-
-            let wrapper = _this.parent().clone();
-            wrapper.find('.data-e').remove();
-
-            if (data.meta_type == 'image') {
-                data.image_classes = wrapper.find('img').attr('class');
-                data.image_src = wrapper.find('img').attr('src');
-                data.image_alt = wrapper.find('img').attr('alt');
-            } else if (data.meta_type == 'video') {
-                data.video_classes = wrapper.find('video').attr('class');
-                data.video_width = wrapper.find('video').attr('width');
-                data.video_height = wrapper.find('video').attr('height');
-                data.video_src = wrapper.find('video source').attr('src');
-            } else {
-                data.default_value = wrapper.html();
-            }
-
-            $.ajax({
-                url: $('meta[name=updateFormUrl]').attr('content'),
-                data: _this.data(),
-                method: 'POST',
-                success: function (response) {
-                    $('#modal-editor').html(response.data.html);
-                    Utils.closeAllModals();
-                    modal.fadeIn(200).css('display', 'flex');
-                },
-                error: function (response) {
-                    alert(response.responseJSON.message);
-                }
-            })
-        });
-    </script>
+    @include('AppScript::page-editor')
 @endif
 </body>
 </html>
