@@ -17,5 +17,6 @@
     "Survey": true,
     "OKB": true,
     "Organization": true,
-    "Transaction": true
+    "Transaction": true,
+    "HLMS": true
 }

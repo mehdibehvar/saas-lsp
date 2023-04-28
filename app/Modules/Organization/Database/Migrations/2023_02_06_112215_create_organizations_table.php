@@ -1,5 +1,7 @@
 <?php
 
+use App\Modules\Organization\Enums\OrganizationSize;
+use App\Modules\Organization\Enums\OrganizationType;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
@@ -25,8 +27,8 @@ return new class extends Migration
             $table->integer('max_discount_percent')->default(20);
 
             $table->string('slug', 64)->unique();
-            $table->enum('size', ['personal','small','medium','large','enterprise']);
-            $table->enum('type', ['organization','department']);
+            $table->enum('size', array_column(OrganizationSize::cases(), 'value'));
+            $table->enum('type', array_column(OrganizationType::cases(), 'value'));
             $table->string('name_fa', 256);
             $table->string('name_en', 128);
             $table->string('logo_url', 256)->nullable();

@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Gamification\Unit\Enums\UserUnitType;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
@@ -10,7 +11,7 @@ return new class extends Migration
     {
         Schema::create('gamification_user_units', function (Blueprint $table) {
             $table->id();
-            $table->enum('type', ['earn', 'spent']);
+            $table->enum('type', array_column(UserUnitType::cases(), 'value'));
 
             $table->unsignedBigInteger('from_id')->nullable()->comment('انتقال دهنده واحد');
             $table->foreign('from_id')

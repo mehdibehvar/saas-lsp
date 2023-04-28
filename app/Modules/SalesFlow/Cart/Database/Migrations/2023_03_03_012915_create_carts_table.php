@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
@@ -27,7 +28,7 @@ return new class extends Migration{
                 ->comment('after discounts');
             $table->unsignedInteger('items_count')->default(0);
 
-            $table->enum('status', ['draft', 'pending', 'expired', 'paid', 'failed', 'canceled'])->index();
+            $table->enum('status', array_column(CartStatus::cases(), 'value'))->index();
             $table->string('ip', 64);
 
             $table->softDeletes();
