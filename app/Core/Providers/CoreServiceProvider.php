@@ -70,6 +70,7 @@ class CoreServiceProvider extends ServiceProvider
             'Platform/Database/Migrations',
             'Platform/Event/Database/Migrations',
             'Notification/Database/Migrations',
+            'Location/Database/Migrations',
         ];
         foreach ($migrations as $migration) {
             $this->loadMigrationsFrom(core_path($migration));
