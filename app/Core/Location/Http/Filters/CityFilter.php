@@ -25,11 +25,6 @@ class CityFilter extends EntityFilter
         return $this;
     }
 
-    public function latest(): static
-    {
-        $this->query->latest();
-        return $this;
-    }
 
     public function select(string|array $columns = '*'): static
     {
@@ -44,12 +39,4 @@ class CityFilter extends EntityFilter
         return $this;
     }
 
-    public function between(string $column, string $start = null, string $end = null): static
-    {
-        if (!empty($start))
-            $this->query->where($column, '>=', $start);
-        if (!empty($end))
-            $this->query->where($column, '<=', $end);
-        return $this;
-    }
 }

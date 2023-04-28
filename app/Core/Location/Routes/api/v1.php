@@ -13,5 +13,5 @@ Route::prefix('location/address')->middleware('auth:sanctum')->group(function ()
 });
 
 Route::prefix('location/city')->middleware('auth:sanctum')->group(function () {
-    Route::get('/', [CityController::class, 'list']);
+    Route::get('/list', [CityController::class, 'list']);
 });

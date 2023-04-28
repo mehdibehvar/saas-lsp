@@ -3,6 +3,7 @@
 namespace App\Core\User\Entities;
 
 use App\Core\Access\Events\UserPositionUpdated;
+use App\Core\Bank\Entities\BankAccount;
 use App\Core\Location\Entities\Address;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
@@ -215,6 +216,11 @@ class User extends Authenticatable
     public function addresses(): HasMany
     {
         return $this->hasMany(Address::class);
+    }
+
+    public function bankAccounts()
+    {
+        return $this->hasMany(BankAccount::class);
     }
 
     /*Methods*/

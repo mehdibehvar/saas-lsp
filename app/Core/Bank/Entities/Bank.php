@@ -12,4 +12,9 @@ class Bank extends Model
     protected $table = 'bank_banks';
     protected $perPage = 20;
     protected $guarded = [];
+
+    public function bank()
+    {
+        return $this->belongsTo(Bank::class);
+    }
 }

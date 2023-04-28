@@ -10,6 +10,7 @@ class Country extends Model
 {
     use HasFactory;
     protected $table = 'location_countries';
+    public $timestamps = false;
     protected $perPage = 20;
     protected $guarded = [];
 

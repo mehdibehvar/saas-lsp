@@ -22,7 +22,6 @@ class CityController extends Controller
             ->select(['*'])
             ->search($request->get('s'))
             ->with(['province.country'])
-            ->latest()
             ->paginate();
 
         return CityResource::collection($addresses);

@@ -12,4 +12,9 @@ class BankAccount extends Model
     protected $table = 'bank_accounts';
     protected $perPage = 20;
     protected $guarded = [];
+
+    public function accounts()
+    {
+        return $this->hasMany(BankAccount::class);
+    }
 }

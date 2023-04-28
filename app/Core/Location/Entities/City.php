@@ -9,6 +9,12 @@ class City extends Model
 {
     use HasFactory;
     protected $table = 'location_cities';
+    public $timestamps = false;
     protected $perPage = 20;
     protected $guarded = [];
+
+    public function province()
+    {
+        return $this->belongsTo(Province::class);
+    }
 }
