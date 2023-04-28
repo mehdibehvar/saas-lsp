@@ -3,6 +3,7 @@
 namespace App\Core\User\Entities;
 
 use App\Core\Access\Events\UserPositionUpdated;
+use App\Core\Location\Entities\Address;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
@@ -209,6 +210,11 @@ class User extends Authenticatable
     public function posts(): HasMany
     {
         return $this->hasMany(Post::class, 'author_id');
+    }
+
+    public function addresses(): HasMany
+    {
+        return $this->hasMany(Address::class);
     }
 
     /*Methods*/
