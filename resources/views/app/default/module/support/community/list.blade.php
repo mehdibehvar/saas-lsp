@@ -9,10 +9,10 @@
     <div class="dash-content">
         <section>
             <div class="header row">
-                <div class="col-lg-2 col-sm-2 col-2">
+                @include('AppComponent::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
+                <div class="col-lg-2 col-sm-2 col-2 me-auto">
                     <a class="btn-success sm w-100" href="#" data-jsc="modal#createCommunity">افزودن</a>
                 </div>
-                @include('AppComponent::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
             </div>
             <div class="content">
                 <div class="padding-x">
