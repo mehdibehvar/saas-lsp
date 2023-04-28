@@ -20,6 +20,7 @@ class AddressController extends Controller
             ->select(['*'])
             ->search($request->get('s'))
             ->isVerified()
+            ->with(['city','country','province'])
             ->latest()
             ->paginate();
 
