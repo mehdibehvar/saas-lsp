@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreign('user_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->string('entity_type', 191);
             $table->unsignedBigInteger('entity_id');

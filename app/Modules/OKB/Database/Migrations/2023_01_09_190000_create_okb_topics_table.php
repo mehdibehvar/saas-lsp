@@ -15,13 +15,13 @@ return new class extends Migration{
             $table->foreign('creator_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->unsignedBigInteger('custom_type_id');
             $table->foreign('custom_type_id')
                 ->on('entity_custom_types')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->string('title', 2048);
             $table->text('content');

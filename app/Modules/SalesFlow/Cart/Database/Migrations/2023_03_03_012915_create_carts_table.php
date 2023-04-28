@@ -15,13 +15,13 @@ return new class extends Migration{
             $table->foreign('user_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->unsignedBigInteger('coupon_id')->nullable();
             $table->foreign('coupon_id')
                 ->on('coupons')
                 ->references('id')
-                ->onDelete('set null');
+                ->nullOnDelete();
 
             $table->unsignedInteger('total_price')->nullable();
             $table->unsignedInteger('final_price')->nullable()

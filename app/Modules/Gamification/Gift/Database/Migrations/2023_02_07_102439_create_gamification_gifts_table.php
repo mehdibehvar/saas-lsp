@@ -16,13 +16,13 @@ return new class extends Migration{
             $table->foreign('organization_id')
                 ->on('organizations')
                 ->references('id')
-                ->onDelete('set null');
+                ->nullOnDelete();
 
             $table->unsignedBigInteger('creator_id')->nullable();
             $table->foreign('creator_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->string('title', 1024);
             $table->text('description')->nullable();

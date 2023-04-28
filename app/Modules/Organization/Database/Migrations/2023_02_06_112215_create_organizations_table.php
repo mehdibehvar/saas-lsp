@@ -17,13 +17,13 @@ return new class extends Migration
             $table->foreign('owner_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->unsignedBigInteger('parent_id')->nullable();
             $table->foreign('parent_id')
                 ->on('organizations')
                 ->references('id')
-                ->onDelete('set null');
+                ->nullOnDelete();
             $table->integer('max_discount_percent')->default(20);
 
             $table->string('slug', 64)->unique();

@@ -15,13 +15,13 @@ return new class extends Migration
             $table->foreign('cart_id')
                 ->on('carts')
                 ->references('id')
-                ->onDelete('no action');
+                ->noActionOnDelete();
 
             $table->unsignedBigInteger('gateway_id');
             $table->foreign('gateway_id')
                 ->on('payment_gateways')
                 ->references('id')
-                ->onDelete('no action');
+                ->noActionOnDelete();
 
             $table->string('transaction_id', 512)->nullable();
 
@@ -39,7 +39,7 @@ return new class extends Migration
             $table->foreign('verified_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->softDeletes();
             $table->timestamps();
