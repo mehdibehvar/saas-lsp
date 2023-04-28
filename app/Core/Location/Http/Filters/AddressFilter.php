@@ -25,6 +25,12 @@ class AddressFilter extends EntityFilter
         return $this;
     }
 
+    public function byUserId(int $id): static
+    {
+        $this->query->where('user_id', $id);
+        return $this;
+    }
+
     public function isVerified(): static
     {
         $this->query->where('is_verified', true);

@@ -11,6 +11,7 @@ use App\Core\Location\Validators\API\V1\CreateAddressValidator;
 use App\Core\Location\Validators\API\V1\UpdateAddressValidator;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AddressController extends Controller
 {
@@ -19,6 +20,7 @@ class AddressController extends Controller
         $addresses = (new AddressFilter)
             ->select(['*'])
             ->search($request->get('s'))
+            ->byUserId(auth()->id())
             ->isVerified()
             ->with(['city','country','province'])
             ->latest()

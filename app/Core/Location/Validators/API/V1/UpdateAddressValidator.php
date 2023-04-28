@@ -9,12 +9,13 @@ class UpdateAddressValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'title' => 'required|min:2',
-            'content' => 'required',
-            'video' => 'nullable|url',
-            'entity_type' => 'nullable',
-            'entity_id' => 'nullable',
-            'custom_voices' => 'nullable|array',
+            'city_id' => 'required|exists:location_cities,id',
+            'receiver_name' => 'required|string|max:50',
+            'receiver_mobile' => 'required|string|regex:/^09[0-9]{9}$/',
+            'address' => 'required',
+            'postal_code' => 'required|numeric',
+            'latitude' => ["required","regex:/^[-]?((([0-8]?[0-9])(\.(\d{1,8}))?)|(90(\.0+)?))$/"],
+            "longitude" => ['required', "regex:/^[-]?((((1[0-7][0-9])|([0-9]?[0-9]))(\.(\d{1,8}))?)|180(\.0+)?)$/"],
         ];
     }
 }

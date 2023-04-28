@@ -27,6 +27,7 @@ return new class extends Migration {
             $table->decimal("latitude", 10, 8)->nullable();
             $table->decimal("longitude", 11, 8)->nullable();
             $table->boolean('is_verified')->default(true);
+            $table->timestamps();
             $table->foreign('user_id')
                 ->on('users')
                 ->references('id')
