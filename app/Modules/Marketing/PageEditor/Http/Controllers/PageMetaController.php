@@ -24,7 +24,7 @@ class PageMetaController
                                      // image default data
                                      'image_src', 'image_classes', 'image_alt',
                                      // video default data
-                                     'video_height', 'video_classes', 'video_type',
+                                     'video_height', 'video_classes',
                                      'video_width', 'video_src',
                                  ]);
         $data['metadata'] = PageMeta::query()
@@ -61,10 +61,13 @@ class PageMetaController
     private function normalizeMetaValue(array $data, PageMeta $pageMeta): array
     {
         if (isset($data['video'])) {
-            $attachment = Attachment::createOrUpdate(json_decode($data['video'], true));
+            $videoData = json_decode($data['video'], true);
+            $attachment = Attachment::createOrUpdate($videoData);
             $data['video'] = $attachment->url;
+            $data['type'] = $videoData['mime_type'] ?? '';
         } else {
             $data['video'] = $pageMeta->meta_value->video ?? null;
+            $data['type'] = $pageMeta->meta_value->type ?? null;
         }
         if (isset($data['image'])) {
             $attachment = Attachment::createOrUpdate(json_decode($data['image'], true));

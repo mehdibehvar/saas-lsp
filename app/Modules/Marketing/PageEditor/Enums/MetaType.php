@@ -28,7 +28,7 @@ enum MetaType: string
         return match ($this) {
             self::Textarea, self::Richedit, self::Html => ['content'],
             self::Image => ['classes', 'image', 'alt'],
-            self::Video => ['classes', 'width', 'height', 'video', 'type'],
+            self::Video => ['classes', 'width', 'height', 'video'],
             self::Json => [],
         };
     }
