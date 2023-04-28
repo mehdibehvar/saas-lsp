@@ -2,6 +2,7 @@
 
 use App\Modules\HR\Shared\Entities\Employee;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\PersonalAccessToken;
 use App\Core\Access\Enums\RoleLevel;
 
@@ -767,5 +768,12 @@ if (!function_exists('setting')) {
         } catch (\PDOException $e) {
             return $default;
         }
+    }
+}
+
+if (! function_exists('storage_url')) {
+    function storage_url($uri)
+    {
+        return Storage::url($uri);
     }
 }

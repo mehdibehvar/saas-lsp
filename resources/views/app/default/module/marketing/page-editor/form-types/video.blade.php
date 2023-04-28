@@ -19,15 +19,9 @@
         <input type="text" name="height" value="{{ $metadata->meta_value->height ?? ($video_height ?? '') }}">
     </div>
 </div>
-<div class="col-md-6 col-12">
-    <div class="input-group ltr">
-        <input type="text" name="classes" value="{{ $metadata->meta_value->classes ?? ($video_classes ?? '') }}">
+<div class="col-12">
+    <div class="input-group">
         <label>کلاس های css</label>
-    </div>
-</div>
-<div class="col-md-6 col-12">
-    <div class="input-group ltr">
-        <input type="text" name="type" value="{{ $metadata->meta_value->type ?? ($video_type ?? '') }}">
-        <label>نوع ویدئو</label>
+        <input type="text" name="classes" class="ltr" value="{{ $metadata->meta_value->classes ?? ($video_classes ?? '') }}">
     </div>
 </div>

@@ -1,14 +1,13 @@
 <?php
 
-use App\Modules\Marketing\PageEditor\Entities\PageMeta;
-use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Http;use Illuminate\Support\Facades\Route;
 
-$metadata = PageMeta::query()
-    ->where('route_name', '=', Route::current()->getName())
-    ->where('entity_type', '=', null)
-    ->where('entity_id', '=', null)
-    ->pluck('meta_value', 'meta_key')
-    ->toArray();
+$pageMeta = Http::get(url('api/v1/marketing/page-meta/getMetadata'), [
+    'route_name' => Route::current()->getName(),
+    'entity_type' => null,
+    'entity_id' => null,
+]);
+$pageMeta = json_decode($pageMeta->body(), true);
 $inEditMode = request('mode') == 'edit';
 ?>
     <!doctype html>
@@ -49,7 +48,7 @@ $inEditMode = request('mode') == 'edit';
 
     @if($inEditMode)
         <meta name="_token" content="{{ csrf_token() }}">
-        <meta name="updateFormUrl" content="{{ route('marketing.pageMeta.updateForm') }}">
+        <meta name="updateFormUrl" content="{{ url('api/v1/marketing/page-meta/updateForm') }}">
         <meta name="route_name" content="{{ Route::current()->getName() }}">
         <meta name="entity_id" content="">
         <meta name="entity_type" content="">
@@ -63,23 +62,23 @@ $inEditMode = request('mode') == 'edit';
 @endif
 <section class="pt-5" id="portfolios">
     <div class="container">
-        <h1 {{ $inEditMode ? 'data-e=textarea:heedTitle' : '' }} class="mb-3">{{ $metadata['heedTitle']->content ?? 'آموزش برنامه نویسی با سون لرن' }}</h1>
+        <h1 {{ $inEditMode ? 'data-e=textarea:heedTitle' : '' }} class="mb-3">{{ $pageMeta['heedTitle']['content'] ?? 'آموزش برنامه نویسی با سون لرن' }}</h1>
         <div class="row">
             <div class="col-md-4 col-sm-6 col-12 mb-3">
                 <div class="card h-100 border-0 justify-content-center d-flex">
-                    <img {{ $inEditMode ? 'data-e=image:top_image' : '' }} class="{{ $metadata['top_image']->classes ?? 'card-img-top' }}"
-                         src="{{ isset($metadata['top_image']->image) ? \Illuminate\Support\Facades\Storage::url($metadata['top_image']->image) : app_asset_url('img/logo.svg') }}"
-                         alt="{{ $metadata['top_image']->alt ?? 'Card image cap' }}">
+                    <img {{ $inEditMode ? 'data-e=image:top_image' : '' }} class="{{ $pageMeta['top_image']['classes'] ?? 'card-img-top' }}"
+                         src="{{ isset($pageMeta['top_image']['image']) ? storage_url($pageMeta['top_image']['image']) : app_asset_url('img/logo.svg') }}"
+                         alt="{{ $pageMeta['top_image']['alt'] ?? 'Card image cap' }}">
                 </div>
             </div>
             <div class="col-md-4 col-sm-6 col-12 mb-3">
                 <div class="card h-100 w-100">
-                    <video {{ $inEditMode ? 'data-e=video:top_video' : '' }} controls class="{{ $metadata['top_video']->classes ?? '' }}"
-                           width="{{ $metadata['top_video']->width ?? '100%' }}"
-                           height="{{ $metadata['top_video']->height ?? '100%' }}">
+                    <video {{ $inEditMode ? 'data-e=video:top_video' : '' }} controls class="{{ $pageMeta['top_video']['classes'] ?? '' }}"
+                           width="{{ $pageMeta['top_video']['width'] ?? '100%' }}"
+                           height="{{ $pageMeta['top_video']['height'] ?? '100%' }}">
                         <source
-                            src="{{ isset($metadata['top_video']->video) ? \Illuminate\Support\Facades\Storage::url($metadata['top_video']->video) : front_asset_url('chaii.mp4') }}"
-                            type="{{ $metadata['top_video']->type ?? 'video/mp4' }}">
+                            src="{{ isset($pageMeta['top_video']['video']) ? storage_url($pageMeta['top_video']['video']) : front_asset_url('chaii.mp4') }}"
+                            type="{{ $pageMeta['top_video']['type'] ?? 'video/mp4' }}">
                         Your browser does not support the video tag.
                     </video>
                 </div>
@@ -91,8 +90,8 @@ $inEditMode = request('mode') == 'edit';
 <section class="article mb-4">
     <div class="container">
         <div {{ $inEditMode ? 'data-e=richedit:content' : '' }}>
-            @isset($metadata['content']->content)
-                {!! $metadata['content']->content !!}
+            @isset($pageMeta['content']['content'])
+                {!! $pageMeta['content']['content'] !!}
             @else
                 <div class="content">
                     <p>همانطور که در دنیای واقعی انگلیسی به زبان بین المللی و مشترک میان افراد مختلف تبدیل شده است، در جهان فناوری و کامپیوتر هم <strong>برنامه
@@ -144,15 +143,15 @@ $inEditMode = request('mode') == 'edit';
                 <div class="col-lg-5">
                     <div class="content-timeline">
                         <div {{ $inEditMode ? 'data-e=html:modam_badge' : '' }}>
-                            @isset($metadata['modam_badge']->content)
-                                {!! $metadata['modam_badge']->content !!}
+                            @isset($pageMeta['modam_badge']['content'])
+                                {!! $pageMeta['modam_badge']['content'] !!}
                             @else
                                 <span class="subtitle-badge">بیش از ۱۰۰۰۰ دانشجو با مادام کیک همراه شدند!</span>
                             @endisset
                         </div>
                         <div {{ $inEditMode ? 'data-e=html:modam_title' : '' }}>
-                            @isset($metadata['modam_title']->content)
-                                {!! $metadata['modam_title']->content !!}
+                            @isset($pageMeta['modam_title']['content'])
+                                {!! $pageMeta['modam_title']['content'] !!}
                             @else
                                 <h1 class="title d-block d-lg-flex">فاصله شما تا دنیای
                                     <span class="sm fix-in-lg">کیک های خوشمزه یک کلیکه!</span>
@@ -160,8 +159,8 @@ $inEditMode = request('mode') == 'edit';
                             @endisset
                         </div>
                         <div {{ $inEditMode ? 'data-e=html:modam_btn' : '' }}>
-                            @isset($metadata['modam_btn']->content)
-                                {!! $metadata['modam_btn']->content !!}
+                            @isset($pageMeta['modam_btn']['content'])
+                                {!! $pageMeta['modam_btn']['content'] !!}
                             @else
                                 <a href="https://new.madamcakes.com/courses" class="btn-primary sm">مشاهده دوره ها</a>
                             @endisset
@@ -169,9 +168,9 @@ $inEditMode = request('mode') == 'edit';
                     </div>
                 </div>
                 <div class="col-lg-7 col-md-6">
-                    <img {{ $inEditMode ? 'data-e=image:modam_image' : '' }} class="{{ $metadata['modam_image']->classes ?? 'thumbnail d-none d-lg-block' }}"
-                         src="{{ isset($metadata['modam_image']->image) ? \Illuminate\Support\Facades\Storage::url($metadata['modam_image']->image) : 'https://new.madamcakes.com/assets/img/hero/home-thumbnail.png' }}"
-                         alt="{{ $metadata['modam_image']->alt ?? 'Madam Cakes' }}">
+                    <img {{ $inEditMode ? 'data-e=image:modam_image' : '' }} class="{{ $pageMeta['modam_image']['classes'] ?? 'thumbnail d-none d-lg-block' }}"
+                         src="{{ isset($pageMeta['modam_image']['image']) ? storage_url($pageMeta['modam_image']['image']) : 'https://new.madamcakes.com/assets/img/hero/home-thumbnail.png' }}"
+                         alt="{{ $pageMeta['modam_image']['alt'] ?? 'Madam Cakes' }}">
                 </div>
             </div>
         </div>
@@ -267,7 +266,6 @@ $inEditMode = request('mode') == 'edit';
                 data.video_width = wrapper.find('video').attr('width');
                 data.video_height = wrapper.find('video').attr('height');
                 data.video_src = wrapper.find('video source').attr('src');
-                data.video_type = wrapper.find('video source').attr('type');
             } else {
                 data.default_value = wrapper.html();
             }

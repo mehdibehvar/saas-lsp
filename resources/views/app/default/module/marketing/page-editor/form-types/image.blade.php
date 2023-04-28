@@ -7,13 +7,13 @@
         <a href="{{ $src }}" target="_blank" class="fs-13 d-block ltr text-secondary-70">{{ $src }}</a>
     @endif
 </div>
-<div class="col-md-6 col-12">
-    <div class="input-group ltr">
-        <input type="text" name="classes" value="{{ $metadata->meta_value->classes ?? ($image_classes ?? '') }}">
+<div class="col-12">
+    <div class="input-group">
         <label>کلاس های css</label>
+        <input type="text" name="classes" class="ltr" value="{{ $metadata->meta_value->classes ?? ($image_classes ?? '') }}">
     </div>
 </div>
-<div class="col-md-6 col-12">
+<div class="col-12">
     <div class="input-group">
         <label style="min-width: auto">متن جایگزین (alt)</label>
         <input type="text" name="alt" value="{{ $metadata->meta_value->alt ?? ($image_alt ?? '') }}">

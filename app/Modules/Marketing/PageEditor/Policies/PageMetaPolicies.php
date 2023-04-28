@@ -9,6 +9,11 @@ use App\Modules\Marketing\PageEditor\Entities\PageMeta;
 // TODO: develop PageMetaPolicies.
 class PageMetaPolicies
 {
+    public function getMetadata(User $user): AccessResponse
+    {
+        return AccessResponse::allow();
+    }
+
     public function updateForm(User $user): AccessResponse
     {
         return AccessResponse::allow();
