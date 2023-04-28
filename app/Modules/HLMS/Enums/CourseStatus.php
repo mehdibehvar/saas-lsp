@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Modules\HLMS;
+
+enum CourseStatus: string
+{
+    case Draft = 'draft';
+    case Active = 'active';
+    case Archive = 'archive';
+
+    public function toPersian()
+    {
+        return match ($this) {
+            self::Draft => 'پیش نویس',
+            self::Active => 'منتشر شده',
+            self::Archive => 'آرشیو',
+        };
+    }
+
+    public function isDraft()
+    {
+        return $this == self::Draft;
+    }
+
+    public function isActive()
+    {
+        return $this == self::Active;
+    }
+
+    public function isArchive()
+    {
+        return $this == self::Archive;
+    }
+}

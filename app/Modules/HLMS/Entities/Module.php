@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Modules\HLMS\Entities;
+
+use App\Modules\HLMS\Database\Factories\ModuleFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+/**
+ * @property-read integer $id
+ * @property integer $course_id
+ * @property string $name_en
+ * @property string $name_fa
+ * @property string $description
+ * @property integer $order
+ * @property boolean $is_active
+ * @property array $payload
+ *
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
+ *
+ * @property-read Course $course
+ * @property-read \Illuminate\Database\Eloquent\Collection $lessons
+ */
+class Module extends Model
+{
+    use HasFactory, SoftDeletes;
+
+    protected $table = 'hlms_modules';
+
+    protected $guarded = ['id'];
+
+    protected $casts = [
+        'is_active' => 'boolean',
+        'payload' => 'array',
+    ];
+
+    protected static function newFactory()
+    {
+        return ModuleFactory::new();
+    }
+
+    public function course(): BelongsTo
+    {
+        return $this->belongsTo(Course::class, 'course_id');
+    }
+
+    public function lessons(): HasMany
+    {
+        return $this->hasMany(Lesson::class, 'module_id');
+    }
+}

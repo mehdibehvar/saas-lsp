@@ -1,0 +1,11 @@
+{
+    "name": "HLMS",
+    "alias": "hlms",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "App\\Modules\\HLMS\\Providers\\HLMSServiceProvider"
+    ],
+    "files": []
+}

@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Modules\HLMS\Database\Factories;
+
+use App\Modules\HLMS\CourseStatus;
+use App\Modules\HLMS\Entities\Course;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+class CourseFactory extends Factory
+{
+    protected $model = Course::class;
+
+    public function definition()
+    {
+        $fakerFa = \Faker\Factory::create('fa_IR');
+
+        return [
+            'slug' => $this->faker->unique()->slug,
+            'name_en' => $this->faker->realText(rand(50, 100)),
+            'name_fa' => $fakerFa->realText(rand(50, 150)),
+            'description' => $fakerFa->realText(rand(50, 75)),
+            'teachers' => [1,2,3],
+            'price' => $this->faker->numberBetween(100000, 99999999),
+            'status' => $this->faker->randomElement(array_column(CourseStatus::cases(), 'value')),
+        ];
+    }
+}

@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Modules\HLMS\Entities;
+
+use App\Modules\HLMS\CourseStatus;
+use App\Modules\HLMS\Database\Factories\CourseFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+/**
+ * @property-read integer $id
+ * @property string $slug
+ * @property string $name_en
+ * @property string $name_fa
+ * @property string $description
+ * @property array $teachers
+ * @property integer $price
+ * @property CourseStatus $status
+ *
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
+ *
+ * @property-read \Illuminate\Database\Eloquent\Collection $modules
+ */
+class Course extends Model
+{
+    use HasFactory, SoftDeletes;
+
+    protected $table = 'hlms_courses';
+
+    protected $guarded = ['id'];
+
+    protected $casts = [
+        'is_active' => 'boolean',
+        'teachers' => 'array',
+        'status' => CourseStatus::class,
+    ];
+
+    protected static function newFactory()
+    {
+        return CourseFactory::new();
+    }
+
+    public function modules(): HasMany
+    {
+        return $this->hasMany(Module::class, 'course_id');
+    }
+}
