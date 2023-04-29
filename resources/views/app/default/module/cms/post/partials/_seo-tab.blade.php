@@ -279,6 +279,7 @@
             </div>
         </div>
     </div>
+    <div class="ajax-response"></div>
     <button class="btn-primary sm me-auto">
         <i class="si-diskette d-none d-sm-inline-flex"></i>
         ذخیره
