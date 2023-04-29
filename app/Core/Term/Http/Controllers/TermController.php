@@ -39,7 +39,7 @@ class TermController extends Controller
 
         $modules = TermModule::cases();
 
-        return WebResponse::appView('moduless.core.term.list', compact('paginateTerms', 'allTerms', 'modules'));
+        return WebResponse::appView('modules.core.term.list', compact('paginateTerms', 'allTerms', 'modules'));
     }
 
     public function create(Request $request)
