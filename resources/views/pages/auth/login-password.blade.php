@@ -1,4 +1,4 @@
-@extends('layout.base-simple')
+@extends('layouts.base-simple')
 @section('title', 'ورود به سایت')
 @section('content')
     <div class="section-auth">

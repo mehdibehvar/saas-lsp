@@ -9,22 +9,22 @@ Route::prefix('dashboard')->group(function() {
 
 Route::prefix('dashboard')->group(function () {
     Route::get('subscriber', function () {
-        return view('module.dashboard.subscriber');
+        return view('modules.dashboard.subscriber');
     })->name('dashboard.subscriber');
     Route::get('marketing_manager', function () {
-        return view('module.dashboard.marketing-manager');
+        return view('modules.dashboard.marketing-manager');
     })->name('dashboard.marketing.manager');
     Route::get('administrator', function () {
-        return view('module.dashboard.administrator');
+        return view('modules.dashboard.administrator');
     })->name('dashboard.administrator');
     Route::get('teacher', function () {
-        return view('module.dashboard.teacher');
+        return view('modules.dashboard.teacher');
     })->name('dashboard.teacher');
     Route::get('mentor', function () {
-        return view('module.dashboard.mentor');
+        return view('modules.dashboard.mentor');
     })->name('dashboard.mentor');
 });
 
 Route::get('/', function (){
-    return view('module.dashboard.subscriber');
+    return view('modules.dashboard.subscriber');
 })->name('index')->middleware('auth');

@@ -35,7 +35,7 @@ class OrganizationController extends Controller
         $organizations = $this->getOrganizations();
         $users = User::getForSelect();
 
-        return WebResponse::appView('module.organization.form', compact('organizations', 'users'));
+        return WebResponse::appView('modules.organization.form', compact('organizations', 'users'));
     }
 
     public function edit(Organization $organization)

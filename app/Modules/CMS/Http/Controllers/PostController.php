@@ -71,7 +71,7 @@ class PostController extends Controller
 
         $categories = Term::select(['id', 'name_fa', 'parent_id'])->where('module', 'cms')->where('type', TermType::Category->value)->get();
 
-        return WebResponse::appView('module.cms.post.list', compact('posts', 'postsCount', 'allPostsCount', 'categories'));
+        return WebResponse::appView('modules.cms.post.list', compact('posts', 'postsCount', 'allPostsCount', 'categories'));
     }
 
     public function contentCalendar(Request $request)
@@ -92,7 +92,7 @@ class PostController extends Controller
             ->orderBy('deadline')
             ->latest()
             ->paginate();
-        return WebResponse::appView('module.cms.content-calendar.list', compact('posts'));
+        return WebResponse::appView('modules.cms.content-calendar.list', compact('posts'));
     }
 
     public function add()
@@ -106,7 +106,7 @@ class PostController extends Controller
 
         $authors = User::select(['id', 'display_name'])->latest()->get();
 
-        return WebResponse::appView('module.cms.post.form-add', compact('personas', 'categories', 'tags', 'authors'));
+        return WebResponse::appView('modules.cms.post.form-add', compact('personas', 'categories', 'tags', 'authors'));
     }
 
     public function create(Request $request)
@@ -136,7 +136,7 @@ class PostController extends Controller
         $tags = $terms->where('type', TermType::Tag->value);
         $authors = User::select(['id', 'display_name'])->latest()->get();
 
-        return WebResponse::appView('module.cms.post.form-edit', compact('post', 'categories', 'tags', 'authors'));
+        return WebResponse::appView('modules.cms.post.form-edit', compact('post', 'categories', 'tags', 'authors'));
     }
 
     public function update(Request $request, Post $post)
