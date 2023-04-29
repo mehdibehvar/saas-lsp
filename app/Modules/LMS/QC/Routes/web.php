@@ -18,22 +18,22 @@ Route::prefix('lms/note')->group(function () {
 
 Route::prefix('lms/qc')->group(function () {
     Route::get('list', function () {
-        return view('module.lms.qc.list');
+        return view('modules.lms.qc.list');
     })->name('lms-qc-list');
 });
 
 Route::prefix('lms/document')->group(function () {
     Route::get('list', function () {
         abort(404);
-//        return view('module.lms.document.list');
+//        return view('modules.lms.document.list');
     })->name('lms-document-list');
 });
 
 Route::prefix('lms')->group(function () {
     Route::get('reports', function () {
-        return view('module.lms.reports');
+        return view('modules.lms.reports');
     })->name('lms-reports');
     Route::get('setting', function () {
-        return view('module.lms.setting');
+        return view('modules.lms.setting');
     })->name('lms-setting');
 });

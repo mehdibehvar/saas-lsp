@@ -1,4 +1,4 @@
-@extends('layout.base')
+@extends('layouts.base')
 @section('title', 'JS Kit')
 @section('header')
 @endsection
@@ -68,19 +68,22 @@
                             <div class="col-6 col-lg-3 col-sm-4">
                                 <div class="card-checked">
                                     <p class="text">دانشجویان</p>
-                                    <input class="hide" type="checkbox" name="transfer_conditions[roles][]" value="user">
+                                    <input class="hide" type="checkbox" name="transfer_conditions[roles][]"
+                                           value="user">
                                 </div>
                             </div>
                             <div class="col-6 col-lg-3 col-sm-4">
                                 <div class="card-checked">
                                     <p class="text">مدرسین</p>
-                                    <input class="hide" type="checkbox" name="transfer_conditions[roles][]" value="teacher">
+                                    <input class="hide" type="checkbox" name="transfer_conditions[roles][]"
+                                           value="teacher">
                                 </div>
                             </div>
                             <div class="col-6 col-lg-3 col-sm-4">
                                 <div class="card-checked">
                                     <p class="text">مشاورین</p>
-                                    <input class="hide" type="checkbox" name="transfer_conditions[roles][]" value="mentor">
+                                    <input class="hide" type="checkbox" name="transfer_conditions[roles][]"
+                                           value="mentor">
                                 </div>
                             </div>
                         </div>
@@ -96,21 +99,27 @@
                     <div class="content padding-x">
                         <div class="row mb-3">
                             <div class="col-lg-2">
-                                <button class="btn-success w-100 ltr" onclick="$('.toast-success').toggleClass('active')">toast success (click)</button>
+                                <button class="btn-success w-100 ltr"
+                                        onclick="$('.toast-success').toggleClass('active')">toast success (click)
+                                </button>
                                 <span class="toast-top success toast-success">
                                     <i class="si-check-r"></i>
                                     با موفقیت ذخیره شد
                                 </span>
                             </div>
                             <div class="col-lg-2">
-                                <button class="btn-danger w-100 ltr" onclick="$('.toast-danger').toggleClass('active')">toast danger (click)</button>
+                                <button class="btn-danger w-100 ltr" onclick="$('.toast-danger').toggleClass('active')">
+                                    toast danger (click)
+                                </button>
                                 <span class="toast-top danger toast-danger">
                                     <i class="si-alert-circle-r"></i>
                                     خطا در پردازش
                                 </span>
                             </div>
                             <div class="col-lg-2">
-                                <button class="btn-success w-100 ltr" onclick="$('.toast-top.lg').toggleClass('active')">toast lg (click)</button>
+                                <button class="btn-success w-100 ltr"
+                                        onclick="$('.toast-top.lg').toggleClass('active')">toast lg (click)
+                                </button>
                                 <span class="toast-top success lg">
                                     <i class="si-alert-circle-r"></i>
                                     خطا در پردازش
@@ -119,21 +128,27 @@
                         </div>
                         <div class="row mb-3">
                             <div class="col-lg-2">
-                                <button class="btn-primary w-100 ltr" onclick="$('#toast-top').toggleClass('active')">.toast-top</button>
+                                <button class="btn-primary w-100 ltr" onclick="$('#toast-top').toggleClass('active')">
+                                    .toast-top
+                                </button>
                                 <span class="toast-top danger" id="toast-top">
                                     <i class="si-alert-circle-r"></i>
                                     خطا در پردازش
                                 </span>
                             </div>
                             <div class="col-lg-2">
-                                <button class="btn-primary w-100 ltr" onclick="$('.toast-top-right').toggleClass('active')">.toast-top-right</button>
+                                <button class="btn-primary w-100 ltr"
+                                        onclick="$('.toast-top-right').toggleClass('active')">.toast-top-right
+                                </button>
                                 <span class="toast-top-right danger">
                                     <i class="si-alert-circle-r"></i>
                                     خطا در پردازش
                                 </span>
                             </div>
                             <div class="col-lg-2">
-                                <button class="btn-primary w-100 ltr" onclick="$('.toast-top-left').toggleClass('active')">.toast-top-left</button>
+                                <button class="btn-primary w-100 ltr"
+                                        onclick="$('.toast-top-left').toggleClass('active')">.toast-top-left
+                                </button>
                                 <span class="toast-top-left danger">
                                     <i class="si-alert-circle-r"></i>
                                     خطا در پردازش
@@ -142,21 +157,27 @@
                         </div>
                         <div class="row mb-3">
                             <div class="col-lg-2">
-                                <button class="btn-primary w-100 ltr" onclick="$('.toast-bottom').toggleClass('active')">.toast-bottom</button>
+                                <button class="btn-primary w-100 ltr"
+                                        onclick="$('.toast-bottom').toggleClass('active')">.toast-bottom
+                                </button>
                                 <span class="toast-bottom danger">
                                     <i class="si-alert-circle-r"></i>
                                     خطا در پردازش
                                 </span>
                             </div>
                             <div class="col-lg-2">
-                                <button class="btn-primary w-100 ltr" onclick="$('.toast-bottom-right').toggleClass('active')">.toast-bottom-right</button>
+                                <button class="btn-primary w-100 ltr"
+                                        onclick="$('.toast-bottom-right').toggleClass('active')">.toast-bottom-right
+                                </button>
                                 <span class="toast-bottom-right danger">
                                     <i class="si-alert-circle-r"></i>
                                     خطا در پردازش
                                 </span>
                             </div>
                             <div class="col-lg-2">
-                                <button class="btn-primary w-100 ltr" onclick="$('.toast-bottom-left').toggleClass('active')">.toast-bottom-left</button>
+                                <button class="btn-primary w-100 ltr"
+                                        onclick="$('.toast-bottom-left').toggleClass('active')">.toast-bottom-left
+                                </button>
                                 <span class="toast-bottom-left danger">
                                     <i class="si-alert-circle-r"></i>
                                     خطا در پردازش
@@ -164,10 +185,15 @@
                             </div>
                         </div>
                         <div class="row">
-                            <label class="fw-600 mt-4">برای نمایش toast باید کلاس <span class="text-primary">active</span> را پاس دهید</label>
-                            <label class="fw-600">با استفاده از کلاس <span class="text-primary">lg</span> می‌توانید سایز toast را بزرگتر کنید</label>
-                            <label class="fw-600">برای تولید toast با زمینه دلخواه، کافیست از کلاس‌های سری <span class="text-primary">bg</span> استفاده کنید یا رنگ background را بصورت <span class="text-primary">inline</span> وارد کنید</label>
-                            <label class="fw-600">می‌توانید کلاس <span class="text-primary">ajax-response</span> را به toast پاس بدهید تا response های ajax خود را بصورت toast نمایش دهید</label>
+                            <label class="fw-600 mt-4">برای نمایش toast باید کلاس <span
+                                    class="text-primary">active</span> را پاس دهید</label>
+                            <label class="fw-600">با استفاده از کلاس <span class="text-primary">lg</span> می‌توانید سایز
+                                toast را بزرگتر کنید</label>
+                            <label class="fw-600">برای تولید toast با زمینه دلخواه، کافیست از کلاس‌های سری <span
+                                    class="text-primary">bg</span> استفاده کنید یا رنگ background را بصورت <span
+                                    class="text-primary">inline</span> وارد کنید</label>
+                            <label class="fw-600">می‌توانید کلاس <span class="text-primary">ajax-response</span> را به
+                                toast پاس بدهید تا response های ajax خود را بصورت toast نمایش دهید</label>
                         </div>
                     </div>
                 </section>
@@ -189,7 +215,10 @@
                             </div>
                         </div>
                         <div class="content">
-                            آنان که خاک را به نظر کیمیا کنند، آیا شود که گوشه چشمی به ما کنند؟ آنان که خاک را به نظر کیمیا کنند، آیا شود که گوشه چشمی به ما کنند؟ آنان که خاک را به نظر کیمیا کنند، آیا شود که گوشه چشمی به ما کنند؟ آنان که خاک را به نظر کیمیا کنند، آیا شود که گوشه چشمی به ما کنند؟ آنان که خاک را به نظر کیمیا کنند، آیا شود که گوشه چشمی به ما کنند؟
+                            آنان که خاک را به نظر کیمیا کنند، آیا شود که گوشه چشمی به ما کنند؟ آنان که خاک را به نظر
+                            کیمیا کنند، آیا شود که گوشه چشمی به ما کنند؟ آنان که خاک را به نظر کیمیا کنند، آیا شود که
+                            گوشه چشمی به ما کنند؟ آنان که خاک را به نظر کیمیا کنند، آیا شود که گوشه چشمی به ما کنند؟
+                            آنان که خاک را به نظر کیمیا کنند، آیا شود که گوشه چشمی به ما کنند؟
                         </div>
                     </div>
                     <div class="edit-box px-4 pt-2 pb-4 d-none">
@@ -202,7 +231,8 @@
                             <div class="row">
                                 <div class="col-12">
                                     <div class="input not_empty">
-                                        <input type="text" name="title" value="آنان که خاک را به نظر کیمیا کنند، آیا شود که گوشه چشمی به ما کنند؟">
+                                        <input type="text" name="title"
+                                               value="آنان که خاک را به نظر کیمیا کنند، آیا شود که گوشه چشمی به ما کنند؟">
                                         <label>عنوان</label>
                                     </div>
                                 </div>
@@ -223,7 +253,8 @@
                         <div class="ltr d-flex align-items-center">
                             <span class="d-inline-block">Ajax request</span>
                             <!-- action: [replace, refresh]-->
-                            <a href="#" class="btn btn-primary sm ms-auto" data-jsc="ajax-request" data-after-success="replace" data-target="#request-content"
+                            <a href="#" class="btn btn-primary sm ms-auto" data-jsc="ajax-request"
+                               data-after-success="replace" data-target="#request-content"
                                data-ajax='{"route": "{{ route('uikit.response') }}","_token":"{{ csrf_token() }}"}'>Run</a>
                         </div>
                         <div id="request-content">
@@ -408,7 +439,8 @@
                         <div class="list-row ">
                             <div class="content">
                                 <div class="scrollable">
-                                    <img class="avatar lg" src="{{ asset('app/default/img/demo/avatar/4.png') }}" alt="محسن موحد">
+                                    <img class="avatar lg" src="{{ asset('app/default/img/demo/avatar/4.png') }}"
+                                         alt="محسن موحد">
                                     <div class="list-col">
                                         <span class="title">حدیث پناهی</span>
                                         <small class="subtitle">k1alimohamadi@gmail.com</small>
@@ -454,7 +486,8 @@
                         <div class="list-row ">
                             <div class="content">
                                 <div class="scrollable">
-                                    <img class="avatar lg" src="{{ asset('app/default/img/demo/avatar/8.png') }}" alt="محسن موحد">
+                                    <img class="avatar lg" src="{{ asset('app/default/img/demo/avatar/8.png') }}"
+                                         alt="محسن موحد">
                                     <div class="list-col">
                                         <span class="title">حدیث پناهی</span>
                                         <small class="subtitle">k1alimohamadi@gmail.com</small>
@@ -548,7 +581,8 @@
                     <div class="col-lg-4 col-12">
                         <section class="no-header">
                             <div class="content padding-x flex-row">
-                                <button class="btn-outline-primary w-100 ms-2" data-jsc="modal#modal2">یه مدال خوشگلو باز
+                                <button class="btn-outline-primary w-100 ms-2" data-jsc="modal#modal2">یه مدال خوشگلو
+                                    باز
                                     کن
                                 </button>
                                 <form method="POST" action="/" class="modal stable md" id="modal2">
