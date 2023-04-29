@@ -26,15 +26,10 @@ class CourseController
         );
     }
 
-    public function add()
-    {
-        return WebResponse::appView('module.hlms.course.form');
-    }
-
-    public function edit(Course $course)
+    public function screen(Course $course)
     {
         return WebResponse::appView(
-            'module.hlms.course.form',
+            'module.hlms.course.screen',
             compact('course')
         );
     }

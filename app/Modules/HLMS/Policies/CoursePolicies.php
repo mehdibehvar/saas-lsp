@@ -15,6 +15,11 @@ class CoursePolicies
         return AccessResponse::allow();
     }
 
+    public function view(User $user, Course $course)
+    {
+        return AccessResponse::allow();
+    }
+
     public function create(User $user)
     {
         return AccessResponse::allow();

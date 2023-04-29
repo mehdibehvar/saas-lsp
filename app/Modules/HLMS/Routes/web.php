@@ -17,21 +17,17 @@ Route::prefix('hlms/course')
             ->can('viewAny', Course::class)
             ->name('list');
 
-        Route::get('add', [CourseController::class, 'add'])
-            ->can('create', Course::class)
-            ->name('add');
-
         Route::post('add', [CourseController::class, 'createOrUpdate'])
             ->can('create', Course::class)
             ->name('store');
 
-        Route::get('{course}/edit', [CourseController::class, 'edit'])
-            ->can('update', 'course')
-            ->name('edit');
-
         Route::post('{course}/edit', [CourseController::class, 'createOrUpdate'])
             ->can('update', 'course')
             ->name('update');
+
+        Route::get('{course}/screen', [CourseController::class, 'screen'])
+            ->can('view', 'course')
+            ->name('screen');
 
         Route::post('{course}/delete', [CourseController::class, 'delete'])
             ->can('delete', 'course')

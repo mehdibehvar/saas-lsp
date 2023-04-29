@@ -19,7 +19,7 @@
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <input type="text" class="ltr" name="slug" value="{{ $course->slug ?? '' }}">
-            <label class="ltr">SLUG</label>
+            <label class="ltr" style="min-width: auto">SLUG</label>
         </div>
     </div>
     <div class="col-lg-6 col-12">
