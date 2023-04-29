@@ -32,14 +32,14 @@ class WorkflowController extends Controller
             ->search($request->get('search-keyword'))
             ->paginate(config('pagination.default_per_page'));
 
-        return WebResponse::appView('module.bpm.workflow.list', compact('workflows'));
+        return WebResponse::appView('modules.bpm.workflow.list', compact('workflows'));
     }
 
     public function addForm(Request $request)
     {
         $roles = AccessService::roles();
 
-        return WebResponse::appView('module.bpm.workflow.form-add', compact('roles'));
+        return WebResponse::appView('modules.bpm.workflow.form-add', compact('roles'));
     }
 
     public function createOrUpdate(Request $request)
@@ -90,7 +90,7 @@ class WorkflowController extends Controller
 
         $notificationTemplates = NotificationTemplate::all();
 
-        return WebResponse::appView('module.bpm.workflow.form-edit', compact(
+        return WebResponse::appView('modules.bpm.workflow.form-edit', compact(
                 'workflow',
                 'roles',
                 'workflowStatePositionStatuses',

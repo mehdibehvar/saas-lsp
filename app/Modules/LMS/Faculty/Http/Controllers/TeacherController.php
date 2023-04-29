@@ -17,7 +17,7 @@ class TeacherController extends Controller
         $teachersFilter = new TeachersFilter();
         $teachers = $teachersFilter->search($request->get('s'))->paginate(config('pagination.default_per_page'));
 
-        return WebResponse::appView('module.lms.teacher.list', compact('teachers'));
+        return WebResponse::appView('modules.lms.teacher.list', compact('teachers'));
     }
 
     public function update(Request $request, User $user)

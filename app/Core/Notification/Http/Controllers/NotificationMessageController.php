@@ -32,7 +32,7 @@ class NotificationMessageController extends Controller
     {
         $events = BusinessEventUtil::getEvents(BusinessEvent::class);
 
-        return WebResponse::appView('module.core.notification.form', compact('events'));
+        return WebResponse::appView('modules.core.notification.form', compact('events'));
     }
 
     public function edit(NotificationMessage $notificationMessage)

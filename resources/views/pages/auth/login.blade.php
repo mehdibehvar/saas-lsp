@@ -1,4 +1,4 @@
-@extends('layout.base-simple')
+@extends('layouts.base-simple')
 @section('title', 'ورود به سایت')
 @section('content')
     <div class="section-auth">
@@ -41,7 +41,7 @@
                             </div>
                         </form>
                         <form class="content tab-content ajax-form" action="{{ route('auth.verify-otp') }}"
-                              method="post" data-jsc="ajax-form"  data-after-success="refresh">
+                              method="post" data-jsc="ajax-form" data-after-success="refresh">
                             @csrf
                             <input type="hidden" name="auth_method" value="OtpBased">
                             <input type="hidden" name="input" value="{{ $_COOKIE['user-authentication-input'] ?? '' }}">

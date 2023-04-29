@@ -31,7 +31,7 @@ class ThemeController
 
     public function add()
     {
-        return WebResponse::appView('module.core.platform.theme.form');
+        return WebResponse::appView('modules.core.platform.theme.form');
     }
 
     public function edit(Theme $theme)

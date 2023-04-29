@@ -64,7 +64,7 @@ class GiftController extends Controller
         $organizations = $this->getOrganizations();
         $inputs = $this->getInputs($gift->gift_type->value);
 
-        return WebResponse::appView('module.gamification.gift.form',
+        return WebResponse::appView('modules.gamification.gift.form',
                                     compact('gift', 'organizations', 'inputs'));
     }
 
