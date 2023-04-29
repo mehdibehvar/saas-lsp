@@ -79,7 +79,8 @@ class CommentFilter extends EntityFilter
 
     public function isMine(): static
     {
-        $this->query->where('author_id', UserService::userId());
+        $user = UserService::user();
+        $this->query->where('author_id', $user->id)->orWhere('author_email', $user->email);
         return $this;
     }
 }
