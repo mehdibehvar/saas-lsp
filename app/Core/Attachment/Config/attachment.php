@@ -2,11 +2,11 @@
 
 return [
     'defaults' => [
-        'pdf' => asset('defaults/pdf.webp'),
-        'zip' => asset('defaults/zip.png'),
-        'rar' => asset('defaults/zip.png'),
-        'mp3' => asset('defaults/mp3.webp'),
-        'mp4' => asset('defaults/mp4.png'),
-        'default' => asset('defaults/none.jpeg'),
+        'pdf' => asset('img/media-sample/pdf.webp'),
+        'zip' => asset('img/media-sample/zip.png'),
+        'rar' => asset('img/media-sample/zip.png'),
+        'mp3' => asset('img/media-sample/mp3.webp'),
+        'mp4' => asset('img/media-sample/mp4.png'),
+        'default' => asset('img/media-sample/none.jpeg'),
     ],
 ];
