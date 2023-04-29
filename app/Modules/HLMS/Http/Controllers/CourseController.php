@@ -4,6 +4,7 @@ namespace App\Modules\HLMS\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Http\Filters\CourseFilter;
 use App\Modules\HLMS\Validators\CourseValidator;
@@ -46,11 +47,12 @@ class CourseController
                                      'description', 'teachers', 'price', 'status',
                                  ]);
 
+        $course->created_by = UserService::userId();
         $course->slug = $data['slug'];
         $course->name_en = $data['name_en'];
         $course->name_fa = $data['name_fa'];
         $course->description = $data['description'] ?? null;
-        $course->teachers = $data['teachers'];
+        $course->teachers = $data['teachers'] ?? null;
         $course->price = $data['price'];
         $course->status = $data['status'];
         $course->save();

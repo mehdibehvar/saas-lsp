@@ -15,6 +15,7 @@ use App\Modules\Gamification\Unit\Database\Seeders\UnitTableSeeder;
 use App\Core\Access\Database\Seeders\RoleTableSeeder;
 use App\Core\Term\Database\Seeders\TermTableSeeder;
 use App\Core\User\Database\Seeders\UserSeeder;
+use App\Modules\HLMS\Database\Seeders\HlmsDatabaseSeeder;
 use App\Modules\HR\Shared\Database\Seeders\SevenGuysEmployeeSeeder;
 use App\Modules\LMS\Faculty\Database\Seeders\FacultySeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductItemSeeder;
@@ -63,6 +64,7 @@ class DatabaseSeeder extends Seeder
             SurveyCandidateSeeder::class,
             SurveySeeder::class,
             AccountingAccountsTableSeeder::class,
+            HlmsDatabaseSeeder::class,
         ]);
     }
 }

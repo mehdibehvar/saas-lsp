@@ -14,6 +14,7 @@ class SectionFactory extends Factory
         $fakerFa = \Faker\Factory::create('fa_IR');
 
         return [
+            'created_by' => 0,
             'lesson_id' => 0,
             'exam_id' => null,
             'name_en' => $this->faker->realText(rand(50, 100)),

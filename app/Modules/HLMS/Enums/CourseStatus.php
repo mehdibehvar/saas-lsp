@@ -17,6 +17,15 @@ enum CourseStatus: string
         };
     }
 
+    public function toClass()
+    {
+        return match ($this) {
+            self::Draft => 'text-warning',
+            self::Active => 'text-success',
+            self::Archive => 'text-secondary',
+        };
+    }
+
     public function isDraft()
     {
         return $this == self::Draft;

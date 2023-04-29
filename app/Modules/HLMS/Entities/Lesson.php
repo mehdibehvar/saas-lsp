@@ -2,14 +2,17 @@
 
 namespace App\Modules\HLMS\Entities;
 
+use App\Core\User\Entities\User;
 use App\Modules\HLMS\Database\Factories\LessonFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property-read integer $id
+ * @property integer $created_by
  * @property integer $module_id
  * @property string $name_en
  * @property string $name_fa
@@ -22,6 +25,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property-read Module $module
  * @property-read \Illuminate\Database\Eloquent\Collection $sections
+ * @property-read User $creator
  */
 class Lesson extends Model
 {
@@ -48,5 +52,10 @@ class Lesson extends Model
     public function sections(): HasMany
     {
         return $this->hasMany(Section::class, 'lesson_id');
+    }
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
     }
 }

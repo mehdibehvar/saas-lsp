@@ -18,11 +18,11 @@ Route::prefix('hlms/course')
             ->name('list');
 
         Route::get('add', [CourseController::class, 'add'])
-            ->can('add', Course::class)
+            ->can('create', Course::class)
             ->name('add');
 
         Route::post('add', [CourseController::class, 'createOrUpdate'])
-            ->can('add', Course::class)
+            ->can('create', Course::class)
             ->name('store');
 
         Route::get('{course}/edit', [CourseController::class, 'edit'])

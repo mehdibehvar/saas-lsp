@@ -14,6 +14,7 @@ class ModuleFactory extends Factory
         $fakerFa = \Faker\Factory::create('fa_IR');
 
         return [
+            'created_by' => 0,
             'course_id' => 0,
             'name_en' => $this->faker->realText(rand(50, 100)),
             'name_fa' => $fakerFa->realText(rand(50, 150)),

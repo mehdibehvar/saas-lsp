@@ -1,59 +1,48 @@
 <form class="content row" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
-      action="{{ $community ? route('support.community.update', $community->id) : route('support.community.store') }}">
+      action="{{ isset($course) ? route('hlms.course.update', $course->id) : route('hlms.course.store') }}">
     @csrf
-    <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-    <input type="hidden" name="backurl" value="{{ route('support.community.list') }}">
+    <input type="hidden" name="backurl" value="{{ route('hlms.course.list') }}">
 
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>نام فارسی</label>
-            <input type="text" name="name_fa" value="{{ $community->name_fa ?? '' }}">
+            <input type="text" name="name_fa" value="{{ $course->name_fa ?? '' }}">
         </div>
     </div>
     <div class="col-lg-4 col-12">
         <div class="input-group">
-            <input type="text" class="ltr" name="name_en" value="{{ $community->name_en ?? '' }}">
+            <input type="text" class="ltr" name="name_en" value="{{ $course->name_en ?? '' }}">
             <label class="ltr">نام انگلیسی</label>
         </div>
     </div>
     <div class="col-lg-4 col-12">
         <div class="input-group">
-            <input type="text" class="ltr" name="slug" value="{{ $community->slug ?? '' }}">
+            <input type="text" class="ltr" name="slug" value="{{ $course->slug ?? '' }}">
             <label class="ltr">SLUG</label>
         </div>
     </div>
-    <div class="col-12">
+    <div class="col-lg-6 col-12">
         <div class="input-group">
-            <label for="parent">جامعه والد</label>
-            <select name="parent" id="parent">
-                <option value="">انتخاب کنید ...</option>
-                @foreach($selectCommunities as $id => $slug)
-                    <option {{ isset($community->parent_id) && $community->parent_id == $id ? 'selected' : '' }}
-                            value="{{ $id }}">{{ $slug }}</option>
+            <label>وضعیت</label>
+            <select name="status" class="sm">
+                @foreach(\App\Modules\HLMS\Enums\CourseStatus::cases() as $status)
+                    <option {{ isset($course) && $status == $course->status ? 'selected' : '' }}
+                            value="{{ $status->value }}">{{ $status->toPersian() }}</option>
                 @endforeach
             </select>
         </div>
     </div>
-    <div class="col-12">
-        <textarea name="description" rows="3" placeholder="توضیحات">{!! $community->description ?? '' !!}</textarea>
+    <div class="col-lg-6 col-12">
+        <div class="input-group">
+            <label>قیمت</label>
+            <input type="number" name="price" value="{{ $course->price ?? '' }}">
+        </div>
     </div>
     <div class="col-12">
-        <textarea name="icon_code" rows="3" placeholder="کد آیکون">{!! $community->icon_code ?? '' !!}</textarea>
+        <textarea name="description" rows="3" placeholder="توضیحات">{!! $course->description ?? '' !!}</textarea>
     </div>
-    <div class="col-12">
-        <label class="btn px-4 full position-relative" for="icon_image">
-            <i class="si-paperclip-r"></i> تصویر آیکون
-            <input type="file" name="icon_image" id="icon_image" class="d-none">
-        </label>
-    </div>
-    <div class="col-sm-8 col-12">
-        <label>
-            <input class="switch" type="checkbox" name="is_active" {{ isset($community) && $community->is_active ? 'checked' : '' }}>
-            وضعیت فعال / غیرفعال باشد
-        </label>
-    </div>
-    <div class="col-12 col-sm-4 me-auto d-flex">
+    <div class="col-12 d-flex">
         <button type="submit" class="btn-primary px-5 me-auto">ذخیره
             <i class="si-arrow-left-r"></i>
         </button>

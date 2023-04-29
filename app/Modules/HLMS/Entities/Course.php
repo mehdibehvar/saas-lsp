@@ -2,15 +2,18 @@
 
 namespace App\Modules\HLMS\Entities;
 
+use App\Core\User\Entities\User;
 use App\Modules\HLMS\Enums\CourseStatus;
 use App\Modules\HLMS\Database\Factories\CourseFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property-read integer $id
+ * @property integer $created_by
  * @property string $slug
  * @property string $name_en
  * @property string $name_fa
@@ -23,6 +26,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property \Illuminate\Support\Carbon $updated_at
  *
  * @property-read \Illuminate\Database\Eloquent\Collection $modules
+ * @property-read User $creator
  */
 class Course extends Model
 {
@@ -46,5 +50,10 @@ class Course extends Model
     public function modules(): HasMany
     {
         return $this->hasMany(Module::class, 'course_id');
+    }
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
     }
 }

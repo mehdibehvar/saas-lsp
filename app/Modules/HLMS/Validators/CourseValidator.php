@@ -13,7 +13,7 @@ class CourseValidator extends EntityValidator
         $course = request()->route('course');
 
         return [
-            'slug' => ['required', 'max:256', Rule::unique('hlms_course', 'slug')->ignore($course->id ?? null)],
+            'slug' => ['required', 'max:256', Rule::unique('hlms_courses', 'slug')->ignore($course->id ?? null)],
             'name_en' => 'required|string|max:256',
             'name_fa' => 'required|string|max:512',
             'description' => 'nullable|string',

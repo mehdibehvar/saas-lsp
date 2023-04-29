@@ -15,6 +15,7 @@ class CourseFactory extends Factory
         $fakerFa = \Faker\Factory::create('fa_IR');
 
         return [
+            'created_by' => 0,
             'slug' => $this->faker->unique()->slug,
             'name_en' => $this->faker->realText(rand(50, 100)),
             'name_fa' => $fakerFa->realText(rand(50, 150)),

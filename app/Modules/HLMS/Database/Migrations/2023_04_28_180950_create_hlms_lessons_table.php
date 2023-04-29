@@ -11,6 +11,12 @@ return new class extends Migration
         Schema::create('hlms_lessons', function (Blueprint $table) {
             $table->id();
 
+            $table->unsignedBigInteger('created_by');
+            $table->foreign('created_by')
+                ->on('users')
+                ->references('id')
+                ->cascadeOnDelete();
+
             $table->unsignedBigInteger('module_id');
             $table->foreign('module_id')
                 ->on('hlms_modules')
