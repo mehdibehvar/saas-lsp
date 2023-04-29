@@ -216,10 +216,10 @@ $inEditMode = request('mode') == 'edit';
 
 <div class="modal" id="modal-editor"></div>
 
-@include('AppScript::jquery')
-@include('AppScript::jss')
+@include('Script::jquery')
+@include('Script::jss')
 @if($inEditMode)
-    @include('AppScript::page-editor')
+    @include('Script::page-editor')
 @endif
 </body>
 </html>

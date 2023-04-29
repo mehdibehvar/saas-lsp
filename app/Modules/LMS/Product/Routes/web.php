@@ -10,7 +10,7 @@ Route::prefix('lms/product')->group(function () {
     Route::get('{product:id}/edit', [ProductController::class, 'addOrEdit'])->name('lms.product.edit');
     Route::get('{slug}/editor', [ProductController::class, 'productItemsEditor'])->name('lms.product.editor');
     Route::get('{id}/payment_plans', function () {
-        return app_view('module.lms.product.product-payment-plans');
+        return view('module.lms.product.product-payment-plans');
     })->name('lms.product.payment.plans');
     //Route::put('orders', [ProductController::class, 'updateOrders'])->name('lms.product.orders.update');
     //Route::post('chapter', [ProductController::class, 'addChapter'])->name('lms.product.chapter.add');

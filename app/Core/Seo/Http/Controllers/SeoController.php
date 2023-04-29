@@ -12,7 +12,7 @@ class SeoController extends Controller
 {
     public function add()
     {
-        return app_view('module.core.seo.add');
+        return view('module.core.seo.add');
     }
 
     public function create(Request $request)
