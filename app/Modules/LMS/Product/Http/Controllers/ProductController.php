@@ -8,6 +8,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\Ip;
 use App\Core\Platform\Entities\Setting;
+use App\Core\Term\Entities\Term;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
@@ -54,8 +55,11 @@ class ProductController extends Controller
         $ageRange = ProductAgeRange::persianList();
         $supportType = ProductSupportType::persianList();
         $productSuperTypeSetting = Setting::where('key', 'product_product_lms_product_supertype')->first()->options ?? [];
+        $terms = Term::where('module', 'lms')->latest()->get();
+        $categories = $terms->where('type', 'category');
+        $tags = $terms->where('type', 'tag');
 
-        return WebResponse::appView('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting'));
+        return WebResponse::appView('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags'));
     }
 
     public function importChapters(Request $request, Product $product)
