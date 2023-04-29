@@ -13,7 +13,7 @@ class ReportController extends Controller
 {
     public function index(Request $request)
     {
-        return WebResponse::appView('module.bpm.reports');
+        return WebResponse::appView('modules.bpm.reports');
     }
 
     public function save(Request $request, Workflow $workflow)

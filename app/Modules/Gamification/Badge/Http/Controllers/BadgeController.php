@@ -21,7 +21,7 @@ class BadgeController
             ->orderBy('created_at', 'desc')
             ->paginate($paginatePerPage);
 
-        return WebResponse::appView('module.gamification.badge.list', compact('badges'));
+        return WebResponse::appView('modules.gamification.badge.list', compact('badges'));
     }
 
     public function add()

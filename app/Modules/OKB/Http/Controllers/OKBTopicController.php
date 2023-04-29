@@ -32,7 +32,7 @@ class OKBTopicController
         $topics = $topics->orderBy('created_at', 'DESC')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
-        return WebResponse::appView('module.okb.topic.list', compact('topics', 'customTypes'));
+        return WebResponse::appView('modules.okb.topic.list', compact('topics', 'customTypes'));
     }
 
     public function screen(OKBTopic $topic)
@@ -49,7 +49,7 @@ class OKBTopicController
             ->limit(5)
             ->get();
 
-        return WebResponse::appView('module.okb.topic.screen', compact('topic', 'relatedTopics'));
+        return WebResponse::appView('modules.okb.topic.screen', compact('topic', 'relatedTopics'));
     }
 
     public function add()
@@ -58,7 +58,7 @@ class OKBTopicController
             ->where('entity', '=', OKBTopic::class)
             ->get();
 
-        return WebResponse::appView('module.okb.topic.form', compact('customTypes'));
+        return WebResponse::appView('modules.okb.topic.form', compact('customTypes'));
     }
 
     public function createOrUpdate(Request $request, OKBTopic $topic)

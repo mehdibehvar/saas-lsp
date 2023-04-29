@@ -24,7 +24,7 @@ class AccountController
             ->orderBy('code')
             ->get();
 
-        return WebResponse::appView('module.accounting.account.list', compact('accounts'));
+        return WebResponse::appView('modules.accounting.account.list', compact('accounts'));
     }
 
     public function createOrUpdate(Request $request, AccountingAccount $accountingAccount)
