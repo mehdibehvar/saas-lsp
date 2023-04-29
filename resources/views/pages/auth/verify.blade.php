@@ -46,9 +46,6 @@
                                 تایید و ادامه
                                 <i class="si-arrow-left-r"></i>
                             </button>
-                            <div class="col-12">
-                                <div class="ajax-response"></div>
-                            </div>
                         </form>
                     </div>
 

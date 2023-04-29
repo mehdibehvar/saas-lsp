@@ -54,9 +54,6 @@
                 <input type="hidden" name="author_email" value="{{ $currentUser->email }}">
                 <input type="hidden" name="author_id" value="{{ $currentUser->id }}">
                 <input type="hidden" name="status" value="approved">
-                <div class="col-12">
-                    <div class="ajax-response"></div>
-                </div>
                 <div class="col-xxl-12 col-lg-12 col-md-12 mt-2">
                     <div class="input textarea">
                         <label>محتوای کامنت</label>
@@ -79,9 +76,6 @@
                   data-after-success="refresh">
                 @csrf
                 <input type="hidden" name="id" value="{{ $comment->id }}">
-                <div class="col-12">
-                    <div class="ajax-response"></div>
-                </div>
                 <div class="col-xxl-6 col-lg-6 col-md-6 mt-2">
                     <div class="input-group">
                         <label>نام کاربر</label>

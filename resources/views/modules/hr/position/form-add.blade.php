@@ -378,9 +378,6 @@
                             </div>
 
                             <div class="line-separator">شرح وظایف</div>
-                            <div class="col-12">
-                                <div class="ajax-response"></div>
-                            </div>
                             <div class="col-sm-3 col-lg-2 me-auto mt-4">
                                 <button type="submit" class="btn-primary w-100">
                                     ذخیره

@@ -108,9 +108,6 @@
                         <i class="si-arrow-left-r"></i>
                     </button>
                 </div>
-                <div class="col-12">
-                    <div class="ajax-response"></div>
-                </div>
             </div>
         </div>
     </div>

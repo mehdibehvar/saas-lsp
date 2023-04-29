@@ -42,9 +42,6 @@
                                 ورود
                                 <i class="si-arrow-left-r"></i>
                             </button>
-                            <div class="col-12">
-                                <div class="ajax-response"></div>
-                            </div>
                         </form>
                         <form class="content tab-content ajax-form" action="{{ route('auth.register') }}"
                               method="post" data-jsc="ajax-form" data-after-success="refresh">
@@ -77,9 +74,6 @@
                                 ثبت نام
                                 <i class="si-arrow-left-r"></i>
                             </button>
-                            <div class="col-12">
-                                <div class="ajax-response"></div>
-                            </div>
                         </form>
                     </div>
 

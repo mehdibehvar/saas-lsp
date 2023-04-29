@@ -41,9 +41,6 @@
             <div class="col-md-2 col-sm-3">
                 <button class="btn-primary w-100">ذخیره</button>
             </div>
-            <div class="col-12">
-                <div class="ajax-response"></div>
-            </div>
         </form>
     </div>
 </div>

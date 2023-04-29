@@ -14,7 +14,6 @@
         </div>
         <div class="col-12">
             <div class="text-warning">دقت داشته باشید با ایمپورت اطلاعات، اطلاعات شما جایگزین اطلاعات فعلی در بخش درختواره حساب ها خواهد شد.</div>
-            <div class="ajax-response"></div>
         </div>
         <div class="footer m-0">
             <button class="btn-primary w-100">ایمپورت</button>

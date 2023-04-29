@@ -19,7 +19,6 @@
                 <div class="col-12">
                     <button class="btn-primary px-5">ذخیره</button>
                 </div>
-                <div class="ajax-response"></div>
             </div>
         </div>
     </div>

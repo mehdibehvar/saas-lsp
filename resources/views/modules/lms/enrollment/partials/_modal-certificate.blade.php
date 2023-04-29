@@ -60,9 +60,6 @@
                 </div>
             </div>
         </div>
-        <div class="col-12">
-            <div class="ajax-response"></div>
-        </div>
         <div class="footer">
             <button class="btn-primary w-100">ارسال</button>
         </div>

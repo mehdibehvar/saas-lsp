@@ -17,9 +17,6 @@
             <div class="col-lg-2 cil-md-3 col-sm-4 col-6 px-0 pe-2 pe-sm-0">
                 <button id="btnSendReply" class="btn-primary w-100">ارسال</button>
             </div>
-            <div class="col-12">
-                <div class="ajax-response"></div>
-            </div>
         </div>
     </div>
 </form>
