@@ -4,6 +4,7 @@ namespace App\Http;
 
 use App\Http\Middleware\DashAuthMiddleware;
 use App\Http\Middleware\RouteModulesAuthorization;
+use App\Http\Middleware\TrackLastActiveAt;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
 class Kernel extends HttpKernel
@@ -46,6 +47,7 @@ class Kernel extends HttpKernel
             \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
             'throttle:api',
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            TrackLastActiveAt::class,
         ],
     ];
 
