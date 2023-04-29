@@ -1,7 +1,7 @@
 <div class="list-row type-text hover-action">
     <div class="content">
         <input type="checkbox" name="" class="ms-3 ms-sm-4">
-        @if($attachment->fileIs(['pdf', 'zip', 'rar']))
+        @if($attachment->fileIs(['pdf', 'zip', 'rar', 'mp4', 'mp3']))
             <img class="lg" src="{{ config('attachment.defaults.'.$attachment->ext, config('attachment.defaults.default')) }}" alt="">
         @else
             <img class="lg" src="{{ Storage::url($attachment->url) }}" alt="">
