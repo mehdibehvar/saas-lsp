@@ -260,7 +260,6 @@ $(document).ready(function ($) {
 class AjaxForm {
     constructor(form) {
         this.form = form;
-        this.responseWrapper = form.find('.ajax-response');
         this.afterSuccessAction = form.attr('data-after-success');
         this.beforeFilesUploadHandler = null;
         this.afterFilesUploadHandler = null;
@@ -292,10 +291,7 @@ class AjaxForm {
     }
 
     reset() {
-        this.responseWrapper
-            .removeClass('text-success')
-            .removeClass('text-danger')
-            .html('');
+
     }
 
     async uploadFiles() {
@@ -339,11 +335,9 @@ class AjaxForm {
             error: function (response) {
                 _this.form.find('button[type=submit]').removeClass('spinner-left');
                 _this.reset();
-                _this.responseWrapper.addClass('text-danger');
-                Utils.dumpErrors(_this.responseWrapper, response.responseJSON.message)
-
+                Utils.dumpErrors(response.responseJSON.message)
                 if (_this.form.is('[data-echo]') && _this.form.attr('data-echo') === 1) {
-                    _this.responseWrapper.html("<pre style='direction:ltr;text-align:left;unicode-bidi: embed;'>" + JSON.stringify(response.responseJSON) + '</pre>');
+                    console.log(response.responseJSON)
                 }
             },
         })
@@ -534,6 +528,13 @@ const removeClass = function (_this, target, className) {
     }
 };
 
+const toast = function (message, type = 'success', ttl = 1000, position = 'top-left') {
+    $('body').append('<span class="response-wrapper toast-' + position + ' ' + type + ' active">' + message + '</span>');
+    setTimeout(function (){
+        $('body > .response-wrapper').fadeOut().remove(250);
+    }, ttl);
+};
+
 const Utils = {
     handleAjaxForm: function (formTag) {
         const ajaxForm = new AjaxForm(formTag);
@@ -547,14 +548,14 @@ const Utils = {
             console.log(error)
             let response = JSON.parse(error.response),
                 msg = error.name + ' به دلیل ' + '" ' + response.message + ' "' + ' آپلود نشد.';
-            ajaxForm.responseWrapper.addClass('text-danger').html(msg)
+            toast(msg, 'danger')
         });
         ajaxForm.afterFileUpload(function () {
             // after files upload
         });
         ajaxForm.onSuccess(function (response) {
             ajaxForm.form.find('button[type=submit]').removeClass('spinner-left');
-            ajaxForm.responseWrapper.addClass('text-success').html(response.message)
+            toast(response.message)
             switch (ajaxForm.afterSuccessAction) {
                 case 'hide-modal':
                     setTimeout(function () {
@@ -586,7 +587,7 @@ const Utils = {
                     $(formTag.data('target')).css('opacity', 1).html(response.data.html);
             }
             if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
-                ajaxForm.responseWrapper.html("<pre style='direction:ltr;text-align:left;unicode-bidi: embed;'>" + JSON.stringify(response) + '</pre>');
+                console.log(response)
             }
         });
         ajaxForm.submit();
@@ -618,7 +619,7 @@ const Utils = {
                 if (target.length === 0) {
                     target = $(tag.data('target'));
                     if (target.length === 0) {
-                        alert('سلکتور تنظیم شده ' + data.selector + ' صحیح نمی باشد.')
+                        toast('سلکتور تنظیم شده ' + data.selector + ' صحیح نمی باشد.', 'danger');
                         return false
                     }
                 }
@@ -636,7 +637,7 @@ const Utils = {
             method: method,
             success: function (response) {
                 if (response.message) {
-                    alert(response.message)
+                    toast(response.message)
                 }
 
                 tag.css('opacity', 1);
@@ -677,10 +678,10 @@ const Utils = {
                 target.css('opacity', 1);
                 tag.css('opacity', 1);
                 if (data.action == 'replace') {
-                    alert('خطایی در دریافت و رندر اطلاعات رخ داده است');
+                    toast('خطایی در دریافت و رندر اطلاعات رخ داده است', 'danger');
                     return;
                 }
-                alert(response.responseJSON.message);
+                Utils.dumpErrors(response.responseJSON.message)
             }
         })
     },
@@ -694,19 +695,19 @@ const Utils = {
 
         return !!pattern.test(url);
     },
-    dumpErrors: function (responseWrapper, error) {
+    dumpErrors: function (error) {
         if (error === undefined || error.message === null) {
-            responseWrapper.html('مشکلی رخ داده است، لطفا مجددا تلاش کنید.');
+            toast('مشکلی رخ داده است، لطفا مجددا تلاش کنید.', 'danger');
         } else if (error.constructor === "text".constructor) {
-            responseWrapper.html(error);
+            toast(error, 'danger');
         } else if (error.constructor === ({}).constructor) {
             let messages = Object.keys(error).map((key) => [Number(key), error[key]]);
             messages.forEach(function (message) {
-                Utils.dumpErrors(responseWrapper, message);
+                Utils.dumpErrors(message);
             })
         } else if (error.constructor === [].constructor) {
             error.forEach(function (message) {
-                Utils.dumpErrors(responseWrapper, message);
+                Utils.dumpErrors(message);
             })
         }
     },

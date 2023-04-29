@@ -36,9 +36,6 @@
                                 تایید و دریافت کد
                                 <i class="si-arrow-left-r"></i>
                             </button>
-                            <div class="col-12">
-                                <div class="ajax-response"></div>
-                            </div>
                         </form>
                         <form class="content tab-content ajax-form" action="{{ route('auth.verify-otp') }}"
                               method="post" data-jsc="ajax-form"  data-after-success="refresh">
@@ -73,9 +70,6 @@
                                 تایید و ادامه
                                 <i class="si-arrow-left-r"></i>
                             </button>
-                            <div class="col-12">
-                                <div class="ajax-response"></div>
-                            </div>
                         </form>
                     </div>
 

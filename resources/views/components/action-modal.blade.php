@@ -10,7 +10,6 @@
         <div>
             <p class="content">آیا اطمینان دارید؟</p>
         </div>
-        <div class="ajax-response"></div>
         <div class="footer ms-auto">
             <button class="btn btn-outline-danger">حذف</button>
         </div>

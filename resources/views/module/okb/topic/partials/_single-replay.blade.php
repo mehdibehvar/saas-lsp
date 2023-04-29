@@ -68,9 +68,6 @@
                 <div class="col-12">
                     <button class="btn btn-sm btn-primary">ذخیره</button>
                 </div>
-                <div class="col-12">
-                    <div class="ajax-response"></div>
-                </div>
             </div>
         </form>
     </div>

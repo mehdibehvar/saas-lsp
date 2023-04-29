@@ -5,7 +5,6 @@
         <section class="parent">
             <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form">
                 @csrf
-                <div class="ajax-response"></div>
                 <input type="hidden" name="id" value="{{ $post->id }}">
                 <div class="row d-lg-none">
                     <div class="col-12 d-flex align-items-center">
@@ -143,7 +142,6 @@
                 <div class="content collapse-content pb-0">
                     <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form">
                         @csrf
-                        <div class="ajax-response"></div>
                         <input type="hidden" name="id" value="{{ $post->id }}">
                         <div class="list hoverable-list p-sm">
                             @foreach(\App\Modules\CMS\Enums\PostType::cases() as $postType)
@@ -166,7 +164,6 @@
             </section>
             <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form">
                 @csrf
-                <div class="ajax-response"></div>
                 <input type="hidden" name="id" value="{{ $post->id }}">
                 <section class="collapse  @if($post->terms->where('type','category')->count() != 0) collapsed @endif">
                     <div class="header">
@@ -244,7 +241,6 @@
                     <form method="POST" action="{{ route('cms.post.partial.update', $post->id) }}" data-jsc="ajax-form"
                           data-after-success="replace" data-target="#thumbnail-container">
                         @csrf
-                        <div class="ajax-response"></div>
                         <input type="hidden" name="id" value="{{ $post->id }}">
                         <label class="btn sm w-100 position-relative" for="file-thumbnail">
                             <i class="si-image-download"></i>

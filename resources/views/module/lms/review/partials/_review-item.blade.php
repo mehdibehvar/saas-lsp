@@ -62,9 +62,6 @@
                     <a href="https://7learn.com/uploader/" class="btn si-export-r"></a>
                 </div>
             </div>
-            <div class="col-12">
-                <div class="ajax-response"></div>
-            </div>
             <div class="col-lg-2 col-sm-3 me-auto">
                 <button class="btn-primary w-100">ثبت تغییرات</button>
             </div>

@@ -49,9 +49,6 @@ $rand_type = $array[rand(0,2)];
                     <i class="si-arrow-left-r"></i>
                 </button>
             </div>
-            <div class="col-12">
-                <div class="ajax-response"></div>
-            </div>
         </form>
     </div>
     <div class="modal sm" id="modal-delete-{{$i}}">

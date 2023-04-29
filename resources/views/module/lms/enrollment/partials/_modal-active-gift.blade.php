@@ -30,9 +30,6 @@
                 از اهدای این دوره به دانشجویان انتخابی مطمئن هستم.
             </label>
         </div>
-        <div class="col-12">
-            <div class="ajax-response"></div>
-        </div>
         <div class="footer">
             <button class="btn-primary w-100">انجام</button>
         </div>

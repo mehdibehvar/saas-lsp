@@ -25,9 +25,6 @@
         <div class="col-lg-2 col-md-2 col-6">
             <button class="w-100 btn-success" type="submit">شروع آپلود</button>
         </div>
-        <div class="col-12">
-            <div class="ajax-response"></div>
-        </div>
     </div>
 </form>
 

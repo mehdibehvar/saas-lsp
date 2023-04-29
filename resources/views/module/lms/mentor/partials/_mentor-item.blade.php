@@ -49,9 +49,6 @@
             <div class="col-xl-1 col-md-2 col-4">
                 <button class="btn-primary w-100">ذخیره</button>
             </div>
-            <div class="col-12">
-                <div class="ajax-response"></div>
-            </div>
         </form>
         <form class="card-inline row ajax-form" data-jsc="ajax-form" method="post" action="{{ route('lms.mentor.set-assistant', $mentor->id) }}">
             @csrf
@@ -74,9 +71,6 @@
             <div class="col-xl-1 col-md-2 col-sm-4">
                 <button class="btn-primary w-100">ذخیره</button>
             </div>
-            <div class="col-12">
-                <div class="ajax-response"></div>
-            </div>
         </form>
         <form class="card-inline row ajax-form" method="post" data-jsc="ajax-form" action="{{ route('lms.mentor.delete', $mentor->id) }}">
             @csrf
@@ -96,9 +90,6 @@
                     حذف منتور از دوره
                 </button>
             </div>
-            <div class="col-12">
-                <div class="ajax-response"></div>
-            </div>
         </form>
         <form class="card-inline row ajax-form" method="post" data-jsc="ajax-form" action="{{ route('lms.mentor.update-user-slug', $mentor->id) }}">
             @csrf
@@ -114,9 +105,6 @@
             </div>
             <div class="col-xl-1 col-md-2 col-sm-3 col-4">
                 <button class="btn-primary w-100">ذخیره</button>
-            </div>
-            <div class="col-12">
-                <div class="ajax-response"></div>
             </div>
         </form>
     </div>

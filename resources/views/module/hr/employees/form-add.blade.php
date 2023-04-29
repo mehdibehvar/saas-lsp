@@ -156,9 +156,6 @@
                                     <label>توضیحات ...</label>
                                 </div>
                             </div>
-                            <div class="col-12">
-                                <div class="ajax-response"></div>
-                            </div>
                             <div class="col-sm-3 me-auto mt-4">
                                 <button type="submit" class="btn-primary w-100">
                                     ذخیره

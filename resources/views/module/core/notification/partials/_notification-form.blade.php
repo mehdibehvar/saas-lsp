@@ -131,10 +131,6 @@
                 <div class="col-lg-2 col-sm-4 col-12">
                     <button type="submit" class="btn-primary px-4 w-100">ذخیره</button>
                 </div>
-
-                <div class="col-12">
-                    <div class="ajax-response"></div>
-                </div>
             </div>
         </div>
     </div>
