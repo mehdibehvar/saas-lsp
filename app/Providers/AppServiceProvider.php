@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use App\Core\General\Services\Authentication\CustomRequestValidation;
 use App\Core\Platform\Entities\Platform;
 use Illuminate\Http\Request;
@@ -33,6 +35,15 @@ class AppServiceProvider extends ServiceProvider
         $this->cachePlatformModules();
         $this->forceHttps();
         $this->registerCustomValidations();
+        if($this->app->environment('testing'))
+        {
+            DB::listen(function($query){
+                Log::info('DB QUERY: '.$query->sql,[
+                    'bindings' => $query->bindings,
+                    'time' => $query->time
+                ]);
+            });
+        }
     }
 
     private function loadCurrentUserVariableInViews(): void

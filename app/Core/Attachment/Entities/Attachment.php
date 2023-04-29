@@ -42,7 +42,7 @@ class Attachment extends Model
         return new EntityMetadata('Attachment', 'پیوست');
 	}
 
-    public static function createOrUpdate(?array $data, $title, ?self $attachment = null)
+    public static function createOrUpdate(?array $data, $title = '', ?self $attachment = null)
     {
         if (! $data) {
             return;

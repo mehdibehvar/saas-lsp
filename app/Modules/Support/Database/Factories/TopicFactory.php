@@ -12,7 +12,6 @@ class TopicFactory extends Factory
     public function definition()
     {
         $fakerFa = \Faker\Factory::create('fa_IR');
-
         return [
             'creator_id' => 0,
             'section' => rand(1,3),

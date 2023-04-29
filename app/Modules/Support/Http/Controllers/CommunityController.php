@@ -18,7 +18,7 @@ class CommunityController
         $communities = (new CommunitiesFilter)
             ->search($request->get('s'))
             ->orderBy('created_at', 'DESC')
-            ->paginate($request->get('p') ?? config('pagination.default_per_page'));
+            ->get();
 
         return WebResponse::appView(
             'module.support.community.list',

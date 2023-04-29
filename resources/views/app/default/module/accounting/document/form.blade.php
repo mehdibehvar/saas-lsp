@@ -43,14 +43,15 @@
 
             html.addClass('mt-1');
             html.find('input').val('');
-            html.find('.related_entity_id').html('<option value="">نامشخص</option>');
+            html.find('.text-row-id').text(id);
             html.find('.row_id').attr('name', newName + '[row_order]').val(id);
             html.find('.account_id').val(null)
+            html.find('.related_id').html('<option value="">نامشخص</option>');
             html.find('.debtor_amount').val(0)
             html.find('.creditor_amount').val(0)
 
             lastRecord.after(html);
-            $('input.row_id').trigger('change')
+            html.find('.row_id').trigger('change')
             // $('select.select2').select2()
 
             let recordCount = parseInt($('.record-count').text());
@@ -158,9 +159,8 @@
             let _this = $(this),
                 id = _this.val(),
                 newName = 'records[' + id + ']',
-                record = _this.parent().parent().parent();
+                record = _this.parent().parent();
 
-            record.find('.row_id').attr('name', newName + '[row_order]').val(id);
             record.find('.account_id').attr('name', newName + '[account_id]').attr('id', 'account_id' + id)
                 .attr('data-target', '#related_id' + id);
             record.find('.related_id').attr('name', newName + '[related_id]').attr('id', 'related_id' + id);

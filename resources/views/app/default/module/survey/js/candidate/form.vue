@@ -146,10 +146,10 @@ export default {
             this.isLoading = true;
             // updating...
             if (this.$props.actionForm === 'update' && this.$props.candidate) {
-                axios.post(`/app/survey/candidate/${this.fields.id}/update`, {...this.fields}).then((res) => {
+                axios.post(`/survey/candidate/${this.fields.id}/update`, {...this.fields}).then((res) => {
                     // toast.success(res.data.message)
                     this.isLoading = false;
-                    window.location.href = '/app/survey/candidate/list'
+                    window.location.href = '/survey/candidate/list'
                 }).catch((res) => {
                     //this._handleValidationErrors(res);
                     // toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
@@ -159,10 +159,10 @@ export default {
                 return;
             }
             // inserting...
-            axios.post('/app/survey/candidate/create', {...this.fields}).then((res) => {
+            axios.post('/survey/candidate/create', {...this.fields}).then((res) => {
                 //toast.success(res.data.message)
                 this.isLoading = false;
-                window.location.href = '/app/survey/candidate/list'
+                window.location.href = '/survey/candidate/list'
             }).catch((res) => {
                 //this._handleValidationErrors(res);
                 //toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))

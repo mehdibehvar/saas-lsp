@@ -113,10 +113,10 @@
                                 <div class="col-lg-6">
                                     <div class="input-group">
                                         <label>فعال برای نقش‌های</label>
-                                        <select name="allowed_roles[]" id="" class="select-js-can-management-tasks">
+                                        <select name="allowed_roles[]" id="" multiple class="select-js-candidate">
                                             @foreach($roles as $role)
                                                 <option
-                                                    {{ in_array($role->name_en, $survey->allowed_roles) ? 'selected' : ''}} value="{{ $role->name_en }}">{{ $role->name_fa }}</option>
+                                                    {{ in_array($role->name_en, is_null($survey->allowed_roles)?[]:$survey->allowed_roles) ? 'selected' : ''}} value="{{ $role->name_en }}">{{ $role->name_en }}</option>
                                             @endforeach
                                         </select>
                                     </div>

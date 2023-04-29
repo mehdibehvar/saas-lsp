@@ -50,7 +50,6 @@
                 <input type="hidden" name="et" value="{{ request()?->get('et') }}">
                 <input type="hidden" name="ei" value="{{ $comment->entity_id }}">
                 <input type="hidden" name="parent_id" value="{{ $comment->id }}">
-                <input type="hidden" name="parent_id" value="{{ $comment->id }}">
                 <input type="hidden" name="author_name" value="{{ $currentUser->display_name }}">
                 <input type="hidden" name="author_email" value="{{ $currentUser->email }}">
                 <input type="hidden" name="author_id" value="{{ $currentUser->id }}">
@@ -61,8 +60,7 @@
                 <div class="col-xxl-12 col-lg-12 col-md-12 mt-2">
                     <div class="input textarea">
                         <label>محتوای کامنت</label>
-                        <textarea name="content" rows="4"
-                                  placeholder="محتوای کامنت">{{ $comment->content }}</textarea>
+                        <textarea name="content" rows="4"></textarea>
                     </div>
                 </div>
                 <div class="col-xxl-12 col-lg-12 col-md-12 mt-2 mt-2 ltr">
