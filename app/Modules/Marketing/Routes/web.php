@@ -10,52 +10,52 @@ Route::prefix('marketing')->group(function() {
 
 Route::prefix('marketing/coupon')->group(function () {
     Route::get('list', function () {
-        return app_view('module.marketing.coupon.list');
+        return view('module.marketing.coupon.list');
     })->name('marketing-coupon-list');
 });
 
 Route::prefix('marketing/campaign')->group(function () {
     Route::get('list', function () {
-        return app_view('module.marketing.campaign.list');
+        return view('module.marketing.campaign.list');
     })->name('marketing-campaign-list');
 });
 
 Route::prefix('marketing/page-builder')->group(function () {
     Route::get('list', function () {
-        return app_view('module.marketing.page-builder.list');
+        return view('module.marketing.page-builder.list');
     })->name('marketing-page-builder-list');
 });
 
 Route::prefix('marketing/banner')->group(function () {
     Route::get('list', function () {
-        return app_view('module.marketing.banner.list');
+        return view('module.marketing.banner.list');
     })->name('marketing-banner-list');
 });
 
 Route::prefix('marketing/customer-club')->group(function () {
     Route::get('list', function () {
-        return app_view('module.marketing.customer-club.list');
+        return view('module.marketing.customer-club.list');
     })->name('marketing-customer-club-list');
 });
 
 Route::prefix('marketing/automation')->group(function () {
     Route::get('list', function () {
-        return app_view('module.marketing.automation.list');
+        return view('module.marketing.automation.list');
     })->name('marketing-automation-list');
 });
 
 Route::prefix('marketing')->group(function () {
     Route::get('reports', function () {
-        return app_view('module.marketing.reports');
+        return view('module.marketing.reports');
     })->name('marketing-reports');
     Route::get('setting', function () {
-        return app_view('module.marketing.setting');
+        return view('module.marketing.setting');
     })->name('marketing-setting');
 });
 
 Route::prefix('core')->group(function () {
     Route::get('work-calendar', function () {
-        return app_view('module.core.work-calendar.list');
+        return view('module.core.work-calendar.list');
     })->name('core.work.calendar');
 });
 

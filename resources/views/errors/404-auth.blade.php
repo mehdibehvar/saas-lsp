@@ -1,4 +1,4 @@
-@extends('app.default.layout.base')
+@extends('layout.base')
 @section('title', 'خطای ۴۰۴')
 @section('content')
     <div class="dash-content p-stable">

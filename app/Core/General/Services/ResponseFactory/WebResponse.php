@@ -9,12 +9,12 @@ class WebResponse
 {
     public static function appView($view = null, $data = [], $mergeData = [])
     {
-        return app_view($view, $data, $mergeData);
+        return view($view, $data, $mergeData);
     }
 
     public static function appViewRender($view = null, $data = [], $mergeData = [])
     {
-        return app_view($view, $data, $mergeData)->render();
+        return view($view, $data, $mergeData)->render();
     }
 
     public static function view($view = null, $data = [], $mergeData = [])
