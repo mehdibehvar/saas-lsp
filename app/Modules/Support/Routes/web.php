@@ -63,7 +63,7 @@ Route::prefix('support')
             ->name('support.reports.filterMostVisitedTopics');
 
     Route::get('setting', function () {
-        return view('module.support.setting');
+        return view('modules.support.setting');
     })->name('support.setting');
 });
 

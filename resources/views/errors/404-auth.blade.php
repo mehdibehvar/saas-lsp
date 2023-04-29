@@ -1,9 +1,9 @@
-@extends('layout.base')
+@extends('layouts.base')
 @section('title', 'خطای ۴۰۴')
 @section('content')
     <div class="dash-content p-stable">
         <section>
-            <?=SCREEN_ALERT('si-plug-slash-r','۴۰۴','صفحه مورد نظر یافت نشد') ?>
+            <?= SCREEN_ALERT('si-plug-slash-r', '۴۰۴', 'صفحه مورد نظر یافت نشد') ?>
         </section>
     </div>
 @endsection

@@ -39,6 +39,6 @@ class ReportController extends Controller
             $charts += $chartClass::reportData($report)->build();
         }
 
-        return view('module.dashboard.administrator', compact('charts'));
+        return view('modules.dashboard.administrator', compact('charts'));
     }
 }
