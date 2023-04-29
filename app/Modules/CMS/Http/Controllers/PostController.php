@@ -69,7 +69,7 @@ class PostController extends Controller
         $allPostsCount = $postsCount->where('status', '!=', 'trash')->pluck('total', 'status');
         $postsCount = $postsCount->pluck('total', 'status');
 
-        $categories = Term::select(['id', 'name_fa', 'parent_id'])->where('type', TermType::Category->value)->get();
+        $categories = Term::select(['id', 'name_fa', 'parent_id'])->where('module', 'cms')->where('type', TermType::Category->value)->get();
 
         return WebResponse::appView('module.cms.post.list', compact('posts', 'postsCount', 'allPostsCount', 'categories'));
     }
@@ -187,7 +187,7 @@ class PostController extends Controller
             $post->terms()->sync($this->terms);
         }
         // TODO featured image
-        return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED, $returnHtml);
+        return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED, $returnHtml ?? []);
     }
 
 
