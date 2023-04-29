@@ -1,6 +1,6 @@
 <?php
 
-use App\Modules\HLMS\CourseStatus;
+use App\Modules\HLMS\Enums\CourseStatus;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

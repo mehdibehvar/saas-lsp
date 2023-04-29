@@ -2,7 +2,7 @@
 
 namespace App\Modules\HLMS\Entities;
 
-use App\Modules\HLMS\CourseStatus;
+use App\Modules\HLMS\Enums\CourseStatus;
 use App\Modules\HLMS\Database\Factories\CourseFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

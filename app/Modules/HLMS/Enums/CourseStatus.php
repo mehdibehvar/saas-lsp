@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\HLMS;
+namespace App\Modules\HLMS\Enums;
 
 enum CourseStatus: string
 {

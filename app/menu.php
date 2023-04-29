@@ -48,6 +48,12 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'LMS'])],
     ],
     "پشتیبانی" => [
+        ['module' => 'hlms'],
+
+        ["icon" => "si-book-open-r", "title" => "دوره ها", "url" => route('hlms.course.list')],
+        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'hlms'])],
+    ],
+    "پشتیبانی" => [
         ['module' => 'support'],
 
         ["icon" => "si-book-open-r", "title" => "تاپیک ها", "url" => route('support.topic.list')],

@@ -3,7 +3,7 @@
 namespace App\Modules\HLMS\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Modules\HLMS\CourseStatus;
+use App\Modules\HLMS\Enums\CourseStatus;
 use Illuminate\Validation\Rule;
 
 class CourseValidator extends EntityValidator
