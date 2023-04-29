@@ -19,12 +19,12 @@ class GatewayController
             ->orderBy('created_at', 'desc')
             ->paginate($pageSize);
 
-        return WebResponse::appView('module.salesflow.gateway.list', compact('gateways'));
+        return WebResponse::appView('modules.salesflow.gateway.list', compact('gateways'));
     }
 
     public function add()
     {
-        return WebResponse::appView('module.salesflow.gateway.form');
+        return WebResponse::appView('modules.salesflow.gateway.form');
     }
 
     public function createOrUpdate(Gateway $gateway, Request $request)

@@ -42,7 +42,7 @@ class TopicController
         $topics = $topics->orderBy('created_at', 'DESC')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
-        return WebResponse::appView('module.support.topic.list', compact('topics'));
+        return WebResponse::appView('modules.support.topic.list', compact('topics'));
     }
 
     public function screen(Topic $topic)
@@ -64,7 +64,7 @@ class TopicController
             ->limit(5)
             ->get();
 
-        return WebResponse::appView('module.support.topic.screen', compact('topic', 'relatedTopics'));
+        return WebResponse::appView('modules.support.topic.screen', compact('topic', 'relatedTopics'));
     }
 
     public function add()
@@ -75,7 +75,7 @@ class TopicController
             ->pluck('name_en', 'id')
             ->toArray();
 
-        return WebResponse::appView('module.support.topic.form', compact('communities', 'departments'));
+        return WebResponse::appView('modules.support.topic.form', compact('communities', 'departments'));
     }
 
     public function createOrUpdate(Request $request, Topic $topic)

@@ -50,7 +50,7 @@ class EnrollmentController extends Controller
             $chapters[$product->id] = $product->chapters;
         }
 
-        return WebResponse::appView('module.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes', 'users', 'chapters'));
+        return WebResponse::appView('modules.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes', 'users', 'chapters'));
     }
 
     public function updateActivation(Request $request, Subscription $subscription)

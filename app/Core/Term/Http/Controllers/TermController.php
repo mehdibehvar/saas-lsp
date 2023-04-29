@@ -39,7 +39,7 @@ class TermController extends Controller
 
         $modules = TermModule::cases();
 
-        return WebResponse::appView('module.core.term.list', compact('paginateTerms', 'allTerms', 'modules'));
+        return WebResponse::appView('moduless.core.term.list', compact('paginateTerms', 'allTerms', 'modules'));
     }
 
     public function create(Request $request)
@@ -58,7 +58,7 @@ class TermController extends Controller
     {
         $terms = Term::where('type', $term->type)->where('module', $term->module)->select(['id', 'name_en', 'name_fa', 'type'])->latest()->get();
         $modules = TermModule::cases();
-        return WebResponse::appView('module.core.term.edit', compact('term', 'terms', 'modules'));
+        return WebResponse::appView('modules.core.term.edit', compact('term', 'terms', 'modules'));
     }
 
     public function update(Term $term, Request $request)

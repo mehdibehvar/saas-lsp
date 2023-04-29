@@ -28,7 +28,7 @@ class CommunityController
 
     public function add()
     {
-        return WebResponse::appView('module.support.community.form');
+        return WebResponse::appView('modules.support.community.form');
     }
 
     public function createOrUpdate(Request $request, Community $community)
