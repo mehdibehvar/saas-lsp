@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Core\EntityCustomType\Policies;
+namespace App\Modules\HLMS\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Entities\Course;
 
-// TODO: develop CoursePolicy.
-class CoursePolicy
+// TODO: develop CoursePolicies.
+class CoursePolicies
 {
     // AccessResponse::deny('message', 'routeName');
     public function viewAny(User $user)

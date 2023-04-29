@@ -7,5 +7,13 @@
     "providers": [
         "App\\Modules\\HLMS\\Providers\\HLMSServiceProvider"
     ],
-    "files": []
+    "files": [],
+    "type": "module",
+    "slug": "hlms",
+    "name_en": "HLMS",
+    "name_fa": "دوره های آموزشی هاروارد",
+    "namespace": "App\\Modules\\HLMS",
+    "icon_class": "si-video-queue-r",
+    "route_name": "",
+    "is_active": 1
 }

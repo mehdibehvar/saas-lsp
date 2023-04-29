@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Core\EntityCustomType\Policies;
+namespace App\Modules\HLMS\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
-use App\Core\General\Utilities\Module;
 use App\Core\User\Entities\User;
+use App\Modules\HLMS\Entities\Section;
 
-// TODO: develop ModulePolicy.
-class ModulePolicy
+// TODO: develop SectionPolicies.
+class SectionPolicies
 {
     // AccessResponse::deny('message', 'routeName');
     public function viewAny(User $user)
@@ -20,12 +20,12 @@ class ModulePolicy
         return AccessResponse::allow();
     }
 
-    public function update(User $user, Module $module)
+    public function update(User $user, Section $section)
     {
         return AccessResponse::allow();
     }
 
-    public function delete(User $user, Module $module)
+    public function delete(User $user, Section $section)
     {
         return AccessResponse::allow();
     }

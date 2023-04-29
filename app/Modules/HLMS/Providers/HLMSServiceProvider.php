@@ -19,6 +19,7 @@ class HLMSServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->register(RouteServiceProvider::class);
+        $this->app->register(PoliciesServiceProvider::class);
     }
 
     protected function registerConfig()

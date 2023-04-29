@@ -47,7 +47,7 @@ return [
         ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('lms-reports')],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'LMS'])],
     ],
-    "پشتیبانی" => [
+    "دوره های هاروارد" => [
         ['module' => 'hlms'],
 
         ["icon" => "si-book-open-r", "title" => "دوره ها", "url" => route('hlms.course.list')],
