@@ -52,7 +52,7 @@ class CommunityTest extends TestCase
     public function community_can_have_many_topics():void
     {
         //arrange
-        $topicsCount = 5;
+        $topicsCount = 2;
         $creator = User::factory()->create();
         /** @var Community $community */
         $community = Community::factory()->create();

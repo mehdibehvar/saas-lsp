@@ -85,7 +85,7 @@ class Product extends Model
 
     public static function new(UpdateProductDTO $productDTO): Product
     {
-        $existProduct = self::where('slug', $productDTO->getSlug())->first();
+        $existProduct = self::where('slug', ProductSlug::fromString($productDTO->getSlug()))->first();
         if ($existProduct) {
             throw ProductApplicationException::theProductSlugMustBeUnique();
         }
@@ -93,7 +93,7 @@ class Product extends Model
         return new Product([
             'type' => ProductType::from($productDTO->getProductType()),
             'title' => $productDTO->getTitle(),
-            'slug' => $productDTO->getSlug(),
+            'slug' => ProductSlug::fromString($productDTO->getSlug()),
             'age_range' => $productDTO->getAgeRange(),
             'support_type' => $productDTO->getSupportType(),
             'supertype' => $productDTO->getLmsProductSupertype(),
@@ -128,7 +128,7 @@ class Product extends Model
         return $products->get();
     }
 
-    public static function getInComingWebinar($hours = 48)
+    public static function getUpcomingWebinar($hours = 48)
     {
         return Product::where('type', ProductType::Webinar)->where('is_on_sale', 1)
             ->where('starts_at', '<', Carbon::now()->addHours($hours))
@@ -278,30 +278,29 @@ class Product extends Model
         return $this->id;
     }
 
-    public function addMentor(int $facultyId)
+    public function addMentor(int $mentorId):void
     {
         $faculty = $this->faculty ?? [];
 
-        if (in_array($facultyId, $faculty['mentors'] ?? [])) {
+        if (in_array($mentorId, $faculty['mentors'] ?? [])) {
             throw ProductApplicationException::mentorAlreadyExists();
         }
 
-        $faculty['mentors'][] = $facultyId;
+        $faculty['mentors'][] = $mentorId;
 
         $this->attributes['faculty'] = json_encode($faculty);
 
         $this->save();
     }
 
-    public function removeMentor(int $facultyId)
+    public function removeMentor(int $mentorId)
     {
         $faculty = $this->faculty ?? [];
 
-        if (!in_array($facultyId, $faculty['mentors'] ?? [])) {
+        if (!in_array($mentorId, $faculty['mentors'] ?? [])) {
             throw ProductApplicationException::mentorDoesNotExists();
         }
-
-        unset($faculty['mentors'][$facultyId]);
+        $faculty['mentors'] = array_diff($faculty['mentors'],[$mentorId]);
 
         $this->attributes['faculty'] = json_encode($faculty);
 
