@@ -11,7 +11,8 @@ class AccountFilter extends EntityFilter
     public function __construct()
     {
         $this->query = AccountingAccount::query()
-            ->with('children');
+            ->whereNull('parent_code')
+            ->with(['children']);
     }
 
     public function search($searchKey): self
