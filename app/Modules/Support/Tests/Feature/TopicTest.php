@@ -5,11 +5,8 @@ use Tests\TestCase;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\TopicStatus;
-use App\Core\User\Database\Factories\UserFactory;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithoutMiddleware;
 use Illuminate\Foundation\Testing\DatabaseTruncation;
-use App\Modules\Support\Database\Factories\TopicFactory;
 
 class TopicTest extends TestCase
 {
@@ -27,7 +24,7 @@ class TopicTest extends TestCase
         ]);
 
         //act
-        $response = $this->get('/app/support/topic/list');
+        $response = $this->get(route('support.topic.list'));
 
         //assert
         $response->assertSuccessful();
