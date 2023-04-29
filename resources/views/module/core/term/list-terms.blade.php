@@ -1,10 +1,10 @@
 <div class="content tab-content active">
     <div class="row row-fix-m pb-2 pb-sm-4 align-items-center">
         <div class="col-lg-2 col-sm-3 col-6">
-            <a href="" class="btn-success sm w-100">
+            <button class="btn-success sm w-100" onclick="toggleClass(this, '.list-row-simple', 'collapsed')">
                 <i class="si-plus-r"></i>
                 افزودن
-            </a>
+            </button>
         </div>
         <div class="col-6 d-flex d-sm-none me-auto ltr">
             <button class="btn-circle sm si-filter-2 filter-btn"></button>

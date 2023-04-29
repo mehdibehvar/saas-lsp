@@ -1,4 +1,4 @@
-<form method="post" action="{{ route('core.term.create') }}" class="list-row-simple collapse collapsed"
+<form method="post" action="{{ route('core.term.create') }}" class="list-row-simple collapse"
       data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <div class="col-12 mb-3">
