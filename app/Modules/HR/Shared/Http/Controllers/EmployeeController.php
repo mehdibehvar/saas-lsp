@@ -21,7 +21,7 @@ class EmployeeController extends Controller
     {
         $employees = Employee::all();
 
-        return WebResponse::appView('module.hr.employees.list', compact('employees'));
+        return WebResponse::appView('modules.hr.employees.list', compact('employees'));
     }
 
     public function addOrEditForm(Request $request, Employee $employee)
@@ -33,7 +33,7 @@ class EmployeeController extends Controller
         $employees = Employee::all();
         $statuses = EmployeeStatus::persianList();
 
-        return WebResponse::appView('module.hr.employees.form-add', compact('users', 'teams', 'positions', 'contractTypes', 'employees', 'statuses', 'employee'));
+        return WebResponse::appView('modules.hr.employees.form-add', compact('users', 'teams', 'positions', 'contractTypes', 'employees', 'statuses', 'employee'));
     }
 
     public function createOrUpdate(Request $request)

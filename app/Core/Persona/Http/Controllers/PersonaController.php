@@ -32,12 +32,12 @@ class PersonaController
 
     public function add()
     {
-        return WebResponse::appView('module.core.persona.form');
+        return WebResponse::appView('modules.core.persona.form');
     }
 
     public function edit(Persona $persona)
     {
-        return WebResponse::appView('module.core.persona.form', compact('persona'));
+        return WebResponse::appView('modules.core.persona.form', compact('persona'));
     }
 
     public function createOrUpdate(Request $request, Persona $persona)
@@ -74,7 +74,7 @@ class PersonaController
         $questions = UserQuestion::getPersonaQuestions();
         $answers = $persona->persona_answers->personaAnswers;
 
-        return WebResponse::appView('module.core.persona.quiz', compact('questions', 'persona', 'answers'));
+        return WebResponse::appView('modules.core.persona.quiz', compact('questions', 'persona', 'answers'));
     }
 
     public function storeQuiz(Request $request, Persona $persona): RedirectResponse

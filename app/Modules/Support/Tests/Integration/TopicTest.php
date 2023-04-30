@@ -58,7 +58,9 @@ class TopicTest extends TestCase
 
         //assert
         $this->assertTrue($topic->replies()->exists());
-        $this->assertTrue($topic->replies->contains($reply));
+        $this->assertTrue($topic->replies->contains(function(Reply $topicReply)use($reply){
+            return $topicReply->getKey() === $reply->getKey();
+        }));
     }
 
 }

@@ -20,17 +20,17 @@ class EntityCustomTypeController
             ->type($request->get('et'))
             ->paginate($pageSize);
 
-        return WebResponse::appView('module.core.entity-custom-type.list', compact('types'));
+        return WebResponse::appView('modules.core.entity-custom-type.list', compact('types'));
     }
 
     public function add()
     {
-        return WebResponse::appView('module.core.entity-custom-type.form');
+        return WebResponse::appView('modules.core.entity-custom-type.form');
     }
 
     public function edit(EntityCustomType $entityCustomType)
     {
-        return WebResponse::appView('module.core.entity-custom-type.form', compact('entityCustomType'));
+        return WebResponse::appView('modules.core.entity-custom-type.form', compact('entityCustomType'));
     }
 
     public function createOrUpdate(Request $request, EntityCustomType $entityCustomType)

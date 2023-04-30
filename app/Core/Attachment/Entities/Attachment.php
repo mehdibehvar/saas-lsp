@@ -10,8 +10,10 @@ use Illuminate\Database\Eloquent\Model;
 use App\Core\Attachment\Enums\AttachmentType;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use App\Core\Attachment\Database\Factories\AttachmentFactory;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
@@ -29,7 +31,7 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
  */
 class Attachment extends Model
 {
-    use SoftDeletes;
+    use SoftDeletes,HasFactory;
     use EntityHasMetadataTrait;
 
     protected $guarded = ['id'];
@@ -42,6 +44,10 @@ class Attachment extends Model
         return new EntityMetadata('Attachment', 'پیوست');
 	}
 
+    protected static function newFactory(): AttachmentFactory
+    {
+        return AttachmentFactory::new();
+    }
     public static function createOrUpdate(?array $data, $title = '', ?self $attachment = null)
     {
         if (! $data) {

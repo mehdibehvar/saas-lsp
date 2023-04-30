@@ -47,7 +47,7 @@ class TaskController extends Controller
             return WebResponse::redirect('bpm.workflow.add-form');
         }
 
-        return WebResponse::appView('module.bpm.tasks.list', compact('myTasksDTO'));
+        return WebResponse::appView('modules.bpm.tasks.list', compact('myTasksDTO'));
     }
 
     public function create(Request $request)

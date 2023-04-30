@@ -1,0 +1,747 @@
+const $ = window.jQuery || window.$
+
+$(document).ready(function ($) {
+
+    // Special event - for close model or dropdown.
+    $(document).on('click', 'body', function (e) {
+
+        Utils.closeAllDropdown();
+        // stable
+        if ($(e.target).is('.modal')) {
+            Utils.closeNotStableModals();
+        }
+    });
+    $(document).on('click', '.modal .close', function () {
+        Utils.closeAllModals();
+    });
+    $(document).on('keydown', function (e) {
+        if (e.key === "Escape") {
+            // close in press Escape
+            Utils.closeAllModals();
+        }
+    });
+
+    // inline edit
+    $(document).on('click', '[data-jsc=edit]', function (e) {
+        e.preventDefault();
+        let _this = $(this),
+            contentbox = _this.closest('.content-box');
+
+        contentbox.addClass('d-none');
+        contentbox.next('.edit-box').removeClass('d-none');
+    });
+    $(document).on('click', '[data-jsc=close-edit]', function (e) {
+        e.preventDefault();
+        let _this = $(this),
+            editBox = _this.closest('.edit-box');
+
+        editBox.addClass('d-none');
+        editBox.prev('.content-box').removeClass('d-none');
+    });
+
+    // Dropdown
+    $(document).on('click', '[data-jsc=dropdown]', function (e) {
+        e.stopPropagation();
+
+        $(this).toggleClass('show');
+    });
+
+    // Request ajax without form
+    $(document).on('click', '[data-jsc=ajax-request]', function (e) {
+        e.preventDefault();
+
+        Utils.handleAjaxRequest($(this));
+    });
+
+    $(document).on('change', '[data-jsc=ajax-request-onChange]', function (e) {
+        e.preventDefault();
+
+        Utils.handleAjaxRequest($(this));
+    });
+
+    $(document).on('change', '[data-jsc=submit-onChange]', function (e) {
+        e.preventDefault();
+        $(this).trigger('submit')
+    });
+
+    // Form ajax
+    $(document).on('submit', '[data-jsc=ajax-form], [data-jsc=ajax-form-onChange]', function (e) {
+        e.preventDefault();
+        let form = $(this);
+        if (form.data('after-success') == 'replace') {
+            $(form.data('target')).css('opacity', .4);
+        }
+        Utils.handleAjaxForm(form);
+    });
+
+    $(document).on('change', '[data-jsc=ajax-form-onChange]', function (e) {
+        e.preventDefault();
+        $(this).trigger('submit')
+    });
+
+    // Copy text
+    $(document).on('click', '[data-jsc=copy]', function (e) {
+        e.preventDefault();
+        try {
+            let _this = $(this),
+                value = _this.attr('data-value'),
+                tempInput = document.createElement("input");
+
+            tempInput.value = value;
+            document.body.querySelector('.dash-screen').append(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            tempInput.remove();
+            _this.addClass("text-success");
+            setTimeout(function () {
+                _this.removeClass("text-success");
+            }, 1000)
+        } catch (e) {
+        }
+    });
+
+    // Tabs Component
+    $(document).on('click', '[data-jsc=tabs] .item', function (e) {
+        e.preventDefault();
+
+        let parent = $(this).closest("[data-jsc=tabs]");
+        parent.find('.item').removeClass('active');
+        $(this).addClass('active');
+        parent.find(".tab-content").removeClass('active');
+        parent.find(".tab-content:eq(" + $(this).index() + ")").addClass('active');
+    });
+
+    // Modal
+    $(document).on('click', '[data-jsc^=modal]', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        let _this = $(this),
+            modal = $("." + _this.data("jsc")),
+            data = _this.data('modal');
+
+        Utils.closeAllModals();
+        modal.fadeIn(200).css('display', 'flex');
+
+        if (data.action !== undefined) {
+            modal.attr('action', data.action);
+        }
+        if (data.header !== undefined) {
+            modal.find('.content-header').html(data.header);
+        }
+        if (data.backurl !== undefined) {
+            modal.find('input[name=backurl]').val(data.backurl);
+        }
+        if (data.message !== undefined) {
+            modal.find('.content').html(data.message);
+        }
+        if (data.btn !== undefined) {
+            modal.find('button').html(data.btn);
+        }
+    });
+
+    // Footer
+    $(document).on('click', '.list-row [data-jsc^=footer]', function () {
+        let _this = $(this);
+
+        if (_this.is('.active')) {
+            Utils.closeAllFooters();
+        } else {
+            Utils.closeAllFooters();
+            _this.addClass('active').closest(".list-row").addClass('active').find("." + _this.data("jsc")).show();
+        }
+    });
+
+    // Gallery
+    $(document).on('click', '[data-jsc=gallery]', function (e) {
+        let gallery = $(this);
+
+        // when click on thumbnails
+        if ($(e.target).is('.thumbnails .item img')) {
+            let _this = $(e.target);
+
+            GalleryUtils.changeScreen(gallery, _this)
+        }
+
+        // when click on prev
+        if ($(e.target).is('.control .prev')) {
+            let current = gallery.find('.thumbnails .item.active'),
+                _this = current.prev().find('img');
+            if (_this.length == 0) {
+                _this = gallery.find('.thumbnails .item:last-of-type img')
+            }
+
+            GalleryUtils.changeScreen(gallery, _this)
+        }
+
+        // when click on next
+        if ($(e.target).is('.control .next')) {
+            let current = gallery.find('.thumbnails .item.active'),
+                _this = current.next().find('img');
+            if (_this.length == 0) {
+                _this = gallery.find('.thumbnails .item:first-of-type img')
+            }
+
+            GalleryUtils.changeScreen(gallery, _this)
+        }
+    });
+    $('[data-jsc=gallery] .screen').removeClass('spinner-center');
+
+    // Out of Standard
+    $(document).on('click', '.search-box .search-btn', function (e) {
+        let _this = $(this);
+
+        if (window.outerWidth <= 991.98 && !_this.closest('.search-box').hasClass('active')) {
+            e.preventDefault();
+            _this.closest('.search-box').addClass('active');
+            _this.closest('.search-box').find('input').focus();
+        }
+    });
+
+    $(document).on('click', '.search-box .close-btn', function () {
+        $(this).closest('.search-box').removeClass('active');
+    });
+
+    $(document).on('focus', '.input input, .input textarea', function () {
+        $(this).closest('.input').addClass('focus');
+    });
+
+    $(document).on('focusout', '.input input, .input textarea', function () {
+        let _this = $(this);
+
+        if (_this.val() == '') {
+            _this.closest('.input').removeClass('focus');
+            _this.closest('.input').removeClass('not_empty');
+        }
+    });
+
+    $('.input input, .input textarea').each(function () {
+        let _this = $(this);
+
+        if (_this.val() != '') {
+            _this.closest('.input').addClass('not_empty');
+        }
+    });
+
+    $(document).on('click', '.accordions .accordion .label', function () {
+        let _this = $(this);
+
+        _this.closest('.accordion').toggleClass('expanded');
+        $('.accordions .accordion').not(_this.closest('.accordion')).removeClass('expanded');
+    });
+
+    $(document).on('click', '[data-jsc=checked-all]', function (e) {
+        let _this = $(this),
+            target = _this.parent().parent().parent().find('input[type=checkbox]');
+
+        if (this.checked == true) {
+            target.prop('checked', true);
+        } else {
+            target.prop('checked', false);
+        }
+        target.trigger('change')
+    });
+
+    $(document).on('click', '.theme-switcher', function () {
+        let _this = $(this),
+            value;
+        if (_this.hasClass('si-moon-r')) {
+            value = 'dark';
+            _this.removeClass('si-moon-r').addClass('si-sun-r');
+        } else {
+            value = 'light';
+            _this.removeClass('si-sun-r').addClass('si-moon-r');
+        }
+
+        setCookie('themeMode', value, new Date().getTime() + (10 * 365 * 24 * 60 * 60 * 1000), '/');
+        location.reload();
+    });
+});
+
+class AjaxForm {
+    constructor(form) {
+        this.form = form;
+        this.afterSuccessAction = form.attr('data-after-success');
+        this.beforeFilesUploadHandler = null;
+        this.afterFilesUploadHandler = null;
+        this.onSuccessHandler = null;
+        this.onFailedFileUploadHandler = null;
+    }
+
+    async submit() {
+        this.reset();
+        this.beforeFilesUploadHandler();
+        const uploadedFiles = await this.uploadFiles()
+            .then(null, this.onFailedFileUploadHandler);
+        this.afterFilesUploadHandler();
+        await this.submitToServer(uploadedFiles);
+    }
+
+    selectedFiles() {
+        const matchedFiles = this.form.find('input[type="file"]');
+        const files = {};
+        Object.keys(matchedFiles).forEach(function (key) {
+            if (!isNaN(parseInt(key))) {
+                const inputFiles = matchedFiles[key].files;
+                if (inputFiles.length > 0) {
+                    files[matchedFiles[key].name] = matchedFiles[key].files[0];
+                }
+            }
+        });
+        return files;
+    }
+
+    reset() {
+
+    }
+
+    async uploadFiles() {
+        const _this = this;
+        const files = this.selectedFiles();
+        if (Object.keys(files).length === 0) {
+            return Promise.all([]);
+        }
+        return Promise.all(Object.keys(files).map(function (fileName) {
+            return new Promise(function (resolve, reject) {
+                const attachment = new Attachment(_this.form, fileName);
+                attachment.onSuccess(function (response) {
+                    resolve({name: fileName, response: JSON.stringify(response.data.data)});
+                });
+                attachment.onError(function (response) {
+                    reject({name: fileName, response: JSON.stringify(response.responseJSON.data)});
+                })
+                attachment.upload(files[fileName]);
+            })
+        }));
+    }
+
+    async submitToServer(files) {
+        const _this = this;
+        const formPayload = new FormData(this.form[0]);
+        if (files === undefined) {
+            return;
+        }
+        Object.values(files).forEach(function (file) {
+            if (formPayload.has(file.name)) {
+                formPayload.set(file.name, file.response);
+            }
+        });
+        $.ajax({
+            url: _this.form.attr('action'),
+            method: _this.form.attr('method'),
+            data: formPayload,
+            processData: false,
+            contentType: false,
+            success: this.onSuccessHandler,
+            error: function (response) {
+                _this.form.find('button[type=submit]').removeClass('spinner-left');
+                _this.reset();
+                Utils.dumpErrors(response.responseJSON.message)
+                if (_this.form.is('[data-echo]') && _this.form.attr('data-echo') === 1) {
+                    console.log(response.responseJSON)
+                }
+            },
+        })
+    }
+
+    onSuccess(callback) {
+        this.onSuccessHandler = callback;
+    }
+
+    onFailedFileUpload(callback) {
+        this.onFailedFileUploadHandler = callback;
+    }
+
+    beforeFilesUpload(callback) {
+        this.beforeFilesUploadHandler = callback;
+    }
+
+    afterFileUpload(callback) {
+        this.afterFilesUploadHandler = callback;
+    }
+}
+
+class Attachment {
+    constructor(form, fileName) {
+        const _this = this;
+        this.form = form;
+        this.fileName = fileName;
+        this.ID = this.generateID();
+        this.uploader = new FileUploader();
+        // this.onStart = this.onStart.bind(this);
+        // this.onFinish = this.onFinish.bind(this);
+        this.onProgress = this.onProgress.bind(this);
+        // this.onSuccess = this.onSuccess.bind(this);
+        // this.onError = this.onError.bind(this);
+        // this.uploader.startHandler = this.onStart;
+        // this.uploader.finishHandler = this.onFinish;
+        this.uploader.progressHandler = this.onProgress;
+        // this.uploader.successHandler = this.onSuccess;
+        // this.uploader.errorHandler = this.onError;
+        this.progressBar = null;
+        this.progressBarPercent = null;
+    }
+
+    generateID() {
+        return (Math.random() + 1).toString(36).substring(5);
+    }
+
+    generateProgressBar() {
+        return `<div class="upload-progress ${this.fileName}"><div id="progress_bar_percent_${this.ID}" class="progress-percent"></div>
+        <div id="progress_bar_${this.ID}"  class="progress"><div class="progress-bar"></div></div></div>`;
+    }
+
+    appendProgressBar() {
+        const inputFile = this.form.find('input[name=' + this.fileName + "]");
+        inputFile.after(this.generateProgressBar());
+        this.progressBar = this.form.find(`#progress_bar_${this.ID} .progress-bar`);
+        this.progressBarPercent = this.form.find(`#progress_bar_percent_${this.ID}`);
+    }
+
+    onStart(callback) {
+        this.uploader.startHandler = callback;
+    }
+
+    onFinish(callback) {
+        this.uploader.finishHandler = callback;
+    }
+
+    onProgress(evt) {
+        if (evt.lengthComputable) {
+            const progress = Math.ceil((evt.loaded / evt.total) * 100)
+            this.updateProgressBar(progress)
+        }
+    }
+
+    onSuccess(callback) {
+        // this.progressBar.text('در حال ذخیره سازی ...')
+        this.uploader.successHandler = callback;
+    }
+
+    onError(callback) {
+        this.uploader.errorHandler = callback;
+    }
+
+    updateProgressBar(progress) {
+        this.progressBar.css('width', `${progress}%`)
+        this.progressBarPercent.text(`${progress}%`);
+    }
+
+    upload(file) {
+        this.appendProgressBar();
+        this.uploader.upload(UPLOAD_URL, file, this.form);
+    }
+
+}
+
+class FileUploader {
+    constructor() {
+        this.formData = new FormData()
+        this.progressHandler = null
+        this.startHandler = null
+        this.finishHandler = null
+        this.successHandler = null
+        this.errorHandler = null
+        this.ajaxRequest = null
+    }
+
+    upload(url, file, form, headers = {}) {
+        const _this = this;
+        this.formData.append('file', file);
+        let apiKey = form.find('input[name=api_key]').val() ?? null,
+            entityType = form.find('input[name=entity_type]').val() ?? null,
+            entityId = form.find('input[name=entity_id]').val() ?? null;
+
+        apiKey && this.formData.append('api_key', apiKey);
+        entityType && this.formData.append('entity_type', entityType);
+        entityId && this.formData.append('entity_id', entityId);
+
+        this.ajaxRequest = $.ajax({
+            url,
+            headers,
+            type: 'POST',
+            data: _this.formData,
+            contentType: false,
+            processData: false,
+            crossDomain: true,
+            beforeSend: function (xhr) {
+                xhr.withCredentials = true
+            },
+            success: this.successHandler,
+            error: this.errorHandler,
+            xhr: function () {
+                const xhr = new window.XMLHttpRequest()
+                if (xhr.upload) {
+                    xhr.upload.addEventListener('progress', _this.progressHandler, false)
+                    xhr.upload.addEventListener('load', _this.finishHandler, false)
+                    xhr.upload.addEventListener('loadstart', _this.startHandler, false)
+                }
+                return xhr
+            }
+        })
+    }
+
+    cancel() {
+        this.ajaxRequest.abort()
+    }
+}
+
+const setCookie = (name, value, expire, path) => {
+    document.cookie = name + "=" + value + ";expires=" + (new Date(expire).toUTCString()) + ";path=" + path;
+};
+
+const toggleClass = function (_this, target, className) {
+    _this = $(_this);
+
+    if (target === 'self') {
+        _this.toggleClass(className);
+    } else if (target.includes('closest')) {
+        target = target.replace('closest', '');
+        _this.closest(target).toggleClass(className)
+    } else {
+        $(target).toggleClass(className);
+    }
+};
+
+const addClass = function (_this, target, className) {
+    _this = $(_this);
+
+    if (target === 'self') {
+        _this.addClass(className);
+    } else if (target.includes('closest')) {
+        target = target.replace('closest', '');
+        _this.closest(target).addClass(className)
+    } else {
+        $(target).addClass(className);
+    }
+};
+
+const removeClass = function (_this, target, className) {
+    _this = $(_this);
+
+    if (target === 'self') {
+        _this.removeClass(className);
+    } else if (target.includes('closest')) {
+        target = target.replace('closest', '');
+        _this.closest(target).removeClass(className)
+    } else {
+        $(target).removeClass(className);
+    }
+};
+
+const toast = function (message, type = 'success', ttl = 1000, position = 'top-left') {
+    $('body').append('<span class="response-wrapper toast-' + position + ' ' + type + ' active">' + message + '</span>');
+    setTimeout(function (){
+        $('body > .response-wrapper').fadeOut().remove(250);
+    }, ttl);
+};
+
+const Utils = {
+    handleAjaxForm: function (formTag) {
+        const ajaxForm = new AjaxForm(formTag);
+        if (formTag.find('.just-validate-error-field').length > 0) {
+            return false;
+        }
+        ajaxForm.beforeFilesUpload(function () {
+            ajaxForm.form.find('button[type=submit]').addClass('spinner-left');
+        });
+        ajaxForm.onFailedFileUpload(function (error) {
+            console.log(error)
+            let response = JSON.parse(error.response),
+                msg = error.name + ' به دلیل ' + '" ' + response.message + ' "' + ' آپلود نشد.';
+            toast(msg, 'danger')
+        });
+        ajaxForm.afterFileUpload(function () {
+            // after files upload
+        });
+        ajaxForm.onSuccess(function (response) {
+            ajaxForm.form.find('button[type=submit]').removeClass('spinner-left');
+            toast(response.message)
+            switch (ajaxForm.afterSuccessAction) {
+                case 'hide-modal':
+                    setTimeout(function () {
+                        ajaxForm.form.closest('.modal').modal('hide')
+                    }, 1000)
+                    break
+                case 'hide-form':
+                    ajaxForm.form.delay(1000).slideUp(500)
+                    break
+                case 'refresh':
+                    let redirect_to = window.location.href,
+                        customUrl = ajaxForm.form.find('input[name=backurl]').val();
+
+                    if (Utils.isURL(customUrl)) {
+                        redirect_to = customUrl
+                    }
+                    if (response.data.backUrl) {
+                        redirect_to = response.data.backUrl
+                    }
+                    setTimeout(function () {
+                        location.replace(redirect_to);
+                    }, 700)
+                    break
+                case 'reset':
+                    ajaxForm.form.trigger('reset');
+                    ajaxForm.form.find('.ql-editor').html('');
+                    break
+                case 'replace':
+                    $(formTag.data('target')).css('opacity', 1).html(response.data.html);
+            }
+            if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
+                console.log(response)
+            }
+        });
+        ajaxForm.submit();
+    },
+    handleAjaxRequest: function (tag) {
+        const data = JSON.parse(tag.attr('data-ajax')),
+            route = data.route,
+            method = tag.data('method') ?? 'post',
+            action = tag.data('after-success');
+
+        if (tag.data('jsc') == 'ajax-request-onChange') {
+            let name = tag.attr('name');
+            data[name] = tag.val();
+        }
+
+        let target = tag.closest(tag.data('target'));
+        if (target.length == 0) {
+            target = tag.closest('form').find(tag.data('target'));
+        }
+
+        if (tag.data('confirm') === 1) {
+            if (!confirm('آیا از انجام این مورد مطمئن هستید؟')) {
+                return false;
+            }
+        }
+
+        switch (action) {
+            case 'replace':
+                if (target.length === 0) {
+                    target = $(tag.data('target'));
+                    if (target.length === 0) {
+                        toast('سلکتور تنظیم شده ' + data.selector + ' صحیح نمی باشد.', 'danger');
+                        return false
+                    }
+                }
+                break;
+            case 'like':
+                tag.find('.message').addClass("message-motion");
+                tag.find('.bubble').addClass("bubble-motion");
+                break;
+        }
+        tag.css('opacity', 0.5)
+
+        $.ajax({
+            url: route,
+            data: data,
+            method: method,
+            success: function (response) {
+                if (response.message) {
+                    toast(response.message)
+                }
+
+                tag.css('opacity', 1);
+                switch (action) {
+                    case 'refresh':
+                        let redirect_to = window.location.href;
+
+                        if (tag.data('backurl')) {
+                            redirect_to = tag.data('backurl');
+                        }
+                        setTimeout(function () {
+                            location.replace(redirect_to);
+                        }, 700);
+                    case 'replace':
+                        target.html(response.data.html);
+                        break;
+                    case 'like':
+                        let likeCounter = tag.find('.count'),
+                            likeCount = likeCounter.data('count');
+                        if (tag.hasClass('active')) {
+                            likeCounter.data('count', --likeCount);
+                            likeCounter.text(likeCount);
+                            tag.removeClass('active');
+                        } else {
+                            likeCounter.data('count', ++likeCount);
+                            likeCounter.text(likeCount);
+                            tag.addClass('active');
+                        }
+                        setTimeout(() => {
+                            tag.find('.message').removeClass("message-motion");
+                            tag.find('.bubble').removeClass("bubble-motion");
+                            target.html(response.data.html);
+                        }, 800);
+                        break;
+                }
+            },
+            error: function (response) {
+                target.css('opacity', 1);
+                tag.css('opacity', 1);
+                if (data.action == 'replace') {
+                    toast('خطایی در دریافت و رندر اطلاعات رخ داده است', 'danger');
+                    return;
+                }
+                Utils.dumpErrors(response.responseJSON.message)
+            }
+        })
+    },
+    isURL: function (url) {
+        let pattern = new RegExp('^(https?:\\/\\/)?' + // protocol
+            '((([a-z\\d]([a-z\\d-]*[a-z\\d])*)\\.)+[a-z]{2,}|' + // domain name
+            '((\\d{1,3}\\.){3}\\d{1,3}))' + // OR ip (v4) address
+            '(\\:\\d+)?(\\/[-a-z\\d%_.~+]*)*' + // port and path
+            '(\\?[;&a-z\\d%_.~+=-]*)?' + // query string
+            '(\\#[-a-z\\d_]*)?$', 'i'); // fragment locator
+
+        return !!pattern.test(url);
+    },
+    dumpErrors: function (error) {
+        if (error === undefined || error.message === null) {
+            toast('مشکلی رخ داده است، لطفا مجددا تلاش کنید.', 'danger');
+        } else if (error.constructor === "text".constructor) {
+            toast(error, 'danger');
+        } else if (error.constructor === ({}).constructor) {
+            let messages = Object.keys(error).map((key) => [Number(key), error[key]]);
+            messages.forEach(function (message) {
+                Utils.dumpErrors(message);
+            })
+        } else if (error.constructor === [].constructor) {
+            error.forEach(function (message) {
+                Utils.dumpErrors(message);
+            })
+        }
+    },
+    closeAllModals: function () {
+        $("[data-jsc^=modal]").blur();
+        $('.modal').css('display', 'none');
+    },
+    closeNotStableModals: function () {
+        $("[data-jsc^=modal]").blur();
+        $('.modal:not(.stable)').css('display', 'none');
+    },
+    closeAllFooters: function () {
+        $('.list-row').removeClass('active');
+        $('.list-row .footer').hide().removeClass('active');
+        $(".list-row [data-jsc^=footer]").removeClass('active');
+    },
+    closeAllDropdown: function () {
+        $('.dropdown').removeClass('show')
+    },
+    getCsrfToken: function () {
+        return $('meta[name=_token]').attr('content');
+    }
+};
+
+const GalleryUtils = {
+    changeScreen: function (gallery, _this) {
+        let screenImg = gallery.find('.media-gallery .screen img');
+
+        screenImg.parent().addClass('spinner-center')
+        screenImg.attr('src', _this.data('img'));
+        gallery.find('.thumbnails .item').removeClass('active');
+        _this.parent().addClass('active');
+    },
+    changedGalleryScreen: function (_this) {
+        $(_this).parent().removeClass('spinner-center')
+    }
+};

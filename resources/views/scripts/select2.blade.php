@@ -1,0 +1,10 @@
+<link  href="{{ asset('js/plugins/select2/css/select2.css') }}"  rel="stylesheet"/>
+<script src="{{ asset('js/plugins/select2/js/select2.min.js') }}"></script>
+
+<script>
+    $(document).ready(function() {
+        $('.select2').select2();
+        // $('.select2-lg').select2().data('select2').$container.addClass("select-js-lg");
+        // $('.select2-sm').select2().data('select2').$container.addClass("select-js-sm");
+    });
+</script>
