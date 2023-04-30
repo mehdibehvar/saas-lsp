@@ -33,7 +33,7 @@ class UserCertificationController extends Controller
                 $assessmentStep = AssessmentStep::new($userAssessmentData->assessment(), 0, 'intro', CertificationAssessmentStepStatus::Result, 1);
                 $assessmentStep->save();
 
-                return WebResponse::appView('app.assessment.certification.intro', compact('userAssessmentData'));
+                return WebResponse::view('app.assessment.certification.intro', compact('userAssessmentData'));
             }
 
             if ($userAssessmentData->assessment()->passedIntro()) {
@@ -44,7 +44,7 @@ class UserCertificationController extends Controller
             return WebResponse::redirectBack();
         }
 
-        return WebResponse::appView('app.assessment.certification.intro', compact('userAssessmentData'));
+        return WebResponse::view('app.assessment.certification.intro', compact('userAssessmentData'));
 
     }
 

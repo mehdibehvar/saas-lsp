@@ -18,7 +18,7 @@ class CareerPositionController extends Controller
     {
         $positions = Position::all();
 
-        return WebResponse::appView('modules.hr.position.list', compact('positions'));
+        return WebResponse::view('modules.hr.position.list', compact('positions'));
     }
 
     public function addOrEdit(Request $request, Position $position)
@@ -27,7 +27,7 @@ class CareerPositionController extends Controller
         $teams = Team::all();
         $roles = Role::all();
 
-        return WebResponse::appView('modules.hr.position.form-add', compact('positions', 'teams', 'position', 'roles'));
+        return WebResponse::view('modules.hr.position.form-add', compact('positions', 'teams', 'position', 'roles'));
     }
 
     public function createOrUpdate(Request $request)

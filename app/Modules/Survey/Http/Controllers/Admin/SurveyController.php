@@ -34,7 +34,7 @@ class SurveyController extends Controller
             ->withCount(['items', 'answersheets'])
             ->latest()
             ->paginate();
-        return WebResponse::appView('modules.survey.list.list', get_defined_vars());
+        return WebResponse::view('modules.survey.list.list', get_defined_vars());
     }
 
     public function add(Request $request)
@@ -47,7 +47,7 @@ class SurveyController extends Controller
         if ($request->get('type') === SurveyType::SmartForm->toEnglish()) {
             $candidates = Candidate::all();
         }
-        return WebResponse::appView('modules.survey.list.form-add', get_defined_vars());
+        return WebResponse::view('modules.survey.list.form-add', get_defined_vars());
     }
 
     public function create(Request $request)
@@ -72,7 +72,7 @@ class SurveyController extends Controller
         if ($survey->type === SurveyType::SmartForm->value) {
             $candidates = Candidate::all();
         }
-        return WebResponse::appView('modules.survey.list.form-edit', get_defined_vars());
+        return WebResponse::view('modules.survey.list.form-edit', get_defined_vars());
     }
 
     public function update(Request $request, Survey $survey)
@@ -102,10 +102,10 @@ class SurveyController extends Controller
     {
         if ($survey->type == SurveyType::Quiz->value) {
             $survey->load('itemsByScore');
-            return WebResponse::appView('modules.survey.scoring.quiz', get_defined_vars());
+            return WebResponse::view('modules.survey.scoring.quiz', get_defined_vars());
         } else if ($survey->type == SurveyType::SmartForm->value) {
             $survey->load('candidates', 'itemsByCandidate');
-            return WebResponse::appView('modules.survey.scoring.smart-form', get_defined_vars());
+            return WebResponse::view('modules.survey.scoring.smart-form', get_defined_vars());
         } else {
             abort(404);
         }

@@ -20,7 +20,7 @@ class CommunityController
             ->orderBy('created_at', 'DESC')
             ->get();
 
-        return WebResponse::appView(
+        return WebResponse::view(
             'modules.support.community.list',
             compact('communities', 'selectCommunities')
         );
@@ -28,7 +28,7 @@ class CommunityController
 
     public function add()
     {
-        return WebResponse::appView('modules.support.community.form');
+        return WebResponse::view('modules.support.community.form');
     }
 
     public function createOrUpdate(Request $request, Community $community)

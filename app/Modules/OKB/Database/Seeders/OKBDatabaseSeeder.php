@@ -9,7 +9,7 @@ class OKBDatabaseSeeder extends Seeder
     public function run()
     {
         $this->call([
-                        OKBEntityCustomTypeSeeder::class,
+                        OKBSuperTypeSeeder::class,
                         OKBTopicTableSeeder::class,
                         OKBReplyTableSeeder::class,
                     ]);

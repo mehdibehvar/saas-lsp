@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration{
+return new class extends Migration {
 
     public function up()
     {
@@ -17,9 +17,9 @@ return new class extends Migration{
                 ->references('id')
                 ->cascadeOnDelete();
 
-            $table->unsignedBigInteger('custom_type_id');
-            $table->foreign('custom_type_id')
-                ->on('entity_custom_types')
+            $table->unsignedBigInteger('super_type_id');
+            $table->foreign('super_type_id')
+                ->on('super_types')
                 ->references('id')
                 ->cascadeOnDelete();
 
@@ -29,9 +29,9 @@ return new class extends Migration{
             $table->string('entity_type', 191)->nullable();
             $table->unsignedBigInteger('entity_id')->nullable();
             $table->index([
-                              'entity_type',
-                              'entity_id',
-                          ], 'topic_entity_type_entity_id_index');
+                'entity_type',
+                'entity_id',
+            ], 'topic_entity_type_entity_id_index');
 
             $table->unsignedTinyInteger('is_public')->index();
             $table->unsignedInteger('views')->default(0);

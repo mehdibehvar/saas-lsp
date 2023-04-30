@@ -24,7 +24,7 @@ class UnitAssignmentConditionsController
             ->paginate($paginatePerPage);
         $events = BusinessEventUtil::getEvents(BusinessEvent::class);
 
-        return WebResponse::appView(
+        return WebResponse::view(
             'modules.gamification.unit.assignment-conditions',
             compact('unit', 'assignmentConditions', 'events')
         );
@@ -40,7 +40,7 @@ class UnitAssignmentConditionsController
         $conditions = BusinessEventUtil::getConditions($event);
         $columns = $event->payload['columns'] ?? [];
 
-        return WebResponse::appView(
+        return WebResponse::view(
             'modules.gamification.unit.edit-assignment-conditions',
             compact('unit', 'event', 'events', 'conditions', 'columns', 'unitAssignmentCondition')
         );
@@ -89,7 +89,7 @@ class UnitAssignmentConditionsController
 
         $conditions = BusinessEventUtil::getConditions($event);
         $columns = $event->payload['columns'] ?? [];
-        $html = WebResponse::appViewRender(
+        $html = WebResponse::viewRender(
             'modules.gamification.unit.partials._assignment-condition-form',
             compact('unit', 'event', 'events', 'columns', 'conditions')
         );

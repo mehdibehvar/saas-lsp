@@ -27,13 +27,13 @@ class CandidateController extends Controller
             ->latest()
             ->paginate();
 
-        return WebResponse::appView('modules.survey.candidate.list', get_defined_vars());
+        return WebResponse::view('modules.survey.candidate.list', get_defined_vars());
     }
 
     public function add()
     {
         $users = User::select(['id', 'display_name'])->latest()->get();
-        return WebResponse::appView('modules.survey.candidate.form-add', get_defined_vars());
+        return WebResponse::view('modules.survey.candidate.form-add', get_defined_vars());
     }
 
     public function create(Request $request)
@@ -48,7 +48,7 @@ class CandidateController extends Controller
     public function edit(Candidate $candidate)
     {
         $users = User::select(['id', 'display_name'])->latest()->get();
-        return WebResponse::appView('modules.survey.candidate.form-edit', get_defined_vars());
+        return WebResponse::view('modules.survey.candidate.form-edit', get_defined_vars());
     }
 
     public function update(Request $request, Candidate $candidate)

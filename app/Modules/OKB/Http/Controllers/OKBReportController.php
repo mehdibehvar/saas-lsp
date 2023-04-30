@@ -29,8 +29,8 @@ class OKBReportController
         $stats = $this->getStats($topics, $customTypes, $range);
         $mostActiveUsers = $this->getMostActiveUsers($topics);
 
-        return WebResponse::appView(
-            'modules.okb.reports',
+        return WebResponse::view(
+            'module.okb.reports',
             compact('topics', 'customTypes',
                     'chart', 'stats', 'range', 'mostActiveUsers')
         );
@@ -212,8 +212,8 @@ class OKBReportController
         $mostActiveUsers = $this->getMostActiveUsers($topics);
 
         return JsonResponse::json('', 200, [
-                                      'html' => WebResponse::appView(
-                                          'modules.okb.report-partials.user-items',
+                                      'html' => WebResponse::view(
+                                          'module.okb.report-partials.user-items',
                                           compact('mostActiveUsers')
                                       )->render(),
                                   ]);
@@ -238,8 +238,8 @@ class OKBReportController
             ->get();
 
         return JsonResponse::json('', 200, [
-            'html' => WebResponse::appView(
-                'modules.okb.report-partials.like-items',
+            'html' => WebResponse::view(
+                'module.okb.report-partials.like-items',
                 compact('topics')
             )->render(),
         ]);
@@ -264,8 +264,8 @@ class OKBReportController
             ->get();
 
         return JsonResponse::json('', 200, [
-            'html' => WebResponse::appView(
-                'modules.okb.report-partials.visit-items',
+            'html' => WebResponse::view(
+                'module.okb.report-partials.visit-items',
                 compact('topics')
             )->render(),
         ]);
@@ -286,8 +286,8 @@ class OKBReportController
             ->get();
 
         return JsonResponse::json('', 200, [
-            'html' => WebResponse::appView(
-                'modules.okb.report-partials.reply-items',
+            'html' => WebResponse::view(
+                'module.okb.report-partials.reply-items',
                 compact('topics')
             )->render(),
         ]);

@@ -25,12 +25,12 @@ class PlatformController extends Controller
         $platformTypes = PlatformType::cases();
         $platformCounts = Platform::groupBy('type')->select('type', DB::raw('count(*) as total'))->toBase()->get();
         $platformCounts = $platformCounts->pluck('total', 'type');
-        return WebResponse::appView('modules.core.platform.module.manage', compact('modules', 'platformTypes', 'platformCounts'));
+        return WebResponse::view('modules.core.platform.module.manage', compact('modules', 'platformTypes', 'platformCounts'));
     }
 
     public function edit(Platform $module)
     {
-        return WebResponse::appView('modules.core.platform.module.edit', compact('module'));
+        return WebResponse::view('modules.core.platform.module.edit', compact('module'));
     }
 
     public function update(Request $request, Platform $module)

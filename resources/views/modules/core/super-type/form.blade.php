@@ -1,9 +1,9 @@
 @extends('layouts.base')
-@php($title = request()->routeIs('core.entityCustomTypes.edit') ? 'ویرایش' : 'افزودن')
+@php($title = request()->routeIs('core.superTypes.edit') ? 'ویرایش' : 'افزودن')
 @section('title', $title)
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('core.entityCustomTypes.list', ['et' => request('et')]) => 'تایپ‌های اختصاصی', $title])
+        @slot('items', [route('core.superTypes.list', ['et' => request('et')]) => 'تایپ‌های اختصاصی', $title])
     @endcomponent
 @endsection
 @section('content')
@@ -13,16 +13,17 @@
                 <div class="item active">
                     <i class="icon si-file-plus"></i>
                     <div class="text">
-                        <span class="title">{{ isset($entityCustomType) ? 'ویرایش ' . $entityCustomType->name : 'افزودن تایپ' }}</span>
+                        <span
+                            class="title">{{ isset($superType) ? 'ویرایش ' . $superType->name : 'افزودن تایپ' }}</span>
                     </div>
                 </div>
             </div>
             <form class="content" enctype="multipart/form-data" method="post"
                   data-after-success="refresh" data-jsc="ajax-form"
-                  action="{{ isset($entityCustomType) ? route('core.entityCustomTypes.update', $entityCustomType->id) : route('core.entityCustomTypes.store') }}">
+                  action="{{ isset($superType) ? route('core.superTypes.update', $superType->id) : route('core.superTypes.store') }}">
                 @csrf
                 <input type="hidden" name="backurl"
-                       value="{{ route('core.entityCustomTypes.list', ['et' => request('et')]) }}">
+                       value="{{ route('core.superTypes.list', ['et' => request('et')]) }}">
                 <input type="hidden" name="entity" value="{{ request('et') }}">
 
                 <div class="row padding-x pt-lg-5 justify-content-center">
@@ -30,20 +31,21 @@
                         <div class="row mt-2 mb-3 align-items-center">
                             <div class="col-12 col-lg-6">
                                 <div class="input">
-                                    <input type="text" name="name_en" value="{{ $entityCustomType->name_en ?? '' }}">
-                                    <label>نام انگلیسی تایپ</label>
-                                </div>
-                            </div>
-                            <div class="col-12 col-lg-6">
-                                <div class="input">
-                                    <input type="text" name="name_fa" value="{{ $entityCustomType->name_fa ?? '' }}">
+                                    <input type="text" name="name_fa" value="{{ $superType->name_fa ?? '' }}">
                                     <label>نام فارسی تایپ</label>
                                 </div>
                             </div>
                             <div class="col-12 col-lg-6">
                                 <div class="input">
+                                    <input class="ltr" type="text" name="name_en"
+                                           value="{{ $superType->name_en ?? '' }}">
+                                    <label>نام انگلیسی تایپ</label>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <div class="input">
                                     <input type="text" name="icon"
-                                           value="{{ $entityCustomType->payload['icon'] ?? '' }}">
+                                           value="{{ $superType->payload['icon'] ?? '' }}">
                                     <label>ایکون</label>
                                 </div>
                             </div>
@@ -51,18 +53,18 @@
                                 <div class="input-group">
                                     <label>رنگ</label>
                                     <input type="color" style="padding: 0 !important" name="color"
-                                           value="{{ $entityCustomType->payload['color'] ?? '' }}">
+                                           value="{{ $superType->payload['color'] ?? '' }}">
                                 </div>
                             </div>
                         </div>
                         <div class="col-12">
                                 <textarea name="description"
-                                          placeholder="توضیحات">{!! $entityCustomType->description ?? '' !!}</textarea>
+                                          placeholder="توضیحات">{!! $superType->description ?? '' !!}</textarea>
                         </div>
                         <p class="mt-3">داده های اضافی</p>
                         @php($i = 0)
-                        @isset($entityCustomType->payload)
-                            @foreach(collect($entityCustomType->payload)->except(['color', 'icon']) as $key => $value)
+                        @isset($superType->payload)
+                            @foreach(collect($superType->payload)->except(['color', 'icon']) as $key => $value)
                                 <div class="col-12 metadata mt-3">
                                     <div class="row">
                                         <div class="col-12 col-sm-5">
@@ -113,7 +115,7 @@
                             <a href="#" class="mb-2 text-primary fs-13 add-meta">افزودن دیتا</a>
                         </div>
                         <div class="col-sm-4 mt-3">
-                            <button type="submit" class="btn-primary w-100">ایجاد تایپ
+                            <button type="submit" class="btn-primary w-100">ارسال
                                 <i class="si-arrow-left-r"></i>
                             </button>
                         </div>

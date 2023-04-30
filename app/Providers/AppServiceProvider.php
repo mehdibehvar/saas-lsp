@@ -4,10 +4,10 @@ namespace App\Providers;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
 use App\Core\General\Services\Authentication\CustomRequestValidation;
 use App\Core\Platform\Entities\Platform;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
@@ -22,8 +22,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        if($this->app->environment('local'))
-        {
+        if ($this->app->environment('local')) {
             $this->app->register(IdeHelperServiceProvider::class);
         }
     }
@@ -39,10 +38,9 @@ class AppServiceProvider extends ServiceProvider
         $this->cachePlatformModules();
         $this->forceHttps();
         $this->registerCustomValidations();
-        if($this->app->environment('testing'))
-        {
-            DB::listen(function($query){
-                Log::info('DB QUERY: '.$query->sql,[
+        if ($this->app->environment('testing')) {
+            DB::listen(function ($query) {
+                Log::info('DB QUERY: ' . $query->sql, [
                     'bindings' => $query->bindings,
                     'time' => $query->time
                 ]);

@@ -24,7 +24,7 @@ class SettingController extends Controller
         $settings = $settings->groupBy('sub_module');
         $modules = Platform::query()->pluck('name_fa', 'name_en')->toArray();
 
-        return WebResponse::appView('modules.core.platform.setting.list', compact('settings', 'modules', 'module'));
+        return WebResponse::view('modules.core.platform.setting.list', compact('settings', 'modules', 'module'));
     }
 
     public function management()
@@ -33,7 +33,7 @@ class SettingController extends Controller
         $settings = json_encode(Setting::all());
         $settingTypes = SettingType::cases();
 
-        return WebResponse::appView('modules.core.platform.setting.manage', compact('modules', 'settings', 'settingTypes'));
+        return WebResponse::view('modules.core.platform.setting.manage', compact('modules', 'settings', 'settingTypes'));
     }
 
     public function store(Request $request)
