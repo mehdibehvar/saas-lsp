@@ -26,7 +26,7 @@ class DocumentController
             ->paginate($perPage);
 
         return WebResponse::appView(
-            'module.accounting.document.list',
+            'modules.accounting.document.list',
             compact('documents', 'users')
         );
     }
@@ -37,7 +37,7 @@ class DocumentController
         $accounts = AccountingAccount::getForSelect();
 
         return WebResponse::appView(
-            'module.accounting.document.form',
+            'modules.accounting.document.form',
             compact('documents', 'accounts')
         );
     }
@@ -48,7 +48,7 @@ class DocumentController
         $accounts = AccountingAccount::getForSelect();
 
         return WebResponse::appView(
-            'module.accounting.document.form',
+            'modules.accounting.document.form',
             compact('accountingDocument', 'documents', 'accounts')
         );
     }

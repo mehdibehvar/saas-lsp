@@ -23,7 +23,7 @@ class NotificationMessageController extends Controller
             ->paginate($pageSize);
 
         return WebResponse::appView(
-            'module.core.notification.list',
+            'modules.core.notification.list',
             compact('notificationMessages')
         );
     }
@@ -47,7 +47,7 @@ class NotificationMessageController extends Controller
         $customVariableKeys = BusinessEventUtil::getCustomVariableKeys($event);
 
         return WebResponse::appView(
-            'module.core.notification.form',
+            'modules.core.notification.form',
             compact('events', 'notificationMessage', 'event', 'columns', 'conditions', 'customVariableKeys')
         );
     }
@@ -103,7 +103,7 @@ class NotificationMessageController extends Controller
         $customVariableKeys = BusinessEventUtil::getCustomVariableKeys($event);
         $columns = $event->payload['columns'] ?? [];
         $html = WebResponse::appViewRender(
-            'module.core.notification.partials._notification-form',
+            'modules.core.notification.partials._notification-form',
             compact('event', 'events', 'columns', 'conditions', 'customVariableKeys')
         );
 

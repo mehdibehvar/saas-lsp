@@ -24,7 +24,7 @@ class ThemeController
             ->paginate($paginatePerPage);
 
         return WebResponse::appView(
-            'module.core.platform.theme.list',
+            'modules.core.platform.theme.list',
             compact('themes')
         );
     }
@@ -37,7 +37,7 @@ class ThemeController
     public function edit(Theme $theme)
     {
         return WebResponse::appView(
-            'module.core.platform.theme.form',
+            'modules.core.platform.theme.form',
             compact('theme')
         );
     }

@@ -21,7 +21,7 @@ class CommunityController
             ->get();
 
         return WebResponse::appView(
-            'module.support.community.list',
+            'modules.support.community.list',
             compact('communities', 'selectCommunities')
         );
     }

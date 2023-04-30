@@ -29,7 +29,7 @@ class BadgeController
         $unites = $this->getUnites();
 
         return WebResponse::appView(
-            'module.gamification.badge.form',
+            'modules.gamification.badge.form',
             compact('unites')
         );
     }
@@ -39,7 +39,7 @@ class BadgeController
         $unites = $this->getUnites();
 
         return WebResponse::appView(
-            'module.gamification.badge.form',
+            'modules.gamification.badge.form',
             compact('badge', 'unites')
         );
     }

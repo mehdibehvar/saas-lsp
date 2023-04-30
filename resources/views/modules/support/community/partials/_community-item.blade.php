@@ -1,7 +1,7 @@
 <div class="nestable">
     <div class="list-row sm grid">
         <div class="content">
-            <div class="scrollable" onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')">
+            <div class="scrollable" @if($community->children->count() > 0) onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"@endif>
                 <div class="list-col lg d-flex">
                     <div class="title">
                         <span>{!! $community->icon_code !!}</span>

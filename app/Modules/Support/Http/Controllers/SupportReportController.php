@@ -31,7 +31,7 @@ class SupportReportController
         $mostActiveUsers = $this->getMostActiveUsers($topics);
 
         return WebResponse::appView(
-            'module.support.reports',
+            'modules.support.reports',
             compact('topics', 'topicStatus',
                     'chart', 'stats', 'range', 'mostActiveUsers')
         );
@@ -238,7 +238,7 @@ class SupportReportController
 
         return JsonResponse::json('', 200, [
             'html' => WebResponse::appView(
-                'module.support.report-partials.user-items',
+                'modules.support.report-partials.user-items',
                 compact('mostActiveUsers')
             )->render(),
         ]);
@@ -264,7 +264,7 @@ class SupportReportController
 
         return JsonResponse::json('', 200, [
             'html' => WebResponse::appView(
-                'module.support.report-partials.like-items',
+                'modules.support.report-partials.like-items',
                 compact('topics')
             )->render(),
         ]);
@@ -290,7 +290,7 @@ class SupportReportController
 
         return JsonResponse::json('', 200, [
             'html' => WebResponse::appView(
-                'module.support.report-partials.visit-items',
+                'modules.support.report-partials.visit-items',
                 compact('topics')
             )->render(),
         ]);
@@ -312,7 +312,7 @@ class SupportReportController
 
         return JsonResponse::json('', 200, [
             'html' => WebResponse::appView(
-                'module.support.report-partials.reply-items',
+                'modules.support.report-partials.reply-items',
                 compact('topics')
             )->render(),
         ]);

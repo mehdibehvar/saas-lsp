@@ -30,7 +30,7 @@ class OKBReportController
         $mostActiveUsers = $this->getMostActiveUsers($topics);
 
         return WebResponse::appView(
-            'module.okb.reports',
+            'modules.okb.reports',
             compact('topics', 'customTypes',
                     'chart', 'stats', 'range', 'mostActiveUsers')
         );
@@ -213,7 +213,7 @@ class OKBReportController
 
         return JsonResponse::json('', 200, [
                                       'html' => WebResponse::appView(
-                                          'module.okb.report-partials.user-items',
+                                          'modules.okb.report-partials.user-items',
                                           compact('mostActiveUsers')
                                       )->render(),
                                   ]);
@@ -239,7 +239,7 @@ class OKBReportController
 
         return JsonResponse::json('', 200, [
             'html' => WebResponse::appView(
-                'module.okb.report-partials.like-items',
+                'modules.okb.report-partials.like-items',
                 compact('topics')
             )->render(),
         ]);
@@ -265,7 +265,7 @@ class OKBReportController
 
         return JsonResponse::json('', 200, [
             'html' => WebResponse::appView(
-                'module.okb.report-partials.visit-items',
+                'modules.okb.report-partials.visit-items',
                 compact('topics')
             )->render(),
         ]);
@@ -287,7 +287,7 @@ class OKBReportController
 
         return JsonResponse::json('', 200, [
             'html' => WebResponse::appView(
-                'module.okb.report-partials.reply-items',
+                'modules.okb.report-partials.reply-items',
                 compact('topics')
             )->render(),
         ]);

@@ -1,7 +1,7 @@
 <div class="nestable" data-id="{{ $account->code }}">
     <div class="list-row sm grid">
         <div class="content">
-            <div class="scrollable" onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')">
+            <div class="scrollable" @if($community->children->count() > 0) onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"@endif>
                 <div class="list-col lg">
                 <span class="title fw-700">
                     <span class="badge-message after-none ms-2">{{ $account->code }}</span>

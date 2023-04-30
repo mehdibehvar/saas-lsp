@@ -18,7 +18,7 @@ class EventController
             ->paginate($pageSize);
 
         return WebResponse::appView(
-            'module.core.platform.event.list',
+            'modules.core.platform.event.list',
             compact('events')
         );
     }

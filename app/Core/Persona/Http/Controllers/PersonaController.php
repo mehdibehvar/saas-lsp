@@ -25,7 +25,7 @@ class PersonaController
             ->paginate($pageSize);
 
         return WebResponse::appView(
-            'module.core.persona.list',
+            'modules.core.persona.list',
             compact('personas')
         );
     }

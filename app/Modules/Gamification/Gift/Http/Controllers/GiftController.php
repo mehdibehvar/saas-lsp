@@ -29,7 +29,7 @@ class GiftController extends Controller
             ->paginate($paginatePerPage);
 
         return WebResponse::appView(
-            'module.gamification.gift.list',
+            'modules.gamification.gift.list',
             compact('gifts')
         );
     }
@@ -39,7 +39,7 @@ class GiftController extends Controller
         $organizations = $this->getOrganizations();
 
         return WebResponse::appView(
-            'module.gamification.gift.form',
+            'modules.gamification.gift.form',
             compact('organizations')
         );
     }
@@ -52,7 +52,7 @@ class GiftController extends Controller
         $gift = Gift::query()->find($giftId);
         $inputs = $this->getInputs($type);
         $html = WebResponse::appViewRender(
-            'module.gamification.gift.partials._basic-form',
+            'modules.gamification.gift.partials._basic-form',
             compact('gift', 'inputs', 'organizations', 'type')
         );
 

@@ -25,7 +25,7 @@ class OrganizationController extends Controller
             ->paginate($pageSize);
 
         return WebResponse::appView(
-            'module.organization.list',
+            'modules.organization.list',
             compact('organizations')
         );
     }
@@ -44,7 +44,7 @@ class OrganizationController extends Controller
         $users = User::getForSelect();
 
         return WebResponse::appView(
-            'module.organization.form',
+            'modules.organization.form',
             compact('organization', 'organizations', 'users')
         );
     }
@@ -114,7 +114,7 @@ class OrganizationController extends Controller
             ->pluck('entity_type')->toArray();
 
         return WebResponse::appView(
-            'module.organization.resources',
+            'modules.organization.resources',
             compact('organization', 'resources', 'types')
         );
     }

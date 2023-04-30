@@ -32,7 +32,7 @@ class UserQuestionController
     public function edit(UserQuestion $userQuestion)
     {
         return WebResponse::appView(
-            'module.core.user-question.form',
+            'modules.core.user-question.form',
             ['question' => $userQuestion]
         );
     }

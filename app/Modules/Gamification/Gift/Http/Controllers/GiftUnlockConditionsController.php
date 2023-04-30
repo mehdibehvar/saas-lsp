@@ -25,7 +25,7 @@ class GiftUnlockConditionsController
         $events = BusinessEventUtil::getEvents(BusinessEvent::class);
 
         return WebResponse::appView(
-            'module.gamification.gift.unlock-conditions',
+            'modules.gamification.gift.unlock-conditions',
             compact('gift', 'unlockConditions', 'events')
         );
     }
@@ -41,7 +41,7 @@ class GiftUnlockConditionsController
         $columns = $event->payload['columns'] ?? [];
 
         return WebResponse::appView(
-            'module.gamification.gift.edit-unlock-conditions',
+            'modules.gamification.gift.edit-unlock-conditions',
             compact('gift', 'event', 'events', 'conditions', 'columns', 'giftUnlockCondition')
         );
     }
@@ -87,7 +87,7 @@ class GiftUnlockConditionsController
         $conditions = BusinessEventUtil::getConditions($event);
         $columns = $event->payload['columns'] ?? [];
         $html = WebResponse::appViewRender(
-            'module.gamification.gift.partials._unlock-condition-form',
+            'modules.gamification.gift.partials._unlock-condition-form',
             compact('gift', 'event', 'events', 'columns', 'conditions')
         );
 
