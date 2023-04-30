@@ -1,16 +1,16 @@
 <?php
 
-namespace App\Core\EntityCustomType\Http\Filters;
+namespace App\Core\SuperType\Http\Filters;
 
-use App\Core\EntityCustomType\Entities\EntityCustomType;
+use App\Core\SuperType\Entities\SuperType;
 use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
 
-class EntityCustomTypeFilter extends EntityFilter
+class SuperTypeFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = EntityCustomType::query();
+        $this->query = SuperType::query();
     }
 
     public function search($searchKey = null): static
@@ -28,7 +28,7 @@ class EntityCustomTypeFilter extends EntityFilter
     public function type($entity): static
     {
         $this->query->when($entity, function (Builder $query) use ($entity) {
-            $map = config('entityCustomType.model_map', []);
+            $map = config('superType.model_map', []);
             $query->where('entity', '=', $map[$entity]);
         });
 

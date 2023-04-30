@@ -14,14 +14,14 @@ use App\Core\General\Services\Like\Casts\LikesLogCast;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Modules\OKB\Database\factories\OKBTopicFactory;
-use App\Core\EntityCustomType\Entities\EntityCustomType;
+use App\Core\SuperType\Entities\SuperType;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
 
 /**
  * @property-read int $id
  * @property int $creator_id
- * @property string $custom_type_id
+ * @property string $super_type_id
  * @property string $title
  * @property string $content
  * @property string $entity_type
@@ -39,7 +39,7 @@ use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
  * @property OKBReply[]|\Illuminate\Database\Eloquent\Collection $replies
  * @property User $creator
  * @property Model $entity
- * @property EntityCustomType $customType
+ * @property SuperType $customType
  */
 class OKBTopic extends Model implements HasAttachmentContract
 {
@@ -55,9 +55,10 @@ class OKBTopic extends Model implements HasAttachmentContract
         'likes_log' => LikesLogCast::class,
     ];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata
+    {
         return new EntityMetadata('OKB topic', 'تاپیک OKB');
-	}
+    }
 
     public static function newFactory()
     {
@@ -81,7 +82,7 @@ class OKBTopic extends Model implements HasAttachmentContract
 
     public function customType(): BelongsTo
     {
-        return $this->belongsTo(EntityCustomType::class, 'custom_type_id');
+        return $this->belongsTo(SuperType::class, 'super_type_id');
     }
 
     public function entity(): MorphTo

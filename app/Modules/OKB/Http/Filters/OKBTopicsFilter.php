@@ -43,7 +43,7 @@ class OKBTopicsFilter extends EntityFilter
         $this->query->when($type, function (Builder $query) use ($type) {
             $type = $this->types->where('name_en', '=', $type)->first();
 
-            return $query->where('custom_type_id', '=', $type->id);
+            return $query->where('super_type_id', '=', $type->id);
         });
 
         return $this;

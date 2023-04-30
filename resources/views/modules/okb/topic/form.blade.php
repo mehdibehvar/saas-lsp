@@ -35,7 +35,7 @@
                             <div class="col-lg-6 col-12">
                                 <div class="input-group">
                                     <label>نوع</label>
-                                    <select name="custom_type" id="custom_type">
+                                    <select name="super_type" id="super_type">
                                         <option value="">انتخاب کنید ...</option>
                                         @foreach($customTypes as $type)
                                             <option value="{{ $type->id }}">{{ $type->name_fa }}</option>

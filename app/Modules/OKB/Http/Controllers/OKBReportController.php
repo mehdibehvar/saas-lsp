@@ -2,7 +2,7 @@
 
 namespace App\Modules\OKB\Http\Controllers;
 
-use App\Core\EntityCustomType\Entities\EntityCustomType;
+use App\Core\SuperType\Entities\SuperType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use Carbon\Carbon;
@@ -16,7 +16,7 @@ class OKBReportController
 {
     public function screen(Request $request)
     {
-        $customTypes = EntityCustomType::query()
+        $customTypes = SuperType::query()
             ->where('entity', '=', OKBTopic::class)
             ->get();
         $topics = OKBTopic::query()
@@ -32,7 +32,7 @@ class OKBReportController
         return WebResponse::appView(
             'module.okb.reports',
             compact('topics', 'customTypes',
-                    'chart', 'stats', 'range', 'mostActiveUsers')
+                'chart', 'stats', 'range', 'mostActiveUsers')
         );
     }
 
@@ -63,7 +63,7 @@ class OKBReportController
 
     private function statCustom(Collection $topics, Collection $customTypes, $range): array
     {
-        if (! $range || ! isset($range['start']) || ! isset($range['end'])) {
+        if (!$range || !isset($range['start']) || !isset($range['end'])) {
             return [];
         }
 
@@ -151,7 +151,7 @@ class OKBReportController
     {
         $data = [];
         foreach ($customTypes as $type) {
-            $data[$type->name_fa] = $topics->where('custom_type_id', '=', $type->id)->count();
+            $data[$type->name_fa] = $topics->where('super_type_id', '=', $type->id)->count();
         }
 
         return $data;
@@ -159,7 +159,7 @@ class OKBReportController
 
     private function generateRandomRgbaColor(): string
     {
-        return 'rgba('.rand(0, 255).','.rand(0, 255).','.rand(0, 255).',1)';
+        return 'rgba(' . rand(0, 255) . ',' . rand(0, 255) . ',' . rand(0, 255) . ',1)';
     }
 
     private function getMostActiveUsers($topics): Collection
@@ -172,12 +172,12 @@ class OKBReportController
         $mostActiveUsers = collect();
         foreach ($users as $user) {
             $mostActiveUsers->push([
-                                       'id' => $user['id'],
-                                       'real_name' => $user['real_name'],
-                                       'display_name' => $user['display_name'],
-                                       'email' => $user['email'],
-                                       'topics' => $topics->where('creator_id', '=', $user['id']),
-                                   ]);
+                'id' => $user['id'],
+                'real_name' => $user['real_name'],
+                'display_name' => $user['display_name'],
+                'email' => $user['email'],
+                'topics' => $topics->where('creator_id', '=', $user['id']),
+            ]);
         }
 
         return $mostActiveUsers;
@@ -212,11 +212,11 @@ class OKBReportController
         $mostActiveUsers = $this->getMostActiveUsers($topics);
 
         return JsonResponse::json('', 200, [
-                                      'html' => WebResponse::appView(
-                                          'module.okb.report-partials.user-items',
-                                          compact('mostActiveUsers')
-                                      )->render(),
-                                  ]);
+            'html' => WebResponse::appView(
+                'module.okb.report-partials.user-items',
+                compact('mostActiveUsers')
+            )->render(),
+        ]);
     }
 
     public function filterMostLikedTopics(Request $request)
@@ -225,7 +225,7 @@ class OKBReportController
         $end = $request->get('end');
         $topics = OKBTopic::query()
             ->when(($type = $request->get('type')), function (Builder $query) use ($type) {
-                $query->where('custom_type_id', '=', $type);
+                $query->where('super_type_id', '=', $type);
             })
             ->when($start, function (Builder $query) use ($start) {
                 $query->where('created_at', '>=', $start);
@@ -251,7 +251,7 @@ class OKBReportController
         $end = $request->get('end');
         $topics = OKBTopic::query()
             ->when(($type = $request->get('type')), function (Builder $query) use ($type) {
-                $query->where('custom_type_id', '=', $type);
+                $query->where('super_type_id', '=', $type);
             })
             ->when($start, function (Builder $query) use ($start) {
                 $query->where('created_at', '>=', $start);
