@@ -1,11 +1,10 @@
 <div class="nestable">
     <div class="list-row sm grid">
-        <div class="content">
-            <div class="scrollable"
-                 @if($lesson->sections->count() > 0)onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"@endif>
+        <div class="content" @if($lesson->sections->count() > 0)onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"@endif>
+            <div class="scrollable">
                 <div class="list-col lg d-flex">
                     <div class="title">
-                        <span class="badge-message after-none ms-2">{{ $lesson->order }}</span>
+                        <span class="badge-message bg-success after-none ms-2">{{ $lesson->order }}</span>
                         <span>
                             <div class="md">
                                 <span>درس: </span>
@@ -16,15 +15,15 @@
                     </div>
                 </div>
                 <i class="separator"></i>
-                <div class="list-col md fs-14 {{ $lesson->is_active ? 'text-success' : 'text-danger' }}">
-                    {{ $lesson->is_active ? 'فعال' : 'غیرفعال' }}
-                </div>
             </div>
-            @if($lesson->sections->count() > 0)
-                <button class="row-icon btn-circle sm si-arrow-bottom-circle"
-                        onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"></button>
-            @endif
+            <div class="list-col sm fs-14 {{ $lesson->is_active ? 'text-success' : 'text-danger' }}">
+                {{ $lesson->is_active ? 'فعال' : 'غیرفعال' }}
+            </div>
             <div class="d-flex align-items-center">
+                @if($lesson->sections->count() > 0)
+                    <button class="row-icon btn-circle sm si-arrow-bottom-circle"
+                            onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"></button>
+                @endif
                 <span class="row-icon btn-circle sm si-plus-circle" data-jsc="footer.create"></span>
                 <a class="row-icon btn-circle sm si-edit-3" href="{{ route('hlms.lesson.edit', $lesson->id) }}"></a>
                 <span class="row-icon btn-circle sm si-info" data-jsc="footer.info"></span>

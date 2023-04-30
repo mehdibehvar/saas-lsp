@@ -12,6 +12,9 @@ class HlmsDatabaseSeeder extends Seeder
     {
         $this->call([
                         CourseSeeder::class,
+                        ModuleSeeder::class,
+                        LessonSeeder::class,
+                        SectionSeeder::class,
                     ]);
     }
 }

@@ -1,7 +1,7 @@
 <div class="nestable">
     <div class="list-row sm grid">
-        <div class="content">
-            <div class="scrollable" @if($module->lessons->count() > 0)onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"@endif>
+        <div class="content" @if($module->lessons->count() > 0)onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"@endif>
+            <div class="scrollable">
                 <div class="list-col lg d-flex">
                     <div class="title fw-700">
                         <span class="badge-message after-none ms-2">{{ $module->order }}</span>
@@ -14,15 +14,15 @@
                     </div>
                 </div>
                 <i class="separator"></i>
-                <div class="list-col md fs-14 fw-700 {{ $module->is_active ? 'text-success' : 'text-danger' }}">
-                    {{ $module->is_active ? 'فعال' : 'غیرفعال' }}
-                </div>
             </div>
-            @if($module->lessons->count() > 0)
-                <button class="row-icon btn-circle sm si-arrow-bottom-circle"
-                        onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"></button>
-            @endif
+            <div class="list-col sm fs-14 fw-700 {{ $module->is_active ? 'text-success' : 'text-danger' }}">
+                {{ $module->is_active ? 'فعال' : 'غیرفعال' }}
+            </div>
             <div class="d-flex align-items-center">
+                @if($module->lessons->count() > 0)
+                    <button class="row-icon btn-circle sm si-arrow-bottom-circle"
+                            onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"></button>
+                @endif
                 <span class="row-icon btn-circle sm si-plus-circle" data-jsc="footer.create"></span>
                 <a class="row-icon btn-circle sm si-edit-3" href="{{ route('hlms.module.edit', $module->id) }}"></a>
                 <span class="row-icon btn-circle sm si-info" data-jsc="footer.info"></span>

@@ -34,6 +34,7 @@ return new class extends Migration
             $table->string('name_en', 256);
             $table->text('content')->nullable();
             $table->json('video')->nullable()->comment('url,duration');
+            $table->integer('order');
             $table->boolean('is_active')->default(false);
 
             $table->softDeletes();

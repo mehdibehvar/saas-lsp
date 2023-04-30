@@ -16,10 +16,10 @@ class ModuleController
     {
         $modules = (new ModuleFilter)
             ->search($request->get('s'))
-            ->orderBy('created_at', 'DESC')
+            ->orderBy('order')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
-        return WebResponse::appView(
+        return WebResponse::view(
             'modules.hlms.module.list',
             compact('modules')
         );
@@ -27,12 +27,12 @@ class ModuleController
 
     public function add()
     {
-        return WebResponse::appView('modules.hlms.module.form');
+        return WebResponse::view('modules.hlms.module.form');
     }
 
     public function edit(Module $module)
     {
-        return WebResponse::appView(
+        return WebResponse::view(
             'modules.hlms.module.form',
             compact('module')
         );

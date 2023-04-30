@@ -19,7 +19,7 @@ class LessonController
             ->orderBy('created_at', 'DESC')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
-        return WebResponse::appView(
+        return WebResponse::view(
             'modules.hlms.lesson.list',
             compact('lessons')
         );
@@ -27,12 +27,12 @@ class LessonController
 
     public function add()
     {
-        return WebResponse::appView('modules.hlms.lesson.form');
+        return WebResponse::view('modules.hlms.lesson.form');
     }
 
     public function edit(Lesson $lesson)
     {
-        return WebResponse::appView(
+        return WebResponse::view(
             'modules.hlms.lesson.form',
             compact('lesson')
         );

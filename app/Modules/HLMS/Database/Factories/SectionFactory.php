@@ -17,11 +17,12 @@ class SectionFactory extends Factory
             'created_by' => 0,
             'lesson_id' => 0,
             'exam_id' => null,
-            'name_en' => $this->faker->realText(rand(50, 75)),
-            'name_fa' => $fakerFa->realText(rand(50, 75)),
-            'content' => $fakerFa->realText(rand(150, 250)),
+            'order' => rand(1,5),
+            'name_en' => $this->faker->realText(rand(20, 40)),
+            'name_fa' => $fakerFa->realText(rand(35, 50)),
+            'content' => $fakerFa->realText(rand(500, 750)),
             'video' => null,
-            'is_active' => rand(0,1),
+            'is_active' => 1,
         ];
     }
 }

@@ -51,7 +51,8 @@ class Lesson extends Model
 
     public function sections(): HasMany
     {
-        return $this->hasMany(Section::class, 'lesson_id');
+        return $this->hasMany(Section::class, 'lesson_id')
+            ->orderBy('order');
     }
 
     public function creator(): BelongsTo

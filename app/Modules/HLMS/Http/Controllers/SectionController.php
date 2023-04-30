@@ -20,7 +20,7 @@ class SectionController
             ->orderBy('created_at', 'DESC')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
-        return WebResponse::appView(
+        return WebResponse::view(
             'section.hlms.section.list',
             compact('sections')
         );
@@ -28,12 +28,12 @@ class SectionController
 
     public function add()
     {
-        return WebResponse::appView('section.hlms.section.form');
+        return WebResponse::view('section.hlms.section.form');
     }
 
     public function edit(Module $section)
     {
-        return WebResponse::appView(
+        return WebResponse::view(
             'section.hlms.section.form',
             compact('section')
         );

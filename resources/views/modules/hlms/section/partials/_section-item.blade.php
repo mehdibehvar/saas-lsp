@@ -4,7 +4,7 @@
             <div class="scrollable">
                 <div class="list-col lg d-flex">
                     <div class="title">
-                        <span class="badge-message after-none ms-2">{{ $section->order }}</span>
+                        <span class="badge-message bg-warning after-none ms-2">{{ $section->order }}</span>
                         <span>
                             <div class="md">
                                 <span>محتوا: </span>
@@ -15,11 +15,13 @@
                     </div>
                 </div>
                 <i class="separator"></i>
-                <div class="list-col md fs-14 {{ $section->is_active ? 'text-success' : 'text-danger' }}">
-                    {{ $section->is_active ? 'فعال' : 'غیرفعال' }}
-                </div>
+            </div>
+            <div class="list-col sm fs-14 {{ $section->is_active ? 'text-success' : 'text-danger' }}">
+                {{ $section->is_active ? 'فعال' : 'غیرفعال' }}
             </div>
             <div class="d-flex align-items-center">
+                <span class="row-icon btn-circle sm si-plus-circle op-0"></span>
+                <span class="row-icon btn-circle sm si-plus-circle op-0"></span>
                 <a class="row-icon btn-circle sm si-edit-3" href="{{ route('hlms.section.edit', $section->id) }}"></a>
                 <span class="row-icon btn-circle sm si-info" data-jsc="footer.info"></span>
                 <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"

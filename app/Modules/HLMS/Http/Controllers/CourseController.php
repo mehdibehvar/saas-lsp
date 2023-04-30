@@ -20,7 +20,7 @@ class CourseController
             ->orderBy('created_at', 'DESC')
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
-        return WebResponse::appView(
+        return WebResponse::view(
             'modules.hlms.course.list',
             compact('courses')
         );
@@ -28,9 +28,9 @@ class CourseController
 
     public function screen(Course $course)
     {
-        $course->load(['modules']);
+        $course->load(['modules', 'modules.lessons', 'modules.lessons.sections']);
 
-        return WebResponse::appView(
+        return WebResponse::view(
             'modules.hlms.course.screen',
             compact('course')
         );

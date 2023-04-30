@@ -5,21 +5,21 @@
     <input type="hidden" name="backurl" value="{{ route('hlms.course.screen', $course->id) }}">
     <input type="hidden" name="course_id" value="{{ $course->id }}">
 
-    <div class="col-lg-4 col-12">
+    <div class="col-lg-2 col-12">
         <div class="input-group">
-            <label>ترتیب</label>
+            <label style="min-width: auto;">ترتیب</label>
             <input type="number" name="order" value="{{ $module->order ?? '' }}">
         </div>
     </div>
 
-    <div class="col-lg-4 col-12">
+    <div class="col-lg-5 col-12">
         <div class="input-group">
             <label>نام فارسی</label>
             <input type="text" name="name_fa" value="{{ $module->name_fa ?? '' }}">
         </div>
     </div>
 
-    <div class="col-lg-4 col-12">
+    <div class="col-lg-5 col-12">
         <div class="input-group">
             <input type="text" class="ltr" name="name_en" value="{{ $module->name_en ?? '' }}">
             <label class="ltr">نام انگلیسی</label>

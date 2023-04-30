@@ -17,9 +17,9 @@ class CourseFactory extends Factory
         return [
             'created_by' => 0,
             'slug' => $this->faker->unique()->slug,
-            'name_en' => $this->faker->realText(rand(50, 75)),
-            'name_fa' => $fakerFa->realText(rand(50, 75)),
-            'description' => $fakerFa->realText(rand(50, 150)),
+            'name_en' => $this->faker->realText(rand(20, 40)),
+            'name_fa' => $fakerFa->realText(rand(35, 50)),
+            'description' => $fakerFa->realText(rand(150, 250)),
             'teachers' => [1,2,3],
             'price' => $this->faker->numberBetween(100000, 99999999),
             'status' => $this->faker->randomElement(array_column(CourseStatus::cases(), 'value')),
