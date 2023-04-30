@@ -25,7 +25,7 @@ class SurveyAnswersheetController extends Controller
             ->with(['user', 'survey'])
             ->latest()
             ->paginate();
-        return WebResponse::appView('modules.survey.answers.list', get_defined_vars());
+        return WebResponse::view('modules.survey.answers.list', get_defined_vars());
     }
 
 
@@ -56,7 +56,7 @@ class SurveyAnswersheetController extends Controller
     {
         $answersheet = SurveyAnswersheet::findOrFail($id);
         $answersheet->load(['user', 'survey.items']);
-        return WebResponse::appView('modules.survey.answers.answer-sheet', get_defined_vars());
+        return WebResponse::view('modules.survey.answers.answer-sheet', get_defined_vars());
     }
 
 

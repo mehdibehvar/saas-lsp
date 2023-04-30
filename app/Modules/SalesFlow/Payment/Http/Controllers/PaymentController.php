@@ -32,7 +32,7 @@ class PaymentController
             ->orderBy('created_at', 'desc')
             ->paginate($pageSize);
 
-        return WebResponse::appView('modules.salesflow.payment.list', compact('payments'));
+        return WebResponse::view('modules.salesflow.payment.list', compact('payments'));
     }
 
     public function payRequest(Cart $cart, Request $request)
