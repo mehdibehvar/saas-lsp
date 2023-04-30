@@ -20,7 +20,6 @@
             <button type="submit" class="btn-primary px-5">اکسپورت ماژول ها</button>
         </div>
     </div>
-    <div class="ajax-response mt-4"></div>
 </form>
 <div class="line-separator text-primary">ایمپورت ماژول</div>
 <form class="ajax-form" method="post" action="{{ route('platform.module.import') }}"
@@ -57,7 +56,6 @@
             <button type="submit" class="btn-success px-5">ایپمورت ماژول ها</button>
         </div>
     </div>
-    <div class="ajax-response mt-4"></div>
 </form>
 <div class="line-separator text-primary">حذف ماژول</div>
 <form class="ajax-form" method="post" action="{{ route('platform.module.flush') }}">
@@ -101,5 +99,4 @@
             <span>پاک شدن تمام ماژول ها و واکشی مجدید ماژول های جدید</span>
         </div>
     </div>
-    <div class="ajax-response mt-4"></div>
 </form>

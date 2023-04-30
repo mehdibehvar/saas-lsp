@@ -28,6 +28,8 @@ class CourseController
 
     public function screen(Course $course)
     {
+        $course->load(['modules']);
+
         return WebResponse::appView(
             'modules.hlms.course.screen',
             compact('course')

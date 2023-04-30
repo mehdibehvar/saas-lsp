@@ -4,6 +4,7 @@ namespace App\Modules\HLMS\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Entities\Module;
 use App\Modules\HLMS\Http\Filters\ModuleFilter;
 use App\Modules\HLMS\Validators\ModuleValidator;
@@ -19,20 +20,20 @@ class ModuleController
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
         return WebResponse::appView(
-            'module.hlms.module.list',
+            'modules.hlms.module.list',
             compact('modules')
         );
     }
 
     public function add()
     {
-        return WebResponse::appView('module.hlms.module.form');
+        return WebResponse::appView('modules.hlms.module.form');
     }
 
     public function edit(Module $module)
     {
         return WebResponse::appView(
-            'module.hlms.module.form',
+            'modules.hlms.module.form',
             compact('module')
         );
     }
@@ -45,12 +46,13 @@ class ModuleController
                                      'description', 'order', 'is_active',
                                  ]);
 
+        $module->created_by = UserService::userId();
         $module->course_id = $data['course_id'];
         $module->name_en = $data['name_en'];
         $module->name_fa = $data['name_fa'];
         $module->description = $data['description'] ?? null;
-        $module->order = $data['order'];
-        $module->is_active = $data['is_active'];
+        $module->order = $data['order'] ?? 1;
+        $module->is_active = isset($data['is_active']);
         $module->save();
 
         return JsonResponse::success('ماژول مورد نظر با موفقیت ذخیره شد.');

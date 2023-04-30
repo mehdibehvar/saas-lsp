@@ -3,8 +3,8 @@
 namespace App\Modules\HLMS\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
-use App\Core\General\Utilities\Module;
 use App\Core\User\Entities\User;
+use App\Modules\HLMS\Entities\Module;
 
 // TODO: develop ModulePolicies.
 class ModulePolicies

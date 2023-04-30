@@ -98,7 +98,6 @@
                         <div class="col-lg-3 mt-4 me-auto">
                             <button @click.prevent="save()" class="btn-primary w-100">ذخیره و ارسال</button>
                         </div>
-                        <div class="ajax-response mt-4"></div>
                     </form>
                 </div>
             </div>

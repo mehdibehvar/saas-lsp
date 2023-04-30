@@ -1,0 +1,33 @@
+<div class="nestable">
+    <div class="list-row sm grid">
+        <div class="content">
+            <div class="scrollable">
+                <div class="list-col lg d-flex">
+                    <div class="title">
+                        <span class="badge-message after-none ms-2">{{ $section->order }}</span>
+                        <span>
+                            <div class="md">
+                                <span>محتوا: </span>
+                                {{ $section->name_fa }}
+                            </div>
+                            <small class="subtitle">{{ $section->name_en }}</small>
+                        </span>
+                    </div>
+                </div>
+                <i class="separator"></i>
+                <div class="list-col md fs-14 {{ $section->is_active ? 'text-success' : 'text-danger' }}">
+                    {{ $section->is_active ? 'فعال' : 'غیرفعال' }}
+                </div>
+            </div>
+            <div class="d-flex align-items-center">
+                <a class="row-icon btn-circle sm si-edit-3" href="{{ route('hlms.section.edit', $section->id) }}"></a>
+                <span class="row-icon btn-circle sm si-info" data-jsc="footer.info"></span>
+                <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
+                   data-modal='{"action":"{{ route('hlms.section.delete', $section->id) }}","header":"حذف ماژول","message":"آیا قصد دارید این ماژول را حذف کنید؟","btn":"حذف"}'></a>
+            </div>
+        </div>
+        <div class="footer info" style="display: none;">
+            <div class="mt-3">{!! $section->description !!}</div>
+        </div>
+    </div>
+</div>

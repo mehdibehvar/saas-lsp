@@ -85,7 +85,6 @@
                             <button type="submit" class="btn-primary px-5">بروزرسانی</button>
                         </div>
                     </div>
-                    <div class="ajax-response mt-4"></div>
                 </form>
             </div>
         </section>

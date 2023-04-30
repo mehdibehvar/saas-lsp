@@ -4,6 +4,7 @@ namespace App\Modules\HLMS\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Entities\Module;
 use App\Modules\HLMS\Entities\Section;
 use App\Modules\HLMS\Http\Filters\SectionFilter;
@@ -46,12 +47,13 @@ class SectionController
                                      'name_fa', 'content', 'is_active',
                                  ]);
 
+        $section->created_by = UserService::userId();
         $section->lesson_id = $data['lesson_id'];
         $section->exam_id = $data['exam_id'] ?? null;
         $section->name_en = $data['name_en'];
         $section->name_fa = $data['name_fa'];
         $section->content = $data['content'] ?? null;
-        $section->is_active = $data['is_active'];
+        $section->is_active = isset($data['is_active']);
         $section->save();
 
         return JsonResponse::success('سکشن مورد نظر با موفقیت ذخیره شد.');
