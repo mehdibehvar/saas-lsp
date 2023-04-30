@@ -24,8 +24,8 @@ class OrganizationController extends Controller
             ->parent($request->get('parent'))
             ->paginate($pageSize);
 
-        return WebResponse::appView(
-            'module.organization.list',
+        return WebResponse::view(
+            'modules.organization.list',
             compact('organizations')
         );
     }
@@ -35,7 +35,7 @@ class OrganizationController extends Controller
         $organizations = $this->getOrganizations();
         $users = User::getForSelect();
 
-        return WebResponse::appView('modules.organization.form', compact('organizations', 'users'));
+        return WebResponse::view('modules.organization.form', compact('organizations', 'users'));
     }
 
     public function edit(Organization $organization)
@@ -43,8 +43,8 @@ class OrganizationController extends Controller
         $organizations = $this->getOrganizations();
         $users = User::getForSelect();
 
-        return WebResponse::appView(
-            'module.organization.form',
+        return WebResponse::view(
+            'modules.organization.form',
             compact('organization', 'organizations', 'users')
         );
     }
@@ -113,8 +113,8 @@ class OrganizationController extends Controller
             ->groupBy('entity_type')
             ->pluck('entity_type')->toArray();
 
-        return WebResponse::appView(
-            'module.organization.resources',
+        return WebResponse::view(
+            'modules.organization.resources',
             compact('organization', 'resources', 'types')
         );
     }
