@@ -35,6 +35,7 @@ return [
 
         ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms.product.list'), 'sub_module' => 'product', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-share-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category', 'module' => 'lms'])],
+        ["icon" => "si-layers-r", "title" => "سوپر تایپ ها", "url" => route('core.superTypes.list', ['et' => 'lms'])],
         ["icon" => "si-layers-r", "title" => "مسیر شغلی", "url" => route('lms.career-path.list'), 'sub_module' => 'product', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-users-r", "title" => "دانشجویان", "url" => route('lms.enrollment.list'), 'sub_module' => 'assessment'],
         ["icon" => "", "title" => "تمرینات", "url" => route('lms.kata.list'), 'sub_module' => 'assessment'],
@@ -91,7 +92,7 @@ return [
 
         ["icon" => "si-book-open-r", "title" => "پایگاه دانش", "url" => route('okb.topic.list')],
         ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('okb.reports')],
-        ["icon" => "si-layers-r", "title" => "تایپ ها", "url" => route('core.superTypes.list', ['et' => 'OKBTopic'])],
+        ["icon" => "si-layers-r", "title" => "سوپر تایپ ها", "url" => route('core.superTypes.list', ['et' => 'OKBTopic'])],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'OKB'])],
     ],
     "آموزش سازمانی" => [

@@ -31,14 +31,15 @@
                         <div class="row mt-2 mb-3 align-items-center">
                             <div class="col-12 col-lg-6">
                                 <div class="input">
-                                    <input type="text" name="name_en" value="{{ $superType->name_en ?? '' }}">
-                                    <label>نام انگلیسی تایپ</label>
+                                    <input type="text" name="name_fa" value="{{ $superType->name_fa ?? '' }}">
+                                    <label>نام فارسی تایپ</label>
                                 </div>
                             </div>
                             <div class="col-12 col-lg-6">
                                 <div class="input">
-                                    <input type="text" name="name_fa" value="{{ $superType->name_fa ?? '' }}">
-                                    <label>نام فارسی تایپ</label>
+                                    <input class="ltr" type="text" name="name_en"
+                                           value="{{ $superType->name_en ?? '' }}">
+                                    <label>نام انگلیسی تایپ</label>
                                 </div>
                             </div>
                             <div class="col-12 col-lg-6">
