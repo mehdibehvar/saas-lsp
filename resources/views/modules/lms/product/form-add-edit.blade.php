@@ -140,14 +140,24 @@
 
                                 <div class="col-lg-5 mt-4">
                                     <div class="input-group">
-                                        <label>دسته بندی</label>
-                                        <select id="ms-categories" name="category_id"></select>
+                                        <label for="ms-categories">دسته بندی</label>
+                                        <select id="ms-categories" name="category_id">
+                                            @foreach($categories as $category)
+                                                <option
+                                                    value="{{ $category->id }}"> {{ $category->name_fa }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="col-lg-7 mt-4">
                                     <div class="input-group">
-                                        <label>تگ ها</label>
-                                        <select id="ms-tags" name="tags"></select>
+                                        <label for="ms-tags">تگ ها</label>
+                                        <select id="ms-tags" name="tags">
+                                            @foreach($tags as $tag)
+                                                <option
+                                                    value="{{ $tag->id }}"> {{ $tag->name_fa }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="col-12">
