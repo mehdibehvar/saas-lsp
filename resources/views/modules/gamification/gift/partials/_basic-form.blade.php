@@ -88,7 +88,7 @@
                 <div class="col-sm-8 col-12">
                     <label>
                         <input class="switch" type="checkbox" name="is_active" {{ isset($gift) && $gift->is_active ? 'checked' : '' }}>
-                        وضعیت فعال / غیرفعال باشد
+                        وضعیت فعال باشد
                     </label>
                 </div>
                 <div class="col-12 col-sm-4 col-md-2 me-auto">

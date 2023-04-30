@@ -25,16 +25,14 @@ class LessonController
         );
     }
 
-    public function add()
-    {
-        return WebResponse::view('modules.hlms.lesson.form');
-    }
-
     public function edit(Lesson $lesson)
     {
+        $course = $lesson->module->course;
+        $module = $lesson->module;
+
         return WebResponse::view(
-            'modules.hlms.lesson.form',
-            compact('lesson')
+            'modules.hlms.lesson.edit',
+            compact('lesson', 'course', 'module')
         );
     }
 

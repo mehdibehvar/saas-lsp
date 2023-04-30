@@ -41,10 +41,6 @@ Route::prefix('hlms/module')
             ->can('viewAny', Module::class)
             ->name('list');
 
-        Route::get('add', [ModuleController::class, 'add'])
-            ->can('create', Module::class)
-            ->name('add');
-
         Route::post('add', [ModuleController::class, 'createOrUpdate'])
             ->can('create', Module::class)
             ->name('store');
@@ -69,10 +65,6 @@ Route::prefix('hlms/lesson')
             ->can('viewAny', Lesson::class)
             ->name('list');
 
-        Route::get('add', [LessonController::class, 'add'])
-            ->can('create', Lesson::class)
-            ->name('add');
-
         Route::post('add', [LessonController::class, 'createOrUpdate'])
             ->can('create', Lesson::class)
             ->name('store');
@@ -96,10 +88,6 @@ Route::prefix('hlms/section')
         Route::get('list', [SectionController::class, 'list'])
             ->can('viewAny', Section::class)
             ->name('list');
-
-        Route::get('add', [SectionController::class, 'add'])
-            ->can('create', Section::class)
-            ->name('add');
 
         Route::post('add', [SectionController::class, 'createOrUpdate'])
             ->can('create', Section::class)

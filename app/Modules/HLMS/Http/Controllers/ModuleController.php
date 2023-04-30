@@ -25,16 +25,13 @@ class ModuleController
         );
     }
 
-    public function add()
-    {
-        return WebResponse::view('modules.hlms.module.form');
-    }
-
     public function edit(Module $module)
     {
+        $course = $module->course;
+
         return WebResponse::view(
-            'modules.hlms.module.form',
-            compact('module')
+            'modules.hlms.module.edit',
+            compact('module', 'course')
         );
     }
 

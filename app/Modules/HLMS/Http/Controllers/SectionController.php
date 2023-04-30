@@ -26,16 +26,15 @@ class SectionController
         );
     }
 
-    public function add()
+    public function edit(Section $section)
     {
-        return WebResponse::view('section.hlms.section.form');
-    }
+        $lesson = $section->lesson;
+        $module = $section->lesson->module;
+        $course = $section->lesson->module->course;
 
-    public function edit(Module $section)
-    {
         return WebResponse::view(
-            'section.hlms.section.form',
-            compact('section')
+            'modules.hlms.section.edit',
+            compact('section', 'lesson', 'module', 'course')
         );
     }
 

@@ -11,9 +11,9 @@ enum CourseStatus: string
     public function toPersian()
     {
         return match ($this) {
-            self::Draft => 'پیش نویس',
+            self::Draft => 'درحال آماده سازی',
             self::Active => 'منتشر شده',
-            self::Archive => 'آرشیو',
+            self::Archive => 'آرشیو شده',
         };
     }
 
