@@ -24,7 +24,7 @@
                             </a>
                             <a @if(request()->get('status') == 'mine') class="current"
                                @endif  href="{{ request()->fullUrlWithQuery(['status' => 'mine']) }}">
-                                مال من
+                                نظرات من
                                 <span>({{ $currentUserCommentCounts ?? '0' }})</span>
                             </a>
                             <a @if(request()->get('status') == 'pending') class="current"
