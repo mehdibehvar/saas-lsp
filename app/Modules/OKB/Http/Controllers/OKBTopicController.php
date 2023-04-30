@@ -2,7 +2,7 @@
 
 namespace App\Modules\OKB\Http\Controllers;
 
-use App\Core\EntityCustomType\Entities\EntityCustomType;
+use App\Core\SuperType\Entities\SuperType;
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\Like\StoreLike;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -18,7 +18,7 @@ class OKBTopicController
     public function list(Request $request)
     {
         $user = UserService::user();
-        $customTypes = EntityCustomType::query()
+        $customTypes = SuperType::query()
             ->where('entity', '=', OKBTopic::class)
             ->get();
         $topics = (new OKBTopicsFilter($customTypes))
@@ -54,7 +54,7 @@ class OKBTopicController
 
     public function add()
     {
-        $customTypes = EntityCustomType::query()
+        $customTypes = SuperType::query()
             ->where('entity', '=', OKBTopic::class)
             ->get();
 
@@ -66,22 +66,22 @@ class OKBTopicController
         $topicValidator = OKBTopicValidator::validateOrFail($request->all());
         $user = UserService::user();
         $data = $topicValidator->only([
-                                          'entity_type', 'entity_id', 'title',
-                                          'content', 'is_public', 'section',
-                                          'custom_type'
-                                      ]);
+            'entity_type', 'entity_id', 'title',
+            'content', 'is_public', 'section',
+            'super_type'
+        ]);
 
-        if (! $topic->exists) {
+        if (!$topic->exists) {
             $topic->creator()->associate($user);
         }
 
-        if (! $topic->exists && isset($data['entity_type'])) {
-            $modelData = config('support.model_map.'.$data['entity_type']);
+        if (!$topic->exists && isset($data['entity_type'])) {
+            $modelData = config('support.model_map.' . $data['entity_type']);
             $entity = $modelData['model']::query()->find($data['entity_id']);
             $topic->entity()->associate($entity);
         }
 
-        $topic->custom_type_id = $data['custom_type'] ?? $topic->custom_type_id;
+        $topic->super_type_id = $data['super_type'] ?? $topic->super_type_id;
         $topic->title = $data['title'];
         $topic->content = $data['content'];
         $topic->is_public = $data['is_public'] ?? 0;

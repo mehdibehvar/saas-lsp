@@ -8,7 +8,7 @@ return new class extends Migration {
 
     public function up()
     {
-        Schema::create('entity_custom_types', function (Blueprint $table) {
+        Schema::create('super_types', function (Blueprint $table) {
             $table->id();
 
             $table->unsignedBigInteger('creator_id');
@@ -29,6 +29,6 @@ return new class extends Migration {
 
     public function down()
     {
-        Schema::dropIfExists('entity_custom_types');
+        Schema::dropIfExists('super_types');
     }
 };

@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Core\EntityCustomType\Policies;
+namespace App\Core\SuperType\Policies;
 
-use App\Core\EntityCustomType\Entities\EntityCustomType;
+use App\Core\SuperType\Entities\SuperType;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
 
-// TODO: develop EntityCustomTypePolicy.
-class EntityCustomTypePolicy
+// TODO: develop SuperTypePolicy.
+class SuperTypePolicy
 {
     // AccessResponse::deny('message', 'routeName');
     public function viewAny(User $user)
@@ -20,12 +20,12 @@ class EntityCustomTypePolicy
         return AccessResponse::allow();
     }
 
-    public function update(User $user, EntityCustomType $entityCustomType)
+    public function update(User $user, SuperType $superType)
     {
         return AccessResponse::allow();
     }
 
-    public function delete(User $user, EntityCustomType $entityCustomType)
+    public function delete(User $user, SuperType $superType)
     {
         return AccessResponse::allow();
     }
