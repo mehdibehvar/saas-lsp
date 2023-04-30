@@ -33,7 +33,7 @@ class WorkflowLinkController extends Controller
         $owners = User::findByRole('crm_manager', 'crm_member', 'call_center');
         $saleWorkflow = Workflow::find(1);
 
-        return WebResponse::appView('front.pages.forms.links', compact('products', 'referrers', 'owners', 'user', 'saleWorkflow'));
+        return WebResponse::view('front.pages.forms.links', compact('products', 'referrers', 'owners', 'user', 'saleWorkflow'));
     }
 
     public function form(Request $request)
@@ -51,7 +51,7 @@ class WorkflowLinkController extends Controller
         } catch (\Exception $e) {
             $referer = null;
         }
-        return WebResponse::appView('front.pages.forms.workflow', compact('product', 'expertProducts', 'user', 'ownerIds', 'workflow', 'owner', 'referer'));
+        return WebResponse::view('front.pages.forms.workflow', compact('product', 'expertProducts', 'user', 'ownerIds', 'workflow', 'owner', 'referer'));
     }
 
     public function store(StoreRequest $request)

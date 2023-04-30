@@ -20,17 +20,17 @@ class SuperTypeController
             ->type($request->get('et'))
             ->paginate($pageSize);
 
-        return WebResponse::appView('modules.core.super-type.list', compact('types'));
+        return WebResponse::view('modules.core.super-type.list', compact('types'));
     }
 
     public function add()
     {
-        return WebResponse::appView('modules.core.super-type.form');
+        return WebResponse::view('modules.core.super-type.form');
     }
 
     public function edit(SuperType $superType)
     {
-        return WebResponse::appView('modules.core.super-type.form', compact('superType'));
+        return WebResponse::view('modules.core.super-type.form', compact('superType'));
     }
 
     public function createOrUpdate(Request $request, SuperType $superType)

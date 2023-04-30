@@ -5,10 +5,9 @@ namespace App\Providers;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-//use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
+use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
 use App\Core\General\Services\Authentication\CustomRequestValidation;
 use App\Core\Platform\Entities\Platform;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
@@ -23,9 +22,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-//        if ($this->app->environment('local')) {
-//            $this->app->register(IdeHelperServiceProvider::class);
-//        }
+        if ($this->app->environment('local')) {
+            $this->app->register(IdeHelperServiceProvider::class);
+        }
     }
 
     /**

@@ -14,7 +14,15 @@
                 </div>
             </div>
             <div class="content">
-                @relativeInclude('partials.nestable')
+                <div class="padding-x">
+                    @if($accounts->count() > 0)
+                        @foreach($accounts as $account)
+                            @relativeInclude('partials._account-item', ['account' => $account])
+                        @endforeach
+                    @else
+                        آیتمی یافت نشد!
+                    @endif
+                </div>
                 <div class="mt-4 d-flex padding">
                     <div class="me-auto d-flex align-items-center">
                         <form action="{{ route('accounting.account.export') }}" class="ms-2" method="post">

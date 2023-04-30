@@ -35,6 +35,6 @@ class ChapterController extends Controller
             return JsonResponse::forbidden($exception->getMessage());
         }
 
-        return WebResponse::appView('app.product.screen.chapter.index', compact('items', 'chapter', 'currentItem', 'user'));
+        return WebResponse::view('app.product.screen.chapter.index', compact('items', 'chapter', 'currentItem', 'user'));
     }
 }
