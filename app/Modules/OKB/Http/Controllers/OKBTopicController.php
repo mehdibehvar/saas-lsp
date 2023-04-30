@@ -117,7 +117,7 @@ class OKBTopicController
         $user = UserService::user();
         StoreLike::store($user, $topic);
         $html = WebResponse::view(
-            'AppComponent::like',
+            'Component::like',
             ['entity' => $topic, 'route' => route('okb.topic.like', $topic->id)]
         )->render();
 

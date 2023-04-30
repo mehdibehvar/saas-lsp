@@ -1,7 +1,7 @@
-@extends('app.default.layout.base')
+@extends('layouts.base')
 @section('title', 'دوره ها')
 @section('breadcrumb')
-    @component('AppComponent::breadcrumbs')
+    @component('Component::breadcrumbs')
         @slot('items', ['دوره ها'])
     @endcomponent
 @endsection
@@ -12,7 +12,7 @@
                 <div class="col-lg-2 col-sm-2 col-2">
                     <a class="btn-success sm w-100" href="#" data-jsc="modal#createCourse">افزودن</a>
                 </div>
-                @include('AppComponent::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
+                @include('Component::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
             </div>
             <div class="content">
                 @foreach($courses as $course)
@@ -20,7 +20,7 @@
                 @endforeach
                 <div class="row row-fix-m">
                     <div class="col-12 pt-4">
-                        {{ $courses->appends(request()->all())->links('AppComponent::pagination') }}
+                        {{ $courses->appends(request()->all())->links('Component::pagination') }}
                     </div>
                 </div>
             </div>
@@ -28,7 +28,7 @@
     </div>
 @endsection
 @section('modals')
-    @include('AppComponent::action-modal')
+    @include('Component::action-modal')
     <div class="modal stable lg" id="createCourse">
         <div class="card">
             <div class="header">

@@ -21,7 +21,7 @@ class CourseController
             ->paginate($request->get('p') ?? config('pagination.default_per_page'));
 
         return WebResponse::appView(
-            'module.hlms.course.list',
+            'modules.hlms.course.list',
             compact('courses')
         );
     }
@@ -29,7 +29,7 @@ class CourseController
     public function screen(Course $course)
     {
         return WebResponse::appView(
-            'module.hlms.course.screen',
+            'modules.hlms.course.screen',
             compact('course')
         );
     }

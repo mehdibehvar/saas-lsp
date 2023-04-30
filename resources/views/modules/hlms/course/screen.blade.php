@@ -1,7 +1,7 @@
-@extends('app.default.layout.base')
+@extends('layouts.base')
 @section('title', 'جزییات دوره')
 @section('breadcrumb')
-    @component('AppComponent::breadcrumbs')
+    @component('Component::breadcrumbs')
         @slot('items', [route('hlms.course.list') => 'دوره ها', 'جزییات'])
     @endcomponent
 @endsection
@@ -18,9 +18,4 @@
             </div>
         </section>
     </div>
-@endsection
-
-@section('footer')
-    @include('AppScript::quill-editor-multiple')
-    @include('AppScript::magic-suggest')
 @endsection
