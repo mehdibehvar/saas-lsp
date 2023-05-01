@@ -16,7 +16,7 @@ class OKBTopicValidator extends EntityValidator
         return [
             'entity_type' => "nullable|string|in:$models",
             'entity_id' => "nullable|exists:$entity_type,id",
-            'custom_type' => "$required|exists:entity_custom_types,id",
+            'super_type' => "$required|exists:super_types,id",
             'title' => 'required|min:10|max:255',
             'content' => 'required|min:30',
             'is_public' => 'nullable|in:0,1',

@@ -2,6 +2,7 @@
 
 namespace App\Modules\Messenger\Message\Events;
 
+use App\Core\User\Http\Resources\Api\V1\UserResource;
 use App\Core\User\Entities\User;
 use App\Modules\Messenger\Conversation\Http\Resources\Api\V1\ConversationResource;
 use App\Modules\Messenger\Conversation\Entities\Conversation;

@@ -25,7 +25,7 @@ class CouponController
             ->orderBy('created_at', 'DESC')
             ->paginate($paginatePerPage);
 
-        return WebResponse::appView('modules.salesflow.coupon.list', compact('coupons', 'users', 'products'));
+        return WebResponse::view('modules.salesflow.coupon.list', compact('coupons', 'users', 'products'));
     }
 
     public function createOrUpdate(Request $request, Coupon $coupon)
@@ -58,7 +58,7 @@ class CouponController
 
     public function edit(Coupon $coupon)
     {
-        return WebResponse::appView('modules.salesflow.coupon.form', compact('coupon'));
+        return WebResponse::view('modules.salesflow.coupon.form', compact('coupon'));
     }
 
     public function delete(Coupon $coupon)

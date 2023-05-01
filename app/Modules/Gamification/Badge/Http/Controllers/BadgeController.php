@@ -21,15 +21,15 @@ class BadgeController
             ->orderBy('created_at', 'desc')
             ->paginate($paginatePerPage);
 
-        return WebResponse::appView('modules.gamification.badge.list', compact('badges'));
+        return WebResponse::view('modules.gamification.badge.list', compact('badges'));
     }
 
     public function add()
     {
         $unites = $this->getUnites();
 
-        return WebResponse::appView(
-            'module.gamification.badge.form',
+        return WebResponse::view(
+            'modules.gamification.badge.form',
             compact('unites')
         );
     }
@@ -38,8 +38,8 @@ class BadgeController
     {
         $unites = $this->getUnites();
 
-        return WebResponse::appView(
-            'module.gamification.badge.form',
+        return WebResponse::view(
+            'modules.gamification.badge.form',
             compact('badge', 'unites')
         );
     }

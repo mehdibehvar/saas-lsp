@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\EntityCustomType\Entities;
+namespace App\Core\SuperType\Entities;
 
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
-use App\Core\EntityCustomType\Database\Factories\EntityCustomTypeFactory;
+use App\Core\SuperType\Database\Factories\SuperTypeFactory;
 
 /**
  * @property int $id
@@ -23,12 +23,12 @@ use App\Core\EntityCustomType\Database\Factories\EntityCustomTypeFactory;
  *
  * @property User $creator
  */
-class EntityCustomType extends Model
+class SuperType extends Model
 {
     use HasFactory;
     use EntityHasMetadataTrait;
 
-    protected $table = 'entity_custom_types';
+    protected $table = 'super_types';
 
     protected $guarded = ['id'];
 
@@ -39,11 +39,11 @@ class EntityCustomType extends Model
     public function metadata(): EntityMetadata
     {
         return new EntityMetadata('Entity custom type', 'نوع موجودیت');
-	}
+    }
 
     public static function newFactory()
     {
-        return EntityCustomTypeFactory::new();
+        return SuperTypeFactory::new();
     }
 
     public function creator(): BelongsTo
@@ -53,7 +53,7 @@ class EntityCustomType extends Model
 
     public function getEntityNameAttribute()
     {
-        $map = config('entityCustomType.model_map', []);
+        $map = config('superType.model_map', []);
 
         return array_search($this->entity, $map);
     }

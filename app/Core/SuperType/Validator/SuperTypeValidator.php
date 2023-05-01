@@ -1,16 +1,16 @@
 <?php
 
-namespace App\Core\EntityCustomType\Validator;
+namespace App\Core\SuperType\Validator;
 
 use App\Core\General\Contracts\EntityValidator;
 
-class EntityCustomTypeValidator extends EntityValidator
+class SuperTypeValidator extends EntityValidator
 {
 
     public function rules(): array
     {
         return [
-            'entity' => 'required|string|in:'.implode(',', array_keys(config('entityCustomType.model_map'))),
+            'entity' => 'required|string|in:' . implode(',', array_keys(config('superType.model_map'))),
             'name_en' => 'required|string|max:255',
             'name_fa' => 'required|string|max:512',
             'description' => 'nullable|string',

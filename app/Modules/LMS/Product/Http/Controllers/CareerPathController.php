@@ -17,7 +17,7 @@ class CareerPathController extends Controller
         $careerPathFilter = new CareerPathsFilter();
         $careerPaths = $careerPathFilter->search($request->get('s'))->paginate(config('pagination.default_per_page'));
 
-        return WebResponse::appView('modules.lms.career-path.list', compact('careerPaths'));
+        return WebResponse::view('modules.lms.career-path.list', compact('careerPaths'));
     }
 
     public function add(Request $request)
@@ -26,7 +26,7 @@ class CareerPathController extends Controller
         $users = User::all();
         $products = Product::all();
 
-        return WebResponse::appView('modules.lms.career-path.add-form', compact('careerPaths', 'users', 'products'));
+        return WebResponse::view('modules.lms.career-path.add-form', compact('careerPaths', 'users', 'products'));
     }
 
     public function edit(Request $request, CareerPath $careerPath)
@@ -35,6 +35,6 @@ class CareerPathController extends Controller
         $users = User::all();
         $products = Product::all();
 
-        return WebResponse::appView('modules.lms.career-path.edit-form', compact('careerPath', 'careerPaths', 'users', 'products'));
+        return WebResponse::view('modules.lms.career-path.edit-form', compact('careerPath', 'careerPaths', 'users', 'products'));
     }
 }

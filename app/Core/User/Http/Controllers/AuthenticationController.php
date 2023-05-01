@@ -50,7 +50,7 @@ class AuthenticationController extends Controller
 
     public function loginForm(Request $request)
     {
-        return WebResponse::appView('pages.auth.login-password');
+        return WebResponse::view('pages.auth.login-password');
     }
 
     public function logout(Request $request)
@@ -73,7 +73,7 @@ class AuthenticationController extends Controller
 
         $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
 
-        return WebResponse::appView('pages.auth.verify');
+        return WebResponse::view('pages.auth.verify');
     }
 
     public function verifyOTP(Request $request)
