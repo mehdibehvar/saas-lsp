@@ -32,7 +32,7 @@
 
     <div class="col-sm-8">
         <label>
-            <input class="switch" type="checkbox" name="is_active">
+            <input class="switch" type="checkbox" name="is_active" {{ isset($section) && $section->is_active ? 'checked' : '' }}>
             وضعیت فعال باشد
         </label>
     </div>
