@@ -21,8 +21,8 @@ return new class extends Migration {
             $table->json('free_access')->nullable()->after('period_months');
             $table->boolean('required_interview')->default(0)->after('free_access');
             $table->boolean('is_downloadable')->default(0)->after('required_interview');
-            $table->unsignedSmallInteger('sale_days')->nullable();
-            $table->unsignedSmallInteger('cycle_days')->nullable();
+            $table->unsignedSmallInteger('sale_days')->nullable()->after('is_downloadable');
+            $table->unsignedSmallInteger('cycle_days')->nullable()->after('sale_days');
         });
     }
 

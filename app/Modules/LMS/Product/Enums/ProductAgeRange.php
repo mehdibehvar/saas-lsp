@@ -10,7 +10,7 @@ enum ProductAgeRange: string
 
     case All = 'all';
     case Kids = 'kids';
-    case Adult = 'Adult';
+    case Adult = 'adult';
 
     public function toPersian(): string
     {
