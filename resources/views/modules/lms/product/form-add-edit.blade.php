@@ -82,7 +82,7 @@
                                             <option value="">انتخاب کنید ...</option>
                                             @foreach($productTypes as $key => $type)
                                                 <option
-                                                    value="{{ $key }}" {{ $key == $product->type->value ? 'selected' : '' }}>{{ $type }}</option>
+                                                    value="{{ $key }}" {{ $key == $product->type?->value ? 'selected' : '' }}>{{ $type }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -94,7 +94,7 @@
                                             <option value="">انتخاب کنید ...</option>
                                             @foreach($careerPositions as $position)
                                                 <option
-                                                    value="{{ $position->name_en }}" {{ in_array($position->name_en, $product->free_access) ? 'selected' : ''  }}>{{ $position->name_fa }}</option>
+                                                    value="{{ $position->name_en }}" {{ in_array($position?->name_en, $product->free_access  ?? []) ? 'selected' : ''  }}>{{ $position->name_fa }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -144,7 +144,7 @@
                                         <div class="col-sm-6">
                                             <div class="input">
                                                 <input type="text" name="starts_at" class="datepicker ltr"
-                                                       value="{{ $product->starts_at->format('Y-m-d') ?? '' }}">
+                                                       value="{{ $product->starts_at?->format('Y-m-d') ?? '' }}">
                                                 <label>تاریخ شروع دوره</label>
                                             </div>
                                         </div>
@@ -332,17 +332,17 @@
                                 <div class="col-md-6">
                                     <div class="input">
                                         <label>آدرس بنر (سایز استاندارد لطفا)</label>
-                                        <input type="text" name="banner_file" id="banner_file" class="ltr">
-                                        <a class="btn si-export-r" href="https://7learn.com/uploader/"
-                                           target="_blank"></a>
+                                        <input type="file" name="banner_file" id="banner_file" class="ltr">
+{{--                                        <a class="btn si-export-r" href="https://7learn.com/uploader/"--}}
+{{--                                           target="_blank"></a>--}}
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="input">
                                         <label>کاتالوگ pdf دوره</label>
-                                        <input type="text" name="catalogue_file" id="catalogue_file" class="ltr">
-                                        <a class="btn si-export-r" href="https://7learn.com/uploader/"
-                                           target="_blank"></a>
+                                        <input type="file" name="catalogue_file" id="catalogue_file" class="ltr">
+{{--                                        <a class="btn si-export-r" href="https://7learn.com/uploader/"--}}
+{{--                                           target="_blank"></a>--}}
                                     </div>
                                 </div>
                             </div>

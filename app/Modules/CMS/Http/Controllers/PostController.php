@@ -145,13 +145,6 @@ class PostController extends Controller
         $updatePostValidators = UpdatePostValidator::validateOrFail($request->all());
         $updatePostDTO = UpdatePostDTO::fromRequest($updatePostValidators->all());
 
-//        if ($request->has('thumbnail')) {
-//            $data['thumbnail'] = UploadPostMedia::uploadPostThumbnail($request->file('thumbnail'), $request->input('slug'));
-//        }
-
-//        if ($request->has('media')) {
-//            $data['media'] = UploadPostMedia::uploadPostMedia($request->file('media'), $request->input('media_name'));
-//        }
 
         // TODO featured image
         $post->update($updatePostDTO->getUpdateData());
