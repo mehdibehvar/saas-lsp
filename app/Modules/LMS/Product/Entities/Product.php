@@ -69,11 +69,12 @@ class Product extends Model
         'pre_reqs' => 'array',
         'status' => ProductStatus::class,
         'type' => ProductType::class,
-        'access_type' => ProductAccessType::class,
+//        'access_type' => ProductAccessType::class,
         'tags' => 'array',
         'interviewer_ids' => 'array',
         'gift_products' => 'array',
-        'faculty' => 'array'
+        'faculty' => 'array',
+        'free_access' => 'array',
     ];
     protected $dates = ['starts_at', 'sale_starts_at'];
     protected $guarded = [];
@@ -96,10 +97,8 @@ class Product extends Model
             'slug' => ProductSlug::fromString($productDTO->getSlug()),
             'age_range' => $productDTO->getAgeRange(),
             'support_type' => $productDTO->getSupportType(),
-            'supertype' => $productDTO->getLmsProductSupertype(),
+            'supertype' => $productDTO->getSupertype(),
             'starts_at' => $productDTO->getStartsAt(),
-            'sale_starts_at' => $productDTO->getSaleStartsAt(),
-            'access_type' => ProductAccessType::from($productDTO->getAccessType()),
             'category_id' => $productDTO->getCategoryId(),
             'pre_reqs' => $productDTO->getPreReqs(),
             'tags' => $productDTO->getTags(),
@@ -109,14 +108,17 @@ class Product extends Model
             'banner_url' => $productDTO->getBannerFile(),
             'catalogue_url' => $productDTO->getCatalogueFile(),
             'status' => ProductStatus::from($productDTO->getStatus()),
-//            'prepayment' => $productDTO->getPrepayment(),
-//            'installment_count' => $productDTO->getInstallmentCount(),
-            'demo_items' => $productDTO->getDemoItems(),
             'creator_id' => UserService::userId(),
             'is_on_sale' => $productDTO->getIsOnSale(),
             'interviewer_ids' => $productDTO->getInterviewerIds(),
-            'requires_crm' => $productDTO->getRequiresCrm(),
             'teachers' => $productDTO->getTeachers(),
+            'free_access' => $productDTO->getFreeAccess(),
+            'stream_service' => $productDTO->getStreamService(),
+            'stream_id' => $productDTO->getStreamId(),
+            'is_downloadable' => $productDTO->getIsDownloadable(),
+            'required_interview' => $productDTO->getIsRequiredInterview(),
+            'sale_days' => $productDTO->getSaleDays(),
+            'cycle_days' => $productDTO->getCycleDays(),
         ]);
     }
 
@@ -278,7 +280,7 @@ class Product extends Model
         return $this->id;
     }
 
-    public function addMentor(int $mentorId):void
+    public function addMentor(int $mentorId): void
     {
         $faculty = $this->faculty ?? [];
 
@@ -300,7 +302,7 @@ class Product extends Model
         if (!in_array($mentorId, $faculty['mentors'] ?? [])) {
             throw ProductApplicationException::mentorDoesNotExists();
         }
-        $faculty['mentors'] = array_diff($faculty['mentors'],[$mentorId]);
+        $faculty['mentors'] = array_diff($faculty['mentors'], [$mentorId]);
 
         $this->attributes['faculty'] = json_encode($faculty);
 
@@ -514,10 +516,10 @@ class Product extends Model
         return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
     }
 
-   /* public function category(): HasOneThrough
-    {
-        return $this->hasOneThrough(Term::class, \App\Modules\LMS\Entities\Product\Taxonomy::class, 'term_id', 'term_id', 'category_id', 'term_id');
-    }*/
+    /* public function category(): HasOneThrough
+     {
+         return $this->hasOneThrough(Term::class, \App\Modules\LMS\Entities\Product\Taxonomy::class, 'term_id', 'term_id', 'category_id', 'term_id');
+     }*/
 
     public function assessment(): HasOne
     {

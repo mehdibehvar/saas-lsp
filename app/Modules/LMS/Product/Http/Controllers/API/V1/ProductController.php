@@ -6,7 +6,6 @@ use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
 use App\Core\Platform\Entities\Setting;
-use App\Core\Term\Entities\Term;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
@@ -292,7 +291,7 @@ class ProductController extends Controller
     {
         $addProductValidator = UpdateOrCreateProductValidator::fromRequest($request->all());
         if ($addProductValidator->hasErrors() or $addProductValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity($addProductValidator->errors()[0]);
+            return JsonResponse::unprocessableEntity($addProductValidator->errorsForApi()[0]);
         }
 
         $productInfo = $addProductValidator->asDTO();
@@ -384,10 +383,8 @@ class ProductController extends Controller
             'slug' => $productInfo->getSlug(),
             'age_range' => $productInfo->getAgeRange(),
             'support_type' => $productInfo->getSupportType(),
-            'supertype' => $productInfo->getLmsProductSupertype(),
+            'supertype' => $productInfo->getSupertype(),
             'starts_at' => $productInfo->getStartsAt(),
-            'sale_starts_at' => $productInfo->getSaleStartsAt(),
-            'access_type' => ProductAccessType::from($productInfo->getAccessType()),
             'category_id' => $productInfo->getCategoryId(),
             'pre_reqs' => $productInfo->getPreReqs(),
             'tags' => $productInfo->getTags(),
@@ -397,11 +394,16 @@ class ProductController extends Controller
             'catalogue_url' => $productInfo->getCatalogueFile(),
             'price' => $productInfo->getPrice(),
             'status' => ProductStatus::from($productInfo->getStatus()),
-            'demo_items' => $productInfo->getDemoItems(),
             'is_on_sale' => $productInfo->getIsOnSale(),
             'interviewer_ids' => $productInfo->getInterviewerIds(),
-            'requires_crm' => $productInfo->getRequiresCrm(),
             'teachers' => $productInfo->getTeachers(),
+            'free_access' => $productInfo->getFreeAccess(),
+            'stream_service' => $productInfo->getStreamService(),
+            'stream_id' => $productInfo->getStreamId(),
+            'is_downloadable' => $productInfo->getIsDownloadable(),
+            'required_interview' => $productInfo->getIsRequiredInterview(),
+            'sale_days' => $productInfo->getSaleDays(),
+            'cycle_days' => $productInfo->getCycleDays(),
         ]);
     }
 }

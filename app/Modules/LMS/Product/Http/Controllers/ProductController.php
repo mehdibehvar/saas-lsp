@@ -10,6 +10,7 @@ use App\Core\General\Utilities\Ip;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Facades\UserService;
+use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationException;
@@ -18,8 +19,10 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductAgeRange;
+use App\Modules\LMS\Product\Enums\ProductCycleDays;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
+use App\Modules\LMS\Product\Enums\ProductStreamService;
 use App\Modules\LMS\Product\Enums\ProductSupportType;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
@@ -58,8 +61,11 @@ class ProductController extends Controller
         $terms = Term::where('module', 'lms')->latest()->get();
         $categories = $terms->where('type', 'category');
         $tags = $terms->where('type', 'tag');
+        $careerPositions = Position::all();
+        $productStreamService = ProductStreamService::persianList();
+        $productCycleDays = ProductCycleDays::persianList();
 
-        return WebResponse::appView('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags'));
+        return WebResponse::appView('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags', 'careerPositions', 'productStreamService', 'productCycleDays'));
     }
 
     public function importChapters(Request $request, Product $product)

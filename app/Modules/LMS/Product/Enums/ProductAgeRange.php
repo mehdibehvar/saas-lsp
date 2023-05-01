@@ -16,7 +16,7 @@ enum ProductAgeRange: string
     {
         return match ($this) {
             self::All => 'همه',
-            self::Kids => 'کودکان',
+            self::Kids => 'کودک و نوجوان',
             self::Adult => 'بزرگسالان',
         };
     }

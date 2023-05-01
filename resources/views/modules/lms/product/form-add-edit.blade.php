@@ -87,27 +87,51 @@
                                 </div>
                                 <div class="col-xl-6">
                                     <div class="input-group">
-                                        <label>نوع دسترسی</label>
-                                        <select name="access_type" id="">
+                                        <label>رایگان برای نقش های</label>
+                                        <select name="free_access[]" id="">
                                             <option value="">انتخاب کنید ...</option>
-                                            @foreach($accessTypes as $key => $type)
-                                                <option value="{{ $key }}">{{ $type }}</option>
+                                            @foreach($careerPositions as $position)
+                                                <option
+                                                    value="{{ $position->name_en }}">{{ $position->name_fa }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
+
                                 <div class="col-xl-6">
                                     <div class="input-group">
-                                        <label>مصاحبه کننده گان</label>
-                                        <select name="" id="ms-interviewers" class="select-js-full"></select>
+                                        <label>سرویس ذخیره سازی و پخش ویدیو</label>
+                                        <select name="stream_service" id="">
+                                            <option value="">انتخاب کنید ...</option>
+                                            @foreach($productStreamService as $key => $value)
+                                                <option
+                                                    value="{{ $key }}">{{ $value }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
+
+                                <div class="col-xl-6">
+                                    <div class="input">
+                                        <input type="text" name="stream_id" value="{{ $product->stream_id ?? ''  }}">
+                                        <label>آیدی فولدر یا دوره در سرویس استریمینگ</label>
+                                    </div>
+                                </div>
+
                                 <div class="col-xl-6">
                                     <label>
-                                        <input class="switch" type="checkbox" name="is_protected">
-                                        محافظت از دوره (با اسپات پلیر)
+                                        <input class="switch" type="checkbox" name="is_downloadable">
+                                        اجازه دانلود محتوا داده شود
                                     </label>
                                 </div>
+
+                                <div class="col-xl-6">
+                                    <label>
+                                        <input class="switch" type="checkbox" name="required_interview">
+                                        نیازمند مصاحبه ورودی
+                                    </label>
+                                </div>
+
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
                                 </div>
@@ -124,17 +148,32 @@
                                         </div>
                                     </div>
                                 </div>
+
+
                                 <div class="col-lg-6">
                                     <div class="row align-items-center">
-                                        <div class="col-sm-6">
-                                            <div class="input">
-                                                <input type="text" name="sale_starts_at" class="datepicker ltr">
-                                                <label>تاریخ شروع فروش</label>
-                                            </div>
+                                        <div class="col-xl-6 col-lg-5 col-5">
+                                            <label class="d-inline">تعداد روز فروش فعال قبل از شروع دوره</label>
                                         </div>
-                                        <div class="col-sm-6 d-none d-sm-inline-flex">
-                                            <label class="t-subtitle">تاریخ شروع فروش دوره</label>
+                                        <div class="col-sm-2 col-3">
+                                            <input class="text-center" type="number" min="1" name="sale_days"
+                                                   value="1" autocomplete="off">
                                         </div>
+                                        <div class="col-4">
+                                            <label>روز</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6 mt-4">
+                                    <div class="input-group">
+                                        <label for="ms-categories">چرخه زمانی برگزاری</label>
+                                        <select id="ms-categories" name="cycle_days">
+                                            @foreach($productCycleDays as $key => $name)
+                                                <option
+                                                    value="{{ $key }}"> {{ $name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
 
@@ -149,7 +188,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-lg-7 mt-4">
+                                <div class="col-lg-12 mt-4">
                                     <div class="input-group">
                                         <label for="ms-tags">تگ ها</label>
                                         <select id="ms-tags" name="tags">
@@ -193,20 +232,6 @@
                                             <option value="330">11 ماه</option>
                                             <option value="360">12 ماه</option>
                                         </select>
-                                    </div>
-                                </div>
-                                <div class="col-xl-5">
-                                    <div class="row align-items-center">
-                                        <div class="col-xl-6 col-lg-5 col-5">
-                                            <label class="d-inline">تعداد جلسات دمو<span class="d-none d-sm-inline">ی دوره؟</span></label>
-                                        </div>
-                                        <div class="col-sm-2 col-3">
-                                            <input class="text-center" type="number" min="3" max="15" name="demo_items"
-                                                   value="3" autocomplete="off">
-                                        </div>
-                                        <div class="col-4">
-                                            <label>جلسه</label>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -320,12 +345,6 @@
                                     <label>
                                         <input class="switch" type="checkbox" name="is_on_sale" id="is_on_sale">
                                         فعال بودن وضعیت فروش
-                                    </label>
-                                </div>
-                                <div class="col-xl-4 col-sm-6">
-                                    <label>
-                                        <input class="switch" type="checkbox" name="requires_crm" id="requires_crm">
-                                        نیاز به پیگیری crm دارد
                                     </label>
                                 </div>
                                 <div class="col-12 mt-4">
