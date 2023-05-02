@@ -6,6 +6,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Modules\HLMS\Database\Seeders\SubscriptionSeeder;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Subscription;
 use App\Modules\HLMS\Http\Filters\SubscriptionFilter;
@@ -16,6 +17,7 @@ class SubscriptionController
 {
     public function list(Request $request)
     {
+//        (new SubscriptionSeeder())->run();
         $subscriptions = (new SubscriptionFilter())
             ->search($request->get('s'))
             ->latest()

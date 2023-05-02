@@ -18,14 +18,14 @@ class SubscriptionFilter extends EntityFilter
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $query->where('id', '=', $searchKey)
-                ->whereHas('user', function (Builder $query) use ($searchKey) {
-                    $query->orWhere('mobile', 'like', "%$searchKey%")
+                ->orWhereHas('user', function (Builder $query) use ($searchKey) {
+                    $query->where('mobile', 'like', "%$searchKey%")
                         ->orWhere('email', 'like', "%$searchKey%")
                         ->orWhere('display_name', 'like', "%$searchKey%")
                         ->orWhere('real_name', 'like', "%$searchKey%");
                 })
-                ->whereHas('course', function (Builder $query) use ($searchKey) {
-                    $query->orWhere('slug', 'LIKE', "%$searchKey%")
+                ->orWhereHas('course', function (Builder $query) use ($searchKey) {
+                    $query->where('slug', 'LIKE', "%$searchKey%")
                         ->orWhere('name_en', 'LIKE', "%$searchKey%")
                         ->orWhere('name_fa', 'LIKE', "%$searchKey%");
                 });

@@ -23,7 +23,6 @@
     </div>
     <div class="footer edit-form" style="display: none;">
         <div class="mt-3">
-            <h4 class="mb-3">ویرایش جامعه</h4>
             @relativeInclude('_subscription-form', ['subscription' => $subscription])
         </div>
     </div>

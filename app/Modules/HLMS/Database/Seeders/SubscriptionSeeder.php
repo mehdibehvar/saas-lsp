@@ -11,15 +11,18 @@ class SubscriptionSeeder extends Seeder
 {
     public function run()
     {
+        $users = User::query()->take(5)->pluck('id');
         $courses = Course::query()->pluck('created_by', 'id');
-        $courses->each(
-            fn($userId, $courseId) => Subscription::factory()
-                ->set('user_id', User::query()->inRandomOrder()->first()->getKey())
-                ->count(rand(2, 5))
-                ->create([
-                    'created_by' => $userId,
-                    'course_id' => $courseId,
-                ])
+        $users->each(
+            fn($userId) => $courses->each(
+                fn($creatorId, $courseId) => Subscription::factory()
+                    ->create([
+                        'user_id' => $userId,
+                        'created_by' => $creatorId,
+                        'course_id' => $courseId,
+                    ])
+            )
         );
+
     }
 }
