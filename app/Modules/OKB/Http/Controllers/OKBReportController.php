@@ -30,7 +30,7 @@ class OKBReportController
         $mostActiveUsers = $this->getMostActiveUsers($topics);
 
         return WebResponse::view(
-            'module.okb.reports',
+            'modules.okb.reports',
             compact('topics', 'customTypes',
                 'chart', 'stats', 'range', 'mostActiveUsers')
         );
