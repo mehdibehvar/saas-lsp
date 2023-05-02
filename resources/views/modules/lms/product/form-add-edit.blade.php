@@ -15,6 +15,7 @@
                   data-jsc="ajax-form"
                   enctype="multipart/form-data"
             >
+                @csrf
                 <input type="hidden" name="api_key"
                        value="<?= generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()) ?>">
                 <div class="row justify-content-center">
@@ -327,24 +328,6 @@
                             </div>
                             <div class="col-12">
                                 <div class="line-separator first empty"></div>
-                            </div>
-                            <div class="row align-items-center">
-                                <div class="col-md-6">
-                                    <div class="input">
-                                        <label>آدرس بنر (سایز استاندارد لطفا)</label>
-                                        <input type="file" name="banner_file" id="banner_file" class="ltr">
-{{--                                        <a class="btn si-export-r" href="https://7learn.com/uploader/"--}}
-{{--                                           target="_blank"></a>--}}
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="input">
-                                        <label>کاتالوگ pdf دوره</label>
-                                        <input type="file" name="catalogue_file" id="catalogue_file" class="ltr">
-{{--                                        <a class="btn si-export-r" href="https://7learn.com/uploader/"--}}
-{{--                                           target="_blank"></a>--}}
-                                    </div>
-                                </div>
                             </div>
                             <div class="mt-4 row align-items-center">
                                 <div class="col-xl-4 col-sm-6">
