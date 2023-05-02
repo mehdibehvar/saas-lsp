@@ -22,17 +22,17 @@ class UnitController extends Controller
             ->orderBy('created_at', 'desc')
             ->paginate($paginatePerPage);
 
-        return WebResponse::appView('module.gamification.unit.list', compact('unites'));
+        return WebResponse::view('modules.gamification.unit.list', compact('unites'));
     }
 
     public function add()
     {
-        return WebResponse::appView('module.gamification.unit.form');
+        return WebResponse::view('modules.gamification.unit.form');
     }
 
     public function edit(Unit $unit)
     {
-        return WebResponse::appView('module.gamification.unit.form', compact('unit'));
+        return WebResponse::view('modules.gamification.unit.form', compact('unit'));
     }
 
     public function createOrUpdate(Request $request, Unit $unit)

@@ -43,7 +43,6 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
  * @property Carbon scheduled_for
  * @property Carbon created_at
  * accessors
- * @property bool is_published
  * @property Product product
  */
 class ProductItem extends Model
@@ -63,7 +62,7 @@ class ProductItem extends Model
     ];
     protected $guarded = [];
 
-    protected static function newFactory()
+    protected static function newFactory(): ProductItemFactory
     {
         return ProductItemFactory::new();
     }
@@ -155,12 +154,12 @@ class ProductItem extends Model
         return $this->hasMany(UserItem::class, 'item_id');
     }
 
-    public function togglePublish()
+    public function togglePublish(): void
     {
-        if (!$this->is_published && $this->type == ProductItemType::Video && empty($this->mainVideo())) {
+        if (!$this->isPublished() && $this->type == ProductItemType::Video && empty($this->mainVideo())) {
             throw ProductItemApplicationException::couldNotPublishProductItem();
         }
-        if ($this->is_published) {
+        if ($this->isPublished()) {
             $this->published_at = null;
             if ($this->type == ProductItemType::Chapter) {
                 $this->items()->update(['published_at' => null]);
@@ -279,14 +278,14 @@ class ProductItem extends Model
         return new ProductItemGift($giftsAsArray['gifts'] ?? []);
     }
 
-    public function getIsPublishedAttribute(): bool
+    public function isPublished(): bool
     {
-        return !is_null($this->attributes['published_at']);
+        return !is_null($this->published_at);
     }
 
-    public function getIsScheduledAttribute(): bool
+    public function isScheduled(): bool
     {
-        return !is_null($this->attributes['scheduled_for']);
+        return !is_null($this->scheduled_for);
     }
 
     /* Relations */

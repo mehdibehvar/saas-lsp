@@ -20,7 +20,7 @@ class RoleController extends Controller
         $roles = $roleFilters->search($request->get('s'))
             ->get();
 
-        return app_view('module.core.role.list', compact('roles'));
+        return view('modules.core.role.list', compact('roles'));
     }
 
 
@@ -28,7 +28,7 @@ class RoleController extends Controller
     {
         $permissions = Permission::all();
 
-        return app_view('module.core.role.form-edit', compact('role', 'permissions'));
+        return view('modules.core.role.form-edit', compact('role', 'permissions'));
     }
 
     public function update(Request $request, Role $role)

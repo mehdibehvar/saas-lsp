@@ -28,8 +28,8 @@ class GiftController extends Controller
             ->orderBy('created_at', 'desc')
             ->paginate($paginatePerPage);
 
-        return WebResponse::appView(
-            'module.gamification.gift.list',
+        return WebResponse::view(
+            'modules.gamification.gift.list',
             compact('gifts')
         );
     }
@@ -38,8 +38,8 @@ class GiftController extends Controller
     {
         $organizations = $this->getOrganizations();
 
-        return WebResponse::appView(
-            'module.gamification.gift.form',
+        return WebResponse::view(
+            'modules.gamification.gift.form',
             compact('organizations')
         );
     }
@@ -51,8 +51,8 @@ class GiftController extends Controller
         $giftId = $request->get('gift');
         $gift = Gift::query()->find($giftId);
         $inputs = $this->getInputs($type);
-        $html = WebResponse::appViewRender(
-            'module.gamification.gift.partials._basic-form',
+        $html = WebResponse::viewRender(
+            'modules.gamification.gift.partials._basic-form',
             compact('gift', 'inputs', 'organizations', 'type')
         );
 
@@ -64,7 +64,7 @@ class GiftController extends Controller
         $organizations = $this->getOrganizations();
         $inputs = $this->getInputs($gift->gift_type->value);
 
-        return WebResponse::appView('module.gamification.gift.form',
+        return WebResponse::view('modules.gamification.gift.form',
                                     compact('gift', 'organizations', 'inputs'));
     }
 

@@ -30,8 +30,8 @@ class SupportReportController
         $stats = $this->getStats($topics, $replies, $range);
         $mostActiveUsers = $this->getMostActiveUsers($topics);
 
-        return WebResponse::appView(
-            'module.support.reports',
+        return WebResponse::view(
+            'modules.support.reports',
             compact('topics', 'topicStatus',
                     'chart', 'stats', 'range', 'mostActiveUsers')
         );
@@ -237,8 +237,8 @@ class SupportReportController
         $mostActiveUsers = $this->getMostActiveUsers($topics);
 
         return JsonResponse::json('', 200, [
-            'html' => WebResponse::appView(
-                'module.support.report-partials.user-items',
+            'html' => WebResponse::view(
+                'modules.support.report-partials.user-items',
                 compact('mostActiveUsers')
             )->render(),
         ]);
@@ -263,8 +263,8 @@ class SupportReportController
             ->get();
 
         return JsonResponse::json('', 200, [
-            'html' => WebResponse::appView(
-                'module.support.report-partials.like-items',
+            'html' => WebResponse::view(
+                'modules.support.report-partials.like-items',
                 compact('topics')
             )->render(),
         ]);
@@ -289,8 +289,8 @@ class SupportReportController
             ->get();
 
         return JsonResponse::json('', 200, [
-            'html' => WebResponse::appView(
-                'module.support.report-partials.visit-items',
+            'html' => WebResponse::view(
+                'modules.support.report-partials.visit-items',
                 compact('topics')
             )->render(),
         ]);
@@ -311,8 +311,8 @@ class SupportReportController
             ->get();
 
         return JsonResponse::json('', 200, [
-            'html' => WebResponse::appView(
-                'module.support.report-partials.reply-items',
+            'html' => WebResponse::view(
+                'modules.support.report-partials.reply-items',
                 compact('topics')
             )->render(),
         ]);

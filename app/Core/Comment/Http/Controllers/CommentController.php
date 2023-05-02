@@ -40,7 +40,7 @@ class CommentController extends Controller
 
         $currentUserCommentCounts = Comment::where('author_id', $currentUser->id)->orWhere('author_email', $currentUser->email)->count();
 
-        return WebResponse::appView('module.core.comment.list', compact('paginateComments', 'allCommentsCount', 'commentsCount', 'currentUser', 'currentUserCommentCounts'));
+        return WebResponse::view('modules.core.comment.list', compact('paginateComments', 'allCommentsCount', 'commentsCount', 'currentUser', 'currentUserCommentCounts'));
     }
 
     public function create(Request $request)

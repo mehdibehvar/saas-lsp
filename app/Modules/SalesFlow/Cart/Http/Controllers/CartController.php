@@ -32,7 +32,7 @@ class CartController
             ->orderBy('created_at', 'DESC')
             ->paginate($paginatePerPage);
 
-        return WebResponse::appView('module.salesflow.cart.list', compact('carts'));
+        return WebResponse::view('modules.salesflow.cart.list', compact('carts'));
     }
 
     public function delete(Cart $cart)
@@ -50,12 +50,12 @@ class CartController
             ->where('type', '=', ProductItemType::Chapter->value)
             ->pluck('title', 'id')->toArray();
 
-        return WebResponse::appView('module.salesflow.cart.form', compact('products', 'chapters'));
+        return WebResponse::view('modules.salesflow.cart.form', compact('products', 'chapters'));
     }
 
     public function edit(Cart $cart)
     {
-        return WebResponse::appView('module.salesflow.cart.form', compact('cart'));
+        return WebResponse::view('modules.salesflow.cart.form', compact('cart'));
     }
 
     public function createOrUpdate(Request $request, Cart $cart)

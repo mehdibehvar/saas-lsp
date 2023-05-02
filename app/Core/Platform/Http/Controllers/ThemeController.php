@@ -23,21 +23,21 @@ class ThemeController
             ->orderBy('created_at', 'desc')
             ->paginate($paginatePerPage);
 
-        return WebResponse::appView(
-            'module.core.platform.theme.list',
+        return WebResponse::view(
+            'modules.core.platform.theme.list',
             compact('themes')
         );
     }
 
     public function add()
     {
-        return WebResponse::appView('module.core.platform.theme.form');
+        return WebResponse::view('modules.core.platform.theme.form');
     }
 
     public function edit(Theme $theme)
     {
-        return WebResponse::appView(
-            'module.core.platform.theme.form',
+        return WebResponse::view(
+            'modules.core.platform.theme.form',
             compact('theme')
         );
     }

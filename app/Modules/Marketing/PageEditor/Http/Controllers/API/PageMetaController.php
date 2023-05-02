@@ -43,7 +43,7 @@ class PageMetaController
             ->where('entity_id', '=', $data['entity_id'])
             ->where('meta_key', '=', $data['key'])
             ->first();
-        $html = WebResponse::appView('module.marketing.page-editor.index', $data)->render();
+        $html = WebResponse::view('modules.marketing.page-editor.index', $data)->render();
 
         return JsonResponse::json('', Response::HTTP_OK, compact('html'));
     }

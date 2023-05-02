@@ -13,7 +13,7 @@ class ReportController extends Controller
 {
     public function index(Request $request)
     {
-        return WebResponse::appView('module.bpm.reports');
+        return WebResponse::view('modules.bpm.reports');
     }
 
     public function save(Request $request, Workflow $workflow)
@@ -39,6 +39,6 @@ class ReportController extends Controller
             $charts += $chartClass::reportData($report)->build();
         }
 
-        return app_view('module.dashboard.administrator', compact('charts'));
+        return view('modules.dashboard.administrator', compact('charts'));
     }
 }

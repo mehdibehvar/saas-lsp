@@ -33,7 +33,7 @@ class UserController extends Controller
 
         $roles = Role::all();
 
-        return WebResponse::appView('module.core.user.list', compact('users', 'roles'));
+        return WebResponse::view('modules.core.user.list', compact('users', 'roles'));
     }
 
     public function create(Request $request)

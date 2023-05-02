@@ -45,7 +45,7 @@ class CoreServiceProvider extends ServiceProvider
         $configs = [
             'user' => 'User/Config/user.php',
             'attachment' => 'Attachment/Config/attachment.php',
-            'entityCustomType' => 'EntityCustomType/Config/entity_custom_type.php',
+            'superType' => 'SuperType/Config/super_type.php',
             'platform' => 'Platform/Config/config.php',
         ];
         foreach ($configs as $name => $path) {
@@ -60,7 +60,7 @@ class CoreServiceProvider extends ServiceProvider
             'ActionLog/Database/Migrations',
             'Attachment/Database/Migrations',
             'Comment/Database/Migrations',
-            'EntityCustomType/Database/Migrations',
+            'SuperType/Database/Migrations',
             'NotificationTemplate/Database/Migrations',
             'Persona/Database/Migrations',
             'Shortlink/Database/Migrations',

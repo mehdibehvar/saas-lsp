@@ -39,4 +39,8 @@ enum AttachmentType: int
             'پاسخ تمرین' => self::ANSWER,
         ];
     }
+    public function is(AttachmentType $type):bool
+    {
+        return $this === $type;
+    }
 }
