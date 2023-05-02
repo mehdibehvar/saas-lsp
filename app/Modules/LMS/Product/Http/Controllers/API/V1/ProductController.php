@@ -390,8 +390,6 @@ class ProductController extends Controller
             'tags' => $productInfo->getTags(),
             'gift_products' => $productInfo->getGiftProducts(),
             'estimated_time' => $productInfo->getEstimatedTime(),
-            'banner_url' => $productInfo->getBannerFile(),
-            'catalogue_url' => $productInfo->getCatalogueFile(),
             'price' => $productInfo->getPrice(),
             'status' => ProductStatus::from($productInfo->getStatus()),
             'is_on_sale' => $productInfo->getIsOnSale(),
@@ -404,6 +402,8 @@ class ProductController extends Controller
             'required_interview' => $productInfo->getIsRequiredInterview(),
             'sale_days' => $productInfo->getSaleDays(),
             'cycle_days' => $productInfo->getCycleDays(),
+//            'banner_url' => $productInfo->getBannerFile(),
+//            'catalogue_url' => $productInfo->getCatalogueFile(),
         ]);
     }
 }

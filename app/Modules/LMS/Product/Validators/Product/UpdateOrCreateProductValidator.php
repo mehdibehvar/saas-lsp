@@ -30,8 +30,6 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'gift_products' => 'nullable|array',
             'estimated_time' => 'nullable|numeric',
             'price' => 'required|integer|min:0',
-            'banner_file' => 'nullable|file',
-            'catalogue_file' => 'nullable|file',
             'status' => 'required|numeric',
             'prepayment' => 'nullable|numeric',
             'installment_count' => 'nullable|numeric',
@@ -45,6 +43,8 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'required_interview' => 'required|in:on',
             'sale_days' => 'required|numeric',
             'cycle_days' => 'required|array',
+//            'banner_file' => 'nullable|file',
+//            'catalogue_file' => 'nullable|file',
         ];
     }
 

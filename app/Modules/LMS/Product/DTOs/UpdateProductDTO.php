@@ -22,8 +22,8 @@ class UpdateProductDTO
     private ?array $teachers;
     private int $price;
     private ?int $status;
-    private string $bannerFile;
-    private string $catalogueFile;
+//    private string $bannerFile;
+//    private string $catalogueFile;
     private ?int $prepayment;
     private ?int $installmentCount;
     private int $isOnSale;
@@ -55,8 +55,6 @@ class UpdateProductDTO
         $updateProduct->giftProducts = $data['gift_products'] ?? [];
         $updateProduct->estimatedTime = $data['estimated_time'] ?? 0;
         $updateProduct->teachers = $data['teachers'] ?? [];
-        $updateProduct->bannerFile = $data['banner_file'] ?? '';
-        $updateProduct->catalogueFile = $data['catalogue_file'] ?? '';
         $updateProduct->price = $data['price'] ?? 0;
         $updateProduct->status = $data['status'] ?? null;
         $updateProduct->prepayment = $data['prepayment'] ?? null;
@@ -70,6 +68,8 @@ class UpdateProductDTO
         $updateProduct->requiredInterview = $data['required_interview'] ?? 0;
         $updateProduct->saleDays = $data['sale_days'] ?? null;
         $updateProduct->cycleDays = $data['cycle_days'][0] ?? null;
+//        $updateProduct->bannerFile = $data['banner_file'] ?? '';
+//        $updateProduct->catalogueFile = $data['catalogue_file'] ?? '';
 
         return $updateProduct;
     }
@@ -154,15 +154,15 @@ class UpdateProductDTO
         return $this->status;
     }
 
-    public function getBannerFile(): string
-    {
-        return $this->bannerFile;
-    }
-
-    public function getCatalogueFile(): string
-    {
-        return $this->catalogueFile;
-    }
+//    public function getBannerFile(): string
+//    {
+//        return $this->bannerFile;
+//    }
+//
+//    public function getCatalogueFile(): string
+//    {
+//        return $this->catalogueFile;
+//    }
 
     public function getPrepayment(): ?int
     {

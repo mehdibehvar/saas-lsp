@@ -105,8 +105,6 @@ class Product extends Model
             'gift_products' => $productDTO->getGiftProducts(),
             'estimated_time' => $productDTO->getEstimatedTime(),
             'price' => $productDTO->getPrice(),
-            'banner_url' => $productDTO->getBannerFile(),
-            'catalogue_url' => $productDTO->getCatalogueFile(),
             'status' => ProductStatus::from($productDTO->getStatus()),
             'creator_id' => UserService::userId(),
             'is_on_sale' => $productDTO->getIsOnSale(),
@@ -119,6 +117,8 @@ class Product extends Model
             'required_interview' => $productDTO->getIsRequiredInterview(),
             'sale_days' => $productDTO->getSaleDays(),
             'cycle_days' => $productDTO->getCycleDays(),
+//            'banner_url' => $productDTO->getBannerFile(),
+//            'catalogue_url' => $productDTO->getCatalogueFile(),
         ]);
     }
 

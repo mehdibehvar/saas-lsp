@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Product\Http\Controllers;
 
 use App\Core\Access\AccessService;
+use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\Darbaan\DarbaanService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -27,9 +28,11 @@ use App\Modules\LMS\Product\Enums\ProductSupportType;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
+use App\Modules\LMS\Product\Validators\Product\UploadCatalogueAndBannerValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Modules\LMS\Shared\Services\EnrollmentWizard;
+use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
@@ -135,6 +138,43 @@ class ProductController extends Controller
         }
 
         return $this->showVideoItem($request, $slug, $productItem);
+    }
+
+    public function uploadCatalogueAndBannerForm(Request $request, Product $product)
+    {
+        return WebResponse::view('modules.lms.product.form-upload-catalogue-banner', compact('product'));
+    }
+
+    public function uploadCatalogueAndBanner(Request $request, Product $product)
+    {
+        $uploadCatalogueAndBannerValidator = UploadCatalogueAndBannerValidator::validateOrFail($request->all());
+        try {
+
+            if ($request->has('banner')) {
+                $banner = json_decode($uploadCatalogueAndBannerValidator->get('banner'), true);
+                $attachmentBanner = Attachment::createOrUpdate($banner);
+                $bannerFullUrl = Storage::url($attachmentBanner->url);
+
+                $product->update([
+                    'banner_url' => $bannerFullUrl
+                ]);
+            }
+
+            if ($request->has('catalogue')) {
+                $catalogue = json_decode($uploadCatalogueAndBannerValidator->get('catalogue'), true);
+                $attachmentCatalogue = Attachment::createOrUpdate($catalogue);
+                $catalogueFullUrl = Storage::url($attachmentCatalogue->url);
+
+                $product->update([
+                    'catalogue_url' => $catalogueFullUrl
+                ]);
+            }
+
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success('آپلود شد');
     }
 
     private function showVideoItem(Request $request, string $slug, ProductItem $productItem = null)
