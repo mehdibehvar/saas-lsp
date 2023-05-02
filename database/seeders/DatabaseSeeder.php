@@ -63,6 +63,7 @@ class DatabaseSeeder extends Seeder
             SurveyCandidateSeeder::class,
             SurveySeeder::class,
             AccountingAccountsTableSeeder::class,
+            PositionSeeder::class,
         ]);
     }
 }
