@@ -12,7 +12,7 @@ class UpdateProductDTO
     private string $slug;
     private string $ageRange;
     private string $supportType;
-    private string $supertype;
+    private ?int $supertype;
     private Carbon $startsAt;
     private int $categoryId;
     private array $preReqs;
@@ -22,16 +22,14 @@ class UpdateProductDTO
     private ?array $teachers;
     private int $price;
     private ?int $status;
-//    private string $bannerFile;
-//    private string $catalogueFile;
     private ?int $prepayment;
     private ?int $installmentCount;
     private int $isOnSale;
     private array $interviewerIds;
     private bool $isProtected;
     private array $freeAccess;
-    private int $streamService;
-    private string $streamId;
+    private ?int $streamService;
+    private ?string $streamId;
     private bool $isDownloadable;
     private bool $requiredInterview;
     private int $saleDays;
@@ -46,7 +44,7 @@ class UpdateProductDTO
         $updateProduct->slug = $data['slug'] ?? '';
         $updateProduct->ageRange = $data['age_range'];
         $updateProduct->supportType = $data['support_type'];
-        $updateProduct->supertype = $data['supertype'];
+        $updateProduct->supertype = $data['supertype'] ?? null;
         $updateProduct->startsAt = Carbon::parse($data['starts_at']);
         $updateProduct->categoryId = isset($data['category_id']) ? intval($data['category_id'][0]) : 0;
         $updateProduct->preReqs = $data['pre_reqs'] ?? [];
@@ -68,8 +66,6 @@ class UpdateProductDTO
         $updateProduct->requiredInterview = $data['required_interview'] ?? 0;
         $updateProduct->saleDays = $data['sale_days'] ?? null;
         $updateProduct->cycleDays = $data['cycle_days'][0] ?? null;
-//        $updateProduct->bannerFile = $data['banner_file'] ?? '';
-//        $updateProduct->catalogueFile = $data['catalogue_file'] ?? '';
 
         return $updateProduct;
     }
@@ -84,7 +80,7 @@ class UpdateProductDTO
         return $this->supportType;
     }
 
-    public function getSupertype(): string
+    public function getSupertype(): ?string
     {
         return $this->supertype;
     }
@@ -154,16 +150,6 @@ class UpdateProductDTO
         return $this->status;
     }
 
-//    public function getBannerFile(): string
-//    {
-//        return $this->bannerFile;
-//    }
-//
-//    public function getCatalogueFile(): string
-//    {
-//        return $this->catalogueFile;
-//    }
-
     public function getPrepayment(): ?int
     {
         return $this->prepayment;
@@ -194,12 +180,12 @@ class UpdateProductDTO
         return $this->freeAccess;
     }
 
-    public function getStreamService(): int
+    public function getStreamService(): ?int
     {
         return $this->streamService;
     }
 
-    public function getStreamId(): string
+    public function getStreamId(): ?string
     {
         return $this->streamId;
     }
