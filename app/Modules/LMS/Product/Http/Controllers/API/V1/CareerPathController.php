@@ -150,8 +150,6 @@ class CareerPathController extends Controller
      */
     public function showItems(Request $request, CareerPath $careerPath)
     {
-        $productSuperTypeSetting = json_decode(str_replace('\r', '', Setting::where('key', 'product_product_lms_product_supertype')->first()->options ?? ''), true) ?? [];
-
         $careerPathProductItems = $careerPath->careerPathItems()
             ->join('lms_product_items', 'lms_career_path_items.item_id', '=', 'lms_product_items.id')
             ->join('lms_products', 'lms_product_items.product_id', '=', 'lms_products.id')
