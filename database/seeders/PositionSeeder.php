@@ -6,10 +6,18 @@ use App\Core\Access\Entities\Role;
 use App\Core\Access\Enums\RoleLevel;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Seeder;
 
 class PositionSeeder extends Seeder
 {
+    private Collection $roles;
+
+    public function __construct()
+    {
+        $this->roles = Role::all();
+    }
+
     /**
      * Run the database seeds.
      *
@@ -24,7 +32,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden' => false,
             'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'roles' => $this->getRoleIds(['cms_editor', 'lms_editor']),
         ]);
 
         Position::firstOrCreate(['name_en' => 'writer'], [
@@ -330,5 +338,10 @@ class PositionSeeder extends Seeder
             'meta' => '{"min_salary": 10000, "max_salary": 10000}',
             'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
         ]);
+    }
+
+    public function getRoleIds(array $roleName): array
+    {
+        return $this->roles->whereIn('name_en', $roleName)->pluck('id')->toArray();
     }
 }
