@@ -9,6 +9,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\Ip;
 use App\Core\Platform\Entities\Setting;
+use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Entities\Position;
@@ -21,6 +22,7 @@ use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductAgeRange;
 use App\Modules\LMS\Product\Enums\ProductCycleDays;
+use App\Modules\LMS\Product\Enums\ProductEstimatedTime;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductStreamService;
@@ -55,20 +57,25 @@ class ProductController extends Controller
 
     public function addOrEdit(Request $request, Product $product)
     {
+        $productSuperTypeSetting = SuperType::lms() ?? [];
+        if (empty($productSuperTypeSetting->toArray())) {
+            return redirect()->to('core/super-types/list?et=lms');
+        }
+
         $productTypes = ProductType::persianList();
         $accessTypes = ProductAccessType::persianList();
         $productStatuses = ProductStatus::persianList();
         $ageRange = ProductAgeRange::persianList();
         $supportType = ProductSupportType::persianList();
-        $productSuperTypeSetting = Setting::where('key', 'product_product_lms_product_supertype')->first()->options ?? [];
         $terms = Term::where('module', 'lms')->latest()->get();
         $categories = $terms->where('type', 'category');
         $tags = $terms->where('type', 'tag');
         $careerPositions = Position::all();
         $productStreamService = ProductStreamService::persianList();
         $productCycleDays = ProductCycleDays::persianList();
-
-        return WebResponse::view('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags', 'careerPositions', 'productStreamService', 'productCycleDays'));
+        $estimatedTime  = ProductEstimatedTime::persianList();
+        $isEdit = str_contains( $request->getUri(), 'edit');
+        return WebResponse::view('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags', 'careerPositions', 'productStreamService', 'productCycleDays', 'estimatedTime', 'isEdit'));
     }
 
     public function importChapters(Request $request, Product $product)

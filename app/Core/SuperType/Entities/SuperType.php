@@ -3,11 +3,10 @@
 namespace App\Core\SuperType\Entities;
 
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Core\SuperType\Database\Factories\SuperTypeFactory;
 
 /**
@@ -26,7 +25,6 @@ use App\Core\SuperType\Database\Factories\SuperTypeFactory;
 class SuperType extends Model
 {
     use HasFactory;
-    use EntityHasMetadataTrait;
 
     protected $table = 'super_types';
 
@@ -36,9 +34,9 @@ class SuperType extends Model
         'payload' => 'array',
     ];
 
-    public function metadata(): EntityMetadata
+    public static function lms()
     {
-        return new EntityMetadata('Entity custom type', 'نوع موجودیت');
+        return self::where('entity', Product::class)->get();
     }
 
     public static function newFactory()

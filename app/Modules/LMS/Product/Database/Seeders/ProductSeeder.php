@@ -182,15 +182,11 @@ class ProductSeeder extends Seeder
 
         $phpExpert = Product::create([
             'type' => ProductType::OnlineCourse->value,
-            'supertype' => 'technical',
             'age_range' => $ageRange[count($ageRange) - 1],
             'support_type' => $supportType[count($supportType) - 1],
             'slug' => 'php expert',
             'title' => 'php expert',
-//            'stream_service' => $this->faker->name,
-//            'stream_id' => $this->faker->randomNumber(1, 20),
             'starts_at' => '2023-04-04 10:51:28',
-//            'access_type' => Arr::random(ProductAccessType::cases())->value,
             'category_id' => 1,
             'pre_reqs' => '{}',
             'tags' => '{}',
@@ -343,15 +339,11 @@ class ProductSeeder extends Seeder
 
         $jsExpert = Product::create([
             'type' => ProductType::OnlineCourse->value,
-            'supertype' => 'technical',
             'age_range' => $ageRange[count($ageRange) - 1],
             'support_type' => $supportType[count($supportType) - 1],
             'slug' => 'js expert',
             'title' => 'js expert',
-//            'stream_service' => $this->faker->name,
-//            'stream_id' => $this->faker->randomNumber(1, 20),
             'starts_at' => '2023-04-04 10:51:28',
-//            'access_type' => Arr::random(ProductAccessType::cases())->value,
             'category_id' => 1,
             'pre_reqs' => '{}',
             'tags' => '{}',

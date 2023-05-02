@@ -18,6 +18,10 @@
                 @csrf
                 <input type="hidden" name="api_key"
                        value="<?= generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()) ?>">
+                <input type="hidden" name="lms_product_id" value="{{ $product?->id }}">
+                @if($isEdit)
+                    <input type="hidden" name="product_id" value="{{ $product?->id }}">
+                @endif
                 <div class="row justify-content-center">
                     <div class="col-lg-10 padding-y">
                         <div class="row flex-column">
@@ -56,9 +60,9 @@
                                         <label>سوپر تایپ محصولات آموزشی </label>
                                         <select name="supertype" id="">
                                             <option value="">انتخاب کنید ...</option>
-                                            @foreach($productSuperTypeSetting as $name => $setting)
+                                            @foreach($productSuperTypeSetting as $superType)
                                                 <option
-                                                    value="{{ $name }}" {{ $name == $product->supertype ? 'selected' : '' }}>{{ $setting }}</option>
+                                                    value="{{ $superType->id }}" {{ $superType->id == $product->supertype ? 'selected' : '' }}>{{ $superType->name_fa }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -91,7 +95,7 @@
                                 <div class="col-xl-6">
                                     <div class="input-group">
                                         <label>رایگان برای نقش های</label>
-                                        <select name="free_access[]" id="">
+                                        <select name="free_access[]" id="free_access">
                                             <option value="">انتخاب کنید ...</option>
                                             @foreach($careerPositions as $position)
                                                 <option
@@ -223,7 +227,11 @@
                                             یادگیری</label>
                                         <select name="estimated_time">
                                             <option>انتخاب کنید</option>
-                                            <option value="7">یک هفته</option>
+                                            @foreach($estimatedTime as $key => $value)
+                                                <option
+                                                    value="{{ $key }}" {{ $product?->estimated_time == $key ? 'selected' :'' }}>{{ $value }}</option>
+                                            @endforeach
+                                            {{--<option value="7">یک هفته</option>
                                             <option value="14">دو هفته</option>
                                             <option value="30">1 ماه</option>
                                             <option value="60">2 ماه</option>
@@ -236,7 +244,7 @@
                                             <option value="270">9 ماه</option>
                                             <option value="300">10 ماه</option>
                                             <option value="330">11 ماه</option>
-                                            <option value="360">12 ماه</option>
+                                            <option value="360">12 ماه</option>--}}
                                         </select>
                                     </div>
                                 </div>
@@ -332,7 +340,8 @@
                             <div class="mt-4 row align-items-center">
                                 <div class="col-xl-4 col-sm-6">
                                     <label>
-                                        <input class="switch" type="checkbox" name="is_on_sale" id="is_on_sale" {{ $product->is_on_sale == 1 ? 'checked' : '' }}>
+                                        <input class="switch" type="checkbox" name="is_on_sale"
+                                               id="is_on_sale" {{ $product->is_on_sale == 1 ? 'checked' : '' }}>
                                         فعال بودن وضعیت فروش
                                     </label>
                                 </div>
@@ -352,6 +361,15 @@
     @include('Script::magic-suggest')
     @include('Script::date-picker')
     <script>
+        $('#free_access').magicSuggest({
+            placeholder: 'تایپ کنید ...',
+            // data: window.location.origin + '/app/api/teachers',
+            allowFreeEntries: false,
+            maxSelection: 1,
+            method: 'get',
+            {{--value:<?= json_encode(isset($product)?["{$product->teacher_id}"]:[]) ?>--}}
+        });
+
         $('#ms-teacher').magicSuggest({
             placeholder: 'تایپ کنید ...',
             data: window.location.origin + '/app/api/teachers',

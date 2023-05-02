@@ -133,7 +133,11 @@ abstract class EntityValidator
     {
         $errors = [];
         foreach ($this->errors as $key => $error) {
-            $errors [] = $error[0];
+            if(is_array($error)){
+                $errors [] = $error[0];
+            }else{
+                $errors [] = $error;
+            }
         }
 
         return $errors;

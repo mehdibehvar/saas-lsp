@@ -23,6 +23,7 @@ return new class extends Migration {
             $table->boolean('is_downloadable')->default(0)->after('required_interview');
             $table->unsignedSmallInteger('sale_days')->nullable()->after('is_downloadable');
             $table->unsignedSmallInteger('cycle_days')->nullable()->after('sale_days');
+            $table->unsignedBigInteger('supertype')->change()->nullable();
         });
     }
 
