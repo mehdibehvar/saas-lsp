@@ -13,6 +13,7 @@ class UpdateBankAccountValidator extends EntityValidator
         $validBankAccountIban = collect(BankAccountIban::cases())->pluck('value')->toArray();
         return [
             'bank_id' => 'required|exists:bank_banks,id',
+            'owner_name'=> 'required',
             'card_number' => 'required|numeric|digits:16',
             'sheba_number' => 'required|numeric|digits:24',
             'account_number' => 'nullable|numeric',

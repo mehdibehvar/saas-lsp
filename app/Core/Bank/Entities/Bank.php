@@ -13,8 +13,8 @@ class Bank extends Model
     protected $perPage = 20;
     protected $guarded = [];
 
-    public function bank()
+    public function accounts()
     {
-        return $this->belongsTo(Bank::class);
+        return $this->hasMany(BankAccount::class);
     }
 }

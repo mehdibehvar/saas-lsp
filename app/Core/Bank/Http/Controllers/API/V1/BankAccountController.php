@@ -15,7 +15,6 @@ class BankAccountController extends Controller
 {
     public function list(Request $request)
     {
-        Auth::loginUsingId(5);
         $addresses = (new BankAccountFilter)
             ->select(['*'])
             ->search($request->get('s'))
