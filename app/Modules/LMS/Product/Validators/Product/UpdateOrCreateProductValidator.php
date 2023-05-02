@@ -4,6 +4,7 @@ namespace App\Modules\LMS\Product\Validators\Product;
 
 use App\Core\General\Contracts\EntityValidator;
 use App\Core\Platform\Entities\Setting;
+use App\Modules\LMS\Product\Enums\ProductCycleDays;
 use Carbon\Carbon;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
@@ -18,28 +19,32 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'type' => 'required|numeric',
             'title' => 'required|string',
             'age_range' => 'required|in:all,kids,adult',
-            'support_type' => 'required|in:no-support,forum,ticketing,ticketing-and-forum',
+            'support_type' => 'required|in:no-support,ticketing',
             'supertype' => 'required|string',
             'slug' => 'required|string',
             'starts_at' => 'required|date',
-            'sale_starts_at' => 'nullable|date',
-            'access_type' => 'required|numeric',
+            'free_access' => 'required|array',
             'category_id' => 'nullable|numeric',
             'pre_reqs' => 'nullable|numeric',
             'tags' => 'nullable|array',
             'gift_products' => 'nullable|array',
             'estimated_time' => 'nullable|numeric',
             'price' => 'required|integer|min:0',
-            'banner_file' => 'nullable|file',
-            'catalogue_file' => 'nullable|file',
             'status' => 'required|numeric',
             'prepayment' => 'nullable|numeric',
             'installment_count' => 'nullable|numeric',
             'demo_items' => 'nullable|numeric',
             'is_on_sale' => 'nullable|in:on',
             'interviewer_ids' => 'nullable|array',
-            'requires_crm' => 'nullable|in:on',
             'teachers' => 'nullable|array',
+            'stream_service' => 'nullable|string',
+            'stream_id' => 'nullable|string',
+            'is_downloadable' => 'required|in:on',
+            'required_interview' => 'required|in:on',
+            'sale_days' => 'required|numeric',
+            'cycle_days' => 'required|array',
+//            'banner_file' => 'nullable|file',
+//            'catalogue_file' => 'nullable|file',
         ];
     }
 
@@ -50,8 +55,8 @@ class UpdateOrCreateProductValidator extends EntityValidator
             return true;
         }
 
-        if (!ProductAccessType::tryFrom($this->requestData['access_type'])) {
-            $this->setError('نوع دسترسی نامعتبر میباشد');
+        if (!ProductCycleDays::tryFrom($this->requestData['cycle_days'][0])) {
+            $this->setError('چرخه زمانی برگزاری نامعتبر میباشد');
             return true;
         }
 
@@ -62,11 +67,6 @@ class UpdateOrCreateProductValidator extends EntityValidator
 
         if (Carbon::parse($this->requestData['starts_at'])->lt(Carbon::now())) {
             $this->setError('تاریخ انتشار باید جلو تر از تاریخ کنونی باشد');
-            return true;
-        }
-
-        if (Carbon::parse($this->requestData['sale_starts_at'])->lt(Carbon::now())) {
-            $this->setError('تاریخ شروع فروش باید جلو تر از تاریخ کنونی باشد');
             return true;
         }
 
