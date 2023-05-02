@@ -14,6 +14,8 @@ return [
         ["icon" => "si-monitor-r", "title" => "اکشن لاگ", "url" => route('core.action.log.list'), 'sub_module' => 'actionlog', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core.shortlinks.list'), 'sub_module' => 'shortlink', 'min_access' => RoleLevel::Reader],
         ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar'), 'min_access' => RoleLevel::Editor],
+        ["icon" => "si-map-view-r", "title" => "آدرس ها", "url" => route('core.location.address.list'), 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-credit-card-r", "title" => "حساب های بانکی", "url" => route('core.work.calendar'), 'min_access' => RoleLevel::Manager],
         ["icon" => "si-calendar-dates-r", "title" => "wp importer", "url" => route('core.wp.importer'), 'sub_module' => 'wpimporter', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-megaphone-r", "title" => "اطلاع رسانی", "url" => route('core.notificationMessage.list'), 'sub_module' => 'notification', 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-file-agreement-r", "title" => "گزارشات", "url" => route('core.reports'), 'min_access' => RoleLevel::Supervisor],

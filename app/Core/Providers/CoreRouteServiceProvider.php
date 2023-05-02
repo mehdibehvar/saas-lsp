@@ -32,6 +32,7 @@ class CoreRouteServiceProvider extends ServiceProvider
             'Seo/Routes/seo.php',
             'Platform/Event/Routes/event.php',
             'Notification/Routes/web.php',
+            'Location/Routes/location.php',
         ];
         foreach ($routes as $route) {
             Route::middleware('web')
