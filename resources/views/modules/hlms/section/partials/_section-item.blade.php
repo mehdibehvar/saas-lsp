@@ -3,7 +3,7 @@
         <div class="content">
             <div class="scrollable">
                 <div class="list-col lg d-flex">
-                    <div class="title">
+                    <div class="title fw-700">
                         <span class="badge-message bg-warning after-none ms-2">{{ $section->order }}</span>
                         <span>
                             <div class="md">
@@ -16,7 +16,7 @@
                 </div>
                 <i class="separator"></i>
             </div>
-            <div class="list-col sm fs-14 {{ $section->is_active ? 'text-success' : 'text-danger' }}">
+            <div class="list-col sm fs-14 fw-700 {{ $section->is_active ? 'text-success' : 'text-danger' }}">
                 {{ $section->is_active ? 'فعال' : 'غیرفعال' }}
             </div>
             <div class="d-flex align-items-center">

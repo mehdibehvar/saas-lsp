@@ -315,7 +315,7 @@
                                         <div class="col-sm-8">
                                             <label>
                                                 <input class="switch" type="checkbox" name="is_active">
-                                                وضعیت فعال باشد
+                                                وضعیت فعال
                                             </label>
                                         </div>
                                         <div class="col-sm-4">

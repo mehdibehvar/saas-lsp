@@ -52,6 +52,7 @@ return [
         ['module' => 'hlms'],
 
         ["icon" => "si-book-open-r", "title" => "دوره ها", "url" => route('hlms.course.list')],
+        ["icon" => "si-book-open-r", "title" => "دانش پذیران", "url" => route('hlms.subscription.list')],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'hlms'])],
     ],
     "پشتیبانی" => [

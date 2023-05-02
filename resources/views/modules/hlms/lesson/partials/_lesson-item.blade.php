@@ -3,7 +3,7 @@
         <div class="content" @if($lesson->sections->count() > 0)onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"@endif>
             <div class="scrollable">
                 <div class="list-col lg d-flex">
-                    <div class="title">
+                    <div class="title fw-700">
                         <span class="badge-message bg-success after-none ms-2">{{ $lesson->order }}</span>
                         <span>
                             <div class="md">
@@ -16,7 +16,7 @@
                 </div>
                 <i class="separator"></i>
             </div>
-            <div class="list-col sm fs-14 {{ $lesson->is_active ? 'text-success' : 'text-danger' }}">
+            <div class="list-col sm fs-14 fw-700 {{ $lesson->is_active ? 'text-success' : 'text-danger' }}">
                 {{ $lesson->is_active ? 'فعال' : 'غیرفعال' }}
             </div>
             <div class="d-flex align-items-center">

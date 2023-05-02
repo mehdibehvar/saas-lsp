@@ -32,7 +32,7 @@ return new class extends Migration
             $table->string('error_message', 512)->nullable();
             $table->unsignedTinyInteger('status')->nullable();
             $table->text('description')->nullable();
-            $table->string('ip', 64);
+            $table->string('ip', 32);
 
             $table->timestamp('verified_at')->nullable();
             $table->unsignedBigInteger('verified_by')->nullable();

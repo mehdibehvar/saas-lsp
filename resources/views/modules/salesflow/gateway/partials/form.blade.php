@@ -39,7 +39,7 @@
         <label>
             <input class="switch" type="checkbox"
                    name="is_active" {{ isset($gateway) && $gateway->is_active ? 'checked="checked"' : '' }}>
-            وضعیت فعال باشد
+            وضعیت فعال
         </label>
     </div>
     <div class="col-sm-4 d-flex">

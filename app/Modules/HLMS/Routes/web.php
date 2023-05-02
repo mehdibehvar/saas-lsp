@@ -4,10 +4,12 @@ use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Lesson;
 use App\Modules\HLMS\Entities\Module;
 use App\Modules\HLMS\Entities\Section;
+use App\Modules\HLMS\Entities\Subscription;
 use App\Modules\HLMS\Http\Controllers\CourseController;
 use App\Modules\HLMS\Http\Controllers\LessonController;
 use App\Modules\HLMS\Http\Controllers\ModuleController;
 use App\Modules\HLMS\Http\Controllers\SectionController;
+use App\Modules\HLMS\Http\Controllers\SubscriptionController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('hlms/course')
@@ -103,5 +105,25 @@ Route::prefix('hlms/section')
 
         Route::post('{section}/delete', [SectionController::class, 'delete'])
             ->can('delete', 'section')
+            ->name('delete');
+    });
+
+Route::prefix('hlms/subscription')
+    ->name('hlms.subscription.')
+    ->group(function () {
+        Route::get('list', [SubscriptionController::class, 'list'])
+            ->can('viewAny', Subscription::class)
+            ->name('list');
+
+        Route::post('add', [SubscriptionController::class, 'createOrUpdate'])
+            ->can('create', Subscription::class)
+            ->name('store');
+
+        Route::post('{subscription}/edit', [SubscriptionController::class, 'createOrUpdate'])
+            ->can('update', 'subscription')
+            ->name('update');
+
+        Route::post('{subscription}/delete', [SubscriptionController::class, 'delete'])
+            ->can('delete', 'subscription')
             ->name('delete');
     });

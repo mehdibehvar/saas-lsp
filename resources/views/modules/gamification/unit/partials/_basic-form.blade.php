@@ -87,7 +87,7 @@
                     <label>
                         <input class="switch" type="checkbox" name="is_active"
                             {{ isset($unit) && $unit->is_active ? 'checked' : '' }}>
-                        وضعیت فعال باشد
+                        وضعیت فعال
                     </label>
                 </div>
                 <div class="col-12 col-sm-4 col-md-2 me-auto">

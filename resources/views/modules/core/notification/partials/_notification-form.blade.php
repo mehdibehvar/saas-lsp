@@ -125,7 +125,7 @@
                     <label>
                         <input class="switch" {{ isset($notificationMessage) && $notificationMessage->is_active ? 'checked' : '' }} type="checkbox"
                                name="is_active">
-                        وضعیت فعال باشد
+                        وضعیت فعال
                     </label>
                 </div>
                 <div class="col-lg-2 col-sm-4 col-12">

@@ -11,10 +11,11 @@ class HlmsDatabaseSeeder extends Seeder
     public function run()
     {
         $this->call([
-                        CourseSeeder::class,
-                        ModuleSeeder::class,
-                        LessonSeeder::class,
-                        SectionSeeder::class,
-                    ]);
+            CourseSeeder::class,
+            ModuleSeeder::class,
+            LessonSeeder::class,
+            SectionSeeder::class,
+            SubscriptionSeeder::class,
+        ]);
     }
 }

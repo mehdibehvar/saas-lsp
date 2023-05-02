@@ -41,10 +41,13 @@ class Course extends Model
         'teachers' => 'array',
         'status' => CourseStatus::class,
     ];
-
     protected static function newFactory()
     {
         return CourseFactory::new();
+    }
+    public static function getForSelect()
+    {
+        return self::query()->pluck('name_fa', 'id')->toArray();
     }
 
     public function modules(): HasMany
@@ -52,7 +55,6 @@ class Course extends Model
         return $this->hasMany(Module::class, 'course_id')
                 ->orderBy('order');
     }
-
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');

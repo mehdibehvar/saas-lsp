@@ -29,7 +29,7 @@ return new class extends Migration{
             $table->unsignedInteger('items_count')->default(0);
 
             $table->enum('status', array_column(CartStatus::cases(), 'value'))->index();
-            $table->string('ip', 64);
+            $table->string('ip', 32);
 
             $table->softDeletes();
             $table->timestamps();
