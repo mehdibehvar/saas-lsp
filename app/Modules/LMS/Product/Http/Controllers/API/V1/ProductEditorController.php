@@ -156,31 +156,35 @@ class ProductEditorController extends Controller
             return JsonResponse::unprocessableEntity('', $addChapterValidator->errors());
         }
 
-        $orderValue = $product->items->max('order') + 1;
+        try {
+            $orderValue = $product->items->max('order') + 1;
 
-        $type = $addChapterValidator->get('type') ?
-            ProductItemType::from($addChapterValidator->get('type')) :
-            ProductItemType::Chapter;
+            $type = $addChapterValidator->get('type') ?
+                ProductItemType::from($addChapterValidator->get('type')) :
+                ProductItemType::Chapter;
 
-        $params = [
-            'type' => $type,
-            'title' => $addChapterValidator->get('title'),
-            'order' => $orderValue,
-            'creator_id' => UserService::userId(),
-            'description' => $addChapterValidator->get('description'),
-            'is_demo' => false,
-            'published_at' => null,
-            'scheduled_for' => null,
-            'is_wrapper' => 1,
-        ];
+            $params = [
+                'type' => $type,
+                'title' => $addChapterValidator->get('title'),
+                'order' => $orderValue,
+                'creator_id' => UserService::userId(),
+                'description' => $addChapterValidator->get('description'),
+                'is_demo' => false,
+                'published_at' => null,
+                'scheduled_for' => null,
+                'is_wrapper' => 1,
+            ];
 
-        $productItem = $product->items()->create($params);
-        if ($productItem) {
-            return JsonResponse::successfullyCreated('با موفقیت ایجاد گردید', [
-                'product_item' => $productItem
-            ]);
+            $productItem = $product->items()->create($params);
+            if ($productItem) {
+                return JsonResponse::successfullyCreated('با موفقیت ایجاد گردید', [
+                    'product_item' => $productItem
+                ]);
+            }
+
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
-
         return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
     }
 
