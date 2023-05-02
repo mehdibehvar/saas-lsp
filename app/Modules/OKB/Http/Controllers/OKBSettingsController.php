@@ -8,6 +8,6 @@ class OKBSettingsController
 {
     public function screen()
     {
-        return WebResponse::appView('module.okb.setting');
+        return WebResponse::view('modules.okb.setting');
     }
 }

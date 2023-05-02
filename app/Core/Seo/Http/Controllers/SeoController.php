@@ -12,7 +12,7 @@ class SeoController extends Controller
 {
     public function add()
     {
-        return app_view('module.core.seo.add');
+        return view('modules.core.seo.add');
     }
 
     public function create(Request $request)
@@ -20,11 +20,10 @@ class SeoController extends Controller
         if (!$request->has('et') || !$request->has('ei'))
             return false;
 
-        $entityType = Str::plural($request->get('et'));
+        $entityType = modules($request->get('et'))->namespace;
         $entityId = $request->get('ei');
-        // TODO get model from platform
         $seo = json_encode($request->get('seo'));
-        $data = DB::table($entityType)->where('id', $entityId)->update(['seo' => $seo]);
+        (new $entityType)->where('id', $entityId)->update(['seo' => $seo]);
 
         return JsonResponse::successfullyCreated('سئو با موفقت بروز شد!');
     }

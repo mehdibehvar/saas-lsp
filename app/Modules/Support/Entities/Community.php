@@ -45,7 +45,7 @@ class Community extends Model
         return CommunityFactory::new();
     }
 
-    public static function getForSelect($justActive = true)
+    public static function getForSelect($justActive = true): array
     {
         return Community::query()
             ->when($justActive, function (Builder $query) {
@@ -62,5 +62,11 @@ class Community extends Model
     public function parent(): BelongsTo
     {
         return $this->belongsTo(self::class, 'parent_id');
+    }
+
+    public function children(): HasMany
+    {
+        return $this->hasMany(self::class, 'parent_id')
+            ->withCount('topics');
     }
 }

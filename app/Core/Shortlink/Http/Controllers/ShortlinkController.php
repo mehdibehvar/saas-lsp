@@ -22,7 +22,7 @@ class ShortlinkController
 
         abort(404);
         dd($shortlinks);
-        return WebResponse::appView('module.core.link-shorter.list', compact('shortlinks'));
+        return WebResponse::view('modules.core.link-shorter.list', compact('shortlinks'));
     }
 
     public function edit(Shortlink $shortlink)

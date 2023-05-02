@@ -50,7 +50,7 @@ class EnrollmentController extends Controller
             $chapters[$product->id] = $product->chapters;
         }
 
-        return WebResponse::appView('module.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes', 'users', 'chapters'));
+        return WebResponse::view('modules.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes', 'users', 'chapters'));
     }
 
     public function updateActivation(Request $request, Subscription $subscription)
@@ -99,7 +99,7 @@ class EnrollmentController extends Controller
             $groupedChapters[$chapterEnrollment->category_id][] = $chapterEnrollment;
         }
 
-        return WebResponse::appView('app.profile.my-enrollments.mine', compact('enrollments', 'chapterEnrollments', 'groupedChapters', 'user'));
+        return WebResponse::view('app.profile.my-enrollments.mine', compact('enrollments', 'chapterEnrollments', 'groupedChapters', 'user'));
     }
 
     public function subscribeFreely(Request $request, Product $product)

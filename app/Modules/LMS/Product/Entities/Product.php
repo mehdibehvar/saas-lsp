@@ -69,11 +69,12 @@ class Product extends Model
         'pre_reqs' => 'array',
         'status' => ProductStatus::class,
         'type' => ProductType::class,
-        'access_type' => ProductAccessType::class,
+//        'access_type' => ProductAccessType::class,
         'tags' => 'array',
         'interviewer_ids' => 'array',
         'gift_products' => 'array',
-        'faculty' => 'array'
+        'faculty' => 'array',
+        'free_access' => 'array',
     ];
     protected $dates = ['starts_at', 'sale_starts_at'];
     protected $guarded = [];
@@ -85,7 +86,7 @@ class Product extends Model
 
     public static function new(UpdateProductDTO $productDTO): Product
     {
-        $existProduct = self::where('slug', $productDTO->getSlug())->first();
+        $existProduct = self::where('slug', ProductSlug::fromString($productDTO->getSlug()))->first();
         if ($existProduct) {
             throw ProductApplicationException::theProductSlugMustBeUnique();
         }
@@ -93,30 +94,31 @@ class Product extends Model
         return new Product([
             'type' => ProductType::from($productDTO->getProductType()),
             'title' => $productDTO->getTitle(),
-            'slug' => $productDTO->getSlug(),
+            'slug' => ProductSlug::fromString($productDTO->getSlug()),
             'age_range' => $productDTO->getAgeRange(),
             'support_type' => $productDTO->getSupportType(),
-            'supertype' => $productDTO->getLmsProductSupertype(),
+            'supertype' => $productDTO->getSupertype(),
             'starts_at' => $productDTO->getStartsAt(),
-            'sale_starts_at' => $productDTO->getSaleStartsAt(),
-            'access_type' => ProductAccessType::from($productDTO->getAccessType()),
             'category_id' => $productDTO->getCategoryId(),
             'pre_reqs' => $productDTO->getPreReqs(),
             'tags' => $productDTO->getTags(),
             'gift_products' => $productDTO->getGiftProducts(),
             'estimated_time' => $productDTO->getEstimatedTime(),
             'price' => $productDTO->getPrice(),
-            'banner_url' => $productDTO->getBannerFile(),
-            'catalogue_url' => $productDTO->getCatalogueFile(),
             'status' => ProductStatus::from($productDTO->getStatus()),
-//            'prepayment' => $productDTO->getPrepayment(),
-//            'installment_count' => $productDTO->getInstallmentCount(),
-            'demo_items' => $productDTO->getDemoItems(),
             'creator_id' => UserService::userId(),
             'is_on_sale' => $productDTO->getIsOnSale(),
             'interviewer_ids' => $productDTO->getInterviewerIds(),
-            'requires_crm' => $productDTO->getRequiresCrm(),
             'teachers' => $productDTO->getTeachers(),
+            'free_access' => $productDTO->getFreeAccess(),
+            'stream_service' => $productDTO->getStreamService(),
+            'stream_id' => $productDTO->getStreamId(),
+            'is_downloadable' => $productDTO->getIsDownloadable(),
+            'required_interview' => $productDTO->getIsRequiredInterview(),
+            'sale_days' => $productDTO->getSaleDays(),
+            'cycle_days' => $productDTO->getCycleDays(),
+//            'banner_url' => $productDTO->getBannerFile(),
+//            'catalogue_url' => $productDTO->getCatalogueFile(),
         ]);
     }
 
@@ -128,7 +130,7 @@ class Product extends Model
         return $products->get();
     }
 
-    public static function getInComingWebinar($hours = 48)
+    public static function getUpcomingWebinar($hours = 48)
     {
         return Product::where('type', ProductType::Webinar)->where('is_on_sale', 1)
             ->where('starts_at', '<', Carbon::now()->addHours($hours))
@@ -278,30 +280,29 @@ class Product extends Model
         return $this->id;
     }
 
-    public function addMentor(int $facultyId)
+    public function addMentor(int $mentorId): void
     {
         $faculty = $this->faculty ?? [];
 
-        if (in_array($facultyId, $faculty['mentors'] ?? [])) {
+        if (in_array($mentorId, $faculty['mentors'] ?? [])) {
             throw ProductApplicationException::mentorAlreadyExists();
         }
 
-        $faculty['mentors'][] = $facultyId;
+        $faculty['mentors'][] = $mentorId;
 
         $this->attributes['faculty'] = json_encode($faculty);
 
         $this->save();
     }
 
-    public function removeMentor(int $facultyId)
+    public function removeMentor(int $mentorId)
     {
         $faculty = $this->faculty ?? [];
 
-        if (!in_array($facultyId, $faculty['mentors'] ?? [])) {
+        if (!in_array($mentorId, $faculty['mentors'] ?? [])) {
             throw ProductApplicationException::mentorDoesNotExists();
         }
-
-        unset($faculty['mentors'][$facultyId]);
+        $faculty['mentors'] = array_diff($faculty['mentors'], [$mentorId]);
 
         $this->attributes['faculty'] = json_encode($faculty);
 
@@ -515,10 +516,10 @@ class Product extends Model
         return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
     }
 
-   /* public function category(): HasOneThrough
-    {
-        return $this->hasOneThrough(Term::class, \App\Modules\LMS\Entities\Product\Taxonomy::class, 'term_id', 'term_id', 'category_id', 'term_id');
-    }*/
+    /* public function category(): HasOneThrough
+     {
+         return $this->hasOneThrough(Term::class, \App\Modules\LMS\Entities\Product\Taxonomy::class, 'term_id', 'term_id', 'category_id', 'term_id');
+     }*/
 
     public function assessment(): HasOne
     {

@@ -22,11 +22,10 @@ class ProductFactory extends Factory
         $fakerFa = \Faker\Factory::create('fa_IR');
         $ageRange = ['all', 'kids', 'adult'];
         $supportType = ['no-support', 'forum', 'ticketing', 'ticketing-and-forum'];
-        $productSuperTypeSetting = Setting::query()->where('key', 'product_product_lms_product_supertype')->first()->options ?? [];
 
         return [
             'type' => $this->faker->randomElement(ProductType::cases())->value,
-            'supertype' => array_rand($productSuperTypeSetting) ?? 'test',
+            'supertype' => 'test',
             'age_range' => $ageRange[count($ageRange) - 1],
             'support_type' => $supportType[count($supportType) - 1],
             'slug' => $this->faker->slug,

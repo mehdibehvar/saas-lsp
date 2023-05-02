@@ -31,6 +31,10 @@ class ProductionSeeder extends Seeder
         Artisan::call('module:persist-to-table');
         Artisan::call('module:init-roles');
 
+        $this->call([
+            PositionSeeder::class,
+        ]);
+
         $god = User::firstOrCreate(['mobile' => '09129619077', 'email' => 'god@loghman.solutions',], [
             'real_name' => 'خدای پلتفرم',
             'display_name' => 'خدای پلتفرم',

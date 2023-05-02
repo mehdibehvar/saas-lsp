@@ -23,9 +23,6 @@ class RouteServiceProvider extends ServiceProvider
     {
         Route::middleware('web')
             ->group(module_path('Marketing', 'Routes/web.php'));
-
-        Route::middleware('web')
-            ->group(module_path('Marketing', 'PageEditor/Routes/web.php'));
     }
 
     protected function mapApiRoutes()
@@ -33,5 +30,9 @@ class RouteServiceProvider extends ServiceProvider
         Route::prefix('api')
             ->middleware('api')
             ->group(module_path('Marketing', '/Routes/api.php'));
+
+        Route::prefix('api/v1')
+            ->middleware('api')
+            ->group(module_path('Marketing', 'PageEditor/Routes/api/v1.php'));
     }
 }

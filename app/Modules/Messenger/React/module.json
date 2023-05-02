@@ -1,0 +1,1 @@
+{"type":"sub_module","name":"React","alias":"react","slug":"react","name_en":"React","name_fa":"","namespace":"App\\Modules\\Messenger\\React","icon_class":"","route_name":"","is_active":1,"entities":{"Reaction":{"name_en":"Reaction","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""}}}

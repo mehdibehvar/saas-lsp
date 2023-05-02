@@ -69,9 +69,9 @@ class PostController extends Controller
         $allPostsCount = $postsCount->where('status', '!=', 'trash')->pluck('total', 'status');
         $postsCount = $postsCount->pluck('total', 'status');
 
-        $categories = Term::select(['id', 'name_fa', 'parent_id'])->where('type', TermType::Category->value)->get();
+        $categories = Term::select(['id', 'name_fa', 'parent_id'])->where('module', 'cms')->where('type', TermType::Category->value)->get();
 
-        return WebResponse::appView('module.cms.post.list', compact('posts', 'postsCount', 'allPostsCount', 'categories'));
+        return WebResponse::view('modules.cms.post.list', compact('posts', 'postsCount', 'allPostsCount', 'categories'));
     }
 
     public function contentCalendar(Request $request)
@@ -92,7 +92,7 @@ class PostController extends Controller
             ->orderBy('deadline')
             ->latest()
             ->paginate();
-        return WebResponse::appView('module.cms.content-calendar.list', compact('posts'));
+        return WebResponse::view('modules.cms.content-calendar.list', compact('posts'));
     }
 
     public function add()
@@ -106,7 +106,7 @@ class PostController extends Controller
 
         $authors = User::select(['id', 'display_name'])->latest()->get();
 
-        return WebResponse::appView('module.cms.post.form-add', compact('personas', 'categories', 'tags', 'authors'));
+        return WebResponse::view('modules.cms.post.form-add', compact('personas', 'categories', 'tags', 'authors'));
     }
 
     public function create(Request $request)
@@ -136,7 +136,7 @@ class PostController extends Controller
         $tags = $terms->where('type', TermType::Tag->value);
         $authors = User::select(['id', 'display_name'])->latest()->get();
 
-        return WebResponse::appView('module.cms.post.form-edit', compact('post', 'categories', 'tags', 'authors'));
+        return WebResponse::view('modules.cms.post.form-edit', compact('post', 'categories', 'tags', 'authors'));
     }
 
     public function update(Request $request, Post $post)
@@ -145,13 +145,6 @@ class PostController extends Controller
         $updatePostValidators = UpdatePostValidator::validateOrFail($request->all());
         $updatePostDTO = UpdatePostDTO::fromRequest($updatePostValidators->all());
 
-//        if ($request->has('thumbnail')) {
-//            $data['thumbnail'] = UploadPostMedia::uploadPostThumbnail($request->file('thumbnail'), $request->input('slug'));
-//        }
-
-//        if ($request->has('media')) {
-//            $data['media'] = UploadPostMedia::uploadPostMedia($request->file('media'), $request->input('media_name'));
-//        }
 
         // TODO featured image
         $post->update($updatePostDTO->getUpdateData());
@@ -187,7 +180,7 @@ class PostController extends Controller
             $post->terms()->sync($this->terms);
         }
         // TODO featured image
-        return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED, $returnHtml);
+        return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED, $returnHtml ?? []);
     }
 
 

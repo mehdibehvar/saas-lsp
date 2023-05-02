@@ -26,7 +26,7 @@ class CoreRouteServiceProvider extends ServiceProvider
             'SeoRoutes/seo.php',
             'Comment/Routes/comment.php',
             'Attachment/Routes/attachment.php',
-            'EntityCustomType/Routes/entity_custom_types.php',
+            'SuperType/Routes/super_types.php',
             'WpImporter/Routes/wp_importer.php',
             'Platform/Routes/platform.php',
             'Seo/Routes/seo.php',

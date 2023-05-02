@@ -16,14 +16,14 @@ class TeamController extends Controller
     {
         $teams = Team::all();
 
-        return WebResponse::appView('module.hr.team.list', compact('teams'));
+        return WebResponse::view('modules.hr.team.list', compact('teams'));
     }
 
     public function add(Request $request)
     {
         $managers = Employee::managers();
 
-        return WebResponse::appView('module.hr.team.form-add', compact('managers'));
+        return WebResponse::view('modules.hr.team.form-add', compact('managers'));
     }
 
     public function createOrUpdate(Request $request)
@@ -47,6 +47,6 @@ class TeamController extends Controller
 
     public function edit(Request $request)
     {
-        return WebResponse::appView('module.hr.team.form-add');
+        return WebResponse::view('modules.hr.team.form-add');
     }
 }

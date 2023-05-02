@@ -20,12 +20,12 @@ class AttachmentController
             ->latest()
             ->paginate($paginatePerPage);
 
-        return WebResponse::appView('module.core.file-manager.list', compact('attachments'));
+        return WebResponse::view('modules.core.file-manager.list', compact('attachments'));
     }
 
     public function edit(Attachment $attachment)
     {
-        return WebResponse::appView('module.core.file-manager.edit', compact('attachment'));
+        return WebResponse::view('modules.core.file-manager.edit', compact('attachment'));
     }
 
     public function createOrUpdate(Request $request, Attachment $attachment)

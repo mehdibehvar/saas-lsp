@@ -2,6 +2,7 @@
 
 namespace App\Modules\Support\Database\Seeders;
 
+use Illuminate\Support\Arr;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 use Illuminate\Database\Seeder;
@@ -10,9 +11,10 @@ class TopicTableSeeder extends Seeder
 {
     public function run()
     {
-        Topic::factory()
-            ->set('creator_id', User::query()->inRandomOrder()->first()->getKey())
-            ->count(15)
-            ->create();
+        $usersIds = User::query()->take(15)->get('id')->pluck('id');
+
+        $usersIds->each(fn($userId) => Topic::factory()->create([
+            'creator_id' => $userId
+        ]));
     }
 }

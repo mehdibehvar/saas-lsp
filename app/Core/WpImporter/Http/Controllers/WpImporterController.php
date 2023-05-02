@@ -24,7 +24,7 @@ class WpImporterController
         }
         $timelines = $this->getTimelines($site);
 
-        return WebResponse::appView('module.core.wp-importer.screen', compact('site', 'timelines'));
+        return WebResponse::view('modules.core.wp-importer.screen', compact('site', 'timelines'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -67,7 +67,7 @@ class WpImporterController
         $timelines = $this->getTimelines($importSite);
 
         return JsonResponse::json('', Response::HTTP_OK, [
-            'html' => WebResponse::appView('module.core.wp-importer.partials._timelines', [
+            'html' => WebResponse::view('modules.core.wp-importer.partials._timelines', [
                 'site' => $importSite,
                 'timelines' => $timelines,
                 'completed' => ! $type,

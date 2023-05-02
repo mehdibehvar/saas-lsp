@@ -9,6 +9,9 @@ use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\Messenger\Conversation\Entities\Conversation;
+use App\Modules\Messenger\Conversation\Entities\Pivot\ConversationUserPivot;
+use App\Modules\Messenger\Message\Entities\Message;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -27,6 +30,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use App\Core\Access\Exceptions\Business\RoleApplicationException;
 use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
+use App\Modules\Messenger\React\Contracts\ReactsInterface as MessengerReactsInterface;
+use App\Modules\Messenger\Report\Contracts\ReportsInterface as MessengerReportsInterface;
+use App\Modules\Messenger\React\Traits\Reacts as MessengerReacts;
+use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
 
 /**
  * @property-read int id
@@ -66,9 +73,13 @@ use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
  * @property-read string aff_id
  * @property-read string avatar
  */
-class User extends Authenticatable
+class User extends Authenticatable implements MessengerReactsInterface, MessengerReportsInterface
 {
-    use HasFactory, HasApiTokens, Notifiable;
+    use HasFactory,
+        HasApiTokens,
+        MessengerReacts,
+        MessengerReports,
+        Notifiable;
 
     public const SYSTEM_ID = 7;
     public $timestamps = false;
@@ -81,6 +92,7 @@ class User extends Authenticatable
     protected $casts = [
         'user_answer' => UserAnswers::class,
         'permissions' => 'array',
+        'last_active_at' => 'datetime',
     ];
 
     protected static function newFactory()
@@ -217,10 +229,31 @@ class User extends Authenticatable
     {
         return $this->hasMany(Address::class);
     }
+    
 
     public function bankAccounts()
     {
         return $this->hasMany(BankAccount::class);
+    }
+
+    public function conversations()
+    {
+        return $this->belongsToMany(Conversation::class, 'messenger_conversations_users')
+            ->withPivot([
+                'is_admin',
+                'permissions',
+                'status',
+                'latest_delivery_at',
+                'latest_seen_at',
+            ])
+            //->has('messages')
+            ->using(ConversationUserPivot::class)
+            ->withTimestamps();
+    }
+
+    public function messages()
+    {
+        return $this->hasMany(Message::class);
     }
 
     /*Methods*/
@@ -345,7 +378,7 @@ class User extends Authenticatable
     {
         $roles = $this->roles;
         foreach ($newRoles as $role) {
-            if (!Role::where('name', $role)->first()) {
+            if (!Role::where('name_en', $role)->first()) {
                 throw RoleApplicationException::roleDoesNotExist();
             }
             if (!in_array($role, $roles)) {

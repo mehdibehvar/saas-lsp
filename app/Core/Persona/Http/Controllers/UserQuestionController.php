@@ -21,18 +21,18 @@ class UserQuestionController
             ->category(UserQuestionCategory::PERSONA)
             ->paginate($pageSize);
 
-        return WebResponse::appView('module.core.user-question.list', compact('questions'));
+        return WebResponse::view('modules.core.user-question.list', compact('questions'));
     }
 
     public function add()
     {
-        return WebResponse::appView('module.core.user-question.form');
+        return WebResponse::view('modules.core.user-question.form');
     }
 
     public function edit(UserQuestion $userQuestion)
     {
-        return WebResponse::appView(
-            'module.core.user-question.form',
+        return WebResponse::view(
+            'modules.core.user-question.form',
             ['question' => $userQuestion]
         );
     }

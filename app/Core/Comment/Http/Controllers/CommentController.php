@@ -38,18 +38,21 @@ class CommentController extends Controller
         $commentsCount = $commentsCount->pluck('total', 'status');
         $currentUser = UserService::user();
 
-        return WebResponse::appView('module.core.comment.list', compact('paginateComments', 'allCommentsCount', 'commentsCount', 'currentUser'));
+        $currentUserCommentCounts = Comment::where('author_id', $currentUser->id)->orWhere('author_email', $currentUser->email)->count();
+
+        return WebResponse::view('modules.core.comment.list', compact('paginateComments', 'allCommentsCount', 'commentsCount', 'currentUser', 'currentUserCommentCounts'));
     }
 
     public function create(Request $request)
     {
-        CreateCommentValidator::validateOrFail($request->all);
+        CreateCommentValidator::validateOrFail($request->all());
         Comment::create(
             array_merge($request->all(), [
                 'entity_id' => $request->get('ei'),
-                'entity_type' => 'post'
+                'entity_type' => modules($request->get('et'))->namespace
             ])
         );
+        return JsonResponse::json('کامنت با موفقیت ثبت شد!', Response::HTTP_ACCEPTED);
     }
 
     public function partialUpdate(Request $request, Comment $comment)

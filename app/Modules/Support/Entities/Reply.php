@@ -127,15 +127,26 @@ class Reply extends Model
         return true;
     }
 
-    public function isOwner(User $user)
+    public function isOwner(User $user): bool
     {
         return $user->id == $this->replier_id;
     }
 
     public function canEditBy(User $user): bool
     {
-        return $user->hasRole('administrator') ||
-            ($this->isOwner() && ($user->hasRole('teacher') || $user->hasRole('mentor'))) ||
-            $this->isOwner() && $this->replied_at->diffInHours(Carbon::now()) < self::MAX_HOURS_TO_EDIT;
+        if($user->hasRole('administrator')){
+            return true;
+        }
+        if(!$this->isOwner($user)){
+            return false;
+        }
+        if($user->hasRole('teacher') || $user->hasRole('mentor')){
+            return true;
+        }
+        if($this->replied_at->diffInHours(Carbon::now()) < self::MAX_HOURS_TO_EDIT)
+        {
+            return true;
+        }
+        return false;
     }
 }

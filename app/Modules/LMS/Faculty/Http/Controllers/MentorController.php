@@ -27,7 +27,7 @@ class MentorController extends Controller
         $users = User::all();
         $products = Product::all();
 
-        return WebResponse::appView('module.lms.mentor.list', compact('mentors', 'mentorsLevel', 'users', 'products'));
+        return WebResponse::view('modules.lms.mentor.list', compact('mentors', 'mentorsLevel', 'users', 'products'));
     }
 
     public function changeLevel(Request $request, Faculty $faculty)

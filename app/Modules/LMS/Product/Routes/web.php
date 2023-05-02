@@ -4,16 +4,16 @@ use App\Modules\LMS\Product\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 use App\Modules\LMS\Product\Http\Controllers\CareerPathController;
 
-Route::prefix('lms/product')->group(function () {
-    Route::get('list', [ProductController::class, 'list'])->name('lms.product.list');
-    Route::get('add', [ProductController::class, 'addOrEdit'])->name('lms.product.add');
-    Route::get('{product:id}/edit', [ProductController::class, 'addOrEdit'])->name('lms.product.edit');
-    Route::get('{slug}/editor', [ProductController::class, 'productItemsEditor'])->name('lms.product.editor');
+Route::prefix('lms/product')->name('lms.product.')->group(function () {
+    Route::get('list', [ProductController::class, 'list'])->name('list');
+    Route::get('add', [ProductController::class, 'addOrEdit'])->name('add');
+    Route::get('{product:id}/edit', [ProductController::class, 'addOrEdit'])->name('edit');
+    Route::get('{slug}/editor', [ProductController::class, 'productItemsEditor'])->name('editor');
     Route::get('{id}/payment_plans', function () {
-        return app_view('module.lms.product.product-payment-plans');
-    })->name('lms.product.payment.plans');
-    //Route::put('orders', [ProductController::class, 'updateOrders'])->name('lms.product.orders.update');
-    //Route::post('chapter', [ProductController::class, 'addChapter'])->name('lms.product.chapter.add');
+        return view('modules.lms.product.product-payment-plans');
+    })->name('payment.plans');
+    Route::get('{product:id}/catalogue-and-banner', [ProductController::class, 'uploadCatalogueAndBannerForm'])->name('catalogue-and-banner.form');
+    Route::put('{product:id}/catalogue-and-banner', [ProductController::class, 'uploadCatalogueAndBanner'])->name('catalogue-and-banner.upload');
 });
 
 

@@ -59,6 +59,7 @@ class AccountingAccount extends Model
 
     public function newCode()
     {
+        // TODO: optimize query
         $latestNode = self::withTrashed()
             ->where('parent_code', '=', $this->code)
             ->orderByDesc('code')
