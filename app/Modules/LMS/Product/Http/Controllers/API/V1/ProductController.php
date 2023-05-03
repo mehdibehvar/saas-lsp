@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
 use App\Core\Platform\Entities\Setting;
 use App\Core\SuperType\Entities\SuperType;
+use App\Core\Term\Enums\TermType;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
@@ -26,6 +27,8 @@ use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
+    private array $terms = [];
+
     /**
      * @OA\Get(
      *     path="/api/v1/lms/product/search",
@@ -290,6 +293,7 @@ class ProductController extends Controller
      */
     public function save(Request $request)
     {
+
         $addProductValidator = UpdateOrCreateProductValidator::fromRequest($request->all());
         if ($addProductValidator->hasErrors() or $addProductValidator->hasCustomError()) {
             return JsonResponse::unprocessableEntity($addProductValidator->errorsForApi()[0]);
@@ -297,14 +301,18 @@ class ProductController extends Controller
 
         $productInfo = $addProductValidator->asDTO();
 
+        $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('categories')[0]);
+        $this->prepareTerms(TermType::Tag, $request->get('tags'));
+
+
         try {
             return DB::transaction(function () use ($productInfo, $request) {
                 if (!$request->has('product_id')) {
-                    Product::new($productInfo)->save();
+                    $product = Product::new($productInfo)->create();
                 } else {
-                    $this->updateProduct($request, $productInfo);
+                    $product = $this->updateProduct($request, $productInfo);
                 }
-
+                $product->terms()->sync($this->terms);
                 return JsonResponse::success('با موفقیت انجام شد');
             });
         } catch (\Exception $exception) {
@@ -406,5 +414,17 @@ class ProductController extends Controller
 //            'banner_url' => $productInfo->getBannerFile(),
 //            'catalogue_url' => $productInfo->getCatalogueFile(),
         ]);
+        return $product;
+    }
+
+    public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void
+    {
+        foreach ($terms as $term) {
+            $this->terms[] = [
+                'term_id' => $term,
+                'term_type' => $type->value,
+                'is_main' => $mainTerm == $term
+            ];
+        }
     }
 }
