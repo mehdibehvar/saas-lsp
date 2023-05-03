@@ -293,7 +293,6 @@ class ProductController extends Controller
      */
     public function save(Request $request)
     {
-
         $addProductValidator = UpdateOrCreateProductValidator::fromRequest($request->all());
         if ($addProductValidator->hasErrors() or $addProductValidator->hasCustomError()) {
             return JsonResponse::unprocessableEntity($addProductValidator->errorsForApi()[0]);
@@ -304,11 +303,10 @@ class ProductController extends Controller
         $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('categories')[0]);
         $this->prepareTerms(TermType::Tag, $request->get('tags'));
 
-
         try {
             return DB::transaction(function () use ($productInfo, $request) {
                 if (!$request->has('product_id')) {
-                    $product = Product::new($productInfo)->create();
+                    $product = Product::new($productInfo);
                 } else {
                     $product = $this->updateProduct($request, $productInfo);
                 }
