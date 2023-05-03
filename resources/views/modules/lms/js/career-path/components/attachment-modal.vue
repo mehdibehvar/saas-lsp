@@ -118,7 +118,7 @@ export default {
                 onUploadProgress,
             }).then(res => {
                 parentData.isLoading = false;
-                toast.success(res.data.message);
+                this.toast.success(res.data.message);
                 parentData.fields.notes = res.data.data.notes;
                 self.hide();
             }, res => {
@@ -127,10 +127,10 @@ export default {
                 if (res.response.status === 422) {
                     let messages = res.response.data.data;
                     for (const index in messages) {
-                        toast.error(messages[index][0]);
+                        this.toast.error(messages[index][0]);
                     }
                 } else {
-                    toast.error('خطایی رخ داده است');
+                    this.toast.error('خطایی رخ داده است');
                 }
             });
         },
@@ -144,7 +144,7 @@ export default {
             axios.get(`/api/v1/users?s=${query}`).then(res => {
                 self.users = res.data.data.data;
             }, res => {
-                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             });
         }
     }

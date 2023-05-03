@@ -111,7 +111,7 @@ export default {
             };
             let self = this;
             if (self.attachment.title.length === 0) {
-                toast.error("لطفا عنوان پیوست را وارد کنید");
+                this.toast.error("لطفا عنوان پیوست را وارد کنید");
                 return false;
             }
             const file = document.getElementById("file-input").files[0];
@@ -126,7 +126,7 @@ export default {
                 onUploadProgress,
             }).then(res => {
                 self.uploadPercent = 0;
-                toast.success(res.data.message);
+                this.toast.success(res.data.message);
                 self.attachment.title = "";
                 file.value = null;
                 self.attachments.push(res.data.data.attachment);
@@ -135,10 +135,10 @@ export default {
                 if (res.response.status === 422) {
                     let messages = res.response.data.data;
                     for (const index in messages) {
-                        toast.error(messages[index][0]);
+                        this.toast.error(messages[index][0]);
                     }
                 } else {
-                    toast.error('خطایی رخ داده است');
+                    this.toast.error('خطایی رخ داده است');
                 }
             });
         },
@@ -159,7 +159,7 @@ export default {
                 self.attachments = res.data.data;
             }, res => {
                 parentData.isLoading = false;
-                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             })
         },
         removeAttachment(attachment, index) {
@@ -180,7 +180,7 @@ export default {
                         self.attachments.splice(index, 1);
                     }, res => {
                         parentData.isLoading = false;
-                        toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                        this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                     })
                 },
             });

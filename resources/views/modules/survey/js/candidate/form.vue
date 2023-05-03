@@ -147,12 +147,12 @@ export default {
             // updating...
             if (this.$props.actionForm === 'update' && this.$props.candidate) {
                 axios.post(`/survey/candidate/${this.fields.id}/update`, {...this.fields}).then((res) => {
-                    // toast.success(res.data.message)
+                    // this.toast.success(res.data.message)
                     this.isLoading = false;
                     window.location.href = '/survey/candidate/list'
                 }).catch((res) => {
                     //this._handleValidationErrors(res);
-                    // toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
+                    // this.toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
                     this.isLoading = false;
                 })
 
@@ -160,12 +160,12 @@ export default {
             }
             // inserting...
             axios.post('/survey/candidate/create', {...this.fields}).then((res) => {
-                //toast.success(res.data.message)
+                //this.toast.success(res.data.message)
                 this.isLoading = false;
                 window.location.href = '/survey/candidate/list'
             }).catch((res) => {
                 //this._handleValidationErrors(res);
-                //toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
+                //this.toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
                 this.isLoading = false;
             })
         },
