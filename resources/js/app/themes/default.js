@@ -19,9 +19,9 @@ const app = createApp({
     },
 });
 app.use(Toast, {});
-window.toast = useToast();
 app.use(PrimeVue, {ripple: true});
 app.use(ConfirmationService);
+app.config.globalProperties.toast = useToast();
 app.mount('#app');
 
 export default app;

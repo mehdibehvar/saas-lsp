@@ -214,7 +214,7 @@ export default {
             self.isHasThanksPage = self.fields.items[self.fields.items.length - 1].type == this.$props.surveyItemType['ThanksPage'];
         }, res => {
             self.isLoading = false;
-            toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+            this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
         });
     },
     methods: {
@@ -232,7 +232,7 @@ export default {
                 axios.post(`/form/${surveySlug}/next`, {}).then(res => {
                     self.answersheet_id = res.data.data.answersheet_id;
                 }, res => {
-                    toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                    this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                 });
             }
         },
@@ -250,7 +250,7 @@ export default {
                 answers: result
             }).then(res => {
                 self.isLoading = false;
-                //toast.success(res.data.message);
+                //this.toast.success(res.data.message);
                 if (self.isHasThanksPage) {
                     self.nextItem(self.currentIndex);
                 } else {
@@ -261,10 +261,10 @@ export default {
                 if (res.response.data.status === 422) {
                     let messages = res.response.data.message;
                     for (const index in messages) {
-                        toast.error(messages[index][0]);
+                        this.toast.error(messages[index][0]);
                     }
                 } else {
-                    toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                    this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                 }
             });
         },
