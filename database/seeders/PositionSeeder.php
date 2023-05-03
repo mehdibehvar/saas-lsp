@@ -35,6 +35,14 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['cms_manager', 'core_editor', 'support_author', 'okb_author', 'survey_editor']),
         ]);
 
+        Position::firstOrCreate(['name_en' => 'system_admin'], [
+            'name_fa' => 'ادمین سیستم',
+            'name_en' => 'manager',
+            'is_hiring' => 0,
+            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
+            'roles' => Role::where('level', RoleLevel::Manager)->pluck('id')->toArray(),
+        ]);
+
         Position::firstOrCreate(['name_en' => 'content_writer'], [
             'name_fa' => 'نویسنده مقالات',
             'name_en' => 'content_writer',
