@@ -31,17 +31,17 @@ class PositionSeeder extends Seeder
             'name_en' => 'content_manager',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => $this->getRoleIds(['cms_editor', 'lms_editor']),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['cms_manager', 'core_editor', 'support_author', 'okb_author', 'survey_editor']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'writer'], [
-            'name_fa' => 'نویسنده',
-            'name_en' => 'writer',
+        Position::firstOrCreate(['name_en' => 'content_writer'], [
+            'name_fa' => 'نویسنده مقالات',
+            'name_en' => 'content_writer',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'cms_author']),
         ]);
 
         Position::firstOrCreate(['name_en' => 'content_editor'], [
@@ -49,8 +49,8 @@ class PositionSeeder extends Seeder
             'name_en' => 'content_editor',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'cms_editor']),
         ]);
 
 
@@ -59,8 +59,8 @@ class PositionSeeder extends Seeder
             'name_en' => 'graphic_expert',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'cms_reader', 'lms_reader', 'shop_reader']),
         ]);
 
         Position::firstOrCreate(['name_en' => 'seo_manager'], [
@@ -68,8 +68,8 @@ class PositionSeeder extends Seeder
             'name_en' => 'seo_manager',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'cms_manager', 'support_editor', 'lms_reader', 'shop_reader', 'pageeditor_editor']),
         ]);
 
         Position::firstOrCreate(['name_en' => 'seo_expert'], [
@@ -77,8 +77,8 @@ class PositionSeeder extends Seeder
             'name_en' => 'seo_expert',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'cms_editor', 'support_editor', 'lms_reader', 'shop_reader', 'pageeditor_editor']),
         ]);
 
         // lms
@@ -87,26 +87,26 @@ class PositionSeeder extends Seeder
             'name_en' => 'teacher',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['cms_author']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'senior_educational_support'], [
+        Position::firstOrCreate(['name_en' => 'senior_lms_support'], [
             'name_fa' => 'پشتیبان ارشد آموزشی',
-            'name_en' => 'senior_educational_support',
+            'name_en' => 'senior_lms_support',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'support_editor', 'cms_reader']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'educational_support'], [
+        Position::firstOrCreate(['name_en' => 'lms_support'], [
             'name_fa' => 'پشتیبان آموزشی',
-            'name_en' => 'educational_support',
+            'name_en' => 'lms_support',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'support_author', 'cms_reader']),
         ]);
 
         Position::firstOrCreate(['name_en' => 'supportـsupervisor'], [
@@ -114,17 +114,8 @@ class PositionSeeder extends Seeder
             'name_en' => 'supportـsupervisor',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
-        ]);
-
-        Position::firstOrCreate(['name_en' => 'educational_manager'], [
-            'name_fa' => 'مدیر آموزشی',
-            'name_en' => 'educational_manager',
-            'is_hiring' => 0,
-            'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'support_supervisor', 'cms_reader']),
         ]);
 
         Position::firstOrCreate(['name_en' => 'support_manager'], [
@@ -132,26 +123,35 @@ class PositionSeeder extends Seeder
             'name_en' => 'support_manager',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'support_manager', 'cms_author']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'quality_control_expert'], [
+        Position::firstOrCreate(['name_en' => 'educational_manager'], [
+            'name_fa' => 'مدیر آموزشی',
+            'name_en' => 'educational_manager',
+            'is_hiring' => 0,
+            'hidden' => false,
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'lms_manager', 'support_author', 'cms_author']),
+        ]);
+
+        Position::firstOrCreate(['name_en' => 'qc_expert'], [
             'name_fa' => 'کارشناس کنترل کیفیت',
-            'name_en' => 'quality_control_expert',
+            'name_en' => 'qc_expert',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'lms_reader', 'qc_editor']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'talent_search_expert'], [
+        Position::firstOrCreate(['name_en' => 'talent_acquisition_expert'], [
             'name_fa' => 'کارشناس استعدادیابی',
-            'name_en' => 'talent_search_expert',
+            'name_en' => 'talent_acquisition_expert',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'lms_reader']),
         ]);
 
         // marketing
@@ -160,26 +160,8 @@ class PositionSeeder extends Seeder
             'name_en' => 'marketing_manager',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
-        ]);
-
-        Position::firstOrCreate(['name_en' => 'copywriter'], [
-            'name_fa' => 'کپی رایتر',
-            'name_en' => 'copywriter',
-            'is_hiring' => 0,
-            'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
-        ]);
-
-        Position::firstOrCreate(['name_en' => 'site_page_editor'], [
-            'name_fa' => 'ویرایشگر صفحات سایت',
-            'name_en' => 'site_page_editor',
-            'is_hiring' => 0,
-            'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'marketing_manager', 'cms_supervisor', 'lms_author', 'support_supervisor', 'survey_supervisor', 'salesflow_editor']),
         ]);
 
         Position::firstOrCreate(['name_en' => 'marketing_expert'], [
@@ -187,26 +169,17 @@ class PositionSeeder extends Seeder
             'name_en' => 'marketing_expert',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'marketing_reader', 'cms_reader', 'lms_reader', 'support_reader']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'social_media_expert'], [
-            'name_fa' => 'کارشناس شبکه های اجتماعی',
-            'name_en' => 'social_media_expert',
-            'is_hiring' => 0,
-            'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
-        ]);
-
-        Position::firstOrCreate(['name_en' => 'sales_Expert'], [
+        Position::firstOrCreate(['name_en' => 'sales_expert'], [
             'name_fa' => 'گارشناس فروش',
-            'name_en' => 'sales_Expert',
+            'name_en' => 'sales_expert',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'marketing_author', 'cms_reader', 'lms_reader', 'support_reader', 'salesflow_author']),
         ]);
 
         Position::firstOrCreate(['name_en' => 'sales_manager'], [
@@ -214,8 +187,35 @@ class PositionSeeder extends Seeder
             'name_en' => 'sales_manager',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'marketing_manager', 'cms_supervisor', 'lms_author', 'support_supervisor', 'survey_supervisor', 'salesflow_editor']),
+        ]);
+
+        Position::firstOrCreate(['name_en' => 'copywriter'], [
+            'name_fa' => 'کپی رایتر',
+            'name_en' => 'copywriter',
+            'is_hiring' => 0,
+            'hidden' => false,
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'cms_editor', 'pageeditor_editor', 'support_editor']),
+        ]);
+
+        Position::firstOrCreate(['name_en' => 'site_page_editor'], [
+            'name_fa' => 'ویرایشگر صفحات سایت',
+            'name_en' => 'site_page_editor',
+            'is_hiring' => 0,
+            'hidden' => false,
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'pageeditor_editor']),
+        ]);
+
+        Position::firstOrCreate(['name_en' => 'social_media_expert'], [
+            'name_fa' => 'کارشناس شبکه های اجتماعی',
+            'name_en' => 'social_media_expert',
+            'is_hiring' => 0,
+            'hidden' => false,
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'cms_reader']),
         ]);
 
         Position::firstOrCreate(['name_en' => 'crm_manager'], [
@@ -223,8 +223,8 @@ class PositionSeeder extends Seeder
             'name_en' => 'crm_manager',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'cms_reader', 'support_reader', 'lms_reader', 'salesflow_reader']),
         ]);
 
         Position::firstOrCreate(['name_en' => 'crm_expert'], [
@@ -232,102 +232,93 @@ class PositionSeeder extends Seeder
             'name_en' => 'crm_expert',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'salesflow_reader', 'support_reader']),
         ]);
 
         // payment
-        Position::firstOrCreate(['name_en' => 'financial_expert'], [
-            'name_fa' => 'کارشناس مالی',
-            'name_en' => 'financial_expert',
-            'is_hiring' => 0,
-            'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
-        ]);
-
-        Position::firstOrCreate(['name_en' => 'accountant'], [
-            'name_fa' => 'کارشناس حسابداری',
-            'name_en' => 'accountant',
-            'is_hiring' => 0,
-            'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
-        ]);
-
         Position::firstOrCreate(['name_en' => 'financial_manager'], [
             'name_fa' => 'مدیر مالی',
             'name_en' => 'financial_manager',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'accounting_manager']),
+        ]);
+
+        Position::firstOrCreate(['name_en' => 'accountant'], [
+            'name_fa' => 'حسابدار',
+            'name_en' => 'accountant',
+            'is_hiring' => 0,
+            'hidden' => false,
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'accounting_author']),
         ]);
 
         // knowledge base
-        Position::firstOrCreate(['name_en' => 'knowledge_base_manager'], [
+        Position::firstOrCreate(['name_en' => 'okb_manager'], [
             'name_fa' => 'مدیر پایگاه دانش',
-            'name_en' => 'knowledge_base_manager',
+            'name_en' => 'okb_manager',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'okb_manager']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'knowledge_base_editor'], [
+        Position::firstOrCreate(['name_en' => 'okb_editor'], [
             'name_fa' => 'وایراستار پایگاه دانش',
-            'name_en' => 'knowledge_base_editor',
+            'name_en' => 'okb_editor',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'okb_editor']),
         ]);
 
         // human resources
-        Position::firstOrCreate(['name_en' => 'human_resources_manager'], [
+        Position::firstOrCreate(['name_en' => 'hr_manager'], [
             'name_fa' => 'مدیر منابع انسانی',
-            'name_en' => 'human_resources_manager',
+            'name_en' => 'hr_manager',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'hr_manager']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'director_of_public_relations'], [
-            'name_fa' => 'مدیر روابط عمومی',
-            'name_en' => 'director_of_public_relations',
-            'is_hiring' => 0,
-            'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
-        ]);
-
-        Position::firstOrCreate(['name_en' => 'public_relations_expert'], [
-            'name_fa' => 'کارشناس روابط عمومی',
-            'name_en' => 'public_relations_expert',
-            'is_hiring' => 0,
-            'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
-        ]);
-
-        Position::firstOrCreate(['name_en' => 'human_resources_expert'], [
+        Position::firstOrCreate(['name_en' => 'hr_expert'], [
             'name_fa' => 'کارشناس منابع انسانی',
-            'name_en' => 'human_resources_expert',
+            'name_en' => 'hr_expert',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'hr_editor']),
+        ]);
+
+        Position::firstOrCreate(['name_en' => 'pr_manager'], [
+            'name_fa' => 'مدیر روابط عمومی',
+            'name_en' => 'pr_manager',
+            'is_hiring' => 0,
+            'hidden' => false,
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author']),
+        ]);
+
+        Position::firstOrCreate(['name_en' => 'pr_expert'], [
+            'name_fa' => 'کارشناس روابط عمومی',
+            'name_en' => 'pr_expert',
+            'is_hiring' => 0,
+            'hidden' => false,
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author']),
         ]);
 
         // processes
-        Position::firstOrCreate(['name_en' => 'processes_manager'], [
+        Position::firstOrCreate(['name_en' => 'business_process_manager'], [
             'name_fa' => 'مدیر فرایند',
-            'name_en' => 'processes_manager',
+            'name_en' => 'business_process_manager',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'bpm_manager']),
         ]);
 
         Position::firstOrCreate(['name_en' => 'task_manager'], [
@@ -335,8 +326,8 @@ class PositionSeeder extends Seeder
             'name_en' => 'task_manager',
             'is_hiring' => 0,
             'hidden' => false,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
+            'roles' => $this->getRoleIds(['okb_author', 'bpm_editor']),
         ]);
     }
 
