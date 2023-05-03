@@ -8,7 +8,6 @@ export default defineConfig({
         laravel({
             input: [
                 'resources/js/app/themes/default.js',
-                'resources/js/front/themes/default.js',
             ],
             refresh: true,
         }),
