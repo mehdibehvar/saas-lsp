@@ -32,6 +32,8 @@ class CoreRouteServiceProvider extends ServiceProvider
             'Seo/Routes/seo.php',
             'Platform/Event/Routes/event.php',
             'Notification/Routes/web.php',
+            'Location/Routes/location.php',
+            'Bank/Routes/bank.php',
         ];
         foreach ($routes as $route) {
             Route::middleware('web')
@@ -52,5 +54,13 @@ class CoreRouteServiceProvider extends ServiceProvider
         Route::prefix('api/v1')
             ->middleware('api')
             ->group(core_path('Comment/Routes/api/v1.php'));
+
+        Route::prefix('api/v1')
+            ->middleware('api')
+            ->group(core_path('Location/Routes/api/v1.php'));
+
+        Route::prefix('api/v1')
+            ->middleware('api')
+            ->group(core_path('Bank/Routes/api/v1.php'));
     }
 }
