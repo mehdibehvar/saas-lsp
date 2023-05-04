@@ -18,6 +18,7 @@ class ProductItemAttachmentController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/product-item/{productItem:id}/attachments",
      *     summary="Get all product item's attachments",
+     *     tags={"Product item attachment"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -38,6 +39,7 @@ class ProductItemAttachmentController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/product-item/{productItem:id}/attachments",
      *     summary="Adds a new attachment",
+     *     tags={"Product item attachment"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -111,17 +113,6 @@ class ProductItemAttachmentController extends Controller
 
                 $attachmentData = $attachmentData['data']['data'];
 
-                /*$attachment = new Attachment([
-                    'title' => $createAttachmentValidator->get('title'),
-                    'stream_service' => "test",
-                    'stream_id' => "23",
-                    'url' => "http://localhost:8080/lms/product/js%20expert/editor",
-                    'size' => "2456465",
-                    'duration' => "123123",
-                    'type' => 2,
-                    'created_by' => UserService::userId(),
-                ]);*/
-
                 $attachment = new Attachment([
                     'title' => $createAttachmentValidator->get('title'),
                     'stream_service' => $attachmentData['stream_service'],
@@ -148,6 +139,7 @@ class ProductItemAttachmentController extends Controller
      * @OA\Delete(
      *     path="/api/v1/lms/product-item/{productItem:id}/attachments",
      *     summary="Delete attachment",
+     *     tags={"Product item attachment"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",

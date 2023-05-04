@@ -7,6 +7,9 @@
     "paths": {
         "/api/v1/users": {
             "get": {
+                "tags": [
+                    "User"
+                ],
                 "summary": "List of users",
                 "operationId": "922a8c3bf0f2f297c356f264bdec3223",
                 "requestBody": {
@@ -55,8 +58,321 @@
                 }
             }
         },
+        "/api/v1/auth/register": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Register a new user",
+                "description": "Register a new user with the given authentication method.",
+                "operationId": "ebddd9773036f94dc7d0ed10aed318a5",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "auth_method"
+                                ],
+                                "properties": {
+                                    "auth_method": {
+                                        "type": "string",
+                                        "example": "OtpBased"
+                                    },
+                                    "input": {
+                                        "type": "string",
+                                        "example": "09121231234|test@gmail.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "It's neccessey when the auth_method is PasswordBased"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "User registered successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "User registered successfully."
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request: Invalid authentication method.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Invalid authentication method."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/login": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Login an existing user",
+                "description": "Register a new user with the given authentication method.",
+                "operationId": "a1736d718ae0f3e370a439db4dc50897",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "auth_method"
+                                ],
+                                "properties": {
+                                    "auth_method": {
+                                        "type": "string",
+                                        "example": "OtpBased"
+                                    },
+                                    "input": {
+                                        "type": "string",
+                                        "example": "09121231234|test@gmail.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "It's neccessey when the auth_method is PasswordBased"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "User loggedin successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "User registered successfully."
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request: Invalid authentication method.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Invalid authentication method."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "api/v1/auth/logout": {
+            "get": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Logout user",
+                "description": "Logout user",
+                "operationId": "bcfcc916612a2d89617d175b5b0f9aef",
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/auth/verify-otp": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Verify otp",
+                "description": "Verify otp",
+                "operationId": "dd73be1664fe1418ead19074f6f54d6e",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "auth_method"
+                                ],
+                                "properties": {
+                                    "auth_method": {
+                                        "type": "string",
+                                        "example": "OtpBased"
+                                    },
+                                    "input": {
+                                        "type": "string",
+                                        "example": "09121231234|test@gmail.com"
+                                    },
+                                    "otp": {
+                                        "type": "string",
+                                        "example": "123456"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "User loggedin successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "User registered successfully."
+                                        },
+                                        "data": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request: Invalid authentication method.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Invalid authentication method."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "api/v1/auth/send-otp": {
+            "get": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Send otp to user",
+                "description": "Send otp to user",
+                "operationId": "073efebf06d80ab4f08f87031b1cc7d1",
+                "parameters": [
+                    {
+                        "name": "input",
+                        "in": "query",
+                        "description": "The email or mobile of user",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    },
+                    "401": {
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "api/v1/auth/methods": {
+            "get": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Get all authentication methods",
+                "description": "Get all authentication methods",
+                "operationId": "148ed01a1ee41c199db8616ddffa1608",
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": ""
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string",
+                                                "example": "OtpBased"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/api/v1/lms/career-path/save-info": {
             "post": {
+                "tags": [
+                    "Career path"
+                ],
                 "summary": "Adds or update a product",
                 "operationId": "05f657d0d527aee1acd2e8fc9111513b",
                 "requestBody": {
@@ -116,6 +432,9 @@
         },
         "/api/v1/lms/career-path/{careerPath:id}": {
             "get": {
+                "tags": [
+                    "Career path"
+                ],
                 "summary": "Show career path detail",
                 "operationId": "225a485266a53f72053c2ba36f3e7131",
                 "responses": {
@@ -151,6 +470,9 @@
         },
         "/api/v1/lms/career-path/{careerPath:id}/items": {
             "get": {
+                "tags": [
+                    "Career path"
+                ],
                 "summary": "Show career path's items",
                 "operationId": "f446f26d038d4f0ba0a0669cb9bbcc91",
                 "responses": {
@@ -188,6 +510,9 @@
         },
         "/api/v1/lms/career-path/{careerPath:id}/add-item": {
             "post": {
+                "tags": [
+                    "Career path"
+                ],
                 "summary": "Add an item to career path",
                 "operationId": "d18bff36da78da4574f9568b6efa16af",
                 "requestBody": {
@@ -235,6 +560,9 @@
         },
         "/api/v1/lms/career-path/{careerPath:id}/remove-item": {
             "delete": {
+                "tags": [
+                    "Career path"
+                ],
                 "summary": "Remove a product to career path",
                 "operationId": "5020f3895d1932413eb643c4de8a3b78",
                 "requestBody": {
@@ -282,6 +610,9 @@
         },
         "/api/v1/lms/career-path/{careerPath:id}/reorder": {
             "put": {
+                "tags": [
+                    "Career path"
+                ],
                 "summary": "Reorder career path items",
                 "operationId": "5cafe5ba553fa4856742290450cf82bd",
                 "responses": {
@@ -308,6 +639,9 @@
         },
         "/api/v1/lms/career-path/{careerPath:id}/add-attachment": {
             "post": {
+                "tags": [
+                    "Career path"
+                ],
                 "summary": "Add or update an attachment to a career path",
                 "operationId": "2c7138dcd32d6cf271942e429bf1db31",
                 "requestBody": {
@@ -363,6 +697,9 @@
         },
         "/api/v1/lms/career-path/{careerPath:id}/remove-attachment": {
             "delete": {
+                "tags": [
+                    "Career path"
+                ],
                 "summary": "Remove an attachment of a career path",
                 "operationId": "dcbe26ea02b53c775ea4c0c2640a1efa",
                 "requestBody": {
@@ -410,6 +747,9 @@
         },
         "/api/v1/lms/product/search": {
             "get": {
+                "tags": [
+                    "Product"
+                ],
                 "summary": "Search products",
                 "operationId": "f639d1d02e3791e08afa234392edf551",
                 "responses": {
@@ -436,6 +776,9 @@
         },
         "/api/v1/lms/product/{product:id}/chapters": {
             "get": {
+                "tags": [
+                    "Product"
+                ],
                 "summary": "Get product's chapters",
                 "operationId": "f3d30b5167291523542b9748207843b5",
                 "responses": {
@@ -483,6 +826,9 @@
         },
         "/api/v1/lms/product/{product:id}/items": {
             "get": {
+                "tags": [
+                    "Product"
+                ],
                 "summary": "Get product's items",
                 "operationId": "15c3730e2797fc84a0ecd0b9b3158f61",
                 "responses": {
@@ -509,6 +855,9 @@
         },
         "/api/v1/lms/product/{product:id}/save": {
             "post": {
+                "tags": [
+                    "Product"
+                ],
                 "summary": "Adds or update a product",
                 "operationId": "9cb0e57fe3954ada92cdadee728ca7bc",
                 "requestBody": {
@@ -662,6 +1011,9 @@
         },
         "/api/v1/lms/product/super-types": {
             "get": {
+                "tags": [
+                    "Product"
+                ],
                 "summary": "Get product super types",
                 "operationId": "ebacf28d5cca6bcefc69f15b5460fb57",
                 "responses": {
@@ -688,6 +1040,9 @@
         },
         "/api/v1/lms/product/{product:id}/item": {
             "post": {
+                "tags": [
+                    "Product"
+                ],
                 "summary": "Adds a new item",
                 "operationId": "0855d143d2158fed35c1f693967ab1cb",
                 "requestBody": {
@@ -743,6 +1098,9 @@
         },
         "/api/v1/lms/product/{product:id}/chapter": {
             "post": {
+                "tags": [
+                    "Product"
+                ],
                 "summary": "Adds a new chapter",
                 "operationId": "8172e81236a2f274ac5cb0df6e83be77",
                 "requestBody": {
@@ -794,6 +1152,9 @@
         },
         "/api/v1/lms/product/{product:id}/assessment": {
             "post": {
+                "tags": [
+                    "Product"
+                ],
                 "summary": "Adds a new chapter",
                 "operationId": "48cc84e23182c7902929fc6933656482",
                 "requestBody": {
@@ -845,6 +1206,9 @@
         },
         "/api/v1/lms/product/{product:id}/sort": {
             "get": {
+                "tags": [
+                    "Product"
+                ],
                 "summary": "Sort product's items",
                 "operationId": "25f818bd930e71b00f550a39b9daa8d4",
                 "responses": {
@@ -871,6 +1235,9 @@
         },
         "/api/v1/lms/product/search-chapters": {
             "get": {
+                "tags": [
+                    "Product"
+                ],
                 "summary": "Search throgh all chapters",
                 "operationId": "1da41ff080950575a0477d45d114c9ce",
                 "responses": {
@@ -897,6 +1264,9 @@
         },
         "/api/v1/lms/product/{product:id}/import-chpater": {
             "post": {
+                "tags": [
+                    "Product"
+                ],
                 "summary": "Adds a new chapter",
                 "operationId": "40c6be91fbbdcebb2ac64e44ad5f59d4",
                 "requestBody": {
@@ -941,6 +1311,9 @@
         },
         "/api/v1/lms/product-item/{productItem:id}/attachments": {
             "get": {
+                "tags": [
+                    "Product item attachment"
+                ],
                 "summary": "Get all product item's attachments",
                 "operationId": "c6f789a79b8d63a9dc85a06819b0f3db",
                 "responses": {
@@ -975,6 +1348,9 @@
                 }
             },
             "post": {
+                "tags": [
+                    "Product item attachment"
+                ],
                 "summary": "Adds a new attachment",
                 "operationId": "9c0c5b5cb68425873589d665850d5559",
                 "requestBody": {
@@ -1029,6 +1405,9 @@
                 }
             },
             "delete": {
+                "tags": [
+                    "Product item attachment"
+                ],
                 "summary": "Delete attachment",
                 "operationId": "f2bbcb18ff5fc158a301892160c90cb0",
                 "requestBody": {
@@ -1072,6 +1451,9 @@
         },
         "/api/v1/lms/product-item/{productItem:id}/update": {
             "put": {
+                "tags": [
+                    "Product item"
+                ],
                 "summary": "Update item",
                 "operationId": "2b6dc4b33cf93613602f570479e403d4",
                 "requestBody": {
@@ -1123,6 +1505,9 @@
         },
         "/api/v1/lms/product-item/{productItem:id}/delete": {
             "delete": {
+                "tags": [
+                    "Product item"
+                ],
                 "summary": "Delete item",
                 "operationId": "911b243f25de7be8ca30083c876cf82c",
                 "requestBody": {
@@ -1166,6 +1551,9 @@
         },
         "/api/v1/lms/product-item/{productItem:id}/toggle": {
             "put": {
+                "tags": [
+                    "Product item"
+                ],
                 "summary": "Toggle the publish status",
                 "operationId": "89b3efa05a2958ea9725ad3adf1a1765",
                 "responses": {
@@ -1177,6 +1565,9 @@
         },
         "/api/v1/lms/product-item/{productItem:id}/schedule": {
             "put": {
+                "tags": [
+                    "Product item"
+                ],
                 "summary": "Schedule item",
                 "operationId": "59190e078ea8e56a40f1948083599fbf",
                 "responses": {

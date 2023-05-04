@@ -22,6 +22,7 @@ class ProductItemController extends Controller
      * @OA\Put(
      *     path="/api/v1/lms/product-item/{productItem:id}/update",
      *     summary="Update item",
+     *     tags={"Product item"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -72,6 +73,7 @@ class ProductItemController extends Controller
      * @OA\Delete(
      *     path="/api/v1/lms/product-item/{productItem:id}/delete",
      *     summary="Delete item",
+     *     tags={"Product item"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -113,6 +115,7 @@ class ProductItemController extends Controller
      * @OA\Put(
      *     path="/api/v1/lms/product-item/{productItem:id}/toggle",
      *     summary="Toggle the publish status",
+     *     tags={"Product item"},
      *     @OA\Response(
      *         response=200,
      *         description="OK"
@@ -134,6 +137,7 @@ class ProductItemController extends Controller
      * @OA\Put(
      *     path="/api/v1/lms/product-item/{productItem:id}/schedule",
      *     summary="Schedule item",
+     *     tags={"Product item"},
      *     @OA\Response(
      *         response=200,
      *         description="OK"
