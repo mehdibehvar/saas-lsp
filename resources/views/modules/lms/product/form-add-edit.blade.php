@@ -175,10 +175,10 @@
                                     </div>
                                 </div>
 
-                                <div class="col-lg-6 mt-4">
+                                <div class="col-lg-3 mt-4">
                                     <div class="input-group">
-                                        <label for="ms-categories">چرخه زمانی برگزاری</label>
-                                        <select id="ms-categories" name="cycle_days">
+                                        <label for="cycle_days">چرخه زمانی برگزاری</label>
+                                        <select id="cycle_days" name="cycle_days">
                                             @foreach($productCycleDays as $key => $name)
                                                 <option
                                                     value="{{ $key }}" {{ $key == $product->cycle_days ? 'selected' : '' }}> {{ $name }}</option>
@@ -187,10 +187,11 @@
                                     </div>
                                 </div>
 
-                                <div class="col-lg-5 mt-4">
+                                <div class="col-lg-4 mt-4">
                                     <div class="input-group">
                                         <label for="ms-categories">دسته بندی</label>
-                                        <select id="ms-categories" name="category_id">
+                                        <select id="ms-categories" name="categories">
+                                            {{--                                            <option value="">انتخاب کنید</option>--}}
                                             @foreach($categories as $category)
                                                 <option
                                                     value="{{ $category->id }}"> {{ $category->name_fa }}</option>
@@ -198,10 +199,11 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-lg-12 mt-4">
+                                <div class="col-lg-5 mt-4">
                                     <div class="input-group">
                                         <label for="ms-tags">تگ ها</label>
                                         <select id="ms-tags" name="tags">
+                                            {{--                                            <option value="">انتخاب کنید</option>--}}
                                             @foreach($tags as $tag)
                                                 <option
                                                     value="{{ $tag->id }}"> {{ $tag->name_fa }}</option>
@@ -260,7 +262,7 @@
                                 <div class="col-xl-3 col-sm-4 col-8">
                                     <select name="teacher_id" id="ms-teacher" class="select-js-full"></select>
                                 </div>
-                                <div class="col-xl-1 col-sm-2 col-3">
+                                <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher_share" class="text-center ltr" placeholder="سهم"
                                            value="<?= isset($product)?$product->teacher_share:0?>" autocomplete="off">
                                 </div>
@@ -278,7 +280,7 @@
                                 <div class="col-xl-3 col-sm-4 col-8">
                                     <select name="teacher2_id" id="ms-teacher2" class="select-js-full"></select>
                                 </div>
-                                <div class="col-xl-1 col-sm-2 col-3">
+                                <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher2_share" class="ltr text-center" placeholder="سهم"
                                            value="<?= isset($product)?$product->teacher2_share:0?>" autocomplete="off">
                                 </div>
@@ -296,7 +298,7 @@
                                 <div class="col-xl-3 col-sm-4 col-8">
                                     <select name="teacher3_id" id="ms-teacher3" class="select-js-full"></select>
                                 </div>
-                                <div class="col-xl-1 col-sm-2 col-3">
+                                <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher3_share" class="ltr text-center" placeholder="سهم"
                                            value="<?= isset($product)?$product->teacher3_share:0?>" autocomplete="off">
                                 </div>

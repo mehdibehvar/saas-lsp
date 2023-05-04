@@ -27,7 +27,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'slug' => 'required|string',
             'starts_at' => 'required|date',
             'free_access' => 'required|array',
-            'category_id' => 'nullable|numeric',
+            'categories' => 'nullable|array',
             'pre_reqs' => 'nullable|numeric',
             'tags' => 'nullable|array',
             'gift_products' => 'nullable|array',
@@ -45,7 +45,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'is_downloadable' => 'nullable|in:on',
             'required_interview' => 'nullable|in:on',
             'sale_days' => 'required|numeric',
-            'cycle_days' => 'required|array',
+            'cycle_days' => 'required|numeric',
         ];
     }
 

@@ -22,7 +22,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
-use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 
@@ -91,7 +90,7 @@ class Product extends Model
             throw ProductApplicationException::theProductSlugMustBeUnique();
         }
 
-        return new Product([
+         return Product::create([
             'type' => ProductType::from($productDTO->getProductType()),
             'title' => $productDTO->getTitle(),
             'slug' => ProductSlug::fromString($productDTO->getSlug()),
@@ -130,7 +129,7 @@ class Product extends Model
 
     public static function getUpcomingWebinar($hours = 48)
     {
-        return Product::where('type', ProductType::Webinar)->where('is_on_sale', 1)
+        return Product::where('type', ProductType::OnlineWebinar)->where('is_on_sale', 1)
             ->where('starts_at', '<', Carbon::now()->addHours($hours))
             ->where('starts_at', '>', Carbon::now()->subHours(2))
             ->first();
@@ -139,12 +138,12 @@ class Product extends Model
     /*Functions*/
     public function scopeCourses($query)
     {
-        return $query->whereIn('type', [ProductType::ExpertCourse, ProductType::MiniCourse, ProductType::Webinar, ProductType::Channel]);
+        return $query->whereIn('type', [ProductType::OnlineCourse, ProductType::OnlineWebinar, ProductType::SubscriptionCourse]);
     }
 
     public function scopeNotDraft($query)
     {
-        return $query->where('status', '!=', ProductStatus::Draft);
+        return $query->where('status', '!=', ProductStatus::InProgress);
     }
 
     public function mainTeacher(): ?User
@@ -164,7 +163,7 @@ class Product extends Model
 
     public function isPurchasable(): bool
     {
-        return $this->status != ProductStatus::Draft;
+        return $this->status != ProductStatus::InProgress;
     }
 
     public function isCompleted(): bool
@@ -369,8 +368,8 @@ class Product extends Model
     public function getBadgeAttribute(): string
     {
         $badges = [
-            ProductStatus::Draft->value => '<span class="row-status text-secondary">در حال آماده سازی</span>',
-            ProductStatus::Presale->value => '<span class="row-status text-info">پیش ثبت نام</span>',
+            ProductStatus::InProgress->value => '<span class="row-status text-secondary">در حال آماده سازی</span>',
+//            ProductStatus::Presale->value => '<span class="row-status text-info">پیش ثبت نام</span>',
             ProductStatus::InProgress->value => '<span class="row-status text-warning">در حال برگزاری</span>',
             ProductStatus::Completed->value => '<span class="row-status text-success">تکمیل شده</span>',
             ProductStatus::Archived->value => '<span class="row-status text-danger">آرشیو شده</span>',
