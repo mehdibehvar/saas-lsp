@@ -298,7 +298,7 @@ export default {
             self.fields = res.data.data;
         }, res => {
             self.isLoading = false;
-            toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+            this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
         })
     },
     methods: {
@@ -343,7 +343,7 @@ export default {
                         }
                     }, res => {
                         self.isLoading = false;
-                        toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                        this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                     });
                 },
             });
@@ -353,7 +353,7 @@ export default {
             axios.put(`/api/v1/lms/product-item/${item.id}/toggle`).then(res => {
             }, res => {
                 item.is_published = !item.is_published;
-                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             })
         },
         sort(evt, type, headingIndex = null, chapterIndex = null) {
@@ -392,7 +392,7 @@ export default {
                 .then(res => {
                     console.log(res.data);
                 }, res => {
-                    toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                    this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                 });
         },
         storeItem(chapterId, headingIndex, chapterIndex) {
@@ -417,10 +417,10 @@ export default {
                 if (res.response.status === 422) {
                     let messages = res.response.data.data;
                     for (const index in messages) {
-                        toast.error(messages[index][0]);
+                        this.toast.error(messages[index][0]);
                     }
                 } else {
-                    toast.error('خطایی رخ داده است');
+                    this.toast.error('خطایی رخ داده است');
                 }
             })
         },
@@ -431,10 +431,10 @@ export default {
                 schedule_date: item.scheduled_for
             }).then(res => {
                 self.isLoading = false;
-                toast.success(res.data.message);
+                this.toast.success(res.data.message);
             }, res => {
                 self.isLoading = false;
-                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             })
         },
         searchChapters(event) {
@@ -443,7 +443,7 @@ export default {
             axios.get(`/api/v1/lms/product/${this.$props.productId}/search-chapters?s=${query}`).then(res => {
                 self.importedChapters.chapters = res.data.data;
             }, res => {
-                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             });
         },
         importChapters() {
@@ -463,7 +463,7 @@ export default {
                 self.importedChapters.chapters = [];
             }, res => {
                 self.isLoading = false;
-                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             });
         }
     }

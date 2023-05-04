@@ -192,7 +192,7 @@ export default {
                 self.fields = res.data.data;
             }, res => {
                 self.isLoading = false;
-                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             });
             try {
                 const res = await axios.get(`/api/v1/lms/career-path/${this.$props.careerPathId}/`);
@@ -227,7 +227,7 @@ export default {
                 self.showCareerPathBox = true;
             }, res => {
                 self.isLoading = false;
-                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             });
         }
     },
@@ -246,11 +246,11 @@ export default {
                     self.isLoading = true;
                     axios.delete(`/api/v1/lms/career-path/${this.$props.careerPathId}/attachment/${note.id}/remove`).then(res => {
                         self.isLoading = false;
-                        toast.success(res.data.message);
+                        this.toast.success(res.data.message);
                         self.fields.notes.splice(index, 1);
                     }, res => {
                         self.isLoading = false;
-                        toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                        this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                     });
                 },
             });
@@ -264,7 +264,7 @@ export default {
             }
             // saving ...
             axios.post('/api/v1/lms/career-path/save-info', {...this.fields}).then((res) => {
-                toast.success(res.data.message)
+                this.toast.success(res.data.message)
                 self.isLoading = false;
                 window.location.href = '/lms/career-path/list';
             }).catch((res) => {
@@ -272,10 +272,10 @@ export default {
                 if (res.response.status === 422) {
                     let messages = res.response.data.data;
                     for (const index in messages) {
-                        toast.error(messages[index][0]);
+                        this.toast.error(messages[index][0]);
                     }
                 } else {
-                    toast.error('خطایی رخ داده است');
+                    this.toast.error('خطایی رخ داده است');
                 }
             })
         },
@@ -285,7 +285,7 @@ export default {
             axios.get(`/api/v1/lms/product/search?s=${query}&supertype=${type}`).then(res => {
                 self.products[type] = res.data.data;
             }, res => {
-                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             });
         },
         addProduct(type) {
@@ -299,17 +299,17 @@ export default {
                     item_type: itemType
                 }).then((res) => {
                     self.fields.items[type].push(self.product_id[type]);
-                    toast.success(res.data.message)
+                    this.toast.success(res.data.message)
                     self.isLoading = false;
                 }).catch((res) => {
                     self.isLoading = false;
                     if (res.response.status === 422) {
                         let messages = res.response.data.data;
                         for (const index in messages) {
-                            toast.error(messages[index][0]);
+                            this.toast.error(messages[index][0]);
                         }
                     } else {
-                        toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                        this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                     }
                 })
             }
@@ -329,11 +329,11 @@ export default {
                         }
                     }).then(res => {
                         self.isLoading = false;
-                        toast.success(res.data.message);
+                        this.toast.success(res.data.message);
                         self.fields.items[type].splice(index, 1);
                     }, res => {
                         self.isLoading = false;
-                        toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                        this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                     });
                 },
             });
@@ -350,7 +350,7 @@ export default {
             }).then(res => {
 
             }, res => {
-                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             });
         }
     }

@@ -7,18 +7,16 @@ use App\Core\General\Contracts\EnumHasPersianListTrait;
 enum ProductStatus: int
 {
     use EnumHasPersianListTrait;
-    case Draft = 1;
-    case Presale = 2;
-    case InProgress = 3;
-    case Completed = 4;
-    case Archived = 6;
+    case InProgress = 10;
+    case Holding = 20;
+    case Completed = 30;
+    case Archived = 40;
 
     public function toPersian(): string
     {
         return match ($this) {
-            self::Draft => 'پیش نویس',
-            self::Presale => 'قبل فروش',
             self::InProgress => 'در حال آماده سازی',
+            self::Holding => 'در حال برگزاری',
             self::Completed => 'تکمیل شده',
             self::Archived => 'آرشیو شده',
         };

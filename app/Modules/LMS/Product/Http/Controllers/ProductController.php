@@ -3,12 +3,16 @@
 namespace App\Modules\LMS\Product\Http\Controllers;
 
 use App\Core\Access\AccessService;
+use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\Darbaan\DarbaanService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\Ip;
 use App\Core\Platform\Entities\Setting;
+use App\Core\SuperType\Entities\SuperType;
+use App\Core\Term\Entities\Term;
 use App\Core\User\Facades\UserService;
+use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Subscription;
 use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationException;
@@ -17,15 +21,20 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductAgeRange;
+use App\Modules\LMS\Product\Enums\ProductCycleDays;
+use App\Modules\LMS\Product\Enums\ProductEstimatedTime;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
+use App\Modules\LMS\Product\Enums\ProductStreamService;
 use App\Modules\LMS\Product\Enums\ProductSupportType;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
+use App\Modules\LMS\Product\Validators\Product\UploadCatalogueAndBannerValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Modules\LMS\Shared\Services\EnrollmentWizard;
+use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
@@ -48,14 +57,25 @@ class ProductController extends Controller
 
     public function addOrEdit(Request $request, Product $product)
     {
+        $productSuperTypeSetting = SuperType::lms() ?? [];
+        if (empty($productSuperTypeSetting->toArray())) {
+            return redirect()->to('core/super-types/list?et=lms');
+        }
+
         $productTypes = ProductType::persianList();
         $accessTypes = ProductAccessType::persianList();
         $productStatuses = ProductStatus::persianList();
         $ageRange = ProductAgeRange::persianList();
         $supportType = ProductSupportType::persianList();
-        $productSuperTypeSetting = Setting::where('key', 'product_product_lms_product_supertype')->first()->options ?? [];
-
-        return WebResponse::view('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting'));
+        $terms = Term::where('module', 'lms')->latest()->get();
+        $categories = $terms->where('type', 'category');
+        $tags = $terms->where('type', 'tag');
+        $careerPositions = Position::all();
+        $productStreamService = ProductStreamService::persianList();
+        $productCycleDays = ProductCycleDays::persianList();
+        $estimatedTime  = ProductEstimatedTime::persianList();
+        $isEdit = str_contains( $request->getUri(), 'edit');
+        return WebResponse::view('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags', 'careerPositions', 'productStreamService', 'productCycleDays', 'estimatedTime', 'isEdit'));
     }
 
     public function importChapters(Request $request, Product $product)
@@ -125,6 +145,43 @@ class ProductController extends Controller
         }
 
         return $this->showVideoItem($request, $slug, $productItem);
+    }
+
+    public function uploadCatalogueAndBannerForm(Request $request, Product $product)
+    {
+        return WebResponse::view('modules.lms.product.form-upload-catalogue-banner', compact('product'));
+    }
+
+    public function uploadCatalogueAndBanner(Request $request, Product $product)
+    {
+        $uploadCatalogueAndBannerValidator = UploadCatalogueAndBannerValidator::validateOrFail($request->all());
+        try {
+
+            if ($request->has('banner')) {
+                $banner = json_decode($uploadCatalogueAndBannerValidator->get('banner'), true);
+                $attachmentBanner = Attachment::createOrUpdate($banner);
+                $bannerFullUrl = Storage::url($attachmentBanner->url);
+
+                $product->update([
+                    'banner_url' => $bannerFullUrl
+                ]);
+            }
+
+            if ($request->has('catalogue')) {
+                $catalogue = json_decode($uploadCatalogueAndBannerValidator->get('catalogue'), true);
+                $attachmentCatalogue = Attachment::createOrUpdate($catalogue);
+                $catalogueFullUrl = Storage::url($attachmentCatalogue->url);
+
+                $product->update([
+                    'catalogue_url' => $catalogueFullUrl
+                ]);
+            }
+
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success('آپلود شد');
     }
 
     private function showVideoItem(Request $request, string $slug, ProductItem $productItem = null)

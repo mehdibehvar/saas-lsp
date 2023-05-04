@@ -8,24 +8,24 @@ enum ProductType: int
 {
     use EnumHasPersianListTrait;
 
-    case ExpertCourse = 1;
-    case Webinar = 2;
-    case Live = 3;
-    case Assessment = 4;
-    case Contest = 5;
-    case MiniCourse = 6;
-    case Channel = 7;
+    case OnlineCourse = 10;
+    case OnlineWebinar = 20;
+    case SubscriptionCourse = 30;
+    case InPersonCourse = 40;
+    case InPersonWorkshop = 50;
+    case InPersonConference = 60;
+    case OnlineAssessment = 70;
 
     public function toPersian(): string
     {
         return match ($this) {
-            self::ExpertCourse => 'دوره جامع، ترمی',
-            self::Webinar => 'وبینار',
-            self::Live => 'لایو',
-            self::Assessment => 'ارزیابی',
-            self::Contest => 'مسابقه',
-            self::MiniCourse => 'دوره کوتاه',
-            self::Channel => 'کانال',
+            self::OnlineCourse => 'مجازی - دوره آموزشی',
+            self::OnlineWebinar => 'مجازی - وبینار',
+            self::SubscriptionCourse => 'مجازی - اشتراک آموزشی',
+            self::InPersonCourse => 'حضوری - دوره آموزشی',
+            self::InPersonWorkshop => 'حضوری - کارگاه',
+            self::InPersonConference => 'حضوری - همایش',
+            self::OnlineAssessment => 'آزمون و ارزیابی آنلاین',
         };
     }
 }

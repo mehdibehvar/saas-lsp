@@ -18,7 +18,10 @@ class PasswordBased extends AuthBasic implements WithOtp
 {
     public function login(Request $request): Response
     {
-        $loginValidator = LoginValidator::validateOrFail($request->all());
+        $loginValidator = LoginValidator::fromRequest($request->all());
+        if($loginValidator->hasErrors() or $loginValidator->hasCustomError()){
+            return Response::send($loginValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
+        }
 
         try {
             $authenticator = Authenticator::data($loginValidator->all());
@@ -50,7 +53,10 @@ class PasswordBased extends AuthBasic implements WithOtp
 
     public function register(Request $request): Response
     {
-        $registerValidator = RegisterValidator::validateOrFail($request->all());
+        $registerValidator = RegisterValidator::fromRequest($request->all());
+        if($registerValidator->hasErrors() or $registerValidator->hasCustomError()){
+            return Response::send($registerValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
+        }
 
         try {
             $authenticator = Authenticator::data($registerValidator->all());
@@ -72,7 +78,10 @@ class PasswordBased extends AuthBasic implements WithOtp
 
     public function send(Request $request): Response
     {
-        $sendOtpValidator = SendOtpValidator::validateOrFail($request->all());
+        $sendOtpValidator = SendOtpValidator::fromRequest($request->all());
+        if($sendOtpValidator->hasErrors() or $sendOtpValidator->hasCustomError()){
+            return Response::send($sendOtpValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
+        }
 
         try {
             $authenticator = Authenticator::data($sendOtpValidator->all())
