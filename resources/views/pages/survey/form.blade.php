@@ -3,10 +3,12 @@
 @section('header')@endsection
 @section('body-class','page-survey')
 @section('content')
-    <v-survey-form
-        :survey-slug='@json($survey->slug)'
-        :survey-item-type='@json($surveyItemType)'
-    ></v-survey-form>
+    <div id="app">
+        <v-survey-form
+            :survey-slug='@json($survey->slug)'
+            :survey-item-type='@json($surveyItemType)'
+        ></v-survey-form>
+    </div>
 @endsection
 @section('footer')
     @include("Script::vitejs")

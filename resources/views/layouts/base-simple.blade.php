@@ -1,5 +1,5 @@
 @include('layouts.header')
-<body id="app">
+<body>
 @yield('content')
 @yield('modals')
 @include('layouts.footer')
