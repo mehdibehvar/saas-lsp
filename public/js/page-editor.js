@@ -24,7 +24,6 @@ jQuery(document).on('click', '.data-e', function (e) {
         modal = jQuery('#modal-editor'),
         data = _this.data();
 
-    data._token = Utils.getCsrfToken();
     data.route_name = jQuery('meta[name=route_name]').attr('content');
     data.entity_type = jQuery('meta[name=entity_type]').attr('content');
     data.entity_id = jQuery('meta[name=entity_id]').attr('content');
