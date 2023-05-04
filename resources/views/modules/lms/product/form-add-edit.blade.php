@@ -194,7 +194,8 @@
                                             {{--                                            <option value="">انتخاب کنید</option>--}}
                                             @foreach($categories as $category)
                                                 <option
-                                                    value="{{ $category->id }}"> {{ $category->name_fa }}</option>
+                                                    value="{{ $category->id }}"
+                                                    @if(in_array($category->id, $productCategories)) selected="selected" @endif> {{ $category->name_fa }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -206,7 +207,8 @@
                                             {{--                                            <option value="">انتخاب کنید</option>--}}
                                             @foreach($tags as $tag)
                                                 <option
-                                                    value="{{ $tag->id }}"> {{ $tag->name_fa }}</option>
+                                                    value="{{ $tag->id }}"
+                                                    @if(in_array($tag->id, $productTags)) selected="selected" @endif> {{ $tag->name_fa }}</option>
                                             @endforeach
                                         </select>
                                     </div>
