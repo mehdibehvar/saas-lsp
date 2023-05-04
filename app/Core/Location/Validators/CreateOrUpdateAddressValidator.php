@@ -9,7 +9,6 @@ class CreateOrUpdateAddressValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'address_id' => 'nullable|exists:location_addresses,id',
             'user_id' => 'required|exists:users,id',
             'city_id' => 'required|exists:location_cities,id',
             'receiver_name' => 'required|string|max:50',
