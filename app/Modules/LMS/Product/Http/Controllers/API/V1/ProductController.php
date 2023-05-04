@@ -403,8 +403,6 @@ class ProductController extends Controller
             'required_interview' => $productInfo->getIsRequiredInterview(),
             'sale_days' => $productInfo->getSaleDays(),
             'cycle_days' => $productInfo->getCycleDays(),
-//            'banner_url' => $productInfo->getBannerFile(),
-//            'catalogue_url' => $productInfo->getCatalogueFile(),
         ]);
     }
 }

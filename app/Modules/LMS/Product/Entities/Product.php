@@ -117,8 +117,6 @@ class Product extends Model
             'required_interview' => $productDTO->getIsRequiredInterview(),
             'sale_days' => $productDTO->getSaleDays(),
             'cycle_days' => $productDTO->getCycleDays(),
-//            'banner_url' => $productDTO->getBannerFile(),
-//            'catalogue_url' => $productDTO->getCatalogueFile(),
         ]);
     }
 
