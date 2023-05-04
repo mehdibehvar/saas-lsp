@@ -33,6 +33,7 @@ class ProductController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/product/search",
      *     summary="Search products",
+     *     tags={"Product"},
      *     @OA\Property(
      *            property="s",
      *            type="string"
@@ -98,6 +99,7 @@ class ProductController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/product/{product:id}/chapters",
      *     summary="Get product's chapters",
+     *     tags={"Product"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -133,6 +135,7 @@ class ProductController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/product/{product:id}/items",
      *     summary="Get product's items",
+     *     tags={"Product"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -174,6 +177,7 @@ class ProductController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/product/{product:id}/save",
      *     summary="Adds or update a product",
+     *     tags={"Product"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -322,6 +326,7 @@ class ProductController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/product/super-types",
      *     summary="Get product super types",
+     *     tags={"Product"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",

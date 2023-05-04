@@ -40,6 +40,7 @@ class ProductEditorController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/product/{product:id}/item",
      *     summary="Adds a new item",
+     *     tags={"Product"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -120,6 +121,7 @@ class ProductEditorController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/product/{product:id}/chapter",
      *     summary="Adds a new chapter",
+     *     tags={"Product"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -192,6 +194,7 @@ class ProductEditorController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/product/{product:id}/assessment",
      *     summary="Adds a new chapter",
+     *     tags={"Product"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -258,6 +261,7 @@ class ProductEditorController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/product/{product:id}/sort",
      *     summary="Sort product's items",
+     *     tags={"Product"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -295,6 +299,7 @@ class ProductEditorController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/product/search-chapters",
      *     summary="Search throgh all chapters",
+     *     tags={"Product"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -322,6 +327,7 @@ class ProductEditorController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/product/{product:id}/import-chpater",
      *     summary="Adds a new chapter",
+     *     tags={"Product"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
