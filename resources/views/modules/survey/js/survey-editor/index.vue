@@ -292,7 +292,7 @@ export default {
             self.items.push(...items);
         }, res => {
             self.isLoading = false;
-            toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+            this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
         });
     },
     methods: {
@@ -309,7 +309,7 @@ export default {
             self.isLoading = true;
             axios.post(`/survey/item/${this.surveyId}/add`, {...fields}).then(res => {
                 self.isLoading = false;
-                toast.success(res.data.message);
+                this.toast.success(res.data.message);
                 fields.id = res.data.data.id;
                 if (refName === 'welcomePage') {
                     self.items.unshift(fields);
@@ -322,10 +322,10 @@ export default {
                 if (res.response.data.status === 422) {
                     let messages = res.response.data.message;
                     for (const index in messages) {
-                        toast.error(messages[index][0]);
+                        this.toast.error(messages[index][0]);
                     }
                 } else {
-                    toast.error('خطایی رخ داده است');
+                    this.toast.error('خطایی رخ داده است');
                 }
             });
         },
@@ -344,17 +344,17 @@ export default {
                 if (res.data.data.options !== undefined) {
                     fields.options = res.data.data.options;
                 }
-                toast.success(res.data.message);
+                this.toast.success(res.data.message);
                 self.closeModal(refName);
             }, res => {
                 self.isLoading = false;
                 if (res.response.data.status === 422) {
                     let messages = res.response.data.message;
                     for (const index in messages) {
-                        toast.error(messages[index][0]);
+                        this.toast.error(messages[index][0]);
                     }
                 } else {
-                    toast.error('خطایی رخ داده است');
+                    this.toast.error('خطایی رخ داده است');
                 }
             });
         },
@@ -370,11 +370,11 @@ export default {
                         id: item.id
                     }).then(res => {
                         self.isLoading = false;
-                        toast.success(res.data.message);
+                        this.toast.success(res.data.message);
                         self.items.splice(index, 1);
                     }, res => {
                         self.isLoading = false;
-                        toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                        this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                     });
                 },
             });
@@ -386,7 +386,7 @@ export default {
             }).then(res => {
 
             }, res => {
-                toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             });
         },
         onStartDrag(evt) {

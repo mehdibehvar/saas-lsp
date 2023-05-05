@@ -178,20 +178,14 @@ class ProductSeeder extends Seeder
 
         $ageRange = ['all', 'kids', 'adult'];
         $supportType = ['no-support', 'forum', 'ticketing', 'ticketing-and-forum'];
-        $productSuperTypeSetting = Setting::query()->where('key', 'product_product_lms_product_supertype')->first()->options ?? [];
 
         $phpExpert = Product::create([
-            'type' => ProductType::ExpertCourse->value,
-            'supertype' => 'technical',
+            'type' => ProductType::OnlineCourse->value,
             'age_range' => $ageRange[count($ageRange) - 1],
             'support_type' => $supportType[count($supportType) - 1],
             'slug' => 'php expert',
             'title' => 'php expert',
-//            'stream_service' => $this->faker->name,
-//            'stream_id' => $this->faker->randomNumber(1, 20),
             'starts_at' => '2023-04-04 10:51:28',
-            'sale_starts_at' => '2023-04-04 10:51:28',
-            'access_type' => Arr::random(ProductAccessType::cases())->value,
             'category_id' => 1,
             'pre_reqs' => '{}',
             'tags' => '{}',
@@ -200,7 +194,7 @@ class ProductSeeder extends Seeder
             'max_discount_percent' => 50,
             'status' => Arr::random(ProductStatus::cases())->value,
             'is_on_sale' => rand(0, 1),
-            'creator_id' => User::inRandomOrder()->first()->id,
+            'creator_id' => 1,
         ]);
 
         $this->persistToDatabase($phpExpertData, $phpExpert);
@@ -340,20 +334,14 @@ class ProductSeeder extends Seeder
 
         $ageRange = ['all', 'kids', 'adult'];
         $supportType = ['no-support', 'forum', 'ticketing', 'ticketing-and-forum'];
-        $productSuperTypeSetting = Setting::query()->where('key', 'product_product_lms_product_supertype')->first()->options ?? [];
 
         $jsExpert = Product::create([
-            'type' => ProductType::ExpertCourse->value,
-            'supertype' => 'technical',
+            'type' => ProductType::OnlineCourse->value,
             'age_range' => $ageRange[count($ageRange) - 1],
             'support_type' => $supportType[count($supportType) - 1],
             'slug' => 'js expert',
             'title' => 'js expert',
-//            'stream_service' => $this->faker->name,
-//            'stream_id' => $this->faker->randomNumber(1, 20),
             'starts_at' => '2023-04-04 10:51:28',
-            'sale_starts_at' => '2023-04-04 10:51:28',
-            'access_type' => Arr::random(ProductAccessType::cases())->value,
             'category_id' => 1,
             'pre_reqs' => '{}',
             'tags' => '{}',
@@ -362,7 +350,7 @@ class ProductSeeder extends Seeder
             'max_discount_percent' => 50,
             'status' => Arr::random(ProductStatus::cases())->value,
             'is_on_sale' => rand(0, 1),
-            'creator_id' => User::inRandomOrder()->first()->id,
+            'creator_id' => 1,
         ]);
 
         $this->persistToDatabase($jsExpertData, $jsExpert);

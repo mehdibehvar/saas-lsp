@@ -8,31 +8,32 @@ class UpdateProductDTO
 {
     private ?int $productId;
     private int $productType;
-    private ?int $accessType;
     private string $title;
     private string $slug;
     private string $ageRange;
     private string $supportType;
-    private string $lmsProductSupertype;
+    private ?int $supertype;
     private Carbon $startsAt;
-    private Carbon $saleStartsAt;
     private int $categoryId;
     private array $preReqs;
     private array $tags;
     private array $giftProducts;
     private int $estimatedTime;
-    private ?int $demoItems;
     private ?array $teachers;
     private int $price;
     private ?int $status;
-    private string $bannerFile;
-    private string $catalogueFile;
     private ?int $prepayment;
     private ?int $installmentCount;
     private int $isOnSale;
     private array $interviewerIds;
-    private int $requiresCrm;
     private bool $isProtected;
+    private array $freeAccess;
+    private ?int $streamService;
+    private ?string $streamId;
+    private bool $isDownloadable;
+    private bool $requiredInterview;
+    private int $saleDays;
+    private int $cycleDays;
 
     public static function fromRequest(array $data): self
     {
@@ -43,10 +44,8 @@ class UpdateProductDTO
         $updateProduct->slug = $data['slug'] ?? '';
         $updateProduct->ageRange = $data['age_range'];
         $updateProduct->supportType = $data['support_type'];
-        $updateProduct->lmsProductSupertype = $data['supertype'];
+        $updateProduct->supertype = $data['supertype'] ?? null;
         $updateProduct->startsAt = Carbon::parse($data['starts_at']);
-        $updateProduct->saleStartsAt = Carbon::parse($data['sale_starts_at']);
-        $updateProduct->accessType = $data['access_type'] ?? '';
         $updateProduct->categoryId = isset($data['category_id']) ? intval($data['category_id'][0]) : 0;
         $updateProduct->preReqs = $data['pre_reqs'] ?? [];
         $updateProduct->tags = $data['tags'] ?? [];
@@ -54,16 +53,19 @@ class UpdateProductDTO
         $updateProduct->giftProducts = $data['gift_products'] ?? [];
         $updateProduct->estimatedTime = $data['estimated_time'] ?? 0;
         $updateProduct->teachers = $data['teachers'] ?? [];
-        $updateProduct->demoItems = $data['demo_items'] ?? 0;
-        $updateProduct->bannerFile = $data['banner_file'] ?? '';
-        $updateProduct->catalogueFile = $data['catalogue_file'] ?? '';
         $updateProduct->price = $data['price'] ?? 0;
         $updateProduct->status = $data['status'] ?? null;
         $updateProduct->prepayment = $data['prepayment'] ?? null;
         $updateProduct->installmentCount = $data['installment_count'] ?? null;
         $updateProduct->isOnSale = isset($data['is_on_sale']) ? 1 : 0;
-        $updateProduct->requiresCrm = isset($data['requires_crm']) ? 1 : 0;
         $updateProduct->isProtected = isset($data['is_protected']) ? 1 : 0;
+        $updateProduct->freeAccess = $data['free_access'] ?? null;
+        $updateProduct->streamService = $data['stream_service'] ?? null;
+        $updateProduct->streamId = $data['stream_id'] ?? null;
+        $updateProduct->isDownloadable = $data['is_downloadable'] ?? 0;
+        $updateProduct->requiredInterview = $data['required_interview'] ?? 0;
+        $updateProduct->saleDays = $data['sale_days'] ?? null;
+        $updateProduct->cycleDays = $data['cycle_days'][0] ?? null;
 
         return $updateProduct;
     }
@@ -78,9 +80,9 @@ class UpdateProductDTO
         return $this->supportType;
     }
 
-    public function getLmsProductSupertype(): string
+    public function getSupertype(): ?string
     {
-        return $this->lmsProductSupertype;
+        return $this->supertype;
     }
 
     public function getProductId(): ?int
@@ -91,11 +93,6 @@ class UpdateProductDTO
     public function getProductType(): int
     {
         return $this->productType;
-    }
-
-    public function getAccessType(): int
-    {
-        return $this->accessType;
     }
 
     public function getTitle(): string
@@ -111,11 +108,6 @@ class UpdateProductDTO
     public function getStartsAt(): Carbon
     {
         return $this->startsAt;
-    }
-
-    public function getSaleStartsAt(): Carbon
-    {
-        return $this->saleStartsAt;
     }
 
     public function getCategoryId(): int
@@ -143,11 +135,6 @@ class UpdateProductDTO
         return $this->estimatedTime;
     }
 
-    public function getDemoItems(): ?int
-    {
-        return $this->demoItems;
-    }
-
     public function getTeachers(): array
     {
         return $this->teachers;
@@ -161,16 +148,6 @@ class UpdateProductDTO
     public function getStatus(): int
     {
         return $this->status;
-    }
-
-    public function getBannerFile(): string
-    {
-        return $this->bannerFile;
-    }
-
-    public function getCatalogueFile(): string
-    {
-        return $this->catalogueFile;
     }
 
     public function getPrepayment(): ?int
@@ -193,13 +170,43 @@ class UpdateProductDTO
         return $this->interviewerIds;
     }
 
-    public function getRequiresCrm(): int
-    {
-        return $this->requiresCrm;
-    }
-
     public function isProtected(): bool
     {
         return $this->isProtected;
+    }
+
+    public function getFreeAccess(): array
+    {
+        return $this->freeAccess;
+    }
+
+    public function getStreamService(): ?int
+    {
+        return $this->streamService;
+    }
+
+    public function getStreamId(): ?string
+    {
+        return $this->streamId;
+    }
+
+    public function getIsDownloadable(): bool
+    {
+        return $this->isDownloadable;
+    }
+
+    public function getIsRequiredInterview(): bool
+    {
+        return $this->requiredInterview;
+    }
+
+    public function getSaleDays(): int
+    {
+        return $this->saleDays;
+    }
+
+    public function getCycleDays(): int
+    {
+        return $this->cycleDays;
     }
 }

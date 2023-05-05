@@ -7,6 +7,13 @@ use App\Modules\Survey\Http\Controllers\Admin\SurveyAnswersheetController;
 use App\Modules\Survey\Http\Controllers\Front\SurveyController as FrontSurveyController;
 use Illuminate\Support\Facades\Route;
 
+//Front Routes
+Route::as('front.survey.')->prefix('form')->group(function () {
+    Route::get('{slug}', [FrontSurveyController::class, 'index'])->name('form');
+    Route::post('{slug}/next', [FrontSurveyController::class, 'next'])->name('next');
+    Route::post('{slug}/update', [FrontSurveyController::class, 'update'])->name('update');
+});
+
 Route::prefix('survey')->as('survey.')->group(function () {
 
     Route::get('list', [SurveyController::class, "list"])->name('list');
@@ -42,14 +49,8 @@ Route::prefix('survey')->as('survey.')->group(function () {
     Route::prefix('answer')->group(function () {
         Route::get('list', [SurveyAnswersheetController::class, 'list'])->name('answer.list');
         Route::get('{id}/show', [SurveyAnswersheetController::class, 'show'])->name('answer.show');
-        Route::post('{id}/update',[SurveyAnswersheetController::class,'update'])->name('answer.update');
+        Route::post('{id}/update', [SurveyAnswersheetController::class, 'update'])->name('answer.update');
     });
 
 });
 
-//Front Routes
-Route::as('front.survey.')->prefix('survey')->group(function () {
-    Route::get('{slug}', [FrontSurveyController::class, 'index'])->name('form');
-    Route::post('{slug}/next', [FrontSurveyController::class, 'next'])->name('next');
-    Route::post('{slug}/update', [FrontSurveyController::class, 'update'])->name('update');
-});

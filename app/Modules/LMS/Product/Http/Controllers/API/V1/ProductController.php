@@ -6,7 +6,8 @@ use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
 use App\Core\Platform\Entities\Setting;
-use App\Core\Term\Entities\Term;
+use App\Core\SuperType\Entities\SuperType;
+use App\Core\Term\Enums\TermType;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
@@ -26,10 +27,13 @@ use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
+    private array $terms = [];
+
     /**
      * @OA\Get(
      *     path="/api/v1/lms/product/search",
      *     summary="Search products",
+     *     tags={"Product"},
      *     @OA\Property(
      *            property="s",
      *            type="string"
@@ -95,6 +99,7 @@ class ProductController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/product/{product:id}/chapters",
      *     summary="Get product's chapters",
+     *     tags={"Product"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -130,6 +135,7 @@ class ProductController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/product/{product:id}/items",
      *     summary="Get product's items",
+     *     tags={"Product"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -171,6 +177,7 @@ class ProductController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/product/{product:id}/save",
      *     summary="Adds or update a product",
+     *     tags={"Product"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -292,19 +299,22 @@ class ProductController extends Controller
     {
         $addProductValidator = UpdateOrCreateProductValidator::fromRequest($request->all());
         if ($addProductValidator->hasErrors() or $addProductValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity($addProductValidator->errors()[0]);
+            return JsonResponse::unprocessableEntity($addProductValidator->errorsForApi()[0]);
         }
 
         $productInfo = $addProductValidator->asDTO();
 
+        $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('categories')[0]);
+        $this->prepareTerms(TermType::Tag, $request->get('tags'));
+
         try {
             return DB::transaction(function () use ($productInfo, $request) {
                 if (!$request->has('product_id')) {
-                    Product::new($productInfo)->save();
+                    $product = Product::new($productInfo);
                 } else {
-                    $this->updateProduct($request, $productInfo);
+                    $product = $this->updateProduct($request, $productInfo);
                 }
-
+                $product->terms()->sync($this->terms);
                 return JsonResponse::success('با موفقیت انجام شد');
             });
         } catch (\Exception $exception) {
@@ -316,6 +326,7 @@ class ProductController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/product/super-types",
      *     summary="Get product super types",
+     *     tags={"Product"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -328,7 +339,7 @@ class ProductController extends Controller
     public function superTypes(Request $request)
     {
         try {
-            $productSuperTypeSetting = json_decode(str_replace('\r', '', Setting::where('key', 'product_product_lms_product_supertype')->first()->options ?? ''), true) ?? [];
+            $productSuperTypeSetting = SuperType::lms()?->pluck('name_en')->toArray() ?? [];
 
             return JsonResponse::success('', $productSuperTypeSetting);
         } catch (\Exception $exception) {
@@ -384,24 +395,37 @@ class ProductController extends Controller
             'slug' => $productInfo->getSlug(),
             'age_range' => $productInfo->getAgeRange(),
             'support_type' => $productInfo->getSupportType(),
-            'supertype' => $productInfo->getLmsProductSupertype(),
+            'supertype' => $productInfo->getSupertype(),
             'starts_at' => $productInfo->getStartsAt(),
-            'sale_starts_at' => $productInfo->getSaleStartsAt(),
-            'access_type' => ProductAccessType::from($productInfo->getAccessType()),
             'category_id' => $productInfo->getCategoryId(),
             'pre_reqs' => $productInfo->getPreReqs(),
             'tags' => $productInfo->getTags(),
             'gift_products' => $productInfo->getGiftProducts(),
             'estimated_time' => $productInfo->getEstimatedTime(),
-            'banner_url' => $productInfo->getBannerFile(),
-            'catalogue_url' => $productInfo->getCatalogueFile(),
             'price' => $productInfo->getPrice(),
             'status' => ProductStatus::from($productInfo->getStatus()),
-            'demo_items' => $productInfo->getDemoItems(),
             'is_on_sale' => $productInfo->getIsOnSale(),
             'interviewer_ids' => $productInfo->getInterviewerIds(),
-            'requires_crm' => $productInfo->getRequiresCrm(),
             'teachers' => $productInfo->getTeachers(),
+            'free_access' => $productInfo->getFreeAccess(),
+            'stream_service' => $productInfo->getStreamService(),
+            'stream_id' => $productInfo->getStreamId(),
+            'is_downloadable' => $productInfo->getIsDownloadable(),
+            'required_interview' => $productInfo->getIsRequiredInterview(),
+            'sale_days' => $productInfo->getSaleDays(),
+            'cycle_days' => $productInfo->getCycleDays(),
         ]);
+        return $product;
+    }
+
+    public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void
+    {
+        foreach ($terms as $term) {
+            $this->terms[] = [
+                'term_id' => $term,
+                'term_type' => $type->value,
+                'is_main' => $mainTerm == $term
+            ];
+        }
     }
 }

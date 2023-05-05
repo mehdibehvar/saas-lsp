@@ -71,17 +71,17 @@ export default {
             parentData.isLoading = true;
             axios.post(`/api/v1/lms/product/${self.$parent.$props.productId}/assessment`, {...this.fields}).then(res => {
                 parentData.isLoading = false;
-                toast.success(res.data.message);
+                this.toast.success(res.data.message);
                 modal.hide();
             }, res => {
                 parentData.isLoading = false;
                 if (res.response.status === 422) {
                     let messages = res.response.data.data;
                     for (const index in messages) {
-                        toast.error(messages[index][0]);
+                        this.toast.error(messages[index][0]);
                     }
                 } else {
-                    toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+                    this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                 }
             })
         },

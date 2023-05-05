@@ -3,6 +3,7 @@
 namespace App\Modules\Survey\Http\Controllers\Front;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Http\Controllers\Controller;
 use App\Modules\Survey\DTOs\Front\UpdateSurveyAnwsersheetDTO;
@@ -22,7 +23,7 @@ class SurveyController extends Controller
         $survey = Survey::active($slug)->firstOrFail();
         if (!$request->ajax()) {
             $surveyItemType = SurveyItemType::englishList();
-            return front_view('pages.survey.form', get_defined_vars());
+            return WebResponse::view('pages.survey.form', get_defined_vars());
         }
         $survey->load('itemsSortByOrd.options');
         return SurveyResource::make($survey);

@@ -256,6 +256,11 @@ class ProductItem extends Model
         return site_url("i/$this->id");
     }
 
+    public function getIsPublishedAttribute()
+    {
+        return $this->published_at;
+    }
+
     public function getTypeInPersianAttribute(): string
     {
         return match ($this) {

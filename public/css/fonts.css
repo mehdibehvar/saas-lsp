@@ -1,14 +1,14 @@
 @font-face {
   font-family: 'iransansxv';
-  src: url("public/css/fonts/iransans/iransansxv.woff") format("woff-variations"), url("public/css/fonts/iransans/iransansxv.woff") format("woff");
+  src: url("fonts/iransans/iransansxv.woff") format("woff-variations"), url("fonts/iransans/iransansxv.woff") format("woff");
   font-weight: 100 900;
   font-display: fallback; }
 @font-face {
   font-family: iransansx;
-  src: url("public/css/fonts/iransans/staticfonts/IRANSansX-Regular.woff") format("woff"); }
+  src: url("fonts/iransans/staticfonts/iransansx-regular.woff") format("woff"); }
 @font-face {
   font-family: iransansx;
-  src: url("public/css/fonts/iransans/staticfonts/IRANSansX-Bold.woff") format("woff");
+  src: url("fonts/iransans/staticfonts/iransansx-bold.woff") format("woff");
   font-weight: 700; }
 body {
   font-family: var(--base-font-family); }

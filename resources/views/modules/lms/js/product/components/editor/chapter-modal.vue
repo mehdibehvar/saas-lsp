@@ -74,10 +74,10 @@ export default {
                     if (res.response.status === 422) {
                         let messages = res.response.data.data;
                         for (const index in messages) {
-                            toast.error(messages[index][0]);
+                            this.toast.error(messages[index][0]);
                         }
                     } else {
-                        toast.error('خطایی رخ داده است');
+                        this.toast.error('خطایی رخ داده است');
                     }
                 })
                 return;
@@ -97,10 +97,10 @@ export default {
                 if (res.response.status === 422) {
                     let messages = res.response.data.data;
                     for (const index in messages) {
-                        toast.error(messages[index][0]);
+                        this.toast.error(messages[index][0]);
                     }
                 } else {
-                    toast.error('خطایی رخ داده است');
+                    this.toast.error('خطایی رخ داده است');
                 }
             })
         },

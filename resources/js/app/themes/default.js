@@ -11,16 +11,17 @@ import ConfirmationService from 'primevue/confirmationservice';
 
 const app = createApp({
     components: {
-        'v-candidate-form': defineAsyncComponent(() => import('@/app/default/module/survey/js/candidate/form.vue')),
-        'v-career-path-form': defineAsyncComponent(() => import('@/app/default/module/lms/js/career-path/form.vue')),
-        'v-survey-editor': defineAsyncComponent(() => import('@/app/default/module/survey/js/survey-editor/index.vue')),
-        'v-product-editor': defineAsyncComponent(() => import('@/app/default/module/lms/js/product/editor.vue')),
+        'v-career-path-form': defineAsyncComponent(() => import('@/modules/lms/js/career-path/form.vue')),
+        'v-candidate-form': defineAsyncComponent(() => import('@/modules/survey/js/candidate/form.vue')),
+        'v-product-editor': defineAsyncComponent(() => import('@/modules/lms/js/product/editor.vue')),
+        'v-survey-editor': defineAsyncComponent(() => import('@/modules/survey/js/survey-editor/index.vue')),
+        'v-survey-form': defineAsyncComponent(() => import('@/pages/survey/js/form.vue')),
     },
 });
 app.use(Toast, {});
-window.toast = useToast();
 app.use(PrimeVue, {ripple: true});
 app.use(ConfirmationService);
+app.config.globalProperties.toast = useToast();
 app.mount('#app');
 
 export default app;

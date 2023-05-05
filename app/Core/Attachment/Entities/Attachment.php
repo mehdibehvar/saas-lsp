@@ -32,17 +32,12 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 class Attachment extends Model
 {
     use SoftDeletes,HasFactory;
-    use EntityHasMetadataTrait;
 
     protected $guarded = ['id'];
 
     protected $casts = [
         'type' => AttachmentType::class,
     ];
-
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Attachment', 'پیوست');
-	}
 
     protected static function newFactory(): AttachmentFactory
     {

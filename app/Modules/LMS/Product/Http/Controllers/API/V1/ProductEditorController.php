@@ -40,6 +40,7 @@ class ProductEditorController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/product/{product:id}/item",
      *     summary="Adds a new item",
+     *     tags={"Product"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -120,6 +121,7 @@ class ProductEditorController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/product/{product:id}/chapter",
      *     summary="Adds a new chapter",
+     *     tags={"Product"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -156,31 +158,35 @@ class ProductEditorController extends Controller
             return JsonResponse::unprocessableEntity('', $addChapterValidator->errors());
         }
 
-        $orderValue = $product->items->max('order') + 1;
+        try {
+            $orderValue = $product->items->max('order') + 1;
 
-        $type = $addChapterValidator->get('type') ?
-            ProductItemType::from($addChapterValidator->get('type')) :
-            ProductItemType::Chapter;
+            $type = $addChapterValidator->get('type') ?
+                ProductItemType::from($addChapterValidator->get('type')) :
+                ProductItemType::Chapter;
 
-        $params = [
-            'type' => $type,
-            'title' => $addChapterValidator->get('title'),
-            'order' => $orderValue,
-            'creator_id' => UserService::userId(),
-            'description' => $addChapterValidator->get('description'),
-            'is_demo' => false,
-            'published_at' => null,
-            'scheduled_for' => null,
-            'is_wrapper' => 1,
-        ];
+            $params = [
+                'type' => $type,
+                'title' => $addChapterValidator->get('title'),
+                'order' => $orderValue,
+                'creator_id' => UserService::userId(),
+                'description' => $addChapterValidator->get('description'),
+                'is_demo' => false,
+                'published_at' => null,
+                'scheduled_for' => null,
+                'is_wrapper' => 1,
+            ];
 
-        $productItem = $product->items()->create($params);
-        if ($productItem) {
-            return JsonResponse::successfullyCreated('با موفقیت ایجاد گردید', [
-                'product_item' => $productItem
-            ]);
+            $productItem = $product->items()->create($params);
+            if ($productItem) {
+                return JsonResponse::successfullyCreated('با موفقیت ایجاد گردید', [
+                    'product_item' => $productItem
+                ]);
+            }
+
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
-
         return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
     }
 
@@ -188,6 +194,7 @@ class ProductEditorController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/product/{product:id}/assessment",
      *     summary="Adds a new chapter",
+     *     tags={"Product"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -254,6 +261,7 @@ class ProductEditorController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/product/{product:id}/sort",
      *     summary="Sort product's items",
+     *     tags={"Product"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -291,6 +299,7 @@ class ProductEditorController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/product/search-chapters",
      *     summary="Search throgh all chapters",
+     *     tags={"Product"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -318,6 +327,7 @@ class ProductEditorController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/product/{product:id}/import-chpater",
      *     summary="Adds a new chapter",
+     *     tags={"Product"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -470,7 +480,7 @@ class ProductEditorController extends Controller
 
     private function getItemsOfChapter(Product $product, array $chapter): array
     {
-        return ProductItem::query()->with('attachments')->where('product_id', $product->id)->where('parent_id', $chapter['id'])->get()->each(function ($item) {
+        return ProductItem::query()->with('attachments')->where('product_id', $product->id)->where('parent_id', $chapter['id'])->orderBy('order')->get()->each(function ($item) {
             $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : verta($item->scheduled_for?->format('Y-m-d H:i:s'))->format('Y-m-d H:i:s');
             $attachments = $item->attachments;
             $attachmentsCount = [];

@@ -15,8 +15,13 @@
                   data-jsc="ajax-form"
                   enctype="multipart/form-data"
             >
+                @csrf
                 <input type="hidden" name="api_key"
                        value="<?= generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()) ?>">
+                <input type="hidden" name="lms_product_id" value="{{ $product?->id }}">
+                @if($isEdit)
+                    <input type="hidden" name="product_id" value="{{ $product?->id }}">
+                @endif
                 <div class="row justify-content-center">
                     <div class="col-lg-10 padding-y">
                         <div class="row flex-column">
@@ -33,7 +38,6 @@
                                         <label>slug</label>
                                     </div>
                                 </div>
-
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
                                 </div>
@@ -44,7 +48,8 @@
                                         <select name="age_range" id="">
                                             <option value="">انتخاب کنید ...</option>
                                             @foreach($ageRange as $key => $type)
-                                                <option value="{{ $key }}">{{ $type }}</option>
+                                                <option
+                                                    value="{{ $key }}" {{ $key == $product->age_range ? 'selected' : '' }}>{{ $type }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -55,8 +60,9 @@
                                         <label>سوپر تایپ محصولات آموزشی </label>
                                         <select name="supertype" id="">
                                             <option value="">انتخاب کنید ...</option>
-                                            @foreach($productSuperTypeSetting as $name => $setting)
-                                                <option value="{{ $name }}">{{ $setting }}</option>
+                                            @foreach($productSuperTypeSetting as $superType)
+                                                <option
+                                                    value="{{ $superType->id }}" {{ $superType->id == $product->supertype ? 'selected' : '' }}>{{ $superType->name_fa }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -68,7 +74,32 @@
                                         <select name="support_type" id="">
                                             <option value="">انتخاب کنید ...</option>
                                             @foreach($supportType as $key => $value)
-                                                <option value="{{ $key }}">{{ $value }}</option>
+                                                <option
+                                                    value="{{ $key }}" {{ $key == $product->support_type ? 'selected'  : ''}}>{{ $value }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-xl-6">
+                                    <div class="input-group">
+                                        <label>نوع محصول</label>
+                                        <select name="type" id="">
+                                            <option value="">انتخاب کنید ...</option>
+                                            @foreach($productTypes as $key => $type)
+                                                <option
+                                                    value="{{ $key }}" {{ $key == $product->type?->value ? 'selected' : '' }}>{{ $type }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-xl-6">
+                                    <div class="input-group">
+                                        <label>رایگان برای نقش های</label>
+                                        <select name="free_access[]" id="free_access">
+                                            <option value="">انتخاب کنید ...</option>
+                                            @foreach($careerPositions as $position)
+                                                <option
+                                                    value="{{ $position->name_en }}" {{ in_array($position?->name_en, $product->free_access  ?? []) ? 'selected' : ''  }}>{{ $position->name_fa }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -76,38 +107,40 @@
 
                                 <div class="col-xl-6">
                                     <div class="input-group">
-                                        <label>نوع محصول</label>
-                                        <select name="type" id="">
+                                        <label>سرویس ذخیره سازی و پخش ویدیو</label>
+                                        <select name="stream_service" id="">
                                             <option value="">انتخاب کنید ...</option>
-                                            @foreach($productTypes as $key => $type)
-                                                <option value="{{ $key }}">{{ $type }}</option>
+                                            @foreach($productStreamService as $key => $value)
+                                                <option
+                                                    value="{{ $key }}" {{ $key == $product->stream_service ? 'selected' : '' }}>{{ $value }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
+
                                 <div class="col-xl-6">
-                                    <div class="input-group">
-                                        <label>نوع دسترسی</label>
-                                        <select name="access_type" id="">
-                                            <option value="">انتخاب کنید ...</option>
-                                            @foreach($accessTypes as $key => $type)
-                                                <option value="{{ $key }}">{{ $type }}</option>
-                                            @endforeach
-                                        </select>
+                                    <div class="input">
+                                        <input type="text" name="stream_id" value="{{ $product->stream_id ?? ''  }}">
+                                        <label>آیدی فولدر یا دوره در سرویس استریمینگ</label>
                                     </div>
                                 </div>
-                                <div class="col-xl-6">
-                                    <div class="input-group">
-                                        <label>مصاحبه کننده گان</label>
-                                        <select name="" id="ms-interviewers" class="select-js-full"></select>
-                                    </div>
-                                </div>
+
                                 <div class="col-xl-6">
                                     <label>
-                                        <input class="switch" type="checkbox" name="is_protected">
-                                        محافظت از دوره (با اسپات پلیر)
+                                        <input class="switch" type="checkbox"
+                                               name="is_downloadable" {{ $product->is_downloadable == 1 ? 'checked' : '' }}>
+                                        اجازه دانلود محتوا داده شود
                                     </label>
                                 </div>
+
+                                <div class="col-xl-6">
+                                    <label>
+                                        <input class="switch" type="checkbox"
+                                               name="required_interview" {{ $product->required_interview == 1 ? 'checked' : '' }}>
+                                        نیازمند مصاحبه ورودی
+                                    </label>
+                                </div>
+
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
                                 </div>
@@ -115,7 +148,8 @@
                                     <div class="row align-items-center">
                                         <div class="col-sm-6">
                                             <div class="input">
-                                                <input type="text" name="starts_at" class="datepicker ltr">
+                                                <input type="text" name="starts_at" class="datepicker ltr"
+                                                       value="{{ $product->starts_at?->format('Y-m-d') ?? '' }}">
                                                 <label>تاریخ شروع دوره</label>
                                             </div>
                                         </div>
@@ -124,38 +158,57 @@
                                         </div>
                                     </div>
                                 </div>
+
+
                                 <div class="col-lg-6">
                                     <div class="row align-items-center">
-                                        <div class="col-sm-6">
-                                            <div class="input">
-                                                <input type="text" name="sale_starts_at" class="datepicker ltr">
-                                                <label>تاریخ شروع فروش</label>
-                                            </div>
+                                        <div class="col-xl-6 col-lg-5 col-5">
+                                            <label class="d-inline">تعداد روز فروش فعال قبل از شروع دوره</label>
                                         </div>
-                                        <div class="col-sm-6 d-none d-sm-inline-flex">
-                                            <label class="t-subtitle">تاریخ شروع فروش دوره</label>
+                                        <div class="col-sm-2 col-3">
+                                            <input class="text-center" type="number" min="1" name="sale_days"
+                                                   value="{{ $product->sale_days ?? '' }}" autocomplete="off">
+                                        </div>
+                                        <div class="col-4">
+                                            <label>روز</label>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="col-lg-5 mt-4">
+                                <div class="col-lg-3 mt-4">
                                     <div class="input-group">
-                                        <label for="ms-categories">دسته بندی</label>
-                                        <select id="ms-categories" name="category_id">
-                                            @foreach($categories as $category)
+                                        <label for="cycle_days">چرخه زمانی برگزاری</label>
+                                        <select id="cycle_days" name="cycle_days">
+                                            @foreach($productCycleDays as $key => $name)
                                                 <option
-                                                    value="{{ $category->id }}"> {{ $category->name_fa }}</option>
+                                                    value="{{ $key }}" {{ $key == $product->cycle_days ? 'selected' : '' }}> {{ $name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-lg-7 mt-4">
+
+                                <div class="col-lg-4 mt-4">
+                                    <div class="input-group">
+                                        <label for="ms-categories">دسته بندی</label>
+                                        <select id="ms-categories" name="categories">
+                                            {{--                                            <option value="">انتخاب کنید</option>--}}
+                                            @foreach($categories as $category)
+                                                <option
+                                                    value="{{ $category->id }}"
+                                                    @if(in_array($category->id, $productCategories)) selected="selected" @endif> {{ $category->name_fa }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-lg-5 mt-4">
                                     <div class="input-group">
                                         <label for="ms-tags">تگ ها</label>
                                         <select id="ms-tags" name="tags">
+                                            {{--                                            <option value="">انتخاب کنید</option>--}}
                                             @foreach($tags as $tag)
                                                 <option
-                                                    value="{{ $tag->id }}"> {{ $tag->name_fa }}</option>
+                                                    value="{{ $tag->id }}"
+                                                    @if(in_array($tag->id, $productTags)) selected="selected" @endif> {{ $tag->name_fa }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -178,7 +231,11 @@
                                             یادگیری</label>
                                         <select name="estimated_time">
                                             <option>انتخاب کنید</option>
-                                            <option value="7">یک هفته</option>
+                                            @foreach($estimatedTime as $key => $value)
+                                                <option
+                                                    value="{{ $key }}" {{ $product?->estimated_time == $key ? 'selected' :'' }}>{{ $value }}</option>
+                                            @endforeach
+                                            {{--<option value="7">یک هفته</option>
                                             <option value="14">دو هفته</option>
                                             <option value="30">1 ماه</option>
                                             <option value="60">2 ماه</option>
@@ -191,22 +248,8 @@
                                             <option value="270">9 ماه</option>
                                             <option value="300">10 ماه</option>
                                             <option value="330">11 ماه</option>
-                                            <option value="360">12 ماه</option>
+                                            <option value="360">12 ماه</option>--}}
                                         </select>
-                                    </div>
-                                </div>
-                                <div class="col-xl-5">
-                                    <div class="row align-items-center">
-                                        <div class="col-xl-6 col-lg-5 col-5">
-                                            <label class="d-inline">تعداد جلسات دمو<span class="d-none d-sm-inline">ی دوره؟</span></label>
-                                        </div>
-                                        <div class="col-sm-2 col-3">
-                                            <input class="text-center" type="number" min="3" max="15" name="demo_items"
-                                                   value="3" autocomplete="off">
-                                        </div>
-                                        <div class="col-4">
-                                            <label>جلسه</label>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -221,7 +264,7 @@
                                 <div class="col-xl-3 col-sm-4 col-8">
                                     <select name="teacher_id" id="ms-teacher" class="select-js-full"></select>
                                 </div>
-                                <div class="col-xl-1 col-sm-2 col-3">
+                                <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher_share" class="text-center ltr" placeholder="سهم"
                                            value="<?= isset($product)?$product->teacher_share:0?>" autocomplete="off">
                                 </div>
@@ -239,7 +282,7 @@
                                 <div class="col-xl-3 col-sm-4 col-8">
                                     <select name="teacher2_id" id="ms-teacher2" class="select-js-full"></select>
                                 </div>
-                                <div class="col-xl-1 col-sm-2 col-3">
+                                <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher2_share" class="ltr text-center" placeholder="سهم"
                                            value="<?= isset($product)?$product->teacher2_share:0?>" autocomplete="off">
                                 </div>
@@ -257,7 +300,7 @@
                                 <div class="col-xl-3 col-sm-4 col-8">
                                     <select name="teacher3_id" id="ms-teacher3" class="select-js-full"></select>
                                 </div>
-                                <div class="col-xl-1 col-sm-2 col-3">
+                                <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher3_share" class="ltr text-center" placeholder="سهم"
                                            value="<?= isset($product)?$product->teacher3_share:0?>" autocomplete="off">
                                 </div>
@@ -279,7 +322,7 @@
                                 <div class="col-xl-2 col-sm-5 col-8">
                                     <input type="number" name="price" id="price" class="show-formatted ltr text-center"
                                            placeholder="مثلا: 2500000" autocomplete="off"
-                                           value="<?= isset($product)?$product->price:'' ?>">
+                                           value="{{  $product->price ?? '' }}">
                                 </div>
                             </div>
                             <div class="row align-items-center">
@@ -288,7 +331,8 @@
                                         <label class="min-w-fit">وضعیت دوره</label>
                                         <select name="status" id="">
                                             @foreach($productStatuses as $key => $value)
-                                                <option value="{{ $key }}">{{ $value }}</option>
+                                                <option
+                                                    value="{{ $key }}" {{ $key == $product->status  ? 'selected' : '' }}>{{ $value }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -297,35 +341,12 @@
                             <div class="col-12">
                                 <div class="line-separator first empty"></div>
                             </div>
-                            <div class="row align-items-center">
-                                <div class="col-md-6">
-                                    <div class="input">
-                                        <label>آدرس بنر (سایز استاندارد لطفا)</label>
-                                        <input type="text" name="banner_file" id="banner_file" class="ltr">
-                                        <a class="btn si-export-r" href="https://7learn.com/uploader/"
-                                           target="_blank"></a>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="input">
-                                        <label>کاتالوگ pdf دوره</label>
-                                        <input type="text" name="catalogue_file" id="catalogue_file" class="ltr">
-                                        <a class="btn si-export-r" href="https://7learn.com/uploader/"
-                                           target="_blank"></a>
-                                    </div>
-                                </div>
-                            </div>
                             <div class="mt-4 row align-items-center">
                                 <div class="col-xl-4 col-sm-6">
                                     <label>
-                                        <input class="switch" type="checkbox" name="is_on_sale" id="is_on_sale">
+                                        <input class="switch" type="checkbox" name="is_on_sale"
+                                               id="is_on_sale" {{ $product->is_on_sale == 1 ? 'checked' : '' }}>
                                         فعال بودن وضعیت فروش
-                                    </label>
-                                </div>
-                                <div class="col-xl-4 col-sm-6">
-                                    <label>
-                                        <input class="switch" type="checkbox" name="requires_crm" id="requires_crm">
-                                        نیاز به پیگیری crm دارد
                                     </label>
                                 </div>
                                 <div class="col-12 mt-4">
@@ -343,6 +364,15 @@
     @include('Script::magic-suggest')
     @include('Script::date-picker')
     <script>
+        $('#free_access').magicSuggest({
+            placeholder: 'تایپ کنید ...',
+            // data: window.location.origin + '/app/api/teachers',
+            allowFreeEntries: false,
+            maxSelection: 1,
+            method: 'get',
+            {{--value:<?= json_encode(isset($product)?["{$product->teacher_id}"]:[]) ?>--}}
+        });
+
         $('#ms-teacher').magicSuggest({
             placeholder: 'تایپ کنید ...',
             data: window.location.origin + '/app/api/teachers',

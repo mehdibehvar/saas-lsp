@@ -10,13 +10,13 @@ enum ProductAgeRange: string
 
     case All = 'all';
     case Kids = 'kids';
-    case Adult = 'Adult';
+    case Adult = 'adult';
 
     public function toPersian(): string
     {
         return match ($this) {
             self::All => 'همه',
-            self::Kids => 'کودکان',
+            self::Kids => 'کودک و نوجوان',
             self::Adult => 'بزرگسالان',
         };
     }

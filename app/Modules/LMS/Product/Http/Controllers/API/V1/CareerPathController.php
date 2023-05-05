@@ -37,6 +37,7 @@ class CareerPathController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/career-path/save-info",
      *     summary="Adds or update a product",
+     *     tags={"Career path"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -112,6 +113,7 @@ class CareerPathController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/career-path/{careerPath:id}",
      *     summary="Show career path detail",
+     *     tags={"Career path"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -139,6 +141,7 @@ class CareerPathController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/career-path/{careerPath:id}/items",
      *     summary="Show career path's items",
+     *     tags={"Career path"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -150,8 +153,6 @@ class CareerPathController extends Controller
      */
     public function showItems(Request $request, CareerPath $careerPath)
     {
-        $productSuperTypeSetting = json_decode(str_replace('\r', '', Setting::where('key', 'product_product_lms_product_supertype')->first()->options ?? ''), true) ?? [];
-
         $careerPathProductItems = $careerPath->careerPathItems()
             ->join('lms_product_items', 'lms_career_path_items.item_id', '=', 'lms_product_items.id')
             ->join('lms_products', 'lms_product_items.product_id', '=', 'lms_products.id')
@@ -165,6 +166,7 @@ class CareerPathController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/career-path/{careerPath:id}/add-item",
      *     summary="Add an item to career path",
+     *     tags={"Career path"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -223,6 +225,7 @@ class CareerPathController extends Controller
      * @OA\Delete(
      *     path="/api/v1/lms/career-path/{careerPath:id}/remove-item",
      *     summary="Remove a product to career path",
+     *     tags={"Career path"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -272,6 +275,7 @@ class CareerPathController extends Controller
      * @OA\Put(
      *     path="/api/v1/lms/career-path/{careerPath:id}/reorder",
      *     summary="Reorder career path items",
+     *     tags={"Career path"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -304,6 +308,7 @@ class CareerPathController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/career-path/{careerPath:id}/add-attachment",
      *     summary="Add or update an attachment to a career path",
+     *     tags={"Career path"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -384,6 +389,7 @@ class CareerPathController extends Controller
      * @OA\Delete(
      *     path="/api/v1/lms/career-path/{careerPath:id}/remove-attachment",
      *     summary="Remove an attachment of a career path",
+     *     tags={"Career path"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
