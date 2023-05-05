@@ -16,7 +16,7 @@
                     </div>
                 </div>
                 <div class="col-lg-2 col-sm-2 col-2 me-auto px-3">
-                    <a class="btn-success sm w-100" href="#" data-jsc="modal#createModule">افزودن</a>
+                    <a class="btn-success sm w-100" href="#" data-jsc="modal#createModule">افزودن ماژول</a>
                 </div>
             </div>
             <div class="content">
