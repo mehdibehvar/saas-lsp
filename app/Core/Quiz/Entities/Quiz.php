@@ -1,0 +1,57 @@
+<?php
+
+namespace App\Core\Quiz\Entities;
+
+use App\Core\Quiz\Database\Factories\QuizFactory;
+use App\Core\Quiz\Enums\DifficultyLevel;
+use App\Core\Quiz\Enums\QuizType;
+use App\Core\User\Entities\User;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+/**
+ * @property-read integer $id
+ * @property string $entity_type
+ * @property integer $entity_id
+ * @property integer $created_by
+ *
+ * @property integer $max_duration
+ * @property integer $max_point
+ *
+ * @property boolean $is_wrapper
+ * @property boolean $is_active
+ *
+ * @property QuizType $type
+ * @property DifficultyLevel $difficulty_level
+ *
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ *
+ * @property-read User $creator
+ */
+class Quiz extends Model
+{
+    use HasFactory;
+
+    protected $table = 'quiz_quizzes';
+
+    protected $guarded = ['id'];
+
+    protected $casts = [
+        'type' => QuizType::class,
+        'difficulty_level' => DifficultyLevel::class,
+        'is_wrapper' => 'boolean',
+        'is_active' => 'boolean',
+    ];
+
+    protected static function newFactory()
+    {
+        return QuizFactory::new();
+    }
+
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+}
