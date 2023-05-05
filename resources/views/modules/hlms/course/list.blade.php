@@ -8,11 +8,14 @@
 @section('content')
     <div class="dash-content">
         <section>
-            <div class="header row">
-                <div class="col-lg-2 col-sm-2 col-2">
-                    <a class="btn-success sm w-100" href="#" data-jsc="modal#createCourse">افزودن</a>
-                </div>
+            <div class="header row d-flex">
                 @include('Component::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
+                <div class="col-lg-2 col-sm-2 col-2 me-auto">
+                    <a class="btn-success sm w-100" href="#" data-jsc="modal#createCourse">
+                        <i class="si-plus-r"></i>
+                        <span>افزودن دوره</span>
+                    </a>
+                </div>
             </div>
             <div class="content">
                 @foreach($courses as $course)

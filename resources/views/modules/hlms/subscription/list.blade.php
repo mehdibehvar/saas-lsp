@@ -9,10 +9,13 @@
     <div class="dash-content">
         <section>
             <div class="header row">
-                <div class="col-lg-2 col-sm-2 col-2">
-                    <span class="btn-success sm w-100" onclick="toggleClass(this, '.list-row-simple', 'collapsed')">افزودن دانش پذیر</span>
-                </div>
                 @include('Component::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
+                <div class="col-lg-2 col-sm-2 col-2 me-auto">
+                    <div class="btn-success sm w-100" onclick="toggleClass(this, '.list-row-simple', 'collapsed')">
+                        <i class="si-plus-r"></i>
+                        <span>افزودن دانش پذیر</span>
+                    </div>
+                </div>
             </div>
             <div class="content">
                 <div class="list-row-simple collapse">
