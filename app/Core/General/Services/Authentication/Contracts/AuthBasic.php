@@ -64,7 +64,7 @@ abstract class AuthBasic
 
                 $token = $user->createToken(config('sanctum.token_name'));
 
-                setcookie($this->authTokenCookieName, $token, $this->authTokenCookieExpirationTime, '/');
+                setcookie($this->authTokenCookieName, $token->plainTextToken, $this->authTokenCookieExpirationTime, '/');
             } else {
                 $token = $user->createToken(config('sanctum.token_name'));
 
