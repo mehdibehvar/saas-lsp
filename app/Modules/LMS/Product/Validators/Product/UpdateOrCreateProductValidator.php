@@ -56,7 +56,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             return true;
         }
 
-        if (!ProductCycleDays::tryFrom($this->requestData['cycle_days'][0])) {
+        if (!ProductCycleDays::tryFrom($this->requestData['cycle_days'])) {
             $this->setError('چرخه زمانی برگزاری نامعتبر میباشد');
             return true;
         }
