@@ -8,4 +8,14 @@ enum DifficultyLevel: string
     case Normal = 'normal';
     case Hard = 'hard';
     case Challenging = 'challenging';
+
+    public function toPersian()
+    {
+        return match ($this) {
+            self::Easy => 'آسان',
+            self::Normal => 'متوسط',
+            self::Hard => 'سخت',
+            self::Challenging => 'چالشی',
+        };
+    }
 }

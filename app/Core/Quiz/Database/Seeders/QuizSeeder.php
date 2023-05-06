@@ -11,9 +11,13 @@ class QuizSeeder extends Seeder
     public function run()
     {
         $users = User::query()->take(5)->pluck('id');
-        $users->each(
-            fn($userId) => Quiz::factory()
-                ->count(rand(1,4))->create(['created_by' => $userId, 'entity_type' => 'Persona'])
-        );
+
+        Quiz::factory()->create([
+            'created_by' => $users->random(),
+            'entity_type' => 'Persona',
+            'entity_id' => null,
+            'is_wrapper' => true,
+            'is_active' => true,
+        ]);
     }
 }
