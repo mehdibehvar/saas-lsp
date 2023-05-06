@@ -1,5 +1,6 @@
 import '../../bootstrap';
 import {createApp, defineAsyncComponent} from 'vue';
+import VueCookies from 'vue-cookies';
 import Toast, {useToast} from "vue-toastification";
 import "vue-toastification/dist/index.css";
 import PrimeVue from "primevue/config";
@@ -19,6 +20,7 @@ const app = createApp({
     },
 });
 app.use(Toast, {});
+app.use(VueCookies);
 app.use(PrimeVue, {ripple: true});
 app.use(ConfirmationService);
 app.config.globalProperties.toast = useToast();

@@ -62,7 +62,11 @@ export default {
             let parentData = self.$parent.$data;
             parentData.isLoading = true;
             if (this.actionForm === 'edit') {
-                axios.put(`/api/v1/lms/product-item/${self.fields.id}/update`, {...this.fields}).then((res) => {
+                axios.put(`/api/v1/lms/product-item/${self.fields.id}/update`, {...this.fields}, {
+                    headers: {
+                        'Authorization': `Bearer ${parentData.authToken}`
+                    }
+                }).then((res) => {
                     let productItem = res.data.data.product_item;
                     parentData.isLoading = false;
                     parentData.fields.headings[self.headingIndex].title = productItem.title;
@@ -80,7 +84,11 @@ export default {
                 })
                 return;
             }
-            axios.post(`/api/v1/lms/product/${self.$parent.$props.productId}/chapter`, {...this.fields}).then(res => {
+            axios.post(`/api/v1/lms/product/${self.$parent.$props.productId}/chapter`, {...this.fields}, {
+                headers: {
+                    'Authorization': `Bearer ${parentData.authToken}`
+                }
+            }).then(res => {
                 parentData.isLoading = false;
                 parentData.fields.headings.push(res.data.data.product_item);
                 parentData.fields.stats.headings_count++;

@@ -114,6 +114,7 @@ export default {
                 this.toast.error("لطفا عنوان پیوست را وارد کنید");
                 return false;
             }
+            let parentData = self.$parent.$data;
             const file = document.getElementById("file-input").files[0];
             const formData = new FormData();
             formData.append("file", file);
@@ -122,6 +123,7 @@ export default {
             axios.post(`/api/v1/lms/product-item/${self.fields.id}/attachments`, formData, {
                 headers: {
                     "Content-Type": "multipart/form-data",
+                    'Authorization': `Bearer ${parentData.authToken}`
                 },
                 onUploadProgress,
             }).then(res => {
@@ -154,7 +156,11 @@ export default {
             let self = this;
             let parentData = self.$parent.$data;
             parentData.isLoading = true;
-            axios.get(`/api/v1/lms/product-item/${self.fields.id}/attachments`).then((res) => {
+            axios.get(`/api/v1/lms/product-item/${self.fields.id}/attachments`,{
+                headers: {
+                    'Authorization': `Bearer ${parentData.authToken}`
+                }
+            }).then((res) => {
                 parentData.isLoading = false;
                 self.attachments = res.data.data;
             }, res => {
@@ -174,6 +180,9 @@ export default {
                     axios.delete(`/api/v1/lms/product-item/${self.fields.id}/attachments`, {
                         data: {
                             attachment_id: attachment.id
+                        },
+                        headers: {
+                            'Authorization': `Bearer ${parentData.authToken}`
                         }
                     }).then((res) => {
                         parentData.isLoading = false;

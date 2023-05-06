@@ -18,6 +18,7 @@
         "primeicons": "^5.0.0",
         "primevue": "^3.15.0",
         "vue": "^3.2.36",
+        "vue-cookies": "^1.8.3",
         "vue-loader": "^17.0.0",
         "vue-loading-overlay": "^5.0.3",
         "vue-star-rating": "^2.1.0",

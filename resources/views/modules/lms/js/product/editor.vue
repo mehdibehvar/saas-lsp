@@ -259,6 +259,7 @@ export default {
     },
     data() {
         return {
+            authToken: '',
             isLoading: false,
             currentChapterIndex: null,
             importedChapters: {
@@ -293,7 +294,12 @@ export default {
         let self = this;
         let productId = this.$props.productId;
         self.isLoading = true;
-        axios.get(`/api/v1/lms/product/${productId}/rich`).then(res => {
+        self.authToken = this.$cookies.get('token');
+        axios.get(`/api/v1/lms/product/${productId}/rich`, {
+            headers: {
+                'Authorization': `Bearer ${self.authToken}`
+            }
+        }).then(res => {
             self.isLoading = false;
             self.fields = res.data.data;
         }, res => {
@@ -325,6 +331,9 @@ export default {
                     axios.delete(`/api/v1/lms/product-item/${item.id}/delete`, {
                         data: {
                             "confirmation_text": "imsure"
+                        },
+                        headers: {
+                            'Authorization': `Bearer ${self.authToken}`
                         }
                     }).then(res => {
                         self.isLoading = false;
@@ -350,13 +359,18 @@ export default {
         },
         toggle(item) {
             let self = this;
-            axios.put(`/api/v1/lms/product-item/${item.id}/toggle`).then(res => {
+            axios.put(`/api/v1/lms/product-item/${item.id}/toggle`, {}, {
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
+            }).then(res => {
             }, res => {
                 item.is_published = !item.is_published;
                 this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             })
         },
         sort(evt, type, headingIndex = null, chapterIndex = null) {
+            let self = this;
             let items = [];
             this.fields.headings.forEach(heading => {
                 items.push(heading.id);
@@ -388,6 +402,10 @@ export default {
             }*/
             axios.put(`/api/v1/lms/product/${this.$props.productId}/sort`, {
                 items: items,
+            }, {
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
             })
                 .then(res => {
                     console.log(res.data);
@@ -402,6 +420,10 @@ export default {
                 chapter_id: chapterId,
                 title: self.item.title,
                 type: self.item.type,
+            }, {
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
             }).then(res => {
                 self.isLoading = false;
                 let currentChapter = self.fields.headings[headingIndex].chapters[chapterIndex];
@@ -429,6 +451,10 @@ export default {
             self.isLoading = true;
             axios.put(`/api/v1/lms/product-item/${item.id}/schedule`, {
                 schedule_date: item.scheduled_for
+            }, {
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
             }).then(res => {
                 self.isLoading = false;
                 this.toast.success(res.data.message);
@@ -440,7 +466,11 @@ export default {
         searchChapters(event) {
             let self = this;
             let query = event.query;
-            axios.get(`/api/v1/lms/product/${this.$props.productId}/search-chapters?s=${query}`).then(res => {
+            axios.get(`/api/v1/lms/product/${this.$props.productId}/search-chapters?s=${query}`, {
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
+            }).then(res => {
                 self.importedChapters.chapters = res.data.data;
             }, res => {
                 this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
@@ -452,6 +482,10 @@ export default {
             self.isLoading = true;
             axios.post(`/api/v1/lms/product/${this.$props.productId}/import-chapter`, {
                 chapter_ids: ids,
+            }, {
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
             }).then(res => {
                 self.isLoading = false;
                 let heading = self.fields.headings.at(-1);

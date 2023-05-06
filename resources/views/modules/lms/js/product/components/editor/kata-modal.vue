@@ -69,7 +69,11 @@ export default {
             let modal = $('#kata-modal');
             let parentData = self.$parent.$data;
             parentData.isLoading = true;
-            axios.post(`/api/v1/lms/product/${self.$parent.$props.productId}/assessment`, {...this.fields}).then(res => {
+            axios.post(`/api/v1/lms/product/${self.$parent.$props.productId}/assessment`, {...this.fields}, {
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
+            }).then(res => {
                 parentData.isLoading = false;
                 this.toast.success(res.data.message);
                 modal.hide();

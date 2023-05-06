@@ -62,7 +62,11 @@ export default {
             let modal = $('#item-modal');
             let parentData = self.$parent.$data;
             parentData.isLoading = true;
-            axios.put(`/api/v1/lms/product-item/${self.fields.id}/update`, {...this.fields}).then((res) => {
+            axios.put(`/api/v1/lms/product-item/${self.fields.id}/update`, {...this.fields}, {
+                headers: {
+                    'Authorization': `Bearer ${parentData.authToken}`
+                }
+            }).then((res) => {
                 let productItem = res.data.data.product_item;
                 parentData.isLoading = false;
                 parentData
