@@ -4,9 +4,13 @@ namespace App\Modules\HR\Shared\Entities;
 
 use App\Core\General\Utilities\Lang;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Modules\HR\Shared\Database\factories\PositionFactory;
 
 class Position extends Model
 {
+    use HasFactory;
+
     public $table = 'hr_positions';
 
     protected $casts = [
@@ -17,6 +21,11 @@ class Position extends Model
 
     protected $guarded = [];
 
+
+    public static function newFactory(): PositionFactory
+    {
+        return PositionFactory::new();
+    }
 
     public function getWorkHoursAttribute(): string
     {

@@ -3,7 +3,6 @@
         <i class="btn-circle sidebar-toggle si-menu-r"></i>
         <a href="" class="navbar-brand"></a>
     </div>
-
     @foreach(routes() as $menuTitle => $subMenus)
         <div class="accordion"><!-- expanded -->
             @if(isset($subMenus[0]['module']))
