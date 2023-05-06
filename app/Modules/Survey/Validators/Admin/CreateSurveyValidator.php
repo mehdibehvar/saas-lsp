@@ -17,7 +17,7 @@ class CreateSurveyValidator extends EntityValidator
         $validSurveysShowTypes = collect(SurveyShowType::cases())->pluck('value')->toArray();
         $validators = [
             'title' => 'required|min:2',
-            'slug' => 'required|regex:/^[A-Za-z0-9.-]+$/|unique:posts,slug',
+            'slug' => 'required|regex:/^[A-Za-z0-9.-]+$/|unique:cms_posts,slug',
             'content' => 'required',
             'banner' => 'nullable|string',
             'type' => ['required', Rule::in($validSurveysTypes)],
