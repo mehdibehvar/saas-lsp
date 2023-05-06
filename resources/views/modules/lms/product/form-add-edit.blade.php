@@ -13,9 +13,11 @@
             </div>
             <form class="content padding ajax-form" method="post" action="{{ route('api.lms.product.save') }}"
                   data-jsc="ajax-form"
+                  data-after-success="refresh"
                   enctype="multipart/form-data"
             >
                 @csrf
+                <input type="hidden" name="backurl" value="{{ route('lms.product.list') }}">
                 <input type="hidden" name="api_key"
                        value="<?= generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()) ?>">
                 <input type="hidden" name="lms_product_id" value="{{ $product?->id }}">
@@ -98,7 +100,6 @@
                                     <div class="input-group">
                                         <label>رایگان برای نقش های</label>
                                         <select name="free_access[]" id="free_access">
-                                            <option value="">انتخاب کنید ...</option>
                                             @foreach($careerPositions as $position)
                                                 <option
                                                     value="{{ $position->name_en }}" {{ in_array($position?->name_en, $product->free_access  ?? []) ? 'selected' : ''  }}>{{ $position->name_fa }}</option>
