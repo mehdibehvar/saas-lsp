@@ -80,7 +80,7 @@ class ProductEditorController extends Controller
     {
         $addItemValidator = AddItemValidator::fromRequest($request->all());
         if ($addItemValidator->hasErrors() or $addItemValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity('', $addItemValidator->errors());
+            return JsonResponse::unprocessableEntity($addItemValidator->errorsForApi()[0]);
         }
 
         $chapter = ProductItem::find($addItemValidator->get('chapter_id'));
@@ -161,7 +161,7 @@ class ProductEditorController extends Controller
     {
         $addChapterValidator = AddChapterValidator::fromRequest($request->all());
         if ($addChapterValidator->hasErrors() or $addChapterValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity('', $addChapterValidator->errors());
+            return JsonResponse::unprocessableEntity($addChapterValidator->errorsForApi()[0]);
         }
 
         try {
@@ -234,7 +234,7 @@ class ProductEditorController extends Controller
     {
         $addAssessmentValidator = AddAssessmentValidator::fromRequest($request->all());
         if ($addAssessmentValidator->hasErrors() or $addAssessmentValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity('', $addAssessmentValidator->errors());
+            return JsonResponse::unprocessableEntity($addAssessmentValidator->errorsForApi()[0]);
         }
 
         $finialAssessmentChapterExists = ProductItem::where('product_id', $product->id)->whereIn('type', [ProductItemType::Assessment, ProductItemType::Contest])->first();
@@ -281,7 +281,7 @@ class ProductEditorController extends Controller
     {
         $updateOrdersValidator = UpdateOrdersValidator::fromRequest($request->all());
         if ($updateOrdersValidator->hasErrors() or $updateOrdersValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity('', $updateOrdersValidator->errors());
+            return JsonResponse::unprocessableEntity($updateOrdersValidator->errorsForApi()[0]);
         }
 
         foreach ($updateOrdersValidator->get('items') as $position => $productItemId) {
@@ -362,7 +362,7 @@ class ProductEditorController extends Controller
     {
         $importChapterValidator = ImportChapterValidator::fromRequest($request->all());
         if ($importChapterValidator->hasErrors()) {
-            return JsonResponse::unprocessableEntity('', $importChapterValidator->errors());
+            return JsonResponse::unprocessableEntity($importChapterValidator->errorsForApi()[0]);
         }
 
         $chapterIDs = $importChapterValidator->get('chapter_ids');
