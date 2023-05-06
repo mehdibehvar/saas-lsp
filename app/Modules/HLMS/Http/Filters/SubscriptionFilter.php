@@ -14,7 +14,7 @@ class SubscriptionFilter extends EntityFilter
             ->with(['user', 'course']);
     }
 
-    public function search(string $searchKey = null): static
+    public function search(?string $searchKey): static
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $query->where('id', '=', $searchKey)
@@ -23,12 +23,18 @@ class SubscriptionFilter extends EntityFilter
                         ->orWhere('email', 'like', "%$searchKey%")
                         ->orWhere('display_name', 'like', "%$searchKey%")
                         ->orWhere('real_name', 'like', "%$searchKey%");
-                })
-                ->orWhereHas('course', function (Builder $query) use ($searchKey) {
-                    $query->where('slug', 'LIKE', "%$searchKey%")
-                        ->orWhere('name_en', 'LIKE', "%$searchKey%")
-                        ->orWhere('name_fa', 'LIKE', "%$searchKey%");
                 });
+        });
+
+        return $this;
+    }
+
+    public function course(?string $courseId): static
+    {
+        $this->query->when($courseId, function (Builder $query) use ($courseId) {
+            $query->whereHas('course', function (Builder $query) use ($courseId) {
+                $query->where('id', '=', $courseId);
+            });
         });
 
         return $this;
