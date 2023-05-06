@@ -170,7 +170,7 @@
                                                    value="{{ $product->sale_days ?? 14 }}" autocomplete="off">
                                         </div>
                                         <div class="col-xl-6 col-lg-5 col-5">
-                                            <label class="d-inline">قبل از شروع دوره فروش فعال گردد</label>
+                                            <label class="d-inline">روز قبل از شروع دوره فروش فعال گردد</label>
                                         </div>
                                     </div>
                                 </div>
