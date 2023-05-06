@@ -62,10 +62,23 @@
                                         <div class="input-group">
                                             <label>سوپر تایپ محصولات آموزشی </label>
                                             <select name="supertype" id="">
-                                                <option value="">انتخاب کنید ...</option>
                                                 @foreach($productSuperTypeSetting as $superType)
                                                     <option
                                                         value="{{ $superType->id }}" {{ $superType->id == $product->supertype ? 'selected' : '' }}>{{ $superType->name_fa }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                @endif
+
+                                @if(!empty($personas->toArray()))
+                                    <div class="col-xl-6">
+                                        <div class="input-group">
+                                            <label>پرسونا</label>
+                                            <select name="persona_ids[]" id="persona_ids">
+                                                @foreach($personas as $persona)
+                                                    <option
+                                                        value="{{ $persona->id }}" {{ in_array($persona->id, $product->persona_ids ?? []) ? 'selected' : '' }}>{{ $persona->name }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -426,6 +439,15 @@
         });
 
         $('#ms-tags').magicSuggest({
+            placeholder: 'تایپ کنید ...',
+            data: window.location.origin + '/app/api/tags',
+            allowFreeEntries: false,
+            maxSelection: 10,
+            method: 'get',
+            {{--value:<?= json_encode(isset($product)?$product->tags:[]) ?>,--}}
+        });
+
+        $('#persona_ids').magicSuggest({
             placeholder: 'تایپ کنید ...',
             data: window.location.origin + '/app/api/tags',
             allowFreeEntries: false,
