@@ -74,6 +74,7 @@ class Product extends Model
         'gift_products' => 'array',
         'faculty' => 'array',
         'free_access' => 'array',
+        'persona_ids' => 'array'
     ];
     protected $dates = ['starts_at', 'sale_starts_at'];
     protected $guarded = [];
@@ -90,7 +91,7 @@ class Product extends Model
             throw ProductApplicationException::theProductSlugMustBeUnique();
         }
 
-         return Product::create([
+        return Product::create([
             'type' => ProductType::from($productDTO->getProductType()),
             'title' => $productDTO->getTitle(),
             'slug' => ProductSlug::fromString($productDTO->getSlug()),
@@ -116,6 +117,7 @@ class Product extends Model
             'required_interview' => $productDTO->getIsRequiredInterview(),
             'sale_days' => $productDTO->getSaleDays(),
             'cycle_days' => $productDTO->getCycleDays(),
+            'persona_ids' => $productDTO->getPersonaIds(),
         ]);
     }
 
