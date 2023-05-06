@@ -143,7 +143,7 @@
                                                                 <a @click="remove('item',item,headingIndex,chapterIndex,itemIndex)"
                                                                    class="ha-show btn-circle xs si-trash-2 text-danger"></a>
                                                                 <span class="badge-success sm ha-d-none me-2 me-lg-0">
-                                            25 <i class="si-play-circle"></i>
+                                            {{item.attachments_count}} <i class="si-play-circle"></i>
                                         </span>
                                                             </td>
                                                         </tr>
@@ -153,7 +153,7 @@
                                             <div class="item-save-form input-group m-4 mt-0">
                                                 <select v-model="item.type" name="type" class="max-w-fit">
                                                     <option value="" disabled selected>نوع جلسه را انتخاب کنید</option>
-                                                    <template v-for="(value,type,index) in fields.items_type">
+                                                    <template v-for="(value,type,index) in fields.must_be_listed_item_types">
                                                         <option :value="value">افزودن {{ type }}</option>
                                                     </template>
                                                 </select>
@@ -282,6 +282,7 @@ export default {
                     videos_count: 0
                 },
                 items_type: [],
+                must_be_listed_item_types : [],
                 upload_types: [],
                 assessment_types: [],
                 assessment: {
