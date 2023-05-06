@@ -28,6 +28,12 @@ class ProductEditorController extends Controller
 
         $allItems['items_type'] = ProductItemType::casesWithName();
         $allItems['items_type_in_persian'] = ProductItemType::englishNameAndPersianValueExceptHeadingAndChapter();
+        $allItems['must_be_listed_item_types'] = [
+            ProductItemType::Video->toPersian() => ProductItemType::Video->value,
+            ProductItemType::Podcast->toPersian() => ProductItemType::Podcast->value,
+            ProductItemType::Text->toPersian() => ProductItemType::Text->value,
+            ProductItemType::Kata->toPersian() => ProductItemType::Kata->value,
+        ];
         $allItems['assessment'] = $assessment;
         $allItems['upload_types'] = AttachmentType::caseWithPersianName();
         $allItems['assessment_types'] = CertificationAssessmentSteps::casesWithName();
@@ -422,15 +428,26 @@ class ProductEditorController extends Controller
             'videos_count' => 0,
         ];
 
-        foreach ($productItems as $item) {
-            if ($item->type == ProductItemType::Heading) {
-                $nextHeading = next($headings);
-                $item['chapters'] = $this->getChaptersOfHeading($product, $item, $nextHeading, $stats);
-                $items['headings'][] = $item;
+        // if(!empty($headings)){
+            foreach ($productItems as $item) {
+                if ($item->type == ProductItemType::Heading) {
+                    $nextHeading = next($headings);
+                    $item['chapters'] = $this->getChaptersOfHeading($product, $item, $nextHeading, $stats);
+                    $items['headings'][] = $item;
 
-                $stats['chapters_count'] += count($item['chapters']);
+                    $stats['chapters_count'] += count($item['chapters']);
+                }
             }
-        }
+        // }else{
+        //     $items['headings'][0] = ['chapters' => []];
+        //     foreach ($productItems as $item) {
+        //         if ($item->type == ProductItemType::Chapter) {
+        //             $items['headings'][0]['chapters'][] = $item;
+
+        //             $stats['chapters_count'] += count($items['headings'][0]['chapters']);
+        //         }
+        //     }
+        // }
 
         $items['stats'] = $stats;
 
