@@ -10,12 +10,8 @@ class Filter extends Model
 {
     use HasFactory;
 
-    protected $table = 'bank_banks';
+    protected $table = 'filters';
     protected $perPage = 20;
     protected $guarded = [];
 
-    public function accounts()
-    {
-        return $this->hasMany(BankAccount::class);
-    }
 }

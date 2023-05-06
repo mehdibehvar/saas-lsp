@@ -14,7 +14,7 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::create('filters', function (Blueprint $table) {
+        Schema::create('core_filters', function (Blueprint $table) {
             $table->id();
             $table->string('entity')->nullable();
             $table->string('name_fa');
