@@ -15,6 +15,8 @@ enum ProductType: int
     case InPersonWorkshop = 50;
     case InPersonConference = 60;
     case OnlineAssessment = 70;
+    case DigitalProduct = 80;
+    case Book = 90;
 
     public function toPersian(): string
     {
@@ -26,6 +28,8 @@ enum ProductType: int
             self::InPersonWorkshop => 'حضوری - کارگاه',
             self::InPersonConference => 'حضوری - همایش',
             self::OnlineAssessment => 'آزمون و ارزیابی آنلاین',
+            self::DigitalProduct => 'محصول دیجیتال',
+            self::Book => 'کتاب',
         };
     }
 }

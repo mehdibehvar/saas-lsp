@@ -23,6 +23,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'title' => 'required|string',
             'age_range' => 'required|in:all,kids,adult',
             'support_type' => 'required|in:no-support,ticketing',
+            'persona_ids' => 'nullable|array',
             'supertype' => 'nullable|numeric',
             'slug' => 'required|string',
             'starts_at' => 'required|date',
@@ -56,7 +57,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             return true;
         }
 
-        if (!ProductCycleDays::tryFrom($this->requestData['cycle_days'][0])) {
+        if (!ProductCycleDays::tryFrom($this->requestData['cycle_days'])) {
             $this->setError('چرخه زمانی برگزاری نامعتبر میباشد');
             return true;
         }
