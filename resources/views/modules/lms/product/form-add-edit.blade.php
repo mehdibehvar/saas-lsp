@@ -306,14 +306,11 @@
                             <div class="col-xl-4 col-md-4">
                                 <div class="input-group">
                                     <label class="min-w-fit">قیمت دوره</label>
-                                    <input type="number" name="price" id="price"
+                                    <input class="ltr" type="number" name="price" id="price"
                                            placeholder="مثلا: 2500000" autocomplete="off"
                                            value="{{  $product->price ?? '' }}">
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="row align-items-center">
                             <div class="col-xl-4 col-md-4">
                                 <div class="input-group">
                                     <label class="min-w-fit">وضعیت دوره</label>
