@@ -12,35 +12,49 @@
                     </div>
                 </div>
             </div>
+            <div class="line-separator p-5">
+                آپلود کاتالوگ
+            </div>
             <form class="content padding ajax-form" method="post"
-                  action="{{ route('lms.product.catalogue-and-banner.upload', $product->id) }}"
+                  action="{{ route('lms.product.catalogue.upload', $product->id) }}"
                   data-jsc="ajax-form"
                   enctype="multipart/form-data"
+                  data-after-success="refresh"
             >
                 @csrf
                 @method('PUT')
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 
                 <div class="row justify-content-center">
-                    <div class="col-lg-10 padding-y">
+                    <div class="col-lg-12 padding-y">
                         <div class="row flex-column">
 
-
                             <div class="row align-items-center">
+
+                                <div class="col-xl-6">
+                                    <div class="input">
+                                        <input type="text" name="title" value="">
+                                        <label>عنوان</label>
+                                    </div>
+                                </div>
+
                                 <div class="col-md-6">
                                     <div class="input">
-                                        <label>آدرس بنر (سایز استاندارد لطفا)</label>
-                                        <input type="file" name="banner" id="banner_file" class="ltr">
+                                        <label>کاتالوگ (سایز استاندارد لطفا)</label>
+                                        <input type="file" name="file" id="catalogue_url" class="ltr">
                                     </div>
-                                    <span>{{ $product->banner_url }}</span>
+{{--                                    <span>{{ $product->catalogue_url }}</span>--}}
                                 </div>
+
                                 <div class="col-md-6">
-                                    <div class="input">
-                                        <label>کاتالوگ pdf دوره</label>
-                                        <input type="file" name="catalogue" id="catalogue_file" class="ltr">
-                                    </div>
-                                    <span>{{ $product->catalogue_url }}</span>
+                                    @if(!is_null($product->catalogue_url))
+                                        <a class="btn-success sm w-100" target="_blank" href="{{ $product->catalogue_url }}">دانلود</a>
+                                    @endif
                                 </div>
+
+{{--                                <div class="col-12">--}}
+{{--                                    <textarea name="description" rows="3" placeholder="توضیحات"></textarea>--}}
+{{--                                </div>--}}
                             </div>
 
                             <div class="col-12 mt-4">
@@ -52,6 +66,66 @@
                 </div>
 
             </form>
+
+            <div class="line-separator p-5">
+                آپلود بنر
+            </div>
+            <form class="content padding ajax-form" method="post"
+                  action="{{ route('lms.product.banner.upload', $product->id) }}"
+                  data-jsc="ajax-form"
+                  enctype="multipart/form-data"
+                  data-after-success="refresh"
+            >
+                @csrf
+                @method('PUT')
+                <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-12 padding-y">
+                        <div class="row flex-column">
+
+                            <div class="row align-items-center">
+
+                                <div class="col-xl-6">
+                                    <div class="input">
+                                        <input type="text" name="title" value="">
+                                        <label>عنوان</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="input">
+                                        <label>بنر (سایز استاندارد لطفا)</label>
+                                        <input type="file" name="file" id="banner_file" class="ltr">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    @if(!is_null($product->banner_url))
+                                        <a class="btn-success sm w-100" target="_blank" href="{{ $product->banner_url }}">دانلود</a>
+                                    @endif
+                                </div>
+
+                                <div id="benner-container">
+                                    <img class="mt-3 radius-3" height="100"
+                                         src="{{ $product->banner_url }}" alt="">
+                                </div>
+
+{{--                                <div class="col-12">--}}
+{{--                                    <textarea name="description" rows="3" placeholder="توضیحات"></textarea>--}}
+{{--                                </div>--}}
+                            </div>
+
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn-primary px-5 w-100 w-sm-fit">ذخیره و ارسال</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+
         </section>
     </div>
 

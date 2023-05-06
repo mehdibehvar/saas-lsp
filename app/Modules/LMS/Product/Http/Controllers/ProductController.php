@@ -155,28 +155,39 @@ class ProductController extends Controller
         return WebResponse::view('modules.lms.product.form-upload-catalogue-banner', compact('product'));
     }
 
-    public function uploadCatalogueAndBanner(Request $request, Product $product)
+    public function uploadCatalogue(Request $request, Product $product)
     {
-        $uploadCatalogueAndBannerValidator = UploadCatalogueAndBannerValidator::validateOrFail($request->all());
+        $catalogueValidator = UploadCatalogueAndBannerValidator::validateOrFail($request->all());
         try {
-
-            if ($request->has('banner')) {
-                $banner = json_decode($uploadCatalogueAndBannerValidator->get('banner'), true);
-                $attachmentBanner = Attachment::createOrUpdate($banner);
-                $bannerFullUrl = Storage::url($attachmentBanner->url);
-
-                $product->update([
-                    'banner_url' => $bannerFullUrl
-                ]);
-            }
-
-            if ($request->has('catalogue')) {
-                $catalogue = json_decode($uploadCatalogueAndBannerValidator->get('catalogue'), true);
-                $attachmentCatalogue = Attachment::createOrUpdate($catalogue);
+            if ($request->has('file')) {
+                $catalogue = json_decode($catalogueValidator->get('file'), true);
+                $attachmentCatalogue = Attachment::createOrUpdate($catalogue, $catalogueValidator->get('title'));
                 $catalogueFullUrl = Storage::url($attachmentCatalogue->url);
 
                 $product->update([
                     'catalogue_url' => $catalogueFullUrl
+                ]);
+            }
+
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success('آپلود شد');
+    }
+
+    public function uploadBanner(Request $request, Product $product)
+    {
+        $bannerValidator = UploadCatalogueAndBannerValidator::validateOrFail($request->all());
+        try {
+
+            if ($request->has('file')) {
+                $banner = json_decode($bannerValidator->get('file'), true);
+                $attachmentBanner = Attachment::createOrUpdate($banner, $bannerValidator->get('title'));
+                $bannerFullUrl = Storage::url($attachmentBanner->url);
+
+                $product->update([
+                    'banner_url' => $bannerFullUrl
                 ]);
             }
 
