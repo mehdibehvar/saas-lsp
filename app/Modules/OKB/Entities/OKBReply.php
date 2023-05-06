@@ -74,7 +74,7 @@ class OKBReply extends Model
         return $this->belongsTo(OKBTopic::class, 'okb_topic_id');
     }
 
-    public function isOwner(User $user)
+    public function isCreatedBy(User $user):bool
     {
         return $user->id == $this->replier_id;
     }

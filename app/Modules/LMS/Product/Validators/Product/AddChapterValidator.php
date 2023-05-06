@@ -12,7 +12,7 @@ class AddChapterValidator extends EntityValidator
         return [
             'type' => 'required',
             'title' => 'required|string|min:5',
-            'description' => 'required|string',
+            'description' => 'nullable|string',
         ];
     }
 

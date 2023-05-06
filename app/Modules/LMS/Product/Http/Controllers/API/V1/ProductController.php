@@ -414,6 +414,7 @@ class ProductController extends Controller
             'required_interview' => $productInfo->getIsRequiredInterview(),
             'sale_days' => $productInfo->getSaleDays(),
             'cycle_days' => $productInfo->getCycleDays(),
+            'persona_ids' => $productInfo->getPersonaIds(),
         ]);
         return $product;
     }

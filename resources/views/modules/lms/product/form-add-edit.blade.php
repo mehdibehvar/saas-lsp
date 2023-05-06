@@ -63,9 +63,23 @@
                                             <label>سوپر تایپ محصولات آموزشی </label>
                                             <select name="supertype" id="">
                                                 <option value="">انتخاب کنید ...</option>
-                                                @foreach($productSuperTypeSetting as $superType)
+                                            @foreach($productSuperTypeSetting as $superType)
                                                     <option
                                                         value="{{ $superType->id }}" {{ $superType->id == $product->supertype ? 'selected' : '' }}>{{ $superType->name_fa }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                @endif
+
+                                @if(!empty($personas->toArray()))
+                                    <div class="col-xl-6">
+                                        <div class="input-group">
+                                            <label>پرسونا</label>
+                                            <select name="persona_ids[]" id="persona_ids">
+                                                @foreach($personas as $persona)
+                                                    <option
+                                                        value="{{ $persona->id }}" {{ in_array($persona->id, $product->persona_ids ?? []) ? 'selected' : '' }}>{{ $persona->name }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
@@ -170,7 +184,7 @@
                                                    value="{{ $product->sale_days ?? 14 }}" autocomplete="off">
                                         </div>
                                         <div class="col-xl-6 col-lg-5 col-5">
-                                            <label class="d-inline">قبل از شروع دوره فروش فعال گردد</label>
+                                            <label class="d-inline">روز قبل از شروع دوره فروش فعال گردد</label>
                                         </div>
                                     </div>
                                 </div>
@@ -306,14 +320,11 @@
                             <div class="col-xl-4 col-md-4">
                                 <div class="input-group">
                                     <label class="min-w-fit">قیمت دوره</label>
-                                    <input type="number" name="price" id="price"
+                                    <input class="ltr" type="number" name="price" id="price"
                                            placeholder="مثلا: 2500000" autocomplete="off"
                                            value="{{  $product->price ?? '' }}">
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="row align-items-center">
                             <div class="col-xl-4 col-md-4">
                                 <div class="input-group">
                                     <label class="min-w-fit">وضعیت دوره</label>
@@ -358,7 +369,7 @@
             placeholder: 'تایپ کنید ...',
             // data: window.location.origin + '/app/api/teachers',
             allowFreeEntries: false,
-            maxSelection: 1,
+            // maxSelection: 1,
             method: 'get',
             {{--value:<?= json_encode(isset($product)?["{$product->teacher_id}"]:[]) ?>--}}
         });
@@ -429,6 +440,15 @@
         });
 
         $('#ms-tags').magicSuggest({
+            placeholder: 'تایپ کنید ...',
+            data: window.location.origin + '/app/api/tags',
+            allowFreeEntries: false,
+            maxSelection: 10,
+            method: 'get',
+            {{--value:<?= json_encode(isset($product)?$product->tags:[]) ?>,--}}
+        });
+
+        $('#persona_ids').magicSuggest({
             placeholder: 'تایپ کنید ...',
             data: window.location.origin + '/app/api/tags',
             allowFreeEntries: false,
