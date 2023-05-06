@@ -58,7 +58,7 @@
                             </div>
 
                             <div class="col-12 mt-4">
-                                <button type="submit" class="btn-primary px-5 w-100 w-sm-fit">ذخیره و ارسال</button>
+                                <button type="submit" class="btn-primary px-5 w-100 w-sm-fit">آپلود کاتالوگ</button>
                             </div>
 
                         </div>
@@ -117,7 +117,7 @@
                             </div>
 
                             <div class="col-12 mt-4">
-                                <button type="submit" class="btn-primary px-5 w-100 w-sm-fit">ذخیره و ارسال</button>
+                                <button type="submit" class="btn-primary px-5 w-100 w-sm-fit">آپلود بنر</button>
                             </div>
 
                         </div>
