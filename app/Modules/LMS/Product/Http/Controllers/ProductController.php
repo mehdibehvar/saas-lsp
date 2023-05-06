@@ -58,10 +58,6 @@ class ProductController extends Controller
     public function addOrEdit(Request $request, Product $product)
     {
         $productSuperTypeSetting = SuperType::lms() ?? [];
-        if (empty($productSuperTypeSetting->toArray())) {
-            return redirect()->to('core/super-types/list?et=lms');
-        }
-
         $productTypes = ProductType::persianList();
         $accessTypes = ProductAccessType::persianList();
         $productStatuses = ProductStatus::persianList();
