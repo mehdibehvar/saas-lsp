@@ -40,6 +40,7 @@ return new class extends Migration
             $table->boolean('is_correct')->nullable();
             $table->unsignedInteger('point')->nullable();
 
+            $table->softDeletes();
             $table->timestamps();
         });
     }

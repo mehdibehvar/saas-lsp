@@ -5,6 +5,7 @@ namespace App\Core\Quiz\Http\Controllers;
 use App\Core\General\Services\EntityMap\Facades\EntityMap;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Model;
@@ -31,12 +32,15 @@ class QuizController
             ->where('entity_id', '=', $request->get('ei'))
             ->firstOrCreate(
                 ['entity_type' => $entityType, 'entity_id' => $entityId],
-                ['is_wrapper' => ($isWrapper = !$entityId ? 1 : 0), 'created_by' => UserService::userId()]
+                ['is_wrapper' => (!$entityId ? 1 : 0), 'created_by' => UserService::userId()]
             );
+        $questions = Question::query()
+            ->where('quiz_id', '=', $quiz->id)
+            ->get();
 
         return WebResponse::view(
             'modules.core.quiz.form',
-            compact('quiz', 'title', 'entityType', 'entityId', 'isWrapper')
+            compact('quiz', 'questions', 'title')
         );
     }
 

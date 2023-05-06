@@ -4,9 +4,9 @@ namespace App\Core\Quiz\Enums;
 
 enum QuizType: string
 {
+    case Hybrid = 'hybrid';
     case MultiChoice = 'multi_choice';
     case Descriptive = 'descriptive';
-    case Hybrid = 'hybrid';
 
     public function toPersian()
     {

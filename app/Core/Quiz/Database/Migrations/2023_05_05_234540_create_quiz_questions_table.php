@@ -39,6 +39,7 @@ return new class extends Migration
             $table->unsignedTinyInteger('is_active')
                 ->default(1);
 
+            $table->softDeletes();
             $table->timestamps();
         });
     }

@@ -6,6 +6,7 @@ use App\Core\Quiz\Database\Factories\AnswerFactory;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property-read integer $id
@@ -23,7 +24,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Answer extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $table = 'quiz_answers';
 

@@ -40,6 +40,8 @@ return new class extends Migration
             $table->timestamp('corrected_at')->nullable();
             $table->timestamp('starts_at')->nullable();
             $table->timestamp('ends_at')->nullable();
+
+            $table->softDeletes();
             $table->timestamps();
         });
     }

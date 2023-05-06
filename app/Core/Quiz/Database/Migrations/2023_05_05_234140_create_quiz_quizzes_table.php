@@ -38,6 +38,7 @@ return new class extends Migration
             $table->unsignedTinyInteger('max_point')->nullable()
                 ->comment('CounterCache: some of questions max_points');
 
+            $table->softDeletes();
             $table->timestamps();
         });
     }

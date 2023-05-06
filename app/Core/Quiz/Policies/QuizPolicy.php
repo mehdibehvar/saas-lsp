@@ -6,7 +6,7 @@ use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\User\Entities\User;
 
-// TODO: develop PersonaPolicies.
+// TODO: develop QuizPolicy.
 class QuizPolicy
 {
     // AccessResponse::deny('message', 'routeName');

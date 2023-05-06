@@ -1,6 +1,8 @@
 <?php
 
+use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
+use App\Core\Quiz\Http\Controllers\QuestionController;
 use App\Core\Quiz\Http\Controllers\QuizController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,4 +16,16 @@ Route::prefix('core/quiz')
         Route::post('{quiz}/update', [QuizController::class, 'createOrUpdate'])
             ->can('update', 'quiz')
             ->name('update');
+    });
+
+Route::prefix('core/quiz/question')
+    ->name('core.quiz.question.')
+    ->group(function () {
+        Route::get('add', [QuestionController::class, 'createOrUpdate'])
+            ->can('create', Question::class)
+            ->name('store');
+
+        Route::post('{question}/delete', [QuestionController::class, 'delete'])
+            ->can('delete', 'question')
+            ->name('delete');
     });
