@@ -7,7 +7,7 @@ use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductItemController;
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductEditorController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('v1/lms/product')->middleware('auth:sanctum')->name('api.lms.product.')->group(function () {
+Route::prefix('v1/lms/product')->name('api.lms.product.')->group(function () {
     Route::get('{product:id}/rich', [ProductEditorController::class, 'rich'])->name('editor');
     Route::post('{product:id}/chapter', [ProductEditorController::class, 'addChapter'])->name('chapter.add');
     Route::post('{product:id}/item', [ProductEditorController::class, 'addItem'])->name('item.add');
@@ -24,7 +24,7 @@ Route::prefix('v1/lms/product')->middleware('auth:sanctum')->name('api.lms.produ
     Route::get('{id}', [ProductController::class, 'find']);
 });
 
-Route::prefix('v1/lms/product-item/{productItem:id}')->middleware('auth:sanctum')->name('api.lms.product-item.')->group(function () {
+Route::prefix('v1/lms/product-item/{productItem:id}')->name('api.lms.product-item.')->group(function () {
     Route::put('toggle', [ProductItemController::class, 'toggle'])->name('toggle');
     Route::put('schedule', [ProductItemController::class, 'schedule'])->name('schedule');
     Route::delete('delete', [ProductItemController::class, 'delete'])->name('delete');
@@ -34,7 +34,7 @@ Route::prefix('v1/lms/product-item/{productItem:id}')->middleware('auth:sanctum'
     Route::delete('attachments', [ProductItemAttachmentController::class, 'delete'])->name('attachments.delete');
 });
 
-Route::prefix('v1/lms/career-path')->middleware('auth:sanctum')->name('api.lms.career-path')->group(function () {
+Route::prefix('v1/lms/career-path')->name('api.lms.career-path')->group(function () {
     Route::get('', [CareerPathController::class, 'list'])->name('list');
     Route::get('{id}', [CareerPathController::class, 'show'])->name('show');
     Route::get('{careerPath:id}/items', [CareerPathController::class, 'showItems'])->name('show-items');
