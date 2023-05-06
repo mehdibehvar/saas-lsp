@@ -90,7 +90,7 @@ class OKBTopic extends Model implements HasAttachmentContract
         return $this->morphTo('entity');
     }
 
-    public function addViews(): self
+    public function increaseViewsCountByOne(): self
     {
         $this->views++;
         $this->save();
