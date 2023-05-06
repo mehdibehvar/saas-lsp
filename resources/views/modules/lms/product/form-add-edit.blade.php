@@ -62,7 +62,8 @@
                                         <div class="input-group">
                                             <label>سوپر تایپ محصولات آموزشی </label>
                                             <select name="supertype" id="">
-                                                @foreach($productSuperTypeSetting as $superType)
+                                                <option value="">انتخاب کنید ...</option>
+                                            @foreach($productSuperTypeSetting as $superType)
                                                     <option
                                                         value="{{ $superType->id }}" {{ $superType->id == $product->supertype ? 'selected' : '' }}>{{ $superType->name_fa }}</option>
                                                 @endforeach
@@ -368,7 +369,7 @@
             placeholder: 'تایپ کنید ...',
             // data: window.location.origin + '/app/api/teachers',
             allowFreeEntries: false,
-            maxSelection: 1,
+            // maxSelection: 1,
             method: 'get',
             {{--value:<?= json_encode(isset($product)?["{$product->teacher_id}"]:[]) ?>--}}
         });
