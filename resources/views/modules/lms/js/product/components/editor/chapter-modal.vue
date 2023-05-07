@@ -40,8 +40,7 @@ export default {
             return {
                 actionForm: 'create',
                 showEditor: false,
-                headingIndex: 0,
-                chapterIndex: 0,
+                wrapperIndex: 0,
                 fields: {
                     title: '',
                     description: null,
@@ -70,8 +69,8 @@ export default {
                 }).then((res) => {
                     let productItem = res.data.data.product_item;
                     parentData.isLoading = false;
-                    parentData.fields.headings[self.headingIndex].chapters[self.chapterIndex].title = productItem.title;
-                    parentData.fields.headings[self.headingIndex].chapters[self.chapterIndex].description = productItem.description;
+                    parentData.fields.items[self.wrapperIndex].title = productItem.title;
+                    parentData.fields.items[self.wrapperIndex].description = productItem.description;
                     modal.hide();
                 }, res => {
                     parentData.isLoading = false;
@@ -94,11 +93,11 @@ export default {
                 }
             }).then(res => {
                 parentData.isLoading = false;
-                let heading = parentData.fields.headings.at(-1);
-                if (heading.chapters === undefined) {
-                    heading.chapters = [];
+                let items = parentData.fields.items.at(-1);
+                if (items === undefined) {
+                    parentData.fields.items = [];
                 }
-                heading.chapters.push(res.data.data.product_item);
+                parentData.fields.items.push(res.data.data.product_item);
                 modal.hide();
             }, res => {
                 parentData.isLoading = false;
@@ -117,12 +116,11 @@ export default {
             await this.$nextTick();
             this.showEditor = true;
         },
-        assignEditFields(fields, headingIndex, chapterIndex) {
+        assignEditFields(fields, wrapperIndex) {
             this.show();
             this.actionForm = 'edit';
             Object.assign(this.$data.fields, fields);
-            this.headingIndex = headingIndex;
-            this.chapterIndex = chapterIndex;
+            this.wrapperIndex = wrapperIndex;
         }
     }
 }

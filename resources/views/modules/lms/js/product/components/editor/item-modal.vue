@@ -47,8 +47,7 @@ export default {
             return {
                 showEditor: false,
                 actionForm: 'create',
-                headingIndex: 0,
-                chapterIndex: 0,
+                wrapperIndex: 0,
                 itemIndex: 0,
                 fields: {
                     title: '',
@@ -71,8 +70,7 @@ export default {
                 parentData.isLoading = false;
                 parentData
                     .fields
-                    .headings[self.headingIndex]
-                    .chapters[self.chapterIndex]
+                    .items[self.wrapperIndex]
                     .items[self.itemIndex] = productItem;
                 modal.hide();
             }, res => {
@@ -100,12 +98,11 @@ export default {
             await this.$nextTick();
             this.showEditor = true;
         },
-        assignEditFields(fields, headingIndex, chapterIndex, itemIndex) {
+        assignEditFields(fields, wrapperIndex, itemIndex) {
             this.show();
             this.actionForm = 'edit';
             Object.assign(this.$data.fields, fields);
-            this.headingIndex = headingIndex;
-            this.chapterIndex = chapterIndex;
+            this.wrapperIndex = wrapperIndex;
             this.itemIndex = itemIndex;
         }
     }

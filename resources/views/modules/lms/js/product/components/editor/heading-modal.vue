@@ -40,7 +40,7 @@ export default {
             return {
                 actionForm: 'create',
                 showEditor: false,
-                headingIndex: 0,
+                wrapperIndex: 0,
                 fields: {
                     title: '',
                     description: null,
@@ -69,7 +69,7 @@ export default {
                 }).then((res) => {
                     let productItem = res.data.data.product_item;
                     parentData.isLoading = false;
-                    parentData.fields.headings[self.headingIndex].title = productItem.title;
+                    parentData.fields.items[self.wrapperIndex].title = productItem.title;
                     modal.hide();
                 }, res => {
                     parentData.isLoading = false;
@@ -90,7 +90,7 @@ export default {
                 }
             }).then(res => {
                 parentData.isLoading = false;
-                parentData.fields.headings.push(res.data.data.product_item);
+                parentData.fields.items.push(res.data.data.product_item);
                 parentData.fields.stats.headings_count++;
                 modal.hide();
             }, res => {
@@ -110,11 +110,11 @@ export default {
             await this.$nextTick();
             this.showEditor = true;
         },
-        assignEditFields(fields, headingIndex) {
+        assignEditFields(fields, wrapperIndex   ) {
             this.show();
             this.actionForm = 'edit';
             Object.assign(this.$data.fields, fields);
-            this.headingIndex = headingIndex;
+            this.wrapperIndex = wrapperIndex;
         }
     }
 }
