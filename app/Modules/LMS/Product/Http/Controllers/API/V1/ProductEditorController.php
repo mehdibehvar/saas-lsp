@@ -446,7 +446,6 @@ class ProductEditorController extends Controller
         $stats = [
             'headings_count' => $product->items()->where('type', ProductItemType::Heading)->count(),
             'chapters_count' => $product->items()->where('type', ProductItemType::Chapter)->count(),
-            'items_count' => 0,
             'katas_count' => $product->items()->where('type', ProductItemType::Kata)->count(),
             'quiz_count' => $product->items()->where('type', ProductItemType::Quiz)->count(),
             'webinars_count' => $product->items()->where('type', ProductItemType::Webinar)->count(),
@@ -477,8 +476,6 @@ class ProductEditorController extends Controller
                         }
                         $item->attachments_count = $attachmentsCount;
 
-
-                        $stats['items_count'] += 1;
                     })->toArray();
                 }
             })->toArray();
