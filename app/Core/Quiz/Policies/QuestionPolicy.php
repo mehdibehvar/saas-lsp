@@ -16,6 +16,11 @@ class QuestionPolicy
         return AccessResponse::allow();
     }
 
+    public function toggleStatus(User $user, Question $question): AccessResponse
+    {
+        return AccessResponse::allow();
+    }
+
     public function delete(User $user, Question $question): AccessResponse
     {
         return AccessResponse::allow();

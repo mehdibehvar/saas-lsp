@@ -17,6 +17,14 @@ class QuestionController
 
     }
 
+    public function toggleStatus(Question $question)
+    {
+        $question->is_active = ! $question->is_active;
+        $question->save();
+
+        return JsonResponse::success('ذخیره شد.');
+    }
+
     public function delete(Question $question)
     {
         $question->delete();

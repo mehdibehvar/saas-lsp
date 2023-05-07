@@ -28,30 +28,46 @@ class EntityMap
         });
     }
 
-    public function exists(string $entityType): bool
+    public function exists(?string $entityType): bool
     {
+        if (! $entityType) {
+            return false;
+        }
+
         return isset($this->map[$entityType]);
     }
 
-    public function toPersian(string $entityType): string
+    public function toPersian(?string $entityType)
     {
+        if (! $entityType || ! isset($this->map[$entityType]['name_fa'])) {
+            return;
+        }
+
         return $this->map[$entityType]['name_fa'];
     }
 
-    public function getSlug(string $entityType): string
+    public function getSlug(?string $entityType)
     {
+        if (! $entityType || ! isset($this->map[$entityType]['slug'])) {
+            return;
+        }
+
         return $this->map[$entityType]['slug'];
     }
 
-    public function getNamespace(string $entityType): string
+    public function getNamespace(?string $entityType)
     {
+        if (! $entityType || ! isset($this->map[$entityType]['namespace'])) {
+            return;
+        }
+
         return $this->map[$entityType]['namespace'];
     }
 
-    public function getEntity(string $entityType, int $entityId): ?Model
+    public function getEntity(?string $entityType, ?int $entityId): ?Model
     {
         $model = $this->getNamespace($entityType);
-        if (!\method_exists($model, 'query')) {
+        if (! $model || !\method_exists($model, 'query')) {
             return null;
         }
 

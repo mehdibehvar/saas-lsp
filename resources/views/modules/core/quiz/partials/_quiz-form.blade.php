@@ -21,35 +21,33 @@
             </div>
         </div>
 
-        @if(! $quiz->is_wrapper)
-            <div class="col-sm-6">
-                <div class="input-group">
-                    <label style="min-width: auto">سختی آزمون</label>
-                    <select name="difficulty_level" id="difficulty_level">
-                        <option value="">انتخاب کنید ...</option>
-                        @foreach(\App\Core\Quiz\Enums\DifficultyLevel::cases() as $case)
-                            <option value="{{ $case->value }}"
-                                {{ old('type') == $case->value || (isset($quiz) && $quiz->difficulty_level == $case)  ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
-                        @endforeach
-                    </select>
-                </div>
+        <div class="col-sm-6">
+            <div class="input-group">
+                <label style="min-width: auto">سختی آزمون</label>
+                <select name="difficulty_level" id="difficulty_level" {{ $quiz->is_wrapper ? 'disabled' : '' }}>
+                    <option value="">انتخاب کنید ...</option>
+                    @foreach(\App\Core\Quiz\Enums\DifficultyLevel::cases() as $case)
+                        <option value="{{ $case->value }}"
+                            {{ old('type') == $case->value || (isset($quiz) && $quiz->difficulty_level == $case)  ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
+                    @endforeach
+                </select>
             </div>
+        </div>
 
-            <div class="col-sm-6">
-                <div class="input-group">
-                    <label>حداکثر نمره</label>
-                    <input type="number" name="max_point" value="{{ $quiz->max_point ?? '' }}">
-                </div>
+        <div class="col-sm-6">
+            <div class="input-group">
+                <label>حداکثر نمره</label>
+                <input type="number" {{ $quiz->is_wrapper ? 'disabled' : '' }} name="max_point" value="{{ $quiz->max_point ?? '' }}">
             </div>
+        </div>
 
-            <div class="col-sm-6">
-                <div class="input-group">
-                    <label>حداکثر مدت پاسخگویی (دقیقه)</label>
-                    <input type="number" name="max_duration"
-                           value="{{ $quiz->max_duration ?? '' }}">
-                </div>
+        <div class="col-sm-6">
+            <div class="input-group">
+                <label>حداکثر مدت پاسخگویی (دقیقه)</label>
+                <input type="number" name="max_duration" {{ $quiz->is_wrapper ? 'disabled' : '' }}
+                       value="{{ $quiz->max_duration ?? '' }}">
             </div>
-        @endif
+        </div>
 
         <div class="col-sm-8">
             <label>

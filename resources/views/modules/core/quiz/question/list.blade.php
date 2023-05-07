@@ -1,5 +1,5 @@
 <div class="col-12 d-flex align-items-center">
-    <div class="title">۱۲ سوال (<span class="text-secondary-50">مجموع نمرات ۴۵</span>)</div>
+    <div class="title">{{ $questions->count() }} سوال (<span class="text-secondary-50">مجموع نمرات {{ $questions->sum('max_point') }}</span>)</div>
     <div class="me-auto">
         <div class="me-auto ltr me-md-0 dropdown btn-outline-secondary sm" data-jsc="dropdown">
             <span>افزودن سوال</span>

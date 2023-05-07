@@ -46,12 +46,13 @@ class QuizController
 
     public function createOrUpdate(Request $request, Quiz $quiz)
     {
-        $data = $request->only(['type', 'difficulty_level', 'max_point', 'max_duration']);
+        $data = $request->only(['type', 'difficulty_level', 'max_point', 'max_duration', 'is_active']);
 
         $quiz->type = $data['type'];
         $quiz->difficulty_level = $data['difficulty_level'] ?? null;
         $quiz->max_point = $data['max_point'] ?? null;
         $quiz->max_duration = $data['max_duration'] ?? null;
+        $quiz->is_active = isset($data['is_active']);
         $quiz->save();
 
         return JsonResponse::success('ذخیره شد.');
