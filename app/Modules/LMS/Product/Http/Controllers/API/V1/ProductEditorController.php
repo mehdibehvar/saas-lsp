@@ -28,6 +28,12 @@ class ProductEditorController extends Controller
 
         $allItems['items_type'] = ProductItemType::casesWithName();
         $allItems['items_type_in_persian'] = ProductItemType::englishNameAndPersianValueExceptHeadingAndChapter();
+        $allItems['must_be_listed_item_types'] = [
+            ProductItemType::Video->toPersian() => ProductItemType::Video->value,
+            ProductItemType::Podcast->toPersian() => ProductItemType::Podcast->value,
+            ProductItemType::Text->toPersian() => ProductItemType::Text->value,
+            ProductItemType::Kata->toPersian() => ProductItemType::Kata->value,
+        ];
         $allItems['assessment'] = $assessment;
         $allItems['upload_types'] = AttachmentType::caseWithPersianName();
         $allItems['assessment_types'] = CertificationAssessmentSteps::casesWithName();
@@ -40,6 +46,7 @@ class ProductEditorController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/product/{product:id}/item",
      *     summary="Adds a new item",
+     *     tags={"Product"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -73,7 +80,7 @@ class ProductEditorController extends Controller
     {
         $addItemValidator = AddItemValidator::fromRequest($request->all());
         if ($addItemValidator->hasErrors() or $addItemValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity('', $addItemValidator->errors());
+            return JsonResponse::unprocessableEntity($addItemValidator->errorsForApi()[0]);
         }
 
         $chapter = ProductItem::find($addItemValidator->get('chapter_id'));
@@ -120,6 +127,7 @@ class ProductEditorController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/product/{product:id}/chapter",
      *     summary="Adds a new chapter",
+     *     tags={"Product"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -153,7 +161,7 @@ class ProductEditorController extends Controller
     {
         $addChapterValidator = AddChapterValidator::fromRequest($request->all());
         if ($addChapterValidator->hasErrors() or $addChapterValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity('', $addChapterValidator->errors());
+            return JsonResponse::unprocessableEntity($addChapterValidator->errorsForApi()[0]);
         }
 
         try {
@@ -192,6 +200,7 @@ class ProductEditorController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/product/{product:id}/assessment",
      *     summary="Adds a new chapter",
+     *     tags={"Product"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -225,7 +234,7 @@ class ProductEditorController extends Controller
     {
         $addAssessmentValidator = AddAssessmentValidator::fromRequest($request->all());
         if ($addAssessmentValidator->hasErrors() or $addAssessmentValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity('', $addAssessmentValidator->errors());
+            return JsonResponse::unprocessableEntity($addAssessmentValidator->errorsForApi()[0]);
         }
 
         $finialAssessmentChapterExists = ProductItem::where('product_id', $product->id)->whereIn('type', [ProductItemType::Assessment, ProductItemType::Contest])->first();
@@ -258,6 +267,7 @@ class ProductEditorController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/product/{product:id}/sort",
      *     summary="Sort product's items",
+     *     tags={"Product"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -271,7 +281,7 @@ class ProductEditorController extends Controller
     {
         $updateOrdersValidator = UpdateOrdersValidator::fromRequest($request->all());
         if ($updateOrdersValidator->hasErrors() or $updateOrdersValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity('', $updateOrdersValidator->errors());
+            return JsonResponse::unprocessableEntity($updateOrdersValidator->errorsForApi()[0]);
         }
 
         foreach ($updateOrdersValidator->get('items') as $position => $productItemId) {
@@ -295,6 +305,7 @@ class ProductEditorController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/product/search-chapters",
      *     summary="Search throgh all chapters",
+     *     tags={"Product"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -322,6 +333,7 @@ class ProductEditorController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/product/{product:id}/import-chpater",
      *     summary="Adds a new chapter",
+     *     tags={"Product"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -350,7 +362,7 @@ class ProductEditorController extends Controller
     {
         $importChapterValidator = ImportChapterValidator::fromRequest($request->all());
         if ($importChapterValidator->hasErrors()) {
-            return JsonResponse::unprocessableEntity('', $importChapterValidator->errors());
+            return JsonResponse::unprocessableEntity($importChapterValidator->errorsForApi()[0]);
         }
 
         $chapterIDs = $importChapterValidator->get('chapter_ids');
@@ -416,15 +428,26 @@ class ProductEditorController extends Controller
             'videos_count' => 0,
         ];
 
-        foreach ($productItems as $item) {
-            if ($item->type == ProductItemType::Heading) {
-                $nextHeading = next($headings);
-                $item['chapters'] = $this->getChaptersOfHeading($product, $item, $nextHeading, $stats);
-                $items['headings'][] = $item;
+        // if(!empty($headings)){
+            foreach ($productItems as $item) {
+                if ($item->type == ProductItemType::Heading) {
+                    $nextHeading = next($headings);
+                    $item['chapters'] = $this->getChaptersOfHeading($product, $item, $nextHeading, $stats);
+                    $items['headings'][] = $item;
 
-                $stats['chapters_count'] += count($item['chapters']);
+                    $stats['chapters_count'] += count($item['chapters']);
+                }
             }
-        }
+        // }else{
+        //     $items['headings'][0] = ['chapters' => []];
+        //     foreach ($productItems as $item) {
+        //         if ($item->type == ProductItemType::Chapter) {
+        //             $items['headings'][0]['chapters'][] = $item;
+
+        //             $stats['chapters_count'] += count($items['headings'][0]['chapters']);
+        //         }
+        //     }
+        // }
 
         $items['stats'] = $stats;
 
@@ -474,7 +497,7 @@ class ProductEditorController extends Controller
 
     private function getItemsOfChapter(Product $product, array $chapter): array
     {
-        return ProductItem::query()->with('attachments')->where('product_id', $product->id)->where('parent_id', $chapter['id'])->get()->each(function ($item) {
+        return ProductItem::query()->with('attachments')->where('product_id', $product->id)->where('parent_id', $chapter['id'])->orderBy('order')->get()->each(function ($item) {
             $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : verta($item->scheduled_for?->format('Y-m-d H:i:s'))->format('Y-m-d H:i:s');
             $attachments = $item->attachments;
             $attachmentsCount = [];

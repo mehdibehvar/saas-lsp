@@ -34,6 +34,7 @@ class UpdateProductDTO
     private bool $requiredInterview;
     private int $saleDays;
     private int $cycleDays;
+    private array $persoanIds;
 
     public static function fromRequest(array $data): self
     {
@@ -66,6 +67,7 @@ class UpdateProductDTO
         $updateProduct->requiredInterview = $data['required_interview'] ?? 0;
         $updateProduct->saleDays = $data['sale_days'] ?? null;
         $updateProduct->cycleDays = $data['cycle_days'][0] ?? null;
+        $updateProduct->persoanIds = $data['persona_ids'] ?? [];
 
         return $updateProduct;
     }
@@ -208,5 +210,10 @@ class UpdateProductDTO
     public function getCycleDays(): int
     {
         return $this->cycleDays;
+    }
+
+    public function getPersonaIds(): array
+    {
+        return $this->persoanIds;
     }
 }

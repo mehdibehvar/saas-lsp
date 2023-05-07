@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
 use App\Core\Platform\Entities\Setting;
 use App\Core\SuperType\Entities\SuperType;
+use App\Core\Term\Enums\TermType;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
@@ -26,10 +27,13 @@ use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
+    private array $terms = [];
+
     /**
      * @OA\Get(
      *     path="/api/v1/lms/product/search",
      *     summary="Search products",
+     *     tags={"Product"},
      *     @OA\Property(
      *            property="s",
      *            type="string"
@@ -95,6 +99,7 @@ class ProductController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/product/{product:id}/chapters",
      *     summary="Get product's chapters",
+     *     tags={"Product"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -130,6 +135,7 @@ class ProductController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/product/{product:id}/items",
      *     summary="Get product's items",
+     *     tags={"Product"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -171,6 +177,7 @@ class ProductController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/product/{product:id}/save",
      *     summary="Adds or update a product",
+     *     tags={"Product"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -297,14 +304,17 @@ class ProductController extends Controller
 
         $productInfo = $addProductValidator->asDTO();
 
+        $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('categories')[0]);
+        $this->prepareTerms(TermType::Tag, $request->get('tags'));
+
         try {
             return DB::transaction(function () use ($productInfo, $request) {
                 if (!$request->has('product_id')) {
-                    Product::new($productInfo)->save();
+                    $product = Product::new($productInfo);
                 } else {
-                    $this->updateProduct($request, $productInfo);
+                    $product = $this->updateProduct($request, $productInfo);
                 }
-
+                $product->terms()->sync($this->terms);
                 return JsonResponse::success('با موفقیت انجام شد');
             });
         } catch (\Exception $exception) {
@@ -316,6 +326,7 @@ class ProductController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/product/super-types",
      *     summary="Get product super types",
+     *     tags={"Product"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -403,8 +414,19 @@ class ProductController extends Controller
             'required_interview' => $productInfo->getIsRequiredInterview(),
             'sale_days' => $productInfo->getSaleDays(),
             'cycle_days' => $productInfo->getCycleDays(),
-//            'banner_url' => $productInfo->getBannerFile(),
-//            'catalogue_url' => $productInfo->getCatalogueFile(),
+            'persona_ids' => $productInfo->getPersonaIds(),
         ]);
+        return $product;
+    }
+
+    public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void
+    {
+        foreach ($terms as $term) {
+            $this->terms[] = [
+                'term_id' => $term,
+                'term_type' => $type->value,
+                'is_main' => $mainTerm == $term
+            ];
+        }
     }
 }

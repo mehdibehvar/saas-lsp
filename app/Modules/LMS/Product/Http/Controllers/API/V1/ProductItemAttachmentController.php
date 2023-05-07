@@ -2,15 +2,16 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
-use App\Core\Attachment\Entities\Attachment;
-use App\Core\Attachment\Enums\AttachmentType;
-use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Facades\UserService;
-use App\Modules\LMS\Product\Entities\ProductItem;
-use App\Modules\LMS\Product\Validators\ProductItem\CreateOrUpdateAttachmentValidator;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use App\Core\User\Facades\UserService;
+use Illuminate\Support\Facades\Storage;
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Enums\AttachmentType;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Modules\LMS\Product\Validators\ProductItem\CreateOrUpdateAttachmentValidator;
 
 class ProductItemAttachmentController extends Controller
 {
@@ -18,6 +19,7 @@ class ProductItemAttachmentController extends Controller
      * @OA\Get(
      *     path="/api/v1/lms/product-item/{productItem:id}/attachments",
      *     summary="Get all product item's attachments",
+     *     tags={"Product item attachment"},
      *     @OA\Response(
      *         response=200,
      *         description="OK",
@@ -38,6 +40,7 @@ class ProductItemAttachmentController extends Controller
      * @OA\Post(
      *     path="/api/v1/lms/product-item/{productItem:id}/attachments",
      *     summary="Adds a new attachment",
+     *     tags={"Product item attachment"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -103,6 +106,7 @@ class ProductItemAttachmentController extends Controller
                     'type' => AttachmentType::from($createAttachmentValidator->get('type')),
                 ]);
 
+                $attachment = Attachment::find($createAttachmentValidator->get('attachment_id'));
             } else {
                 $attachmentData = upload_file($createAttachmentValidator->get('file'), UserService::userId());
                 if (!$attachmentData['data']['success']) {
@@ -110,17 +114,6 @@ class ProductItemAttachmentController extends Controller
                 }
 
                 $attachmentData = $attachmentData['data']['data'];
-
-                /*$attachment = new Attachment([
-                    'title' => $createAttachmentValidator->get('title'),
-                    'stream_service' => "test",
-                    'stream_id' => "23",
-                    'url' => "http://localhost:8080/lms/product/js%20expert/editor",
-                    'size' => "2456465",
-                    'duration' => "123123",
-                    'type' => 2,
-                    'created_by' => UserService::userId(),
-                ]);*/
 
                 $attachment = new Attachment([
                     'title' => $createAttachmentValidator->get('title'),
@@ -148,6 +141,7 @@ class ProductItemAttachmentController extends Controller
      * @OA\Delete(
      *     path="/api/v1/lms/product-item/{productItem:id}/attachments",
      *     summary="Delete attachment",
+     *     tags={"Product item attachment"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",

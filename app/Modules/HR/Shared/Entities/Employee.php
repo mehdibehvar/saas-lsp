@@ -9,9 +9,13 @@ use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\DTOs\EmployeeContractType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Modules\HR\Shared\Database\factories\EmployeeFactory;
 
 class Employee extends Model
 {
+    use HasFactory;
+
     public $table = 'hr_employees';
 
     protected $casts = [
@@ -20,6 +24,11 @@ class Employee extends Model
     ];
 
     protected $guarded = [];
+
+    public static function newFactory(): EmployeeFactory
+    {
+        return EmployeeFactory::new();
+    }
 
     public static function managers()
     {

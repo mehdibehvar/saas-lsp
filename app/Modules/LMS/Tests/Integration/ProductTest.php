@@ -60,7 +60,7 @@ class ProductTest extends TestCase
         //arrange
         $webinar = Product::factory()
             ->create([
-            'type' => ProductType::Webinar,
+            'type' => ProductType::OnlineWebinar,
             'is_on_sale' => 1,
             'starts_at' => Carbon::now()->addHour()
         ]);
