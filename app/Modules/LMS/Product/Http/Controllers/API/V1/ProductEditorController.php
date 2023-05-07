@@ -25,7 +25,7 @@ class ProductEditorController extends Controller
     {
         $allItems = $this->getAllItems($product);
         $assessment = $this->getAssessment($product);
-
+        $allItems['flat_items'] =  $this->getAllItemsAsFlat($product);
         $allItems['items_type'] = ProductItemType::casesWithName();
         $allItems['items_type_in_persian'] = ProductItemType::englishNameAndPersianValueExceptHeadingAndChapter();
         $allItems['must_be_listed_item_types'] = [
@@ -429,15 +429,15 @@ class ProductEditorController extends Controller
         ];
 
         // if(!empty($headings)){
-            foreach ($productItems as $item) {
-                if ($item->type == ProductItemType::Heading) {
-                    $nextHeading = next($headings);
-                    $item['chapters'] = $this->getChaptersOfHeading($product, $item, $nextHeading, $stats);
-                    $items['headings'][] = $item;
+        foreach ($productItems as $item) {
+            if ($item->type == ProductItemType::Heading) {
+                $nextHeading = next($headings);
+                $item['chapters'] = $this->getChaptersOfHeading($product, $item, $nextHeading, $stats);
+                $items['headings'][] = $item;
 
-                    $stats['chapters_count'] += count($item['chapters']);
-                }
+                $stats['chapters_count'] += count($item['chapters']);
             }
+        }
         // }else{
         //     $items['headings'][0] = ['chapters' => []];
         //     foreach ($productItems as $item) {
@@ -452,6 +452,11 @@ class ProductEditorController extends Controller
         $items['stats'] = $stats;
 
         return $items;
+    }
+
+    public function getAllItemsAsFlat(Product $product): array
+    {
+        return $product->items()->orderBy('order')->get()->toArray();
     }
 
     private function getChaptersOfHeading(Product $product, ProductItem $item, $nextHeading, &$stats): array
