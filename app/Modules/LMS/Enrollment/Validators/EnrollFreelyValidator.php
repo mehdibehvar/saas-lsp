@@ -13,6 +13,7 @@ class EnrollFreelyValidator extends EntityValidator
         return [
             'product_id' => 'required|exists:lms_products,id',
             'user_id' => 'required|exists:users,id',
+            'pay_amount' => 'nullable|numeric',
             'description' => 'required|min:10',
             'check' => 'required',
         ];

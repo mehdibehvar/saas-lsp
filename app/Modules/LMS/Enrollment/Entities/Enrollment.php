@@ -18,44 +18,26 @@ use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationExcept
 
 /**
  * @property-read int id
- * @property-read int user_id
- * @property-read int|null company_id
- * @property-read int|null gifted_because_of
  * @property-read string hash
- * @property-read int product_id
- * @property-read int category_id
+ * @property-read int user_id
+ * @property-read string entity_type
+ * @property-read int entity_id
+ * @property-read int organization_id
+ * @property string description
+ * @property-read int pay_amount
+ * @property-read int cart_id
+ * @property-read int access_percent
+ * @property-read int progress_percent
+ * @property-read array payload
+ * @property-read bool is_active
  * @property-read Carbon|null expiration_date
  * @property-read Carbon|null support_expiration_date
- * @property-read SubscriptionType type
- * @property-read PaymentType $payment_type
- * @property-read int main_price
- * @property-read int must_paid
- * @property-read int current_paid
- * @property-read bool is_active
- * @property-read string|null inactivation_description
- * @property-read int|null cart_id
- * @property-read int|null aff_id
- * @property-read int access_percent
- * @property-read string licence
- * @property int visited_count
- * @property int started_count
- * @property int completed_count
- * @property-read int main_items_count
- * @property string|null description
- * @property-read bool is_installment
- * @property-read Carbon refunded_at
- * @property-read Carbon settled_at
- * @property-read Carbon demoed_at
- * @property-read Carbon updated_at
- * @property-read Carbon created_at
+ * @property-read Carbon|null refunded_at
  *
  * relations
  * @property-read Product product
- * @property-read PaymentPlan paymentPlan
  * @property-read Cart|null cart
  * @property-read User user
- * @property-read Collection|Enrollment[] gifts
- * @property-read Collection|Invoice[] invoices
  *
  * accessor
  * @property-read int remained_amount
@@ -87,7 +69,7 @@ class Enrollment extends Model
      */
     private const GIFT_SUBSCRIPTION_PERIOD = 1;
 
-    public static function free(Product $product, User $user, $forceFree = false): Enrollment
+    public static function direct(Product $product, User $user, int $payAmount = 0, $forceFree = false): Enrollment
     {
         if (self::haveAlreadyEnrolled($product, $user)) {
             throw SubscriptionApplicationException::alreadyEnrolled();
@@ -98,19 +80,15 @@ class Enrollment extends Model
         }
 
         $enrollment = new self();
-//        $enrollment->payment_type = PaymentType::ONETIME();
-        $enrollment->is_installment = ($enrollment->payment_type instanceof Installment) ? 1 : 0;
-        $enrollment->main_price = $product->price;
-        $enrollment->must_paid = 0;
-        $enrollment->current_paid = 0;
+        $enrollment->pay_amount = $payAmount;
         $enrollment->user()->associate($user);
-        $enrollment->product()->associate($product);
-        $enrollment->category_id = $product->category_id;
-        $enrollment->type = SubscriptionType::Free;
+        $enrollment->entity_type = Product::class;
+        $enrollment->entity_id = $product->id;
         $enrollment->access_percent = 100;
+        $enrollment->is_active = true;
         $enrollment->hash = SubscriptionHashGenerator::generate();
         $enrollment->support_expiration_date = Carbon::now()->addYear();
-//        $enrollment->causes('enrollment.created', $enrollment);
+
         return $enrollment;
     }
 
@@ -197,7 +175,10 @@ class Enrollment extends Model
 
     public static function exists(int $userId, int $productId): bool
     {
-        return self::where(['user_id' => $userId])->where(['product_id' => $productId])->whereNull('refunded_at')->count();
+        return self::where(['user_id' => $userId])->where([
+            'entity_type' => Product::class,
+            'entity_id' => $productId
+        ])->whereNull('refunded_at')->count();
     }
 
     public static function findByUserAndProduct(int $user_id, int $product_id)

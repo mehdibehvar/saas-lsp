@@ -13,6 +13,7 @@ return new class extends Migration {
     public function up()
     {
         Schema::create('lms_enrollments', function (Blueprint $table) {
+            $table->id();
             $table->string('hash', 64)->nullable()->unique();
 
             $table->unsignedBigInteger('user_id');

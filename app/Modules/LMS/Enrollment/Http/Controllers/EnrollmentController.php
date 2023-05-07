@@ -21,6 +21,9 @@ use App\Modules\LMS\Enrollment\Validators\TransferEnrollmentValidator;
 use App\Modules\LMS\Enrollment\Validators\UpdateActivationEnrollmentValidator;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
+use App\Modules\SalesFlow\Cart\Events\CartCreated;
+use App\Modules\SalesFlow\Cart\Http\Controllers\CartController;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Str;
@@ -137,9 +140,14 @@ class EnrollmentController extends Controller
         $product = Product::find($enrollFreelyValidator->get('product_id')[0]);
         $user = User::find($enrollFreelyValidator->get('user_id')[0]);
 
-        $subscription = Enrollment::free($product, $user, true);
-        $subscription->description = "ثبت نام رایگان توسط " . UserService::user()->display_name . "<br>" . $enrollFreelyValidator->get('description');
+        $subscription = Enrollment::direct($product, $user, $product->pay_amount);
+        $subscription->description = "ثبت نام توسط " . UserService::user()->display_name . "<br>" . $enrollFreelyValidator->get('description');
         $subscription->save();
+
+//        $cartController = new CartController();
+//        $cartController->createOrUpdate($request);
+
+//        event(new AddedItemToCart(''));
 
         return JsonResponse::success('با موفقیت انجام شد');
     }
