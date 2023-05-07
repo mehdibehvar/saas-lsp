@@ -73,7 +73,8 @@
         </div>
         <div class="content">
             <draggable :list="fields.items" item-key="id" filter=".ignore" handle=".handle" tag="div"
-                       :component-data="{ as: 'transition-group' }" group="wrapperItems" @sort="sort($event,'headings')">
+                       :component-data="{ as: 'transition-group' }" group="wrapperItems"
+                       @sort="sort($event,'headings')">
                 <template #item="{element:wrapperItem,index:wrapperIndex}">
                     <div>
                         <template v-if="wrapperItem.type == fields.items_type['Heading']">
@@ -146,9 +147,24 @@
                                                                class="ha-show btn-circle xs si-edit-3 text-warning"></a>
                                                             <a @click="remove('item',item,wrapperIndex,itemIndex)"
                                                                class="ha-show btn-circle xs si-trash-2 text-danger"></a>
-                                                            <span class="badge-success sm ha-d-none me-2 me-lg-0">
-                                            {{ item.attachments_count }} <i class="si-play-circle"></i>
+                                                            <template
+                                                                v-if="item.attachments_count !==undefined && Object.keys(item.attachments_count).length>0">
+
+                                                               <span
+                                                                   v-if="item.attachments_count.MAIN_VIDEO !==undefined"
+                                                                   class="badge-success sm ha-d-none me-2 me-lg-0 mx-1">
+                                            {{ item.attachments_count.MAIN_VIDEO }} <i class="si-play-circle"></i>
                                         </span>
+                                                                <span v-if="item.attachments_count.VOICE !==undefined" class="badge-success sm ha-d-none me-2 me-lg-0 mx-1">
+                                            {{ item.attachments_count.VOICE }} <i class="si-fast-forward"></i>
+                                        </span>
+                                                                <span v-if="item.attachments_count.ATTACHMENT !==undefined" class="badge-success sm ha-d-none me-2 me-lg-0 mx-1">
+                                            {{ item.attachments_count.ATTACHMENT }} <i class="si-file"></i>
+                                        </span>
+                                                                <span v-if="item.attachments_count.ANSWER !==undefined" class="badge-success sm ha-d-none me-2 me-lg-0">
+                                            {{ item.attachments_count.ANSWER }} <i class="si-book-open"></i>
+                                        </span>
+                                                            </template>
                                                         </td>
                                                     </tr>
                                                 </template>
@@ -378,7 +394,7 @@ export default {
             let items = [];
             this.fields.items.forEach(wrapperItem => {
                 items.push(wrapperItem.id);
-                if (wrapperItem.items !== undefined){
+                if (wrapperItem.items !== undefined) {
                     wrapperItem.items.forEach(item => {
                         items.push(item.id);
                     });
@@ -491,11 +507,7 @@ export default {
                 }
             }).then(res => {
                 self.isLoading = false;
-                let item = self.fields.items.at(-1);
-                if (item === undefined) {
-                    item = [];
-                }
-                item = [...item.chapters, ...res.data.data.new_chapters];
+                self.fields.items = [...self.fields.items, ...res.data.data.new_chapters];
                 self.importedChapters.selected = [];
                 self.importedChapters.chapters = [];
             }, res => {

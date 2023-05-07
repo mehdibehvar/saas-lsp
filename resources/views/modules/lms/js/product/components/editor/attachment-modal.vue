@@ -55,7 +55,6 @@
                         <tr class="text-secondary-70">
                             <td class="d-flex justify-content-between align-items-center">
                                 <div class="d-flex align-items-center">
-                                    <i class="icon sm si-video-camera-r"></i>
                                     <span style="margin-right:10px;">{{ attach.title }}</span>
                                 </div>
                                 <div>
