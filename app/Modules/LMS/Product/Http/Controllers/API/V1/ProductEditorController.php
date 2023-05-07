@@ -26,9 +26,7 @@ class ProductEditorController extends Controller
         $allItems = $this->getAllItems($product);
         $assessment = $this->getAssessment($product);
         $allItems['flat_items'] =  $this->getAllItemsAsFlat($product);
-        $allItems['items_type'] = ProductItemType::casesWithName();
-        $allItems['items_type_in_persian'] = ProductItemType::englishNameAndPersianValueExceptHeadingAndChapter();
-        $allItems['must_be_listed_item_types'] = [
+        $allItems['items_type'] = [
             ProductItemType::Video->toPersian() => ProductItemType::Video->value,
             ProductItemType::Podcast->toPersian() => ProductItemType::Podcast->value,
             ProductItemType::Text->toPersian() => ProductItemType::Text->value,
