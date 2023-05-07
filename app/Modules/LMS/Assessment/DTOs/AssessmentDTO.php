@@ -8,7 +8,7 @@ use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Assessment\Entities\Certification\AssessmentStep;
 use App\Modules\LMS\Assessment\Enums\CertificationAssessmentStepStatus;
 use App\Modules\LMS\Assessment\Enums\CertificationAssessmentType;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationException;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -24,7 +24,7 @@ class AssessmentDTO
     {
         $product = Product::whereSlug($productSlug)->first();
         $user = UserService::user();
-        $userProductEnrollment = Subscription::findByUserAndProduct($user->id, $product->id);
+        $userProductEnrollment = Enrollment::findByUserAndProduct($user->id, $product->id);
         if (!$userProductEnrollment) {
             throw SubscriptionApplicationException::userDoesNotHaveAccessToProduct();
         }

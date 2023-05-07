@@ -15,7 +15,7 @@ use App\Core\Term\Entities\Term;
 use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationException;
 use App\Modules\LMS\Product\DTOs\ProductScreenDTO;
 use App\Modules\LMS\Product\Entities\Product;
@@ -254,7 +254,7 @@ class ProductController extends Controller
             throw ProductApplicationException::couldNotAccessProductItemCauseOfProductDoesNotHaveAnyItem();
         }
 
-        $enrollment = Subscription::findByUserAndProduct($user->id, $product->id);
+        $enrollment = Enrollment::findByUserAndProduct($user->id, $product->id);
 
         if (is_null($productItem)) {
             $productItem = $product->firstItem()->id;

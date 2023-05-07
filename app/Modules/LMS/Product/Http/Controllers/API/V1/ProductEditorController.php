@@ -7,7 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Assessment\Enums\CertificationAssessmentSteps;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -112,7 +112,7 @@ class ProductEditorController extends Controller
         }
 
         $product->items()->save($productItem);
-        Subscription::updateMainItemsCount($product);
+        Enrollment::updateMainItemsCount($product);
 
         return JsonResponse::successfullyCreated('با موفقیت اضافه شد', [
             'title' => $productItem->title,

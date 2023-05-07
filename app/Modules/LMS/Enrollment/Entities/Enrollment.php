@@ -13,8 +13,6 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Modules\LMS\Enrollment\Enums\SubscriptionType;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Modules\LMS\Enrollment\Utilities\SubscriptionHashGenerator;
 use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationException;
 
@@ -56,37 +54,31 @@ use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationExcept
  * @property-read PaymentPlan paymentPlan
  * @property-read Cart|null cart
  * @property-read User user
- * @property-read Collection|Subscription[] gifts
+ * @property-read Collection|Enrollment[] gifts
  * @property-read Collection|Invoice[] invoices
  *
  * accessor
  * @property-read int remained_amount
  */
-class Subscription extends Model
+class Enrollment extends Model
 {
-    use EntityHasMetadataTrait;
-
-    public $table = 'lms_subscriptions';
+    public $table = 'lms_enrollments';
 
     protected $guarded = [];
 
     protected $attributes = [
-        'visited_count' => 0,
-        'started_count' => 0,
-        'completed_count' => 0,
         'access_percent' => 0,
         'is_active' => true,
-        'settled_at' => null,
         'expiration_date' => null
     ];
 
     protected $dates = [
-        'expiration_date', 'support_expire_date', 'refunded_at', 'completed_at', 'demoed_at'
+        'expiration_date',
+        'support_expire_date',
+        'refunded_at',
     ];
 
     protected $casts = [
-        'type' => SubscriptionType::class,
-//        'payment_type' => PaymentTypeCast::class,
         'is_active' => 'boolean',
     ];
 
@@ -95,11 +87,7 @@ class Subscription extends Model
      */
     private const GIFT_SUBSCRIPTION_PERIOD = 1;
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Subscription', 'اشتراک');
-	}
-
-    public static function free(Product $product, User $user, $forceFree = false): Subscription
+    public static function free(Product $product, User $user, $forceFree = false): Enrollment
     {
         if (self::haveAlreadyEnrolled($product, $user)) {
             throw SubscriptionApplicationException::alreadyEnrolled();
@@ -126,7 +114,7 @@ class Subscription extends Model
         return $enrollment;
     }
 
-    public static function gift(Product $product, User $user, Subscription $giftedBy): Subscription
+    public static function gift(Product $product, User $user, Enrollment $giftedBy): Enrollment
     {
         if (self::haveAlreadyEnrolled($product, $user)) {
             throw SubscriptionApplicationException::alreadyEnrolled();
@@ -150,7 +138,7 @@ class Subscription extends Model
         return $enrollment;
     }
 
-    public static function demo(Product $product, User $user): Subscription
+    public static function demo(Product $product, User $user): Enrollment
     {
         if (self::haveAlreadyEnrolled($product, $user)) {
             throw SubscriptionApplicationException::alreadyEnrolled();
@@ -178,7 +166,7 @@ class Subscription extends Model
         return $enrollment;
     }
 
-    public static function paid(Cart $cart): Subscription
+    public static function paid(Cart $cart): Enrollment
     {
         if (self::haveAlreadyEnrolled($cart->product, $cart->user)) {
             throw SubscriptionApplicationException::alreadyEnrolled();
@@ -204,7 +192,7 @@ class Subscription extends Model
 
     public static function haveAlreadyEnrolled(Product $product, User $user): bool
     {
-        return Subscription::notRefunded()->forProduct($product)->forUser($user)->exists();
+        return Enrollment::notRefunded()->forProduct($product)->forUser($user)->exists();
     }
 
     public static function exists(int $userId, int $productId): bool
@@ -214,7 +202,7 @@ class Subscription extends Model
 
     public static function findByUserAndProduct(int $user_id, int $product_id)
     {
-        return Subscription::query()
+        return Enrollment::query()
             ->where('user_id', $user_id)
             ->where('product_id', $product_id)
             ->where('refunded_at', null)
@@ -227,7 +215,7 @@ class Subscription extends Model
             ->whereNotNull('published_at')
             ->count();
 
-        Subscription::where(['product_id' => $product->id])->update(['main_items_count' => $count]);
+        Enrollment::where(['product_id' => $product->id])->update(['main_items_count' => $count]);
     }
 
 
@@ -275,7 +263,7 @@ class Subscription extends Model
         return $this;
     }
 
-    public function refund(Carbon $date): Subscription
+    public function refund(Carbon $date): Enrollment
     {
         $this->refunded_at = $date;
         $description = "انصرافی " . $this->isGifted() ? '(هدیه)' : '';
@@ -365,7 +353,7 @@ class Subscription extends Model
         return $this->completed_count / $this->product->publishedItems->count();
     }
 
-    public function registerLicence(string $licence): Subscription
+    public function registerLicence(string $licence): Enrollment
     {
         $this->licence = $licence;
         return $this;
@@ -375,7 +363,7 @@ class Subscription extends Model
 
     public function getGiftedByProduct()
     {
-        $gbo_enrollment = Subscription::find($this->gifted_because_of);
+        $gbo_enrollment = Enrollment::find($this->gifted_because_of);
         if (!$gbo_enrollment)
             return null;
         return $gbo_enrollment->product;
@@ -465,7 +453,7 @@ class Subscription extends Model
 
     public function gifts(): HasMany
     {
-        return $this->hasMany(Subscription::class, 'gifted_because_of');
+        return $this->hasMany(Enrollment::class, 'gifted_because_of');
     }
 
     public function paymentPlan(): BelongsTo
