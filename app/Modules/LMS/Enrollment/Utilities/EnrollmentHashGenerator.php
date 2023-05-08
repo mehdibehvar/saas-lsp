@@ -5,7 +5,7 @@ namespace App\Modules\LMS\Enrollment\Utilities;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use Illuminate\Support\Str;
 
-class SubscriptionHashGenerator
+class EnrollmentHashGenerator
 {
     public static function generate(int $length = 16)
     {

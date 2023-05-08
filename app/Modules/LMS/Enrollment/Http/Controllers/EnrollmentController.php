@@ -140,7 +140,7 @@ class EnrollmentController extends Controller
         $product = Product::find($enrollFreelyValidator->get('product_id')[0]);
         $user = User::find($enrollFreelyValidator->get('user_id')[0]);
 
-        $subscription = Enrollment::direct($product, $user, $product->pay_amount);
+        $subscription = Enrollment::direct($product, $user, $enrollFreelyValidator->get('pay_amount'));
         $subscription->description = "ثبت نام توسط " . UserService::user()->display_name . "<br>" . $enrollFreelyValidator->get('description');
         $subscription->save();
 
@@ -157,7 +157,7 @@ class EnrollmentController extends Controller
         $enrollGiftsValidator = EnrollGiftsValidator::validateOrFail($request->all());
         $targetProduct = Product::find($enrollGiftsValidator->get('target_product_id'));
 
-        $enrollments = Enrollment::where('product_id', $enrollGiftsValidator->get('src_product_id'))->whereNull('refunded_at')->get();
+        $enrollments = Enrollment::where('entity_id', $enrollGiftsValidator->get('src_product_id'))->where('entity_type', Product::class)->whereNull('refunded_at')->get();
 
         $giftedCount = 0;
         foreach ($enrollments as $enrollment) {
