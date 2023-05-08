@@ -32,4 +32,43 @@
 @endsection
 
 @section('footer')
+    <script>
+        $(document).on('click', '.add-option', function (e) {
+            e.preventDefault();
+
+            let lastOption = $('form .option:last'),
+                html = lastOption.clone(),
+                name = lastOption.find('input').attr('name'),
+                id = name.replace('payload[options][', '').replace(']', '');
+
+            ++id;
+            html.find('input').attr('name', 'payload[options][' + id + ']');
+            html.find('input').val('');
+            html.find('label').html('گزینه ' + id);
+
+            lastOption.after(html)
+        });
+
+        $(document).on('click', '.delete-option', function (e) {
+            e.preventDefault();
+
+            let elm = $(this),
+                options = $('form .option'),
+                name = elm.parent().find('input').attr('name'),
+                id = name.replace('payload[options][', '').replace(']', '');
+
+            options.each(function (key, option) {
+                let currentName = $(option).find('input').attr('name'),
+                    currentId = currentName.replace('payload[options][', '').replace(']', '');
+
+                if (currentId > id) {
+                    --currentId;
+                    $(option).find('input').attr('name', 'payload[options][' + currentId + ']');
+                    $(option).find('label').html('گزینه ' + currentId);
+                }
+            });
+
+            $(this).parent().parent().remove();
+        });
+    </script>
 @endsection

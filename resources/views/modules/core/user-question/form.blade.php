@@ -33,6 +33,7 @@
                                 <textarea class="editor" name="question" id="question"
                                           placeholder="متن سوال">{!! $question->question ?? '' !!}</textarea>
                             </div>
+
                             @if(! isset($question) || ! $question->is_descriptive)
                                 @isset($question->options)
                                     @foreach($question->options as $key => $option)
@@ -176,6 +177,6 @@
             });
 
             $(this).parent().parent().remove();
-        })
+        });
     </script>
 @endsection

@@ -122,19 +122,19 @@ $(document).ready(function ($) {
         Utils.closeAllModals();
         modal.fadeIn(200).css('display', 'flex');
 
-        if (data.action !== undefined) {
+        if (data && data.action !== undefined) {
             modal.attr('action', data.action);
         }
-        if (data.header !== undefined) {
+        if (data && data.header !== undefined) {
             modal.find('.content-header').html(data.header);
         }
-        if (data.backurl !== undefined) {
+        if (data && data.backurl !== undefined) {
             modal.find('input[name=backurl]').val(data.backurl);
         }
-        if (data.message !== undefined) {
+        if (data && data.message !== undefined) {
             modal.find('.content').html(data.message);
         }
-        if (data.btn !== undefined) {
+        if (data && data.btn !== undefined) {
             modal.find('button').html(data.btn);
         }
     });

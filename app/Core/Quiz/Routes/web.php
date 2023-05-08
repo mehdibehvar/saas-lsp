@@ -25,7 +25,7 @@ Route::prefix('core/quiz/question')
             ->can('create', Question::class)
             ->name('store');
 
-        Route::post('{question}/update', [QuestionController::class, 'createOrUpdate'])
+        Route::post('{quiz}/{question}/update', [QuestionController::class, 'createOrUpdate'])
             ->can('update', 'question')
             ->name('update');
 
