@@ -3,15 +3,15 @@ const $ = window.jQuery || window.$
 $(document).ready(function ($) {
 
     // $('.toPersianDigit').val().toPersianDigit();
-    $('.to-en-number').each(function (index, elm) {
+    $('.en-number').each(function (index, elm) {
         $(elm).text(toEnNumber($(elm).text()))
     });
 
-    $('.to-fa-number').each(function (index, elm) {
+    $('.fa-number').each(function (index, elm) {
         $(elm).text(toFaNumber($(elm).text()))
     });
 
-    $('.slug-normalizer').each(function (index, elm) {
+    $('.slugify, input[name=slug]').each(function (index, elm) {
         $(elm).val(slugNormalizer($(elm).val()))
     });
 
@@ -549,8 +549,11 @@ const toast = function (message, type = 'success', ttl = 1000, position = 'top-l
 };
 
 const slugNormalizer = function (slug) {
+    slug = toEnNumber(slug);
+
     return slug.toLowerCase()
         .replace(/ /g, '-')
+        .replace(/_/g, '-')
         .replace(/[^\w-]+/g, '');
 };
 
@@ -562,6 +565,7 @@ const toEnNumber = function (number) {
     if (str == "") {
         return "";
     }
+
     str = str.replace(/۰/g, '0');
     str = str.replace(/۱/g, '1');
     str = str.replace(/۲/g, '2');
