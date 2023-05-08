@@ -23,7 +23,7 @@ class ProductEditorController extends Controller
 {
     public function rich(Request $request, Product $product)
     {
-        $allItems['items'] = $this->getAllItemsAsFlat($product);
+        $allItems = $this->getAllItemsAsFlat($product);
         $assessment = $this->getAssessment($product);
         $allItems['items_type'] = ProductItemType::casesWithName();
         $allItems['items_type_in_persian'] = [
@@ -443,7 +443,16 @@ class ProductEditorController extends Controller
 
     public function getAllItemsAsFlat(Product $product): array
     {
-        return $product
+        $stats = [
+            'headings_count' => $product->items()->where('type', ProductItemType::Heading)->count(),
+            'chapters_count' => $product->items()->where('type', ProductItemType::Chapter)->count(),
+            'katas_count' => $product->items()->where('type', ProductItemType::Kata)->count(),
+            'quiz_count' => $product->items()->where('type', ProductItemType::Quiz)->count(),
+            'webinars_count' => $product->items()->where('type', ProductItemType::Webinar)->count(),
+            'videos_count' => $product->items()->where('type', ProductItemType::Video)->count(),
+        ];
+
+        $items = $product
             ->items()
             ->with('attachments')
             ->whereIn('type', [
@@ -453,10 +462,10 @@ class ProductEditorController extends Controller
                 ProductItemType::Assessment])
             ->orderBy('order')
             ->get()
-            ->each(function ($item) {
+            ->each(function ($item) use ($stats) {
                 if (in_array($item->type, [ProductItemType::Chapter, ProductItemType::Contest, ProductItemType::Assessment])) {
 
-                    $item->items = $item->items()->with('attachments')->orderBy('order')->get()->each(function ($item) {
+                    $item->items = $item->items()->with('attachments')->orderBy('order')->get()->each(function ($item) use ($stats) {
                         $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : verta($item->scheduled_for?->format('Y-m-d H:i:s'))->format('Y-m-d H:i:s');
                         $attachments = $item->attachments;
                         $attachmentsCount = [];
@@ -470,6 +479,11 @@ class ProductEditorController extends Controller
                     })->toArray();
                 }
             })->toArray();
+
+        return [
+            'stats' => $stats,
+            'items' => $items
+        ];
     }
 
     private function getChaptersOfHeading(Product $product, ProductItem $item, $nextHeading, &$stats): array
