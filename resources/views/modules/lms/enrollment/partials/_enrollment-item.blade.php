@@ -12,7 +12,7 @@
             </div>
             <div class="separator"></div>
             <div class="list-col">
-                <span class="subtitle">ثبت نام {{ $enrollment->type->toPersian() }} (نقدی:{{ $enrollment->current_paid_in_persian }} تومان)</span>
+                <span class="subtitle">{{ $enrollment->pay_amount_in_persian }} تومان</span>
                 <small class="title">{{ $enrollment->product->title }}</small>
             </div>
             <div class="list-col">
@@ -20,7 +20,6 @@
                 <small class="title">{{ $enrollment->created_at_in_persian }}</small>
             </div>
         </div>
-        @include('Component::progress-circle', ['percent' => $enrollment->progressPercent()])
         <span class="title text-success d-none d-md-flex">{{ $enrollment->is_active_in_persian }}</span>
         <a href="{{ route('core.user.login-as', $enrollment->user->id) }}" class="row-icon btn-circle sm si-user-arrow-right" title="ورود به اکانت {{ $enrollment->user->real_name }}"></a>
 {{--        <a href="" class="row-icon btn-circle sm si-info"></a>--}}

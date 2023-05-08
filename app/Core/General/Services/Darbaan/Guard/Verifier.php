@@ -4,7 +4,7 @@ namespace App\Core\General\Services\Darbaan\Guard;
 
 
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\ProductItem;
 
 abstract class Verifier
@@ -19,7 +19,7 @@ abstract class Verifier
         $this->nextVerifier = $nextVerifier;
     }
 
-    public function verify(User $user, ProductItem $item, Subscription $subscription): bool
+    public function verify(User $user, ProductItem $item, Enrollment $subscription): bool
     {
         if (!$this->nextVerifier) {
             return true;

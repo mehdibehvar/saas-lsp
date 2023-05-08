@@ -7,7 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Assessment\Enums\CertificationAssessmentSteps;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -90,7 +90,7 @@ class ProductEditorController extends Controller
             $productItem = new ProductItem([
                 'type' => ProductItemType::from($addItemValidator->get('type')),
                 'title' => $addItemValidator->get('title'),
-                'creator_id' => UserService::userId(),
+                'creator_id' => $request->user()->id,
                 'parent_id' => intval($chapter->id),
                 'published_at' => null,
                 'scheduled_for' => null,
@@ -101,7 +101,7 @@ class ProductEditorController extends Controller
             $productItem = new ProductItem([
                 'type' => ProductItemType::from($addItemValidator->get('type')),
                 'title' => $addItemValidator->get('title'),
-                'creator_id' => UserService::userId(),
+                'creator_id' =>  $request->user()->id,
                 'published_at' => null,
                 'scheduled_for' => null,
                 'is_demo' => false,
@@ -110,7 +110,7 @@ class ProductEditorController extends Controller
         }
 
         $product->items()->save($productItem);
-        Subscription::updateMainItemsCount($product);
+        Enrollment::updateMainItemsCount($product);
 
         return JsonResponse::successfullyCreated('با موفقیت اضافه شد', [
             'title' => $productItem->title,
@@ -173,7 +173,7 @@ class ProductEditorController extends Controller
                 'type' => $type,
                 'title' => $addChapterValidator->get('title'),
                 'order' => $orderValue,
-                'creator_id' => UserService::userId(),
+                'creator_id' =>  $request->user()->id,
                 'description' => $addChapterValidator->get('description'),
                 'is_demo' => false,
                 'published_at' => null,
@@ -247,7 +247,7 @@ class ProductEditorController extends Controller
             'type' => $type,
             'title' => $addAssessmentValidator->get('title'),
             'order' => $orderValue,
-            'creator_id' => UserService::userId(),
+            'creator_id' =>  $request->user()->id,
             'description' => $addAssessmentValidator->get('description'),
             'is_wrapper' => 1,
         ];
