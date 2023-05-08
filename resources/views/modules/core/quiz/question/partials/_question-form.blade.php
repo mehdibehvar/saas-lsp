@@ -30,10 +30,10 @@
 
     @relativeInclude('types.'.$type->value)
 
-    <div class="col-12">
+{{--    <div class="col-12">
         <div class="row align-items-center">
             <div class="col-sm-4">
-                <label>میزان اهمیت سوال</label>
+                <label>نمره و میزان اهمیت</label>
             </div>
             <div class="col-sm-8 d-inline-flex align-items-center">
                 <input type="range" min="1" max="10" name="max_point"
@@ -42,8 +42,9 @@
                 <output class="me-4 fw-700 text-primary">{{ $question->max_point ?? '-' }}</output>
             </div>
         </div>
-    </div>
+    </div>--}}
 
+    {{--TODO: align--}}
     <div class="col-sm-8">
         @if(! isset($question))
             <label>
@@ -54,7 +55,13 @@
         @endisset
     </div>
 
-    <div class="col-sm-4 d-flex">
+    {{--TODO: use footer--}}
+    <div class="col-sm-4 d-flex align-items-center mt-4">
+        <div class="input-group ms-3">
+            <label>نمره</label>
+            <input type="number" name="max_point" value="{{ $question->max_point ?? '' }}">
+        </div>
+
         <button type="submit" class="btn-primary px-4 sm me-auto">ذخیره
             <i class="si-arrow-left-r"></i>
         </button>
