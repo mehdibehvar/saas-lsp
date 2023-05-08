@@ -25,16 +25,7 @@
     @include('Component::action-modal')
     @foreach(\App\Core\Quiz\Enums\QuestionType::items($quiz->type) as $type)
         <div class="modal stable lg" id="{{ $type->value }}">
-            <div class="card">
-                <div class="header">
-                    <i class="icon si-question-r"></i>
-                    <span>افزودن {{ $type->toPersian() }}</span>
-                    <i class="close si-cross-r"></i>
-                </div>
-                <div class="content">
-                    @relativeInclude('partials._question-form', ['question' => null, 'type' => $type])
-                </div>
-            </div>
+            @relativeInclude('partials._question-form', ['question' => null, 'type' => $type, 'isModal' => true])
         </div>
     @endforeach
 @endsection

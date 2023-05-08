@@ -15,7 +15,7 @@ class QuestionController
         $validator = QuestionValidator::validateOrFail($request->all());
         $data = $validator->only([
             'type', 'question', 'payload',
-            'max_point', 'is_active', 'group',
+            'max_point', 'group',
             'media', 'difficulty_level',
         ]);
 
@@ -28,7 +28,6 @@ class QuestionController
         $question->question = $data['question'];
         $question->payload = $data['payload'] ?? null;
         $question->max_point = $data['max_point'];
-        $question->is_active = isset($data['is_active']);
         $question->group = $data['group'] ?? null;
         $question->media = $data['media'] ?? null;
         $question->difficulty_level = $data['difficulty_level'] ?? null;
@@ -47,14 +46,6 @@ class QuestionController
         }
 
         return $data;
-    }
-
-    public function toggleStatus(Question $question)
-    {
-        $question->is_active = !$question->is_active;
-        $question->save();
-
-        return JsonResponse::success('سوال مورد نظر ' . ($question->is_active ? 'فعال' : 'غیرفعال') . ' شد.');
     }
 
     public function delete(Question $question)

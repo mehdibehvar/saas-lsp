@@ -9,7 +9,7 @@
                 <label>گزینه {{ $key }}</label>
                 <input type="text" name="payload[options][{{ $key }}]"
                        value="{{ $option['text'] ?? '' }}">
-                @if(! $question->is_active)
+                @if(! $quiz->is_active)
                     <a class="si-trash delete-option max-w-fit" href="#"></a>
                 @endif
             </div>
@@ -18,28 +18,28 @@
 @else
     <div class="col-12 option">
         <div class="input-group">
-            <label>گزینه ۱</label>
+            <label class="fa-number">گزینه 1</label>
             <input type="text" name="payload[options][1]" value="">
             <a class="si-trash delete-option max-w-fit" href="#"></a>
         </div>
     </div>
     <div class="col-12 option">
         <div class="input-group">
-            <label>گزینه ۲</label>
+            <label class="fa-number">گزینه 2</label>
             <input type="text" name="payload[options][2]" value="">
             <a class="si-trash delete-option max-w-fit" href="#"></a>
         </div>
     </div>
     <div class="col-12 option">
         <div class="input-group">
-            <label>گزینه ۳</label>
+            <label class="fa-number">گزینه 3</label>
             <input type="text" name="payload[options][3]" value="">
             <a class="si-trash delete-option max-w-fit" href="#"></a>
         </div>
     </div>
     <div class="col-12 option">
         <div class="input-group">
-            <label>گزینه ۴</label>
+            <label class="fa-number">گزینه 4</label>
             <input type="text" name="payload[options][4]" value="">
             <a class="si-trash delete-option max-w-fit" href="#"></a>
         </div>

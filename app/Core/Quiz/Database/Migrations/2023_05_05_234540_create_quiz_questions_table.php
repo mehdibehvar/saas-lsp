@@ -36,8 +36,6 @@ return new class extends Migration
 
             $table->unsignedTinyInteger('max_point')
                 ->default(1)->comment('Form 0 to 10');
-            $table->unsignedTinyInteger('is_active')
-                ->default(1);
 
             $table->softDeletes();
             $table->timestamps();

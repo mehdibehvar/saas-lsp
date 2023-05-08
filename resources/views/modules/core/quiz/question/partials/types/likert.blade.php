@@ -9,5 +9,6 @@
     </div>
 </div>
 <div class="col-lg-8 col-12">
+    {{-- TODO: add left tag, right tag--}}
     {{-- TODO: Preview max range--}}
 </div>

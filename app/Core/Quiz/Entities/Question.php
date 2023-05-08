@@ -21,7 +21,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property integer $max_point
  *
  * @property array $payload
- * @property boolean $is_active
  * @property QuestionType $type
  * @property DifficultyLevel $difficulty_level
  *
@@ -41,7 +40,6 @@ class Question extends Model
     protected $casts = [
         'type' => QuestionType::class,
         'difficulty_level' => DifficultyLevel::class,
-        'is_active' => 'boolean',
         'payload' => 'array',
     ];
 
