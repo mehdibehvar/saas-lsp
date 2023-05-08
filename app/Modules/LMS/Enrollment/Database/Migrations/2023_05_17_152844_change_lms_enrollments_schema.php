@@ -4,8 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      *
@@ -13,6 +12,10 @@ return new class extends Migration
      */
     public function up()
     {
+        Schema::table('lms_assessments', function (Blueprint $table) {
+            $table->dropForeign('lms_assessments_subscription_id_foreign');
+        });
+
         Schema::dropIfExists('lms_subscriptions');
     }
 
@@ -57,5 +60,6 @@ return new class extends Migration
             $table->dateTime('settled_at')->nullable();
             $table->dateTime('demoed_at')->nullable();
             $table->timestamps();
-        });    }
+        });
+    }
 };
