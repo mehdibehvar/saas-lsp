@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Core\Quiz\Entities;
+
+use App\Core\Quiz\Database\Factories\AnswerFactory;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+/**
+ * @property-read integer $id
+ * @property integer $user_id
+ * @property integer $quiz_id
+ * @property integer $answersheet_id
+ * @property integer $question_id
+ * @property integer $point
+ *
+ * @property array $answer
+ * @property boolean $is_correct
+ *
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ */
+class Answer extends Model
+{
+    use HasFactory, SoftDeletes;
+
+    protected $table = 'quiz_answers';
+
+    protected $guarded = ['id'];
+
+    protected $casts = [
+        'answer' => 'array',
+        'is_correct' => 'boolean',
+    ];
+
+    protected static function newFactory()
+    {
+        return AnswerFactory::new();
+    }
+}

@@ -40,7 +40,7 @@ export default {
             return {
                 actionForm: 'create',
                 showEditor: false,
-                headingIndex: 0,
+                wrapperIndex: 0,
                 fields: {
                     title: '',
                     description: null,
@@ -62,10 +62,14 @@ export default {
             let parentData = self.$parent.$data;
             parentData.isLoading = true;
             if (this.actionForm === 'edit') {
-                axios.put(`/api/v1/lms/product-item/${self.fields.id}/update`, {...this.fields}).then((res) => {
+                axios.put(`/api/v1/lms/product-item/${self.fields.id}/update`, {...this.fields}, {
+                    headers: {
+                        'Authorization': `Bearer ${parentData.authToken}`
+                    }
+                }).then((res) => {
                     let productItem = res.data.data.product_item;
                     parentData.isLoading = false;
-                    parentData.fields.headings[self.headingIndex].title = productItem.title;
+                    parentData.fields.items[self.wrapperIndex].title = productItem.title;
                     modal.hide();
                 }, res => {
                     parentData.isLoading = false;
@@ -80,9 +84,13 @@ export default {
                 })
                 return;
             }
-            axios.post(`/api/v1/lms/product/${self.$parent.$props.productId}/chapter`, {...this.fields}).then(res => {
+            axios.post(`/api/v1/lms/product/${self.$parent.$props.productId}/chapter`, {...this.fields}, {
+                headers: {
+                    'Authorization': `Bearer ${parentData.authToken}`
+                }
+            }).then(res => {
                 parentData.isLoading = false;
-                parentData.fields.headings.push(res.data.data.product_item);
+                parentData.fields.items.push(res.data.data.product_item);
                 parentData.fields.stats.headings_count++;
                 modal.hide();
             }, res => {
@@ -102,11 +110,11 @@ export default {
             await this.$nextTick();
             this.showEditor = true;
         },
-        assignEditFields(fields, headingIndex) {
+        assignEditFields(fields, wrapperIndex   ) {
             this.show();
             this.actionForm = 'edit';
             Object.assign(this.$data.fields, fields);
-            this.headingIndex = headingIndex;
+            this.wrapperIndex = wrapperIndex;
         }
     }
 }

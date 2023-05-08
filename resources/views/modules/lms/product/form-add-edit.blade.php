@@ -62,7 +62,7 @@
                                         <div class="input-group">
                                             <label>سوپر تایپ محصولات آموزشی </label>
                                             <select name="supertype" id="">
-                                                <option value="">انتخاب کنید ...</option>
+                                                <option value="">هیچکدام</option>
                                             @foreach($productSuperTypeSetting as $superType)
                                                     <option
                                                         value="{{ $superType->id }}" {{ $superType->id == $product->supertype ? 'selected' : '' }}>{{ $superType->name_fa }}</option>

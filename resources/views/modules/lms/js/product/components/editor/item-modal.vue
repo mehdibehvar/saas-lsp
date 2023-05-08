@@ -47,8 +47,7 @@ export default {
             return {
                 showEditor: false,
                 actionForm: 'create',
-                headingIndex: 0,
-                chapterIndex: 0,
+                wrapperIndex: 0,
                 itemIndex: 0,
                 fields: {
                     title: '',
@@ -62,13 +61,16 @@ export default {
             let modal = $('#item-modal');
             let parentData = self.$parent.$data;
             parentData.isLoading = true;
-            axios.put(`/api/v1/lms/product-item/${self.fields.id}/update`, {...this.fields}).then((res) => {
+            axios.put(`/api/v1/lms/product-item/${self.fields.id}/update`, {...this.fields}, {
+                headers: {
+                    'Authorization': `Bearer ${parentData.authToken}`
+                }
+            }).then((res) => {
                 let productItem = res.data.data.product_item;
                 parentData.isLoading = false;
                 parentData
                     .fields
-                    .headings[self.headingIndex]
-                    .chapters[self.chapterIndex]
+                    .items[self.wrapperIndex]
                     .items[self.itemIndex] = productItem;
                 modal.hide();
             }, res => {
@@ -96,12 +98,11 @@ export default {
             await this.$nextTick();
             this.showEditor = true;
         },
-        assignEditFields(fields, headingIndex, chapterIndex, itemIndex) {
+        assignEditFields(fields, wrapperIndex, itemIndex) {
             this.show();
             this.actionForm = 'edit';
             Object.assign(this.$data.fields, fields);
-            this.headingIndex = headingIndex;
-            this.chapterIndex = chapterIndex;
+            this.wrapperIndex = wrapperIndex;
             this.itemIndex = itemIndex;
         }
     }
