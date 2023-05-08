@@ -3,15 +3,15 @@ const $ = window.jQuery || window.$
 $(document).ready(function ($) {
 
     // $('.toPersianDigit').val().toPersianDigit();
-    $('.to-en-number').each(function (index, elm) {
+    $('.en-number').each(function (index, elm) {
         $(elm).text(toEnNumber($(elm).text()))
     });
 
-    $('.to-fa-number').each(function (index, elm) {
+    $('.fa-number').each(function (index, elm) {
         $(elm).text(toFaNumber($(elm).text()))
     });
 
-    $('.slug-normalizer').each(function (index, elm) {
+    $('.slugify, input[name=slug]').each(function (index, elm) {
         $(elm).val(slugNormalizer($(elm).val()))
     });
 
@@ -135,19 +135,19 @@ $(document).ready(function ($) {
         Utils.closeAllModals();
         modal.fadeIn(200).css('display', 'flex');
 
-        if (data.action !== undefined) {
+        if (data && data.action !== undefined) {
             modal.attr('action', data.action);
         }
-        if (data.header !== undefined) {
+        if (data && data.header !== undefined) {
             modal.find('.content-header').html(data.header);
         }
-        if (data.backurl !== undefined) {
+        if (data && data.backurl !== undefined) {
             modal.find('input[name=backurl]').val(data.backurl);
         }
-        if (data.message !== undefined) {
+        if (data && data.message !== undefined) {
             modal.find('.content').html(data.message);
         }
-        if (data.btn !== undefined) {
+        if (data && data.btn !== undefined) {
             modal.find('button').html(data.btn);
         }
     });
@@ -549,8 +549,11 @@ const toast = function (message, type = 'success', ttl = 1000, position = 'top-l
 };
 
 const slugNormalizer = function (slug) {
+    slug = toEnNumber(slug);
+
     return slug.toLowerCase()
         .replace(/ /g, '-')
+        .replace(/_/g, '-')
         .replace(/[^\w-]+/g, '');
 };
 
@@ -562,6 +565,7 @@ const toEnNumber = function (number) {
     if (str == "") {
         return "";
     }
+
     str = str.replace(/۰/g, '0');
     str = str.replace(/۱/g, '1');
     str = str.replace(/۲/g, '2');
