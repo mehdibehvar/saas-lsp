@@ -7,8 +7,10 @@
         <div class="col-12 option">
             <div class="input-group">
                 <label class="fa-number">گزینه {{ $key }}</label>
-                <input type="text" name="payload[options][{{ $key }}]"
+                <input type="text" name="payload[options][{{ $key }}][text]"
                        value="{{ $option['text'] ?? '' }}">
+                <input type="hidden" class="is-correct" name="payload[options][{{ $key }}][is_correct]" value="{{ $option['is_correct'] ?? 0 }}">
+                <a class="si-check-r max-w-fit is-correct {{ isset($option['is_correct']) && $option['is_correct'] ? 'bg-success-10' : '' }}" title="انتخاب به عنوان گزینه صحیح" href="#"></a>
                 @if(! $quiz->is_active)
                     <a class="si-trash delete-option max-w-fit" href="#"></a>
                 @endif
@@ -16,34 +18,17 @@
         </div>
     @endforeach
 @else
-    <div class="col-12 option">
-        <div class="input-group">
-            <label class="fa-number">گزینه 1</label>
-            <input type="text" name="payload[options][1]" value="">
-            <a class="si-trash delete-option max-w-fit" href="#"></a>
+    @foreach(range(1,4) as $i)
+        <div class="col-12 option ">
+            <div class="input-group">
+                <label class="fa-number">گزینه {{ $i }}</label>
+                <input type="text" name="payload[options][{{ $i }}][text]" value="">
+                <input type="hidden" class="is-correct" name="payload[options][{{ $i }}][is_correct]" value="0">
+                <a class="si-check-r max-w-fit is-correct" title="انتخاب به عنوان گزینه صحیح" href="#"></a>
+                <a class="si-trash delete-option max-w-fit" href="#"></a>
+            </div>
         </div>
-    </div>
-    <div class="col-12 option">
-        <div class="input-group">
-            <label class="fa-number">گزینه 2</label>
-            <input type="text" name="payload[options][2]" value="">
-            <a class="si-trash delete-option max-w-fit" href="#"></a>
-        </div>
-    </div>
-    <div class="col-12 option">
-        <div class="input-group">
-            <label class="fa-number">گزینه 3</label>
-            <input type="text" name="payload[options][3]" value="">
-            <a class="si-trash delete-option max-w-fit" href="#"></a>
-        </div>
-    </div>
-    <div class="col-12 option">
-        <div class="input-group">
-            <label class="fa-number">گزینه 4</label>
-            <input type="text" name="payload[options][4]" value="">
-            <a class="si-trash delete-option max-w-fit" href="#"></a>
-        </div>
-    </div>
+    @endforeach
 @endisset
 
 @if(! isset($question) || ! $question->is_active)
