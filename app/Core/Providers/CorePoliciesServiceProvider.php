@@ -14,6 +14,8 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Persona\Entities\UserQuestion;
 use App\Core\Platform\Policies\ThemePolicy;
+use App\Core\Quiz\Entities\Quiz;
+use App\Core\Quiz\Policies\QuizPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider;
 
 class CorePoliciesServiceProvider extends AuthServiceProvider
@@ -25,6 +27,7 @@ class CorePoliciesServiceProvider extends AuthServiceProvider
         Event::class => EventPolicy::class,
         NotificationMessage::class => NotificationMessagePolicy::class,
         Theme::class => ThemePolicy::class,
+        Quiz::class => QuizPolicy::class,
     ];
 
     public function boot()
