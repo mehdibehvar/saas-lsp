@@ -55,7 +55,7 @@
                                 <label>
                                     <input class="switch" type="checkbox"
                                            name="is_active" {{ isset($persona) && $persona->is_active ? 'checked="checked"' : '' }}>
-                                    وضعیت فعال / غیرفعال باشد
+                                    وضعیت فعال
                                 </label>
                             </div>
                             <div class="col-sm-4">
