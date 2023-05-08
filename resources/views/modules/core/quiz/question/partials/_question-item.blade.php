@@ -8,7 +8,7 @@
                         ( {{ $question->difficulty_level->toPersian() }} )
                     @endif
                 </span>
-                <span class="title">{{ $question->question }}</span>
+                <span class="title">{!!  $question->question !!}</span>
             </div>
         </div>
         <div class="list-col sm">{{ $question->group }}</div>

@@ -21,18 +21,18 @@ class QuestionFactory extends Factory
             'question' => $faker_fa->realText(rand(150, 350)),
             'media' => $this->faker->imageUrl(),
             'answer_description' => $faker_fa->realText(rand(50, 200)),
-            'max_point' => rand(1,10),
-            'is_active' => rand(0,1),
-            'type' => $type = $this->faker->randomElement(QuestionType::cases())->value,
+            'max_point' => rand(1, 10),
+            'is_active' => rand(0, 1),
+            'type' => $this->faker->randomElement(QuestionType::cases())->value,
             'difficulty_level' => $this->faker->randomElement(DifficultyLevel::cases())->value,
-            'payload' => $type == QuestionType::MultiChoice->value ? [
+            'payload' => [
                 'options' => [
                     1 => ['text' => $faker_fa->realText(rand(25, 45))],
                     2 => ['text' => $faker_fa->realText(rand(25, 45))],
                     3 => ['text' => $faker_fa->realText(rand(25, 45))],
                     4 => ['text' => $faker_fa->realText(rand(25, 45))],
                 ]
-            ] : null,
+            ],
         ];
     }
 }

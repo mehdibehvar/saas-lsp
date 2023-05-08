@@ -32,6 +32,13 @@
 @endsection
 
 @section('footer')
+    @include('Script::magic-suggest')
+    @include('Script::ckeditor')
+    <style>
+        .ck-editor__editable {
+            min-height: 150px;
+        }
+    </style>
     <script>
         $(document).on('click', '.add-option', function (e) {
             e.preventDefault();

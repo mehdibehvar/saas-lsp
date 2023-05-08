@@ -26,7 +26,7 @@ class QuestionController
         $question->quiz_id = $quiz->id;
         $question->type = $data['type'];
         $question->question = $data['question'];
-        $question->payload = $data['payload'];
+        $question->payload = $data['payload'] ?? null;
         $question->max_point = $data['max_point'];
         $question->is_active = isset($data['is_active']);
         $question->group = $data['group'] ?? null;

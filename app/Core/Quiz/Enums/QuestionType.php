@@ -13,9 +13,9 @@ enum QuestionType: string
     public static function items(QuizType $quizType): array
     {
         return match ($quizType) {
-            QuizType::Hybrid, QuizType::MultiChoice => self::cases(),
+            QuizType::Hybrid => self::cases(),
             QuizType::Descriptive => [self::Descriptive, self::File, self::Descriptive],
-//            QuizType::MultiChoice => [self::MultiChoice, self::Likert],
+            QuizType::MultiChoice => [self::MultiChoice, self::Likert],
         };
     }
 

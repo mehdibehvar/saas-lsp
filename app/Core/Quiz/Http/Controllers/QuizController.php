@@ -42,6 +42,7 @@ class QuizController
             );
         $questions = Question::query()
             ->where('quiz_id', '=', $quiz->id)
+            ->latest()
             ->get();
 
         return WebResponse::view(

@@ -1,5 +1,5 @@
 <div class="col-12">
-    <textarea name="question" placeholder="متن سوال">{!! $question->question ?? '' !!}</textarea>
+    <textarea name="question" class="editor" placeholder="متن سوال">{!! $question->question ?? '' !!}</textarea>
 </div>
 
 @isset($question->payload['options'])
