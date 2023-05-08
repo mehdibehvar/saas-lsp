@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Exception;
 use Illuminate\Http\Request;
@@ -104,7 +104,7 @@ class ProductItemController extends Controller
         }
 
         $productItem->remove();
-        Subscription::updateMainItemsCount($productItem->product);
+        Enrollment::updateMainItemsCount($productItem->product);
 
         return JsonResponse::success('جلسه حذف شد',[
             'stats'=> (new ProductEditorController())->getAllItems($productItem->product)['stats']

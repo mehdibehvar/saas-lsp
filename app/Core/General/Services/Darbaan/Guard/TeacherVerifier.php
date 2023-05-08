@@ -3,12 +3,12 @@
 namespace App\Core\General\Services\Darbaan\Guard;
 
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\ProductItem;
 
 class TeacherVerifier extends Verifier
 {
-    public function verify(User $user, ProductItem $item, Subscription $subscription): bool
+    public function verify(User $user, ProductItem $item, Enrollment $subscription): bool
     {
         if ($item->product->teacher_id === $user->id) {
             return true;

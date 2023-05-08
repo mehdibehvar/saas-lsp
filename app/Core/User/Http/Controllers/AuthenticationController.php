@@ -156,6 +156,10 @@ class AuthenticationController extends Controller
             Auth::logout();
         }
 
+        if (isset($_COOKIE['token'])) {
+            setcookie('token', '', time() - 3600, '/');
+        }
+
         return JsonResponse::success('');
     }
 

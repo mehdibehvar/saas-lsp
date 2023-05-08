@@ -22,17 +22,17 @@
                     </select>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-2 col-6 d-none d-lg-flex filter-content">
-                    <select name="type" id="" class="select-js-subscription-header">
-                        @foreach($enrollmentTypes as $key => $type)
-                            <option value="{{ $key }}">{{ $type }}</option>
-                        @endforeach
-                    </select>
+{{--                    <select name="type" id="" class="select-js-subscription-header">--}}
+{{--                        @foreach($enrollmentTypes as $key => $type)--}}
+{{--                            <option value="{{ $key }}">{{ $type }}</option>--}}
+{{--                        @endforeach--}}
+{{--                    </select>--}}
                 </div>
                 <div class="col-xl-3 col-lg-12 col-sm-6 ltr d-none d-lg-flex filter-content">
-                    <a href="" data-jsc="modal#modal-chapter-enrollment" class="btn-circle sm si-plus-square"></a>
-                    <a href="" data-jsc="modal#modal-active-gift" class="btn-circle sm si-emotion-sad"></a>
-                    <a href="" data-jsc="modal#modal-free-enrollment" class="btn-circle sm si-plus-square"></a>
+{{--                    <a href="" data-jsc="modal#modal-chapter-enrollment" class="btn-circle sm si-plus-square"></a>--}}
+{{--                    <a href="" data-jsc="modal#modal-active-gift" class="btn-circle sm si-emotion-sad"></a>--}}
                     <a href="" data-jsc="modal#modal-certification" class="btn-circle sm si-verified"></a>
+                    <a href="" data-jsc="modal#modal-free-enrollment" class="btn-circle sm si-plus-square"></a>
                     <a href="" data-jsc="modal#modal-active-gift" class="btn-circle sm si-user-plus"></a>
                     <button class="btn-circle sm si-filter-2 filter-btn d-inline-flex d-none"></button>
                 </div>

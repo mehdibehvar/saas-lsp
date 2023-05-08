@@ -13,7 +13,8 @@ Route::prefix('lms/product')->name('lms.product.')->group(function () {
         return view('modules.lms.product.product-payment-plans');
     })->name('payment.plans');
     Route::get('{product:id}/catalogue-and-banner', [ProductController::class, 'uploadCatalogueAndBannerForm'])->name('catalogue-and-banner.form');
-    Route::put('{product:id}/catalogue-and-banner', [ProductController::class, 'uploadCatalogueAndBanner'])->name('catalogue-and-banner.upload');
+    Route::put('{product:id}/catalogue', [ProductController::class, 'uploadCatalogue'])->name('catalogue.upload');
+    Route::put('{product:id}/banner', [ProductController::class, 'uploadBanner'])->name('banner.upload');
 });
 
 
