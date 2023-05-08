@@ -12,6 +12,7 @@ use App\Modules\LMS\Enrollment\Entities\Certification;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\SubscriptionType;
+use App\Modules\LMS\Enrollment\Events\EnrollmentRegistered;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
 use App\Modules\LMS\Enrollment\Validators\AddCertificationValidator;
 use App\Modules\LMS\Enrollment\Validators\EnrollChapterFreelyValidator;
@@ -144,16 +145,17 @@ class EnrollmentController extends Controller
         $subscription->description = "ثبت نام توسط " . UserService::user()->display_name . "<br>" . $enrollFreelyValidator->get('description');
         $subscription->save();
 
-//        $cartController = new CartController();
-//        $cartController->createOrUpdate($request);
-
-//        event(new AddedItemToCart(''));
+        event(new EnrollmentRegistered(
+            Enrollment::find($subscription->id),
+            $request->ip()
+        ));
 
         return JsonResponse::success('با موفقیت انجام شد');
     }
 
     public function gift(Request $request)
     {
+
         $enrollGiftsValidator = EnrollGiftsValidator::validateOrFail($request->all());
         $targetProduct = Product::find($enrollGiftsValidator->get('target_product_id'));
 
@@ -167,8 +169,15 @@ class EnrollmentController extends Controller
 
             $gift = Enrollment::gift($targetProduct, $enrollment->user, $enrollment);
             $gift->save();
+
+            event(new EnrollmentRegistered(
+                Enrollment::find($gift->id),
+                $request->ip()
+            ));
+
             $giftedCount++;
         }
+
 
         return JsonResponse::success(sprintf("دوره %s به %s نفر اهدا شد", $targetProduct->title, Lang::toPersian($giftedCount)));
     }
