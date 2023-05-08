@@ -8,7 +8,6 @@ use App\Core\Quiz\Enums\QuestionType;
 
 class QuestionValidator extends EntityValidator
 {
-    // TODO: trans attr
     public function rules(): array
     {
         return [
