@@ -100,7 +100,7 @@ class CareerPathController extends Controller
                 'name_en' => $saveCareerPathValidator->get('name_en'),
                 'slug' => $saveCareerPathValidator->get('slug'),
                 'days_to_complete' => $saveCareerPathValidator->get('days_to_complete'),
-                'created_by' => UserService::userId(),
+                'created_by' =>  $request->user()->id,
             ]);
         } catch (\Exception $exception) {
             return JsonResponse::badRequest($exception->getMessage());

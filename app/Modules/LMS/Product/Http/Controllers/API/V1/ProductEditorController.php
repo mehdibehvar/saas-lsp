@@ -90,7 +90,7 @@ class ProductEditorController extends Controller
             $productItem = new ProductItem([
                 'type' => ProductItemType::from($addItemValidator->get('type')),
                 'title' => $addItemValidator->get('title'),
-                'creator_id' => UserService::userId(),
+                'creator_id' => $request->user()->id,
                 'parent_id' => intval($chapter->id),
                 'published_at' => null,
                 'scheduled_for' => null,
@@ -101,7 +101,7 @@ class ProductEditorController extends Controller
             $productItem = new ProductItem([
                 'type' => ProductItemType::from($addItemValidator->get('type')),
                 'title' => $addItemValidator->get('title'),
-                'creator_id' => UserService::userId(),
+                'creator_id' =>  $request->user()->id,
                 'published_at' => null,
                 'scheduled_for' => null,
                 'is_demo' => false,
@@ -173,7 +173,7 @@ class ProductEditorController extends Controller
                 'type' => $type,
                 'title' => $addChapterValidator->get('title'),
                 'order' => $orderValue,
-                'creator_id' => UserService::userId(),
+                'creator_id' =>  $request->user()->id,
                 'description' => $addChapterValidator->get('description'),
                 'is_demo' => false,
                 'published_at' => null,
@@ -247,7 +247,7 @@ class ProductEditorController extends Controller
             'type' => $type,
             'title' => $addAssessmentValidator->get('title'),
             'order' => $orderValue,
-            'creator_id' => UserService::userId(),
+            'creator_id' =>  $request->user()->id,
             'description' => $addAssessmentValidator->get('description'),
             'is_wrapper' => 1,
         ];
