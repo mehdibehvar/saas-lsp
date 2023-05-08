@@ -51,9 +51,10 @@
             ++id;
             html.find('input').attr('name', 'payload[options][' + id + ']');
             html.find('input').val('');
-            html.find('label').html('گزینه ' + id);
+            html.find('label').html('گزینه ' + id).trigger('change');
 
             lastOption.after(html)
+            html.find('label').trigger('change');
         });
 
         $(document).on('click', '.delete-option', function (e) {
@@ -76,6 +77,12 @@
             });
 
             $(this).parent().parent().remove();
+        });
+
+        $(document).on('click', '.add-answer', function (e) {
+            e.preventDefault();
+            $(this).parent().addClass('d-none')
+            $(this).parent().parent().find('.answer.d-none').removeClass('d-none');
         });
     </script>
 @endsection

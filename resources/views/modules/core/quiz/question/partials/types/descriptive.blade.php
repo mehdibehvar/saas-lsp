@@ -16,9 +16,14 @@
     </div>
 </div>
 
-<div class="col-lg-4 col-12">
-    {{-- TODO: افزودن پاسخ صحیح این سوال--}}
-    {{--پاسخ صحیح این سوال را وارد نمایید--}}
-    {{--rich--}}
-    {{--این پاسخ بعدا به کاربران نمایش داده می شود.--}}
+<div class="col-lg-4 col-12 d-flex">
+    <a href="#" class="add-answer me-auto text-primary fw-600 fs-14">
+        <i class="si-plus-r"></i>
+        <span>افزودن پاسخ صحیح این سوال</span>
+    </a>
+</div>
+
+<div class="col-12 d-none answer">
+    <textarea name="answer_description" class="editor" placeholder="پاسخ صحیح این سوال را وارد نمایید">{!! $question->question ?? '' !!}</textarea>
+    <p class="text-warning fs-14">این پاسخ بعدا به کاربران نمایش داده می شود.</p>
 </div>

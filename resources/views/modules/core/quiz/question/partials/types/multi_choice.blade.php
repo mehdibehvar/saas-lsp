@@ -6,7 +6,7 @@
     @foreach($question->payload['options'] as $key => $option)
         <div class="col-12 option">
             <div class="input-group">
-                <label>گزینه {{ $key }}</label>
+                <label class="fa-number">گزینه {{ $key }}</label>
                 <input type="text" name="payload[options][{{ $key }}]"
                        value="{{ $option['text'] ?? '' }}">
                 @if(! $quiz->is_active)

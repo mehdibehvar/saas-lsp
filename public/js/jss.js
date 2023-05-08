@@ -4,11 +4,19 @@ $(document).ready(function ($) {
 
     // $('.toPersianDigit').val().toPersianDigit();
     $('.en-number').each(function (index, elm) {
-        $(elm).text(toEnNumber($(elm).text()))
+        $(elm).text(toEnNumber($(elm).text()));
     });
 
     $('.fa-number').each(function (index, elm) {
         $(elm).text(toFaNumber($(elm).text()))
+    });
+
+    $(document).on('change', '.en-number', function (e) {
+        $(this).text(toEnNumber($(this).text()));
+    });
+
+    $(document).on('change', '.fa-number', function (e) {
+        $(this).text(toFaNumber($(this).text()));
     });
 
     $('.slugify, input[name=slug]').each(function (index, elm) {
@@ -602,7 +610,6 @@ const toFaNumber = function (number) {
 
     return str;
 }
-
 
 const Utils = {
     handleAjaxForm: function (formTag) {

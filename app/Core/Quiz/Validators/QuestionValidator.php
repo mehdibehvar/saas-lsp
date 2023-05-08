@@ -18,6 +18,7 @@ class QuestionValidator extends EntityValidator
             'max_point' => 'required|numeric|min:0|max:10',
             'group' => 'nullable|string|max:128',
             'media' => 'nullable|string|max:256',
+            'answer_description' => 'nullable|string',
             'difficulty_level' => 'nullable|in:' . implode(',', array_column(DifficultyLevel::cases(), 'value')),
         ];
     }

@@ -14,8 +14,8 @@ class QuestionController
     {
         $validator = QuestionValidator::validateOrFail($request->all());
         $data = $validator->only([
+            'max_point', 'group', 'answer_description',
             'type', 'question', 'payload',
-            'max_point', 'group',
             'media', 'difficulty_level',
         ]);
 
@@ -31,6 +31,7 @@ class QuestionController
         $question->group = $data['group'] ?? null;
         $question->media = $data['media'] ?? null;
         $question->difficulty_level = $data['difficulty_level'] ?? null;
+        $question->answer_description = $data['answer_description'] ?? null;
         $question->save();
 
         return JsonResponse::success('سوال با موفقیت ذخیره شد.');

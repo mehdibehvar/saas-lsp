@@ -1,6 +1,6 @@
 <form
     action="{{ isset($question) ? route('core.quiz.question.update', ['question' => $question->id, 'quiz' => $quiz->id]) : route('core.quiz.question.store', $quiz->id) }}"
-    method="post" class="card" data-jsc="ajax-form" data-after-success="refresh">
+    method="post" class="{{ isset($isModal) ? 'card' : '' }}" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <input type="hidden" name="backurl"
            value="{{ route('core.quiz.manager', ['et' => $quiz->entity_type, 'ei' => $quiz->entity_id]) }}">
@@ -14,7 +14,7 @@
         </div>
     @endisset
 
-    <div class="content">
+    <div class="{{ isset($isModal) ? 'content' : '' }}">
         <div class="row">
             @if(! $quiz->is_wrapper)
                 <div class="col-lg-3 col-sm-6">
