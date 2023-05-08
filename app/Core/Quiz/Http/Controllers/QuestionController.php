@@ -19,34 +19,19 @@ class QuestionController
             'media', 'difficulty_level',
         ]);
 
-        if (isset($data['payload']['options'])) {
-            $data['payload']['options'] = $this->parseOptions($data['payload']['options']);
-        }
-
         $question->quiz_id = $quiz->id;
         $question->type = $data['type'];
         $question->question = $data['question'];
-        $question->payload = $data['payload'] ?? null;
         $question->max_point = $data['max_point'];
         $question->group = $data['group'] ?? null;
         $question->media = $data['media'] ?? null;
         $question->difficulty_level = $data['difficulty_level'] ?? null;
         $question->answer_description = $data['answer_description'] ?? null;
+        // [OptionsShape(['key' => ['text' => "string"], '1' => ['text' => "option text"]])]
+        $question->payload = $data['payload'] ?? null;
         $question->save();
 
         return JsonResponse::success('سوال با موفقیت ذخیره شد.');
-    }
-
-    // [OptionsShape(['key' => ['text' => "string"], '1' => ['text' => "option text"]])]
-    private function parseOptions(array $options): array
-    {
-        $data = [];
-
-        foreach ($options as $key => $option) {
-            $data[$key]['text'] = $option;
-        }
-
-        return $data;
     }
 
     public function delete(Question $question)
