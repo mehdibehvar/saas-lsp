@@ -10,7 +10,7 @@
                 <input type="text" name="payload[options][{{ $key }}]"
                        value="{{ $option['text'] ?? '' }}">
                 @if(! $question->is_active)
-                    <a class="si-trash delete-option" href="#"></a>
+                    <a class="si-trash delete-option max-w-fit" href="#"></a>
                 @endif
             </div>
         </div>

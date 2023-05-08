@@ -36,7 +36,7 @@
         $(document).on('click', '.add-option', function (e) {
             e.preventDefault();
 
-            let lastOption = $('form .option:last'),
+            let lastOption = $(this).closest('form').find('.option:last'),
                 html = lastOption.clone(),
                 name = lastOption.find('input').attr('name'),
                 id = name.replace('payload[options][', '').replace(']', '');
