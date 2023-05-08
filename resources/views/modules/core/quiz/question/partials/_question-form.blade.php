@@ -42,7 +42,7 @@
         </div>
     </div>
 
-    <div class="{{ isset($isModal) ? 'footer' : '' }}">
+    <div class="{{ isset($isModal) ? 'footer' : 'mt-4' }}">
         <div class="col-12">
             <div class="row d-flex align-items-center">
                 <div class="col-sm-8"></div>

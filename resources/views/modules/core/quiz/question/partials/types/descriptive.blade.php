@@ -24,6 +24,6 @@
 </div>
 
 <div class="col-12 d-none answer">
-    <textarea name="answer_description" class="editor" placeholder="پاسخ صحیح این سوال را وارد نمایید">{!! $question->question ?? '' !!}</textarea>
+    <textarea name="answer_description" class="editor" placeholder="پاسخ صحیح این سوال را وارد نمایید">{!! $question->answer_description ?? '' !!}</textarea>
     <p class="text-warning fs-14">این پاسخ بعدا به کاربران نمایش داده می شود.</p>
 </div>
