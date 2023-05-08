@@ -23,12 +23,10 @@ class ProductEditorController extends Controller
 {
     public function rich(Request $request, Product $product)
     {
-        $allItems = $this->getAllItems($product);
+        $allItems['items'] = $this->getAllItemsAsFlat($product);
         $assessment = $this->getAssessment($product);
-
         $allItems['items_type'] = ProductItemType::casesWithName();
-        $allItems['items_type_in_persian'] = ProductItemType::englishNameAndPersianValueExceptHeadingAndChapter();
-        $allItems['must_be_listed_item_types'] = [
+        $allItems['items_type_in_persian'] = [
             ProductItemType::Video->toPersian() => ProductItemType::Video->value,
             ProductItemType::Podcast->toPersian() => ProductItemType::Podcast->value,
             ProductItemType::Text->toPersian() => ProductItemType::Text->value,
@@ -428,30 +426,50 @@ class ProductEditorController extends Controller
             'videos_count' => 0,
         ];
 
-        // if(!empty($headings)){
-            foreach ($productItems as $item) {
-                if ($item->type == ProductItemType::Heading) {
-                    $nextHeading = next($headings);
-                    $item['chapters'] = $this->getChaptersOfHeading($product, $item, $nextHeading, $stats);
-                    $items['headings'][] = $item;
+        foreach ($productItems as $item) {
+            if ($item->type == ProductItemType::Heading) {
+                $nextHeading = next($headings);
+                $item['chapters'] = $this->getChaptersOfHeading($product, $item, $nextHeading, $stats);
+                $items['headings'][] = $item;
 
-                    $stats['chapters_count'] += count($item['chapters']);
-                }
+                $stats['chapters_count'] += count($item['chapters']);
             }
-        // }else{
-        //     $items['headings'][0] = ['chapters' => []];
-        //     foreach ($productItems as $item) {
-        //         if ($item->type == ProductItemType::Chapter) {
-        //             $items['headings'][0]['chapters'][] = $item;
-
-        //             $stats['chapters_count'] += count($items['headings'][0]['chapters']);
-        //         }
-        //     }
-        // }
+        }
 
         $items['stats'] = $stats;
 
         return $items;
+    }
+
+    public function getAllItemsAsFlat(Product $product): array
+    {
+        return $product
+            ->items()
+            ->with('attachments')
+            ->whereIn('type', [
+                ProductItemType::Chapter,
+                ProductItemType::Heading,
+                ProductItemType::Contest,
+                ProductItemType::Assessment])
+            ->orderBy('order')
+            ->get()
+            ->each(function ($item) {
+                if (in_array($item->type, [ProductItemType::Chapter, ProductItemType::Contest, ProductItemType::Assessment])) {
+
+                    $item->items = $item->items()->with('attachments')->orderBy('order')->get()->each(function ($item) {
+                        $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : verta($item->scheduled_for?->format('Y-m-d H:i:s'))->format('Y-m-d H:i:s');
+                        $attachments = $item->attachments;
+                        $attachmentsCount = [];
+                        foreach ($attachments as $attachment) {
+                            isset($attachmentsCount[$attachment->type->value]) ?
+                                $attachmentsCount[$attachment->type->name] += 1 :
+                                $attachmentsCount[$attachment->type->name] = 1;
+                        }
+                        $item->attachments_count = $attachmentsCount;
+
+                    })->toArray();
+                }
+            })->toArray();
     }
 
     private function getChaptersOfHeading(Product $product, ProductItem $item, $nextHeading, &$stats): array

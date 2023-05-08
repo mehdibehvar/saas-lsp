@@ -5,16 +5,20 @@
     <section class="md drawer-lg drawer-section no-header min-h-fit sticky-top">
         <div class="content padding-x">
             <div class="list">
-                <template v-for="heading in fields.headings">
-                    <a href="#">
+                <template v-for="item in fields.items">
+                    <template v-if="fields.items_type['Heading'] == item.type">
+                        <a href="#">
                         <span class="truncate">
-{{ heading.title }}</span>
-                    </a>
-                    <a v-for="chapter in heading.chapters">
-                        <i class="icon si-chart-bar-r"></i>
-                        <span class="truncate">
-{{ chapter.title }}</span>
-                    </a>
+{{ item.title }}</span>
+                        </a>
+                    </template>
+                    <template v-else>
+                        <a href="#">
+                            <i class="icon si-chart-bar-r"></i>
+                            <span class="truncate">
+{{ item.title }}</span>
+                        </a>
+                    </template>
                 </template>
             </div>
         </div>
@@ -68,105 +72,121 @@
             </div>
         </div>
         <div class="content">
-            <draggable :list="fields.headings" item-key="id" filter=".ignore" handle=".handle" tag="div"
-                       :component-data="{ as: 'transition-group' }" group="headings" @sort="sort($event,'headings')">
-                <template #item="{element:heading,index:headingIndex}">
+            <draggable :list="fields.items" item-key="id" filter=".ignore" handle=".handle" tag="div"
+                       :component-data="{ as: 'transition-group' }" group="wrapperItems"
+                       @sort="sort($event,'headings')">
+                <template #item="{element:wrapperItem,index:wrapperIndex}">
                     <div>
-                        <div class="d-flex m-3 align-items-center">
-                            <i class="icon sm si-arrows-move-2-r handle"></i>
-                            <input @change="toggle(item)" v-model="item.is_published" type="checkbox"
-                                   class="switch ms-2 ms-sm-4 me-sm-2">
-                            <span class="title lg font-weight-bold">{{ heading.title }}</span>
-                            <a @click="edit('heading',heading,headingIndex)"
-                               class="row-icon btn-circle sm si-edit-3 me-auto"></a>
-                            <a @click="remove('heading',heading,headingIndex)"
-                               class="row-icon btn-circle sm si-trash-2"></a>
-                        </div>
-                        <draggable :list="heading.chapters" item-key="id" filter=".ignore" handle=".handle" tag="div"
-                                   @sort="sort($event,'chapters',headingIndex)"
-                                   :component-data="{ as: 'transition-group' }" group="chapters">
-                            <template #item="{element:chapter,index:chapterIndex}">
-                                <div @click="currentChapterIndex = chapter.id" class="list-row cu-pointer"
-                                     :class="{'active' : currentChapterIndex === chapter.id}">
-                                    <div class="content overflow-x-scroll">
-                                        <i class="icon sm si-arrows-move-2-r handle"></i>
-                                        <input @change="toggle(chapter)" v-model="chapter.is_published" type="checkbox"
-                                               class="switch ms-2 ms-sm-4 me-sm-2">
-                                        <span class="title lg">{{ chapter.title }}</span>
-                                        <a @click="edit('chapter',chapter,headingIndex,chapterIndex)"
-                                           class="row-icon btn-circle sm si-edit-3 me-auto"></a>
-                                        <a @click="remove('chapter',chapter,headingIndex,chapterIndex)"
-                                           class="row-icon btn-circle sm si-trash-2"></a>
-                                    </div>
-                                    <div class="footer" :class="{'active' : currentChapterIndex === chapter.id}">
-                                        <div class="card-inline padding-0 table-responsive overflow-x-scroll">
-                                            <table class="flex-align-item-center gap-0 item-padding">
-                                                <draggable @sort="sort($event,'items',headingIndex,chapterIndex)"
-                                                           :list="chapter.items"
-                                                           item-key="id" filter=".ignore"
-                                                           handle=".handle"
-                                                           tag="tbody"
-                                                           group="items">
-                                                    <template #item="{element:item,index:itemIndex}">
-                                                        <tr>
-                                                            <td class="hover-action">
-                                                                <i class="handle icon si-arrows-move-2-r text-secondary-70"></i>
-                                                                <input @change="toggle(item)"
-                                                                       v-model="item.is_published"
-                                                                       type="checkbox" class="switch mx-sm-4 mx-3">
-                                                                <template v-if="item.published_at !== null">
-                                                                    <i class="icon sm si-clock ms-sm-4 text-primary
+                        <template v-if="wrapperItem.type == fields.items_type['Heading']">
+                            <div class="d-flex m-3 align-items-center">
+                                <i class="icon sm si-arrows-move-2-r handle"></i>
+                                <input @change="toggle(wrapperItem)" v-model="wrapperItem.is_published" type="checkbox"
+                                       class="switch ms-2 ms-sm-4 me-sm-2">
+                                <span class="title lg font-weight-bold">{{ wrapperItem.title }}</span>
+                                <a @click="edit('wrapperItem',wrapperItem,wrapperIndex)"
+                                   class="row-icon btn-circle sm si-edit-3 me-auto"></a>
+                                <a @click="remove('wrapperItem',wrapperItem,wrapperIndex)"
+                                   class="row-icon btn-circle sm si-trash-2"></a>
+                            </div>
+                        </template>
+                        <template v-else>
+                            <div @click="currentChapterIndex = wrapperItem.id" class="list-row cu-pointer"
+                                 :class="{'active' : currentChapterIndex === wrapperItem.id}">
+                                <div class="content overflow-x-scroll">
+                                    <i class="icon sm si-arrows-move-2-r handle"></i>
+                                    <input @change="toggle(wrapperItem)" v-model="wrapperItem.is_published"
+                                           type="checkbox"
+                                           class="switch ms-2 ms-sm-4 me-sm-2">
+                                    <span class="title lg">{{ wrapperItem.title }}</span>
+                                    <a @click="edit('chapter',wrapperItem,wrapperIndex)"
+                                       class="row-icon btn-circle sm si-edit-3 me-auto"></a>
+                                    <a @click="remove('chapter',wrapperItem,wrapperIndex)"
+                                       class="row-icon btn-circle sm si-trash-2"></a>
+                                </div>
+                                <div class="footer" :class="{'active' : currentChapterIndex === wrapperItem.id}">
+                                    <div class="card-inline padding-0 table-responsive overflow-x-scroll">
+                                        <table class="flex-align-item-center gap-0 item-padding">
+                                            <draggable @sort="sort($event,'items',wrapperIndex)"
+                                                       :list="wrapperItem.items"
+                                                       item-key="id" filter=".ignore"
+                                                       handle=".handle"
+                                                       tag="tbody"
+                                                       group="items">
+                                                <template #item="{element:item,index:itemIndex}">
+                                                    <tr>
+                                                        <td class="hover-action">
+                                                            <i class="handle icon si-arrows-move-2-r text-secondary-70"></i>
+                                                            <input @change="toggle(item)"
+                                                                   v-model="item.is_published"
+                                                                   type="checkbox" class="switch mx-sm-4 mx-3">
+                                                            <template v-if="item.published_at !== null">
+                                                                <i class="icon sm si-clock ms-sm-4 text-primary
                                                      text-secondary-70 cu-not-allowed"
-                                                                       :title="'منتشر شده در '+item.published_at"></i>
-                                                                </template>
-                                                                <template v-else>
-                                                                    <date-picker
-                                                                        v-model="item.scheduled_for"
-                                                                        format="YYYY-MM-DD HH:mm:00"
-                                                                        display-format="jYYYY-jMM-jDD HH:mm"
-                                                                        :custom-input="'.custom-input'+item.id"
-                                                                        @change="scheduledItem(item)"
-                                                                        type="datetime"
-                                                                    />
-                                                                    <i class="icon sm si-clock ms-sm-4 text-primary"
-                                                                       :class="['custom-input'+item.id]"></i>
-                                                                </template>
-                                                                <i class="icon sm si-play me-4 ms-2 text-secondary-70"></i>
-                                                                <span class="fw-600">{{ item.title }}</span>
-                                                                <a @click="showModalAttachment(item)"
-                                                                   class="btn sm ms-3 ha-show me-auto">
-                                                                    <i class="si-export-r"></i>
-                                                                    <span class="d-none d-lg-inline-flex">آپلود</span>
-                                                                </a>
-                                                                <a @click="edit('item',item,headingIndex,chapterIndex,itemIndex)"
-                                                                   class="ha-show btn-circle xs si-edit-3 text-warning"></a>
-                                                                <a @click="remove('item',item,headingIndex,chapterIndex,itemIndex)"
-                                                                   class="ha-show btn-circle xs si-trash-2 text-danger"></a>
-                                                                <span class="badge-success sm ha-d-none me-2 me-lg-0">
-                                            25 <i class="si-play-circle"></i>
+                                                                   :title="'منتشر شده در '+item.published_at"></i>
+                                                            </template>
+                                                            <template v-else>
+                                                                <date-picker
+                                                                    v-model="item.scheduled_for"
+                                                                    format="YYYY-MM-DD HH:mm:00"
+                                                                    display-format="jYYYY-jMM-jDD HH:mm"
+                                                                    :custom-input="'.custom-input'+item.id"
+                                                                    @change="scheduledItem(item)"
+                                                                    type="datetime"
+                                                                />
+                                                                <i class="icon sm si-clock ms-sm-4 text-primary"
+                                                                   :class="['custom-input'+item.id]"></i>
+                                                            </template>
+                                                            <i class="icon sm si-play me-4 ms-2 text-secondary-70"></i>
+                                                            <span class="fw-600">{{ item.title }}</span>
+                                                            <a @click="showModalAttachment(item)"
+                                                               class="btn sm ms-3 ha-show me-auto">
+                                                                <i class="si-export-r"></i>
+                                                                <span class="d-none d-lg-inline-flex">آپلود</span>
+                                                            </a>
+                                                            <a @click="edit('item',item,wrapperIndex,itemIndex)"
+                                                               class="ha-show btn-circle xs si-edit-3 text-warning"></a>
+                                                            <a @click="remove('item',item,wrapperIndex,itemIndex)"
+                                                               class="ha-show btn-circle xs si-trash-2 text-danger"></a>
+                                                            <template
+                                                                v-if="item.attachments_count !==undefined && Object.keys(item.attachments_count).length>0">
+
+                                                               <span
+                                                                   v-if="item.attachments_count.MAIN_VIDEO !==undefined"
+                                                                   class="badge-success sm ha-d-none me-2 me-lg-0 mx-1">
+                                            {{ item.attachments_count.MAIN_VIDEO }} <i class="si-play-circle"></i>
                                         </span>
-                                                            </td>
-                                                        </tr>
-                                                    </template>
-                                                </draggable>
-                                            </table>
-                                            <div class="item-save-form input-group m-4 mt-0">
-                                                <select v-model="item.type" name="type" class="max-w-fit">
-                                                    <option value="" disabled selected>نوع جلسه را انتخاب کنید</option>
-                                                    <template v-for="(value,type,index) in fields.items_type">
-                                                        <option :value="value">افزودن {{ type }}</option>
-                                                    </template>
-                                                </select>
-                                                <input type="text" v-model="item.title"
-                                                       placeholder="یک عنوان گویا بین ۱۰ تا ۱۰۰ حرف برای جلسه بنویسید...">
-                                                <button class="si-plus-r"
-                                                        @click="storeItem(chapter.id,headingIndex,chapterIndex)"></button>
-                                            </div>
+                                                                <span v-if="item.attachments_count.VOICE !==undefined" class="badge-success sm ha-d-none me-2 me-lg-0 mx-1">
+                                            {{ item.attachments_count.VOICE }} <i class="si-fast-forward"></i>
+                                        </span>
+                                                                <span v-if="item.attachments_count.ATTACHMENT !==undefined" class="badge-success sm ha-d-none me-2 me-lg-0 mx-1">
+                                            {{ item.attachments_count.ATTACHMENT }} <i class="si-file"></i>
+                                        </span>
+                                                                <span v-if="item.attachments_count.ANSWER !==undefined" class="badge-success sm ha-d-none me-2 me-lg-0">
+                                            {{ item.attachments_count.ANSWER }} <i class="si-book-open"></i>
+                                        </span>
+                                                            </template>
+                                                        </td>
+                                                    </tr>
+                                                </template>
+                                            </draggable>
+                                        </table>
+                                        <div class="item-save-form input-group m-4 mt-0">
+                                            <select v-model="item.type" name="type" class="max-w-fit">
+                                                <option value="" disabled selected>نوع جلسه را انتخاب کنید</option>
+                                                <template
+                                                    v-for="(value,type,index) in fields.items_type_in_persian">
+                                                    <option :value="value">افزودن {{ type }}</option>
+                                                </template>
+                                            </select>
+                                            <input type="text" v-model="item.title"
+                                                   placeholder="یک عنوان گویا بین ۱۰ تا ۱۰۰ حرف برای جلسه بنویسید...">
+                                            <button class="si-plus-r"
+                                                    @click="storeItem(wrapperItem.id,wrapperIndex)"></button>
                                         </div>
                                     </div>
                                 </div>
-                            </template>
-                        </draggable>
+                            </div>
+                        </template>
                     </div>
                 </template>
             </draggable>
@@ -259,6 +279,7 @@ export default {
     },
     data() {
         return {
+            authToken: '',
             isLoading: false,
             currentChapterIndex: null,
             importedChapters: {
@@ -270,7 +291,7 @@ export default {
                 type: '',
             },
             fields: {
-                headings: [],
+                items: [],
                 stats: {
                     headings_count: 0,
                     chapters_count: 0,
@@ -281,6 +302,7 @@ export default {
                     videos_count: 0
                 },
                 items_type: [],
+                must_be_listed_item_types: [],
                 upload_types: [],
                 assessment_types: [],
                 assessment: {
@@ -293,7 +315,12 @@ export default {
         let self = this;
         let productId = this.$props.productId;
         self.isLoading = true;
-        axios.get(`/api/v1/lms/product/${productId}/rich`).then(res => {
+        self.authToken = this.$cookies.get('token');
+        axios.get(`/api/v1/lms/product/${productId}/rich`, {
+            headers: {
+                'Authorization': `Bearer ${self.authToken}`
+            }
+        }).then(res => {
             self.isLoading = false;
             self.fields = res.data.data;
         }, res => {
@@ -310,11 +337,11 @@ export default {
             this.$refs['attachment-modal'].forceRender();
             this.$refs['attachment-modal'].assignEditFields(item);
         },
-        edit(refName, item, headingIndex, chapterIndex = null, itemIndex = null) {
+        edit(refName, item, wrapperIndex, itemIndex = null) {
             this.$refs[refName + '-modal'].forceRender();
-            this.$refs[refName + '-modal'].assignEditFields(item, headingIndex, chapterIndex, itemIndex);
+            this.$refs[refName + '-modal'].assignEditFields(item, wrapperIndex, itemIndex);
         },
-        remove(type, item, headingIndex = null, chapterIndex = null, itemIndex = null) {
+        remove(type, item, wrapperIndex = null, itemIndex = null) {
             let self = this;
             this.$confirm.require({
                 message: 'آیا می خواهید حذف کنید ؟',
@@ -325,19 +352,20 @@ export default {
                     axios.delete(`/api/v1/lms/product-item/${item.id}/delete`, {
                         data: {
                             "confirmation_text": "imsure"
+                        },
+                        headers: {
+                            'Authorization': `Bearer ${self.authToken}`
                         }
                     }).then(res => {
                         self.isLoading = false;
                         switch (type) {
-                            case 'heading':
-                                self.fields.headings.splice(headingIndex, 1);
+                            case 'wrapperItem':
+                                self.fields.items.splice(wrapperIndex, 1);
                                 self.fields.stats.headings_count--;
                                 break;
-                            case  'chapter':
-                                self.fields.headings[headingIndex].chapters.splice(chapterIndex, 1);
-                                break;
                             case 'item':
-                                self.fields.headings[headingIndex].chapters[chapterIndex].items.splice(itemIndex, 1);
+                                console.log(wrapperIndex, itemIndex);
+                                self.fields.items[wrapperIndex].items.splice(itemIndex, 1);
                                 self.fields.stats = res.data.data.stats;
                                 break;
                         }
@@ -350,22 +378,27 @@ export default {
         },
         toggle(item) {
             let self = this;
-            axios.put(`/api/v1/lms/product-item/${item.id}/toggle`).then(res => {
+            axios.put(`/api/v1/lms/product-item/${item.id}/toggle`, {}, {
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
+            }).then(res => {
+                this.toast.success(res.data.message);
             }, res => {
                 item.is_published = !item.is_published;
                 this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             })
         },
         sort(evt, type, headingIndex = null, chapterIndex = null) {
+            let self = this;
             let items = [];
-            this.fields.headings.forEach(heading => {
-                items.push(heading.id);
-                heading.chapters.forEach(chapter => {
-                    items.push(chapter.id);
-                    chapter.items.forEach(item => {
+            this.fields.items.forEach(wrapperItem => {
+                items.push(wrapperItem.id);
+                if (wrapperItem.items !== undefined) {
+                    wrapperItem.items.forEach(item => {
                         items.push(item.id);
-                    })
-                });
+                    });
+                }
             });
             /*if (type === 'headings') {
                 let ids = this.fields.headings.map(item => item.id);
@@ -388,6 +421,10 @@ export default {
             }*/
             axios.put(`/api/v1/lms/product/${this.$props.productId}/sort`, {
                 items: items,
+            }, {
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
             })
                 .then(res => {
                     console.log(res.data);
@@ -395,16 +432,20 @@ export default {
                     this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                 });
         },
-        storeItem(chapterId, headingIndex, chapterIndex) {
+        storeItem(wrapperItemId, wrapperIndex) {
             let self = this;
             self.isLoading = true;
             axios.post(`/api/v1/lms/product/${self.$props.productId}/item`, {
-                chapter_id: chapterId,
+                chapter_id: wrapperItemId,
                 title: self.item.title,
                 type: self.item.type,
+            }, {
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
             }).then(res => {
                 self.isLoading = false;
-                let currentChapter = self.fields.headings[headingIndex].chapters[chapterIndex];
+                let currentChapter = self.fields.items[wrapperIndex];
                 if (currentChapter.items === undefined) {
                     currentChapter.items = [];
                 }
@@ -429,6 +470,10 @@ export default {
             self.isLoading = true;
             axios.put(`/api/v1/lms/product-item/${item.id}/schedule`, {
                 schedule_date: item.scheduled_for
+            }, {
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
             }).then(res => {
                 self.isLoading = false;
                 this.toast.success(res.data.message);
@@ -440,7 +485,11 @@ export default {
         searchChapters(event) {
             let self = this;
             let query = event.query;
-            axios.get(`/api/v1/lms/product/${this.$props.productId}/search-chapters?s=${query}`).then(res => {
+            axios.get(`/api/v1/lms/product/${this.$props.productId}/search-chapters?s=${query}`, {
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
+            }).then(res => {
                 self.importedChapters.chapters = res.data.data;
             }, res => {
                 this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
@@ -452,13 +501,13 @@ export default {
             self.isLoading = true;
             axios.post(`/api/v1/lms/product/${this.$props.productId}/import-chapter`, {
                 chapter_ids: ids,
+            }, {
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
             }).then(res => {
                 self.isLoading = false;
-                let heading = self.fields.headings.at(-1);
-                if (heading.chapters === undefined) {
-                    heading.chapters = [];
-                }
-                heading.chapters = [...heading.chapters, ...res.data.data.new_chapters];
+                self.fields.items = [...self.fields.items, ...res.data.data.new_chapters];
                 self.importedChapters.selected = [];
                 self.importedChapters.chapters = [];
             }, res => {
