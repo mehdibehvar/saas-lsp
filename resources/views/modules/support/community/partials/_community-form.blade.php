@@ -50,7 +50,7 @@
     <div class="col-sm-8 col-12">
         <label>
             <input class="switch" type="checkbox" name="is_active" {{ isset($community) && $community->is_active ? 'checked' : '' }}>
-            وضعیت فعال / غیرفعال باشد
+            وضعیت فعال
         </label>
     </div>
     <div class="col-12 col-sm-4 me-auto d-flex">
