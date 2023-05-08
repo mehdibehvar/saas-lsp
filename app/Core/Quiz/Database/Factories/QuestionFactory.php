@@ -22,10 +22,17 @@ class QuestionFactory extends Factory
             'media' => $this->faker->imageUrl(),
             'answer_description' => $faker_fa->realText(rand(50, 200)),
             'max_point' => rand(1,10),
-            'payload' => null,
             'is_active' => rand(0,1),
-            'type' => $this->faker->randomElement(QuestionType::cases())->value,
+            'type' => $type = $this->faker->randomElement(QuestionType::cases())->value,
             'difficulty_level' => $this->faker->randomElement(DifficultyLevel::cases())->value,
+            'payload' => $type == QuestionType::MultiChoice->value ? [
+                'options' => [
+                    1 => ['text' => $faker_fa->realText(rand(25, 45))],
+                    2 => ['text' => $faker_fa->realText(rand(25, 45))],
+                    3 => ['text' => $faker_fa->realText(rand(25, 45))],
+                    4 => ['text' => $faker_fa->realText(rand(25, 45))],
+                ]
+            ] : null,
         ];
     }
 }
