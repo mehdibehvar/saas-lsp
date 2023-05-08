@@ -8,7 +8,7 @@
     <input type="hidden" name="is_wrapper" value="{{ $quiz->is_wrapper }}">
 
     <div class="row mt-2 mb-3 align-items-center">
-        <div class="col-sm-6">
+        <div class="col-lg-3 col-sm-6">
             <div class="input-group">
                 <label style="min-width: auto">نوع</label>
                 <select name="type" id="type">
@@ -21,10 +21,10 @@
             </div>
         </div>
 
-        <div class="col-sm-6">
+        <div class="col-lg-3 col-sm-6">
             <div class="input-group">
                 <label style="min-width: auto">سختی آزمون</label>
-                <select name="difficulty_level" id="difficulty_level" {{ $quiz->is_wrapper ? 'disabled' : '' }}>
+                <select name="difficulty_level" id="difficulty_level">
                     <option value="">انتخاب کنید ...</option>
                     @foreach(\App\Core\Quiz\Enums\DifficultyLevel::cases() as $case)
                         <option value="{{ $case->value }}"
@@ -34,17 +34,17 @@
             </div>
         </div>
 
-        <div class="col-sm-6">
+        <div class="col-lg-3 col-sm-6">
             <div class="input-group">
                 <label>حداکثر نمره</label>
-                <input type="number" {{ $quiz->is_wrapper ? 'disabled' : '' }} name="max_point" value="{{ $quiz->max_point ?? '' }}">
+                <input type="number" name="max_point" value="{{ $quiz->max_point ?? '' }}">
             </div>
         </div>
 
-        <div class="col-sm-6">
+        <div class="col-lg-3 col-sm-6">
             <div class="input-group">
-                <label>حداکثر مدت پاسخگویی (دقیقه)</label>
-                <input type="number" name="max_duration" {{ $quiz->is_wrapper ? 'disabled' : '' }}
+                <label>فرصت (دقیقه)</label>
+                <input type="number" name="max_duration"
                        value="{{ $quiz->max_duration ?? '' }}">
             </div>
         </div>

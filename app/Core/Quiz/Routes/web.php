@@ -21,12 +21,16 @@ Route::prefix('core/quiz')
 Route::prefix('core/quiz/question')
     ->name('core.quiz.question.')
     ->group(function () {
-        Route::get('add', [QuestionController::class, 'createOrUpdate'])
+        Route::post('{quiz}/add', [QuestionController::class, 'createOrUpdate'])
             ->can('create', Question::class)
             ->name('store');
 
+        Route::post('{question}/update', [QuestionController::class, 'createOrUpdate'])
+            ->can('update', 'question')
+            ->name('update');
+
         Route::post('{question}/toggle/status', [QuestionController::class, 'toggleStatus'])
-            ->can('toggleStatus', 'question')
+            ->can('update', 'question')
             ->name('toggleStatus');
 
         Route::post('{question}/delete', [QuestionController::class, 'delete'])

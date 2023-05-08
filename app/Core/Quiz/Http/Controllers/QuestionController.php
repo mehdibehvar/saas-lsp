@@ -22,7 +22,7 @@ class QuestionController
         $question->is_active = ! $question->is_active;
         $question->save();
 
-        return JsonResponse::success('ذخیره شد.');
+        return JsonResponse::success('سوال مورد نظر '.($question->is_active ? 'فعال' : 'غیرفعال').' شد.');
     }
 
     public function delete(Question $question)

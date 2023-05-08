@@ -17,10 +17,13 @@
                 </div>
             </div>
             <div class="row padding-x pt-lg-3 justify-content-center">
-                <div class="col-xl-11 col-12">
-                    @relativeInclude('partials._quiz-form')
-                </div>
-                <div class="col-xl-11 col-12 mt-5">
+                @if(! $quiz->is_wrapper)
+                    <div class="col-xl-11 col-12">
+                        @relativeInclude('partials._quiz-form')
+                    </div>
+                @endif
+
+                <div class="col-xl-11 col-12 {{ $quiz->is_wrapper ? 'mt-3' : 'mt-5' }}">
                     @relativeInclude('question.list')
                 </div>
             </div>

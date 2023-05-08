@@ -5,11 +5,9 @@
             <span>افزودن سوال</span>
             <i class="si-plus-r"></i>
             <div class="menu rtl">
-                <a href="#" data-jsc="modal#multi_choice">چند گزینه ای</a>
-                <a href="#" data-jsc="modal#descriptive">تشریحی</a>
-                <a href="#" data-jsc="modal#file">فایل</a>
-                <a href="#" data-jsc="modal#likert">لیکرت</a>
-                <a href="#" data-jsc="modal#repository">ریپازیتوری</a>
+                @foreach(\App\Core\Quiz\Enums\QuestionType::items($quiz->type) as $type)
+                    <a href="#" data-jsc="modal#{{ $type->value }}">{{ $type->toPersian() }}</a>
+                @endforeach
             </div>
         </div>
     </div>
@@ -23,9 +21,7 @@
 
 @section('modals')
     @include('Component::action-modal')
-    @relativeInclude('types.descriptive')
-    @relativeInclude('types.file')
-    @relativeInclude('types.multi_choice')
-    @relativeInclude('types.repository')
-    @relativeInclude('types.likert')
+    @foreach(\App\Core\Quiz\Enums\QuestionType::items($quiz->type) as $type)
+        @relativeInclude('partials._question-form', ['question' => null, 'type' => $type->value])
+    @endforeach
 @endsection

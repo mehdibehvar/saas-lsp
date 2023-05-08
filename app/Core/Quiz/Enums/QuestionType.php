@@ -10,6 +10,15 @@ enum QuestionType: string
     case Repository = 'repository';
     case File = 'file';
 
+    public static function items(QuizType $quizType): array
+    {
+        return match ($quizType) {
+            QuizType::Hybrid => self::cases(),
+            QuizType::Descriptive => [self::Descriptive, self::File, self::Descriptive],
+            QuizType::MultiChoice => [self::MultiChoice, self::Likert],
+        };
+    }
+
     public function toPersian()
     {
         return match ($this) {

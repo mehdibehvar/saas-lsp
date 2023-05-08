@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
+use App\Core\Quiz\Enums\QuizType;
 use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -32,7 +33,11 @@ class QuizController
             ->where('entity_id', '=', $request->get('ei'))
             ->firstOrCreate(
                 ['entity_type' => $entityType, 'entity_id' => $entityId],
-                ['is_wrapper' => (!$entityId ? 1 : 0), 'created_by' => UserService::userId()]
+                [
+                    'is_wrapper' => (!$entityId ? 1 : 0),
+                    'created_by' => UserService::userId(),
+                    'type' => QuizType::fitEntityType($entityType)
+                ]
             );
         $questions = Question::query()
             ->where('quiz_id', '=', $quiz->id)
