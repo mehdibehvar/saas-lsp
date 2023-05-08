@@ -8,6 +8,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Enums\QuizType;
+use App\Core\Quiz\Validators\QuizValidator;
 use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -51,12 +52,16 @@ class QuizController
 
     public function createOrUpdate(Request $request, Quiz $quiz)
     {
-        $data = $request->only(['type', 'difficulty_level', 'max_point', 'max_duration', 'is_active']);
+        $validator = QuizValidator::validateOrFail($request->all());
+        $data = $validator->only([
+            'type', 'difficulty_level', 'max_point',
+            'max_duration', 'is_active',
+        ]);
 
         $quiz->type = $data['type'];
         $quiz->difficulty_level = $data['difficulty_level'] ?? null;
         $quiz->max_point = $data['max_point'] ?? null;
-        $quiz->max_duration = $data['max_duration'] ?? null;
+        $quiz->max_duration = isset($data['max_duration']) ? $data['max_duration'] * 60 : null;
         $quiz->is_active = isset($data['is_active']);
         $quiz->save();
 
