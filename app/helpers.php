@@ -105,7 +105,7 @@ if (!function_exists('upload_file')) {
         $response = curl_exec($curl);
 
         curl_close($curl);
-        dd($response);
+
         if ($response == false) {
             throw new RuntimeException('Could not upload the file');
         }
