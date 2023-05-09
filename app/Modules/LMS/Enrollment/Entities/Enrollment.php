@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Enrollment\Entities;
 
+use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
@@ -12,13 +13,14 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Modules\LMS\Enrollment\Enums\SubscriptionType;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
 use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationException;
 
 /**
  * @property-read int id
  * @property-read string hash
+ * @property-read EnrollmentType type
  * @property-read int user_id
  * @property-read string entity_type
  * @property-read int entity_id
@@ -62,7 +64,8 @@ class Enrollment extends Model
 
     protected $casts = [
         'is_active' => 'boolean',
-        'payload' => 'array'
+        'payload' => 'array',
+        'type' => EnrollmentType::class,
     ];
 
     /**
@@ -70,9 +73,9 @@ class Enrollment extends Model
      */
     private const GIFT_SUBSCRIPTION_PERIOD = 1;
 
-    public static function direct(Product $product, User $user, int $payAmount = 0, $forceFree = false): Enrollment
+    public static function direct(Product|ProductItem $entity, User $user, EnrollmentType $enrollmentType, int $payAmount = 0, $forceFree = false): Enrollment
     {
-        if (self::haveAlreadyEnrolled($product, $user)) {
+        if (self::haveAlreadyEnrolled($entity, $user)) {
             throw SubscriptionApplicationException::alreadyEnrolled();
         }
 
@@ -81,10 +84,11 @@ class Enrollment extends Model
         }*/
 
         $enrollment = new self();
+        $enrollment->type = $enrollmentType;
         $enrollment->pay_amount = $payAmount;
         $enrollment->user()->associate($user);
-        $enrollment->entity_type = Product::class;
-        $enrollment->entity_id = $product->id;
+        $enrollment->entity_type = get_class($entity) . '::class';
+        $enrollment->entity_id = $entity->id;
         $enrollment->access_percent = 100;
         $enrollment->is_active = true;
         $enrollment->hash = EnrollmentHashGenerator::generate();
@@ -114,16 +118,16 @@ class Enrollment extends Model
         return $enrollment;
     }
 
-    public static function haveAlreadyEnrolled(Product $product, User $user): bool
+    public static function haveAlreadyEnrolled(Product|ProductItem $entity, User $user): bool
     {
-        return Enrollment::notRefunded()->forProduct($product)->forUser($user)->exists();
+        return Enrollment::notRefunded()->forEntity($entity)->forUser($user)->exists();
     }
 
-    public static function exists(int $userId, int $productId): bool
+    public static function exists(int $userId, int $entityId, $entityType = Product::class): bool
     {
         return self::where(['user_id' => $userId])->where([
-            'entity_type' => Product::class,
-            'entity_id' => $productId
+            'entity_type' => $entityType,
+            'entity_id' => $entityId
         ])->whereNull('refunded_at')->count();
     }
 
@@ -350,12 +354,12 @@ class Enrollment extends Model
     /*Relations*/
     public function scopeNonDemo($query)
     {
-        return $query->where('type', '!=', SubscriptionType::Demo);
+        return $query->where('type', '!=', EnrollmentType::Demo);
     }
 
     public function scopeDemo($query)
     {
-        return $query->where('type', '=', SubscriptionType::Demo);
+        return $query->where('type', '=', EnrollmentType::Demo);
     }
 
     public function scopeForUser($query, User $user)
@@ -363,9 +367,9 @@ class Enrollment extends Model
         return $query->where('user_id', $user->getKey());
     }
 
-    public function scopeForProduct($query, Product $product)
+    public function scopeForEntity($query, Product|ProductItem $entity)
     {
-        return $query->where('entity_id', $product->getKey())->where('entity_type', Product::class);
+        return $query->where('entity_id', $entity->getKey())->where('entity_type', (get_class($entity) . '::class'));
     }
 
     public function scopeNotRefunded($query)
@@ -396,6 +400,12 @@ class Enrollment extends Model
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class, 'entity_id', 'id');
+    }
+
+    public function entity(): BelongsTo
+    {
+        $entity = $this->type == EnrollmentType::Product ? Product::class : ProductItem::class;
+        return $this->belongsTo($entity, 'entity_id', 'id');
     }
 
     public function user(): BelongsTo
