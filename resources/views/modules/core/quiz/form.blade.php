@@ -57,6 +57,16 @@
             html.find('label').trigger('change');
         });
 
+        $(document).on('click', '.is-correct', function (e) {
+            e.preventDefault();
+
+            let _this = $(this),
+                value = _this.hasClass('bg-success-10') ? 0 : 1;
+
+            _this.toggleClass('bg-success-10');
+            _this.parent().find('input.is-correct').val(value);
+        });
+
         $(document).on('click', '.delete-option', function (e) {
             e.preventDefault();
 
