@@ -31,6 +31,7 @@ class ProductEditorController extends Controller
             ProductItemType::Podcast->toPersian() => ProductItemType::Podcast->value,
             ProductItemType::Text->toPersian() => ProductItemType::Text->value,
             ProductItemType::Kata->toPersian() => ProductItemType::Kata->value,
+            ProductItemType::Quiz->toPersian() => ProductItemType::Quiz->value,
         ];
         $allItems['assessment'] = $assessment;
         $allItems['upload_types'] = AttachmentType::caseWithPersianName();
@@ -110,7 +111,7 @@ class ProductEditorController extends Controller
         }
 
         $product->items()->save($productItem);
-        Enrollment::updateMainItemsCount($product);
+//        Enrollment::updateMainItemsCount($product);
 
         return JsonResponse::successfullyCreated('با موفقیت اضافه شد', [
             'title' => $productItem->title,
