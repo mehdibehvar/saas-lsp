@@ -13,7 +13,7 @@
             <div class="separator"></div>
             <div class="list-col">
                 <span class="subtitle">{{ $enrollment->pay_amount_in_persian }} تومان</span>
-                <small class="title">{{ $enrollment->product->title }}</small>
+                <small class="title">{{ $enrollment->entity->title }}</small>
             </div>
             <div class="list-col">
                 <small class="subtitle">seo:google</small>

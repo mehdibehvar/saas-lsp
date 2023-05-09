@@ -129,6 +129,16 @@ class Product extends Model
         return $products->get();
     }
 
+    public static function getOnSaleProductAndChapters()
+    {
+        $products = self::getOnSaleProducts();
+        foreach ($products as $product) {
+            $products->push($product->items()->whereIn('type', [ProductItemType::Chapter, ProductItemType::Video, ProductItemType::Podcast, ProductItemType::Webinar])->get());
+        }
+
+        return $products;
+    }
+
     public static function getUpcomingWebinar($hours = 48)
     {
         return Product::where('type', ProductType::OnlineWebinar)->where('is_on_sale', 1)
