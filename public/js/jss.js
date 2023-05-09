@@ -19,8 +19,8 @@ $(document).ready(function ($) {
         $(this).text(toFaNumber($(this).text()));
     });
 
-    $('.slugify, input[name=slug]').each(function (index, elm) {
-        $(elm).val(slugNormalizer($(elm).val()))
+    $(document).on('change', '.slugify, input[name=slug]', function (e) {
+        $(this).val(slugNormalizer($(this).val()))
     });
 
     // Special event - for close model or dropdown.
