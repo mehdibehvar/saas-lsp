@@ -6,7 +6,7 @@ namespace App\Modules\LMS\Product\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
-use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationException;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
 use Illuminate\Http\Request;
@@ -24,7 +24,7 @@ class ChapterController extends Controller
             $currentItem = !is_null($productItemId) ? $items->first() : ProductItem::find($productItemId);
 
             if ($currentItem->parent_id != $chapter->id) {
-                throw SubscriptionApplicationException::userDoesNotHaveAccessToProduct();
+                throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
             }
 
             if (!$currentItem) {

@@ -2,8 +2,10 @@
 
 namespace App\Modules\LMS\Enrollment\Entities;
 
+use App\Modules\LMS\Enrollment\Database\Factories\EnrollmentFactory;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
 use App\Core\General\Utilities\Lang;
@@ -15,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
-use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationException;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 
 /**
  * @property-read int id
@@ -46,6 +48,8 @@ use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationExcept
  */
 class Enrollment extends Model
 {
+    use HasFactory;
+
     public $table = 'lms_enrollments';
 
     protected $guarded = [];
@@ -73,14 +77,19 @@ class Enrollment extends Model
      */
     private const GIFT_SUBSCRIPTION_PERIOD = 1;
 
+    protected static function newFactory()
+    {
+        return EnrollmentFactory::new();
+    }
+
     public static function direct(Product|ProductItem $entity, User $user, EnrollmentType $enrollmentType, int $payAmount = 0, $forceFree = false): Enrollment
     {
         if (self::haveAlreadyEnrolled($entity, $user)) {
-            throw SubscriptionApplicationException::alreadyEnrolled();
+            throw EnrollmentApplicationException::alreadyEnrolled();
         }
 
         /*if ($product->isNotFree() && !$forceFree) {
-            throw SubscriptionApplicationException::productIsNotFree();
+            throw EnrollmentApplicationException::productIsNotFree();
         }*/
 
         $enrollment = new self();
@@ -100,7 +109,7 @@ class Enrollment extends Model
     public static function gift(Product $product, User $user, Enrollment $giftedBy): Enrollment
     {
         if (self::haveAlreadyEnrolled($product, $user)) {
-            throw SubscriptionApplicationException::alreadyEnrolled();
+            throw EnrollmentApplicationException::alreadyEnrolled();
         }
 
         $enrollment = new self;
@@ -177,20 +186,24 @@ class Enrollment extends Model
 
     public function deactivate($description): self
     {
-        $this->inactivation_description = $description;
+        $payload = $this->payload ?? [];
+        $payload['inactivation_description'] = $description;
+        $this->payload = $payload;
         $this->is_active = false;
         return $this;
     }
 
     private function isGifted(): bool
     {
-        return !is_null($this->gifted_because_of);
+        return isset($this->payload['gifted_because_of']) ?? false;
     }
 
     public function activate(): self
     {
+        $payload = $this->payload ?? [];
         $this->is_active = true;
-        $this->inactivation_description = null;
+        $payload['inactivation_description'] = '';
+        $this->payload = $payload;
         return $this;
     }
 
@@ -199,7 +212,7 @@ class Enrollment extends Model
         $this->refunded_at = $date;
         $description = "انصرافی " . $this->isGifted() ? '(هدیه)' : '';
         $this->deactivate($description);
-        $this->causes('enrollment.refunded', $this);
+//        $this->causes('enrollment.refunded', $this);
         return $this;
     }
 
@@ -351,16 +364,22 @@ class Enrollment extends Model
         return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
     }
 
-    /*Relations*/
-    public function scopeNonDemo($query)
+    public function getSupportExpirationDateInPersianAttribute(): string
     {
-        return $query->where('type', '!=', EnrollmentType::Demo);
+        return is_null($this->attributes['support_expiration_date']) ? '' : DateTime::toJalaliWithPersianNumber($this->attributes['support_expiration_date']);
     }
 
-    public function scopeDemo($query)
+    public function getExpirationDateInPersianAttribute(): string
     {
-        return $query->where('type', '=', EnrollmentType::Demo);
+        return is_null($this->attributes['expiration_date']) ? '' : DateTime::toJalaliWithPersianNumber($this->attributes['expiration_date']);
     }
+
+    public function getInactivationDescriptionAttribute(): string
+    {
+        return $this->payload['inactivation_description'] ?? '';
+    }
+
+    /*Relations*/
 
     public function scopeForUser($query, User $user)
     {
