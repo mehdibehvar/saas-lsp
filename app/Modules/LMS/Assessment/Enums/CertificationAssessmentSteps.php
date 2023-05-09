@@ -58,6 +58,7 @@ enum CertificationAssessmentSteps: int
             $items[] = [
                 'id' => $case->value,
                 'label' => $case->name,
+                'persian_label' => $case->toPersian(),
             ];
         }
 
