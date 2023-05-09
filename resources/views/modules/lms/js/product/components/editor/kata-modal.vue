@@ -13,7 +13,7 @@
                 </div>
                 <div class="input-group">
                     <label>آیتم های آزمون</label>
-                    <MultiSelect v-model="fields.certification_items" :options="assessment_types" optionLabel="label"
+                    <MultiSelect v-model="fields.certification_items" :options="assessment_types" optionLabel="persian_label"
                                  optionValue="id" class="w-full md:w-20rem"/>
                 </div>
                 <div class="editor-box">
@@ -71,7 +71,7 @@ export default {
             parentData.isLoading = true;
             axios.post(`/api/v1/lms/product/${self.$parent.$props.productId}/assessment`, {...this.fields}, {
                 headers: {
-                    'Authorization': `Bearer ${self.authToken}`
+                    'Authorization': `Bearer ${parentData.authToken}`
                 }
             }).then(res => {
                 parentData.isLoading = false;
