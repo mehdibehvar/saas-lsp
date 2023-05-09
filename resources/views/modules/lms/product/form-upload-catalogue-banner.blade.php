@@ -12,7 +12,7 @@
                     </div>
                 </div>
             </div>
-            <div class="line-separator p-5">
+            <div class="line-separator p-5 pt-0">
                 آپلود کاتالوگ
             </div>
             <form class="content padding ajax-form" method="post"
@@ -38,7 +38,7 @@
                                     </div>
                                 </div>
 
-                                <div class="col-md-6">
+                                <div class="col-md-3">
                                     <label class="btn sm w-100 position-relative">
                                         <i class="si-image-download"></i>
                                         کاتالوگ (سایز استاندارد لطفا)
@@ -49,15 +49,20 @@
                                 {{--                                <div class="col-12">--}}
                                 {{--                                    <textarea name="description" rows="3" placeholder="توضیحات"></textarea>--}}
                                 {{--                                </div>--}}
-                            </div>
+                                <div class="col-md-2">
+                                    <button type="submit" class="btn-primary px-5 w-100 sm">آپلود کاتالوگ
+                                    </button>
+                                </div>
 
-                            <div class="col-12 mt-4">
-                                <button type="submit" class="btn-primary px-5 w-100 w-sm-fit">آپلود کاتالوگ</button>
-
-                                @if(!is_null($product->catalogue_url))
-                                    <a class="btn-success" target="_blank"
-                                       href="{{ $product->catalogue_url }}">دانلود</a>
-                                @endif
+                                <div class="col-md-1">
+                                    @if(!is_null($product->catalogue_url))
+                                        <a class="btn-success w-100 sm" target="_blank"
+                                           href="{{ $product->catalogue_url }}">دانلود</a>
+                                    @else
+                                        <button type="button" class="btn btn-secondary w-100 sm" disabled>دانلود
+                                        </button>
+                                    @endif
+                                </div>
                             </div>
 
                         </div>
@@ -92,14 +97,27 @@
                                     </div>
                                 </div>
 
-                                <div class="col-md-6">
+                                <div class="col-md-3">
                                     <label class="btn sm w-100 position-relative">
                                         <i class="si-image-download"></i>
                                         بنر (سایز استاندارد لطفا)
                                         <input type="file" name="file" id="banner_file" class="d-none">
                                     </label>
                                 </div>
+                                <div class="col-md-2">
+                                    <button type="submit" class="btn-primary px-5 w-100 sm">آپلود بنر
+                                    </button>
+                                </div>
 
+                                <div class="col-md-1">
+                                    @if(!is_null($product->banner_url))
+                                        <a class="btn-success w-100 sm" target="_blank"
+                                           href="{{ $product->banner_url }}">دانلود</a>
+                                    @else
+                                        <button type="button" class="btn btn-secondary w-100 sm" disabled>دانلود
+                                        </button>
+                                    @endif
+                                </div>
                                 <div id="benner-container">
                                     <img class="mt-3 radius-3" height="100"
                                          src="{{ $product->banner_url }}" alt="">
@@ -108,14 +126,6 @@
                                 {{--                                <div class="col-12">--}}
                                 {{--                                    <textarea name="description" rows="3" placeholder="توضیحات"></textarea>--}}
                                 {{--                                </div>--}}
-                            </div>
-
-                            <div class="col-12 mt-4">
-                                <button type="submit" class="btn-primary px-5 w-100 w-sm-fit">آپلود بنر</button>
-
-                                @if(!is_null($product->banner_url))
-                                    <a class="btn-success" target="_blank" href="{{ $product->banner_url }}">دانلود</a>
-                                @endif
                             </div>
 
                         </div>
