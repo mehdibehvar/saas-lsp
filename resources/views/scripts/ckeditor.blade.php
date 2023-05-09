@@ -5,14 +5,22 @@
     }
 </style>
 <script>
+    const uploaderApiKey = '{{ generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()) }}';
     document.querySelectorAll('.editor').forEach(function (elm) {
         ClassicEditor
-            .create(elm)
+            .create(elm, {
+                extraPlugins: [CKEditorUploadAdapterPlugin/*, lineutils, clipboard, widgetselection, widget, html5video*/],
+                image: {
+                    upload: {
+                        types: ['jpeg', 'png', 'jpg', 'gif', 'webp', 'svg']
+                    }
+                }
+            })
             .then(editor => {
                 window.editor = editor;
             })
             .catch(error => {
-                console.error( error.stack );
+                console.error(error.stack);
             });
     });
 </script>

@@ -506,6 +506,80 @@ class FileUploader {
     }
 }
 
+class CKEditorUploadAdapter {
+    constructor(loader) {
+        // The file loader instance to use during the upload.
+        this.loader = loader;
+        this.uploader = new FileUploader();
+    }
+
+    // Starts the upload process.
+    upload() {
+        return this.loader.file
+            .then(file => new Promise((resolve, reject) => {
+                const loader = this.loader;
+                let formData = new FormData();
+                formData.append('file', file);
+                formData.append('api_key', uploaderApiKey)
+                $.ajax({
+                    url: UPLOAD_URL,
+                    headers: {},
+                    type: 'POST',
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    crossDomain: true,
+                    beforeSend: function (xhr) {
+                        xhr.withCredentials = true
+                    },
+                    success: function () {
+
+                    },
+                    error: function () {
+                        console.log('error')
+                    },
+                    xhr: function () {
+                        const xhr = new window.XMLHttpRequest()
+                        xhr.addEventListener('load', () => {
+                            const response = JSON.parse(xhr.response);
+                            if (!response || response.error) {
+                                return reject(response && response.error ? response.error.message : 'آپلود انجام نشد!');
+                            }
+                            resolve({
+                                default: response.data.data.url
+                            });
+                        });
+
+                        if (xhr.upload) {
+                            xhr.upload.addEventListener('progress', evt => {
+                                if (evt.lengthComputable) {
+                                    loader.uploadTotal = evt.total;
+                                    loader.uploaded = evt.loaded;
+                                }
+                            });
+                        }
+
+                        return xhr
+                    }
+                })
+            }));
+    }
+
+    // Aborts the upload process.
+    abort() {
+        if (this.xhr) {
+            this.xhr.abort();
+        }
+    }
+}
+
+function CKEditorUploadAdapterPlugin(editor) {
+    editor.plugins.get('FileRepository').createUploadAdapter = (loader) => {
+        // Configure the URL to the upload script in your back-end here!
+        return new CKEditorUploadAdapter(loader);
+    };
+}
+
 const setCookie = (name, value, expire, path) => {
     document.cookie = name + "=" + value + ";expires=" + (new Date(expire).toUTCString()) + ";path=" + path;
 };
