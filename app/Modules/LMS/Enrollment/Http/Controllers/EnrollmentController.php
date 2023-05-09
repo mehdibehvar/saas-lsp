@@ -11,7 +11,7 @@ use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Certification;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\LMS\Enrollment\Enums\SubscriptionType;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Events\EnrollmentRegistered;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
 use App\Modules\LMS\Enrollment\Validators\AddCertificationValidator;
@@ -47,14 +47,11 @@ class EnrollmentController extends Controller
         })->values()->toArray();
 
         $onSaleProducts = Product::getOnSaleProducts();
-        $enrollmentTypes = SubscriptionType::persianList();
+        $onSaleProductsAndChapter = Product::getOnSaleProductAndChapters();
+        $enrollmentTypes = EnrollmentType::persianList();
         $users = User::all();
-        $chapters = [];
-        foreach ($onSaleProducts as $product) {
-            $chapters[$product->id] = $product->chapters;
-        }
 
-        return WebResponse::view('modules.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes', 'users', 'chapters'));
+        return WebResponse::view('modules.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes', 'users', 'onSaleProductsAndChapter'));
     }
 
     public function updateActivation(Request $request, Enrollment $subscription)
@@ -106,42 +103,13 @@ class EnrollmentController extends Controller
         return WebResponse::view('app.profile.my-enrollments.mine', compact('enrollments', 'chapterEnrollments', 'groupedChapters', 'user'));
     }
 
-    public function subscribeFreely(Request $request, Product $product)
-    {
-        $user = UserService::user();
-        try {
-            $enrollment = Enrollment::free($product, $user);
-            $enrollment->save();
-        } catch (BusinessException $exception) {
-
-        }
-
-        return WebResponse::view('front.payment.subscribe', compact('product', 'enrollment'));
-    }
-
-    public function demoEnrollment(Request $request)
-    {
-        $product = Product::notDraft()->find($request->get('product_id'));
-        $user = UserService::user();
-
-        try {
-            $enrollment = Enrollment::demo($product, $user);
-            $enrollment->save();
-        } catch (BusinessException $exception) {
-
-        }
-
-        return WebResponse::view('front.payment.subscribe', compact('product', 'enrollment'));
-    }
-
     public function enrollFreely(Request $request)
     {
         $enrollFreelyValidator = EnrollFreelyValidator::validateOrFail($request->all());
 
-        $product = Product::find($enrollFreelyValidator->get('product_id')[0]);
         $user = User::find($enrollFreelyValidator->get('user_id')[0]);
 
-        $subscription = Enrollment::direct($product, $user, $enrollFreelyValidator->get('pay_amount'));
+        $subscription = Enrollment::direct($enrollFreelyValidator->getEntity(), $user, $enrollFreelyValidator->enrollmentType, $enrollFreelyValidator->get('pay_amount'));
         $subscription->description = "ثبت نام توسط " . UserService::user()->display_name . "<br>" . $enrollFreelyValidator->get('description');
         $subscription->save();
 
@@ -182,12 +150,8 @@ class EnrollmentController extends Controller
         return JsonResponse::success(sprintf("دوره %s به %s نفر اهدا شد", $targetProduct->title, Lang::toPersian($giftedCount)));
     }
 
-    public function enrollChapterFreely(Request $request)
+    public function enrollChapterFreely($userId, $chapterIds)
     {
-        $enrollChapterFreelyValidator = EnrollChapterFreelyValidator::validateOrFail($request->all());
-        $chapterIds = $enrollChapterFreelyValidator->get('chapter_ids');
-        $userId = $enrollChapterFreelyValidator->get('user_id')[0];
-
         $enrolledChapterCount = 0;
         foreach ($chapterIds as $chapterId) {
             $chapter = ProductItem::find($chapterId);

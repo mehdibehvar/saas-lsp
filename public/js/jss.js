@@ -19,6 +19,10 @@ $(document).ready(function ($) {
         $(this).text(toFaNumber($(this).text()));
     });
 
+    $(document).on('keyup', '.slugify, input[name=slug]', function (e) {
+        $(this).val(slugNormalizer($(this).val()))
+    });
+
     $('.slugify, input[name=slug]').each(function (index, elm) {
         $(elm).val(slugNormalizer($(elm).val()))
     });

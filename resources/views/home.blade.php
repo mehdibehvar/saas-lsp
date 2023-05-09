@@ -22,7 +22,6 @@ $inEditMode = request('mode') == 'edit';
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
     @if($inEditMode)
-        <meta name="_token" content="{{ csrf_token() }}">
         <meta name="updateFormUrl" content="{{ url('api/v1/marketing/page-meta/updateForm') }}">
         <meta name="route_name" content="{{ Route::current()->getName() }}">
         <meta name="entity_id" content="">
