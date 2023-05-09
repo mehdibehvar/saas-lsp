@@ -17,7 +17,7 @@ return [
 
     'fileSystem' => [
         'path' => __DIR__.'/../s',
-        'baseUrl' => 'https://storage.7learn.com',
+        'baseUrl' => 'https://storage.7learn.com/s',
         'allowed_file_types' => [
             'image/png', 'image/jpeg', 'image/jpg', 'image/svg+xml',
             'application/pdf', 'application/zip', 'application/vnd.rar',
