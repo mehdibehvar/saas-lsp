@@ -14,6 +14,7 @@ class QuestionValidator extends EntityValidator
             'type' => 'required|in:' . implode(',', array_column(QuestionType::cases(), 'value')),
             'question' => 'required|string',
             'payload' => 'nullable|array',
+            'payload.max_range' => 'nullable|numeric|min:3|max:10',
             'max_point' => 'required|numeric|min:0|max:10',
             'group' => 'nullable|string|max:128',
             'media' => 'nullable|string|max:256',
