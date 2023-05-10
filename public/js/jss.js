@@ -2,6 +2,31 @@ const $ = window.jQuery || window.$
 
 $(document).ready(function ($) {
 
+    // $('.toPersianDigit').val().toPersianDigit();
+    $('.en-number').each(function (index, elm) {
+        $(elm).text(toEnNumber($(elm).text()));
+    });
+
+    $('.fa-number').each(function (index, elm) {
+        $(elm).text(toFaNumber($(elm).text()))
+    });
+
+    $(document).on('change', '.en-number', function (e) {
+        $(this).text(toEnNumber($(this).text()));
+    });
+
+    $(document).on('change', '.fa-number', function (e) {
+        $(this).text(toFaNumber($(this).text()));
+    });
+
+    $(document).on('keyup', '.slugify, input[name=slug]', function (e) {
+        $(this).val(slugNormalizer($(this).val()))
+    });
+
+    $('.slugify, input[name=slug]').each(function (index, elm) {
+        $(elm).val(slugNormalizer($(elm).val()))
+    });
+
     // Special event - for close model or dropdown.
     $(document).on('click', 'body', function (e) {
 
@@ -122,19 +147,19 @@ $(document).ready(function ($) {
         Utils.closeAllModals();
         modal.fadeIn(200).css('display', 'flex');
 
-        if (data.action !== undefined) {
+        if (data && data.action !== undefined) {
             modal.attr('action', data.action);
         }
-        if (data.header !== undefined) {
+        if (data && data.header !== undefined) {
             modal.find('.content-header').html(data.header);
         }
-        if (data.backurl !== undefined) {
+        if (data && data.backurl !== undefined) {
             modal.find('input[name=backurl]').val(data.backurl);
         }
-        if (data.message !== undefined) {
+        if (data && data.message !== undefined) {
             modal.find('.content').html(data.message);
         }
-        if (data.btn !== undefined) {
+        if (data && data.btn !== undefined) {
             modal.find('button').html(data.btn);
         }
     });
@@ -530,10 +555,65 @@ const removeClass = function (_this, target, className) {
 
 const toast = function (message, type = 'success', ttl = 1000, position = 'top-left') {
     $('body').append('<span class="response-wrapper toast-' + position + ' ' + type + ' active">' + message + '</span>');
-    setTimeout(function (){
+    setTimeout(function () {
         $('body > .response-wrapper').fadeOut().remove(250);
     }, ttl);
 };
+
+const slugNormalizer = function (slug) {
+    slug = toEnNumber(slug);
+
+    return slug.toLowerCase()
+        .replace(/ /g, '-')
+        .replace(/_/g, '-')
+        .replace(/[^\w-]+/g, '');
+};
+
+const toEnNumber = function (number) {
+    if (number == undefined) {
+        return '';
+    }
+    var str = $.trim(number.toString());
+    if (str == "") {
+        return "";
+    }
+
+    str = str.replace(/۰/g, '0');
+    str = str.replace(/۱/g, '1');
+    str = str.replace(/۲/g, '2');
+    str = str.replace(/۳/g, '3');
+    str = str.replace(/۴/g, '4');
+    str = str.replace(/۵/g, '5');
+    str = str.replace(/۶/g, '6');
+    str = str.replace(/۷/g, '7');
+    str = str.replace(/۸/g, '8');
+    str = str.replace(/۹/g, '9');
+
+    return str;
+}
+
+const toFaNumber = function (number) {
+    if (number == undefined) {
+        return '';
+    }
+    let str = $.trim(number.toString());
+    if (str == "") {
+        return "";
+    }
+
+    str = str.replace(/0/g, '۰');
+    str = str.replace(/1/g, '۱');
+    str = str.replace(/2/g, '۲');
+    str = str.replace(/3/g, '۳');
+    str = str.replace(/4/g, '۴');
+    str = str.replace(/5/g, '۵');
+    str = str.replace(/6/g, '۶');
+    str = str.replace(/7/g, '۷');
+    str = str.replace(/8/g, '۸');
+    str = str.replace(/9/g, '۹');
+
+    return str;
+}
 
 const Utils = {
     handleAjaxForm: function (formTag) {

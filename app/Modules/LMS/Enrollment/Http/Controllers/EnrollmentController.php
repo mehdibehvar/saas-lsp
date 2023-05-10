@@ -2,7 +2,6 @@
 
 namespace App\Modules\LMS\Enrollment\Http\Controllers;
 
-use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\Lang;
@@ -10,11 +9,12 @@ use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Certification;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
-use App\Modules\LMS\Enrollment\Enums\SubscriptionType;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
+use App\Modules\LMS\Enrollment\Events\EnrollmentRegistered;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
 use App\Modules\LMS\Enrollment\Validators\AddCertificationValidator;
-use App\Modules\LMS\Enrollment\Validators\EnrollChapterFreelyValidator;
 use App\Modules\LMS\Enrollment\Validators\EnrollFreelyValidator;
 use App\Modules\LMS\Enrollment\Validators\EnrollGiftsValidator;
 use App\Modules\LMS\Enrollment\Validators\TransferEnrollmentValidator;
@@ -23,6 +23,7 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 class EnrollmentController extends Controller
@@ -43,43 +44,41 @@ class EnrollmentController extends Controller
         })->values()->toArray();
 
         $onSaleProducts = Product::getOnSaleProducts();
-        $enrollmentTypes = SubscriptionType::persianList();
+        $onSaleProductsAndChapter = Product::getOnSaleProductAndChapters();
+        $enrollmentTypes = EnrollmentType::persianList();
         $users = User::all();
-        $chapters = [];
-        foreach ($onSaleProducts as $product) {
-            $chapters[$product->id] = $product->chapters;
-        }
 
-        return WebResponse::view('modules.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes', 'users', 'chapters'));
+        return WebResponse::view('modules.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes', 'users', 'onSaleProductsAndChapter'));
     }
 
-    public function updateActivation(Request $request, Subscription $subscription)
+    public function updateActivation(Request $request, Enrollment $enrollment)
     {
         $updateActivationEnrollmentValidator = UpdateActivationEnrollmentValidator::validateOrFail($request->all());
 
         if ($updateActivationEnrollmentValidator->get('is_active')) {
-            $subscription->activate()->save();
+            $enrollment->activate()->save();
         } else {
-            $subscription->deactivate($updateActivationEnrollmentValidator->get('inactivation_description'))->save();
+            $enrollment->deactivate($updateActivationEnrollmentValidator->get('inactivation_description'))->save();
         }
 
         return JsonResponse::success('بروزرسانی انجام شد');
     }
 
-    public function transferEnrollment(Request $request, Subscription $subscription)
+    public function transferEnrollment(Request $request, Enrollment $enrollment)
     {
         $transferEnrollmentValidator = TransferEnrollmentValidator::validateOrFail($request->all());
-        if (!is_null($subscription->refunded_at)) {
+        if (!is_null($enrollment->refunded_at)) {
             return JsonResponse::forbidden('دانشجو از این دوره انصراف داده است.');
         }
 
         $newUser = User::findByEmail($transferEnrollmentValidator->get('email'));
-        if (Subscription::exists($newUser->id, $subscription->product_id)) {
-            return JsonResponse::forbidden(sprintf("%s قبلا در دوره %s ثبت نام شده است.", $newUser->real_name, $subscription->product->title));
+        if (Enrollment::exists($newUser->id, $enrollment->entity_id)) {
+            return JsonResponse::forbidden(sprintf("%s قبلا در دوره %s ثبت نام شده است.", $newUser->real_name, $enrollment->product->title));
         }
 
-        $updatedEnrollment = Subscription::where('id', $subscription->id)->update(['user_id' => $newUser->id]);
-        $updatedInvoice = Invoice::where('enrollment_id', $subscription->id)->update(['user_id' => $newUser->id]);
+        $updatedEnrollment = Enrollment::where('id', $enrollment->id)->update(['user_id' => $newUser->id]);
+        //TODO: Invoice
+//        $updatedInvoice = Invoice::where('enrollment_id', $enrollment->id)->update(['user_id' => $newUser->id]);
 
         return JsonResponse::success(sprintf("به %s انتقال یافت", $newUser->real_name));
     }
@@ -87,7 +86,7 @@ class EnrollmentController extends Controller
     public function mine(Request $request)
     {
         $user = UserService::user();
-        $enrollments = Subscription::with('product', 'invoices')
+        $enrollments = Enrollment::with('product', 'invoices')
             ->where('user_id', $user->id)
             ->where('refunded_at', null)
             ->get();
@@ -102,75 +101,55 @@ class EnrollmentController extends Controller
         return WebResponse::view('app.profile.my-enrollments.mine', compact('enrollments', 'chapterEnrollments', 'groupedChapters', 'user'));
     }
 
-    public function subscribeFreely(Request $request, Product $product)
-    {
-        $user = UserService::user();
-        try {
-            $enrollment = Subscription::free($product, $user);
-            $enrollment->save();
-        } catch (BusinessException $exception) {
-
-        }
-
-        return WebResponse::view('front.payment.subscribe', compact('product', 'enrollment'));
-    }
-
-    public function demoEnrollment(Request $request)
-    {
-        $product = Product::notDraft()->find($request->get('product_id'));
-        $user = UserService::user();
-
-        try {
-            $enrollment = Subscription::demo($product, $user);
-            $enrollment->save();
-        } catch (BusinessException $exception) {
-
-        }
-
-        return WebResponse::view('front.payment.subscribe', compact('product', 'enrollment'));
-    }
-
     public function enrollFreely(Request $request)
     {
         $enrollFreelyValidator = EnrollFreelyValidator::validateOrFail($request->all());
 
-        $product = Product::find($enrollFreelyValidator->get('product_id')[0]);
         $user = User::find($enrollFreelyValidator->get('user_id')[0]);
 
-        $subscription = Subscription::free($product, $user, true);
-        $subscription->description = "ثبت نام رایگان توسط " . UserService::user()->display_name . "<br>" . $enrollFreelyValidator->get('description');
+        $subscription = Enrollment::direct($enrollFreelyValidator->getEntity(), $user, $enrollFreelyValidator->enrollmentType, $enrollFreelyValidator->get('pay_amount'));
+        $subscription->description = "ثبت نام توسط " . UserService::user()->display_name . "<br>" . $enrollFreelyValidator->get('description');
         $subscription->save();
+
+        event(new EnrollmentRegistered(
+            Enrollment::find($subscription->id),
+            $request->ip()
+        ));
 
         return JsonResponse::success('با موفقیت انجام شد');
     }
 
     public function gift(Request $request)
     {
+
         $enrollGiftsValidator = EnrollGiftsValidator::validateOrFail($request->all());
         $targetProduct = Product::find($enrollGiftsValidator->get('target_product_id'));
 
-        $enrollments = Subscription::where('product_id', $enrollGiftsValidator->get('src_product_id'))->whereNull('refunded_at')->get();
+        $enrollments = Enrollment::where('entity_id', $enrollGiftsValidator->get('src_product_id'))->where('entity_type', Product::class)->whereNull('refunded_at')->get();
 
         $giftedCount = 0;
         foreach ($enrollments as $enrollment) {
-            if (Subscription::exists($enrollment->user_id, $targetProduct->id)) {
+            if (Enrollment::exists($enrollment->user_id, $targetProduct->id)) {
                 continue;
             }
 
-            $gift = Subscription::gift($targetProduct, $enrollment->user, $enrollment);
+            $gift = Enrollment::gift($targetProduct, $enrollment->user, $enrollment);
             $gift->save();
+
+            event(new EnrollmentRegistered(
+                Enrollment::find($gift->id),
+                $request->ip()
+            ));
+
             $giftedCount++;
         }
+
 
         return JsonResponse::success(sprintf("دوره %s به %s نفر اهدا شد", $targetProduct->title, Lang::toPersian($giftedCount)));
     }
 
-    public function enrollChapterFreely(Request $request)
+    public function enrollChapterFreely($userId, $chapterIds)
     {
-        $enrollChapterFreelyValidator = EnrollChapterFreelyValidator::validateOrFail($request->all());
-        $chapterIds = $enrollChapterFreelyValidator->get('chapter_ids');
-        $userId = $enrollChapterFreelyValidator->get('user_id')[0];
-
         $enrolledChapterCount = 0;
         foreach ($chapterIds as $chapterId) {
             $chapter = ProductItem::find($chapterId);
@@ -209,5 +188,20 @@ class EnrollmentController extends Controller
         $user = User::find($addCertificationValidator->get('user_id')[0]);
 
         return JsonResponse::success(sprintf("آدرس گواهی صادر شده: %s", $link));
+    }
+
+    public function emergencyRefund(Request $request, Enrollment $enrollment)
+    {
+        try {
+            if (!is_null($enrollment->refunded_at)) {
+                throw EnrollmentApplicationException::enrollmentIsAlreadyRefunded();
+            }
+
+            $enrollment->refund(Carbon::now())->save();
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success('انصراف ثبت شد');
     }
 }

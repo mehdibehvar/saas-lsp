@@ -3,6 +3,7 @@
 namespace App\Http;
 
 use App\Http\Middleware\DashAuthMiddleware;
+use App\Http\Middleware\RedirectToLoginIfTokenIsExpired;
 use App\Http\Middleware\RouteModulesAuthorization;
 use App\Http\Middleware\TrackLastActiveAt;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
@@ -70,5 +71,6 @@ class Kernel extends HttpKernel
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'dash.auth' => DashAuthMiddleware::class,
+        'auth.sanctum.login' => RedirectToLoginIfTokenIsExpired::class,
     ];
 }

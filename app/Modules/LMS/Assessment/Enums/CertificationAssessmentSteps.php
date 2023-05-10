@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Assessment\Enums;
 
 use App\Core\General\Contracts\EnumHasPersianListTrait;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 
 enum CertificationAssessmentSteps: int
 {
@@ -58,10 +59,20 @@ enum CertificationAssessmentSteps: int
             $items[] = [
                 'id' => $case->value,
                 'label' => $case->name,
+                'persian_label' => $case->toPersian(),
             ];
         }
 
         return $items;
+    }
+
+    public static function allExceptCertification(): array
+    {
+        $cases = self::casesWithName();
+
+        unset($cases[array_key_last($cases)]);
+
+        return $cases;
     }
 
     public static function englishNameWithPersianValue(): array
@@ -72,5 +83,15 @@ enum CertificationAssessmentSteps: int
         }
 
         return $items;
+    }
+
+    public static function toProductItem(int $case): int
+    {
+        return match ($case) {
+            self::Intro->value => ProductItemType::Intro->value,
+            self::Quiz1->value, self::Quiz2->value, self::Quiz3->value, self::Quiz4->value => ProductItemType::Quiz->value,
+            self::Kata1->value => ProductItemType::Kata->value,
+            self::Interview1->value => ProductItemType::Interview->value,
+        };
     }
 }

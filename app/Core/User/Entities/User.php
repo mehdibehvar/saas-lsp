@@ -7,7 +7,7 @@ use App\Core\Bank\Entities\BankAccount;
 use App\Core\Location\Entities\Address;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Messenger\Conversation\Entities\Conversation;
 use App\Modules\Messenger\Conversation\Entities\Pivot\ConversationUserPivot;
@@ -192,7 +192,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public function enrollments()
     {
-        return $this->hasMany(Subscription::class, 'user_id', 'id');
+        return $this->hasMany(Enrollment::class, 'user_id', 'id');
     }
 
     public function notes()
@@ -229,7 +229,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     {
         return $this->hasMany(Address::class);
     }
-    
+
 
     public function bankAccounts()
     {

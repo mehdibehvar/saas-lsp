@@ -21,7 +21,7 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 
@@ -127,6 +127,16 @@ class Product extends Model
         if (!in_array($type, [null, 'all']))
             $products = $products->where('type', $type);
         return $products->get();
+    }
+
+    public static function getOnSaleProductAndChapters()
+    {
+        $products = self::getOnSaleProducts();
+        foreach ($products as $product) {
+            $products->push($product->items()->whereIn('type', [ProductItemType::Chapter, ProductItemType::Video, ProductItemType::Podcast, ProductItemType::Webinar])->get());
+        }
+
+        return $products;
     }
 
     public static function getUpcomingWebinar($hours = 48)
@@ -257,7 +267,7 @@ class Product extends Model
         return $today->gte($this->starts_at);
     }
 
-    public function isAvailableForEnrollment(Subscription $enrollment): bool
+    public function isAvailableForEnrollment(Enrollment $enrollment): bool
     {
         if (empty($this->sale_starts_at) || $this->isStarted()) {
             return true;
@@ -270,11 +280,11 @@ class Product extends Model
 
     public function assignTo(User $user): int
     {
-        $existedEnrollment = Subscription::exists($user->id, $this->id);
+        $existedEnrollment = Enrollment::exists($user->id, $this->id);
         if ($existedEnrollment) {
             return $this->id;
         }
-        Subscription::free($this, $user, true)->save();
+        Enrollment::free($this, $user, true)->save();
 
         return $this->id;
     }
@@ -431,7 +441,7 @@ class Product extends Model
 
     public function getEnrollmentsCountAttribute(): int
     {
-        return Subscription::where('product_id', $this->id)->whereNull('refunded_at')->count();
+        return Enrollment::where('entity_type', Product::class)->where('entity_id', $this->id)->count();
     }
 
     public function getEnrollmentsCountInPersianAttribute(): string
@@ -532,7 +542,7 @@ class Product extends Model
 
     public function enrollments(): HasMany
     {
-        return $this->hasMany(Subscription::class);
+        return $this->hasMany(Enrollment::class);
     }
 
     public function comments()

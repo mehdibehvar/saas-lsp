@@ -1,0 +1,38 @@
+<div class="col-12">
+    <textarea name="question" class="editor" placeholder="متن سوال">{!! $question->question ?? '' !!}</textarea>
+</div>
+
+@isset($question->payload['options'])
+    @foreach($question->payload['options'] as $key => $option)
+        <div class="col-12 option">
+            <div class="input-group">
+                <label class="fa-number">گزینه {{ $key }}</label>
+                <input type="text" name="payload[options][{{ $key }}][text]"
+                       value="{{ $option['text'] ?? '' }}">
+                <input type="hidden" class="is-correct" name="payload[options][{{ $key }}][is_correct]" value="{{ $option['is_correct'] ?? 0 }}">
+                <a class="si-check-r max-w-fit is-correct {{ isset($option['is_correct']) && $option['is_correct'] ? 'bg-success-10' : '' }}" title="انتخاب به عنوان گزینه صحیح" href="#"></a>
+                @if(! $quiz->is_active)
+                    <a class="si-trash delete-option max-w-fit" href="#"></a>
+                @endif
+            </div>
+        </div>
+    @endforeach
+@else
+    @foreach(range(1,4) as $i)
+        <div class="col-12 option ">
+            <div class="input-group">
+                <label class="fa-number">گزینه {{ $i }}</label>
+                <input type="text" name="payload[options][{{ $i }}][text]" value="">
+                <input type="hidden" class="is-correct" name="payload[options][{{ $i }}][is_correct]" value="0">
+                <a class="si-check-r max-w-fit is-correct" title="انتخاب به عنوان گزینه صحیح" href="#"></a>
+                <a class="si-trash delete-option max-w-fit" href="#"></a>
+            </div>
+        </div>
+    @endforeach
+@endisset
+
+@if(! isset($question) || ! $question->is_active)
+    <div class="col-12 mb-4">
+        <a href="#" class="mb-2 text-primary fs-13 add-option">افزودن گزینه</a>
+    </div>
+@endif

@@ -2,7 +2,6 @@
 
 namespace App\Modules\Support\Http\Controllers;
 
-use App\Modules\Support\Database\Seeders\TopicTableSeeder;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Events\TopicDisliked;
 use App\Modules\Support\Events\TopicLiked;
@@ -27,8 +26,6 @@ class TopicController
 {
     public function list(Request $request)
     {
-        (new TopicTableSeeder())->run();
-
         $user = UserService::user();
         $topics = (new TopicsFilter)
             ->status($request->get('status'))

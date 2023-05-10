@@ -7,7 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Assessment\Enums\CertificationAssessmentSteps;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -23,20 +23,19 @@ class ProductEditorController extends Controller
 {
     public function rich(Request $request, Product $product)
     {
-        $allItems = $this->getAllItems($product);
+        $allItems = $this->getAllItemsAsFlat($product);
         $assessment = $this->getAssessment($product);
-
         $allItems['items_type'] = ProductItemType::casesWithName();
-        $allItems['items_type_in_persian'] = ProductItemType::englishNameAndPersianValueExceptHeadingAndChapter();
-        $allItems['must_be_listed_item_types'] = [
+        $allItems['items_type_in_persian'] = [
             ProductItemType::Video->toPersian() => ProductItemType::Video->value,
             ProductItemType::Podcast->toPersian() => ProductItemType::Podcast->value,
             ProductItemType::Text->toPersian() => ProductItemType::Text->value,
             ProductItemType::Kata->toPersian() => ProductItemType::Kata->value,
+            ProductItemType::Quiz->toPersian() => ProductItemType::Quiz->value,
         ];
         $allItems['assessment'] = $assessment;
         $allItems['upload_types'] = AttachmentType::caseWithPersianName();
-        $allItems['assessment_types'] = CertificationAssessmentSteps::casesWithName();
+        $allItems['assessment_types'] = CertificationAssessmentSteps::allExceptCertification();
         $allItems['assessment_types_in_persian'] = CertificationAssessmentSteps::englishNameWithPersianValue();
 
         return JsonResponse::success('', $allItems);
@@ -92,7 +91,7 @@ class ProductEditorController extends Controller
             $productItem = new ProductItem([
                 'type' => ProductItemType::from($addItemValidator->get('type')),
                 'title' => $addItemValidator->get('title'),
-                'creator_id' => UserService::userId(),
+                'creator_id' => $request->user()->id,
                 'parent_id' => intval($chapter->id),
                 'published_at' => null,
                 'scheduled_for' => null,
@@ -103,7 +102,7 @@ class ProductEditorController extends Controller
             $productItem = new ProductItem([
                 'type' => ProductItemType::from($addItemValidator->get('type')),
                 'title' => $addItemValidator->get('title'),
-                'creator_id' => UserService::userId(),
+                'creator_id' => $request->user()->id,
                 'published_at' => null,
                 'scheduled_for' => null,
                 'is_demo' => false,
@@ -112,7 +111,7 @@ class ProductEditorController extends Controller
         }
 
         $product->items()->save($productItem);
-        Subscription::updateMainItemsCount($product);
+//        Enrollment::updateMainItemsCount($product);
 
         return JsonResponse::successfullyCreated('با موفقیت اضافه شد', [
             'title' => $productItem->title,
@@ -175,7 +174,7 @@ class ProductEditorController extends Controller
                 'type' => $type,
                 'title' => $addChapterValidator->get('title'),
                 'order' => $orderValue,
-                'creator_id' => UserService::userId(),
+                'creator_id' => $request->user()->id,
                 'description' => $addChapterValidator->get('description'),
                 'is_demo' => false,
                 'published_at' => null,
@@ -234,7 +233,7 @@ class ProductEditorController extends Controller
     {
         $addAssessmentValidator = AddAssessmentValidator::fromRequest($request->all());
         if ($addAssessmentValidator->hasErrors() or $addAssessmentValidator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity($addAssessmentValidator->errorsForApi()[0]);
+            return JsonResponse::badRequest($addAssessmentValidator->errorsForApi()[0]);
         }
 
         $finialAssessmentChapterExists = ProductItem::where('product_id', $product->id)->whereIn('type', [ProductItemType::Assessment, ProductItemType::Contest])->first();
@@ -249,7 +248,7 @@ class ProductEditorController extends Controller
             'type' => $type,
             'title' => $addAssessmentValidator->get('title'),
             'order' => $orderValue,
-            'creator_id' => UserService::userId(),
+            'creator_id' => $request->user()->id,
             'description' => $addAssessmentValidator->get('description'),
             'is_wrapper' => 1,
         ];
@@ -292,11 +291,6 @@ class ProductEditorController extends Controller
                     'order' => intval($position) + 1
                 ]);
         }
-
-        /*if ($updateOrdersValidator->get('item_id') && $updateOrdersValidator->get('new_chapter_id')) {
-            ProductItem::find($updateOrdersValidator->get('item_id'))
-                ->update(['parent_id' => $updateOrdersValidator->get('new_chapter_id')]);
-        }*/
 
         return JsonResponse::success('اطلاعات با موفقیت به روز رسانی شد');
     }
@@ -428,30 +422,64 @@ class ProductEditorController extends Controller
             'videos_count' => 0,
         ];
 
-        // if(!empty($headings)){
-            foreach ($productItems as $item) {
-                if ($item->type == ProductItemType::Heading) {
-                    $nextHeading = next($headings);
-                    $item['chapters'] = $this->getChaptersOfHeading($product, $item, $nextHeading, $stats);
-                    $items['headings'][] = $item;
+        foreach ($productItems as $item) {
+            if ($item->type == ProductItemType::Heading) {
+                $nextHeading = next($headings);
+                $item['chapters'] = $this->getChaptersOfHeading($product, $item, $nextHeading, $stats);
+                $items['headings'][] = $item;
 
-                    $stats['chapters_count'] += count($item['chapters']);
-                }
+                $stats['chapters_count'] += count($item['chapters']);
             }
-        // }else{
-        //     $items['headings'][0] = ['chapters' => []];
-        //     foreach ($productItems as $item) {
-        //         if ($item->type == ProductItemType::Chapter) {
-        //             $items['headings'][0]['chapters'][] = $item;
-
-        //             $stats['chapters_count'] += count($items['headings'][0]['chapters']);
-        //         }
-        //     }
-        // }
+        }
 
         $items['stats'] = $stats;
 
         return $items;
+    }
+
+    public function getAllItemsAsFlat(Product $product): array
+    {
+        $stats = [
+            'headings_count' => $product->items()->where('type', ProductItemType::Heading)->count(),
+            'chapters_count' => $product->items()->where('type', ProductItemType::Chapter)->count(),
+            'katas_count' => $product->items()->where('type', ProductItemType::Kata)->count(),
+            'quiz_count' => $product->items()->where('type', ProductItemType::Quiz)->count(),
+            'webinars_count' => $product->items()->where('type', ProductItemType::Webinar)->count(),
+            'videos_count' => $product->items()->where('type', ProductItemType::Video)->count(),
+        ];
+
+        $items = $product
+            ->items()
+            ->with('attachments')
+            ->whereIn('type', [
+                ProductItemType::Chapter,
+                ProductItemType::Heading,
+                ProductItemType::Contest,
+                ProductItemType::Assessment])
+            ->orderBy('order')
+            ->get()
+            ->each(function ($item) use ($stats) {
+                if (in_array($item->type, [ProductItemType::Chapter, ProductItemType::Contest, ProductItemType::Assessment])) {
+
+                    $item->items = $item->items()->with('attachments')->orderBy('order')->get()->each(function ($item) use ($stats) {
+                        $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : verta($item->scheduled_for?->format('Y-m-d H:i:s'))->format('Y-m-d H:i:s');
+                        $attachments = $item->attachments;
+                        $attachmentsCount = [];
+                        foreach ($attachments as $attachment) {
+                            isset($attachmentsCount[$attachment->type->value]) ?
+                                $attachmentsCount[$attachment->type->name] += 1 :
+                                $attachmentsCount[$attachment->type->name] = 1;
+                        }
+                        $item->attachments_count = $attachmentsCount;
+
+                    })->toArray();
+                }
+            })->toArray();
+
+        return [
+            'stats' => $stats,
+            'items' => $items
+        ];
     }
 
     private function getChaptersOfHeading(Product $product, ProductItem $item, $nextHeading, &$stats): array
@@ -519,37 +547,18 @@ class ProductEditorController extends Controller
 
     private function addDefaultAssessmentItems(Request $request, Product $product, ProductItem $chapter, $type)
     {
-        $certificationItems = ProductItemType::certificationDefaultItems();
+        if (!in_array($type, [ProductItemType::Assessment->value, ProductItemType::Contest->value])) {
+            return;
+        }
 
-        if (in_array($type, [ProductItemType::Assessment->value, ProductItemType::Contest->value])) {
-            $request->request->add(['course_id' => $product->id]);
+        foreach ($request->get('certification_items') as $selectedItem){
+            $request->request->add([
+                'type' => CertificationAssessmentSteps::toProductItem($selectedItem),
+                'title' => CertificationAssessmentSteps::from($selectedItem)->toPersian(),
+                'chapter_id' => $chapter->id
+            ]);
 
-            foreach ($certificationItems as $order => $item) {
-                if ($item['type'] == 'quiz') {
-                    if (in_array($item['type'] . $order, $request->get('certification_items'))) {
-                        $request->request->add([
-                            'type' => $item['type'],
-                            'title' => $item['title'],
-                            'chapter_id' => $chapter->id
-                        ]);
-
-                        $this->addItem($request, $product);
-                    }
-
-                } else {
-
-                    if (in_array($item['type'], $request->get('certification_items'))) {
-                        $request->request->add([
-                            'type' => $item['type'],
-                            'title' => $item['title'],
-                            'chapter_id' => $chapter->id
-                        ]);
-                        $this->addItem($request, $product);
-                    }
-
-                }
-            }
-
+            $this->addItem($request, $product);
         }
     }
 }

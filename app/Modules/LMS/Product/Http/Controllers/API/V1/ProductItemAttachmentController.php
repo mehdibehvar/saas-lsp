@@ -108,7 +108,10 @@ class ProductItemAttachmentController extends Controller
 
                 $attachment = Attachment::find($createAttachmentValidator->get('attachment_id'));
             } else {
-                $attachmentData = upload_file($createAttachmentValidator->get('file'), UserService::userId());
+                $attachmentData = upload_file($request->file('file'), $request->user()->id);
+                if (empty($attachmentData)) {
+                    return JsonResponse::badRequest('فایل آپلود نشد');
+                }
                 if (!$attachmentData['data']['success']) {
                     return JsonResponse::badRequest('پیوست اضافه نشد لطفا دوباره امتحان کنید');
                 }
@@ -123,7 +126,7 @@ class ProductItemAttachmentController extends Controller
                     'size' => $attachmentData['size'],
                     'duration' => intval($attachmentData['duration']),
                     'type' => AttachmentType::from($createAttachmentValidator->get('type')),
-                    'created_by' => UserService::userId(),
+                    'created_by' => $request->user()->id,
                 ]);
 
                 $productItem->addAttachment($attachment);

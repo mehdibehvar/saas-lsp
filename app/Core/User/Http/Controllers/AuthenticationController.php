@@ -151,9 +151,13 @@ class AuthenticationController extends Controller
     public function logout(Request $request)
     {
         if ($request->is('api/*')) {
-            Auth::user()->tokens()->delete();
+            Auth::user()->tokens()?->delete();
         } else {
             Auth::logout();
+        }
+
+        if (isset($_COOKIE['token'])) {
+            setcookie('token', '', time() - 3600, '/');
         }
 
         return JsonResponse::success('');

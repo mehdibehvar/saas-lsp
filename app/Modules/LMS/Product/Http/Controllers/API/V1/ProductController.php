@@ -154,7 +154,7 @@ class ProductController extends Controller
 
     public function plans(Request $request)
     {
-        $user = UserService::user();
+        $user = $request->user()->id;
         if (!$user->isTeamMember()) {
             return JsonResponse::forbidden('شما به این بخش دسترسی ندارید');
         }

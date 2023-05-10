@@ -258,7 +258,7 @@ class ProductItem extends Model
 
     public function getIsPublishedAttribute()
     {
-        return $this->published_at;
+        return !is_null($this->published_at);
     }
 
     public function getTypeInPersianAttribute(): string
