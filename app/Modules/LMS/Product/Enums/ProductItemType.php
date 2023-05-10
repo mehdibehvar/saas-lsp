@@ -73,16 +73,16 @@ enum ProductItemType: int
         return match ($this) {
             self::Chapter => 'سرفصل',
             self::Video => 'ویدیو',
-            self::Podcast => 'پادکست',
+            self::Podcast => 'صوت',
             self::Text => 'متن',
             self::Quiz => 'آزمون',
             self::Webinar => 'وبینار',
             self::Kata => 'تمرین',
-            self::Heading => 'عنوان',
+            self::Heading => 'سرتیتر',
             self::Form => 'فرم',
             self::Contest => 'مسابقه',
             self::Assessment => 'ارزیابی',
-            self::Intro => 'معرفی',
+            self::Intro => 'ویدیو معرفی',
             self::Interview => 'مصاحبه',
         };
     }

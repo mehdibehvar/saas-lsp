@@ -12,7 +12,7 @@ class AddAssessmentValidator extends EntityValidator
         return [
             'type' => 'required|numeric|in:' . ProductItemType::Assessment->value . ',' . ProductItemType::Contest->value . '',
             'title' => 'required|string|min:5',
-            'description' => 'required|string',
+            'description' => 'nullable|string',
             'certification_items' => 'required|array',
         ];
     }

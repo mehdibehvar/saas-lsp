@@ -14,10 +14,13 @@ abstract class AuthBasic
 {
     protected string $userInputCookieName = 'user-authentication-input';
     protected int $userInputExpirationTimeForCookie;
+    protected string $authTokenCookieName = 'token';
+    protected int $authTokenCookieExpirationTime;
 
     public function __construct()
     {
         $this->userInputExpirationTimeForCookie = time() + (3600 * 2);
+        $this->authTokenCookieExpirationTime = time() + ((((60 * 60) * 24) * 7) * 1); // one week
     }
 
     abstract public function login(Request $request): Response;
@@ -58,6 +61,10 @@ abstract class AuthBasic
             $user = $authenticator->user();
             if (!$request->is('api/*')) {
                 Auth::loginUsingId($user->id);
+
+                $token = $user->createToken(config('sanctum.token_name'));
+
+                setcookie($this->authTokenCookieName, $token->plainTextToken, $this->authTokenCookieExpirationTime, '/');
             } else {
                 $token = $user->createToken(config('sanctum.token_name'));
 

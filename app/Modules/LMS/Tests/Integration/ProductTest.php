@@ -10,7 +10,7 @@ use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithDatabase;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
@@ -60,7 +60,7 @@ class ProductTest extends TestCase
         //arrange
         $webinar = Product::factory()
             ->create([
-            'type' => ProductType::Webinar,
+            'type' => ProductType::OnlineWebinar,
             'is_on_sale' => 1,
             'starts_at' => Carbon::now()->addHour()
         ]);

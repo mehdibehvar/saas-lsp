@@ -7,6 +7,7 @@ ini_set('memory_limit', '-1');
 use App\Core\Persona\Database\Seeders\PersonaTableSeeder;
 use App\Core\Platform\Database\Seeders\PlatformDatabaseSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
+use App\Core\Quiz\Database\Seeders\QuizDatabaseSeeder;
 use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Modules\Accounting\Database\Seeders\AccountingAccountsTableSeeder;
 use App\Modules\Gamification\Gift\Database\Seeders\GiftTableSeeder;
@@ -16,6 +17,7 @@ use App\Core\Access\Database\Seeders\RoleTableSeeder;
 use App\Core\Term\Database\Seeders\TermTableSeeder;
 use App\Core\User\Database\Seeders\UserSeeder;
 use App\Modules\HR\Shared\Database\Seeders\SevenGuysEmployeeSeeder;
+use App\Modules\LMS\Enrollment\Database\Seeders\EnrollmentSeeder;
 use App\Modules\LMS\Faculty\Database\Seeders\FacultySeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductItemSeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductSeeder;
@@ -60,10 +62,12 @@ class DatabaseSeeder extends Seeder
             FacultySeeder::class,
             ProductSeeder::class,
             ProductItemSeeder::class,
+            EnrollmentSeeder::class,
             SurveyCandidateSeeder::class,
             SurveySeeder::class,
             AccountingAccountsTableSeeder::class,
             PositionSeeder::class,
+            QuizDatabaseSeeder::class,
         ]);
     }
 }

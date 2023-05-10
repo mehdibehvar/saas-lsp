@@ -4,14 +4,14 @@ namespace App\Modules\LMS\Enrollment\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
-use App\Modules\LMS\Enrollment\Enums\SubscriptionType;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 
 class EnrollmentFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = Subscription::query();
+        $this->query = Enrollment::query();
     }
 
     public function initEnrollmentQuery(?int $minProgress = null): self
@@ -20,8 +20,8 @@ class EnrollmentFilter extends EntityFilter
             return $this;
         }
 
-        //TODO: add affiliate_agent, utm_log tables
-        $this->query = Subscription::with(['user', 'product'])->whereRaw('(completed_count/(main_items_count+1)) >= ?', [$minProgress]);
+        //TODO: add affiliate_agent, utm_log tables ->whereRaw('(completed_count/(main_items_count+1)) >= ?', [$minProgress])
+        $this->query = Enrollment::with(['user', 'product']);
 
         return $this;
     }
@@ -62,7 +62,7 @@ class EnrollmentFilter extends EntityFilter
             return $this;
         }
 
-        $this->query->where('type', SubscriptionType::from($type));
+        $this->query->where('type', EnrollmentType::from($type));
 
         return $this;
     }

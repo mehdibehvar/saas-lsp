@@ -10,20 +10,20 @@ class RegisterValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'mobile_email' => 'required',
+            'input' => 'required',
             'password' => 'required|confirmed',
         ];
     }
 
     public function hasCustomError(): bool
     {
-        if (User::findByMobile($this->requestData['mobile_email'])) {
+        if (User::findByMobile($this->requestData['input'])) {
             $this->setError('موبایل رزور شده است');
 
             return true;
         }
 
-        if (User::findByEmail($this->requestData['mobile_email'])) {
+        if (User::findByEmail($this->requestData['input'])) {
             $this->setError('ایمیل رزور شده است');
 
             return true;

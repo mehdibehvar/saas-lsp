@@ -43,11 +43,16 @@ class PasswordBased extends AuthBasic implements WithOtp
 
             Auth::loginUsingId($user->id);
 
+            if (!$request->is('api/*')) {
+                $token = $user->createToken(config('sanctum.token_name'));
+
+                setcookie($this->authTokenCookieName, $token->plainTextToken, $this->authTokenCookieExpirationTime, '/');
+            }
+
         } catch (UserApplicationException $exception) {
             return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-//        ['token' => $token]
         return Response::send('شما با موفقیت لاگین شدید', StatusCode::HTTP_OK);
     }
 

@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Product\DTOs;
 
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Entities\UserItem\UserItem;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -13,7 +13,7 @@ class ProductScreenDTO
     private User $user;
     private Product $product;
     private ProductItem $productItem;
-    private Subscription $enrollment;
+    private Enrollment $enrollment;
     private UserItem $userItem;
     private array $chapters;
     private array $stats;
@@ -52,7 +52,7 @@ class ProductScreenDTO
         return $this->productItem;
     }
 
-    public function getEnrollment(): Subscription
+    public function getEnrollment(): Enrollment
     {
         return $this->enrollment;
     }

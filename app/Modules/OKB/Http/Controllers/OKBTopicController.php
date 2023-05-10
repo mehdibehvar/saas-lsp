@@ -38,7 +38,7 @@ class OKBTopicController
     public function screen(OKBTopic $topic)
     {
         $topic->load(['replies', 'entity', 'replies.replier', 'replies.attachments', 'attachments']);
-        $topic->addViews();
+        $topic->increaseViewsCountByOne();
 
         $relatedTopics = OKBTopic::query()
             ->where('id', '!=', $topic->id)

@@ -20,6 +20,42 @@ class AuthenticationController extends Controller
     {
     }
 
+    /**
+     *
+     * @OA\Post(
+     *     path="/api/v1/auth/register",
+     *     tags={"Authentication"},
+     *     summary="Register a new user",
+     *     description="Register a new user with the given authentication method.",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 required={"auth_method"},
+     *                 @OA\Property(property="auth_method", type="string", example="OtpBased"),
+     *                 @OA\Property(property="input", type="string", example="09121231234|test@gmail.com"),
+     *                 @OA\Property(property="password", type="string", example="It's neccessey when the auth_method is PasswordBased"),
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="User registered successfully.",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="User registered successfully."),
+     *             @OA\Property(property="data", type="object")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=400,
+     *         description="Bad Request: Invalid authentication method.",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="error", type="string", example="Invalid authentication method.")
+     *         )
+     *     )
+     * )
+     *
+     */
     public function register(Request $request)
     {
         $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
@@ -34,6 +70,42 @@ class AuthenticationController extends Controller
         return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
+    /**
+     *
+     * @OA\Post(
+     *     path="/api/v1/auth/login",
+     *     tags={"Authentication"},
+     *     summary="Login an existing user",
+     *     description="Register a new user with the given authentication method.",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 required={"auth_method"},
+     *                 @OA\Property(property="auth_method", type="string", example="OtpBased"),
+     *                 @OA\Property(property="input", type="string", example="09121231234|test@gmail.com"),
+     *                 @OA\Property(property="password", type="string", example="It's neccessey when the auth_method is PasswordBased"),
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="User loggedin successfully.",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="User registered successfully."),
+     *             @OA\Property(property="data", type="object")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=400,
+     *         description="Bad Request: Invalid authentication method.",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="error", type="string", example="Invalid authentication method.")
+     *         )
+     *     )
+     * )
+     *
+     */
     public function login(Request $request)
     {
         $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
@@ -53,12 +125,39 @@ class AuthenticationController extends Controller
         return WebResponse::view('pages.auth.login-password');
     }
 
+    /**
+     *
+     * @OA\Get(
+     *      path="api/v1/auth/logout",
+     *      tags={"Authentication"},
+     *      summary="Logout user",
+     *      description="Logout user",
+     *      security={{ "bearerAuth": {} }},
+     *      @OA\SecurityScheme(
+     *          type="http",
+     *          scheme="bearer",
+     *          bearerFormat="JWT"
+     *      ),
+     *      @OA\Response(
+     *          response=200,
+     *          description="Successful operation",
+     *      ),
+     *      @OA\Response(
+     *          response=401,
+     *          description="Unauthorized",
+     *      )
+     * )
+     */
     public function logout(Request $request)
     {
         if ($request->is('api/*')) {
-            Auth::user()->tokens()->delete();
+            Auth::user()->tokens()?->delete();
         } else {
             Auth::logout();
+        }
+
+        if (isset($_COOKIE['token'])) {
+            setcookie('token', '', time() - 3600, '/');
         }
 
         return JsonResponse::success('');
@@ -76,6 +175,43 @@ class AuthenticationController extends Controller
         return WebResponse::view('pages.auth.verify');
     }
 
+    /**
+     * Register a new user.
+     *
+     * @OA\Post(
+     *     path="/api/v1/auth/verify-otp",
+     *     tags={"Authentication"},
+     *     summary="Verify otp",
+     *     description="Verify otp",
+     *     @OA\RequestBody(
+     *         @OA\MediaType(
+     *             mediaType="application/json",
+     *             @OA\Schema(
+     *                 required={"auth_method"},
+     *                 @OA\Property(property="auth_method", type="string", example="OtpBased"),
+     *                 @OA\Property(property="input", type="string", example="09121231234|test@gmail.com"),
+     *                 @OA\Property(property="otp", type="string", example="123456"),
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="User loggedin successfully.",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="User registered successfully."),
+     *             @OA\Property(property="data", type="object")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=400,
+     *         description="Bad Request: Invalid authentication method.",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="error", type="string", example="Invalid authentication method.")
+     *         )
+     *     )
+     * )
+     *
+     */
     public function verifyOTP(Request $request)
     {
         $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
@@ -90,6 +226,32 @@ class AuthenticationController extends Controller
         return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
+    /**
+     *
+     * @OA\Get(
+     *      path="api/v1/auth/send-otp",
+     *      tags={"Authentication"},
+     *      summary="Send otp to user",
+     *      description="Send otp to user",
+     *      @OA\Parameter(
+     *         name="input",
+     *         in="query",
+     *         description="The email or mobile of user",
+     *         required=true,
+     *         @OA\Schema(
+     *             type="string"
+     *         )
+     *     ),
+     *      @OA\Response(
+     *          response=200,
+     *          description="",
+     *      ),
+     *      @OA\Response(
+     *          response=401,
+     *          description="",
+     *      )
+     * )
+     */
     public function sendOTP(Request $request)
     {
         $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
@@ -104,6 +266,39 @@ class AuthenticationController extends Controller
         return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
+    /**
+     *
+     * @OA\Get(
+     *      path="api/v1/auth/methods",
+     *      tags={"Authentication"},
+     *      summary="Get all authentication methods",
+     *      description="Get all authentication methods",
+     *      @OA\Response(
+     *          response=200,
+     *          description="",
+     *         @OA\JsonContent(
+     *             @OA\Property(
+     *                 property="success",
+     *                 type="boolean",
+     *                 example=true
+     *             ),
+     *             @OA\Property(
+     *                 property="message",
+     *                 type="string",
+     *                 example=""
+     *             ),
+     *             @OA\Property(
+     *                 property="data",
+     *                 type="array",
+     *                 @OA\Items(
+     *                     type="string",
+     *                     example="OtpBased"
+     *                 ),
+     *             )
+     *         )
+     *      ),
+     * )
+     */
     public function getAuthMethod(Request $request)
     {
         return JsonResponse::success('', AuthType::cases());

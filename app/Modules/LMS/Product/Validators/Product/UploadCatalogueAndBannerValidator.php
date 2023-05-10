@@ -9,8 +9,9 @@ class UploadCatalogueAndBannerValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'banner' => 'nullable',
-            'catalogue' => 'nullable',
+            'file' => 'required',
+            'title' => 'required|string|min:3',
+            'description' => 'nullable|min:3',
         ];
     }
 }

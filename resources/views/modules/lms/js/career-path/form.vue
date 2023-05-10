@@ -108,9 +108,6 @@
                                 <div class="list-row">
                                     <div class="content">
                                         <div class="scrollable">
-                                            <img class="avatar lg"
-                                                 src="/img/demo/avatar/22.png"
-                                                 alt="">
                                             <div class="list-col">
                                                 <span class="title">{{ note.full_name }}</span>
                                                 <small class="subtitle">

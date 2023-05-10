@@ -8,14 +8,15 @@ use App\Core\General\Services\Darbaan\DarbaanService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\Ip;
+use App\Core\Persona\Entities\Persona;
 use App\Core\Platform\Entities\Setting;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
-use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationException;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Product\DTOs\ProductScreenDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -58,10 +59,6 @@ class ProductController extends Controller
     public function addOrEdit(Request $request, Product $product)
     {
         $productSuperTypeSetting = SuperType::lms() ?? [];
-        if (empty($productSuperTypeSetting->toArray())) {
-            return redirect()->to('core/super-types/list?et=lms');
-        }
-
         $productTypes = ProductType::persianList();
         $accessTypes = ProductAccessType::persianList();
         $productStatuses = ProductStatus::persianList();
@@ -75,12 +72,13 @@ class ProductController extends Controller
         $productCycleDays = ProductCycleDays::persianList();
         $estimatedTime = ProductEstimatedTime::persianList();
         $isEdit = str_contains($request->getUri(), 'edit');
+        $personas = Persona::all();
 
         $product->load('terms');
         $productCategories = $product->terms->where('type', 'category')->pluck('id')->toArray();
         $productTags = $product->terms->where('type', 'tag')->pluck('id')->toArray();
 
-        return WebResponse::view('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags', 'careerPositions', 'productStreamService', 'productCycleDays', 'estimatedTime', 'isEdit', 'productCategories', 'productTags'));
+        return WebResponse::view('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags', 'careerPositions', 'productStreamService', 'productCycleDays', 'estimatedTime', 'isEdit', 'productCategories', 'productTags', 'personas'));
     }
 
     public function importChapters(Request $request, Product $product)
@@ -157,28 +155,39 @@ class ProductController extends Controller
         return WebResponse::view('modules.lms.product.form-upload-catalogue-banner', compact('product'));
     }
 
-    public function uploadCatalogueAndBanner(Request $request, Product $product)
+    public function uploadCatalogue(Request $request, Product $product)
     {
-        $uploadCatalogueAndBannerValidator = UploadCatalogueAndBannerValidator::validateOrFail($request->all());
+        $catalogueValidator = UploadCatalogueAndBannerValidator::validateOrFail($request->all());
         try {
-
-            if ($request->has('banner')) {
-                $banner = json_decode($uploadCatalogueAndBannerValidator->get('banner'), true);
-                $attachmentBanner = Attachment::createOrUpdate($banner);
-                $bannerFullUrl = Storage::url($attachmentBanner->url);
-
-                $product->update([
-                    'banner_url' => $bannerFullUrl
-                ]);
-            }
-
-            if ($request->has('catalogue')) {
-                $catalogue = json_decode($uploadCatalogueAndBannerValidator->get('catalogue'), true);
-                $attachmentCatalogue = Attachment::createOrUpdate($catalogue);
+            if ($request->has('file')) {
+                $catalogue = json_decode($catalogueValidator->get('file'), true);
+                $attachmentCatalogue = Attachment::createOrUpdate($catalogue, $catalogueValidator->get('title'));
                 $catalogueFullUrl = Storage::url($attachmentCatalogue->url);
 
                 $product->update([
                     'catalogue_url' => $catalogueFullUrl
+                ]);
+            }
+
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success('آپلود شد');
+    }
+
+    public function uploadBanner(Request $request, Product $product)
+    {
+        $bannerValidator = UploadCatalogueAndBannerValidator::validateOrFail($request->all());
+        try {
+
+            if ($request->has('file')) {
+                $banner = json_decode($bannerValidator->get('file'), true);
+                $attachmentBanner = Attachment::createOrUpdate($banner, $bannerValidator->get('title'));
+                $bannerFullUrl = Storage::url($attachmentBanner->url);
+
+                $product->update([
+                    'banner_url' => $bannerFullUrl
                 ]);
             }
 
@@ -256,7 +265,7 @@ class ProductController extends Controller
             throw ProductApplicationException::couldNotAccessProductItemCauseOfProductDoesNotHaveAnyItem();
         }
 
-        $enrollment = Subscription::findByUserAndProduct($user->id, $product->id);
+        $enrollment = Enrollment::findByUserAndProduct($user->id, $product->id);
 
         if (is_null($productItem)) {
             $productItem = $product->firstItem()->id;
@@ -266,7 +275,7 @@ class ProductController extends Controller
             if (ChapterEnrollment::exists($user->id, $productItem->parent_id)) {
                 WebResponse::redirect("/app/chapter/$productItem->parent_id/item/$productItem->id");
             }
-            throw SubscriptionApplicationException::userDoesNotHaveAccessToProduct();
+            throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
         }
 
         if ($enrollment && !$product->isAvailableForEnrollment($enrollment)) {

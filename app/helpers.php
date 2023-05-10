@@ -96,7 +96,7 @@ if (!function_exists('upload_file')) {
     function upload_file(\Illuminate\Http\UploadedFile $file, int $userId): array
     {
         $curl = curl_init();
-        curl_setopt_array($curl, [CURLOPT_URL => config('services.uploader.url'),
+        curl_setopt_array($curl, [CURLOPT_URL => config('filesystems.disks.uploader.base_url'),
             CURLOPT_RETURNTRANSFER => true, CURLOPT_ENCODING => '',
             CURLOPT_MAXREDIRS => 10, CURLOPT_TIMEOUT => 0,
             CURLOPT_FOLLOWLOCATION => true, CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,

@@ -4,6 +4,7 @@ namespace App\Modules\Marketing\Providers;
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 
 class RouteServiceProvider extends ServiceProvider
 {
@@ -33,6 +34,7 @@ class RouteServiceProvider extends ServiceProvider
 
         Route::prefix('api/v1')
             ->middleware('api')
+            ->withoutMiddleware(EnsureFrontendRequestsAreStateful::class)
             ->group(module_path('Marketing', 'PageEditor/Routes/api/v1.php'));
     }
 }

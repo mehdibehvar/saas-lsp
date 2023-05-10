@@ -15,6 +15,7 @@ class UserController extends Controller
      * @OA\Get(
      *     path="/api/v1/users",
      *     summary="List of users",
+     *     tags={"User"},
      *          *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",

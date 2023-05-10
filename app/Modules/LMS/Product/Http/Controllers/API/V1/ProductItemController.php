@@ -3,7 +3,7 @@
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Exception;
 use Illuminate\Http\Request;
@@ -22,6 +22,7 @@ class ProductItemController extends Controller
      * @OA\Put(
      *     path="/api/v1/lms/product-item/{productItem:id}/update",
      *     summary="Update item",
+     *     tags={"Product item"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -72,6 +73,7 @@ class ProductItemController extends Controller
      * @OA\Delete(
      *     path="/api/v1/lms/product-item/{productItem:id}/delete",
      *     summary="Delete item",
+     *     tags={"Product item"},
      *     @OA\RequestBody(
      *         @OA\MediaType(
      *             mediaType="application/json",
@@ -102,7 +104,7 @@ class ProductItemController extends Controller
         }
 
         $productItem->remove();
-        Subscription::updateMainItemsCount($productItem->product);
+//        Enrollment::updateMainItemsCount($productItem->product);
 
         return JsonResponse::success('جلسه حذف شد',[
             'stats'=> (new ProductEditorController())->getAllItems($productItem->product)['stats']
@@ -113,6 +115,7 @@ class ProductItemController extends Controller
      * @OA\Put(
      *     path="/api/v1/lms/product-item/{productItem:id}/toggle",
      *     summary="Toggle the publish status",
+     *     tags={"Product item"},
      *     @OA\Response(
      *         response=200,
      *         description="OK"
@@ -134,6 +137,7 @@ class ProductItemController extends Controller
      * @OA\Put(
      *     path="/api/v1/lms/product-item/{productItem:id}/schedule",
      *     summary="Schedule item",
+     *     tags={"Product item"},
      *     @OA\Response(
      *         response=200,
      *         description="OK"

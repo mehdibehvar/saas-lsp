@@ -2,6 +2,7 @@
 
 namespace App\Modules\CMS\Entities;
 
+use App\Core\Comment\Http\Resources\CommentResource;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Modules\CMS\Enums\PostType;
@@ -146,6 +147,6 @@ class Post extends Model
             $children = $this->findChildren($children);
             $comment['children'] = $children;
         });
-        return $comments;
+        return CommentResource::collection($comments);
     }
 }

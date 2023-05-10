@@ -23,7 +23,8 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'title' => 'required|string',
             'age_range' => 'required|in:all,kids,adult',
             'support_type' => 'required|in:no-support,ticketing',
-            'supertype' => 'required|numeric',
+            'persona_ids' => 'nullable|array',
+            'supertype' => 'nullable|numeric',
             'slug' => 'required|string',
             'starts_at' => 'required|date',
             'free_access' => 'required|array',
@@ -56,7 +57,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             return true;
         }
 
-        if (!ProductCycleDays::tryFrom($this->requestData['cycle_days'][0])) {
+        if (!ProductCycleDays::tryFrom($this->requestData['cycle_days'])) {
             $this->setError('چرخه زمانی برگزاری نامعتبر میباشد');
             return true;
         }
@@ -71,30 +72,19 @@ class UpdateOrCreateProductValidator extends EntityValidator
             return true;
         }
 
-        $lmsProductSupertype = SuperType::lms();
-        if ($lmsProductSupertype) {
-            $options = $lmsProductSupertype->pluck('id')->toArray() ?? [];
-            if (!in_array($this->requestData['supertype'], $options)) {
-                $this->setError('سوپر تایپ محصولات آموزشی انتخاب شده نادرست است');
+        if (isset($this->requestData['supertype'])) {
+            $lmsProductSupertype = SuperType::lms();
+            if ($lmsProductSupertype) {
+                $options = $lmsProductSupertype->pluck('id')->toArray() ?? [];
+                if (!in_array($this->requestData['supertype'], $options)) {
+                    $this->setError('سوپر تایپ محصولات آموزشی انتخاب شده نادرست است');
+                    return true;
+                }
+            } else {
+                $this->setError('سوپر تایپ محصولات آموزشی را از بخش تنطیمات فعال کنید');
                 return true;
             }
-        } else {
-            $this->setError('سوپر تایپ محصولات آموزشی را از بخش تنطیمات فعال کنید');
-            return true;
         }
-
-//        if (isset($this->requestData['lms_product_id']) and !is_null($this->requestData['lms_product_id'])) {
-//            $product = Product::find($this->requestData['lms_product_id']);
-//            $foundProductBySlug = Product::where('slug', $this->requestData['slug'])
-//                ->where('id', '!=', $this->requestData['lms_product_id'])
-//                ->first();
-//
-//            if (!is_null($foundProductBySlug) and $product->slug == $foundProductBySlug?->slug) {
-//                $this->setError('slug باید یکتا باشد');
-//
-//                return true;
-//            }
-//        }
 
         return false;
     }

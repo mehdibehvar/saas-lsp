@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
-use App\Modules\LMS\Enrollment\Entities\Subscription;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany};
@@ -99,7 +99,7 @@ class Assessment extends Model
 
     public function enrollment(): BelongsTo
     {
-        return $this->belongsTo(Subscription::class);
+        return $this->belongsTo(Enrollment::class);
     }
 
     public function product(): BelongsTo
