@@ -204,37 +204,27 @@
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <div class="line-separator first empty"></div>
-                                </div>
-                                <div class="col-lg-6">
-                                    <div class="row align-items-center">
-                                        <div class="col-sm-6">
-                                            <div class="input">
-                                                <input type="text" name="starts_at" class="datepicker ltr"
-                                                       value="{{ $product->starts_at?->format('Y-m-d') ?? '' }}">
-                                                <label>تاریخ شروع محصول</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6 d-none d-sm-inline-flex">
-                                            <label class="t-subtitle"></label>
-                                        </div>
+                                    <div class="line-separator">
+                                        زمان برگزاری و فروش
                                     </div>
                                 </div>
 
-
                                 <div class="col-lg-6">
-                                    <div class="row align-items-center">
-                                        <div class="col-sm-2 col-3">
-                                            <input class="text-center" type="number" min="1" name="sale_days"
-                                                   value="{{ $product->sale_days ?? 14 }}" autocomplete="off">
-                                        </div>
-                                        <div class="col-xl-6 col-lg-5 col-5">
-                                            <label class="d-inline">روز قبل از شروع محصول فروش فعال گردد</label>
-                                        </div>
+                                    <div class="input-group">
+                                        <label>تاریخ شروع محصول</label>
+                                        <input type="text" name="starts_at" class="datepicker ltr"
+                                               value="{{ $product->starts_at?->format('Y-m-d') ?? '' }}">
+
                                     </div>
                                 </div>
-
-                                <div class="col-lg-3 mt-4">
+                                <div class="col-lg-6">
+                                    <div class="input-group">
+                                        <label class="d-inline">روز قبل از شروع محصول فروش فعال گردد</label>
+                                        <input class="text-center" type="number" min="1" name="sale_days"
+                                               value="{{ $product->sale_days ?? 14 }}" autocomplete="off">
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
                                     <div class="input-group">
                                         <label for="cycle_days">چرخه زمانی برگزاری</label>
                                         <select id="cycle_days" name="cycle_days">
@@ -245,7 +235,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-xl-6 offset-xl-1">
+                                <div class="col-xl-6">
                                     <div class="input-group">
                                         <label>مدت زمان <span class="d-none d-sm-inline">پیشهادی برای</span>
                                             یادگیری</label>
