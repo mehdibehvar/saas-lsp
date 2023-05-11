@@ -14,16 +14,12 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::create('core_filters', function (Blueprint $table) {
+        Schema::create('core_category_filter', function (Blueprint $table) {
             $table->id();
-            $table->string('entity')->nullable();
-            $table->string('name_fa');
-            $table->string('name_en')->nullable();
-            $table->tinyInteger('type')->nullable();
-            $table->string('bank_code')->nullable();
-            $table->boolean('is_filterable')->default(true);
-            $table->boolean('is_active')->default(true);
-            $table->text('icon')->nullable();
+            $table->foreignId('filter_id');
+            $table->foreignId('category_id');
+            $table->foreign('filter_id')->on('core_filters')->references('id')->onDelete('cascade');
+            $table->foreign('category_id')->on('core_terms')->references('id')->onDelete('cascade');
             $table->timestamps();
         });
     }
@@ -35,6 +31,6 @@ return new class extends Migration {
      */
     public function down()
     {
-        Schema::dropIfExists('bank_banks');
+        Schema::dropIfExists('core_category_filter');
     }
 };
