@@ -251,7 +251,7 @@
                             </div>
 
                             <div class="line-separator">
-                                قیمت محصول و اطلاعات مدرس
+                                اطلاعات مدرس
                             </div>
                             <div class="row align-items-center">
                                 <div class="col-xl-3 col-sm-4">
@@ -311,18 +311,36 @@
                         </div>
 
                         <div class="line-separator">
-                            قیمت و وضعیت محصول
+                            قیمت و مدل پرداخت
                         </div>
 
                         <div class="row align-items-center">
+                            <div class="col-md-4">
+                                <div class="input-group">
+                                    <label for="price_model">مدل پرداخت</label>
+                                    <select name="price_model" id="price_model">
+                                        <option value="0">یکبار پرداخت</option>
+                                        <option value="1">اشتراک ماهانه</option>
+                                        <option value="12">اشتراک سالانه</option>
+                                    </select>
+                                </div>
+                            </div>
                             <div class="col-xl-4 col-md-4">
                                 <div class="input-group">
-                                    <label class="min-w-fit">قیمت محصول</label>
+                                    <label class="min-w-fit">قیمت</label>
                                     <input class="ltr" type="number" name="price" id="price"
                                            placeholder="مثلا: 2500000" autocomplete="off"
                                            value="{{  $product->price ?? '' }}">
                                 </div>
                             </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="line-separator">
+                                وضعیت محصول
+                            </div>
+                        </div>
+                        <div class="mt-4 row align-items-center">
                             <div class="col-xl-4 col-md-4">
                                 <div class="input-group">
                                     <label class="min-w-fit">وضعیت محصول</label>
@@ -334,12 +352,6 @@
                                     </select>
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="col-12">
-                            <div class="line-separator first empty"></div>
-                        </div>
-                        <div class="mt-4 row align-items-center">
                             <div class="col-xl-4 col-sm-6">
                                 <label>
                                     <input class="switch" type="checkbox" name="is_on_sale"
