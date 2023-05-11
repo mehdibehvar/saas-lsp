@@ -26,7 +26,7 @@ class FilterController extends Controller
         $filters = (new FilterFilter)
             ->select(['*'])
             ->search($request->get('s'))
-            ->with([])
+            ->with(['categories', 'values'])
             ->latest()
             ->paginate();
 
@@ -46,7 +46,7 @@ class FilterController extends Controller
     public function save(Request $request)
     {
         $storeFilterValidator = CreateOrUpdateFilterValidator::validateOrFail($request->all());
-        $filterItem = $storeFilterValidator->except(['_token', 'categories', 'backurl']);
+        $filterItem = $storeFilterValidator->except(['_token', 'categories', 'backurl','filter_id']);
         if ($request->filled('filter_id')) {
             $filter = Filter::find($request->get('filter_id'));
             $filter->update($filterItem);
@@ -62,22 +62,8 @@ class FilterController extends Controller
 
     public function delete($id)
     {
-        $address = Address::find($id);
-        $address->delete();
-        return JsonResponse::success('آدرس با موفقیت حذف شد.');
-    }
-
-    /**
-     * @param Request $request
-     * @param array|null $addressItem
-     * @return array|null
-     */
-    public function getArr(Request $request, ?array $addressItem): ?array
-    {
-        $city = City::find($request->get('city_id'));
-        $province = Province::find($city->province_id);
-        $addressItem['province_id'] = $city->province_id;
-        $addressItem['country_id'] = $province->country_id;
-        return $addressItem;
+        $filter = Filter::findOrFail($id);
+        $filter->delete();
+        return JsonResponse::success('فیلتر با موفقیت حذف شد.');
     }
 }

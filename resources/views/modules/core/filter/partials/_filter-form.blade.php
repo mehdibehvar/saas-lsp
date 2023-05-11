@@ -24,7 +24,7 @@
             <select name="categories" class="select-js-category">
                 @foreach($categories as $category)
                     <option value="{{ $category->id }}"
-                            @if(!empty(old('category')) && in_array($category->id,old('category'))) selected="selected" @endif>{{ $category->name_fa }}</option>
+                            @if(isset($filter) && in_array($category->id,$filter->categories()->get()->pluck('id')->toArray())) selected="selected" @endif>{{ $category->name_fa }}</option>
                 @endforeach
             </select>
         </div>
@@ -35,6 +35,7 @@
             <select name="type" id="" class="select-js-type">
                 @foreach($filterTypes as $type => $persianNameType)
                     <option value="{{ $type }}"
+                            @if(isset($filter) && $filter->type === $type) selected @endif
                     >{{ $persianNameType }}</option>
                 @endforeach
             </select>
@@ -43,15 +44,16 @@
     <div class="col-lg-4">
         <div class="input-group">
             <label>کلاس آیکون</label>
-            <input type="text" name="icon" dir="ltr">
+            <input type="text" name="icon" dir="ltr" value="{{ $filter->icon ?? '' }}">
         </div>
     </div>
     <div class="col-lg-4">
         <div class="input-group">
             <label>موجودیت</label>
             <select name="entity" id="" class="select-js-type">
-                @foreach($filterEntities as $type => $persianNameEntity)
-                    <option value="{{ $type }}"
+                @foreach($filterEntities as $entity => $persianNameEntity)
+                    <option value="{{ $entity }}"
+                            @if(isset($filter) && $filter->entity === $entity) selected @endif
                     >{{ $persianNameEntity }}</option>
                 @endforeach
             </select>

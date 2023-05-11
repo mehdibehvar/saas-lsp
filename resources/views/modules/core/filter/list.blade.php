@@ -20,11 +20,16 @@
                 <div class="padding-x">
                     @if($filters->count() > 0)
                         @foreach($filters as $filter)
-                            @relativeInclude('partials._account-item', ['account' => $filter])
+                            @relativeInclude('partials._filter-item', ['filter' => $filter])
                         @endforeach
                     @else
                         آیتمی یافت نشد!
                     @endif
+                </div>
+            </div>
+            <div class="row row-fix-m">
+                <div class="col-12 pt-4">
+                    {{ $filters->appends(request()->all())->links('Component::pagination') }}
                 </div>
             </div>
         </section>
