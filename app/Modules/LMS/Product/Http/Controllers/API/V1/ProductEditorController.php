@@ -256,7 +256,10 @@ class ProductEditorController extends Controller
         $productItem = $product->items()->create($params);
         if ($productItem) {
             $this->addDefaultAssessmentItems($request, $product, $productItem, $type);
-            return JsonResponse::successfullyCreated('با موفقیت ایجاد گردید');
+
+            $data = $productItem->toArray();
+            $data['items'] = $productItem->items()->get()->toArray();
+            return JsonResponse::successfullyCreated('با موفقیت ایجاد گردید', $data);
         }
 
         return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
@@ -551,7 +554,7 @@ class ProductEditorController extends Controller
             return;
         }
 
-        foreach ($request->get('certification_items') as $selectedItem){
+        foreach ($request->get('certification_items') as $selectedItem) {
             $request->request->add([
                 'type' => CertificationAssessmentSteps::toProductItem($selectedItem),
                 'title' => CertificationAssessmentSteps::from($selectedItem)->toPersian(),
