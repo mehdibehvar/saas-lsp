@@ -26,6 +26,7 @@ class FilterController extends Controller
         $filters = (new FilterFilter)
             ->select(['*'])
             ->search($request->get('s'))
+            ->byEntity($request->get('entity'))
             ->with(['categories', 'values'])
             ->latest()
             ->paginate();

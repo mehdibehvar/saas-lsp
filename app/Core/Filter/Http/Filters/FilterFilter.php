@@ -24,9 +24,10 @@ class FilterFilter extends EntityFilter
         return $this;
     }
 
-    public function byUserId(int $id): static
+    public function byEntity(?string $entity): static
     {
-        $this->query->where('user_id', $id);
+        if (!empty($entity))
+        $this->query->where('entity', $entity);
         return $this;
     }
 
