@@ -2,6 +2,11 @@
 
 namespace App\Core\Filter\Http\Controllers;
 
+use App\Core\Filter\Entities\Filter;
+use App\Core\Filter\Enums\FilterEntity;
+use App\Core\Filter\Enums\FilterType;
+use App\Core\Filter\Http\Filters\FilterFilter;
+use App\Core\Filter\Validators\CreateOrUpdateFilterValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Location\Entities\Address;
@@ -9,6 +14,8 @@ use App\Core\Location\Entities\City;
 use App\Core\Location\Entities\Province;
 use App\Core\Location\Http\Filters\AddressFilter;
 use App\Core\Location\Validators\CreateOrUpdateAddressValidator;
+use App\Core\Term\Entities\Term;
+use App\Core\Term\Enums\TermType;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
@@ -16,31 +23,40 @@ class FilterController extends Controller
 {
     public function list(Request $request)
     {
-        $addresses = (new AddressFilter)
+        $filters = (new FilterFilter)
             ->select(['*'])
             ->search($request->get('s'))
-            ->with(['city', 'country', 'province', 'user'])
+            ->with([])
             ->latest()
             ->paginate();
 
+        $categories = Term::select(['id', 'name_fa', 'type'])
+            ->latest()
+            ->where('type', TermType::Category->value)
+            ->get();
+        $filterTypes = FilterType::persianList();
+        $filterEntities = FilterEntity::persianList();
+
         return WebResponse::view(
-            'modules.core.location.address.list',
+            'modules.core.filter.list',
             get_defined_vars()
         );
     }
 
     public function save(Request $request)
     {
-        $storeAddressValidator = CreateOrUpdateAddressValidator::validateOrFail($request->all());
-        $addressItem = $storeAddressValidator->validated();
-        $addressItem = $this->getArr($request, $addressItem);
-        if ($request->filled('address_id')) {
-            $address = Address::find($request->get('address_id'));
-            $address->update($addressItem);
+        $storeFilterValidator = CreateOrUpdateFilterValidator::validateOrFail($request->all());
+        $filterItem = $storeFilterValidator->except(['_token', 'categories', 'backurl']);
+        if ($request->filled('filter_id')) {
+            $filter = Filter::find($request->get('filter_id'));
+            $filter->update($filterItem);
         } else {
-            Address::create($addressItem);
+            $filter = Filter::create($filterItem);
         }
-        return JsonResponse::success('آدرس با موفقیت ذخیره شد.');
+
+        $filter->categories()->sync($request->get('categories'));
+
+        return JsonResponse::success('فیلتر با موفقیت ذخیره شد.');
     }
 
 

@@ -20,10 +20,9 @@ return new class extends Migration {
             $table->string('name_fa');
             $table->string('name_en')->nullable();
             $table->enum('type', ['text', 'textarea', 'select', 'checkbox', 'switch', 'number', 'datetime', 'color'])->nullable();
-            $table->json('display_condition')->nullable();
             $table->boolean('is_filterable')->default(true);
             $table->boolean('is_active')->default(true);
-            $table->text('icon')->nullable();
+            $table->string('icon')->nullable();
             $table->boolean('is_important')->default(false);
             $table->integer('sort_order')->nullable();
             $table->timestamps();

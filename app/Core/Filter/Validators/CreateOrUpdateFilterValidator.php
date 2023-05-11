@@ -2,23 +2,31 @@
 
 namespace App\Core\Filter\Validators;
 
+use App\Core\Bank\Enums\BankAccountIban;
+use App\Core\Bank\Enums\BankAccountStatus;
+use App\Core\Filter\Enums\FilterEntity;
+use App\Core\Filter\Enums\FilterType;
 use App\Core\General\Contracts\EntityValidator;
+use Illuminate\Validation\Rule;
 
 class CreateOrUpdateFilterValidator extends EntityValidator
 {
     public function rules(): array
     {
+        $validFilterType = collect(FilterType::cases())->pluck('value')->toArray();
+        $validFilterEntity = collect(FilterEntity::cases())->pluck('value')->toArray();
         return [
-            'user_id' => 'required|exists:users,id',
-            'city_id' => 'required|exists:location_cities,id',
-            'receiver_name' => 'required|string|max:50',
-            'receiver_mobile' => 'required|string|regex:/^09[0-9]{9}$/',
-            'address' => 'required',
-            'postal_code' => 'required|numeric',
-            'latitude' => ["required", "regex:/^[-]?((([0-8]?[0-9])(\.(\d{1,8}))?)|(90(\.0+)?))$/"],
-            "longitude" => ['required', "regex:/^[-]?((((1[0-7][0-9])|([0-9]?[0-9]))(\.(\d{1,8}))?)|180(\.0+)?)$/"
-            ],
-            'is_verified' => 'required',
+            'name_fa' => 'required|string|max:100',
+            'name_en' => 'required|string|max:100',
+            'is_filterable' => 'required|boolean',
+            'is_active' => 'required|boolean',
+            'is_important' => 'required|boolean',
+            'sort_order' => 'required|integer',
+            'icon' => 'nullable|string',
+            'categories' => 'required|array',
+            'categories.*' => 'exists:core_terms,id',
+            'type' => ['required', Rule::in($validFilterType)],
+            'entity' => ['required', Rule::in($validFilterEntity)],
         ];
     }
 }

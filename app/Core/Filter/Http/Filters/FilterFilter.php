@@ -2,6 +2,7 @@
 
 namespace App\Core\Filter\Http\Filters;
 
+use App\Core\Filter\Entities\Filter;
 use App\Core\Location\Entities\Address;
 use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
@@ -10,16 +11,14 @@ class FilterFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = Address::query();
+        $this->query = Filter::query();
     }
 
     public function search(string $searchKey = null): static
     {
         $this->query->where(function (Builder $query) use ($searchKey) {
-            $query->where('receiver_name', 'LIKE', "%$searchKey%")
-                ->orWhere('receiver_mobile', 'LIKE', "%$searchKey%")
-                ->orWhere('address', 'LIKE', "%$searchKey%")
-                ->orWhere('postal_code', 'LIKE', "%$searchKey%");
+            $query->where('name_fa', 'LIKE', "%$searchKey%")
+                ->orWhere('name_en', 'LIKE', "%$searchKey%");
         });
 
         return $this;
