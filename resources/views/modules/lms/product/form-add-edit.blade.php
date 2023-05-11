@@ -185,15 +185,24 @@
                                         اجازه دانلود محتوا داده شود
                                     </label>
                                 </div>
-
-                                <div class="col-xl-6">
+                                <div class="col-12">
+                                    <div class="line-separator first empty"></div>
+                                </div>
+                                <div class="col-xl-4">
                                     <label>
                                         <input class="switch" type="checkbox"
                                                name="required_interview" {{ $product->required_interview == 1 ? 'checked' : '' }}>
                                         نیازمند مصاحبه ورودی
                                     </label>
                                 </div>
-
+                                <div class="col-xl-8">
+                                    <div class="input-group">
+                                        <label>مصاحبه کنندگان اختصاصی</label>
+                                        <select name="dedicated_interviewers[]" id="">
+                                            <option value="">انتخاب کنید ...</option>
+                                        </select>
+                                    </div>
+                                </div>
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
                                 </div>
