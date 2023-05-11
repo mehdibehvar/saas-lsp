@@ -219,14 +219,14 @@
                                 </div>
                                 <div class="col-lg-6">
                                     <div class="input-group">
-                                        <label class="d-inline">روز قبل از شروع محصول فروش فعال گردد</label>
+                                        <label class="d-inline">تعداد روز فروش فعال قبل از برگزاری</label>
                                         <input class="text-center" type="number" min="1" name="sale_days"
                                                value="{{ $product->sale_days ?? 14 }}" autocomplete="off">
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
                                     <div class="input-group">
-                                        <label for="cycle_days">چرخه زمانی برگزاری</label>
+                                        <label for="cycle_days">چرخه زمانی فروش</label>
                                         <select id="cycle_days" name="cycle_days">
                                             @foreach($productCycleDays as $key => $name)
                                                 <option
@@ -327,7 +327,7 @@
                             </div>
                             <div class="col-xl-4 col-md-4">
                                 <div class="input-group">
-                                    <label class="min-w-fit">قیمت</label>
+                                    <label class="min-w-fit">قیمت به تومان</label>
                                     <input class="ltr" type="number" name="price" id="price"
                                            placeholder="مثلا: 2500000" autocomplete="off"
                                            value="{{  $product->price ?? '' }}">

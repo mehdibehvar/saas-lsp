@@ -34,7 +34,7 @@
                                 <div class="col-xl-6">
                                     <div class="input">
                                         <input type="text" name="title"
-                                               value="کاتالوگ برای محصول {{ $product->title }}">
+                                               value="کاتالوگ محصول {{ $product->title }}">
                                         <label>عنوان</label>
                                     </div>
                                 </div>
@@ -93,7 +93,7 @@
 
                                 <div class="col-xl-6">
                                     <div class="input">
-                                        <input type="text" name="title" value="بنر برای محصول {{ $product->title }}">
+                                        <input type="text" name="title" value="بنر محصول {{ $product->title }}">
                                         <label>عنوان</label>
                                     </div>
                                 </div>
