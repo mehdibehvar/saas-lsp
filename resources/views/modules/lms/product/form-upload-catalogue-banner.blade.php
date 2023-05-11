@@ -33,7 +33,8 @@
 
                                 <div class="col-xl-6">
                                     <div class="input">
-                                        <input type="text" name="title" value="">
+                                        <input type="text" name="title"
+                                               value="کاتالوگ برای محصول {{ $product->title }}">
                                         <label>عنوان</label>
                                     </div>
                                 </div>
@@ -41,7 +42,7 @@
                                 <div class="col-md-3">
                                     <label class="btn sm w-100 position-relative">
                                         <i class="si-image-download"></i>
-                                        کاتالوگ (سایز استاندارد لطفا)
+                                        انتخاب فایل PDF
                                         <input type="file" name="file" id="catalogue_url" class="d-none">
                                     </label>
                                 </div>
@@ -92,7 +93,7 @@
 
                                 <div class="col-xl-6">
                                     <div class="input">
-                                        <input type="text" name="title" value="">
+                                        <input type="text" name="title" value="بنر برای محصول {{ $product->title }}">
                                         <label>عنوان</label>
                                     </div>
                                 </div>
@@ -100,7 +101,7 @@
                                 <div class="col-md-3">
                                     <label class="btn sm w-100 position-relative">
                                         <i class="si-image-download"></i>
-                                        بنر (سایز استاندارد لطفا)
+                                        آپلود تصویر بنر
                                         <input type="file" name="file" id="banner_file" class="d-none">
                                     </label>
                                 </div>

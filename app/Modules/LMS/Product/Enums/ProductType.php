@@ -16,20 +16,18 @@ enum ProductType: int
     case InPersonConference = 60;
     case OnlineAssessment = 70;
     case DigitalProduct = 80;
-    case Book = 90;
 
     public function toPersian(): string
     {
         return match ($this) {
             self::OnlineCourse => 'مجازی - دوره آموزشی',
             self::OnlineWebinar => 'مجازی - وبینار',
-            self::SubscriptionCourse => 'مجازی - اشتراک آموزشی',
+            self::SubscriptionCourse => 'مجازی - کانال اشتراکی',
             self::InPersonCourse => 'حضوری - دوره آموزشی',
             self::InPersonWorkshop => 'حضوری - کارگاه',
             self::InPersonConference => 'حضوری - همایش',
             self::OnlineAssessment => 'آزمون و ارزیابی آنلاین',
-            self::DigitalProduct => 'محصول دیجیتال',
-            self::Book => 'کتاب',
+            self::DigitalProduct => 'محصول دیجیتال - کتاب',
         };
     }
 }
