@@ -26,6 +26,7 @@ $(document).ready(function ($) {
     $('.slugify, input[name=slug]').each(function (index, elm) {
         $(elm).val(slugNormalizer($(elm).val()))
     });
+    // TODO: fix: persian text and rtrim and ltrim for - _ space
 
     // Special event - for close model or dropdown.
     $(document).on('click', 'body', function (e) {
@@ -553,7 +554,7 @@ const removeClass = function (_this, target, className) {
     }
 };
 
-const toast = function (message, type = 'success', ttl = 1000, position = 'top-left') {
+const toast = function (message, type = 'success', ttl = 7000, position = 'top-left') {
     $('body').append('<span class="response-wrapper toast-' + position + ' ' + type + ' active">' + message + '</span>');
     setTimeout(function () {
         $('body > .response-wrapper').fadeOut().remove(250);
@@ -622,7 +623,7 @@ const Utils = {
             return false;
         }
         ajaxForm.beforeFilesUpload(function () {
-            ajaxForm.form.find('button[type=submit]').addClass('spinner-left');
+            ajaxForm.form.find('button:not([type=button]),[type=submit]').addClass('spinner-left');
         });
         ajaxForm.onFailedFileUpload(function (error) {
             console.log(error)
