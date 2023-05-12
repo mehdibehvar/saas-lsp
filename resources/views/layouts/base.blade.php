@@ -1,5 +1,5 @@
 @include('layouts.header')
-<body class="dash-base sidebar-expanded">
+<body class="dash-base">
 @include('layouts.quickbar')
 <div class="dash-screen">
     @include('layouts.navbar')
