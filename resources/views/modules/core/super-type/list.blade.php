@@ -1,20 +1,35 @@
 @extends('layouts.base')
-@section('title', 'تایپ‌های اختصاصی')
+@section('title', 'سوپرتایپ')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', ['تایپ‌های اختصاصی'])
+        @slot('items', ['سوپرتایپ'])
     @endcomponent
 @endsection
 @section('content')
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
-                <div class="item active">
-                    <i class="icon si-file-text"></i>
+                <a href="{{ route('core.term.list', ['type' => 'category', 'module' => request()->get('et')]) }}"
+                   class="item">
+                    <i class="icon si-share"></i>
                     <div class="text">
-                        <span class="title">تایپ‌های اختصاصی</span>
+                        <span class="title">دسته بندی‌ها</span>
                     </div>
-                </div>
+                </a>
+                <a href="{{ route('core.term.list', ['type' => 'tag', 'module' => request()->get('et')]) }}"
+                   class="item">
+                    <i class="icon si-tag-2"></i>
+                    <div class="text">
+                        <span class="title">برچسب‌ها</span>
+                    </div>
+                </a>
+                <a href="{{ route('core.superTypes.list', ['et' => request()->get('et')]) }}"
+                   class="item active">
+                    <i class="icon si-elements-5"></i>
+                    <div class="text">
+                        <span class="title">سوپرتایپ</span>
+                    </div>
+                </a>
                 @include('Component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
             </div>
             <div class="content">

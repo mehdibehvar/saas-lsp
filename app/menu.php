@@ -41,7 +41,6 @@ return [
         ["icon" => "si-comment-dots-r", "title" => "ریویوها", "url" => route('lms.review.list'), 'sub_module' => 'qc'],
         ["icon" => "si-shield-check-r", "title" => "مدارک", "url" => route('lms-document-list'), 'sub_module' => 'assessment'],
         ["icon" => "si-elements-2-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category', 'module' => 'lms'])],
-        ["icon" => "si-elements-5-r", "title" => "سوپر تایپ ها", "url" => route('core.superTypes.list', ['et' => 'lms'])],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('lms-reports')],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'LMS'])],
     ],
