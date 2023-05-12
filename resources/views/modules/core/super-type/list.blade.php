@@ -9,20 +9,22 @@
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
-                <a href="{{ route('core.term.list', ['type' => 'category', 'module' => request()->get('et')]) }}"
-                   class="item">
-                    <i class="icon si-share"></i>
-                    <div class="text">
-                        <span class="title">دسته بندی‌ها</span>
-                    </div>
-                </a>
-                <a href="{{ route('core.term.list', ['type' => 'tag', 'module' => request()->get('et')]) }}"
-                   class="item">
-                    <i class="icon si-tag-2"></i>
-                    <div class="text">
-                        <span class="title">برچسب‌ها</span>
-                    </div>
-                </a>
+                @if(!is_null(\App\Core\Term\Enums\TermModule::tryFrom(request()->get('et'))))
+                    <a href="{{ route('core.term.list', ['type' => 'category', 'module' => request()->get('et')]) }}"
+                       class="item">
+                        <i class="icon si-share"></i>
+                        <div class="text">
+                            <span class="title">دسته بندی‌ها</span>
+                        </div>
+                    </a>
+                    <a href="{{ route('core.term.list', ['type' => 'tag', 'module' => request()->get('et')]) }}"
+                       class="item">
+                        <i class="icon si-tag-2"></i>
+                        <div class="text">
+                            <span class="title">برچسب‌ها</span>
+                        </div>
+                    </a>
+                @endif
                 <a href="{{ route('core.superTypes.list', ['et' => request()->get('et')]) }}"
                    class="item active">
                     <i class="icon si-elements-5"></i>

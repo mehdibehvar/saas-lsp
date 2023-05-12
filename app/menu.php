@@ -84,7 +84,7 @@ return [
 
         ["icon" => "si-book-open-r", "title" => "پایگاه دانش", "url" => route('okb.topic.list')],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('okb.reports')],
-        ["icon" => "si-layers-r", "title" => "سوپر تایپ ها", "url" => route('core.superTypes.list', ['et' => 'OKBTopic'])],
+        ["icon" => "si-elements-2-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category', 'module' => 'OKBTopic'])],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'OKB'])],
     ],
     "سازمان‌ها و برندها" => [
