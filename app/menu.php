@@ -94,7 +94,7 @@ return [
         ["icon" => "si-layers-r", "title" => "سوپر تایپ ها", "url" => route('core.superTypes.list', ['et' => 'OKBTopic'])],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'OKB'])],
     ],
-    "آموزش سازمانی" => [
+    "سازمان‌ها و برندها" => [
         ['module' => 'organization'],
 
         ["icon" => "si-home-r", "title" => "مدیریت سازمان‌ها", "url" => route('app.organization.list')],
@@ -106,13 +106,12 @@ return [
     "منابع انسانی" => [
         ['module' => 'hr'],
 
-        ["icon" => "si-user-r", "title" => "کارکنان", "url" => route('hr.employees.list')],
+        ["icon" => "si-users-r", "title" => "کارکنان", "url" => route('hr.employees.list')],
         ["icon" => "si-briefcase-r", "title" => "عناوین شغلی", "url" => route('hr.position.list')],
         ["icon" => "si-share-r", "title" => "چارت سازمانی", "url" => route('hr.organizational.chart.list')],
         ["icon" => "si-box-r", "title" => "تیم‌ها", "url" => route('hr.team.list')],
         ["icon" => "si-award-r", "title" => "شایستگی‌ها", "url" => route('hr.competency.list')],
-        ["icon" => "", "title" => "پایگاه جذب", "url" => route('hr-recruitment-list')],
-        ["icon" => "", "title" => "سیبا", "url" => route('hr-siba-list')],
+        ["icon" => "si-user-arrow-bottom-r", "title" => "پایگاه جذب", "url" => route('hr-recruitment-list')],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('hr-reports')],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'HR'])],
     ],
@@ -120,7 +119,7 @@ return [
         ['module' => 'bpm'],
 
         ["icon" => "si-stack-r", "title" => "کارهای من", "url" => route('bpm.task.list')],
-        ["icon" => "si-activity-r", "title" => "فرایندها", "url" => route('bpm.workflow.list')],
+        ["icon" => "si-elements-plus-r", "title" => "فرایندها", "url" => route('bpm.workflow.list')],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('bpm.reports')],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'BPM'])],
     ],
@@ -135,8 +134,8 @@ return [
     ],
     "پرسشنامه" => [
         ['module' => 'survey'],
-        ["icon" => "si-comment-text-r", "title" => "پرسشنامه‌ها", "url" => route('survey.list')],
-        ["icon" => "si-comment-2-text-r", "title" => "پاسخنامه‌ها", "url" => route('survey.answer.list')],
+        ["icon" => "si-comment-2-question-r", "title" => "پرسشنامه‌ها", "url" => route('survey.list')],
+        ["icon" => "si-comments-2-r", "title" => "پاسخنامه‌ها", "url" => route('survey.answer.list')],
         ["icon" => "si-box-r", "title" => "کاندیدا‌ها", "url" => route('survey.candidate.list')],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'Survey'])],
     ],
