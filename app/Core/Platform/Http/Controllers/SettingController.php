@@ -22,7 +22,7 @@ class SettingController extends Controller
         $settings = Setting::query()
             ->where('module', $module)->get();
         $settings = $settings->groupBy('sub_module');
-        $modules = Platform::query()->pluck('name_fa', 'name_en')->toArray();
+        $modules = Platform::query()->pluck('name_fa', 'slug')->toArray();
 
         return WebResponse::view('modules.core.platform.setting.list', compact('settings', 'modules', 'module'));
     }
@@ -41,7 +41,7 @@ class SettingController extends Controller
         CreateSettingValidator::validateOrFail($request->all());
 
         $options = null;
-        if (in_array($request->get('type'), ['radio', 'select', 'checkbox']) && ! empty($request->get('options'))) {
+        if (in_array($request->get('type'), ['radio', 'select', 'checkbox']) && !empty($request->get('options'))) {
             $optionsKeyValues = explode(PHP_EOL, $request->get('options'));
             foreach ($optionsKeyValues as $optionsKeyValue) {
                 $option = explode(':', $optionsKeyValue);
@@ -100,7 +100,7 @@ class SettingController extends Controller
 
         return response()->streamDownload(function () use ($exportData) {
             echo $exportData;
-        }, date('Y-m-d_h:i:s').'_settings-export.json', $headers);
+        }, date('Y-m-d_h:i:s') . '_settings-export.json', $headers);
     }
 
     public function import(Request $request)
@@ -110,7 +110,7 @@ class SettingController extends Controller
             $oldSetting = Setting::query()->where('key', $setting['key'])->first();
             unset($setting['id'], $setting['created_at'], $setting['updated_at']);
 
-            if ($request->get('update') == 'true' && ! is_null($oldSetting)) {
+            if ($request->get('update') == 'true' && !is_null($oldSetting)) {
                 Setting::query()->where('id', $oldSetting->id)->update($setting);
             }
 

@@ -74,8 +74,10 @@ export default {
                     'Authorization': `Bearer ${parentData.authToken}`
                 }
             }).then(res => {
+                let item = res.data.data;
                 parentData.isLoading = false;
                 this.toast.success(res.data.message);
+                parentData.fields.items.push(item);
                 modal.hide();
             }, res => {
                 parentData.isLoading = false;

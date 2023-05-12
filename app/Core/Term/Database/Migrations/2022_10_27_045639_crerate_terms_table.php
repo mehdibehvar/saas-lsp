@@ -23,7 +23,7 @@ return new class extends Migration {
             $table->json('media')->nullable();
             $table->json('meta')->nullable();
             $table->integer('parent_id')->nullable();
-            $table->enum('module', ['cms', 'lms', 'shop']);
+            $table->enum('module', ['cms', 'lms', 'shop', 'OKBTopic']);
             $table->json('related')->nullable();
             $table->dateTime('created_at')->useCurrent();
             $table->dateTime('updated_at')->useCurrent();
