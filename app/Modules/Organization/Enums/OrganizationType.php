@@ -8,6 +8,7 @@ enum OrganizationType: string
     case Department = 'department';
     case Branch = 'branch';
     case Affiliate = 'affiliate';
+    case Brand = 'برند';
 
     public function toPersian()
     {
@@ -16,6 +17,7 @@ enum OrganizationType: string
             self::Department => 'دپارتمان',
             self::Branch => 'شعبه',
             self::Affiliate => 'نماینده فروش',
+            self::Brand => 'برند',
         };
     }
 }

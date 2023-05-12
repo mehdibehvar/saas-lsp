@@ -1,7 +1,8 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ asset('img/demo/avatar').'/'.FAKER('avatar') }}" alt="{{ $enrollment->user->real_name }}">
+            <img class="avatar lg" src="{{ asset('img/demo/avatar').'/'.FAKER('avatar') }}"
+                 alt="{{ $enrollment->user->real_name }}">
             <div class="list-col">
                 <span class="title">{{ $enrollment->user->real_name }}</span>
                 <small class="subtitle">{{ $enrollment->user->email }}</small>
@@ -20,58 +21,57 @@
                 <small class="title">{{ $enrollment->created_at_in_persian }}</small>
             </div>
         </div>
-        <span class="title text-success d-none d-md-flex">{{ $enrollment->is_active_in_persian }}</span>
-        <a href="{{ route('core.user.login-as', $enrollment->user->id) }}" class="row-icon btn-circle sm si-user-arrow-right" title="ورود به اکانت {{ $enrollment->user->real_name }}"></a>
-{{--        <a href="" class="row-icon btn-circle sm si-info"></a>--}}
-{{--        <a href="" class="row-icon btn-circle sm si-edit-3"></a>--}}
+        <span
+            class="title {{ $enrollment->is_active ? 'text-success' : 'text-danger' }} d-none d-md-flex">{{ $enrollment->is_active_in_persian }}</span>
+        <a href="{{ route('core.user.login-as', $enrollment->user->id) }}"
+           class="row-icon btn-circle sm si-user-arrow-right"
+           title="ورود به اکانت {{ $enrollment->user->real_name }}"></a>
+        <span class="row-icon btn-circle sm si-info" data-jsc="footer.info"></span>
+        <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.collapse-content"></span>
     </div>
-    <div class="footer">
+    <div class="footer info">
         <div class="card-inline">
             <table class="text-center">
                 <thead>
                 <tr>
                     <th class="text-end">قیمت دوره</th>
-                    <th>تعهد پرداخت</th>
-                    <th>پرداختی کنونی</th>
                     <th>تاریخ اتمام پشتیبانی</th>
                     <th>تاریخ انقضا</th>
-                    <th class="text-start">دلیل غیرفعال بودن</th>
                 </tr>
                 </thead>
                 <tbody class="border-0">
                 <tr>
-                    <td class="text-end"><?= FAKER('price') ?></td>
-                    <td><?= FAKER('price') ?></td>
-                    <td><?= FAKER('price') ?></td>
-                    <td><?= FAKER('date') ?></td>
-                    <td>-</td>
-                    <td class="text-start">-</td>
+                    <td class="text-end">{{ $enrollment->pay_amount_in_persian }} تومان</td>
+                    <td>{{ $enrollment->support_expiration_date_in_persian }}</td>
+                    <td>{{ $enrollment->expiration_date_in_persian }}</td>
+                    {{--                    <td>-</td>--}}
+                    {{--                    <td class="text-start">-</td>--}}
                 </tr>
                 </tbody>
             </table>
-            <table class="text-center">
-                <caption>فاکتورها:</caption>
-                <thead>
-                <tr>
-                    <th class="text-end">عنوان</th>
-                    <th>سررسید</th>
-                    <th>مبلغ</th>
-                    <th>تغیر مبلغ</th>
-                    <th class="text-start">تغیر وضعیت</th>
-                </tr>
-                </thead>
-                <tbody class="border-0">
-                <tr>
-                    <td class="text-end">پرداخت کامل</td>
-                    <td><?= FAKER('date') ?></td>
-                    <td><?= FAKER('price') ?></td>
-                    <td class="text-success">پرداخت شده</td>
-                    <td class="text-start text-success">
-                        <i class="si-check-circle icon"></i>
-                    </td>
-                </tr>
-                </tbody>
-            </table>
+            {{--            <table class="text-center">--}}
+            {{--                <caption>فاکتورها:</caption>--}}
+            {{--                <thead>--}}
+            {{--                <tr>--}}
+            {{--                    <th class="text-end">عنوان</th>--}}
+            {{--                    <th>سررسید</th>--}}
+            {{--                    <th>مبلغ</th>--}}
+            {{--                    <th>تغیر مبلغ</th>--}}
+            {{--                    <th class="text-start">تغیر وضعیت</th>--}}
+            {{--                </tr>--}}
+            {{--                </thead>--}}
+            {{--                <tbody class="border-0">--}}
+            {{--                <tr>--}}
+            {{--                    <td class="text-end">پرداخت کامل</td>--}}
+            {{--                    <td><?= FAKER('date') ?></td>--}}
+            {{--                    <td><?= FAKER('price') ?></td>--}}
+            {{--                    <td class="text-success">پرداخت شده</td>--}}
+            {{--                    <td class="text-start text-success">--}}
+            {{--                        <i class="si-check-circle icon"></i>--}}
+            {{--                    </td>--}}
+            {{--                </tr>--}}
+            {{--                </tbody>--}}
+            {{--            </table>--}}
         </div>
     </div>
     {{--                    active--}}
@@ -83,26 +83,32 @@
                     کوتاهی نماید، میتوانید اشتراک ایشان رو غیرفعال نمایید. دقت کنید که در صورت
                     غیرفعالسازی حتما توضیحات و دلیل غیرفعالسازی را ثبت نمایید.</p>
             </div>
-            <form action="{{ route('lms.enrollment.update-activation', $enrollment->id ?? 1) }}" class="col-xl-6 col-lg-7 mt-3 mt-lg-0">
+            <form action="{{ route('lms.enrollment.update-activation', $enrollment->id) }}" method="post"
+                  class="col-xl-6 col-lg-7 mt-3 mt-lg-0" data-jsc="ajax-form">
+                @csrf
+                @method('PUT')
                 <div class="row">
                     <div class="col-12">
                         <label> توضیحات فعالسازی یا غیرفعال سازی اشتراک را حتما وارد نمایید.</label>
                     </div>
                     <div class="col-12">
                         <div class="input textarea">
-                            <textarea name="inactivation_description"></textarea>
+                            <textarea
+                                name="inactivation_description">{{ $enrollment->inactivation_description }}</textarea>
                             <label>دلیل غیرفعال سازی</label>
                         </div>
                     </div>
                     <div class="col-sm-4 col-6">
                         <label class="input">
-                            <input type="radio" name="is_active" value="1" checked>
+                            <input type="radio" name="is_active"
+                                   value="1" {{ $enrollment->is_active ? 'checked' : '' }}>
                             فعالسازی
                         </label>
                     </div>
                     <div class="col-sm-4 col-6">
                         <label class="input">
-                            <input type="radio" name="is_active" value="0">
+                            <input type="radio" name="is_active"
+                                   value="0" {{ !$enrollment->is_active ? 'checked' : '' }}>
                             غیرفعالسازی
                         </label>
                     </div>
@@ -113,7 +119,11 @@
             </form>
         </div>
         <div class="card-inline row justify-content-between align-items-start">
-            <div class="col-lg-5">
+            <form action="{{ route('lms.enrollment.emergency-refund', $enrollment->id) }}" data-jsc="ajax-form"
+                  method="post"
+                  class="col-lg-5">
+                @csrf
+                @method('PUT')
                 <div class="row">
                     <div class="col-12">
                         <span class="card-title">ثبت انصراف مستقیم و سریع:</span>
@@ -128,8 +138,11 @@
                         <button class="btn-primary w-100">تایید</button>
                     </div>
                 </div>
-            </div>
-            <div class="col-lg-6">
+            </form>
+            <form class="col-lg-6" method="post" action="{{ route('lms.enrollment.transfer', $enrollment->id) }}"
+                  data-jsc="ajax-form">
+                @csrf
+                @method('PUT')
                 <div class="row align-items-center">
                     <div class="col-12 mt-3 mt-lg-0">
                         <span class="card-title">انتقال ثبت نامی به فرد دیگر:</span>
@@ -142,7 +155,7 @@
                     </div>
                     <div class="col-lg-9 col-md-5 col-sm-9">
                         <label>
-                            <input type="checkbox" name="check" value="">
+                            <input type="checkbox" name="check">
                             از انتقال این ثبت نامی مطمئنم:
                         </label>
                     </div>
@@ -150,7 +163,7 @@
                         <button class="btn-primary w-100">تایید</button>
                     </div>
                 </div>
-            </div>
+            </form>
         </div>
     </div>
 </div>

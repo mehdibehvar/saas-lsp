@@ -14,6 +14,7 @@ use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Notifications\UserRegistrationSMSNotification;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use PHPUnit\Exception;
 
@@ -78,23 +79,23 @@ class UserController extends Controller
         }
         session()->put('login_as_yourself', UserService::user()->id);
 
-        UserService::logout();
+        Auth::logout();
 
         UserService::loginUsingId($user->id);
 
-        return WebResponse::redirect('core.user.list');
+        return redirect()->back();
     }
 
     public function loginAsYourself(Request $request)
     {
         if (session()->has('login_as_yourself')) {
-            UserService::logout();
+            Auth::logout();
 
             UserService::loginUsingId(session()->get('login_as_yourself'));
 
             session()->forget('login_as_yourself');
         }
 
-        return WebResponse::redirect('core.user.list');
+        return redirect()->back();
     }
 }

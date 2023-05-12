@@ -109,9 +109,9 @@ class ProductItemAttachmentController extends Controller
                 $attachment = Attachment::find($createAttachmentValidator->get('attachment_id'));
             } else {
                 $attachmentData = upload_file($request->file('file'), $request->user()->id);
-                /*if (empty($attachmentData)) {
+                if (empty($attachmentData)) {
                     return JsonResponse::badRequest('فایل آپلود نشد');
-                }*/
+                }
                 if (!$attachmentData['data']['success']) {
                     return JsonResponse::badRequest('پیوست اضافه نشد لطفا دوباره امتحان کنید');
                 }
