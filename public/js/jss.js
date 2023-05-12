@@ -30,7 +30,6 @@ $(document).ready(function ($) {
     $('.slugify, input[name=slug]').each(function (index, elm) {
         $(elm).val(slugNormalizer($(elm).val()))
     });
-    // TODO: fix: persian text and rtrim and ltrim for - _ space
 
     // Special event - for close model or dropdown.
     $(document).on('click', 'body', function (e) {
