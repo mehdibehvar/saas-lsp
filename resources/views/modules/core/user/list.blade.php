@@ -19,6 +19,9 @@
                     </select>
                 </div>
                 @include('Component::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-2','input_class' => 'start'])
+                <div class="col-xl-2 col-sm-4 col-6 me-auto">
+                    <a href="{{ route('core.role.list') }}" class="btn-primary sm w-100">نقش‌های کاربری</a>
+                </div>
             </div>
             <div class="content">
                 @foreach($users as $user)
@@ -114,7 +117,7 @@
                                     <select name="" id="" class="select-js-role">
                                         @foreach($roles as $role)
                                             <option
-                                                    value="{{ $role->name }}" {{ in_array($role->name, $user->roles) ? 'selected' : '' }}>{{ $role->name_fa }}</option>
+                                                value="{{ $role->name }}" {{ in_array($role->name, $user->roles) ? 'selected' : '' }}>{{ $role->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
