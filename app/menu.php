@@ -31,7 +31,7 @@ return [
         ["icon" => "si-comment-text-r", "title" => "نظرات", "url" => route('core.comment.list', ['et' => 'post'])],
         ["icon" => "si-anchor-r", "title" => "قلاب ها", "url" => route('cms.post.list')],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('cms.reports'), 'min_access' => RoleLevel::Manager],
-        ["icon" => "si-chart-line-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms']), 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms']), 'min_access' => RoleLevel::Manager],
     ],
     "آموزش" => [
         ['module' => 'lms'],
@@ -62,9 +62,9 @@ return [
     "مارکتینگ" => [
         ['module' => 'marketing'],
 
-        ["icon" => "", "title" => "کمپین ها", "url" => route('marketing-campaign-list')],
-        ["icon" => "", "title" => "مدیریت بنرها", "url" => route('marketing-banner-list')],
-        ["icon" => "", "title" => "باشگاه مشتریان", "url" => route('marketing-customer-club-list')],
+        ["icon" => "si-crosshair-r", "title" => "کمپین ها", "url" => route('marketing-campaign-list')],
+        ["icon" => "si-image-r", "title" => "مدیریت بنرها", "url" => route('marketing-banner-list')],
+        ["icon" => "si-user-circle-r", "title" => "باشگاه مشتریان", "url" => route('marketing-customer-club-list')],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('marketing-reports')],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'CMS'])],
     ],
@@ -75,7 +75,7 @@ return [
         ["icon" => "si-procent-circle-r", "title" => "کدهای تخفیف", "url" => route('salesflow.coupon.list'), 'sub_module' => 'cart'],
         ["icon" => "si-cash-r", "title" => "پرداخت ها", "url" => route('salesflow.payment.list'), 'sub_module' => 'payment'],
         ["icon" => "si-credit-card-outcome-r", "title" => "لینک پرداخت مستقیم", "url" => ''],
-        ["icon" => "si-ticket-r", "title" => "درگاه ها", "url" => route('salesflow.gateway.list'), 'sub_module' => 'payment'],
+        ["icon" => "si-arrow-swap-r", "title" => "درگاه ها", "url" => route('salesflow.gateway.list'), 'sub_module' => 'payment'],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => '#'],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'SalesFlow'])],
     ],
@@ -119,7 +119,7 @@ return [
         ['module' => 'bpm'],
 
         ["icon" => "si-stack-r", "title" => "کارهای من", "url" => route('bpm.task.list')],
-        ["icon" => "si-elements-plus-r", "title" => "فرایندها", "url" => route('bpm.workflow.list')],
+        ["icon" => "si-route-r", "title" => "فرایندها", "url" => route('bpm.workflow.list')],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('bpm.reports')],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'BPM'])],
     ],
