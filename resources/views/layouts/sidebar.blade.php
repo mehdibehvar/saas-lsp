@@ -33,7 +33,9 @@
                             @endif
                         @endif
 
-                        <a href="<?=$menu['url'] ?>"><i class="icon <?=$menu['icon'] ?>"></i>
+                        <a href="<?=$menu['url'] ?>"
+                           @if(request()->fullUrl() == $menu['url'] || request()->url() == strtok($menu['url'], '?')) class="active" @endif ><i
+                                class="icon <?=$menu['icon'] ?>"></i>
                             <span class="text"><?= $menu['title'] ?></span>
                         </a>
                     @endforeach
