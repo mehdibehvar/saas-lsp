@@ -112892,7 +112892,7 @@ function createVideoTypeRegExp(types) {
 function insertVideoTag(writer, model, attributes = {}, file) {
     const selection = editor.model.document.selection;
     const insertAtSelection = (0,_ckeditor_ckeditor5_widget_src_utils__WEBPACK_IMPORTED_MODULE_0__.findOptimalInsertionRange)(selection, model);
-    let tag = '[ck-video=id:'+attributes.uploadId+',src:none,with:100%,height:100%,type:' + file.type + ',size:' + file.size + ',name:'+file.name+']';
+    let tag = '[video h=100% w=100%]'+attributes.uploadId+'[/video]';
 
     const videoTagText = writer.createText(tag, attributes);
     model.insertContent(videoTagText, insertAtSelection);
@@ -112991,7 +112991,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var ckeditor5_src_upload__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ckeditor5/src/upload */ "./node_modules/ckeditor5/src/upload.js");
 /* harmony import */ var _utils__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./utils */ "./src/video-uploader/src/utils.js");
 /* harmony import */ var _videouploadercommand__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./videouploadercommand */ "./src/video-uploader/src/videouploadercommand.js");
-/* harmony import */ var _ckeditor_ckeditor5_image_src_imageupload_uploadimagecommand__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ckeditor/ckeditor5-image/src/imageupload/uploadimagecommand */ "./node_modules/@ckeditor/ckeditor5-image/src/imageupload/uploadimagecommand.js");
 /**
  * @license Copyright (c) 2003-2023, CKSource Holding sp. z o.o. All rights reserved.
  * For licensing, see LICENSE.md or https://ckeditor.com/legal/ckeditor-oss-license
@@ -112999,7 +112998,6 @@ __webpack_require__.r(__webpack_exports__);
 /**
  * @module video-uploader/videouploaderediting
  */
-
 
 
 
@@ -113047,11 +113045,13 @@ class VideoUploaderEditing extends ckeditor5_src_core__WEBPACK_IMPORTED_MODULE_0
         const fileRepository = editor.plugins.get(ckeditor5_src_upload__WEBPACK_IMPORTED_MODULE_3__.FileRepository);
         const clipboardPipeline = editor.plugins.get('ClipboardPipeline');
         const fileTypes = (0,_utils__WEBPACK_IMPORTED_MODULE_4__.createVideoTypeRegExp)(editor.config.get('video.upload.types'));
-        // const uploadImageCommand = new UploadImageCommand(editor);
 
         // Register `videoUploader` command.
         const videoUploaderCommand = new _videouploadercommand__WEBPACK_IMPORTED_MODULE_5__["default"](editor);
         editor.commands.add('videoUploader', videoUploaderCommand);
+
+        // Setup schema to allow uploadId and uploadStatus for files.
+        schema.extend('$text', {allowAttributes: ['uploadId', 'uploadStatus']});
 
         // Upload placeholder images that appeared in the model.
         doc.on('change', () => {
@@ -113066,6 +113066,7 @@ class VideoUploaderEditing extends ckeditor5_src_core__WEBPACK_IMPORTED_MODULE_0
                     const isInsertedInGraveyard = entry.position.root.rootName == '$graveyard';
                     for (const fileElement of getFileLinksFromChangeItem(editor, item)) {
                         // Check if the image element still has upload id.
+                        console.log(fileElement)
                         const uploadId = fileElement.getAttribute('uploadId');
                         if (!uploadId) {
                             continue;
@@ -113222,7 +113223,7 @@ function isHtmlIncluded(dataTransfer) {
 
 function getFileLinksFromChangeItem(editor, item) {
     return Array.from(editor.model.createRangeOn(item))
-        .filter(value => console.log(value.item.data))
+        .filter(value => value.item.data && value.item.data.includes('[video'))
         .map(value => value.item);
 }
 
