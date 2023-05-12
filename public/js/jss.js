@@ -514,7 +514,6 @@ class CKEditorUploadAdapter {
     constructor(loader) {
         // The file loader instance to use during the upload.
         this.loader = loader;
-        this.uploader = new FileUploader();
     }
 
     // Starts the upload process.

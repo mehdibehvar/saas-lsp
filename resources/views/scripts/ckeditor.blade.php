@@ -9,7 +9,7 @@
     document.querySelectorAll('.editor').forEach(function (elm) {
         ClassicEditor
             .create(elm, {
-                extraPlugins: [CKEditorUploadAdapterPlugin/*, lineutils, clipboard, widgetselection, widget, html5video*/],
+                extraPlugins: [CKEditorUploadAdapterPlugin],
                 image: {
                     upload: {
                         types: ['jpeg', 'png', 'jpg', 'gif', 'webp', 'svg']
