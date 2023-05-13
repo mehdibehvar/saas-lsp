@@ -135,7 +135,10 @@ class CareerPathController extends Controller
             ->orWhere('id', $id)
             ->first();
 
-        return JsonResponse::success('', ($careerPath?->toArray() ?? []));
+        $careerPathAsArray = $careerPath?->toArray();
+        $careerPathAsArray['notes'] = $careerPath->getNotesAndAttachments();
+
+        return JsonResponse::success('', $careerPathAsArray);
     }
 
     /**
@@ -352,18 +355,18 @@ class CareerPathController extends Controller
 
         try {
             if (is_null($addAttachmentValidator->get('attachment_id')) and $addAttachmentValidator->get('type') == CareerPathAttachmentType::Voice->value) {
-                $fileData = json_decode($addAttachmentValidator->get('file'), true);
+                $fileData = json_decode($addAttachmentValidator->get('content'), true);
                 $attachment = Attachment::createOrUpdate($fileData);
                 $careerPath->attachments()->save($attachment);
 
-                return JsonResponse::success('پیوست اضافه شد', $careerPath->getNotesAndAttachments(),);
+                return JsonResponse::success('پیوست اضافه شد', $careerPath->getNotesAndAttachments());
             }
             if (!is_null($addAttachmentValidator->get('attachment_id')) and $addAttachmentValidator->get('type') == CareerPathAttachmentType::Voice->value) {
                 $attachment = Attachment::find($addAttachmentValidator->get('attachment_id'));
-                $fileData = json_decode($addAttachmentValidator->get('file'), true);
+                $fileData = json_decode($addAttachmentValidator->get('content'), true);
                 Attachment::createOrUpdate($fileData, $addAttachmentValidator->get('title'), $attachment);
 
-                return JsonResponse::success('پیوست بروزرسانی شد', $careerPath->getNotesAndAttachments(),);
+                return JsonResponse::success('پیوست بروزرسانی شد', $careerPath->getNotesAndAttachments());
             }
 
             if (is_null($addAttachmentValidator->get('attachment_id')) and $addAttachmentValidator->get('type') == CareerPathAttachmentType::Text->value) {

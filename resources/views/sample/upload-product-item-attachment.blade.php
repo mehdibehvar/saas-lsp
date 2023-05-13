@@ -33,9 +33,6 @@
                         </label>
                     </div>
 
-                    {{--                                <div class="col-12">--}}
-                    {{--                                    <textarea name="description" rows="3" placeholder="توضیحات"></textarea>--}}
-                    {{--                                </div>--}}
                     <div class="col-md-2">
                         <button type="submit" class="btn-primary px-5 w-100 sm">آپلود کاتالوگ
                         </button>

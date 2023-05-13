@@ -34,7 +34,8 @@ Route::prefix('v1/lms/product-item/{productItem:id}')->middleware('auth:sanctum'
     Route::delete('attachments', [ProductItemAttachmentController::class, 'delete'])->name('attachments.delete');
 });
 
-Route::prefix('v1/lms/career-path')->middleware('auth:sanctum')->name('api.lms.career-path')->group(function () {
+//->middleware('auth:sanctum')
+Route::prefix('v1/lms/career-path')->name('api.lms.career-path')->group(function () {
     Route::get('', [CareerPathController::class, 'list'])->name('list');
     Route::get('{id}', [CareerPathController::class, 'show'])->name('show');
     Route::get('{careerPath:id}/items', [CareerPathController::class, 'showItems'])->name('show-items');
