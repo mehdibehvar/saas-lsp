@@ -364,26 +364,30 @@ class CareerPathController extends Controller
             if (!is_null($addAttachmentValidator->get('attachment_id')) and $addAttachmentValidator->get('type') == CareerPathAttachmentType::Voice->value) {
                 $attachment = Attachment::find($addAttachmentValidator->get('attachment_id'));
                 $fileData = json_decode($addAttachmentValidator->get('content'), true);
-                Attachment::createOrUpdate($fileData, $addAttachmentValidator->get('title'), $attachment);
+                Attachment::createOrUpdate($fileData, $addAttachmentValidator->get('title') ?? '', $attachment);
 
                 return JsonResponse::success('پیوست بروزرسانی شد', $careerPath->getNotesAndAttachments());
             }
 
             if (is_null($addAttachmentValidator->get('attachment_id')) and $addAttachmentValidator->get('type') == CareerPathAttachmentType::Text->value) {
                 $careerPath->addTextNote($addAttachmentValidator->get('user_id'), $addAttachmentValidator->get('content'));
+
+                return JsonResponse::success('پیوست اضافه شد', [
+                    'notes' => $careerPath->getNotesAndAttachments(),
+                ]);
             }
 
             if (!is_null($addAttachmentValidator->get('attachment_id')) and $addAttachmentValidator->get('type') == CareerPathAttachmentType::Text->value) {
                 $careerPath->updateTextNote($addAttachmentValidator->get('attachment_id'), $addAttachmentValidator->get('user_id'), $addAttachmentValidator->get('content'));
+
+                return JsonResponse::success('پیوست بروزرسانی شد', [
+                    'notes' => $careerPath->getNotesAndAttachments(),
+                ]);
             }
 
         } catch (\Exception $exception) {
             return JsonResponse::badRequest($exception->getMessage());
         }
-
-        return JsonResponse::success('پیوست اضافه شد', [
-            'notes' => $careerPath->getNotesAndAttachments(),
-        ]);
     }
 
     /**

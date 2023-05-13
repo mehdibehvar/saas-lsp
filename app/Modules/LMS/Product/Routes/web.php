@@ -23,15 +23,3 @@ Route::prefix('lms/career-path')->name('lms.career-path.')->group(function () {
     Route::get('add', [CareerPathController::class, 'add'])->name('add');
     Route::get('{careerPath:id}/edit', [CareerPathController::class, 'edit'])->name('edit');
 });
-
-Route::get('upload-product-item-attachment', function () {
-    $product = \App\Modules\LMS\Product\Entities\Product::first();
-
-    return view('sample.upload-product-item-attachment', compact('product'));
-});
-
-Route::get('upload-career-path-attachment', function () {
-    $careerPath = \App\Modules\LMS\Product\Entities\CareerPath::first();
-
-    return view('sample.upload-career-path-attachment', compact('careerPath'));
-});
