@@ -11,7 +11,7 @@ class CreateOrUpdateAttachmentValidator extends EntityValidator
     {
         return [
             'attachment_id' => 'nullable|exists:attachments,id',
-            'file' => 'required|file',
+            'file' => 'required',
             'title' => 'required|string',
             'stream_service' => 'nullable|string',
             'stream_id' => 'nullable|numeric',

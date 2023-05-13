@@ -31,7 +31,6 @@ class AttachmentController
     public function createOrUpdate(Request $request, Attachment $attachment)
     {
         $attachmentValidator = AttachmentValidator::validateOrFail($request->all());
-
         if ($request->route('attachment')) {
             $attachment->title = $attachmentValidator->get('title');
             $attachment->save();
