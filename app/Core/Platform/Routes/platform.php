@@ -7,7 +7,7 @@ use App\Core\Platform\Http\Controllers\PlatformController;
 use App\Core\Platform\Http\Controllers\MonitoringController;
 use App\Core\Platform\Http\Controllers\SettingController;
 
-Route::get('app/core/setting/{module}', [SettingController::class, 'list'])
+Route::get('core/setting/{module}', [SettingController::class, 'list'])
     ->name('core.setting');
 
 Route::prefix('platform/setting')

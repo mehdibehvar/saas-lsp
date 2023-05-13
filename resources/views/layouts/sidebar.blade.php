@@ -34,7 +34,7 @@
                         @endif
 
                         <a href="<?=$menu['url'] ?>"
-                           @if(request()->fullUrl() == $menu['url'] || request()->url() == strtok($menu['url'], '?')) class="active" @endif ><i
+                           @if(request()->fullUrl() == $menu['url'] || (request()->get('module') == $subMenus[0]['module'] && request()->url() == strtok($menu['url'], '?'))) class="active" @endif ><i
                                 class="icon <?=$menu['icon'] ?>"></i>
                             <span class="text"><?= $menu['title'] ?></span>
                         </a>
