@@ -96,39 +96,12 @@ class ProductItemAttachmentController extends Controller
 
         try {
             if ($createAttachmentValidator->get('attachment_id')) {
-                Attachment::find($createAttachmentValidator->get('attachment_id'))->update([
-                    'title' => $createAttachmentValidator->get('title'),
-                    'stream_service' => $createAttachmentValidator->get('stream_service'),
-                    'stream_id' => $createAttachmentValidator->get('stream_id'),
-                    'url' => $createAttachmentValidator->get('uri'),
-                    'size' => $createAttachmentValidator->get('size'),
-                    'duration' => intval($createAttachmentValidator->get('duration')),
-                    'type' => AttachmentType::from($createAttachmentValidator->get('type')),
-                ]);
-
                 $attachment = Attachment::find($createAttachmentValidator->get('attachment_id'));
+                $fileData = json_decode($createAttachmentValidator->get('file'), true);
+                $attachment = Attachment::createOrUpdate($fileData, $createAttachmentValidator->get('title'), $attachment);
             } else {
-                $attachmentData = upload_file($request->file('file'), $request->user()->id);
-                if (empty($attachmentData)) {
-                    return JsonResponse::badRequest('فایل آپلود نشد');
-                }
-                if (!$attachmentData['data']['success']) {
-                    return JsonResponse::badRequest('پیوست اضافه نشد لطفا دوباره امتحان کنید');
-                }
-
-                $attachmentData = $attachmentData['data']['data'];
-
-                $attachment = new Attachment([
-                    'title' => $createAttachmentValidator->get('title'),
-                    'stream_service' => $attachmentData['stream_service'],
-                    'stream_id' => $attachmentData['stream_id'],
-                    'url' => $attachmentData['url'],
-                    'size' => $attachmentData['size'],
-                    'duration' => intval($attachmentData['duration']),
-                    'type' => AttachmentType::from($createAttachmentValidator->get('type')),
-                    'created_by' => $request->user()->id,
-                ]);
-
+                $fileData = json_decode($createAttachmentValidator->get('file'), true);
+                $attachment = Attachment::createOrUpdate($fileData, $createAttachmentValidator->get('title'));
                 $productItem->addAttachment($attachment);
             }
         } catch (Exception $exception) {
