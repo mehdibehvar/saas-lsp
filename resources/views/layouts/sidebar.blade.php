@@ -1,6 +1,6 @@
 <div class="dash-sidebar accordions">
     <div class="header">
-        <i class="btn-circle sidebar-toggle si-menu-r"></i>
+        <i class="btn-circle sidebar-toggle si-menu-r" onclick="toggleClass(this, 'body', 'sidebar-expanded')"></i>
         <a href="" class="navbar-brand"></a>
     </div>
     @foreach(routes() as $menuTitle => $subMenus)
@@ -34,7 +34,7 @@
                         @endif
 
                         <a href="<?=$menu['url'] ?>"
-                           @if(request()->fullUrl() == $menu['url'] || request()->url() == strtok($menu['url'], '?')) class="active" @endif ><i
+                           @if(request()->fullUrl() == $menu['url'] || (request()->get('module') == $subMenus[0]['module'] && request()->url() == strtok($menu['url'], '?'))) class="active" @endif ><i
                                 class="icon <?=$menu['icon'] ?>"></i>
                             <span class="text"><?= $menu['title'] ?></span>
                         </a>

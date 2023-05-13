@@ -19,11 +19,12 @@ class AddAttachmentValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        if ($this->requestData['type'] == CareerPathAttachmentType::Voice->value
-            and is_string($this->requestData['content'])) {
-            $this->setError('صوت به درستی ارسال نشده است');
-
-            return true;
+        if ($this->requestData['type'] == CareerPathAttachmentType::Voice->value) {
+            $data = json_decode($this->requestData['content']);
+            if (json_last_error() !== JSON_ERROR_NONE) {
+                $this->setError('صوت به درستی ارسال نشده است');
+                return true;
+            }
         }
 
         if ($this->requestData['type'] == CareerPathAttachmentType::Text->value
