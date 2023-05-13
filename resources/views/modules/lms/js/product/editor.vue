@@ -2,27 +2,6 @@
     <ConfirmDialog/>
     <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
                :color="'#1a77f3'"/>
-    <section class="md drawer-lg drawer-section no-header min-h-fit sticky-top">
-        <div class="content padding-x">
-            <div class="list">
-                <template v-for="item in fields.items">
-                    <template v-if="fields.items_type['Heading'] == item.type">
-                        <a href="#">
-                        <span class="truncate">
-{{ item.title }}</span>
-                        </a>
-                    </template>
-                    <template v-else>
-                        <a href="#">
-                            <i class="icon si-chart-bar-r"></i>
-                            <span class="truncate">
-{{ item.title }}</span>
-                        </a>
-                    </template>
-                </template>
-            </div>
-        </div>
-    </section>
     <section>
         <div class="header row">
             <div class="col-xl-6 col-lg-12 d-inline-flex">
