@@ -1,5 +1,5 @@
 <template>
-    <div class="modal" id="attachment-modal">
+    <div class="modal stable" id="attachment-modal">
         <div class="card" id="item_attachments_frm">
             <div class="header text-success">
                 <i class="icon si-paperclip-r"></i>
