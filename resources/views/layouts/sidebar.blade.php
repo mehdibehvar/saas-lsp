@@ -4,7 +4,9 @@
         <a href="" class="navbar-brand"></a>
     </div>
     @foreach(routes() as $menuTitle => $subMenus)
-        <div class="accordion"><!-- expanded -->
+        <div
+            class="accordion @if(!request()->has('module') && request()->segment(1) == ($subMenus[0]['module'] ?? '') || request()->get('module') == ($subMenus[0]['module'] ?? '')) expanded @endif">
+            <!-- expanded -->
             @if(isset($subMenus[0]['module']))
                 @if(
                     has_access('menu', $subMenus[0]['module']) and
@@ -31,7 +33,9 @@
                             @endif
                         @endif
 
-                        <a href="<?=$menu['url'] ?>"><i class="icon <?=$menu['icon'] ?>"></i>
+                        <a href="<?=$menu['url'] ?>"
+                           @if(request()->fullUrl() == $menu['url'] || request()->url() == strtok($menu['url'], '?')) class="active" @endif ><i
+                                class="icon <?=$menu['icon'] ?>"></i>
                             <span class="text"><?= $menu['title'] ?></span>
                         </a>
                     @endforeach

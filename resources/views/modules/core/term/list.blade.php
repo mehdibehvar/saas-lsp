@@ -18,6 +18,15 @@
                         <span class="title">برچسب‌ها</span>
                     </div>
                 </a>
+                @if(array_key_exists(request()->get('module'), config('superType.model_map', [])))
+                    <a href="{{ route('core.superTypes.list', ['et' => request()->get('module')]) }}"
+                       class="item">
+                        <i class="icon si-elements-5"></i>
+                        <div class="text">
+                            <span class="title">سوپرتایپ</span>
+                        </div>
+                    </a>
+                @endif
                 @include('Component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
             </div>
             @relativeInclude('list-terms')

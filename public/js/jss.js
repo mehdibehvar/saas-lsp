@@ -20,7 +20,11 @@ $(document).ready(function ($) {
     });
 
     $(document).on('keyup', '.slugify, input[name=slug]', function (e) {
-        $(this).val(slugNormalizer($(this).val()))
+        $(this).val(toEnNumber(slugNormalizer($(this).val())));
+    });
+
+    $(document).on('change', '.slugify, input[name=slug]', function (e) {
+        $(this).val($(this).val().replace(/^-+|-+$/gm,''));
     });
 
     $('.slugify, input[name=slug]').each(function (index, elm) {
@@ -553,7 +557,7 @@ const removeClass = function (_this, target, className) {
     }
 };
 
-const toast = function (message, type = 'success', ttl = 1000, position = 'top-left') {
+const toast = function (message, type = 'success', ttl = 7000, position = 'top-left') {
     $('body').append('<span class="response-wrapper toast-' + position + ' ' + type + ' active">' + message + '</span>');
     setTimeout(function () {
         $('body > .response-wrapper').fadeOut().remove(250);
@@ -561,12 +565,9 @@ const toast = function (message, type = 'success', ttl = 1000, position = 'top-l
 };
 
 const slugNormalizer = function (slug) {
-    slug = toEnNumber(slug);
-
     return slug.toLowerCase()
         .replace(/ /g, '-')
-        .replace(/_/g, '-')
-        .replace(/[^\w-]+/g, '');
+        .replace(/_/g, '-');
 };
 
 const toEnNumber = function (number) {
@@ -622,7 +623,7 @@ const Utils = {
             return false;
         }
         ajaxForm.beforeFilesUpload(function () {
-            ajaxForm.form.find('button[type=submit]').addClass('spinner-left');
+            ajaxForm.form.find('button:not([type=button]),[type=submit]').addClass('spinner-left');
         });
         ajaxForm.onFailedFileUpload(function (error) {
             console.log(error)
