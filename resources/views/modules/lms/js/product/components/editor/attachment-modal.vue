@@ -15,7 +15,7 @@
                         <template v-for="(upload_type,key,index) in this.$parent.$data.fields.upload_types">
                             <label class="ms-3" onclick="$('#ati').val('')">
                                 <input type="radio" name="file_type" :value="upload_type" v-model="attachment.type">
-                                {{ key}}
+                                {{ key }}
                             </label>
                         </template>
 
@@ -117,20 +117,38 @@ export default {
             const file = document.getElementById("file-input").files[0];
             const formData = new FormData();
             formData.append("file", file);
-            formData.append("title", self.attachment.title);
-            formData.append("type", self.attachment.type);
-            axios.post(`/api/v1/lms/product-item/${self.fields.id}/attachments`, formData, {
+            formData.append("api_key", parentData.fields.storage_api_key);
+            axios.post(`https://storage.7learn.com`, formData, {
                 headers: {
                     "Content-Type": "multipart/form-data",
-                    'Authorization': `Bearer ${parentData.authToken}`
                 },
                 onUploadProgress,
             }).then(res => {
-                self.uploadPercent = 0;
-                this.toast.success(res.data.message);
-                self.attachment.title = "";
-                file.value = null;
-                self.attachments.push(res.data.data.attachment);
+                axios.post(`/api/v1/lms/product-item/${self.fields.id}/attachments`, {
+                    title: self.attachment.title,
+                    type: self.attachment.type,
+                    file: JSON.stringify(res.data.data.data),
+                }, {
+                    headers: {
+                        'Authorization': `Bearer ${parentData.authToken}`
+                    }
+                }).then(res => {
+                    self.uploadPercent = 0;
+                    this.toast.success(res.data.message);
+                    self.attachment.title = "";
+                    file.value = null;
+                    self.attachments.push(res.data.data.attachment);
+                }, res => {
+                    self.uploadPercent = 0;
+                    if (res.response.status === 422) {
+                        let messages = res.response.data.data;
+                        for (const index in messages) {
+                            this.toast.error(messages[index][0]);
+                        }
+                    } else {
+                        this.toast.error('خطایی رخ داده است');
+                    }
+                });
             }, res => {
                 self.uploadPercent = 0;
                 if (res.response.status === 422) {
@@ -155,7 +173,7 @@ export default {
             let self = this;
             let parentData = self.$parent.$data;
             parentData.isLoading = true;
-            axios.get(`/api/v1/lms/product-item/${self.fields.id}/attachments`,{
+            axios.get(`/api/v1/lms/product-item/${self.fields.id}/attachments`, {
                 headers: {
                     'Authorization': `Bearer ${parentData.authToken}`
                 }
