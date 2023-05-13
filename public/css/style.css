@@ -13487,6 +13487,10 @@ table.fix-x, .table-responsive-all.fix-x {
       width: 27%;
       right: calc(var(--base-gutter) * 2 * -1); }
 
+@media (max-width: 1399.98px) {
+  .dash-content section.xl {
+    min-width: 0 !important;
+    max-width: inherit !important; } }
 @media (max-width: 1199.98px) {
   .card-info.responsive-xl .item .text {
     display: none; }
