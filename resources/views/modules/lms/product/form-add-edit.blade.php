@@ -64,16 +64,17 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-12">
+
+                                <div class="col-12 mb-4">
                                     <div class="input-group">
                                         <label>محصول های پیش نیاز (به ترتیب)</label>
-                                        <select id="ms-courses" name="pre_reqs"></select>
+                                        <select id="ms-courses" class="select2" name="pre_reqs"></select>
                                     </div>
                                 </div>
                                 <div class="col-12 mb-4">
                                     <div class="input-group">
                                         <label>محصول های هدیه</label>
-                                        <select id="gift-courses" name="gift_products"></select>
+                                        <select id="gift-courses" class="select2" name="gift_products[]" data-default-ids="[<?= implode(', ', $product->gift_products_ids) ?>]" multiple></select>
                                     </div>
                                 </div>
                                 <div class="col-12">
@@ -262,7 +263,7 @@
                                 </div>
                                 <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher_share" class="text-center ltr" placeholder="سهم"
-                                           value="<?= isset($product)?$product->teacher_share:0?>" autocomplete="off">
+                                           value="{{ isset($product)?$product->teacher_share:0 }}" autocomplete="off">
                                 </div>
                                 <div class="col-sm-2 col-1">
                                     <label>
@@ -280,7 +281,7 @@
                                 </div>
                                 <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher2_share" class="ltr text-center" placeholder="سهم"
-                                           value="<?= isset($product)?$product->teacher2_share:0?>" autocomplete="off">
+                                           value="{{ isset($product)?$product->teacher2_share:0 }}" autocomplete="off">
                                 </div>
                                 <div class="col-sm-2 col-1">
                                     <label>
@@ -298,7 +299,7 @@
                                 </div>
                                 <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher3_share" class="ltr text-center" placeholder="سهم"
-                                           value="<?= isset($product)?$product->teacher3_share:0?>" autocomplete="off">
+                                           value="{{ isset($product)?$product->teacher3_share:0 }}" autocomplete="off">
                                 </div>
                                 <div class="col-sm-2 col-1">
                                     <label>
@@ -366,15 +367,78 @@
                         <div class="ajax-response mt-4"></div>
                     </div>
                 </div>
-    </div>
-    </form>
-    </section>
+            </form>
+        </section>
     </div>
 @endsection
 @section('footer')
     @include('Script::magic-suggest')
     @include('Script::date-picker')
+    @include('Script::select2')
+
     <script>
+        $(document).ready(function () {
+            $('#gift-courses').select2({
+                ajax: {
+                    url: '<?= route('api.lms.product.search') ?>',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                            with_chapter: true,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.map(item => {
+                            return {
+                                id: item.id + "-" + item.item_type,
+                                text: item.title,
+                                default_ids: [<?= implode(',', $product->gift_products_ids ?? []) ?>]
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+
+            {{--$('#ms-courses').select2({--}}
+            {{--    ajax: {--}}
+            {{--        url: '<?= route('api.lms.product.search') ?>',--}}
+            {{--        dataType: 'json',--}}
+            {{--        data: function (params) {--}}
+            {{--            return {--}}
+            {{--                s: params.term,--}}
+            {{--                with_chapter: true,--}}
+            {{--            };--}}
+            {{--        },--}}
+            {{--        processResults: function (data) {--}}
+            {{--            let results = data.data.map(item => {--}}
+            {{--                return {--}}
+            {{--                    id: item.id,--}}
+            {{--                    text: item.title,--}}
+            {{--                };--}}
+            {{--            });--}}
+            {{--            return {--}}
+            {{--                results: results,--}}
+            {{--            };--}}
+            {{--        }--}}
+            {{--    }--}}
+            {{--});--}}
+        });
+    </script>
+
+    <script>
+        $('#ms-courses').magicSuggest({
+            placeholder: 'تایپ کنید ...',
+            data: window.location.origin + '/app/api/teachers',
+            allowFreeEntries: false,
+            maxSelection: 1,
+            method: 'get',
+            {{--value:<?= json_encode(isset($product)?["{$product->teacher_id}"]:[]) ?>--}}
+        });
+
         $('#free_access').magicSuggest({
             placeholder: 'تایپ کنید ...',
             // data: window.location.origin + '/app/api/teachers',
@@ -392,15 +456,13 @@
             method: 'get',
             {{--value:<?= json_encode(isset($product)?["{$product->teacher_id}"]:[]) ?>--}}
         });
+
         $('#ms-teacher2').magicSuggest({
             placeholder: 'تایپ کنید ...',
             data: window.location.origin + '/app/api/teachers',
             allowFreeEntries: false,
             maxSelection: 1,
             method: 'get',
-            {{--            <?php if($product->teacher2_id): ?>--}}
-            {{--            value:<?= json_encode(["{$product->teacher2_id}"]) ?>--}}
-            {{--                  <?php endif ?>--}}
         });
         $('#ms-teacher3').magicSuggest({
             placeholder: 'تایپ کنید ...',
@@ -408,18 +470,12 @@
             allowFreeEntries: false,
             maxSelection: 1,
             method: 'get',
-            {{--            <?php if($product->teacher3_id): ?>--}}
-            {{--            value:<?= json_encode(["{$product->teacher3_id}"]) ?>--}}
-            {{--                  <?php endif ?>--}}
         });
         $('#ms-interviewers').magicSuggest({
             placeholder: 'تایپ کنید ...',
             data: window.location.origin + '/app/api/users',
             allowFreeEntries: false,
             method: 'get',
-            {{--            <?php if($product->interviewer_ids): ?>--}}
-            {{--            value:<?= json_encode($product->interviewer_ids) ?>--}}
-            {{--                  <?php endif ?>--}}
         });
 
 
@@ -439,14 +495,6 @@
             maxSelection: 5,
             method: 'get',
             {{--value:<?= json_encode(isset($product)?$product->pre_reqs:[]) ?>--}}
-        });
-        $('#gift-courses').magicSuggest({
-            placeholder: 'تایپ کنید ...',
-            data: window.location.origin + '/app/api/products',
-            allowFreeEntries: false,
-            maxSelection: 5,
-            method: 'get',
-            {{--value:<?= json_encode(isset($product)?$product->gift_products:[]) ?>--}}
         });
 
         $('#ms-tags').magicSuggest({
