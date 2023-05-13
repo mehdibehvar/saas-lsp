@@ -8,6 +8,7 @@ enum TermModule: string
     case LMS = 'lms';
     case Shop = 'shop';
     case OKBTopic = 'OKBTopic';
+    case Support = 'support';
 
     public function toPersian(): string
     {
@@ -16,6 +17,7 @@ enum TermModule: string
             TermModule::LMS => 'دوره‌های آموزشی',
             TermModule::Shop => 'محصولات فروشگاه',
             TermModule::OKBTopic => 'پایگاه دانش سازمان',
+            TermModule::Support => 'پشتیبانی',
         };
     }
 

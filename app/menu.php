@@ -48,6 +48,7 @@ return [
 
         ["icon" => "si-comments-r", "title" => "تاپیک ها", "url" => route('support.topic.list')],
         ["icon" => "si-modules-r", "title" => "جامعه ها", "url" => route('support.community.list')],
+        ["icon" => "si-elements-2-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category', 'module' => 'support'])],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('support.reports')],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'Support'])],
     ],
