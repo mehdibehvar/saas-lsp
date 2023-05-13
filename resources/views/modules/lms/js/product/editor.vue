@@ -5,9 +5,6 @@
     <section class="xl mx-auto">
         <div class="header row">
             <div class="col-xl-6 col-lg-12 d-inline-flex">
-                <button class="btn-circle sm drawer-section-btn ms-4 d-lg-none d-flex">
-                    <i class="si-menu-r"></i>
-                </button>
                 <div class="list-separator sm overflow-x-scroll flex-grow-1 flex-nowrap">
                         <span>
                         <i class="si-align-left-r"></i>
