@@ -8,7 +8,4 @@
             <span class="badge-secondary-light sm">{{ $permission }}</span>
         @endforeach
     </td>
-    <td>
-        <a href="{{ route('core.role.edit', $role->name_en) }}" title="ویرایش دسترسی‌ها" class="btn-circle sm si-edit-3"></a>
-    </td>
 </tr>
