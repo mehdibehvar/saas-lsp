@@ -67,29 +67,30 @@
     </div>
     <div class="col-lg-4  col-12">
         <label>
-            <input type="hidden" name="is_active" value="0"/>
+            <input type="hidden" name="is_filterable" value="0"/>
             <input class="switch" type="checkbox"
                    value="1"
-                   name="is_active" {{ isset($filter) && $filter->is_active ? 'checked' : '' }}>
-            فعال
+                   name="is_filterable" {{ isset($filter) && $filter->is_filterable ? 'checked' : '' }}>
+            نمایش در لیست فیلترها
         </label>
     </div>
+
     <div class="col-lg-4 col-12">
         <label>
             <input type="hidden" name="is_important" value="0"/>
             <input class="switch" type="checkbox"
                    value="1"
                    name="is_important" {{ isset($filter) && $filter->is_important ? 'checked' : '' }}>
-            فیلتر مهم
+           ویژگی برجسته
         </label>
     </div>
     <div class="col-lg-4  col-12">
         <label>
-            <input type="hidden" name="is_filterable" value="0"/>
+            <input type="hidden" name="is_active" value="0"/>
             <input class="switch" type="checkbox"
                    value="1"
-                   name="is_filterable" {{ isset($filter) && $filter->is_filterable ? 'checked' : '' }}>
-            قابل/غیرقابل فیلتر باشد
+                   name="is_active" {{ isset($filter) && $filter->is_active ? 'checked' : '' }}>
+            فعال
         </label>
     </div>
     <div class="col-12 col-sm-4 me-auto d-flex">

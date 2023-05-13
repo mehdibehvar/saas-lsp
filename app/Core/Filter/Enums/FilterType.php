@@ -27,7 +27,7 @@ enum FilterType: string
             self::Select => 'سلکت باکس',
             self::Checkbox => 'چک باکس',
             self::Switch => 'سوییچ',
-            self::Number => 'شماره',
+            self::Number => 'عدد',
             self::Datetime => 'تاریخ',
             self::Color => 'رنگ'
         };
