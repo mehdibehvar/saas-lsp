@@ -9806,6 +9806,9 @@ body {
         padding-top: calc(var(--base-gutter) * 1.5) !important; }
       .dash-content section.padding-bottom, .dash-content section .padding-bottom {
         padding-bottom: calc(var(--base-gutter) * 1.5) !important; }
+    .dash-content section.xl {
+      min-width: 1000px !important;
+      max-width: 1000px !important; }
     .dash-content section.lg {
       min-width: 600px !important;
       max-width: 600px !important; }
