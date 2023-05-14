@@ -22,6 +22,7 @@ class UpdateSurveyDTO
     private ?int $delay_show_candidate;
     private ?int $quiz_success_percent;
     private ?int $max_answer_time;
+    private ?int $max_selected_candidates;
 
     public static function fromRequest(array $data): self
     {
@@ -35,6 +36,7 @@ class UpdateSurveyDTO
         $updateSurveyDTO->allowed_roles = $data['allowed_roles'] ?? null;
         $updateSurveyDTO->candidates = $data['candidates'] ?? null;
         $updateSurveyDTO->max_recommendations = $data['max_recommendations'] ?? null;
+        $updateSurveyDTO->max_selected_candidates = $data['max_selected_candidates'] ?? null;
         $updateSurveyDTO->max_answer_time = $data['max_answer_time'] ?? null;
         $updateSurveyDTO->delay_show_candidate = $data['delay_show_candidate'] ?? null;
         $updateSurveyDTO->quiz_success_percent = $data['quiz_success_percent'] ?? null;
@@ -56,6 +58,7 @@ class UpdateSurveyDTO
             'starts_at' => $this->getStartsAt(),
             'ends_at' => $this->getEndsAt(),
             'max_recommendations' => $this->getMaxRecommendations(),
+            'max_selected_candidates' => $this->getMaxSelectedCandidates(),
             'delay_show_candidate' => $this->getDelayShowCandidate(),
             'quiz_success_percent' => $this->getQuizSuccessPercent(),
             'max_answer_time' => $this->getMaxAnswerTime(),
@@ -149,6 +152,14 @@ class UpdateSurveyDTO
     public function getMaxRecommendations(): ?int
     {
         return $this->max_recommendations;
+    }
+
+    /**
+     * @return int|null
+     */
+    public function getMaxSelectedCandidates(): ?int
+    {
+        return $this->max_selected_candidates;
     }
 
     /**
