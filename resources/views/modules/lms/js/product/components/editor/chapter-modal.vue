@@ -1,5 +1,5 @@
 <template>
-    <div class="modal" id="chapter-modal">
+    <div class="modal stable" id="chapter-modal">
         <div class="card">
             <input type="hidden" name="type" value="1">
             <div class="header">

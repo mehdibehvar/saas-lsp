@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\DateTime;
 use App\Core\User\Entities\User;
@@ -71,7 +72,14 @@ class CareerPath extends Model
 
     public function getNotesAndAttachments(): array
     {
-        return array_merge($this->attachments()->get()->toArray(), $this->notes);
+        $attachments = array_merge($this->attachments()->get()->toArray() ?? [], $this->notes ?? []);
+        foreach ($attachments as $key => $attachment) {
+            if (is_int($attachment['type'])) {
+                $attachments[$key]['type'] = AttachmentType::valueToEnglish($attachment['type']);
+            }
+        }
+
+        return $attachments;
     }
 
     /*Relations*/
