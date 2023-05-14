@@ -83,7 +83,6 @@ class EnrollmentLog extends Model
         ]);
     }
 
-
     public static function played(ProductItem $productItem, Enrollment $enrollment, User $user, Ip $ip): void
     {
         $log = self::query()->where([
