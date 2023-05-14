@@ -49,4 +49,13 @@ class AttachmentController
 
         return JsonResponse::success('فایل مورد نظر با موفقیت حذف شد.');
     }
+
+    public function storeCKEditorFiles(Request $request)
+    {
+        $attachmentValidator = AttachmentValidator::validateOrFail($request->all());
+        $fileData = json_decode($attachmentValidator->get('file'), true);
+        Attachment::createOrUpdate($fileData, $attachmentValidator->get('title'));
+
+        return JsonResponse::success('فایل با موفقیت ذخیره شد.');
+    }
 }

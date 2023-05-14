@@ -5,16 +5,27 @@
     }
 </style>
 <script>
-    const uploaderApiKey = '{{ generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()) }}';
     document.querySelectorAll('.editor').forEach(function (elm) {
         ClassicEditor
             .create(elm, {
                 extraPlugins: [CKEditorUploadAdapterPlugin],
                 image: {
                     upload: {
-                        types: ['jpeg', 'png', 'jpg', 'gif', 'webp', 'svg']
+                        types: ['jpeg', 'png', 'jpg', 'gif', 'webp', 'svg'],
                     }
-                }
+                },
+                video: {
+                    upload: {
+                        types: ['mp4'],
+                    }
+                },
+                fileUploadAdapter: {
+                    uploaderUrl: '{{ config('filesystems.disks.uploader.base_url') }}',
+                    uploaderApiKey: '{{ generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()) }}',
+                    storeAttachmentUrl: '{{ route('core.file.manager.storeCKEditorFiles') }}',
+                    entity_type: $(elm).data('et'),
+                    entity_id: $(elm).data('ei'),
+                },
             })
             .then(editor => {
                 window.editor = editor;

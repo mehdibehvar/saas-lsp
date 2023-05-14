@@ -48,7 +48,7 @@
                                 </div>
                             @endisset
                             <div class="col-12 mt-xxl-4">
-                                <textarea name="description" class="editor"
+                                <textarea name="description" class="editor" data-et="" data-ei=""
                                           placeholder=" در حداکثر صد کلمه شخصیت این پرسونا را تعریف کنید">{!! $persona->description ?? '' !!}</textarea>
                             </div>
                             <div class="col-sm-8">
