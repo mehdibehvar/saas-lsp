@@ -83,7 +83,8 @@
                                     <div class="card-checked">
                                         <div class="header">
                                             <img class="avatar lg"
-                                                 src="{{ url($persona->image ?? '') }}" alt="">
+                                                 src="{{ \Illuminate\Support\Facades\Storage::url($persona->image ?? '') }}"
+                                                 alt="">
                                             <span class="title">{{ $persona->name }}</span>
                                         </div>
                                         <p class="text">{{ $persona->description }}</p>
