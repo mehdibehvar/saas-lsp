@@ -48,7 +48,7 @@
                                 </div>
                             @endisset
                             <div class="col-12 mt-xxl-4">
-                                <textarea name="description" class="editor" data-et="" data-ei=""
+                                <textarea name="description" class="mini-editor" data-et="" data-ei=""
                                           placeholder=" در حداکثر صد کلمه شخصیت این پرسونا را تعریف کنید">{!! $persona->description ?? '' !!}</textarea>
                             </div>
                             <div class="col-sm-8">
@@ -72,5 +72,5 @@
 @endsection
 
 @section('footer')
-    @include('Script::ckeditor')
+    @include('Script::ckeditor-mini')
 @endsection

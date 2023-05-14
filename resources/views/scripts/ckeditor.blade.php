@@ -1,4 +1,4 @@
-<script src="{{ asset('js/plugins/ckeditor/ckeditor.js?v=1') }}"></script>
+<script src="{{ asset('js/plugins/ckeditor/ckeditor.js?v=3') }}"></script>
 <style>
     .ck-editor__editable {
         min-height: 500px;
@@ -10,7 +10,6 @@
         ClassicEditor
             .create(elm, {
                 extraPlugins: [CKEditorUploadAdapterPlugin],
-                deletePlugins: [],
                 image: {
                     upload: {
                         types: ['jpeg', 'png', 'jpg', 'gif', 'webp', 'svg'],
@@ -18,6 +17,7 @@
                 },
                 video: {
                     upload: {
+                        // TODO: check video mimetypes.
                         types: ['mp4'],
                     }
                 },
