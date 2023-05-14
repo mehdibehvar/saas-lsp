@@ -14,7 +14,10 @@ use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\StringUtility;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Modules\CMS\Database\factories\PostFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class Post extends Model
 {
@@ -69,17 +72,17 @@ class Post extends Model
     }
 
     /*Relations*/
-    public function terms()
+    public function terms(): MorphToMany
     {
         return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
     }
 
-    public function comments()
+    public function comments(): MorphMany
     {
         return $this->morphMany(Comment::class, 'entity');
     }
 
-    public function user()
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'author_id');
     }
