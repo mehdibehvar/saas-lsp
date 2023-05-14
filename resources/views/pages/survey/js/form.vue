@@ -2,7 +2,7 @@
     <v-loading v-model:active="isLoading" :can-cancel="false" opacity="1" :is-full-page="true"
                :background-color="'#fff'"
                :color="'#2196f3'"/>
-    <div v-if="isShowSurveyBox" class="survey-screen">
+    <div v-if="showType === 'questions'" class="survey-screen">
         <div class="content-parent">
             <template v-for="(item,index) in fields.items">
                 <div class="content"
@@ -144,12 +144,33 @@ item.type === surveyItemType['ShortText']
             <!--ProgressBar-->
         </div>
     </div>
-    <div v-else class="survey-screen">
+    <div v-else-if="showType === 'candidates'" class="survey-screen">
         <div class="content-parent">
             <div class="content align-items-center text-center active">
                 <div class="header">
                     <span class="title">ممنونم، پرسشنامه شما با موفقیت ذخیره شد </span>
                     <p class="paragraph">این پرسشنامه توسط سامانه آزمون ساز سون لرن ساخته شد</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div v-else class="survey-screen">
+        <div class="content-parent">
+            <div class="content align-items-center text-center active">
+                <div class="header">
+                    <span class="title">لطفا کاندیدای مورد علاقه خودتون رو انتخاب کنید</span>
+                    <template v-for="(candidate,i) in fields.candidates">
+                        <div class="card-checked simple mb-2">
+                            <div class="header">
+                                            <span class="title"><button
+                                                class="btn-circle btn-light-primary xs pt-1 m-0 ms-2">{{
+                                                    i + 1
+                                                }}</button>{{ candidate.title }}</span>
+                            </div>
+                            <input class="hide" type="radio" v-model="selectedCandidates"
+                                   :name="'candidate_'+candidate.id" :value="candidate.id">
+                        </div>
+                    </template>
                 </div>
             </div>
         </div>
@@ -181,15 +202,17 @@ export default {
     data() {
         return {
             isLoading: false,
-            isShowSurveyBox: true,
+            showType: 'questions',
             isHasThanksPage: false,
             currentIndex: 0,
             errorMessages: "",
             hasErrors: false,
             fields: {
                 items: [],
+                candidates: [],
             },
             answers: [],
+            selectedCandidates: [],
             answersheet_id: null,
         }
     },
