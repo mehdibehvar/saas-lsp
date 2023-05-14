@@ -5,10 +5,12 @@
     }
 </style>
 <script>
+    // TODO: .mini-editor
     document.querySelectorAll('.editor').forEach(function (elm) {
         ClassicEditor
             .create(elm, {
                 extraPlugins: [CKEditorUploadAdapterPlugin],
+                deletePlugins: [],
                 image: {
                     upload: {
                         types: ['jpeg', 'png', 'jpg', 'gif', 'webp', 'svg'],
