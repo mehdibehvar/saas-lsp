@@ -71,7 +71,7 @@ class CareerPath extends Model
 
     public function getNotesAndAttachments(): array
     {
-        return array_merge($this->attachments()->get()->toArray(), $this->notes);
+        return array_merge($this->attachments()->get()->toArray() ?? [], $this->notes ?? []);
     }
 
     /*Relations*/
