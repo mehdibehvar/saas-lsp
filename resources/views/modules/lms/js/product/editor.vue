@@ -272,6 +272,7 @@ export default {
             },
             fields: {
                 items: [],
+                storage_api_key: '',
                 stats: {
                     headings_count: 0,
                     chapters_count: 0,
@@ -283,7 +284,7 @@ export default {
                 },
                 items_type: [],
                 must_be_listed_item_types: [],
-                items_type_in_persian : [],
+                items_type_in_persian: [],
                 upload_types: [],
                 assessment_types: [],
                 assessment: {

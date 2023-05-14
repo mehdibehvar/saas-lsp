@@ -37,6 +37,7 @@ class ProductEditorController extends Controller
         $allItems['upload_types'] = AttachmentType::caseWithPersianName();
         $allItems['assessment_types'] = CertificationAssessmentSteps::allExceptCertification();
         $allItems['assessment_types_in_persian'] = CertificationAssessmentSteps::englishNameWithPersianValue();
+        $allItems['storage_api_key'] = generateStorageJWTToken(auth()->id());
 
         return JsonResponse::success('', $allItems);
     }
