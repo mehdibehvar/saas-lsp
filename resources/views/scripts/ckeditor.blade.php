@@ -22,7 +22,8 @@
                 fileUploadAdapter: {
                     uploaderUrl: '{{ config('filesystems.disks.uploader.base_url') }}',
                     uploaderApiKey: '{{ generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()) }}',
-                    storeAttachmentUrl: '{{ route('core.file.manager.storeCKEditorFiles') }}',
+                    storeAttachmentUrl: '{{ route('api.storeCKEditorFiles') }}',
+                    _token: '{{ csrf_token() }}',
                     entity_type: $(elm).data('et'),
                     entity_id: $(elm).data('ei'),
                 },
