@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Modules\LMS\Enrollment\Http\Controllers\API;
+
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Utilities\Ip;
+use App\Core\User\Entities\User;
+use App\Http\Controllers\Controller;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
+use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentLogFilter;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use Illuminate\Http\Request;
+
+class EnrollmentLogController extends Controller
+{
+    public function logs(Request $request)
+    {
+        $enrollmentLogFilter = new EnrollmentLogFilter();
+        $enrollmentLogs = $enrollmentLogFilter->user($request->user()->id)
+            ->enrollment($request->get('enrollment_id'))
+            ->productItem($request->get('product_item_id'))
+            ->get();
+
+        return JsonResponse::success('', $enrollmentLogs->toArray());
+    }
+
+    public function signal(Request $request, Enrollment $enrollment, $productItemId)
+    {
+        if (!in_array($request->get('signal'), ['visited', 'completed', 'played'])) {
+            return JsonResponse::unprocessableEntity('سینگال نادرست می باشد');
+        }
+
+        try {
+            EnrollmentLog::{$request->get('signal')}(ProductItem::find($productItemId), $enrollment, $request->user(), new Ip($request->ip()));
+        } catch (\Exception $exception) {
+            return JsonResponse::badRequest($exception->getMessage());
+        }
+
+        return JsonResponse::success('انجام شد');
+    }
+}
