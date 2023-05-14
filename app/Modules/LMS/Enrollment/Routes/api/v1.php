@@ -8,5 +8,5 @@ Route::prefix('v1/lms/enrollment')->group(function () {
     Route::get('', [EnrollmentController::class, 'list']);
     Route::get('{id}', [EnrollmentController::class, 'find']);
     Route::put('{enrollment:id}/signal/{id}', [EnrollmentLogController::class, 'signal'])->middleware('auth:sanctum');
+    Route::get('{enrollment:id}/logs', [EnrollmentLogController::class, 'logs'])->middleware('auth:sanctum');
 });
-//{productItem:id}

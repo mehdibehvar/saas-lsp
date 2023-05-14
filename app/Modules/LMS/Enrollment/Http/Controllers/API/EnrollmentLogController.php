@@ -20,7 +20,7 @@ class EnrollmentLogController extends Controller
         $enrollmentLogs = $enrollmentLogFilter->user($request->user()->id)
             ->enrollment($request->get('enrollment_id'))
             ->productItem($request->get('product_item_id'))
-            ->get();
+            ->get()->keyBy('product_item_id');
 
         return JsonResponse::success('', $enrollmentLogs->toArray());
     }
