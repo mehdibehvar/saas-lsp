@@ -4,10 +4,9 @@ namespace App\Modules\HLMS\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Quiz\Entities\Quiz;
 use App\Core\User\Facades\UserService;
-use App\Modules\HLMS\Entities\Module;
 use App\Modules\HLMS\Entities\Section;
-use App\Modules\HLMS\Http\Filters\SectionFilter;
 use App\Modules\HLMS\Validators\SectionValidator;
 use Illuminate\Http\Request;
 
@@ -19,7 +18,10 @@ class SectionController
         $module = $section->lesson->module;
         $course = $section->lesson->module->course;
 
-        $questions = $section->quizzes()->first()?->questions;
+        /* @var Quiz $quiz*/
+        $quiz = Quiz::query()->where('entity_type', '=', 'Section')
+            ->where('entity_id', '=', $section->id)->first();
+        $questions = $quiz?->questions;
 
         return WebResponse::view(
             'modules.hlms.section.edit',

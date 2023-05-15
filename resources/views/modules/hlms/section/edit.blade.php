@@ -23,6 +23,18 @@
                     </div>
                 </div>
             </div>
+            @if($questions && $questions->count() > 0)
+                <div class="mt-4 mb-5">
+                    <div class="px-4">
+                        <div class="title">{{ $questions->count() }} سوال (<span
+                                class="text-secondary-50">مجموع نمرات {{ $questions->sum('max_point') }}</span>)
+                        </div>
+                    </div>
+                    @foreach($questions as $question)
+                        @relativeInclude('partials._question-item')
+                    @endforeach
+                </div>
+            @endif
         </section>
     </div>
 @endsection
