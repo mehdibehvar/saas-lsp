@@ -15,6 +15,7 @@ return new class extends Migration {
         Schema::create('lms_enrollments', function (Blueprint $table) {
             $table->id();
             $table->string('hash', 64)->nullable()->unique();
+            $table->unsignedTinyInteger('type')->nullable();
 
             $table->unsignedBigInteger('user_id');
             $table->foreign('user_id')->on('users')->references('id')->cascadeOnDelete();

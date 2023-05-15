@@ -1,5 +1,5 @@
 <template>
-    <div class="modal" id="kata-modal">
+    <div class="modal stable" id="kata-modal">
         <div class="card">
             <div class="header">
                 <i class="icon si-plus-square"></i>
@@ -13,7 +13,7 @@
                 </div>
                 <div class="input-group">
                     <label>آیتم های آزمون</label>
-                    <MultiSelect v-model="fields.certification_items" :options="assessment_types" optionLabel="label"
+                    <MultiSelect v-model="fields.certification_items" :options="assessment_types" optionLabel="persian_label"
                                  optionValue="id" class="w-full md:w-20rem"/>
                 </div>
                 <div class="editor-box">
@@ -71,11 +71,13 @@ export default {
             parentData.isLoading = true;
             axios.post(`/api/v1/lms/product/${self.$parent.$props.productId}/assessment`, {...this.fields}, {
                 headers: {
-                    'Authorization': `Bearer ${self.authToken}`
+                    'Authorization': `Bearer ${parentData.authToken}`
                 }
             }).then(res => {
+                let item = res.data.data;
                 parentData.isLoading = false;
                 this.toast.success(res.data.message);
+                parentData.fields.items.push(item);
                 modal.hide();
             }, res => {
                 parentData.isLoading = false;

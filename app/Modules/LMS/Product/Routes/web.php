@@ -8,7 +8,7 @@ Route::prefix('lms/product')->name('lms.product.')->group(function () {
     Route::get('list', [ProductController::class, 'list'])->name('list');
     Route::get('add', [ProductController::class, 'addOrEdit'])->name('add');
     Route::get('{product:id}/edit', [ProductController::class, 'addOrEdit'])->name('edit');
-    Route::get('{slug}/editor', [ProductController::class, 'productItemsEditor'])->name('editor');
+    Route::get('{slug}/editor', [ProductController::class, 'productItemsEditor'])->middleware('auth.sanctum.login')->name('editor');
     Route::get('{id}/payment_plans', function () {
         return view('modules.lms.product.product-payment-plans');
     })->name('payment.plans');
@@ -22,4 +22,9 @@ Route::prefix('lms/career-path')->name('lms.career-path.')->group(function () {
     Route::get('list', [CareerPathController::class, 'index'])->name('list');
     Route::get('add', [CareerPathController::class, 'add'])->name('add');
     Route::get('{careerPath:id}/edit', [CareerPathController::class, 'edit'])->name('edit');
+});
+
+Route::get('career-path-upload', function (){
+    $careerPath = \App\Modules\LMS\Product\Entities\CareerPath::first();
+    return view('sample.career-path-upload', compact('careerPath'));
 });

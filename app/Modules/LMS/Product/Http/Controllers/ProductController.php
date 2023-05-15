@@ -16,7 +16,7 @@ use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\LMS\Enrollment\Exceptions\Business\SubscriptionApplicationException;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Product\DTOs\ProductScreenDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -275,7 +275,7 @@ class ProductController extends Controller
             if (ChapterEnrollment::exists($user->id, $productItem->parent_id)) {
                 WebResponse::redirect("/app/chapter/$productItem->parent_id/item/$productItem->id");
             }
-            throw SubscriptionApplicationException::userDoesNotHaveAccessToProduct();
+            throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
         }
 
         if ($enrollment && !$product->isAvailableForEnrollment($enrollment)) {

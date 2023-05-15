@@ -7,14 +7,14 @@ use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductItemController;
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductEditorController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('v1/lms/product')->middleware('auth:sanctum')->name('api.lms.product.')->group(function () {
-    Route::get('{product:id}/rich', [ProductEditorController::class, 'rich'])->name('editor');
-    Route::post('{product:id}/chapter', [ProductEditorController::class, 'addChapter'])->name('chapter.add');
-    Route::post('{product:id}/item', [ProductEditorController::class, 'addItem'])->name('item.add');
-    Route::put('{product:id}/sort', [ProductEditorController::class, 'sort'])->name('sort');
-    Route::post('{product:id}/assessment', [ProductEditorController::class, 'addAssessment'])->name('assessment.add');
-    Route::get('{product:id}/search-chapters', [ProductEditorController::class, 'searchThroughTheChapters'])->name('chapter.search');
-    Route::post('{product:id}/import-chapter', [ProductEditorController::class, 'importChapter'])->name('chapter.import');
+Route::prefix('v1/lms/product')->name('api.lms.product.')->group(function () {
+    Route::get('{product:id}/rich', [ProductEditorController::class, 'rich'])->middleware('auth:sanctum')->name('editor');
+    Route::post('{product:id}/chapter', [ProductEditorController::class, 'addChapter'])->middleware('auth:sanctum')->name('chapter.add');
+    Route::post('{product:id}/item', [ProductEditorController::class, 'addItem'])->middleware('auth:sanctum')->name('item.add');
+    Route::put('{product:id}/sort', [ProductEditorController::class, 'sort'])->middleware('auth:sanctum')->name('sort');
+    Route::post('{product:id}/assessment', [ProductEditorController::class, 'addAssessment'])->middleware('auth:sanctum')->name('assessment.add');
+    Route::get('{product:id}/search-chapters', [ProductEditorController::class, 'searchThroughTheChapters'])->middleware('auth:sanctum')->name('chapter.search');
+    Route::post('{product:id}/import-chapter', [ProductEditorController::class, 'importChapter'])->middleware('auth:sanctum')->name('chapter.import');
 
     Route::get('search', [ProductController::class, 'search'])->name('search');
     Route::post('save', [ProductController::class, 'save'])->name('save');
@@ -34,7 +34,7 @@ Route::prefix('v1/lms/product-item/{productItem:id}')->middleware('auth:sanctum'
     Route::delete('attachments', [ProductItemAttachmentController::class, 'delete'])->name('attachments.delete');
 });
 
-Route::prefix('v1/lms/career-path')->middleware('auth:sanctum')->name('api.lms.career-path')->group(function () {
+Route::prefix('v1/lms/career-path')->middleware('auth:sanctum')->name('api.lms.career-path.')->group(function () {
     Route::get('', [CareerPathController::class, 'list'])->name('list');
     Route::get('{id}', [CareerPathController::class, 'show'])->name('show');
     Route::get('{careerPath:id}/items', [CareerPathController::class, 'showItems'])->name('show-items');

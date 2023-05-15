@@ -46,7 +46,7 @@ jQuery(document).on('click', '.data-e', function (e) {
 
     jQuery.ajax({
         url: jQuery('meta[name=updateFormUrl]').attr('content'),
-        data: _this.data(),
+        data: data,
         method: 'POST',
         success: function (response) {
             jQuery('#modal-editor').html(response.data.html);

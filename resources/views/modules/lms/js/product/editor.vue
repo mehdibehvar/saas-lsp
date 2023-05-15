@@ -2,33 +2,9 @@
     <ConfirmDialog/>
     <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
                :color="'#1a77f3'"/>
-    <section class="md drawer-lg drawer-section no-header min-h-fit sticky-top">
-        <div class="content padding-x">
-            <div class="list">
-                <template v-for="item in fields.items">
-                    <template v-if="fields.items_type['Heading'] == item.type">
-                        <a href="#">
-                        <span class="truncate">
-{{ item.title }}</span>
-                        </a>
-                    </template>
-                    <template v-else>
-                        <a href="#">
-                            <i class="icon si-chart-bar-r"></i>
-                            <span class="truncate">
-{{ item.title }}</span>
-                        </a>
-                    </template>
-                </template>
-            </div>
-        </div>
-    </section>
-    <section>
+    <section class="xl mx-auto">
         <div class="header row">
             <div class="col-xl-6 col-lg-12 d-inline-flex">
-                <button class="btn-circle sm drawer-section-btn ms-4 d-lg-none d-flex">
-                    <i class="si-menu-r"></i>
-                </button>
                 <div class="list-separator sm overflow-x-scroll flex-grow-1 flex-nowrap">
                         <span>
                         <i class="si-align-left-r"></i>
@@ -83,16 +59,16 @@
                                 <input @change="toggle(wrapperItem)" v-model="wrapperItem.is_published" type="checkbox"
                                        class="switch ms-2 ms-sm-4 me-sm-2">
                                 <span class="title lg font-weight-bold">{{ wrapperItem.title }}</span>
-                                <a @click="edit('wrapperItem',wrapperItem,wrapperIndex)"
+                                <a @click="edit('heading',wrapperItem,wrapperIndex)"
                                    class="row-icon btn-circle sm si-edit-3 me-auto"></a>
                                 <a @click="remove('wrapperItem',wrapperItem,wrapperIndex)"
                                    class="row-icon btn-circle sm si-trash-2"></a>
                             </div>
                         </template>
                         <template v-else>
-                            <div @click="currentChapterIndex = wrapperItem.id" class="list-row cu-pointer"
+                            <div class="list-row cu-pointer"
                                  :class="{'active' : currentChapterIndex === wrapperItem.id}">
-                                <div class="content overflow-x-scroll">
+                                <div @click="openChapterBox(wrapperItem)" class="content overflow-x-scroll">
                                     <i class="icon sm si-arrows-move-2-r handle"></i>
                                     <input @change="toggle(wrapperItem)" v-model="wrapperItem.is_published"
                                            type="checkbox"
@@ -155,13 +131,17 @@
                                                                    class="badge-success sm ha-d-none me-2 me-lg-0 mx-1">
                                             {{ item.attachments_count.MAIN_VIDEO }} <i class="si-play-circle"></i>
                                         </span>
-                                                                <span v-if="item.attachments_count.VOICE !==undefined" class="badge-success sm ha-d-none me-2 me-lg-0 mx-1">
+                                                                <span v-if="item.attachments_count.VOICE !==undefined"
+                                                                      class="badge-success sm ha-d-none me-2 me-lg-0 mx-1">
                                             {{ item.attachments_count.VOICE }} <i class="si-fast-forward"></i>
                                         </span>
-                                                                <span v-if="item.attachments_count.ATTACHMENT !==undefined" class="badge-success sm ha-d-none me-2 me-lg-0 mx-1">
+                                                                <span
+                                                                    v-if="item.attachments_count.ATTACHMENT !==undefined"
+                                                                    class="badge-success sm ha-d-none me-2 me-lg-0 mx-1">
                                             {{ item.attachments_count.ATTACHMENT }} <i class="si-file"></i>
                                         </span>
-                                                                <span v-if="item.attachments_count.ANSWER !==undefined" class="badge-success sm ha-d-none me-2 me-lg-0">
+                                                                <span v-if="item.attachments_count.ANSWER !==undefined"
+                                                                      class="badge-success sm ha-d-none me-2 me-lg-0">
                                             {{ item.attachments_count.ANSWER }} <i class="si-book-open"></i>
                                         </span>
                                                             </template>
@@ -292,6 +272,7 @@ export default {
             },
             fields: {
                 items: [],
+                storage_api_key: '',
                 stats: {
                     headings_count: 0,
                     chapters_count: 0,
@@ -303,6 +284,7 @@ export default {
                 },
                 items_type: [],
                 must_be_listed_item_types: [],
+                items_type_in_persian: [],
                 upload_types: [],
                 assessment_types: [],
                 assessment: {
@@ -323,6 +305,7 @@ export default {
         }).then(res => {
             self.isLoading = false;
             self.fields = res.data.data;
+            self.item.type = 2; // Video Type
         }, res => {
             self.isLoading = false;
             this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
@@ -363,8 +346,10 @@ export default {
                                 self.fields.items.splice(wrapperIndex, 1);
                                 self.fields.stats.headings_count--;
                                 break;
+                            case 'chapter':
+                                self.fields.items.splice(wrapperIndex, 1);
+                                break;
                             case 'item':
-                                console.log(wrapperIndex, itemIndex);
                                 self.fields.items[wrapperIndex].items.splice(itemIndex, 1);
                                 self.fields.stats = res.data.data.stats;
                                 break;
@@ -481,6 +466,13 @@ export default {
                 self.isLoading = false;
                 this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             })
+        },
+        openChapterBox(wrapperItem) {
+            if (this.currentChapterIndex === wrapperItem.id) {
+                this.currentChapterIndex = null;
+            } else {
+                this.currentChapterIndex = wrapperItem.id
+            }
         },
         searchChapters(event) {
             let self = this;

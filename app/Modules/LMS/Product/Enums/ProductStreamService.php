@@ -10,12 +10,14 @@ enum ProductStreamService: int
 
     case OriginalVideo = 10;
     case Kavimo = 20;
+    case Arvan = 30;
 
     public function toPersian(): string
     {
         return match ($this) {
             self::OriginalVideo => 'ویدیو خام در هاست دانلود',
             self::Kavimo => 'کاویمو',
+            self::Arvan => 'ابر آروان',
         };
     }
 }
