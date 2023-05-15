@@ -21,8 +21,7 @@
             </div>
             <div class="d-flex align-items-center">
                 @if($lesson->sections->count() > 0)
-                    <button class="row-icon btn-circle sm si-arrow-bottom-circle"
-                            onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"></button>
+                    <button class="row-icon btn-circle sm si-arrow-bottom-circle"></button>
                 @endif
                 <span class="row-icon btn-circle sm si-plus-circle" data-jsc="footer.create"></span>
                 <a class="row-icon btn-circle sm si-edit-3" href="{{ route('hlms.lesson.edit', $lesson->id) }}"></a>
