@@ -28,7 +28,7 @@ return [
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('cms.reports'), 'min_access' => RoleLevel::Manager],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms', 'menu' => 'cms']), 'min_access' => RoleLevel::Manager],
     ],
-    "آموزش" => [
+    "سیستم آموزشی" => [
         ['module' => 'lms'],
 
         ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms.product.list'), 'sub_module' => 'product', 'min_access' => RoleLevel::Manager],
@@ -46,8 +46,8 @@ return [
     "سیستم آموزشی دوم" => [
         ['module' => 'hlms'],
 
-        ["icon" => "si-book-open-r", "title" => "دوره ها", "url" => route('hlms.course.list')],
-        ["icon" => "si-book-open-r", "title" => "دانش پذیران", "url" => route('hlms.subscription.list')],
+        ["icon" => "si-video-queue-r", "title" => "دوره ها", "url" => route('hlms.course.list')],
+        ["icon" => "si-user-square-r", "title" => "دانش پذیران", "url" => route('hlms.subscription.list')],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'hlms'])],
     ],
     "پشتیبانی" => [
