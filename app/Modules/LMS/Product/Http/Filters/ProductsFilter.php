@@ -25,7 +25,7 @@ class ProductsFilter extends EntityFilter
             ->orWhere('id', 'like', "%$keyword%")
             ->orWhere('slug', 'like', "%$keyword%")
             ->orWhere('title', 'like', "%$keyword%")
-            ->orWhere('supertype', 'like', "%$keyword%")
+            ->orWhere('supertype', $keyword)
             ->orWhere('stream_service', 'like', "%$keyword%")
             ->orWhere('price', 'like', "%$keyword%")
             ->orWhere('age_range', 'like', "%$keyword%");
