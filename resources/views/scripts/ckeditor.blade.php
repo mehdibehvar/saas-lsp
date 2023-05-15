@@ -1,11 +1,10 @@
 <script src="{{ asset('js/plugins/ckeditor/ckeditor.js?v=3') }}"></script>
 <style>
     .ck-editor__editable {
-        min-height: 500px;
+        min-height: 350px;
     }
 </style>
 <script>
-    // TODO: .mini-editor
     document.querySelectorAll('.editor').forEach(function (elm) {
         ClassicEditor
             .create(elm, {
