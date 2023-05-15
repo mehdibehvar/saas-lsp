@@ -18,6 +18,7 @@ use App\Core\Term\Database\Seeders\TermTableSeeder;
 use App\Core\User\Database\Seeders\UserSeeder;
 use App\Modules\HLMS\Database\Seeders\HlmsDatabaseSeeder;
 use App\Modules\HR\Shared\Database\Seeders\SevenGuysEmployeeSeeder;
+use App\Modules\LMS\Enrollment\Database\Seeders\EnrollmentSeeder;
 use App\Modules\LMS\Faculty\Database\Seeders\FacultySeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductItemSeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductSeeder;
@@ -62,6 +63,7 @@ class DatabaseSeeder extends Seeder
             FacultySeeder::class,
             ProductSeeder::class,
             ProductItemSeeder::class,
+            EnrollmentSeeder::class,
             SurveyCandidateSeeder::class,
             SurveySeeder::class,
             AccountingAccountsTableSeeder::class,

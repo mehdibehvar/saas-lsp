@@ -30,6 +30,16 @@ enum AttachmentType: int
         ];
     }
 
+    public static function valueToEnglish(int $value): string
+    {
+        return match ($value){
+            self::MAIN_VIDEO->value => 'main_video',
+            self::VOICE->value => 'voice',
+            self::ATTACHMENT->value => 'attachment',
+            self::ANSWER->value => 'answer',
+        };
+    }
+
     public static function caseWithPersianName(): array
     {
         return [

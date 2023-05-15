@@ -34,12 +34,6 @@ Route::prefix('cms/content-calendar')->name('cms.')->group(function () {
     Route::get('/', [PostController::class, 'contentCalendar'])->name('content.calendar.list');
 });
 
-Route::prefix('core/meet')->name('core.meet.')->group(function () {
-    Route::get('list', function () {
-        return view('modules.core.meet.list');
-    })->name('list');
-});
-
 Route::prefix('core/action-log')->name('core.action.log.')->group(function () {
     Route::get('list', function () {
         abort(404, 'The view page is not ready yet');

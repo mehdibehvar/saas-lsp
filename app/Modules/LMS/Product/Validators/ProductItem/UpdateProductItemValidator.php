@@ -10,7 +10,7 @@ class UpdateProductItemValidator extends EntityValidator
     {
         return [
             'title' => 'required|string',
-            'description' => 'required|string',
+            'description' => 'nullable|string',
             'is_demo' => 'required'
         ];
     }

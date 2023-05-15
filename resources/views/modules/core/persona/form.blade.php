@@ -24,7 +24,7 @@
                 <input type="hidden" name="backurl" value="{{ route('core.persona.list') }}">
 
                 <div class="row padding-x pt-lg-5 justify-content-center">
-                    <div class="col-xl-7 col-lg-9">
+                    <div class="col-12">
                         <div class="row mt-2 mb-3 align-items-center">
                             <div class="col-12">
                                 <div class="input">
@@ -48,7 +48,7 @@
                                 </div>
                             @endisset
                             <div class="col-12 mt-xxl-4">
-                                <textarea name="description"
+                                <textarea name="description" class="mini-editor" data-et="" data-ei=""
                                           placeholder=" در حداکثر صد کلمه شخصیت این پرسونا را تعریف کنید">{!! $persona->description ?? '' !!}</textarea>
                             </div>
                             <div class="col-sm-8">
@@ -72,43 +72,5 @@
 @endsection
 
 @section('footer')
-    @include('Script::quill-editor-multiple')
-    @include('Script::magic-suggest')
-    <script src="<?= asset('js/plugins/just-validate/just-validate.min.js') ?>"></script>
-    <script>
-        const validation = new window.JustValidate('.ajax-form');
-        validation
-            .addField('input[name=name]', [
-                {
-                    rule: 'required',
-                    errorMessage: 'نام پرسونا را وارد کنید.',
-                },
-                {
-                    rule: 'maxLength',
-                    value: 255,
-                    errorMessage: 'نام بسیار طولانی است.',
-                },
-            ])
-            .addField('textarea', [
-                {
-                    rule: 'maxLength',
-                    value: 2048,
-                    errorMessage: 'توضیحات بسیار طولانی است.',
-                },
-            ])
-            .addField('input[name=image]', [
-                {
-                    rule: 'files',
-                    value: {
-                        files: {
-                            types: ['image/jpeg', 'image/svg+xml', 'image/png', 'image/webp', 'image/gif'],
-                            // Bytes => 1000B == 1KB
-                            maxSize: 250 * 1000,
-                            minSize: 1 * 1000,
-                        },
-                    },
-                    errorMessage: 'فایل معتبر نمی باشد.',
-                },
-            ])
-    </script>
+    @include('Script::ckeditor-mini')
 @endsection
