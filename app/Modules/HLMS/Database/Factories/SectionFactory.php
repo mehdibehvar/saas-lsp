@@ -16,7 +16,6 @@ class SectionFactory extends Factory
         return [
             'created_by' => 0,
             'lesson_id' => 0,
-            'exam_id' => null,
             'order' => rand(1,5),
             'name_en' => $this->faker->realText(rand(20, 40)),
             'name_fa' => $fakerFa->realText(rand(35, 50)),
