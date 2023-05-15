@@ -162,11 +162,13 @@ export default {
     props: {
         actionForm: String,
         careerPathId: Number,
+        storageApiKey : String,
     },
     data() {
         return {
             isLoading: false,
             showCareerPathBox: false,
+            authToken : '',
             super_types: [],
             product_id: [],
             products: [],
@@ -182,9 +184,14 @@ export default {
     },
     async mounted() {
         let self = this;
+        self.authToken = this.$cookies.get('token');
         if (this.$props.actionForm === 'update') {
             self.isLoading = true;
-            axios.get(`/api/v1/lms/career-path/${this.$props.careerPathId}/`).then(res => {
+            axios.get(`/api/v1/lms/career-path/${this.$props.careerPathId}/`,{
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
+            }).then(res => {
                 self.isLoading = false;
                 self.fields = res.data.data;
             }, res => {
@@ -192,7 +199,11 @@ export default {
                 this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             });
             try {
-                const res = await axios.get(`/api/v1/lms/career-path/${this.$props.careerPathId}/`);
+                const res = await axios.get(`/api/v1/lms/career-path/${this.$props.careerPathId}/`,{
+                    headers: {
+                        'Authorization': `Bearer ${self.authToken}`
+                    }
+                });
                 self.isLoading = false;
                 self.fields = res.data.data;
                 self.fields['items'] = [];
@@ -202,7 +213,11 @@ export default {
             }
             try {
                 self.isLoading = true;
-                const res = await axios.get(`/api/v1/lms/product/super-types/`);
+                const res = await axios.get(`/api/v1/lms/product/super-types/`,{
+                    headers: {
+                        'Authorization': `Bearer ${self.authToken}`
+                    }
+                });
                 self.isLoading = false;
                 self.super_types = res.data.data;
                 Object.entries(self.super_types).map(([key, val], index) => {
@@ -216,7 +231,11 @@ export default {
                 console.error(err);
             }
             self.isLoading = true;
-            axios.get(`/api/v1/lms/career-path/${this.$props.careerPathId}/items`).then(res => {
+            axios.get(`/api/v1/lms/career-path/${this.$props.careerPathId}/items`,{
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
+            }).then(res => {
                 self.isLoading = false;
                 if (res.data.data.length !== 0) {
                     self.fields.items = res.data.data;
@@ -241,7 +260,11 @@ export default {
                 icon: 'pi pi-exclamation-triangle',
                 accept: () => {
                     self.isLoading = true;
-                    axios.delete(`/api/v1/lms/career-path/${this.$props.careerPathId}/attachment/${note.id}/remove`).then(res => {
+                    axios.delete(`/api/v1/lms/career-path/${this.$props.careerPathId}/attachment/${note.id}/remove`,{
+                        headers: {
+                            'Authorization': `Bearer ${self.authToken}`
+                        }
+                    }).then(res => {
                         self.isLoading = false;
                         this.toast.success(res.data.message);
                         self.fields.notes.splice(index, 1);
@@ -260,7 +283,11 @@ export default {
                 self.fields.career_path_id = this.$props.careerPathId;
             }
             // saving ...
-            axios.post('/api/v1/lms/career-path/save-info', {...this.fields}).then((res) => {
+            axios.post('/api/v1/lms/career-path/save-info', {...this.fields},{
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
+            }).then((res) => {
                 this.toast.success(res.data.message)
                 self.isLoading = false;
                 window.location.href = '/lms/career-path/list';
@@ -279,7 +306,11 @@ export default {
         searchProducts(event, type) {
             let self = this;
             let query = event.query;
-            axios.get(`/api/v1/lms/product/search?s=${query}&supertype=${type}`).then(res => {
+            axios.get(`/api/v1/lms/product/search?s=${query}&supertype=${type}`,{
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
+            }).then(res => {
                 self.products[type] = res.data.data;
             }, res => {
                 this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
@@ -294,6 +325,10 @@ export default {
                 axios.post(`/api/v1/lms/career-path/${this.$props.careerPathId}/add-item`, {
                     item_id: itemId,
                     item_type: itemType
+                },{
+                    headers: {
+                        'Authorization': `Bearer ${self.authToken}`
+                    }
                 }).then((res) => {
                     self.fields.items[type].push(self.product_id[type]);
                     this.toast.success(res.data.message)
@@ -323,6 +358,9 @@ export default {
                         data: {
                             item_id: item.id,
                             item_type: item.item_type,
+                        },
+                        headers: {
+                            'Authorization': `Bearer ${self.authToken}`
                         }
                     }).then(res => {
                         self.isLoading = false;
@@ -344,6 +382,10 @@ export default {
             });
             axios.put(`/api/v1/lms/career-path/${this.$props.careerPathId}/reorder`, {
                 ids: ids
+            },{
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
             }).then(res => {
 
             }, res => {
