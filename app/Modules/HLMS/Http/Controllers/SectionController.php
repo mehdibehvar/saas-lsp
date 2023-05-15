@@ -19,9 +19,11 @@ class SectionController
         $module = $section->lesson->module;
         $course = $section->lesson->module->course;
 
+        $questions = $section->quizzes()->first()?->questions;
+
         return WebResponse::view(
             'modules.hlms.section.edit',
-            compact('section', 'lesson', 'module', 'course')
+            compact('section', 'lesson', 'module', 'course', 'questions')
         );
     }
 
