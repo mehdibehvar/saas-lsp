@@ -1,27 +1,27 @@
 stages:
-  - Build
+#  - Build
   - Deploy
 
 ##################################################################################
 ##                                Staging Pipeline                              ##
 ##################################################################################
 
-Build (STG):
-  stage: Build
-  when: manual
-  only:
-    - develop
-  tags:
-    - staging-server-1
-  script:
-    - docker build -t 7learn/images:test-stg-"$CI_PIPELINE_ID" -f Dockerfile .
-    - docker tag 7learn/images:test-stg-"$CI_PIPELINE_ID" 7learn/images:test-latest
-    - docker image ls | grep vellso
+#Build (STG):
+#  stage: Build
+#  when: manual
+#  only:
+#    - develop
+#  tags:
+#    - staging-server-1
+#  script:
+#    - docker build -t 7learn/images:test-stg-"$CI_PIPELINE_ID" -f Dockerfile .
+#    - docker tag 7learn/images:test-stg-"$CI_PIPELINE_ID" 7learn/images:test-latest
+#    - docker image ls | grep vellso
 
 Deploy (STG):
   stage: Deploy
-  dependencies:
-    - Build (STG)
+#  dependencies:
+#    - Build (STG)
   only:
     - develop
   tags:
@@ -29,7 +29,7 @@ Deploy (STG):
   when: manual
   script:
     - docker-compose up -d
-    - docker rmi 7learn/images:test-stg-"$CI_PIPELINE_ID"
   after_script:
     - docker image ls
     - docker ps -a
+    - docker-compose ps
