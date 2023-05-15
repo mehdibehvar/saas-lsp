@@ -13,7 +13,7 @@ class AddAttachmentValidator extends EntityValidator
             'content' => 'required',
             'type' => 'required|in:voice,text',
             'attachment_id' => 'nullable|numeric',
-            'user_id' => 'required|exists:users,id',
+            'user_id' => 'nullable|exists:users,id',
         ];
     }
 

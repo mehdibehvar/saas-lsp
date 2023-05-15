@@ -27,7 +27,7 @@ class UserService
 
     public function logout(): void
     {
-        Auth::guard($guard)->logout();
+        Auth::guard()->logout();
     }
 
     public function loginUsingId(int $id, string $guard = null): Authenticatable|bool
