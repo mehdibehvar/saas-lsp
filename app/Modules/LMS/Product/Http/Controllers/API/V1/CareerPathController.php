@@ -372,7 +372,7 @@ class CareerPathController extends Controller
             }
 
             if (is_null($addAttachmentValidator->get('attachment_id')) and $addAttachmentValidator->get('type') == CareerPathAttachmentType::Text->value) {
-                $careerPath->addTextNote($addAttachmentValidator->get('user_id'), $addAttachmentValidator->get('content'));
+                $careerPath->addTextNote($addAttachmentValidator->get('user_id') ?? $request->user()->id, $addAttachmentValidator->get('content'));
 
                 return JsonResponse::success('پیوست اضافه شد', [
                     'notes' => $careerPath->getNotesAndAttachments(),
