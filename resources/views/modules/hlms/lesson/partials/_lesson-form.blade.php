@@ -23,11 +23,7 @@
         <textarea name="description" rows="3" placeholder="توضیحات">{!! $lesson->description ?? '' !!}</textarea>
     </div>
 
-    <div class="col-12">
-        {{--TODO: manage quiz--}}
-    </div>
-
-    <div class="col-12 mt-5">
+    <div class="col-12 mt-4">
         <div class="row d-flex align-items-center">
             <div class="col-sm-8">
                 <label>

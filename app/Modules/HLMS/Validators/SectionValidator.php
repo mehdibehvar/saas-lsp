@@ -10,8 +10,6 @@ class SectionValidator extends EntityValidator
     {
         return [
             'lesson_id' => 'required|numeric|exists:hlms_lessons,id',
-            // TODO: add exam_id exists rule
-            'exam_id' => 'nullable|numeric',
             'name_en' => 'required|string|max:256',
             'name_fa' => 'nullable|string|max:512',
             'content' => 'required|string',
