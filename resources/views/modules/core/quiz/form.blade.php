@@ -33,7 +33,7 @@
 
 @section('footer')
     @include('Script::magic-suggest')
-    @include('Script::ckeditor')
+    @include('Script::ckeditor-mini')
     <style>
         .ck-editor__editable {
             min-height: 150px;
