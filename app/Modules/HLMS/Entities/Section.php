@@ -2,6 +2,7 @@
 
 namespace App\Modules\HLMS\Entities;
 
+use App\Core\Quiz\Traits\HasQuiz;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Database\Factories\SectionFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,7 +14,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read integer $id
  * @property integer $created_by
  * @property integer $lesson_id
- * @property integer $exam_id
  * @property string $name_en
  * @property string $name_fa
  * @property string $content
@@ -26,10 +26,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property-read Lesson $lesson
  * @property-read User $creator
+ * @property-read \Illuminate\Database\Eloquent\Collection $quiz
  */
 class Section extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, HasQuiz;
 
     protected $table = 'hlms_sections';
 

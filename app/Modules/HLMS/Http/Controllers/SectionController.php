@@ -13,19 +13,6 @@ use Illuminate\Http\Request;
 
 class SectionController
 {
-    public function list(Request $request)
-    {
-        $sections = (new SectionFilter)
-            ->search($request->get('s'))
-            ->orderBy('created_at', 'DESC')
-            ->paginate($request->get('p') ?? config('pagination.default_per_page'));
-
-        return WebResponse::view(
-            'section.hlms.section.list',
-            compact('sections')
-        );
-    }
-
     public function edit(Section $section)
     {
         $lesson = $section->lesson;
@@ -42,13 +29,12 @@ class SectionController
     {
         $validator = SectionValidator::validateOrFail($request->all());
         $data = $validator->only([
-                                     'lesson_id', 'exam_id', 'name_en',
+                                     'lesson_id', 'name_en',
                                      'name_fa', 'content', 'is_active',
                                  ]);
 
         $section->created_by = UserService::userId();
         $section->lesson_id = $data['lesson_id'];
-        $section->exam_id = $data['exam_id'] ?? null;
         $section->name_en = $data['name_en'];
         $section->name_fa = $data['name_fa'];
         $section->content = $data['content'] ?? null;

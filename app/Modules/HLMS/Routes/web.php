@@ -23,13 +23,13 @@ Route::prefix('hlms/course')
             ->can('create', Course::class)
             ->name('store');
 
-        Route::post('{course}/edit', [CourseController::class, 'createOrUpdate'])
-            ->can('update', 'course')
-            ->name('update');
-
         Route::get('{course}/screen', [CourseController::class, 'screen'])
             ->can('view', 'course')
             ->name('screen');
+
+        Route::post('{course}/edit', [CourseController::class, 'createOrUpdate'])
+            ->can('update', 'course')
+            ->name('update');
 
         Route::post('{course}/delete', [CourseController::class, 'delete'])
             ->can('delete', 'course')
@@ -39,10 +39,6 @@ Route::prefix('hlms/course')
 Route::prefix('hlms/module')
     ->name('hlms.module.')
     ->group(function () {
-        Route::get('list', [ModuleController::class, 'list'])
-            ->can('viewAny', Module::class)
-            ->name('list');
-
         Route::post('add', [ModuleController::class, 'createOrUpdate'])
             ->can('create', Module::class)
             ->name('store');
@@ -63,10 +59,6 @@ Route::prefix('hlms/module')
 Route::prefix('hlms/lesson')
     ->name('hlms.lesson.')
     ->group(function () {
-        Route::get('list', [LessonController::class, 'list'])
-            ->can('viewAny', Lesson::class)
-            ->name('list');
-
         Route::post('add', [LessonController::class, 'createOrUpdate'])
             ->can('create', Lesson::class)
             ->name('store');
@@ -87,10 +79,6 @@ Route::prefix('hlms/lesson')
 Route::prefix('hlms/section')
     ->name('hlms.section.')
     ->group(function () {
-        Route::get('list', [SectionController::class, 'list'])
-            ->can('viewAny', Section::class)
-            ->name('list');
-
         Route::post('add', [SectionController::class, 'createOrUpdate'])
             ->can('create', Section::class)
             ->name('store');

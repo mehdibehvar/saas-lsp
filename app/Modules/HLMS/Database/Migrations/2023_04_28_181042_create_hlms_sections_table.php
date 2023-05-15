@@ -15,20 +15,13 @@ return new class extends Migration
             $table->foreign('created_by')
                 ->on('users')
                 ->references('id')
-                ->cascadeOnDelete();
+                ->noActionOnDelete();
 
             $table->unsignedBigInteger('lesson_id');
             $table->foreign('lesson_id')
                 ->on('hlms_lessons')
                 ->references('id')
-                ->cascadeOnDelete();
-
-            $table->unsignedBigInteger('exam_id')->nullable();
-            // TODO: set foreign key for exam_id
-            //$table->foreign('exam_id')
-            //    ->on('exam_table')
-            //    ->references('id')
-            //    ->cascadeOnDelete();
+                ->noActionOnDelete();
 
             $table->string('name_fa', 512);
             $table->string('name_en', 256);

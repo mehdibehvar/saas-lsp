@@ -12,19 +12,6 @@ use Illuminate\Http\Request;
 
 class ModuleController
 {
-    public function list(Request $request)
-    {
-        $modules = (new ModuleFilter)
-            ->search($request->get('s'))
-            ->orderBy('order')
-            ->paginate($request->get('p') ?? config('pagination.default_per_page'));
-
-        return WebResponse::view(
-            'modules.hlms.module.list',
-            compact('modules')
-        );
-    }
-
     public function edit(Module $module)
     {
         $course = $module->course;

@@ -12,19 +12,6 @@ use Illuminate\Http\Request;
 
 class LessonController
 {
-    public function list(Request $request)
-    {
-        $lessons = (new LessonFilter)
-            ->search($request->get('s'))
-            ->orderBy('created_at', 'DESC')
-            ->paginate($request->get('p') ?? config('pagination.default_per_page'));
-
-        return WebResponse::view(
-            'modules.hlms.lesson.list',
-            compact('lessons')
-        );
-    }
-
     public function edit(Lesson $lesson)
     {
         $course = $lesson->module->course;
