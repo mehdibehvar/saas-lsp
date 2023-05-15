@@ -5,7 +5,6 @@
     }
 </style>
 <script>
-    // TODO: .mini-editor
     document.querySelectorAll('.editor').forEach(function (elm) {
         ClassicEditor
             .create(elm, {
