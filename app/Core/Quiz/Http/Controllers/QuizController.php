@@ -19,6 +19,7 @@ class QuizController
     {
         $entityType = $request->get('et');
         $entityId = $request->get('ei');
+        $isWrapper = $request->get('is_wrapper');
 
         if (!EntityMap::exists($entityType)) {
             abort(404);
@@ -35,7 +36,7 @@ class QuizController
             ->firstOrCreate(
                 ['entity_type' => $entityType, 'entity_id' => $entityId],
                 [
-                    'is_wrapper' => (!$entityId ? 1 : 0),
+                    'is_wrapper' => $isWrapper ?? (!$entityId ? 1 : 0),
                     'created_by' => UserService::userId(),
                     'type' => QuizType::fitEntityType($entityType)
                 ]
