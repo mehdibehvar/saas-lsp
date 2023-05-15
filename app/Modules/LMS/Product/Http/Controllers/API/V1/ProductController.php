@@ -339,7 +339,7 @@ class ProductController extends Controller
     public function superTypes(Request $request)
     {
         try {
-            $productSuperTypeSetting = SuperType::lms()?->pluck('name_en')->toArray() ?? [];
+            $productSuperTypeSetting = SuperType::lms()?->pluck('name_en', 'id')->toArray() ?? [];
 
             return JsonResponse::success('', $productSuperTypeSetting);
         } catch (\Exception $exception) {
