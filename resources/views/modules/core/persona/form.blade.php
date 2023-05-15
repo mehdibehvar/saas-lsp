@@ -21,32 +21,28 @@
                   data-jsc="ajax-form"
                   action="{{ isset($persona) ? route('core.persona.update', $persona->id) : route('core.persona.store') }}">
                 @csrf
+                <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                 <input type="hidden" name="backurl" value="{{ route('core.persona.list') }}">
 
                 <div class="row padding-x pt-lg-5 justify-content-center">
                     <div class="col-12">
                         <div class="row mt-2 mb-3 align-items-center">
-                            <div class="col-12">
+                            <div class="col-lg-6 col-12">
                                 <div class="input">
                                     <input type="text" name="name" value="{{ $persona->name ?? '' }}">
                                     <label>عنوان پرسونا</label>
                                 </div>
                             </div>
-                            @isset($persona)
-                                <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-                                <input type="hidden" name="entity_type" value="persona">
-                                <input type="hidden" name="entity_id" value="{{ $persona->id }}">
-                                <div class="col-12">
-                                    <div class="input-group">
-                                        <label>{!! isset($persona->image) ? '<img style="height:60%" src="'.Storage::url($persona->image).'" alt="'.$persona->name.'" />' : 'تصویر' !!}</label>
-                                        <label class="btn primary full position-relative" for="file-image">
-                                            <i class="si-user-circle"></i>انتخاب تصویر پروفایل <span
-                                                    class="d-none d-sm-inline-flex"> پرسونا</span>
-                                            <input type="file" name="image" id="file-image" class="d-none">
-                                        </label>
-                                    </div>
+                            <div class="col-lg-6 col-12">
+                                <div class="input-group">
+                                    <label>{!! isset($persona->image) ? '<img style="height:60%" src="'.Storage::url($persona->image).'" alt="'.$persona->name.'" />' : 'تصویر' !!}</label>
+                                    <label class="btn primary full position-relative" for="file-image">
+                                        <i class="si-user-circle"></i>انتخاب تصویر پروفایل <span
+                                            class="d-none d-sm-inline-flex"> پرسونا</span>
+                                        <input type="file" name="image" id="file-image" class="d-none">
+                                    </label>
                                 </div>
-                            @endisset
+                            </div>
                             <div class="col-12 mt-xxl-4">
                                 <textarea name="description" class="mini-editor" data-et="" data-ei=""
                                           placeholder=" در حداکثر صد کلمه شخصیت این پرسونا را تعریف کنید">{!! $persona->description ?? '' !!}</textarea>

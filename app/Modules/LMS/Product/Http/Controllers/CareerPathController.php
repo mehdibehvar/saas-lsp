@@ -34,7 +34,9 @@ class CareerPathController extends Controller
         $careerPaths = CareerPath::all();
         $users = User::all();
         $products = Product::all();
+        $storageApiKey = generateStorageJWTToken(auth()->id());
 
-        return WebResponse::view('modules.lms.career-path.edit-form', compact('careerPath', 'careerPaths', 'users', 'products'));
+
+        return WebResponse::view('modules.lms.career-path.edit-form', get_defined_vars());
     }
 }
