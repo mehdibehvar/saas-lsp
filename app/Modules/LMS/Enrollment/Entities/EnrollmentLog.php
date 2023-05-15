@@ -1,0 +1,114 @@
+<?php
+
+namespace App\Modules\LMS\Enrollment\Entities;
+
+use App\Core\General\Utilities\Ip;
+use App\Core\User\Entities\User;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Model;
+
+/**
+ * @property-read int id
+ * @property-read int product_item_id
+ * @property-read int enrollment_id
+ * @property-read int user_id
+ * @property int visit_count
+ * @property Carbon|null first_visited_at
+ * @property Carbon|null first_played_at
+ * @property Carbon|null last_visited_at
+ * @property Carbon|null last_played_at
+ * @property Carbon|null completed_at
+ * @property string ip
+ * @property-read Carbon|null updated_at
+ * @property-read Carbon|null created_at
+ */
+class EnrollmentLog extends Model
+{
+    public $table = 'lms_enrollment_logs';
+
+    protected $guarded = [];
+
+    public static function visited(ProductItem $productItem, Enrollment $enrollment, User $user, Ip $ip): void
+    {
+        $log = self::query()->where([
+            'product_item_id' => $productItem->id,
+            'enrollment_id' => $enrollment->id,
+            'user_id' => $user->id,
+        ])->first();
+
+        if ($log) {
+            $log->visit_count += 1;
+            $log->last_visited_at = Carbon::now();
+            $log->ip = $ip;
+            $log->save();
+
+            return;
+        }
+
+        self::query()->firstOrCreate([
+            'product_item_id' => $productItem->id,
+            'enrollment_id' => $enrollment->id,
+            'user_id' => $user->id,
+        ], [
+            'ip' => $ip,
+            'first_visited_at' => Carbon::now(),
+            'last_visited_at' => Carbon::now(),
+            'visit_count' => 1,
+        ]);
+    }
+
+    public static function completed(ProductItem $productItem, Enrollment $enrollment, User $user, Ip $ip): void
+    {
+        $log = self::query()->where([
+            'product_item_id' => $productItem->id,
+            'enrollment_id' => $enrollment->id,
+            'user_id' => $user->id,
+        ])->first();
+
+        if ($log) {
+            $log->completed_at = Carbon::now();
+            $log->ip = $ip;
+            $log->save();
+            return;
+        }
+
+        self::query()->firstOrCreate([
+            'product_item_id' => $productItem->id,
+            'enrollment_id' => $enrollment->id,
+            'user_id' => $user->id,
+        ], [
+            'ip' => $ip,
+            'completed_at' => Carbon::now(),
+        ]);
+    }
+
+    public static function played(ProductItem $productItem, Enrollment $enrollment, User $user, Ip $ip): void
+    {
+        $log = self::query()->where([
+            'product_item_id' => $productItem->id,
+            'enrollment_id' => $enrollment->id,
+            'user_id' => $user->id,
+        ])->first();
+
+        if ($log) {
+            if (is_null($log->first_played_at)) {
+                $log->first_played_at = Carbon::now();
+            }
+            $log->last_played_at = Carbon::now();
+            $log->ip = $ip;
+            $log->save();
+            return;
+        }
+
+        self::query()->firstOrCreate([
+            'product_item_id' => $productItem->id,
+            'enrollment_id' => $enrollment->id,
+            'user_id' => $user->id,
+        ], [
+            'ip' => $ip,
+            'first_played_at' => Carbon::now(),
+            'last_played_at' => Carbon::now(),
+        ]);
+    }
+}
