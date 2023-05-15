@@ -11,13 +11,15 @@ class ModuleSeeder extends Seeder
     public function run()
     {
         $courses = Course::query()->pluck('created_by', 'id');
-        $courses->each(
-            fn($userId, $courseId) => Module::factory()
-                ->count(rand(1,6))
-                ->create([
-                             'created_by' => $userId,
-                             'course_id' => $courseId,
-                         ])
-        );
+        foreach ($courses as $courseId => $userId) {
+            foreach (range(1, rand(2, 6)) as $item) {
+                Module::factory()
+                    ->create([
+                        'created_by' => $userId,
+                        'course_id' => $courseId,
+                        'order' => $item
+                    ]);
+            }
+        }
     }
 }

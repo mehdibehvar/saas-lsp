@@ -31,7 +31,7 @@ class UserSection extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $table = 'hlms_user_section';
+    protected $table = 'hlms_user_sections';
 
     protected $guarded = ['id'];
 

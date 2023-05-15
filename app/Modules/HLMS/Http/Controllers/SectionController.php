@@ -52,6 +52,7 @@ class SectionController
         $section->name_en = $data['name_en'];
         $section->name_fa = $data['name_fa'];
         $section->content = $data['content'] ?? null;
+        $section->order = $section->order ?? Section::getNextOrder($data['lesson_id']);
         $section->is_active = isset($data['is_active']);
         $section->save();
 

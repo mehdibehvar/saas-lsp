@@ -49,7 +49,7 @@ class LessonController
         $lesson->name_fa = $data['name_fa'];
         $lesson->name_en = $data['name_en'];
         $lesson->description = $data['description'] ?? null;
-        $lesson->order = $data['order'] ?? 1;
+        $lesson->order = $lesson->order ?? Lesson::getNextOrder($data['module_id']);
         $lesson->is_active = isset($data['is_active']);
         $lesson->save();
 

@@ -10,14 +10,16 @@ class SectionSeeder extends Seeder
 {
     public function run()
     {
-        $section = Lesson::query()->pluck('created_by', 'id');
-        $section->each(
-            fn($userId, $lessonId) => Section::factory()
-                ->count(rand(1,6))
-                ->create([
-                             'created_by' => $userId,
-                             'lesson_id' => $lessonId,
-                         ])
-        );
+        $sections = Lesson::query()->pluck('created_by', 'id');
+        foreach ($sections as $lessonId => $userId) {
+            foreach (range(1, rand(2, 6)) as $item) {
+                Section::factory()
+                    ->create([
+                        'created_by' => $userId,
+                        'lesson_id' => $lessonId,
+                        'order' => $item
+                    ]);
+            }
+        }
     }
 }

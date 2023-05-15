@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $name_en
  * @property string $name_fa
  * @property string $content
+ * @property integer $order
  * @property array $video
  * @property boolean $is_active
  *
@@ -42,6 +43,17 @@ class Section extends Model
     protected static function newFactory()
     {
         return SectionFactory::new();
+    }
+
+    public static function getNextOrder($lessonId): int
+    {
+        /* @var self $lastItem */
+        $lastItem = self::query()
+            ->where('lesson_id', '=', $lessonId)
+            ->orderByDesc('order')
+            ->select('order')->first();
+
+        return ($lastItem->order ?? 0) + 1;
     }
 
     public function lesson(): BelongsTo

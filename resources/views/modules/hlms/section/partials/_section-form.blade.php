@@ -28,17 +28,19 @@
             <div class="col-sm-4">
                 <label>
                     <input class="switch" type="checkbox"
-                           name="is_active" {{ isset($lesson) && $lesson->is_active ? 'checked' : '' }}>
+                           name="is_active" {{ isset($section) && $section->is_active ? 'checked' : '' }}>
                     وضعیت فعال
                 </label>
             </div>
             <div class="col-8 d-flex">
                 <div class="me-auto">
-                    <a href="{{ route('core.quiz.manager', ['et' => 'Section', 'ei' => $section->id]) }}"
-                       class="btn-light-primary px-4">
-                        <i class="si-question-r"></i>
-                        <span>مدیریت و ویرایش سوالات</span>
-                    </a>
+                    @if($section)
+                        <a href="{{ route('core.quiz.manager', ['et' => 'Section', 'ei' => $section->id]) }}"
+                           class="btn-light-primary px-4 ms-2">
+                            <i class="si-question-r"></i>
+                            <span>مدیریت و ویرایش سوالات</span>
+                        </a>
+                    @endif
                     <button type="submit" class="btn-primary px-4">ذخیره
                         <i class="si-arrow-left-r"></i>
                     </button>

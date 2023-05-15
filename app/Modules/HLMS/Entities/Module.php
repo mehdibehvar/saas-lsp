@@ -41,6 +41,17 @@ class Module extends Model
         'payload' => 'array',
     ];
 
+    public static function getNextOrder($course_id): int
+    {
+        /* @var self $lastItem */
+        $lastItem = self::query()
+            ->where('course_id', '=', $course_id)
+            ->orderByDesc('order')
+            ->select('order')->first();
+
+        return ($lastItem->order ?? 0) + 1;
+    }
+
     protected static function newFactory()
     {
         return ModuleFactory::new();

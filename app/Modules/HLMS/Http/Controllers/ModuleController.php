@@ -48,7 +48,7 @@ class ModuleController
         $module->name_en = $data['name_en'];
         $module->name_fa = $data['name_fa'];
         $module->description = $data['description'] ?? null;
-        $module->order = $data['order'] ?? 1;
+        $module->order = $module->order ?? Module::getNextOrder($data['course_id']);
         $module->is_active = isset($data['is_active']);
         $module->save();
 

@@ -44,6 +44,17 @@ class Lesson extends Model
         return LessonFactory::new();
     }
 
+    public static function getNextOrder($moduleId): int
+    {
+        /* @var self $lastItem */
+        $lastItem = self::query()
+            ->where('module_id', '=', $moduleId)
+            ->orderByDesc('order')
+            ->select('order')->first();
+
+        return ($lastItem->order ?? 0) + 1;
+    }
+
     public function module(): BelongsTo
     {
         return $this->belongsTo(Module::class, 'module_id');
