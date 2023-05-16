@@ -54,15 +54,17 @@
                 <template #item="{element:wrapperItem,index:wrapperIndex}">
                     <div>
                         <template v-if="wrapperItem.type == fields.items_type['Heading']">
-                            <div class="d-flex m-3 align-items-center">
-                                <i class="icon sm si-arrows-move-2-r handle"></i>
-                                <input @change="toggle(wrapperItem)" v-model="wrapperItem.is_published" type="checkbox"
-                                       class="switch ms-2 ms-sm-4 me-sm-2">
-                                <span class="title lg font-weight-bold">{{ wrapperItem.title }}</span>
-                                <a @click="edit('heading',wrapperItem,wrapperIndex)"
-                                   class="row-icon btn-circle sm si-edit-3 me-auto"></a>
-                                <a @click="remove('wrapperItem',wrapperItem,wrapperIndex)"
-                                   class="row-icon btn-circle sm si-trash-2"></a>
+                            <div class="list-row cu-pointer">
+                                <div class="content overflow-x-scroll">
+                                    <i class="icon sm si-arrows-move-2-r handle"></i>
+                                    <input @change="toggle(wrapperItem)" v-model="wrapperItem.is_published" type="checkbox"
+                                           class="switch ms-2 ms-sm-4 me-sm-2">
+                                    <span class="title lg text-secondary-30">{{ wrapperItem.title }}</span>
+                                    <a @click="edit('heading',wrapperItem,wrapperIndex)"
+                                       class="row-icon btn-circle sm si-edit-3 me-auto"></a>
+                                    <a @click="remove('wrapperItem',wrapperItem,wrapperIndex)"
+                                       class="row-icon btn-circle sm si-trash-2"></a>
+                                </div>
                             </div>
                         </template>
                         <template v-else>
