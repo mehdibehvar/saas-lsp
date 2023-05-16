@@ -24,7 +24,7 @@
     </div>
     @relativeInclude('partials._form-add-term')
     <div class="row mx-0">
-        <div class="col overflow-x-scroll px-0">
+        <div class="col px-0">
             <div class="list-row head">
                 <div class="content align-items-center">
                     <input type="checkbox" name="" class="ms-4">
