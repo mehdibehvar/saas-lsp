@@ -1,5 +1,5 @@
 const $ = window.jQuery || window.$
-
+const UPLOAD_URL = $('link#storage_url').attr('href');
 $(document).ready(function ($) {
 
     // $('.toPersianDigit').val().toPersianDigit();
