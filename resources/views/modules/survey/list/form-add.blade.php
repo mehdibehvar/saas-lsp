@@ -67,7 +67,7 @@
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <div class="editor" name="content"></div>
+                                    <textarea name="content" class="mini-editor"></textarea>
                                 </div>
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
@@ -147,7 +147,7 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::quill-editor-multiple')
+    @include('Script::ckeditor-mini')
     @include('Script::magic-suggest')
     @include('Script::date-picker')
     <script>

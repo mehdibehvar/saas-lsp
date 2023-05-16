@@ -3,7 +3,7 @@
     @csrf
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 
-    <textarea name="content" id="content" rows="1"></textarea>
+    <textarea class="mini-editor" name="content" id="content" rows="1"></textarea>
     <div class="container-fluid">
         <div class="row align-items-center justify-content-between mt-4">
             <div class="col-lg-4 col-sm-6 col-12 px-0 ps-2 ps-sm-0">

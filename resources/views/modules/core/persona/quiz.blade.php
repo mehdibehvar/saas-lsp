@@ -35,7 +35,7 @@
                                         @endforeach
                                     @else
                                         <div class="mt-4 col-12">
-                                            <textarea name="answers[{{ $question->id }}]" id="" cols="25"
+                                            <textarea class="mini-editor" name="answers[{{ $question->id }}]" id="" cols="25"
                                                       rows="4">{!! $answers[$question->id]['text'] ?? null !!}</textarea>
                                         </div>
                                     @endif
@@ -57,6 +57,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::quill-editor-multiple')
+    @include('Script::ckeditor-mini')
     @include('Script::magic-suggest')
 @endsection
