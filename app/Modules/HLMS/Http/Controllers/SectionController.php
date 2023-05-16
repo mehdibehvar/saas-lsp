@@ -21,7 +21,7 @@ class SectionController
         /* @var Quiz $quiz*/
         $quiz = Quiz::query()->where('entity_type', '=', 'Section')
             ->where('entity_id', '=', $section->id)->first();
-        $questions = $quiz?->questions;
+        $questions = $quiz?->questions->sortByDesc('created_at');
 
         return WebResponse::view(
             'modules.hlms.section.edit',
