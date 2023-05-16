@@ -5,7 +5,7 @@
         <section>
             <div class="header row">
                 <div class="col-xl-2 col-lg-3 col-4">
-                    <a href="#" class="btn-success sm w-100">
+                    <a href="#" data-jsc="modal#modal-create-user"  class="btn-success sm w-100">
                         <i class="si-pl us-r icon"></i>
                         افزودن
                         <span class="d-none d-sm-inline">کاربر جدید</span>

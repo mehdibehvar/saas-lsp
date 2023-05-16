@@ -366,9 +366,8 @@
                         <div class="ajax-response mt-4"></div>
                     </div>
                 </div>
-    </div>
-    </form>
-    </section>
+            </form>
+        </section>
     </div>
 @endsection
 @section('footer')

@@ -64,10 +64,7 @@ class UserController extends Controller
             }
 
             if ($createUserValidator->get('send_login_info')) {
-                NotificationService::setNotificationType(NotificationServiceType::Sms)->send($createdUser, new UserRegistrationSMSNotification([
-                    'email' => $createdUser->email,
-                    'password' => $generatedRandomPassword,
-                ]));
+                $createdUser->notify(new UserRegistrationSMSNotification($createUserValidator->get('mobile'), $generatedRandomPassword));
             }
         } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity('لطفا مجددا تلاش نمیاید');
