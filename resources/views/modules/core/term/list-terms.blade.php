@@ -23,12 +23,12 @@
         </div>
     </div>
     @relativeInclude('partials._form-add-term')
-    <div class="row mx-0">
+    <div class="row mx-0 overflow-x-scroll">
         <div class="col px-0">
             <div class="list-row head">
                 <div class="content align-items-center">
                     <input type="checkbox" name="" class="ms-4">
-                    <div class="list-col flex-grow-1">
+                    <div class="list-col lg flex-grow-1">
                         <span class="title">نام</span>
                     </div>
                     <div class="list-col flex-grow-1">
