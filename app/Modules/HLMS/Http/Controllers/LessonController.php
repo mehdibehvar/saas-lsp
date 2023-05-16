@@ -45,9 +45,6 @@ class LessonController
 
     public function delete(Lesson $lesson)
     {
-        if ($lesson->is_active) {
-            return JsonResponse::success('شما نمی توانید این درس را حذف کنید.');
-        }
         $lesson->delete();
 
         return JsonResponse::success('درس حذف شد.');

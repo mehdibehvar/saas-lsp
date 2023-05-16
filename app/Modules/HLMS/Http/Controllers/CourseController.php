@@ -59,9 +59,6 @@ class CourseController
 
     public function delete(Course $course)
     {
-        if (! $course->status->isDraft()) {
-            return JsonResponse::error('شما نمی توانید این دوره را حذف کنید.');
-        }
         $course->delete();
 
         return JsonResponse::success('دوره حذف شد.');

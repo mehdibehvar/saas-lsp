@@ -44,9 +44,6 @@ class ModuleController
 
     public function delete(Module $module)
     {
-        if ($module->is_active) {
-            return JsonResponse::success('شما نمی توانید این ماژول را حذف کنید.');
-        }
         $module->delete();
 
         return JsonResponse::success('ماژول حذف شد.');
