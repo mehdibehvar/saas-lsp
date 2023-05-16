@@ -20,13 +20,16 @@
     <div class="input-group">
         <label>فرمت های قابل قبول</label>
         <select name="payload[allowed_file_formats][]" multiple="multiple" class="select-js">
-            {{--TODO: add formats Doc, word, powerpoint, txt, md, mp4, mp3, mkv, avi--}}
-            {{--use loop--}}
-            {{--TOdo: read from settings--}}
-            <option value="png" {{ isset($question->payload['allowed_file_formats']) && in_array('png', $question->payload['allowed_file_formats']) ? 'selected' : '' }}>Png</option>
-            <option value="jpg" {{ isset($question->payload['allowed_file_formats']) && in_array('jpg', $question->payload['allowed_file_formats']) ? 'selected' : '' }}>Jpg</option>
-            <option value="zip" {{ isset($question->payload['allowed_file_formats']) && in_array('zip', $question->payload['allowed_file_formats']) ? 'selected' : '' }}>Zip</option>
-            <option value="pdf" {{ isset($question->payload['allowed_file_formats']) && in_array('pdf', $question->payload['allowed_file_formats']) ? 'selected' : '' }}>Pdf</option>
+            {{--TODO: read from settings--}}
+            @foreach([
+                        'png' => 'Png', 'jpg' => 'Jpg', 'zip' => 'Zip', 'pdf' => 'Pdf',
+                        'txt' => 'Txt', 'md' => 'Md', 'mp4' => 'Mp4', 'mp3' => 'Mp3',
+                        'mkv' => 'Mkv', 'avi' => 'Avi', 'pptx' => 'Pptx', 'pptm' => 'Pptm',
+                        'ppt' => 'Ppt', 'doc' => 'Doc', 'docm' => 'Docm', 'docx' => 'Docx',
+                      ] as $key => $value)
+                <option
+                    value="{{ $key }}" {{ isset($question->payload['allowed_file_formats']) && in_array($key, $question->payload['allowed_file_formats']) ? 'selected' : '' }}>{{ $value }}</option>
+            @endforeach
         </select>
     </div>
 </div>

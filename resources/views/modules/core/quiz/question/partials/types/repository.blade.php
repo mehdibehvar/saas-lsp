@@ -6,11 +6,9 @@
     <div class="input-group">
         <label>سرویس دهنده های مجاز</label>
         <select name="payload[allowed_repos]" class="">
-            <option value="github.com" {{ isset($question->payload['allowed_repos']) && in_array('github.com', $question->payload['allowed_repos']) ? 'selected' : '' }}>Github</option>
-            <option value="gitlab.com" {{ isset($question->payload['allowed_repos']) && in_array('gitlab.com', $question->payload['allowed_repos']) ? 'selected' : '' }}>Gitlab</option>
-
-            <option value="gitlab.com" {{ isset($question->payload['allowed_repos']) && in_array('gitlab.com', $question->payload['allowed_repos']) ? 'selected' : '' }}>Figma</option>
-            <option value="gitlab.com" {{ isset($question->payload['allowed_repos']) && in_array('gitlab.com', $question->payload['allowed_repos']) ? 'selected' : '' }}>Dribbble</option>
+            @foreach(['github.com' => 'Github', 'gitlab.com' => 'Gitlab', 'figma.com' => 'Figma', 'dribbble.com' => 'Dribbble'] as $key => $value)
+                <option value="{{ $key }}" {{ isset($question->payload['allowed_repos']) && in_array($key, $question->payload['allowed_repos']) ? 'selected' : '' }}>{{ $value }}</option>
+            @endforeach
         </select>
     </div>
 </div>
