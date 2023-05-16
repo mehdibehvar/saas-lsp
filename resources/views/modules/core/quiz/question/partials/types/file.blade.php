@@ -1,21 +1,3 @@
-<div class="col-12">
-    <textarea name="question" class="mini-editor" placeholder="متن سوال">{!! $question->question ?? '' !!}</textarea>
-</div>
-
-<div class="col-lg-6 col-12">
-    <div class="input-group">
-        <label>حداقل حجم KB</label>
-        <input type="number" name="payload[min_file_size]" value="{{ $question->payload['min_file_size'] ?? '' }}">
-    </div>
-</div>
-
-<div class="col-lg-6 col-12">
-    <div class="input-group">
-        <label>حداکثر حجم KB</label>
-        <input type="number" name="payload[max_file_size]" value="{{ $question->payload['max_file_size'] ?? '' }}">
-    </div>
-</div>
-
 <div class="col-lg-6 col-12">
     <div class="input-group">
         <label>فرمت های قابل قبول</label>
@@ -32,4 +14,24 @@
             @endforeach
         </select>
     </div>
+</div>
+
+<div class="col-lg-3 col-12">
+    <div class="input-group ltr">
+        <label style="min-width: auto">Max size</label>
+        <input type="number" name="payload[max_file_size]" value="{{ $question->payload['max_file_size'] ?? 2000 }}">
+        <label style="min-width: auto">KB</label>
+    </div>
+</div>
+
+<div class="col-lg-3 col-12">
+    <div class="input-group ltr">
+        <label style="min-width: auto">Min size</label>
+        <input type="number" name="payload[min_file_size]" value="{{ $question->payload['min_file_size'] ?? 1 }}">
+        <label style="min-width: auto">KB</label>
+    </div>
+</div>
+
+<div class="col-12 mb-5">
+    <textarea name="question" class="mini-editor" placeholder="متن سوال">{!! $question->question ?? '' !!}</textarea>
 </div>

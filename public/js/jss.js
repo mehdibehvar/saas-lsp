@@ -672,8 +672,7 @@ const toast = function (message, type = 'success', ttl = 7000, position = 'top-l
 
 const slugNormalizer = function (slug) {
     return slug.toLowerCase()
-        .replace(/ /g, '-')
-        .replace(/_/g, '-');
+        .replace(/[-,\,,|,?,*,&,%,(,),!,@,#,^,$,_,\s]{1,}/g, '-');
 };
 
 const toEnNumber = function (number) {
