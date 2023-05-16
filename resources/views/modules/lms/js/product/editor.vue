@@ -198,15 +198,19 @@
                                 <span class="header"
                                       style="background: var(--primary-3)">افزودن سرفصل از دوره های دیگر</span>
                             <div>
-                                <div class="row">
+                                <div class="row align-items-center">
                                     <div class="col-xl-8">
-                                        <div class="d-flex align-items-stretch">
-                                            <label>جستجو در سرفصل ها</label>
-                                            <AutoComplete option-label="title" class="w-100"
-                                                          v-model="importedChapters.selected"
-                                                          multiple
-                                                          :suggestions="importedChapters.chapters"
-                                                          @complete="searchChapters"/>
+                                        <div class="row align-items-center">
+                                            <div class="col-sm-4">
+                                                <label>جستجو در سرفصل ها</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <AutoComplete option-label="title"
+                                                              v-model="importedChapters.selected"
+                                                              multiple
+                                                              :suggestions="importedChapters.chapters"
+                                                              @complete="searchChapters"/>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="col-xl-4">
