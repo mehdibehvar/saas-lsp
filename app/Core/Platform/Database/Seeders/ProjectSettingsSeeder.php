@@ -18,7 +18,7 @@ class ProjectSettingsSeeder extends Seeder
             'options' => ['educational' => 'آموزشی', 'store' => 'فروشگاهی', 'consulting' => 'مشاوره', 'real estate' => 'املاک'],
             'value' => 'educational',
         ]);
-        Setting::query()->firstOrCreate(['key' => '_env_app_name'], [
+        Setting::query()->firstOrCreate(['key' => 'app_name'], [
             'module' => 'platform',
             'hidden' => 1,
             'type' => SettingType::Text,
@@ -46,7 +46,7 @@ class ProjectSettingsSeeder extends Seeder
             'type' => SettingType::Text,
             'title' => 'آدرس وبسایت',
             'payload' => ['is_ltr' => 1],
-            'value' => 'http://7learn.localhost',
+            'value' => config('app.url'),
         ]);
         Setting::query()->firstOrCreate(['key' => '_env_uploader_base_url'], [
             'module' => 'platform',
@@ -54,7 +54,7 @@ class ProjectSettingsSeeder extends Seeder
             'type' => SettingType::Text,
             'title' => 'آدرس آپلودر',
             'payload' => ['is_ltr' => 1],
-            'value' => 'https://storage.7learn.com',
+            'value' => config('filesystems.disks.uploader.base_url'),
         ]);
         Setting::query()->firstOrCreate(['key' => 'site_description'], [
             'module' => 'platform',
@@ -68,7 +68,8 @@ class ProjectSettingsSeeder extends Seeder
             'hidden' => 1,
             'type' => SettingType::Text,
             'title' => 'ایمیل ادمین وبسایت',
-            'value' => 'contact.7learn.com',
+            'value' => config('mail.from.address'),
+            'payload' => ['is_ltr' => 1],
             'description' => 'آدرس ایمیل فرستنده ایمیل های وبسایت'
         ]);
         Setting::query()->firstOrCreate(['key' => 'logo_url'], [
