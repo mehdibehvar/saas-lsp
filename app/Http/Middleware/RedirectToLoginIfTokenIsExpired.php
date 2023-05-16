@@ -18,7 +18,7 @@ class RedirectToLoginIfTokenIsExpired
      */
     public function handle(Request $request, Closure $next)
     {
-        $token = $_COOKIE['token'];
+        $token = $_COOKIE['token'] ?? null;
         if (is_null($token)) {
             Auth::user()->tokens()?->delete();
             Auth::logout();
