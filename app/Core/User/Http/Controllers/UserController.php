@@ -4,14 +4,13 @@ namespace App\Core\User\Http\Controllers;
 
 use App\Core\User\Facades\UserService;
 use App\Core\User\Validators\CreateUserValidator;
-use App\Services\Facades\NotificationService;
-use App\Core\General\Services\Notification\NotificationServiceType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Access\Entities\Role;
 use App\Core\User\Entities\User;
 use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Notifications\UserRegistrationSMSNotification;
+use App\Core\User\Validators\UpdatePasswordValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -20,6 +19,11 @@ use PHPUnit\Exception;
 
 class UserController extends Controller
 {
+    public function me(Request $request)
+    {
+        return WebResponse::view('modules.me.profile.base');
+    }
+
     public function list(Request $request)
     {
         $usersFilter = new UsersFilter();
@@ -97,5 +101,16 @@ class UserController extends Controller
         }
 
         return redirect()->back();
+    }
+
+    public function updatePassword(Request $request)
+    {
+        $updatePasswordValidator = UpdatePasswordValidator::validateOrFail($request->all());
+        $currentUser = UserService::user();
+
+        $currentUser->password = Hash::make($updatePasswordValidator->get('password'));
+        $currentUser->save();
+
+        return JsonResponse::success('رمزعبور بروزرسانی شد');
     }
 }
