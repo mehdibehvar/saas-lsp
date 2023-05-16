@@ -59,7 +59,7 @@
                                     <i class="icon sm si-arrows-move-2-r handle"></i>
                                     <input @change="toggle(wrapperItem)" v-model="wrapperItem.is_published" type="checkbox"
                                            class="switch ms-2 ms-sm-4 me-sm-2">
-                                    <span class="title lg text-secondary-30">{{ wrapperItem.title }}</span>
+                                    <span class="title lg text-secondary-15">{{ wrapperItem.title }}</span>
                                     <a @click="edit('heading',wrapperItem,wrapperIndex)"
                                        class="row-icon btn-circle sm si-edit-3 me-auto"></a>
                                     <a @click="remove('wrapperItem',wrapperItem,wrapperIndex)"
