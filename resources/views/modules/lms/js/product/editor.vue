@@ -2,7 +2,7 @@
     <ConfirmDialog/>
     <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
                :color="'#1a77f3'"/>
-    <section class="xl mx-auto">
+    <section class="xl mx-auto mt-4">
         <div class="header row">
             <div class="col-xl-6 col-lg-12 d-inline-flex">
                 <div class="list-separator sm overflow-x-scroll flex-grow-1 flex-nowrap">
