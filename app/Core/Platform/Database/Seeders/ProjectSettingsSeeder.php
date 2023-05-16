@@ -18,7 +18,7 @@ class ProjectSettingsSeeder extends Seeder
             'options' => ['educational' => 'آموزشی', 'store' => 'فروشگاهی', 'consulting' => 'مشاوره', 'real estate' => 'املاک'],
             'value' => 'educational',
         ]);
-        Setting::query()->firstOrCreate(['key' => 'app_name'], [
+        Setting::query()->firstOrCreate(['key' => 'site_title'], [
             'module' => 'platform',
             'hidden' => 1,
             'type' => SettingType::Text,
@@ -39,14 +39,6 @@ class ProjectSettingsSeeder extends Seeder
             'title' => 'نام برند (انگلیسی)',
             'payload' => ['is_ltr' => 1],
             'value' => '7learn',
-        ]);
-        Setting::query()->firstOrCreate(['key' => '_env_app_url'], [
-            'module' => 'platform',
-            'hidden' => 1,
-            'type' => SettingType::Text,
-            'title' => 'آدرس وبسایت',
-            'payload' => ['is_ltr' => 1],
-            'value' => config('app.url'),
         ]);
         Setting::query()->firstOrCreate(['key' => '_env_uploader_base_url'], [
             'module' => 'platform',
