@@ -115,20 +115,49 @@ export default {
             }
             let parentData = self.$parent.$data;
             const file = document.getElementById("file-input").files[0];
-            const formData = new FormData();
             const storageUrl = $('link#storage_url').attr('href');
+            const formData = new FormData();
             formData.append("file", file);
             formData.append("api_key", parentData.fields.storage_api_key);
-            axios.post(storageUrl, formData, {
-                headers: {
-                    "Content-Type": "multipart/form-data",
-                },
-                onUploadProgress,
+            new Promise((resolve, reject) => {
+                $.ajax({
+                    url: storageUrl,
+                    headers: {},
+                    type: 'POST',
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    crossDomain: true,
+                    beforeSend: function (xhr) {
+                        xhr.withCredentials = true
+                    },
+                    xhr: function () {
+                        const xhr = new window.XMLHttpRequest()
+                        xhr.addEventListener('load', () => {
+                            const response = JSON.parse(xhr.response);
+                            if (!response || response.error) {
+                                return reject(response && response.error ? response.error.message : 'آپلود انجام نشد!');
+                            }
+                            resolve(response);
+                        });
+
+                        if (xhr.upload) {
+                            xhr.upload.addEventListener('progress', evt => {
+                                if (evt.lengthComputable) {
+                                    loader.uploadTotal = evt.total;
+                                    loader.uploaded = evt.loaded;
+                                }
+                            });
+                        }
+
+                        return xhr
+                    }
+                });
             }).then(res => {
                 axios.post(`/api/v1/lms/product-item/${self.fields.id}/attachments`, {
                     title: self.attachment.title,
                     type: self.attachment.type,
-                    file: JSON.stringify(res.data.data.data),
+                    file: JSON.stringify(res.data.data),
                 }, {
                     headers: {
                         'Authorization': `Bearer ${parentData.authToken}`
