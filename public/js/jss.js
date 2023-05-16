@@ -733,9 +733,6 @@ const Utils = {
         });
         ajaxForm.onFailedFileUpload(function (error) {
             console.log(error)
-            let response = JSON.parse(error.response),
-                msg = error.name + ' به دلیل ' + '" ' + response.message + ' "' + ' آپلود نشد.';
-            toast(msg, 'danger')
         });
         ajaxForm.afterFileUpload(function () {
             // after files upload

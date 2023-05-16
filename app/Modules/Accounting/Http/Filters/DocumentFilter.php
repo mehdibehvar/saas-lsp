@@ -18,7 +18,7 @@ class DocumentFilter extends EntityFilter
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $searchKey = str_replace(' ', '%', $searchKey);
             $query->where('id', '=', $searchKey)
-                ->where('doc_id', '=', $searchKey);
+                ->orWhere('doc_id', '=', $searchKey);
         });
 
         return $this;

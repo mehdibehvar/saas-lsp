@@ -7,8 +7,10 @@ use App\Core\Quiz\Enums\DifficultyLevel;
 use App\Core\Quiz\Enums\QuizType;
 use App\Core\User\Entities\User;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -32,6 +34,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property-read User $creator
  * @property-read Model $entity
+ * @property-read Collection $questions
+ * @property-read Collection $answersheets
  */
 class Quiz extends Model
 {
@@ -61,5 +65,15 @@ class Quiz extends Model
     public function entity(): MorphTo
     {
         return $this->morphTo('entity');
+    }
+
+    public function questions(): HasMany
+    {
+        return $this->hasMany(Question::class, 'quiz_id');
+    }
+
+    public function answersheets(): HasMany
+    {
+        return $this->hasMany(Answersheet::class, 'quiz_id');
     }
 }

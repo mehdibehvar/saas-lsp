@@ -27,7 +27,7 @@ return new class extends Migration
             $table->foreign('created_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('no action');
+                ->noActionOnDelete();
 
             $table->softDeletes();
             $table->timestamps();

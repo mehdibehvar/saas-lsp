@@ -26,7 +26,7 @@ class UserQuestionFilter extends EntityFilter
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $query->where('id', '=', $searchKey)
-                ->where('question', 'LIKE', "%$searchKey%");
+                ->orWhere('question', 'LIKE', "%$searchKey%");
         });
 
         return $this;

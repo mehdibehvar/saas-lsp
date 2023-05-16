@@ -15,7 +15,7 @@ return new class extends Migration
             $table->foreign('parent_id')
                 ->on('support_communities')
                 ->references('id')
-                ->onDelete('set null');
+                ->nullOnDelete();
 
             $table->string('slug', 256)->index();
             $table->string('name_en', 256);

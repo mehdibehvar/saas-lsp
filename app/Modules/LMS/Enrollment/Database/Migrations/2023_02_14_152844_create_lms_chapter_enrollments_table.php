@@ -17,10 +17,10 @@ return new class extends Migration
             $table->id();
 
             $table->unsignedBigInteger('user_id');
-            $table->foreign('user_id')->on('users')->references('id')->onDelete('cascade');
+            $table->foreign('user_id')->on('users')->references('id')->cascadeOnDelete();
 
             $table->unsignedBigInteger('chapter_id');
-            $table->foreign('chapter_id')->on('lms_product_items')->references('id')->onDelete('cascade');
+            $table->foreign('chapter_id')->on('lms_product_items')->references('id')->cascadeOnDelete();
 
             $table->unsignedBigInteger('category_id');
 

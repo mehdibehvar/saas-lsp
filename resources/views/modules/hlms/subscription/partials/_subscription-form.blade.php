@@ -1,0 +1,62 @@
+<form class="content row" enctype="multipart/form-data" method="post"
+      data-after-success="refresh" data-jsc="ajax-form"
+      action="{{ isset($subscription) ? route('hlms.subscription.update', $subscription->id) : route('hlms.subscription.store') }}">
+    @csrf
+    <input type="hidden" name="backurl" value="{{ route('hlms.subscription.list') }}">
+
+    <div class="col-lg-6 col-12">
+        <div class="input-group">
+            <label>مشترک</label>
+            <select name="user_id" class="select2">
+                <option></option>
+                @foreach($users as $user)
+                    <option value="{{ $user['id'] }}" {{ isset($subscription->user_id) && $user['id'] == $subscription->user_id ? 'selected' : '' }}>{{ $user['display_name'].' - '.$user['email'] }}</option>
+                @endforeach
+            </select>
+        </div>
+    </div>
+
+    <div class="col-lg-6 col-12">
+        <div class="input-group">
+            <label>دوره</label>
+            <select name="course_id" class="select2">
+                <option></option>
+                @foreach($courses as $id => $name_fa)
+                    <option value="{{ $id }}" {{ isset($subscription->course_id) && $id == $subscription->course_id ? 'selected' : '' }}>{{ $name_fa }}</option>
+                @endforeach
+            </select>
+        </div>
+    </div>
+
+    <div class="col-lg-6 col-12">
+        <div class="input-group">
+            <label>مبلغ پرداخت شده</label>
+            <input type="number" name="pay_amount" value="{{ $subscription->pay_amount ?? '' }}">
+        </div>
+    </div>
+
+    <div class="col-lg-6 col-12">
+        <div class="input-group">
+            <label for="expires_at">تاریخ انقضا</label>
+            <input type="text" name="expires_at" id="expires_at" class="datepicker-end"
+                   value="{{ isset($subscription->expires_at) ? $subscription->expires_at->format('Y-m-d') : '' }}">
+        </div>
+    </div>
+
+    <div class="col-12 mt-5">
+        <div class="row d-flex align-items-center">
+            <div class="col-sm-8">
+                <label>
+                    <input class="switch" type="checkbox"
+                           name="is_active" {{ isset($lesson) && $lesson->is_active ? 'checked' : '' }}>
+                    وضعیت فعال
+                </label>
+            </div>
+            <div class="col-4 d-flex">
+                <button type="submit" class="btn-primary px-5 me-auto">ذخیره
+                    <i class="si-arrow-left-r"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</form>

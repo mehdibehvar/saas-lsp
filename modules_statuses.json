@@ -18,5 +18,6 @@
     "OKB": true,
     "Organization": true,
     "Transaction": true,
+    "HLMS": true,
     "Messenger": true
 }

@@ -17,10 +17,10 @@ return new class extends Migration
             $table->id();
 
             $table->unsignedBigInteger('product_item_id')->nullable();
-            $table->foreign('product_item_id')->on('lms_product_items')->references('id')->onDelete('cascade');
+            $table->foreign('product_item_id')->on('lms_product_items')->references('id')->cascadeOnDelete();
 
             $table->unsignedBigInteger('product_id')->nullable();
-            $table->foreign('product_id')->on('lms_products')->references('id')->onDelete('cascade');
+            $table->foreign('product_id')->on('lms_products')->references('id')->cascadeOnDelete();
 
             $table->text('question');
             $table->json('options');

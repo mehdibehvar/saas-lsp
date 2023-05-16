@@ -59,7 +59,7 @@ class ReplyController
         $user = UserService::user();
         $isLiked = StoreLike::store($user, $reply);
         $html = WebResponse::view(
-            'AppComponent::like',
+            'Component::like',
             ['entity' => $reply, 'route' => route('support.topic.reply.like', ['reply' => $reply->id, 'topic' => $topic->id])]
         )->render();
 

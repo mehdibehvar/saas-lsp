@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id();
 
             $table->unsignedBigInteger('form_filed_id');
-            $table->foreign('form_filed_id')->on('lms_form_fields')->references('id')->onDelete('cascade');
+            $table->foreign('form_filed_id')->on('lms_form_fields')->references('id')->cascadeOnDelete();
 
             $table->text('value');
 

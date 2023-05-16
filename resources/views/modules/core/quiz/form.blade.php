@@ -33,23 +33,28 @@
 
 @section('footer')
     @include('Script::magic-suggest')
-    @include('Script::ckeditor')
+    @include('Script::ckeditor-mini')
     <style>
         .ck-editor__editable {
             min-height: 150px;
         }
     </style>
     <script>
+        function getId(name) {
+            return name.replace('payload[options][', '').replace(']', '').replace('[text]', '');
+        }
+
         $(document).on('click', '.add-option', function (e) {
             e.preventDefault();
 
             let lastOption = $(this).closest('form').find('.option:last'),
                 html = lastOption.clone(),
                 name = lastOption.find('input').attr('name'),
-                id = name.replace('payload[options][', '').replace(']', '');
+                id = getId(name);
 
             ++id;
-            html.find('input').attr('name', 'payload[options][' + id + ']');
+            html.find('input[type=text]').attr('name', 'payload[options][' + id + '][text]');
+            html.find('input[type=hidden]').attr('name', 'payload[options][' + id + '][is_correct]');
             html.find('input').val('');
             html.find('label').html('گزینه ' + id).trigger('change');
 
@@ -73,15 +78,16 @@
             let elm = $(this),
                 options = $('form .option'),
                 name = elm.parent().find('input').attr('name'),
-                id = name.replace('payload[options][', '').replace(']', '');
+                id = getId(name);
 
             options.each(function (key, option) {
                 let currentName = $(option).find('input').attr('name'),
-                    currentId = currentName.replace('payload[options][', '').replace(']', '');
+                    currentId = getId(currentName);
 
                 if (currentId > id) {
                     --currentId;
-                    $(option).find('input').attr('name', 'payload[options][' + currentId + ']');
+                    $(option).find('input[type=text]').attr('name', 'payload[options][' + currentId + '][text]');
+                    $(option).find('input[type=hidden]').attr('name', 'payload[options][' + currentId + '][is_correct]');
                     $(option).find('label').html('گزینه ' + currentId);
                 }
             });
