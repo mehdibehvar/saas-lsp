@@ -357,6 +357,7 @@ class CareerPathController extends Controller
         try {
             if (is_null($addAttachmentValidator->get('attachment_id')) and $addAttachmentValidator->get('type') == CareerPathAttachmentType::Voice->value) {
                 $fileData = json_decode($addAttachmentValidator->get('content'), true);
+                $fileData['user_id'] = $addAttachmentValidator->get('user_id') ?? $request->user()->id;
                 $attachment = Attachment::createOrUpdate($fileData);
                 $careerPath->attachments()->save($attachment);
 
@@ -366,6 +367,7 @@ class CareerPathController extends Controller
             if (!is_null($addAttachmentValidator->get('attachment_id')) and $addAttachmentValidator->get('type') == CareerPathAttachmentType::Voice->value) {
                 $attachment = Attachment::find($addAttachmentValidator->get('attachment_id'));
                 $fileData = json_decode($addAttachmentValidator->get('content'), true);
+                $fileData['user_id'] = $addAttachmentValidator->get('user_id') ?? $request->user()->id;
                 Attachment::createOrUpdate($fileData, $addAttachmentValidator->get('title') ?? '', $attachment);
 
                 return JsonResponse::success('پیوست بروزرسانی شد', $careerPath->getNotesAndAttachments());
