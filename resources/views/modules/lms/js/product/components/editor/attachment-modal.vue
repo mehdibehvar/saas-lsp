@@ -121,7 +121,6 @@ export default {
             formData.append("file", file);
             formData.append("api_key", parentData.fields.storage_api_key);
             axios.post(`https://up.7learn.com/z/process.php`, formData, {
-                withCredentials: true,
                 headers: {
                     "Content-Type": "multipart/form-data",
                 },

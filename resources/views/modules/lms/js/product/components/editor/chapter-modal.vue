@@ -4,7 +4,7 @@
             <input type="hidden" name="type" value="1">
             <div class="header">
                 <i class="icon si-plus-square"></i>
-                افزودن بخش <span class="d-none d-sm-inline">(در برگیرنده جلسات)</span>
+                افزودن سرفصل <span class="d-none d-sm-inline"></span>
                 <i class="close si-cross-r"></i>
             </div>
             <div>

@@ -8,7 +8,7 @@
                 <div class="list-separator sm overflow-x-scroll flex-grow-1 flex-nowrap">
                         <span>
                         <i class="si-align-left-r"></i>
-                        {{ fields.stats.headings_count }} بخش
+                        {{ fields.stats.headings_count }} سرفصل
                         </span>
                     <span>
                         <i class="si-play"></i>
@@ -21,10 +21,6 @@
                     <span>
                         <i class="si-code-r"></i>
                         {{ fields.stats.katas_count }} کاتا
-                        </span>
-                    <span>
-                        <i class="si-webcam"></i>
-                        {{ fields.stats.webinars_count }} وبینار
                         </span>
                 </div>
             </div>
@@ -43,7 +39,7 @@
             <div class="col-xl-2 col-sm-4 col-6">
                 <a @click="showModal('chapter')" class="btn sm w-100">
                     <i class="si-playlist-plus"></i>
-                    افزودن بخش
+                    افزودن سرفصل
                 </a>
             </div>
         </div>
@@ -190,7 +186,7 @@
                     <div class="col-xxl-3 col-xl-4 col-lg-6 col-sm-4 col-6">
                         <a @click="showModal('chapter')" class="btn w-100">
                             <i class="si-playlist-plus icon"></i>
-                            افزودن بخش
+                            افزودن سرفصل
                         </a>
                     </div>
                     <div class="col-xxl-3 col-xl-4  col-lg-12 col-sm-4">
