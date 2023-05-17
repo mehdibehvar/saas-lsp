@@ -264,14 +264,14 @@
                                         <select name="teacher_id" id="teacher_id">
                                             <option value="">انتخاب کنید ...</option>
                                             @foreach($teachers as $teacher)
-                                                <option value="{{ $teacher->id }}">{{ $teacher->full_name }}</option>
+                                                <option value="{{ $teacher->id }}"  {{ ($teacher->id == ($product->teachers_id[0] ?? '')) ? 'selected' : '' }}>{{ $teacher->full_name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher_share" class="text-center ltr" placeholder="سهم"
-                                           value="<?= isset($product)?$product->teacher_share:0?>" autocomplete="off">
+                                           value="{{ ($product->teachers_share[0] ?? '') }}" autocomplete="off">
                                 </div>
                                 <div class="col-sm-2 col-1">
                                     <label>
@@ -287,14 +287,14 @@
                                         <select name="teacher2_id" id="teacher2_id">
                                             <option value="">انتخاب کنید ...</option>
                                             @foreach($teachers as $teacher)
-                                                <option value="{{ $teacher->id }}">{{ $teacher->full_name }}</option>
+                                                <option value="{{ $teacher->id }}" {{ ($teacher->id == ($product->teachers_id[1] ?? '')) ? 'selected' : '' }}>{{ $teacher->full_name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher2_share" class="ltr text-center" placeholder="سهم"
-                                           value="<?= isset($product)?$product->teacher2_share:0?>" autocomplete="off">
+                                           value="{{ ($product->teachers_share[1] ?? '') }}" autocomplete="off">
                                 </div>
                                 <div class="col-sm-2 col-1">
                                     <label>
@@ -310,14 +310,14 @@
                                         <select name="teacher3_id" id="teacher3_id">
                                             <option value="">انتخاب کنید ...</option>
                                             @foreach($teachers as $teacher)
-                                                <option value="{{ $teacher->id }}">{{ $teacher->full_name }}</option>
+                                                <option value="{{ $teacher->id }}"  {{ ($teacher->id == ($product->teachers_id[2] ?? '')) ? 'selected' : '' }}>{{ $teacher->full_name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher3_share" class="ltr text-center" placeholder="سهم"
-                                           value="<?= isset($product)?$product->teacher3_share:0?>" autocomplete="off">
+                                           value="{{ ($product->teachers_share[2] ?? '') }}" autocomplete="off">
                                 </div>
                                 <div class="col-sm-2 col-1">
                                     <label>

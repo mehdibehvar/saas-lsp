@@ -578,6 +578,20 @@ class Product extends Model
         return json_decode($this->attributes['teachers'] ?? '', true) ?? [];
     }
 
+    public function getTeachersIdAttribute(): array
+    {
+        $teachers = json_decode($this->attributes['teachers'] ?? '', true) ?? [];
+
+        return collect($teachers)->pluck('id')->toArray();
+    }
+
+    public function getTeachersShareAttribute(): array
+    {
+        $teachers = json_decode($this->attributes['teachers'] ?? '', true) ?? [];
+
+        return collect($teachers)->pluck('share')->toArray();
+    }
+
     /*Relations*/
     public function scopeFunctional(Builder $query): void
     {
