@@ -222,17 +222,13 @@
                                 </div>
 
                                 <div class="col-md-1">
-                                    @if(!is_null($product->banner_url))
+                                    @if(!is_null($product->intro_video))
                                         <a class="btn-success w-100 sm" target="_blank"
-                                           href="{{ $product->banner_url }}">دانلود</a>
+                                           href="{{ $product->intro_video }}">دانلود</a>
                                     @else
                                         <button type="button" class="btn btn-secondary w-100 sm" disabled>دانلود
                                         </button>
                                     @endif
-                                </div>
-                                <div id="benner-container">
-                                    <img class="mt-3 radius-3" height="100"
-                                         src="{{ $product->banner_url }}" alt="">
                                 </div>
                             </div>
 

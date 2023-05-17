@@ -18,7 +18,7 @@ class UploadBannerValidator extends EntityValidator
     public function hasCustomError(): bool
     {
         $file = json_decode($this->requestData['file'], true);
-        if (in_array($file['extension'] ?? '', ['jpg', 'jpeg', 'png'])) {
+        if (!in_array($file['extension'] ?? '', ['jpg', 'jpeg', 'png'])) {
             $this->setError('فرمت فایل باید jpg,jpeg,png باشد');
 
             return true;
