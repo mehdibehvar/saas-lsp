@@ -1,5 +1,5 @@
 <template>
-    <ConfirmDialog/>
+    <ConfirmDialog :accept-label="'Custom Yes'" :reject-label="'Custom No'"/>
     <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
                :color="'#1a77f3'"/>
     <section class="xl mx-auto mt-4">
@@ -8,7 +8,7 @@
                 <div class="list-separator sm overflow-x-scroll flex-grow-1 flex-nowrap">
                         <span>
                         <i class="si-align-left-r"></i>
-                        {{ fields.stats.headings_count }} بخش
+                        {{ fields.stats.headings_count }} سرفصل
                         </span>
                     <span>
                         <i class="si-play"></i>
@@ -21,10 +21,6 @@
                     <span>
                         <i class="si-code-r"></i>
                         {{ fields.stats.katas_count }} کاتا
-                        </span>
-                    <span>
-                        <i class="si-webcam"></i>
-                        {{ fields.stats.webinars_count }} وبینار
                         </span>
                 </div>
             </div>
@@ -43,7 +39,7 @@
             <div class="col-xl-2 col-sm-4 col-6">
                 <a @click="showModal('chapter')" class="btn sm w-100">
                     <i class="si-playlist-plus"></i>
-                    افزودن بخش
+                    افزودن سرفصل
                 </a>
             </div>
         </div>
@@ -146,13 +142,15 @@
                                                                 <span
                                                                     v-if="item.attachments_count.ATTACHMENT !==undefined"
                                                                     class="badge-success sm ha-d-none me-2 me-lg-0 mx-1">
-                                            {{ item.attachments_count.ATTACHMENT }} <i class="si-file"></i>
+                                            {{ item.attachments_count.ATTACHMENT }} <i class="si-paperclip-2-r"></i>
                                         </span>
                                                                 <span v-if="item.attachments_count.ANSWER !==undefined"
                                                                       class="badge-success sm ha-d-none me-2 me-lg-0">
                                             {{ item.attachments_count.ANSWER }} <i class="si-book-open"></i>
                                         </span>
                                                             </template>
+                                                            <a target="_blank" :href="item.id"><i
+                                                                class="si-external-link-r"></i></a>
                                                         </td>
                                                     </tr>
                                                 </template>
@@ -190,7 +188,7 @@
                     <div class="col-xxl-3 col-xl-4 col-lg-6 col-sm-4 col-6">
                         <a @click="showModal('chapter')" class="btn w-100">
                             <i class="si-playlist-plus icon"></i>
-                            افزودن بخش
+                            افزودن سرفصل
                         </a>
                     </div>
                     <div class="col-xxl-3 col-xl-4  col-lg-12 col-sm-4">
@@ -208,13 +206,12 @@
                                 <div class="row align-items-center">
                                     <div class="col-xl-8">
                                         <div class="row align-items-center">
-                                            <div class="col-sm-4">
-                                                <label>جستجو در سرفصل ها</label>
-                                            </div>
-                                            <div class="col-sm-8">
+
+                                            <div class="col-sm-12">
                                                 <AutoComplete option-label="title"
                                                               v-model="importedChapters.selected"
                                                               multiple
+                                                              placeholder="جستجو در سرفصل ها"
                                                               :suggestions="importedChapters.chapters"
                                                               @complete="searchChapters"/>
                                             </div>
@@ -340,9 +337,10 @@ export default {
         remove(type, item, wrapperIndex = null, itemIndex = null) {
             let self = this;
             this.$confirm.require({
-                message: 'آیا می خواهید حذف کنید ؟',
-                header: 'حدف',
-                icon: 'pi pi-exclamation-triangle',
+                message: 'آیا از حذف این آیتم مطمئنید ؟',
+                header: 'تاییدیه حذف',
+                acceptLabel: 'بلی',
+                rejectLabel: 'نه',
                 accept: () => {
                     self.isLoading = true;
                     axios.delete(`/api/v1/lms/product-item/${item.id}/delete`, {
@@ -425,7 +423,7 @@ export default {
                 }
             })
                 .then(res => {
-                    console.log(res.data);
+                    this.toast.success(res.data.message);
                 }, res => {
                     this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                 });
