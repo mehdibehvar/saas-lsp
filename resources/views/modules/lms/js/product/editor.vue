@@ -204,13 +204,12 @@
                                 <div class="row align-items-center">
                                     <div class="col-xl-8">
                                         <div class="row align-items-center">
-                                            <div class="col-sm-4">
-                                                <label>جستجو در سرفصل ها</label>
-                                            </div>
-                                            <div class="col-sm-8">
+
+                                            <div class="col-sm-12">
                                                 <AutoComplete option-label="title"
                                                               v-model="importedChapters.selected"
                                                               multiple
+                                                              placeholder="جستجو در سرفصل ها"
                                                               :suggestions="importedChapters.chapters"
                                                               @complete="searchChapters"/>
                                             </div>
