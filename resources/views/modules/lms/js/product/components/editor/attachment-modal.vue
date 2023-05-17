@@ -223,9 +223,10 @@ export default {
         removeAttachment(attachment, index) {
             let self = this;
             this.$confirm.require({
-                message: 'آیا می خواهید حذف کنید ؟',
-                header: 'حدف',
-                icon: 'pi pi-exclamation-triangle',
+                message: 'آیا از حذف این پیوست مطمئنید ؟‌',
+                header: 'حذف',
+                acceptLabel: 'بلی',
+                rejectLabel: 'نه',
                 accept: () => {
                     let parentData = self.$parent.$data;
                     parentData.isLoading = true;

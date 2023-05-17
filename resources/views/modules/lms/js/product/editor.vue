@@ -1,5 +1,5 @@
 <template>
-    <ConfirmDialog/>
+    <ConfirmDialog :accept-label="'Custom Yes'" :reject-label="'Custom No'"/>
     <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
                :color="'#1a77f3'"/>
     <section class="xl mx-auto mt-4">
@@ -335,9 +335,10 @@ export default {
         remove(type, item, wrapperIndex = null, itemIndex = null) {
             let self = this;
             this.$confirm.require({
-                message: 'آیا می خواهید حذف کنید ؟',
-                header: 'حدف',
-                icon: 'pi pi-exclamation-triangle',
+                message: 'آیا از حذف این آیتم مطمئنید ؟',
+                header: 'حذف',
+                acceptLabel: 'بلی',
+                rejectLabel: 'نه',
                 accept: () => {
                     self.isLoading = true;
                     axios.delete(`/api/v1/lms/product-item/${item.id}/delete`, {
