@@ -353,13 +353,100 @@ class Product extends Model
         return $this->faculty['teachers'] ?? [];
     }
 
-    public function getBannerAttribute(): string
+    public function setBannerUrlAttribute($value)
     {
-        if (\App\Modules\LMS\Entities\Product\Validation::is_valid_url($this->banner_url)) {
-            return $this->banner_url;
-        } else {
-            return front_asset_url('pics/video-sample-cover-3.png');
-        }
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        $meta['banner_url'] = $value;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function getBannerUrlAttribute(): string
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['banner_url'] ?? '';
+    }
+
+    public function setCatalogueUrlAttribute($value)
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        $meta['catalogue_url'] = $value;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function getCatalogueUrlAttribute(): string
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['catalogue_url'] ?? '';
+    }
+
+    public function setIntroVideoAttribute($value)
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        $meta['intro_video'] = $value;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function getIntroVideoAttribute(): string
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['intro_video'] ?? '';
+    }
+
+    public function setColorAttribute($value)
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        $meta['color'] = $value;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function getColorAttribute()
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['color'];
+    }
+
+    public function setIconSingleColorAttribute($value)
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        $meta['icon_single_color'] = $value;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function getIconSingleColorAttribute(): string
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['icon_single_color'];
+    }
+
+    public function setIconMultiColorAttribute($value)
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        $meta['icon_multi_color'] = $value;
+
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function getIconMultiColorAttribute(): string
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['icon_multi_color'];
     }
 
     public function getChaptersAttribute(): Collection
@@ -393,16 +480,6 @@ class Product extends Model
     public function getPersianStartsAtAttribute(): string
     {
         return verta($this->starts_at)->format('Y-m-d');
-    }
-
-    public function getBannerFileNameAttribute(): string
-    {
-        return $this->banner_url ? basename($this->banner_url) : '';
-    }
-
-    public function getCatalogueFileNameAttribute(): string
-    {
-        return $this->catalogue_url ? basename($this->catalogue_url) : '';
     }
 
     public function getUriAttribute(): string

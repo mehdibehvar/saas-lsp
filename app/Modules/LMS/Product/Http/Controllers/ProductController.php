@@ -33,7 +33,10 @@ use App\Modules\LMS\Product\Enums\ProductSupportType;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
-use App\Modules\LMS\Product\Validators\Product\UploadCatalogueAndBannerValidator;
+use App\Modules\LMS\Product\Validators\Product\SetColorValidator;
+use App\Modules\LMS\Product\Validators\Product\UploadBannerValidator;
+use App\Modules\LMS\Product\Validators\Product\UploadCatalogueValidator;
+use App\Modules\LMS\Product\Validators\Product\UploadIntroVideoValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Modules\LMS\Shared\Services\EnrollmentWizard;
@@ -162,16 +165,16 @@ class ProductController extends Controller
 
     public function uploadCatalogue(Request $request, Product $product)
     {
-        $catalogueValidator = UploadCatalogueAndBannerValidator::validateOrFail($request->all());
+        $catalogueValidator = UploadCatalogueValidator::validateOrFail($request->all());
+
         try {
             if ($request->has('file')) {
                 $catalogue = json_decode($catalogueValidator->get('file'), true);
                 $attachmentCatalogue = Attachment::createOrUpdate($catalogue, $catalogueValidator->get('title'));
                 $catalogueFullUrl = Storage::url($attachmentCatalogue->url);
 
-                $product->update([
-                    'catalogue_url' => $catalogueFullUrl
-                ]);
+                $product->catalogue_url = $catalogueFullUrl;
+                $product->save();
             }
 
         } catch (\Exception $exception) {
@@ -183,7 +186,7 @@ class ProductController extends Controller
 
     public function uploadBanner(Request $request, Product $product)
     {
-        $bannerValidator = UploadCatalogueAndBannerValidator::validateOrFail($request->all());
+        $bannerValidator = UploadBannerValidator::validateOrFail($request->all());
         try {
 
             if ($request->has('file')) {
@@ -191,9 +194,8 @@ class ProductController extends Controller
                 $attachmentBanner = Attachment::createOrUpdate($banner, $bannerValidator->get('title'));
                 $bannerFullUrl = Storage::url($attachmentBanner->url);
 
-                $product->update([
-                    'banner_url' => $bannerFullUrl
-                ]);
+                $product->banner_url = $bannerFullUrl;
+                $product->save();
             }
 
         } catch (\Exception $exception) {
@@ -201,6 +203,61 @@ class ProductController extends Controller
         }
 
         return JsonResponse::success('آپلود شد');
+    }
+
+    public function uploadIntroVideo(Request $request, Product $product)
+    {
+        $bannerValidator = UploadIntroVideoValidator::validateOrFail($request->all());
+        try {
+
+            if ($request->has('file')) {
+                $banner = json_decode($bannerValidator->get('file'), true);
+                $attachmentBanner = Attachment::createOrUpdate($banner, $bannerValidator->get('title'));
+                $bannerFullUrl = Storage::url($attachmentBanner->url);
+
+                $product->intro_video = $bannerFullUrl;
+                $product->save();
+            }
+
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success('آپلود شد');
+    }
+
+    public function setColor(Request $request, Product $product)
+    {
+        $setColorValidator = SetColorValidator::validateOrFail($request->all());
+
+        try {
+            if ($request->has('icon_single_color')) {
+                $iconSingleColor = json_decode($setColorValidator->get('icon_single_color'), true);
+                $attachmentIconSingleColor = Attachment::createOrUpdate($iconSingleColor);
+                $iconSingleColorFullUrl = Storage::url($attachmentIconSingleColor->url);
+
+                $product->icon_single_color = $iconSingleColorFullUrl;
+                $product->save();
+            }
+
+            if ($request->has('icon_multi_color')) {
+                $iconMultiColor = json_decode($setColorValidator->get('icon_multi_color'), true);
+                $attachmentIconMultiColor = Attachment::createOrUpdate($iconMultiColor);
+                $iconMultiColorFullUrl = Storage::url($attachmentIconMultiColor->url);
+
+                $product->icon_multi_color = $iconMultiColorFullUrl;
+                $product->save();
+            }
+
+            if ($request->has('color')) {
+                $product->icon_single_color = $setColorValidator->get('color');
+                $product->save();
+            }
+        } catch (\Exception $exception) {
+            return JsonResponse::badRequest($exception->getMessage());
+        }
+
+        return JsonResponse::success('ذخیره شد');
     }
 
     private function showVideoItem(Request $request, string $slug, ProductItem $productItem = null)
