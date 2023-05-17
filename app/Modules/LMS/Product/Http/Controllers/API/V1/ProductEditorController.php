@@ -100,6 +100,10 @@ class ProductEditorController extends Controller
                 'order' => $nextItemOrder,
             ]);
         } else {
+            $nextItemOrder = ProductItem::where('parent_id', $chapter->id)->count();
+            if ($nextItemOrder > 0) {
+                $nextItemOrder += 1;
+            }
             $productItem = new ProductItem([
                 'type' => ProductItemType::from($addItemValidator->get('type')),
                 'title' => $addItemValidator->get('title'),
@@ -107,7 +111,8 @@ class ProductEditorController extends Controller
                 'published_at' => null,
                 'scheduled_for' => null,
                 'is_demo' => false,
-                'parent_id' => intval($addItemValidator->get('chapter_id'))
+                'parent_id' => intval($addItemValidator->get('chapter_id')),
+                'order' => $nextItemOrder,
             ]);
         }
 

@@ -19,7 +19,7 @@ class UpdateProductDTO
     private array $tags;
     private array $giftProducts;
     private int $estimatedTime;
-    private ?array $teachers;
+    private ?array $teachers = [];
     private int $price;
     private ?int $status;
     private ?int $prepayment;

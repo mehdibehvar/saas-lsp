@@ -8,7 +8,7 @@
                 <div class="item active">
                     <i class="icon si-box"></i>
                     <div class="text">
-                        <span class="title">افزودن کاتالوگ و بنر</span>
+                        <span class="title">رنگ و آیکون</span>
                     </div>
                 </div>
             </div>
@@ -89,7 +89,7 @@
                                 <div class="col-xl-6">
                                     <div class="input">
                                         <input type="text" name="title"
-                                               value="کاتالوگ محصول {{ $product->title }}">
+                                               value="{{ $product->catalogue_url_title }}">
                                         <label>عنوان</label>
                                     </div>
                                 </div>
@@ -102,9 +102,6 @@
                                     </label>
                                 </div>
 
-                                {{--                                <div class="col-12">--}}
-                                {{--                                    <textarea name="description" rows="3" placeholder="توضیحات"></textarea>--}}
-                                {{--                                </div>--}}
                                 <div class="col-md-2">
                                     <button type="submit" class="btn-primary px-5 w-100 sm">آپلود کاتالوگ
                                     </button>
@@ -148,7 +145,7 @@
 
                                 <div class="col-xl-6">
                                     <div class="input">
-                                        <input type="text" name="title" value="بنر محصول {{ $product->title }}">
+                                        <input type="text" name="title" value="{{ $product->banner_url_title }}">
                                         <label>عنوان</label>
                                     </div>
                                 </div>
@@ -178,10 +175,6 @@
                                     <img class="mt-3 radius-3" height="100"
                                          src="{{ $product->banner_url }}" alt="">
                                 </div>
-
-                                {{--                                <div class="col-12">--}}
-                                {{--                                    <textarea name="description" rows="3" placeholder="توضیحات"></textarea>--}}
-                                {{--                                </div>--}}
                             </div>
 
                         </div>
@@ -211,7 +204,7 @@
 
                                 <div class="col-xl-6">
                                     <div class="input">
-                                        <input type="text" name="title" value="ویدیو معرفی محصول {{ $product->title }}">
+                                        <input type="text" name="title" value="{{ $product->intro_video_title }}">
                                         <label>عنوان</label>
                                     </div>
                                 </div>

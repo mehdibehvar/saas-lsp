@@ -366,7 +366,14 @@ class Product extends Model
     {
         $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
 
-        return $meta['banner_url'] ?? '';
+        return $meta['banner_url']['url'] ?? '';
+    }
+
+    public function getBannerUrlTitleAttribute(): string
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['banner_url']['title'] ?? '';
     }
 
     public function setCatalogueUrlAttribute($value)
@@ -382,7 +389,14 @@ class Product extends Model
     {
         $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
 
-        return $meta['catalogue_url'] ?? '';
+        return $meta['catalogue_url']['url'] ?? '';
+    }
+
+    public function getCatalogueUrlTitleAttribute(): string
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['catalogue_url']['title'] ?? '';
     }
 
     public function setIntroVideoAttribute($value)
@@ -398,7 +412,14 @@ class Product extends Model
     {
         $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
 
-        return $meta['intro_video'] ?? '';
+        return $meta['intro_video']['url'] ?? '';
+    }
+
+    public function getIntroVideoTitleAttribute(): string
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return $meta['intro_video']['title'] ?? '';
     }
 
     public function setColorAttribute($value)

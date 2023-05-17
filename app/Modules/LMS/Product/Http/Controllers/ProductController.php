@@ -173,7 +173,7 @@ class ProductController extends Controller
                 $attachmentCatalogue = Attachment::createOrUpdate($catalogue, $catalogueValidator->get('title'));
                 $catalogueFullUrl = Storage::url($attachmentCatalogue->url);
 
-                $product->catalogue_url = $catalogueFullUrl;
+                $product->catalogue_url = ['url' => $catalogueFullUrl, 'title' => $catalogueValidator->get('title')];
                 $product->save();
             }
 
@@ -194,7 +194,7 @@ class ProductController extends Controller
                 $attachmentBanner = Attachment::createOrUpdate($banner, $bannerValidator->get('title'));
                 $bannerFullUrl = Storage::url($attachmentBanner->url);
 
-                $product->banner_url = $bannerFullUrl;
+                $product->banner_url = ['url' => $bannerFullUrl, 'title' => $bannerValidator->get('title')];
                 $product->save();
             }
 
@@ -215,7 +215,7 @@ class ProductController extends Controller
                 $attachmentBanner = Attachment::createOrUpdate($banner, $bannerValidator->get('title'));
                 $bannerFullUrl = Storage::url($attachmentBanner->url);
 
-                $product->intro_video = $bannerFullUrl;
+                $product->intro_video = ['url' => $bannerFullUrl, 'title' => $bannerValidator->get('title')];
                 $product->save();
             }
 
