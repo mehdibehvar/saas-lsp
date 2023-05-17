@@ -15,6 +15,8 @@ Route::prefix('lms/product')->name('lms.product.')->group(function () {
     Route::get('{product:id}/catalogue-and-banner', [ProductController::class, 'uploadCatalogueAndBannerForm'])->name('catalogue-and-banner.form');
     Route::put('{product:id}/catalogue', [ProductController::class, 'uploadCatalogue'])->name('catalogue.upload');
     Route::put('{product:id}/banner', [ProductController::class, 'uploadBanner'])->name('banner.upload');
+    Route::put('{product:id}/intro-video', [ProductController::class, 'uploadIntroVideo'])->name('intro-video.upload');
+    Route::put('{product:id}/color', [ProductController::class, 'setColor'])->name('set-color.upload');
 });
 
 

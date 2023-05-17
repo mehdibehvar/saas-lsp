@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Modules\LMS\Product\Validators\Product;
+
+use App\Core\General\Contracts\EntityValidator;
+
+class SetColorValidator extends EntityValidator
+{
+    public function rules(): array
+    {
+        return [
+            'icon_single_color' => 'nullable',
+            'icon_multi_color' => 'nullable',
+            'color' => 'nullable',
+        ];
+    }
+
+    public function hasCustomError(): bool
+    {
+        if (!is_null($this->requestData['icon_single_color'])) {
+            $iconSingleColor = json_decode($this->requestData['icon_single_color'], true);
+            if ($iconSingleColor['extension'] != 'svg') {
+                $this->setError('فرمت فایل باید svg باشد');
+                return true;
+            }
+        }
+
+        if (!is_null($this->requestData['icon_multi_color'])) {
+            $iconMultiColor = json_decode($this->requestData['icon_multi_color'], true);
+            if ($iconMultiColor['extension'] != 'svg') {
+                $this->setError('فرمت فایل باید svg باشد');
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
