@@ -71,6 +71,7 @@
                                     </span>
                                 </div>
                                 <div>
+                                    <a :href="attach.url" target="_blank"><i class="btn-circle sm si-eye"></i></a>
                                     <i @click="removeAttachment(attach,index)" class="btn-circle sm si-trash-2"></i>
                                 </div>
                             </td>
@@ -224,7 +225,7 @@ export default {
             let self = this;
             this.$confirm.require({
                 message: 'آیا از حذف این پیوست مطمئنید ؟‌',
-                header: 'حذف',
+                header: 'تاییدیه حذف',
                 acceptLabel: 'بلی',
                 rejectLabel: 'نه',
                 accept: () => {

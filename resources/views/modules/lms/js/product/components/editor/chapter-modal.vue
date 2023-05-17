@@ -4,7 +4,7 @@
             <input type="hidden" name="type" value="1">
             <div class="header">
                 <i class="icon si-plus-square"></i>
-                افزودن سرفصل <span class="d-none d-sm-inline"></span>
+                سرفصل <span class="d-none d-sm-inline"></span>
                 <i class="close si-cross-r"></i>
             </div>
             <div>
