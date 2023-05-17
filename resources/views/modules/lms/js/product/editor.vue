@@ -57,7 +57,8 @@
                             <div class="list-row cu-pointer">
                                 <div class="content overflow-x-scroll">
                                     <i class="icon sm si-arrows-move-2-r handle"></i>
-                                    <input @change="toggle(wrapperItem)" v-model="wrapperItem.is_published" type="checkbox"
+                                    <input @change="toggle(wrapperItem)" v-model="wrapperItem.is_published"
+                                           type="checkbox"
                                            class="switch ms-2 ms-sm-4 me-sm-2">
                                     <span class="title lg text-secondary-15">{{ wrapperItem.title }}</span>
                                     <a @click="edit('heading',wrapperItem,wrapperIndex)"
@@ -116,6 +117,11 @@
                                                             </template>
                                                             <i class="icon sm si-play me-4 ms-2 text-secondary-70"></i>
                                                             <span class="fw-600">{{ item.title }}</span>
+                                                            <a @click="openQuestionItem(item)"
+                                                               class="btn sm ms-3 ha-show me-auto">
+                                                                <i class="si-question"></i>
+                                                                <span class="d-none d-lg-inline-flex">سوالات</span>
+                                                            </a>
                                                             <a @click="showModalAttachment(item)"
                                                                class="btn sm ms-3 ha-show me-auto">
                                                                 <i class="si-export-r"></i>
@@ -160,7 +166,8 @@
                                                     <option :value="value">افزودن {{ type }}</option>
                                                 </template>
                                             </select>
-                                            <input type="text" v-model="item.title"
+                                            <input @keyup.enter="storeItem(wrapperItem.id,wrapperIndex)" type="text"
+                                                   v-model="item.title"
                                                    placeholder="یک عنوان گویا بین ۱۰ تا ۱۰۰ حرف برای جلسه بنویسید...">
                                             <button class="si-plus-r"
                                                     @click="storeItem(wrapperItem.id,wrapperIndex)"></button>
@@ -442,7 +449,7 @@ export default {
                 }
                 currentChapter.items.push(res.data.data.product_item);
                 self.item.title = '';
-                self.item.type = '';
+                self.item.type = 2;
                 self.fields.stats = res.data.data.stats;
             }, res => {
                 self.isLoading = false;
@@ -472,6 +479,16 @@ export default {
                 self.isLoading = false;
                 this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             })
+        },
+        openQuestionItem(item) {
+            let self = this;
+            let url = `/core/quiz/manager?et=ProductItem&ei=${item.id}`;
+            if (item.type === self.fields.items_type['Quiz'] || item.type === self.fields.items_type['Kata']) {
+                url += '&is_wrapper=1'
+            } else {
+                url += '&is_wrapper=0';
+            }
+            window.open(url);
         },
         openChapterBox(wrapperItem) {
             if (this.currentChapterIndex === wrapperItem.id) {
