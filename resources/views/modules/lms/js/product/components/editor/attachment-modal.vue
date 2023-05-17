@@ -118,9 +118,14 @@ export default {
             let parentData = self.$parent.$data;
             const file = document.getElementById("file-input").files[0];
             const formData = new FormData();
+            const storageUrl = $('link#storage_url').attr('href');
             formData.append("file", file);
             formData.append("api_key", parentData.fields.storage_api_key);
             axios.post(`https://up.7learn.com/z/process.php`, formData, {
+                transformRequest: (data, headers) => {
+                    delete headers.common['X-Requested-With'];
+                    return data;
+                },
                 headers: {
                     "Content-Type": "multipart/form-data",
                 },
