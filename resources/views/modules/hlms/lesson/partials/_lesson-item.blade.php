@@ -24,7 +24,7 @@
                     <button class="row-icon btn-circle sm si-arrow-bottom-circle"></button>
                 @endif
                 <span class="row-icon btn-circle sm si-plus-circle" data-jsc="footer.create"></span>
-                <a class="row-icon btn-circle sm si-edit-3" href="{{ route('hlms.lesson.edit', $lesson->id) }}"></a>
+                <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit"></span>
                 <span class="row-icon btn-circle sm si-info" data-jsc="footer.info"></span>
                 <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
                    data-modal='{"action":"{{ route('hlms.lesson.delete', $lesson->id) }}","header":"حذف ماژول","message":"آیا قصد دارید این ماژول را حذف کنید؟","btn":"حذف"}'></a>
@@ -32,6 +32,9 @@
         </div>
         <div class="footer create">
             @include('modules.hlms.section.partials._section-form', ['section' => null])
+        </div>
+        <div class="footer edit">
+            @relativeInclude('_lesson-form', ['lesson' => $lesson])
         </div>
         <div class="footer info" style="display: none;">
             <div class="mt-3">{!! $lesson->description !!}</div>
