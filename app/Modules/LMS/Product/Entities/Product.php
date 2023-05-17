@@ -74,7 +74,8 @@ class Product extends Model
         'gift_products' => 'array',
         'faculty' => 'array',
         'free_access' => 'array',
-        'persona_ids' => 'array'
+        'persona_ids' => 'array',
+        'teachers' => 'array'
     ];
     protected $dates = ['starts_at', 'sale_starts_at'];
     protected $guarded = [];
@@ -474,24 +475,9 @@ class Product extends Model
         return Lang::toPersian(number_format($this->price));
     }
 
-    public function setTeachersAttribute($value): void
-    {
-        $teachers = $this->getTeachersAttribute();
-
-        foreach ($value as $teacherId => $newTeacher) {
-            if (in_array($teacherId, $teachers)) {
-                throw ProductApplicationException::teacherAlreadyExists();
-            }
-
-            $teachers[] = $teacherId;
-        }
-
-        $this->attributes['teachers'] = json_encode($teachers);
-    }
-
     public function getTeachersAttribute(): array
     {
-        return json_decode($this->attributes['faculty']['teachers'] ?? '', true) ?? [];
+        return json_decode($this->attributes['teachers'] ?? '', true) ?? [];
     }
 
     /*Relations*/

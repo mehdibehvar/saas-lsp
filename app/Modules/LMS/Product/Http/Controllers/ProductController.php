@@ -12,7 +12,9 @@ use App\Core\Persona\Entities\Persona;
 use App\Core\Platform\Entities\Setting;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Entities\Term;
+use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Enrollment\Entities\ChapterEnrollment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -77,8 +79,11 @@ class ProductController extends Controller
         $product->load('terms');
         $productCategories = $product->terms->where('type', 'category')->pluck('id')->toArray();
         $productTags = $product->terms->where('type', 'tag')->pluck('id')->toArray();
+        $interviewers = User::query()->whereJsonContains('permissions', 'marketing:read')->
+        orWhereJsonContains('permissions', 'lms:read')->get();
+        $teachers = Employee::where('position_id', Position::where('name_en', 'teacher')->first()->id)->get();
 
-        return WebResponse::view('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags', 'careerPositions', 'productStreamService', 'productCycleDays', 'estimatedTime', 'isEdit', 'productCategories', 'productTags', 'personas'));
+        return WebResponse::view('modules.lms.product.form-add-edit', compact('productTypes', 'accessTypes', 'productStatuses', 'ageRange', 'supportType', 'product', 'productSuperTypeSetting', 'categories', 'tags', 'careerPositions', 'productStreamService', 'productCycleDays', 'estimatedTime', 'isEdit', 'productCategories', 'productTags', 'personas', 'interviewers', 'teachers'));
     }
 
     public function importChapters(Request $request, Product $product)

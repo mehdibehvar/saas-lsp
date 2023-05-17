@@ -198,8 +198,12 @@
                                 <div class="col-xl-8">
                                     <div class="input-group">
                                         <label>مصاحبه کنندگان اختصاصی</label>
-                                        <select name="dedicated_interviewers[]" id="">
-                                            <option value="">انتخاب کنید ...</option>
+                                        <select name="interviewer_ids[]" id="interviewer_ids">
+                                            {{--                                            <option value="">انتخاب کنید ...</option>--}}
+                                            @foreach($interviewers as $interviewer)
+                                                <option
+                                                    value="{{ $interviewer->id }}">{{ $interviewer->display_name }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>
@@ -211,8 +215,8 @@
 
                                 <div class="col-lg-6">
                                     <div class="input-group">
-                                        <label>تاریخ شروع محصول</label>
-                                        <input type="text" name="starts_at" class="datepicker ltr"
+                                        <label>تاریخ شروع</label>
+                                        <input type="text" name="starts_at" class="datepicker ltr" autocomplete="off"
                                                value="{{ $product->starts_at?->format('Y-m-d') ?? '' }}">
 
                                     </div>
@@ -254,11 +258,16 @@
                                 اطلاعات مدرس
                             </div>
                             <div class="row align-items-center">
-                                <div class="col-xl-3 col-sm-4">
-                                    <label>مدرس اصلی و سهم او</label>
-                                </div>
-                                <div class="col-xl-3 col-sm-4 col-8">
-                                    <select name="teacher_id" id="ms-teacher" class="select-js-full"></select>
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <label for="teacher_id">مدرس اصلی </label>
+                                        <select name="teacher_id" id="teacher_id">
+                                            <option value="">انتخاب کنید ...</option>
+                                            @foreach($teachers as $teacher)
+                                                <option value="{{ $teacher->id }}">{{ $teacher->full_name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
                                 <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher_share" class="text-center ltr" placeholder="سهم"
@@ -272,11 +281,16 @@
                                 </div>
                             </div>
                             <div class="row align-items-center mt-3 mt-sm-0">
-                                <div class="col-xl-3 col-sm-4">
-                                    <label>مدرس دوم و سهم او</label>
-                                </div>
-                                <div class="col-xl-3 col-sm-4 col-8">
-                                    <select name="teacher2_id" id="ms-teacher2" class="select-js-full"></select>
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <label for="teacher2_id">مدرس دوم </label>
+                                        <select name="teacher2_id" id="teacher2_id">
+                                            <option value="">انتخاب کنید ...</option>
+                                            @foreach($teachers as $teacher)
+                                                <option value="{{ $teacher->id }}">{{ $teacher->full_name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
                                 <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher2_share" class="ltr text-center" placeholder="سهم"
@@ -290,11 +304,16 @@
                                 </div>
                             </div>
                             <div class="row align-items-center mt-3 mt-sm-0">
-                                <div class="col-xl-3 col-sm-4">
-                                    <label>مدرس سوم و سهم او</label>
-                                </div>
-                                <div class="col-xl-3 col-sm-4 col-8">
-                                    <select name="teacher3_id" id="ms-teacher3" class="select-js-full"></select>
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <label for="teacher3_id">مدرس سوم </label>
+                                        <select name="teacher3_id" id="teacher3_id">
+                                            <option value="">انتخاب کنید ...</option>
+                                            @foreach($teachers as $teacher)
+                                                <option value="{{ $teacher->id }}">{{ $teacher->full_name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
                                 <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher3_share" class="ltr text-center" placeholder="سهم"
@@ -374,6 +393,16 @@
     @include('Script::magic-suggest')
     @include('Script::date-picker')
     <script>
+
+        $('#interviewer_ids').magicSuggest({
+            placeholder: 'تایپ کنید ...',
+            // data: window.location.origin + '/app/api/teachers',
+            allowFreeEntries: false,
+            // maxSelection: 1,
+            method: 'get',
+            {{--value:<?= json_encode(isset($product)?["{$product->teacher_id}"]:[]) ?>--}}
+        });
+
         $('#free_access').magicSuggest({
             placeholder: 'تایپ کنید ...',
             // data: window.location.origin + '/app/api/teachers',

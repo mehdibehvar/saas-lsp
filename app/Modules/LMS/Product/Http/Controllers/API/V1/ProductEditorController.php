@@ -296,7 +296,7 @@ class ProductEditorController extends Controller
                 ]);
         }
 
-        return JsonResponse::success('اطلاعات با موفقیت به روز رسانی شد');
+        return JsonResponse::success('مرتب سازی انجام شد');
     }
 
     /**

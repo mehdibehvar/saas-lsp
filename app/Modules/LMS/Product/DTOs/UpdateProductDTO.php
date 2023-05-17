@@ -53,7 +53,6 @@ class UpdateProductDTO
         $updateProduct->interviewerIds = $data['interviewer_ids'] ?? [];
         $updateProduct->giftProducts = $data['gift_products'] ?? [];
         $updateProduct->estimatedTime = $data['estimated_time'] ?? 0;
-        $updateProduct->teachers = $data['teachers'] ?? [];
         $updateProduct->price = $data['price'] ?? 0;
         $updateProduct->status = $data['status'] ?? null;
         $updateProduct->prepayment = $data['prepayment'] ?? null;
@@ -68,6 +67,10 @@ class UpdateProductDTO
         $updateProduct->saleDays = $data['sale_days'] ?? null;
         $updateProduct->cycleDays = $data['cycle_days'][0] ?? null;
         $updateProduct->persoanIds = $data['persona_ids'] ?? [];
+
+        !isset($data['teacher_id']) ?: $updateProduct->teachers[] = ['id' => $data['teacher_id'], 'share' => $data['teacher_share']];
+        !isset($data['teacher2_id']) ?: $updateProduct->teachers[] = ['id' => $data['teacher2_id'], 'share' => $data['teacher2_share']];
+        !isset($data['teacher3_id']) ?: $updateProduct->teachers[] = ['id' => $data['teacher3_id'], 'share' => $data['teacher3_share']];
 
         return $updateProduct;
     }
