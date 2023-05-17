@@ -64,5 +64,4 @@
             </div>
         </div>
     </div>
-    <div class="col-lg-12 ajax-response"></div>
 </form>

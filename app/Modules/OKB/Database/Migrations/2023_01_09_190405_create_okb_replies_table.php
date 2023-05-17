@@ -15,13 +15,13 @@ return new class extends Migration
             $table->foreign('replier_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->unsignedBigInteger('okb_topic_id');
             $table->foreign('okb_topic_id')
                 ->on('okb_topics')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->text('content');
             $table->unsignedInteger('likes')->default(0);

@@ -50,12 +50,6 @@ Route::prefix('core')->name('core.')->group(function () {
 //    })->name('setting');
 });
 
-Route::prefix('me')->name('me.')->group(function () {
-    Route::get('profile', function () {
-        return view('modules.me.profile.base');
-    })->name('profile');
-});
-
 Route::prefix('me/enrollment')->name('me.enrollment.')->group(function () {
     Route::get('list', function () {
         return view('modules.me.enrollment.list');

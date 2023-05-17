@@ -12,6 +12,7 @@ enum QuizType: string
     {
         return match ($entityType) {
             'Persona' => self::MultiChoice,
+            'Section' => self::Hybrid,
         };
     }
 

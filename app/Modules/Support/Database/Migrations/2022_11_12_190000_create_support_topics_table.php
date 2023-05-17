@@ -15,13 +15,13 @@ return new class extends Migration
             $table->foreign('creator_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->unsignedBigInteger('community_id')->nullable();
             $table->foreign('community_id')
                 ->on('support_communities')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->unsignedTinyInteger('section');
             $table->boolean('hide_in_community')->default(false);
@@ -48,28 +48,28 @@ return new class extends Migration
             $table->foreign('closed_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('set null');
+                ->nullOnDelete();
 
             $table->timestamp('resolved_at')->nullable();
             $table->unsignedBigInteger('resolved_by')->nullable()->comment('کاربری که تاپیک را حل کرده');
             $table->foreign('resolved_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('set null');
+                ->nullOnDelete();
 
             $table->timestamp('first_replied_at')->nullable();
             $table->unsignedBigInteger('first_replied_by')->nullable()->comment('کاربری که اولین پاسخ را داده');
             $table->foreign('first_replied_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('set null');
+                ->nullOnDelete();
 
             $table->timestamp('last_replied_at')->nullable();
             $table->unsignedBigInteger('last_replied_by')->nullable()->comment('کاربری که آخرین پاسخ را داده');
             $table->foreign('last_replied_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('set null');
+                ->nullOnDelete();
 
             $table->timestamp('creator_last_seen_at')->nullable();
 
@@ -77,7 +77,7 @@ return new class extends Migration
             $table->foreign('deleted_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('set null');
+                ->nullOnDelete();
 
             $table->softDeletes();
             $table->timestamps();

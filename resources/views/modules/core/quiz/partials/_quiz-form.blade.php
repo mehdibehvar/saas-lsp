@@ -44,7 +44,7 @@
         <div class="col-lg-3 col-sm-6">
             <div class="input-group">
                 <label>فرصت (دقیقه)</label>
-                <input type="number" name="max_duration"
+                <input type="number" name="max_duration" min="0" max="10"
                        value="{{ isset($quiz->max_duration) ? ceil($quiz->max_duration / 60) : '' }}">
             </div>
         </div>

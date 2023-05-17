@@ -15,13 +15,13 @@ return new class extends Migration
             $table->foreign('user_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->unsignedBigInteger('badge_id')->nullable();
             $table->foreign('badge_id')
                 ->on('gamification_badges')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->timestamps();
         });

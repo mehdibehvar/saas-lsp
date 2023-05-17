@@ -14,13 +14,13 @@ return new class extends Migration{
             $table->foreign('cart_id')
                 ->on('carts')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->unsignedBigInteger('coupon_id')->nullable();
             $table->foreign('coupon_id')
                 ->on('coupons')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->string('entity_type', 191)->nullable();
             $table->unsignedBigInteger('entity_id')->nullable();

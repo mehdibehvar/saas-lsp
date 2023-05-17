@@ -69,7 +69,7 @@
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <div class="editor" name="content">{!! $survey->content !!}</div>
+                                    <div class="mini-editor" name="content">{!! $survey->content !!}</div>
                                 </div>
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
@@ -147,7 +147,6 @@
                                 <div class="col-12 mt-4">
                                     <button type="submit" class="btn-primary px-5 w-100 w-sm-fit">ذخیره و ارسال</button>
                                 </div>
-                                <div class="ajax-response mt-4"></div>
                             </div>
                         </div>
                     </div>
@@ -168,7 +167,7 @@
     @relativeInclude('partials._modal-form-add-text')
 @endsection
 @section('footer')
-    @include('Script::quill-editor-multiple')
+    @include('Script::ckeditor-mini')
     @include('Script::magic-suggest')
     @include('Script::date-picker')
     @include('Script::vitejs')

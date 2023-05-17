@@ -94,7 +94,6 @@
     <div class="col-12 {{ ! $coupon ? 'mb-5 mt-4' : '' }}">
         <button class="btn-primary px-5">ذخیره</button>
     </div>
-    <div class="col-lg-12 ajax-response"></div>
     @if(! $coupon)
         <div class="mb-5"></div>
     @endif

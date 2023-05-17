@@ -18,4 +18,14 @@ class QuizValidator extends EntityValidator
             'is_active' => 'numeric|in:on',
         ];
     }
+
+    public function attributes(): array
+    {
+        return [
+            'type' => 'نوع',
+            'max_duration' => 'فرصت پاسخگویی',
+            'max_point' => 'نمره',
+            'difficulty_level' => 'سطح سوال',
+        ];
+    }
 }
