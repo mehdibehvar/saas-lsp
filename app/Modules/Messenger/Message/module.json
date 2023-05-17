@@ -1,1 +1,23 @@
-{"type":"sub_module","name":"Message","alias":"message","slug":"message","name_en":"Message","name_fa":"","namespace":"App\\Modules\\Messenger\\Message","icon_class":"","route_name":"","is_active":1,"entities":{"Message":{"name_en":"Message","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""}}}
+{
+    "type": "sub_module",
+    "name": "Message",
+    "alias": "message",
+    "slug": "message",
+    "name_en": "Message",
+    "name_fa": "پیام ها",
+    "namespace": "App\\Modules\\Messenger\\Message",
+    "icon_class": "",
+    "route_name": "",
+    "is_active": 1,
+    "entities": {
+        "Message": {
+            "name_en": "Message",
+            "name_fa": "پیام",
+            "icon_class": "",
+            "route_name": "",
+            "is_active": 1,
+            "alternative_names": [],
+            "description": ""
+        }
+    }
+}

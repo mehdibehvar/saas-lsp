@@ -1,1 +1,32 @@
-{"type":"sub_module","name":"Bank","alias":"bank","slug":"bank","name_en":"Bank","name_fa":"","namespace":"App\\Core\\Bank","icon_class":"","route_name":"","is_active":1,"entities":{"Bank":{"name_en":"Bank","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""},"BankAccount":{"name_en":"BankAccount","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""}}}
+{
+    "type": "sub_module",
+    "name": "Bank",
+    "alias": "bank",
+    "slug": "bank",
+    "name_en": "Bank",
+    "name_fa": "حساب‌‌های بانکی",
+    "namespace": "App\\Core\\Bank",
+    "icon_class": "",
+    "route_name": "",
+    "is_active": 1,
+    "entities": {
+        "Bank": {
+            "name_en": "Bank",
+            "name_fa": "بانک",
+            "icon_class": "",
+            "route_name": "",
+            "is_active": 1,
+            "alternative_names": [],
+            "description": ""
+        },
+        "BankAccount": {
+            "name_en": "BankAccount",
+            "name_fa": "حساب بانکی",
+            "icon_class": "",
+            "route_name": "",
+            "is_active": 1,
+            "alternative_names": [],
+            "description": ""
+        }
+    }
+}

@@ -1,1 +1,32 @@
-{"type":"sub_module","name":"Conversation","alias":"conversation","slug":"conversation","name_en":"Conversation","name_fa":"","namespace":"App\\Modules\\Messenger\\Conversation","icon_class":"","route_name":"","is_active":1,"entities":{"Conversation":{"name_en":"Conversation","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""},"ConversationUser":{"name_en":"ConversationUser","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""}}}
+{
+    "type": "sub_module",
+    "name": "Conversation",
+    "alias": "conversation",
+    "slug": "conversation",
+    "name_en": "Conversation",
+    "name_fa": "گفتگوهای پیام‌رسان",
+    "namespace": "App\\Modules\\Messenger\\Conversation",
+    "icon_class": "",
+    "route_name": "",
+    "is_active": 1,
+    "entities": {
+        "Conversation": {
+            "name_en": "Conversation",
+            "name_fa": "گفتگو",
+            "icon_class": "",
+            "route_name": "",
+            "is_active": 1,
+            "alternative_names": [],
+            "description": ""
+        },
+        "ConversationUser": {
+            "name_en": "ConversationUser",
+            "name_fa": "گفتگوهای کاربر",
+            "icon_class": "",
+            "route_name": "",
+            "is_active": 1,
+            "alternative_names": [],
+            "description": ""
+        }
+    }
+}
