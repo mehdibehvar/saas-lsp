@@ -34,7 +34,7 @@
                                 <div class="col-md-3">
                                     <label class="btn sm w-100 position-relative">
                                         <i class="si-image-download"></i>
-                                        icon single color
+                                        آیکون تک رنگ
                                         <input type="file" name="icon_single_color" id="icon_single_color" class="d-none">
                                     </label>
                                 </div>
@@ -42,7 +42,7 @@
                                 <div class="col-md-3">
                                     <label class="btn sm w-100 position-relative">
                                         <i class="si-image-download"></i>
-                                        icon multi color
+                                        آیکون چند رنگ
                                         <input type="file" name="icon_multi_color" id="icon_multi_color" class="d-none">
                                     </label>
                                 </div>
