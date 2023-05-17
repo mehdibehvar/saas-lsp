@@ -31,9 +31,7 @@ class ProductItemAttachmentController extends Controller
      */
     public function list(Request $request, ProductItem $productItem)
     {
-        $attachments = $productItem->attachments()->get()->each(function ($attachment) {
-            $attachment->full_url = Storage::url($attachment->url);
-        })->toArray();
+        $attachments = $productItem->attachments()->get()->toArray();
 
         return JsonResponse::success('', $attachments);
     }

@@ -18,6 +18,7 @@ use App\Modules\LMS\Product\Validators\Product\ImportChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrdersValidator;
 use App\Modules\LMS\Product\Validators\ProductItem\AddAssessmentValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ProductEditorController extends Controller
 {
@@ -475,6 +476,9 @@ class ProductEditorController extends Controller
                         $attachments = $item->attachments;
                         $attachmentsCount = [];
                         foreach ($attachments as $attachment) {
+                            if (!is_null($attachment->url)) {
+                                $attachment->full_url = Storage::url($attachment->url);
+                            }
                             isset($attachmentsCount[$attachment->type->value]) ?
                                 $attachmentsCount[$attachment->type->name] += 1 :
                                 $attachmentsCount[$attachment->type->name] = 1;
