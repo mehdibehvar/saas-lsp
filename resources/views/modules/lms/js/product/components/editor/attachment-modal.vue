@@ -24,12 +24,14 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-4">
                         <div class="input">
-                            <input type="text" name="title" id="ati" v-model="attachment.title" autocomplete="off">
+                            <input type="text" :placeholder="types[attachment.type].placeholder + fields.title"
+                                   name="title" id="ati" v-model="attachment.title" autocomplete="off">
                             <label>عنوان پیوست</label>
                         </div>
                     </div>
                     <div class="col-md-3 col-sm-4 col-6">
-                        <input type="file" class="d-none" name="file" id="file-input">
+                        <input type="file" class="d-none" name="file" id="file-input"
+                               :accept="types[attachment.type].accept">
                         <label class="btn w-100" for="file-input" id="file-label">
                             <i class="si-plus-r"></i> انتخاب فایل
                         </label>
@@ -57,7 +59,16 @@
                         <tr class="text-secondary-70">
                             <td class="d-flex justify-content-between align-items-center">
                                 <div class="d-flex align-items-center">
-                                    <span style="margin-right:10px;">{{ attach.title }}</span>
+                                    <i :class="types[attach.type].icon"></i>
+                                    <span style="margin-right:10px;font-weight:bold;">{{ attach.title }}</span>
+                                    <span v-if="attach.duration !== null" style="margin-right:10px;">زمان : {{
+                                            convertTime(attach.duration)
+                                        }}
+                                    </span>
+                                    <span v-if="attach.size !== null" style="margin-right:10px;">حجم : {{
+                                            convertSize(attach.size)
+                                        }}
+                                    </span>
                                 </div>
                                 <div>
                                     <i @click="removeAttachment(attach,index)" class="btn-circle sm si-trash-2"></i>
@@ -80,6 +91,23 @@ export default {
     methods: {
         initialState() {
             return {
+                types: {
+                    1: {
+                        'icon': 'si-play-circle',
+                        'placeholder': 'ویدیو اصلی برای ',
+                        'accept': "video/mp4,video/x-m4v,video/*",
+                    },
+                    2: {
+                        'icon': 'si-mic-r',
+                        'placeholder': 'فایل صوتی برای ',
+                        'accept': 'audio/*',
+                    },
+                    3: {
+                        'icon': 'si-paperclip-2-r',
+                        'placeholder': 'پیوست برای ',
+                        'accept': '',
+                    }
+                },
                 productItemId: null,
                 uploadPercent: 0,
                 attachment: {
@@ -217,7 +245,33 @@ export default {
                     })
                 },
             });
+        },
+        convertTime(duration) {
+            let sec_num = parseInt(duration, 10); // don't forget the second param
+            let hours = Math.floor(sec_num / 3600);
+            let minutes = Math.floor((sec_num - (hours * 3600)) / 60);
+            let seconds = sec_num - (hours * 3600) - (minutes * 60);
+
+            if (hours < 10) {
+                hours = "0" + hours;
+            }
+            if (minutes < 10) {
+                minutes = "0" + minutes;
+            }
+            if (seconds < 10) {
+                seconds = "0" + seconds;
+            }
+            return hours + ':' + minutes + ':' + seconds;
+        },
+        convertSize(bytes, decimals = 2) {
+            if (!+bytes) return '0 Bytes'
+            const k = 1024
+            const dm = decimals < 0 ? 0 : decimals
+            const sizes = ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB']
+            const i = Math.floor(Math.log(bytes) / Math.log(k))
+            return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`
         }
+
     }
 }
 </script>
