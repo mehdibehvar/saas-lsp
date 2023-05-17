@@ -156,7 +156,8 @@ class ProductItem extends Model
 
     public function togglePublish(): void
     {
-        if (!$this->isPublished() && $this->type == ProductItemType::Video && empty($this->mainVideo())) {
+//        && empty($this->mainVideo()
+        if (!$this->isPublished() && $this->type == ProductItemType::Video) {
             throw ProductItemApplicationException::couldNotPublishProductItem();
         }
         if ($this->isPublished()) {
@@ -168,7 +169,6 @@ class ProductItem extends Model
         } else {
             $this->published_at = Carbon::now();
         }
-//        $this->causes('productItem.published', ['item' => $this, 'is_published' => $this->is_published]);
         $this->save();
     }
 
