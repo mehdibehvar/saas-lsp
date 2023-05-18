@@ -1,5 +1,7 @@
-<form action="{{ isset($question) ? route('core.quiz.question.update', ['question' => $question->id, 'quiz' => $quiz->id]) : route('core.quiz.question.store', $quiz->id) }}"
-    method="post" class="{{ isset($isModal) ? 'card' : '' }}" enctype="multipart/form-data" data-jsc="ajax-form" data-after-success="replace">
+<form
+    action="{{ isset($question) ? route('core.quiz.question.update', ['question' => $question->id, 'quiz' => $quiz->id]) : route('core.quiz.question.store', $quiz->id) }}"
+    method="post" class="{{ isset($isModal) ? 'card' : '' }}" enctype="multipart/form-data" data-jsc="ajax-form"
+    data-after-success="replace">
     @csrf
     <input type="hidden" name="backurl"
            value="{{ route('core.quiz.manager', ['et' => $quiz->entity_type, 'ei' => $quiz->entity_id]) }}">
@@ -45,7 +47,7 @@
     <div class="{{ isset($isModal) ? 'footer' : 'mt-4' }}">
         <div class="col-12">
             <div class="row d-flex align-items-center">
-                <div class="{{ isset($question) ? 'col-sm-6' : 'col-sm-8' }} col-12">
+                <div class="{{ isset($question) ? 'col-sm-6' : 'col-sm-8' }} col-12 d-flex align-items-center">
                     <div class="input-group" style="width: auto">
                         <label class="btn px-5 primary full position-relative">
                             <i class="si-user-circle"></i>
@@ -53,6 +55,10 @@
                             <input type="file" name="file" class="d-none">
                         </label>
                     </div>
+                    @if(isset($question) && $question->attachments->first())
+                        <a class="text-primary fs-14 me-2" href="{{ storage_url($question->attachments->first()->url) }}" target="_blank"
+                           download="download">دانلود فایل</a>
+                    @endisset
                 </div>
 
                 <div class="{{ isset($question) ? 'col-sm-6' : 'col-sm-4' }} col-12 d-flex align-items-center">
