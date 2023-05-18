@@ -147,10 +147,14 @@ export default {
             let parentData = self.$parent.$data;
             const file = document.getElementById("file-input").files[0];
             const formData = new FormData();
-            const storageUrl = $('link#storage_url').attr('href');
+            const storage_action_url = (baseUrl = null) => {
+                baseUrl = baseUrl ?? $('link#storage_url').attr('href');
+
+                return baseUrl + 'process.php';
+            };
             formData.append("file", file);
             formData.append("api_key", parentData.fields.storage_api_key);
-            axios.post(`https://up.7learn.com/z/process.php`, formData, {
+            axios.post(storage_action_url(), formData, {
                 transformRequest: (data, headers) => {
                     delete headers.common['X-Requested-With'];
                     return data;

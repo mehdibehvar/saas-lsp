@@ -1,5 +1,4 @@
 const $ = window.jQuery || window.$
-const UPLOAD_URL = $('link#storage_url').attr('href');
 $(document).ready(function ($) {
 
     // $('.toPersianDigit').val().toPersianDigit();
@@ -470,9 +469,8 @@ class Attachment {
 
     upload(file) {
         this.appendProgressBar();
-        this.uploader.upload(UPLOAD_URL, file, this.form);
+        this.uploader.upload(storage_action_url(), file, this.form);
     }
-
 }
 
 class FileUploader {
@@ -564,7 +562,7 @@ class CKEditorUploadAdapter {
             formData.append('entity_id', this.options.entity_id)
 
             $.ajax({
-                url: this.options.uploaderUrl,
+                url: storage_action_url(this.options.uploaderUrl ?? null),
                 headers: {},
                 type: 'POST',
                 data: formData,
@@ -632,6 +630,12 @@ function CKEditorUploadAdapterPlugin(editor) {
         return new CKEditorUploadAdapter(loader, options);
     };
 }
+
+const storage_action_url = (baseUrl = null) => {
+    baseUrl = baseUrl ?? $('link#storage_url').attr('href');
+
+    return baseUrl + 'process.php';
+};
 
 const setCookie = (name, value, expire, path) => {
     document.cookie = name + "=" + value + ";expires=" + (new Date(expire).toUTCString()) + ";path=" + path;
