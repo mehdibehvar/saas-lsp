@@ -14849,13 +14849,13 @@ a.badge-message:hover {
   display: none;
 }
 
-.grid-icons {
+.card-grid-icons {
   display: grid;
   --item-w: 140px;
   grid-template-columns: repeat(auto-fill, minmax(var(--item-w), 1fr));
   gap: calc(var(--item-w) * 0.1);
 }
-.grid-icons > * {
+.card-grid-icons > * {
   position: relative;
   display: -webkit-flex;
   display: flex;
@@ -14872,20 +14872,20 @@ a.badge-message:hover {
   transition: 0.2s;
   overflow: hidden;
 }
-.grid-icons > * > * {
+.card-grid-icons > * > * {
   transition: 0.2s;
 }
-.grid-icons > * i {
+.card-grid-icons > * i {
   font-size: 34px;
 }
-.grid-icons > * .unicode {
+.card-grid-icons > * .unicode {
   position: absolute;
   top: 20px;
   left: 20px;
   font-size: 12px;
   color: var(--secondary-30);
 }
-.grid-icons > *:after {
+.card-grid-icons > *:after {
   position: absolute;
   content: "کپی کن";
   background: var(--primary-70);
@@ -14899,7 +14899,7 @@ a.badge-message:hover {
   border-radius: 0;
   z-index: 1;
 }
-.grid-icons > *:before {
+.card-grid-icons > *:before {
   transition: 0.2s;
   border-radius: var(--base-radius);
   position: absolute;
@@ -14909,28 +14909,28 @@ a.badge-message:hover {
   opacity: 0;
   z-index: 2;
 }
-.grid-icons > *:hover, .grid-icons > *.active {
+.card-grid-icons > *:hover, .card-grid-icons > *.active {
   background: var(--primary-10);
   color: var(--primary-70);
 }
-.grid-icons > *:hover .unicode, .grid-icons > *.active .unicode {
+.card-grid-icons > *:hover .unicode, .card-grid-icons > *.active .unicode {
   color: var(--secondary);
 }
-.grid-icons > *:hover:after {
+.card-grid-icons > *:hover:after {
   bottom: 0;
 }
-.grid-icons > *:hover:before {
+.card-grid-icons > *:hover:before {
   opacity: 1;
 }
-.grid-icons > *.text-success {
+.card-grid-icons > *.text-success {
   background: var(--success-10);
 }
-.grid-icons > *.text-success:after {
+.card-grid-icons > *.text-success:after {
   background: var(--success);
   content: "کپی شد";
   bottom: 0;
 }
-.grid-icons > *.text-success:before {
+.card-grid-icons > *.text-success:before {
   border-color: var(--success);
 }
 
@@ -18216,6 +18216,9 @@ table.fix-x, .table-responsive-all.fix-x {
   .list-row .sticky-note .subtitle {
     line-height: 8px;
     font-size: 6px;
+  }
+  .card-grid-icons {
+    --item-w: 110px;
   }
   .card-checked {
     gap: 4px;
