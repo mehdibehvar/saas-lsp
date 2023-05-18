@@ -15,7 +15,7 @@ class QuizValidator extends EntityValidator
             'difficulty_level' => 'nullable|in:'.implode(',', array_column(DifficultyLevel::cases(), 'value')),
             'max_point' => 'nullable|numeric|min:0|max:10',
             'max_duration' => 'nullable|numeric',
-            'is_active' => 'numeric|in:on',
+            'is_active' => 'nullable|in:on',
         ];
     }
 
