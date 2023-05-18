@@ -129,6 +129,9 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'survey', 'menu' => 'survey'])],
     ],
     "messenger" => [
+        ["icon" => "si-comment-dots-r", "title" => "گفتگوهای من", "url" => ''],
+        ["icon" => "si-comments-r", "title" => "مدیریت گفتگوها", "url" => ''],
+        ["icon" => "si-alert-octagon-r", "title" => "ریپورت‌های کاربران", "url" => ''],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => ''],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'messenger', 'menu' => 'messenger'])],
     ],
