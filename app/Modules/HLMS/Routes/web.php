@@ -43,10 +43,6 @@ Route::prefix('hlms/module')
             ->can('create', Module::class)
             ->name('store');
 
-        Route::get('{module}/edit', [ModuleController::class, 'edit'])
-            ->can('update', 'module')
-            ->name('edit');
-
         Route::post('{module}/edit', [ModuleController::class, 'createOrUpdate'])
             ->can('update', 'module')
             ->name('update');
@@ -62,10 +58,6 @@ Route::prefix('hlms/lesson')
         Route::post('add', [LessonController::class, 'createOrUpdate'])
             ->can('create', Lesson::class)
             ->name('store');
-
-        Route::get('{lesson}/edit', [LessonController::class, 'edit'])
-            ->can('update', 'lesson')
-            ->name('edit');
 
         Route::post('{lesson}/edit', [LessonController::class, 'createOrUpdate'])
             ->can('update', 'lesson')

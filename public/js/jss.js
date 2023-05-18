@@ -169,7 +169,8 @@ $(document).ready(function ($) {
     });
 
     // Footer
-    $(document).on('click', '.list-row [data-jsc^=footer]', function () {
+    $(document).on('click', '.list-row [data-jsc^=footer]', function (e) {
+        e.preventDefault();
         let _this = $(this);
 
         if (_this.is('.active')) {
@@ -284,6 +285,17 @@ $(document).ready(function ($) {
         setCookie('themeMode', value, new Date().getTime() + (10 * 365 * 24 * 60 * 60 * 1000), '/');
         location.reload();
     });
+
+    $(document).on('click', '.nestable-collapse-toggle', function (e) {
+        let _this = $(this);
+
+        if ($(e.target).hasClass('row-icon') && ! $(e.target).hasClass('si-arrow-bottom-circle')) {
+            return;
+        }
+
+        _this.toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');
+        _this.closest('.nestable').toggleClass('active-nestable');
+    })
 });
 
 class AjaxForm {
@@ -769,6 +781,7 @@ const Utils = {
                     ajaxForm.form.find('.ql-editor').html('');
                     break
                 case 'replace':
+                    Utils.closeAllModals();
                     $(formTag.data('target')).css('opacity', 1).html(response.data.html);
             }
             if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
