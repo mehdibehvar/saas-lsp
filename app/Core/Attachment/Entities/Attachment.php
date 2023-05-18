@@ -2,19 +2,17 @@
 
 namespace App\Core\Attachment\Entities;
 
+use App\Core\General\Services\EntityMap\Facades\EntityMap;
 use App\Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\File;
-use App\Core\Persona\Entities\Persona;
 use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\Attachment\Enums\AttachmentType;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use App\Core\Attachment\Database\Factories\AttachmentFactory;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property int $id
@@ -31,7 +29,7 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
  */
 class Attachment extends Model
 {
-    use SoftDeletes,HasFactory;
+    use SoftDeletes, HasFactory;
 
     protected $guarded = ['id'];
 
@@ -43,9 +41,10 @@ class Attachment extends Model
     {
         return AttachmentFactory::new();
     }
+
     public static function createOrUpdate(?array $data, $title = '', ?self $attachment = null)
     {
-        if (! $data) {
+        if (!$data) {
             return;
         }
 
@@ -80,9 +79,18 @@ class Attachment extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    public function personas(): MorphToMany
+    public function entities(): HasMany
     {
-        return $this->morphedByMany(Persona::class, 'entity', 'entity_has_attachment');
+        return $this->hasMany(HasAttachment::class, 'attachment_id');
+    }
+
+    public function getEntityNameAttribute()
+    {
+        if (! $this->entities->first()) {
+            return;
+        }
+
+        return EntityMap::getKeyByNamespace($this->entities->first()->entity_type);
     }
 
     public function isMainVideo(): bool
@@ -99,7 +107,7 @@ class Attachment extends Model
 
     public function isMp4(): bool
     {
-        if (! $this->attributes['local_file']) {
+        if (!$this->attributes['local_file']) {
             return false;
         }
 
@@ -156,7 +164,7 @@ class Attachment extends Model
         $seconds = $duration % 60;
         $minutes = ceil($duration / 60);
 
-        if (! $minutes) {
+        if (!$minutes) {
             return "$seconds ثانیه";
         }
 
