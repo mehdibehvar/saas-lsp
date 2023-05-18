@@ -33,4 +33,35 @@ class QuestionValidator extends EntityValidator
             'difficulty_level' => 'سطح سوال',
         ];
     }
+
+    public function hasCustomError(): bool
+    {
+        if ($this->get('type') != QuestionType::MultiChoice->value) {
+            return false;
+        }
+
+        $options = $this->get('payload')['options'] ?? null;
+        $isOptionTextFilled = false;
+        $isCorrectOptionSelected = false;
+        foreach ($options as $option) {
+            $textFilled = isset($option['text']) && $option['text'];
+            $isOptionTextFilled = $isOptionTextFilled || $textFilled;
+            if (! $textFilled) {
+                continue;
+            }
+            $isCorrectOptionSelected = $isCorrectOptionSelected || isset($option['is_correct']) && $option['is_correct'] != 0;
+        }
+        if (! $isOptionTextFilled) {
+            $this->setError('گزینه های سوال را وارد کنید.');
+
+            return true;
+        }
+        if (! $isCorrectOptionSelected) {
+            $this->setError('حداقل یک گزینه را به عنوان گزینه صحیح الزامی می باشد.');
+
+            return true;
+        }
+
+        return false;
+    }
 }
