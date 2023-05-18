@@ -19,7 +19,7 @@
     <div class="{{ isset($isModal) ? 'content' : '' }}">
         <div class="row">
             @if(! $quiz->is_wrapper)
-                <div class="col-lg-3 col-sm-6">
+                <div class="col-sm-6 col-12">
                     <div class="input-group">
                         <label style="min-width: auto">سختی سوال</label>
                         <select name="difficulty_level">
@@ -32,7 +32,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-3 col-sm-6">
+                <div class="col-sm-6 col-12">
                     <div class="input-group">
                         <label>گروه</label>
                         <input type="text" name="group" value="{{ $question->group ?? '' }}">
