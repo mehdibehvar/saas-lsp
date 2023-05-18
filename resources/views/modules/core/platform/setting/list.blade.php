@@ -94,7 +94,7 @@
                                     </div>
                                 @elseif($setting->type->isFile())
                                     <div class="col-sm-4">
-                                        <label class="btn sm w-100" for="{{ $setting->key }}">
+                                        <label class="btn sm w-100 position-relative" for="{{ $setting->key }}">
                                             <i class="{{ $setting->payload?->icon }}"></i>
                                             <span>{{ $setting->title }}</span>
                                             <input type="file" name="{{ $setting->key }}" id="{{ $setting->key }}"
