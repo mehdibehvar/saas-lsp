@@ -4,6 +4,15 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
+Route::get('tiny', function (){
+    foreach(routes() as $menuTitle => $subMenus)
+    {
+        foreach($subMenus as $menu)
+        {
+            dd($subMenus);
+        }
+    }
+});
 
 Route::view('uikit', 'uikit');
 
