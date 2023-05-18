@@ -66,7 +66,7 @@
                                 </div>
                             </div>
                             <div class="col-12">
-                                <textarea name="content" rows="3" placeholder="متن تاپیک"></textarea>
+                                <textarea class="mini-editor" name="content" rows="3" placeholder="متن تاپیک"></textarea>
                             </div>
                             <div class="col-lg-2 col-md-4 col-4">
                                 <label class="btn w-100 full position-relative" for="attachment">
@@ -89,6 +89,6 @@
 @endsection
 
 @section('footer')
-    @include('Script::quill-editor-multiple')
+    @include('Script::ckeditor-mini')
     @include('Script::magic-suggest')
 @endsection

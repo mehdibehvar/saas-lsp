@@ -40,13 +40,18 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'demo_items' => 'nullable|numeric',
             'is_on_sale' => 'nullable|in:on',
             'interviewer_ids' => 'nullable|array',
-            'teachers' => 'nullable|array',
             'stream_service' => 'nullable|string',
             'stream_id' => 'required_if:stream_service,' . ProductStreamService::Kavimo->value . '',
             'is_downloadable' => 'nullable|in:on',
             'required_interview' => 'nullable|in:on',
             'sale_days' => 'required|numeric',
             'cycle_days' => 'required|numeric',
+            'teacher_id' => 'nullable|numeric',
+            'teacher_share' => 'nullable|numeric',
+            'teacher2_id' => 'nullable|numeric',
+            'teacher2_share' => 'nullable|numeric',
+            'teacher3_id' => 'nullable|numeric',
+            'teacher3_share' => 'nullable|numeric',
         ];
     }
 
@@ -64,11 +69,6 @@ class UpdateOrCreateProductValidator extends EntityValidator
 
         if (!ProductStatus::tryFrom($this->requestData['status'])) {
             $this->setError('وضعیت محصول نامعتبر میباشد');
-            return true;
-        }
-
-        if (Carbon::parse($this->requestData['starts_at'])->lt(Carbon::now())) {
-            $this->setError('تاریخ انتشار باید جلو تر از تاریخ کنونی باشد');
             return true;
         }
 

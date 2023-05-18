@@ -1,5 +1,5 @@
 <template>
-    <div class="modal" id="attachment-modal">
+    <div class="modal stable" id="attachment-modal">
         <div class="card" id="item_attachments_frm">
             <div class="header text-success">
                 <i class="icon si-paperclip-r"></i>
@@ -15,7 +15,7 @@
                         <template v-for="(upload_type,key,index) in this.$parent.$data.fields.upload_types">
                             <label class="ms-3" onclick="$('#ati').val('')">
                                 <input type="radio" name="file_type" :value="upload_type" v-model="attachment.type">
-                                {{ key}}
+                                {{ key }}
                             </label>
                         </template>
 
@@ -24,12 +24,14 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-4">
                         <div class="input">
-                            <input type="text" name="title" id="ati" v-model="attachment.title" autocomplete="off">
+                            <input type="text" :placeholder="types[attachment.type].placeholder + fields.title"
+                                   name="title" id="ati" v-model="attachment.title" autocomplete="off">
                             <label>عنوان پیوست</label>
                         </div>
                     </div>
                     <div class="col-md-3 col-sm-4 col-6">
-                        <input type="file" class="d-none" name="file" id="file-input">
+                        <input type="file" class="d-none" name="file" id="file-input"
+                               :accept="types[attachment.type].accept">
                         <label class="btn w-100" for="file-input" id="file-label">
                             <i class="si-plus-r"></i> انتخاب فایل
                         </label>
@@ -42,7 +44,9 @@
                     <div class="col-md-12" v-if="uploadPercent>0">
                         <div class="progress me-auto w-100">
                             <div class="progress-bar" style="--bg:var(--primary)"
-                                 :style="{width:uploadPercent + '%'}"></div>
+                                 :style="{width:uploadPercent + '%'}">
+                                <span style="float:right"> % {{ uploadPercent }}</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -55,9 +59,19 @@
                         <tr class="text-secondary-70">
                             <td class="d-flex justify-content-between align-items-center">
                                 <div class="d-flex align-items-center">
-                                    <span style="margin-right:10px;">{{ attach.title }}</span>
+                                    <i :class="types[attach.type].icon"></i>
+                                    <span style="margin-right:10px;font-weight:bold;">{{ attach.title }}</span>
+                                    <span v-if="attach.duration !== null" style="margin-right:10px;">زمان : {{
+                                            convertTime(attach.duration)
+                                        }}
+                                    </span>
+                                    <span v-if="attach.size !== null" style="margin-right:10px;">حجم : {{
+                                            convertSize(attach.size)
+                                        }}
+                                    </span>
                                 </div>
                                 <div>
+                                    <a :href="attach.url" target="_blank"><i class="btn-circle sm si-eye"></i></a>
                                     <i @click="removeAttachment(attach,index)" class="btn-circle sm si-trash-2"></i>
                                 </div>
                             </td>
@@ -78,6 +92,23 @@ export default {
     methods: {
         initialState() {
             return {
+                types: {
+                    1: {
+                        'icon': 'si-play-circle',
+                        'placeholder': 'ویدیو اصلی برای ',
+                        'accept': "video/mp4,video/x-m4v,video/*",
+                    },
+                    2: {
+                        'icon': 'si-mic-r',
+                        'placeholder': 'فایل صوتی برای ',
+                        'accept': 'audio/*',
+                    },
+                    3: {
+                        'icon': 'si-paperclip-2-r',
+                        'placeholder': 'پیوست برای ',
+                        'accept': '',
+                    }
+                },
                 productItemId: null,
                 uploadPercent: 0,
                 attachment: {
@@ -116,21 +147,44 @@ export default {
             let parentData = self.$parent.$data;
             const file = document.getElementById("file-input").files[0];
             const formData = new FormData();
+            const storageUrl = $('link#storage_url').attr('href');
             formData.append("file", file);
-            formData.append("title", self.attachment.title);
-            formData.append("type", self.attachment.type);
-            axios.post(`/api/v1/lms/product-item/${self.fields.id}/attachments`, formData, {
+            formData.append("api_key", parentData.fields.storage_api_key);
+            axios.post(`https://up.7learn.com/z/process.php`, formData, {
+                transformRequest: (data, headers) => {
+                    delete headers.common['X-Requested-With'];
+                    return data;
+                },
                 headers: {
                     "Content-Type": "multipart/form-data",
-                    'Authorization': `Bearer ${parentData.authToken}`
                 },
                 onUploadProgress,
             }).then(res => {
-                self.uploadPercent = 0;
-                this.toast.success(res.data.message);
-                self.attachment.title = "";
-                file.value = null;
-                self.attachments.push(res.data.data.attachment);
+                axios.post(`/api/v1/lms/product-item/${self.fields.id}/attachments`, {
+                    title: self.attachment.title,
+                    type: self.attachment.type,
+                    file: JSON.stringify(res.data.data.data),
+                }, {
+                    headers: {
+                        'Authorization': `Bearer ${parentData.authToken}`
+                    }
+                }).then(res => {
+                    self.uploadPercent = 0;
+                    this.toast.success(res.data.message);
+                    self.attachment.title = "";
+                    file.value = null;
+                    self.attachments.push(res.data.data.attachment);
+                }, res => {
+                    self.uploadPercent = 0;
+                    if (res.response.status === 422) {
+                        let messages = res.response.data.data;
+                        for (const index in messages) {
+                            this.toast.error(messages[index][0]);
+                        }
+                    } else {
+                        this.toast.error('خطایی رخ داده است');
+                    }
+                });
             }, res => {
                 self.uploadPercent = 0;
                 if (res.response.status === 422) {
@@ -155,7 +209,7 @@ export default {
             let self = this;
             let parentData = self.$parent.$data;
             parentData.isLoading = true;
-            axios.get(`/api/v1/lms/product-item/${self.fields.id}/attachments`,{
+            axios.get(`/api/v1/lms/product-item/${self.fields.id}/attachments`, {
                 headers: {
                     'Authorization': `Bearer ${parentData.authToken}`
                 }
@@ -170,9 +224,10 @@ export default {
         removeAttachment(attachment, index) {
             let self = this;
             this.$confirm.require({
-                message: 'آیا می خواهید حذف کنید ؟',
-                header: 'حدف',
-                icon: 'pi pi-exclamation-triangle',
+                message: 'آیا از حذف این پیوست مطمئنید ؟‌',
+                header: 'تاییدیه حذف',
+                acceptLabel: 'بلی',
+                rejectLabel: 'نه',
                 accept: () => {
                     let parentData = self.$parent.$data;
                     parentData.isLoading = true;
@@ -192,7 +247,33 @@ export default {
                     })
                 },
             });
+        },
+        convertTime(duration) {
+            let sec_num = parseInt(duration, 10); // don't forget the second param
+            let hours = Math.floor(sec_num / 3600);
+            let minutes = Math.floor((sec_num - (hours * 3600)) / 60);
+            let seconds = sec_num - (hours * 3600) - (minutes * 60);
+
+            if (hours < 10) {
+                hours = "0" + hours;
+            }
+            if (minutes < 10) {
+                minutes = "0" + minutes;
+            }
+            if (seconds < 10) {
+                seconds = "0" + seconds;
+            }
+            return hours + ':' + minutes + ':' + seconds;
+        },
+        convertSize(bytes, decimals = 2) {
+            if (!+bytes) return '0 Bytes'
+            const k = 1024
+            const dm = decimals < 0 ? 0 : decimals
+            const sizes = ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB']
+            const i = Math.floor(Math.log(bytes) / Math.log(k))
+            return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`
         }
+
     }
 }
 </script>

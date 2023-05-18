@@ -305,8 +305,12 @@ class ProductController extends Controller
 
         $productInfo = $addProductValidator->asDTO();
 
-        $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('categories')[0]);
-        $this->prepareTerms(TermType::Tag, $request->get('tags'));
+        if ($request->has('categories')) {
+            $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('categories')[0]);
+        }
+        if ($request->has('tags')) {
+            $this->prepareTerms(TermType::Tag, $request->get('tags'));
+        }
 
         try {
             return DB::transaction(function () use ($productInfo, $request) {
@@ -340,7 +344,7 @@ class ProductController extends Controller
     public function superTypes(Request $request)
     {
         try {
-            $productSuperTypeSetting = SuperType::lms()?->pluck('name_en')->toArray() ?? [];
+            $productSuperTypeSetting = SuperType::lms()?->pluck('name_en', 'id')->toArray() ?? [];
 
             return JsonResponse::success('', $productSuperTypeSetting);
         } catch (\Exception $exception) {

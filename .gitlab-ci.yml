@@ -1,13 +1,35 @@
-image: node:16-alpine
-
 stages:
-  - update-production
+#  - Build
+  - Deploy
 
-deploy:
-  stage: update-production
+##################################################################################
+##                               Staging Pipeline                              ##
+##################################################################################
+
+#Build (STG):
+#  stage: Build
+#  when: manual
+#  only:
+#    - develop
+#  tags:
+#    - staging-server-1
+#  script:
+#    - docker build -t 7learn/images:test-stg-"$CI_PIPELINE_ID" -f Dockerfile .
+#    - docker tag 7learn/images:test-stg-"$CI_PIPELINE_ID" 7learn/images:test-latest
+#    - docker image ls | grep vellso
+
+Deploy (STG):
+  stage: Deploy
+#  dependencies:
+#    - Build (STG)
   only:
-    - master
+    - develop
+  tags:
+    - staging-server-1
+  when: manual
   script:
-    - npm i -g @liara/cli@3
-    - export http_proxy=http://proxy.liara.ir:6666
-    - liara deploy --app 7learn2022 --platform=laravel --api-token $TOKEN --detach
+    - docker-compose up -d
+  after_script:
+    - docker image ls
+    - docker ps -a
+    - docker-compose ps

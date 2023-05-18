@@ -14,7 +14,7 @@ return new class extends Migration {
             $table->foreign('site_id')
                 ->on('import_sites')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->unsignedBigInteger('resource_id');
             $table->string('resource_type', 64);

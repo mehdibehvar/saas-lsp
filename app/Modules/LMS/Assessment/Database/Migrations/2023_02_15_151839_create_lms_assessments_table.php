@@ -16,13 +16,13 @@ return new class extends Migration {
             $table->id();
 
             $table->unsignedBigInteger('user_id');
-            $table->foreign('user_id')->on('users')->references('id')->onDelete('cascade');
+            $table->foreign('user_id')->on('users')->references('id')->cascadeOnDelete();
 
             $table->unsignedBigInteger('subscription_id');
-            $table->foreign('subscription_id')->on('lms_subscriptions')->references('id')->onDelete('cascade');
+            $table->foreign('subscription_id')->on('lms_subscriptions')->references('id')->cascadeOnDelete();
 
             $table->unsignedBigInteger('product_id');
-            $table->foreign('product_id')->on('lms_products')->references('id')->onDelete('cascade');
+            $table->foreign('product_id')->on('lms_products')->references('id')->cascadeOnDelete();
 
             $table->unsignedBigInteger('current_step_id')->nullable()->default(0);
             $table->unsignedSmallInteger('tries')->nullable()->default(0);

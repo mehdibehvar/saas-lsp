@@ -130,7 +130,6 @@
                             <button type="submit" class="btn-primary px-5">ذخیره و ارسال</button>
                         </div>
                     </div>
-                    <div class="ajax-response mt-4"></div>
                 </form>
             </div>
         </section>
@@ -139,6 +138,5 @@
 
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::select2')
 @endsection
 

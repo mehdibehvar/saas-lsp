@@ -1,5 +1,5 @@
 <template>
-    <div class="modal" id="item-modal">
+    <div class="modal stable" id="item-modal">
         <div class="card ajax-form">
             <div class="header text-primary">
                 <i class="icon si-plus-square"></i>

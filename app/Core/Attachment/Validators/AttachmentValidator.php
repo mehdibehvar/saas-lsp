@@ -17,8 +17,7 @@ class AttachmentValidator extends EntityValidator
     public function hasCustomError(): bool
     {
         // TODO: validate file data.
-        $fileData = json_decode($this->get('file'), true);
-
+//        $fileData = json_decode($this->get('file'), true);
         return false;
     }
 }

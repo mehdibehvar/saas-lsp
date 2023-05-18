@@ -59,18 +59,22 @@
                 </div>
             </form>
             <form class="row content tab-content active padding ajax-form flex-column"
-                  action="/app/profile/change-password" method="post">
+                  data-jsc="ajax-form"
+                  data-after-success="refresh"
+                  action="{{ route('core.user.update-password') }}" method="post">
+                @csrf
+                @method('PUT')
                 <div class="col-xl-4 col-md-6">
                     <label>تغیر رمز عبور</label>
                 </div>
                 <div class="col-xl-4 col-md-6">
-                    <input name="currentPass" type="password" class="ltr" placeholder="رمز عبور کنونی شما">
+                    <input name="current_password" type="password" class="ltr" placeholder="رمز عبور کنونی شما">
                 </div>
                 <div class="col-xl-4 col-md-6">
-                    <input name="newPass" type="password" class="ltr" placeholder="رمز جدید">
+                    <input name="password" type="password" class="ltr" placeholder="رمز جدید">
                 </div>
                 <div class="col-xl-4 col-md-6">
-                    <input name="newPassRepeat" type="password" class="ltr" placeholder="تکرار رمز جدید">
+                    <input name="password_confirmation" type="password" class="ltr" placeholder="تکرار رمز جدید">
                 </div>
                 <div class="col-xl-4 col-md-6">
                     <button class="btn-primary px-5 mt-2">ارسال</button>

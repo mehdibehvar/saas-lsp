@@ -22,6 +22,7 @@ class PersonaController
         $personas = (new PersonaFilter)
             ->search($request->get('s'))
             ->status($request->get('status'))
+            ->orderBy('created_at', 'desc')
             ->paginate($pageSize);
 
         return WebResponse::view(
@@ -50,6 +51,8 @@ class PersonaController
         $persona->save();
 
         $fileData = json_decode($personaValidator->get('image'), true);
+        $fileData['entity_type'] = Persona::class;
+        $fileData['entity_id'] = $persona->getKey();
         $image = Attachment::createOrUpdate($fileData, $persona->name);
         if ($image) {
             $persona->image = $image->url ?? null;

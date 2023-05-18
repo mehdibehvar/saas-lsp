@@ -33,6 +33,7 @@ class ProductionSeeder extends Seeder
 
         $this->call([
             PositionSeeder::class,
+            SettingSeeder::class,
         ]);
 
         $god = User::firstOrCreate(['mobile' => '09129619077', 'email' => 'god@loghman.solutions',], [

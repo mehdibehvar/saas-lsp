@@ -34,7 +34,7 @@ class AttachmentFilter extends EntityFilter
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $query->where('id', '=', $searchKey)
-                ->where('title', 'LIKE', "%$searchKey%")
+                ->orWhere('title', 'LIKE', "%$searchKey%")
                 ->orWhere('url', 'LIKE', "%$searchKey%");
         });
 

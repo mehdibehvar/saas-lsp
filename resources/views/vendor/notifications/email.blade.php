@@ -40,7 +40,7 @@
 {{ $salutation }}
 @else
 @lang('Regards'),<br>
-{{ config('app.name') }}
+{{ setting('brand_name_'.config('app.locale')) }}
 @endif
 
 {{-- Subcopy --}}

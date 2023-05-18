@@ -14,6 +14,7 @@
             <div class="content tab-content padding active">
                 <form class="ajax-form" method="post"
                       action="{{ route('platform.module.update',['module' => $module->id]) }}"
+                      data-after-success="refresh"
                       data-jsc="ajax-form">
                     @csrf
                     <div class="row mb-4 align-items-center">
@@ -82,7 +83,6 @@
                             <button type="submit" class="btn-primary px-5">بروزرسانی ماژول</button>
                         </div>
                     </div>
-                    <div class="ajax-response mt-4"></div>
                 </form>
             </div>
         </section>

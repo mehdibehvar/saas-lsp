@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\DateTime;
 use App\Core\User\Entities\User;
@@ -12,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 
 class CareerPath extends Model
 {
@@ -71,7 +73,19 @@ class CareerPath extends Model
 
     public function getNotesAndAttachments(): array
     {
-        return array_merge($this->attachments()->get()->toArray(), $this->notes);
+        $attachments = array_merge($this->attachments()->get()->toArray() ?? [], $this->notes ?? []);
+        foreach ($attachments as $key => $attachment) {
+            if (is_int($attachment['type'])) {
+                $attachments[$key]['type'] = AttachmentType::valueToEnglish($attachment['type']);
+                $attachments[$key]['user_id'] = $attachments[$key]['created_by'];
+                $attachments[$key]['content'] = Storage::url($attachments[$key]['url']);
+                $attachments[$key]['full_name'] = User::find($attachments[$key]['user_id'])->display_name;
+                $attachments[$key]['persian_created_at'] = DateTime::toJalaliWithPersianNumber($attachments[$key]['created_at']);
+                unset($attachments[$key]['created_by'], $attachments[$key]['pivot'], $attachments[$key]['url'], $attachments[$key]['stream_service'], $attachments[$key]['stream_id']);
+            }
+        }
+
+        return $attachments;
     }
 
     /*Relations*/

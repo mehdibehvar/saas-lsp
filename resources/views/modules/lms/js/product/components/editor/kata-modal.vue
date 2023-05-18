@@ -1,5 +1,5 @@
 <template>
-    <div class="modal" id="kata-modal">
+    <div class="modal stable" id="kata-modal">
         <div class="card">
             <div class="header">
                 <i class="icon si-plus-square"></i>

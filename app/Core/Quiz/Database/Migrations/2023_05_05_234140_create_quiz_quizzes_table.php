@@ -21,7 +21,7 @@ return new class extends Migration
 
             $table->string('entity_type',256);
             $table->unsignedBigInteger('entity_id')->nullable();
-            $table->unique(['entity_type', 'entity_id'], 'quiz_quizzes_entity_type_entity_id_unique');
+            $table->index(['entity_type', 'entity_id'], 'quiz_quizzes_entity_type_entity_id_index');
 
             $table->enum('type', array_column(QuizType::cases(), 'value'))
                 ->comment("multi_choice:['multi_choice','likert']  descriptive:['descriptive','repository','file']  hybrid:all")

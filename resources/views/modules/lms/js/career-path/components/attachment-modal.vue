@@ -1,5 +1,5 @@
 <template>
-    <div class="modal" id="attachment-modal">
+    <div class="modal stable" id="attachment-modal">
         <div class="card" id="item_attachments_frm">
             <div class="header text-success">
                 <i class="icon si-paperclip-r"></i>
@@ -90,7 +90,7 @@ export default {
             }
             modal.hide();
         },
-        upload() {
+        async upload() {
             const onUploadProgress = (progressEvent) => {
                 const {loaded, total} = progressEvent;
                 let percent = Math.floor((loaded * 100) / total);
@@ -102,20 +102,38 @@ export default {
             let self = this;
             let parentData = this.$parent.$data;
             parentData.isLoading = true;
-            const formData = new FormData();
+            let content = null;
             if (self.fields.type === 'voice') {
                 const file = document.getElementById("career-path-input").files[0];
-                formData.append("content", file);
+                const formData = new FormData();
+                formData.append("file", file);
+                formData.append("api_key", this.$parent.$props.storageApiKey);
+                try {
+                    const storageUrl = $('link#storage_url').attr('href');
+                    const res = await axios.post(storageUrl, formData, {
+                        headers: {
+                            "Content-Type": "multipart/form-data",
+                        },
+                        onUploadProgress,
+                    });
+                    self.uploadPercent = 0;
+                    content = JSON.stringify(res.data.data.data);
+                } catch (err) {
+                    self.uploadPercent = 0;
+                    this.toast.error(err);
+                }
             } else {
-                formData.append("content", self.fields.content);
+                content = self.fields.content;
             }
-            formData.append("type", self.fields.type);
-            formData.append("user_id", self.fields.user.id);
-            axios.post(`/api/v1/lms/career-path/${this.$parent.$props.careerPathId}/add-attachment`, formData, {
+
+            axios.post(`/api/v1/lms/career-path/${this.$parent.$props.careerPathId}/add-attachment`, {
+                content: content,
+                type: self.fields.type,
+                user_id: self.fields.user.id
+            }, {
                 headers: {
-                    "Content-Type": "multipart/form-data",
+                    'Authorization': `Bearer ${parentData.authToken}`
                 },
-                onUploadProgress,
             }).then(res => {
                 parentData.isLoading = false;
                 this.toast.success(res.data.message);
@@ -141,7 +159,12 @@ export default {
         searchUsers(event) {
             let self = this;
             let query = event.query;
-            axios.get(`/api/v1/users?s=${query}`).then(res => {
+            let parentData = this.$parent.$data;
+            axios.get(`/api/v1/users?s=${query}`, {
+                headers: {
+                    'Authorization': `Bearer ${parentData.authToken}`
+                }
+            }).then(res => {
                 self.users = res.data.data.data;
             }, res => {
                 this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');

@@ -1,10 +1,10 @@
 <template>
-    <div class="modal" id="heading-modal">
+    <div class="modal stable" id="heading-modal">
         <div class="card">
             <input type="hidden" name="type" value="8">
             <div class="header">
                 <i class="icon si-plus-square"></i>
-                افزودن سرتیتر <span class="d-none d-sm-inline">(جداکننده بخش ها)</span>
+                 سرتیتر <span class="d-none d-sm-inline"></span>
                 <i class="close si-cross-r"></i>
             </div>
             <div>

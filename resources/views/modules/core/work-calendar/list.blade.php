@@ -36,7 +36,7 @@
     @relativeInclude('partials._modal-add-work-calendar')
 @endsection
 @section('footer')
-    @include('Script::quill-editor-multiple')
+    @include('Script::ckeditor-mini')
     @include('Script::date-picker')
     @include('Script::magic-suggest')
     <script>

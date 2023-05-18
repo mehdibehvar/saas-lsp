@@ -18,6 +18,7 @@ use App\Modules\LMS\Product\Validators\Product\ImportChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrdersValidator;
 use App\Modules\LMS\Product\Validators\ProductItem\AddAssessmentValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ProductEditorController extends Controller
 {
@@ -37,6 +38,7 @@ class ProductEditorController extends Controller
         $allItems['upload_types'] = AttachmentType::caseWithPersianName();
         $allItems['assessment_types'] = CertificationAssessmentSteps::allExceptCertification();
         $allItems['assessment_types_in_persian'] = CertificationAssessmentSteps::englishNameWithPersianValue();
+        $allItems['storage_api_key'] = generateStorageJWTToken(auth()->id());
 
         return JsonResponse::success('', $allItems);
     }
@@ -99,6 +101,10 @@ class ProductEditorController extends Controller
                 'order' => $nextItemOrder,
             ]);
         } else {
+            $nextItemOrder = ProductItem::where('parent_id', $chapter->id)->count();
+            if ($nextItemOrder > 0) {
+                $nextItemOrder += 1;
+            }
             $productItem = new ProductItem([
                 'type' => ProductItemType::from($addItemValidator->get('type')),
                 'title' => $addItemValidator->get('title'),
@@ -106,7 +112,8 @@ class ProductEditorController extends Controller
                 'published_at' => null,
                 'scheduled_for' => null,
                 'is_demo' => false,
-                'parent_id' => intval($addItemValidator->get('chapter_id'))
+                'parent_id' => intval($addItemValidator->get('chapter_id')),
+                'order' => $nextItemOrder,
             ]);
         }
 
@@ -295,7 +302,7 @@ class ProductEditorController extends Controller
                 ]);
         }
 
-        return JsonResponse::success('اطلاعات با موفقیت به روز رسانی شد');
+        return JsonResponse::success('مرتب سازی انجام شد');
     }
 
     /**
@@ -469,6 +476,9 @@ class ProductEditorController extends Controller
                         $attachments = $item->attachments;
                         $attachmentsCount = [];
                         foreach ($attachments as $attachment) {
+                            if (!is_null($attachment->url)) {
+                                $attachment->full_url = Storage::url($attachment->url);
+                            }
                             isset($attachmentsCount[$attachment->type->value]) ?
                                 $attachmentsCount[$attachment->type->name] += 1 :
                                 $attachmentsCount[$attachment->type->name] = 1;

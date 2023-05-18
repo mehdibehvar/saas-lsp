@@ -67,7 +67,7 @@
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <div class="editor" name="content"></div>
+                                    <textarea name="content" class="mini-editor"></textarea>
                                 </div>
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
@@ -139,7 +139,6 @@
                                     <button type="submit" class="btn-primary px-5 w-100 w-sm-fit">ذخیره و ارسال</button>
                                 </div>
                             </div>
-                            <div class="ajax-response mt-4"></div>
                         </div>
                     </div>
                 </div>
@@ -148,7 +147,7 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::quill-editor-multiple')
+    @include('Script::ckeditor-mini')
     @include('Script::magic-suggest')
     @include('Script::date-picker')
     <script>
