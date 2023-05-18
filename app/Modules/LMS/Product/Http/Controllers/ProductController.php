@@ -250,7 +250,7 @@ class ProductController extends Controller
             }
 
             if ($request->has('color')) {
-                $product->icon_single_color = $setColorValidator->get('color');
+                $product->color = $setColorValidator->get('color');
                 $product->save();
             }
         } catch (\Exception $exception) {
