@@ -8,12 +8,12 @@
                 <div class="item active">
                     <i class="icon si-box"></i>
                     <div class="text">
-                        <span class="title">رنگ و آیکون</span>
+                        <span class="title">ویرایش متای محصول آموزشی</span>
                     </div>
                 </div>
             </div>
             <div class="line-separator p-5 pt-0">
-                آپلود کاتالوگ
+                رنگ و آیکون
             </div>
             <form class="content padding ajax-form" method="post"
                   action="{{ route('lms.product.set-color.upload', $product->id) }}"
@@ -35,8 +35,12 @@
                                     <label class="btn sm w-100 position-relative">
                                         <i class="si-image-download"></i>
                                         آیکون تک رنگ
-                                        <input type="file" name="icon_single_color" id="icon_single_color" class="d-none">
+                                        <input type="file" name="icon_single_color" id="icon_single_color"
+                                               class="d-none">
                                     </label>
+                                    @if($product->icon_single_color != '')
+                                        <a target="_blank" href="{{ $product->icon_single_color }}">دانلود فایل</a>
+                                    @endif
                                 </div>
 
                                 <div class="col-md-3">
@@ -45,13 +49,17 @@
                                         آیکون چند رنگ
                                         <input type="file" name="icon_multi_color" id="icon_multi_color" class="d-none">
                                     </label>
+                                    @if($product->icon_multi_color != '')
+                                        <a target="_blank" href="{{ $product->icon_multi_color }}">دانلود فایل</a>
+                                    @endif
                                 </div>
 
 
                                 <div class="col-md-4">
                                     <div class="input-group">
                                         <label>رنگ</label>
-                                        <input type="color" style="padding: 0 !important" name="color">
+                                        <input type="color" style="padding: 0 !important" name="color"
+                                               value="{{ $product->color }}">
                                     </div>
                                 </div>
 
@@ -244,29 +252,33 @@
 @endsection
 
 @section('footer')
-{{--    <script src="<?= asset('js/plugins/just-validate/just-validate.min.js') ?>"></script>--}}
+    {{--    <script src="<?= asset('js/plugins/just-validate/just-validate.min.js') ?>"></script>--}}
     @include('Script::magic-suggest')
     @include('Script::date-picker')
 
-{{--    <script>--}}
-{{--        const validation = new window.JustValidate('.ajax-form');--}}
-{{--        validation--}}
-{{--            .addField('input[name=icon_multi_color]', [--}}
-{{--                {--}}
-{{--                    rule: 'files',--}}
-{{--                    value: {--}}
-{{--                        files: {--}}
-{{--                            types: ['image/jpeg', 'image/svg+xml', 'image/png'],--}}
-{{--                        },--}}
-{{--                    },--}}
-{{--                    errorMessage: 'فرمت فایل معتبر نمی باشد.',--}}
-{{--                },--}}
-{{--                {--}}
-{{--                    rule: 'maxLength',--}}
-{{--                    value: 250,--}}
-{{--                    errorMessage: 'نام بسیار طولانی است.',--}}
-{{--                },--}}
-{{--            ])--}}
-{{--        @endif--}}
-{{--    </script>--}}
+    {{--    <script>--}}
+    {{--        const validation = new window.JustValidate('.ajax-form');--}}
+    {{--        validation--}}
+    {{--            .addField('input[name=icon_single_color]', [--}}
+    {{--                {--}}
+    {{--                    rule: 'files',--}}
+    {{--                    value: {--}}
+    {{--                        files: {--}}
+    {{--                            types: ['image/svg+xml', 'image/png',],--}}
+    {{--                        },--}}
+    {{--                    },--}}
+    {{--                    errorMessage: 'فرمت فایل باید svg یا png باشد.',--}}
+    {{--                },--}}
+    {{--            ]).addField('input[name=icon_multi_color]', [--}}
+    {{--            {--}}
+    {{--                rule: 'files',--}}
+    {{--                value: {--}}
+    {{--                    files: {--}}
+    {{--                        types: ['image/svg+xml', 'image/png',],--}}
+    {{--                    },--}}
+    {{--                },--}}
+    {{--                errorMessage: 'فرمت فایل باید svg یا png باشد.',--}}
+    {{--            },--}}
+    {{--        ])--}}
+    {{--    </script>--}}
 @endsection
