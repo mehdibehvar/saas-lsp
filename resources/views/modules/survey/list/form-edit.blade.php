@@ -69,7 +69,7 @@
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <div class="editor" name="content">{!! $survey->content !!}</div>
+                                    <div class="mini-editor" name="content">{!! $survey->content !!}</div>
                                 </div>
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
@@ -167,7 +167,7 @@
     @relativeInclude('partials._modal-form-add-text')
 @endsection
 @section('footer')
-    @include('Script::quill-editor-multiple')
+    @include('Script::ckeditor-mini')
     @include('Script::magic-suggest')
     @include('Script::date-picker')
     @include('Script::vitejs')

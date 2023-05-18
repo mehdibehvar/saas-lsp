@@ -1,7 +1,7 @@
 <div class="list-row type-text post approved hover-action">
     <div class="content">
         <input type="checkbox" name="" class="ms-4">
-        <div class="list-col flex-grow-1">
+        <div class="list-col lg flex-grow-1">
             <a href="#" class="title">{{ $term->name_fa }}</a>
             <div class="options ha-show">
                 <a href="{{ route('core.term.edit', $term->id) }}">ویرایش</a>

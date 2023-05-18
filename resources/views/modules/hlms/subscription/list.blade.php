@@ -49,5 +49,4 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::select2')
 @endsection

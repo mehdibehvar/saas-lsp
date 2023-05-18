@@ -51,9 +51,6 @@ class SectionController
 
     public function delete(Section $section)
     {
-        if ($section->is_active) {
-            return JsonResponse::success('شما نمی توانید این سکشن را حذف کنید.');
-        }
         $section->delete();
 
         return JsonResponse::success('سکشن حذف شد.');

@@ -362,7 +362,8 @@ class AjaxForm {
             contentType: false,
             success: this.onSuccessHandler,
             error: function (response) {
-                _this.form.find('button[type=submit]').removeClass('spinner-left');
+                _this.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
+                ajaxForm.form.find('.upload-progress').remove();
                 _this.reset();
                 Utils.dumpErrors(response.responseJSON.message)
                 if (_this.form.is('[data-echo]') && _this.form.attr('data-echo') === 1) {
@@ -672,8 +673,7 @@ const toast = function (message, type = 'success', ttl = 7000, position = 'top-l
 
 const slugNormalizer = function (slug) {
     return slug.toLowerCase()
-        .replace(/ /g, '-')
-        .replace(/_/g, '-');
+        .replace(/[-,\,,|,?,*,&,%,(,),!,@,#,^,$,_,\s]{1,}/g, '-');
 };
 
 const toEnNumber = function (number) {
@@ -738,7 +738,8 @@ const Utils = {
             // after files upload
         });
         ajaxForm.onSuccess(function (response) {
-            ajaxForm.form.find('button[type=submit]').removeClass('spinner-left');
+            ajaxForm.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
+            ajaxForm.form.find('.upload-progress').remove();
             toast(response.message)
             switch (ajaxForm.afterSuccessAction) {
                 case 'hide-modal':

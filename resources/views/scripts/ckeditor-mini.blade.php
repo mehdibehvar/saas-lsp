@@ -15,7 +15,7 @@
                     }
                 },
                 fileUploadAdapter: {
-                    uploaderUrl: '{{ config('filesystems.disks.uploader.base_url') }}',
+                    uploaderUrl: '{{ base_storage_url() }}',
                     uploaderApiKey: '{{ generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()) }}',
                     storeAttachmentUrl: '{{ route('api.storeCKEditorFiles') }}',
                     _token: '{{ csrf_token() }}',

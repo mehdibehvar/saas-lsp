@@ -13,7 +13,7 @@
             <a href="{{ route('hlms.course.screen', $course->id) }}" class="row-icon btn-circle sm si-fat-rows"></a>
             <span class="row-icon btn-circle sm si-info" data-jsc="footer.info"></span>
             <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-               data-modal='{"action":"{{ route('hlms.course.delete', $course->id) }}","header":"حذف دوره","message":"آیا قصد دارید این دوره را حذف کنید؟","btn":"حذف"}'></a>
+               data-modal='{"action":"{{ route('hlms.course.delete', $course->id) }}","header":"حذف دوره","message":"با حذف دوره تمامی اطلاعات این دوره حذف خواهد شد، آیا اطمینان دارید؟","btn":"حذف"}'></a>
         </div>
     </div>
     <div class="footer info" style="display: none;">
