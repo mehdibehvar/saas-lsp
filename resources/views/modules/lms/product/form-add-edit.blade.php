@@ -68,7 +68,7 @@
                                 <div class="col-12 mb-4">
                                     <div class="input-group">
                                         <label>محصول های پیش نیاز (به ترتیب)</label>
-                                        <select id="ms-courses" class="select2" name="pre_reqs"></select>
+                                        <select id="ms-courses" class="select2" name="pre_reqs[]" multiple></select>
                                     </div>
                                 </div>
                                 <div class="col-12 mb-4">
@@ -426,29 +426,29 @@
                 }
             });
 
-            {{--$('#ms-courses').select2({--}}
-            {{--    ajax: {--}}
-            {{--        url: '<?= route('api.lms.product.search') ?>',--}}
-            {{--        dataType: 'json',--}}
-            {{--        data: function (params) {--}}
-            {{--            return {--}}
-            {{--                s: params.term,--}}
-            {{--                with_chapter: true,--}}
-            {{--            };--}}
-            {{--        },--}}
-            {{--        processResults: function (data) {--}}
-            {{--            let results = data.data.map(item => {--}}
-            {{--                return {--}}
-            {{--                    id: item.id,--}}
-            {{--                    text: item.title,--}}
-            {{--                };--}}
-            {{--            });--}}
-            {{--            return {--}}
-            {{--                results: results,--}}
-            {{--            };--}}
-            {{--        }--}}
-            {{--    }--}}
-            {{--});--}}
+            $('#ms-courses').select2({
+                ajax: {
+                    url: '<?= route('api.lms.product.search') ?>',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                            with_chapter: true,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.title,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
         });
     </script>
 

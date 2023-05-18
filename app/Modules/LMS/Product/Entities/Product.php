@@ -322,7 +322,7 @@ class Product extends Model
     /*Accessors*/
     public function getGiftProductsIdsAttribute(): array
     {
-        return array_merge($this->gift_products['products'], $this->gift_products['product_item']);
+        return array_merge($this->gift_products['products'] ?? [], $this->gift_products['product_item'] ?? []);
     }
 
     public function itemsCount(string $itemType)
