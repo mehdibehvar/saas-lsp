@@ -35,7 +35,8 @@
                                     <label class="btn sm w-100 position-relative">
                                         <i class="si-image-download"></i>
                                         آیکون تک رنگ
-                                        <input type="file" name="icon_single_color" id="icon_single_color" class="d-none">
+                                        <input type="file" name="icon_single_color" id="icon_single_color"
+                                               class="d-none">
                                     </label>
                                     @if($product->icon_single_color != '')
                                         <a target="_blank" href="{{ $product->icon_single_color }}">دانلود فایل</a>
@@ -57,7 +58,8 @@
                                 <div class="col-md-4">
                                     <div class="input-group">
                                         <label>رنگ</label>
-                                        <input type="color" style="padding: 0 !important" name="color" value="{{ $product->color }}">
+                                        <input type="color" style="padding: 0 !important" name="color"
+                                               value="{{ $product->color }}">
                                     </div>
                                 </div>
 
@@ -250,6 +252,33 @@
 @endsection
 
 @section('footer')
+{{--    <script src="<?= asset('js/plugins/just-validate/just-validate.min.js') ?>"></script>--}}
     @include('Script::magic-suggest')
     @include('Script::date-picker')
+
+{{--    <script>--}}
+{{--        const validation = new window.JustValidate('.ajax-form');--}}
+{{--        validation--}}
+{{--            .addField('input[name=icon_single_color]', [--}}
+{{--                {--}}
+{{--                    rule: 'files',--}}
+{{--                    value: {--}}
+{{--                        files: {--}}
+{{--                            types: ['image/svg+xml', 'image/png',],--}}
+{{--                        },--}}
+{{--                    },--}}
+{{--                    errorMessage: 'فرمت فایل باید svg یا png باشد.',--}}
+{{--                },--}}
+{{--            ]).addField('input[name=icon_multi_color]', [--}}
+{{--            {--}}
+{{--                rule: 'files',--}}
+{{--                value: {--}}
+{{--                    files: {--}}
+{{--                        types: ['image/svg+xml', 'image/png',],--}}
+{{--                    },--}}
+{{--                },--}}
+{{--                errorMessage: 'فرمت فایل باید svg یا png باشد.',--}}
+{{--            },--}}
+{{--        ])--}}
+{{--    </script>--}}
 @endsection
