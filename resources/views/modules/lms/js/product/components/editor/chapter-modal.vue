@@ -4,13 +4,13 @@
             <input type="hidden" name="type" value="1">
             <div class="header">
                 <i class="icon si-plus-square"></i>
-                سرفصل <span class="d-none d-sm-inline"></span>
+                سرفصل
                 <i class="close si-cross-r"></i>
             </div>
             <div>
-                <div class="input">
+                <div class="input-group">
+                    <label>عنوان</label>
                     <input type="text" v-model="fields.title" name="title">
-                    <label>عنوان را وارد کنید</label>
                 </div>
                 <div class="editor-box">
                     <QuillEditor v-if="showEditor" theme="snow" v-model:content="fields.description"

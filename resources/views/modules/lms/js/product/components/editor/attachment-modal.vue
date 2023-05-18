@@ -1,7 +1,7 @@
 <template>
     <div class="modal stable" id="attachment-modal">
         <div class="card" id="item_attachments_frm">
-            <div class="header text-success">
+            <div class="header text-primary">
                 <i class="icon si-paperclip-r"></i>
                 <span class="truncate">
                 پیوست ها:
@@ -23,10 +23,10 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6 col-sm-4">
-                        <div class="input">
+                        <div class="input-group">
+                            <label>عنوان پیوست</label>
                             <input type="text" :placeholder="types[attachment.type].placeholder + fields.title"
                                    name="title" id="ati" v-model="attachment.title" autocomplete="off">
-                            <label>عنوان پیوست</label>
                         </div>
                     </div>
                     <div class="col-md-3 col-sm-4 col-6">

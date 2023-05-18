@@ -2,15 +2,16 @@
     <div class="modal stable" id="heading-modal">
         <div class="card">
             <input type="hidden" name="type" value="8">
-            <div class="header">
+            <div class="header text-primary">
                 <i class="icon si-plus-square"></i>
-                 سرتیتر <span class="d-none d-sm-inline"></span>
+                 سرتیتر
+                <span class="text-secondary">{{ fields.title }}</span>
                 <i class="close si-cross-r"></i>
             </div>
             <div>
-                <div class="input">
+                <div class="input-group">
+                    <label>عنوان</label>
                     <input type="text" v-model="fields.title" name="title">
-                    <label>عنوان را وارد کنید</label>
                 </div>
                 <div class="editor-box">
                     <QuillEditor v-if="showEditor" theme="snow" v-model:content="fields.description"

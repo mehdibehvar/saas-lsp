@@ -89,7 +89,7 @@
                                                        group="items">
                                                 <template #item="{element:item,index:itemIndex}">
                                                     <tr>
-                                                        <td class="hover-action">
+                                                        <td class="hover-action ps-0">
                                                             <i class="handle icon si-arrows-move-2-r text-secondary-70"></i>
                                                             <input @change="toggle(item)"
                                                                    v-model="item.is_published"
@@ -119,7 +119,7 @@
                                                                 <span class="d-none d-lg-inline-flex">سوالات</span>
                                                             </a>
                                                             <a @click="showModalAttachment(item)"
-                                                               class="btn sm ms-3 ha-show me-auto">
+                                                               class="btn sm ms-3 ha-show">
                                                                 <i class="si-export-r"></i>
                                                                 <span class="d-none d-lg-inline-flex">آپلود</span>
                                                             </a>
@@ -149,8 +149,7 @@
                                             {{ item.attachments_count.ANSWER }} <i class="si-book-open"></i>
                                         </span>
                                                             </template>
-                                                            <a target="_blank" :href="item.id"><i
-                                                                class="si-external-link-r"></i></a>
+                                                            <a :href="item.id" target="_blank" class="ha-show btn-circle xs si-external-link-r"></a>
                                                         </td>
                                                     </tr>
                                                 </template>
