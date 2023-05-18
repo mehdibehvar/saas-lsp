@@ -25,9 +25,3 @@ Route::prefix('lms/career-path')->name('lms.career-path.')->group(function () {
     Route::get('add', [CareerPathController::class, 'add'])->name('add');
     Route::get('{careerPath:id}/edit', [CareerPathController::class, 'edit'])->name('edit');
 });
-
-Route::get('career-path-upload', function (){
-    $careerPath = \App\Modules\LMS\Product\Entities\CareerPath::first();
-
-    return view('sample.career-path-upload', compact('careerPath'));
-});
