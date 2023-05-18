@@ -135,7 +135,7 @@ input,textarea,select,.dropdown.select,#editorjs{
         background: transparent !important;
     }
 }
-.input > *:not(label),.input-group > *:not([class^="btn-"], [class*=" btn-"],.btn, button,), textarea,#editorjs{
+.input > *:not(label),.input-group > *:not([class^="btn-"], [class*=" btn-"],.btn, button), textarea,#editorjs{
   @include typography('fs','');
   @include typography('lh','46px');
   @include typography('fw','');
