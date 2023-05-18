@@ -1,7 +1,7 @@
 <template>
     <div class="modal stable" id="attachment-modal">
         <div class="card" id="item_attachments_frm">
-            <div class="header text-success">
+            <div class="header text-primary">
                 <i class="icon si-paperclip-r"></i>
                 <span class="truncate">
                 پیوست ها:
@@ -23,10 +23,10 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6 col-sm-4">
-                        <div class="input">
+                        <div class="input-group">
+                            <label>عنوان پیوست</label>
                             <input type="text" :placeholder="types[attachment.type].placeholder + fields.title"
                                    name="title" id="ati" v-model="attachment.title" autocomplete="off">
-                            <label>عنوان پیوست</label>
                         </div>
                     </div>
                     <div class="col-md-3 col-sm-4 col-6">
@@ -41,11 +41,11 @@
                             <i class="si-export-r"></i> شروع آپلود
                         </button>
                     </div>
-                    <div class="col-md-12" v-if="uploadPercent>0">
-                        <div class="progress me-auto w-100">
+                    <div class="col-md-12">
+                        <div class="progress">
                             <div class="progress-bar" style="--bg:var(--primary)"
-                                 :style="{width:uploadPercent + '%'}">
-                                <span style="float:right"> % {{ uploadPercent }}</span>
+                                 :style="{width:uploadPercent + '%'}" v-if="uploadPercent>0">
+                                % {{ uploadPercent }}
                             </div>
                         </div>
                     </div>
@@ -61,13 +61,12 @@
                                 <div class="d-flex align-items-center">
                                     <i :class="types[attach.type].icon"></i>
                                     <span style="margin-right:10px;font-weight:bold;">{{ attach.title }}</span>
-                                    <span v-if="attach.duration !== null" style="margin-right:10px;">زمان : {{
+                                    <span v-if="attach.duration !== null" class="me-3">زمان : {{
                                             convertTime(attach.duration)
                                         }}
                                     </span>
-                                    <span v-if="attach.size !== null" style="margin-right:10px;">حجم : {{
-                                            convertSize(attach.size)
-                                        }}
+                                    <span v-if="attach.size !== null" class="me-4 rtl">حجم :
+                                        <span class="ltr d-inline-flex">{{convertSize(attach.size) }}</span>
                                     </span>
                                 </div>
                                 <div>
