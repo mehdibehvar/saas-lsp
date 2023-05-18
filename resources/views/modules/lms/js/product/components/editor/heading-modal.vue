@@ -2,10 +2,17 @@
     <div class="modal stable" id="heading-modal">
         <div class="card">
             <input type="hidden" name="type" value="8">
-            <div class="header text-primary">
+            <div class="header text-primary" v-if="fields.title !== ''">
+                <i class="icon si-edit-3"></i>
+                <span class="truncate">
+                    ویرایش سرتیتر:
+                    <span class="text-secondary">{{ fields.title }}</span>
+                </span>
+                <i class="close si-cross-r"></i>
+            </div>
+            <div class="header text-primary" v-else>
                 <i class="icon si-plus-square"></i>
-                 سرتیتر
-                <span class="text-secondary">{{ fields.title }}</span>
+                 افزودن سرتیتر
                 <i class="close si-cross-r"></i>
             </div>
             <div>

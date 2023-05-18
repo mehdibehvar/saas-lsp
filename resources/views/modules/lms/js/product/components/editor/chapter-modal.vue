@@ -2,11 +2,22 @@
     <div class="modal stable" id="chapter-modal">
         <div class="card">
             <input type="hidden" name="type" value="1">
-            <div class="header">
-                <i class="icon si-plus-square"></i>
-                سرفصل
+            <div class="header text-primary" v-if="fields.title !== ''">
+                <i class="icon si-edit-3"></i>
+                <span class="truncate">
+                    ویرایش سرفصل:
+                    <span class="text-secondary">{{ fields.title }}</span>
+                </span>
                 <i class="close si-cross-r"></i>
             </div>
+            <div class="header text-primary" v-else>
+                <i class="icon si-plus-square"></i>
+                افزودن سرفصل
+                <i class="close si-cross-r"></i>
+            </div>
+
+
+
             <div>
                 <div class="input-group">
                     <label>عنوان</label>
