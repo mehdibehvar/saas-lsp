@@ -12,7 +12,7 @@
                 <div class="item active">
                     <i class="icon si-file-plus"></i>
                     <div class="text">
-                        <span class="title">جزییات</span>
+                        <span class="title">مدیریت محتوای دوره {{ $course->name_fa }}</span>
                     </div>
                 </div>
                 <div class="col-lg-2 col-sm-2 col-2 me-auto px-3">

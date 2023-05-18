@@ -1,7 +1,7 @@
 <form
     action="{{ isset($question) ? route('core.quiz.question.update', ['question' => $question->id, 'quiz' => $quiz->id]) : route('core.quiz.question.store', $quiz->id) }}"
     method="post" class="{{ isset($isModal) ? 'card' : '' }}" enctype="multipart/form-data" data-jsc="ajax-form"
-    data-after-success="replace">
+    data-after-success="refresh">
     @csrf
     <input type="hidden" name="backurl"
            value="{{ route('core.quiz.manager', ['et' => $quiz->entity_type, 'ei' => $quiz->entity_id]) }}">

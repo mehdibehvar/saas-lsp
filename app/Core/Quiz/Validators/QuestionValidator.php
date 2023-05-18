@@ -57,7 +57,7 @@ class QuestionValidator extends EntityValidator
             return true;
         }
         if (! $isCorrectOptionSelected) {
-            $this->setError('حداقل یک گزینه را به عنوان گزینه صحیح الزامی می باشد.');
+            $this->setError('هیچ گزینه صحیحی را انتخاب نکرده اید!');
 
             return true;
         }
