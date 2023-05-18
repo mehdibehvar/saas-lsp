@@ -34,7 +34,7 @@
                                 <div class="col-md-3">
                                     <label class="btn sm w-100 position-relative">
                                         <i class="si-image-download"></i>
-                                        icon single color
+                                        آیکون تک رنگ
                                         <input type="file" name="icon_single_color" id="icon_single_color" class="d-none">
                                     </label>
                                 </div>
@@ -42,7 +42,7 @@
                                 <div class="col-md-3">
                                     <label class="btn sm w-100 position-relative">
                                         <i class="si-image-download"></i>
-                                        icon multi color
+                                        آیکون چند رنگ
                                         <input type="file" name="icon_multi_color" id="icon_multi_color" class="d-none">
                                     </label>
                                 </div>
@@ -244,6 +244,29 @@
 @endsection
 
 @section('footer')
+{{--    <script src="<?= asset('js/plugins/just-validate/just-validate.min.js') ?>"></script>--}}
     @include('Script::magic-suggest')
     @include('Script::date-picker')
+
+{{--    <script>--}}
+{{--        const validation = new window.JustValidate('.ajax-form');--}}
+{{--        validation--}}
+{{--            .addField('input[name=icon_multi_color]', [--}}
+{{--                {--}}
+{{--                    rule: 'files',--}}
+{{--                    value: {--}}
+{{--                        files: {--}}
+{{--                            types: ['image/jpeg', 'image/svg+xml', 'image/png'],--}}
+{{--                        },--}}
+{{--                    },--}}
+{{--                    errorMessage: 'فرمت فایل معتبر نمی باشد.',--}}
+{{--                },--}}
+{{--                {--}}
+{{--                    rule: 'maxLength',--}}
+{{--                    value: 250,--}}
+{{--                    errorMessage: 'نام بسیار طولانی است.',--}}
+{{--                },--}}
+{{--            ])--}}
+{{--        @endif--}}
+{{--    </script>--}}
 @endsection

@@ -2,6 +2,7 @@
 
 namespace App\Core\Quiz\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Quiz\Database\Factories\QuestionFactory;
 use App\Core\Quiz\Enums\DifficultyLevel;
 use App\Core\Quiz\Enums\QuestionType;
@@ -31,7 +32,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Question extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, HasAttachment;
 
     protected $table = 'quiz_questions';
 

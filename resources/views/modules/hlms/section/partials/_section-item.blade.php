@@ -1,4 +1,4 @@
-<div class="nestable">
+<div class="nestable {{ isset($currentLessonId) && $currentLessonId == $section->lesson_id ? 'active' : '' }}">
     <div class="list-row sm grid">
         <div class="content">
             <div class="scrollable">

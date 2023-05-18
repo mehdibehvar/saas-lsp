@@ -42,6 +42,7 @@ class QuizController
                 ]
             );
         $questions = Question::query()
+            ->with('attachments')
             ->where('quiz_id', '=', $quiz->id)
             ->latest()
             ->get();

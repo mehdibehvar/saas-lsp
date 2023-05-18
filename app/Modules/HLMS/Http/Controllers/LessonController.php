@@ -3,26 +3,14 @@
 namespace App\Modules\HLMS\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
+use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Lesson;
-use App\Modules\HLMS\Http\Filters\LessonFilter;
 use App\Modules\HLMS\Validators\LessonValidator;
 use Illuminate\Http\Request;
 
 class LessonController
 {
-    public function edit(Lesson $lesson)
-    {
-        $course = $lesson->module->course;
-        $module = $lesson->module;
-
-        return WebResponse::view(
-            'modules.hlms.lesson.edit',
-            compact('lesson', 'course', 'module')
-        );
-    }
-
     public function createOrUpdate(Request $request, Lesson $lesson)
     {
         $validator = LessonValidator::validateOrFail($request->all());
@@ -40,13 +28,19 @@ class LessonController
         $lesson->is_active = isset($data['is_active']);
         $lesson->save();
 
-        return JsonResponse::success('درس مورد نظر با موفقیت ذخیره شد.');
+        $html = Course::getCourseContent($lesson->module->course, $lesson->module_id, $lesson->id);
+
+        return JsonResponse::success(
+            'درس مورد نظر با موفقیت ذخیره شد.',
+            compact('html')
+        );
     }
 
     public function delete(Lesson $lesson)
     {
         $lesson->delete();
+        $html = Course::getCourseContent($lesson->module->course, $lesson->module_id, $lesson->id);
 
-        return JsonResponse::success('درس حذف شد.');
+        return JsonResponse::success('درس حذف شد.', compact('html'));
     }
 }

@@ -1,5 +1,5 @@
 <div class="col-12">
-    <textarea name="question" class="mini-editor" placeholder="متن سوال">{!! $question->question ?? '' !!}</textarea>
+    <textarea name="question" class="editor" placeholder="متن سوال">{!! $question->question ?? '' !!}</textarea>
 </div>
 
 <div class="col-lg-4 col-12">
@@ -24,6 +24,19 @@
 </div>
 
 <div class="col-12 d-none answer">
-    <textarea name="answer_description" class="mini-editor" placeholder="پاسخ صحیح این سوال را وارد نمایید">{!! $question->answer_description ?? '' !!}</textarea>
-    <p class="text-warning fs-14">این پاسخ بعدا به کاربران نمایش داده می شود.</p>
+    <p class="mt-3">درصورتی که پاسخ صحیح را بصورت ویدئویی ضبط کرده‌اید آن را از آیکون آپلود ویدئو در نوار بالای ادیتور در متن قرار دهید.</p>
+    <textarea name="answer_description" class="editor" placeholder="پاسخ صحیح این سوال را وارد نمایید">{!! $question->answer_description ?? '' !!}</textarea>
+    <div class="col-lg-6 col-12 mt-3">
+        <div class="input-group">
+            <label>تاخیر زمانی نمایش پاسخ صحیح به کاربر</label>
+            <select name="correct_answer_display_time">
+                <option value="0">بلافاصله پس از ارسال پاسخ</option>
+                <option value="3600">یک ساعت پس از ارسال پاسخ</option>
+                <option value="10800">سه ساعت پس از ارسال پاسخ</option>
+                <option value="21600">شش ساعت پس از ارسال پاسخ</option>
+                <option value="43200">یک روز پس از ارسال پاسخ</option>
+                <option value="129600">سه روز پس از ارسال پاسخ</option>
+            </select>
+        </div>
+    </div>
 </div>

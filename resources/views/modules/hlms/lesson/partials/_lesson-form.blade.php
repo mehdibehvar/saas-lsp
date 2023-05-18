@@ -1,5 +1,5 @@
 <form class="content row" enctype="multipart/form-data" method="post"
-      data-after-success="refresh" data-jsc="ajax-form"
+      data-after-success="replace" data-target="#course-content" data-jsc="ajax-form"
       action="{{ isset($lesson) ? route('hlms.lesson.update', $lesson->id) : route('hlms.lesson.store') }}">
     @csrf
     <input type="hidden" name="backurl" value="{{ route('hlms.course.screen', $course->id) }}">

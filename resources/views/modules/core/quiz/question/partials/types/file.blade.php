@@ -33,5 +33,5 @@
 </div>
 
 <div class="col-12 mb-5">
-    <textarea name="question" class="mini-editor" placeholder="متن سوال">{!! $question->question ?? '' !!}</textarea>
+    <textarea name="question" class="editor" placeholder="متن سوال">{!! $question->question ?? '' !!}</textarea>
 </div>
