@@ -112,7 +112,7 @@ export default {
                     const storage_action_url = (baseUrl = null) => {
                         baseUrl = baseUrl ?? $('link#storage_url').attr('href');
 
-                        return baseUrl + 'process.php';
+                        return baseUrl + '/process.php';
                     };
                     const res = await axios.post(storage_action_url(), formData, {
                         transformRequest: (data, headers) => {

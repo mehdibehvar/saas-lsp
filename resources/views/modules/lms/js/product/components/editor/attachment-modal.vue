@@ -150,7 +150,7 @@ export default {
             const storage_action_url = (baseUrl = null) => {
                 baseUrl = baseUrl ?? $('link#storage_url').attr('href');
 
-                return baseUrl + 'process.php';
+                return baseUrl + '/process.php';
             };
             formData.append("file", file);
             formData.append("api_key", parentData.fields.storage_api_key);

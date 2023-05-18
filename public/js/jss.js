@@ -634,7 +634,7 @@ function CKEditorUploadAdapterPlugin(editor) {
 const storage_action_url = (baseUrl = null) => {
     baseUrl = baseUrl ?? $('link#storage_url').attr('href');
 
-    return baseUrl + 'process.php';
+    return baseUrl + '/process.php';
 };
 
 const setCookie = (name, value, expire, path) => {
