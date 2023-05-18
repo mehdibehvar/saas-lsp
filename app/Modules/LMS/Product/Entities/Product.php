@@ -440,7 +440,7 @@ class Product extends Model
     {
         $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
 
-        return $meta['color'];
+        return $meta['color'] ?? '';
     }
 
     public function setIconSingleColorAttribute($value)
@@ -456,7 +456,7 @@ class Product extends Model
     {
         $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
 
-        return $meta['icon_single_color'];
+        return $meta['icon_single_color'] ?? '';
     }
 
     public function setIconMultiColorAttribute($value)
@@ -472,7 +472,7 @@ class Product extends Model
     {
         $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
 
-        return $meta['icon_multi_color'];
+        return $meta['icon_multi_color'] ?? '';
     }
 
     public function getChaptersAttribute(): Collection

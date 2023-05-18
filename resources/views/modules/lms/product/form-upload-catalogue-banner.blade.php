@@ -8,7 +8,7 @@
                 <div class="item active">
                     <i class="icon si-box"></i>
                     <div class="text">
-                        <span class="title">رنگ و آیکون</span>
+                        <span class="title">ویرایش متای محصول آموزشی</span>
                     </div>
                 </div>
             </div>
@@ -34,25 +34,30 @@
                                 <div class="col-md-3">
                                     <label class="btn sm w-100 position-relative">
                                         <i class="si-image-download"></i>
-                                        icon single color
+                                        آیکون تک رنگ
                                         <input type="file" name="icon_single_color" id="icon_single_color" class="d-none">
                                     </label>
-                                    <a href="{{ $product->icon_single_color }}">دانلود فایل</a>
+                                    @if($product->icon_single_color != '')
+                                        <a target="_blank" href="{{ $product->icon_single_color }}">دانلود فایل</a>
+                                    @endif
                                 </div>
 
                                 <div class="col-md-3">
                                     <label class="btn sm w-100 position-relative">
                                         <i class="si-image-download"></i>
-                                        icon multi color
+                                        آیکون چند رنگ
                                         <input type="file" name="icon_multi_color" id="icon_multi_color" class="d-none">
                                     </label>
+                                    @if($product->icon_multi_color != '')
+                                        <a target="_blank" href="{{ $product->icon_multi_color }}">دانلود فایل</a>
+                                    @endif
                                 </div>
 
 
                                 <div class="col-md-4">
                                     <div class="input-group">
                                         <label>رنگ</label>
-                                        <input type="color" style="padding: 0 !important" name="color">
+                                        <input type="color" style="padding: 0 !important" name="color" value="{{ $product->color }}">
                                     </div>
                                 </div>
 

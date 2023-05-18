@@ -19,7 +19,7 @@ class SetColorValidator extends EntityValidator
     {
         if (!is_null($this->requestData['icon_single_color'])) {
             $iconSingleColor = json_decode($this->requestData['icon_single_color'], true);
-            if ($iconSingleColor['extension'] != 'svg') {
+            if (!in_array($iconSingleColor['extension'], ['svg', 'png'])) {
                 $this->setError('فرمت فایل باید svg باشد');
                 return true;
             }
@@ -27,7 +27,7 @@ class SetColorValidator extends EntityValidator
 
         if (!is_null($this->requestData['icon_multi_color'])) {
             $iconMultiColor = json_decode($this->requestData['icon_multi_color'], true);
-            if ($iconMultiColor['extension'] != 'svg') {
+            if (!in_array($iconMultiColor['extension'], ['svg', 'png'])) {
                 $this->setError('فرمت فایل باید svg باشد');
                 return true;
             }
