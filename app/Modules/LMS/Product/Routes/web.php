@@ -28,5 +28,6 @@ Route::prefix('lms/career-path')->name('lms.career-path.')->group(function () {
 
 Route::get('career-path-upload', function (){
     $careerPath = \App\Modules\LMS\Product\Entities\CareerPath::first();
+
     return view('sample.career-path-upload', compact('careerPath'));
 });
