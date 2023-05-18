@@ -375,7 +375,7 @@ class AjaxForm {
             success: this.onSuccessHandler,
             error: function (response) {
                 _this.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
-                ajaxForm.form.find('.upload-progress').remove();
+                _this.form.find('.upload-progress').remove();
                 _this.reset();
                 Utils.dumpErrors(response.responseJSON.message)
                 if (_this.form.is('[data-echo]') && _this.form.attr('data-echo') === 1) {
@@ -905,7 +905,7 @@ const Utils = {
             })
         } else if (error.constructor === [].constructor) {
             error.forEach(function (message) {
-                Utils.dumpErrors(message);
+                toast(message, 'danger');
             })
         }
     },
