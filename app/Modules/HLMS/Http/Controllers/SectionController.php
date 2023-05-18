@@ -6,6 +6,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\User\Facades\UserService;
+use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Section;
 use App\Modules\HLMS\Validators\SectionValidator;
 use Illuminate\Http\Request;
@@ -36,6 +37,7 @@ class SectionController
                                      'lesson_id', 'name_en',
                                      'name_fa', 'content', 'is_active',
                                  ]);
+        $inCourseScreen = ! $section->exists;
 
         $section->created_by = UserService::userId();
         $section->lesson_id = $data['lesson_id'];
@@ -46,13 +48,25 @@ class SectionController
         $section->is_active = isset($data['is_active']);
         $section->save();
 
-        return JsonResponse::success('سکشن مورد نظر با موفقیت ذخیره شد.');
+        if (! $inCourseScreen) {
+            return JsonResponse::success('محتوا مورد نظر با موفقیت ذخیره شد.');
+        }
+        $html = Course::getCourseContent($section->lesson->module->course, $section->lesson->module_id, $section->lesson_id, $section->id);
+
+        return JsonResponse::success(
+            'محتوا مورد نظر با موفقیت ذخیره شد.',
+            compact('html')
+        );
     }
 
     public function delete(Section $section)
     {
         $section->delete();
+        $html = Course::getCourseContent($section->lesson->module->course, $section->lesson->module_id, $section->lesson_id);
 
-        return JsonResponse::success('سکشن حذف شد.');
+        return JsonResponse::success(
+            'محتوا حذف شد.',
+            compact('html')
+        );
     }
 }

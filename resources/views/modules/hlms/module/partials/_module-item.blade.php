@@ -1,6 +1,6 @@
-<div class="nestable">
+<div class="nestable {{ isset($currentModuleId) && $currentModuleId == $module->id ? 'active-nestable' : '' }}">
     <div class="list-row sm grid">
-        <div class="content" @if($module->lessons->count() > 0)onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"@endif>
+        <div class="content {{ $module->lessons->count() > 0 ? 'nestable-collapse-toggle' : '' }} {{ isset($currentModuleId) && $currentModuleId == $module->id ? 'active' : '' }}">
             <div class="scrollable">
                 <div class="list-col lg d-flex">
                     <div class="title fw-700">
@@ -22,11 +22,11 @@
                 @if($module->lessons->count() > 0)
                     <button class="row-icon btn-circle sm si-arrow-bottom-circle"></button>
                 @endif
-                <span class="row-icon btn-circle sm si-plus-circle" data-jsc="footer.create"></span>
+                <span class="row-icon btn-circle sm si-plus-circle" title="افزودن درس" data-jsc="footer.create"></span>
                 <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit"></span>
                 <span class="row-icon btn-circle sm si-info" data-jsc="footer.info"></span>
-                <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ route('hlms.module.delete', $module->id) }}","header":"حذف ماژول","message":"آیا قصد دارید این ماژول را حذف کنید؟","btn":"حذف"}'></a>
+                <span class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
+                   data-modal='{"action":"{{ route('hlms.module.delete', $module->id) }}","header":"حذف ماژول","message":"با حذف این ماژول تمامی درس ها و محتوای های این ماژول حذف خواهد شد. آیا اطمینان دارید؟","btn":"حذف"}'></span>
             </div>
         </div>
         <div class="footer create">

@@ -1,8 +1,7 @@
 <form class="content row" enctype="multipart/form-data" method="post"
-      data-after-success="refresh" data-jsc="ajax-form"
+      @isset($section) data-after-success="refresh" @else data-after-success="replace" data-target="#course-content" @endisset data-jsc="ajax-form"
       action="{{ isset($section) ? route('hlms.section.update', $section->id) : route('hlms.section.store') }}">
     @csrf
-    <input type="hidden" name="backurl" value="{{ route('hlms.course.screen', $course->id) }}">
     <input type="hidden" name="lesson_id" value="{{ $lesson->id }}">
 
     <div class="col-lg-6 col-12">
@@ -36,7 +35,7 @@
                 <div class="me-auto">
                     @if($section)
                         <a href="{{ route('core.quiz.manager', ['et' => 'Section', 'ei' => $section->id, 'is_wrapper' => 1]) }}"
-                           class="btn-light-primary px-4 ms-2">
+                           target="_blank" class="btn-light-primary px-4 ms-2">
                             <i class="si-question-r"></i>
                             <span>مدیریت و ویرایش سوالات</span>
                         </a>
