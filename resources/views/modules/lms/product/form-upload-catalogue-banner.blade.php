@@ -244,7 +244,7 @@
 @endsection
 
 @section('footer')
-    <script src="<?= asset('js/plugins/just-validate/just-validate.min.js') ?>"></script>
+{{--    <script src="<?= asset('js/plugins/just-validate/just-validate.min.js') ?>"></script>--}}
     @include('Script::magic-suggest')
     @include('Script::date-picker')
 
