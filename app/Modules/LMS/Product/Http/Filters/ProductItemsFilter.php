@@ -19,7 +19,19 @@ class ProductItemsFilter extends EntityFilter
             return $this;
         }
 
-        $this->query->where('lms_product_items.title', 'like', "%$keyword%");
+        $this->query->where('lms_product_items.title', $keyword);
+
+        return $this;
+    }
+
+
+    public function searchWithoutRelation(?string $keyword): self
+    {
+        if (!$keyword) {
+            return $this;
+        }
+
+        $this->query->where('title', 'like',"%$keyword%");
 
         return $this;
     }
@@ -31,7 +43,7 @@ class ProductItemsFilter extends EntityFilter
         }
 
         $this->query->join('lms_products', 'lms_product_items.product_id', '=', 'lms_products.id')
-            ->where('lms_products.supertype', 'like', "%$supertype%");
+            ->where('lms_products.supertype', $supertype);
 
         return $this;
     }

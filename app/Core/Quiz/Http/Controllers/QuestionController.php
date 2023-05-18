@@ -2,6 +2,7 @@
 
 namespace App\Core\Quiz\Http\Controllers;
 
+use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
@@ -27,9 +28,13 @@ class QuestionController
         $question->media = $data['media'] ?? null;
         $question->difficulty_level = $data['difficulty_level'] ?? null;
         $question->answer_description = $data['answer_description'] ?? null;
-        // [OptionsShape(['key' => ['text' => "string"], '1' => ['text' => "option text"]])]
+        // [OptionsShape([['text' => 'string', 'is_correct' => 0|1], ...])]
         $question->payload = $data['payload'] ?? null;
         $question->save();
+
+        $fileData = json_decode($validator->get('file'), true);
+        $attachment = Attachment::createOrUpdate($fileData);
+        $question?->attachments()->sync($attachment);
 
         return JsonResponse::success('سوال با موفقیت ذخیره شد.');
     }

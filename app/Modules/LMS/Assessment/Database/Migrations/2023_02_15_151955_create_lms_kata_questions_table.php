@@ -17,10 +17,10 @@ return new class extends Migration
             $table->id();
 
             $table->unsignedBigInteger('product_item_id');
-            $table->foreign('product_item_id')->on('lms_product_items')->references('id')->onDelete('cascade');
+            $table->foreign('product_item_id')->on('lms_product_items')->references('id')->cascadeOnDelete();
 
             $table->unsignedBigInteger('product_id');
-            $table->foreign('product_id')->on('lms_products')->references('id')->onDelete('cascade');
+            $table->foreign('product_id')->on('lms_products')->references('id')->cascadeOnDelete();
 
             $table->json('questions');
             $table->unsignedBigInteger('answer_time');
@@ -29,7 +29,7 @@ return new class extends Migration
             $table->boolean('is_active')->default(1);
 
             $table->unsignedBigInteger('created_by');
-            $table->foreign('created_by')->on('users')->references('id')->onDelete('cascade');
+            $table->foreign('created_by')->on('users')->references('id')->cascadeOnDelete();
 
             $table->timestamps();
         });

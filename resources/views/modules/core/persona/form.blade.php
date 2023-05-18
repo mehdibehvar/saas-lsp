@@ -17,8 +17,7 @@
                     </div>
                 </div>
             </div>
-            <form class="content" enctype="multipart/form-data" method="post" data-after-success="refresh"
-                  data-jsc="ajax-form"
+            <form class="content" enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form"
                   action="{{ isset($persona) ? route('core.persona.update', $persona->id) : route('core.persona.store') }}">
                 @csrf
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">

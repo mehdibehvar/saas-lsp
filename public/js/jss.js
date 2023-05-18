@@ -1,5 +1,4 @@
 const $ = window.jQuery || window.$
-
 $(document).ready(function ($) {
 
     // $('.toPersianDigit').val().toPersianDigit();
@@ -169,7 +168,8 @@ $(document).ready(function ($) {
     });
 
     // Footer
-    $(document).on('click', '.list-row [data-jsc^=footer]', function () {
+    $(document).on('click', '.list-row [data-jsc^=footer]', function (e) {
+        e.preventDefault();
         let _this = $(this);
 
         if (_this.is('.active')) {
@@ -284,6 +284,17 @@ $(document).ready(function ($) {
         setCookie('themeMode', value, new Date().getTime() + (10 * 365 * 24 * 60 * 60 * 1000), '/');
         location.reload();
     });
+
+    $(document).on('click', '.nestable-collapse-toggle', function (e) {
+        let _this = $(this);
+
+        if ($(e.target).hasClass('row-icon') && ! $(e.target).hasClass('si-arrow-bottom-circle')) {
+            return;
+        }
+
+        _this.toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');
+        _this.closest('.nestable').toggleClass('active-nestable');
+    })
 });
 
 class AjaxForm {
@@ -362,7 +373,8 @@ class AjaxForm {
             contentType: false,
             success: this.onSuccessHandler,
             error: function (response) {
-                _this.form.find('button[type=submit]').removeClass('spinner-left');
+                _this.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
+                _this.form.find('.upload-progress').remove();
                 _this.reset();
                 Utils.dumpErrors(response.responseJSON.message)
                 if (_this.form.is('[data-echo]') && _this.form.attr('data-echo') === 1) {
@@ -457,9 +469,8 @@ class Attachment {
 
     upload(file) {
         this.appendProgressBar();
-        this.uploader.upload(UPLOAD_URL, file, this.form);
+        this.uploader.upload(storage_action_url(), file, this.form);
     }
-
 }
 
 class FileUploader {
@@ -551,7 +562,7 @@ class CKEditorUploadAdapter {
             formData.append('entity_id', this.options.entity_id)
 
             $.ajax({
-                url: this.options.uploaderUrl,
+                url: storage_action_url(this.options.uploaderUrl ?? null),
                 headers: {},
                 type: 'POST',
                 data: formData,
@@ -620,6 +631,12 @@ function CKEditorUploadAdapterPlugin(editor) {
     };
 }
 
+const storage_action_url = (baseUrl = null) => {
+    baseUrl = baseUrl ?? $('link#storage_url').attr('href');
+
+    return baseUrl + '/process.php';
+};
+
 const setCookie = (name, value, expire, path) => {
     document.cookie = name + "=" + value + ";expires=" + (new Date(expire).toUTCString()) + ";path=" + path;
 };
@@ -672,8 +689,7 @@ const toast = function (message, type = 'success', ttl = 7000, position = 'top-l
 
 const slugNormalizer = function (slug) {
     return slug.toLowerCase()
-        .replace(/ /g, '-')
-        .replace(/_/g, '-');
+        .replace(/[-,\,,|,?,*,&,%,(,),!,@,#,^,$,_,\s]{1,}/g, '-');
 };
 
 const toEnNumber = function (number) {
@@ -733,15 +749,13 @@ const Utils = {
         });
         ajaxForm.onFailedFileUpload(function (error) {
             console.log(error)
-            let response = JSON.parse(error.response),
-                msg = error.name + ' به دلیل ' + '" ' + response.message + ' "' + ' آپلود نشد.';
-            toast(msg, 'danger')
         });
         ajaxForm.afterFileUpload(function () {
             // after files upload
         });
         ajaxForm.onSuccess(function (response) {
-            ajaxForm.form.find('button[type=submit]').removeClass('spinner-left');
+            ajaxForm.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
+            ajaxForm.form.find('.upload-progress').remove();
             toast(response.message)
             switch (ajaxForm.afterSuccessAction) {
                 case 'hide-modal':
@@ -771,6 +785,7 @@ const Utils = {
                     ajaxForm.form.find('.ql-editor').html('');
                     break
                 case 'replace':
+                    Utils.closeAllModals();
                     $(formTag.data('target')).css('opacity', 1).html(response.data.html);
             }
             if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
@@ -894,7 +909,7 @@ const Utils = {
             })
         } else if (error.constructor === [].constructor) {
             error.forEach(function (message) {
-                Utils.dumpErrors(message);
+                toast(message, 'danger');
             })
         }
     },

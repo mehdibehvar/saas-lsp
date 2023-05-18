@@ -109,7 +109,16 @@ export default {
                 formData.append("file", file);
                 formData.append("api_key", this.$parent.$props.storageApiKey);
                 try {
-                    const res = await axios.post(`https://storage.7learn.com`, formData, {
+                    const storage_action_url = (baseUrl = null) => {
+                        baseUrl = baseUrl ?? $('link#storage_url').attr('href');
+
+                        return baseUrl + '/process.php';
+                    };
+                    const res = await axios.post(storage_action_url(), formData, {
+                        transformRequest: (data, headers) => {
+                            delete headers.common['X-Requested-With'];
+                            return data;
+                        },
                         headers: {
                             "Content-Type": "multipart/form-data",
                         },

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id();
 
             $table->unsignedBigInteger('assessment_id');
-            $table->foreign('assessment_id')->on('lms_assessments')->references('id')->onDelete('cascade');
+            $table->foreign('assessment_id')->on('lms_assessments')->references('id')->cascadeOnDelete();
 
             $table->unsignedTinyInteger('step')->nullable();
             $table->unsignedBigInteger('item_id')->nullable();

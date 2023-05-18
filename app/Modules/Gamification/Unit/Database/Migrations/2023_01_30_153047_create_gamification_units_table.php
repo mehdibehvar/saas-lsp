@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\Gamification\Unit\Enums\UnitType;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
@@ -10,7 +11,7 @@ return new class extends Migration
     {
         Schema::create('gamification_units', function (Blueprint $table) {
             $table->id();
-            $table->enum('type', ['coin', 'point']);
+            $table->enum('type', array_column(UnitType::cases(), 'value'));
             $table->string('name_en', 256)->index();
             $table->string('name_fa', 512);
             $table->string('icon_image', 512)->nullable()->comment('256x256');

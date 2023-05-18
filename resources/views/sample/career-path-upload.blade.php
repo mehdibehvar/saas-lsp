@@ -1,7 +1,6 @@
 @extends('layouts.base')
 @section('title', 'ویرایش مسیر شغلی')
 @section('content')
-
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
@@ -29,7 +28,6 @@
 
                             <div class="row align-items-center">
 
-                                {{--                                <input type="hidden" name="type" value="voice">--}}
                                 <input type="hidden" name="type" value="text">
 
                                 <div class="col-xl-6">
@@ -56,14 +54,6 @@
                                     </label>
 
                                 </div>
-
-                                {{--                                <div class="col-md-3">--}}
-                                {{--                                    <label class="btn sm w-100 position-relative">--}}
-                                {{--                                        <i class="si-image-download"></i>--}}
-                                {{--                                        انتخاب فایل PDF--}}
-                                {{--                                        <input type="file" name="content" id="catalogue_url" class="d-none">--}}
-                                {{--                                    </label>--}}
-                                {{--                                </div>--}}
 
                                 <div class="col-md-2">
                                     <button type="submit" class="btn-primary px-5 w-100 sm">آپلود کاتالوگ

@@ -54,7 +54,7 @@ class OKBReplyController
         $user = UserService::user();
         StoreLike::store($user, $reply);
         $html = WebResponse::view(
-            'AppComponent::like',
+            'Component::like',
             ['entity' => $reply, 'route' => route('okb.topic.reply.like', ['topic' => $topic->id, 'reply' => $reply->id])]
         )->render();
 

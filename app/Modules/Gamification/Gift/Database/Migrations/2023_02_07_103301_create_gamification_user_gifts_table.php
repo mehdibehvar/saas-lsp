@@ -15,19 +15,19 @@ return new class extends Migration
             $table->foreign('user_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->unsignedBigInteger('gift_id');
             $table->foreign('gift_id')
                 ->on('gamification_gifts')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->unsignedBigInteger('unlock_condition_id')->nullable();
             $table->foreign('unlock_condition_id')
                 ->on('gamification_gift_unlock_conditions')
                 ->references('id')
-                ->onDelete('set null');
+                ->nullOnDelete();
 
             $table->json('payload')->nullable();
 

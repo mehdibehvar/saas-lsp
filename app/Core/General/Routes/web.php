@@ -15,7 +15,7 @@ Route::post('app/general/fetchEntities', function (Request $request) {
 
     return JsonResponse::json('', Response::HTTP_OK, [
         'html' => WebResponse::viewRender(
-            'AppComponent::dynamic-inputs',
+            'Component::dynamic-inputs',
             ['inputs' => $type->getInputs($request->get('name'))]
         ),
     ]);

@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
@@ -14,10 +15,10 @@ return new class extends Migration{
             $table->foreign('creator_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('no action');
+                ->noActionOnDelete();
 
             $table->string('label', 50)->unique();
-            $table->enum('type', ['amount', 'percent'])->index();
+            $table->enum('type', array_column(CouponType::cases(), 'value'))->index();
 
             $table->unsignedInteger('value');
             $table->unsignedInteger('capacity');

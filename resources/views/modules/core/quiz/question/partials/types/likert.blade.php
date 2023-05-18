@@ -12,14 +12,14 @@
 
 <div class="col-lg-4 col-12">
     <div class="input-group">
-        <label>برچسب راست</label>
+        <label>برچسب راست (بیشترین)</label>
         <input type="text" name="payload[right_tag]" value="{{ $question->payload['right_tag'] ?? '' }}">
     </div>
 </div>
 
 <div class="col-lg-4 col-12">
     <div class="input-group">
-        <label>برچسب چپ</label>
+        <label>برچسب چپ (کمترین)</label>
         <input type="text" name="payload[left_tag]" value="{{ $question->payload['left_tag'] ?? '' }}">
     </div>
 </div>

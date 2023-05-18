@@ -15,7 +15,7 @@ return new class extends Migration{
             $table->foreign('event_id')
                 ->on('events')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->string('title', 2048);
             $table->string('user_id_column', 128);

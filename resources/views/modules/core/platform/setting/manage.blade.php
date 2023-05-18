@@ -142,7 +142,6 @@
                             <button type="submit" class="btn-primary px-5">ذخیره و ارسال</button>
                         </div>
                     </div>
-                    <div class="ajax-response mt-4"></div>
                 </form>
             </div>
             <div class="content tab-content padding">
@@ -168,7 +167,6 @@
                             <button type="submit" class="btn-primary px-5">اکسپورت داده ها</button>
                         </div>
                     </div>
-                    <div class="ajax-response mt-4"></div>
                 </form>
                 <div class="line-separator text-primary">ایمپورت داده</div>
                 <form class="ajax-form" method="post" action="{{ route('platform.setting.import') }}"
@@ -205,7 +203,6 @@
                             <button type="submit" class="btn-success px-5">ایپمورت داده ها</button>
                         </div>
                     </div>
-                    <div class="ajax-response mt-4"></div>
                 </form>
                 <div class="line-separator text-primary">حذف داده</div>
                 <form class="ajax-form" method="post" action="{{ route('platform.setting.flush') }}"
@@ -230,7 +227,6 @@
                             <button type="submit" class="btn-danger px-5">حذف داده ها</button>
                         </div>
                     </div>
-                    <div class="ajax-response mt-4"></div>
                 </form>
             </div>
         </section>

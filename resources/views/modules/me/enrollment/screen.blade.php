@@ -114,7 +114,7 @@
                                 </div>
                             </div>
                             <div class="col-12">
-                                <div class="editor" name="description"></div>
+                                <textarea class="mini-editor" name="description"></textarea>
                             </div>
                             <div class="col-12 mb-3">
                                 <label>
@@ -147,7 +147,7 @@
                                 </div>
                             </div>
                             <div class="col-12">
-                                <div class="editor" name="description"></div>
+                                <textarea class="mini-editor" name="description"></textarea>
                             </div>
                             <div class="col-12 mb-3">
                                 <label>
@@ -336,5 +336,5 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::quill-editor-multiple')
+    @include('Script::ckeditor-mini')
 @endsection

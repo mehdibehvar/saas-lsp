@@ -12614,8 +12614,7 @@ table.fix-x, .table-responsive-all.fix-x {
     opacity: .75; }
 
 .nestable > .nestable {
-  padding-right: calc(var(--base-gutter) * 1.5);
-  padding-left: calc(var(--base-gutter) * 1.5);
+  padding-right: calc(var(--base-gutter) * 3);
   position: relative; }
   .nestable > .nestable:after {
     position: absolute;
@@ -12634,9 +12633,9 @@ table.fix-x, .table-responsive-all.fix-x {
       content: '';
       background: var(--primary-10);
       height: 2px;
-      width: calc(var(--base-gutter) * .75);
+      width: calc(var(--base-gutter) * 2.25);
       top: 30px;
-      right: calc(var(--base-gutter) * .75 * -1); }
+      right: calc(var(--base-gutter) * 2.25 * -1); }
     .nestable > .nestable > .list-row:first-of-type:after {
       top: 0; }
 .nestable > .nestable:not(.active) {

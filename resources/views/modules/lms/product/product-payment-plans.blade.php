@@ -88,7 +88,6 @@
                             <button class="btn-primary float-start px-5" type="submit">
                                 ذخیره
                             </button>
-                            <div class="col-lg-12 ajax-response text-start mt-2"></div>
                         </div>
                     </form>
                 </div>
@@ -190,7 +189,6 @@
                             <button class="btn-primary float-start px-5" type="submit">
                                 ذخیره
                             </button>
-                            <div class="col-lg-12 ajax-response text-start mt-2"></div>
                         </div>
                     </form>
                 </div>

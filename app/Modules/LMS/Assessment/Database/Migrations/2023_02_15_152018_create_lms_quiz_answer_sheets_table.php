@@ -17,7 +17,7 @@ return new class extends Migration {
             $table->unsignedBigInteger('quiz_id');
 
             $table->unsignedBigInteger('user_id')->nullable();
-            $table->foreign('user_id')->on('users')->references('id')->onDelete('cascade');
+            $table->foreign('user_id')->on('users')->references('id')->cascadeOnDelete();
 
             $table->unsignedBigInteger('quiz_question_id')->nullable();
             $table->json('answers')->nullable();

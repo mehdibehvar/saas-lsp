@@ -2,7 +2,6 @@
 
 namespace App\Modules\Support\Database\Seeders;
 
-use Illuminate\Support\Arr;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 use Illuminate\Database\Seeder;

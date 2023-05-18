@@ -44,7 +44,7 @@ class GenerateMetaDataCommand extends Command
         $core = Platform::firstOrCreate(['slug' => 'core', 'type' => self::MODULE], [
             'type' => self::MODULE,
             'name_en' => 'core',
-            'name_fa' => 'هسته',
+            'name_fa' => 'مدیریت',
             'namespace' => 'App\\Core',
             'icon_class' => '',
             'route_name' => '',
