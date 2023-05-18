@@ -11,7 +11,7 @@
                         <button class="search-btn sm si-search-r"></button>
                     </div>
                 </form>
-                <div class="col-xxl-3 col-lg-4 col-5 me-auto">
+                <div class="col-xxl-2 col-lg-4 col-5 me-auto">
                     <a href="http://lsp.mg/platform/theme/add" class="btn-success sm w-100 float-start">
                         بروزرسانی آیکن‌ها
                     </a>
