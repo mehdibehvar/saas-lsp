@@ -14849,13 +14849,13 @@ a.badge-message:hover {
   display: none;
 }
 
-.card-grid {
+.grid-icons {
   display: grid;
   --item-w: 140px;
   grid-template-columns: repeat(auto-fill, minmax(var(--item-w), 1fr));
   gap: calc(var(--item-w) * 0.1);
 }
-.card-grid > * {
+.grid-icons > * {
   position: relative;
   display: -webkit-flex;
   display: flex;
@@ -14872,20 +14872,20 @@ a.badge-message:hover {
   transition: 0.2s;
   overflow: hidden;
 }
-.card-grid > * > * {
+.grid-icons > * > * {
   transition: 0.2s;
 }
-.card-grid > * i {
+.grid-icons > * i {
   font-size: 34px;
 }
-.card-grid > * .unicode {
+.grid-icons > * .unicode {
   position: absolute;
   top: 20px;
   left: 20px;
   font-size: 12px;
   color: var(--secondary-30);
 }
-.card-grid > *:after {
+.grid-icons > *:after {
   position: absolute;
   content: "کپی کن";
   background: var(--primary-70);
@@ -14899,7 +14899,7 @@ a.badge-message:hover {
   border-radius: 0;
   z-index: 1;
 }
-.card-grid > *:before {
+.grid-icons > *:before {
   transition: 0.2s;
   border-radius: var(--base-radius);
   position: absolute;
@@ -14909,28 +14909,28 @@ a.badge-message:hover {
   opacity: 0;
   z-index: 2;
 }
-.card-grid > *:hover, .card-grid > *.active {
+.grid-icons > *:hover, .grid-icons > *.active {
   background: var(--primary-10);
   color: var(--primary-70);
 }
-.card-grid > *:hover .unicode, .card-grid > *.active .unicode {
+.grid-icons > *:hover .unicode, .grid-icons > *.active .unicode {
   color: var(--secondary);
 }
-.card-grid > *:hover:after {
+.grid-icons > *:hover:after {
   bottom: 0;
 }
-.card-grid > *:hover:before {
+.grid-icons > *:hover:before {
   opacity: 1;
 }
-.card-grid > *.text-success {
+.grid-icons > *.text-success {
   background: var(--success-10);
 }
-.card-grid > *.text-success:after {
+.grid-icons > *.text-success:after {
   background: var(--success);
   content: "کپی شد";
   bottom: 0;
 }
-.card-grid > *.text-success:before {
+.grid-icons > *.text-success:before {
   border-color: var(--success);
 }
 

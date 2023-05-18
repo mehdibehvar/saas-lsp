@@ -18,7 +18,7 @@
                 </div>
             </div>
             <div class="content">
-                <div class="card-grid padding">
+                <div class="grid-icons padding">
                     @for($i=0;$i<1000;$i++)
                         <div class="{{ rand(1,1000) % 2 == 0 ? 'active' : '' }}" data-jsc="copy" data-value="si-user">
                             <i class="si-user"></i>
