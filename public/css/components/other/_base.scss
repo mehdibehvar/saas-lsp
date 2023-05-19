@@ -338,3 +338,16 @@ $pink: #f65c8a;
         }
     }
 }
+tool-tip {
+    background-color: var(--secondary-85);
+    color: #fff;
+    border-radius: var(--base-radius);
+    line-height: 24px;
+    height: 24px;
+    white-space: nowrap;
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    pointer-events: none;
+    transform-origin: center;
+}
