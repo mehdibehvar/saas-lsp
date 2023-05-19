@@ -6,6 +6,10 @@ $(document).ready(function ($) {
         $(elm).text(toEnNumber($(elm).text()));
     });
 
+    $('[name=title],[name=slug],[class^=datepicker],[type=color]').each(function (index, elm) {
+        $(elm).attr('autocomplete', 'off');
+    });
+
     $('.fa-number').each(function (index, elm) {
         $(elm).text(toFaNumber($(elm).text()))
     });
@@ -642,8 +646,8 @@ class Tooltipper {
             }
         };
         this.clickTooltip = (e) => {
-            const el = e.target?.closest("[tooltip]");
-            if (!(el instanceof HTMLElement) || el?.getAttribute("tooltip") === null) {
+            const el = e.target?.closest("[data-tooltip],[title]");
+            if (!(el instanceof HTMLElement) || (el?.getAttribute("title") === null && el?.getAttribute("data-tooltip") === null)) {
                 return;
             }
             if (e instanceof KeyboardEvent) {
@@ -652,7 +656,7 @@ class Tooltipper {
                 }
             }
             if (!el.dataset.tooltipUid) {
-                el.dataset.tooltipUid = uuid();
+                el.dataset.tooltipUid = this.uuid();
             }
             const tooltip = document.body.querySelector(`tool-tip[uid="${el.dataset.tooltipUid}"]`);
             if (tooltip) {
@@ -661,22 +665,20 @@ class Tooltipper {
         };
         this.showTooltip = (e) => {
             const el = e.target;
-            if (!(el instanceof HTMLElement) || el.getAttribute("tooltip") === null || typeof TouchEvent !== "undefined" && e instanceof TouchEvent || e instanceof FocusEvent && this.deviceType !== 1) {
+            if (!(el instanceof HTMLElement) || (el.getAttribute("title") === null && el.getAttribute("data-tooltip") === null) || typeof TouchEvent !== "undefined" && e instanceof TouchEvent || e instanceof FocusEvent && this.deviceType !== 1) {
                 return;
             }
-            let text = el.getAttribute("tooltip");
-            if (!text.length) {
-                text = el.getAttribute("aria-label");
+            if (el.getAttribute('title')) {
+                el.setAttribute('data-tooltip', el.getAttribute('title'))
+                el.removeAttribute('title');
             }
-            if (!text.length) {
-                text = el.getAttribute("title");
-            }
-            if (!text.length) {
+            let text = this.getTitle(el);
+            if (!text || !text.length) {
                 console.warn(`Tooltip could not be created -- missing aria-label, tooltip, or title attribute.`);
                 return;
             }
             if (!el.dataset.tooltipUid) {
-                el.dataset.tooltipUid = uuid();
+                el.dataset.tooltipUid = this.uuid();
             }
             let tooltip = document.body.querySelector(`tool-tip`) || document.createElement("tool-tip");
             tooltip.setAttribute("uid", el.dataset.tooltipUid);
@@ -697,13 +699,28 @@ class Tooltipper {
         };
         this.hideTooltip = (e) => {
             const el = e.target;
-            if (!(el instanceof HTMLElement) || el?.getAttribute("tooltip") === null || !el?.dataset?.tooltipUid) {
+
+            if (!(el instanceof HTMLElement) || (el?.getAttribute("title") === null && el?.getAttribute("data-tooltip") === null) || !el?.dataset?.tooltipUid) {
                 return;
             }
             const tooltip = document.body.querySelector(`tool-tip[uid="${el.dataset.tooltipUid}"]`);
             if (tooltip && tooltip.isConnected) {
                 tooltip.remove();
             }
+        };
+        this.getTitle = (el) => {
+            let text = el.getAttribute("title");
+            if (!text || !text.length) {
+                text = el.getAttribute("aria-label");
+            }
+            if (!text || !text.length) {
+                text = el.getAttribute("data-tooltip");
+            }
+
+            return text;
+        };
+        this.uuid = () => {
+            return (Math.random() + 1).toString(36).substring(5);
         };
         this.trackedElements = {};
         this.deviceType = 1;
@@ -713,8 +730,8 @@ class Tooltipper {
         document.addEventListener("blur", this.hideTooltip, {capture: true, passive: true});
         document.addEventListener("click", this.clickTooltip, {capture: true, passive: true});
         document.addEventListener("keypress", this.clickTooltip, {capture: true, passive: true});
-        document.addEventListener("touchstart", () => {this.deviceType = 2;}, {capture: true, passive: true});
-        document.addEventListener("mousemove", () => {this.deviceType = 1;}, {capture: true, passive: true});
+        document.addEventListener("touchstart", () => {this.deviceType = 2}, {capture: true, passive: true});
+        document.addEventListener("mousemove", () => {this.deviceType = 1}, {capture: true, passive: true});
         window.addEventListener("scroll", this.clearTooltips, {capture: true, passive: true});
         window.addEventListener("resize", this.clearTooltips, {capture: true, passive: true});
         this.tick();
@@ -730,13 +747,7 @@ class Tooltipper {
                     tooltip.remove();
                 }
             } else if (tooltip != null) {
-                let text = el.getAttribute("tooltip") || "";
-                if (!text.length) {
-                    text = el.getAttribute("aria-label") || "";
-                }
-                if (!text.length) {
-                    text = el.getAttribute("title") || "";
-                }
+                let text = this.getTitle(el);
                 if (text !== tooltip.innerHTML) {
                     tooltip.innerHTML = text;
                     this.placeTooltip(el, tooltip);
@@ -765,10 +776,6 @@ class Tooltipper {
         tooltip.style.top = `${tooltipTop}px`;
         tooltip.style.left = `${tooltipLeft}px`;
     }
-}
-
-function uuid() {
-    return ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, (c) => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
 }
 
 const tooltipper = new Tooltipper();

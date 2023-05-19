@@ -22,9 +22,9 @@
             <div class="d-flex align-items-center">
                 <span class="row-icon btn-circle sm si-plus-circle op-0"></span>
                 <span class="row-icon btn-circle sm si-plus-circle op-0"></span>
-                <a class="row-icon btn-circle sm si-edit-3" tooltip="ویرایش" href="{{ route('hlms.section.edit', $section->id) }}"></a>
-                <span class="row-icon btn-circle sm si-info" tooltip="توضیحات" data-jsc="footer.info"></span>
-                <a href="" tooltip="حذف محتوا" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
+                <a class="row-icon btn-circle sm si-edit-3" data-tooltip="ویرایش" href="{{ route('hlms.section.edit', $section->id) }}"></a>
+                <span class="row-icon btn-circle sm si-info" data-tooltip="توضیحات" data-jsc="footer.info"></span>
+                <a href="" data-tooltip="حذف محتوا" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
                    data-modal='{"action":"{{ route('hlms.section.delete', $section->id) }}","header":"حذف محتوا","message":"آیا قصد دارید این محتوا را حذف کنید؟","btn":"حذف"}'></a>
             </div>
         </div>
