@@ -34,3 +34,39 @@
     font-size: inherit;
     font-weight: inherit;
 }
+.p-dialog-mask .p-dialog {
+    min-width: 400px;
+}
+.p-dialog .p-dialog-header {
+    color: var(--secondary) !important;
+    padding: 2rem 2.5rem 1.5rem !important;
+}
+.p-button .p-button-icon-left,.p-button .p-button-icon-right {
+    display: none;
+}
+.d{
+}
+.p-button {
+    padding: 4px 34px !important;
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+    border-radius: var(--btn-radius) !important;
+    font-size: var(--btn-font-size-sm) !important;
+    line-height: var(--btn-line-height-sm) !important;
+    font-weight: var(--btn-font-weight-sm) !important;
+    border: solid 1px var(--primary) !important;
+}
+.p-button:focus {
+    color: white !important;
+}
+.p-button.p-button-text {
+    background-color: transparent !important;
+    color: var(--primary) !important;
+}
+
+.p-button.p-button-text:focus {
+    color: var(--primary) !important;
+}
+.p-dialog .p-dialog-footer {
+    padding: 1rem 1.5rem 2rem 1.5rem !important;
+}
