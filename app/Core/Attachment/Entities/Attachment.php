@@ -31,6 +31,8 @@ class Attachment extends Model
 {
     use SoftDeletes, HasFactory;
 
+    protected $table = 'core_attachments';
+
     protected $guarded = ['id'];
 
     protected $casts = [
