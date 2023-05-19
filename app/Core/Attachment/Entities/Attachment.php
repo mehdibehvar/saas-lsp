@@ -44,7 +44,7 @@ class Attachment extends Model
         return AttachmentFactory::new();
     }
 
-    public static function createOrUpdate(?array $data, $title = '', ?self $attachment = null)
+    public static function createOrUpdate(?array $data, $title = null, ?self $attachment = null)
     {
         if (!$data) {
             return;
@@ -88,7 +88,7 @@ class Attachment extends Model
 
     public function getEntityFaNameAttribute()
     {
-        if (! $this->entities->first()) {
+        if (!$this->entities->first()) {
             return;
         }
 
