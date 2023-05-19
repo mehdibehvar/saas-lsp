@@ -30,7 +30,7 @@ return new class extends Migration {
             $table->unsignedBigInteger('pay_amount')->nullable();
 
             $table->unsignedBigInteger('cart_id')->nullable();
-            $table->foreign('cart_id')->on('carts')->references('id')->cascadeOnDelete();
+            $table->foreign('cart_id')->on('salesflow_carts')->references('id')->cascadeOnDelete();
 
             $table->unsignedTinyInteger('access_percent')->nullable();
             $table->unsignedTinyInteger('progress_percent')->nullable();

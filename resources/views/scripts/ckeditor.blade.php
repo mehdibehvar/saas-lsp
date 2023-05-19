@@ -1,4 +1,4 @@
-<script src="{{ asset('js/plugins/ckeditor/ckeditor.js?v=3') }}"></script>
+<script src="{{ asset('js/plugins/ckeditor/ckeditor.js?v=4') }}"></script>
 <style>
     .ck-editor__editable {
         min-height: 350px;

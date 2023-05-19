@@ -34,6 +34,8 @@ class Cart extends Model
 {
     use HasFactory, SoftDeletes;
 
+    protected $table = 'salesflow_carts';
+
     protected $guarded = ['id'];
 
     protected $casts = [

@@ -89,7 +89,7 @@
                                                        group="items">
                                                 <template #item="{element:item,index:itemIndex}">
                                                     <tr>
-                                                        <td class="hover-action">
+                                                        <td class="hover-action ps-0">
                                                             <i class="handle icon si-arrows-move-2-r text-secondary-70"></i>
                                                             <input @change="toggle(item)"
                                                                    v-model="item.is_published"
@@ -111,7 +111,11 @@
                                                                 <i class="icon sm si-clock ms-sm-4 text-primary"
                                                                    :class="['custom-input'+item.id]"></i>
                                                             </template>
-                                                            <i class="icon sm si-play me-4 ms-2 text-secondary-70"></i>
+                                                            <i class="icon sm si-play-circle me-4 ms-2 text-secondary-70" v-if="item.type == 2"></i>
+                                                            <i class="icon sm si-mic me-4 ms-2 text-secondary-70" v-else-if="item.type == 3"></i>
+                                                            <i class="icon sm si-note-text me-4 ms-2 text-secondary-70" v-else-if="item.type == 4"></i>
+                                                            <i class="icon sm si-question me-4 ms-2 text-secondary-70" v-else-if="item.type == 5"></i>
+                                                            <i class="icon sm si-elements-2 me-4 ms-2 text-secondary-70" v-else-if="item.type == 7"></i>
                                                             <span class="fw-600">{{ item.title }}</span>
                                                             <a @click="openQuestionItem(item)"
                                                                class="btn sm ms-3 ha-show me-auto">
@@ -119,7 +123,7 @@
                                                                 <span class="d-none d-lg-inline-flex">سوالات</span>
                                                             </a>
                                                             <a @click="showModalAttachment(item)"
-                                                               class="btn sm ms-3 ha-show me-auto">
+                                                               class="btn sm ms-3 ha-show">
                                                                 <i class="si-export-r"></i>
                                                                 <span class="d-none d-lg-inline-flex">آپلود</span>
                                                             </a>
@@ -149,8 +153,7 @@
                                             {{ item.attachments_count.ANSWER }} <i class="si-book-open"></i>
                                         </span>
                                                             </template>
-                                                            <a target="_blank" :href="item.id"><i
-                                                                class="si-external-link-r"></i></a>
+                                                            <a :href="item.id" target="_blank" class="ha-show btn-circle xs si-external-link-r"></a>
                                                         </td>
                                                     </tr>
                                                 </template>

@@ -31,6 +31,8 @@ class ActionLog extends Model
 {
     use EntityHasMetadataTrait;
 
+    protected $table = 'core_action_logs';
+
     protected $guarded = ['id'];
 
     protected $casts = [

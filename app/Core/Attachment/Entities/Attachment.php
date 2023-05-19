@@ -31,6 +31,8 @@ class Attachment extends Model
 {
     use SoftDeletes, HasFactory;
 
+    protected $table = 'core_attachments';
+
     protected $guarded = ['id'];
 
     protected $casts = [
@@ -42,7 +44,7 @@ class Attachment extends Model
         return AttachmentFactory::new();
     }
 
-    public static function createOrUpdate(?array $data, $title = '', ?self $attachment = null)
+    public static function createOrUpdate(?array $data, $title = null, ?self $attachment = null)
     {
         if (!$data) {
             return;
@@ -84,13 +86,13 @@ class Attachment extends Model
         return $this->hasMany(HasAttachment::class, 'attachment_id');
     }
 
-    public function getEntityNameAttribute()
+    public function getEntityFaNameAttribute()
     {
-        if (! $this->entities->first()) {
+        if (!$this->entities->first()) {
             return;
         }
 
-        return EntityMap::getKeyByNamespace($this->entities->first()->entity_type);
+        return EntityMap::toPersian($this->entities->first()->entity_type, 'namespace');
     }
 
     public function isMainVideo(): bool
