@@ -35,9 +35,6 @@ class ProductionSeeder extends Seeder
 
         $this->call([
             PositionSeeder::class,
-            SettingSeeder::class,
-            PlatformDatabaseSeeder::class,
-            EventsTableSeeder::class,
         ]);
 
         $god = User::firstOrCreate(['mobile' => '09129619077', 'email' => 'god@loghman.solutions',], [
@@ -69,5 +66,11 @@ class ProductionSeeder extends Seeder
         ]);
 
         UserPositionUpdated::dispatch($god->id, Position::find($position->id)->roles);
+
+        $this->call([
+            SettingSeeder::class,
+            PlatformDatabaseSeeder::class,
+            EventsTableSeeder::class,
+        ]);
     }
 }
