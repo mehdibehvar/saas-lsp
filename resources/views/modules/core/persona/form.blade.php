@@ -27,14 +27,14 @@
                     <div class="col-12">
                         <div class="row mt-2 mb-3 align-items-center">
                             <div class="col-lg-6 col-12">
-                                <div class="input">
-                                    <input type="text" name="name" value="{{ $persona->name ?? '' }}">
+                                <div class="input-group">
                                     <label>عنوان پرسونا</label>
+                                    <input type="text" name="name" value="{{ $persona->name ?? '' }}">
                                 </div>
                             </div>
                             <div class="col-lg-6 col-12">
                                 <div class="input-group">
-                                    <label>{!! isset($persona->image) ? '<img style="height:60%" src="'.Storage::url($persona->image).'" alt="'.$persona->name.'" />' : 'تصویر' !!}</label>
+                                    <label style="min-width: auto">{!! isset($persona->image) ? '<img style="height:60%" src="'.Storage::url($persona->image).'" alt="'.$persona->name.'" />' : 'تصویر' !!}</label>
                                     <label class="btn primary full position-relative" for="file-image">
                                         <i class="si-user-circle"></i>انتخاب تصویر پروفایل <span
                                             class="d-none d-sm-inline-flex"> پرسونا</span>

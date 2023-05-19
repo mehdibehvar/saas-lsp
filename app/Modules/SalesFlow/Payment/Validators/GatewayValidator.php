@@ -12,7 +12,7 @@ class GatewayValidator extends EntityValidator
         $gateway = request()->route('gateway');
 
         return [
-            'name_en' => ['required', 'string', 'max:128', Rule::unique('payment_gateways', 'name_en')->ignore($gateway->id ?? null)],
+            'name_en' => ['required', 'string', 'max:128', Rule::unique('salesflow_payment_gateways', 'name_en')->ignore($gateway->id ?? null)],
             'name_fa' => 'required|string|max:256',
             'driver' => 'required|in:'. implode(',',array_keys(config('payment.persian_map'))),
             'is_active' => 'nullable|in:on',

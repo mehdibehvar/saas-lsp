@@ -42,6 +42,8 @@ class Coupon extends Model
 {
     use HasFactory, HasAttachment, SoftDeletes;
 
+    protected $table = 'salesflow_coupons';
+
     protected $guarded = ['id'];
 
     protected $casts = [
