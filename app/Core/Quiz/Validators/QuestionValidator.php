@@ -8,13 +8,13 @@ use App\Core\Quiz\Enums\QuestionType;
 
 class QuestionValidator extends EntityValidator
 {
-    // TODO: trans attr
     public function rules(): array
     {
         return [
             'type' => 'required|in:' . implode(',', array_column(QuestionType::cases(), 'value')),
             'question' => 'required|string',
             'payload' => 'nullable|array',
+            'payload.max_range' => 'nullable|numeric|min:3|max:10',
             'max_point' => 'required|numeric|min:0|max:10',
             'group' => 'nullable|string|max:128',
             'media' => 'nullable|string|max:256',
@@ -32,5 +32,36 @@ class QuestionValidator extends EntityValidator
             'group' => 'گروه',
             'difficulty_level' => 'سطح سوال',
         ];
+    }
+
+    public function hasCustomError(): bool
+    {
+        if ($this->get('type') != QuestionType::MultiChoice->value) {
+            return false;
+        }
+
+        $options = $this->get('payload')['options'] ?? null;
+        $isOptionTextFilled = false;
+        $isCorrectOptionSelected = false;
+        foreach ($options as $option) {
+            $textFilled = isset($option['text']) && $option['text'];
+            $isOptionTextFilled = $isOptionTextFilled || $textFilled;
+            if (! $textFilled) {
+                continue;
+            }
+            $isCorrectOptionSelected = $isCorrectOptionSelected || isset($option['is_correct']) && $option['is_correct'] != 0;
+        }
+        if (! $isOptionTextFilled) {
+            $this->setError('گزینه های سوال را وارد کنید.');
+
+            return true;
+        }
+        if (! $isCorrectOptionSelected) {
+            $this->setError('هیچ گزینه صحیحی را انتخاب نکرده اید!');
+
+            return true;
+        }
+
+        return false;
     }
 }

@@ -30,16 +30,26 @@ enum AttachmentType: int
         ];
     }
 
+    public static function valueToEnglish(int $value): string
+    {
+        return match ($value) {
+            self::MAIN_VIDEO->value => 'main_video',
+            self::VOICE->value => 'voice',
+            self::ATTACHMENT->value => 'attachment',
+            self::ANSWER->value => 'answer',
+        };
+    }
+
     public static function caseWithPersianName(): array
     {
         return [
             'ویدیو اصلی' => self::MAIN_VIDEO,
             'فایل صوتی' => self::VOICE,
             'پیوست' => self::ATTACHMENT,
-            'پاسخ تمرین' => self::ANSWER,
         ];
     }
-    public function is(AttachmentType $type):bool
+
+    public function is(AttachmentType $type): bool
     {
         return $this === $type;
     }

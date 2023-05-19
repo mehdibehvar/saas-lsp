@@ -23,7 +23,7 @@ return new class extends Migration {
             $table->json('meta')->nullable();
 
             $table->unsignedBigInteger('created_by');
-            $table->foreign('created_by')->on('users')->references('id')->onDelete('cascade');
+            $table->foreign('created_by')->on('users')->references('id')->cascadeOnDelete();
 
             $table->softDeletes();
             $table->timestamps();

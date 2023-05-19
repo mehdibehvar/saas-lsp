@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Core\Attachment\Enums\AttachmentType;
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\DateTime;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Enums\CareerPathAttachmentType;
@@ -11,10 +13,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 
 class CareerPath extends Model
 {
-    use SoftDeletes;
+    use SoftDeletes, HasAttachment;
 
     public $table = 'lms_career_paths';
 
@@ -26,67 +29,63 @@ class CareerPath extends Model
     protected $guarded = [];
 
     /*Functions*/
-    public function addAttachment(array $data, string $type)
+    public function addTextNote(int $userId, string $content): self
     {
         $notes = $this->notes ?? [];
 
-        if (CareerPathAttachmentType::Voice->value == $type) {
-            $notes[] = [
-                'id' => count($notes) + 1,
-                'user_id' => $data['user_id'],
-                'full_name' => User::find($data['user_id'])->real_name,
-                'created_at' => Carbon::now()->format('Y-m-d H:i:s'),
-                'persian_created_at' => DateTime::toJalaliWithPersianNumber(Carbon::now()->format('Y-m-d H:i:s')),
-                'type' => CareerPathAttachmentType::Voice->value,
-                'content' => $data['url'],
-                'size' => $data['size']
-            ];
-        } elseif (CareerPathAttachmentType::Text->value == $type) {
-            $notes[] = [
-                'id' => count($notes) + 1,
-                'user_id' => $data['user_id'],
-                'full_name' => User::find($data['user_id'])->real_name,
-                'created_at' => Carbon::now()->format('Y-m-d H:i:s'),
-                'persian_created_at' => DateTime::toJalaliWithPersianNumber(Carbon::now()->format('Y-m-d H:i:s')),
-                'type' => CareerPathAttachmentType::Text->value,
-                'content' => $data['content'],
-                'size' => strlen($data['content']),
-            ];
-        }
+        $notes[] = [
+            'id' => count($notes) + 1,
+            'user_id' => $userId,
+            'full_name' => User::find($userId)->real_name,
+            'created_at' => Carbon::now()->format('Y-m-d H:i:s'),
+            'persian_created_at' => DateTime::toJalaliWithPersianNumber(Carbon::now()->format('Y-m-d H:i:s')),
+            'type' => CareerPathAttachmentType::Text->value,
+            'content' => $content,
+            'size' => strlen($content),
+        ];
+
 
         $this->attributes['notes'] = json_encode($notes);
 
         $this->save();
+
         return $this;
     }
 
-
-    public function updateAttachment(int $id, $data, string $type)
+    public function updateTextNote(int $id, int $userId, string $content): void
     {
         $notes = $this->notes ?? [];
 
         foreach ($notes as $key => $note) {
             if ($note['id'] == $id) {
-                if ($note['type'] != $type) {
-                    throw new \InvalidArgumentException('نوع پیوست نمیتواند متفاوت باشد');
-                }
-                $notes[$key]['content'] = $data['content'];
-                if (CareerPathAttachmentType::Voice->value == $type) {
-                    $notes[$key]['size'] = $data['size'];
-                    $notes[$key]['type'] = CareerPathAttachmentType::Voice->value;
-                    $notes[$key]['user_id'] = $data['user_id'];
-                    $notes[$key]['full_name'] = User::find($data['user_id'])->real_name;
-                } else {
-                    $notes[$key]['size'] = strlen($data['content']);
-                    $notes[$key]['type'] = CareerPathAttachmentType::Text->value;
-                    $notes[$key]['user_id'] = $data['user_id'];
-                    $notes[$key]['full_name'] = User::find($data['user_id'])->real_name;
-                }
+                $notes[$key]['content'] = $content;
+
+                $notes[$key]['size'] = strlen($content);
+                $notes[$key]['type'] = CareerPathAttachmentType::Text->value;
+                $notes[$key]['user_id'] = $userId;
+                $notes[$key]['full_name'] = User::find($userId)->real_name;
 
                 $this->notes = array_values($notes);
                 $this->save();
             }
         }
+    }
+
+    public function getNotesAndAttachments(): array
+    {
+        $attachments = array_merge($this->attachments()->get()->toArray() ?? [], $this->notes ?? []);
+        foreach ($attachments as $key => $attachment) {
+            if (is_int($attachment['type'])) {
+                $attachments[$key]['type'] = AttachmentType::valueToEnglish($attachment['type']);
+                $attachments[$key]['user_id'] = $attachments[$key]['created_by'];
+                $attachments[$key]['content'] = Storage::url($attachments[$key]['url']);
+                $attachments[$key]['full_name'] = User::find($attachments[$key]['user_id'])->display_name;
+                $attachments[$key]['persian_created_at'] = DateTime::toJalaliWithPersianNumber($attachments[$key]['created_at']);
+                unset($attachments[$key]['created_by'], $attachments[$key]['pivot'], $attachments[$key]['url'], $attachments[$key]['stream_service'], $attachments[$key]['stream_id']);
+            }
+        }
+
+        return $attachments;
     }
 
     /*Relations*/

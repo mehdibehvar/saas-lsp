@@ -28,36 +28,16 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
  */
 class Platform extends Model
 {
-    use EntityHasMetadataTrait;
-
     protected $table = 'core_platform';
 
     protected $perPage = 20;
 
-    protected $fillable = [
-        'slug',
-        'type',
-        'name_en',
-        'name_fa',
-        'icon_class',
-        'route_name',
-        'description',
-        'namespace',
-        'is_active',
-        'parent_id',
-        'order'
-    ];
     protected $guarded = [];
 
     protected $casts = [
         'type' => PlatformType::class,
         'alternative_names' => 'array'
     ];
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Platform', 'ماژول');
-    }
 
     public function parent()
     {

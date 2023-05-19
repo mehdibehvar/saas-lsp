@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Platform\Entities\Setting;
@@ -100,7 +102,7 @@ class CareerPathController extends Controller
                 'name_en' => $saveCareerPathValidator->get('name_en'),
                 'slug' => $saveCareerPathValidator->get('slug'),
                 'days_to_complete' => $saveCareerPathValidator->get('days_to_complete'),
-                'created_by' =>  $request->user()->id,
+                'created_by' => $request->user()->id,
             ]);
         } catch (\Exception $exception) {
             return JsonResponse::badRequest($exception->getMessage());
@@ -134,7 +136,10 @@ class CareerPathController extends Controller
             ->orWhere('id', $id)
             ->first();
 
-        return JsonResponse::success('', ($careerPath?->toArray() ?? []));
+        $careerPathAsArray = $careerPath?->toArray();
+        $careerPathAsArray['notes'] = $careerPath->getNotesAndAttachments();
+
+        return JsonResponse::success('', $careerPathAsArray);
     }
 
     /**
@@ -350,39 +355,43 @@ class CareerPathController extends Controller
         }
 
         try {
+            if (is_null($addAttachmentValidator->get('attachment_id')) and $addAttachmentValidator->get('type') == CareerPathAttachmentType::Voice->value) {
+                $fileData = json_decode($addAttachmentValidator->get('content'), true);
+                $fileData['user_id'] = $addAttachmentValidator->get('user_id') ?? $request->user()->id;
+                $attachment = Attachment::createOrUpdate($fileData);
+                $careerPath->attachments()->save($attachment);
 
-            $attachmentData = null;
-            if ($addAttachmentValidator->get('type') == CareerPathAttachmentType::Voice->value) {
-                $attachmentData = upload_file($request->file('content'), $addAttachmentValidator->get('user_id'));
-
-                if (!$attachmentData['data']['success']) {
-                    return JsonResponse::badRequest('پیوست اضافه نشد لطفا دوباره امتحان کنید');
-                }
-
-                $attachmentData = $attachmentData['data']['data'];
-            } else {
-                $attachmentData = [
-                    'content' => $addAttachmentValidator->get('content'),
-                    'user_id' => $addAttachmentValidator->get('user_id'),
-                ];
+                return JsonResponse::success('پیوست اضافه شد', $careerPath->getNotesAndAttachments());
             }
 
-            if (!is_null($addAttachmentValidator->get('attachment_id'))) {
-                $careerPath->updateAttachment($addAttachmentValidator->get('attachment_id'), $attachmentData, $addAttachmentValidator->get('type'));
+            if (!is_null($addAttachmentValidator->get('attachment_id')) and $addAttachmentValidator->get('type') == CareerPathAttachmentType::Voice->value) {
+                $attachment = Attachment::find($addAttachmentValidator->get('attachment_id'));
+                $fileData = json_decode($addAttachmentValidator->get('content'), true);
+                $fileData['user_id'] = $addAttachmentValidator->get('user_id') ?? $request->user()->id;
+                Attachment::createOrUpdate($fileData, $addAttachmentValidator->get('title') ?? '', $attachment);
 
-                return JsonResponse::success('پیوست بروزرسانی شد');
+                return JsonResponse::success('پیوست بروزرسانی شد', $careerPath->getNotesAndAttachments());
+            }
 
-            } else {
-                $attachmentItem = $careerPath->addAttachment($attachmentData, $addAttachmentValidator->get('type'));
+            if (is_null($addAttachmentValidator->get('attachment_id')) and $addAttachmentValidator->get('type') == CareerPathAttachmentType::Text->value) {
+                $careerPath->addTextNote($addAttachmentValidator->get('user_id') ?? $request->user()->id, $addAttachmentValidator->get('content'));
+
+                return JsonResponse::success('پیوست اضافه شد', [
+                    'notes' => $careerPath->getNotesAndAttachments(),
+                ]);
+            }
+
+            if (!is_null($addAttachmentValidator->get('attachment_id')) and $addAttachmentValidator->get('type') == CareerPathAttachmentType::Text->value) {
+                $careerPath->updateTextNote($addAttachmentValidator->get('attachment_id'), $addAttachmentValidator->get('user_id'), $addAttachmentValidator->get('content'));
+
+                return JsonResponse::success('پیوست بروزرسانی شد', [
+                    'notes' => $careerPath->getNotesAndAttachments(),
+                ]);
             }
 
         } catch (\Exception $exception) {
             return JsonResponse::badRequest($exception->getMessage());
         }
-
-        return JsonResponse::success('پیوست اضافه شد', [
-            'notes' => $attachmentItem->notes,
-        ]);
     }
 
     /**
@@ -417,14 +426,29 @@ class CareerPathController extends Controller
      */
     public function removeAttachment(Request $request, CareerPath $careerPath, $id)
     {
-        $notes = $careerPath->notes ?? [];
+        if (!$request->has('type') and !in_array($request->get('type'), ['text', 'voice'])) {
+            return JsonResponse::badRequest('مقدار type اجباری است');
+        }
 
-        foreach ($notes as $key => $note) {
-            if ($note['id'] == $id) {
-                unset($notes[$key]);
+        $attachments = $careerPath->getNotesAndAttachments();
 
-                $careerPath->notes = array_values($notes);
-                $careerPath->save();
+        foreach ($attachments as $key => $attachment) {
+            if ($attachment['id'] == $id and $attachment['type'] == $request->get('type')) {
+
+                if (in_array($attachment['type'], ['attachment', 'voice'])) {
+                    $careerPath->attachments()->delete($attachment['id']);
+                } else {
+
+                    $notes = $careerPath->notes ?? [];
+                    foreach ($notes as $k => $note) {
+                        if ($notes[$k]['id'] == $id) {
+                            unset($notes[$k]);
+
+                            $careerPath->notes = array_values($notes);
+                            $careerPath->save();
+                        }
+                    }
+                }
 
                 return JsonResponse::success('پیوست حذف شد');
             }

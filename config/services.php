@@ -54,7 +54,7 @@ return [
     ],
 
     'uploader' => [
-        'url' => 'https://s.madamcakes.com',
-//        'url' => 'https://storage.7learn.com',
+//        'url' => 'https://s.madamcakes.com',
+        'url' => 'https://storage.7learn.com',
     ],
 ];

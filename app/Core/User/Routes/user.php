@@ -4,11 +4,16 @@ use App\Core\User\Http\Controllers\AuthenticationController;
 use App\Core\User\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('core/user')->group(function () {
-    Route::get('list', [UserController::class, 'list'])->name('core.user.list');
-    Route::post('create', [UserController::class, 'create'])->name('core.user.create');
-    Route::get('login-as={user:id}', [UserController::class, 'loginAsAnotherUser'])->name('core.user.login-as');
-    Route::get('login-as-yourself', [UserController::class, 'loginAsYourself'])->name('core.user.login-as-yourself');
+Route::prefix('me')->name('me.')->group(function () {
+    Route::get('profile', [UserController::class, 'me'])->name('profile');
+});
+
+Route::prefix('core/user')->name('core.user.')->group(function () {
+    Route::get('list', [UserController::class, 'list'])->name('list');
+    Route::post('create', [UserController::class, 'create'])->name('create');
+    Route::get('login-as={user:id}', [UserController::class, 'loginAsAnotherUser'])->name('login-as');
+    Route::get('login-as-yourself', [UserController::class, 'loginAsYourself'])->name('login-as-yourself');
+    Route::put('update-password', [UserController::class, 'updatePassword'])->name('update-password');
 });
 
 Route::get('login', [AuthenticationController::class, 'loginForm'])->name('auth.login.form')->middleware('guest');

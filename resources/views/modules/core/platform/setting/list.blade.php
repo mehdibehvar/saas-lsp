@@ -94,7 +94,7 @@
                                     </div>
                                 @elseif($setting->type->isFile())
                                     <div class="col-sm-4">
-                                        <label class="btn sm w-100" for="{{ $setting->key }}">
+                                        <label class="btn sm w-100 position-relative" for="{{ $setting->key }}">
                                             <i class="{{ $setting->payload?->icon }}"></i>
                                             <span>{{ $setting->title }}</span>
                                             <input type="file" name="{{ $setting->key }}" id="{{ $setting->key }}"
@@ -130,7 +130,6 @@
                             <button type="submit" class="btn-primary px-5">ذخیره و ارسال</button>
                         </div>
                     </div>
-                    <div class="ajax-response mt-4"></div>
                 </form>
             </div>
         </section>
@@ -139,6 +138,5 @@
 
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::select2')
 @endsection
 

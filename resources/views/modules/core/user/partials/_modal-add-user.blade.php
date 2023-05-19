@@ -1,4 +1,4 @@
-<form class="modal sm" method="POST" action="{{ route('core.user.create') }}">
+<form class="modal sm" id="modal-create-user" data-jsc="ajax-form"  data-after-success="refresh" method="POST" action="{{ route('core.user.create') }}">
     @csrf
     <div class="card">
         <div class="header">
@@ -20,15 +20,15 @@
                 <label>ایمیل کاربر</label>
             </div>
             <label class="mt-3">
-                <input type="checkbox" name="got_acceptance_to_create_user's_account" value="">
+                <input type="checkbox" name="got_acceptance_to_create_user">
                 با ایشان برای ساخت اکانت کاربری هماهنگ کردم
             </label>
             <label>
-                <input type="checkbox" name="mobile_verified" value="">
+                <input type="checkbox" name="mobile_verified">
                 شماره موبایل تایید شده هست
             </label>
             <label class="mb-2">
-                <input type="checkbox" name="send_login_info" value="">
+                <input type="checkbox" name="send_login_info">
                 نام کاربری و رمز برایشان پیامک شود؟
             </label>
         </div>

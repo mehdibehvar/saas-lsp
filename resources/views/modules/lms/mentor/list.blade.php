@@ -3,13 +3,23 @@
 @section('content')
     <div class="dash-content">
         <section>
-            <div class="header row">
-                @include('Component::search-box', ['parent_class' => 'col-lg-3 col-sm-5 col-10','input_class' => ''])
-                <div class="col-2 ltr me-auto">
-                    <a href="" data-jsc="modal#modal-add-mentor" class="btn-circle sm si-plus-square"></a>
-                </div>
+            <div class="header p-0 card-info sticky-header">
+                <a href="{{ route('lms.teacher.list') }}" class="item">
+                    <i class="icon si-user-square"></i>
+                    <div class="text">
+                        <span class="title">مدرسین</span>
+                    </div>
+                </a>
+                <a href="{{ route('lms.mentor.list') }}" class="item active">
+                    <i class="icon si-user-circle"></i>
+                    <div class="text">
+                        <span class="title">منتورها</span>
+                    </div>
+                </a>
+                <a href="" data-jsc="modal#modal-add-mentor" class="btn-circle sm si-plus-square me-auto"></a>
+                @include('Component::search-box', ['parent_class' => 'item py-0','input_class' => 'start'])
             </div>
-            <div class="content">
+            <div class="content tab-content active">
                 @foreach($mentors as $mentor)
                     @relativeInclude('partials._mentor-item')
                 @endforeach

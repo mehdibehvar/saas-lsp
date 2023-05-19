@@ -23,7 +23,6 @@
 
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::select2')
     <style>
         button[disabled=disabled] {
             opacity: 0.6;

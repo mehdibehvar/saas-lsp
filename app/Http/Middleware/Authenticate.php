@@ -15,6 +15,8 @@ class Authenticate extends Middleware
     protected function redirectTo($request)
     {
         if (!$request->expectsJson()) {
+            setcookie('token', '', time() - 3600);
+
             return route('auth.login.form');
         }
     }

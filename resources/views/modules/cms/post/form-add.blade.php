@@ -83,7 +83,8 @@
                                     <div class="card-checked">
                                         <div class="header">
                                             <img class="avatar lg"
-                                                 src="{{ url($persona->image ?? '') }}" alt="">
+                                                 src="{{ \Illuminate\Support\Facades\Storage::url($persona->image ?? '') }}"
+                                                 alt="">
                                             <span class="title">{{ $persona->name }}</span>
                                         </div>
                                         <p class="text">{{ $persona->description }}</p>
@@ -114,8 +115,7 @@
                                 </div>
                             </div>
                             <div class="col-12 mb-3">
-                                <div class="editor" name="note" placeholder="نکات مهم برای نویسنده مقاله"></div>
-                                <textarea name="note" id="" cols="30" rows="5">{{ old('note') ?? '' }}</textarea>
+                                <textarea class="mini-editor" name="note" placeholder="نکات مهم برای نویسنده مقاله">{{ old('note') ?? '' }}</textarea>
                             </div>
                             <div class="col-12 text-center">
                                 <button type="submit" class="btn-primary px-5">ایجاد مقاله
@@ -130,6 +130,7 @@
     </div>
 @endsection
 @section('footer')
+    @include('Script::ckeditor-mini')
     @include('Script::magic-suggest')
     @include('Script::date-picker')
     <script>

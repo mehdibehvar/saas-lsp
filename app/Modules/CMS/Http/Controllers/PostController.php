@@ -111,10 +111,8 @@ class PostController extends Controller
 
     public function create(Request $request)
     {
-
         $storePostValidator = CreatePostValidator::validateOrFail($request->all());
         $createPostDTO = CreatePostDTO::fromRequest($storePostValidator->all());
-
 
         $post = Post::create($createPostDTO->getCreationData());
 
@@ -145,7 +143,6 @@ class PostController extends Controller
         $updatePostValidators = UpdatePostValidator::validateOrFail($request->all());
         $updatePostDTO = UpdatePostDTO::fromRequest($updatePostValidators->all());
 
-
         // TODO featured image
         $post->update($updatePostDTO->getUpdateData());
 
@@ -157,7 +154,6 @@ class PostController extends Controller
         return WebResponse::redirectWithParameter('cms.post.edit', $post->id);
     }
 
-
     public function partialUpdate(Request $request, Post $post)
     {
         PartialUpdatePostValidator::validateOrFail($request->all());
@@ -166,6 +162,7 @@ class PostController extends Controller
             $attachmentThumbnail = Attachment::createOrUpdate($thumbnail, $post->title);
             $thumbnailFullUrl = Storage::url($attachmentThumbnail->url);
             $returnHtml = ['html' => "<img class='mt-3 radius-3' width='250' src='$thumbnailFullUrl'>"];
+            $post->attachments()->sync($attachmentThumbnail);
         }
         $post->update(
             array_merge(
@@ -182,7 +179,6 @@ class PostController extends Controller
         // TODO featured image
         return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED, $returnHtml ?? []);
     }
-
 
     public function delete(Post $post)
     {

@@ -1,0 +1,27 @@
+:root{
+    --ck-spacing-standard: 34px !important;
+    --ck-spacing-large: 24px !important;
+    --ck-color-base-border: var(--input-border) !important;
+    --ck-color-focus-border: var(--primary) !important;
+    --ck-color-shadow-inner: transparent !important;
+    --ck-border-radius: var(--input-radius) !important;
+    --ck-color-link-default: var(--primary) !important;
+    --ck-color-input-disabled-text: var(--secondary-60) !important;
+    --ck-color-base-text: var(--secondary) !important;
+    --ck-color-button-default-hover-background: var(--secondary-5) !important;
+    --ck-color-list-button-hover-background: var(--secondary-5) !important;
+    --ck-color-button-on-color: var(--primary) !important;
+    --ck-color-button-on-background: var(--primary-10) !important;
+}
+.ck.ck-list__item .ck-button{
+    text-align: right !important;
+}
+.ck.ck-button, a.ck.ck-button {
+    justify-content: right !important;
+}
+.ck.ck-reset_all, .ck-reset_all *:not(.ck-reset_all-excluded *) {
+    font-family: var(--base-font-family) !important;
+}
+.ck-editor__main{
+    line-height: 35px;
+}

@@ -26,7 +26,7 @@ class PostFactory extends Factory
             'author_id' => 0,
             'title' => $name_fa,
             'content' => $faker_fa->realText(800),
-            'thumbnail' => '/post-thumbnail.jpg',
+            'thumbnail' => null,
             'seo' => json_encode([]),
             'media' => json_encode([]),
             'meta' => json_encode([]),

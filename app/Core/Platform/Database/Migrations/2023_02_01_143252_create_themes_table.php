@@ -16,7 +16,7 @@ return new class extends Migration{
             $table->foreign('created_by')
                 ->on('users')
                 ->references('id')
-                ->onDelete('no action');
+                ->noActionOnDelete();
 
             $table->enum('mode', array_column(ThemeMode::cases(), 'value'))->index();
             $table->string('name_en', 256);

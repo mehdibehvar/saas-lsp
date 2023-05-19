@@ -1,0 +1,10 @@
+.dash{
+    &-content{
+        section {
+            &.xl{
+                min-width: 0 !important;
+                max-width: inherit !important;
+            }
+        }
+    }
+}

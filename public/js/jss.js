@@ -1,5 +1,4 @@
 const $ = window.jQuery || window.$
-
 $(document).ready(function ($) {
 
     // $('.toPersianDigit').val().toPersianDigit();
@@ -20,7 +19,11 @@ $(document).ready(function ($) {
     });
 
     $(document).on('keyup', '.slugify, input[name=slug]', function (e) {
-        $(this).val(slugNormalizer($(this).val()))
+        $(this).val(toEnNumber(slugNormalizer($(this).val())));
+    });
+
+    $(document).on('change', '.slugify, input[name=slug]', function (e) {
+        $(this).val($(this).val().replace(/^-+|-+$/gm, ''));
     });
 
     $('.slugify, input[name=slug]').each(function (index, elm) {
@@ -165,7 +168,8 @@ $(document).ready(function ($) {
     });
 
     // Footer
-    $(document).on('click', '.list-row [data-jsc^=footer]', function () {
+    $(document).on('click', '.list-row [data-jsc^=footer]', function (e) {
+        e.preventDefault();
         let _this = $(this);
 
         if (_this.is('.active')) {
@@ -280,6 +284,17 @@ $(document).ready(function ($) {
         setCookie('themeMode', value, new Date().getTime() + (10 * 365 * 24 * 60 * 60 * 1000), '/');
         location.reload();
     });
+
+    $(document).on('click', '.nestable-collapse-toggle', function (e) {
+        let _this = $(this);
+
+        if ($(e.target).hasClass('row-icon') && ! $(e.target).hasClass('si-arrow-bottom-circle')) {
+            return;
+        }
+
+        _this.toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');
+        _this.closest('.nestable').toggleClass('active-nestable');
+    })
 });
 
 class AjaxForm {
@@ -358,7 +373,8 @@ class AjaxForm {
             contentType: false,
             success: this.onSuccessHandler,
             error: function (response) {
-                _this.form.find('button[type=submit]').removeClass('spinner-left');
+                _this.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
+                _this.form.find('.upload-progress').remove();
                 _this.reset();
                 Utils.dumpErrors(response.responseJSON.message)
                 if (_this.form.is('[data-echo]') && _this.form.attr('data-echo') === 1) {
@@ -453,9 +469,8 @@ class Attachment {
 
     upload(file) {
         this.appendProgressBar();
-        this.uploader.upload(UPLOAD_URL, file, this.form);
+        this.uploader.upload(storage_action_url(), file, this.form);
     }
-
 }
 
 class FileUploader {
@@ -510,6 +525,118 @@ class FileUploader {
     }
 }
 
+class CKEditorUploadAdapter {
+    constructor(loader, options) {
+        // The file loader instance to use during the upload.
+        this.loader = loader;
+        this.options = options;
+    }
+
+    // Starts the upload process.
+    upload() {
+        return this.loader.file
+            .then(file => new Promise(async (resolve, reject) => {
+                const response = await this.uploadFile(file).then(null, function () {
+                    reject('فایل آپلود نشد!')
+                });
+
+                await this.storeAttachment({
+                    file: response.data.data,
+                    _token: this.options._token,
+                    title: file.name
+                }).then(null, function () {
+                    reject('اطلاعات فایل ذخیره نشد!')
+                });
+
+                resolve({default: response.data.data.url});
+            }));
+    }
+
+    async uploadFile(file) {
+        return new Promise((resolve, reject) => {
+            const loader = this.loader;
+            let formData = new FormData();
+            formData.append('file', file);
+            formData.append('api_key', this.options.uploaderApiKey)
+            formData.append('entity_type', this.options.entity_type)
+            formData.append('entity_id', this.options.entity_id)
+
+            $.ajax({
+                url: storage_action_url(this.options.uploaderUrl ?? null),
+                headers: {},
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                crossDomain: true,
+                beforeSend: function (xhr) {
+                    xhr.withCredentials = true
+                },
+                xhr: function () {
+                    const xhr = new window.XMLHttpRequest()
+                    xhr.addEventListener('load', () => {
+                        const response = JSON.parse(xhr.response);
+                        if (!response || response.error) {
+                            return reject(response && response.error ? response.error.message : 'آپلود انجام نشد!');
+                        }
+                        resolve(response);
+                    });
+
+                    if (xhr.upload) {
+                        xhr.upload.addEventListener('progress', evt => {
+                            if (evt.lengthComputable) {
+                                loader.uploadTotal = evt.total;
+                                loader.uploaded = evt.loaded;
+                            }
+                        });
+                    }
+
+                    return xhr
+                }
+            });
+        });
+    }
+
+    async storeAttachment(data) {
+        return new Promise((resolve, reject) => {
+            $.ajax({
+                url: this.options.storeAttachmentUrl,
+                headers: {},
+                type: 'POST',
+                data: data,
+                success: function (response) {
+                    resolve('اطلاعات فایل با موفقیت در دیتابیس ذخیره شد.')
+                },
+                error: function (response) {
+                    reject(response && response.error ? response.error.message : 'اطلاعات فایل در دیتابیس دخیره نشد!');
+                }
+            });
+        });
+    }
+
+    // Aborts the upload process.
+    abort() {
+        if (this.xhr) {
+            this.xhr.abort();
+        }
+    }
+}
+
+function CKEditorUploadAdapterPlugin(editor) {
+    editor.plugins.get('FileRepository').createUploadAdapter = (loader) => {
+        options = editor.config.get('fileUploadAdapter');
+
+        // Configure the URL to the upload script in your back-end here!
+        return new CKEditorUploadAdapter(loader, options);
+    };
+}
+
+const storage_action_url = (baseUrl = null) => {
+    baseUrl = baseUrl ?? $('link#storage_url').attr('href');
+
+    return baseUrl + '/process.php';
+};
+
 const setCookie = (name, value, expire, path) => {
     document.cookie = name + "=" + value + ";expires=" + (new Date(expire).toUTCString()) + ";path=" + path;
 };
@@ -553,7 +680,7 @@ const removeClass = function (_this, target, className) {
     }
 };
 
-const toast = function (message, type = 'success', ttl = 1000, position = 'top-left') {
+const toast = function (message, type = 'success', ttl = 7000, position = 'top-left') {
     $('body').append('<span class="response-wrapper toast-' + position + ' ' + type + ' active">' + message + '</span>');
     setTimeout(function () {
         $('body > .response-wrapper').fadeOut().remove(250);
@@ -561,12 +688,8 @@ const toast = function (message, type = 'success', ttl = 1000, position = 'top-l
 };
 
 const slugNormalizer = function (slug) {
-    slug = toEnNumber(slug);
-
     return slug.toLowerCase()
-        .replace(/ /g, '-')
-        .replace(/_/g, '-')
-        .replace(/[^\w-]+/g, '');
+        .replace(/[-,\,,|,?,*,&,%,(,),!,@,#,^,$,_,\s]{1,}/g, '-');
 };
 
 const toEnNumber = function (number) {
@@ -622,19 +745,17 @@ const Utils = {
             return false;
         }
         ajaxForm.beforeFilesUpload(function () {
-            ajaxForm.form.find('button[type=submit]').addClass('spinner-left');
+            ajaxForm.form.find('button:not([type=button]),[type=submit]').addClass('spinner-left');
         });
         ajaxForm.onFailedFileUpload(function (error) {
             console.log(error)
-            let response = JSON.parse(error.response),
-                msg = error.name + ' به دلیل ' + '" ' + response.message + ' "' + ' آپلود نشد.';
-            toast(msg, 'danger')
         });
         ajaxForm.afterFileUpload(function () {
             // after files upload
         });
         ajaxForm.onSuccess(function (response) {
-            ajaxForm.form.find('button[type=submit]').removeClass('spinner-left');
+            ajaxForm.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
+            ajaxForm.form.find('.upload-progress').remove();
             toast(response.message)
             switch (ajaxForm.afterSuccessAction) {
                 case 'hide-modal':
@@ -664,6 +785,7 @@ const Utils = {
                     ajaxForm.form.find('.ql-editor').html('');
                     break
                 case 'replace':
+                    Utils.closeAllModals();
                     $(formTag.data('target')).css('opacity', 1).html(response.data.html);
             }
             if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
@@ -787,7 +909,7 @@ const Utils = {
             })
         } else if (error.constructor === [].constructor) {
             error.forEach(function (message) {
-                Utils.dumpErrors(message);
+                toast(message, 'danger');
             })
         }
     },

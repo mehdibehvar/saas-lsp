@@ -13,17 +13,18 @@ class AddAttachmentValidator extends EntityValidator
             'content' => 'required',
             'type' => 'required|in:voice,text',
             'attachment_id' => 'nullable|numeric',
-            'user_id' => 'required|exists:users,id',
+            'user_id' => 'nullable|exists:users,id',
         ];
     }
 
     public function hasCustomError(): bool
     {
-        if ($this->requestData['type'] == CareerPathAttachmentType::Voice->value
-            and is_string($this->requestData['content'])) {
-            $this->setError('صوت به درستی ارسال نشده است');
-
-            return true;
+        if ($this->requestData['type'] == CareerPathAttachmentType::Voice->value) {
+            $data = json_decode($this->requestData['content']);
+            if (json_last_error() !== JSON_ERROR_NONE) {
+                $this->setError('صوت به درستی ارسال نشده است');
+                return true;
+            }
         }
 
         if ($this->requestData['type'] == CareerPathAttachmentType::Text->value

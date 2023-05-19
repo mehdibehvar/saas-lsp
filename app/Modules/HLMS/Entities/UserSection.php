@@ -1,0 +1,68 @@
+<?php
+
+namespace App\Modules\HLMS\Entities;
+
+use App\Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+/**
+ * @property-read integer $id
+ * @property integer $user_id
+ * @property integer $subscription_id
+ * @property integer $section_id
+ * @property integer $course_id
+ * @property array $payload
+ * @property string $ip
+ *
+ * @property \Illuminate\Support\Carbon $completed_at
+ * @property \Illuminate\Support\Carbon $deleted_at
+ * @property \Illuminate\Support\Carbon $visited_at
+ * @property \Illuminate\Support\Carbon $updated_at
+ *
+ * @property-read Course $course
+ * @property-read User $user
+ * @property-read Subscription $subscription
+ * @property-read Section $section
+ */
+class UserSection extends Model
+{
+    use HasFactory, SoftDeletes;
+
+    protected $table = 'hlms_user_sections';
+
+    protected $guarded = ['id'];
+
+    protected $casts = ['payload' => 'array'];
+
+    protected $dates = ['completed_at', 'visited_at', 'updated_at'];
+
+    public $timestamps = false;
+
+    protected static function newFactory()
+    {
+        return UserSectionFactory::new();
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function course(): BelongsTo
+    {
+        return $this->belongsTo(Course::class, 'course_id');
+    }
+
+    public function subscription(): BelongsTo
+    {
+        return $this->belongsTo(Subscription::class, 'subscription_id');
+    }
+
+    public function section(): BelongsTo
+    {
+        return $this->belongsTo(Section::class, 'section_id');
+    }
+}

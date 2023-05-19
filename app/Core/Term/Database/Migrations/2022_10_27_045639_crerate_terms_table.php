@@ -1,5 +1,6 @@
 <?php
 
+use App\Core\Term\Enums\TermModule;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
@@ -23,7 +24,7 @@ return new class extends Migration {
             $table->json('media')->nullable();
             $table->json('meta')->nullable();
             $table->integer('parent_id')->nullable();
-            $table->enum('module', ['cms', 'lms', 'shop']);
+            $table->enum('module', array_column(TermModule::cases(), 'value'));
             $table->json('related')->nullable();
             $table->dateTime('created_at')->useCurrent();
             $table->dateTime('updated_at')->useCurrent();

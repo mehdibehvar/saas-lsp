@@ -5,11 +5,12 @@ namespace App\Core\General\Services\EntityMap;
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Enums\PlatformType;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 
 class EntityMap
 {
-    protected array $map;
+    protected Collection $map;
 
     public function __construct()
     {
@@ -24,53 +25,58 @@ class EntityMap
                 $data[$platform->name_en] = $platform->only(['slug', 'name_fa', 'namespace']);
             }
 
-            return $data;
+            return collect($data);
         });
     }
 
-    public function exists(?string $entityType): bool
+    public function exists(?string $key): bool
     {
-        if (! $entityType) {
+        if (!$key) {
             return false;
         }
 
-        return isset($this->map[$entityType]);
+        return $this->map->has($key);
     }
 
-    public function toPersian(?string $entityType)
+    public function toPersian(?string $key)
     {
-        if (! $entityType || ! isset($this->map[$entityType]['name_fa'])) {
+        if (!$key || !$this->map->has($key)) {
             return;
         }
 
-        return $this->map[$entityType]['name_fa'];
+        return $this->map->get($key)['name_fa'] ?? null;
     }
 
-    public function getSlug(?string $entityType)
+    public function getKeyByNamespace($namespace)
     {
-        if (! $entityType || ! isset($this->map[$entityType]['slug'])) {
+        return $this->map->where('namespace', '=', $namespace)->keys()->first() ?? null;
+    }
+
+    public function getSlug(?string $key)
+    {
+        if (!$key || !$this->map->has($key)) {
             return;
         }
 
-        return $this->map[$entityType]['slug'];
+        return $this->map->get($key)['slug'] ?? null;
     }
 
-    public function getNamespace(?string $entityType)
+    public function getNamespace(?string $key)
     {
-        if (! $entityType || ! isset($this->map[$entityType]['namespace'])) {
+        if (!$key || !$this->map->has($key)) {
             return;
         }
 
-        return $this->map[$entityType]['namespace'];
+        return $this->map->get($key)['namespace'] ?? null;
     }
 
-    public function getEntity(?string $entityType, ?int $entityId): ?Model
+    public function getEntity(?string $key, ?int $id): ?Model
     {
-        $model = $this->getNamespace($entityType);
-        if (! $model || !\method_exists($model, 'query')) {
+        $model = $this->getNamespace($key);
+        if (!$model || !\method_exists($model, 'query')) {
             return null;
         }
 
-        return $model::query()->find($entityId);
+        return $model::query()->find($id);
     }
 }

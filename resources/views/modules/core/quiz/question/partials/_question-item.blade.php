@@ -12,7 +12,12 @@
             </div>
         </div>
         <div class="list-col sm">{{ $question->group }}</div>
-        <div class="list-col sm">{{ $question->max_point }}</div>
+        <div class="list-col sm">
+            <div class="d-flex">
+                <i class="si-star-r text-warning fs-19 ms-1"></i>
+                <span style="position: relative;top: -1px;">{{ $question->max_point }}</span>
+            </div>
+        </div>
 
         <span data-jsc="footer.footer-edit" class="row-icon btn-circle sm si-edit-3"></span>
         <a href="" class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"

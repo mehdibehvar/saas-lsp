@@ -1,38 +1,14 @@
 <template>
-    <ConfirmDialog/>
+    <ConfirmDialog :accept-label="'Custom Yes'" :reject-label="'Custom No'"/>
     <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
                :color="'#1a77f3'"/>
-    <section class="md drawer-lg drawer-section no-header min-h-fit sticky-top">
-        <div class="content padding-x">
-            <div class="list">
-                <template v-for="item in fields.items">
-                    <template v-if="fields.items_type['Heading'] == item.type">
-                        <a href="#">
-                        <span class="truncate">
-{{ item.title }}</span>
-                        </a>
-                    </template>
-                    <template v-else>
-                        <a href="#">
-                            <i class="icon si-chart-bar-r"></i>
-                            <span class="truncate">
-{{ item.title }}</span>
-                        </a>
-                    </template>
-                </template>
-            </div>
-        </div>
-    </section>
-    <section>
+    <section class="xl mx-auto mt-4">
         <div class="header row">
             <div class="col-xl-6 col-lg-12 d-inline-flex">
-                <button class="btn-circle sm drawer-section-btn ms-4 d-lg-none d-flex">
-                    <i class="si-menu-r"></i>
-                </button>
                 <div class="list-separator sm overflow-x-scroll flex-grow-1 flex-nowrap">
                         <span>
                         <i class="si-align-left-r"></i>
-                        {{ fields.stats.headings_count }} بخش
+                        {{ fields.stats.headings_count }} سرفصل
                         </span>
                     <span>
                         <i class="si-play"></i>
@@ -45,10 +21,6 @@
                     <span>
                         <i class="si-code-r"></i>
                         {{ fields.stats.katas_count }} کاتا
-                        </span>
-                    <span>
-                        <i class="si-webcam"></i>
-                        {{ fields.stats.webinars_count }} وبینار
                         </span>
                 </div>
             </div>
@@ -67,7 +39,7 @@
             <div class="col-xl-2 col-sm-4 col-6">
                 <a @click="showModal('chapter')" class="btn sm w-100">
                     <i class="si-playlist-plus"></i>
-                    افزودن بخش
+                    افزودن سرفصل
                 </a>
             </div>
         </div>
@@ -78,15 +50,18 @@
                 <template #item="{element:wrapperItem,index:wrapperIndex}">
                     <div>
                         <template v-if="wrapperItem.type == fields.items_type['Heading']">
-                            <div class="d-flex m-3 align-items-center">
-                                <i class="icon sm si-arrows-move-2-r handle"></i>
-                                <input @change="toggle(wrapperItem)" v-model="wrapperItem.is_published" type="checkbox"
-                                       class="switch ms-2 ms-sm-4 me-sm-2">
-                                <span class="title lg font-weight-bold">{{ wrapperItem.title }}</span>
-                                <a @click="edit('heading',wrapperItem,wrapperIndex)"
-                                   class="row-icon btn-circle sm si-edit-3 me-auto"></a>
-                                <a @click="remove('wrapperItem',wrapperItem,wrapperIndex)"
-                                   class="row-icon btn-circle sm si-trash-2"></a>
+                            <div class="list-row cu-pointer">
+                                <div class="content overflow-x-scroll">
+                                    <i class="icon sm si-arrows-move-2-r handle"></i>
+                                    <input @change="toggle(wrapperItem)" v-model="wrapperItem.is_published"
+                                           type="checkbox"
+                                           class="switch ms-2 ms-sm-4 me-sm-2">
+                                    <span class="title lg text-secondary-15">{{ wrapperItem.title }}</span>
+                                    <a @click="edit('heading',wrapperItem,wrapperIndex)"
+                                       class="row-icon btn-circle sm si-edit-3 me-auto"></a>
+                                    <a @click="remove('wrapperItem',wrapperItem,wrapperIndex)"
+                                       class="row-icon btn-circle sm si-trash-2"></a>
+                                </div>
                             </div>
                         </template>
                         <template v-else>
@@ -114,7 +89,7 @@
                                                        group="items">
                                                 <template #item="{element:item,index:itemIndex}">
                                                     <tr>
-                                                        <td class="hover-action">
+                                                        <td class="hover-action ps-0">
                                                             <i class="handle icon si-arrows-move-2-r text-secondary-70"></i>
                                                             <input @change="toggle(item)"
                                                                    v-model="item.is_published"
@@ -136,10 +111,19 @@
                                                                 <i class="icon sm si-clock ms-sm-4 text-primary"
                                                                    :class="['custom-input'+item.id]"></i>
                                                             </template>
-                                                            <i class="icon sm si-play me-4 ms-2 text-secondary-70"></i>
+                                                            <i class="icon sm si-play-circle me-4 ms-2 text-secondary-70" v-if="item.type == 2"></i>
+                                                            <i class="icon sm si-mic me-4 ms-2 text-secondary-70" v-else-if="item.type == 3"></i>
+                                                            <i class="icon sm si-note-text me-4 ms-2 text-secondary-70" v-else-if="item.type == 4"></i>
+                                                            <i class="icon sm si-question me-4 ms-2 text-secondary-70" v-else-if="item.type == 5"></i>
+                                                            <i class="icon sm si-elements-2 me-4 ms-2 text-secondary-70" v-else-if="item.type == 7"></i>
                                                             <span class="fw-600">{{ item.title }}</span>
-                                                            <a @click="showModalAttachment(item)"
+                                                            <a @click="openQuestionItem(item)"
                                                                class="btn sm ms-3 ha-show me-auto">
+                                                                <i class="si-question"></i>
+                                                                <span class="d-none d-lg-inline-flex">سوالات</span>
+                                                            </a>
+                                                            <a @click="showModalAttachment(item)"
+                                                               class="btn sm ms-3 ha-show">
                                                                 <i class="si-export-r"></i>
                                                                 <span class="d-none d-lg-inline-flex">آپلود</span>
                                                             </a>
@@ -162,13 +146,14 @@
                                                                 <span
                                                                     v-if="item.attachments_count.ATTACHMENT !==undefined"
                                                                     class="badge-success sm ha-d-none me-2 me-lg-0 mx-1">
-                                            {{ item.attachments_count.ATTACHMENT }} <i class="si-file"></i>
+                                            {{ item.attachments_count.ATTACHMENT }} <i class="si-paperclip-2-r"></i>
                                         </span>
                                                                 <span v-if="item.attachments_count.ANSWER !==undefined"
                                                                       class="badge-success sm ha-d-none me-2 me-lg-0">
                                             {{ item.attachments_count.ANSWER }} <i class="si-book-open"></i>
                                         </span>
                                                             </template>
+                                                            <a :href="item.id" target="_blank" class="ha-show btn-circle xs si-external-link-r"></a>
                                                         </td>
                                                     </tr>
                                                 </template>
@@ -182,7 +167,8 @@
                                                     <option :value="value">افزودن {{ type }}</option>
                                                 </template>
                                             </select>
-                                            <input type="text" v-model="item.title"
+                                            <input @keyup.enter="storeItem(wrapperItem.id,wrapperIndex)" type="text"
+                                                   v-model="item.title"
                                                    placeholder="یک عنوان گویا بین ۱۰ تا ۱۰۰ حرف برای جلسه بنویسید...">
                                             <button class="si-plus-r"
                                                     @click="storeItem(wrapperItem.id,wrapperIndex)"></button>
@@ -205,7 +191,7 @@
                     <div class="col-xxl-3 col-xl-4 col-lg-6 col-sm-4 col-6">
                         <a @click="showModal('chapter')" class="btn w-100">
                             <i class="si-playlist-plus icon"></i>
-                            افزودن بخش
+                            افزودن سرفصل
                         </a>
                     </div>
                     <div class="col-xxl-3 col-xl-4  col-lg-12 col-sm-4">
@@ -220,15 +206,18 @@
                                 <span class="header"
                                       style="background: var(--primary-3)">افزودن سرفصل از دوره های دیگر</span>
                             <div>
-                                <div class="row">
+                                <div class="row align-items-center">
                                     <div class="col-xl-8">
-                                        <div class="d-flex align-items-stretch">
-                                            <label>جستجو در سرفصل ها</label>
-                                            <AutoComplete option-label="title" class="w-100"
-                                                          v-model="importedChapters.selected"
-                                                          multiple
-                                                          :suggestions="importedChapters.chapters"
-                                                          @complete="searchChapters"/>
+                                        <div class="row align-items-center">
+
+                                            <div class="col-sm-12">
+                                                <AutoComplete option-label="title"
+                                                              v-model="importedChapters.selected"
+                                                              multiple
+                                                              placeholder="جستجو در سرفصل ها"
+                                                              :suggestions="importedChapters.chapters"
+                                                              @complete="searchChapters"/>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="col-xl-4">
@@ -296,6 +285,7 @@ export default {
             },
             fields: {
                 items: [],
+                storage_api_key: '',
                 stats: {
                     headings_count: 0,
                     chapters_count: 0,
@@ -307,7 +297,7 @@ export default {
                 },
                 items_type: [],
                 must_be_listed_item_types: [],
-                items_type_in_persian : [],
+                items_type_in_persian: [],
                 upload_types: [],
                 assessment_types: [],
                 assessment: {
@@ -350,9 +340,10 @@ export default {
         remove(type, item, wrapperIndex = null, itemIndex = null) {
             let self = this;
             this.$confirm.require({
-                message: 'آیا می خواهید حذف کنید ؟',
-                header: 'حدف',
-                icon: 'pi pi-exclamation-triangle',
+                message: 'آیا از حذف این آیتم مطمئنید ؟',
+                header: 'تاییدیه حذف',
+                acceptLabel: 'بلی',
+                rejectLabel: 'نه',
                 accept: () => {
                     self.isLoading = true;
                     axios.delete(`/api/v1/lms/product-item/${item.id}/delete`, {
@@ -435,7 +426,7 @@ export default {
                 }
             })
                 .then(res => {
-                    console.log(res.data);
+                    this.toast.success(res.data.message);
                 }, res => {
                     this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                 });
@@ -459,7 +450,7 @@ export default {
                 }
                 currentChapter.items.push(res.data.data.product_item);
                 self.item.title = '';
-                self.item.type = '';
+                self.item.type = 2;
                 self.fields.stats = res.data.data.stats;
             }, res => {
                 self.isLoading = false;
@@ -489,6 +480,16 @@ export default {
                 self.isLoading = false;
                 this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             })
+        },
+        openQuestionItem(item) {
+            let self = this;
+            let url = `/core/quiz/manager?et=ProductItem&ei=${item.id}`;
+            if (item.type === self.fields.items_type['Quiz'] || item.type === self.fields.items_type['Kata']) {
+                url += '&is_wrapper=1'
+            } else {
+                url += '&is_wrapper=0';
+            }
+            window.open(url);
         },
         openChapterBox(wrapperItem) {
             if (this.currentChapterIndex === wrapperItem.id) {

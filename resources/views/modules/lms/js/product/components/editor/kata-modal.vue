@@ -1,5 +1,5 @@
 <template>
-    <div class="modal" id="kata-modal">
+    <div class="modal stable" id="kata-modal">
         <div class="card">
             <div class="header">
                 <i class="icon si-plus-square"></i>
@@ -74,8 +74,10 @@ export default {
                     'Authorization': `Bearer ${parentData.authToken}`
                 }
             }).then(res => {
+                let item = res.data.data;
                 parentData.isLoading = false;
                 this.toast.success(res.data.message);
+                parentData.fields.items.push(item);
                 modal.hide();
             }, res => {
                 parentData.isLoading = false;

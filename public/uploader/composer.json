@@ -1,7 +1,7 @@
 {
   "name": "7learn/uploader",
   "require": {
-    "php": "^7.4|^8.0|^8.1",
+    "php": "^7.3|^7.4|^8.0|^8.1",
     "ext-json": "*",
     "catfan/medoo": "^1.7",
     "james-heinrich/getid3": "^1.9",

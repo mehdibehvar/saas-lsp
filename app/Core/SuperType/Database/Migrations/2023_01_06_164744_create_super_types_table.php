@@ -15,7 +15,7 @@ return new class extends Migration {
             $table->foreign('creator_id')
                 ->on('users')
                 ->references('id')
-                ->onDelete('cascade');
+                ->cascadeOnDelete();
 
             $table->string('entity', 191)->index();
             $table->string('name_en', 255);

@@ -47,7 +47,6 @@
                             <i class="si-plus-r"></i>
                             <span>سفارش جدید</span>
                         </button>
-                        <div class="ajax-response mt-3"></div>
                     </form>
                 </div>
             </div>

@@ -146,7 +146,7 @@ class TopicController
         $user = UserService::user();
         $isLiked = StoreLike::store($user, $topic);
         $html = WebResponse::view(
-            'AppComponent::like',
+            'Component::like',
             ['entity' => $topic, 'route' => route('support.topic.like', $topic->id)]
         )->render();
 

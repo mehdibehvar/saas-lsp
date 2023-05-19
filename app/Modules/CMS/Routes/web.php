@@ -34,12 +34,6 @@ Route::prefix('cms/content-calendar')->name('cms.')->group(function () {
     Route::get('/', [PostController::class, 'contentCalendar'])->name('content.calendar.list');
 });
 
-Route::prefix('core/meet')->name('core.meet.')->group(function () {
-    Route::get('list', function () {
-        return view('modules.core.meet.list');
-    })->name('list');
-});
-
 Route::prefix('core/action-log')->name('core.action.log.')->group(function () {
     Route::get('list', function () {
         abort(404, 'The view page is not ready yet');
@@ -54,12 +48,6 @@ Route::prefix('core')->name('core.')->group(function () {
 //    Route::get('setting', function () {
 //        return view('modules.core.setting');
 //    })->name('setting');
-});
-
-Route::prefix('me')->name('me.')->group(function () {
-    Route::get('profile', function () {
-        return view('modules.me.profile.base');
-    })->name('profile');
 });
 
 Route::prefix('me/enrollment')->name('me.enrollment.')->group(function () {

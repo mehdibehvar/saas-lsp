@@ -80,7 +80,6 @@
 </form>
 
 @section("footer")
-    @include('Script::select2')
     <script>
         $(document).ready(function () {
             $('.js-cities').select2({
