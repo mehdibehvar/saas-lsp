@@ -6,12 +6,12 @@ use Illuminate\Support\Facades\Facade;
 
 /**
  * Class UserService.
- * @method static getNamespace(string $key)
- * @method static exists(string $key)
- * @method static toPersian(string $key)
- * @method static getEntityTypeByNamespace(string $namespace)
- * @method static getSlug(string $key)
- * @method static getEntity(string $key, int $id)
+ * @method static getNamespace(?string $key, string $type = 'name_en')
+ * @method static exists(?string $key, string $type = 'name_en')
+ * @method static toPersian(?string $key, string $type = 'name_en')
+ * @method static getNameEn(?string $key, string $type = 'namespace')
+ * @method static getSlug(?string $key, string $type = 'name_en')
+ * @method static getEntity(?string $key, ?int $id, string $type = 'name_en')
  *
  * @see \App\Core\General\Services\EntityMap\EntityMap
  */

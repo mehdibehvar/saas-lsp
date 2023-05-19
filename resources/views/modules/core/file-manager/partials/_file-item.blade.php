@@ -24,7 +24,7 @@
             </div>
         </div>
         <div class="list-col md">
-            <span class="subtitle text-primary-dark">{{ $attachment->entity_name ?? 'نامشخص' }}</span>
+            <span class="subtitle text-primary-dark">{{ $attachment->entity_fa_name ?? 'نامشخص' }}</span>
         </div>
         <div class="list-col sm align-items-center">
             <span class="subtitle">
