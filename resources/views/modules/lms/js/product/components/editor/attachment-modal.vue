@@ -14,7 +14,9 @@
                     <div class="col-12">
                         <template v-for="(upload_type,key,index) in this.$parent.$data.fields.upload_types">
                             <label class="ms-3" onclick="$('#ati').val('')">
-                                <input type="radio" name="file_type" :value="upload_type" v-model="attachment.type">
+                                <input @input="changeAttachmentType(upload_type)" type="radio" name="file_type"
+                                       :value="upload_type"
+                                       v-model="attachment.type">
                                 {{ key }}
                             </label>
                         </template>
@@ -25,7 +27,7 @@
                     <div class="col-md-6 col-sm-4">
                         <div class="input-group">
                             <label>عنوان پیوست</label>
-                            <input type="text" :placeholder="types[attachment.type].placeholder + fields.title"
+                            <input type="text"
                                    name="title" id="ati" v-model="attachment.title" autocomplete="off">
                         </div>
                     </div>
@@ -66,7 +68,7 @@
                                         }}
                                     </span>
                                     <span v-if="attach.size !== null" class="me-4 rtl">حجم :
-                                        <span class="ltr d-inline-flex">{{convertSize(attach.size) }}</span>
+                                        <span class="ltr d-inline-flex">{{ convertSize(attach.size) }}</span>
                                     </span>
                                 </div>
                                 <div>
@@ -207,6 +209,7 @@ export default {
             this.show();
             Object.assign(this.$data.fields, fields);
             this.getAttachments();
+            this.changeAttachmentType(1);
         },
         getAttachments() {
             let self = this;
@@ -250,6 +253,9 @@ export default {
                     })
                 },
             });
+        },
+        changeAttachmentType(type) {
+            this.attachment.title = this.types[type].placeholder + this.fields.title
         },
         convertTime(duration) {
             let sec_num = parseInt(duration, 10); // don't forget the second param
