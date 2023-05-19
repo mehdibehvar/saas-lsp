@@ -22,7 +22,7 @@
                 @if($module->lessons->count() > 0)
                     <span class="row-icon btn-circle sm si-arrow-bottom-circle"></span>
                 @endif
-                <span class="row-icon btn-circle sm si-plus-circle" title="افزودن درس" data-jsc="footer.create"></span>
+                <span class="row-icon btn-circle sm si-plus-circle" data-tooltip="افزودن درس" data-jsc="footer.create"></span>
                 <span class="row-icon btn-circle sm si-edit-3" data-tooltip="ویرایش" data-jsc="footer.edit"></span>
                 <span class="row-icon btn-circle sm si-info" data-tooltip="توضیحات" data-jsc="footer.info"></span>
                 <span class="row-icon ha-show btn-circle sm si-trash" data-tooltip="حذف ماژول" data-jsc="modal#action-modal"
