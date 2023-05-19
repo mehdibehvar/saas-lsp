@@ -647,7 +647,7 @@ class Tooltipper {
         };
         this.clickTooltip = (e) => {
             const el = e.target?.closest("[data-tooltip],[title]");
-            if (!(el instanceof HTMLElement) || (el?.getAttribute("title") === null && el?.getAttribute("data-tooltip") === null)) {
+            if (!(el instanceof HTMLElement) || el?.getAttribute("data-tooltip") === null) {
                 return;
             }
             if (e instanceof KeyboardEvent) {
@@ -665,12 +665,8 @@ class Tooltipper {
         };
         this.showTooltip = (e) => {
             const el = e.target;
-            if (!(el instanceof HTMLElement) || (el.getAttribute("title") === null && el.getAttribute("data-tooltip") === null) || typeof TouchEvent !== "undefined" && e instanceof TouchEvent || e instanceof FocusEvent && this.deviceType !== 1) {
+            if (!(el instanceof HTMLElement) || el.getAttribute("data-tooltip") === null || typeof TouchEvent !== "undefined" && e instanceof TouchEvent || e instanceof FocusEvent && this.deviceType !== 1) {
                 return;
-            }
-            if (el.getAttribute('title')) {
-                el.setAttribute('data-tooltip', el.getAttribute('title'))
-                el.removeAttribute('title');
             }
             let text = this.getTitle(el);
             if (!text || !text.length) {
@@ -700,7 +696,7 @@ class Tooltipper {
         this.hideTooltip = (e) => {
             const el = e.target;
 
-            if (!(el instanceof HTMLElement) || (el?.getAttribute("title") === null && el?.getAttribute("data-tooltip") === null) || !el?.dataset?.tooltipUid) {
+            if (!(el instanceof HTMLElement) || el?.getAttribute("data-tooltip") === null || !el?.dataset?.tooltipUid) {
                 return;
             }
             const tooltip = document.body.querySelector(`tool-tip[uid="${el.dataset.tooltipUid}"]`);
@@ -709,12 +705,12 @@ class Tooltipper {
             }
         };
         this.getTitle = (el) => {
-            let text = el.getAttribute("title");
+            let text = el.getAttribute("data-tooltip");
             if (!text || !text.length) {
                 text = el.getAttribute("aria-label");
             }
             if (!text || !text.length) {
-                text = el.getAttribute("data-tooltip");
+                text = el.getAttribute("title");
             }
 
             return text;
