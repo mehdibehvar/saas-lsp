@@ -1,10 +1,10 @@
 @if($paginator->hasPages())
     <div class="pagination">
 
-        <span>{{ number_format($paginator->total()) }} مورد</span>
+        <span class="fa-number">{{ number_format($paginator->total()) }} مورد</span>
 
         @if(! $paginator->onFirstPage())
-            <a href="{{ $paginator->url(1) }}" class="si-chevrons-right-r"></a>
+            <a href="{{ $paginator->url(1) }}" class="si-chevrons-right-r fa-number"></a>
         @endif
 
         {{-- Pagination Elements --}}
@@ -17,7 +17,7 @@
                         <input type="text" value="{{ $page }}">
                     @else
                         @if($page > $currentPage - 3 && $page < $currentPage + 3)
-                            <a class="{{ $currentPage }}" href="{{ $url }}">{{ $page }}</a>
+                            <a class="{{ $currentPage }} fa-number" href="{{ $url }}">{{ $page }}</a>
                         @endif
                     @endif
                 @endforeach
