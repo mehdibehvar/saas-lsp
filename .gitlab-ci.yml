@@ -15,6 +15,7 @@ Deployment (STG):
   before_script:
     - cp .env.example .env
     - chmod -R 777 storage bootstrap/cache
+    - chmod +x ./docker/readiness-script.sh
   script:
     - docker-compose up -d --build
   after_script:
