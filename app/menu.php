@@ -123,8 +123,8 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'gamification', 'menu' => 'gamification'])],
     ],
     "shop" => [
-        ["icon" => "si-comment-2-question-r", "title" => "محصولات", "url" => route('survey.list')],
-        ["icon" => "si-comments-2-r", "title" => "ویژگی های محصول", "url" => route('survey.answer.list')],
+        ["icon" => "si-shopping-cart-2-r", "title" => "محصولات", "url" => route('survey.list')],
+        ["icon" => "si-filter-2-r", "title" => "ویژگی های محصول", "url" => route('core.attribute.list', ['entity' => 'shop_product'])],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'survey', 'menu' => 'survey'])],
     ],
     "survey" => [

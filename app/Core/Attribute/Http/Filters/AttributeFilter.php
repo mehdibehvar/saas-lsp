@@ -2,8 +2,7 @@
 
 namespace App\Core\Attribute\Http\Filters;
 
-use App\Core\Filter\Entities\Attribute;
-use App\Core\Location\Entities\Address;
+use App\Core\Attribute\Entities\Attribute;
 use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
 
