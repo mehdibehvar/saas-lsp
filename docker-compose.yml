@@ -4,7 +4,7 @@ services:
 #       build:
 #           context: .
 #           dockerfile: Dockerfile
-        image: ${APP_NAME}_app_latest
+        image: ${APP_NAME}_app:latest
         container_name: ${APP_NAME}_app
         restart: unless-stopped
         tty: true
