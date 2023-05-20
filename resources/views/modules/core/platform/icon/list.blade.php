@@ -18,10 +18,15 @@
                 </div>
             </div>
             <div class="content">
-                <div class="card-grid-icons padding position-relative">
+                <div class="card-grid-icons padding position-relative mb-0">
                     @foreach($icons as $icon)
                         @relativeInclude('partials._icon-item')
                     @endforeach
+                </div>
+                <div class="row row-fix-m">
+                    <div class="col-12 pt-4">
+                        {{ $icons->appends(request()->all())->links('Component::pagination') }}
+                    </div>
                 </div>
             </div>
         </section>

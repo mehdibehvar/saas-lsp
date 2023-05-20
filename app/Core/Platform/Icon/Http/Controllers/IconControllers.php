@@ -15,8 +15,8 @@ class IconControllers
     {
         $icons = (new IconFilter())
             ->search($request->get('s'))
-            ->orderBy('created_at', 'desc')
-            ->get();
+            ->orderBy('id', 'asc')
+            ->paginate(100);
 
         return WebResponse::view(
             'modules.core.platform.icon.list',
