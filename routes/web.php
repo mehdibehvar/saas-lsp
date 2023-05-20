@@ -27,3 +27,7 @@ Route::get('home', function () {
 Route::get('platform/icon/list', function () {
     return view('modules.core.platform.icon.list');
 })->name('platform.icon.list');
+
+Route::get('hlms/course/screenb', function () {
+    return view('modules.hlms.course.screenb');
+})->name('hlms.course.screenb');
