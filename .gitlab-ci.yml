@@ -18,6 +18,7 @@ Deployment (STG):
   script:
     - docker-compose up -d --build
   after_script:
+    - ./docker/readiness-script.sh
     - yes | docker image prune
     - docker image ls
     - docker ps -a
