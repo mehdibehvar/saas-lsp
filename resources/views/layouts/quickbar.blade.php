@@ -21,6 +21,6 @@
         <i class="icon si-video-queue-r"></i>
     </a>
     <a href="" class="item mt-auto">
-        <i class="icon si-plus-r"></i>
+        <i class="icon si-edit-3-r"></i>
     </a>
 </div>

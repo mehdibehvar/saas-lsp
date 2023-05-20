@@ -69,6 +69,7 @@ class CoreServiceProvider extends ServiceProvider
             'WpImporter/Database/Migrations',
             'Platform/Database/Migrations',
             'Platform/Event/Database/Migrations',
+            'Platform/Icon/Database/Migrations',
             'Notification/Database/Migrations',
             'Location/Database/Migrations',
             'Bank/Database/Migrations',
