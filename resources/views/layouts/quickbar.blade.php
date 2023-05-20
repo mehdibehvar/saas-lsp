@@ -1,6 +1,6 @@
 <div class="dash-stickybar">
     <div class="sidebar-toggle-box">
-        <i class="btn-circle sidebar-toggle si-menu-r" onclick="toggleClass(this, 'body', 'sidebar-expanded')"></i>
+        <i class="btn-circle sidebar-toggle si-menu-r" onclick="$('body').toggleClass('sidebar-expanded')"></i>
     </div>
     <a href="" class="item">
         <i class="icon si-clipboard-text-r"></i>

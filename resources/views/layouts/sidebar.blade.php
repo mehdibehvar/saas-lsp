@@ -1,6 +1,6 @@
 <div class="dash-sidebar accordions">
     <div class="header">
-        <i class="btn-circle sidebar-toggle si-menu-r" onclick="toggleClass(this, 'body', 'sidebar-expanded')"></i>
+        <i class="btn-circle sidebar-toggle si-menu-r" onclick="$('body').toggleClass('sidebar-expanded')"></i>
         <a href="" class="navbar-brand"></a>
     </div>
     @foreach(routes() as $menuTitle => $subMenus)

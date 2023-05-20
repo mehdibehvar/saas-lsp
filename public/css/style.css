@@ -7212,6 +7212,10 @@ disabled,
   display: none;
 }
 
+.z-index-1 {
+  z-index: 1;
+}
+
 @media (min-width: 576px) {
   .w-sm-100 {
     width: 100% !important;
@@ -15657,6 +15661,9 @@ input[type=radio].color-check:checked {
   display: flex;
   align-items: center;
 }
+.list .icon.md {
+  font-size: 24px;
+}
 .list .icon.bigger {
   font-size: 38px;
   margin-top: 4px;
@@ -16652,6 +16659,10 @@ tool-tip {
   font-size: 19px !important;
   line-height: 40px;
   --icon-size: 25px;
+}
+
+.lh-lg {
+  line-height: 44px;
 }
 
 .replay {

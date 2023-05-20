@@ -1,5 +1,5 @@
 <div class="dash-navbar">
-    <i class="btn-circle sidebar-toggle si-menu-r d-flex d-md-none" onclick="toggleClass(this, 'body', 'sidebar-expanded')"></i>
+    <i class="btn-circle sidebar-toggle si-menu-r d-flex d-md-none" onclick="$('body').toggleClass('sidebar-expanded')"></i>
     @yield('breadcrumb')
     <a href="{{ url('') }}" class="navbar-brand me-auto ms-4" style="background-image: url({{ setting('logo_url') }})"></a>
     <x-theme-changer/>
