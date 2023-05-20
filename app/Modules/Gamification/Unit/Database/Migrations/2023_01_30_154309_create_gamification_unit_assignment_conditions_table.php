@@ -19,7 +19,7 @@ return new class extends Migration
 
             $table->unsignedBigInteger('event_id');
             $table->foreign('event_id')
-                ->on('events')
+                ->on('core_events')
                 ->references('id')
                 ->cascadeOnDelete();
 

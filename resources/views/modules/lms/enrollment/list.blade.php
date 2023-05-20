@@ -55,6 +55,16 @@
 @section('footer')
     @include('Script::magic-suggest')
     <script>
+        $('.select-js-certificate-course').magicSuggest({
+            placeholder: 'انتخاب کنید ...',
+            cls: 'select-js w-100',
+            maxSelection: 1,
+        });
+
+        $('.select-js-course-header').magicSuggest({
+            placeholder: 'دوره‌ها...',
+            cls: 'select-js w-100 sm'
+        });
         $('.select-js-course-header').magicSuggest({
             placeholder: 'دوره‌ها...',
             cls: 'select-js w-100 sm'
@@ -66,11 +76,6 @@
         $('.select-js-certificate-user').magicSuggest({
             placeholder: 'انتخاب کنید ...',
             cls: 'select-js w-100'
-        });
-        $('.select-js-certificate-course').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-            maxSelection: 1,
         });
         $('.select-js-chapter-user').magicSuggest({
             placeholder: 'انتخاب کنید ...',

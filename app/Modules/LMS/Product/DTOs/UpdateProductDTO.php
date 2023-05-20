@@ -2,7 +2,10 @@
 
 namespace App\Modules\LMS\Product\DTOs;
 
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 
 class UpdateProductDTO
 {
@@ -132,7 +135,17 @@ class UpdateProductDTO
 
     public function getGiftProducts(): array
     {
-        return $this->giftProducts;
+        $items = [];
+        foreach ($this->giftProducts as $item) {
+            [$id, $type] = explode('-', $item);
+            if ($type == 'product') {
+                $items['products'][] = $id;
+            } elseif ($type == 'product_item') {
+                $items['product_item'][] = $id;
+            }
+        }
+
+        return $items;
     }
 
     public function getEstimatedTime(): int

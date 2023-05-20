@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class HasAttachment extends Model
 {
-    protected $table = 'entity_has_attachment';
+    protected $table = 'core_entity_has_attachment';
 }

@@ -8,18 +8,18 @@ return new class extends Migration
 {
     public function up()
     {
-        Schema::create('payments', function (Blueprint $table) {
+        Schema::create('salesflow_payments', function (Blueprint $table) {
             $table->id();
 
             $table->unsignedBigInteger('cart_id');
             $table->foreign('cart_id')
-                ->on('carts')
+                ->on('salesflow_carts')
                 ->references('id')
                 ->noActionOnDelete();
 
             $table->unsignedBigInteger('gateway_id');
             $table->foreign('gateway_id')
-                ->on('payment_gateways')
+                ->on('salesflow_payment_gateways')
                 ->references('id')
                 ->noActionOnDelete();
 
@@ -48,6 +48,6 @@ return new class extends Migration
 
     public function down()
     {
-        Schema::dropIfExists('payments');
+        Schema::dropIfExists('salesflow_payments');
     }
 };

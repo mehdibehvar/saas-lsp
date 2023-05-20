@@ -4,6 +4,8 @@ namespace Database\Seeders;
 
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\Access\Events\UserPositionUpdated;
+use App\Core\Platform\Database\Seeders\PlatformDatabaseSeeder;
+use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -33,7 +35,6 @@ class ProductionSeeder extends Seeder
 
         $this->call([
             PositionSeeder::class,
-            SettingSeeder::class,
         ]);
 
         $god = User::firstOrCreate(['mobile' => '09129619077', 'email' => 'god@loghman.solutions',], [
@@ -65,5 +66,11 @@ class ProductionSeeder extends Seeder
         ]);
 
         UserPositionUpdated::dispatch($god->id, Position::find($position->id)->roles);
+
+        $this->call([
+            SettingSeeder::class,
+            PlatformDatabaseSeeder::class,
+            EventsTableSeeder::class,
+        ]);
     }
 }

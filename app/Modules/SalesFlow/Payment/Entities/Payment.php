@@ -32,6 +32,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Payment extends Model
 {
+    protected $table = 'salesflow_payments';
+
     protected $guarded = ['id'];
 
     protected $casts = ['status' => PaymentStatus::class];

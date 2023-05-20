@@ -31,38 +31,38 @@
                 <div class="row row-fix-m align-items-center pb-4">
                     <div class="col-xxl-8">
                         <div class="list-separator sm responsive">
-                            <a @if(empty(request()->get('status')) or request()->get('status') == 'all') class="current"
-                               @endif href="{{ request()->fullUrlWithQuery(['status' => 'all']) }}">
+                            <a class="fa-number @if(empty(request()->get('status')) or request()->get('status') == 'all') current
+                               @endif" href="{{ request()->fullUrlWithQuery(['status' => 'all']) }}">
                                 همه
                                 <span>({{ $allPostsCount->sum() }})</span>
                             </a>
-                            <a @if(request()->get('status') == 'draft') class="current"
-                               @endif  href="{{ request()->fullUrlWithQuery(['status' => 'draft']) }}">
+                            <a class="fa-number @if(request()->get('status') == 'draft') current
+                               @endif"  href="{{ request()->fullUrlWithQuery(['status' => 'draft']) }}">
                                 پیش‌نویس
                                 <span>({{ $postsCount['draft'] ?? '۰' }})</span>
                             </a>
-                            <a @if(request()->get('status') == 'pending') class="current"
-                               @endif  href="{{ request()->fullUrlWithQuery(['status' => 'pending']) }}">
+                            <a class="fa-number @if(request()->get('status') == 'pending') current
+                               @endif"  href="{{ request()->fullUrlWithQuery(['status' => 'pending']) }}">
                                 در انتظار تایید
                                 <span>({{ $postsCount['pending'] ?? '۰' }})</span>
                             </a>
-                            <a @if(request()->get('status') == 'verified') class="current"
-                               @endif  href="{{ request()->fullUrlWithQuery(['status' => 'verified']) }}">
+                            <a class="fa-number @if(request()->get('status') == 'verified') current
+                               @endif" href="{{ request()->fullUrlWithQuery(['status' => 'verified']) }}">
                                 تایید شده
                                 <span>({{ $postsCount['verified'] ?? '۰' }})</span>
                             </a>
-                            <a @if(request()->get('status') == 'published') class="current"
-                               @endif  href="{{ request()->fullUrlWithQuery(['status' => 'published']) }}">
+                            <a class="fa-number @if(request()->get('status') == 'published') current
+                               @endif" href="{{ request()->fullUrlWithQuery(['status' => 'published']) }}">
                                 منتشر‌شده
                                 <span>({{ $postsCount['published'] ?? '۰' }})</span>
                             </a>
-                            <a @if(request()->get('status') == 'archived') class="current"
-                               @endif  href="{{ request()->fullUrlWithQuery(['status' => 'archived']) }}">
+                            <a class="fa-number @if(request()->get('status') == 'archived') current
+                               @endif"  href="{{ request()->fullUrlWithQuery(['status' => 'archived']) }}">
                                 آرشیو‌شده
                                 <span>({{ $postsCount['archived'] ?? '۰' }})</span>
                             </a>
-                            <a @if(request()->get('status') == 'trash') class="current"
-                               @endif  href="{{ request()->fullUrlWithQuery(['status' => 'trash']) }}">
+                            <a class="fa-number @if(request()->get('status') == 'trash') current
+                               @endif"  href="{{ request()->fullUrlWithQuery(['status' => 'trash']) }}">
                                 زباله‌دان
                                 <span>({{ $postsCount['trash'] ?? '۰' }})</span>
                             </a>

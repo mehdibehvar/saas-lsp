@@ -46,6 +46,7 @@ return [
         ["icon" => "si-video-queue-r", "title" => "دوره ها", "url" => route('hlms.course.list')],
         ["icon" => "si-user-square-r", "title" => "دانش پذیران", "url" => route('hlms.subscription.list')],
         ["icon" => "si-comments-2-r", "title" => "پاسخنامه ها", "url" => '#'],
+        ["icon" => "si-play-circle-r", "title" => "مشاهده دوره", "url" => route('hlms.course.screenb')],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'hlms'])],
     ],
     "support" => [
@@ -140,7 +141,7 @@ return [
 
         ["icon" => "si-chart-line-r", "title" => "تنظیمات پروژه", "url" => route('core.setting', ['module' => 'platform', 'menu' => 'platform'])],
         ["icon" => "si-brush-r", "title" => "تنظیمات ظاهری", "url" => route('platform.theme.list')],
-        ["icon" => "si-sticker-r", "title" => "آیکن", "url" => route('platform.icon.list')],
+        ["icon" => "si-sticker-r", "title" => "آیکن‌ها", "url" => route('platform.icon.list')],
         ["icon" => "si-activity-r", "title" => "مانیتورینگ", "url" => route('platform.monitoring.management')],
         ["icon" => "si-fire-r", "title" => "رویدادها", "url" => route('platform.event.list')],
         ["icon" => "si-soundwave-r", "title" => "مدیریت لاگ‌ها", "url" => route('core.action.log.list', ['menu' => 'platform']), 'sub_module' => 'actionlog', 'min_access' => RoleLevel::Manager],

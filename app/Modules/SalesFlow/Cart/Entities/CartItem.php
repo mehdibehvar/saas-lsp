@@ -29,6 +29,8 @@ class CartItem extends Model
 {
     use HasFactory;
 
+    protected $table = 'salesflow_cart_items';
+
     protected $guarded = ['id'];
 
     protected static function newFactory(): CartItemFactory

@@ -22,6 +22,8 @@ class Event extends Model
 {
     use EntityHasMetadataTrait;
 
+    protected $table = 'core_events';
+
     protected $guarded = ['id'];
 
     protected $casts = [
