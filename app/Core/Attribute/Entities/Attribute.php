@@ -1,31 +1,29 @@
 <?php
 
-namespace App\Core\Filter\Entities;
+namespace App\Core\Attribute\Entities;
 
-use App\Core\Bank\Entities\BankAccount;
-use App\Core\Filter\Enums\FilterEntity;
-use App\Core\Filter\Enums\FilterType;
+use App\Core\Attribute\Enums\AttributeEntity;
+use App\Core\Attribute\Enums\AttributeType;
 use App\Core\Term\Entities\Term;
-use App\Core\Term\Enums\TermType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class Filter extends Model
+class Attribute extends Model
 {
     use HasFactory;
 
-    protected $table = 'core_filters';
+    protected $table = 'core_attributes';
     protected $perPage = 20;
     protected $guarded = [];
 
     protected $casts = [
-        'type' => FilterType::class,
-        'entity' => FilterEntity::class,
+        'type' => AttributeType::class,
+        'entity' => AttributeEntity::class,
     ];
 
     public function values()
     {
-        return $this->hasMany(FilterValue::class);
+        return $this->hasMany(AttributeValue::class);
     }
 
     public function categories()

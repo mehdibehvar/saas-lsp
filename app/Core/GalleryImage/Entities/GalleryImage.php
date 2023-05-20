@@ -4,7 +4,7 @@ namespace App\Core\GalleryImage\Entities;
 
 use App\Core\Bank\Entities\BankAccount;
 use App\Core\Filter\Enums\FilterEntity;
-use App\Core\Filter\Enums\FilterType;
+use App\Core\Filter\Enums\AttributeType;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
 use Illuminate\Database\Eloquent\Model;

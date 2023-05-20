@@ -2,7 +2,7 @@
 
 namespace App\Core\Term\Entities;
 
-use App\Core\Filter\Entities\Filter;
+use App\Core\Filter\Entities\Attribute;
 use App\Core\Term\Enums\TermModule;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\LMS\Product\Entities\Product;
@@ -39,7 +39,7 @@ class Term extends Model
 
     public function filters()
     {
-        return $this->morphedByMany(Filter::class,'entity','termmables');
+        return $this->morphedByMany(Attribute::class,'entity','termmables');
     }
 
     // relation for term children

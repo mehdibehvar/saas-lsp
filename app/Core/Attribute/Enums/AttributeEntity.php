@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Core\Filter\Enums;
+namespace App\Core\Attribute\Enums;
 
 
 use App\Core\General\Contracts\EnumHasPersianListTrait;
 
-enum FilterEntity: string
+enum AttributeEntity: string
 {
     use EnumHasPersianListTrait;
 

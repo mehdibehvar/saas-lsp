@@ -18,9 +18,9 @@
             </div>
             <div class="content">
                 <div class="padding-x">
-                    @if($filters->count() > 0)
-                        @foreach($filters as $filter)
-                            @relativeInclude('partials._filter-item', ['filter' => $filter])
+                    @if($attributes->count() > 0)
+                        @foreach($attributes as $attribute)
+                            @relativeInclude('partials._attribute-item', ['attribute' => $attribute])
                         @endforeach
                     @else
                         آیتمی یافت نشد!
@@ -29,7 +29,7 @@
             </div>
             <div class="row row-fix-m">
                 <div class="col-12 pt-4">
-                    {{ $filters->appends(request()->all())->links('Component::pagination') }}
+                    {{ $attributes->appends(request()->all())->links('Component::pagination') }}
                 </div>
             </div>
         </section>
@@ -46,7 +46,7 @@
                 <i class="close si-cross-r"></i>
             </div>
             <div class="content">
-                @relativeInclude('partials._filter-form', ['address' => null])
+                @relativeInclude('partials._attribute-form', ['address' => null])
             </div>
         </div>
     </div>

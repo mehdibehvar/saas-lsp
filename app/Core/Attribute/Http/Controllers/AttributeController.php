@@ -1,0 +1,66 @@
+<?php
+
+namespace App\Core\Attribute\Http\Controllers;
+
+use App\Core\Attribute\Entities\Attribute;
+use App\Core\Attribute\Enums\AttributeEntity;
+use App\Core\Attribute\Enums\AttributeType;
+use App\Core\Attribute\Http\Attributes\AttributeAttribute;
+use App\Core\Attribute\Validators\CreateOrUpdateAttributeValidator;
+use App\Core\Attribute\Http\Filters\AttributeFilter;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Term\Entities\Term;
+use App\Core\Term\Enums\TermType;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+
+class AttributeController extends Controller
+{
+    public function list(Request $request)
+    {
+        $attributes = (new AttributeFilter)
+            ->select(['*'])
+            ->search($request->get('s'))
+            ->byEntity($request->get('entity'))
+            ->with(['categories', 'values'])
+            ->latest()
+            ->paginate();
+
+        $categories = Term::select(['id', 'name_fa', 'type'])
+            ->latest()
+            ->where('type', TermType::Category->value)
+            ->get();
+        $attributeTypes = AttributeType::persianList();
+        $attributeEntities = AttributeEntity::persianList();
+
+        return WebResponse::view(
+            'modules.core.attribute.list',
+            get_defined_vars()
+        );
+    }
+
+    public function save(Request $request)
+    {
+        $storeAttributeValidator = CreateOrUpdateAttributeValidator::validateOrFail($request->all());
+        $attributeItem = $storeAttributeValidator->except(['_token', 'categories', 'backurl','attribute_id']);
+        if ($request->filled('attribute_id')) {
+            $attribute = Attribute::find($request->get('attribute_id'));
+            $attribute->update($attributeItem);
+        } else {
+            $attribute = Attribute::create($attributeItem);
+        }
+
+        $attribute->categories()->sync($request->get('categories'));
+
+        return JsonResponse::success('فیلتر با موفقیت ذخیره شد.');
+    }
+
+
+    public function delete($id)
+    {
+        $attribute = Attribute::findOrFail($id);
+        $attribute->delete();
+        return JsonResponse::success('فیلتر با موفقیت حذف شد.');
+    }
+}

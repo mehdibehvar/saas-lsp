@@ -1,19 +1,19 @@
 <?php
 
-namespace App\Core\Filter\Validators;
+namespace App\Core\Attribute\Validators;
 
 use App\Core\Bank\Enums\BankAccountIban;
 use App\Core\Bank\Enums\BankAccountStatus;
 use App\Core\Filter\Enums\FilterEntity;
-use App\Core\Filter\Enums\FilterType;
+use App\Core\Filter\Enums\AttributeType;
 use App\Core\General\Contracts\EntityValidator;
 use Illuminate\Validation\Rule;
 
-class CreateOrUpdateFilterValidator extends EntityValidator
+class CreateOrUpdateAttributeValidator extends EntityValidator
 {
     public function rules(): array
     {
-        $validFilterType = collect(FilterType::cases())->pluck('value')->toArray();
+        $validFilterType = collect(AttributeType::cases())->pluck('value')->toArray();
         $validFilterEntity = collect(FilterEntity::cases())->pluck('value')->toArray();
         return [
             'name_fa' => 'required|string|max:100',

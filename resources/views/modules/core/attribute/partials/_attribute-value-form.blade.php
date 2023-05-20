@@ -1,11 +1,11 @@
 <form class="content row" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
-      action="{{route('core.filter.value.save')}}">
+      action="{{route('core.attribute.value.save')}}">
     @csrf
-    <input type="hidden" name="backurl" value="{{ route('core.filter.list') }}">
-    <input type="hidden" name="filter_id" value="{{$filter->id}}">
+    <input type="hidden" name="backurl" value="{{ route('core.attribute.list') }}">
+    <input type="hidden" name="attribute_id" value="{{$attribute->id}}">
     @isset($value)
-        <input type="hidden" name="filter_value_id" value="{{$value->id}}">
+        <input type="hidden" name="attribute_value_id" value="{{$value->id}}">
     @endisset
     <div class="col-lg-4 col-12">
         <div class="input-group">

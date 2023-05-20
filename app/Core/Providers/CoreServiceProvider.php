@@ -72,7 +72,7 @@ class CoreServiceProvider extends ServiceProvider
             'Notification/Database/Migrations',
             'Location/Database/Migrations',
             'Bank/Database/Migrations',
-            'Filter/Database/Migrations',
+            'Attribute/Database/Migrations',
             'Quiz/Database/Migrations',
             'GalleryImage/Database/Migrations',
         ];

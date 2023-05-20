@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Core\Filter\Http\Filters;
+namespace App\Core\Attribute\Http\Filters;
 
-use App\Core\Filter\Entities\Filter;
+use App\Core\Filter\Entities\Attribute;
 use App\Core\Location\Entities\Address;
 use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
 
-class FilterFilter extends EntityFilter
+class AttributeFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = Filter::query();
+        $this->query = Attribute::query();
     }
 
     public function search(string $searchKey = null): static
