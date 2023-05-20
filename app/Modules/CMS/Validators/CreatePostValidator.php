@@ -14,7 +14,7 @@ class CreatePostValidator extends EntityValidator
         return [
             'title' => 'required|min:2',
             'slug' => 'required|regex:/^[A-Za-z0-9.-]+$/|unique:cms_posts,slug',
-            'persona_ids' => 'required|exists:personas,id',
+            'persona_ids' => 'required|exists:core_personas,id',
             'type' => ['required', Rule::in($validPostsTypes)],
             'deadline' => 'required|date|after_or_equal:today',
             'author_id' => 'required|exists:users,id',

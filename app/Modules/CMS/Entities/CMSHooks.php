@@ -15,7 +15,16 @@ class CMSHooks extends Model
 {
     use HasFactory, SoftDeletes, HasAttachment, DatesInFa;
 
-    protected $fillable = [];
+    protected $fillable = [
+        'title_fa',
+        'title_en',
+        'slug',
+        'description',
+        'file',
+        'banner',
+        'status',
+        'persona_ids'
+    ];
     protected $table = 'cms_hooks';
     protected $casts = [
         'status' => HookStatus::class,

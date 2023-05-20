@@ -79,7 +79,7 @@
                             </div>
                         </div>
                         <div class="col-12 mt-3">
-                                <textarea class="mini-editor" name="note"
+                                <textarea class="mini-editor" name="description"
                                           placeholder="توضیحات قلاب را وارد کنید">{{ old('note') ?? '' }}</textarea>
                         </div>
                         <div class="row mt-4">

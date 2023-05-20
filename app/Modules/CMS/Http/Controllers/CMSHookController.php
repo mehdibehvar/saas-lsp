@@ -11,6 +11,7 @@ use App\Core\Term\Enums\TermType;
 use App\Core\User\Entities\User;
 use App\Modules\CMS\Entities\CMSHooks;
 use App\Modules\CMS\Enums\HookStatus;
+use App\Modules\CMS\Validators\CreateHookValidator;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use App\Modules\CMS\DTOs\CreatePostDTO;
@@ -32,7 +33,7 @@ class CMSHookController extends Controller
 
     public function list(Request $request)
     {
-        $hooks = CMSHooks::with('terms')->get();
+        $hooks = CMSHooks::with('terms')->latest()->get();
 
         return WebResponse::view('modules.cms.hooks.list', compact('hooks'));
     }
@@ -49,6 +50,39 @@ class CMSHookController extends Controller
         $hookStatus = HookStatus::cases();
 
         return WebResponse::view('modules.cms.hooks.add', compact('personas', 'categories', 'tags', 'hookStatus'));
+    }
+
+    public function create(Request $request)
+    {
+        CreateHookValidator::validateOrFail($request->all());
+        if ($request->has('file')) {
+            $file = json_decode($request->get('file'), true);
+            $attachmentFile = Attachment::createOrUpdate($file);
+        }
+        if ($request->has('banner')) {
+            $banner = json_decode($request->get('banner'), true);
+            $attachmentBanner = Attachment::createOrUpdate($banner);
+        }
+        $hook = CMSHooks::create(array_merge(
+            $request->all(),
+            [
+                'file' => $attachmentFile->url,
+                'banner' => $attachmentBanner->url,
+                'persona_ids' => json_encode($request->get('persona_ids'))
+            ]
+        ));
+        $hook->attachments()->sync($attachmentFile);
+        $hook->attachments()->sync($attachmentBanner);
+
+        if ($request->has('categories') and $request->has('tags')) {
+            $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('main_category')[0]);
+            $this->prepareTerms(TermType::Tag, $request->get('tags'));
+            $hook->terms()->sync($this->terms);
+        }
+
+        return JsonResponse::json('قلاب با موفقیت ابجاد شد!', Response::HTTP_ACCEPTED, [
+            'backUrl' => route('cms.hook.edit', $hook->id),
+        ]);
     }
 
     public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void
