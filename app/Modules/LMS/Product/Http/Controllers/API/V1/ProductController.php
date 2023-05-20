@@ -70,6 +70,7 @@ class ProductController extends Controller
         $productItems = $productItemsFiler
             ->search($request->get('s'))
             ->superType($request->get('supertype'))
+            ->chapters($request->get('with_chapter') ?? false)
             ->orderBy('lms_product_items.created_at', 'desc')
             ->get();
 

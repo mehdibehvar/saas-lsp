@@ -27,6 +27,9 @@
         display: flex;
         align-items: center;
 
+        &.md {
+            font-size: 24px;
+        }
         &.bigger {
             font-size: 38px;
             margin-top: 4px;

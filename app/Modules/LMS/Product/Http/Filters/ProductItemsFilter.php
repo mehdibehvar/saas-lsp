@@ -4,6 +4,7 @@ namespace App\Modules\LMS\Product\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 
 class ProductItemsFilter extends EntityFilter
 {
@@ -31,7 +32,19 @@ class ProductItemsFilter extends EntityFilter
             return $this;
         }
 
-        $this->query->where('title', 'like',"%$keyword%");
+        $this->query->where('title', 'like', "%$keyword%");
+
+        return $this;
+    }
+
+
+    public function chapters(bool $chapters = false): self
+    {
+        if (!$chapters) {
+            return $this;
+        }
+
+        $this->query->where('lms_product_items.type', ProductItemType::Chapter);
 
         return $this;
     }
