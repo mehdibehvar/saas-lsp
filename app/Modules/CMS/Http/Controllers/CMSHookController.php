@@ -10,6 +10,7 @@ use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Entities\User;
 use App\Modules\CMS\Entities\CMSHooks;
+use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use App\Modules\CMS\DTOs\CreatePostDTO;
@@ -34,6 +35,20 @@ class CMSHookController extends Controller
         $hooks = CMSHooks::with('terms')->get();
 
         return WebResponse::view('modules.cms.hooks.list', compact('hooks'));
+    }
+
+    public function add()
+    {
+        $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
+
+        $terms = Term::select(['id', 'name_fa', 'type'])->latest()->get();
+
+        $categories = $terms->where('type', TermType::Category->value);
+        $tags = $terms->where('type', TermType::Tag->value);
+
+        $hookStatus = HookStatus::cases();
+
+        return WebResponse::view('modules.cms.hooks.add', compact('personas', 'categories', 'tags', 'hookStatus'));
     }
 
     public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void
