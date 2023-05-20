@@ -21,9 +21,7 @@ Deployment (STG):
     - docker tag 7learn_app:"$CI_PIPELINE_ID" 7learn_app:latest
     - docker image ls | grep 7learn_app
   script:
-    - docker-compose down
-    - yes | docker system prune
-    - docker-compose up -d
+    - docker-compose up -d  
     - docker rmi 7learn_app:"$CI_PIPELINE_ID" 
   after_script:
     - ./docker/readiness-script.sh
