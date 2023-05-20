@@ -11,7 +11,6 @@ return [
         ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core.shortlinks.list'), 'sub_module' => 'shortlink', 'min_access' => RoleLevel::Reader],
         ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar'), 'min_access' => RoleLevel::Editor],
         ["icon" => "si-map-view-r", "title" => "آدرس ها", "url" => route('core.location.address.list'), 'min_access' => RoleLevel::Manager],
-        ["icon" => "si-filter-2-r", "title" => "فیلترها", "url" => route('core.filter.list'), 'min_access' => RoleLevel::Manager],
         ["icon" => "si-credit-card-r", "title" => "حساب های بانکی", "url" => route('core.bank.account.list'), 'min_access' => RoleLevel::Manager],
         ["icon" => "si-megaphone-r", "title" => "اطلاع رسانی", "url" => route('core.notificationMessage.list'), 'sub_module' => 'notification', 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('core.reports'), 'min_access' => RoleLevel::Supervisor],
@@ -122,6 +121,11 @@ return [
         ["icon" => "si-gift-r", "title" => "هدایا", "url" => route('gamification.gift.list'), 'sub_module' => 'gift'],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('gamification-reports')],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'gamification', 'menu' => 'gamification'])],
+    ],
+    "shop" => [
+        ["icon" => "si-comment-2-question-r", "title" => "محصولات", "url" => route('survey.list')],
+        ["icon" => "si-comments-2-r", "title" => "ویژگی های محصول", "url" => route('survey.answer.list')],
+        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'survey', 'menu' => 'survey'])],
     ],
     "survey" => [
 
