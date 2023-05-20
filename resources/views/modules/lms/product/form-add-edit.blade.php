@@ -64,16 +64,19 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-12">
+
+                                <div class="col-12 mb-4">
                                     <div class="input-group">
                                         <label>محصول های پیش نیاز (به ترتیب)</label>
-                                        <select id="ms-courses" name="pre_reqs"></select>
+                                        <select id="ms-courses" class="select2" name="pre_reqs[]" multiple></select>
                                     </div>
                                 </div>
                                 <div class="col-12 mb-4">
                                     <div class="input-group">
                                         <label>محصول های هدیه</label>
-                                        <select id="gift-courses" name="gift_products"></select>
+                                        <select id="gift-courses" class="select2" name="gift_products[]"
+                                                data-default-ids="[<?= implode(', ', $product->gift_products_ids) ?>]"
+                                                multiple></select>
                                     </div>
                                 </div>
                                 <div class="col-12">
@@ -264,7 +267,8 @@
                                         <select name="teacher_id" id="teacher_id">
                                             <option value="">انتخاب کنید ...</option>
                                             @foreach($teachers as $teacher)
-                                                <option value="{{ $teacher->id }}"  {{ ($teacher->id == ($product->teachers_id[0] ?? '')) ? 'selected' : '' }}>{{ $teacher->full_name }}</option>
+                                                <option
+                                                    value="{{ $teacher->id }}" {{ ($teacher->id == ($product->teachers_id[0] ?? '')) ? 'selected' : '' }}>{{ $teacher->full_name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -287,15 +291,15 @@
                                         <select name="teacher2_id" id="teacher2_id">
                                             <option value="">انتخاب کنید ...</option>
                                             @foreach($teachers as $teacher)
-                                                <option value="{{ $teacher->id }}" {{ ($teacher->id == ($product->teachers_id[1] ?? '')) ? 'selected' : '' }}>{{ $teacher->full_name }}</option>
+                                                <option
+                                                    value="{{ $teacher->id }}" {{ ($teacher->id == ($product->teachers_id[1] ?? '')) ? 'selected' : '' }}>{{ $teacher->full_name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-xl-2 col-sm-2 col-3">
                                     <input type="number" name="teacher2_share" class="ltr text-center" placeholder="سهم"
-                                           value="{{ ($product->teachers_share[1] ?? '') }}" autocomplete="off">
-                                </div>
+                                           value="{{ ($product->teachers_share[1] ?? '') }}" autocomplete="off"></div>
                                 <div class="col-sm-2 col-1">
                                     <label>
                                         <span class="d-none d-sm-flex">درصد</span>
@@ -310,7 +314,8 @@
                                         <select name="teacher3_id" id="teacher3_id">
                                             <option value="">انتخاب کنید ...</option>
                                             @foreach($teachers as $teacher)
-                                                <option value="{{ $teacher->id }}"  {{ ($teacher->id == ($product->teachers_id[2] ?? '')) ? 'selected' : '' }}>{{ $teacher->full_name }}</option>
+                                                <option
+                                                    value="{{ $teacher->id }}" {{ ($teacher->id == ($product->teachers_id[2] ?? '')) ? 'selected' : '' }}>{{ $teacher->full_name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -392,7 +397,68 @@
 @section('footer')
     @include('Script::magic-suggest')
     @include('Script::date-picker')
+    @include('Script::select2')
+
     <script>
+        $(document).ready(function () {
+            $('#gift-courses').select2({
+                ajax: {
+                    url: '<?= route('api.lms.product.search') ?>',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                            with_chapter: true,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.map(item => {
+                            return {
+                                id: item.id + "-" + item.item_type,
+                                text: item.title,
+                                default_ids: [<?= implode(',', $product->gift_products_ids ?? []) ?>]
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+
+            $('#ms-courses').select2({
+                ajax: {
+                    url: '<?= route('api.lms.product.search') ?>',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                            with_chapter: true,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.title,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+        });
+    </script>
+
+    <script>
+        $('#ms-courses').magicSuggest({
+            placeholder: 'تایپ کنید ...',
+            data: window.location.origin + '/app/api/teachers',
+            allowFreeEntries: false,
+            maxSelection: 1,
+        });
 
         $('#interviewer_ids').magicSuggest({
             placeholder: 'تایپ کنید ...',
@@ -412,42 +478,11 @@
             {{--value:<?= json_encode(isset($product)?["{$product->teacher_id}"]:[]) ?>--}}
         });
 
-        $('#ms-teacher').magicSuggest({
-            placeholder: 'تایپ کنید ...',
-            data: window.location.origin + '/app/api/teachers',
-            allowFreeEntries: false,
-            maxSelection: 1,
-            method: 'get',
-            {{--value:<?= json_encode(isset($product)?["{$product->teacher_id}"]:[]) ?>--}}
-        });
-        $('#ms-teacher2').magicSuggest({
-            placeholder: 'تایپ کنید ...',
-            data: window.location.origin + '/app/api/teachers',
-            allowFreeEntries: false,
-            maxSelection: 1,
-            method: 'get',
-            {{--            <?php if($product->teacher2_id): ?>--}}
-            {{--            value:<?= json_encode(["{$product->teacher2_id}"]) ?>--}}
-            {{--                  <?php endif ?>--}}
-        });
-        $('#ms-teacher3').magicSuggest({
-            placeholder: 'تایپ کنید ...',
-            data: window.location.origin + '/app/api/teachers',
-            allowFreeEntries: false,
-            maxSelection: 1,
-            method: 'get',
-            {{--            <?php if($product->teacher3_id): ?>--}}
-            {{--            value:<?= json_encode(["{$product->teacher3_id}"]) ?>--}}
-            {{--                  <?php endif ?>--}}
-        });
         $('#ms-interviewers').magicSuggest({
             placeholder: 'تایپ کنید ...',
             data: window.location.origin + '/app/api/users',
             allowFreeEntries: false,
             method: 'get',
-            {{--            <?php if($product->interviewer_ids): ?>--}}
-            {{--            value:<?= json_encode($product->interviewer_ids) ?>--}}
-            {{--                  <?php endif ?>--}}
         });
 
 
@@ -458,23 +493,6 @@
             maxSelection: 1,
             method: 'get',
             {{--value:<?= json_encode(isset($product)?["{$product->category_id}"]:[]) ?>--}}
-        });
-
-        $('#ms-courses').magicSuggest({
-            placeholder: 'تایپ کنید ...',
-            data: window.location.origin + '/app/api/products',
-            allowFreeEntries: false,
-            maxSelection: 5,
-            method: 'get',
-            {{--value:<?= json_encode(isset($product)?$product->pre_reqs:[]) ?>--}}
-        });
-        $('#gift-courses').magicSuggest({
-            placeholder: 'تایپ کنید ...',
-            data: window.location.origin + '/app/api/products',
-            allowFreeEntries: false,
-            maxSelection: 5,
-            method: 'get',
-            {{--value:<?= json_encode(isset($product)?$product->gift_products:[]) ?>--}}
         });
 
         $('#ms-tags').magicSuggest({
