@@ -19,6 +19,8 @@ class Persona extends Model
 {
     use HasAttachment, HasFactory;
 
+    protected $table = 'core_personas';
+
     protected $guarded = ['id'];
 
     protected $casts = [

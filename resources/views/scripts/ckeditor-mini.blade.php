@@ -1,4 +1,4 @@
-<script src="{{ asset('js/plugins/ckeditor/ckeditor-mini.js?v=3') }}"></script>
+<script src="{{ asset('js/plugins/ckeditor/ckeditor-mini.js?v=4') }}"></script>
 <style>
     .ck-editor__editable {
         min-height: 200px;
@@ -15,7 +15,7 @@
                     }
                 },
                 fileUploadAdapter: {
-                    uploaderUrl: '{{ base_storage_url() }}',
+                    uploaderUrl: '{{ config('filesystems.disks.uploader.base_url') }}',
                     uploaderApiKey: '{{ generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()) }}',
                     storeAttachmentUrl: '{{ route('api.storeCKEditorFiles') }}',
                     _token: '{{ csrf_token() }}',

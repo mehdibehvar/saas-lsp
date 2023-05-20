@@ -26,7 +26,7 @@ class Gateway extends Model
 {
     use SoftDeletes;
 
-    protected $table = 'payment_gateways';
+    protected $table = 'salesflow_payment_gateways';
 
     protected $guarded = ['id'];
 

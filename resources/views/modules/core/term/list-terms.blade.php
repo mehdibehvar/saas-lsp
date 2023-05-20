@@ -31,19 +31,13 @@
                     <div class="list-col lg flex-grow-1">
                         <span class="title">نام</span>
                     </div>
-                    <div class="list-col flex-grow-1">
-                        <span class="title">توضیح</span>
-                    </div>
-                    <div class="list-col md align-items-center">
-                        <span class="title">نامک</span>
-                    </div>
-                    <div class="list-col sm">
+                    <div class="list-col sm align-items-center">
                         <span class="title">والد</span>
                     </div>
                     <div class="list-col md align-items-center">
                         <span class="title">مربوط به</span>
                     </div>
-                    <div class="list-col xs">
+                    <div class="list-col xs me-auto">
                         <span class="title justify-content-center">تعداد</span>
                     </div>
                 </div>

@@ -1,7 +1,7 @@
 <template>
     <div class="modal stable" id="attachment-modal">
         <div class="card" id="item_attachments_frm">
-            <div class="header text-success">
+            <div class="header text-primary">
                 <i class="icon si-paperclip-r"></i>
                 <span class="truncate">
                 پیوست ها:
@@ -14,7 +14,9 @@
                     <div class="col-12">
                         <template v-for="(upload_type,key,index) in this.$parent.$data.fields.upload_types">
                             <label class="ms-3" onclick="$('#ati').val('')">
-                                <input type="radio" name="file_type" :value="upload_type" v-model="attachment.type">
+                                <input @input="changeAttachmentType(upload_type)" type="radio" name="file_type"
+                                       :value="upload_type"
+                                       v-model="attachment.type">
                                 {{ key }}
                             </label>
                         </template>
@@ -23,10 +25,10 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6 col-sm-4">
-                        <div class="input">
-                            <input type="text" :placeholder="types[attachment.type].placeholder + fields.title"
-                                   name="title" id="ati" v-model="attachment.title" autocomplete="off">
+                        <div class="input-group">
                             <label>عنوان پیوست</label>
+                            <input type="text"
+                                   name="title" id="ati" v-model="attachment.title" autocomplete="off">
                         </div>
                     </div>
                     <div class="col-md-3 col-sm-4 col-6">
@@ -41,11 +43,11 @@
                             <i class="si-export-r"></i> شروع آپلود
                         </button>
                     </div>
-                    <div class="col-md-12" v-if="uploadPercent>0">
-                        <div class="progress me-auto w-100">
+                    <div class="col-md-12">
+                        <div class="progress">
                             <div class="progress-bar" style="--bg:var(--primary)"
-                                 :style="{width:uploadPercent + '%'}">
-                                <span style="float:right"> % {{ uploadPercent }}</span>
+                                 :style="{width:uploadPercent + '%'}" v-if="uploadPercent>0">
+                                % {{ uploadPercent }}
                             </div>
                         </div>
                     </div>
@@ -61,13 +63,12 @@
                                 <div class="d-flex align-items-center">
                                     <i :class="types[attach.type].icon"></i>
                                     <span style="margin-right:10px;font-weight:bold;">{{ attach.title }}</span>
-                                    <span v-if="attach.duration !== null" style="margin-right:10px;">زمان : {{
+                                    <span v-if="attach.duration !== null" class="me-3">زمان : {{
                                             convertTime(attach.duration)
                                         }}
                                     </span>
-                                    <span v-if="attach.size !== null" style="margin-right:10px;">حجم : {{
-                                            convertSize(attach.size)
-                                        }}
+                                    <span v-if="attach.size !== null" class="me-4 rtl">حجم :
+                                        <span class="ltr d-inline-flex">{{ convertSize(attach.size) }}</span>
                                     </span>
                                 </div>
                                 <div>
@@ -147,10 +148,14 @@ export default {
             let parentData = self.$parent.$data;
             const file = document.getElementById("file-input").files[0];
             const formData = new FormData();
-            const storageUrl = $('link#storage_url').attr('href');
+            const storage_action_url = (baseUrl = null) => {
+                baseUrl = baseUrl ?? $('link#storage_url').attr('href');
+
+                return baseUrl + '/process.php';
+            };
             formData.append("file", file);
             formData.append("api_key", parentData.fields.storage_api_key);
-            axios.post(`https://up.7learn.com/z/process.php`, formData, {
+            axios.post(storage_action_url(), formData, {
                 transformRequest: (data, headers) => {
                     delete headers.common['X-Requested-With'];
                     return data;
@@ -204,6 +209,7 @@ export default {
             this.show();
             Object.assign(this.$data.fields, fields);
             this.getAttachments();
+            this.changeAttachmentType(1);
         },
         getAttachments() {
             let self = this;
@@ -247,6 +253,9 @@ export default {
                     })
                 },
             });
+        },
+        changeAttachmentType(type) {
+            this.attachment.title = this.types[type].placeholder + this.fields.title
         },
         convertTime(duration) {
             let sec_num = parseInt(duration, 10); // don't forget the second param

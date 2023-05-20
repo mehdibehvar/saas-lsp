@@ -2,6 +2,7 @@
 
 namespace App\Modules\HLMS\Entities;
 
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Enums\CourseStatus;
 use App\Modules\HLMS\Database\Factories\CourseFactory;
@@ -48,6 +49,16 @@ class Course extends Model
     public static function getForSelect()
     {
         return self::query()->pluck('name_fa', 'id')->toArray();
+    }
+
+    public static function getCourseContent(Course $course, $currentModuleId = null, $currentLessonId = null, $currentSectionId = null)
+    {
+        $course->load(['modules', 'modules.lessons', 'modules.lessons.sections']);
+
+        return WebResponse::viewRender(
+            'modules.hlms.course.partials._course-content',
+            compact('course', 'currentModuleId', 'currentLessonId', 'currentSectionId')
+        );
     }
 
     public function modules(): HasMany

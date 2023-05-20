@@ -997,3 +997,91 @@
         }
     }
 }
+
+.card-grid-icons{
+    display: grid;
+    --item-w: 140px;
+    grid-template-columns: repeat(auto-fill, minmax(var(--item-w), 1fr));
+    gap: calc(var(--item-w) * 0.1);
+    > * {
+        position: relative;
+        display: -webkit-flex;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        padding: 44px 34px 30px 34px;
+        background: var(--secondary-2);
+        text-align: center;
+        color: var(--secondary-50);
+        font-size: 14px;
+        cursor: pointer;
+        border-radius: var(--base-radius);
+        transition: .2s;
+        overflow: hidden;
+        > * {
+            transition: .2s;
+        }
+        i{
+            font-size: 34px;
+        }
+        .unicode{
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 12px;
+            color: var(--secondary-30);
+        }
+        &:after{
+            position: absolute;
+            content: 'کپی کن';
+            background: var(--primary-70);
+            color: white;
+            height: 30px;
+            bottom: -30px;
+            left: 0;
+            right: 0;
+            padding: 4px;
+            font-size: 12px;
+            transition: .2s;
+            border-radius: 0;
+            z-index: 1;
+        }
+        &:before{
+            transition: .2s;
+            border-radius: var(--base-radius);
+            position: absolute;
+            content: '';
+            inset: 0;
+            border: solid 2px var(--primary-70);
+            opacity: 0;
+            z-index: 2;
+        }
+        &:hover, &.active{
+            background: var(--primary-10);
+            color: var(--primary-70);
+            .unicode{
+                color: var(--secondary)
+            }
+        }
+        &:hover{
+            &:after{
+                bottom: 0;
+            }
+            &:before{
+                opacity: 1;
+            }
+        }
+        &.text-success{
+            background: var(--success-10);
+            &:after{
+                background: var(--success);
+                content: 'کپی شد';
+                bottom: 0;
+            }
+            &:before{
+                border-color: var(--success)
+            }
+        }
+    }
+}

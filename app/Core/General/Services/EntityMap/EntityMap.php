@@ -4,73 +4,79 @@ namespace App\Core\General\Services\EntityMap;
 
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Enums\PlatformType;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 
 class EntityMap
 {
-    protected array $map;
+    protected Collection $map;
 
     public function __construct()
     {
         $this->map = Cache::remember('entity_map', 60 * 60 * 24 * 7, function () {
-            $platforms = Platform::query()
+            return Platform::query()
                 ->where('type', '=', PlatformType::Entity->value)
                 ->where('is_active', '=', 1)
                 ->get(['slug', 'name_fa', 'name_en', 'namespace']);
-
-            $data = [];
-            foreach ($platforms as $platform) {
-                $data[$platform->name_en] = $platform->only(['slug', 'name_fa', 'namespace']);
-            }
-
-            return $data;
         });
     }
 
-    public function exists(?string $entityType): bool
+    public function exists(?string $key, string $type = 'name_en'): bool
     {
-        if (! $entityType) {
+        if (!$key) {
             return false;
         }
 
-        return isset($this->map[$entityType]);
+        return (bool)$this->map->where($type, '=', $key)->first();
     }
 
-    public function toPersian(?string $entityType)
+    public function toPersian(?string $key, string $type = 'name_en')
     {
-        if (! $entityType || ! isset($this->map[$entityType]['name_fa'])) {
+        if (!$key || !($item = $this->map->where($type, '=', $key)->first())) {
             return;
         }
 
-        return $this->map[$entityType]['name_fa'];
+        return $item->name_fa ?? null;
     }
 
-    public function getSlug(?string $entityType)
+    public function getNameEn(?string $key, string $type = 'namespace')
     {
-        if (! $entityType || ! isset($this->map[$entityType]['slug'])) {
+        if (!$key || !($item = $this->map->where($type, '=', $key)->first())) {
             return;
         }
 
-        return $this->map[$entityType]['slug'];
+        return $item->name_en ?? null;
     }
 
-    public function getNamespace(?string $entityType)
+    public function getSlug(?string $key, string $type = 'name_en')
     {
-        if (! $entityType || ! isset($this->map[$entityType]['namespace'])) {
+        if (!$key || !($item = $this->map->where($type, '=', $key)->first())) {
             return;
         }
 
-        return $this->map[$entityType]['namespace'];
+        return $item->slug ?? null;
     }
 
-    public function getEntity(?string $entityType, ?int $entityId): ?Model
+    public function getNamespace(?string $key, string $type = 'name_en')
     {
-        $model = $this->getNamespace($entityType);
-        if (! $model || !\method_exists($model, 'query')) {
+        if (!$key || !($item = $this->map->where($type, '=', $key)->first())) {
+            return;
+        }
+
+        return $item->namespace ?? null;
+    }
+
+    public function getEntity(?string $key, ?int $id, string $type = 'name_en'): ?Model
+    {
+        if (!$key || !$id) {
+            return null;
+        }
+        $model = $this->getNamespace($key, $type);
+        if (!$model || !\method_exists($model, 'query')) {
             return null;
         }
 
-        return $model::query()->find($entityId);
+        return $model::query()->find($id);
     }
 }

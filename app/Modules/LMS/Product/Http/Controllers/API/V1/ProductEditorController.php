@@ -323,7 +323,8 @@ class ProductEditorController extends Controller
     {
         $productItemsFiler = new ProductItemsFilter();
 
-        $chapters = $productItemsFiler->search($request->get('s'))
+        $chapters = $productItemsFiler
+            ->searchWithoutRelation($request->get('s'))
             ->cloneQuery()
             ->where('type', ProductItemType::Chapter)
             ->where('product_id', '!=', $product->id)

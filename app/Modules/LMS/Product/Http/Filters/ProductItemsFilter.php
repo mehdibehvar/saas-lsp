@@ -26,6 +26,18 @@ class ProductItemsFilter extends EntityFilter
     }
 
 
+    public function searchWithoutRelation(?string $keyword): self
+    {
+        if (!$keyword) {
+            return $this;
+        }
+
+        $this->query->where('title', 'like', "%$keyword%");
+
+        return $this;
+    }
+
+
     public function chapters(bool $chapters = false): self
     {
         if (!$chapters) {
