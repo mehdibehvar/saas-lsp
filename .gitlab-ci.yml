@@ -16,8 +16,13 @@ Deployment (STG):
     - cp .env.example .env
     - chmod -R 777 storage bootstrap/cache
     - chmod +x ./docker/readiness-script.sh
+    - docker build -t 7learn_app:"$CI_PIPELINE_ID" .
+    - docker tag 7learn_app:latest 7learn_app:backup
+    - docker tag 7learn_app:"$CI_PIPELINE_ID" 7learn_app:latest
+    - docker image ls | grep 7learn_app
   script:
     - docker-compose up -d --build
+    - docker rmi 7learn_app:"$CI_PIPELINE_ID" 
   after_script:
     - ./docker/readiness-script.sh
     - yes | docker image prune
