@@ -5,7 +5,6 @@ namespace App\Core\Attribute\Http\Controllers;
 use App\Core\Attribute\Entities\Attribute;
 use App\Core\Attribute\Enums\AttributeEntity;
 use App\Core\Attribute\Enums\AttributeType;
-use App\Core\Attribute\Http\Attributes\AttributeAttribute;
 use App\Core\Attribute\Validators\CreateOrUpdateAttributeValidator;
 use App\Core\Attribute\Http\Filters\AttributeFilter;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
