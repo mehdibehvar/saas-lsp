@@ -88,7 +88,7 @@ class GenerateMetaDataCommand extends Command
             $moduleNamespace = $baseModuleNamespace . '\\' . $module;
             $moduleJsonData = $this->persistData($module, $moduleJsonData, $moduleNamespace, self::SUB_MODULE, $parent);
 
-            file_put_contents($moduleJsonFile, json_encode($moduleJsonData));
+            file_put_contents($moduleJsonFile, json_encode($moduleJsonData, JSON_UNESCAPED_UNICODE));
 
             $pathToEntities = sprintf("%s%s%s", $fullModulePath, DIRECTORY_SEPARATOR, 'Entities');
             $this->insertEntitiesData($pathToEntities, $moduleNamespace);
@@ -112,7 +112,7 @@ class GenerateMetaDataCommand extends Command
             $moduleNamespace = $baseModuleNamespace . '\\' . $module;
             $moduleJsonData = $this->persistData($module, $moduleJsonData, $moduleNamespace, self::MODULE);
 
-            file_put_contents($moduleJsonFile, json_encode($moduleJsonData));
+            file_put_contents($moduleJsonFile, json_encode($moduleJsonData, JSON_UNESCAPED_UNICODE));
 
             $pathToEntities = sprintf("%s%s%s", $fullModulePath, DIRECTORY_SEPARATOR, 'Entities');
             $this->insertEntitiesData($pathToEntities, $moduleNamespace);
@@ -138,7 +138,7 @@ class GenerateMetaDataCommand extends Command
             $namespace = $baseNamespace . '\\' . $module . '\\' . $submodule;
             $moduleJsonData = $this->persistData($submodule, $moduleJsonData, $namespace, self::SUB_MODULE);
             $this->updateParentId($moduleJsonData, $module);
-            file_put_contents($moduleJsonFile, json_encode($moduleJsonData));
+            file_put_contents($moduleJsonFile, json_encode($moduleJsonData, JSON_UNESCAPED_UNICODE));
 
             $pathToEntities = sprintf("%s%s%s", $fullSubmodulePath, DIRECTORY_SEPARATOR, 'Entities');
             $this->insertEntitiesData($pathToEntities, $namespace);
@@ -214,7 +214,7 @@ class GenerateMetaDataCommand extends Command
         }
 
 
-        file_put_contents($moduleDotJsonPath, json_encode($moduleDotJson));
+        file_put_contents($moduleDotJsonPath, json_encode($moduleDotJson, JSON_UNESCAPED_UNICODE));
     }
 
     protected function persistData($file, $moduleData, string $namespace, string $type, Platform $parent = null): array

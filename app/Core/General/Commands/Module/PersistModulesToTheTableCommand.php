@@ -51,7 +51,7 @@ class PersistModulesToTheTableCommand extends GenerateMetaDataCommand
         }
 
 
-        file_put_contents($moduleDotJsonPath, json_encode($moduleDotJson));
+        file_put_contents($moduleDotJsonPath, json_encode($moduleDotJson, JSON_UNESCAPED_UNICODE));
 
         foreach ($moduleDotJson['entities'] as $entity) {
             $p = Platform::updateOrCreate(['slug' => strtolower($entity['name_en']), 'type' => self::ENTITY], [
