@@ -2,6 +2,8 @@
 
 namespace App\Modules\Shop\Http\Controllers;
 
+use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Modules\Shop\Http\Filters\ProductFilter;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -12,9 +14,15 @@ class ShopController extends Controller
      * Display a listing of the resource.
      * @return Renderable
      */
-    public function index()
+    public function list(Request $request)
     {
-        return view('shop::index');
+        $products = (new ProductFilter)
+            ->select(['*'])
+            ->search($request->get('s'))
+            ->latest()
+            ->paginate();
+
+        return WebResponse::view('modules.shop.product.list', get_defined_vars());
     }
 
     /**
