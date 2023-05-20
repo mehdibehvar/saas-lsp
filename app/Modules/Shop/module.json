@@ -1,11 +1,1 @@
-{
-    "name": "Shop",
-    "alias": "shop",
-    "description": "",
-    "keywords": [],
-    "priority": 0,
-    "providers": [
-        "App\\Modules\\Shop\\Providers\\ShopServiceProvider"
-    ],
-    "files": []
-}
+{"name":"Shop","alias":"shop","description":"","keywords":[],"priority":0,"providers":["App\\Modules\\Shop\\Providers\\ShopServiceProvider"],"files":[],"type":"module","slug":"shop","name_en":"Shop","name_fa":"","namespace":"App\\Modules\\Shop","icon_class":"","route_name":"","is_active":1}
