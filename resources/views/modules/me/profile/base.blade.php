@@ -23,19 +23,28 @@
                     </div>
                 </a>
             </div>
-            <form class="row content tab-content padding ajax-form flex-column" action="/app/profile/save-names"
+            <form class="row content tab-content padding ajax-form flex-column"
+                  data-jsc="ajax-form"
+                  data-after-success="refresh"
+                  action="{{ route('core.user.update-info') }}"
                   method="post">
+                @csrf
+                @method('PUT')
                 <div class="col-xl-4 col-md-6">
                     <label>نام و نام خانوادگی</label>
                 </div>
                 <div class="col-xl-4 col-md-6">
-                    <input name="fullname" type="text" value="میلاد بسحاق" placeholder="نام و نام خانوادگی ...">
+                    <input name="real_name" type="text"
+                           value="{{ \App\Core\User\Facades\UserService::user()->real_name }}"
+                           placeholder="نام و نام خانوادگی ...">
                 </div>
                 <div class="col-xl-4 col-md-6">
                     <label class="mt-2">نام نمایشی در سایت</label>
                 </div>
                 <div class="col-xl-4 col-md-6">
-                    <input name="displayname" type="text" value="میلاد بسحاق" placeholder="نام نمایشی ...">
+                    <input name="display_name" type="text"
+                           value="{{ \App\Core\User\Facades\UserService::user()->display_name }}"
+                           placeholder="نام نمایشی ...">
                 </div>
                 <div class="col-xl-4 col-md-6">
                     <button class="btn-primary px-5 mt-2">ارسال</button>
