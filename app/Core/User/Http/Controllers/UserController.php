@@ -11,6 +11,7 @@ use App\Core\User\Entities\User;
 use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Notifications\UserRegistrationSMSNotification;
 use App\Core\User\Validators\UpdatePasswordValidator;
+use App\Core\User\Validators\UpdateUserInfoValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -109,5 +110,22 @@ class UserController extends Controller
         $currentUser->save();
 
         return JsonResponse::success('رمزعبور بروزرسانی شد');
+    }
+
+    public function updateInfo(Request $request)
+    {
+        $updateUserInfoValidator = UpdateUserInfoValidator::validateOrFail($request->all());
+        $currentUser = UserService::user();
+
+        try {
+            $currentUser->update([
+                'real_name' => $updateUserInfoValidator->get('real_name'),
+                'display_name' => $updateUserInfoValidator->get('display_name'),
+            ]);
+        } catch (\Exception $exception) {
+            return JsonResponse::badRequest($exception->getMessage());
+        }
+
+        return JsonResponse::success('ذخیره شد');
     }
 }

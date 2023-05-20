@@ -14,6 +14,7 @@ Route::prefix('core/user')->name('core.user.')->group(function () {
     Route::get('login-as={user:id}', [UserController::class, 'loginAsAnotherUser'])->name('login-as');
     Route::get('login-as-yourself', [UserController::class, 'loginAsYourself'])->name('login-as-yourself');
     Route::put('update-password', [UserController::class, 'updatePassword'])->name('update-password');
+    Route::put('update-info', [UserController::class, 'updateInfo'])->name('update-info');
 });
 
 Route::get('login', [AuthenticationController::class, 'loginForm'])->name('auth.login.form')->middleware('guest');
