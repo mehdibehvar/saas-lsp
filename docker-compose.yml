@@ -8,6 +8,7 @@ services:
         container_name: ${APP_NAME}_app
         restart: unless-stopped
         tty: true
+        user: root
         environment:
             SERVICE_NAME: ${APP_NAME}
             SERVICE_TAGS: ${APP_ENV}
