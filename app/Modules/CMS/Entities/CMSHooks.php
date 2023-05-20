@@ -2,17 +2,24 @@
 
 namespace App\Modules\CMS\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\General\Utilities\DatesInFa;
 use App\Core\Term\Entities\Term;
+use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class CMSHooks extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes, HasAttachment, DatesInFa;
 
     protected $fillable = [];
     protected $table = 'cms_hooks';
+    protected $casts = [
+        'status' => HookStatus::class,
+    ];
 
     protected static function newFactory()
     {
@@ -22,5 +29,10 @@ class CMSHooks extends Model
     public function terms(): MorphToMany
     {
         return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
+    }
+
+    public function getMainCategoryAttribute()
+    {
+        return $this->terms->where('pivot.is_main', true)->first() ?? null;
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\CMS\Http\Controllers\CMSHookController;
 use Illuminate\Support\Facades\Route;
 use App\Modules\CMS\Http\Controllers\PostController;
 
@@ -19,6 +20,21 @@ Route::prefix('cms/post')->name('cms.post.')->group(function () {
     Route::post('{post}/partialUpdate', [PostController::class, 'partialUpdate'])->name('partial.update');
 
     Route::post('{post}/delete', [PostController::class, 'delete'])->name('delete');
+});
+
+Route::prefix('cms/hook')->name('cms.hook.')->group(function () {
+
+    Route::get('list', [CMSHookController::class, 'list'])->name('list');
+
+    Route::get('add', [CMSHookController::class, 'add'])->name('add');
+
+    Route::post('create', [CMSHookController::class, 'create'])->name('create');
+
+    Route::get('{post}/edit', [CMSHookController::class, 'edit'])->name('edit');
+
+    Route::post('{post}/update', [CMSHookController::class, 'update'])->name('update');
+
+    Route::post('{post}/delete', [CMSHookController::class, 'delete'])->name('delete');
 });
 
 Route::prefix('cms')->name('cms.')->group(function () {

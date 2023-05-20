@@ -24,6 +24,7 @@ return new class extends Migration {
             $table->json('persona_ids');
             $table->enum('status', array_column(HookStatus::cases(), 'value'));
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

@@ -16,17 +16,16 @@ class CMSHooksFactory extends Factory
     public function definition()
     {
         $faker_fa = \Faker\Factory::create('fa_IR');
-        $title_en = $this->faker->unique()->realText(rand(30, 150));
-        $title_fa = $faker_fa->realText(rand(30, 150));
-
+        $title_en = $this->faker->unique()->realText(rand(20, 25));
+        $title_fa = $faker_fa->realText(rand(30, 50));
         return [
-            'slug' => Str::slug($title_en),
+            'slug' => $this->faker->unique()->slug(),
             'title_fa' => $title_fa,
             'title_en' => $title_en,
             'description' => $faker_fa->realText(800),
             'file' => 'examples/file.pdf',
             'banner' => 'examples/banner.jpg',
-            'persona_ids' => json_encode((Persona::take(rand(1, 3))->pluck('id') ?? Persona::factory()->count(3)->create()->pluck('id')->toArray())),
+            'persona_ids' => json_encode([]),
             'status' => $this->faker->randomElement(HookStatus::cases())->value,
         ];
     }
