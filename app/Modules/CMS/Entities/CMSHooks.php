@@ -28,6 +28,7 @@ class CMSHooks extends Model
     protected $table = 'cms_hooks';
     protected $casts = [
         'status' => HookStatus::class,
+        'persona_ids' => 'array',
     ];
 
     protected static function newFactory()

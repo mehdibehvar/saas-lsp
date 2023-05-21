@@ -28,7 +28,7 @@ class CreateHookValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        if (!in_array($this->requestData['main_category'][0], $this->requestData['categories'])) {
+        if (!in_array($this->requestData['main_category'], $this->requestData['categories'])) {
             $this->setError('دسته بندی اصلی باید در لیست دسته بندی انتخابی باشد!');
 
             return true;

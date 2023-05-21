@@ -12,6 +12,7 @@ use App\Core\User\Entities\User;
 use App\Modules\CMS\Entities\CMSHooks;
 use App\Modules\CMS\Enums\HookStatus;
 use App\Modules\CMS\Validators\CreateHookValidator;
+use App\Modules\CMS\Validators\UpdateHookValidator;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use App\Modules\CMS\DTOs\CreatePostDTO;
@@ -33,7 +34,7 @@ class CMSHookController extends Controller
 
     public function list(Request $request)
     {
-        $hooks = CMSHooks::with('terms')->latest()->get();
+        $hooks = CMSHooks::with('terms')->latest()->paginate();
 
         return WebResponse::view('modules.cms.hooks.list', compact('hooks'));
     }
@@ -55,15 +56,50 @@ class CMSHookController extends Controller
     public function create(Request $request)
     {
         CreateHookValidator::validateOrFail($request->all());
-        if ($request->has('file')) {
-            $file = json_decode($request->get('file'), true);
-            $attachmentFile = Attachment::createOrUpdate($file);
-        }
-        if ($request->has('banner')) {
-            $banner = json_decode($request->get('banner'), true);
-            $attachmentBanner = Attachment::createOrUpdate($banner);
-        }
+        list($attachmentFile, $attachmentBanner) = $this->setAttachment($request);
         $hook = CMSHooks::create(array_merge(
+            $request->all(),
+            [
+                'file' => $attachmentFile->url,
+                'banner' => $attachmentBanner->url,
+                'persona_ids' => json_encode(array_map('intval', $request->get('persona_ids'))),
+            ]
+        ));
+        $this->syncAttachments($hook, $attachmentFile, $attachmentBanner);
+
+        if ($request->has('categories') and $request->has('tags')) {
+            $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('main_category'));
+            $this->prepareTerms(TermType::Tag, $request->get('tags'));
+            $hook->terms()->sync($this->terms);
+        }
+
+        return JsonResponse::json('قلاب با موفقیت ابجاد شد!', Response::HTTP_ACCEPTED, [
+            'backUrl' => route('cms.hook.edit', $hook->id),
+        ]);
+    }
+
+    public function edit(CMSHooks $hook)
+    {
+        $hook->persona_ids;
+        $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
+
+        $terms = Term::select(['id', 'name_fa', 'type'])->latest()->get();
+
+        $categories = $terms->where('type', TermType::Category->value);
+        $tags = $terms->where('type', TermType::Tag->value);
+
+        $hookStatus = HookStatus::cases();
+
+        return WebResponse::view('modules.cms.hooks.edit', compact('personas', 'categories', 'tags', 'hookStatus', 'hook'));
+
+    }
+
+    public function update(Request $request, CMSHooks $hook)
+    {
+        UpdateHookValidator::validateOrFail($request->all());
+
+        list($attachmentFile, $attachmentBanner) = $this->setAttachment($request);
+        $hook->update(array_merge(
             $request->all(),
             [
                 'file' => $attachmentFile->url,
@@ -71,17 +107,15 @@ class CMSHookController extends Controller
                 'persona_ids' => json_encode($request->get('persona_ids'))
             ]
         ));
-        $hook->attachments()->sync($attachmentFile);
-        $hook->attachments()->sync($attachmentBanner);
+        $this->syncAttachments($hook, $attachmentFile, $attachmentBanner);
 
         if ($request->has('categories') and $request->has('tags')) {
-            $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('main_category')[0]);
+            $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('main_category'));
             $this->prepareTerms(TermType::Tag, $request->get('tags'));
             $hook->terms()->sync($this->terms);
         }
 
-        return JsonResponse::json('قلاب با موفقیت ابجاد شد!', Response::HTTP_ACCEPTED, [
-            'backUrl' => route('cms.hook.edit', $hook->id),
+        return JsonResponse::json('قلاب با موفقیت بروز شد!', Response::HTTP_ACCEPTED, [
         ]);
     }
 
@@ -100,5 +134,34 @@ class CMSHookController extends Controller
                 'is_main' => $mainTerm == $term
             ];
         }
+    }
+
+    /**
+     * @param CMSHooks $hook
+     * @param Attachment|null $attachmentFile
+     * @param Attachment|null $attachmentBanner
+     * @return void
+     */
+    public function syncAttachments(CMSHooks $hook, ?Attachment $attachmentFile, ?Attachment $attachmentBanner): void
+    {
+        $hook->attachments()->sync($attachmentFile);
+        $hook->attachments()->sync($attachmentBanner);
+    }
+
+    /**
+     * @param Request $request
+     * @return array
+     */
+    public function setAttachment(Request $request): array
+    {
+        if ($request->has('file')) {
+            $file = json_decode($request->get('file'), true);
+            $attachmentFile = Attachment::createOrUpdate($file);
+        }
+        if ($request->has('banner')) {
+            $banner = json_decode($request->get('banner'), true);
+            $attachmentBanner = Attachment::createOrUpdate($banner);
+        }
+        return array($attachmentFile, $attachmentBanner);
     }
 }

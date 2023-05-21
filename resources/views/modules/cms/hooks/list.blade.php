@@ -1,5 +1,5 @@
 @extends('layouts.base')
-@section('title', 'مقالات')
+@section('title', 'لیست قلاب ها')
 @section('content')
     <div class="dash-content">
         <section>
@@ -39,11 +39,11 @@
                         @endforeach
                     </div>
                 </div>
-                {{--                <div class="row row-fix-m">--}}
-                {{--                    <div class="col-12 pt-4">--}}
-                {{--                        {{ $hooks->appends(request()->all())->links('Component::pagination') }}--}}
-                {{--                    </div>--}}
-                {{--                </div>--}}
+                <div class="row row-fix-m">
+                    <div class="col-12 pt-4">
+                        {{ $hooks->appends(request()->all())->links('Component::pagination') }}
+                    </div>
+                </div>
             </div>
         </section>
     </div>
