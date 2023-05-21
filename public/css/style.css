@@ -12139,7 +12139,7 @@ body {
   background: var(--base-bg);
 }
 .dash-base.sidebar-expanded .dash-sidebar {
-  width: 0;
+  width: 0 !important;
   padding-right: 0;
   padding-left: 1px;
   opacity: 0;
@@ -12288,14 +12288,17 @@ body {
 .dash-sidebar .accordion > :not(.label):hover .icon {
   color: var(--sidebar-accordion-links-hover-icon-color);
 }
-.dash-sidebar.minimize {
+.dash-sidebar.minimize:not(:hover) {
   width: var(--sidebar-minimize-width);
 }
-.dash-sidebar.minimize .accordion > * .text {
+.dash-sidebar.minimize:not(:hover) .accordion > * {
+  padding: 0 20px;
+}
+.dash-sidebar.minimize:not(:hover) .accordion > * .text {
   width: 0;
   opacity: 0;
 }
-.dash-sidebar:not(.minimize) .accordion .label .icon {
+.dash-sidebar:not(.minimize) .accordion .label .icon, .dash-sidebar.minimize:hover .accordion .label .icon {
   display: none;
 }
 .dash-sidebar, .dash-sitckybar {
@@ -12728,8 +12731,14 @@ body {
   font-weight: 600;
   font-size: 17px;
 }
+.accordion .label .icon {
+  color: var(--secondary-50);
+}
 .accordion.expanded .label, .accordion .label:hover {
   color: var(--secondary);
+}
+.accordion.expanded .label .icon, .accordion .label:hover .icon {
+  color: var(--primary-70);
 }
 .accordion.expanded > *:not(.label) {
   opacity: 1;

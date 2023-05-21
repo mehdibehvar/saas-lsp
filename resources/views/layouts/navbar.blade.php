@@ -1,4 +1,5 @@
 <div class="dash-navbar">
+    <i class="hoverable si-record" onclick="toggleClass(this, '.dash-sidebar', 'minimize');$(this).toggleClass('si-record-r')"></i>
     <i class="btn-circle sidebar-toggle si-menu-r d-flex d-md-none" onclick="$('body').toggleClass('sidebar-expanded')"></i>
     @yield('breadcrumb')
     <a href="{{ url('') }}" class="navbar-brand me-auto ms-4" style="background-image: url({{ setting('logo_url') }})"></a>

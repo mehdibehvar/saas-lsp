@@ -650,6 +650,16 @@ if (!function_exists('FAKER')) {
                 "تم تابستان اسپلش",
                 "تم جزر و مد"
             ],
+            "icon" => [
+                "si-user",
+                "si-nut",
+                "si-folder",
+                "si-bell",
+                "si-play-circle",
+                "si-heart",
+                "si-email",
+                "si-sticker",
+            ],
         ];
 
         return $array[$random][array_rand($array[$random], 1)];

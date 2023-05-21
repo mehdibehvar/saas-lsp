@@ -77,9 +77,15 @@
     color: var(--secondary-50);
     font-weight: 600;
     font-size: 17px;
+      .icon{
+          color: var(--secondary-50);
+      }
   }
   &.expanded .label,.label:hover{
     color: var(--secondary);
+      .icon{
+          color: var(--primary-70);
+      }
   }
   &.expanded{
     > * {

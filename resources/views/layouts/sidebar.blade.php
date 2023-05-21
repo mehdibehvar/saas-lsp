@@ -18,7 +18,7 @@
                     )
 
                     <div class="label">
-                        <i class="si-box-r icon"></i>
+                        <i class="icon {{ FAKER('icon').'-r' }}"></i>
                         <span class="text"><?= modules($menuTitle)->name_fa ?></span>
                     </div>
 

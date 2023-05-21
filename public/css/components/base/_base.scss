@@ -8,7 +8,7 @@
     background: var(--base-bg);
     &.sidebar-expanded{
       .dash-sidebar{
-        width: 0;
+        width: 0 !important;
         padding-right: 0;
         padding-left: 1px;
         opacity: 0;
@@ -169,14 +169,17 @@
               }
           }
       }
-      &.minimize{
+      &.minimize:not(:hover){
           width: var(--sidebar-minimize-width);
-          .accordion > * .text {
-              width: 0;
-              opacity: 0;
+          .accordion > * {
+              padding: 0 20px;
+              .text {
+                  width: 0;
+                  opacity: 0;
+              }
           }
       }
-      &:not(.minimize){
+      &:not(.minimize),&.minimize:hover{
           .accordion .label .icon {
               display: none;
           }
