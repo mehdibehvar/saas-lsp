@@ -34,6 +34,17 @@
                     @csrf
                     <input type="hidden" id="nestable-output" name="output" value="">
                 </form>
+
+                {{--Test block--}}
+{{--                <div class="padding-x mt-4 dd" id="nestable2">
+                    <ol class="dd-list">
+                        @foreach($quickbarLinks as $quickbarLink)
+                            <li class="dd-item" data-id="{{ $quickbarLink->id }}">
+                                <div class="dd-handle w-100">{{ $quickbarLink->title }}</div>
+                            </li>
+                        @endforeach
+                    </ol>
+                </div>--}}
             </div>
         </section>
     </div>
@@ -181,7 +192,9 @@
             }
         };
 
-        $('#nestable').nestable({maxDepth: 1})
-        // updateOutput($('#nestable').data('output', $('#nestable-output')));
+        $('#nestable').nestable({maxDepth: 1}).on('change', updateOutput);
+        updateOutput($('#nestable').data('output', $('#nestable-output')));
+
+        $('#nestable2').nestable({maxDepth: 1});
     </script>
 @endsection

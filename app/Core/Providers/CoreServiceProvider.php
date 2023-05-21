@@ -72,6 +72,7 @@ class CoreServiceProvider extends ServiceProvider
             'Platform/Database/Migrations',
             'Platform/Event/Database/Migrations',
             'Platform/Icon/Database/Migrations',
+            'Platform/Quickbar/Database/Migrations',
             'Notification/Database/Migrations',
             'Location/Database/Migrations',
             'Bank/Database/Migrations',

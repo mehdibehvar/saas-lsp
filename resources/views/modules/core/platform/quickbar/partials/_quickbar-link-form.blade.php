@@ -47,7 +47,7 @@
         <div class="row d-flex align-items-center">
             <div class="col-sm-8">
                 <label>
-                    <input class="switch" type="checkbox" name="is_global">
+                    <input class="switch" type="checkbox" name="is_global" {{ isset($quickbarLink) && $quickbarLink->is_global ? 'checked' : '' }}>
                     برای همه
                 </label>
             </div>

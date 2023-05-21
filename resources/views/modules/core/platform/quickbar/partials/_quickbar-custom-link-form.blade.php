@@ -6,7 +6,7 @@
 
     <div class="col-lg-4 col-12">
         <div class="input-group">
-            <label>ایکون</label>
+            <label style="min-width: auto">ایکون</label>
             {{--TODO: show icons in options--}}
             <select name="icon_id" class="select2">
                 @foreach($icons as $id => $class)
@@ -19,7 +19,7 @@
 
     <div class="col-lg-4 col-12">
         <div class="input-group">
-            <label>عنوان</label>
+            <label style="min-width: auto">عنوان</label>
             <input type="text" name="title" value="{{ $quickbarLink->title ?? '' }}">
         </div>
     </div>
@@ -28,8 +28,8 @@
         <div class="input-group">
             <label>نحوه باز شدن لینک</label>
             <select class="select2" name="is_external">
-                <option value="0">در صفحه کنونی</option>
-                <option value="1">در صفحه جدید</option>
+                <option {{ !isset($quickbarLink) || !$quickbarLink->is_external ? 'selected' : ''  }} value="0">در صفحه کنونی</option>
+                <option {{ isset($quickbarLink) && $quickbarLink->is_external ? 'selected' : ''  }} value="1">در صفحه جدید</option>
             </select>
         </div>
     </div>
@@ -45,7 +45,7 @@
         <div class="row d-flex align-items-center">
             <div class="col-sm-8">
                 <label>
-                    <input class="switch" type="checkbox" name="is_global">
+                    <input class="switch" type="checkbox" {{ isset($quickbarLink) && $quickbarLink->is_global ? 'checked' : '' }} name="is_global">
                     برای همه
                 </label>
             </div>

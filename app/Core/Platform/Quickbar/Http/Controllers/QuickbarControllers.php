@@ -9,7 +9,6 @@ use App\Core\Platform\Quickbar\Entities\QuickbarLink;
 use App\Core\Platform\Quickbar\Http\Filters\QuickbarFilter;
 use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 
 class QuickbarControllers
 {
@@ -33,11 +32,11 @@ class QuickbarControllers
         if ($menuItem) {
             [$class, $title, $url] = explode('_', $menuItem);
             $icon_id = Icon::query()->where('class', '=', $class)->first()->id;
-            $quickbarLink->is_custom_link = 1;
-        }else {
+        } else {
             $icon_id = $request->get('icon_id');
             $title = $request->get('title');
             $url = $request->get('url');
+            $quickbarLink->is_custom_link = 1;
         }
 
         $quickbarLink->user_id = UserService::userId();
@@ -45,6 +44,7 @@ class QuickbarControllers
         $quickbarLink->title = $title;
         $quickbarLink->url = $url;
         $quickbarLink->is_external = $request->get('is_external');
+        $quickbarLink->is_global = $request->has('is_global');
         $quickbarLink->save();
 
         return JsonResponse::success('کلمات کلیدی با موفقیت ذخیره شدند.');
@@ -52,7 +52,7 @@ class QuickbarControllers
 
     public function toggleStatus(QuickbarLink $quickbarLink)
     {
-        $quickbarLink->is_active = ! $quickbarLink->is_active;
+        $quickbarLink->is_active = !$quickbarLink->is_active;
         $quickbarLink->save();
     }
 
