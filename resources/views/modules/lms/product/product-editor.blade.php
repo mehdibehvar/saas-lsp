@@ -8,17 +8,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
     @include('Script::quill-editor-multiple')
-    <script>
-        $('.select-js-add').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-items').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-    </script>
     @include("Script::vitejs")
 @endsection

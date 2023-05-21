@@ -33,7 +33,7 @@
     <div class="col-lg-4">
         <div class="input-group">
             <label>مدیران این فرایند</label>
-            <select name="allowed_roles[]" id="" class="select-js-can-management-tasks">
+            <select name="allowed_roles[]" id="">
                 @foreach($roles as $role)
                     <option value="{{ $role->name_en }}" {{ in_array($role->name_en, $workflow->allowed_roles) ? 'selected' : ''}}>{{ $role->name_fa }}</option>
                 @endforeach

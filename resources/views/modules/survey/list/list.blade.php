@@ -45,11 +45,4 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-header').magicSuggest({
-            placeholder: 'تایپ کنید...',
-            cls: 'select-js w-100 sm'
-        });
-    </script>
 @endsection

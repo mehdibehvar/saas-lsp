@@ -17,7 +17,10 @@
                     modules($menuTitle)->is_active
                     )
 
-                    <div class="label"><?= modules($menuTitle)->name_fa ?></div>
+                    <div class="label">
+                        <i class="si-box-r icon"></i>
+                        <span class="text"><?= modules($menuTitle)->name_fa ?></span>
+                    </div>
 
                     @foreach($subMenus as $menu)
                         @if(!isset($menu['url']))

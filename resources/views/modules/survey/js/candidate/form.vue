@@ -23,18 +23,20 @@
                         <div class="col-6">
                             <div class="input-group">
                                 <label>نوع</label>
-                                <select class="select-js-add-voice">
-                                    <option>محصول</option>
-                                    <option>دوره</option>
+                                <select class="select2">
+                                    <option></option>
+                                    <option value="1">محصول</option>
+                                    <option value="2">دوره</option>
                                 </select>
                             </div>
                         </div>
                         <div class="col-6">
                             <div class="input-group">
                                 <label>انتخاب محصول</label>
-                                <select class="select-js-add-voice">
-                                    <option>محصول</option>
-                                    <option>دوره</option>
+                                <select class="select2">
+                                    <option></option>
+                                    <option value="1">محصول</option>
+                                    <option value="2">دوره</option>
                                 </select>
                             </div>
                         </div>
@@ -65,7 +67,8 @@
                                     <div class="col-lg-4">
                                         <div class="input-group">
                                             <label class="min-w-fit">کاربر</label>
-                                            <select v-model="user_id" class="select-js-add-voice">
+                                            <select v-model="user_id" class="select2">
+                                                <option></option>
                                                 <template v-for="user in users">
                                                     <option :value="user">{{ user.display_name }}</option>
                                                 </template>

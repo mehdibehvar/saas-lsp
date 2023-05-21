@@ -129,7 +129,7 @@
   }
   &-sidebar{
     height: calc(100vh - var(--navbar-height));
-    padding: 8px 12px 32px 16px;
+    padding: 0 calc(var(--base-gutter) / 2) calc(var(--base-gutter) * 2) 0;
     z-index: 6;
     transition: padding-right .15s cubic-bezier(0.4,0,0.2,1), padding-left .15s cubic-bezier(0.4,0,0.2,1), opacity .15s cubic-bezier(0.4,0,0.2,1), width .15s cubic-bezier(0.4,0,0.2,1);
     width: var(--sidebar-width);
@@ -169,6 +169,18 @@
               }
           }
       }
+      &.minimize{
+          width: var(--sidebar-minimize-width);
+          .accordion > * .text {
+              width: 0;
+              opacity: 0;
+          }
+      }
+      &:not(.minimize){
+          .accordion .label .icon {
+              display: none;
+          }
+      }
   }
   &-sidebar,&-sitckybar{
     overflow-y: scroll;
@@ -185,7 +197,7 @@
     width: 1%;
     min-width: 0;
     gap: var(--base-gutter);
-    padding: 0 var(--base-gutter) var(--base-gutter);
+    padding: 0 calc(var(--base-gutter) / 2) var(--base-gutter) var(--base-gutter);
     > section{
       flex: 1 1 auto;
       min-width: 0;
@@ -479,7 +491,7 @@
   }
   @media(min-width: 1550px) {
     &-base {
-      max-width: 1550px;
+      max-width: var(--base-max-width);
       margin: 0 auto;
     }
     &-stickybar{

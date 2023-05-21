@@ -16,7 +16,7 @@
                     </a>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-sm-4 col-7 d-none d-sm-inline filter-content">
-                    <select class="select-js-header"></select>
+                    <select class="select2 sm"></select>
                 </div>
             </div>
             <div class="content">
@@ -28,11 +28,4 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-header').magicSuggest({
-            placeholder: 'تایپ کنید...',
-            cls: 'select-js w-100 sm'
-        });
-    </script>
 @endsection

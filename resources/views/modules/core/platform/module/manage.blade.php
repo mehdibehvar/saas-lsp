@@ -58,14 +58,6 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-route-names').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-            maxSelection: 1
-        });
-    </script>
 @endsection
 @section('modals')
     @include('Component::action-modal')

@@ -33,11 +33,4 @@
 @endsection
 
 @section('footer')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-filter').magicSuggest({
-            placeholder: 'فیلتر دوره',
-            cls: 'select-js w-100'
-        });
-    </script>
 @endsection

@@ -5342,7 +5342,7 @@ disabled,
   --base-gutter: 1rem;
   --base-gutter-lg: .75rem;
   --base-gutter-sm: .5rem;
-  --base-radius: var(--base-gutter);
+  --base-radius: 8px;
   --base-max-width: 1550px;
   --stickybar-width: 80px;
   --stickybar-bg: var(--primary-15);
@@ -5350,11 +5350,12 @@ disabled,
   --stickybar-item-color-hover: var(--base-color);
   --stickybar-item-bg-hover: var(--primary-30);
   --sidebar-width: 240px;
+  --sidebar-minimize-width: calc( 40px + 22px + calc(var(--base-gutter) / 2));
   --sidebar-bg: var(--primary-7);
   --sidebar-accordion-label-color: var(--secondary-50);
   --sidebar-accordion-label-color-hover: var(--secondary);
   --sidebar-accordion-links-color: var(--secondary);
-  --sidebar-accordion-links-radius: 20px;
+  --sidebar-accordion-links-radius: calc(var(--base-radius) / 2);
   --sidebar-accordion-links-bg-hover: white;
   --sidebar-accordion-links-hover-icon-color: var(--primary);
   --navbar-height: 72px;
@@ -12251,7 +12252,7 @@ body {
 }
 .dash-sidebar {
   height: calc(100vh - var(--navbar-height));
-  padding: 8px 12px 32px 16px;
+  padding: 0 calc(var(--base-gutter) / 2) calc(var(--base-gutter) * 2) 0;
   z-index: 6;
   transition: padding-right 0.15s cubic-bezier(0.4, 0, 0.2, 1), padding-left 0.15s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1), width 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   width: var(--sidebar-width);
@@ -12287,6 +12288,16 @@ body {
 .dash-sidebar .accordion > :not(.label):hover .icon {
   color: var(--sidebar-accordion-links-hover-icon-color);
 }
+.dash-sidebar.minimize {
+  width: var(--sidebar-minimize-width);
+}
+.dash-sidebar.minimize .accordion > * .text {
+  width: 0;
+  opacity: 0;
+}
+.dash-sidebar:not(.minimize) .accordion .label .icon {
+  display: none;
+}
 .dash-sidebar, .dash-sitckybar {
   overflow-y: scroll;
   -ms-overflow-style: none;
@@ -12302,7 +12313,7 @@ body {
   width: 1%;
   min-width: 0;
   gap: var(--base-gutter);
-  padding: 0 var(--base-gutter) var(--base-gutter);
+  padding: 0 calc(var(--base-gutter) / 2) var(--base-gutter) var(--base-gutter);
 }
 .dash-content > section {
   flex: 1 1 auto;
@@ -12574,7 +12585,7 @@ body {
 }
 @media (min-width: 1550px) {
   .dash-base {
-    max-width: 1550px;
+    max-width: var(--base-max-width);
     margin: 0 auto;
   }
   .dash-stickybar:before {
@@ -12677,6 +12688,7 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1), width 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .accordion > * .badge {
   margin-right: auto;
@@ -12710,7 +12722,7 @@ body {
   font-weight: 600;
 }
 .accordion .label {
-  padding: 0 16px 0 8px;
+  padding: 0 20px 0 8px;
   cursor: pointer;
   color: var(--secondary-50);
   font-weight: 600;
@@ -14866,7 +14878,7 @@ a.badge-message:hover {
   flex-direction: column;
   align-items: center;
   gap: 7px;
-  padding: 44px 34px 30px 34px;
+  padding: 44px 20px 30px 20px;
   background: var(--secondary-2);
   text-align: center;
   color: var(--secondary-50);
@@ -14882,12 +14894,17 @@ a.badge-message:hover {
 .card-grid-icons > * i {
   font-size: 34px;
 }
-.card-grid-icons > * .unicode {
+.card-grid-icons > * .header {
   position: absolute;
   top: 20px;
   left: 20px;
+  right: 20px;
   font-size: 12px;
   color: var(--secondary-30);
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 .card-grid-icons > *:after {
   position: absolute;
@@ -15171,7 +15188,7 @@ input, textarea, select, .dropdown.select, #editorjs {
   background: transparent !important;
 }
 
-.input > *:not(label), .input-group > *:not([class^=btn-], [class*=" btn-"], .btn, button), textarea, #editorjs {
+.input > *:not(label), .input-group > *:not([class^=btn-], [class*=" btn-"], .btn, button, .select2, [class^=select2-], [class*=" select2-"]), textarea:not(.select2-search__field), #editorjs {
   font-size: 16px;
   line-height: 46px;
   font-weight: 420;
@@ -15293,7 +15310,7 @@ select.sm, .dropdown.select.sm {
   background-position-y: 19px;
 }
 
-textarea, #editorjs {
+textarea:not(.select2-search__field), #editorjs {
   line-height: 35px !important;
   padding-top: calc(var(--input-padding-single) * 0.75) !important;
   padding-bottom: calc(var(--input-padding-single) * 0.75) !important;

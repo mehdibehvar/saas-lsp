@@ -90,7 +90,8 @@
                             <div class="col-lg-8 col-12">
                                 <div class="input-group">
                                     <label>ناظران سازمان</label>
-                                    <select name="supervisors_id" class="supervisors">
+                                    <select name="supervisors_id" class="select2">
+                                        <option></option>
                                         @foreach($users as $user)
                                             <option value="{{ $user['id'] }}" {{ isset($organization->supervisors_id) && in_array($user['id'], $organization->supervisors_id) ? 'selected' : '' }}>{{ $user['display_name'].' - '.$user['email'] }}</option>
                                         @endforeach
@@ -121,11 +122,4 @@
 @endsection
 
 @section('footer')
-    @include('Script::magic-suggest')
-    <script>
-        $('.supervisors').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-        });
-    </script>
 @endsection

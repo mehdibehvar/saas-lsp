@@ -100,5 +100,4 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
 @endsection

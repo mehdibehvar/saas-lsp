@@ -8,7 +8,8 @@
         <div>
             <div class="input-group">
                 <label>کاربر</label>
-                <select name="" class="select-js-refunds-user">
+                <select name="" class="select2">
+                    <option></option>
                     <option value=""><?=FAKER('full_name')?></option>
                     <option value=""><?=FAKER('full_name')?></option>
                     <option value=""><?=FAKER('full_name')?></option>
@@ -17,7 +18,8 @@
             </div>
             <div class="input-group">
                 <label>دوره</label>
-                <select name="" class="select-js-refunds-course">
+                <select name="" class="select2">
+                    <option></option>
                     <option value=""><?=FAKER('course')?></option>
                     <option value=""><?=FAKER('course')?></option>
                     <option value=""><?=FAKER('course')?></option>
