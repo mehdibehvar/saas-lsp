@@ -17,6 +17,7 @@ Route::prefix('v1/lms/product')->name('api.lms.product.')->group(function () {
     Route::post('{product:id}/import-chapter', [ProductEditorController::class, 'importChapter'])->middleware('auth:sanctum')->name('chapter.import');
 
     Route::get('search', [ProductController::class, 'search'])->name('search');
+    Route::get('chapter-and-courses', [ProductController::class, 'search'])->name('search');
     Route::post('save', [ProductController::class, 'save'])->name('save');
     Route::get('super-types', [ProductController::class, 'superTypes'])->name('super-types');
     Route::get('param', [ProductController::class, 'param']);

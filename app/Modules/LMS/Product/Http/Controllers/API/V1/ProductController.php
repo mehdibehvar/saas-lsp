@@ -70,6 +70,7 @@ class ProductController extends Controller
         $productItems = $productItemsFiler
             ->search($request->get('s'))
             ->superType($request->get('supertype'))
+            ->chapters($request->get('with_chapter') ?? false)
             ->orderBy('lms_product_items.created_at', 'desc')
             ->get();
 
@@ -90,7 +91,8 @@ class ProductController extends Controller
             $products = $products->orderBy('id', $request->get('order_by'));
         }
 
-        $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDto->getColumns());
+        $products = $products->where('status', ProductStatus::Completed)
+            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDto->getColumns());
 
         return JsonResponse::success('', ($products?->toArray() ?? []));
     }

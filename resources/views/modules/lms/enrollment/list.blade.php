@@ -15,7 +15,7 @@
                     </div>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-md-2 col-6 d-none d-lg-flex filter-content">
-                    <select name="product" id="" class="select-js-course-header">
+                    <select name="product" id="" class="select2 sm">
                         @foreach($onSaleProducts as $product)
                             <option value="{{ $product->id }}">{{ $product->title }}</option>
                         @endforeach
@@ -53,40 +53,4 @@
     @relativeInclude('partials._modal-add-free-registration')
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-course-header').magicSuggest({
-            placeholder: 'دوره‌ها...',
-            cls: 'select-js w-100 sm'
-        });
-        $('.select-js-subscription-header').magicSuggest({
-            placeholder: 'نوع ثبت‌نام...',
-            cls: 'select-js w-100 sm'
-        });
-        $('.select-js-certificate-user').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-certificate-course').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-            maxSelection: 1,
-        });
-        $('.select-js-chapter-user').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-chapter-index').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-refunds-user').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-refunds-course').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-    </script>
 @endsection

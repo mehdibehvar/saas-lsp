@@ -3,7 +3,7 @@
         <div class="scrollable">
             <div class="sticky-note deadline @if($post->deadline < now()) bg-danger-70 @endif">
                 <span
-                    class="title">{{ \App\Core\General\Utilities\DateTime::toPersianDate($post->deadline,'d') }}</span>
+                    class="title fa-number">{{ \App\Core\General\Utilities\DateTime::toPersianDate($post->deadline,'d') }}</span>
                 <small
                     class="subtitle">{{ \App\Core\General\Utilities\DateTime::toPersianDate($post->deadline,'F') }}</small>
             </div>

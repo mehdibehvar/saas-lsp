@@ -32,7 +32,6 @@
 @endsection
 
 @section('footer')
-    @include('Script::magic-suggest')
     @include('Script::ckeditor')
     <style>
         .ck-editor__editable {

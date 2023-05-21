@@ -22,10 +22,10 @@
             <div class="d-flex align-items-center">
                 <span class="row-icon btn-circle sm si-plus-circle op-0"></span>
                 <span class="row-icon btn-circle sm si-plus-circle op-0"></span>
-                <a class="row-icon btn-circle sm si-edit-3" href="{{ route('hlms.section.edit', $section->id) }}"></a>
-                <span class="row-icon btn-circle sm si-info" data-jsc="footer.info"></span>
-                <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ route('hlms.section.delete', $section->id) }}","header":"حذف ماژول","message":"آیا قصد دارید این ماژول را حذف کنید؟","btn":"حذف"}'></a>
+                <a class="row-icon btn-circle sm si-edit-3" data-tooltip="ویرایش" href="{{ route('hlms.section.edit', $section->id) }}"></a>
+                <span class="row-icon btn-circle sm si-info" data-tooltip="توضیحات" data-jsc="footer.info"></span>
+                <a href="" data-tooltip="حذف محتوا" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
+                   data-modal='{"action":"{{ route('hlms.section.delete', $section->id) }}","header":"حذف محتوا","message":"آیا قصد دارید این محتوا را حذف کنید؟","btn":"حذف"}'></a>
             </div>
         </div>
         <div class="footer info" style="display: none;">

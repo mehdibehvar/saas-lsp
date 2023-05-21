@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Validators\API\UpdateUserValidator;
 use App\Http\Controllers\Controller;
+use Creativeorange\Gravatar\Facades\Gravatar;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
@@ -69,7 +70,10 @@ class UserController extends Controller
 
     public function me(Request $request)
     {
-        return JsonResponse::success('', $request->user()->toArray());
+        $user = $request->user()->toArray();
+        $user['avatar'] = Gravatar::get($user['email']);
+
+        return JsonResponse::success('', $user);
     }
 
     public function update(Request $request)

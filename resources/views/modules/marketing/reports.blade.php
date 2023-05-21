@@ -173,11 +173,12 @@
                     <div class="col-12 py-5 mt-5">
                         <div class="row">
                             <div class="col-xl-2 col-md-3 col-sm-4">
-                                <select name="" id="" class="select-js-sm-full">
+                                <select name="" id="" class="select2">
+                                    <option></option>
                                     <?php for ($i = 1;
                                                $i <= 4;
                                                $i++): ?>
-                                    <option value=""><?= FAKER('course') ?></option>
+                                    <option value="{{ $i }}"><?= FAKER('course') ?></option>
                                     <?php endfor; ?>
                                 </select>
                             </div>
@@ -224,7 +225,6 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::magic-suggest')
     @include('Script::chartjs')
     <script>
         var delayed;

@@ -1,33 +1,58 @@
 @extends('layouts.base')
-@section('title', 'تنظیمات')
+@section('title', 'آیکون ها')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', ['آیکون ها'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content p-stable">
         <section>
             <div class="header row">
-                <form class="col-3 search-box-parent sm" action="http://lsp.mg/platform/theme/list" method="get">
-                    <div class="input-group sm search-box ">
-                        <button class="close-btn btn sm si-cross-r"></button>
-                        <input class="sm" type="text" name="s" placeholder="جستجو کنید..." value="">
-                        <button class="search-btn sm si-search-r"></button>
-                    </div>
-                </form>
+                @include('Component::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative search-js','input_class' => ''])
                 <div class="col-xxl-2 col-lg-4 col-5 me-auto">
-                    <a href="http://lsp.mg/platform/theme/add" class="btn-success sm w-100 float-start">
-                        بروزرسانی آیکن‌ها
+                    <a data-jsc="modal#action-modal" class="btn-success sm px-5 float-start"
+                       data-modal='{"action":"{{ route('platform.icon.fetch') }}","header":"واکشی مجدد","message":"آیا اطمینان دارید؟","btn":"واکشی"}'>
+                        واکشی آیکن‌ها
                     </a>
                 </div>
             </div>
             <div class="content">
-                <div class="card-grid-icons padding">
-                    @for($i=0;$i<1000;$i++)
-                        <div class="{{ rand(1,1000) % 2 == 0 ? 'active' : '' }}" data-jsc="copy" data-value="si-user">
-                            <i class="si-user"></i>
-                            <span>si-user</span>
-                            <span class="unicode">eaf6</span>
-                        </div>
-                    @endfor
+                <div class="card-grid-icons padding position-relative mb-0">
+                    @foreach($icons as $icon)
+                        @relativeInclude('partials._icon-item')
+                    @endforeach
                 </div>
             </div>
         </section>
     </div>
+@endsection
+
+@section('modals')
+    @include('Component::action-modal')
+@endsection
+
+@section('footer')
+    <script>
+        $(document).on('submit', '.search-js', function (e) {
+            e.preventDefault();
+        });
+        $(document).on('keyup', '.search-js input[name=s]', function (e) {
+            e.preventDefault();
+            let _this = $(this),
+                searchKey = _this.val();
+
+            if (searchKey == '') {
+                $('.content .card-grid-icons > div').show();
+                return;
+            }
+
+            let elements = $('.card-grid-icons > div[data-value*='+searchKey+'], .card-grid-icons > div[data-code*='+searchKey+'], .card-grid-icons > div[data-keywords*='+searchKey+']');
+
+            $('.card-grid-icons > div').hide();
+            $.each(elements, function (index, item) {
+                $(item).show();
+            });
+        });
+    </script>
 @endsection

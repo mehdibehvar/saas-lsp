@@ -17,33 +17,33 @@
                 <div class="row row-fix-m pb-1 pb-md-4 align-items-center">
                     <div class="col-lg-7 col-10">
                         <div class="list-separator sm responsive">
-                            <a @if(empty(request()->get('status'))) class="current"
-                               @endif href="{{ route('core.comment.list', ['et' => request()->get('et'), 'ei' => request()->get('ei')]) }}">
+                            <a class="fa-number @if(empty(request()->get('status'))) current
+                               @endif " href="{{ route('core.comment.list', ['et' => request()->get('et'), 'ei' => request()->get('ei'), 'menu' => request()->get('menu')]) }}">
                                 همه
                                 <span>({{ $allCommentsCount->sum() }})</span>
                             </a>
-                            <a @if(request()->get('status') == 'mine') class="current"
-                               @endif  href="{{ request()->fullUrlWithQuery(['status' => 'mine']) }}">
+                            <a class="fa-number @if(request()->get('status') == 'mine') current
+                               @endif "  href="{{ request()->fullUrlWithQuery(['status' => 'mine', 'menu' => request()->get('menu')]) }}">
                                 نظرات من
                                 <span>({{ $currentUserCommentCounts ?? '0' }})</span>
                             </a>
-                            <a @if(request()->get('status') == 'pending') class="current"
-                               @endif href="{{ request()->fullUrlWithQuery(['status' => 'pending']) }}">
+                            <a class="fa-number @if(request()->get('status') == 'pending') current
+                               @endif " href="{{ request()->fullUrlWithQuery(['status' => 'pending', 'menu' => request()->get('menu')]) }}">
                                 در انتظار تایید
                                 <span>({{ $commentsCount['pending'] ?? '0' }})</span>
                             </a>
-                            <a @if(request()->get('status') == 'approved') class="current"
-                               @endif href="{{ request()->fullUrlWithQuery(['status' => 'approved']) }}">
+                            <a class="fa-number @if(request()->get('status') == 'approved') current
+                               @endif " href="{{ request()->fullUrlWithQuery(['status' => 'approved', 'menu' => request()->get('menu')]) }}">
                                 تاییدشده
                                 <span>({{ $commentsCount['approved'] ?? '0' }})</span>
                             </a>
-                            <a @if(request()->get('status') == 'spam') class="current"
-                               @endif href="{{ request()->fullUrlWithQuery(['status' => 'spam']) }}">
+                            <a class="fa-number @if(request()->get('status') == 'spam') current
+                               @endif " href="{{ request()->fullUrlWithQuery(['status' => 'spam', 'menu' => request()->get('menu')]) }}">
                                 جفنگ
                                 <span>({{ $commentsCount['spam'] ?? '0' }})</span>
                             </a>
-                            <a @if(request()->get('status') == 'trash') class="current"
-                               @endif href="{{ request()->fullUrlWithQuery(['status' => 'trash']) }}">
+                            <a class="fa-number @if(request()->get('status') == 'trash') current
+                               @endif " href="{{ request()->fullUrlWithQuery(['status' => 'trash', 'menu' => request()->get('menu')]) }}">
                                 زباله‌دان
                                 <span>({{ $commentsCount['trash'] ?? '0' }})</span>
                             </a>
@@ -100,5 +100,4 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
 @endsection

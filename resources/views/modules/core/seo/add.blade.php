@@ -38,7 +38,7 @@
                         <div class="px-0">
                             <div class="input-group">
                                 <label>کیووردهای سئو</label>
-                                <select id="ms-seo-keyboards" name="seo[keywords][]"></select>
+                                <select class="select2-tags" name="seo[keywords][]" multiple="multiple"></select>
                             </div>
                         </div>
                     </div>
@@ -223,13 +223,5 @@
 @endsection
 
 @section('footer')
-    @include('Script::magic-suggest')
     @include('Script::date-picker')
-
-    <script>
-        $('#ms-seo-keyboards').magicSuggest({
-            placeholder: 'تایپ کنید ...',
-            cls: 'select-js w-100',
-        });
-    </script>
 @endsection

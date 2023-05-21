@@ -12,7 +12,8 @@
                     </a>
                 </div>
                 <div class="col-xl-2 col-sm-4 col-6">
-                    <select name="role" id="" class="select-js-role-header">
+                    <select name="role" id="" class="select2 sm" data-placeholder="نقش کاربری...">
+                        <option></option>
                         @foreach($roles as $role)
                             <option value="">{{ $role->name_fa }}</option>
                         @endforeach
@@ -29,7 +30,7 @@
                     <div class="list-row">
                         <div class="content">
                             <div class="scrollable">
-                                <img class="avatar lg" src="<?= asset('img/demo/avatar').'/'.FAKER('avatar') ?>"
+                                <img class="avatar lg" src="{{ \Creativeorange\Gravatar\Facades\Gravatar::get($user->email) }}"
                                      alt="{{ $user->real_name }}">
                                 <div class="list-col">
                                     <span class="title">{{ $user->real_name }}</span>
@@ -114,7 +115,8 @@
                                     <span class="card-title">نقش های فعلی</span>
                                 </div>
                                 <div class="col-xl-3 col-md-4 col-8">
-                                    <select name="" id="" class="select-js-role">
+                                    <select name="" id="" class="select2" data-placeholder="انتخاب نقش‌ها">
+                                        <option></option>
                                         @foreach($roles as $role)
                                             <option
                                                 value="{{ $role->name }}" {{ in_array($role->name, $user->roles) ? 'selected' : '' }}>{{ $role->name_fa }}</option>
@@ -217,15 +219,4 @@
     @relativeInclude('partials._modal-add-user')
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-role').magicSuggest({
-            placeholder: 'انتخاب نقش‌ها',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-role-header').magicSuggest({
-            placeholder: 'نقش کاربری...',
-            cls: 'select-js w-100 sm'
-        });
-    </script>
 @endsection

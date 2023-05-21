@@ -46,6 +46,7 @@ return [
         ["icon" => "si-user-square-r", "title" => "دانش پذیران", "url" => route('hlms.subscription.list')],
         ["icon" => "si-comments-2-r", "title" => "پاسخنامه ها", "url" => '#'],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'hlms'])],
+        ["icon" => "si-play-circle-r", "title" => "مشاهده دوره", "url" => route('hlms.course.screenb')],
     ],
     "support" => [
 

@@ -13,6 +13,8 @@ use App\Core\Persona\Policies\UserQuestionPolicy;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Persona\Entities\UserQuestion;
+use App\Core\Platform\Icon\Entities\Icon;
+use App\Core\Platform\Icon\Policies\IconPolicy;
 use App\Core\Platform\Policies\ThemePolicy;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Policies\QuizPolicy;
@@ -28,6 +30,7 @@ class CorePoliciesServiceProvider extends AuthServiceProvider
         NotificationMessage::class => NotificationMessagePolicy::class,
         Theme::class => ThemePolicy::class,
         Quiz::class => QuizPolicy::class,
+        Icon::class => IconPolicy::class,
     ];
 
     public function boot()

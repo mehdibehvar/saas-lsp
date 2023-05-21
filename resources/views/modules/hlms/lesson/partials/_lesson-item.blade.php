@@ -24,10 +24,10 @@
                 @if($lesson->sections->count() > 0)
                     <button class="row-icon btn-circle sm si-arrow-bottom-circle"></button>
                 @endif
-                <span class="row-icon btn-circle sm si-plus-circle" title="افزودن محتوا" data-jsc="footer.create"></span>
-                <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit"></span>
-                <span class="row-icon btn-circle sm si-info" data-jsc="footer.info"></span>
-                <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
+                <span class="row-icon btn-circle sm si-plus-circle" data-tooltip="افزودن محتوا" data-jsc="footer.create"></span>
+                <span class="row-icon btn-circle sm si-edit-3" data-tooltip="ویرایش" data-jsc="footer.edit"></span>
+                <span class="row-icon btn-circle sm si-info" data-tooltip="توضیحات" data-jsc="footer.info"></span>
+                <a href="" data-tooltip="حذف درس" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
                    data-modal='{"action":"{{ route('hlms.lesson.delete', $lesson->id) }}","header":"حذف ماژول","message":"با حذف این درس تمامی محتواهای این درس حذف خواهد شد.","btn":"حذف"}'></a>
             </div>
         </div>

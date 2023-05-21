@@ -1,6 +1,6 @@
 <div class="dash-sidebar accordions">
     <div class="header">
-        <i class="btn-circle sidebar-toggle si-menu-r" onclick="toggleClass(this, 'body', 'sidebar-expanded')"></i>
+        <i class="btn-circle sidebar-toggle si-menu-r" onclick="$('body').toggleClass('sidebar-expanded')"></i>
         <a href="" class="navbar-brand"></a>
     </div>
     @foreach(routes() as $menuTitle => $subMenus)
@@ -17,7 +17,10 @@
                     modules($menuTitle)->is_active
                     )
 
-                    <div class="label"><?= modules($menuTitle)->name_fa ?></div>
+                    <div class="label">
+                        <i class="icon {{ FAKER('icon').'-r' }}"></i>
+                        <span class="text"><?= modules($menuTitle)->name_fa ?></span>
+                    </div>
 
                     @foreach($subMenus as $menu)
                         @if(!isset($menu['url']))

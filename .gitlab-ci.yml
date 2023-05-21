@@ -1,35 +1,31 @@
 stages:
-#  - Build
   - Deploy
 
 ##################################################################################
 ##                               Staging Pipeline                              ##
 ##################################################################################
 
-#Build (STG):
-#  stage: Build
-#  when: manual
-#  only:
-#    - develop
-#  tags:
-#    - staging-server-1
-#  script:
-#    - docker build -t 7learn/images:test-stg-"$CI_PIPELINE_ID" -f Dockerfile .
-#    - docker tag 7learn/images:test-stg-"$CI_PIPELINE_ID" 7learn/images:test-latest
-#    - docker image ls | grep vellso
-
-Deploy (STG):
+Deployment (STG):
   stage: Deploy
-#  dependencies:
-#    - Build (STG)
+  when: manual
   only:
     - develop
   tags:
     - staging-server-1
-  when: manual
+  before_script:
+    - cp .env.example .env
+    - chmod -R 777 storage bootstrap/cache
+    - chmod +x ./docker/readiness-script.sh
+    - docker build -t 7learn_app:"$CI_PIPELINE_ID" .
+    - docker tag 7learn_app:latest 7learn_app:backup
+    - docker tag 7learn_app:"$CI_PIPELINE_ID" 7learn_app:latest
+    - docker image ls | grep 7learn_app
   script:
-    - docker-compose up -d
+    - docker-compose up -d --force-recreate
+    - docker rmi 7learn_app:"$CI_PIPELINE_ID" 
   after_script:
+    - ./docker/readiness-script.sh
+    - yes | docker image prune
     - docker image ls
     - docker ps -a
     - docker-compose ps

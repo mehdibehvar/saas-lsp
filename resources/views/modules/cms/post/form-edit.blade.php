@@ -214,7 +214,7 @@
                     </div>
                     <div class="content collapse-content padding-x pb-0">
                         <div class="input-group">
-                            <select name="tags" class="select-js-tag">
+                            <select name="tags" class="select2">
                                 @foreach($tags as $tag)
                                     <option value="{{ $tag->id }}"
                                             @if((in_array($tag->id, $post->terms->pluck('id')->all()))) selected="selected" @endif>{{ $tag->name_fa }}</option>
@@ -276,17 +276,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
     @include('Script::date-picker')
     @include('Script::ckeditor')
-    <script>
-        $('.select-js-tag').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-        });
-        $('#ms-seo-keyboards').magicSuggest({
-            placeholder: 'تایپ کنید ...',
-            cls: 'select-js w-100',
-        });
-    </script>
 @endsection
