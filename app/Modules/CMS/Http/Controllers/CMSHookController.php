@@ -11,6 +11,7 @@ use App\Core\Term\Enums\TermType;
 use App\Core\User\Entities\User;
 use App\Modules\CMS\Entities\CMSHooks;
 use App\Modules\CMS\Enums\HookStatus;
+use App\Modules\CMS\Http\Filters\CMSHookFilter;
 use App\Modules\CMS\Validators\CreateHookValidator;
 use App\Modules\CMS\Validators\UpdateHookValidator;
 use Illuminate\Routing\Controller;
@@ -34,7 +35,11 @@ class CMSHookController extends Controller
 
     public function list(Request $request)
     {
-        $hooks = CMSHooks::with('terms')->latest()->paginate();
+        $hooks = (new CMSHookFilter)
+            ->search($request->get('s'))
+            ->with('terms')
+            ->latest()
+            ->paginate();
 
         return WebResponse::view('modules.cms.hooks.list', compact('hooks'));
     }
@@ -55,7 +60,6 @@ class CMSHookController extends Controller
 
     public function create(Request $request)
     {
-//        var_dump(json_encode(array_map('intval', $request->get('persona_ids'))));
         CreateHookValidator::validateOrFail($request->all());
         list($attachmentFile, $attachmentBanner) = $this->setAttachment($request);
         $hook = CMSHooks::create(array_merge(
@@ -70,14 +74,13 @@ class CMSHookController extends Controller
 
         $this->syncTerms($request, $hook);
 
-//        return JsonResponse::json('قلاب با موفقیت ابجاد شد!', Response::HTTP_ACCEPTED, [
-//            'backUrl' => route('cms.hook.edit', $hook->id),
-//        ]);
+        return JsonResponse::json('قلاب با موفقیت ابجاد شد!', Response::HTTP_ACCEPTED, [
+            'backUrl' => route('cms.hook.edit', $hook->id),
+        ]);
     }
 
     public function edit(CMSHooks $hook)
     {
-        $hook->persona_ids;
         $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
 
         $terms = Term::select(['id', 'name_fa', 'type'])->latest()->get();

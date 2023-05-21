@@ -12,7 +12,7 @@
                 </div>
             </div>
             <form class="content ajax-form" data-jsc="ajax-form" method="post"
-                  action="{{ route('cms.hook.update', $hook->id) }}" data-after-success="refresh">
+                  action="{{ route('cms.hook.update', $hook->id) }}">
                 @csrf
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                 <input type="hidden" name="id" value="{{ $hook->id }}">
