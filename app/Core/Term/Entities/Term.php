@@ -3,6 +3,7 @@
 namespace App\Core\Term\Entities;
 
 use App\Core\Term\Enums\TermModule;
+use App\Modules\CMS\Entities\CMSHooks;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Model;
@@ -29,6 +30,11 @@ class Term extends Model
     public function posts()
     {
         return $this->morphedByMany(Post::class, 'entity', 'termmables');
+    }
+
+    public function hooks()
+    {
+        return $this->morphedByMany(CMSHooks::class, 'entity', 'termmables');
     }
 
     public function products()

@@ -12,6 +12,7 @@ class CMSDatabaseSeeder extends Seeder
     {
         $this->call([
             PostTableSeeder::class,
+            CMSHooksTableSeeder::class,
         ]);
     }
 }
