@@ -19,5 +19,6 @@
     "Organization": true,
     "Transaction": true,
     "HLMS": true,
-    "Messenger": true
+    "Messenger": true,
+    "Calendar": true
 }
