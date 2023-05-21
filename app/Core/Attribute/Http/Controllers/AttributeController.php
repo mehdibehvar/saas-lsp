@@ -22,9 +22,17 @@ class AttributeController extends Controller
             ->select(['*'])
             ->search($request->get('s'))
             ->byEntity($request->get('entity'))
+            ->byCategoryId($request->get('category_id'))
             ->with(['categories', 'values'])
             ->latest()
             ->paginate();
+
+
+        if ($request->ajax()) {
+            return JsonResponse::json('', 200, [
+                'attributes' => $attributes,
+            ]);
+        }
 
         $categories = Term::select(['id', 'name_fa', 'type'])
             ->latest()
@@ -42,7 +50,7 @@ class AttributeController extends Controller
     public function save(Request $request)
     {
         $storeAttributeValidator = CreateOrUpdateAttributeValidator::validateOrFail($request->all());
-        $attributeItem = $storeAttributeValidator->except(['_token', 'categories', 'backurl','attribute_id']);
+        $attributeItem = $storeAttributeValidator->except(['_token', 'categories', 'backurl', 'attribute_id']);
         if ($request->filled('attribute_id')) {
             $attribute = Attribute::find($request->get('attribute_id'));
             $attribute->update($attributeItem);

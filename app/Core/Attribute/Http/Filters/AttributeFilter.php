@@ -26,7 +26,17 @@ class AttributeFilter extends EntityFilter
     public function byEntity(?string $entity): static
     {
         if (!empty($entity))
-        $this->query->where('entity', $entity);
+            $this->query->where('entity', $entity);
+        return $this;
+    }
+
+    public function byCategoryId(?int $categoryId): static
+    {
+        if (!empty($categoryId)) {
+            $this->query->whereHas('categories', function ($q) use ($categoryId) {
+                return $q->where('term_id', $categoryId);
+            });
+        }
         return $this;
     }
 

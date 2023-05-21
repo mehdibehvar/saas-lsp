@@ -14,7 +14,7 @@
         <div class="content padding">
             <div class="row justify-content-center">
                 <div class="col-lg-10 padding-y">
-                    <form class="row align-items-center">
+                    <div class="row align-items-center">
                         <div class="col-6">
                             <div class="input-group">
                                 <label>دسته بندی</label>
@@ -65,36 +65,93 @@
                             <label>توضیحات کامل محصول</label>
                             <QuillEditor theme="snow" v-model:content="fields.long_description" contentType="html"/>
                         </div>
-                        <div class="col-12 mt-2">
-                            <span><b>ویژگی های محصول</b></span>
-                        </div>
-                        <div class="col-12">
-                            <div class="d-flex align-items-center gap-4">
-                                <div>
-                                    <span>عنوان ویژگی</span>
+                        <template v-if="actionForm === 'update'">
+                            <div class="col-12 mt-2">
+                                <span><b>ویژگی های محصول</b></span>
+                            </div>
+                            <template v-if="attributes.length">
+                                <div v-for="(attribute,index) in attributes" class="col-12">
+                                    <div class="d-flex align-items-center gap-4">
+                                        <div>
+                                            <span>{{ attribute.name_fa }}</span>
+                                        </div>
+                                        <div>
+                                            <div class="input-group" style="width:250px">
+                                                <Dropdown @change="deleteAttribute(attribute.id)" optionValue="id"
+                                                          :options="attribute.values"
+                                                          v-model="values[attribute.id]"
+                                                          optionLabel="value_fa"
+                                                          class="w-100"/>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <button type="button" v-if="!isSelectedAttribute(attribute.id)"
+                                                    @click="selectAttribute(attribute.id)"
+                                                    class="btn-warning w-100">انتخاب
+                                            </button>
+                                            <button type="button" v-else @click="deleteAttribute(attribute.id)"
+                                                    class="btn-danger w-100">حذف
+                                            </button>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div>
-                                    <div class="input-group w-100">
-                                        <Dropdown v-model="selectedCity" :options="cities" optionLabel="name"
-                                                  class="w-100"/>
+                            </template>
+                            <div class="col-12 mt-5">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <span><b>گالری تصاویر محصول</b></span>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <input type="file" accept="image/*" class="d-none" name="file" id="file-input">
+                                        <label class="btn-outline-primary w-100" for="file-input" id="file-label">
+                                            <i class="si-plus-r"></i> انتخاب فایل
+                                        </label>
+                                        <button @click.prevent="save()" class="btn-primary  w-100">آپلود تصویر جدید
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="row mt-2">
+                                    <div class="col-md-12">
+                                        <div class="progress">
+                                            <div class="progress-bar" style="--bg:var(--primary)"
+                                                 :style="{width:uploadPercent + '%'}" v-if="uploadPercent>0">
+                                                % {{ uploadPercent }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-lg-3">
+                                        <img src="https://fakeimg.pl/300x300" alt="" class="w-100 h-100">
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <img src="https://fakeimg.pl/300x300" alt="" class="w-100 h-100">
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <img src="https://fakeimg.pl/300x300" alt="" class="w-100 h-100">
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <img src="https://fakeimg.pl/300x300" alt="" class="w-100 h-100">
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-12 mt-5">
-                            <div class="d-flex align-items-center justify-content-between">
-                                <div>
-                                    <span><b>گالری تصاویر محصول</b></span>
-                                </div>
-                                <div>
-                                    <button @click.prevent="save()" class="btn-primary w-100">ذخیره و ارسال</button>
+                            <div class="col-12 mt-5">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <span><b>محصولات پیشنهادی</b></span>
+                                    </div>
+                                    <div>
+                                        <button @click.prevent="save()" class="btn-outline-primary w-100">افزودن محصول
+                                            پیشنهادی
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </template>
                         <div class="col-lg-3 mt-4 me-auto">
-                            <button @click.prevent="save()" class="btn-primary w-100">ذخیره و ارسال</button>
+                            <button @click="save()" class="btn-primary w-100">ذخیره و ارسال</button>
                         </div>
-                    </form>
+                    </div>
                 </div>
             </div>
         </div>
@@ -119,20 +176,18 @@ export default {
     props: {
         actionForm: String,
         statuses: Array,
+        storageApiKey: String,
     },
     data() {
         return {
             authToken: '',
             isLoading: false,
             categories: [],
+            attributes: [],
             brands: [],
-            cities: [
-                {name: 'New York', code: 'NY'},
-                {name: 'Rome', code: 'RM'},
-                {name: 'London', code: 'LDN'},
-                {name: 'Istanbul', code: 'IST'},
-                {name: 'Paris', code: 'PRS'}
-            ],
+            uploadPercent: 0,
+            // form values
+            values: [],
             fields: {
                 title_fa: '',
                 title_en: '',
@@ -142,6 +197,7 @@ export default {
                 short_description: '',
                 long_description: '',
                 status: '',
+                attributes: []
             }
         }
     },
@@ -156,30 +212,28 @@ export default {
     },
     methods: {
         save() {
-            this.isLoading = true;
+            let self = this;
+            self.isLoading = true;
             // updating...
-            if (this.$props.actionForm === 'update' && this.$props.candidate) {
-                axios.post(`/survey/candidate/${this.fields.id}/update`, {...this.fields}).then((res) => {
-                    // this.toast.success(res.data.message)
-                    this.isLoading = false;
-                    window.location.href = '/survey/candidate/list'
-                }).catch((res) => {
-                    //this._handleValidationErrors(res);
-                    // this.toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
-                    this.isLoading = false;
-                })
+            if (this.$props.actionForm === 'update') {
 
-                return;
             }
-            // inserting...
-            axios.post('/survey/candidate/create', {...this.fields}).then((res) => {
-                //this.toast.success(res.data.message)
-                this.isLoading = false;
-                window.location.href = '/survey/candidate/list'
+            axios.post(`/shop/product/save`, {...self.fields}).then((res) => {
+                this.toast.success(res.data.message)
+                self.isLoading = false;
+                //window.location.href = '/survey/candidate/list'
             }).catch((res) => {
-                //this._handleValidationErrors(res);
-                //this.toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
+                // this.toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
                 this.isLoading = false;
+                if (res.response.status === 422) {
+                    let messages = res.response.data.message;
+                    console.log(messages);
+                    for (const index in messages) {
+                        this.toast.error(messages[index][0]);
+                    }
+                } else {
+                    this.toast.error('خطایی رخ داده است');
+                }
             })
         },
         searchCategory(event) {
@@ -205,13 +259,95 @@ export default {
             });
         },
         selectCategory() {
-            axios.get(`/core/term/list?type=category&module=shop&s=${event.query}`, {
+            let self = this;
+            self.isLoading = true;
+            axios.get(`/core/attribute/list?entity=shop_product&category_id=${self.fields.category.id}`, {
                 headers: {
                     'Authorization': `Bearer ${self.authToken}`
                 }
             }).then(res => {
-                self.categories = res.data.data.terms.data;
+                self.isLoading = false;
+                self.attributes = res.data.data.attributes.data;
             }, res => {
+                self.isLoading = false;
+            });
+        },
+        isSelectedAttribute(attributeId) {
+            let self = this;
+            if (self.values[attributeId] === undefined) {
+                return false;
+            }
+            return self.fields.attributes.findIndex((element, index) => {
+                return element.attribute_id == attributeId;
+            }) > -1;
+        },
+        selectAttribute(attributeId) {
+            let self = this;
+            if (self.values[attributeId] === undefined) {
+                this.toast.error('لطفا مقدار ويژگی را انتخاب کنید');
+                return;
+            }
+            self.fields.attributes.push({
+                attribute_id: attributeId,
+                value_id: self.values[attributeId],
+                category_id: self.fields.category.id
+            });
+
+        },
+        deleteAttribute(attributeId) {
+            let self = this;
+            let index = self.fields.attributes.findIndex((element, index) => {
+                return element.attribute_id == attributeId;
+            });
+            if (index > -1) {
+                self.fields.attributes.splice(index, 1);
+            }
+        },
+        uploadImage() {
+            let self = this;
+            const onUploadProgress = (progressEvent) => {
+                const {loaded, total} = progressEvent;
+                let percent = Math.floor((loaded * 100) / total);
+                if (percent <= 100) {
+                    self.uploadPercent = percent;
+                }
+            };
+            const file = document.getElementById("file-input").files[0];
+            const formData = new FormData();
+            const storage_action_url = (baseUrl = null) => {
+                baseUrl = baseUrl ?? $('link#storage_url').attr('href');
+                return baseUrl + '/process.php';
+            };
+            formData.append("file", file);
+            formData.append("api_key", this.$props.storageApiKey);
+            axios.post(storage_action_url(), formData, {
+                transformRequest: (data, headers) => {
+                    delete headers.common['X-Requested-With'];
+                    return data;
+                },
+                headers: {
+                    "Content-Type": "multipart/form-data",
+                },
+                onUploadProgress,
+            }).then(res => {
+                axios.post(`/api/v1/lms/product-item/${self.fields.id}/attachments`, {
+                    title: self.attachment.title,
+                    type: self.attachment.type,
+                    file: JSON.stringify(res.data.data.data),
+                }, {
+                    headers: {
+                        'Authorization': `Bearer ${parentData.authToken}`
+                    }
+                }).then(res => {
+                    self.uploadPercent = 0;
+                    this.toast.success(res.data.message);
+                    self.attachment.title = "";
+                    file.value = null;
+                    self.attachments.push(res.data.data.attachment);
+                }, res => {
+                    self.uploadPercent = 0;
+
+                });
             });
         }
     }
