@@ -66,6 +66,10 @@
                                             <div class="col">
                                                 <a class="btn sm w-100" target="_blank" href="{{ $product->icon_single_color }}">دانلود</a>
                                             </div>
+                                        @else
+                                            <div class="col-12 text-center">
+                                                <span class="t-subtitle">بارگذاری نشده است</span>
+                                            </div>
                                         @endif
                                         <div class="col-lg">
                                             <label class="btn sm w-100 position-relative">
@@ -94,6 +98,10 @@
                                             <div class="col">
                                                 <a class="btn sm w-100" target="_blank" href="{{ $product->icon_multi_color }}">دانلود</a>
                                             </div>
+                                            @else
+                                            <div class="col-12 text-center">
+                                                <span class="t-subtitle">بارگذاری نشده است</span>
+                                            </div>
                                         @endif
                                         <div class="col-lg">
                                             <label class="btn sm w-100 position-relative">
@@ -114,7 +122,9 @@
                                         <div class="col-12 text-center padding-x d-flex flex-column align-items-center">
                                             <i class="si-paint-tool fs-34 mb-4" style="color: {{ $product->color }}"></i>
                                             <span class="t-subtitle">برای تغییر روی بخش رنگی زیر کلیک کنید</span>
-                                            <span>کد رنگ فعلی: {{ $product->color }}</span>
+                                            @if($product->color)
+                                                <span>کد رنگ فعلی: {{ $product->color }}</span>
+                                                @endif
                                         </div>
                                         <div class="col-12 d-flex">
                                             <input type="color" style="padding: 0 !important" name="color"
