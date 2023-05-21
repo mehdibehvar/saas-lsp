@@ -47,12 +47,12 @@ RUN groupadd -g 1000 www \
 COPY . ./
 
 # Set permissions
-RUN chown -R www:www /var/www \
-    && chmod -R 755 /var/www \
-    && chmod -R 777 storage bootstrap/cache
+#RUN chown -R www:www /var/www \
+#    && chmod -R 755 /var/www \
+#    && chmod -R 777 storage bootstrap/cache
 
 # Change current user to www
-USER www
+#USER www
 
 # Copy entrypoint script
 COPY ./entrypoint.sh /
