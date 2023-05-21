@@ -52,7 +52,7 @@ class AttributeController extends Controller
 
         $attribute->categories()->sync($request->get('categories'));
 
-        return JsonResponse::success('فیلتر با موفقیت ذخیره شد.');
+        return JsonResponse::success('ویژگی ها با موفقیت ذخیره شد.');
     }
 
 
@@ -60,6 +60,6 @@ class AttributeController extends Controller
     {
         $attribute = Attribute::findOrFail($id);
         $attribute->delete();
-        return JsonResponse::success('فیلتر با موفقیت حذف شد.');
+        return JsonResponse::success('ویژگی ها با موفقیت حذف شد.');
     }
 }

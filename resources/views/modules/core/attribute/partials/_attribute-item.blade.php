@@ -7,12 +7,8 @@
                 <span class="title fw-700">
                     {{ $attribute->name_fa }}</span>
                 </div>
-                <i class="separator si-chart-bar-r"></i>
-                <div class="list-col sm">
-                    <span class="title fw-700"> نوع : {{ $attribute->type?->toPersian() }}</span>
-                </div>
                 <div class="list-col md">
-                    <span class="title fw-700"> موجودیت : {{ $attribute->entity?->toPersian() }}</span>
+                    <span class="title fw-700">دسته بندی : {{ $attribute->categories()->pluck('name_fa')->implode('-') }}</span>
                 </div>
             </div>
             @if($attribute->values()->count() > 0)
@@ -27,13 +23,13 @@
         </div>
         <div class="footer edit-form" style="display: none;">
             <div class="mt-3">
-                <h4 class="mb-3">ویرایش جامعه</h4>
+                <h4 class="mb-3">ویرایش</h4>
                 @relativeInclude('_attribute-form', ['attribute' => $attribute])
             </div>
         </div>
         <div class="footer attribute-value-form" style="display: none;">
             <div class="mt-3">
-                <h4 class="mb-3">افزودن مقدار فیلتر</h4>
+                <h4 class="mb-3">افزودن</h4>
                 @relativeInclude('_attribute-value-form', [
                 'attribute'=> $attribute,
                 'value' => null,

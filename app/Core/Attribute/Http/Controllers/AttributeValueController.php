@@ -21,13 +21,13 @@ class AttributeValueController extends Controller
         } else {
             $value = AttributeValue::create($valueItem);
         }
-        return JsonResponse::success('مقدار فیلتر موفقیت ذخیره شد.');
+        return JsonResponse::success('مقدار ویژگی با موفقیت ذخیره شد.');
     }
 
     public function delete($id)
     {
         $filterValue = AttributeValue::findOrFail($id);
         $filterValue->delete();
-        return JsonResponse::success('مقدار فیلتر با موفقیت حذف شد.');
+        return JsonResponse::success('مقدار ویژگی با موفقیت حذف شد.');
     }
 }

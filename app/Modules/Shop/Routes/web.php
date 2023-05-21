@@ -1,12 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Modules\Shop\Http\Controllers\ShopController;
+use App\Modules\Shop\Http\Controllers\ProductController;
 
 Route::prefix('shop/product')->as('shop.product.')->group(function () {
-    Route::get('list', [ShopController::class, "list"])->name('list');
-    Route::get('add', [ShopController::class, 'add'])->name('add');
-    Route::post('save', [ShopController::class, 'save'])->name('save');
-    Route::get('{product}/edit', [ShopController::class, 'edit'])->name('edit');
-    Route::post('{product}/delete', [ShopController::class, 'delete'])->name('delete');
+    Route::get('list', [ProductController::class, "list"])->name('list');
+    Route::get('add', [ProductController::class, 'add'])->name('add');
+    Route::post('save', [ProductController::class, 'save'])->name('save');
+    Route::get('{product}/edit', [ProductController::class, 'edit'])->name('edit');
+    Route::post('{product}/delete', [ProductController::class, 'delete'])->name('delete');
 });

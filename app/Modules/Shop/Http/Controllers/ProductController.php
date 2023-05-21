@@ -2,13 +2,17 @@
 
 namespace App\Modules\Shop\Http\Controllers;
 
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Term\Entities\Term;
+use App\Core\Term\Enums\TermType;
+use App\Modules\Shop\Enums\ProductStatus;
 use App\Modules\Shop\Http\Filters\ProductFilter;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
-class ShopController extends Controller
+class ProductController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -25,13 +29,10 @@ class ShopController extends Controller
         return WebResponse::view('modules.shop.product.list', get_defined_vars());
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
+    public function add(Request $request)
     {
-        return view('shop::create');
+        $statuses = ProductStatus::persianListWithLabelValues();
+        return WebResponse::view('modules.shop.product.form-add', get_defined_vars());
     }
 
     /**

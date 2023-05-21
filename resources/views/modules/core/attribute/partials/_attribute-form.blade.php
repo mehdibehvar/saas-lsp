@@ -47,18 +47,24 @@
             <input type="text" name="icon" dir="ltr" value="{{ $attribute->icon ?? '' }}">
         </div>
     </div>
-    <div class="col-lg-4">
-        <div class="input-group">
-            <label>موجودیت</label>
-            <select name="entity" id="" class="select-js-type">
-                @foreach($attributeEntities as $entity => $persianNameEntity)
-                    <option value="{{ $entity }}"
-                            @if(isset($attribute) && $attribute->entity === $entity) selected @endif
-                    >{{ $persianNameEntity }}</option>
-                @endforeach
-            </select>
+    @if(request()->has('entity'))
+        <input type="hidden" name="entity" value="{{request()->get('entity')}}">
+
+    @else
+        <div class="col-lg-4">
+            <div class="input-group">
+                <label>موجودیت</label>
+                <select name="entity" id="" class="select-js-type">
+                    @foreach($attributeEntities as $entity => $persianNameEntity)
+                        <option value="{{ $entity }}"
+                                @if(isset($attribute) && $attribute->entity === $entity) selected @endif
+                        >{{ $persianNameEntity }}</option>
+                    @endforeach
+                </select>
+            </div>
         </div>
-    </div>
+    @endif
+
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>ترتیب نمایش</label>
@@ -67,10 +73,10 @@
     </div>
     <div class="col-lg-4  col-12">
         <label>
-            <input type="hidden" name="is_attributeable" value="0"/>
+            <input type="hidden" name="is_filterable" value="0"/>
             <input class="switch" type="checkbox"
                    value="1"
-                   name="is_attributeable" {{ isset($attribute) && $attribute->is_attributeable ? 'checked' : '' }}>
+                   name="is_filterable" {{ isset($attribute) && $attribute->is_attributeable ? 'checked' : '' }}>
             نمایش در لیست فیلترها
         </label>
     </div>
@@ -81,7 +87,7 @@
             <input class="switch" type="checkbox"
                    value="1"
                    name="is_important" {{ isset($attribute) && $attribute->is_important ? 'checked' : '' }}>
-           ویژگی برجسته
+            ویژگی برجسته
         </label>
     </div>
     <div class="col-lg-4  col-12">

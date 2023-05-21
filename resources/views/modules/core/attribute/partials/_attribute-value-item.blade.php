@@ -7,7 +7,6 @@
                 <span class="title fw-700">
                     {{ $value->value_fa }} | {{ $value->value_en }}</span>
                 </div>
-                <i class="separator si-chart-bar-r"></i>
             </div>
             <button class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-value-form"></button>
             <a href="" class="row-icon btn-circle sm si-trash-2" data-jsc="modal#action-modal"
@@ -15,7 +14,7 @@
         </div>
         <div class="footer edit-value-form" style="display: none;">
             <div class="mt-3">
-                <h4 class="mb-3">ویرایش مقدار</h4>
+                <h4 class="mb-3">ویرایش</h4>
                 @relativeInclude('_attribute-value-form', ['value' => $value])
             </div>
         </div>

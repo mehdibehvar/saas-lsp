@@ -30,6 +30,12 @@ class TermController extends Controller
             ->latest()
             ->paginate();
 
+        if ($request->ajax()){
+            return JsonResponse::json('',200,[
+                'terms'=> $paginateTerms,
+            ]);
+        }
+
         $allTerms = (new TermFilter)
             ->select(['id', 'name_en', 'name_fa', 'type'])
             ->byType($request->get('type'))

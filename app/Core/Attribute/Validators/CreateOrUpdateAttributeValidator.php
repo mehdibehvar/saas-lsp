@@ -2,10 +2,8 @@
 
 namespace App\Core\Attribute\Validators;
 
-use App\Core\Bank\Enums\BankAccountIban;
-use App\Core\Bank\Enums\BankAccountStatus;
-use App\Core\Filter\Enums\FilterEntity;
-use App\Core\Filter\Enums\AttributeType;
+use App\Core\Attribute\Enums\AttributeEntity;
+use App\Core\Attribute\Enums\AttributeType;
 use App\Core\General\Contracts\EntityValidator;
 use Illuminate\Validation\Rule;
 
@@ -14,13 +12,13 @@ class CreateOrUpdateAttributeValidator extends EntityValidator
     public function rules(): array
     {
         $validFilterType = collect(AttributeType::cases())->pluck('value')->toArray();
-        $validFilterEntity = collect(FilterEntity::cases())->pluck('value')->toArray();
+        $validFilterEntity = collect(AttributeEntity::cases())->pluck('value')->toArray();
         return [
             'name_fa' => 'required|string|max:100',
             'name_en' => 'required|string|max:100',
-            'is_filterable' => 'required|boolean',
-            'is_active' => 'required|boolean',
-            'is_important' => 'required|boolean',
+            'is_filterable' => 'nullable|boolean',
+            'is_active' => 'nullable|boolean',
+            'is_important' => 'nullable|boolean',
             'sort_order' => 'required|integer',
             'icon' => 'nullable|string',
             'categories' => 'required|array',
