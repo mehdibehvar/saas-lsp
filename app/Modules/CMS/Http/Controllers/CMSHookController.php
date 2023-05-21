@@ -85,6 +85,12 @@ class CMSHookController extends Controller
         ]);
     }
 
+    public function delete(CMSHooks $hook)
+    {
+        $hook->delete();
+        return JsonResponse::json('قلاب با موفقیت حذف شد!', Response::HTTP_ACCEPTED);
+    }
+
     public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void
     {
         foreach ($terms as $term) {

@@ -30,11 +30,11 @@ Route::prefix('cms/hook')->name('cms.hook.')->group(function () {
 
     Route::post('create', [CMSHookController::class, 'create'])->name('create');
 
-    Route::get('{post}/edit', [CMSHookController::class, 'edit'])->name('edit');
+    Route::get('{hook}/edit', [CMSHookController::class, 'edit'])->name('edit');
 
-    Route::post('{post}/update', [CMSHookController::class, 'update'])->name('update');
+    Route::post('{hook}/update', [CMSHookController::class, 'update'])->name('update');
 
-    Route::post('{post}/delete', [CMSHookController::class, 'delete'])->name('delete');
+    Route::post('{hook}/delete', [CMSHookController::class, 'delete'])->name('delete');
 });
 
 Route::prefix('cms')->name('cms.')->group(function () {

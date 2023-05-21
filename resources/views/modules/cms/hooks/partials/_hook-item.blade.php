@@ -6,9 +6,10 @@
             <span class="subtitle">{{ $hook->title_en }}</span>
             <div class="options ha-show">
                 <a href="{{ route('cms.post.edit', $hook->id) }}">ویرایش</a>
-                <a class="text-danger hoverable" data-jsc="ajax-request"
-                   data-ajax='{"route": "{{ route('cms.hook.delete', $hook->id) }}","_token":"{{ csrf_token() }}","id":"{{$hook->id}}"}'
-                   data-after-success="refresh">حذف</a>
+                <a class="text-danger hoverable" data-jsc="modal#action-modal"
+                   data-modal='{"action":"{{ route('cms.hook.delete', $hook->id) }}","header":"حذف قلاب","message":"آیا قصد دارید این قلاب را حذف کنید؟","btn":"بستن"}'>
+                    حذف
+                </a>
             </div>
         </div>
         <div class="list-col sm">
