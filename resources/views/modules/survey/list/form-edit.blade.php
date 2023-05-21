@@ -79,7 +79,7 @@
                                         <div class="input-group">
                                             <label>کاندیدا</label>
                                             {{--TODO:fix magic select--}}
-                                            <select multiple name="candidates[]" class="select-js-candidate">
+                                            <select multiple name="candidates[]" class="select2">
                                                 @foreach($candidates as $candidate)
                                                     <option value="{{ $candidate->id }}"
                                                             @if(in_array($candidate->id, $survey->candidates->pluck('id')->all())) selected="selected" @endif
@@ -113,7 +113,7 @@
                                 <div class="col-lg-6">
                                     <div class="input-group">
                                         <label>فعال برای نقش‌های</label>
-                                        <select name="allowed_roles[]" id="" multiple class="select-js-candidate">
+                                        <select name="allowed_roles[]" id="" multiple class="select2">
                                             @foreach($roles as $role)
                                                 <option
                                                     {{ in_array($role->name_en, is_null($survey->allowed_roles)?[]:$survey->allowed_roles) ? 'selected' : ''}} value="{{ $role->name_en }}">{{ $role->name_en }}</option>
@@ -168,19 +168,6 @@
 @endsection
 @section('footer')
     @include('Script::ckeditor-mini')
-    @include('Script::magic-suggest')
     @include('Script::date-picker')
     @include('Script::vitejs')
-    <script>
-        $('.select-js-question').magicSuggest({
-            placeholder: 'سوالات ...',
-            cls: 'select-js w-100 sm',
-            allowFreeEntries: false,
-            maxSelection: 1
-        });
-        $('.select-js-candidate').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-    </script>
 @endsection

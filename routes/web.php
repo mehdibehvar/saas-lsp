@@ -24,3 +24,6 @@ Route::get('home', function () {
     return view('home');
 })->name('landing.home');
 
+Route::get('hlms/course/sreenb', function () {
+    return view('modules.hlms.course.screenb');
+})->name('hlms.course.screenb');

@@ -27,6 +27,6 @@
         <a target="_blank" href="{{ route('lms.product.edit', $product->id) }}"
            class="row-icon btn-circle sm si-edit-3"></a>
         <a target="_blank" href="{{ route('lms.product.editor', $product->slug) }}"
-           class="row-icon btn-circle sm si-fat-rows"></a>
+           class="row-icon btn-circle sm si-playlist-plus-r"></a>
     </div>
 </div>

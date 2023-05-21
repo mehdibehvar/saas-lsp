@@ -1,7 +1,7 @@
 <div class="col-lg-6 col-12">
     <div class="input-group">
         <label>فرمت های قابل قبول</label>
-        <select name="payload[allowed_file_formats][]" multiple="multiple" class="select-js">
+        <select name="payload[allowed_file_formats][]" multiple="multiple" class="select2">
             {{--TODO: read from settings--}}
             @foreach([
                         'png' => 'Png', 'jpg' => 'Jpg', 'zip' => 'Zip', 'pdf' => 'Pdf',

@@ -8,7 +8,7 @@
                     <a href="" class="btn-circle sm si-shield-check" title="نمایش همه نقش ها"></a>
                 </div>
                 <div class="col-xl-2 col-md-3 col-sm-5 col-9">
-                    <select name="" id="" class="select-js-filter">
+                    <select name="" id="" class="select2" data-placeholder="انتخاب نقش کاربری...">
                     </select>
                 </div>
             </div>
@@ -62,11 +62,4 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-filter').magicSuggest({
-            placeholder: 'انتخاب نقش کاربری...',
-            cls: 'select-js w-100'
-        });
-    </script>
 @endsection

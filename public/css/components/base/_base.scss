@@ -8,7 +8,7 @@
     background: var(--base-bg);
     &.sidebar-expanded{
       .dash-sidebar{
-        width: 0;
+        width: 0 !important;
         padding-right: 0;
         padding-left: 1px;
         opacity: 0;
@@ -79,11 +79,14 @@
     .sidebar-toggle {
       font-size: 28px;
       z-index: 2024;
-        --btn-color: var(--stickybar-item-color);
+        --btn-color: var(--stickybar-bg);
         --btn-color-hover: var(--stickybar-item-color-hover);
+        --btn-color-focus: var(--stickybar-item-color-hover);
+        --btn-bg: var(--stickybar-item-color);
         --btn-bg-hover: var(--stickybar-item-bg-hover);
-        --btn-border-hover: var(--stickybar-item-bg-hover);
         --btn-bg-focus: var(--stickybar-item-bg-hover);
+        --btn-border: var(--stickybar-item-color);
+        --btn-border-hover: var(--stickybar-item-bg-hover);
         --btn-border-focus: var(--stickybar-item-bg-hover);
     }
   }
@@ -129,7 +132,7 @@
   }
   &-sidebar{
     height: calc(100vh - var(--navbar-height));
-    padding: 8px 12px 32px 16px;
+    padding: 0 calc(var(--base-gutter) / 2) calc(var(--base-gutter) * 2) 0;
     z-index: 6;
     transition: padding-right .15s cubic-bezier(0.4,0,0.2,1), padding-left .15s cubic-bezier(0.4,0,0.2,1), opacity .15s cubic-bezier(0.4,0,0.2,1), width .15s cubic-bezier(0.4,0,0.2,1);
     width: var(--sidebar-width);
@@ -169,6 +172,21 @@
               }
           }
       }
+      &.minimize:not(:hover){
+          width: var(--sidebar-minimize-width);
+          .accordion > * {
+              padding: 0 20px;
+              .text {
+                  width: 0;
+                  opacity: 0;
+              }
+          }
+      }
+      &:not(.minimize),&.minimize:hover{
+          .accordion .label .icon {
+              display: none;
+          }
+      }
   }
   &-sidebar,&-sitckybar{
     overflow-y: scroll;
@@ -185,7 +203,7 @@
     width: 1%;
     min-width: 0;
     gap: var(--base-gutter);
-    padding: 0 var(--base-gutter) var(--base-gutter);
+    padding: 0 calc(var(--base-gutter) / 2) var(--base-gutter) var(--base-gutter);
     > section{
       flex: 1 1 auto;
       min-width: 0;
@@ -479,7 +497,7 @@
   }
   @media(min-width: 1550px) {
     &-base {
-      max-width: 1550px;
+      max-width: var(--base-max-width);
       margin: 0 auto;
     }
     &-stickybar{
@@ -495,13 +513,14 @@
   }
 }
 .navbar-brand{
-  transition: all cubic-bezier(0.4, 0, 0.2, 1) .15s;
-  background-image: url("#{$logo-base}");
-  width: 110px;
-  height: inherit;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100%;
+    transition: all cubic-bezier(0.4, 0, 0.2, 1) 0.15s;
+    background-image: url("../img/logo.svg");
+    width: 110px;
+    height: inherit;
+    background-repeat: no-repeat;
+    background-position: left;
+    max-height: 48px;
+    background-size: contain;
 }
 .clearfix-padding{
   width: calc(100% + 80px) !important;

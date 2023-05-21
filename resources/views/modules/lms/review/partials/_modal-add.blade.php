@@ -11,7 +11,8 @@
                 <div class="col-md-4">
                     <div class="input-group">
                         <label class="min-w-fit">کاربر</label>
-                        <select name="user_id" id="" class="select-js-user">
+                        <select name="user_id" id="" class="select2">
+                            <option></option>
                             @foreach($users as $user)
                                 <option value="{{ $user->id }}">{{ $user->real_name }}</option>
                             @endforeach
@@ -21,7 +22,8 @@
                 <div class="col-md-4">
                     <div class="input-group">
                         <label class="min-w-fit">دوره</label>
-                        <select name="product_id" id="" class="select-js-courses">
+                        <select name="product_id" id="" class="select2">
+                            <option></option>
                             @foreach($products as $product)
                                 <option value="{{ $product->id }}">{{ $product->title }}</option>
                             @endforeach
@@ -31,7 +33,8 @@
                 <div class="col-md-4">
                     <div class="input-group">
                         <label class="min-w-fit">امتیاز</label>
-                        <select name="rate" name="rate">
+                        <select name="rate" class="select2">
+                            <option></option>
                             <option value="" selected="selected">انتخاب کنید ...</option>
                             @foreach($reviewRate as $rate)
                                 <option value="{{ $rate->value }}">{{ $rate->toPersian() }}</option>
