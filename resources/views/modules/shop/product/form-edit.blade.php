@@ -2,10 +2,11 @@
 @section('title', 'ویرایش محصول')
 @section('content')
     <div class="dash-content" id="app">
-        <v-candidate-form action-form="update"
-                          :users='@json($users)'
-                          :candidate='@json($candidate)'
-        ></v-candidate-form>
+        <v-shop-product-form action-form="update"
+                             :statuses='@json($statuses)'
+                             :product-id='@json($product->id)'
+                             :storage-api-key='@json($storageApiKey)'
+        ></v-shop-product-form>
     </div>
 @endsection
 @section('footer')

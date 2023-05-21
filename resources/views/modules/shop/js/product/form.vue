@@ -177,6 +177,7 @@ export default {
         actionForm: String,
         statuses: Array,
         storageApiKey: String,
+        productId: Number,
     },
     data() {
         return {
@@ -205,9 +206,14 @@ export default {
         let self = this;
         self.authToken = this.$cookies.get('token');
         if (this.$props.actionForm === 'update') {
-
-        } else {
-
+            self.isLoading = true;
+            axios.get(`/shop/product/${this.$props.productId}/edit`).then(res => {
+                self.isLoading = false;
+                self.fields = res.data.data.product;
+                self.attributes = res.data.data.attributes;
+            }, res => {
+                self.isLoading = false;
+            });
         }
     },
     methods: {
@@ -216,12 +222,12 @@ export default {
             self.isLoading = true;
             // updating...
             if (this.$props.actionForm === 'update') {
-
+                self.fields.product_id = this.$props.productId;
             }
             axios.post(`/shop/product/save`, {...self.fields}).then((res) => {
                 this.toast.success(res.data.message)
                 self.isLoading = false;
-                //window.location.href = '/survey/candidate/list'
+                window.location.href = '/shop/product/list'
             }).catch((res) => {
                 // this.toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
                 this.isLoading = false;

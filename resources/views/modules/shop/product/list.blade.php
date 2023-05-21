@@ -17,10 +17,10 @@
                 </div>
             </div>
             <div class="content">
-                {{--@forelse($products as $product)
+                @forelse($products as $product)
                     @relativeInclude('partials._product-item',['product'=> $product])
                 @empty
-                @endforelse--}}
+                @endforelse
             </div>
             <div class="row row-fix-m">
                 <div class="col-12 pt-4">

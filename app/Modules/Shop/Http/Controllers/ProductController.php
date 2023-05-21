@@ -23,11 +23,14 @@ class ProductController extends Controller
      */
     public function list(Request $request)
     {
+        $product = Product::first();
         $products = (new ProductFilter)
             ->select(['*'])
             ->search($request->get('s'))
+            ->with(['category'])
             ->latest()
             ->paginate();
+
 
         return WebResponse::view('modules.shop.product.list', get_defined_vars());
     }
@@ -44,7 +47,7 @@ class ProductController extends Controller
     {
         $saveProductValidator = CreateOrUpdateProductValidator::validateOrFail($request->all());
         $productDTO = CreateOrUpdateProductDTO::fromRequest($saveProductValidator->validated());
-        if ($request->filled('attribute_id')) {
+        if ($request->filled('product_id')) {
             $attribute = Product::find($request->get('product_id'));
             $attribute->update($productDTO->getUpdateData());
         } else {
@@ -55,34 +58,25 @@ class ProductController extends Controller
         return JsonResponse::success('محصول با موفقیت ذخیره شد.');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
+    public function edit(Product $product, Request $request)
     {
-        return view('shop::edit');
+        if ($request->ajax()) {
+            $product = $product->load('category', 'brand');
+            $product->attributes = [];
+            return JsonResponse::json('', 200, [
+                'product' => $product,
+                'attributes' => $product->category->attributes()->with('values')->get(),
+            ]);
+        }
+        $statuses = ProductStatus::persianListWithLabelValues();
+        $storageApiKey = generateStorageJWTToken(auth()->id());
+        return WebResponse::view('modules.shop.product.form-edit', get_defined_vars());
     }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
+    public function destroy(Product $product)
     {
-        //
+        $product->delete();
+        return redirect()->back();
     }
 }

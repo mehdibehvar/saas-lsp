@@ -1,29 +1,14 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <i class="icon {{ \App\Modules\Survey\Enums\SurveyType::tryFrom($survey->type)->toIcon() }}"></i>
             <div class="list-col lg">
                 <small
-                    class="subtitle">{{ \App\Modules\Survey\Enums\SurveyType::tryFrom($survey->type)->toPersian()}}</small>
-                <span class="title">{{$survey->title}}</span>
-            </div>
-            <div class="separator"></div>
-            <div class="list-col md">
-                <span class="title">{{$survey->items_count}} سوال | {{$survey->answersheets_count}} پاسخنامه </span>
+                    class="subtitle">{{$product->category?->name_fa}}</small>
+                <span class="title">{{$product->title_fa}} | {{$product->title_en}}</span>
             </div>
         </div>
-        @if($survey->type == \App\Modules\Survey\Enums\SurveyType::Quiz->value)
-            <a target="_blank" href="{{route('survey.scoring.edit',$survey->id)}}"
-               class="row-icon btn-circle sm si-star"
-               title="نمره دهی به سوالات"></a>
-        @elseif($survey->type == \App\Modules\Survey\Enums\SurveyType::SmartForm->value)
-            <a target="_blank" href="{{route('survey.scoring.edit',$survey->id)}}"
-               class="row-icon btn-circle sm si-star"
-               title="امتیاز دهی به کاندیدا"></a>
-        @endif
-        <a target="_blank" href="{{route('survey.answer.list',['si'=> $survey->id])}}"
-           class="row-icon btn-circle sm si-eye" title="نمایش پاسخنامه"></a>
-        {{--        <a target="_blank" href="" class="row-icon btn-circle sm si-chart-pie" title="چارت"></a>--}}
-        <a target="_blank" href="{{ route('survey.edit', $survey->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+        <a target="_blank" href="{{ route('shop.product.edit', $product->id) }}"
+           class="row-icon btn-circle sm si-edit-3"></a>
+<!--        <a target="_blank" href="{{ route('shop.product.delete', $product->id) }}" class="row-icon btn-circle sm si-trash-2"></a>-->
     </div>
 </div>

@@ -13,9 +13,9 @@
         </div>
     </div>
     <div class="col-lg-4 col-12">
-        <div class="input-group">
-            <label>نام انگلیسی</label>
-            <input type="text" name="name_en" value="{{ $attribute->name_en ?? '' }}">
+        <div class="input-group ltr">
+            <label>English Name</label>
+            <input type="text" name="name_en" class="ltr" value="{{ $attribute->name_en ?? '' }}">
         </div>
     </div>
     <div class="col-lg-4 col-12">

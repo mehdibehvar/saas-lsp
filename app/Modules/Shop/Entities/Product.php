@@ -2,7 +2,10 @@
 
 namespace App\Modules\Shop\Entities;
 
+use App\Core\Attribute\Entities\Attribute;
 use App\Core\GalleryImage\Entities\GalleryImage;
+use App\Core\Term\Entities\Term;
+use App\Modules\Organization\Entities\Organization;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
@@ -16,5 +19,17 @@ class Product extends Model
     {
         return $this->morphMany(GalleryImage::class, 'entity');
     }
+
+    public function category()
+    {
+        return $this->belongsTo(Term::class, 'category_id');
+    }
+
+    public function brand()
+    {
+        return $this->belongsTo(Organization::class,'brand_id');
+    }
+
+
 
 }

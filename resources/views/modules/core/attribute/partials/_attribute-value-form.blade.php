@@ -14,9 +14,9 @@
         </div>
     </div>
     <div class="col-lg-4 col-12">
-        <div class="input-group">
-            <label>نام انگلیسی</label>
-            <input type="text" name="value_en" value="{{ $value->value_en ?? '' }}">
+        <div class="input-group ltr">
+            <label>English Name</label>
+            <input type="text" name="value_en" class="ltr" value="{{ $value->value_en ?? '' }}">
         </div>
     </div>
     <div class="col-12 col-sm-4 me-auto d-flex">
