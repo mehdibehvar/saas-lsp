@@ -651,14 +651,12 @@ if (!function_exists('FAKER')) {
                 "تم جزر و مد"
             ],
             "icon" => [
-                "si-user",
-                "si-nut",
+                "si-user-square",
                 "si-folder",
-                "si-bell",
-                "si-play-circle",
-                "si-heart",
+                "si-image-3",
+                "si-video-library",
                 "si-email",
-                "si-sticker",
+                "si-comment",
             ],
         ];
 
