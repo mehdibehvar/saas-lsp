@@ -418,11 +418,4 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-new-task-modal-course').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-    </script>
 @endsection

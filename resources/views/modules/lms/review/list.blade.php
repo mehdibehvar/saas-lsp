@@ -24,15 +24,4 @@
     @relativeInclude('partials._modal-add')
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-user').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-courses').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-    </script>
 @endsection

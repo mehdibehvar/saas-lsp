@@ -33,7 +33,8 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>مدیر</label>
-                                    <select name="manger_id" class="select-js-manger_id">
+                                    <select name="manger_id" class="select2">
+                                        <option></option>
                                         @foreach($managers as $manager)
                                             <option value="{{ $manager->id }}">{{ $manager->full_name }}</option>
                                         @endforeach
@@ -104,19 +105,4 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-manger_id').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-        });
-        $('.select-js-color').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-        });
-        $('.select-js-icon').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-        });
-    </script>
 @endsection

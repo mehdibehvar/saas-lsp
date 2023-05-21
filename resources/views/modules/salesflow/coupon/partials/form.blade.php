@@ -14,7 +14,8 @@
         <div class="col-lg-4 col-md-6 col-12">
             <div class="input-group">
                 <label for="type">نوع</label>
-                <select name="type" id="type">
+                <select name="type" id="type" class="select2">
+                    <option></option>
                     @foreach(\App\Modules\SalesFlow\Cart\Enums\CouponType::cases() as $type)
                         <option
                             {{ $coupon && $coupon->type == $type ? 'selected' : '' }} value="{{ $type->value }}">{{ $type->toPersian() }}</option>
@@ -37,7 +38,8 @@
         <div class="col-12">
             <div class="input-group">
                 <label for="applicable_users">فقط برای کاربران خاص</label>
-                <select name="applicable_users" id="applicable_users" class="select-js">
+                <select name="applicable_users" id="applicable_users" class="select2">
+                    <option></option>
                     @foreach($users as $user)
                         <option {{ isset($coupon->applicable_users) && in_array($user['id'], $coupon->applicable_users) ? 'selected' : '' }}
                                 value="{{ $user['id'] }}">{{ $user['display_name'].' - '.$user['email'] }}</option>
@@ -48,7 +50,8 @@
         <div class="col-12">
             <div class="input-group">
                 <label for="applicable_products">فقط برای محصولات خاص</label>
-                <select name="applicable_entities[lms_products]" id="applicable_products" class="select-js">
+                <select name="applicable_entities[lms_products]" id="applicable_products" class="select2">
+                    <option></option>
                     @foreach($products as $id => $title)
                         <option {{ isset($coupon->applicable_entities['lms_products']) && in_array($id, $coupon->applicable_entities['lms_products']) ? 'selected' : '' }}
                                 value="{{ $id }}">{{ $title }}</option>
@@ -59,7 +62,8 @@
         <div class="col-12">
             <div class="input-group">
                 <label for="must_have_products">فقط برای کاربران دارنده این محصولات</label>
-                <select name="must_have_entities[lms_products]" id="must_have_products" class="select-js">
+                <select name="must_have_entities[lms_products]" id="must_have_products" class="select2">
+                    <option></option>
                     @foreach($products as $id => $title)
                         <option {{ isset($coupon->must_have_entities['lms_products']) && in_array($id, $coupon->must_have_entities['lms_products']) ? 'selected' : '' }}
                                 value="{{ $id }}">{{ $title }}</option>

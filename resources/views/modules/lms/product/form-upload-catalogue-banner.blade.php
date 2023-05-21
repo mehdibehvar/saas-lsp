@@ -300,33 +300,4 @@
 @endsection
 
 @section('footer')
-    {{--    <script src="<?= asset('js/plugins/just-validate/just-validate.min.js') ?>"></script>--}}
-    @include('Script::magic-suggest')
-    @include('Script::date-picker')
-
-    {{--    <script>--}}
-    {{--        const validation = new window.JustValidate('.ajax-form');--}}
-    {{--        validation--}}
-    {{--            .addField('input[name=icon_single_color]', [--}}
-    {{--                {--}}
-    {{--                    rule: 'files',--}}
-    {{--                    value: {--}}
-    {{--                        files: {--}}
-    {{--                            types: ['image/svg+xml', 'image/png',],--}}
-    {{--                        },--}}
-    {{--                    },--}}
-    {{--                    errorMessage: 'فرمت فایل باید svg یا png باشد.',--}}
-    {{--                },--}}
-    {{--            ]).addField('input[name=icon_multi_color]', [--}}
-    {{--            {--}}
-    {{--                rule: 'files',--}}
-    {{--                value: {--}}
-    {{--                    files: {--}}
-    {{--                        types: ['image/svg+xml', 'image/png',],--}}
-    {{--                    },--}}
-    {{--                },--}}
-    {{--                errorMessage: 'فرمت فایل باید svg یا png باشد.',--}}
-    {{--            },--}}
-    {{--        ])--}}
-    {{--    </script>--}}
 @endsection

@@ -8,7 +8,7 @@
     --base-gutter: 1rem;
     --base-gutter-lg: .75rem;
     --base-gutter-sm: .5rem;
-    --base-radius: var(--base-gutter);
+    --base-radius: 8px;
     --base-max-width: 1550px;
     --stickybar-width: 80px;
     --stickybar-bg: var(--primary-15);
@@ -16,11 +16,12 @@
     --stickybar-item-color-hover: var(--base-color);
     --stickybar-item-bg-hover: var(--primary-30);
     --sidebar-width: 240px;
+    --sidebar-minimize-width: calc( 40px + 22px + calc(var(--base-gutter) / 2));
     --sidebar-bg: var(--primary-7);
     --sidebar-accordion-label-color: var(--secondary-50);
     --sidebar-accordion-label-color-hover: var(--secondary);
     --sidebar-accordion-links-color: var(--secondary);
-    --sidebar-accordion-links-radius: 20px;
+    --sidebar-accordion-links-radius: calc(var(--base-radius) / 2);
     --sidebar-accordion-links-bg-hover: white;
     --sidebar-accordion-links-hover-icon-color: var(--primary);
     --navbar-height: 72px;

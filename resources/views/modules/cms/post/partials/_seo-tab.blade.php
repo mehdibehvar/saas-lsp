@@ -36,7 +36,7 @@
         <div class="px-0">
             <div class="input-group">
                 <label>کیووردهای سئو</label>
-                <select id="ms-seo-keyboards" name="seo[keywords][]">
+                <select class="select2-tags" name="seo[keywords][]" multiple="multiple">
                     @foreach($post->seo['keywords'] ?? [] as $keyword)
                         <option value="{{ $keyword }}"
                                 selected="selected">{{ $keyword }}</option>
