@@ -2,15 +2,15 @@
 
 namespace App\Console;
 
-use App\Modules\Migration\ProductDataMigrator;
+use App\Modules\Migration\DataMigrator\ProductsDataMigrator;
+use App\Modules\Support\Listeners\CloseOldTopics;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
-use App\Modules\Support\Listeners\CloseOldTopics;
 
 class Kernel extends ConsoleKernel
 {
     protected $commands = [
-        ProductDataMigrator::class,
+        ProductsDataMigrator::class,
     ];
 
     /**
