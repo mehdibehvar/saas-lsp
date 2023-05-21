@@ -46,7 +46,7 @@
                 <i class="close si-cross-r"></i>
             </div>
             <div class="content">
-                @relativeInclude('partials._attribute-form', ['address' => null])
+                @relativeInclude('partials._attribute-form', ['attribute' => null])
             </div>
         </div>
     </div>

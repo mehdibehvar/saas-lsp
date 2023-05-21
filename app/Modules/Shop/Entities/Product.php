@@ -27,9 +27,14 @@ class Product extends Model
 
     public function brand()
     {
-        return $this->belongsTo(Organization::class,'brand_id');
+        return $this->belongsTo(Organization::class, 'brand_id');
     }
 
-
+    public function attributes()
+    {
+        return $this->morphToMany(Attribute::class, 'entity', 'core_entity_attribute_values')->withPivot([
+            'value_id',
+        ]);
+    }
 
 }

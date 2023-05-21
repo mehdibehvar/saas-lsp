@@ -48,10 +48,11 @@ class ProductController extends Controller
         $saveProductValidator = CreateOrUpdateProductValidator::validateOrFail($request->all());
         $productDTO = CreateOrUpdateProductDTO::fromRequest($saveProductValidator->validated());
         if ($request->filled('product_id')) {
-            $attribute = Product::find($request->get('product_id'));
-            $attribute->update($productDTO->getUpdateData());
+            $product = Product::find($request->get('product_id'));
+            $product->update($productDTO->getUpdateData());
+            $this->syncAttributes($product, $request);
         } else {
-            $attribute = Product::create($productDTO->getCreationData());
+            $product = Product::create($productDTO->getCreationData());
         }
 
         //$attribute->categories()->sync($request->get('categories'));
@@ -62,10 +63,20 @@ class ProductController extends Controller
     {
         if ($request->ajax()) {
             $product = $product->load('category', 'brand');
-            $product->attributes = [];
+            $attributes = $product->attributes = $product->attributes()->get()->map(function ($m) {
+                return [
+                    'attribute_id' => $m->id,
+                    'value_id' => $m->pivot->value_id
+                ];
+            });
+            $values = [];
+            foreach ($attributes as $attribute) {
+                $values[$attribute['attribute_id']] = $attribute['value_id'];
+            }
             return JsonResponse::json('', 200, [
                 'product' => $product,
                 'attributes' => $product->category->attributes()->with('values')->get(),
+                'values' => $values,
             ]);
         }
         $statuses = ProductStatus::persianListWithLabelValues();
@@ -78,5 +89,14 @@ class ProductController extends Controller
     {
         $product->delete();
         return redirect()->back();
+    }
+
+    private function syncAttributes(Product $product, Request $request)
+    {
+        $data = [];
+        foreach ($request->get('attributes') as $attribute) {
+            $data[$attribute['attribute_id']] = ['value_id' => $attribute['value_id']];
+        }
+        $product->attributes()->sync($data);
     }
 }

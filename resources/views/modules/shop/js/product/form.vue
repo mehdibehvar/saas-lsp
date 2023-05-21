@@ -211,6 +211,7 @@ export default {
                 self.isLoading = false;
                 self.fields = res.data.data.product;
                 self.attributes = res.data.data.attributes;
+                self.values = res.data.data.values;
             }, res => {
                 self.isLoading = false;
             });
@@ -227,7 +228,7 @@ export default {
             axios.post(`/shop/product/save`, {...self.fields}).then((res) => {
                 this.toast.success(res.data.message)
                 self.isLoading = false;
-                window.location.href = '/shop/product/list'
+                //window.location.href = '/shop/product/list'
             }).catch((res) => {
                 // this.toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
                 this.isLoading = false;
@@ -296,7 +297,6 @@ export default {
             self.fields.attributes.push({
                 attribute_id: attributeId,
                 value_id: self.values[attributeId],
-                category_id: self.fields.category.id
             });
 
         },
