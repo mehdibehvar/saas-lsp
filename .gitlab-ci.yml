@@ -7,7 +7,6 @@ stages:
 
 Deployment (STG):
   stage: Deploy
-  when: manual
   only:
     - develop
   tags:
