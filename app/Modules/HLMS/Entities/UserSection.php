@@ -2,6 +2,7 @@
 
 namespace App\Modules\HLMS\Entities;
 
+use App\Modules\HLMS\Database\Factories\UserSectionFactory;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

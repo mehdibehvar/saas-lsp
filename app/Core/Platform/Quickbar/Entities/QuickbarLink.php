@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Core\Platform\Icon\Entities;
+namespace App\Core\Platform\Quickbar\Entities;
 
+use App\Core\Platform\Icon\Entities\Icon;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -15,6 +16,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property integer $order
  * @property boolean $is_active
  * @property boolean $is_global
+ * @property boolean $is_external
+ * @property boolean $is_custom_link
  *
  * @property Illuminate\Support\Carbon $created_at
  * @property Illuminate\Support\Carbon $updated_at
@@ -31,6 +34,8 @@ class QuickbarLink extends Model
     protected $casts = [
         'is_active' => 'boolean',
         'is_global' => 'boolean',
+        'is_external' => 'boolean',
+        'is_custom_link' => 'boolean',
     ];
 
     public function user(): BelongsTo

@@ -1,7 +1,7 @@
 <div class="nestable">
     <div class="list-row sm grid">
-        <div class="content">
-            <div class="scrollable" @if($community->children->count() > 0) onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"@endif>
+        <div class="content {{ $community->children->count() > 0 ? 'nestable-collapse-toggle' : '' }}">
+            <div class="scrollable">
                 <div class="list-col lg d-flex">
                     <div class="title fw-700">
                         <span>{!! $community->icon_code !!}</span>
@@ -16,8 +16,7 @@
                 <div class="list-col sm fw-700">{{ $community->topics_count }}</div>
             </div>
             @if($community->children->count() > 0)
-                <button class="row-icon btn-circle sm si-arrow-bottom-circle"
-                        onclick="$(this).toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');$(this).closest('.nestable').toggleClass('active-nestable')"></button>
+                <button class="row-icon btn-circle sm si-arrow-bottom-circle"></button>
             @endif
             <div class="d-flex align-items-center">
                 <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form"></span>
