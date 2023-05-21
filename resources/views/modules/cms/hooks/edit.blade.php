@@ -54,7 +54,8 @@
                                     <select name="main_category" class="select2">
                                         @foreach($categories as $category)
                                             <option
-                                                @if($category->id == $hook->mainCategory->id) @endif value="{{ $category->id }}">{{ $category->name_fa }}</option>
+                                                @if($category->id == $hook->mainCategory->id) selected="selected"
+                                                @endif value="{{ $category->id }}">{{ $category->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -62,7 +63,7 @@
                             <div class="col-sm-12">
                                 <div class="input-group">
                                     <label>دسته‌بندی</label>
-                                    <select name="categories" class="select2" multiple>
+                                    <select name="categories[]" class="select2" multiple>
                                         @foreach($categories as $category)
                                             <option
                                                 @if(in_array($category->id, $hook->terms->pluck('id')->all())) selected="selected"
@@ -74,7 +75,7 @@
                             <div class="col-sm-12">
                                 <div class="input-group">
                                     <label>برچسب ها</label>
-                                    <select name="tags" class="select2" multiple>
+                                    <select name="tags[]" class="select2" multiple>
                                         @foreach($tags as $tag)
                                             <option
                                                 @if(in_array($tag->id, $hook->terms->pluck('id')->all())) selected="selected"
@@ -120,7 +121,7 @@
                                         <p class="text">{{ $persona->description }}</p>
                                         <input class="hide" type="checkbox" name="persona_ids[]"
                                                value="{{ $persona->id }}"
-                                               @if(in_array($persona->id, $hook->persona_ids)) checked="checked" @endif>
+                                               @if(in_array($persona->id, json_decode($hook->persona_ids, true))) checked="checked" @endif>
                                     </div>
                                 </div>
                             @endforeach

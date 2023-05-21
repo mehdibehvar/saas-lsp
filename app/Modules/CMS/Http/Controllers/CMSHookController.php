@@ -55,6 +55,7 @@ class CMSHookController extends Controller
 
     public function create(Request $request)
     {
+//        var_dump(json_encode(array_map('intval', $request->get('persona_ids'))));
         CreateHookValidator::validateOrFail($request->all());
         list($attachmentFile, $attachmentBanner) = $this->setAttachment($request);
         $hook = CMSHooks::create(array_merge(
@@ -62,20 +63,16 @@ class CMSHookController extends Controller
             [
                 'file' => $attachmentFile->url,
                 'banner' => $attachmentBanner->url,
-                'persona_ids' => json_encode(array_map('intval', $request->get('persona_ids'))),
+                'persona_ids' => json_encode($request->get('persona_ids')),
             ]
         ));
         $this->syncAttachments($hook, $attachmentFile, $attachmentBanner);
 
-        if ($request->has('categories') and $request->has('tags')) {
-            $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('main_category'));
-            $this->prepareTerms(TermType::Tag, $request->get('tags'));
-            $hook->terms()->sync($this->terms);
-        }
+        $this->syncTerms($request, $hook);
 
-        return JsonResponse::json('قلاب با موفقیت ابجاد شد!', Response::HTTP_ACCEPTED, [
-            'backUrl' => route('cms.hook.edit', $hook->id),
-        ]);
+//        return JsonResponse::json('قلاب با موفقیت ابجاد شد!', Response::HTTP_ACCEPTED, [
+//            'backUrl' => route('cms.hook.edit', $hook->id),
+//        ]);
     }
 
     public function edit(CMSHooks $hook)
@@ -99,24 +96,21 @@ class CMSHookController extends Controller
         UpdateHookValidator::validateOrFail($request->all());
 
         list($attachmentFile, $attachmentBanner) = $this->setAttachment($request);
-        $hook->update(array_merge(
-            $request->all(),
-            [
-                'file' => $attachmentFile->url,
-                'banner' => $attachmentBanner->url,
-                'persona_ids' => json_encode($request->get('persona_ids'))
-            ]
-        ));
+        $hook->update(
+            array_merge(
+                $request->all(),
+                [
+                    'file' => $attachmentFile->url ?? $hook->file,
+                    'banner' => $attachmentBanner->url ?? $hook->banner,
+                    'persona_ids' => json_encode($request->get('persona_ids')),
+                ]
+            )
+        );
         $this->syncAttachments($hook, $attachmentFile, $attachmentBanner);
 
-        if ($request->has('categories') and $request->has('tags')) {
-            $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('main_category'));
-            $this->prepareTerms(TermType::Tag, $request->get('tags'));
-            $hook->terms()->sync($this->terms);
-        }
+        $this->syncTerms($request, $hook);
 
-        return JsonResponse::json('قلاب با موفقیت بروز شد!', Response::HTTP_ACCEPTED, [
-        ]);
+        return JsonResponse::json('قلاب با موفقیت بروز شد!', Response::HTTP_ACCEPTED);
     }
 
     public function delete(CMSHooks $hook)
@@ -162,6 +156,20 @@ class CMSHookController extends Controller
             $banner = json_decode($request->get('banner'), true);
             $attachmentBanner = Attachment::createOrUpdate($banner);
         }
-        return array($attachmentFile, $attachmentBanner);
+        return array($attachmentFile ?? null, $attachmentBanner ?? null);
+    }
+
+    /**
+     * @param Request $request
+     * @param CMSHooks $hook
+     * @return void
+     */
+    public function syncTerms(Request $request, CMSHooks $hook): void
+    {
+        if ($request->has('categories') and $request->has('tags')) {
+            $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('main_category'));
+            $this->prepareTerms(TermType::Tag, $request->get('tags'));
+            $hook->terms()->sync($this->terms);
+        }
     }
 }
