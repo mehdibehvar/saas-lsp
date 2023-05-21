@@ -1,23 +1,23 @@
-<div class="nestable">
+<li class="dd-item" data-id="{{ $quickbarLink->id }}">
     <div class="list-row sm grid">
         <div class="content">
-            <div class="scrollable">
+            <div class="scrollable dd-handle">
                 <div class="list-col lg d-flex">
                     <div class="title fw-700">
-                        <span class="badge-message after-none ms-2 fs-18 fw-700 {{ $quickbarLink->icon->class }}"></span>
+                            <span class="ms-2 fs-22 {{ $quickbarLink->icon->class }}"></span>
                         <span>
                             <div class="md">{{ $quickbarLink->title }}</div>
-                            <small class="subtitle">{{ $quickbarLink->url }}</small>
                         </span>
                     </div>
                 </div>
-                <a href="{{ $quickbarLink->url }}" target="_blank" class="si-external-link-r fs-18 fw-700"></a>
-                <i class="separator"></i>
+            </div>
+            <div class="list-col lg">
+                <a href="{{ $quickbarLink->url }}" target="_blank" class="ltr fs-14 text-secondary-50">{{ $quickbarLink->url }}</a>
             </div>
             <div class="d-flex align-items-center">
                 <label class="btn btn-rounded  sm ms-2">
                     <input type="checkbox" name="current_light" {{ $quickbarLink->is_active ? 'checked' : '' }}
-                           data-ajax='{"route":"{{ route('platform.quickbar.toggleStatus', $quickbarLink->id) }}","_token":"{{ csrf_token() }}"}'
+                    data-ajax='{"route":"{{ route('platform.quickbar.toggleStatus', $quickbarLink->id) }}","_token":"{{ csrf_token() }}"}'
                            data-jsc="ajax-request-onChange" data-after-success="refresh"><span>فعال</span>
                 </label>
                 <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form"></span>
@@ -32,4 +32,4 @@
             </div>
         </div>
     </div>
-</div>
+</li>

@@ -5,7 +5,7 @@
 
     @foreach($links as $link)
         <a href="{{ $link->url }}" {{ $link->is_external ? 'target="_blank"' : '' }}
-            data-tooltop="{{ $link->title }}" class="item {{ $link->url == url()->current() ? 'active' : '' }}">
+            data-tooltip="{{ $link->title }}" class="item {{ $link->url == url()->current() ? 'active' : '' }}">
             <i class="icon {{ $link->icon->class }}"></i>
         </a>
     @endforeach

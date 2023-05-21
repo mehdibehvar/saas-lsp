@@ -37,7 +37,7 @@
     <div class="col-12">
         <div class="input-group">
             <input type="text" class="ltr" name="url" value="{{ $quickbarLink->url ?? '' }}">
-            <label class="ltr">آدرس لینک</label>
+            <label class="ltr">Link url</label>
         </div>
     </div>
 
