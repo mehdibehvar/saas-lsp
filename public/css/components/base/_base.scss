@@ -79,11 +79,14 @@
     .sidebar-toggle {
       font-size: 28px;
       z-index: 2024;
-        --btn-color: var(--stickybar-item-color);
+        --btn-color: var(--stickybar-bg);
         --btn-color-hover: var(--stickybar-item-color-hover);
+        --btn-color-focus: var(--stickybar-item-color-hover);
+        --btn-bg: var(--stickybar-item-color);
         --btn-bg-hover: var(--stickybar-item-bg-hover);
-        --btn-border-hover: var(--stickybar-item-bg-hover);
         --btn-bg-focus: var(--stickybar-item-bg-hover);
+        --btn-border: var(--stickybar-item-color);
+        --btn-border-hover: var(--stickybar-item-bg-hover);
         --btn-border-focus: var(--stickybar-item-bg-hover);
     }
   }
@@ -510,13 +513,14 @@
   }
 }
 .navbar-brand{
-  transition: all cubic-bezier(0.4, 0, 0.2, 1) .15s;
-  background-image: url("#{$logo-base}");
-  width: 110px;
-  height: inherit;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100%;
+    transition: all cubic-bezier(0.4, 0, 0.2, 1) 0.15s;
+    background-image: url("../img/logo.svg");
+    width: 110px;
+    height: inherit;
+    background-repeat: no-repeat;
+    background-position: left;
+    max-height: 48px;
+    background-size: contain;
 }
 .clearfix-padding{
   width: calc(100% + 80px) !important;
