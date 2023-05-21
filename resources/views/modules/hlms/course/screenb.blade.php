@@ -1,5 +1,5 @@
 @extends('layouts.base')
-@section('title', 'تنظیمات')
+@section('title', 'مشاهده دوره')
 @section('content')
     <div class="dash-content p-stable">
         <section class="md">
@@ -7,13 +7,21 @@
                 <span class="title text-secondary-50">لیست جلسات</span>
             </div>
             <div class="content">
-                <div class="list hoverable-list borderable p-sm">
-                    @for($i=0;$i<=10;$i++)
-                        <a href="#" class="align-items-center {{ $i == 1 ? 'active fw-700' : '' }}">
-{{--                            <i class="icon md hoverable {{ $i == 4 ? 'si-bookmark text-primary' : 'si-bookmark-r text-secondary-10' }}"></i>--}}
-                            <span>{{ FAKER('lesson') }}</span>
-                        </a>
-                    @endfor
+                <div class="accordions">
+                        @for($i=0;$i<=10;$i++)
+                            <div class="accordion">
+                                <div class="label ps-4 py-4">
+                                    <i class="icon si-chart-bar-r"></i>
+                                    <span class="text">{{ FAKER('lesson') }}</span>
+                                </div>
+                                @for($ii=0;$ii<=6;$ii++)
+                                    <a href="http://lsp.mg/core/user/list" class="px-4">
+                                        <i class="icon si-play-circle"></i>
+                                        <span class="text">{{ FAKER('lesson') }}</span>
+                                    </a>
+                                @endfor
+                            </div>
+                        @endfor
                 </div>
             </div>
         </section>

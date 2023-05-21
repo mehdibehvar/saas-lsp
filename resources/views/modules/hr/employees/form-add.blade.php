@@ -22,7 +22,7 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>انتخاب کاربر</label>
-                                    <select name="user_id" id="" class="select-js-user_id">
+                                    <select name="user_id" id="" class="select2">
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($users as $user)
                                             <option
@@ -46,7 +46,7 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>جنسیت</label>
-                                    <select name="gender" id="" class="select-js-sex">
+                                    <select name="gender" id="" class="select2">
                                         <option value="male" {{ $employee?->gender == 'male' ? 'selected' : '' }}>مرد
                                         </option>
                                         <option value="female" {{ $employee?->gender == 'female' ? 'selected' : '' }} >
@@ -70,7 +70,7 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>وضعیت</label>
-                                    <select name="status" id="" class="select-js-department_id">
+                                    <select name="status" id="" class="select2">
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($statuses as $name => $persianName)
                                             <option
@@ -99,7 +99,7 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>تیم</label>
-                                    <select name="team_id" id="" class="select-js-department_id">
+                                    <select name="team_id" id="" class="select2">
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($teams as $team)
                                             <option
@@ -111,7 +111,7 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>پوزیشن شغلی</label>
-                                    <select name="position_id" id="" class="select-js-position_id">
+                                    <select name="position_id" id="" class="select2">
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($positions as $position)
                                             <option
@@ -129,7 +129,7 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>نوع قرارداد</label>
-                                    <select name="contract_type" id="" class="select-js-contract_type">
+                                    <select name="contract_type" id="" class="select2">
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($contractTypes as $name => $persianName)
                                             <option
@@ -141,7 +141,7 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>سرپرست</label>
-                                    <select name="supervisor" id="" class="select-js-supervisor">
+                                    <select name="supervisor" id="" class="select2">
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($employees as $employeeItem)
                                             <option
@@ -394,33 +394,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-user_id').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-        });
-        $('.select-js-sex').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-        });
-        $('.select-js-department_id').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-        });
-        $('.select-js-position_id').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-        });
-        $('.select-js-contract_type').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-        });
-        $('.select-js-supervisor').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-        });
-    </script>
     @include('Script::chartjs')
     <script>
         var ctx = $("#canvas");

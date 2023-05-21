@@ -135,7 +135,7 @@ input,textarea,select,.dropdown.select,#editorjs{
         background: transparent !important;
     }
 }
-.input > *:not(label),.input-group > *:not([class^="btn-"], [class*=" btn-"],.btn, button), textarea,#editorjs{
+.input > *:not(label),.input-group > *:not([class^="btn-"], [class*=" btn-"],.btn, button,.select2,[class^="select2-"], [class*=" select2-"]), textarea:not(.select2-search__field),#editorjs{
   @include typography('fs','');
   @include typography('lh','46px');
   @include typography('fw','');
@@ -252,7 +252,7 @@ select,.dropdown.select{
     background-position-y: 19px;
   }
 }
-textarea,#editorjs{
+textarea:not(.select2-search__field),#editorjs{
   @include typography('lh','35px !important');
   padding-top: calc(var(--input-padding-single) * .75) !important;
   padding-bottom: calc(var(--input-padding-single) * .75) !important;

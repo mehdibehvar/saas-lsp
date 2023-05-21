@@ -1,0 +1,19 @@
+{
+    "name": "Calendar",
+    "alias": "calendar",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "App\\Modules\\Calendar\\Providers\\CalendarServiceProvider"
+    ],
+    "files": [],
+    "type": "sub_module",
+    "slug": "calendar",
+    "name_en": "Calendar",
+    "name_fa": "تقویم کاری",
+    "namespace": "App\\Core\\Calendar",
+    "icon_class": "si-calendar-dates-r",
+    "route_name": "",
+    "is_active": 1
+}

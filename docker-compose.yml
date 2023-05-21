@@ -1,13 +1,14 @@
 version: '3'
 services:
     app:
-        build:
-            context: .
-            dockerfile: Dockerfile
-        image: ${APP_NAME}_app
+#       build:
+#           context: .
+#           dockerfile: Dockerfile
+        image: ${APP_NAME}_app:latest
         container_name: ${APP_NAME}_app
         restart: unless-stopped
         tty: true
+        user: root
         environment:
             SERVICE_NAME: ${APP_NAME}
             SERVICE_TAGS: ${APP_ENV}
@@ -38,8 +39,8 @@ services:
         container_name: ${APP_NAME}_db
         restart: unless-stopped
         tty: true
-        ports:
-            - "3307:3306"
+#        ports:
+#            - "3307:3306"
         environment:
             MYSQL_DATABASE: ${DB_DATABASE}
             #   MYSQL_USER: ${DB_USERNAME}

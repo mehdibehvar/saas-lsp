@@ -9,14 +9,6 @@
 @endsection
 @section('footer')
     @include('Script::quill-editor-multiple')
-    @include('Script::magic-suggest')
     @include('Script::date-picker')
-    <script>
-
-        $('.select-js-add-voice').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100 sm'
-        });
-    </script>
     @include("Script::vitejs")
 @endsection
