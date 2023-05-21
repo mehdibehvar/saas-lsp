@@ -24,7 +24,7 @@ Deployment (STG):
     - docker rmi 7learn_app:"$CI_PIPELINE_ID" 
   after_script:
     - ./docker/readiness-script.sh
-    - yes | docker image prune
     - docker image ls
     - docker ps -a
     - docker-compose ps
+    - yes | docker image prune
