@@ -251,7 +251,7 @@
             let _this = $(this),
                 name = _this.attr('name'),
                 color = $(this).val();
-            name = name.replace('_', '-')
+            name = name.replace('_', '-').replace('_', '-')
             if (color.includes('--')) {
                 color = 'var(' + color + ')';
             }
