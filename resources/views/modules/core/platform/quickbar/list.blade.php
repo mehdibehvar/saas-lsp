@@ -36,7 +36,7 @@
                 </form>
 
                 {{--Test block--}}
-{{--                <div class="padding-x mt-4 dd" id="nestable2">
+                <div class="padding-x mt-4 dd" id="nestable2">
                     <ol class="dd-list">
                         @foreach($quickbarLinks as $quickbarLink)
                             <li class="dd-item" data-id="{{ $quickbarLink->id }}">
@@ -44,7 +44,7 @@
                             </li>
                         @endforeach
                     </ol>
-                </div>--}}
+                </div>
             </div>
         </section>
     </div>
