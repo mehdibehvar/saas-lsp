@@ -23,6 +23,7 @@ Deployment (STG):
     - docker-compose up -d
     - docker rmi lsp_app:"$CI_PIPELINE_ID" 
   after_script:
+    - docker-compose exec -T app chmod -R 755 /var/www/
     - docker-compose exec -T app /var/www/entrypoint.sh
     - docker image ls
     - docker ps -a
