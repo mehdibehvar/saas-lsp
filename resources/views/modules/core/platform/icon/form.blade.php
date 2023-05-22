@@ -29,9 +29,9 @@
                     </div>
                     <div class="col-12 mt-xxl-4">
                         <p class="mb-2">هر کلمه کلیدی را در یک سطر بنویسید:</p>
-                        <textarea name="keywords" rows="8">{!! $icon->to_text_keywords !!}</textarea>
+                        <textarea name="keywords" rows="8">{!! $icon->keywords ? implode("\n", $icon->keywords) : '' !!}</textarea>
                     </div>
-                    <div class="col-12">
+                    <div class="col-12 mt-5">
                         <button type="submit" class="btn-primary px-5">ذخیره<i class="si-arrow-left-r"></i></button>
                     </div>
                 </div>
