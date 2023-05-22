@@ -14,7 +14,8 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::dropIfExists('core_filters');
+        Schema::dropIfExists('core_attribute_values');
+        Schema::dropIfExists('core_attributes');
         Schema::create('core_attributes', function (Blueprint $table) {
             $table->id();
             $table->enum('entity', ['shop_product', 'rs_file', 'cms_post'])->nullable();

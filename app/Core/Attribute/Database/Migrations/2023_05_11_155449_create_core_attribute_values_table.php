@@ -14,8 +14,6 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::dropIfExists('core_filter_values');
-
         Schema::create('core_attribute_values', function (Blueprint $table) {
             $table->id();
             $table->foreignId('attribute_id');
