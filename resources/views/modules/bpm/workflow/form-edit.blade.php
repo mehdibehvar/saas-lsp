@@ -29,40 +29,4 @@
     </div>
 @endsection
 @section('footer')
-    {{--    @include('Script::date-picker')--}}
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-can-create-tasks').magicSuggest({
-            placeholder: 'افراد مورد نظر را انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-can-management-tasks').magicSuggest({
-            placeholder: 'افراد مورد نظر را انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-process-steps-position').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-process-steps-icon').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-process-steps-authorized-persons').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-process-steps-event').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-process-steps-step').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-process-steps-template').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-    </script>
 @endsection

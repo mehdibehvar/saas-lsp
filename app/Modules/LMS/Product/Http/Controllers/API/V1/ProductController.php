@@ -303,11 +303,10 @@ class ProductController extends Controller
         if ($addProductValidator->hasErrors() or $addProductValidator->hasCustomError()) {
             return JsonResponse::unprocessableEntity($addProductValidator->errorsForApi()[0]);
         }
-
         $productInfo = $addProductValidator->asDTO();
 
         if ($request->has('categories')) {
-            $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('categories')[0]);
+            $this->prepareTerms(TermType::Category, [$request->get('categories')], $request->get('categories'));
         }
         if ($request->has('tags')) {
             $this->prepareTerms(TermType::Tag, $request->get('tags'));

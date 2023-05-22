@@ -46,8 +46,8 @@
                             <div class="col-lg-6 col-12">
                                 <div class="input-group">
                                     <label>جامعه تاپیک</label>
-                                    <select name="community" id="community">
-                                        <option value="">انتخاب کنید ...</option>
+                                    <select name="community" id="community" class="select2">
+                                        <option></option>
                                         @foreach($communities as $id => $slug)
                                             <option value="{{ $id }}">{{ $slug }}</option>
                                         @endforeach
@@ -90,5 +90,4 @@
 
 @section('footer')
     @include('Script::ckeditor-mini')
-    @include('Script::magic-suggest')
 @endsection

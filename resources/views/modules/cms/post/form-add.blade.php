@@ -43,7 +43,8 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>برچسب ها</label>
-                                    <select name="tags" class="select-js-tag">
+                                    <select name="tags[]" class="select2" multiple>
+                                        <option></option>
                                         @foreach($tags as $tag)
                                             <option value="{{ $tag->id }}"
                                                     @if(!empty(old('tag')) && in_array($tag, old('tag'))) selected="selected" @endif>{{ $tag->name_fa }}</option>
@@ -54,7 +55,7 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>دسته‌بندی</label>
-                                    <select name="categories" class="select-js-category">
+                                    <select name="categories[]" class="select2" multiple>
                                         @foreach($categories as $category)
                                             <option value="{{ $category->id }}"
                                                     @if(!empty(old('category')) && in_array($category->id,old('category'))) selected="selected" @endif>{{ $category->name_fa }}</option>
@@ -65,7 +66,8 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>دسته‌بندی اصلی</label>
-                                    <select name="main_category" class="select-js-main-category">
+                                    <select name="main_category" class="select2">
+                                        <option></option>
                                         @foreach($categories as $category)
                                             <option value="{{ $category->id }}"
                                                     @if(!empty(old('main_category')) && in_array($category->id,old('main_category'))) selected="selected" @endif>{{ $category->name_fa }}</option>
@@ -106,7 +108,7 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>نویسنده مقاله</label>
-                                    <select name="author_id" id="" class="select-js-author">
+                                    <select name="author_id" id="" class="select2">
                                         @foreach($authors as $author)
                                             <option value="{{ $author->id }}"
                                                     @if($author->id == old('author_id')) selected="selected" @endif>{{ $author->display_name }}</option>
@@ -115,7 +117,8 @@
                                 </div>
                             </div>
                             <div class="col-12 mb-3">
-                                <textarea class="mini-editor" name="note" placeholder="نکات مهم برای نویسنده مقاله">{{ old('note') ?? '' }}</textarea>
+                                <textarea class="mini-editor" name="note"
+                                          placeholder="نکات مهم برای نویسنده مقاله">{{ old('note') ?? '' }}</textarea>
                             </div>
                             <div class="col-12 text-center">
                                 <button type="submit" class="btn-primary px-5">ایجاد مقاله
@@ -131,26 +134,5 @@
 @endsection
 @section('footer')
     @include('Script::ckeditor-mini')
-    @include('Script::magic-suggest')
     @include('Script::date-picker')
-    <script>
-        $('.select-js-category').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-        });
-        $('.select-js-author').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-            maxSelection: 1
-        });
-        $('.select-js-tag').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-        });
-        $('.select-js-main-category').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100',
-            maxSelection: 1
-        });
-    </script>
 @endsection

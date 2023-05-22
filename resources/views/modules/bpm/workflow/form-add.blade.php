@@ -40,7 +40,8 @@
                             <div class="col-lg-4">
                                 <div class="input-group">
                                     <label>ایجاد کنندگان مجاز</label>
-                                    <select name="allowed_initiators[]" id="" class="select-js-can-create-tasks">
+                                    <select name="allowed_initiators[]" id="" class="select2">
+                                        <option></option>
                                         @foreach($roles as $role)
                                             <option value="{{ $role->name_en }}">{{ $role->name_fa }}</option>
                                         @endforeach
@@ -50,7 +51,8 @@
                             <div class="col-lg-4">
                                 <div class="input-group">
                                     <label>مدیران این فرایند</label>
-                                    <select name="allowed_roles[]" id="" class="select-js-can-management-tasks">
+                                    <select name="allowed_roles[]" id="" class="select2">
+                                        <option></option>
                                         @foreach($roles as $role)
                                             <option value="{{ $role->name_en }}">{{ $role->name_fa }}</option>
                                         @endforeach
@@ -69,39 +71,4 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-can-create-tasks').magicSuggest({
-            placeholder: 'افراد مورد نظر را انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-can-management-tasks').magicSuggest({
-            placeholder: 'افراد مورد نظر را انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-process-steps-position').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-process-steps-icon').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-process-steps-authorized-persons').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-process-steps-event').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-process-steps-step').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-        $('.select-js-process-steps-template').magicSuggest({
-            placeholder: 'انتخاب کنید ...',
-            cls: 'select-js w-100'
-        });
-    </script>
 @endsection

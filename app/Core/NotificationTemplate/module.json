@@ -1,1 +1,1 @@
-{"type":"sub_module","name":"NotificationTemplate","alias":"notificationtemplate","slug":"notificationtemplate","name_en":"NotificationTemplate","name_fa":"قالب اطلاع رسانی","namespace":"App\\Core\\NotificationTemplate","icon_class":"si-notification-indicator-r","route_name":"","is_active":1}
+{"type":"sub_module","name":"NotificationTemplate","alias":"notificationtemplate","slug":"notificationtemplate","name_en":"NotificationTemplate","name_fa":"","namespace":"App\\Core\\NotificationTemplate","icon_class":"","route_name":"","is_active":1}

@@ -13,7 +13,7 @@ class CreatePostDTO
     private PostType|string $type;
     private array $categories;
     private array $tags;
-    private array $mainCategory;
+    private string $mainCategory;
     private array $persona_ids;
     private Carbon $deadline;
     private array|string $author_id;

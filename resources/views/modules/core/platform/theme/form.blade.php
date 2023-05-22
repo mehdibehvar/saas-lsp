@@ -251,7 +251,7 @@
             let _this = $(this),
                 name = _this.attr('name'),
                 color = $(this).val();
-            name = name.replace('_', '-')
+            name = name.replace(new RegExp("_", 'g'), '-')
             if (color.includes('--')) {
                 color = 'var(' + color + ')';
             }
@@ -264,7 +264,7 @@
             let _this = $(this),
                 name = _this.attr('name'),
                 value = $(this).val();
-            name = name.replace('_', '-')
+            name = name.replace(new RegExp("_", 'g'), '-')
 
             r.style.setProperty('--' + name, value);
         });

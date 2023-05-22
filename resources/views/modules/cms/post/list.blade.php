@@ -151,6 +151,5 @@
     @relativeInclude('partials.post-delete-modal')
 @endsection
 @section('footer')
-    @include('Script::magic-suggest')
     @include('Script::date-picker')
 @endsection

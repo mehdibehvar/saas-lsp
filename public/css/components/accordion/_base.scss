@@ -36,6 +36,8 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+        transition: opacity .15s cubic-bezier(0.4,0,0.2,1), width .15s cubic-bezier(0.4,0,0.2,1);
+
     }
     .badge{
       margin-right: auto;
@@ -70,14 +72,20 @@
     }
   }
   .label{
-    padding: 0 16px 0 8px;
+    padding: 0 20px 0 8px;
     cursor: pointer;
     color: var(--secondary-50);
     font-weight: 600;
     font-size: 17px;
+      .icon{
+          color: var(--secondary-50);
+      }
   }
   &.expanded .label,.label:hover{
     color: var(--secondary);
+      .icon{
+          color: var(--primary-70);
+      }
   }
   &.expanded{
     > * {

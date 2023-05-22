@@ -9,9 +9,9 @@ return [
         ["icon" => "si-folder-open-r", "title" => "فایل منیجر", "url" => route('core.file.manager.list'), 'min_access' => RoleLevel::Reader],
         ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core.persona.list'), 'sub_module' => 'persona', 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-link-2-r", "title" => "لینک شورتنر", "url" => route('core.shortlinks.list'), 'sub_module' => 'shortlink', 'min_access' => RoleLevel::Reader],
-        ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar'), 'min_access' => RoleLevel::Editor],
-        ["icon" => "si-map-view-r", "title" => "آدرس ها", "url" => route('core.location.address.list'), 'min_access' => RoleLevel::Manager],
-        ["icon" => "si-credit-card-r", "title" => "حساب های بانکی", "url" => route('core.bank.account.list'), 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar'), 'sub_module' => 'calendar', 'min_access' => RoleLevel::Editor],
+        ["icon" => "si-map-view-r", "title" => "آدرس ها", "url" => route('core.location.address.list'), 'sub_module' => 'location', 'min_access' => RoleLevel::Manager],
+        ["icon" => "si-credit-card-r", "title" => "حساب های بانکی", "url" => route('core.bank.account.list'), 'sub_module' => 'bank', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-megaphone-r", "title" => "اطلاع رسانی", "url" => route('core.notificationMessage.list'), 'sub_module' => 'notification', 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('core.reports'), 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'core', 'menu' => 'core']), 'min_access' => RoleLevel::Manager],
@@ -21,7 +21,7 @@ return [
         ["icon" => "si-chart-bar-r", "title" => "مقالات", "url" => route('cms.post.list')],
         ["icon" => "si-calendar-r", "title" => "تقویم محتوا", "url" => route('cms.content.calendar.list')],
         ["icon" => "si-comment-2-dots-r", "title" => "نظرات", "url" => route('core.comment.list', ['et' => 'post', 'menu' => 'cms'])],
-        ["icon" => "si-anchor-r", "title" => "قلاب ها", "url" => ''],
+        ["icon" => "si-anchor-r", "title" => "قلاب ها", "url" => route('cms.hook.list')],
         ["icon" => "si-elements-2-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category', 'module' => 'cms'])],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('cms.reports'), 'min_access' => RoleLevel::Manager],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms', 'menu' => 'cms']), 'min_access' => RoleLevel::Manager],
@@ -46,6 +46,7 @@ return [
         ["icon" => "si-user-square-r", "title" => "دانش پذیران", "url" => route('hlms.subscription.list')],
         ["icon" => "si-comments-2-r", "title" => "پاسخنامه ها", "url" => '#'],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'hlms'])],
+        ["icon" => "si-play-circle-r", "title" => "مشاهده دوره", "url" => route('hlms.course.screenb')],
     ],
     "support" => [
 
@@ -144,7 +145,7 @@ return [
         ["icon" => "si-fire-r", "title" => "رویدادها", "url" => route('platform.event.list')],
         ["icon" => "si-soundwave-r", "title" => "مدیریت لاگ‌ها", "url" => route('core.action.log.list', ['menu' => 'platform']), 'sub_module' => 'actionlog', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-import-3-r", "title" => "درون‌ریز وردپرس", "url" => route('core.wp.importer', ['menu' => 'platform']), 'sub_module' => 'wpimporter', 'min_access' => RoleLevel::Manager],
-        ["icon" => "si-modules-r", "title" => "مدیریت ماژول‌ها", "url" => route('platform.module.management')],
+        ["icon" => "si-modules-r", "title" => "مدیریت ماژول‌ها", "url" => route('platform.module.list')],
         ["icon" => "si-gear-2-r", "title" => "مدیریت تنظیمات", "url" => route('platform.setting.management')],
     ],
 ];

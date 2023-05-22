@@ -50,9 +50,9 @@ class UpdateProductDTO
         $updateProduct->supportType = $data['support_type'];
         $updateProduct->supertype = $data['supertype'] ?? null;
         $updateProduct->startsAt = Carbon::parse($data['starts_at']);
-        $updateProduct->categoryId = isset($data['category_id']) ? intval($data['category_id'][0]) : 0;
+        $updateProduct->categoryId = isset($data['categories']) ? intval($data['categories']) : null;
         $updateProduct->preReqs = $data['pre_reqs'] ?? [];
-        $updateProduct->tags = $data['tags'] ?? [];
+        $updateProduct->tags = $data['tags'] ?? null;
         $updateProduct->interviewerIds = $data['interviewer_ids'] ?? [];
         $updateProduct->giftProducts = $data['gift_products'] ?? [];
         $updateProduct->estimatedTime = $data['estimated_time'] ?? 0;

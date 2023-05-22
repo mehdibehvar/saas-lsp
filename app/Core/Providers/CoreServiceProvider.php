@@ -7,6 +7,7 @@ use App\Core\Platform\Entities\SettingStore;
 use App\Core\Platform\Event\Commands\FetchEvents;
 use App\Core\Notification\Channels\SmsChannel;
 use App\Core\Notification\Providers\NotificationEventServiceProvider;
+use App\Core\Platform\Quickbar\View\QuickbarLinks;
 use App\Core\Platform\View\CurrentTheme;
 use App\Core\Platform\View\ThemeChanger;
 use Illuminate\Notifications\ChannelManager;
@@ -38,6 +39,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->commands(FetchEvents::class);
         Blade::component('current-theme', CurrentTheme::class);
         Blade::component('theme-changer', ThemeChanger::class);
+        Blade::component('quickbar-links', QuickbarLinks::class);
     }
 
     private function registerConfigs(): void
@@ -70,6 +72,7 @@ class CoreServiceProvider extends ServiceProvider
             'Platform/Database/Migrations',
             'Platform/Event/Database/Migrations',
             'Platform/Icon/Database/Migrations',
+            'Platform/Quickbar/Database/Migrations',
             'Notification/Database/Migrations',
             'Location/Database/Migrations',
             'Bank/Database/Migrations',

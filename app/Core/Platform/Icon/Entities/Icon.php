@@ -21,16 +21,4 @@ class Icon extends Model
     protected $guarded = ['id'];
 
     protected $casts = ['keywords' => 'array'];
-
-    public function getToTextKeywordsAttribute()
-    {
-        $str = '';
-        if ($this->keywords) {
-            foreach ($this->keywords as $keyword) {
-                $str .= "$keyword\n";
-            }
-        }
-
-        return $str;
-    }
 }

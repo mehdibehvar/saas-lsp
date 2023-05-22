@@ -37,7 +37,8 @@
             <div class="col-md-4 col-sm-6">
                 <div class="input-group">
                     <label>مدیر</label>
-                    <select name="manger_id" class="select-js-manger_id">
+                    <select name="manger_id" class="select2">
+                        <option></option>
                         @for($i=0;$i<10;$i++)
                             <option value="{{ rand(1,100000) }}">{{ FAKER('full_name') }}</option>
                         @endfor
@@ -47,7 +48,8 @@
             <div class="col-md-4 col-sm-6">
                 <div class="input-group">
                     <label>آیکن</label>
-                    <select name="meta['icon']" class="select-js-icon">
+                    <select name="meta['icon']" class="select2">
+                        <option></option>
                         @for($i=0;$i<10;$i++)
                             <option value="{{ rand(1,100000) }}">{{ FAKER('course_icon') }}</option>
                         @endfor
@@ -57,7 +59,8 @@
             <div class="col-md-4 col-sm-6">
                 <div class="input-group">
                     <label>رنگ</label>
-                    <select name="meta['color']" class="select-js-color">
+                    <select name="meta['color']" class="select2">
+                        <option></option>
                         @for($i=0;$i<10;$i++)
                             <option class="" style="background: red !important;" value="{{ rand(1,100000) }}">{{ FAKER('color') }}</option>
                         @endfor

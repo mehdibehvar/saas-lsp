@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\Platform\Database\Seeders\PlatformDatabaseSeeder;
+use App\Core\Platform\Database\Seeders\ProjectSettingsSeeder;
+use App\Core\Platform\Database\Seeders\SettingsTableSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -69,7 +71,8 @@ class ProductionSeeder extends Seeder
 
         $this->call([
             SettingSeeder::class,
-            PlatformDatabaseSeeder::class,
+            SettingsTableSeeder::class,
+            ProjectSettingsSeeder::class,
             EventsTableSeeder::class,
         ]);
     }

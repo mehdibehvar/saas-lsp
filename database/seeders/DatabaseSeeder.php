@@ -7,6 +7,8 @@ ini_set('memory_limit', '-1');
 use App\Core\Persona\Database\Seeders\PersonaTableSeeder;
 use App\Core\Platform\Database\Seeders\PlatformDatabaseSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
+use App\Core\Platform\Icon\Database\Seeders\IconSeeder;
+use App\Core\Platform\Quickbar\Database\Seeders\QuickbarSeeder;
 use App\Core\Quiz\Database\Seeders\QuizDatabaseSeeder;
 use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Modules\Accounting\Database\Seeders\AccountingAccountsTableSeeder;
@@ -70,6 +72,8 @@ class DatabaseSeeder extends Seeder
             PositionSeeder::class,
             HlmsDatabaseSeeder::class,
             QuizDatabaseSeeder::class,
+            IconSeeder::class,
+            QuickbarSeeder::class
         ]);
     }
 }

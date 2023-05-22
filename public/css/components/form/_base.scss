@@ -135,7 +135,7 @@ input,textarea,select,.dropdown.select,#editorjs{
         background: transparent !important;
     }
 }
-.input > *:not(label),.input-group > *:not([class^="btn-"], [class*=" btn-"],.btn, button), textarea,#editorjs{
+.input > *:not(label),.input-group > *:not([class^="btn-"], [class*=" btn-"],.btn, button,.select2,[class^="select2-"], [class*=" select2-"]), textarea:not(.select2-search__field),#editorjs{
   @include typography('fs','');
   @include typography('lh','46px');
   @include typography('fw','');
@@ -252,7 +252,7 @@ select,.dropdown.select{
     background-position-y: 19px;
   }
 }
-textarea,#editorjs{
+textarea:not(.select2-search__field),#editorjs{
   @include typography('lh','35px !important');
   padding-top: calc(var(--input-padding-single) * .75) !important;
   padding-bottom: calc(var(--input-padding-single) * .75) !important;
@@ -591,4 +591,51 @@ input[type='radio'].color-check{
     padding-left: var(--input-padding-single) !important;
     padding-right: 40px !important;
     background-position-x: calc(100% - 18px);
+}
+.ratingbar{
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    --icon: "\eac3";
+    --icon-active: "\eac3";
+    --icon-color: var(--secondary-15);
+    --icon-checked-color: var(--warning);
+    --icon-hover-color: #bb7616;
+    --color: var(--secondary);
+    --size: 34px;
+    padding-bottom: calc(var(--size) / 1.5);
+    input{
+        width: var(--size);
+        height: var(--size);
+        background: none !important;
+        border: none !important;
+        font-size: var(--size);
+        cursor: pointer;
+        display: -webkit-flex;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        position: relative;
+        color: var(--icon-color);
+        &:before {
+            font-family: 'sl-icon' !important;
+            font-style: normal;
+            content: var(--icon);
+        }
+        &:after{
+            color: var(--color);
+            position: absolute;
+            bottom: calc(var(--size) / 1.5 * -1);
+            content: attr(data-content);
+            font-size: calc(var(--size) / 2.25);
+            line-height: calc(var(--size) / 2);
+        }
+        &:checked, &:checked ~ input {
+            color: var(--icon-checked-color);
+        }
+        &:hover,&:hover ~ input {
+            color: var(--icon-hover-color) !important;
+        }
+    }
 }

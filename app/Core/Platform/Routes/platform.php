@@ -55,38 +55,30 @@ Route::prefix('platform/theme')
             ->can('currentChange', 'theme')
             ->name('currentChange');
 
+        Route::post('{theme}/duplicate', [ThemeController::class, 'duplicate'])
+            ->can('create', Theme::class)
+            ->name('duplicate');
+
         Route::post('{theme}/delete', [ThemeController::class, 'delete'])
             ->can('delete', 'theme')
             ->name('delete');
     });
 
-Route::prefix('platform/module')->name('platform.module.')->group(function () {
-    Route::get('management', [PlatformController::class, 'management'])
-        ->name('management');
+Route::prefix('platform/module')
+    ->name('platform.module.')
+    ->group(function () {
 
-    //Route::post('store', [PlatformController::class, 'store'])
-    //    ->name('store');
+        Route::get('list', [PlatformController::class, 'list'])
+            ->name('list');
 
-    Route::post('export', [PlatformController::class, 'export'])
-        ->name('export');
-    Route::post('import', [PlatformController::class, 'import'])
-        ->name('import');
+        Route::get('{module}/edit', [PlatformController::class, 'edit'])
+            ->name('edit');
+        Route::post('{module}/update', [PlatformController::class, 'update'])
+            ->name('update');
 
-    Route::get('{module}/edit', [PlatformController::class, 'edit'])
-        ->name('edit');
-    Route::post('{module}/update', [PlatformController::class, 'update'])
-        ->name('update');
-
-    Route::post('{module}/delete', [PlatformController::class, 'delete'])
-        ->name('delete');
-    Route::post('flush', [PlatformController::class, 'flush'])
-        ->name('flush');
-
-    Route::post('auto-fetch', [PlatformController::class, 'autoFetch'])
-        ->name('auto.fetch');
-    Route::post('reset-factory', [PlatformController::class, 'resetFactory'])
-        ->name('reset.factory');
-});
+        Route::post('{module}/delete', [PlatformController::class, 'delete'])
+            ->name('delete');
+    });
 
 Route::prefix('platform/monitoring')->name('platform.monitoring.')->group(function () {
     Route::get('manage', [MonitoringController::class, 'management'])->name('management');

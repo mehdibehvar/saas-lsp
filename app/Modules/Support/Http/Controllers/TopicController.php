@@ -80,35 +80,35 @@ class TopicController
         $topicValidator = TopicValidator::validateOrFail($request->all());
         $user = UserService::user();
         $data = $topicValidator->only([
-                                          'entity_type', 'entity_id', 'title',
-                                          'content', 'is_anonymous', 'section',
-                                          'community', 'department',
-                                      ]);
+            'entity_type', 'entity_id', 'title',
+            'content', 'is_anonymous', 'section',
+            'community', 'department',
+        ]);
 
-        if (! $topic->exists && isset($data['entity_type'])) {
-            $modelData = config('support.model_map.'.$data['entity_type']);
+        if (!$topic->exists && isset($data['entity_type'])) {
+            $modelData = config('support.model_map.' . $data['entity_type']);
             $entity = $modelData['model']::query()->find($data['entity_id']);
             $topic->entity()->associate($entity);
         }
 
-        if (! $topic->exists) {
+        if (!$topic->exists) {
             $topic->creator()->associate($user);
         }
         $topic->title = $data['title'];
         $topic->content = $data['content'];
         $topic->status = TopicStatus::OPENED;
-        $topic->is_anonymous = (bool) ($data['is_anonymous'] ?? null);
+        $topic->is_anonymous = (bool)($data['is_anonymous'] ?? null);
         $topic->section = $data['section'] ?? TopicSection::TICKETING;
         $topic->community_id = is_numeric($data['community']) ? $data['community'] : null;
-        $topic->created_at = now();
         $topic->save();
 
         if ($data['department']) {
-            OrganizationResource::query()->updateOrCreate([
-                                                              'organization_id' => $data['department'],
-                                                              'entity_type' => Topic::class,
-                                                              'entity_id' => $topic->id,
-                                                          ]);
+            OrganizationResource::query()
+                ->updateOrCreate([
+                    'organization_id' => $data['department'],
+                    'entity_type' => Topic::class,
+                    'entity_id' => $topic->id,
+                ]);
         }
 
         $fileData = json_decode($request->get('attachment'), true);
