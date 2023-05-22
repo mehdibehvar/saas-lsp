@@ -27,4 +27,3 @@ Deployment (STG):
     - docker image ls
     - docker ps -a
     - docker-compose ps
-    - yes | docker image prune
