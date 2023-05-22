@@ -1,28 +1,16 @@
 #!/bin/bash
 
-if [ ! -f "vendor/autoload.php" ]; then
-    composer install --no-progress
-fi
+composer install --no-progress
 
-if [ ! -f ".env" ]; then
-    echo "Creating env file for env $APP_ENV"
-    cp .env.example .env
-fi
+cat /var/www/.env | grep "APP_KEY=base" >> /dev/null
 
-role=${CONTAINER_ROLE=-app}
-if [ "$role" = "app" ]; then
-    php artisan migrate
+if [ ! $? -eq 0 ]
+then
     php artisan key:generate
-    php artisan cache:clear
-    php artisan config:clear
-    php artisan route:clear
-
-#    php artisan serve --port=$PORT --host=0.0.0.0:8080 --env=.env
-    exec docker-php-entrypoint "$@"
-elif [ "$role" = "queue" ]; then
-    echo "Running the queue ..."
-    php artisan queue:work  --verbose --tries=3 --timeout=18
-elif [ "$role" = "websocket" ]; then
-    echo "Running the websocket server ..."
-    php artisan websockets:serve
 fi
+
+php artisan migrate
+php artisan db:seed --class=ProductionSeeder
+
+npm install
+npm run build
