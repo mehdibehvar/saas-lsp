@@ -2,16 +2,15 @@
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 Route::get('tiny', function (){
-    foreach(routes() as $menuTitle => $subMenus)
-    {
-        foreach($subMenus as $menu)
-        {
-            dd($subMenus);
-        }
-    }
+    dd(
+        DB::connection('7learn')
+            ->table('products')
+            ->first()
+    );
 });
 
 Route::view('uikit', 'uikit');

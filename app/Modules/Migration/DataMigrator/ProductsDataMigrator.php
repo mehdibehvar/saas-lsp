@@ -3,6 +3,7 @@
 namespace App\Modules\Migration\DataMigrator;
 
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 
 class ProductsDataMigrator extends Command
 {
@@ -13,26 +14,29 @@ class ProductsDataMigrator extends Command
     public function handle()
     {
         $this->prepareDataFromOldSchema();
-        $this->mapAllData();
-        $this->persistDataToNewSchema();
     }
 
-    public function prepareDataFromOldSchema()
+    public function prepareDataFromOldSchema(): void
     {
+        DB::connection('7learn')->table('products')->each(function ($product) {
+            $product = $this->mapProductOldSchemaToNew($product);
 
-        $this->writeLog();
+            $this->persistDataToNewSchema($product);
+
+            $this->writeLog();
+        });
     }
 
-    public function mapAllData()
+    public function mapProductOldSchemaToNew($product): array
     {
-
-        $this->writeLog();
+        return [
+            'title' => $product->title,
+        ];
     }
 
-    public function persistDataToNewSchema()
+    public function persistDataToNewSchema($product): void
     {
-
-        $this->writeLog();
+        DB::table('lms_products')->insert($product);
     }
 
     public function writeLog()
