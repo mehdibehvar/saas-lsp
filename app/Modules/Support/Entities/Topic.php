@@ -122,7 +122,6 @@ class Topic extends Model implements HasAttachmentContract
     public function markAsReplied(Reply $reply): self
     {
         $this->status = $reply->replier->is($this->creator) ? TopicStatus::OWNER_REPLIED : TopicStatus::OTHERS_REPLIED;
-        $this->updated_at = $reply->replied_at;
         if (is_null($this->first_replied_by) && $this->creator->isNot($reply->replier)) {
             $this->first_replied_by = $reply->replier_id;
             $this->first_replied_at = $reply->replied_at;
