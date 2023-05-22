@@ -11,16 +11,30 @@ enum PlatformType: string
     public function toPersian(): string
     {
         return match ($this) {
-            PlatformType::Module => 'ماژول',
-            PlatformType::SubModule => 'ساب ماژول',
-            PlatformType::Entity => 'موجودیت',
+            self::Module => 'ماژول',
+            self::SubModule => 'ساب ماژول',
+            self::Entity => 'موجودیت',
         };
+    }
+
+    public function toClass(): string
+    {
+        return match ($this) {
+            self::Module => 'primary-70',
+            self::SubModule => 'success-70',
+            self::Entity => 'warning-70',
+        };
+    }
+
+    public function isEntity()
+    {
+        return $this == self::Entity;
     }
 
     public static function list(): array
     {
         $list = [];
-        foreach (PlatformType::cases() as $case) {
+        foreach (self::cases() as $case) {
             $list[$case->value] = $case->toPersian();
         }
 
