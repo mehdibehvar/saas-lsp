@@ -17,10 +17,7 @@ use Illuminate\Routing\Controller;
 
 class ProductController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
+
     public function list(Request $request)
     {
         $product = Product::first();
@@ -31,12 +28,23 @@ class ProductController extends Controller
             ->latest()
             ->paginate();
 
-
+        if ($request->ajax()) {
+            return JsonResponse::json('', 200, [
+                'products' => $products,
+            ]);
+        }
         return WebResponse::view('modules.shop.product.list', get_defined_vars());
     }
 
     public function add(Request $request)
     {
+        $category = Term::findOrFail($request->get('category_id'));
+        if ($request->ajax()) {
+            return JsonResponse::json('', 200, [
+                'category' => $category,
+                'attributes' => $category->attributes()->with('values')->get()
+            ]);
+        }
         $statuses = ProductStatus::persianListWithLabelValues();
         $storageApiKey = generateStorageJWTToken(auth()->id());
         return WebResponse::view('modules.shop.product.form-add', get_defined_vars());
@@ -50,12 +58,10 @@ class ProductController extends Controller
         if ($request->filled('product_id')) {
             $product = Product::find($request->get('product_id'));
             $product->update($productDTO->getUpdateData());
-            $this->syncAttributes($product, $request);
         } else {
             $product = Product::create($productDTO->getCreationData());
         }
-
-        //$attribute->categories()->sync($request->get('categories'));
+        $this->syncAttributes($product, $request);
         return JsonResponse::success('محصول با موفقیت ذخیره شد.');
     }
 
@@ -69,14 +75,16 @@ class ProductController extends Controller
                     'value_id' => $m->pivot->value_id
                 ];
             });
+            $product->recommended_products = Product::whereIn('id', $product->recommended_products)->with('category')->get();
             $values = [];
+            $product->images = [];
             foreach ($attributes as $attribute) {
                 $values[$attribute['attribute_id']] = $attribute['value_id'];
             }
+            $product->attributes = $values;
             return JsonResponse::json('', 200, [
                 'product' => $product,
                 'attributes' => $product->category->attributes()->with('values')->get(),
-                'values' => $values,
             ]);
         }
         $statuses = ProductStatus::persianListWithLabelValues();
@@ -94,8 +102,10 @@ class ProductController extends Controller
     private function syncAttributes(Product $product, Request $request)
     {
         $data = [];
-        foreach ($request->get('attributes') as $attribute) {
-            $data[$attribute['attribute_id']] = ['value_id' => $attribute['value_id']];
+        foreach ($request->get('attributes') as $key => $value) {
+            if (!is_null($value)) {
+                $data[$key] = ['value_id' => $value];
+            }
         }
         $product->attributes()->sync($data);
     }

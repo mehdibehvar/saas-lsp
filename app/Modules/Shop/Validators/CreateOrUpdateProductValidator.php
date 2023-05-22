@@ -24,6 +24,8 @@ class CreateOrUpdateProductValidator extends EntityValidator
             'category.id' => 'required|exists:core_terms,id',
             'short_description' => 'nullable|string',
             'long_description' => 'required',
+            'recommended_products' => 'nullable|array',
+            'recommended_products.*.id' => 'nullable|exists:shop_products,id'
         ];
     }
 }

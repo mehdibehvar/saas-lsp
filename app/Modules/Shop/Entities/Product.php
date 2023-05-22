@@ -14,8 +14,11 @@ class Product extends Model
     protected $table = 'shop_products';
     protected $guarded = [];
     protected $perPage = 20;
+    protected $casts = [
+        'recommended_products' => 'array'
+    ];
 
-    public function images(): MorphMany
+    public function images()
     {
         return $this->morphMany(GalleryImage::class, 'entity');
     }

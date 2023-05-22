@@ -17,6 +17,7 @@ class CreateOrUpdateProductDTO
     private int $category_id;
     private ?string $short_description;
     private ?string $long_description;
+    private ?array $recommended_products;
 
     public static function fromRequest(array $data): self
     {
@@ -29,6 +30,7 @@ class CreateOrUpdateProductDTO
         $productDTO->brand_id = $data['brand']['id'] ?? null;
         $productDTO->short_description = $data['short_description'] ?? null;
         $productDTO->long_description = $data['long_description'] ?? null;
+        $productDTO->recommended_products = self::filterRecommendedProducts($data['recommended_products']) ?? null;
         return $productDTO;
     }
 
@@ -43,6 +45,7 @@ class CreateOrUpdateProductDTO
             'category_id' => $this->getCategoryId(),
             'short_description' => $this->getShortDescription(),
             'long_description' => $this->getLongDescription(),
+            'recommended_products' => $this->getRecommendedProducts(),
         ];
     }
 
@@ -57,7 +60,16 @@ class CreateOrUpdateProductDTO
             'category_id' => $this->getCategoryId(),
             'short_description' => $this->getShortDescription(),
             'long_description' => $this->getLongDescription(),
+            'recommended_products' => $this->getRecommendedProducts(),
         ];
+    }
+
+    /**
+     * @return array|null
+     */
+    public function getRecommendedProducts(): ?array
+    {
+        return $this->recommended_products;
     }
 
     /**
@@ -122,6 +134,13 @@ class CreateOrUpdateProductDTO
     public function getLongDescription(): ?string
     {
         return $this->long_description;
+    }
+
+    public static function filterRecommendedProducts(mixed $recommended_products): ?array
+    {
+        return collect($recommended_products)->map(function ($product) {
+            return $product['id'];
+        })->toArray();
     }
 
 

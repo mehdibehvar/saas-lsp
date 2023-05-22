@@ -10,10 +10,7 @@
                     <button class="btn-circle sm si-filter-2 filter-btn"></button>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-sm-4 col-5 d-none d-sm-inline filter-content me-auto">
-                    <a href="{{ route('shop.product.add') }}" class="btn-success sm w-100 float-start">
-                        <i class="si-plus-r icon"></i>
-                        افزودن
-                    </a>
+                    <a class="btn-success sm w-100" href="#" data-jsc="modal#createCommunity">افزودن</a>
                 </div>
             </div>
             <div class="content">
@@ -30,12 +27,21 @@
         </section>
     </div>
 @endsection
+@section('modals')
+    @include('Component::action-modal')
+    <div class="modal stable md" id="createCommunity">
+        <div class="card">
+            <div class="header">
+                <i class="icon si-plus-square"></i>
+                <span>افزودن</span>
+                <i class="close si-cross-r"></i>
+            </div>
+            <div class="content">
+                @relativeInclude('partials._product-category-form')
+            </div>
+        </div>
+    </div>
+@endsection
 @section('footer')
-    @include('Script::magic-suggest')
-    <script>
-        $('.select-js-header').magicSuggest({
-            placeholder: 'تایپ کنید...',
-            cls: 'select-js w-100 sm'
-        });
-    </script>
+    @include('Script::select2')
 @endsection
