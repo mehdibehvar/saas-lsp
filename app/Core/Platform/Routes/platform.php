@@ -55,6 +55,10 @@ Route::prefix('platform/theme')
             ->can('currentChange', 'theme')
             ->name('currentChange');
 
+        Route::post('{theme}/duplicate', [ThemeController::class, 'duplicate'])
+            ->can('create', Theme::class)
+            ->name('duplicate');
+
         Route::post('{theme}/delete', [ThemeController::class, 'delete'])
             ->can('delete', 'theme')
             ->name('delete');
