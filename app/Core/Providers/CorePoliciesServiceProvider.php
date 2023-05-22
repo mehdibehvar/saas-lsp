@@ -14,7 +14,9 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Persona\Entities\UserQuestion;
 use App\Core\Platform\Icon\Entities\Icon;
+use App\Core\Platform\Quickbar\Entities\QuickbarLink;
 use App\Core\Platform\Icon\Policies\IconPolicy;
+use App\Core\Platform\Quickbar\Policies\QuickbarPolicy;
 use App\Core\Platform\Policies\ThemePolicy;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Policies\QuizPolicy;
@@ -31,6 +33,7 @@ class CorePoliciesServiceProvider extends AuthServiceProvider
         Theme::class => ThemePolicy::class,
         Quiz::class => QuizPolicy::class,
         Icon::class => IconPolicy::class,
+        QuickbarLink::class => QuickbarPolicy::class,
     ];
 
     public function boot()

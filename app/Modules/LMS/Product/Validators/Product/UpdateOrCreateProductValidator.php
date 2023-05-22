@@ -28,7 +28,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'slug' => 'required|string',
             'starts_at' => 'required|date',
             'free_access' => 'required|array',
-            'categories' => 'nullable|array',
+            'categories' => 'nullable|numeric',
             'pre_reqs' => 'nullable',
             'gift_products' => 'nullable',
             'tags' => 'nullable|array',

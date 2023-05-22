@@ -1,6 +1,6 @@
 @include('layouts.header')
 <body class="dash-base">
-@include('layouts.quickbar')
+<x-quickbar-links />
 <div class="dash-screen">
     @include('layouts.navbar')
     @include('layouts.sidebar')

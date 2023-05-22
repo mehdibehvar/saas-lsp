@@ -25,9 +25,11 @@ return new class extends Migration
 
             $table->string('title', 512)->nullable();
             $table->string('url', 512);
-            $table->unsignedSmallInteger('order');
+            $table->unsignedSmallInteger('order')->default(1);
             $table->boolean('is_active')->default(1);
             $table->boolean('is_global')->default(0);
+            $table->boolean('is_external')->default(0);
+            $table->boolean('is_custom_link')->default(0);
 
             $table->timestamps();
         });

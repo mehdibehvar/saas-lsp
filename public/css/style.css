@@ -12815,9 +12815,9 @@ a.c-alert:hover {
 .badge:not(.badge-message, .badge-info), [class^=badge-]:not(.badge-message, .badge-info), [class*=" badge-"]:not(.badge-message, .badge-info) {
   font-size: 16px;
   line-height: 35px;
-  font-weight: 600;
+  font-weight: 500;
   padding: 5px 16px 3px 16px;
-  border-radius: 16px;
+  border-radius: var(--input-radius);
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -12858,48 +12858,48 @@ a.badge {
   color: #fff !important;
 }
 .badge-primary-light {
-  background: var(--primary-10);
-  color: var(--primary-70) !important;
+  background: var(--primary-7);
+  color: var(--primary) !important;
 }
 .badge-secondary {
   background: #08192B;
   color: #fff !important;
 }
 .badge-secondary-light {
-  background: var(--secondary-10);
-  color: var(--secondary-70) !important;
+  background: var(--secondary-7);
+  color: var(--secondary) !important;
 }
 .badge-success {
   background: #2bc48a;
   color: #fff !important;
 }
 .badge-success-light {
-  background: var(--success-10);
-  color: var(--success-70) !important;
+  background: var(--success-7);
+  color: var(--success) !important;
 }
 .badge-warning {
   background: #FCA120;
   color: var(--secondary) !important;
 }
 .badge-warning-light {
-  background: var(--warning-10);
-  color: var(--warning-70) !important;
+  background: var(--warning-7);
+  color: var(--warning) !important;
 }
 .badge-danger {
   background: #FB5252;
   color: #fff !important;
 }
 .badge-danger-light {
-  background: var(--danger-10);
-  color: var(--danger-70) !important;
+  background: var(--danger-7);
+  color: var(--danger) !important;
 }
 .badge-white {
   background: #FFFFFF;
   color: #fff !important;
 }
 .badge-white-light {
-  background: var(--white-10);
-  color: var(--white-70) !important;
+  background: var(--white-7);
+  color: var(--white) !important;
 }
 
 .badge-message {
@@ -14285,7 +14285,7 @@ a.badge-message:hover {
   padding: 24px 32px 24px 44px;
 }
 .card-info.grid .item.lg .text {
-  gap: 8px;
+  gap: 12px;
 }
 .card-info.grid .item.lg .icon {
   font-size: 40px;
@@ -15662,6 +15662,54 @@ input[type=radio].color-check:checked {
   padding-left: var(--input-padding-single) !important;
   padding-right: 40px !important;
   background-position-x: calc(100% - 18px);
+}
+
+.ratingbar {
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  --icon: "";
+  --icon-active: "";
+  --icon-color: var(--secondary-15);
+  --icon-checked-color: var(--warning);
+  --icon-hover-color: #bb7616;
+  --color: var(--secondary);
+  --size: 34px;
+  padding-bottom: calc(var(--size) / 1.5);
+}
+.ratingbar input {
+  width: var(--size);
+  height: var(--size);
+  background: none !important;
+  border: none !important;
+  font-size: var(--size);
+  cursor: pointer;
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+  color: var(--icon-color);
+}
+.ratingbar input:before {
+  font-family: "sl-icon" !important;
+  font-style: normal;
+  content: var(--icon);
+}
+.ratingbar input:after {
+  color: var(--color);
+  position: absolute;
+  bottom: calc(var(--size) / 1.5 * -1);
+  content: attr(data-content);
+  font-size: calc(var(--size) / 2.25);
+  line-height: calc(var(--size) / 2);
+}
+.ratingbar input:checked, .ratingbar input:checked ~ input {
+  color: var(--icon-checked-color);
+}
+.ratingbar input:hover, .ratingbar input:hover ~ input {
+  color: var(--icon-hover-color) !important;
 }
 
 .list {
