@@ -92,15 +92,6 @@
                                                       class="w-100"/>
                                         </div>
                                     </div>
-                                    <!--                                    <div>
-                                                                            <button type="button" v-if="!isSelectedAttribute(attribute.id)"
-                                                                                    @click="selectAttribute(attribute.id)"
-                                                                                    class="btn-warning w-100">انتخاب
-                                                                            </button>
-                                                                            <button type="button" v-else @click="deleteAttribute(attribute.id)"
-                                                                                    class="btn-danger w-100">حذف
-                                                                            </button>
-                                                                        </div>-->
                                 </div>
                             </div>
                         </template>
@@ -129,8 +120,15 @@
                                 </div>
                             </div>
                             <div class="row mt-3">
-                                <div v-for="image in fields.images" class="col-lg-3">
-                                    <img src="https://fakeimg.pl/300x300" alt="" class="w-100 h-100">
+                                <div v-for="(image,index) in fields.images" class="col-lg-3">
+                                    <img :src="image.url" alt="" class="w-100 h-100">
+                                    <div class="d-flex justify-content-center align-items-center gap-2 mt-2">
+                                        <button @click="deleteImage(index)" class="btn"><i class="si si-trash"></i>
+                                        </button>
+                                        <button @click="selectPrimaryImage(index)" class="btn"
+                                                :class="{'btn-primary': image.is_primary}"><i
+                                            class="si si-target"></i></button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -210,8 +208,6 @@ export default {
             recommendProducts: [],
             selectedRecommendProduct: null,
             uploadPercent: 0,
-            // form values
-            values: [],
             fields: {
                 title_fa: '',
                 title_en: '',
@@ -289,6 +285,20 @@ export default {
             }, res => {
             });
         },
+        selectCategory() {
+            let self = this;
+            self.isLoading = true;
+            axios.get(`/core/attribute/list?entity=shop_product&category_id=${self.fields.category.id}`, {
+                headers: {
+                    'Authorization': `Bearer ${self.authToken}`
+                }
+            }).then(res => {
+                self.isLoading = false;
+                self.attributes = res.data.data.attributes.data;
+            }, res => {
+                self.isLoading = false;
+            });
+        },
         searchBrand(event) {
             let self = this;
             axios.get(`/organization/list?s=${event.query}`, {
@@ -318,50 +328,6 @@ export default {
         deleteRecommendProduct(index) {
             this.fields.recommended_products.splice(index, 1);
         },
-        selectCategory() {
-            let self = this;
-            self.isLoading = true;
-            axios.get(`/core/attribute/list?entity=shop_product&category_id=${self.fields.category.id}`, {
-                headers: {
-                    'Authorization': `Bearer ${self.authToken}`
-                }
-            }).then(res => {
-                self.isLoading = false;
-                self.attributes = res.data.data.attributes.data;
-            }, res => {
-                self.isLoading = false;
-            });
-        },
-        isSelectedAttribute(attributeId) {
-            let self = this;
-            if (self.values[attributeId] === undefined) {
-                return false;
-            }
-            return self.fields.attributes.findIndex((element, index) => {
-                return element.attribute_id == attributeId;
-            }) > -1;
-        },
-        selectAttribute(attributeId) {
-            let self = this;
-            if (self.values[attributeId] === undefined) {
-                this.toast.error('لطفا مقدار ويژگی را انتخاب کنید');
-                return;
-            }
-            self.fields.attributes.push({
-                attribute_id: attributeId,
-                value_id: self.values[attributeId],
-            });
-
-        },
-        deleteAttribute(attributeId) {
-            let self = this;
-            let index = self.fields.attributes.findIndex((element, index) => {
-                return element.attribute_id == attributeId;
-            });
-            if (index > -1) {
-                self.fields.attributes.splice(index, 1);
-            }
-        },
         uploadImage() {
             let self = this;
             const onUploadProgress = (progressEvent) => {
@@ -390,27 +356,18 @@ export default {
                 onUploadProgress,
             }).then(res => {
                 self.uploadPercent = 0;
-                /*axios.post(`/api/v1/lms/product-item/${self.fields.id}/attachments`, {
-                    title: self.attachment.title,
-                    type: self.attachment.type,
-                    file: JSON.stringify(res.data.data.data),
-                }, {
-                    headers: {
-                        'Authorization': `Bearer ${parentData.authToken}`
-                    }
-                }).then(res => {
-                    self.uploadPercent = 0;
-                    this.toast.success(res.data.message);
-                    self.attachment.title = "";
-                    file.value = null;
-                    self.attachments.push(res.data.data.attachment);
-                }, res => {
-                    self.uploadPercent = 0;
-
-                });*/
                 self.fields.images.push(res.data.data.data);
             });
-        }
+        },
+        selectPrimaryImage(index) {
+            this.fields.images.forEach(image => {
+                image.is_primary = false;
+            });
+            this.fields.images[index].is_primary = true;
+        },
+        deleteImage(index) {
+            this.fields.images.splice(index, 1);
+        },
     }
 }
 </script>
