@@ -13,8 +13,6 @@ Deployment (STG):
     - staging-server-1
   before_script:
     - cp .env.example .env
-    - chmod -R 755 storage bootstrap/cache
-    - chown -R www-data:www-data storage bootstrap/cache
     - chmod +x ./entrypoint.sh
     - docker build -t lsp_app:"$CI_PIPELINE_ID" .
     - docker tag lsp_app:latest lsp_app:backup
@@ -24,8 +22,10 @@ Deployment (STG):
     - docker-compose up -d
     - docker rmi lsp_app:"$CI_PIPELINE_ID" 
   after_script:
-    - docker-compose exec -T app chmod -R 777 /var/www/
+    - docker-compose exec -T app chmod -R 755 /var/www/
     - docker-compose exec -T app /var/www/entrypoint.sh
+    - chmod -R 755 storage bootstrap/cache
+    - chown -R www-data:www-data storage bootstrap/cache
     - docker image ls
     - docker ps -a
     - docker-compose ps
