@@ -1,58 +1,49 @@
 @extends('layouts.base')
 @section('title', 'گزارش عملکرد دانشجو')
+@section('breadcrumb')
+    <span class="t-title px-2">گزارش عملکرد میلاد بسحاق در مشاهده دوره متخصص طراحی رابط کاربری</span>
+@endsection
 @section('content')
     <div class="dash-content">
-        <section class="transparent">
-            <section>
-                <div class="header p-0 card-info sticky-header">
-                    <div class="item">
-                        <i class="icon si-comment-text"></i>
-                        <div class="text">
-                            <span class="title">گزارش عملکرد میلاد بسحاق در مشاهده دوره متخصص طراحی رابط کاربری</span>
+        <section class="parent">
+            <section class="transparent">
+                <div class="card-info grid row row-fix mb-2 mb-sm-0">
+                    <div class="col-xl-3 col-6">
+                        <div class="item lg active" style="--color-active: var(--primary)">
+                            <i class="icon si-video-queue"></i>
+                            <div class="text">
+                                <span class="title">٪۳۷ پیشرفت</span>
+                                <span class="subtitle d-none d-md-flex">۳۵ از ۱۴۹ جلسه</span>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="content pt-2">
-                    <section class="transparent padding-x padding-top">
-                        <div class="card-info grid row row-fix">
-                            <div class="col-xl-3 col-6">
-                                <div class="item lg active bg-primary-5" style="--color-active: var(--primary)">
-                                    <i class="icon si-video-queue"></i>
-                                    <div class="text">
-                                        <span class="title">٪۳۷ پیشرفت</span>
-                                        <span class="subtitle d-none d-md-flex">۳۵ از ۱۴۹ جلسه</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xl-3 col-6">
-                                <div class="item lg active bg-warning-5" style="--color-active: var(--warning)">
-                                    <i class="icon si-emotion-smile"></i>
-                                    <div class="text">
-                                        <span class="title">۳.۷ رضایتمندی</span>
-                                        <span class="subtitle d-none d-md-flex">۲۵ ثبت فیدبک</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xl-3 col-6">
-                                <div class="item lg active bg-success-5" style="--color-active: var(--success)">
-                                    <i class="icon si-comments"></i>
-                                    <div class="text">
-                                        <span class="title">تعامل</span>
-                                        <span class="subtitle d-none d-md-flex">۲۴ تاپیک و ۱۲ رپلای</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xl-3 col-6">
-                                <div class="item lg active bg-danger-5" style="--color-active: var(--danger)">
-                                    <i class="icon si-shopping-bag"></i>
-                                    <div class="text">
-                                        <span class="title">خرید در ۲۴ آذر ۱۴۰۲</span>
-                                        <span class="subtitle d-none d-md-flex">۱۳۴۶ روز با سون لرن</span>
-                                    </div>
-                                </div>
+                    <div class="col-xl-3 col-6">
+                        <div class="item lg active" style="--color-active: var(--warning)">
+                            <i class="icon si-emotion-smile"></i>
+                            <div class="text">
+                                <span class="title">۳.۷ رضایتمندی</span>
+                                <span class="subtitle d-none d-md-flex">۲۵ ثبت فیدبک</span>
                             </div>
                         </div>
-                    </section>
+                    </div>
+                    <div class="col-xl-3 col-6">
+                        <div class="item lg active" style="--color-active: var(--success)">
+                            <i class="icon si-comments"></i>
+                            <div class="text">
+                                <span class="title">تعامل</span>
+                                <span class="subtitle d-none d-md-flex">۲۴ تاپیک و ۱۲ رپلای</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-6">
+                        <div class="item lg active" style="--color-active: var(--danger)">
+                            <i class="icon si-shopping-bag"></i>
+                            <div class="text">
+                                <span class="title">خرید در ۲۴ آذر ۱۴۰۲</span>
+                                <span class="subtitle d-none d-md-flex">۱۳۴۶ روز با سون لرن</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
             <section data-jsc="tabs">
