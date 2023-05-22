@@ -14,6 +14,7 @@ return new class extends Migration {
      */
     public function up()
     {
+        Schema::dropIfExists('core_filters');
         Schema::create('core_attributes', function (Blueprint $table) {
             $table->id();
             $table->enum('entity', ['shop_product', 'rs_file', 'cms_post'])->nullable();
@@ -37,5 +38,18 @@ return new class extends Migration {
     public function down()
     {
         Schema::dropIfExists('core_attributes');
+        Schema::create('core_filters', function (Blueprint $table) {
+            $table->id();
+            $table->enum('entity', ['shop_product', 'rs_file', 'cms_post'])->nullable();
+            $table->string('name_fa');
+            $table->string('name_en')->nullable();
+            $table->enum('type', ['text', 'textarea', 'select', 'checkbox', 'switch', 'number', 'datetime', 'color'])->nullable();
+            $table->boolean('is_filterable')->default(true);
+            $table->boolean('is_active')->default(true);
+            $table->string('icon')->nullable();
+            $table->boolean('is_important')->default(false);
+            $table->integer('sort_order')->nullable();
+            $table->timestamps();
+        });
     }
 };
