@@ -10,21 +10,12 @@
                         <span class="title">لیست ماژول‌ها</span>
                     </div>
                 </a>
-                <a class="item">
-                    <i class="icon si-box"></i>
-                    <div class="text">
-                        <span class="title">اکسپورت/ایمپورت ماژول</span>
-                    </div>
-                </a>
                 @relativeInclude('partials._module-stats')
             </div>
             <div class="content tab-content mt-3 padding-x active">
                 @foreach($modules as $module)
                     @relativeInclude('partials._module-item', ['module' => $module])
                 @endforeach
-            </div>
-            <div class="content tab-content padding">
-                @relativeInclude('partials._module-export')
             </div>
         </section>
     </div>

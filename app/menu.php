@@ -145,7 +145,7 @@ return [
         ["icon" => "si-fire-r", "title" => "رویدادها", "url" => route('platform.event.list')],
         ["icon" => "si-soundwave-r", "title" => "مدیریت لاگ‌ها", "url" => route('core.action.log.list', ['menu' => 'platform']), 'sub_module' => 'actionlog', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-import-3-r", "title" => "درون‌ریز وردپرس", "url" => route('core.wp.importer', ['menu' => 'platform']), 'sub_module' => 'wpimporter', 'min_access' => RoleLevel::Manager],
-        ["icon" => "si-modules-r", "title" => "مدیریت ماژول‌ها", "url" => route('platform.module.management')],
+        ["icon" => "si-modules-r", "title" => "مدیریت ماژول‌ها", "url" => route('platform.module.list')],
         ["icon" => "si-gear-2-r", "title" => "مدیریت تنظیمات", "url" => route('platform.setting.management')],
     ],
 ];

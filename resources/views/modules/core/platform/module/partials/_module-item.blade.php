@@ -35,7 +35,7 @@
                 <a href="{{ route('platform.module.edit', $module->id) }}"
                    class="row-icon btn-circle sm si-edit-3"></a>
                 <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ route('platform.module.delete', ["module" => $module->id]) }}","backurl":"{{ route('platform.module.management') }}","header":"حذف ماژول","message":"آیا قصد دارید این ماژول را حذف کنید؟","btn":"حذف"}'></a>
+                   data-modal='{"action":"{{ route('platform.module.delete', ["module" => $module->id]) }}","backurl":"{{ route('platform.module.list') }}","header":"حذف ماژول","message":"آیا قصد دارید این ماژول را حذف کنید؟","btn":"حذف"}'></a>
             </div>
         </div>
     </div>
