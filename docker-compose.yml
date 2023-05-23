@@ -1,9 +1,6 @@
 version: '3'
 services:
     app:
-#       build:
-#           context: .
-#           dockerfile: Dockerfile
         image: ${APP_NAME}_app:latest
         container_name: ${APP_NAME}_app
         restart: unless-stopped
@@ -19,9 +16,9 @@ services:
             - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
         networks:
             - app-network
+
     webserver:
         image: nginx:1.22
-        #        platform: linux/arm64/v8
         container_name: ${APP_NAME}_webserver
         restart: unless-stopped
         tty: true
@@ -33,18 +30,20 @@ services:
             - ./docker/nginx/conf.d/:/etc/nginx/conf.d/
         networks:
             - app-network
+
     db:
         image: mysql:latest
-        #        platform: linux/arm64/v8
         container_name: ${APP_NAME}_db
         restart: unless-stopped
         tty: true
-#        ports:
-#            - "3307:3306"
+#       ports:
+#           - "3307:3306"
         environment:
             MYSQL_DATABASE: ${DB_DATABASE}
-            #   MYSQL_USER: ${DB_USERNAME}
-            MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+            MYSQL_USER: ${DB_USERNAME}
+            MYSQL_PASSWORD: ${DB_PASSWORD}
+#           MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+            MYSQL_RANDOM_ROOT_PASSWORD: 1
             SERVICE_TAGS: ${APP_ENV}
             SERVICE_NAME: ${DB_DATABASE}
         volumes:
@@ -52,9 +51,9 @@ services:
             - ./docker/mysql/my.cnf:/etc/mysql/my.cnf
         networks:
             - app-network
+
     phpmyadmin:
         image: phpmyadmin:latest
-        #        platform: linux/arm64/v8
         container_name: ${APP_NAME}_phpmyadmin
         restart: always
         links:
@@ -73,57 +72,27 @@ services:
         networks:
             - app-network
 
-    soketi:
-        image: 'quay.io/soketi/soketi:latest-16-alpine'
-        container_name: ${APP_NAME}_soketi
-        environment:
-            SOKETI_DEBUG: '1'
-            SOKETI_METRICS_SERVER_PORT: '9601'
-        ports:
-            - '${SOKETI_PORT:-6001}:6001'
-            - '${SOKETI_METRICS_SERVER_PORT:-9601}:9601'
-        networks:
-            - app-network
+#    soketi:
+#       image: 'quay.io/soketi/soketi:latest-16-alpine'
+#       container_name: ${APP_NAME}_soketi
+#       environment:
+#           SOKETI_DEBUG: '1'
+#           SOKETI_METRICS_SERVER_PORT: '9601'
+#       ports:
+#           - '${SOKETI_PORT:-6001}:6001'
+#           - '${SOKETI_METRICS_SERVER_PORT:-9601}:9601'
+#       networks:
+#           - app-network
 
     redis:
         image: redis:latest
-        #        platform: linux/arm64/v8
         container_name: ${APP_NAME}_redis
         command: redis-server --appendonly yes --requirepass "${REDIS_PASSWORD}"
         ports:
             - "6380:6379"
         networks:
             - app-network
-    # queue:
-    #     build:
-    #         context: .
-    #         args:
-    #             - APP_ENV=${APP_ENV}
-    #     environment:
-    #         - APP_ENV=${APP_ENV}
-    #         - CONTAINER_ROLE=queue
-    #     container_name: ${APP_NAME}_queue
-    #     working_dir: /var/www
-    #     volumes:
-    #         - ./:/var/www
-    #     networks:
-    #         - app-network
-    # npm:
-    #     image: node:latest
-    #     container_name: ${APP_NAME}_npm
-    #     volumes:
-    #         - ./:/var/www
-    #     working_dir: /var/www
-    #     command: sh -c "yarn dev & tail -f /dev/null"
-    #     networks:
-    #         - app-network
-    # sqlite:
-    #     image: nouchka/sqlite3:latest
-    #     container_name: ${APP_NAME}_sqlite
-    #     stdin_open: true
-    #     tty: true
-    #     volumes:
-    #         - ./docker/sqlite/:/root/db/
+
 networks:
     app-network:
         driver: bridge

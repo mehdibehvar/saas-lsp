@@ -13,17 +13,19 @@ Deployment (STG):
     - staging-server-1
   before_script:
     - cp .env.example .env
-    - chmod -R 777 storage bootstrap/cache
-    - chmod +x ./docker/readiness-script.sh
+    - chmod +x ./entrypoint.sh
     - docker build -t lsp_app:"$CI_PIPELINE_ID" .
     - docker tag lsp_app:latest lsp_app:backup
     - docker tag lsp_app:"$CI_PIPELINE_ID" lsp_app:latest
     - docker image ls | grep lsp_app
   script:
-    - docker-compose up -d --force-recreate
+    - docker-compose up -d
     - docker rmi lsp_app:"$CI_PIPELINE_ID" 
   after_script:
-    - ./docker/readiness-script.sh
+    - docker-compose exec -T app chmod -R 755 /var/www/
+    - docker-compose exec -T app /var/www/entrypoint.sh
+    - chmod -R 755 storage bootstrap/cache
+    - chown -R www-data:www-data storage bootstrap/cache
     - docker image ls
     - docker ps -a
     - docker-compose ps
