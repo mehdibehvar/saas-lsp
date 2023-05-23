@@ -93,17 +93,6 @@ return [
             // 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),
         ],
 
-        '7learn' => [
-            'driver' => 'mysql',
-            'host' => 'localhost',
-            'database' => 'migration_source_db',
-            'username' => 'father',
-            'password' => 'LPYc0DkOsUMpNXtyTcdMv4MlF3NK0EKiDy4SV0um',
-            'charset' => 'utf8',
-            'collation' => 'utf8_unicode_ci',
-            'port' => 3309,
-        ]
-
     ],
 
     /*
