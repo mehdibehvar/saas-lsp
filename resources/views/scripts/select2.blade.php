@@ -6,6 +6,10 @@
         $('.select2').select2({
             placeholder: 'انتخاب کنید'
         });
+        $('.select2-sm').select2({
+            placeholder: 'انتخاب کنید',
+            selectionCssClass: "sm"
+        });
         $(".select2-tags").select2({
             placeholder: 'تایپ کنید',
             tags: true
