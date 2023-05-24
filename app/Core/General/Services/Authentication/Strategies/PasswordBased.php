@@ -19,7 +19,7 @@ class PasswordBased extends AuthBasic implements WithOtp
     public function login(Request $request): Response
     {
         $loginValidator = LoginValidator::fromRequest($request->all());
-        if($loginValidator->hasErrors() or $loginValidator->hasCustomError()){
+        if ($loginValidator->hasErrors() or $loginValidator->hasCustomError()) {
             return Response::send($loginValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
@@ -41,10 +41,10 @@ class PasswordBased extends AuthBasic implements WithOtp
 
             $authenticator->passwordMatches();
 
-            Auth::loginUsingId($user->id);
+            $token = $user->createToken(config('sanctum.token_name'));
 
             if (!$request->is('api/*')) {
-                $token = $user->createToken(config('sanctum.token_name'));
+                Auth::loginUsingId($user->id);
 
                 setcookie($this->authTokenCookieName, $token->plainTextToken, $this->authTokenCookieExpirationTime, '/');
             }
@@ -53,13 +53,13 @@ class PasswordBased extends AuthBasic implements WithOtp
             return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        return Response::send('شما با موفقیت لاگین شدید', StatusCode::HTTP_OK);
+        return Response::send('شما با موفقیت لاگین شدید', StatusCode::HTTP_OK, ['token' => $token->plainTextToken]);
     }
 
     public function register(Request $request): Response
     {
         $registerValidator = RegisterValidator::fromRequest($request->all());
-        if($registerValidator->hasErrors() or $registerValidator->hasCustomError()){
+        if ($registerValidator->hasErrors() or $registerValidator->hasCustomError()) {
             return Response::send($registerValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
@@ -78,13 +78,19 @@ class PasswordBased extends AuthBasic implements WithOtp
 
         setcookie($this->userInputCookieName, $registerValidator->get('input'), $this->userInputExpirationTimeForCookie, '/');
 
-        return Response::send('کد احراز هویت برای شما ارسال شد', StatusCode::HTTP_OK, ['backurl' => route('auth.verify-form')]);
+        if (!$request->is('api/*')) {
+            $responseData = ['backurl' => route('auth.verify-form')];
+        } else {
+            $responseData = [];
+        }
+
+        return Response::send('کد احراز هویت برای شما ارسال شد', StatusCode::HTTP_OK, $responseData);
     }
 
     public function send(Request $request): Response
     {
         $sendOtpValidator = SendOtpValidator::fromRequest($request->all());
-        if($sendOtpValidator->hasErrors() or $sendOtpValidator->hasCustomError()){
+        if ($sendOtpValidator->hasErrors() or $sendOtpValidator->hasCustomError()) {
             return Response::send($sendOtpValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
