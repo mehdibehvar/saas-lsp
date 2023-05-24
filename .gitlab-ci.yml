@@ -14,14 +14,14 @@ Deployment (STG):
   before_script:
     - cp .env.example .env
     - chmod +x ./entrypoint.sh
-    - docker build -t 192.168.1.130:5000/lsp_app_:"$CI_PIPELINE_ID" .
-    - docker tag 192.168.1.130:5000/lsp_app:latest 192.168.1.130:5000/lsp_app:backup
-    - docker tag 192.168.1.130:5000/lsp_app:"$CI_PIPELINE_ID" 192.168.1.130:5000/lsp_app:latest
-    - docker push 192.168.1.130:5000/lsp_app:latest
+    - docker build -t lsp_app_stg:"$CI_PIPELINE_ID" .
+    - docker tag 192.168.1.130:5000/lsp_app_stg:latest 192.168.1.130:5000/lsp_app_stg:backup
+    - docker tag lsp_app_stg:"$CI_PIPELINE_ID" 192.168.1.130:5000/lsp_app_stg:latest
+    - docker push 192.168.1.130:5000/lsp_app_stg:latest
     - docker image ls | grep lsp_app
   script:
     - docker-compose up -d
-    - docker rmi 192.168.1.130:5000/lsp_app:"$CI_PIPELINE_ID" 
+    - docker rmi lsp_app_stg:"$CI_PIPELINE_ID" 
   after_script:
     - docker-compose exec -T app chmod -R 755 /var/www/
     - docker-compose exec -T app /var/www/entrypoint.sh
