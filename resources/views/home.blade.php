@@ -219,6 +219,7 @@ $inEditMode = request('mode') == 'edit';
 @include('Script::jss')
 @if($inEditMode)
     @include('Script::page-editor')
+    <script src="{{ asset('js/plugins/ckeditor/ckeditor.js?v=4') }}"></script>
 @endif
 </body>
 </html>
