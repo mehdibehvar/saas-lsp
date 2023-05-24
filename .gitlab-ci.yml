@@ -15,9 +15,8 @@ Deployment (STG):
     - cp .env.example .env
     - chmod +x ./entrypoint.sh
     - docker build -t lsp_app:"$CI_PIPELINE_ID" .
-    - docker tag 192.168.1.130:5000/lsp_app:latest 192.168.1.130:5000/lsp_app:backup
-    - docker tag lsp_app:"$CI_PIPELINE_ID" 192.168.1.130:5000/lsp_app:latest
-    - docker push 192.168.1.130:5000/lsp_app:latest
+    - docker tag lsp_app:latest lsp_app:backup
+    - docker tag lsp_app:"$CI_PIPELINE_ID" lsp_app:latest
     - docker image ls | grep lsp_app
   script:
     - docker-compose up -d
@@ -46,8 +45,7 @@ Deployment (Customer-1):
     - cp .env.customer_1 .env
     - chmod +x ./entrypoint.sh
     - docker build -t customer_1_app:"$CI_PIPELINE_ID" .
-    - docker tag customer_1_app:"$CI_PIPELINE_ID" 192.168.1.130:5000/customer_1_app:latest
-    - docker push 192.168.1.130:5000/customer_1_app:latest
+    - docker tag customer_1_app:"$CI_PIPELINE_ID" customer_1_app:latest
     - docker image ls | grep customer_1_app
   script:
     - docker-compose up -d
@@ -72,8 +70,7 @@ Deployment (Customer-2):
     - cp .env.customer_2 .env
     - chmod +x ./entrypoint.sh
     - docker build -t customer_2_app:"$CI_PIPELINE_ID" .
-    - docker tag customer_2_app:"$CI_PIPELINE_ID" 192.168.1.130:5000/customer_2_app:latest
-    - docker push 192.168.1.130:5000/customer_2_app:latest
+    - docker tag customer_2_app:"$CI_PIPELINE_ID" customer_2_app:latest
     - docker image ls | grep customer_2_app
   script:
     - docker-compose up -d
