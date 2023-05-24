@@ -14,12 +14,12 @@ class AddEmployeeValidator extends EntityValidator
             'full_name' => 'required|string',
             'user_id' => 'required|exists:users,id',
             'mobile' => 'required|mobile',
-            'gender' => 'required|array',
+            'gender' => 'required|string',
             'address' => 'required|string',
             'team' => 'nullable|exists:hr_teams,id',
             'position_id' => 'required|exists:hr_positions,id',
             'salary' => 'required|numeric',
-            'contract_type' => 'required|array',
+            'contract_type' => 'required|string',
             'supervisor' => 'nullable|exists:hr_employees,id',
             'starts_at' => 'required|date',
             'ends_at' => 'required|date',
@@ -28,13 +28,13 @@ class AddEmployeeValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        if (!EmployeeContractType::tryFrom($this->requestData['contract_type'][0])) {
+        if (!EmployeeContractType::tryFrom($this->requestData['contract_type'])) {
             $this->setError('نوع قرار داد نادرست است');
 
             return true;
         }
 
-        if(!in_array($this->requestData['gender'][0], ['male', 'female'])){
+        if(!in_array($this->requestData['gender'], ['male', 'female'])){
             $this->setError('جنسیب انتخاب شده نادرست است');
 
             return true;
