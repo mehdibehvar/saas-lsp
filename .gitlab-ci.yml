@@ -14,14 +14,14 @@ Deployment (STG):
   before_script:
     - cp .env.example .env
     - chmod +x ./entrypoint.sh
-    - docker build -t lsp_app_stg:"$CI_PIPELINE_ID" .
-    - docker tag 192.168.1.130:5000/lsp_app_stg:latest 192.168.1.130:5000/lsp_app_stg:backup
-    - docker tag lsp_app_stg:"$CI_PIPELINE_ID" 192.168.1.130:5000/lsp_app_stg:latest
-    - docker push 192.168.1.130:5000/lsp_app_stg:latest
+    - docker build -t lsp_app:"$CI_PIPELINE_ID" .
+    - docker tag 192.168.1.130:5000/lsp_app:latest 192.168.1.130:5000/lsp_app:backup
+    - docker tag lsp_app:"$CI_PIPELINE_ID" 192.168.1.130:5000/lsp_app:latest
+    - docker push 192.168.1.130:5000/lsp_app:latest
     - docker image ls | grep lsp_app
   script:
     - docker-compose up -d
-    - docker rmi lsp_app_stg:"$CI_PIPELINE_ID" 
+    - docker rmi lsp_app:"$CI_PIPELINE_ID" 
   after_script:
     - docker-compose exec -T app chmod -R 755 /var/www/
     - docker-compose exec -T app /var/www/entrypoint.sh
@@ -43,15 +43,15 @@ Deployment (Customer-1):
   tags:
     - customer-1
   before_script:
-    - cp .env.customer-1 .env
+    - cp .env.customer_1 .env
     - chmod +x ./entrypoint.sh
-    - docker build -t lsp_app_customer_1:"$CI_PIPELINE_ID" .
-    - docker tag lsp_app_customer_1:"$CI_PIPELINE_ID" 192.168.1.130:5000/lsp_app_customer_1:latest
-    - docker push 192.168.1.130:5000/lsp_app_customer_1:latest
-    - docker image ls | grep lsp_app_customer_1
+    - docker build -t customer_1_app:"$CI_PIPELINE_ID" .
+    - docker tag customer_1_app:"$CI_PIPELINE_ID" 192.168.1.130:5000/customer_1_app:latest
+    - docker push 192.168.1.130:5000/customer_1_app:latest
+    - docker image ls | grep customer_1_app
   script:
     - docker-compose up -d
-    - docker rmi lsp_app_customer_1:"$CI_PIPELINE_ID" 
+    - docker rmi customer_1_app:"$CI_PIPELINE_ID" 
   after_script:
     - docker-compose exec -T app chmod -R 755 /var/www/
     - docker-compose exec -T app /var/www/entrypoint.sh
