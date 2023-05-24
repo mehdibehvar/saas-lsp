@@ -529,114 +529,6 @@ class FileUploader {
     }
 }
 
-class CKEditorUploadAdapter {
-    constructor(loader, options) {
-        // The file loader instance to use during the upload.
-        this.loader = loader;
-        this.options = options;
-    }
-
-    // Starts the upload process.
-    upload() {
-        return this.loader.file
-            .then(file => new Promise(async (resolve, reject) => {
-                const response = await this.uploadFile(file).then(null, function () {
-                    reject('فایل آپلود نشد!')
-                });
-
-                await this.storeAttachment({
-                    bearer_token: this.options.bearer_token,
-                    file: response.data.data,
-                    title: file.name
-                }).then(null, function () {
-                    reject('اطلاعات فایل ذخیره نشد!')
-                });
-
-                resolve({default: response.data.data.url});
-            }));
-    }
-
-    async uploadFile(file) {
-        return new Promise((resolve, reject) => {
-            const loader = this.loader;
-            let formData = new FormData();
-            formData.append('file', file);
-            formData.append('api_key', this.options.uploaderApiKey)
-            formData.append('entity_type', this.options.entity_type)
-            formData.append('entity_id', this.options.entity_id)
-
-            $.ajax({
-                url: storage_action_url(this.options.uploaderUrl ?? null),
-                headers: {},
-                type: 'POST',
-                data: formData,
-                contentType: false,
-                processData: false,
-                crossDomain: true,
-                beforeSend: function (xhr) {
-                    xhr.withCredentials = true
-                },
-                xhr: function () {
-                    const xhr = new window.XMLHttpRequest()
-                    xhr.addEventListener('load', () => {
-                        const response = JSON.parse(xhr.response);
-                        if (!response || response.error) {
-                            return reject(response && response.error ? response.error.message : 'آپلود انجام نشد!');
-                        }
-                        resolve(response);
-                    });
-
-                    if (xhr.upload) {
-                        xhr.upload.addEventListener('progress', evt => {
-                            if (evt.lengthComputable) {
-                                loader.uploadTotal = evt.total;
-                                loader.uploaded = evt.loaded;
-                            }
-                        });
-                    }
-
-                    return xhr
-                }
-            });
-        });
-    }
-
-    async storeAttachment(data) {
-        return new Promise((resolve, reject) => {
-            $.ajax({
-                url: this.options.storeAttachmentUrl,
-                headers: {
-                    Authorization: 'Bearer '+data.bearer_token,
-                },
-                type: 'POST',
-                data: data,
-                success: function (response) {
-                    resolve('اطلاعات فایل با موفقیت در دیتابیس ذخیره شد.')
-                },
-                error: function (response) {
-                    reject(response && response.error ? response.error.message : 'اطلاعات فایل در دیتابیس دخیره نشد!');
-                }
-            });
-        });
-    }
-
-    // Aborts the upload process.
-    abort() {
-        if (this.xhr) {
-            this.xhr.abort();
-        }
-    }
-}
-
-function CKEditorUploadAdapterPlugin(editor) {
-    editor.plugins.get('FileRepository').createUploadAdapter = (loader) => {
-        options = editor.config.get('fileUploadAdapter');
-
-        // Configure the URL to the upload script in your back-end here!
-        return new CKEditorUploadAdapter(loader, options);
-    };
-}
-
 class Tooltipper {
     constructor() {
         this.clearTooltips = () => {
@@ -728,8 +620,12 @@ class Tooltipper {
         document.addEventListener("blur", this.hideTooltip, {capture: true, passive: true});
         document.addEventListener("click", this.clickTooltip, {capture: true, passive: true});
         document.addEventListener("keypress", this.clickTooltip, {capture: true, passive: true});
-        document.addEventListener("touchstart", () => {this.deviceType = 2}, {capture: true, passive: true});
-        document.addEventListener("mousemove", () => {this.deviceType = 1}, {capture: true, passive: true});
+        document.addEventListener("touchstart", () => {
+            this.deviceType = 2
+        }, {capture: true, passive: true});
+        document.addEventListener("mousemove", () => {
+            this.deviceType = 1
+        }, {capture: true, passive: true});
         window.addEventListener("scroll", this.clearTooltips, {capture: true, passive: true});
         window.addEventListener("resize", this.clearTooltips, {capture: true, passive: true});
         this.tick();

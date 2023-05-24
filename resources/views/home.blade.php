@@ -213,13 +213,11 @@ $inEditMode = request('mode') == 'edit';
     }
 </style>
 
-<div class="modal" id="modal-editor"></div>
-
 @include('Script::jquery')
 @include('Script::jss')
 @if($inEditMode)
+    <div class="modal" id="modal-editor"></div>
     @include('Script::page-editor')
-    <script src="{{ asset('js/plugins/ckeditor/ckeditor.js?v=4') }}"></script>
 @endif
 </body>
 </html>
