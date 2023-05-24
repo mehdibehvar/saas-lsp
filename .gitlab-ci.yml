@@ -34,22 +34,26 @@ Deployment (STG):
 ##                               Production Pipeline                            ##
 ##################################################################################
 
-Deployment (Customer-1):
+Deployment (7Learn):
   stage: Deploy
   when: manual
   only:
-    - main
+    - master
   tags:
     - customer-1
   before_script:
-    - cp .env.customer_1 .env
+    - cp .env.example .env
+    - sed -i 's/lsp/7learn/g' .env
+    - sed -i 's|http\:\/\/localhost\:8080|https\:\/\/panel\.7learn\.com|g' .env
+    - sed -i 's|DB\_USERNAME\=dbuser|DB\_USERNAME\=dbuser\_7learn|g' .env
+    - sed -i 's|DB\_PASSWORD\=password|DB\_PASSWORD\=dbuser\_"$7LEARN_DB_PASSWORD"|g' .env
     - chmod +x ./entrypoint.sh
-    - docker build -t customer_1_app:"$CI_PIPELINE_ID" .
-    - docker tag customer_1_app:"$CI_PIPELINE_ID" customer_1_app:latest
-    - docker image ls | grep customer_1_app
+    - docker build -t 7learn_app:"$CI_PIPELINE_ID" .
+    - docker tag 7learn_app:"$CI_PIPELINE_ID" 7learn_app:latest
+    - docker image ls | grep 7learn_app
   script:
     - docker-compose up -d
-    - docker rmi customer_1_app:"$CI_PIPELINE_ID" 
+    - docker rmi 7learn_app:"$CI_PIPELINE_ID" 
   after_script:
     - docker-compose exec -T app chmod -R 755 /var/www/
     - docker-compose exec -T app /var/www/entrypoint.sh
@@ -63,7 +67,7 @@ Deployment (Customer-2):
   stage: Deploy
   when: manual
   only:
-    - main
+    - master
   tags:
     - customer-2
   before_script:
