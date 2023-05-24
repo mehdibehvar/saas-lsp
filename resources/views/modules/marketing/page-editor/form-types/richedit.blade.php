@@ -23,10 +23,10 @@
                     }
                 },
                 fileUploadAdapter: {
-                    uploaderUrl: 'https://up.7learn.com/dev',
-                    uploaderApiKey: 'eyJ0eXBlIjoiSldUIiwiYWxnIjoiU0hBMjU2In0.eyJpZCI6NiwiZXhwIjoxNjg0OTEzMzY1fQ.YpF1AGbEGM0LbZqlL1fvmVVyCHVPH6qdhBvpIPmOo_4',
-                    storeAttachmentUrl: 'http://7learn.localhost/api/v1/core/file-manager/storeCKEditorFiles',
-                    _token: 'or6SSZaZr64K0tzccuqrtqkpK5lAAulOHFl1r0Xv',
+                    uploaderUrl: '{{ config('filesystems.disks.uploader.base_url') }}',
+                    uploaderApiKey: '{{ generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()) }}',
+                    storeAttachmentUrl: '{{ route('api.storeCKEditorFiles') }}',
+                    _token: '{{ csrf_token() }}',
                     entity_type: $(elm).data('et'),
                     entity_id: $(elm).data('ei'),
                 },
