@@ -60,3 +60,29 @@ Deployment (Customer-1):
     - docker image ls
     - docker ps -a
     - docker-compose ps
+
+Deployment (Customer-2):
+  stage: Deploy
+  when: manual
+  only:
+    - main
+  tags:
+    - customer-2
+  before_script:
+    - cp .env.customer_2 .env
+    - chmod +x ./entrypoint.sh
+    - docker build -t customer_2_app:"$CI_PIPELINE_ID" .
+    - docker tag customer_2_app:"$CI_PIPELINE_ID" 192.168.1.130:5000/customer_2_app:latest
+    - docker push 192.168.1.130:5000/customer_2_app:latest
+    - docker image ls | grep customer_2_app
+  script:
+    - docker-compose up -d
+    - docker rmi customer_2_app:"$CI_PIPELINE_ID" 
+  after_script:
+    - docker-compose exec -T app chmod -R 755 /var/www/
+    - docker-compose exec -T app /var/www/entrypoint.sh
+    - chmod -R 755 storage bootstrap/cache
+    - chown -R www-data:www-data storage bootstrap/cache
+    - docker image ls
+    - docker ps -a
+    - docker-compose ps
