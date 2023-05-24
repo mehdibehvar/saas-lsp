@@ -6,7 +6,7 @@
 </style>
 <script>
     initCkeditorMini(
-        '{{ config('filesystems.disks.uploader.base_url') }}',
+        '{{ base_storage_url() }}',
         '{{ generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()) }}',
         '{{ route('api.storeCKEditorFiles') }}',
         '{{ \Illuminate\Support\Facades\Cookie::get('token') }}'

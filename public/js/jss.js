@@ -369,9 +369,11 @@ class AjaxForm {
                 formPayload.set(file.name, file.response);
             }
         });
+        let headers = $('meta[name=user_token]').length ? {Authorization: 'Bearer ' + $('meta[name=user_token]').attr('content')} : {};
         $.ajax({
             url: _this.form.attr('action'),
             method: _this.form.attr('method'),
+            headers: headers,
             data: formPayload,
             processData: false,
             contentType: false,
