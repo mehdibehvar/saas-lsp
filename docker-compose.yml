@@ -1,7 +1,7 @@
 version: '3'
 services:
     app:
-        image: 192.168.1.130:5000/${APP_NAME}_app:latest
+        image: 192.168.1.130:5000/${APP_NAME}_app_stg:latest
         container_name: ${APP_NAME}_app
         restart: unless-stopped
         tty: true
