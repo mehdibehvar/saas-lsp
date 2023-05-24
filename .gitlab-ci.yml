@@ -2,7 +2,7 @@ stages:
   - Deploy
 
 ##################################################################################
-##                               Staging Pipeline                              ##
+##                               Staging Pipeline                               ##
 ##################################################################################
 
 Deployment (STG):
@@ -22,6 +22,36 @@ Deployment (STG):
   script:
     - docker-compose up -d
     - docker rmi lsp_app_stg:"$CI_PIPELINE_ID" 
+  after_script:
+    - docker-compose exec -T app chmod -R 755 /var/www/
+    - docker-compose exec -T app /var/www/entrypoint.sh
+    - chmod -R 755 storage bootstrap/cache
+    - chown -R www-data:www-data storage bootstrap/cache
+    - docker image ls
+    - docker ps -a
+    - docker-compose ps
+
+##################################################################################
+##                               Production Pipeline                            ##
+##################################################################################
+
+Deployment (Customer-1):
+  stage: Deploy
+  when: manual
+  only:
+    - main
+  tags:
+    - customer-1
+  before_script:
+    - cp .env.customer-1 .env
+    - chmod +x ./entrypoint.sh
+    - docker build -t lsp_app_customer_1:"$CI_PIPELINE_ID" .
+    - docker tag lsp_app_customer_1:"$CI_PIPELINE_ID" 192.168.1.130:5000/lsp_app_customer_1:latest
+    - docker push 192.168.1.130:5000/lsp_app_customer_1:latest
+    - docker image ls | grep lsp_app_customer_1
+  script:
+    - docker-compose up -d
+    - docker rmi lsp_app_customer_1:"$CI_PIPELINE_ID" 
   after_script:
     - docker-compose exec -T app chmod -R 755 /var/www/
     - docker-compose exec -T app /var/www/entrypoint.sh
