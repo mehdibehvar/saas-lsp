@@ -1,7 +1,5 @@
 #!/bin/bash
 
-sleep 15
-
 composer install --no-progress
 
 cat /var/www/.env | grep "APP_KEY=base" >> /dev/null
