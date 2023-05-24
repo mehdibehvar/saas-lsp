@@ -579,3 +579,7 @@
   width: 200%;
   height: 200%
 }
+
+.apexcharts-radar-xaxis-label{
+    text-align: center !important;
+}

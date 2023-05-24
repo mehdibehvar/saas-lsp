@@ -36,13 +36,13 @@ services:
         container_name: ${APP_NAME}_db
         restart: unless-stopped
         tty: true
-#       ports:
-#           - "3307:3306"
+        #       ports:
+        #           - "3307:3306"
         environment:
             MYSQL_DATABASE: ${DB_DATABASE}
             MYSQL_USER: ${DB_USERNAME}
             MYSQL_PASSWORD: ${DB_PASSWORD}
-#           MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+            #           MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
             MYSQL_RANDOM_ROOT_PASSWORD: 1
             SERVICE_TAGS: ${APP_ENV}
             SERVICE_NAME: ${DB_DATABASE}
@@ -67,22 +67,23 @@ services:
             - PMA_HOST=${APP_NAME}_db
             - PMA_PORT=3306
             - MYSQL_ROOT_PASSWORD=${DB_PASSWORD}
+            - UPLOAD_LIMIT=600M
         volumes:
             - ./docker/phpmyadmin/config.user.inc.php:/etc/phpmyadmin/config.user.inc.php
         networks:
             - app-network
 
-#    soketi:
-#       image: 'quay.io/soketi/soketi:latest-16-alpine'
-#       container_name: ${APP_NAME}_soketi
-#       environment:
-#           SOKETI_DEBUG: '1'
-#           SOKETI_METRICS_SERVER_PORT: '9601'
-#       ports:
-#           - '${SOKETI_PORT:-6001}:6001'
-#           - '${SOKETI_METRICS_SERVER_PORT:-9601}:9601'
-#       networks:
-#           - app-network
+    #    soketi:
+    #       image: 'quay.io/soketi/soketi:latest-16-alpine'
+    #       container_name: ${APP_NAME}_soketi
+    #       environment:
+    #           SOKETI_DEBUG: '1'
+    #           SOKETI_METRICS_SERVER_PORT: '9601'
+    #       ports:
+    #           - '${SOKETI_PORT:-6001}:6001'
+    #           - '${SOKETI_METRICS_SERVER_PORT:-9601}:9601'
+    #       networks:
+    #           - app-network
 
     redis:
         image: redis:latest
