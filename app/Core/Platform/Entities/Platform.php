@@ -4,8 +4,8 @@ namespace App\Core\Platform\Entities;
 
 use App\Core\Platform\Enums\PlatformType;
 use Illuminate\Database\Eloquent\Model;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property int $id
@@ -25,6 +25,7 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
  * @property \Illuminate\Support\Carbon $deleted_at
  *
  * @property self $parent
+ * @property \Illuminate\Database\Eloquent\Collection $children
  */
 class Platform extends Model
 {
@@ -39,8 +40,13 @@ class Platform extends Model
         'alternative_names' => 'array'
     ];
 
-    public function parent()
+    public function parent(): BelongsTo
     {
-        return $this->belongsTo(Platform::class, 'parent_id', 'id');
+        return $this->belongsTo(self::class, 'parent_id', 'id');
+    }
+
+    public function children(): HasMany
+    {
+        return $this->hasMany(self::class, 'parent_id');
     }
 }

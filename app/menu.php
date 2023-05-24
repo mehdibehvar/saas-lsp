@@ -21,7 +21,7 @@ return [
         ["icon" => "si-chart-bar-r", "title" => "مقالات", "url" => route('cms.post.list')],
         ["icon" => "si-calendar-r", "title" => "تقویم محتوا", "url" => route('cms.content.calendar.list')],
         ["icon" => "si-comment-2-dots-r", "title" => "نظرات", "url" => route('core.comment.list', ['et' => 'post', 'menu' => 'cms'])],
-        ["icon" => "si-anchor-r", "title" => "قلاب ها", "url" => ''],
+        ["icon" => "si-anchor-r", "title" => "قلاب ها", "url" => route('cms.hook.list')],
         ["icon" => "si-elements-2-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['type' => 'category', 'module' => 'cms'])],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('cms.reports'), 'min_access' => RoleLevel::Manager],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms', 'menu' => 'cms']), 'min_access' => RoleLevel::Manager],
@@ -145,7 +145,7 @@ return [
         ["icon" => "si-fire-r", "title" => "رویدادها", "url" => route('platform.event.list')],
         ["icon" => "si-soundwave-r", "title" => "مدیریت لاگ‌ها", "url" => route('core.action.log.list', ['menu' => 'platform']), 'sub_module' => 'actionlog', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-import-3-r", "title" => "درون‌ریز وردپرس", "url" => route('core.wp.importer', ['menu' => 'platform']), 'sub_module' => 'wpimporter', 'min_access' => RoleLevel::Manager],
-        ["icon" => "si-modules-r", "title" => "مدیریت ماژول‌ها", "url" => route('platform.module.management')],
+        ["icon" => "si-modules-r", "title" => "مدیریت ماژول‌ها", "url" => route('platform.module.list')],
         ["icon" => "si-gear-2-r", "title" => "مدیریت تنظیمات", "url" => route('platform.setting.management')],
     ],
 ];

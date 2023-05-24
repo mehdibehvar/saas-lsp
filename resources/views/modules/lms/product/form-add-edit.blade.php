@@ -56,7 +56,7 @@
                                 <div class="col-lg-6">
                                     <div class="input-group">
                                         <label>تگ ها</label>
-                                        <select class="select2" name="tags" multiple="multiple">
+                                        <select class="select2" name="tags[]" multiple="multiple">
                                             @foreach($tags as $tag)
                                                 <option
                                                     value="{{ $tag->id }}"
@@ -69,7 +69,8 @@
                                 <div class="col-12 mb-4">
                                     <div class="input-group">
                                         <label>محصول های پیش نیاز (به ترتیب)</label>
-                                        <select id="select-course-list" class="select2" name="pre_reqs[]" multiple></select>
+                                        <select id="select-course-list" class="select2" name="pre_reqs[]"
+                                                multiple></select>
                                     </div>
                                 </div>
                                 <div class="col-12 mb-4">
@@ -116,7 +117,8 @@
                                     <div class="col-xl-6">
                                         <div class="input-group">
                                             <label>پرسونا</label>
-                                            <select name="persona_ids[]" id="persona_ids" class="select2" multiple="multiple">
+                                            <select name="persona_ids[]" id="persona_ids" class="select2"
+                                                    multiple="multiple">
                                                 @foreach($personas as $persona)
                                                     <option
                                                         value="{{ $persona->id }}" {{ in_array($persona->id, $product->persona_ids ?? []) ? 'selected' : '' }}>{{ $persona->name }}</option>
@@ -417,7 +419,6 @@
                             return {
                                 id: item.id + "-" + item.item_type,
                                 text: item.title,
-                                default_ids: [<?= implode(',', $product->gift_products_ids ?? []) ?>]
                             };
                         });
                         return {
