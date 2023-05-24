@@ -4,6 +4,7 @@ namespace App\Core\Providers;
 
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Route;
+use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 
 class CoreRouteServiceProvider extends ServiceProvider
 {
@@ -68,6 +69,7 @@ class CoreRouteServiceProvider extends ServiceProvider
 
         Route::prefix('api/v1')
             ->middleware('api')
+            ->withoutMiddleware(EnsureFrontendRequestsAreStateful::class)
             ->group(core_path('Attachment/Routes/api/v1.php'));
     }
 }

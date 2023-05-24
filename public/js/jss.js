@@ -545,8 +545,8 @@ class CKEditorUploadAdapter {
                 });
 
                 await this.storeAttachment({
+                    bearer_token: this.options.bearer_token,
                     file: response.data.data,
-                    _token: this.options._token,
                     title: file.name
                 }).then(null, function () {
                     reject('اطلاعات فایل ذخیره نشد!')
@@ -605,7 +605,9 @@ class CKEditorUploadAdapter {
         return new Promise((resolve, reject) => {
             $.ajax({
                 url: this.options.storeAttachmentUrl,
-                headers: {},
+                headers: {
+                    Authorization: 'Bearer '+data.bearer_token,
+                },
                 type: 'POST',
                 data: data,
                 success: function (response) {

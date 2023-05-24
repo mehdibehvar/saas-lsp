@@ -1,5 +1,5 @@
 <div class="col-lg-8">
-    <textarea name="question" class="editor" placeholder="متن سوال">{!! $question->question ?? '' !!}</textarea>
+    <textarea name="question" class="editor" style="height: 400px" placeholder="متن سوال">{!! $question->question ?? '' !!}</textarea>
 </div>
 
 <div class="col-lg-4">
@@ -14,15 +14,15 @@
 
         <div class="col-12">
             <div class="input-group">
-                <label>برچسب راست (بیشترین)</label>
-                <input type="text" name="payload[right_tag]" value="{{ $question->payload['right_tag'] ?? '' }}">
+                <label>برچسب راست</label>
+                <input type="text" name="payload[right_tag]" value="{{ $question->payload['right_tag'] ?? 'بیشترین' }}">
             </div>
         </div>
 
         <div class="col-12">
             <div class="input-group">
-                <label>برچسب چپ (کمترین)</label>
-                <input type="text" name="payload[left_tag]" value="{{ $question->payload['left_tag'] ?? '' }}">
+                <label>برچسب چپ</label>
+                <input type="text" name="payload[left_tag]" value="{{ $question->payload['left_tag'] ?? 'کمترین' }}">
             </div>
         </div>
 

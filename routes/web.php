@@ -1,17 +1,8 @@
 <?php
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
-Route::get('tiny', function (){
-    dd(
-        DB::connection('sevenlearn')
-            ->table('products')
-            ->first()
-    );
-});
 
 Route::view('uikit', 'uikit');
 Route::view('charts', 'charts');
