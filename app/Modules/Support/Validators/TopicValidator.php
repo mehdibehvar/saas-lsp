@@ -23,7 +23,7 @@ class TopicValidator extends EntityValidator
             //'category' => 'nullable|numeric|exists:terms,id',
             'section' => 'nullable|in:'.implode(',', array_column(TopicSection::cases(), 'value')),
             'community' => 'nullable|exists:support_communities,id',
-            'department' => 'nullable|exists:organizations,id',
+            'department' => 'nullable|exists:org_organizations,id',
         ];
     }
 

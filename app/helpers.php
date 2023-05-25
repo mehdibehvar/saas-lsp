@@ -754,6 +754,6 @@ if (! function_exists('storage_url')) {
 if (! function_exists('base_storage_url')) {
     function base_storage_url()
     {
-        return config('filesystems.disks.uploader.base_url').'/process.php';
+        return config('filesystems.disks.uploader.base_url');
     }
 }

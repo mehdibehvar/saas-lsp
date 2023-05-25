@@ -48,11 +48,19 @@ jQuery(document).on('click', '.data-e', function (e) {
         url: jQuery('meta[name=updateFormUrl]').attr('content'),
         data: data,
         method: 'POST',
+        headers: {
+            Authorization: 'Bearer ' + jQuery('meta[name=user_token]').attr('content'),
+        },
         success: function (response) {
             jQuery('#modal-editor').html(response.data.html);
             Utils.closeAllModals();
             modal.fadeIn(200).css('display', 'flex');
-
+            initCkeditor(
+                jQuery('meta[name=uploader_base_url]').attr('content'),
+                jQuery('meta[name=storage_jwt_token]').attr('content'),
+                jQuery('meta[name=attachment_storage_url]').attr('content'),
+                jQuery('meta[name=user_token]').attr('content'),
+            );
         },
         error: function (response) {
             alert(response.responseJSON.message);

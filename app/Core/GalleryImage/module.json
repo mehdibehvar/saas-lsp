@@ -1,0 +1,1 @@
+{"type":"sub_module","name":"GalleryImage","alias":"galleryimage","slug":"galleryimage","name_en":"GalleryImage","name_fa":"","namespace":"App\\Core\\GalleryImage","icon_class":"","route_name":"","is_active":1,"entities":{"GalleryImage":{"name_en":"GalleryImage","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""}}}
