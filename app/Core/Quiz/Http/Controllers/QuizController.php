@@ -31,8 +31,6 @@ class QuizController
         $title = isset($entity) ? $entity->title : EntityMap::toPersian($entityType);
 
         $quiz = Quiz::query()
-            ->where('entity_type', '=', $request->get('et'))
-            ->where('entity_id', '=', $request->get('ei'))
             ->firstOrCreate(
                 ['entity_type' => $entityType, 'entity_id' => $entityId],
                 [

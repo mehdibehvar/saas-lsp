@@ -19,6 +19,7 @@ class HlmsDatabaseSeeder extends Seeder
             LessonSeeder::class,
             SectionSeeder::class,
             SubscriptionSeeder::class,
+            SectionQuestionSeeder::class,
         ]);
     }
 }
