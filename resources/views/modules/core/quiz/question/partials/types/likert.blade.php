@@ -28,7 +28,7 @@
 
         <div class="col-12 pt-4">
             <div class="ratingbar" id="max_range_ratingbar_content">
-                <input type="radio" name="ratingbar" value="10" data-content="بیشترین">
+                <input type="radio" name="ratingbar" value="10" data-content="{{ $question->payload['right_tag'] ?? 'بیشترین' }}">
                 <input type="radio" name="ratingbar" value="9">
                 <input type="radio" name="ratingbar" value="8">
                 <input type="radio" name="ratingbar" value="7">
@@ -37,7 +37,7 @@
                 <input type="radio" name="ratingbar" value="4">
                 <input type="radio" name="ratingbar" value="3">
                 <input type="radio" name="ratingbar" value="2">
-                <input type="radio" name="ratingbar" value="1" data-content="کمترین">
+                <input type="radio" name="ratingbar" value="1" data-content="{{ $question->payload['left_tag'] ?? 'کمترین' }}">
             </div>
         </div>
     </div>
