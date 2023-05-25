@@ -7,7 +7,7 @@
         <div class="col-12">
             <div class="input-group">
                 <label>تنظیم بازه طیف</label>
-                <input type="number" name="payload[max_range]" min="3" max="10"
+                <input type="number" id="max_range_ratingbar" name="payload[max_range]" min="3" max="10"
                        value="{{ $question->payload['max_range'] ?? 10 }}">
             </div>
         </div>
@@ -15,19 +15,19 @@
         <div class="col-12">
             <div class="input-group">
                 <label>برچسب راست</label>
-                <input type="text" name="payload[right_tag]" value="{{ $question->payload['right_tag'] ?? 'بیشترین' }}">
+                <input type="text" id="max_label" name="payload[right_tag]" value="{{ $question->payload['right_tag'] ?? 'بیشترین' }}">
             </div>
         </div>
 
         <div class="col-12">
             <div class="input-group">
                 <label>برچسب چپ</label>
-                <input type="text" name="payload[left_tag]" value="{{ $question->payload['left_tag'] ?? 'کمترین' }}">
+                <input type="text" id="min_label" name="payload[left_tag]" value="{{ $question->payload['left_tag'] ?? 'کمترین' }}">
             </div>
         </div>
 
         <div class="col-12 pt-4">
-            <div class="ratingbar">
+            <div class="ratingbar" id="max_range_ratingbar_content">
                 <input type="radio" name="ratingbar" value="10" data-content="بیشترین">
                 <input type="radio" name="ratingbar" value="9">
                 <input type="radio" name="ratingbar" value="8">
@@ -43,6 +43,3 @@
     </div>
 </div>
 
-<div class="col-lg-6 col-12">
-    {{-- TODO: Preview max range--}}
-</div>
