@@ -25,6 +25,11 @@ class PersonaPolicy
         return AccessResponse::allow();
     }
 
+    public function quiz(User $user, Persona $persona): AccessResponse
+    {
+        return AccessResponse::allow();
+    }
+
     public function update(User $user, Persona $persona): AccessResponse
     {
         return AccessResponse::allow();
