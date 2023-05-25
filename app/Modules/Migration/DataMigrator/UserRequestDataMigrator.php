@@ -34,7 +34,7 @@ class UserRequestDataMigrator extends Command
     {
         DB::connection('migration_source_db')->table('user_requests')->orderBy('id')->chunk(100, function ($userRequests) use ($progressBar) {
             foreach ($userRequests as $userRequest) {
-                $userRequest = $this->mapProductOldSchemaToNew($userRequest);
+                $userRequest = $this->mapOldSchemaToNew($userRequest);
 
                 $this->persistDataToNewSchema($userRequest);
 
@@ -43,7 +43,7 @@ class UserRequestDataMigrator extends Command
         });
     }
 
-    public function mapProductOldSchemaToNew($userRequest): array
+    public function mapOldSchemaToNew($userRequest): array
     {
         return [
             'id' => $userRequest->id,

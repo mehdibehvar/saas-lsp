@@ -35,7 +35,7 @@ class ProductsDataMigrator extends Command
     {
         DB::connection('migration_source_db')->table('products')->orderBy('id')->chunk(100, function ($products) use ($progressBar) {
             foreach ($products as $product) {
-                $product = $this->mapProductOldSchemaToNew($product);
+                $product = $this->mapOldSchemaToNew($product);
 
                 $this->persistDataToNewSchema($product);
 
@@ -44,7 +44,7 @@ class ProductsDataMigrator extends Command
         });
     }
 
-    public function mapProductOldSchemaToNew($product): array
+    public function mapOldSchemaToNew($product): array
     {
         return [
             'id' => $product->id,

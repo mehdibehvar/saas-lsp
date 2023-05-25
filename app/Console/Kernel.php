@@ -2,6 +2,7 @@
 
 namespace App\Console;
 
+use App\Modules\Migration\DataMigrator\ChapterEnrollmentDataMigrator;
 use App\Modules\Migration\DataMigrator\PostsDataMigrator;
 use App\Modules\Migration\DataMigrator\ProductsDataMigrator;
 use App\Modules\Migration\DataMigrator\TermsDataMigrator;
@@ -19,6 +20,7 @@ class Kernel extends ConsoleKernel
         TermsDataMigrator::class,
         UserDataMigrator::class,
         UserRequestDataMigrator::class,
+        ChapterEnrollmentDataMigrator::class,
     ];
 
     /**
