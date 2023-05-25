@@ -3,10 +3,63 @@
 namespace App\Modules\Migration\DataMigrator;
 
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+use Symfony\Component\Console\Helper\ProgressBar;
+use Symfony\Component\Console\Output\ConsoleOutput;
 
 class UserDataMigrator extends Command
 {
     protected $signature = 'migrate:users';
 
-    protected $description = 'Migrate all users\' data from old schema to the new one ';
+    protected $description = 'Migrate all users\' data from old schema to the new one';
+
+    public function handle()
+    {
+        $this->info("Started migrating users data\n");
+        $output = new ConsoleOutput();
+        $progressBar = new ProgressBar($output);
+        $progressBarStepDependsOnUsersCount = DB::connection('migration_source_db')->table('lo7l_users')->count();
+        $progressBar->start($progressBarStepDependsOnUsersCount);
+        $this->info("\n");
+
+        $this->startMigration($progressBar);
+
+        $progressBar->finish();
+
+        $this->info("\n");
+        $this->info("Users data migrated successfully\n");
+    }
+
+    public function startMigration(&$progressBar): void
+    {
+        DB::connection('migration_source_db')->table('lo7l_users')->orderBy('id')->chunk(100, function ($users) use ($progressBar) {
+            foreach ($users as $user) {
+                $userMeta = DB::connection('migration_source_db')->table('lo7l_usermeta')->where('user_id', $user->ID)->get();
+
+                $user = $this->mapOldSchemaToNew($user, $userMeta);
+
+                $this->persistDataToNewSchema($user);
+
+                $progressBar->advance();
+            }
+        });
+    }
+
+    public function mapOldSchemaToNew($user, $userMeta): array
+    {
+        return [
+            'id' => $user->ID,
+            ''
+        ];
+    }
+
+    public function persistDataToNewSchema($user): void
+    {
+        DB::table('users')->insertOrIgnore($user);
+    }
+
+    public function writeLog()
+    {
+
+    }
 }
