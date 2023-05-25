@@ -793,7 +793,12 @@ const Utils = {
             ajaxForm.form.find('button:not([type=button]),[type=submit]').addClass('spinner-left');
         });
         ajaxForm.onFailedFileUpload(function (error) {
-            console.log(error)
+            ajaxForm.form.find('button:not([type=button]),[type=submit]').removeClass('spinner-left');
+            ajaxForm.form.find('input[type=file]').addClass('is-invalid');
+            ajaxForm.form.find('.upload-progress').remove();
+            if (JSON.parse(error.response).message) {
+                toast(JSON.parse(error.response).message, 'danger')
+            }
         });
         ajaxForm.afterFileUpload(function () {
             // after files upload
