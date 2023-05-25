@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Core\Attribute\Entities;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+class AttributeValue extends Model
+{
+    use HasFactory;
+
+    protected $table = 'core_attribute_values';
+    protected $perPage = 20;
+    protected $guarded = [];
+
+    public function filter()
+    {
+        return $this->belongsTo(Attribute::class);
+    }
+}
