@@ -213,7 +213,7 @@
                 </div>
             </div>
             <div class="col-xl-4 col-lg-5 col-sm-8">
-                <canvas class="sticky-top" id="canvas" style="height: 400px; top: 170px"></canvas>
+                <div id="radar_multiple_series"></div>
             </div>
             <div class="col-12">
                 <div class="row">

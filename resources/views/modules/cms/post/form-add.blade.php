@@ -32,7 +32,7 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>نوع مقاله</label>
-                                    <select name="type" class="select2">
+                                    <select name="type">
                                         @foreach(\App\Modules\CMS\Enums\PostType::cases() as $postType)
                                             <option value="{{ $postType->value }}"
                                                     @if($postType->value == old('type')) selected="selected" @endif>{{ $postType->toPersian() }}</option>
@@ -43,7 +43,7 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>برچسب ها</label>
-                                    <select name="tags" class="select2">
+                                    <select name="tags[]" class="select2" multiple>
                                         <option></option>
                                         @foreach($tags as $tag)
                                             <option value="{{ $tag->id }}"
@@ -55,7 +55,7 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>دسته‌بندی</label>
-                                    <select name="categories" class="select2">
+                                    <select name="categories[]" class="select2" multiple>
                                         @foreach($categories as $category)
                                             <option value="{{ $category->id }}"
                                                     @if(!empty(old('category')) && in_array($category->id,old('category'))) selected="selected" @endif>{{ $category->name_fa }}</option>
@@ -67,6 +67,7 @@
                                 <div class="input-group">
                                     <label>دسته‌بندی اصلی</label>
                                     <select name="main_category" class="select2">
+                                        <option></option>
                                         @foreach($categories as $category)
                                             <option value="{{ $category->id }}"
                                                     @if(!empty(old('main_category')) && in_array($category->id,old('main_category'))) selected="selected" @endif>{{ $category->name_fa }}</option>
@@ -116,7 +117,8 @@
                                 </div>
                             </div>
                             <div class="col-12 mb-3">
-                                <textarea class="mini-editor" name="note" placeholder="نکات مهم برای نویسنده مقاله">{{ old('note') ?? '' }}</textarea>
+                                <textarea class="mini-editor" name="note"
+                                          placeholder="نکات مهم برای نویسنده مقاله">{{ old('note') ?? '' }}</textarea>
                             </div>
                             <div class="col-12 text-center">
                                 <button type="submit" class="btn-primary px-5">ایجاد مقاله

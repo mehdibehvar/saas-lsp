@@ -4,7 +4,7 @@ cat /dev/null > output.log
 
 while true
 do
-        docker logs 7learn_app >> output.log
+        docker logs lsp_app >> output.log
         grep "ready to handle connections" output.log
         if [ $? -eq 0 ]
         then

@@ -17,7 +17,7 @@
     @endisset
 
     <div class="{{ isset($isModal) ? 'content' : '' }}">
-        <div class="row">
+        <div class="row" style="--bs-gutter-x: calc(var(--base-gutter) * 2) !important;">
             @if(! $quiz->is_wrapper)
                 <div class="col-sm-6 col-12">
                     <div class="input-group">

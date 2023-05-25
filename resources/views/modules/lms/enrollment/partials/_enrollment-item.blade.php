@@ -26,6 +26,9 @@
         <a href="{{ route('core.user.login-as', $enrollment->user->id) }}"
            class="row-icon btn-circle sm si-user-arrow-right"
            title="ورود به اکانت {{ $enrollment->user->real_name }}"></a>
+        <a href="{{ route('lms.assessment.report', $enrollment->user->id) }}" target="_blank"
+           class="row-icon btn-circle sm si-activity"
+           title="گزارش عملکرد {{ $enrollment->user->real_name }}"></a>
         <span class="row-icon btn-circle sm si-info" data-jsc="footer.info"></span>
         <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.collapse-content"></span>
     </div>

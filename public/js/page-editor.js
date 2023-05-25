@@ -52,6 +52,7 @@ jQuery(document).on('click', '.data-e', function (e) {
             jQuery('#modal-editor').html(response.data.html);
             Utils.closeAllModals();
             modal.fadeIn(200).css('display', 'flex');
+
         },
         error: function (response) {
             alert(response.responseJSON.message);

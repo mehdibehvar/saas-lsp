@@ -2,7 +2,7 @@ stages:
   - Deploy
 
 ##################################################################################
-##                               Staging Pipeline                              ##
+##                               Staging Pipeline                               ##
 ##################################################################################
 
 Deployment (STG):
@@ -13,18 +13,77 @@ Deployment (STG):
     - staging-server-1
   before_script:
     - cp .env.example .env
-    - chmod -R 777 storage bootstrap/cache
-    - chmod +x ./docker/readiness-script.sh
+    - chmod +x ./entrypoint.sh
+    - docker build -t lsp_app:"$CI_PIPELINE_ID" .
+    - docker tag lsp_app:latest lsp_app:backup
+    - docker tag lsp_app:"$CI_PIPELINE_ID" lsp_app:latest
+    - docker image ls | grep lsp_app
+  script:
+    - docker-compose up -d
+    - docker rmi lsp_app:"$CI_PIPELINE_ID" 
+  after_script:
+    - docker-compose exec -T app chmod -R 755 /var/www/
+    - docker-compose exec -T app /var/www/entrypoint.sh
+    - chmod -R 755 storage bootstrap/cache
+    - chown -R www-data:www-data storage bootstrap/cache
+    - docker image ls
+    - docker ps -a
+    - docker-compose ps
+
+##################################################################################
+##                               Production Pipeline                            ##
+##################################################################################
+
+Deployment (7Learn):
+  stage: Deploy
+  when: manual
+  only:
+    - master
+  tags:
+    - customer-1
+  before_script:
+    - cp .env.example .env
+    - sed -i 's/lsp/7learn/g' .env
+    - sed -i 's|http\:\/\/localhost\:8080|https\:\/\/panel\.7learn\.com|g' .env
+    - sed -i 's|DB\_USERNAME\=dbuser|DB\_USERNAME\=dbuser\_7learn|g' .env
+    - sed -i 's|DB\_PASSWORD\=password|DB\_PASSWORD\=dbuser\_"$7LEARN_DB_PASSWORD"|g' .env
+    - chmod +x ./entrypoint.sh
     - docker build -t 7learn_app:"$CI_PIPELINE_ID" .
-    - docker tag 7learn_app:latest 7learn_app:backup
     - docker tag 7learn_app:"$CI_PIPELINE_ID" 7learn_app:latest
     - docker image ls | grep 7learn_app
   script:
-    - docker-compose up -d --force-recreate
+    - docker-compose up -d
     - docker rmi 7learn_app:"$CI_PIPELINE_ID" 
   after_script:
-    - ./docker/readiness-script.sh
-    - yes | docker image prune
+    - docker-compose exec -T app chmod -R 755 /var/www/
+    - docker-compose exec -T app /var/www/entrypoint.sh
+    - chmod -R 755 storage bootstrap/cache
+    - chown -R www-data:www-data storage bootstrap/cache
+    - docker image ls
+    - docker ps -a
+    - docker-compose ps
+
+Deployment (Customer-2):
+  stage: Deploy
+  when: manual
+  only:
+    - master
+  tags:
+    - customer-2
+  before_script:
+    - cp .env.customer_2 .env
+    - chmod +x ./entrypoint.sh
+    - docker build -t customer_2_app:"$CI_PIPELINE_ID" .
+    - docker tag customer_2_app:"$CI_PIPELINE_ID" customer_2_app:latest
+    - docker image ls | grep customer_2_app
+  script:
+    - docker-compose up -d
+    - docker rmi customer_2_app:"$CI_PIPELINE_ID" 
+  after_script:
+    - docker-compose exec -T app chmod -R 755 /var/www/
+    - docker-compose exec -T app /var/www/entrypoint.sh
+    - chmod -R 755 storage bootstrap/cache
+    - chown -R www-data:www-data storage bootstrap/cache
     - docker image ls
     - docker ps -a
     - docker-compose ps

@@ -35,7 +35,7 @@
     @include('Script::ckeditor')
     <style>
         .ck-editor__editable {
-            min-height: 150px;
+            min-height: 265px;
         }
     </style>
     <script>

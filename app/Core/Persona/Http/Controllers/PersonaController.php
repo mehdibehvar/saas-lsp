@@ -51,13 +51,13 @@ class PersonaController
         $persona->save();
 
         $fileData = json_decode($personaValidator->get('image'), true);
-        $fileData['entity_type'] = Persona::class;
-        $fileData['entity_id'] = $persona->getKey();
-        $image = Attachment::createOrUpdate($fileData, $persona->name);
-        if ($image) {
+        if ($fileData) {
+            $fileData['entity_type'] = Persona::class;
+            $fileData['entity_id'] = $persona->getKey();
+            $image = Attachment::createOrUpdate($fileData, $persona->name);
+
             $persona->image = $image->url ?? null;
             $persona->save();
-
             $persona->attachments()->sync($image);
         }
 
