@@ -2,7 +2,11 @@
 
 namespace App\Console;
 
+use App\Modules\Migration\DataMigrator\PostsDataMigrator;
 use App\Modules\Migration\DataMigrator\ProductsDataMigrator;
+use App\Modules\Migration\DataMigrator\TermsDataMigrator;
+use App\Modules\Migration\DataMigrator\UserDataMigrator;
+use App\Modules\Migration\DataMigrator\UserRequestDataMigrator;
 use App\Modules\Support\Listeners\CloseOldTopics;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
@@ -10,7 +14,11 @@ use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 class Kernel extends ConsoleKernel
 {
     protected $commands = [
+        PostsDataMigrator::class,
         ProductsDataMigrator::class,
+        TermsDataMigrator::class,
+        UserDataMigrator::class,
+        UserRequestDataMigrator::class,
     ];
 
     /**
