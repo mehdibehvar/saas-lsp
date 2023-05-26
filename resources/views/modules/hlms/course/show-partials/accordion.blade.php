@@ -1,9 +1,7 @@
 <section class="md">
-    <div class="header">
-        <span class="title text-secondary-50">لیست جلسات</span>
-    </div>
-    <div class="content">
-        <div class="accordions">
+    <div class="header flex-column">
+        <span class="title w-100 text-secondary-50">لیست جلسات</span>
+        <div class="accordions w-100">
             @foreach($course->modules as $moduleItem)
                 <div class="accordion {{ $moduleItem->id == $lesson->module_id ? 'expanded' : '' }}">
                     <div class="label ps-4 py-4">

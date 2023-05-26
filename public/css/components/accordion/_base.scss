@@ -65,6 +65,9 @@
       }
       &.active{
         background: var(--primary-15);
+        .icon{
+          color: var(--primary);
+        }
         .text{
           font-weight: 600;
         }
@@ -80,6 +83,12 @@
       .icon{
           color: var(--secondary-50);
       }
+  }
+  &.active .label {
+    color: var(--secondary);
+    .icon{
+      color: var(--primary-70);
+    }
   }
   &.expanded .label,.label:hover{
     color: var(--secondary);
