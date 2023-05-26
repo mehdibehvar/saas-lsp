@@ -34,4 +34,16 @@ class CoursePolicies
     {
         return AccessResponse::allow();
     }
+
+    public function show(User $user, Course $course)
+    {
+        if (
+            $course->isUserSubscribe($user->id) ||
+            $user->hasRole(['hlms_manager', 'hlms_supervisor', 'hlms_editor', 'hlms_author', 'hlms_reader'])
+        ) {
+            return AccessResponse::allow();
+        }
+
+        return AccessResponse::deny('شما به این دوره دسترسی ندارید');
+    }
 }

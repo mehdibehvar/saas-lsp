@@ -53,6 +53,14 @@ class Course extends Model
         return self::query()->pluck('name_fa', 'id')->toArray();
     }
 
+    public static function getBySlug($slug)
+    {
+        return self::query()
+            ->with(['modules', 'modules.lessons'])
+            ->where('slug', '=', $slug)
+            ->first();
+    }
+
     public static function getCourseContent(Course $course, $currentModuleId = null, $currentLessonId = null, $currentSectionId = null)
     {
         $course->load(['modules', 'modules.lessons', 'modules.lessons.sections']);
@@ -67,6 +75,11 @@ class Course extends Model
     {
         return $this->hasMany(Module::class, 'course_id')
             ->orderBy('order');
+    }
+
+    public function getRouteKeyName()
+    {
+        return request()->routeIs(['hlms.show', 'hlms.completedSection']) ? 'slug' : 'id';
     }
 
     public function isUserSubscribe(int $userId)

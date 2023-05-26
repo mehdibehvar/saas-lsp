@@ -4,10 +4,8 @@ namespace App\Modules\HLMS\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Quiz\Entities\Quiz;
 use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Entities\Course;
-use App\Modules\HLMS\Entities\Lesson;
 use App\Modules\HLMS\Http\Filters\CourseFilter;
 use App\Modules\HLMS\Validators\CourseValidator;
 use Illuminate\Http\Request;
@@ -64,33 +62,5 @@ class CourseController
         $course->delete();
 
         return JsonResponse::success('دوره حذف شد.');
-    }
-
-    public function show($slug, Lesson $lesson)
-    {
-        /* @var Course $course */
-        $course = Course::query()
-            ->with(['modules', 'modules.lessons'])
-            ->where('slug', '=', $slug)
-            ->first();
-        if (!$course) {
-            return abort(404);
-        }
-        $user = UserService::user();
-        if (
-            !$course->isUserSubscribe($user->id) &&
-            !$user->hasRole(['hlms_manager', 'hlms_supervisor', 'hlms_editor', 'hlms_author', 'hlms_reader'])
-        ) {
-            return abort(403);
-        }
-        $lesson->load(['sections', 'sections.quizzes']);
-        $currentSection = $lesson->sections->first();
-        $quiz = Quiz::query()->where('entity_type', '=', 'Section')
-            ->where('entity_id', '=', $currentSection->id)->first();
-
-        return WebResponse::view(
-            'modules.hlms.course.show',
-            compact('course', 'lesson', 'currentSection', 'quiz')
-        );
     }
 }

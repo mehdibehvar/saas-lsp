@@ -1,6 +1,10 @@
 <section class="md">
     <div class="header flex-column">
-        <span class="title w-100 text-secondary-50">لیست جلسات</span>
+        <div class="title w-100 text-secondary-50">
+            <span>لیست جلسات</span>
+            <i class="si-column-spacing-r me-auto fw-500 fs-24 text-secondary-85" style="cursor: pointer"
+               onclick="toggleClass(this, 'closestsection', 'sm')"></i>
+        </div>
         <div class="accordions w-100">
             @foreach($course->modules as $moduleItem)
                 <div class="accordion {{ $moduleItem->id == $lesson->module_id ? 'expanded' : '' }}">
@@ -9,7 +13,7 @@
                         <span class="text">{{ $moduleItem->name_fa }}</span>
                     </div>
                     @foreach($moduleItem->lessons as $lessonItem)
-                        <a href="{{ route('hlms.show', ['courseSlug' => $course->slug, 'lesson' => $lessonItem->id]) }}"
+                        <a href="{{ route('hlms.show', ['course' => $course->slug, 'lesson' => $lessonItem->id]) }}"
                            class="px-4 {{ $lessonItem->id == $lesson->id ? 'active' : '' }}">
                             <i class="icon si-play-circle"></i>
                             <span class="text">{{ $lessonItem->name_fa }}</span>

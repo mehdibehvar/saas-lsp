@@ -9,6 +9,7 @@ use App\Modules\HLMS\Http\Controllers\CourseController;
 use App\Modules\HLMS\Http\Controllers\LessonController;
 use App\Modules\HLMS\Http\Controllers\ModuleController;
 use App\Modules\HLMS\Http\Controllers\SectionController;
+use App\Modules\HLMS\Http\Controllers\ShowCourseController;
 use App\Modules\HLMS\Http\Controllers\SubscriptionController;
 use Illuminate\Support\Facades\Route;
 
@@ -108,5 +109,10 @@ Route::prefix('hlms/subscription')
             ->name('delete');
     });
 
-Route::get('hlms/{courseSlug}/{lesson}', [CourseController::class, 'show'])
+Route::get('hlms/{course}/{lesson}', [ShowCourseController::class, 'show'])
+    ->can('show', 'course')
     ->name('hlms.show');
+
+Route::post('hlms/{course}/{section}', [ShowCourseController::class, 'completedSection'])
+    ->can('completed', Section::class.',section,course')
+    ->name('hlms.completedSection');

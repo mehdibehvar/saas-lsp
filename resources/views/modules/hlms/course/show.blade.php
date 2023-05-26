@@ -32,7 +32,8 @@
 
                 <div class="list-row-simple mx-0 mt-5 d-flex align-items-center">
                     <div class="me-auto">
-                        <button type="button" class="transparent float-end">
+                        <button type="button" class="transparent float-end" data-jsc="modal#action-modal"
+                                data-modal='{"action":"{{ route('hlms.completedSection', ['course' => $course->slug, 'section' => $currentSection->id]) }}","header":"تکمیل جلسه","message":"آیا اطمینان دارید که جلسه مورد نظر را کامل کرده اید؟","btn":"تکمیل"}'>
                             <span>رفتن به جلسه بعدی</span>
                             <i class="si-arrow-left-r"></i>
                         </button>
@@ -44,5 +45,9 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::player-videojs')
+{{--    @include('Script::player-videojs')--}}
+@endsection
+
+@section('modals')
+    @include('Component::action-modal')
 @endsection
