@@ -2,6 +2,7 @@
 
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
+use App\Core\Quiz\Http\Controllers\AnswersheetController;
 use App\Core\Quiz\Http\Controllers\QuestionController;
 use App\Core\Quiz\Http\Controllers\QuizController;
 use Illuminate\Support\Facades\Route;
@@ -36,4 +37,12 @@ Route::prefix('core/quiz/question')
         Route::post('{question}/delete', [QuestionController::class, 'delete'])
             ->can('delete', 'question')
             ->name('delete');
+    });
+
+Route::prefix('core/quiz/answersheet')
+    ->name('core.quiz.answersheet.')
+    ->group(function () {
+        Route::post('{quiz}/store', [AnswersheetController::class, 'store'])
+            // TODO: Add Policy for store answersheet
+            ->name('store');
     });

@@ -15,17 +15,9 @@
                     <div class="list-row-simple mx-0 mt-4 mb-5 bg-primary-7">
                         <div class="row">
                             <div class="col-12">
-                            <span class="t-title md">
-                                <i class="si-question"></i>
-                                <span> سوالات زیر را پاسخ دهید</span>
-                            </span>
+                                <div class="t-title md"><i class="si-question"></i><span> سوالات زیر را پاسخ دهید</span></div>
                             </div>
-
                             <x-quiz-questions :quiz="$quiz"></x-quiz-questions>
-
-                            <div class="col-12">
-                                <button class="btn-primary sm float-start">ارسال پاسخ</button>
-                            </div>
                         </div>
                     </div>
                 @endif
@@ -45,7 +37,7 @@
     </div>
 @endsection
 @section('footer')
-{{--    @include('Script::player-videojs')--}}
+    {{--    @include('Script::player-videojs')--}}
 @endsection
 
 @section('modals')
