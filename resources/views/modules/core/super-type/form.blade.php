@@ -27,26 +27,25 @@
                 <input type="hidden" name="entity" value="{{ request('et') }}">
 
                 <div class="row padding-x pt-lg-5 justify-content-center">
-                    <div class="col-xl-7 col-lg-9">
+                    <div class="col-lg-9">
                         <div class="row mt-2 mb-3 align-items-center">
                             <div class="col-12 col-lg-6">
-                                <div class="input">
-                                    <input type="text" name="name_fa" value="{{ $superType->name_fa ?? '' }}">
+                                <div class="input-group">
                                     <label>نام فارسی تایپ</label>
+                                    <input type="text" name="name_fa" value="{{ $superType->name_fa ?? '' }}">
                                 </div>
                             </div>
                             <div class="col-12 col-lg-6">
-                                <div class="input">
+                                <div class="input-group">
                                     <input class="ltr" type="text" name="name_en"
                                            value="{{ $superType->name_en ?? '' }}">
                                     <label>نام انگلیسی تایپ</label>
                                 </div>
                             </div>
                             <div class="col-12 col-lg-6">
-                                <div class="input">
-                                    <input type="text" name="icon"
-                                           value="{{ $superType->payload['icon'] ?? '' }}">
-                                    <label>ایکون</label>
+                                <div class="input-group">
+                                    <label style="min-width: auto">ایکون</label>
+                                    <select name="icon_class" class="select2_template_icon"></select>
                                 </div>
                             </div>
                             <div class="col-12 col-lg-6">
@@ -129,38 +128,6 @@
 @section('footer')
     <script src="<?= asset('js/plugins/just-validate/just-validate.min.js') ?>"></script>
     <script>
-        const validation = new window.JustValidate('form[data-jsc=ajax-form]');
-        validation
-            .addField('input[name=name_fa]', [
-                {
-                    rule: 'required',
-                    errorMessage: 'نام فارسی تایپ را وارد کنید.',
-                },
-                {
-                    rule: 'maxLength',
-                    value: 512,
-                    errorMessage: 'نام فارسی بسیار طولانی است.',
-                },
-            ])
-            .addField('input[name=name_en]', [
-                {
-                    rule: 'required',
-                    errorMessage: 'نام انگلیسی تایپ را وارد کنید.',
-                },
-                {
-                    rule: 'maxLength',
-                    value: 255,
-                    errorMessage: 'نام انگلیسی بسیار طولانی است.',
-                },
-            ])
-            .addField('textarea', [
-                {
-                    rule: 'maxLength',
-                    value: 2048,
-                    errorMessage: 'توضیحات بسیار طولانی است.',
-                },
-            ]);
-
         $(document).on('click', '.add-meta', function (e) {
             e.preventDefault();
 
@@ -182,6 +149,25 @@
             e.preventDefault();
 
             $(this).parent().parent().parent().remove();
-        })
+        });
+
+        $(document).ready(function () {
+            var data_template_icon = {!! json_encode($icons) !!};
+            $('.select2_template_icon').select2({
+                selected: function (data) {
+                    console.log(data)
+                },
+                data: data_template_icon,
+                escapeMarkup: function (markup) {
+                    return markup;
+                },
+                templateResult: function (data) {
+                    return data.result;
+                },
+                templateSelection: function (data) {
+                    return data.selection;
+                }
+            });
+        });
     </script>
 @endsection
