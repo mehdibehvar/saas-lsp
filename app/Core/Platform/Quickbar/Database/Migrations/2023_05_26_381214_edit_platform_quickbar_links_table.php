@@ -18,7 +18,7 @@ return new class extends Migration {
                         ON icons.id = links.icon_id
                         set links.icon_class = icons.class'
             );
-            $table->dropColumn('icon_id');
+            $table->dropConstrainedForeignId('icon_id');
         });
     }
 
