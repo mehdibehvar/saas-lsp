@@ -24,7 +24,7 @@
                                 @continue
                             @endif
                             <option
-                                {{ isset($quickbarLink) && $item['icon'] == $quickbarLink->icon->class ? 'selected' : '' }}
+                                {{ isset($quickbarLink) && $item['icon'] == $quickbarLink->icon_class ? 'selected' : '' }}
                                 value="{{ $item['icon'].'_'.$item['title'].'_'.$item['url'] }}">{{ $item['title'] }}</option>
                         @endforeach
                     </optgroup>

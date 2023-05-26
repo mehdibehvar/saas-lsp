@@ -6,19 +6,19 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Icon\Entities\Icon;
 use App\Core\Platform\Quickbar\Entities\QuickbarLink;
-use App\Core\Platform\Quickbar\Http\Filters\QuickbarFilter;
+use App\Core\Platform\Quickbar\Http\Filters\QuickbarLinkFilter;
 use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
 
-class QuickbarControllers
+class QuickbarLinkControllers
 {
     public function list(Request $request)
     {
-        $quickbarLinks = (new QuickbarFilter())
+        $quickbarLinks = (new QuickbarLinkFilter())
             ->search($request->get('s'))
             ->orderBy('order')
             ->get();
-        $icons = Icon::query()->pluck('class', 'id')->toArray();
+        $icons = Icon::getForSelect();
 
         return WebResponse::view(
             'modules.core.platform.quickbar.list',
@@ -28,23 +28,26 @@ class QuickbarControllers
 
     public function createOrUpdate(Request $request, QuickbarLink $quickbarLink)
     {
-        $menuItem = $request->get('menu_item');
+        $data = $request->only([
+            'menu_item', 'icon_class',
+            'title', 'url', 'is_external',
+        ]);
+        $menuItem = $data['menu_item'];
         if ($menuItem) {
             [$class, $title, $url] = explode('_', $menuItem);
-            $icon_id = Icon::query()->where('class', '=', $class)->first()->id;
         } else {
-            $icon_id = $request->get('icon_id');
-            $title = $request->get('title');
-            $url = $request->get('url');
+            $class = $data['icon_class'];
+            $title = $data['title'];
+            $url = $data['url'];
             $quickbarLink->is_custom_link = 1;
         }
 
         $quickbarLink->user_id = UserService::userId();
-        $quickbarLink->icon_id = $icon_id;
+        $quickbarLink->icon_class = $class;
         $quickbarLink->title = $title;
         $quickbarLink->url = $url;
-        $quickbarLink->is_external = $request->get('is_external');
-        $quickbarLink->is_global = $request->has('is_global');
+        $quickbarLink->is_external = $data['is_external'] ?? false;
+        $quickbarLink->is_global = $data['is_global'] ?? false;
         $quickbarLink->save();
 
         return JsonResponse::success('کلمات کلیدی با موفقیت ذخیره شدند.');

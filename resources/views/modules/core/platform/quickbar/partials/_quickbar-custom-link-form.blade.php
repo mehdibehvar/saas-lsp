@@ -7,13 +7,7 @@
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label style="min-width: auto">ایکون</label>
-            {{--TODO: show icons in options--}}
-            <select name="icon_id" class="select2">
-                @foreach($icons as $id => $class)
-                    <option {{ isset($quickbarLink) && $id == $quickbarLink->icon_id ? 'selected' : '' }}
-                            value="{{ $id }}">{{ $class }}</option>
-                @endforeach
-            </select>
+            <select name="icon_class" class="select2_template_icon"></select>
         </div>
     </div>
 
@@ -57,4 +51,3 @@
         </div>
     </div>
 </form>
-

@@ -1,29 +1,29 @@
 <?php
 
 use App\Core\Platform\Quickbar\Entities\QuickbarLink;
-use App\Core\Platform\Quickbar\Http\Controllers\QuickbarControllers;
+use App\Core\Platform\Quickbar\Http\Controllers\QuickbarLinkControllers;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('platform/quickbar')
     ->name('platform.quickbar.')
     ->group(function () {
-        Route::get('list', [QuickbarControllers::class, 'list'])
+        Route::get('list', [QuickbarLinkControllers::class, 'list'])
             ->can('viewAny', QuickbarLink::class)
             ->name('list');
 
-        Route::post('add', [QuickbarControllers::class, 'createOrUpdate'])
+        Route::post('add', [QuickbarLinkControllers::class, 'createOrUpdate'])
             ->can('create', QuickbarLink::class)
             ->name('store');
 
-        Route::post('{quickbarLink}/update', [QuickbarControllers::class, 'createOrUpdate'])
+        Route::post('{quickbarLink}/update', [QuickbarLinkControllers::class, 'createOrUpdate'])
             ->can('update', 'quickbarLink')
             ->name('update');
 
-        Route::post('{quickbarLink}/toggleStatus', [QuickbarControllers::class, 'toggleStatus'])
+        Route::post('{quickbarLink}/toggleStatus', [QuickbarLinkControllers::class, 'toggleStatus'])
             ->can('update', 'quickbarLink')
             ->name('toggleStatus');
 
-        Route::post('{quickbarLink}/delete', [QuickbarControllers::class, 'delete'])
+        Route::post('{quickbarLink}/delete', [QuickbarLinkControllers::class, 'delete'])
             ->can('delete', 'quickbarLink')
             ->name('delete');
     });

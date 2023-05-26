@@ -18,7 +18,7 @@
                     <a data-jsc="modal#createLink"
                        class="btn-success sm px-4 float-start ms-2">
                         <i class="si-plus-r"></i>
-                        <span>افزودن لینک</span>
+                        <span>افزودن لینک داخلی</span>
                     </a>
                 </div>
             </div>
@@ -196,5 +196,24 @@
         updateOutput($('#nestable').data('output', $('#nestable-output')));
 
         $('#nestable2').nestable({maxDepth: 1});
+
+        $(document).ready(function () {
+            var data_template_icon = {!! json_encode($icons) !!};
+            $(".select2_template_icon").select2({
+                selected: function (data) {
+                    console.log(data)
+                },
+                data: data_template_icon,
+                escapeMarkup: function (markup) {
+                    return markup;
+                },
+                templateResult: function (data) {
+                    return data.result;
+                },
+                templateSelection: function (data) {
+                    return data.selection;
+                }
+            });
+        });
     </script>
 @endsection
