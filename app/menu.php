@@ -4,7 +4,6 @@ use App\Core\Access\Enums\RoleLevel;
 
 return [
     "core" => [
-
         ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core.user.list'), 'sub_module' => 'user', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-folder-open-r", "title" => "فایل منیجر", "url" => route('core.file.manager.list'), 'min_access' => RoleLevel::Reader],
         ["icon" => "si-user-square-r", "title" => "پرسونا", "url" => route('core.persona.list'), 'sub_module' => 'persona', 'min_access' => RoleLevel::Supervisor],
@@ -17,7 +16,6 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'core', 'menu' => 'core']), 'min_access' => RoleLevel::Manager],
     ],
     "cms" => [
-
         ["icon" => "si-chart-bar-r", "title" => "مقالات", "url" => route('cms.post.list')],
         ["icon" => "si-calendar-r", "title" => "تقویم محتوا", "url" => route('cms.content.calendar.list')],
         ["icon" => "si-comment-2-dots-r", "title" => "نظرات", "url" => route('core.comment.list', ['et' => 'post', 'menu' => 'cms'])],
@@ -33,7 +31,6 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'survey', 'menu' => 'survey'])],
     ],
     "lms" => [
-
         ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms.product.list'), 'sub_module' => 'product', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-route-r", "title" => "مسیر شغلی", "url" => route('lms.career-path.list'), 'sub_module' => 'product', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-user-square-r", "title" => "دانشجویان", "url" => route('lms.enrollment.list'), 'sub_module' => 'assessment'],
@@ -47,12 +44,10 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'lms', 'menu' => 'lms'])],
     ],
     "hlms" => [
-
         ["icon" => "si-video-queue-r", "title" => "دوره ها", "url" => route('hlms.course.list')],
         ["icon" => "si-user-square-r", "title" => "دانش پذیران", "url" => route('hlms.subscription.list')],
         ["icon" => "si-comments-2-r", "title" => "پاسخنامه ها", "url" => '#'],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'hlms'])],
-        ["icon" => "si-play-circle-r", "title" => "مشاهده دوره", "url" => route('hlms.course.screenb')],
     ],
     "support" => [
 

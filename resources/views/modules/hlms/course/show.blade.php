@@ -2,32 +2,10 @@
 @section('title', 'مشاهده دوره')
 @section('content')
     <div class="dash-content p-stable">
-        <section class="md">
-            <div class="header">
-                <span class="title text-secondary-50">لیست جلسات</span>
-            </div>
-            <div class="content">
-                <div class="accordions">
-                        @for($i=0;$i<=10;$i++)
-                            <div class="accordion">
-                                <div class="label ps-4 py-4">
-                                    <i class="icon si-chart-bar-r"></i>
-                                    <span class="text">{{ FAKER('lesson') }}</span>
-                                </div>
-                                @for($ii=0;$ii<=6;$ii++)
-                                    <a href="http://lsp.mg/core/user/list" class="px-4">
-                                        <i class="icon si-play-circle"></i>
-                                        <span class="text">{{ FAKER('lesson') }}</span>
-                                    </a>
-                                @endfor
-                            </div>
-                        @endfor
-                </div>
-            </div>
-        </section>
+        @relativeInclude('show-partials.accordion')
         <section class="padding">
             <div class="header padding-bottom">
-                <span class="t-title lg">{{ FAKER('lesson') }}</span>
+                <span class="t-title lg">{{ $course->modules->first()->name_fa }}</span>
                 <button class="btn-circle me-auto si-bookmark-plus-r"></button>
             </div>
             <div class="content padding-x">
