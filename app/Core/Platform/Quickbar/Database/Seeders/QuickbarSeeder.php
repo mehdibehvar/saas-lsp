@@ -13,7 +13,7 @@ class QuickbarSeeder extends Seeder
         QuickbarLink::query()
             ->firstOrCreate([
                 'user_id' => null,
-                'icon_id' => Icon::query()->where('class', '=', 'si-home-r')->first()->getKey(),
+                'icon_class' => Icon::query()->where('class', '=', 'si-home-r')->first()->class,
                 'title' => 'خانه',
                 'url' => url(''),
                 'order' => 1,

@@ -18,6 +18,7 @@
     "OKB": true,
     "Organization": true,
     "Transaction": true,
+    "Shop": true,
     "HLMS": true,
     "Messenger": true,
     "Calendar": true

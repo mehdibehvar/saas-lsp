@@ -76,7 +76,9 @@ class CoreServiceProvider extends ServiceProvider
             'Notification/Database/Migrations',
             'Location/Database/Migrations',
             'Bank/Database/Migrations',
+            'Attribute/Database/Migrations',
             'Quiz/Database/Migrations',
+            'GalleryImage/Database/Migrations',
         ];
         foreach ($migrations as $migration) {
             $this->loadMigrationsFrom(core_path($migration));

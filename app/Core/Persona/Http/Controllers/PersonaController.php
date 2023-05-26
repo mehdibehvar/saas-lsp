@@ -11,6 +11,7 @@ use App\Core\Persona\Http\Filters\PersonaFilter;
 use App\Core\Persona\Utilities\PersonaUtility;
 use App\Core\Persona\Validators\PersonaQuizValidator;
 use App\Core\Persona\Validators\PersonaValidator;
+use App\Core\Quiz\Entities\Quiz;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -73,8 +74,7 @@ class PersonaController
 
     public function showQuiz(Persona $persona)
     {
-        // TODO: authorize
-        $questions = UserQuestion::getPersonaQuestions();
+        $questions = PersonaUtility::getPersonaQuestions();
         $answers = $persona->persona_answers->personaAnswers;
 
         return WebResponse::view('modules.core.persona.quiz', compact('questions', 'persona', 'answers'));
@@ -82,8 +82,10 @@ class PersonaController
 
     public function storeQuiz(Request $request, Persona $persona): RedirectResponse
     {
-        // TODO: authorize
         $quizValidator = PersonaQuizValidator::validateOrFail($request->all());
+
+        $quiz = Quiz::query()->where('entity_type', '=', 'Persona')->first();
+        $questions = $quiz->questions;
 
         // [AnswersShape(['int' => "array|string", '21' => [1,2], '34' => "descriptive text"])]
         $persona->persona_answers = PersonaUtility::parsePersonaAnswers($quizValidator->get('answers'));

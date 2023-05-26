@@ -1,0 +1,117 @@
+<form class="content row" enctype="multipart/form-data" method="post"
+      data-after-success="refresh" data-jsc="ajax-form"
+      action="{{route('core.attribute.save')}}">
+    @csrf
+    <input type="hidden" name="backurl" value="{{ route('core.attribute.list') }}">
+    @isset($attribute)
+        <input type="hidden" name="attribute_id" value="{{$attribute->id}}">
+    @endisset
+    <div class="col-lg-4 col-12">
+        <div class="input-group">
+            <label>نام فارسی</label>
+            <input type="text" name="name_fa" value="{{ $attribute->name_fa ?? '' }}">
+        </div>
+    </div>
+    <div class="col-lg-4 col-12">
+        <div class="input-group ltr">
+            <label>English Name</label>
+            <input type="text" name="name_en" class="ltr" value="{{ $attribute->name_en ?? '' }}">
+        </div>
+    </div>
+    <div class="col-lg-4 col-12">
+        <div class="input-group">
+            <label>دسته‌بندی</label>
+            <select name="categories" class="select-js-category">
+                @foreach($categories as $category)
+                    <option value="{{ $category->id }}"
+                            @if(isset($attribute) && in_array($category->id,$attribute->categories()->get()->pluck('id')->toArray())) selected="selected" @endif>{{ $category->name_fa }}</option>
+                @endforeach
+            </select>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="input-group">
+            <label>نوع</label>
+            <select name="type" id="" class="select-js-type">
+                @foreach($attributeTypes as $type => $persianNameType)
+                    <option value="{{ $type }}"
+                            @if(isset($attribute) && $attribute->type === $type) selected @endif
+                    >{{ $persianNameType }}</option>
+                @endforeach
+            </select>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="input-group">
+            <label>کلاس آیکون</label>
+            <input type="text" name="icon" dir="ltr" value="{{ $attribute->icon ?? '' }}">
+        </div>
+    </div>
+    @if(request()->has('entity'))
+        <input type="hidden" name="entity" value="{{request()->get('entity')}}">
+
+    @else
+        <div class="col-lg-4">
+            <div class="input-group">
+                <label>موجودیت</label>
+                <select name="entity" id="" class="select-js-type">
+                    @foreach($attributeEntities as $entity => $persianNameEntity)
+                        <option value="{{ $entity }}"
+                                @if(isset($attribute) && $attribute->entity === $entity) selected @endif
+                        >{{ $persianNameEntity }}</option>
+                    @endforeach
+                </select>
+            </div>
+        </div>
+    @endif
+
+    <div class="col-lg-4 col-12">
+        <div class="input-group">
+            <label>ترتیب نمایش</label>
+            <input type="number" name="sort_order" value="{{ $attribute->sort_order ?? '' }}">
+        </div>
+    </div>
+    <div class="col-lg-4  col-12">
+        <label>
+            <input type="hidden" name="is_filterable" value="0"/>
+            <input class="switch" type="checkbox"
+                   value="1"
+                   name="is_filterable" {{ isset($attribute) && $attribute->is_attributeable ? 'checked' : '' }}>
+            نمایش در لیست فیلترها
+        </label>
+    </div>
+
+    <div class="col-lg-4 col-12">
+        <label>
+            <input type="hidden" name="is_important" value="0"/>
+            <input class="switch" type="checkbox"
+                   value="1"
+                   name="is_important" {{ isset($attribute) && $attribute->is_important ? 'checked' : '' }}>
+            ویژگی برجسته
+        </label>
+    </div>
+    <div class="col-lg-4  col-12">
+        <label>
+            <input type="hidden" name="is_active" value="0"/>
+            <input class="switch" type="checkbox"
+                   value="1"
+                   name="is_active" {{ isset($attribute) && $attribute->is_active ? 'checked' : '' }}>
+            فعال
+        </label>
+    </div>
+    <div class="col-12 col-sm-4 me-auto d-flex">
+        <button type="submit" class="btn-primary px-5 me-auto">ذخیره
+            <i class="si-arrow-left-r"></i>
+        </button>
+    </div>
+</form>
+
+@section("footer")
+    @include('Script::magic-suggest')
+    <script>
+        $('.select-js-category').magicSuggest({
+            placeholder: 'انتخاب کنید ...',
+            cls: 'select-js w-100',
+        });
+    </script>
+@endsection

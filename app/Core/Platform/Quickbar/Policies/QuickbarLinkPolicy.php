@@ -8,7 +8,7 @@ use App\Core\Platform\Quickbar\Entities\QuickbarLink;
 use App\Core\User\Entities\User;
 
 // TODO: develop IconPolicy.
-class QuickbarPolicy
+class QuickbarLinkPolicy
 {
     // AccessResponse::deny('message', 'routeName');
     public function viewAny(User $user): AccessResponse

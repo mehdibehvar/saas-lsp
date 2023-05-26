@@ -99,5 +99,36 @@
             $(this).parent().addClass('d-none')
             $(this).parent().parent().find('.answer.d-none').removeClass('d-none');
         });
+
+        $(document).on('change', '#max_range_ratingbar', function () {
+            let _this = $(this),
+                val = _this.val(),
+                i = val,
+                maxLabel = $('#max_label').val(),
+                minLabel = $('#min_label').val(),
+                label = '',
+                ratingbarContent = $('#max_range_ratingbar_content');
+            ratingbarContent.html('');
+
+            while (i > 0) {
+                if (i == 1) {
+                    label = minLabel;
+                } else if (i == val) {
+                    label = maxLabel;
+                }
+
+                ratingbarContent.append('<input type="radio" name="ratingbar" value="' + i + '" data-content="'+label+'">');
+                label = '';
+                --i;
+            }
+        });
+
+        $(document).on('change', '#max_label', function () {
+            $('#max_range_ratingbar_content').find('input:first-of-type').attr('data-content', $(this).val());
+        });
+
+        $(document).on('change', '#min_label', function () {
+            $('#max_range_ratingbar_content').find('input:last-of-type').attr('data-content', $(this).val());
+        });
     </script>
 @endsection

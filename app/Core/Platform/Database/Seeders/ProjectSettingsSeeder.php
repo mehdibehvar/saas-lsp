@@ -40,6 +40,22 @@ class ProjectSettingsSeeder extends Seeder
             'payload' => ['is_ltr' => 1],
             'value' => '7learn',
         ]);
+        Setting::query()->firstOrCreate(['key' => 'panel_url'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::Text,
+            'title' => 'آدرس Panel',
+            'payload' => ['is_ltr' => 1],
+            'value' => config('app.url'),
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'client_url'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::Text,
+            'title' => 'آدرس Client',
+            'payload' => ['is_ltr' => 1],
+            'value' => '',
+        ]);
         Setting::query()->firstOrCreate(['key' => '_env_uploader_base_url'], [
             'module' => 'platform',
             'hidden' => 1,

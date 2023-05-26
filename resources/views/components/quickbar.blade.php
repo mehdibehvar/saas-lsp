@@ -6,7 +6,7 @@
     @foreach($links as $link)
         <a href="{{ $link->url }}" {{ $link->is_external ? 'target="_blank"' : '' }}
             data-tooltip="{{ $link->title }}" class="item {{ $link->url == url()->current() ? 'active' : '' }}">
-            <i class="icon {{ $link->icon->class }}"></i>
+            <i class="icon {{ $link->icon_class }}"></i>
         </a>
     @endforeach
     <a href="{{ route('platform.quickbar.list') }}" data-tooltip="مدیریت لینک ها" class="item mt-auto">

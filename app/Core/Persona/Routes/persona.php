@@ -30,12 +30,12 @@ Route::prefix('core/persona')
         Route::post('{persona}/delete', [PersonaController::class, 'delete'])
             ->can('delete', 'persona')
             ->name('delete');
+
+        Route::get('quiz/{persona}', [PersonaController::class, 'showQuiz'])
+            ->can('quiz', 'persona')
+            ->name('quiz');
+
+        Route::post('quiz/{persona}', [PersonaController::class, 'storeQuiz'])
+            ->can('quiz', 'persona');
     });
 
-Route::prefix('core/persona')
-    ->name('core.persona.')
-    ->group(function () {
-    Route::get('quiz/{persona}', [PersonaController::class, 'showQuiz'])
-        ->name('quiz');
-    Route::post('quiz/{persona}', [PersonaController::class, 'storeQuiz']);
-});

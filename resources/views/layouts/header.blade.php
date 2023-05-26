@@ -7,8 +7,8 @@
     <title>@yield('title') - {{ setting('brand_name_'.config('app.locale')) }}</title>
     <meta name="description" content="{{ setting('site_description') }}">
     <link rel="stylesheet" href="<?=asset('css/style.css')?>">
-    <link rel="dns-prefetch" id="storage_url" href="{{ config('filesystems.disks.uploader.base_url') }}" />
-    <link rel="preconnect" href="{{ config('filesystems.disks.uploader.base_url') }}" />
+    <link rel="dns-prefetch" id="storage_url" href="{{ base_storage_url() }}" />
+    <link rel="preconnect" href="{{ base_storage_url() }}" />
     <x-current-theme />
 
     @yield('header')

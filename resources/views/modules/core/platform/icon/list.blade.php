@@ -37,7 +37,7 @@
         $(document).on('submit', '.search-js', function (e) {
             e.preventDefault();
         });
-        $(document).on('keyup', '.search-js input[name=s]', function (e) {
+        $(document).on('change', '.search-js input[name=s]', function (e) {
             e.preventDefault();
             let _this = $(this),
                 searchKey = _this.val();

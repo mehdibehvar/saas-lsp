@@ -15,7 +15,7 @@ class QuickbarFactory extends Factory
 
         return [
             'user_id' => 0,
-            'icon_id' => 0,
+            'icon_class' => ' ',
             'title' => $fakerFa->realText(rand(35, 50)),
             'url' => $this->faker->url,
             'order' => rand(1, 100),

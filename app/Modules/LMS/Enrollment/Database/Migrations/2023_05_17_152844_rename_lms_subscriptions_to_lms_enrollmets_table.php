@@ -24,7 +24,7 @@ return new class extends Migration {
             $table->unsignedBigInteger('entity_id');
 
             $table->unsignedBigInteger('organization_id')->nullable();
-            $table->foreign('organization_id')->on('organizations')->references('id')->cascadeOnDelete();
+            $table->foreign('organization_id')->on('org_organizations')->references('id')->cascadeOnDelete();
 
             $table->text('description')->nullable();
             $table->unsignedBigInteger('pay_amount')->nullable();
