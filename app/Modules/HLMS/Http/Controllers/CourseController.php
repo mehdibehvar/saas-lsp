@@ -4,6 +4,7 @@ namespace App\Modules\HLMS\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Quiz\Entities\Quiz;
 use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Lesson;
@@ -69,7 +70,7 @@ class CourseController
     {
         /* @var Course $course */
         $course = Course::query()
-            ->with(['modules', 'modules.lessons', 'modules.lessons.sections'])
+            ->with(['modules', 'modules.lessons'])
             ->where('slug', '=', $slug)
             ->first();
         if (!$course) {
@@ -82,10 +83,14 @@ class CourseController
         ) {
             return abort(403);
         }
+        $lesson->load(['sections', 'sections.quizzes']);
+        $currentSection = $lesson->sections->first();
+        $quiz = Quiz::query()->where('entity_type', '=', 'Section')
+            ->where('entity_id', '=', $currentSection->id)->first();
 
         return WebResponse::view(
             'modules.hlms.course.show',
-            compact('course', 'lesson')
+            compact('course', 'lesson', 'currentSection', 'quiz')
         );
     }
 }

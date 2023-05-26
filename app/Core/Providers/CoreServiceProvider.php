@@ -10,6 +10,7 @@ use App\Core\Notification\Providers\NotificationEventServiceProvider;
 use App\Core\Platform\Quickbar\View\QuickbarLinks;
 use App\Core\Platform\View\CurrentTheme;
 use App\Core\Platform\View\ThemeChanger;
+use App\Core\Quiz\View\QuizQuestions;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\Channels\DatabaseChannel;
 use Illuminate\Support\Facades\Blade;
@@ -27,6 +28,8 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->register(CorePoliciesServiceProvider::class);
         $this->app->register(NotificationEventServiceProvider::class);
         $this->app->register(CoreEventServiceProvider::class);
+        // TODO: Fix bug in module:persist-to-table
+//        $this->app->register(MorphMapServiceProvider::class);
 
         $this->app->singleton('setting', function () {
             return new SettingStore(Setting::allCached());
@@ -40,6 +43,7 @@ class CoreServiceProvider extends ServiceProvider
         Blade::component('current-theme', CurrentTheme::class);
         Blade::component('theme-changer', ThemeChanger::class);
         Blade::component('quickbar-links', QuickbarLinks::class);
+        Blade::component('quiz-questions', QuizQuestions::class);
     }
 
     private function registerConfigs(): void

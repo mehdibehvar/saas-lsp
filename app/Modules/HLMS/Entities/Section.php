@@ -26,7 +26,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property-read Lesson $lesson
  * @property-read User $creator
- * @property-read \Illuminate\Database\Eloquent\Collection $quizzes
  */
 class Section extends Model
 {
