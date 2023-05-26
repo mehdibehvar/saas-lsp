@@ -21,7 +21,7 @@ class QuickbarLinks extends Component
                     ->orWhere('user_id', '=', $userId);
             })
             ->orderBy('order')
-            ->select(['icon_id', 'title', 'url', 'order', 'is_external'])
+            ->select(['icon_class', 'title', 'url', 'order', 'is_external'])
             ->get();
 
         return WebResponse::view('Component::quickbar', compact('links'));
