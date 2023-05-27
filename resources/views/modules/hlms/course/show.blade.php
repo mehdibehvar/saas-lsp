@@ -1,14 +1,11 @@
 @extends('layouts.base')
 @section('title', 'مشاهده دوره')
-@section('breadcrumb')
-    <span class="t-title px-2">{{$lesson->name_fa}}</span>
-@endsection
 @section('content')
     <div class="dash-content p-stable">
         @relativeInclude('show-partials.accordion')
         <section class="transparent" id="lesson_sections">
-            <section class="transparent padding-e">
-                <div class="header p-0 bg-transparent padding-e">
+            <section class="transparent">
+                <div class="header p-0 bg-transparent">
                     <span class="t-title lg">{{ $lesson->name_fa }}</span>
                     <button type="button" class="btn-circle me-auto si-bookmark-plus-r"></button>
                 </div>

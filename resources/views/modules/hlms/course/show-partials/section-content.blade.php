@@ -5,10 +5,9 @@
 @endphp
 
 <section class="padding">
-    <div class="header padding-bottom">
-        <span class="t-title lg">{{ $section->name_fa }}</span>
+    <div class="header">
+        <span class="t-title lg text-secondary-50">{{ $section->name_fa }}</span>
     </div>
-
     <div class="content padding-x">
         <div class="editor-content">
             {!! $section->content !!}
@@ -27,7 +26,7 @@
 
         {{--data-tooltip for next lesson--}}
         @if(!isset($Loop) || $loop->last)
-            <div class="list-row-simple mx-0 mt-5 d-flex align-items-center end-section">
+            <div class="list-row-simple mx-0 d-flex align-items-center end-section p-3">
                 <div class="me-auto">
                     <button type="button" class="transparent float-end" data-jsc="ajax-request"
                             data-after-success="{{ $nextSection ? 'append' : 'refresh' }}" data-target="#lesson_sections" data-remove=".end-section"
@@ -39,5 +38,4 @@
             </div>
         @endif
     </div>
-
 </section>
