@@ -2,11 +2,15 @@
 
 namespace App\Core\User\Http\Controllers\API\V1;
 
+use App\Core\Comment\Entities\Comment;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Validators\API\UpdateUserValidator;
 use App\Http\Controllers\Controller;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\Support\Entities\Topic;
+use Carbon\Carbon;
 use Creativeorange\Gravatar\Facades\Gravatar;
 use Illuminate\Http\Request;
 
@@ -67,7 +71,6 @@ class UserController extends Controller
         return JsonResponse::success('', ($user?->toArray() ?? []));
     }
 
-
     public function me(Request $request)
     {
         $user = $request->user()->toArray();
@@ -94,5 +97,17 @@ class UserController extends Controller
 
 
         return JsonResponse::success('اطلاعات کابر بروزرسانی شد');
+    }
+
+    public function getStats(Request $request)
+    {
+        $stats = [
+            'courses_count' => Enrollment::where('user_id', $request->user()->id)->count(),
+            'questions_count' => Topic::where('creator_id', $request->user()->id)->count(),
+            'comments_count' => Comment::where('author_id', $request->user()->id)->count(),
+            'days_with_7learn' => Carbon::parse($request->user()->created_at)->diffInDays(Carbon::now()),
+        ];
+
+        return JsonResponse::success('', $stats);
     }
 }

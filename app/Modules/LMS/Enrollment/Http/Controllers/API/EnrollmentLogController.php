@@ -14,11 +14,11 @@ use Illuminate\Http\Request;
 
 class EnrollmentLogController extends Controller
 {
-    public function logs(Request $request)
+    public function logs(Request $request, Enrollment $enrollment)
     {
         $enrollmentLogFilter = new EnrollmentLogFilter();
         $enrollmentLogs = $enrollmentLogFilter->user($request->user()->id)
-            ->enrollment($request->get('enrollment_id'))
+            ->enrollment($enrollment->id)
             ->productItem($request->get('product_item_id'))
             ->get()->keyBy('product_item_id');
 
@@ -32,7 +32,12 @@ class EnrollmentLogController extends Controller
         }
 
         try {
-            EnrollmentLog::{$request->get('signal')}(ProductItem::find($productItemId), $enrollment, $request->user(), new Ip($request->ip()));
+            EnrollmentLog::{$request->get('signal')}(
+                ProductItem::find($productItemId),
+                $enrollment,
+                $request->user(),
+                new Ip($request->ip())
+            );
         } catch (\Exception $exception) {
             return JsonResponse::badRequest($exception->getMessage());
         }

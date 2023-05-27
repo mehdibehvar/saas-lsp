@@ -5,6 +5,7 @@ namespace App\Modules\LMS\Enrollment\Http\Controllers\API;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Http\Controllers\Controller;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
 use Illuminate\Http\Request;
 
@@ -34,5 +35,14 @@ class EnrollmentController extends Controller
             ->find($id);
 
         return JsonResponse::success('', ($enrollments?->toArray() ?? []));
+    }
+
+    public function getEnrollments(Request $request)
+    {
+        $enrollments = Enrollment::where('user_id', $request->user()->id)
+            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'))
+            ->toArray();
+
+        return JsonResponse::success('', $enrollments);
     }
 }
