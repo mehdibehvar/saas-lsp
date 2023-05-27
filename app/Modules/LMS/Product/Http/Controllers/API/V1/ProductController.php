@@ -5,10 +5,14 @@ namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
+use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\Platform\Entities\Setting;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Facades\UserService;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -113,24 +117,53 @@ class ProductController extends Controller
      */
     public function chapters(Request $request, Product $product)
     {
-        $chaptersFilter = new ChaptersFilter();
-        $chaptersQuery = $chaptersFilter->search($request->get('s'))->cloneQuery();
-        $chaptersQueryResult = $chaptersQuery
-            ->where('product_id', $product->id)
-            ->orderBy('order');
-        $headingsQueryResult = ProductItem::where('type', ProductItemType::Heading)->whereNull('root_item');
-
-        $chapters['stats'] = [
-            'chapters_count' => $chaptersQueryResult->count(),
-            'headings_count' => $headingsQueryResult->count(),
-        ];
-
-        $chapters['chapters'] = $chaptersQueryResult->get(['title', 'description', 'order'])->toArray();
-
-        $chapters['headings'] = $headingsQueryResult
-            ->get(['id', 'title', 'title as text']);
+        $productEditorController = new ProductEditorController();
+        $chapters = $productEditorController->getAllItemsAsFlat($product, [
+            ProductItemType::Chapter,
+            ProductItemType::Contest,
+            ProductItemType::Assessment
+        ]);
+        unset($chapters['stats']);
 
         return JsonResponse::success('', $chapters);
+    }
+
+    public function getChapterStats(Request $request, Product $product, ProductItem $productItem)
+    {
+        try {
+            $userId = $request->user()->id;
+            $enrollment = Enrollment::findByUserAndProduct($userId, $product->id);
+            if (is_null($enrollment)) {
+                throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
+            }
+
+            $enrollmentLogs = collect();
+
+            $chapterItems = $product
+                ->items()
+                ->where('parent_id', $productItem->id)
+                ->get()
+                ->each(function ($item) use ($userId, $enrollment, $enrollmentLogs) {
+                    $enrollmentLogs->push(
+                        EnrollmentLog::where('user_id', $userId)
+                            ->where('product_item_id', $item->id)
+                            ->where('enrollment_id', $enrollment->id)
+                            ->first()
+                    );
+                });
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        $enrollmentLogs = $enrollmentLogs->reject(function ($value) {
+            return $value === null;
+        });
+
+        $stats = [
+            'chapter_complete_percentage' => PercentageCalculation::twoNumber($enrollmentLogs->count(), $chapterItems->count())
+        ];
+
+        return JsonResponse::success('', $stats);
     }
 
     /**
