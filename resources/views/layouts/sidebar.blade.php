@@ -8,8 +8,8 @@
             class="accordion @if(
                                 !request()->has('module') && !request()->has('menu') && request()->segment(1) == ($menuTitle ?? '') ||
                                 request()->get('module') == ($menuTitle ?? '') ||
-                                request()->get('menu') == ($menuTitle ?? '')) expanded @endif
-                                @if(modules($menuTitle)->is_expanded) expanded @endif">
+                                request()->get('menu') == ($menuTitle ?? '') ||
+                                modules($menuTitle)->is_expanded) expanded @endif">
             <!-- expanded -->
             {{--            @if(isset($subMenus[0]['module']))--}}
             @if(
