@@ -138,6 +138,7 @@
     width: var(--sidebar-width);
     position: sticky;
     top: var(--navbar-height);
+      background: var(--base-bg);
     > .header{
       display: none;
       position: fixed;
