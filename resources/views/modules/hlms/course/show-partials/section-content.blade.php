@@ -29,11 +29,12 @@
 
         {{--data-tooltip for next lesson--}}
         @if(!isset($Loop) || $loop->last)
-            <div class="list-row-simple mx-0 mt-5 d-flex align-items-center">
+            <div class="list-row-simple mx-0 mt-5 d-flex align-items-center end-section">
                 <div class="me-auto">
-                    <button type="button" class="transparent float-end" data-jsc="modal#next_section" data-tooltip=""
-                            data-modal='{"action":"{{ route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id]) }}","header":"تکمیل جلسه","message":"آیا اطمینان دارید که جلسه مورد نظر را کامل کرده اید؟","btn":"تکمیل"}'>
-                        <span>ادامه</span>
+                    <button type="button" class="transparent float-end" data-jsc="ajax-request"
+                            data-after-success="{{ $nextSection ? 'append' : 'refresh' }}" data-target="#lesson_sections" data-remove=".end-section"
+                            data-ajax='{"route": "{{route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id])}}","_token":"{{ csrf_token() }}"}'>
+                        <span data-tooltip="{{ $nextSection->name_fa ?? '' }}">{{ $nextSection ? 'ادامه' : 'رفتن به درس بعدی' }}</span>
                         <i class="si-arrow-left-r"></i>
                     </button>
                 </div>
