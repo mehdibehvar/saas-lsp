@@ -28,7 +28,7 @@
         @endif
 
         {{--data-tooltip for next lesson--}}
-        @if(isset($Loop) && $loop->last)
+        @if(!isset($Loop) || $loop->last)
             <div class="list-row-simple mx-0 mt-5 d-flex align-items-center">
                 <div class="me-auto">
                     <button type="button" class="transparent float-end" data-jsc="modal#next_section" data-tooltip=""
