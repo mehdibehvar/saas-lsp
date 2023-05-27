@@ -43,6 +43,8 @@ class EnrollmentLog extends Model
             $log->ip = $ip;
             $log->save();
 
+            $enrollment->updateProgressPercent()->save();
+
             return;
         }
 
@@ -56,6 +58,8 @@ class EnrollmentLog extends Model
             'last_visited_at' => Carbon::now(),
             'visit_count' => 1,
         ]);
+
+        $enrollment->updateProgressPercent()->save();
     }
 
     public static function completed(ProductItem $productItem, Enrollment $enrollment, User $user, Ip $ip): void
@@ -70,6 +74,8 @@ class EnrollmentLog extends Model
             $log->completed_at = Carbon::now();
             $log->ip = $ip;
             $log->save();
+
+            $enrollment->updateProgressPercent()->save();
             return;
         }
 
@@ -81,6 +87,9 @@ class EnrollmentLog extends Model
             'ip' => $ip,
             'completed_at' => Carbon::now(),
         ]);
+
+
+        $enrollment->updateProgressPercent()->save();
     }
 
     public static function played(ProductItem $productItem, Enrollment $enrollment, User $user, Ip $ip): void
@@ -98,6 +107,8 @@ class EnrollmentLog extends Model
             $log->last_played_at = Carbon::now();
             $log->ip = $ip;
             $log->save();
+
+            $enrollment->updateProgressPercent()->save();
             return;
         }
 
@@ -110,5 +121,7 @@ class EnrollmentLog extends Model
             'first_played_at' => Carbon::now(),
             'last_played_at' => Carbon::now(),
         ]);
+
+        $enrollment->updateProgressPercent()->save();
     }
 }

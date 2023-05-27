@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Enrollment\Entities;
 
+use App\Core\General\Utilities\PercentageCalculation;
 use App\Modules\LMS\Enrollment\Database\Factories\EnrollmentFactory;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -272,6 +273,18 @@ class Enrollment extends Model
     public function registerLicence(string $licence): Enrollment
     {
         $this->licence = $licence;
+        return $this;
+    }
+
+    public function updateProgressPercent(): self
+    {
+        $enrollmentLogCount = EnrollmentLog::where('enrollment_id', $this->id)->count();
+        $productItemCount = $this->product->items()->whereNotIn('type', [
+            ProductItemType::Heading,
+        ])->count();
+
+        $this->attributes['progress_percent'] = PercentageCalculation::twoNumber($enrollmentLogCount, $productItemCount);
+
         return $this;
     }
 

@@ -6,7 +6,6 @@ class PercentageCalculation
 {
     public static function twoNumber($firstNum, $secondMum): int
     {
-        $step1 = ($firstNum / $secondMum) * 100;
-        return ($step1 / 1) * 100;
+        return round(($firstNum / $secondMum) * 100);
     }
 }
