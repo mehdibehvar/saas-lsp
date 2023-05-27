@@ -2,11 +2,22 @@
 
 namespace App\Core\User\Http\Controllers\API\V1;
 
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Comment\Entities\Comment;
 use App\Core\General\DTOs\APIDTO;
+use App\Core\General\Services\Authentication\Notifications\TwoFaOtpNotification;
+use App\Core\General\Services\Authentication\Strategies\Authenticator;
+use App\Core\General\Services\Authentication\Utilities\OtpGenerator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Http\Filters\UsersFilter;
+use App\Core\User\Validators\API\MobileVerificationCodeValidator;
+use App\Core\User\Validators\API\UpdateMobileNumberValidator;
 use App\Core\User\Validators\API\UpdateUserValidator;
+use App\Core\User\Validators\API\UploadResumeValidator;
 use App\Http\Controllers\Controller;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\Support\Entities\Topic;
+use Carbon\Carbon;
 use Creativeorange\Gravatar\Facades\Gravatar;
 use Illuminate\Http\Request;
 
@@ -67,11 +78,11 @@ class UserController extends Controller
         return JsonResponse::success('', ($user?->toArray() ?? []));
     }
 
-
     public function me(Request $request)
     {
         $user = $request->user()->toArray();
         $user['avatar'] = Gravatar::get($user['email']);
+        unset($user['password']);
 
         return JsonResponse::success('', $user);
     }
@@ -94,5 +105,81 @@ class UserController extends Controller
 
 
         return JsonResponse::success('اطلاعات کابر بروزرسانی شد');
+    }
+
+    public function getStats(Request $request)
+    {
+        $stats = [
+            'courses_count' => Enrollment::where('user_id', $request->user()->id)->count(),
+            'questions_count' => Topic::where('creator_id', $request->user()->id)->count(),
+            'comments_count' => Comment::where('author_id', $request->user()->id)->count(),
+            'days_with_7learn' => Carbon::parse($request->user()->created_at)->diffInDays(Carbon::now()),
+        ];
+
+        return JsonResponse::success('', $stats);
+    }
+
+    public function uploadResumeBanner(Request $request)
+    {
+        $uploadResumeValidator = UploadResumeValidator::validateOrFail($request->all());
+
+        try {
+
+            if ($uploadResumeValidator->get('attachment_id')) {
+                $attachment = Attachment::find($uploadResumeValidator->get('attachment_id'));
+                $fileData = json_decode($uploadResumeValidator->get('file'), true);
+                $attachment = Attachment::createOrUpdate($fileData, $uploadResumeValidator->get('title'), $attachment);
+            } else {
+                $fileData = json_decode($uploadResumeValidator->get('file'), true);
+                $attachment = Attachment::createOrUpdate($fileData, $uploadResumeValidator->get('title'));
+                $request->user()->attachments()->save($attachment);
+            }
+
+            $request->user()->addResumeBanner($attachment)->save();
+
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success('ذخیره شد');
+    }
+
+    public function sendOtpForMobileNumber(Request $request)
+    {
+        $updateMobileNumberValidator = UpdateMobileNumberValidator::validateOrFail($request->all());
+
+        try {
+            $authenticator = Authenticator::data($updateMobileNumberValidator->all());
+            $authenticator->setUser($request->user());
+            $authenticator->sendOtpNotification($authenticator->setOtpForUser());
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success('کد احراز هویت برای شما ارسال گردید');
+    }
+
+    public function verifyCodeForUpdatingMobileNumber(Request $request)
+    {
+        $mobileVerificationCodeValidator = MobileVerificationCodeValidator::validateOrFail($request->all());
+
+        try {
+            $authenticator = Authenticator::data($mobileVerificationCodeValidator->all());
+            $authenticator->setUser($request->user());
+
+            if (is_valid_mobile($mobileVerificationCodeValidator->get('input'))) {
+                $authenticator->verifyMobile();
+
+                $request->user()->update([
+                    'mobile' => $mobileVerificationCodeValidator->get('input'),
+                ]);
+
+                return JsonResponse::success('شماره موبایل تایید شد');
+            }
+
+            throw new \InvalidArgumentException('شماره موبایل نادرست میباشد');
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
     }
 }
