@@ -84,7 +84,7 @@ class Course extends Model
 
     public function getRouteKeyName()
     {
-        return request()->routeIs(['hlms.show', 'hlms.completedSection']) ? 'slug' : 'id';
+        return request()->routeIs(['hlms.show', 'hlms.completedSection', 'hlms.toShow']) ? 'slug' : 'id';
     }
 
     public function isUserSubscribe(int $userId)
