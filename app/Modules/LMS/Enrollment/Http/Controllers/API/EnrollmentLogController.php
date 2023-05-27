@@ -8,7 +8,9 @@ use App\Core\User\Entities\User;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentLogFilter;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Http\Request;
 
@@ -32,6 +34,11 @@ class EnrollmentLogController extends Controller
         }
 
         try {
+            if (!Enrollment::exists($request->user()->id, $enrollment->product->id, Product::class)
+                and !Enrollment::exists($request->user()->id, $productItemId, ProductItem::class)) {
+                throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
+            }
+
             EnrollmentLog::{$request->get('signal')}(
                 ProductItem::find($productItemId),
                 $enrollment,
