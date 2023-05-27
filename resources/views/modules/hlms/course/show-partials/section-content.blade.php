@@ -29,7 +29,7 @@
 
         {{--data-tooltip for next lesson--}}
         @if(!isset($Loop) || $loop->last)
-            <div class="list-row-simple mx-0 mt-5 d-flex align-items-center end-section">
+            <div class="list-row-simple mx-0 d-flex align-items-center end-section p-3">
                 <div class="me-auto">
                     <button type="button" class="transparent float-end" data-jsc="ajax-request"
                             data-after-success="{{ $nextSection ? 'append' : 'refresh' }}" data-target="#lesson_sections" data-remove=".end-section"
