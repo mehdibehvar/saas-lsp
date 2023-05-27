@@ -12260,6 +12260,7 @@ body {
   width: var(--sidebar-width);
   position: sticky;
   top: var(--navbar-height);
+  background: var(--base-bg);
 }
 .dash-sidebar > .header {
   display: none;
@@ -12717,13 +12718,14 @@ body {
 .accordion > *:not(.label):hover {
   background: white;
 }
-.accordion > *:not(.label):hover .icon,
-.accordion > *:not(.label).active .icon
-{
+.accordion > *:not(.label):hover .icon {
   color: var(--primary);
 }
 .accordion > *:not(.label).active {
   background: var(--primary-15);
+}
+.accordion > *:not(.label).active .icon {
+  color: var(--primary);
 }
 .accordion > *:not(.label).active .text {
   font-weight: 600;
@@ -12738,10 +12740,16 @@ body {
 .accordion .label .icon {
   color: var(--secondary-50);
 }
-.accordion.expanded .label, .accordion.active .label, .accordion .label:hover {
+.accordion.active .label {
   color: var(--secondary);
 }
-.accordion.expanded .label .icon, .accordion.active .label .icon, .accordion .label:hover .icon {
+.accordion.active .label .icon {
+  color: var(--primary-70);
+}
+.accordion.expanded .label, .accordion .label:hover {
+  color: var(--secondary);
+}
+.accordion.expanded .label .icon, .accordion .label:hover .icon {
   color: var(--primary-70);
 }
 .accordion.expanded > *:not(.label) {
@@ -17602,6 +17610,9 @@ tool-tip {
   gap: calc(var(--base-gutter) * 1.5);
 }
 
+.phpdebugbar {
+  display: none !important;
+}
 
 .survey-screen {
   display: -webkit-flex;
@@ -17829,7 +17840,6 @@ tool-tip {
     top: 0;
     width: 240px;
     height: 85px;
-    margin-right: -12px;
   }
   .dash-base:not(.sidebar-expanded) .dash-sidebar > .header {
     display: inline-flex;
