@@ -9,9 +9,9 @@
     <input type="hidden" name="meta_key" value="{{ $key }}">
     <div class="page-editor-card">
         <div class="header">
-            <i class="icon si-edit-r"></i>
+            <i class="page-editor-icon-edit"></i>
             <span>ویرایش آیتم</span>
-            <i class="close si-close-r"></i>
+            <i class="page-editor-icon-cross close"></i>
         </div>
         <div class="content">
             <div class="row">
@@ -19,7 +19,7 @@
             </div>
         </div>
         <div class="footer">
-            <button class="btn-primary px-5">ذخیره</button>
+            <button class="page-editor-btn px-5">ذخیره</button>
         </div>
     </div>
 </form>

@@ -1,6 +1,6 @@
 <div class="col-12">
-    <label class="btn w-100 position-relative">
-        <i class="si-paperclip-r"></i> تصویر
+    <label class="page-editor-btn light w-100 position-relative">
+        <i class="page-editor-icon-paperclip"></i> تصویر
         <input type="file" name="image" class="d-none">
     </label>
     @if(($src = isset($metadata->meta_value->image) ? \Illuminate\Support\Facades\Storage::url($metadata->meta_value->image) : ($image_src ?? null)))

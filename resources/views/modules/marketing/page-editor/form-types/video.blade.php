@@ -1,6 +1,6 @@
 <div class="col-12">
-    <label class="btn w-100 position-relative">
-        <i class="si-paperclip-r"></i> ویدئو
+    <label class="page-editor-btn light w-100 position-relative">
+        <i class="page-editor-icon-paperclip"></i> ویدئو
         <input type="file" name="video" class="d-none">
     </label>
     @if(($src = isset($metadata->meta_value->video) ? \Illuminate\Support\Facades\Storage::url($metadata->meta_value->video) : ($video_src ?? null)))

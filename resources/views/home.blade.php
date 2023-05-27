@@ -29,7 +29,7 @@ $inEditMode = request('mode') == 'edit';
 <body>
 @if(! $inEditMode)
     <a href="{{ route(Route::current()->getName(), ['mode' => 'edit']) }}"
-       class="btn-primary sm si-edit-r fs-20 font-weight-bold icon btn-edit-mode"></a>
+       class="page-editor-btn-icon page-editor-btn-edit-mode"></a>
 @endif
 <section class="pt-5" id="portfolios">
     <div class="container">
