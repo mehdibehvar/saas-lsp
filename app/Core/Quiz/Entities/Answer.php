@@ -6,6 +6,7 @@ use App\Core\Quiz\Database\Factories\AnswerFactory;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -21,6 +22,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property Carbon $created_at
  * @property Carbon $updated_at
+ *
+ * @property Question $question
  */
 class Answer extends Model
 {
@@ -38,5 +41,10 @@ class Answer extends Model
     protected static function newFactory()
     {
         return AnswerFactory::new();
+    }
+
+    public function question(): BelongsTo
+    {
+        return $this->belongsTo(Question::class, 'question_id');
     }
 }

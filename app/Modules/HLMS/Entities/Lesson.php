@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 /**
  * @property-read integer $id
@@ -53,6 +54,11 @@ class Lesson extends Model
             ->select('order')->first();
 
         return ($lastItem->order ?? 0) + 1;
+    }
+
+    public function hrefId()
+    {
+        return Str::lower(Str::replace(' ', '_', $this->name_en));
     }
 
     public function module(): BelongsTo

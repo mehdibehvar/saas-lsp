@@ -155,13 +155,6 @@
     </div>
     <div class="col">
         <div class="input-group ltr">
-            <label class="w-50 fs-15">sidebar background</label>
-            @relativeInclude('select-color', ['name' => 'sidebar_bg', 'value' => $theme->variables->sidebar_bg ?? '--primary-7'])
-            <label style="background: var(--sidebar-bg);flex-grow: 1;"></label>
-        </div>
-    </div>
-    <div class="col">
-        <div class="input-group ltr">
             <label class="w-50 fs-15">sidebar accordion label color</label>
             @relativeInclude('select-color', ['name' => 'sidebar_accordion_label_color', 'value' => $theme->variables->sidebar_accordion_label_color ??
             '--secondary-50'])

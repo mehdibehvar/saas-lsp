@@ -837,6 +837,9 @@ const Utils = {
                 case 'replace':
                     Utils.closeAllModals();
                     $(formTag.data('target')).css('opacity', 1).html(response.data.html);
+                case 'append':
+                    Utils.closeAllModals();
+                    $(formTag.data('target')).css('opacity', 1).append(response.data.html);
             }
             if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
                 console.log(response)

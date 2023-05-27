@@ -47,6 +47,20 @@ class UserSection extends Model
         return UserSectionFactory::new();
     }
 
+    public static function userVisited(Course $course, Section $section, Subscription $subscription, $userIp)
+    {
+        UserSection::query()
+            ->firstOrCreate([
+                'user_id' => $subscription->user_id,
+                'subscription_id' => $subscription->id,
+                'section_id' => $section->id,
+                'course_id' => $course->id,
+            ], [
+                'ip' => $userIp,
+                'visited_at' => now(),
+            ]);
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');

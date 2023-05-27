@@ -29,7 +29,14 @@ class SectionQuestionSeeder extends Seeder
             'quiz_id' => $quiz->id,
             'type' => QuestionType::MultiChoice->value,
             'question' => '<p>آیا از مطالعه تاریخچه استراتژی لذت بردی؟</p>',
-            'payload' => '{"options": {"1": {"text": "صد در صد","is_correct": "1"},"2": {"text": "هنوز تصمیم نگرفتم","is_correct": "0"},"3": {"text": "متوجه نشدم","is_correct": "0"},"4": {"text": "نخواندم هنوز","is_correct": "0"}}}',
+            'payload' => [
+                'options' => [
+                    ['text' => 'صد در صد', 'is_correct' => 1],
+                    ['text' => 'هنوز تصمیم نگرفتم', 'is_correct' => 0],
+                    ['text' => 'متوجه نشدم', 'is_correct' => 0],
+                    ['text' => 'نخواندم هنوز', 'is_correct' => 0],
+                ]
+            ],
             'max_point' => 3,
         ]);
 
@@ -37,7 +44,7 @@ class SectionQuestionSeeder extends Seeder
             'quiz_id' => $quiz->id,
             'type' => QuestionType::Descriptive->value,
             'question' => '<p>بصورت خلاصه توضیح برداشت خود را از مقاله شرح دهید:</p>',
-            'payload' => '{"max_words": "2500","min_words": "150"}',
+            'payload' => ['max_words' => 2500, 'min_words' => 150],
             'max_point' => 2,
         ]);
 

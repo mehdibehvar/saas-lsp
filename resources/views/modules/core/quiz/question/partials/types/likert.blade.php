@@ -28,16 +28,15 @@
 
         <div class="col-12 pt-4">
             <div class="ratingbar" id="max_range_ratingbar_content">
-                <input type="radio" name="ratingbar" value="10" data-content="{{ $question->payload['right_tag'] ?? 'بیشترین' }}">
-                <input type="radio" name="ratingbar" value="9">
-                <input type="radio" name="ratingbar" value="8">
-                <input type="radio" name="ratingbar" value="7">
-                <input type="radio" name="ratingbar" value="6">
-                <input type="radio" name="ratingbar" value="5">
-                <input type="radio" name="ratingbar" value="4">
-                <input type="radio" name="ratingbar" value="3">
-                <input type="radio" name="ratingbar" value="2">
-                <input type="radio" name="ratingbar" value="1" data-content="{{ $question->payload['left_tag'] ?? 'کمترین' }}">
+                <div class="ratingbar" id="max_range_ratingbar_content">
+                    @php($maxRang = $question->payload['max_range'] ?? 10)
+                    @php($i = $maxRang)
+                    @while($i >= 1)
+                        <input type="radio" name="ratingbar" value="{{ $i }}" {{ $i == $maxRang ? 'data-content='.($question->payload['right_tag'] ?? 'بیشترین') : '' }}
+                            {{ $i == 1 ? 'data-content='.($question->payload['left_tag'] ?? 'کمترین') : '' }}>
+                        @php(--$i)
+                    @endwhile
+                </div>
             </div>
         </div>
     </div>
