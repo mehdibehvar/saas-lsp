@@ -9,6 +9,8 @@
         <div class="list-col md fs-14 {{ $course->status->toClass() }}">{{ $course->status->toPersian() }}</div>
         <div class="list-col fs-13 md">{{ $course->price ? number_format($course->price) : '' }} تومان</div>
         <div class="d-flex align-items-center">
+            <a href="{{ route('hlms.show', ['course' => $course->slug]) }}"
+               class="row-icon btn-circle sm si-eye" target="_blank" data-tooltip="نمایش دوره"></a>
             <span data-jsc="footer.edit-form" data-tooltip="ویرایش" class="row-icon btn-circle sm si-edit-3"></span>
             <a href="{{ route('hlms.course.screen', $course->id) }}" class="row-icon btn-circle sm si-playlist-plus-r"></a>
             <span class="row-icon btn-circle sm si-info" data-tooltip="توضیحات" data-jsc="footer.info"></span>
