@@ -109,6 +109,9 @@ Route::prefix('hlms/subscription')
             ->name('delete');
     });
 
+Route::get('hlms/{course}', [ShowCourseController::class, 'toShow'])
+    ->name('hlms.toShow');
+
 Route::get('hlms/{course}/{lesson}', [ShowCourseController::class, 'show'])
     ->can('show', 'course')
     ->name('hlms.show');

@@ -53,6 +53,8 @@ class UserSection extends Model
             ->updateOrCreate([
                 'user_id' => $subscription->user_id,
                 'subscription_id' => $subscription->id,
+                'lesson_id' => $section->lesson->id,
+                'module_id' => $section->lesson->module->id,
                 'section_id' => $section->id,
                 'course_id' => $course->id,
             ], [
@@ -67,6 +69,8 @@ class UserSection extends Model
             ->updateOrCreate([
                 'user_id' => $subscription->user_id,
                 'subscription_id' => $subscription->id,
+                'lesson_id' => $section->lesson->id,
+                'module_id' => $section->lesson->module->id,
                 'section_id' => $section->id,
                 'course_id' => $course->id,
             ], [
