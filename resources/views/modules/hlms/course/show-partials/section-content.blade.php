@@ -7,8 +7,8 @@
 
 
 <section class="padding">
-    <div class="header padding-bottom">
-        <span class="t-title lg">{{ $section->name_fa }}</span>
+    <div class="header">
+        <span class="t-title lg text-secondary-50">{{ $section->name_fa }}</span>
     </div>
 
     <div class="content padding-x">
