@@ -4,7 +4,7 @@ jQuery(document).ready(function () {
             data = _elm.data('e'),
             type = data.split(':')[0],
             key = data.split(':')[1],
-            html = '<div class="data-e btn si-edit-r" data-meta_type="' + type + '" data-key="' + key + '"></div>';
+            html = '<div class="data-e page-editor-btn" data-meta_type="' + type + '" data-key="' + key + '"></div>';
 
         if (type == 'image' || type == 'video') {
             _elm.after(html);
