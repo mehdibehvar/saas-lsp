@@ -94,7 +94,6 @@
             --stickybar-item-color: var({{ $theme->variables->stickybar_item_color ?? '--base-color' }});
             --stickybar-item-color-hover: var({{ $theme->variables->stickybar_item_color_hover ?? '--base-color' }});
             --stickybar-item-bg-hover: var({{ $theme->variables->stickybar_item_bg_hover ?? '--primary-30' }});
-            --sidebar-bg: var({{ $theme->variables->sidebar_bg ?? '--primary-7' }});
             --sidebar-accordion-label-color: var({{ $theme->variables->sidebar_accordion_label_color ?? '--secondary-50' }});
             --sidebar-accordion-label-color-hover: var({{ $theme->variables->sidebar_accordion_label_color_hover ?? '--secondary' }});
             --sidebar-accordion-links-color: var({{ $theme->variables->sidebar_accordion_links_color ?? '--secondary' }});

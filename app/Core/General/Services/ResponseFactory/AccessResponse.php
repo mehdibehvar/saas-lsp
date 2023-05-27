@@ -21,8 +21,6 @@ class AccessResponse extends BaseResponse
 
     public static function deny($message = null, $routeName = null, $code = null): static
     {
-        $routeName = $routeName ?: 'dashboard';
-
         return new static(false, $message, $code, $routeName);
     }
 

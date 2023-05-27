@@ -7,7 +7,7 @@ use App\Core\Platform\Icon\Entities\Icon;
 use App\Core\Platform\Quickbar\Entities\QuickbarLink;
 use Illuminate\Database\Eloquent\Builder;
 
-class QuickbarFilter extends EntityFilter
+class QuickbarLinkFilter extends EntityFilter
 {
     public function __construct()
     {

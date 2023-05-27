@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * @property integer $id
  * @property integer $user_id
- * @property integer $icon_id
+ * @property integer $icon_class
  * @property string $title
  * @property string $url
  * @property integer $order
@@ -45,6 +45,6 @@ class QuickbarLink extends Model
 
     public function icon(): BelongsTo
     {
-        return $this->belongsTo(Icon::class, 'icon_id');
+        return $this->belongsTo(Icon::class, 'icon_class');
     }
 }

@@ -40,9 +40,9 @@ class CourseController
     {
         $validator = CourseValidator::validateOrFail($request->all());
         $data = $validator->only([
-                                     'slug', 'name_en', 'name_fa',
-                                     'description', 'teachers', 'price', 'status',
-                                 ]);
+            'slug', 'name_en', 'name_fa',
+            'description', 'teachers', 'price', 'status',
+        ]);
 
         $course->created_by = UserService::userId();
         $course->slug = $data['slug'];

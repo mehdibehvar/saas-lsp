@@ -4,7 +4,7 @@
             <div class="dd-handle scrollable">
                 <div class="list-col lg d-flex">
                     <div class="title fw-700">
-                        <span class="ms-2 fs-22 {{ $quickbarLink->icon->class }}"></span>
+                        <span class="ms-2 fs-22 {{ $quickbarLink->icon_class }}"></span>
                         <span>
                             <div class="md">{{ $quickbarLink->title }}</div>
                         </span>

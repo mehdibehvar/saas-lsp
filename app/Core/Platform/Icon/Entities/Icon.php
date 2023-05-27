@@ -21,4 +21,19 @@ class Icon extends Model
     protected $guarded = ['id'];
 
     protected $casts = ['keywords' => 'array'];
+
+    public static function getForSelect()
+    {
+        $selectOptions = [];
+        foreach (Icon::query()->pluck('class')->toArray() as $class) {
+            $selectOptions[] = [
+                'id' => $class,
+                'title' => $class,
+                'selection' => '<div class="select2-custom-option"><i class="icon '.$class.'"></i> '.$class.'</div>',
+                'result' => '<div class="select2-custom-option"><i class="icon '.$class.'"></i> '.$class.'</div>',
+            ];
+        }
+
+        return $selectOptions;
+    }
 }

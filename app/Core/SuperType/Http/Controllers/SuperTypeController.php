@@ -2,6 +2,7 @@
 
 namespace App\Core\SuperType\Http\Controllers;
 
+use App\Core\Platform\Icon\Entities\Icon;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\SuperType\Http\Filters\SuperTypeFilter;
 use App\Core\SuperType\Validator\SuperTypeValidator;
@@ -25,12 +26,19 @@ class SuperTypeController
 
     public function add()
     {
-        return WebResponse::view('modules.core.super-type.form');
+        $icons = Icon::getForSelect();
+
+        return WebResponse::view('modules.core.super-type.form', compact('icons'));
     }
 
     public function edit(SuperType $superType)
     {
-        return WebResponse::view('modules.core.super-type.form', compact('superType'));
+        $icons = Icon::getForSelect();
+
+        return WebResponse::view(
+            'modules.core.super-type.form',
+            compact('superType', 'icons')
+        );
     }
 
     public function createOrUpdate(Request $request, SuperType $superType)

@@ -31,6 +31,11 @@ enum PlatformType: string
         return $this == self::Entity;
     }
 
+    public function isModule()
+    {
+        return $this == self::Module;
+    }
+
     public static function list(): array
     {
         $list = [];
