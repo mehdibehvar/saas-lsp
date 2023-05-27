@@ -77,6 +77,11 @@ class Course extends Model
             ->orderBy('order');
     }
 
+    public function lessons(): HasMany
+    {
+        return $this->hasMany(Lesson::class, 'course_id');
+    }
+
     public function getRouteKeyName()
     {
         return request()->routeIs(['hlms.show', 'hlms.completedSection']) ? 'slug' : 'id';

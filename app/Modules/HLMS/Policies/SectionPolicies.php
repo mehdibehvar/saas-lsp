@@ -49,6 +49,6 @@ class SectionPolicies
             return AccessResponse::allow();
         }
 
-        return AccessResponse::deny('شما باید به سوالات این سکشن پاسخ دهید.');
+        return AccessResponse::deny('باید به تمام سوالات این بخش پاسخ دهید!');
     }
 }
