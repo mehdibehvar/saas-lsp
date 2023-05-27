@@ -1,10 +1,10 @@
-<section class="md transparent pt-3">
+<section class="md transparent pt-3 section-sidebar">
     <section class="mt-5">
         <div class="header flex-column">
             <div class="title w-100 text-secondary-50 padding-x padding-top">
                 <span>لیست جلسات</span>
                 <i class="si-column-spacing-r me-auto fw-500 fs-24 text-secondary-85" style="cursor: pointer"
-                   onclick="toggleClass(this, 'closestsection', 'sm')"></i>
+                   onclick="toggleClass(this, '.section-sidebar', 'sm')"></i>
             </div>
         </div>
         <div class="content padding-x">
@@ -17,10 +17,18 @@
                         </div>
                         @foreach($moduleItem->lessons as $lessonItem)
                             <a href="{{ route('hlms.show', ['course' => $course->slug, 'lesson' => $lessonItem->id]) }}"
-                               class="px-4 {{ $lessonItem->id == $lesson->id ? 'active' : '' }}">
+                               class="px-4 {{ $lessonItem->id == $lesson->id ? 'active custom-info' : '' }}">
                                 <i class="icon si-chart-bar{{ $lessonItem->id == $lesson->id ? '' : '-r' }}"></i>
                                 <span class="text">{{ $lessonItem->name_fa }}</span>
-                                <small class="info">ss</small>
+                                @if($lessonItem->id == $lesson->id)
+                                    <small class="info">
+                                        <i class="si-check-circle"></i>
+                                        <i class="si-check-circle"></i>
+                                        <i class="si-check-circle-r"></i>
+                                        <i class="si-check-circle-r"></i>
+                                        <i class="si-check-circle-r"></i>
+                                    </small>
+                                    @endif
                             </a>
                         @endforeach
                     </div>

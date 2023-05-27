@@ -12759,6 +12759,19 @@ body {
 .accordion.expanded > *:last-child {
   margin-bottom: 24px;
 }
+.accordion.expanded > *.custom-info {
+  flex-wrap: wrap;
+  height: inherit !important;
+  padding: 16px 0;
+}
+.accordion.expanded > *.custom-info .info {
+  width: 100%;
+  display: -webkit-flex;
+  display: flex;
+}
+.accordion.expanded > *.custom-info .info i {
+  font-size: 20px;
+}
 
 .alert {
   position: relative;

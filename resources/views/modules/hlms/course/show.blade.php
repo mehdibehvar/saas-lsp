@@ -3,7 +3,7 @@
 @section('content')
     <div class="dash-content p-stable">
         @relativeInclude('show-partials.accordion')
-        <section class="transparent">
+        <section class="transparent" id="lesson_sections">
             <section class="transparent">
                 <div class="header p-0 bg-transparent">
                     <span class="t-title lg">{{ $lesson->name_fa }}</span>
