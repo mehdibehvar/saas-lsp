@@ -3,11 +3,16 @@
         <div class="header flex-column">
             <div class="title w-100 text-secondary-50 padding-x padding-top">
                 <span>لیست جلسات</span>
-                <i class="si-column-spacing-r me-auto fw-500 fs-24 text-secondary-85" style="cursor: pointer"
+                <i class="btn btn-circle sm icon si-arrow-swap-r me-auto fw-500 fs-24 text-secondary-85" style="cursor: pointer"
                    onclick="toggleClass(this, '.section-sidebar', 'sm')"></i>
             </div>
         </div>
         <div class="content padding-x">
+            <div class="padding-x padding-bottom">
+                <div class="progress">
+                    <span style="width: 57%">۵۷٪</span>
+                </div>
+            </div>
             <div class="accordions w-100">
                 @foreach($course->modules as $moduleItem)
                     <div class="accordion {{ $moduleItem->id == $lesson->module_id ? 'expanded' : '' }}">
