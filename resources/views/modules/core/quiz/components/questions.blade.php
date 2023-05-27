@@ -1,10 +1,10 @@
-<form action="{{ route('core.quiz.answersheet.store', ['quiz' => $quiz->id]) }}"
+<form action="{{ route('core.quiz.answersheet.store', ['quiz' => $quiz->id]) }}" class="row g-4 mt-0"
       method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
 
     @foreach($questions as $question)
         <div class="col-12 mb-2">
-            <div class="d-flex mb-2">
+            <div class="d-flex mb-4 fw-700">
                 <span class="ms-2">{{ $loop->iteration }}- </span>
                 <div>{!! $question->question !!}</div>
             </div>
