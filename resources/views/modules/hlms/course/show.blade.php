@@ -8,29 +8,11 @@
                 <span class="t-title lg">{{ $lesson->name_fa }}</span>
                 <button type="button" class="btn-circle me-auto si-bookmark-plus-r"></button>
             </div>
+
             <div class="content padding-x">
-                {!! $currentSection->content !!}
-
-                @if($quiz)
-                    <div class="list-row-simple mx-0 mt-4 mb-5 bg-primary-7">
-                        <div class="row">
-                            <div class="col-12">
-                                <div class="t-title md"><i class="si-question"></i><span> سوالات زیر را پاسخ دهید</span></div>
-                            </div>
-                            <x-quiz-questions :quiz="$quiz"></x-quiz-questions>
-                        </div>
-                    </div>
-                @endif
-
-                <div class="list-row-simple mx-0 mt-5 d-flex align-items-center">
-                    <div class="me-auto">
-                        <button type="button" class="transparent float-end" data-jsc="modal#action-modal"
-                                data-modal='{"action":"{{ route('hlms.completedSection', ['course' => $course->slug, 'section' => $currentSection->id]) }}","header":"تکمیل جلسه","message":"آیا اطمینان دارید که جلسه مورد نظر را کامل کرده اید؟","btn":"تکمیل"}'>
-                            <span>رفتن به جلسه بعدی</span>
-                            <i class="si-arrow-left-r"></i>
-                        </button>
-                    </div>
-                </div>
+                @foreach($sections as $section)
+                    @relativeInclude('show-partials.section-content')
+                @endforeach
             </div>
 
         </section>
@@ -41,5 +23,22 @@
 @endsection
 
 @section('modals')
-    @include('Component::action-modal')
+    <form method="POST" action="" class="modal sm" id="next_section"
+          data-jsc="ajax-form" data-after-success="append" style="display: none;">
+        @csrf
+        <input type="hidden" name="backurl" value="">
+
+        <div class="card mb-0">
+            <div class="header">
+                <div class="content-header">حذف آیتم</div>
+                <i class="close si-cross-r"></i>
+            </div>
+            <div>
+                <p class="content">آیا اطمینان دارید؟</p>
+            </div>
+            <div class="footer ms-auto">
+                <button class="btn btn-outline-danger">حذف</button>
+            </div>
+        </div>
+    </form>
 @endsection
