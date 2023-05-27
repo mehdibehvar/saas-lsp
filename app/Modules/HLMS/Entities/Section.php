@@ -8,6 +8,7 @@ use App\Modules\HLMS\Database\Factories\SectionFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -26,7 +27,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property-read Lesson $lesson
  * @property-read User $creator
- * @property-read \Illuminate\Database\Eloquent\Collection $quizzes
  */
 class Section extends Model
 {
@@ -65,5 +65,10 @@ class Section extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function userSections(): HasMany
+    {
+        return $this->hasMany(UserSection::class, 'section_id');
     }
 }

@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Facade;
 /**
  * Class UserService.
  * @method static getNamespace(?string $key, string $type = 'name_en')
+ * @method static enforceMorphMap()
  * @method static exists(?string $key, string $type = 'name_en')
  * @method static toPersian(?string $key, string $type = 'name_en')
  * @method static getNameEn(?string $key, string $type = 'namespace')

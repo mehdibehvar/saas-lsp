@@ -1,0 +1,21 @@
+<form action="{{ route('core.quiz.answersheet.store', ['quiz' => $quiz->id]) }}"
+      method="post" data-jsc="ajax-form" data-after-success="refresh">
+    @csrf
+
+    @foreach($questions as $question)
+        <div class="col-12 mb-2">
+            <div class="d-flex mb-2">
+                <span class="ms-2">{{ $loop->iteration }}- </span>
+                <div>{!! $question->question !!}</div>
+            </div>
+            <div class="">
+                @php($answer = $question->answers->first())
+                @relativeInclude('types.'.$question->type->value)
+            </div>
+        </div>
+    @endforeach
+
+    <div class="col-12">
+        <button class="btn-primary sm float-start">ارسال پاسخ</button>
+    </div>
+</form>

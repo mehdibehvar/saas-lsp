@@ -43,6 +43,42 @@
             return name.replace('payload[options][', '').replace(']', '').replace('[text]', '');
         }
 
+        function likertUpdate(_this) {
+            let val = _this.val(),
+                i = val,
+                maxLabel = $('#max_label').val(),
+                minLabel = $('#min_label').val(),
+                label = '',
+                ratingbarContent = $('#max_range_ratingbar_content');
+            ratingbarContent.html('');
+
+            while (i > 0) {
+                if (i == 1) {
+                    label = minLabel;
+                } else if (i == val) {
+                    label = maxLabel;
+                }
+
+                ratingbarContent.append('<input type="radio" name="ratingbar" value="' + i + '" data-content="' + label + '">');
+                label = '';
+                --i;
+            }
+        }
+
+        function updateMaxLabel(_this) {
+            $('#max_range_ratingbar_content').find('input:first-of-type').attr('data-content', _this.val());
+        }
+
+        function updateMinLabel(_this) {
+            $('#max_range_ratingbar_content').find('input:last-of-type').attr('data-content', _this.val());
+        }
+
+        $(document).ready(function () {
+            likertUpdate($('#max_range_ratingbar'));
+            updateMaxLabel($('#max_label'));
+            updateMinLabel($('#min_label'));
+        });
+
         $(document).on('click', '.add-option', function (e) {
             e.preventDefault();
 
@@ -101,34 +137,15 @@
         });
 
         $(document).on('change', '#max_range_ratingbar', function () {
-            let _this = $(this),
-                val = _this.val(),
-                i = val,
-                maxLabel = $('#max_label').val(),
-                minLabel = $('#min_label').val(),
-                label = '',
-                ratingbarContent = $('#max_range_ratingbar_content');
-            ratingbarContent.html('');
-
-            while (i > 0) {
-                if (i == 1) {
-                    label = minLabel;
-                } else if (i == val) {
-                    label = maxLabel;
-                }
-
-                ratingbarContent.append('<input type="radio" name="ratingbar" value="' + i + '" data-content="'+label+'">');
-                label = '';
-                --i;
-            }
+            likertUpdate($(this));
         });
 
         $(document).on('change', '#max_label', function () {
-            $('#max_range_ratingbar_content').find('input:first-of-type').attr('data-content', $(this).val());
+            updateMaxLabel($(this));
         });
 
         $(document).on('change', '#min_label', function () {
-            $('#max_range_ratingbar_content').find('input:last-of-type').attr('data-content', $(this).val());
+            updateMinLabel($(this));
         });
     </script>
 @endsection

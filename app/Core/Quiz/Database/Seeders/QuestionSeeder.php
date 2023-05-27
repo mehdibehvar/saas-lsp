@@ -11,7 +11,7 @@ class QuestionSeeder extends Seeder
 {
     public function run()
     {
-        $quizzes = Quiz::query()->pluck('is_wrapper', 'id');
+        $quizzes = Quiz::query()->where('entity_type', '!=', 'Section')->pluck('is_wrapper', 'id');
         $quizzes->each(function ($isWrapper, $quizId) {
             $data['quiz_id'] = $quizId;
             if ($isWrapper) {
