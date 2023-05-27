@@ -8,7 +8,6 @@
     <div class="header">
         <span class="t-title lg text-secondary-50">{{ $section->name_fa }}</span>
     </div>
-
     <div class="content padding-x">
         <div class="editor-content">
             {!! $section->content !!}
@@ -39,5 +38,4 @@
             </div>
         @endif
     </div>
-
 </section>
