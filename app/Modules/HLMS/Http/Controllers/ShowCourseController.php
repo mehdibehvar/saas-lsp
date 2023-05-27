@@ -15,6 +15,13 @@ use Illuminate\Http\Request;
 
 class ShowCourseController
 {
+    public function toShow(Course $course)
+    {
+        UserSection::query()
+            ->where('user_id', '=', UserService::userId())
+            ->where('course_id', '=', $course->id);
+    }
+
     public function show(Course $course, Lesson $lesson, Request $request)
     {
         /* @var Subscription $subscription*/

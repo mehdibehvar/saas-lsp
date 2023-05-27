@@ -4,8 +4,6 @@
     ->where('entity_id', '=', $section->id)->first();
 @endphp
 
-
-
 <section class="padding">
     <div class="header">
         <span class="t-title lg text-secondary-50">{{ $section->name_fa }}</span>
