@@ -5351,7 +5351,6 @@ disabled,
   --stickybar-item-bg-hover: var(--primary-30);
   --sidebar-width: 240px;
   --sidebar-minimize-width: calc( 40px + 22px + calc(var(--base-gutter) / 2));
-  --sidebar-bg: var(--primary-7);
   --sidebar-accordion-label-color: var(--secondary-50);
   --sidebar-accordion-label-color-hover: var(--secondary);
   --sidebar-accordion-links-color: var(--secondary);
@@ -12261,7 +12260,6 @@ body {
   width: var(--sidebar-width);
   position: sticky;
   top: var(--navbar-height);
-  background: var(--sidebar-bg);
 }
 .dash-sidebar > .header {
   display: none;
