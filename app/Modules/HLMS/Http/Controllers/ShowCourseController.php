@@ -4,6 +4,7 @@ namespace App\Modules\HLMS\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Quiz\Entities\Answer;
 use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Lesson;
@@ -15,6 +16,22 @@ use Illuminate\Http\Request;
 
 class ShowCourseController
 {
+    public function toShow(Course $course)
+    {
+        $last = UserSection::query()
+            ->where('user_id', '=', UserService::userId())
+            ->where('course_id', '=', $course->id)
+            ->orderByDesc('id')
+            ->first();
+        if (!$last || !$last->answer_id) {
+            $lesson = $course->lessons()->first();
+        }else {
+            $lesson = Answer::query()->find($last->answer_id);
+        }
+
+        return WebResponse::redirect(route('hlms.show', ['course' => $course->id, 'lesson' => $lesson->id]));
+    }
+
     public function show(Course $course, Lesson $lesson, Request $request)
     {
         /* @var Subscription $subscription*/
