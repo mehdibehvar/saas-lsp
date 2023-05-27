@@ -2,11 +2,13 @@
 
 namespace App\Core\User\Http\Controllers\API\V1;
 
+use App\Core\Attachment\Entities\Attachment;
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Validators\API\UpdateUserValidator;
+use App\Core\User\Validators\API\UploadResumeValidator;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\Support\Entities\Topic;
@@ -75,6 +77,7 @@ class UserController extends Controller
     {
         $user = $request->user()->toArray();
         $user['avatar'] = Gravatar::get($user['email']);
+        unset($user['password']);
 
         return JsonResponse::success('', $user);
     }
@@ -109,5 +112,30 @@ class UserController extends Controller
         ];
 
         return JsonResponse::success('', $stats);
+    }
+
+    public function uploadResumeBanner(Request $request)
+    {
+        $uploadResumeValidator = UploadResumeValidator::validateOrFail($request->all());
+
+        try {
+
+            if ($uploadResumeValidator->get('attachment_id')) {
+                $attachment = Attachment::find($uploadResumeValidator->get('attachment_id'));
+                $fileData = json_decode($uploadResumeValidator->get('file'), true);
+                $attachment = Attachment::createOrUpdate($fileData, $uploadResumeValidator->get('title'), $attachment);
+            } else {
+                $fileData = json_decode($uploadResumeValidator->get('file'), true);
+                $attachment = Attachment::createOrUpdate($fileData, $uploadResumeValidator->get('title'));
+                $request->user()->attachments()->save($attachment);
+            }
+
+            $request->user()->addResumeBanner($attachment)->save();
+
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success('ذخیره شد');
     }
 }

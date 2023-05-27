@@ -12,6 +12,7 @@ Route::prefix('user')->middleware('auth:sanctum')->group(function () {
     Route::put('', [ApiUserController::class, 'update']);
     Route::get('enrollments', [EnrollmentController::class, 'getEnrollments']);
     Route::get('stats', [ApiUserController::class, 'getStats']);
+    Route::put('resume-banner', [ApiUserController::class, 'uploadResumeBanner']);
 });
 
 Route::prefix('users')->group(function () {
