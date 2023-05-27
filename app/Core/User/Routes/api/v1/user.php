@@ -5,6 +5,7 @@ use App\Core\User\Http\Controllers\API\V1\UserController as ApiUserController;
 use App\Core\User\Http\Controllers\API\V1\UsersController;
 use App\Core\User\Http\Controllers\AuthenticationController;
 use App\Modules\LMS\Enrollment\Http\Controllers\API\EnrollmentController;
+use App\Core\User\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('user')->middleware('auth:sanctum')->group(function () {
@@ -13,6 +14,7 @@ Route::prefix('user')->middleware('auth:sanctum')->group(function () {
     Route::get('enrollments', [EnrollmentController::class, 'getEnrollments']);
     Route::get('stats', [ApiUserController::class, 'getStats']);
     Route::put('resume-banner', [ApiUserController::class, 'uploadResumeBanner']);
+    Route::put('update-password', [UserController::class, 'updatePassword'])->name('update-password');
 });
 
 Route::prefix('users')->group(function () {
