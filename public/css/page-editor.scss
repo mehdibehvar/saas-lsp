@@ -1,0 +1,173 @@
+$prefix: 'page-editor-';
+//components
+.#{$prefix}card, .#{$prefix}card > * {
+    display: -webkit-flex;
+    display: flex;
+    flex-direction: column;
+}
+.#{$prefix}card {
+    background: white;
+    border-radius: 4px;
+    width: 100%;
+    padding: 0 0 calc(var(--base-gutter) * 1.5);
+    gap: calc(var(--base-gutter) * 1.5);
+
+    > * {
+        width: 100%;
+        padding: 0 calc(var(--base-gutter) * 1.5);
+        font-size: 16px;
+        line-height: 35px;
+        font-weight: 420;
+        gap: calc(var(--base-gutter) * .75);
+    }
+
+    > .header {
+        padding-top: calc(var(--base-gutter) * .75);
+        padding-bottom: calc(var(--base-gutter) * .75);
+        background: var(--secondary-3);
+        border-radius: 4px 4px 0 0;
+
+        .close {
+            margin: 0 auto 0 -8px;
+            font-size: 16px;
+            color: var(--secondary-40);
+            padding: 8px;
+            cursor: pointer;
+
+            &:hover {
+                color: var(--secondary);
+            }
+        }
+    }
+
+    > .header, > .footer {
+        font-size: 17px;
+        font-weight: 700;
+        align-items: center;
+        flex-direction: row;
+
+        .icon {
+            font-size: 24px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            font-weight: 420;
+        }
+    }
+
+    > .footer {
+        margin-top: calc(var(--base-gutter) * .75);
+    }
+}
+.#{$prefix}modal{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2025;
+    display: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-justify-content: center;
+    justify-content: center;
+    -webkit-align-items: center;
+    align-items: center;
+    background: rgba(0,0,0,.85);
+    padding: 32px 0;
+    > *{
+        width: 800px;
+        max-width: 90%;
+        overflow-x: hidden;
+        overflow-y: auto;
+        max-height: 100%;
+    }
+    &.show{
+        display: -webkit-flex;
+        display: flex;
+    }
+    &.sm > *{
+        width: 500px;
+        max-width: 90%;
+    }
+    &.lg > *{
+        width: 1200px;
+        max-width: 90%;
+    }
+    &.full{
+        align-items: start;
+        padding: calc(var(--base-gutter) * 2) 0;
+        > *{
+            width: calc(100% - (var(--base-gutter) * 4));
+            max-width: calc(100% - (var(--base-gutter) * 4));
+        }
+    }
+}
+.#{$prefix}btn {
+    position: absolute;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background-color: #1273EB;
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M19.8499 3.79374C18.801 2.84026 17.1993 2.84024 16.1504 3.79369C16.1016 3.83805 16.0497 3.8899 15.9824 3.95724L15.9698 3.96982L5.72319 14.2163L5.67911 14.2604L5.6791 14.2604C5.2545 14.6849 4.9807 14.9587 4.75501 15.2726C4.55503 15.5508 4.38574 15.8498 4.25008 16.1644C4.09699 16.5194 4.00313 16.8951 3.85758 17.4776L3.84246 17.538L3.27241 19.8183C3.20851 20.0738 3.2834 20.3442 3.46969 20.5305C3.65597 20.7168 3.92634 20.7917 4.18192 20.7278L6.46215 20.1577L6.52264 20.1426L6.5227 20.1426C7.10514 19.997 7.48075 19.9032 7.83579 19.7501C8.15039 19.6144 8.44939 19.4452 8.72757 19.2452C9.04152 19.0195 9.31526 18.7457 9.73974 18.3211L9.78383 18.277L20.0304 8.03043L20.043 8.01781C20.1103 7.95052 20.1622 7.89869 20.2065 7.8499C21.16 6.80103 21.16 5.1993 20.2066 4.15041C20.1622 4.10163 20.1104 4.04981 20.0431 3.98254L20.043 3.98247L20.0305 3.96987L20.0179 3.95731L20.0178 3.95725C19.9505 3.88993 19.8987 3.83809 19.8499 3.79374Z' fill='white'/%3E%3C/svg%3E");
+    background-size: 24px 24px;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    border-radius: 4px;
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+    &:hover{
+        background-color: #599df1;
+    }
+}
+//other
+.ck-editor__editable {
+    min-height: 350px;
+}
+
+.btn-edit-mode {
+    position: fixed;
+    left: 15px;
+    top: 15px;
+}
+
+@media (max-width: 1599.98px) {
+
+}
+@media (max-width: 1399.98px) {
+
+}
+@media (max-width: 1199.98px) {
+
+}
+@media (max-width: 991.98px) {
+
+}
+@media (max-width: 767.98px) {
+    .#{$prefix}card{
+        > .header, .footer {
+            font-size: 15px;
+            font-weight: 600;
+
+            .icon {
+                font-size: 20px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+                line-height: 28px;
+            }
+        }
+    }
+}
+@media (max-width: 575.98px) {
+
+}
