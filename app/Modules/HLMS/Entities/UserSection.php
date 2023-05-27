@@ -47,10 +47,10 @@ class UserSection extends Model
         return UserSectionFactory::new();
     }
 
-    public static function userVisited(Course $course, Section $section, Subscription $subscription, $userIp)
+    public static function visited(Course $course, Section $section, Subscription $subscription, $userIp)
     {
         UserSection::query()
-            ->firstOrCreate([
+            ->updateOrCreate([
                 'user_id' => $subscription->user_id,
                 'subscription_id' => $subscription->id,
                 'section_id' => $section->id,
@@ -58,6 +58,20 @@ class UserSection extends Model
             ], [
                 'ip' => $userIp,
                 'visited_at' => now(),
+            ]);
+    }
+
+    public static function completed(Course $course, Section $section, Subscription $subscription, $userIp)
+    {
+        UserSection::query()
+            ->updateOrCreate([
+                'user_id' => $subscription->user_id,
+                'subscription_id' => $subscription->id,
+                'section_id' => $section->id,
+                'course_id' => $course->id,
+            ], [
+                'ip' => $userIp,
+                'completed_at' => now(),
             ]);
     }
 

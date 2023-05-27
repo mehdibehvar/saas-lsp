@@ -871,6 +871,7 @@ const Utils = {
 
         switch (action) {
             case 'replace':
+            case 'append':
                 if (target.length === 0) {
                     target = $(tag.data('target'));
                     if (target.length === 0) {
@@ -894,7 +895,6 @@ const Utils = {
                 if (response.message) {
                     toast(response.message)
                 }
-
                 tag.css('opacity', 1);
                 switch (action) {
                     case 'refresh':
@@ -908,6 +908,9 @@ const Utils = {
                         }, 700);
                     case 'replace':
                         target.html(response.data.html);
+                        break;
+                    case 'append':
+                        target.append(response.data.html);
                         break;
                     case 'like':
                         let likeCounter = tag.find('.count'),
@@ -927,6 +930,10 @@ const Utils = {
                             target.html(response.data.html);
                         }, 800);
                         break;
+                }
+                let removeTarget = tag.closest(tag.data('remove'));
+                if (removeTarget.length != 0) {
+                    removeTarget.remove();
                 }
             },
             error: function (response) {

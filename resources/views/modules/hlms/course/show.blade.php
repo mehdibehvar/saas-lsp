@@ -25,14 +25,14 @@
 @endsection
 
 @section('modals')
-    <form method="POST" action="" class="modal sm" id="next_section"
+    <form method="POST" action="{{ route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id]) }}" class="modal sm" id="next_section"
           data-jsc="ajax-form" data-after-success="append" style="display: none;">
         @csrf
         <input type="hidden" name="backurl" value="">
 
         <div class="card mb-0">
             <div class="header">
-                <div class="content-header">حذف آیتم</div>
+                <div class="content-header">تکمیل جلسه</div>
                 <i class="close si-cross-r"></i>
             </div>
             <div>
