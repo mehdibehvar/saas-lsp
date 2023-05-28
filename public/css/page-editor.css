@@ -2,12 +2,17 @@
   --page-editor-color-primary: #1273EB;
   --page-editor-color-primary-85: #3688ee;
   --page-editor-color-primary-70: #599df1;
+  --page-editor-color-primary-10: #eaf2f6;
   --page-editor-color-secondary: #08192B;
   --page-editor-color-secondary-85: #2d3c4b;
   --page-editor-color-secondary-70: #525e6b;
+  --page-editor-color-secondary-60: #7c8383;
   --page-editor-color-secondary-30: #b5babf;
+  --page-editor-color-secondary-10: #e9eaea;
   --page-editor-color-secondary-7: #eeeff0;
+  --page-editor-color-secondary-5: #f4f5f5;
   --page-editor-color-secondary-3: #f8f8f9;
+  --page-editor-color-secondary-2: #fbfbfb;
   --page-editor-color-success: #2bc48a;
   --page-editor-color-warning: #FCA120;
   --page-editor-color-danger: #FB5252;
@@ -17,6 +22,19 @@
   --page-editor-spinner-border: 3px;
   --page-editor-spinner-size: 24px;
   --page-editor-spinner-color: white;
+  --ck-spacing-standard: 34px !important;
+  --ck-spacing-large: 24px !important;
+  --ck-color-base-border: var(--page-editor-color-secondary-10) !important;
+  --ck-color-focus-border: var(--page-editor-color-primary) !important;
+  --ck-color-shadow-inner: transparent !important;
+  --ck-border-radius: 4px !important;
+  --ck-color-link-default: var(--page-editor-color-primary) !important;
+  --ck-color-input-disabled-text: var(--page-editor-color-secondary-60) !important;
+  --ck-color-base-text: var(--page-editor-color-secondary) !important;
+  --ck-color-button-default-hover-background: var(--page-editor-color-secondary-5) !important;
+  --ck-color-list-button-hover-background: var(--page-editor-color-secondary-5) !important;
+  --ck-color-button-on-color: var(--page-editor-color-primary) !important;
+  --ck-color-button-on-background: var(--page-editor-color-primary-10) !important;
 }
 
 .page-editor-card, .page-editor-card > * {
@@ -169,6 +187,23 @@
   border-color: var(--page-editor-color-secondary-30);
   --page-editor-spinner-color: var(--page-editor-color-secondary);
 }
+.page-editor-btn.transparent {
+  background: transparent;
+  border: none;
+  color: var(--page-editor-color-secondary-85);
+}
+.page-editor-btn.transparent:hover {
+  background: var(--page-editor-color-secondary-3);
+  color: var(--page-editor-color-secondary);
+  border-color: var(--page-editor-color-secondary-30);
+  --page-editor-spinner-color: var(--page-editor-color-secondary);
+}
+.page-editor-btn.transparent:focus, .page-editor-btn.transparent:active, .page-editor-btn.transparent.active {
+  background: var(--page-editor-color-secondary-7);
+  color: var(--page-editor-color-secondary);
+  border-color: var(--page-editor-color-secondary-30);
+  --page-editor-spinner-color: var(--page-editor-color-secondary);
+}
 
 .page-editor-btn-icon {
   position: absolute;
@@ -284,16 +319,135 @@
   height: 24px;
 }
 
+.ck.ck-list__item .ck-button {
+  text-align: right !important;
+}
+
+.ck.ck-button, a.ck.ck-button {
+  justify-content: right !important;
+}
+
+.ck.ck-reset_all, .ck-reset_all *:not(.ck-reset_all-excluded *) {
+  font-family: var(--base-font-family) !important;
+}
+
+.ck-editor__main {
+  line-height: 35px;
+}
+
 .ck-editor__editable {
   min-height: 350px;
 }
 
-.w-100 {
+.page-editor-input-group, .page-editor-input-group input:not(input[type=radio], input[type=checkbox]) {
+  width: 100%;
+  border: solid 1px var(--page-editor-color-secondary-10);
+  border-radius: 4px;
+  height: 46px;
+  color: var(--page-editor-color-secondary);
+}
+
+.page-editor-input-group {
+  flex-wrap: wrap;
+  align-items: stretch;
+  background: transparent;
+  padding: 0;
+  position: relative;
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  transition: all 0.3s;
+  outline: solid 1px transparent;
+}
+.page-editor-input-group > * {
+  border: none !important;
+  border-left: solid 1px var(--page-editor-color-secondary-5) !important;
+  max-height: 100%;
+  border-radius: 0 !important;
+}
+.page-editor-input-group > *:not(label, input[type=radio], input[type=checkbox]), .page-editor-input-group > *.full {
+  flex: 1 1 auto;
+  width: 1% !important;
+  min-width: 0;
+}
+.page-editor-input-group > :first-child:not(.badge, [class^=badge-], [class*=" badge-"]) {
+  border-radius: 0 4px 4px 0 !important;
+}
+.page-editor-input-group > :last-child:not(.badge, [class^=badge-], [class*=" badge-"]) {
+  border-radius: 4px 0 0 4px !important;
+}
+.page-editor-input-group.ltr > :first-child:not(.badge, [class^=badge-], [class*=" badge-"]) {
+  border-radius: 4px 0 0 4px !important;
+}
+.page-editor-input-group.ltr > :last-child:not(.badge, [class^=badge-], [class*=" badge-"]) {
+  border-radius: 0 4px 4px 0 !important;
+}
+.page-editor-input-group > :last-child {
+  border-left: none !important;
+}
+.page-editor-input-group label {
+  cursor: initial;
+  min-width: 130px;
+  background: var(--page-editor-color-secondary-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+}
+.page-editor-input-group > *:not([class^=btn-], [class*=" btn-"], .btn, button, .select2, [class^=select2-], [class*=" select2-"]) {
+  font-size: 16px;
+  line-height: 46px;
+  font-weight: 420;
+  padding: 0 16px;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.page-editor-textarea {
+  line-height: 35px !important;
+  font-size: 16px !important;
+  font-weight: 420 !important;
+  padding: 12px 16px !important;
+  height: 100% !important;
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  border: solid 1px var(--page-editor-color-secondary-10) !important;
+  border-radius: 4px !important;
+  background-color: white !important;
+  color: var(--page-editor-color-secondary) !important;
+  outline: none !important;
+  resize: vertical !important;
+}
+
+.page-editor-w-100 {
   width: 100% !important;
 }
 
-.position-relative {
+.page-editor-ltr {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+.page-editor-d-block {
+  display: block !important;
+}
+
+.page-editor-d-none {
+  display: none !important;
+}
+
+.page-editor-px-0 {
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
+
+.page-editor-position-relative {
   position: relative !important;
+}
+
+.page-editor-mt-2 {
+  margin-top: 0.5rem !important;
 }
 
 @media (max-width: 767.98px) {

@@ -60,7 +60,7 @@
             </section>
             <section class="transparent">
                 <div class="row align-items-stretch">
-                    <div class="col-xxl-4 col-lg-6">
+                    <div class="col-xxl-4 col-sm-6">
                         <section class="h-100">
                             <div class="header p-0 card-info sticky-header">
                                 <div class="item">
@@ -78,10 +78,10 @@
                                             {{ FAKER('lesson') }}
                                         </div>
                                     </div>
-                                    <div class="col-lg-6">
+                                    <div class="col-6">
                                         <a href="#" class="btn sm">ادامه دوره</a>
                                     </div>
-                                    <div class="col-lg-6">
+                                    <div class="col-6">
                                         <div class="progress">
                                             <span style="width: 57%">۵۷٪</span>
                                         </div>
@@ -90,7 +90,7 @@
                             </div>
                         </section>
                     </div>
-                    <div class="col-xxl-4 col-lg-6">
+                    <div class="col-xxl-4 col-sm-6">
                         <section class="h-100">
                             <div class="header p-0 card-info sticky-header">
                                 <div class="item">
@@ -108,10 +108,10 @@
                                             {{ FAKER('lesson') }}
                                         </div>
                                     </div>
-                                    <div class="col-lg-6">
+                                    <div class="col-6">
                                         <a href="#" class="btn sm">ادامه دوره</a>
                                     </div>
-                                    <div class="col-lg-6">
+                                    <div class="col-6">
                                         <div class="progress">
                                             <span style="width: 57%">۵۷٪</span>
                                         </div>
@@ -120,7 +120,7 @@
                             </div>
                         </section>
                     </div>
-                    <div class="col-xxl-4 col-lg-6">
+                    <div class="col-xxl-4 col-sm-6">
                         <section class="h-100">
                             <div class="header p-0 card-info sticky-header">
                                 <div class="item">
@@ -138,10 +138,10 @@
                                             {{ FAKER('lesson') }}
                                         </div>
                                     </div>
-                                    <div class="col-lg-6">
+                                    <div class="col-6">
                                         <a href="#" class="btn sm">ادامه دوره</a>
                                     </div>
-                                    <div class="col-lg-6">
+                                    <div class="col-6">
                                         <div class="progress">
                                             <span style="width: 57%">۵۷٪</span>
                                         </div>

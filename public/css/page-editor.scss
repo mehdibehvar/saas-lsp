@@ -3,12 +3,17 @@ $prefix: 'page-editor-';
     --#{$prefix}color-primary: #1273EB;
     --#{$prefix}color-primary-85: #3688ee;
     --#{$prefix}color-primary-70: #599df1;
+    --#{$prefix}color-primary-10: #eaf2f6;
     --#{$prefix}color-secondary: #08192B;
     --#{$prefix}color-secondary-85: #2d3c4b;
     --#{$prefix}color-secondary-70: #525e6b;
+    --#{$prefix}color-secondary-60: #7c8383;
     --#{$prefix}color-secondary-30: #b5babf;
+    --#{$prefix}color-secondary-10: #e9eaea;
     --#{$prefix}color-secondary-7: #eeeff0;
+    --#{$prefix}color-secondary-5: #f4f5f5;
     --#{$prefix}color-secondary-3: #f8f8f9;
+    --#{$prefix}color-secondary-2: #fbfbfb;
     --#{$prefix}color-success: #2bc48a;
     --#{$prefix}color-warning: #FCA120;
     --#{$prefix}color-danger: #FB5252;
@@ -18,6 +23,20 @@ $prefix: 'page-editor-';
     --#{$prefix}spinner-border: 3px;
     --#{$prefix}spinner-size: 24px;
     --#{$prefix}spinner-color: white;
+    //ckeditor
+    --ck-spacing-standard: 34px !important;
+    --ck-spacing-large: 24px !important;
+    --ck-color-base-border: var(--#{$prefix}color-secondary-10) !important;
+    --ck-color-focus-border: var(--#{$prefix}color-primary) !important;
+    --ck-color-shadow-inner: transparent !important;
+    --ck-border-radius: 4px !important;
+    --ck-color-link-default: var(--#{$prefix}color-primary) !important;
+    --ck-color-input-disabled-text: var(--#{$prefix}color-secondary-60) !important;
+    --ck-color-base-text: var(--#{$prefix}color-secondary) !important;
+    --ck-color-button-default-hover-background: var(--#{$prefix}color-secondary-5) !important;
+    --ck-color-list-button-hover-background: var(--#{$prefix}color-secondary-5) !important;
+    --ck-color-button-on-color: var(--#{$prefix}color-primary) !important;
+    --ck-color-button-on-background: var(--#{$prefix}color-primary-10) !important;
 }
 //components
 //card
@@ -177,6 +196,23 @@ $prefix: 'page-editor-';
             --#{$prefix}spinner-color: var(--#{$prefix}color-secondary);
         }
     }
+    &.transparent{
+        background: transparent;
+        border: none;
+        color: var(--#{$prefix}color-secondary-85);
+        &:hover {
+            background: var(--#{$prefix}color-secondary-3);
+            color: var(--#{$prefix}color-secondary);
+            border-color: var(--#{$prefix}color-secondary-30);
+            --#{$prefix}spinner-color: var(--#{$prefix}color-secondary);
+        }
+        &:focus, &:active, &.active {
+            background: var(--#{$prefix}color-secondary-7);
+            color: var(--#{$prefix}color-secondary);
+            border-color: var(--#{$prefix}color-secondary-30);
+            --#{$prefix}spinner-color: var(--#{$prefix}color-secondary);
+        }
+    }
 }
 .#{$prefix}btn-icon {
     position: absolute;
@@ -287,16 +323,128 @@ $prefix: 'page-editor-';
     width: 24px;
     height: 24px;
 }
-
-//other
+//ckeditor
+.ck.ck-list__item .ck-button{
+    text-align: right !important;
+}
+.ck.ck-button, a.ck.ck-button {
+    justify-content: right !important;
+}
+.ck.ck-reset_all, .ck-reset_all *:not(.ck-reset_all-excluded *) {
+    font-family: var(--base-font-family) !important;
+}
+.ck-editor__main{
+    line-height: 35px;
+}
 .ck-editor__editable {
     min-height: 350px;
 }
-.w-100 {
+//input-group
+.#{$prefix}input-group, .#{$prefix}input-group input:not(input[type="radio"],input[type="checkbox"]){
+    width: 100%;
+    border: solid 1px var(--#{$prefix}color-secondary-10);
+    border-radius: 4px;
+    height: 46px;
+    color: var(--#{$prefix}color-secondary);
+}
+.#{$prefix}input-group {
+    flex-wrap: wrap;
+    align-items: stretch;
+    background: transparent;
+    padding: 0;
+    position: relative;
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    transition: all 0.3s;
+    outline: solid 1px transparent;
+
+    > * {
+        border: none !important;
+        border-left: solid 1px var(--#{$prefix}color-secondary-5) !important;
+        max-height: 100%;
+        border-radius: 0 !important;
+        &:not(label,input[type="radio"], input[type="checkbox"]), &.full{
+            flex: 1 1 auto;
+            width: 1% !important;
+            min-width: 0;
+        }
+    }
+    > :first-child:not(.badge, [class^="badge-"], [class*=" badge-"]){
+        border-radius: 0 4px 4px 0 !important;
+    }
+    > :last-child:not(.badge, [class^="badge-"], [class*=" badge-"]){
+        border-radius: 4px 0 0 4px !important;
+    }
+    &.ltr {
+        > :first-child:not(.badge, [class^="badge-"], [class*=" badge-"]){
+            border-radius: 4px 0 0 4px !important;
+        }
+        > :last-child:not(.badge, [class^="badge-"], [class*=" badge-"]){
+            border-radius: 0 4px 4px 0 !important;
+        }
+    }
+    > :last-child{
+        border-left: none !important;
+    }
+    label{
+        cursor: initial;
+        min-width: 130px;
+        background: var(--#{$prefix}color-secondary-2);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+    }
+    > *:not([class^="btn-"], [class*=" btn-"],.btn, button,.select2,[class^="select2-"], [class*=" select2-"]){
+        font-size: 16px;
+        line-height: 46px;
+        font-weight: 420;
+        padding: 0 16px;
+        height: 100%;
+        position: relative;
+        z-index: 2;
+    }
+}
+//textarea
+.#{$prefix}textarea {
+    line-height: 35px !important;
+    font-size: 16px !important;
+    font-weight: 420 !important;
+    padding: calc(16px * 0.75) 16px !important;
+    height: 100% !important;
+    position: relative !important;
+    z-index: 2 !important;
+    width: 100% !important;
+    border: solid 1px var(--#{$prefix}color-secondary-10) !important;
+    border-radius: 4px !important;
+    background-color: white !important;
+    color: var(--#{$prefix}color-secondary) !important;
+    outline: none !important;
+    resize: vertical !important;
+}
+//utilities
+.#{$prefix}w-100 {
     width: 100% !important;
 }
-.position-relative {
+.#{$prefix}ltr {
+    direction: ltr !important;
+    text-align: left !important;
+}
+.#{$prefix}d-block {
+    display: block !important;
+}
+.#{$prefix}d-none {
+    display: none !important;
+}
+.#{$prefix}px-0{
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+}
+.#{$prefix}position-relative {
     position: relative !important;
+}
+.#{$prefix}mt-2 {
+    margin-top: 0.5rem !important;
 }
 
 @media (max-width: 1599.98px) {
