@@ -3,6 +3,7 @@
 namespace App\Core\Quiz\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Quiz\Entities\Answer;
 use App\Core\Quiz\Entities\Answersheet;
 use App\Core\Quiz\Entities\Question;
@@ -27,10 +28,8 @@ class AnswersheetController
             ]);
 
         $answers = $request->get('answers');
-        $questions = array_keys($answers);
         $questions = Question::query()
             ->where('quiz_id', '=', $quiz->id)
-            ->whereIn('id', $questions)
             ->get();
 
         foreach ($answers as $questionId => $userAnswer) {
@@ -48,12 +47,21 @@ class AnswersheetController
                     'question_id' => $questionId,
                 ], [
                     'answer' => $userAnswer,
-                    'is_correct' => $this->answerIsCorrect($question, $userAnswer),
-                    'point' => null,
+                    'is_correct' => ($isCorrect = $this->answerIsCorrect($question, $userAnswer)),
+                    'point' => $isCorrect ? $question->max_point : null,
                 ]);
         }
+        $questions->load([
+            'answers' => function($query) {
+                $query->where('user_id', '=', UserService::userId());
+            }
+        ]);
+        $html = WebResponse::viewRender(
+            'modules.core.quiz.components.questions',
+            compact('quiz', 'questions')
+        );
 
-        return JsonResponse::success('پاسخ شما با موفقیت ذخیره شد.');
+        return JsonResponse::success('پاسخ شما با موفقیت ذخیره شد.', compact('html'));
     }
 
     public function answerIsCorrect(Question $question, $answer)

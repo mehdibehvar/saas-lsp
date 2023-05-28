@@ -17669,10 +17669,6 @@ tool-tip {
   gap: calc(var(--base-gutter) * 1.5);
 }
 
-.phpdebugbar {
-  display: none !important;
-}
-
 .survey-screen {
   display: -webkit-flex;
   display: flex;
