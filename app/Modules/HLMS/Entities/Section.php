@@ -57,6 +57,14 @@ class Section extends Model
         return ($lastItem->order ?? 0) + 1;
     }
 
+    public function isCompleted($logs): bool
+    {
+        /* @var UserSection $sectionLog*/
+        $sectionLog = $logs->where('section_id', '=', $this->id)->first();
+
+        return $sectionLog && $sectionLog->completed_at;
+    }
+
     public function lesson(): BelongsTo
     {
         return $this->belongsTo(Lesson::class, 'lesson_id');

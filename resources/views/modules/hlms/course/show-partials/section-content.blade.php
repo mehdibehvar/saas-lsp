@@ -17,21 +17,30 @@
             <div class="list-row-simple mx-0 mt-4 mb-5 bg-primary-7">
                 <div class="row">
                     <div class="col-12">
-                        <div class="t-title md text-primary"><i class="si-question"></i><span> سوالات زیر را پاسخ دهید</span></div>
+                        <div class="t-title md text-primary">
+                            <i class="si-question"></i><span> سوالات زیر را پاسخ دهید</span>
+                        </div>
                     </div>
-                    <x-quiz-questions :quiz="$quiz"></x-quiz-questions>
+                    <div class="question-box">
+                        <x-quiz-questions :quiz="$quiz"></x-quiz-questions>
+                    </div>
                 </div>
             </div>
         @endif
 
         {{--data-tooltip for next lesson--}}
-        @if(!isset($Loop) || $loop->last)
+        @if(!isset($loop) || $loop->last)
             <div class="list-row-simple mx-0 d-flex align-items-center end-section p-3">
+                @if(!$nextSection)
+                    <span>این درس تکمیل شد</span>
+                @endif
                 <div class="me-auto">
                     <button type="button" class="transparent float-end" data-jsc="ajax-request"
-                            data-after-success="{{ $nextSection ? 'append' : 'refresh' }}" data-target="#lesson_sections" data-remove=".end-section"
+                            data-after-success="{{ $nextSection ? 'append' : 'refresh' }}"
+                            data-target="#lesson_sections" data-remove=".end-section"
                             data-ajax='{"route": "{{route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id])}}","_token":"{{ csrf_token() }}"}'>
-                        <span data-tooltip="{{ $nextSection->name_fa ?? '' }}">{{ $nextSection ? 'ادامه' : 'رفتن به درس بعدی' }}</span>
+                        <span
+                            data-tooltip="{{ $nextSection->name_fa ?? '' }}">{{ $nextSection ? 'ادامه' : 'رفتن به درس بعدی' }}</span>
                         <i class="si-arrow-left-r"></i>
                     </button>
                 </div>

@@ -57,6 +57,17 @@ class Module extends Model
         return ModuleFactory::new();
     }
 
+    public function isCompleted($logs): bool
+    {
+        foreach ($this->lessons as $lesson) {
+            if (!$lesson->isCompleted($logs)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public function course(): BelongsTo
     {
         return $this->belongsTo(Course::class, 'course_id');

@@ -4,7 +4,10 @@ namespace App\Modules\HLMS\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Entities\Course;
+use App\Modules\HLMS\Entities\UserSection;
+use Illuminate\Support\Facades\Gate;
 
 // TODO: develop CoursePolicies.
 class CoursePolicies
@@ -44,6 +47,21 @@ class CoursePolicies
             return AccessResponse::allow();
         }
 
-        return AccessResponse::deny('شما به این دوره دسترسی ندارید');
+        return AccessResponse::deny('شما به این دوره دسترسی ندارید.');
+    }
+
+    public function completed(User $user, Course $course)
+    {
+        $response = Gate::inspect('show', $course);
+        if (!$response->allowed()) {
+            return AccessResponse::deny($response->message(), $response->getRouteName());
+        }
+
+        $logs = UserSection::query()
+            ->where('user_id', '=', UserService::userId())
+            ->where('course_id', '=', $course->id)
+            ->get();
+
+        return $course->isCompleted($logs) ? AccessResponse::allow() : AccessResponse::deny('شما هنوز این دوره را به اتمام نرسانده اید.');
     }
 }
