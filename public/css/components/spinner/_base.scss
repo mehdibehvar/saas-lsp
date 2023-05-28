@@ -6,17 +6,6 @@
   --spinner-size: 24px;
   --spinner-color: white;
 }
-@mixin spinner-root {
-    --base-radius: var(--base-gutter);
-  --navbar-height: 72px;
-  --navbar-height-md: 60px;
-  --th-bg: var(--primary);
-  --th-stickybar-bg: var(--primary);
-  --th-stickybar-item-hover: var(--primary);
-  --th-sidebar-bg: var(--primary);
-  --th-shadow: 1px;
-  --sidebar-width: 220px;
-}
 [class^="spinner-"], [class*=" spinner-"]{
   position: relative !important;
   &:before {

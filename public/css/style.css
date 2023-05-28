@@ -18300,12 +18300,6 @@ tool-tip {
   .card-info .item {
     padding: 14px 16px;
   }
-  .card-info .item .text {
-    display: none;
-  }
-  .card-info .item.active .text {
-    display: flex;
-  }
   .list-row > .content .separator {
     font-size: 16px;
     border-left-width: 2px;
