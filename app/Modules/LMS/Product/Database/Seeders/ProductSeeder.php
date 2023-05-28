@@ -192,8 +192,8 @@ class ProductSeeder extends Seeder
             'estimated_time' => rand(1000, 9000),
             'price' => 3200000,
             'max_discount_percent' => 50,
-            'status' => Arr::random(ProductStatus::cases())->value,
-            'is_on_sale' => rand(0, 1),
+            'status' => ProductStatus::Completed->value,
+            'is_on_sale' => 1,
             'creator_id' => 1,
         ]);
 
@@ -348,8 +348,8 @@ class ProductSeeder extends Seeder
             'estimated_time' => rand(1000, 9000),
             'price' => 3200000,
             'max_discount_percent' => 50,
-            'status' => Arr::random(ProductStatus::cases())->value,
-            'is_on_sale' => rand(0, 1),
+            'status' => ProductStatus::Completed->value,
+            'is_on_sale' => 1,
             'creator_id' => 1,
         ]);
 
