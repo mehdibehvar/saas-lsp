@@ -7,6 +7,7 @@ use App\Core\Quiz\Entities\Quiz;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Section;
+use Illuminate\Support\Facades\Gate;
 
 // TODO: develop SectionPolicies.
 class SectionPolicies
@@ -34,7 +35,7 @@ class SectionPolicies
 
     public function completed(User $user, Section $section, Course $course)
     {
-        $response = (new CoursePolicies())->show($user, $course);
+        $response = Gate::inspect('show', $course);
         if (!$response->allowed()) {
             return AccessResponse::deny($response->message(), $response->getRouteName());
         }
@@ -49,6 +50,6 @@ class SectionPolicies
             return AccessResponse::allow();
         }
 
-        return AccessResponse::deny('شما باید به سوالات این سکشن پاسخ دهید.');
+        return AccessResponse::deny('باید به تمام سوالات این بخش پاسخ دهید!');
     }
 }

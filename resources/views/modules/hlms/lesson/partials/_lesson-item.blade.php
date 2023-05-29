@@ -24,8 +24,6 @@
                 @if($lesson->sections->count() > 0)
                     <button class="row-icon btn-circle sm si-arrow-bottom-circle"></button>
                 @endif
-                <a href="{{ route('hlms.show', ['course' => $course->slug, 'lesson' => $lesson->id]) }}"
-                   class="row-icon btn-circle sm si-eye" target="_blank" data-tooltip="صفحه نمایش"></a>
                 <span class="row-icon btn-circle sm si-plus-circle" data-tooltip="افزودن محتوا" data-jsc="footer.create"></span>
                 <span class="row-icon btn-circle sm si-edit-3" data-tooltip="ویرایش" data-jsc="footer.edit"></span>
                 <span class="row-icon btn-circle sm si-info" data-tooltip="توضیحات" data-jsc="footer.info"></span>

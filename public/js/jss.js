@@ -728,7 +728,8 @@ const setCookie = (name, value, expire, path) => {
 const toast = function (message, type = 'success', ttl = 7000, position = 'top-left') {
     $('body').append('<span class="response-wrapper toast-' + position + ' ' + type + ' active">' + message + '</span>');
     setTimeout(function () {
-        $('body > .response-wrapper').fadeOut().remove(250);
+        $('body > .response-wrapper').fadeOut();
+        $('body > .response-wrapper').remove();
     }, ttl);
 };
 
@@ -837,9 +838,11 @@ const Utils = {
                 case 'replace':
                     Utils.closeAllModals();
                     $(formTag.data('target')).css('opacity', 1).html(response.data.html);
+                    break;
                 case 'append':
                     Utils.closeAllModals();
                     $(formTag.data('target')).css('opacity', 1).append(response.data.html);
+                    break;
             }
             if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
                 console.log(response)
@@ -871,6 +874,7 @@ const Utils = {
 
         switch (action) {
             case 'replace':
+            case 'append':
                 if (target.length === 0) {
                     target = $(tag.data('target'));
                     if (target.length === 0) {
@@ -894,7 +898,6 @@ const Utils = {
                 if (response.message) {
                     toast(response.message)
                 }
-
                 tag.css('opacity', 1);
                 switch (action) {
                     case 'refresh':
@@ -903,11 +906,17 @@ const Utils = {
                         if (tag.data('backurl')) {
                             redirect_to = tag.data('backurl');
                         }
+                        if (response.data.backUrl) {
+                            redirect_to = response.data.backUrl
+                        }
                         setTimeout(function () {
                             location.replace(redirect_to);
                         }, 700);
                     case 'replace':
                         target.html(response.data.html);
+                        break;
+                    case 'append':
+                        target.append(response.data.html);
                         break;
                     case 'like':
                         let likeCounter = tag.find('.count'),
@@ -927,6 +936,10 @@ const Utils = {
                             target.html(response.data.html);
                         }, 800);
                         break;
+                }
+                let removeTarget = tag.closest(tag.data('remove'));
+                if (removeTarget.length != 0) {
+                    removeTarget.remove();
                 }
             },
             error: function (response) {

@@ -71,6 +71,17 @@ class Course extends Model
         );
     }
 
+    public function isCompleted($logs): bool
+    {
+        foreach ($this->modules as $module) {
+            if (!$module->isCompleted($logs)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public function modules(): HasMany
     {
         return $this->hasMany(Module::class, 'course_id')
@@ -79,7 +90,7 @@ class Course extends Model
 
     public function getRouteKeyName()
     {
-        return request()->routeIs(['hlms.show', 'hlms.completedSection']) ? 'slug' : 'id';
+        return request()->routeIs(['hlms.show', 'hlms.completedSection', 'hlms.toShow', 'hlms.completed']) ? 'slug' : 'id';
     }
 
     public function isUserSubscribe(int $userId)

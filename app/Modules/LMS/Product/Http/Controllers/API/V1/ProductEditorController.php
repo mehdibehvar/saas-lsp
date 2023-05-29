@@ -448,7 +448,7 @@ class ProductEditorController extends Controller
         return $items;
     }
 
-    public function getAllItemsAsFlat(Product $product): array
+    public function getAllItemsAsFlat(Product $product, array $types = []): array
     {
         $stats = [
             'headings_count' => $product->items()->where('type', ProductItemType::Heading)->count(),
@@ -459,14 +459,13 @@ class ProductEditorController extends Controller
             'videos_count' => $product->items()->where('type', ProductItemType::Video)->count(),
         ];
 
+
+        $defaultType = !empty($types) ? $types : [ProductItemType::Chapter, ProductItemType::Heading, ProductItemType::Contest, ProductItemType::Assessment];
+
         $items = $product
             ->items()
             ->with('attachments')
-            ->whereIn('type', [
-                ProductItemType::Chapter,
-                ProductItemType::Heading,
-                ProductItemType::Contest,
-                ProductItemType::Assessment])
+            ->whereIn('type', $defaultType)
             ->orderBy('order')
             ->get()
             ->each(function ($item) use ($stats) {

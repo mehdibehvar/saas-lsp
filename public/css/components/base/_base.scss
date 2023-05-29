@@ -132,12 +132,13 @@
   }
   &-sidebar{
     height: calc(100vh - var(--navbar-height));
-    padding: 0 calc(var(--base-gutter) / 2) calc(var(--base-gutter) * 2) 0;
+    padding: 0 var(--base-gutter) calc(var(--base-gutter) * 2) 0;
     z-index: 6;
     transition: padding-right .15s cubic-bezier(0.4,0,0.2,1), padding-left .15s cubic-bezier(0.4,0,0.2,1), opacity .15s cubic-bezier(0.4,0,0.2,1), width .15s cubic-bezier(0.4,0,0.2,1);
     width: var(--sidebar-width);
     position: sticky;
     top: var(--navbar-height);
+      background: var(--base-bg);
     > .header{
       display: none;
       position: fixed;
@@ -202,7 +203,7 @@
     width: 1%;
     min-width: 0;
     gap: var(--base-gutter);
-    padding: 0 calc(var(--base-gutter) / 2) var(--base-gutter) var(--base-gutter);
+    padding: 0 var(--base-gutter) var(--base-gutter) var(--base-gutter);
     > section{
       flex: 1 1 auto;
       min-width: 0;

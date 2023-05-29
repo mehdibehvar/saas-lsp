@@ -3,6 +3,8 @@
 namespace App\Core\User\Entities;
 
 use App\Core\Access\Events\UserPositionUpdated;
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Bank\Entities\BankAccount;
 use App\Core\Location\Entities\Address;
 use App\Modules\HR\Shared\Entities\Employee;
@@ -16,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Laravel\Sanctum\HasApiTokens;
@@ -79,7 +82,8 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         HasApiTokens,
         MessengerReacts,
         MessengerReports,
-        Notifiable;
+        Notifiable,
+        HasAttachment;
 
     public const SYSTEM_ID = 7;
     public $timestamps = false;
@@ -347,8 +351,18 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return Carbon::parse($this->getMetaAsArray()['otp_expires_at'])->lt(Carbon::now());
     }
 
+    public function addResumeBanner(Attachment $attachment): self
+    {
+        $meta = $this->getMetaAsArray();
+        $meta['resume_banner'] = Storage::url($attachment->url);
+
+        $this->meta = json_encode($meta);
+
+        return $this;
+    }
+
     /*Accessors*/
-    public function setOTPAttribute(int $otp)
+    public function setOTPAttribute(int $otp): void
     {
         $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
 
@@ -357,7 +371,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         $this->attributes['meta'] = json_encode($meta);
     }
 
-    public function setOTPExpiresAtAttribute(Carbon $otpExpiresAt)
+    public function setOTPExpiresAtAttribute(Carbon $otpExpiresAt): void
     {
         $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
 
@@ -366,7 +380,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         $this->attributes['meta'] = json_encode($meta);
     }
 
-    public function setMobileVerifiedAttribute(bool $verified)
+    public function setMobileVerifiedAttribute(bool $verified): void
     {
         $meta = $this->getMetaAsArray();
         $meta['mobile_verified'] = $verified;

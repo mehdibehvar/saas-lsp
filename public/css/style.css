@@ -12254,12 +12254,13 @@ body {
 }
 .dash-sidebar {
   height: calc(100vh - var(--navbar-height));
-  padding: 0 calc(var(--base-gutter) / 2) calc(var(--base-gutter) * 2) 0;
+  padding: 0 var(--base-gutter) calc(var(--base-gutter) * 2) 0;
   z-index: 6;
   transition: padding-right 0.15s cubic-bezier(0.4, 0, 0.2, 1), padding-left 0.15s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1), width 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   width: var(--sidebar-width);
   position: sticky;
   top: var(--navbar-height);
+  background: var(--base-bg);
 }
 .dash-sidebar > .header {
   display: none;
@@ -12317,7 +12318,7 @@ body {
   width: 1%;
   min-width: 0;
   gap: var(--base-gutter);
-  padding: 0 calc(var(--base-gutter) / 2) var(--base-gutter) var(--base-gutter);
+  padding: 0 var(--base-gutter) var(--base-gutter) var(--base-gutter);
 }
 .dash-content > section {
   flex: 1 1 auto;
@@ -12717,13 +12718,14 @@ body {
 .accordion > *:not(.label):hover {
   background: white;
 }
-.accordion > *:not(.label):hover .icon,
-.accordion > *:not(.label).active .icon
-{
+.accordion > *:not(.label):hover .icon {
   color: var(--primary);
 }
 .accordion > *:not(.label).active {
   background: var(--primary-15);
+}
+.accordion > *:not(.label).active .icon {
+  color: var(--primary);
 }
 .accordion > *:not(.label).active .text {
   font-weight: 600;
@@ -12738,10 +12740,16 @@ body {
 .accordion .label .icon {
   color: var(--secondary-50);
 }
-.accordion.expanded .label, .accordion.active .label, .accordion .label:hover {
+.accordion.active .label {
   color: var(--secondary);
 }
-.accordion.expanded .label .icon, .accordion.active .label .icon, .accordion .label:hover .icon {
+.accordion.active .label .icon {
+  color: var(--primary-70);
+}
+.accordion.expanded .label, .accordion .label:hover {
+  color: var(--secondary);
+}
+.accordion.expanded .label .icon, .accordion .label:hover .icon {
   color: var(--primary-70);
 }
 .accordion.expanded > *:not(.label) {
@@ -12750,6 +12758,19 @@ body {
 }
 .accordion.expanded > *:last-child {
   margin-bottom: 24px;
+}
+.accordion.expanded > *.custom-info {
+  flex-wrap: wrap;
+  height: inherit !important;
+  padding: 16px 0;
+}
+.accordion.expanded > *.custom-info .info {
+  width: 100%;
+  display: -webkit-flex;
+  display: flex;
+}
+.accordion.expanded > *.custom-info .info i {
+  font-size: 20px;
 }
 
 .alert {
@@ -16689,6 +16710,52 @@ tool-tip {
   transform-origin: center;
 }
 
+.editor-content {
+  font-weight: 400 !important;
+  font-size: 16px !important;
+  line-height: 44px !important;
+  color: var(--secondary-80);
+}
+.editor-content > * {
+  margin-bottom: 20px !important;
+}
+.editor-content h1, .editor-content h2, .editor-content h3, .editor-content h4, .editor-content h5, .editor-content h6, .editor-content figure {
+  padding-top: 40px !important;
+}
+.editor-content h1, .editor-content h2, .editor-content h3, .editor-content h4, .editor-content h5, .editor-content h6 {
+  font-size: 22px !important;
+  font-weight: bold !important;
+  line-height: 50px !important;
+}
+.editor-content a, .editor-content u {
+  text-decoration: none !important;
+  color: var(--primary) !important;
+  font-weight: 600 !important;
+}
+.editor-content img {
+  width: 100% !important;
+  border-radius: var(--base-radius) !important;
+}
+.editor-content figure {
+  margin-right: auto !important;
+  margin-left: auto !important;
+}
+.editor-content ul {
+  padding-right: 40px !important;
+}
+.editor-content ul li {
+  gap: 14px !important;
+  align-items: baseline !important;
+}
+.editor-content ul li:before {
+  flex-shrink: 0 !important;
+  position: relative !important;
+  width: 8px !important;
+  height: 8px !important;
+  content: "" !important;
+  background: var(--primary-40) !important;
+}
+
 .t-title, .t-subtitle, .t-text {
   display: -webkit-inline-flex;
   display: inline-flex;
@@ -17602,7 +17669,6 @@ tool-tip {
   gap: calc(var(--base-gutter) * 1.5);
 }
 
-
 .survey-screen {
   display: -webkit-flex;
   display: flex;
@@ -17829,7 +17895,6 @@ tool-tip {
     top: 0;
     width: 240px;
     height: 85px;
-    margin-right: -12px;
   }
   .dash-base:not(.sidebar-expanded) .dash-sidebar > .header {
     display: inline-flex;
@@ -18230,12 +18295,6 @@ tool-tip {
   }
   .card-info .item {
     padding: 14px 16px;
-  }
-  .card-info .item .text {
-    display: none;
-  }
-  .card-info .item.active .text {
-    display: flex;
   }
   .list-row > .content .separator {
     font-size: 16px;

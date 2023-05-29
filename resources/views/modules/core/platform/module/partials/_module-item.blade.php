@@ -17,6 +17,18 @@
                 <div class="separator"></div>
             </div>
             <div class="d-flex align-items-center">
+                @if($module->type->isModule())
+                    <form action="{{ route('platform.module.update', $module->id) }}" method="post"
+                          data-jsc="ajax-form-onChange">
+                        @csrf
+                        <label class="btn btn-rounded sm ms-4">
+                            <input type="hidden" name="is_expanded" value="0">
+                            <input type="checkbox" class="switch" name="is_expanded" value="1"
+                                   @if($module->is_expanded) checked="checked" @endif>
+                            باز شده
+                        </label>
+                    </form>
+                @endif
                 @if(!$module->type->isEntity())
                     <form action="{{ route('platform.module.update', $module->id) }}" method="post"
                           data-jsc="ajax-form-onChange">
@@ -31,11 +43,11 @@
                 @endif
                 @if($module->children->count() > 0)
                     <span class="row-icon btn-circle sm si-arrow-bottom-circle"></span>
+                @else
+                    <span class="row-icon btn-circle sm si-arrow-bottom-circle-r"></span>
                 @endif
                 <a href="{{ route('platform.module.edit', $module->id) }}"
                    class="row-icon btn-circle sm si-edit-3"></a>
-                <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ route('platform.module.delete', ["module" => $module->id]) }}","backurl":"{{ route('platform.module.list') }}","header":"حذف ماژول","message":"آیا قصد دارید این ماژول را حذف کنید؟","btn":"حذف"}'></a>
             </div>
         </div>
     </div>

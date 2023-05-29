@@ -50,15 +50,109 @@
                             <i class="icon si-heart"></i>
                             <div class="text">
                                 <span class="title"><?= PERSIAN_NUMBER(rand(1, 5000)) . ' روز' ?></span>
-                                <span class="subtitle d-none d-md-flex">با سون لرن</span>
+                                <span class="subtitle d-none d-md-flex">همراهی با ما</span>
                             </div>
-                            <div class="overlay">۳۴۱۶ روز پیش شما به جمع سون لرنی ها پیوستید، از همراهی تون متشکریم
+                            <div class="overlay">۳۴۱۶ روز پیش شما به جمع ما پیوستید، از همراهی تون متشکریم
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
-            <section>
+            <section class="transparent">
+                <div class="row align-items-stretch">
+                    <div class="col-xxl-4 col-sm-6">
+                        <section class="h-100">
+                            <div class="header p-0 card-info sticky-header">
+                                <div class="item">
+                                    <div class="text">
+                                        <span class="title">{{ FAKER('course') }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="content padding">
+                                <div class="row justify-content-between align-items-center h-100">
+                                    <div class="col-12 pt-2 pb-3 mb-auto">
+                                        <div class="alert bg-transparent text-secondary-70 p-0">
+                                            <i class="icon si-play-circle"></i>
+                                            آخرین مشاهده:
+                                            {{ FAKER('lesson') }}
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="#" class="btn sm">ادامه دوره</a>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="progress">
+                                            <span style="width: 57%">۵۷٪</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="col-xxl-4 col-sm-6">
+                        <section class="h-100">
+                            <div class="header p-0 card-info sticky-header">
+                                <div class="item">
+                                    <div class="text">
+                                        <span class="title">{{ FAKER('course') }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="content padding">
+                                <div class="row justify-content-between align-items-center h-100">
+                                    <div class="col-12 pt-2 pb-3 mb-auto">
+                                        <div class="alert bg-transparent text-secondary-70 p-0">
+                                            <i class="icon si-play-circle"></i>
+                                            آخرین مشاهده:
+                                            {{ FAKER('lesson') }}
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="#" class="btn sm">ادامه دوره</a>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="progress">
+                                            <span style="width: 57%">۵۷٪</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="col-xxl-4 col-sm-6">
+                        <section class="h-100">
+                            <div class="header p-0 card-info sticky-header">
+                                <div class="item">
+                                    <div class="text">
+                                        <span class="title">{{ FAKER('course') }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="content padding">
+                                <div class="row justify-content-between align-items-center h-100">
+                                    <div class="col-12 pt-2 pb-3 mb-auto">
+                                        <div class="alert bg-transparent text-secondary-70 p-0">
+                                            <i class="icon si-play-circle"></i>
+                                            آخرین مشاهده:
+                                            {{ FAKER('lesson') }}
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="#" class="btn sm">ادامه دوره</a>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="progress">
+                                            <span style="width: 57%">۵۷٪</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+            <section class="d-none">
                 <div class="header card-info p-0">
                     <a class="item active">
                         <i class="icon si-activity"></i>

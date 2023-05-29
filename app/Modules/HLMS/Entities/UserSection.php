@@ -13,6 +13,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read integer $id
  * @property integer $user_id
  * @property integer $subscription_id
+ * @property integer $module_id
+ * @property integer $lesson_id
  * @property integer $section_id
  * @property integer $course_id
  * @property array $payload
@@ -26,6 +28,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read Course $course
  * @property-read User $user
  * @property-read Subscription $subscription
+ * @property-read Module $module
+ * @property-read Lesson $lesson
  * @property-read Section $section
  */
 class UserSection extends Model
@@ -47,17 +51,35 @@ class UserSection extends Model
         return UserSectionFactory::new();
     }
 
-    public static function userVisited(Course $course, Section $section, Subscription $subscription, $userIp)
+    public static function visited(Course $course, Section $section, Subscription $subscription, $userIp)
     {
         UserSection::query()
-            ->firstOrCreate([
+            ->updateOrCreate([
                 'user_id' => $subscription->user_id,
                 'subscription_id' => $subscription->id,
+                'lesson_id' => $section->lesson->id,
+                'module_id' => $section->lesson->module->id,
                 'section_id' => $section->id,
                 'course_id' => $course->id,
             ], [
                 'ip' => $userIp,
                 'visited_at' => now(),
+            ]);
+    }
+
+    public static function completed(Course $course, Section $section, Subscription $subscription, $userIp)
+    {
+        UserSection::query()
+            ->updateOrCreate([
+                'user_id' => $subscription->user_id,
+                'subscription_id' => $subscription->id,
+                'lesson_id' => $section->lesson->id,
+                'module_id' => $section->lesson->module->id,
+                'section_id' => $section->id,
+                'course_id' => $course->id,
+            ], [
+                'ip' => $userIp,
+                'completed_at' => now(),
             ]);
     }
 
@@ -74,6 +96,16 @@ class UserSection extends Model
     public function subscription(): BelongsTo
     {
         return $this->belongsTo(Subscription::class, 'subscription_id');
+    }
+
+    public function lesson(): BelongsTo
+    {
+        return $this->belongsTo(Lesson::class, 'lesson_id');
+    }
+
+    public function module(): BelongsTo
+    {
+        return $this->belongsTo(Module::class, 'module_id');
     }
 
     public function section(): BelongsTo

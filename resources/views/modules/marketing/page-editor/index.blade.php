@@ -7,19 +7,19 @@
     <input type="hidden" name="entity_id" value="{{ $entity_id }}">
     <input type="hidden" name="meta_type" value="{{ $meta_type }}">
     <input type="hidden" name="meta_key" value="{{ $key }}">
-    <div class="card">
+    <div class="page-editor-card">
         <div class="header">
-            <i class="icon si-edit-r"></i>
+            <i class="page-editor-icon-edit"></i>
             <span>ویرایش آیتم</span>
-            <i class="close si-close-r"></i>
+            <i class="page-editor-icon-cross close"></i>
         </div>
         <div class="content">
             <div class="row">
                 @relativeInclude('form-types.'.$meta_type)
-                <div class="col-12">
-                    <button class="btn-primary px-5">ذخیره</button>
-                </div>
             </div>
+        </div>
+        <div class="footer">
+            <button class="page-editor-btn px-5">ذخیره</button>
         </div>
     </div>
 </form>

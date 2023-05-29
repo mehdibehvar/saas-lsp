@@ -3,17 +3,16 @@
 @section('content')
     <div class="dash-content p-stable">
         @relativeInclude('show-partials.accordion')
-        <section class="padding">
-            <div class="header padding-bottom">
-                <span class="t-title lg">{{ $lesson->name_fa }}</span>
-                <button type="button" class="btn-circle me-auto si-bookmark-plus-r"></button>
-            </div>
-
-            <div class="content padding-x">
-                @foreach($sections as $section)
-                    @relativeInclude('show-partials.section-content')
-                @endforeach
-            </div>
+        <section class="transparent" id="lesson_sections">
+            <section class="transparent">
+                <div class="header p-0 bg-transparent">
+                    <span class="t-title lg">{{ $lesson->name_fa }}</span>
+                    <button type="button" class="btn-circle me-auto si-bookmark-plus-r"></button>
+                </div>
+            </section>
+            @foreach($sections as $section)
+                @relativeInclude('show-partials.section-content')
+            @endforeach
 
         </section>
     </div>
@@ -23,14 +22,14 @@
 @endsection
 
 @section('modals')
-    <form method="POST" action="" class="modal sm" id="next_section"
+    <form method="POST" action="{{ route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id]) }}" class="modal sm" id="next_section"
           data-jsc="ajax-form" data-after-success="append" style="display: none;">
         @csrf
         <input type="hidden" name="backurl" value="">
 
         <div class="card mb-0">
             <div class="header">
-                <div class="content-header">حذف آیتم</div>
+                <div class="content-header">تکمیل جلسه</div>
                 <i class="close si-cross-r"></i>
             </div>
             <div>
