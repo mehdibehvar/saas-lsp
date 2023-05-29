@@ -2,6 +2,8 @@
 
 namespace App\Modules\Migration\DataMigrator;
 
+use App\Core\Comment\Enums\CommentStatus;
+use App\Modules\CMS\Entities\Post;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\ConsoleOutput;
@@ -32,7 +34,7 @@ class CommentDataMigrator extends Command
 
     public function startMigration(&$progressBar): void
     {
-        DB::connection('migration_source_db')->table('lo7l_comments')->orderBy('id')->chunk(100, function ($comments) use ($progressBar) {
+        DB::connection('migration_source_db')->table('lo7l_comments')->orderBy('comment_ID')->chunk(100, function ($comments) use ($progressBar) {
             foreach ($comments as $comment) {
                 $commentMeta = DB::connection('migration_source_db')->table('lo7l_commentmeta')->where('comment_id', $comment->comment_ID)->get();
 
@@ -45,15 +47,35 @@ class CommentDataMigrator extends Command
         });
     }
 
-    public function mapOldSchemaToNew($post, $postMeta): array
+    public function mapOldSchemaToNew($comment, $commentMeta): array
     {
         return [
-
+            'id' => $comment->comment_ID,
+            'entity_id' => $comment->comment_post_ID,
+            'entity_type' => Post::class,
+            'author_id' => $comment->user_id,
+            'author_email' => $comment->comment_author_email,
+            'author_name' => $comment->comment_author,
+            'content' => $comment->comment_content,
+            'status' => $this->convertWordpressCommentStatus($comment->comment_approved),
+            'parent_id' => $comment->comment_parent == 0 ? null : $comment->comment_parent,
+            'ip' => $comment->comment_author_IP,
+            'created_at' => $comment->comment_date,
         ];
     }
 
     public function persistDataToNewSchema($comment): void
     {
-        DB::table('comments')->insertOrIgnore($comment);
+        DB::table('core_comments')->insertOrIgnore($comment);
+    }
+
+    private function convertWordpressCommentStatus($status): string
+    {
+        return match ($status) {
+            "0" => CommentStatus::Pending->value,
+            "1" => CommentStatus::Approved->value,
+            "post-trashed" => CommentStatus::Trash->value,
+            "spam" => CommentStatus::Spam->value,
+        };
     }
 }

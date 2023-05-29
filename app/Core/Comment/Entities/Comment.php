@@ -14,7 +14,6 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 class Comment extends Model
 {
     use HasFactory, SoftDeletes;
-    use EntityHasMetadataTrait;
 
     protected $table = 'core_comments';
     protected $perPage = 20;
@@ -32,11 +31,6 @@ class Comment extends Model
         'parent_id',
         'ip'
     ];
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Comment', 'دیدگاه');
-	}
 
     protected static function newFactory()
     {
