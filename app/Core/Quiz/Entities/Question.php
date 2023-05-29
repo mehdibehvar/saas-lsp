@@ -21,6 +21,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $media
  * @property string $answer_description
  * @property integer $max_point
+ * @property boolean $is_survey
  *
  * @property array $payload
  * @property QuestionType $type
@@ -44,6 +45,7 @@ class Question extends Model
         'type' => QuestionType::class,
         'difficulty_level' => DifficultyLevel::class,
         'payload' => 'array',
+        'is_survey' => 'boolean',
     ];
 
     protected static function newFactory()

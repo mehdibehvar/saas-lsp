@@ -8,6 +8,7 @@ use App\Core\Quiz\Entities\Answer;
 use App\Core\Quiz\Entities\Answersheet;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
+use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\Quiz\Enums\QuestionType;
 use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
@@ -23,8 +24,12 @@ class AnswersheetController
             ->where('quiz_id', '=', $quiz->id)
             ->get();
 
+        /* @var Question $question*/
         foreach ($questions as $question) {
             $userAnswer = $answers[$question->id] ?? [];
+            if (!$question->is_survey) {
+                $isCorrect = $this->answerIsCorrect($question, $userAnswer);
+            }
             Answer::query()
                 ->updateOrCreate([
                     'quiz_id' => $quiz->id,
@@ -33,8 +38,8 @@ class AnswersheetController
                     'question_id' => $question->id,
                 ], [
                     'answer' => $userAnswer,
-                    'is_correct' => ($isCorrect = $this->answerIsCorrect($question, $userAnswer)),
-                    'point' => $isCorrect ? $question->max_point : null,
+                    'status' => !isset($isCorrect) ? AnswerStatus::Survey->value : ($isCorrect ? AnswerStatus::Correct->value : AnswerStatus::Incorrect->value),
+                    'point' => isset($isCorrect) && $isCorrect ? $question->max_point : null,
                 ]);
         }
 
