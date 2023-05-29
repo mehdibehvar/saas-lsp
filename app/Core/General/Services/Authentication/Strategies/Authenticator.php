@@ -4,6 +4,7 @@ namespace App\Core\General\Services\Authentication\Strategies;
 
 use App\Core\General\Services\Authentication\Events\TwoFaEvent;
 use App\Core\General\Services\Authentication\Exceptions\Business\UserApplicationException;
+use App\Core\General\Services\Authentication\Notifications\TwoFaOtoEmailNotification;
 use App\Core\General\Services\Authentication\Notifications\TwoFaOtpNotification;
 use App\Core\General\Services\Authentication\Utilities\OtpGenerator;
 use Illuminate\Support\Carbon;
@@ -119,7 +120,11 @@ class Authenticator
 
         $this->twoFactor = true;
 
-        $this->user->notify(new TwoFaOtpNotification($otp));
+        if (is_valid_email($this->validatedData['input'])) {
+            $this->user->notify(new TwoFaOtoEmailNotification($otp));
+        } else {
+            $this->user->notify(new TwoFaOtpNotification($otp));
+        }
     }
 
     public function user(): ?User
