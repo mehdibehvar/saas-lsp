@@ -19,6 +19,11 @@ enum QuestionType: string
         };
     }
 
+    public function isMultiChoice()
+    {
+        return $this == self::MultiChoice;
+    }
+
     public function toPersian()
     {
         return match ($this) {

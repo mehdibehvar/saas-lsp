@@ -51,6 +51,23 @@ class Question extends Model
         return QuestionFactory::new();
     }
 
+    public function hasSeveralCorrectOptions(): bool
+    {
+        if (! isset($this->payload['options'])) {
+            return false;
+        }
+        $correctOptionCount = 0;
+        foreach ($this->payload['options'] as $option) {
+            if (isset($option['is_correct']) && $option['is_correct'] == 1) {
+                if (++$correctOptionCount > 1) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
     public function quiz(): BelongsTo
     {
         return $this->belongsTo(Quiz::class, 'quiz_id');
