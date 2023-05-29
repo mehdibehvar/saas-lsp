@@ -58,16 +58,20 @@ class AuthenticationController extends Controller
      */
     public function register(Request $request)
     {
-        $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
-        if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
-            return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+        try {
+            $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
+            if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
+                return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+            }
+
+            $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
+
+            $response = $this->authenticationService->register($request);
+
+            return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+        } catch (\Exception $exception) {
+            return JsonResponse::serviceUnavailable($exception->getMessage());
         }
-
-        $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
-
-        $response = $this->authenticationService->register($request);
-
-        return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     /**
@@ -108,16 +112,20 @@ class AuthenticationController extends Controller
      */
     public function login(Request $request)
     {
-        $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
-        if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
-            return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+        try {
+            $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
+            if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
+                return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+            }
+
+            $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
+
+            $response = $this->authenticationService->login($request);
+
+            return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+        } catch (\Exception $exception) {
+            return JsonResponse::serviceUnavailable($exception->getMessage());
         }
-
-        $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
-
-        $response = $this->authenticationService->login($request);
-
-        return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     public function loginForm(Request $request)
@@ -150,17 +158,21 @@ class AuthenticationController extends Controller
      */
     public function logout(Request $request)
     {
-        if ($request->is('api/*')) {
-            Auth::user()->tokens()?->delete();
-        } else {
-            Auth::logout();
-        }
+        try {
+            if ($request->is('api/*')) {
+                Auth::user()->tokens()?->delete();
+            } else {
+                Auth::logout();
+            }
 
-        if (isset($_COOKIE['token'])) {
-            setcookie('token', '', time() - 3600, '/');
-        }
+            if (isset($_COOKIE['token'])) {
+                setcookie('token', '', time() - 3600, '/');
+            }
 
-        return JsonResponse::success('');
+            return JsonResponse::success('');
+        } catch (\Exception $exception) {
+            return JsonResponse::serviceUnavailable($exception->getMessage());
+        }
     }
 
     public function verifyForm(Request $request)
@@ -214,16 +226,20 @@ class AuthenticationController extends Controller
      */
     public function verifyOTP(Request $request)
     {
-        $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
-        if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
-            return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+        try {
+            $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
+            if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
+                return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+            }
+
+            $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
+
+            $response = $this->authenticationService->verify($request);
+
+            return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+        } catch (\Exception $exception) {
+            return JsonResponse::serviceUnavailable($exception->getMessage());
         }
-
-        $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
-
-        $response = $this->authenticationService->verify($request);
-
-        return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     /**
@@ -254,16 +270,20 @@ class AuthenticationController extends Controller
      */
     public function sendOTP(Request $request)
     {
-        $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
-        if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
-            return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+        try {
+            $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
+            if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
+                return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+            }
+
+            $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
+
+            $response = $this->authenticationService->send($request);
+
+            return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
+        } catch (\Exception $exception) {
+            return JsonResponse::serviceUnavailable($exception->getMessage());
         }
-
-        $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
-
-        $response = $this->authenticationService->send($request);
-
-        return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
     /**

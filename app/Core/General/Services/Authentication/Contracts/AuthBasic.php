@@ -36,21 +36,25 @@ abstract class AuthBasic
 
     public function verify(Request $request): Response
     {
-        $otp = sprintf("%s%s%s%s%s%s",
-            $request->get('otp_6'),
-            $request->get('otp_5'),
-            $request->get('otp_4'),
-            $request->get('otp_3'),
-            $request->get('otp_2'),
-            $request->get('otp_1'),
-        );
+        if ($request->has('otp_1')) {
+            $otp = sprintf("%s%s%s%s%s%s",
+                $request->get('otp_6'),
+                $request->get('otp_5'),
+                $request->get('otp_4'),
+                $request->get('otp_3'),
+                $request->get('otp_2'),
+                $request->get('otp_1'),
+            );
 
-        $request->request->add(['otp' => $otp]);
+            $request->request->add(['otp' => $otp]);
+        }
 
         $verifyOtpValidator = VerifyOtpValidator::validateOrFail($request->all());
 
         try {
             $authenticator = Authenticator::data($verifyOtpValidator->all());
+
+            $authenticator->verifyOtp();
 
             if (is_valid_mobile($verifyOtpValidator->get('input'))) {
                 $authenticator->verifyMobile();

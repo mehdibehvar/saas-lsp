@@ -72,7 +72,7 @@ $(document).ready(function ($) {
     });
 
     // Dropdown
-    $(document).on('click', '[data-jsc=dropdown]', function (e) {
+    $(document).on('click', '[data-jsc=dropdown], .dropdown', function (e) {
         e.stopPropagation();
 
         $(this).toggleClass('show');
@@ -86,6 +86,12 @@ $(document).ready(function ($) {
     });
 
     $(document).on('change', '[data-jsc=ajax-request-onChange]', function (e) {
+        e.preventDefault();
+
+        Utils.handleAjaxRequest($(this));
+    });
+
+    $(document).on('keyup', '[data-jsc=ajax-request-onkeyup]', function (e) {
         e.preventDefault();
 
         Utils.handleAjaxRequest($(this));

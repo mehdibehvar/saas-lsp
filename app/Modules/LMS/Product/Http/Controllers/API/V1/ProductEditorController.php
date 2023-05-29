@@ -459,7 +459,8 @@ class ProductEditorController extends Controller
             'videos_count' => $product->items()->where('type', ProductItemType::Video)->count(),
         ];
 
-        $defaultType = $types ?? [ProductItemType::Chapter, ProductItemType::Heading, ProductItemType::Contest, ProductItemType::Assessment];
+
+        $defaultType = !empty($types) ? $types : [ProductItemType::Chapter, ProductItemType::Heading, ProductItemType::Contest, ProductItemType::Assessment];
 
         $items = $product
             ->items()
