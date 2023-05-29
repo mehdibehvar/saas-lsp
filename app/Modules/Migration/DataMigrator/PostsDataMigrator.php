@@ -69,11 +69,6 @@ class PostsDataMigrator extends Command
         DB::table('cms_posts')->insertOrIgnore($user);
     }
 
-    public function writeLog()
-    {
-
-    }
-
     private function convertWordpressStatusToCmsStatus(string $status): string
     {
         //TODO: Private, inherit, auto-draft, future,

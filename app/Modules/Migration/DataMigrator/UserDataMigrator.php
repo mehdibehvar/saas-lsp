@@ -62,9 +62,4 @@ class UserDataMigrator extends Command
     {
         DB::table('users')->insertOrIgnore($user);
     }
-
-    public function writeLog()
-    {
-
-    }
 }

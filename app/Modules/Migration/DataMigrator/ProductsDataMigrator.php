@@ -84,9 +84,4 @@ class ProductsDataMigrator extends Command
     {
         DB::table('lms_products_test')->insertOrIgnore($product);
     }
-
-    public function writeLog()
-    {
-
-    }
 }

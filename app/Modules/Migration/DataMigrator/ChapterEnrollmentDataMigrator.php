@@ -58,9 +58,4 @@ class ChapterEnrollmentDataMigrator extends Command
     {
         DB::table('lms_chapter_enrollments')->insertOrIgnore($chapterEnrollment);
     }
-
-    public function writeLog()
-    {
-
-    }
 }
