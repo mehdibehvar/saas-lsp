@@ -362,7 +362,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     }
 
     /*Accessors*/
-    public function setOTPAttribute(int $otp)
+    public function setOTPAttribute(int $otp): void
     {
         $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
 
@@ -371,7 +371,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         $this->attributes['meta'] = json_encode($meta);
     }
 
-    public function setOTPExpiresAtAttribute(Carbon $otpExpiresAt)
+    public function setOTPExpiresAtAttribute(Carbon $otpExpiresAt): void
     {
         $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
 
@@ -380,7 +380,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         $this->attributes['meta'] = json_encode($meta);
     }
 
-    public function setMobileVerifiedAttribute(bool $verified)
+    public function setMobileVerifiedAttribute(bool $verified): void
     {
         $meta = $this->getMetaAsArray();
         $meta['mobile_verified'] = $verified;
