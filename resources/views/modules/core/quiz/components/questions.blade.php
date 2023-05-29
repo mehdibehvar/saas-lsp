@@ -8,6 +8,9 @@
                 <span class="ms-2">{{ $loop->iteration }}- </span>
                 <div>{!! $question->question !!}</div>
             </div>
+            @if($question->type->isMultiChoice() && $question->hasSeveralCorrectOptions())
+                <span class="text-secondary-50 fs-14">(توجه: این سوال چند گزینه صحیح دارد)</span>
+            @endif
             <div class="">
                 @php($answer = $question->answers->first())
                 @relativeInclude('types.'.$question->type->value)

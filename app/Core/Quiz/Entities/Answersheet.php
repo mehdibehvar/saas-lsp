@@ -5,6 +5,7 @@ namespace App\Core\Quiz\Entities;
 use App\Core\Quiz\Database\Factories\AnswersheetFactory;
 use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -49,6 +50,18 @@ class Answersheet extends Model
     protected static function newFactory()
     {
         return AnswersheetFactory::new();
+    }
+
+    public static function init(Quiz $quiz): self
+    {
+        return Answersheet::query()
+            ->updateOrCreate([
+                'quiz_id' => $quiz->id,
+                'user_id' => UserService::userId(),
+            ], [
+                'status' => AnswersheetStatus::Inprogress,
+                'ends_at' => now(),
+            ]);
     }
 
     public function user(): BelongsTo

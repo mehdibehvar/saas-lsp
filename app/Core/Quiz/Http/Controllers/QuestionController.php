@@ -16,7 +16,7 @@ class QuestionController
         $validator = QuestionValidator::validateOrFail($request->all());
         $data = $validator->only([
             'max_point', 'group', 'answer_description',
-            'type', 'question', 'payload',
+            'type', 'question', 'payload', 'is_survey',
             'media', 'difficulty_level',
         ]);
 
@@ -30,6 +30,7 @@ class QuestionController
         $question->answer_description = $data['answer_description'] ?? null;
         // [OptionsShape([['text' => 'string', 'is_correct' => 0|1], ...])]
         $question->payload = $data['payload'] ?? null;
+        $question->is_survey = isset($data['is_survey']);
         $question->save();
 
         $fileData = json_decode($validator->get('file'), true);

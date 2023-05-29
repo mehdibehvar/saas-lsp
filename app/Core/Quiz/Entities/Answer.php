@@ -3,6 +3,7 @@
 namespace App\Core\Quiz\Entities;
 
 use App\Core\Quiz\Database\Factories\AnswerFactory;
+use App\Core\Quiz\Enums\AnswerStatus;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -18,7 +19,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property integer $point
  *
  * @property array $answer
- * @property boolean $is_correct
+ * @property AnswerStatus $status
  *
  * @property Carbon $created_at
  * @property Carbon $updated_at
@@ -35,7 +36,7 @@ class Answer extends Model
 
     protected $casts = [
         'answer' => 'array',
-        'is_correct' => 'boolean',
+        'status' => AnswerStatus::class,
     ];
 
     protected static function newFactory()
