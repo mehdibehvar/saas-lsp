@@ -1,36 +1,20 @@
-<div class="list-row type-text post approved hover-action">
+<div class="list-row">
     <div class="content">
-        <input type="checkbox" name="" class="ms-4">
-        <div class="list-col flex-grow-1">
-            <a href="{{ $hook->slug }}" class="title sm fw-600 text-primary-dark">{{ $hook->title_fa }}</a>
-            <span class="subtitle">{{ $hook->title_en }}</span>
-            <div class="options ha-show">
-                <a href="{{ route('cms.hook.edit', $hook->id) }}">ویرایش</a>
-                <a class="text-danger hoverable" data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ route('cms.hook.delete', $hook->id) }}","header":"حذف قلاب","message":"آیا قصد دارید این قلاب را حذف کنید؟","btn":"بستن"}'>
-                    حذف
-                </a>
+        <div class="scrollable">
+            <div class="list-col">
+                <span class="title">{{ $hook->title_fa }}</span>
+                <small class="subtitle">{{ $hook->title_en }}</small>
+            </div>
+            <div class="list-col">
+                <span class="title">وضعیت</span>
+                <small class="subtitle">{{ $hook->status->toPersian() }}</small>
             </div>
         </div>
-        <div class="list-col sm">
-            <a href="#" class="subtitle text-primary-dark">
-                {{ $hook->mainCategory->name_fa ?? '-' }}
-            </a>
-        </div>
-        <div class="list-col sm">
-            <span class="subtitle">
-            {{ $hook->status->toPersian() }}
-            </span>
-        </div>
-        <div class="list-col sm">
-            <span class="subtitle">
-            {{ $hook->created_at_fa }}
-            </span>
-        </div>
-        <div class="list-col sm">
-            <span class="subtitle">
-            {{ $hook->updated_at_fa }}
-            </span>
-        </div>
+        <a href="{{ $hook->fileDownloadLink }}" class="row-icon btn-circle sm si-file-download" target="_blank"></a>
+        <a href="{{ $hook->bannerDownloadLink }}" target="_blank" class="row-icon btn-circle sm si-image-download"></a>
+        <a href="{{ route('cms.hook.edit', $hook->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+        <a class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
+           data-modal='{"action":"{{ route('cms.hook.delete', $hook->id) }}","header":"حذف قلاب","message":"آیا قصد دارید این قلاب را حذف کنید؟","btn":"بستن"}'>
+        </a>
     </div>
 </div>
