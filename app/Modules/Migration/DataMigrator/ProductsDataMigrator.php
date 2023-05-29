@@ -2,6 +2,7 @@
 
 namespace App\Modules\Migration\DataMigrator;
 
+use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductStreamService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -19,8 +20,9 @@ class ProductsDataMigrator extends Command
         $this->info("Started migrating products data\n");
         $output = new ConsoleOutput();
         $progressBar = new ProgressBar($output);
-        $progressBarStepDependsOnProductsCount = DB::connection('migration_source_db')->table('products')->count();
-        $progressBar->start($progressBarStepDependsOnProductsCount);
+        $productsCount = DB::connection('migration_source_db')->table('products')->count();
+        $productItemsCount = DB::connection('migration_source_db')->table('product_items')->count();
+        $progressBar->start(($productsCount + $productItemsCount));
         $this->info("\n");
 
         $this->startMigration($progressBar);
@@ -35,17 +37,30 @@ class ProductsDataMigrator extends Command
     {
         DB::connection('migration_source_db')->table('products')->orderBy('id')->chunk(100, function ($products) use ($progressBar) {
             foreach ($products as $product) {
-                $product = $this->mapOldSchemaToNew($product);
+                $product = $this->mapOldProductSchemaToNew($product);
 
-                $this->persistDataToNewSchema($product);
+                $this->persistProductDataToNewSchema($product);
 
                 $progressBar->advance();
             }
         });
+
+        DB::connection('migration_source_db')->table('product_items')->orderBy('id')->chunk(100, function ($productItems) use ($progressBar) {
+            foreach ($productItems as $productItem) {
+                $productItem = $this->mapOldProductItemSchemaToNew($productItem);
+
+                $this->persistProductItemDataToNewSchema($productItem);
+
+                $progressBar->advance();
+            }
+        });
+
+        //TODO: product_item_roots
     }
 
-    public function mapOldSchemaToNew($product): array
+    public function mapOldProductSchemaToNew($product): array
     {
+        //TODO: convertWordpressProductStatus
         return [
             'id' => $product->id,
             'type' => $product->type,
@@ -66,7 +81,7 @@ class ProductsDataMigrator extends Command
             ]),
             'price' => $product->price,
             'max_discount_percent' => $product->max_discount_percent,
-            'status' => $product->status,
+            'status' => $this->convertWordpressProductStatus($product->status),
             'meta' => json_encode([
                 'banner_url' => $product->banner_url,
                 'catalogue_url' => $product->catalogue_url
@@ -80,8 +95,45 @@ class ProductsDataMigrator extends Command
         ];
     }
 
-    public function persistDataToNewSchema($product): void
+    public function mapOldProductItemSchemaToNew($productItem): array
     {
-        DB::table('lms_products_test')->insertOrIgnore($product);
+        return [
+            'id' => $productItem->id,
+            'root_item' => $productItem->root_item,
+            'parent_id' => $productItem->parent_id,
+            'product_id' => $productItem->product_id,
+            'teacher_id' => $productItem->teacher_id,
+            'type' => $productItem->type,
+            'title' => $productItem->title,
+            'description' => $productItem->description,
+            'is_demo' => $productItem->is_demo,
+            'is_wrapper' => $productItem->is_wrapper,
+            'payload' => $productItem->payload,
+            'order' => $productItem->order,
+            'creator_id' => $productItem->created_by,
+            'published_at' => $productItem->published_at,
+            'scheduled_for' => $productItem->scheduled_for,
+            'created_at' => $productItem->created_at,
+        ];
+    }
+
+    public function persistProductDataToNewSchema($product): void
+    {
+        DB::table('lms_products')->insertOrIgnore($product);
+    }
+
+    public function persistProductItemDataToNewSchema($productItem): void
+    {
+        DB::table('lms_product_items')->insertOrIgnore($productItem);
+    }
+
+    private function convertWordpressProductStatus($status): string
+    {
+        return match ($status) {
+            1, 2 => ProductStatus::Holding->value,
+            3 => ProductStatus::InProgress->value,
+            4 => ProductStatus::Completed->value,
+            6 => ProductStatus::Archived->value
+        };
     }
 }
