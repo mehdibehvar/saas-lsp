@@ -1,14 +1,14 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <div class="list-col">
+            <div class="list-col lg">
                 <span class="title">{{ $hook->title_fa }}</span>
                 <small class="subtitle">{{ $hook->title_en }}</small>
             </div>
-            <div class="list-col">
-                <span class="title">وضعیت</span>
-                <small class="subtitle">{{ $hook->status->toPersian() }}</small>
-            </div>
+        </div>
+        <div class="list-col">
+            <span class="title">وضعیت</span>
+            <small class="subtitle">{{ $hook->status->toPersian() }}</small>
         </div>
         <a href="{{ $hook->fileDownloadLink }}" class="row-icon btn-circle sm si-file-download" target="_blank"></a>
         <a href="{{ $hook->bannerDownloadLink }}" target="_blank" class="row-icon btn-circle sm si-image-download"></a>
