@@ -8,17 +8,19 @@ use App\Core\User\Entities\User;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentLogFilter;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Http\Request;
 
 class EnrollmentLogController extends Controller
 {
-    public function logs(Request $request)
+    public function logs(Request $request, Enrollment $enrollment)
     {
         $enrollmentLogFilter = new EnrollmentLogFilter();
         $enrollmentLogs = $enrollmentLogFilter->user($request->user()->id)
-            ->enrollment($request->get('enrollment_id'))
+            ->enrollment($enrollment->id)
             ->productItem($request->get('product_item_id'))
             ->get()->keyBy('product_item_id');
 
@@ -32,7 +34,17 @@ class EnrollmentLogController extends Controller
         }
 
         try {
-            EnrollmentLog::{$request->get('signal')}(ProductItem::find($productItemId), $enrollment, $request->user(), new Ip($request->ip()));
+            if (!Enrollment::exists($request->user()->id, $enrollment->product->id, Product::class)
+                and !Enrollment::exists($request->user()->id, $productItemId, ProductItem::class)) {
+                throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
+            }
+
+            EnrollmentLog::{$request->get('signal')}(
+                ProductItem::find($productItemId),
+                $enrollment,
+                $request->user(),
+                new Ip($request->ip())
+            );
         } catch (\Exception $exception) {
             return JsonResponse::badRequest($exception->getMessage());
         }

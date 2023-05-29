@@ -1,5 +1,5 @@
 <form action="{{ route('core.quiz.answersheet.store', ['quiz' => $quiz->id]) }}" class="row g-4 mt-0"
-      method="post" data-jsc="ajax-form" data-after-success="refresh">
+      method="post" data-jsc="ajax-form" data-after-success="replace" data-target=".question-box">
     @csrf
 
     @foreach($questions as $question)

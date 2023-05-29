@@ -23,19 +23,20 @@ $inEditMode = request('mode') == 'edit';
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="dns-prefetch" id="storage_url" href="{{ base_storage_url() }}" />
     <link rel="preconnect" href="{{ base_storage_url() }}" />
+    <link rel="stylesheet" href="{{ asset('css/page-editor.css') }}" />
 
 </head>
 <body>
 @if(! $inEditMode)
     <a href="{{ route(Route::current()->getName(), ['mode' => 'edit']) }}"
-       class="btn-primary sm si-edit-r fs-20 font-weight-bold icon btn-edit-mode"></a>
+       class="page-editor-btn-icon page-editor-btn-edit-mode"></a>
 @endif
 <section class="pt-5" id="portfolios">
     <div class="container">
         <h1 {{ $inEditMode ? 'data-e=textarea:heedTitle' : '' }} class="mb-3">{{ $pageMeta['heedTitle']['content'] ?? 'آموزش برنامه نویسی با سون لرن' }}</h1>
         <div class="row">
             <div class="col-md-4 col-sm-6 col-12 mb-3">
-                <div class="card h-100 border-0 justify-content-center d-flex">
+                <div class="page-editor-card h-100 border-0 justify-content-center d-flex">
                     <img
                         {{ $inEditMode ? 'data-e=image:top_image' : '' }} class="{{ $pageMeta['top_image']['classes'] ?? 'card-img-top' }}"
                         src="{{ isset($pageMeta['top_image']['image']) ? storage_url($pageMeta['top_image']['image']) : asset('img/logo.svg') }}"
@@ -43,7 +44,7 @@ $inEditMode = request('mode') == 'edit';
                 </div>
             </div>
             <div class="col-md-4 col-sm-6 col-12 mb-3">
-                <div class="card h-100 w-100">
+                <div class="page-editor-card h-100 w-100">
                     <video {{ $inEditMode ? 'data-e=video:top_video' : '' }} controls
                            class="{{ $pageMeta['top_video']['classes'] ?? '' }}"
                            width="{{ $pageMeta['top_video']['width'] ?? '100%' }}"

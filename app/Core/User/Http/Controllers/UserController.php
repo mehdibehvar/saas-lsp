@@ -104,10 +104,15 @@ class UserController extends Controller
     public function updatePassword(Request $request)
     {
         $updatePasswordValidator = UpdatePasswordValidator::validateOrFail($request->all());
-        $currentUser = UserService::user();
 
-        $currentUser->password = Hash::make($updatePasswordValidator->get('password'));
-        $currentUser->save();
+        try {
+            $currentUser = UserService::user();
+
+            $currentUser->password = Hash::make($updatePasswordValidator->get('password'));
+            $currentUser->save();
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
 
         return JsonResponse::success('رمزعبور بروزرسانی شد');
     }

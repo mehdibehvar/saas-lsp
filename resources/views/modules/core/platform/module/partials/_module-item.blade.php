@@ -25,7 +25,7 @@
                             <input type="hidden" name="is_expanded" value="0">
                             <input type="checkbox" class="switch" name="is_expanded" value="1"
                                    @if($module->is_expanded) checked="checked" @endif>
-                            باز باشد؟
+                            باز شده
                         </label>
                     </form>
                 @endif

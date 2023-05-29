@@ -13,7 +13,7 @@ use App\Core\User\Entities\User;
 class Authenticator
 {
     private array $validatedData;
-    private ?User $user;
+    public ?User $user;
 
     public static function data(array $data): self
     {
@@ -155,5 +155,11 @@ class Authenticator
         $this->user->save();
 
         return $otp;
+    }
+
+    public function setUser(User $user): self
+    {
+        $this->user = $user;
+        return $this;
     }
 }

@@ -15,16 +15,6 @@
     &-info {
         .item {
             padding: 14px 16px;
-
-            .text {
-                display: none;
-            }
-
-            &.active {
-                .text {
-                    display: flex;
-                }
-            }
         }
     }
 }

@@ -17669,10 +17669,6 @@ tool-tip {
   gap: calc(var(--base-gutter) * 1.5);
 }
 
-.phpdebugbar {
-  display: none !important;
-}
-
 .survey-screen {
   display: -webkit-flex;
   display: flex;
@@ -18299,12 +18295,6 @@ tool-tip {
   }
   .card-info .item {
     padding: 14px 16px;
-  }
-  .card-info .item .text {
-    display: none;
-  }
-  .card-info .item.active .text {
-    display: flex;
   }
   .list-row > .content .separator {
     font-size: 16px;

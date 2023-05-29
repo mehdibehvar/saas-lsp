@@ -13,6 +13,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read integer $id
  * @property integer $user_id
  * @property integer $subscription_id
+ * @property integer $module_id
+ * @property integer $lesson_id
  * @property integer $section_id
  * @property integer $course_id
  * @property array $payload
@@ -26,6 +28,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read Course $course
  * @property-read User $user
  * @property-read Subscription $subscription
+ * @property-read Module $module
+ * @property-read Lesson $lesson
  * @property-read Section $section
  */
 class UserSection extends Model
@@ -92,6 +96,16 @@ class UserSection extends Model
     public function subscription(): BelongsTo
     {
         return $this->belongsTo(Subscription::class, 'subscription_id');
+    }
+
+    public function lesson(): BelongsTo
+    {
+        return $this->belongsTo(Lesson::class, 'lesson_id');
+    }
+
+    public function module(): BelongsTo
+    {
+        return $this->belongsTo(Module::class, 'module_id');
     }
 
     public function section(): BelongsTo

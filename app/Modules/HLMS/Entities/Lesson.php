@@ -56,6 +56,17 @@ class Lesson extends Model
         return ($lastItem->order ?? 0) + 1;
     }
 
+    public function isCompleted($logs): bool
+    {
+        foreach ($this->sections as $section) {
+            if (!$section->isCompleted($logs)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public function hrefId()
     {
         return Str::lower(Str::replace(' ', '_', $this->name_en));
