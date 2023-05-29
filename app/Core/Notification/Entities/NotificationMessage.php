@@ -26,8 +26,6 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
  */
 class NotificationMessage extends Model
 {
-    use EntityHasMetadataTrait;
-
     use HasEvent;
 
     protected $casts = [
@@ -37,8 +35,4 @@ class NotificationMessage extends Model
         'is_active' => 'boolean',
     ];
 
-
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Notification message', 'پیام اطلاع رسانی');
-	}
 }

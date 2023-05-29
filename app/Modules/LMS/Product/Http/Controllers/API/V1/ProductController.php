@@ -415,6 +415,26 @@ class ProductController extends Controller
         return JsonResponse::success('', ($products?->toArray() ?? []));
     }
 
+    public function getNextItem(Request $request, Product $product, $productItemId)
+    {
+        $productItem = ProductItem::find($productItemId);
+        if ($productItem->type == ProductItemType::Chapter) {
+            return JsonResponse::success('', $product->nextChapter($productItem)?->toArray() ?? []);
+        } else {
+            return JsonResponse::success('', $product->nextItem($productItem)?->toArray() ?? []);
+        }
+    }
+
+    public function getPrevItem(Request $request, Product $product, $productItemId)
+    {
+        $productItem = ProductItem::find($productItemId);
+        if ($productItem->type == ProductItemType::Chapter) {
+            return JsonResponse::success('', $product->prevChapter($productItem)?->toArray() ?? []);
+        } else {
+            return JsonResponse::success('', $product->prevItem($productItem)?->toArray() ?? []);
+        }
+    }
+
     private function updateProduct(Request $request, UpdateProductDTO $productInfo)
     {
         $product = Product::find($request->get('product_id'));

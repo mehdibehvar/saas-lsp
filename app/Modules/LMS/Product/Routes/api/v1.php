@@ -18,6 +18,8 @@ Route::prefix('v1/lms/product')->name('api.lms.product.')->group(function () {
 
     Route::get('{product:id}/chapters', [ProductController::class, 'chapters']);
     Route::get('{product:id}/chapter/{id}/stats', [ProductController::class, 'getChapterStats'])->middleware('auth:sanctum');
+    Route::get('{product:id}/item/{id}/next', [ProductController::class, 'getNextItem']);
+    Route::get('{product:id}/item/{id}/prev', [ProductController::class, 'getPrevItem']);
     Route::get('search', [ProductController::class, 'search'])->name('search');
     Route::get('chapter-and-courses', [ProductController::class, 'search'])->name('search');
     Route::post('save', [ProductController::class, 'save'])->name('save');

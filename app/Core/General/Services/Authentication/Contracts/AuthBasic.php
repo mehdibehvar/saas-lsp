@@ -52,6 +52,8 @@ abstract class AuthBasic
         try {
             $authenticator = Authenticator::data($verifyOtpValidator->all());
 
+//            $authenticator->verifyOtp();
+
             if (is_valid_mobile($verifyOtpValidator->get('input'))) {
                 $authenticator->verifyMobile();
             } else {
