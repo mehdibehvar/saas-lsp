@@ -6,7 +6,7 @@
                 <small class="subtitle">{{ $hook->title_en }}</small>
             </div>
         </div>
-        <div class="list-col">
+        <div class="list-col align-items-end">
             <span class="title">وضعیت</span>
             <small class="subtitle">{{ $hook->status->toPersian() }}</small>
         </div>

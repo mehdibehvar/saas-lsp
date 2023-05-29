@@ -4,7 +4,7 @@
     <div class="dash-content">
         <section>
             <div class="header row">
-                <a href="{{ route('cms.hook.add') }}" class="btn btn-success">
+                <a href="{{ route('cms.hook.add') }}" class="btn btn-success sm">
                     <i class="si-plus-r"></i>
                     افزودن قلاب
                 </a>
