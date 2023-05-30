@@ -12,7 +12,7 @@ use App\Core\User\Entities\User;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Enums\HookStatus;
 use App\Modules\CMS\Http\Filters\HookFilter;
-use App\Modules\CMS\Validators\CreateHookValidator;
+use App\Modules\CMS\Validators\CreateBannerValidator;
 use App\Modules\CMS\Validators\UpdateHookValidator;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -60,7 +60,7 @@ class HookController extends Controller
 
     public function create(Request $request)
     {
-        CreateHookValidator::validateOrFail($request->all());
+        CreateBannerValidator::validateOrFail($request->all());
         list($attachmentFile, $attachmentBanner) = $this->setAttachment($request);
         $hook = Hook::create(array_merge(
             $request->all(),

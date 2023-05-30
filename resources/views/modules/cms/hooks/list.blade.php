@@ -8,7 +8,7 @@
                     <i class="si-plus-r"></i>
                     افزودن قلاب
                 </a>
-                <div class="col-lg-2 col-sm-6 ltr me-auto">
+                <div class="col-lg-2 col-sm-6 me-auto">
                     @include('Component::search-box', ['parent_class' => 'col-12','input_class' => ''])
                 </div>
             </div>

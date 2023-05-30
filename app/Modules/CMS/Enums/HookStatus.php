@@ -15,7 +15,7 @@ enum HookStatus: string
             HookStatus::Draft => 'پیش نویس',
             HookStatus::Pending => 'منتظر تایید',
             HookStatus::Published => 'منتشر شده',
-            HookStatus::Archived => 'بایگانی شده',
+            HookStatus::Archived => 'آرشیو شده',
         };
     }
 
