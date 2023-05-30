@@ -6,6 +6,7 @@ use App\Modules\Marketing\Banner\Database\factories\BannerFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * @property-read int $id
@@ -36,5 +37,10 @@ class Banner extends Model
     protected static function newFactory(): BannerFactory
     {
         return BannerFactory::new();
+    }
+
+    public function getImageDownloadLinkAttribute()
+    {
+        return Storage::url($this->attributes['image']);
     }
 }

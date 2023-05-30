@@ -14,7 +14,7 @@ class BannerFactory extends Factory
         $faker_fa = \Faker\Factory::create('fa_IR');
         return [
             'slug' => $this->faker->unique()->slug(),
-            'title' => $faker_fa->unique()->realText(rand(30, 150)),
+            'title' => $faker_fa->unique()->realText(rand(30, 50)),
             'image' => '',
             'url' => $this->faker->unique()->slug(),
             'width' => rand(100, 500),
