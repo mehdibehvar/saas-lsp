@@ -87,7 +87,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public const SYSTEM_ID = 7;
     public $timestamps = false;
-    protected $guarded = ['password'];
+    protected $guarded = [];
     protected $primaryKey = 'id';
     protected $dates = [
         'user_registered'
