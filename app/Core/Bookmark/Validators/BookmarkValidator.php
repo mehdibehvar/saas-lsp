@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Core\Bookmark\Validators;
+
+use App\Core\General\Contracts\EntityValidator;
+
+class BookmarkValidator extends EntityValidator
+{
+    public function rules(): array
+    {
+        return [
+            'entity_type' => 'required|string',
+            'entity_id' => 'required|numeric',
+        ];
+    }
+
+    public function hasCustomError(): bool
+    {
+        $entityId = $this->get('entity_id');
+        $entityType = $this->get('entity_type');
+
+        if (!method_exists($entityType, 'query')) {
+            $this->setError('موجودیت مورد نظر یافت نشد!');
+
+            return true;
+        }
+        try {
+            $entity = $entityType->query()->find($entityId);
+        }catch (\Exception $e) {
+            $this->setError('موجودیت مورد نظر یافت نشد!');
+
+            return true;
+        }
+
+        if (! $entity) {
+            $this->setError('موجودیت مورد نظر یافت نشد!');
+
+            return true;
+        }
+
+        return false;
+    }
+}

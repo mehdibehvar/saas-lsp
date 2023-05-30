@@ -37,15 +37,34 @@ class Bookmark extends Model
         return BookmarkFactory::new();
     }
 
-    public static function createOrUpdate(Model $entity, $userId, $ip)
+    public static function toggle(string $entityType, int $entityId, $userId, $ip)
     {
+        /* @var self $oldBookmark */
+        $oldBookmark = self::withTrashed()
+            ->where('entity_type', '=', $entityType)
+            ->where('entity_id', '=', $entityId)
+            ->where('user_id', '=', $userId)
+            ->first();
+
+        if ($oldBookmark) {
+            if ($oldBookmark->deleted_at) {
+                $oldBookmark->restore();
+
+                return true;
+            }
+            $oldBookmark->delete();
+
+            return true;
+        }
+
         $bookmark = new self();
         $bookmark->user_id = $userId;
-        $bookmark->entity_id = $entity->isDirty();
-        $bookmark->entity_type = get_class($entity);
+        $bookmark->entity_id = $entityId;
+        $bookmark->entity_type = $entityType;
         $bookmark->ip = $ip;
+        $bookmark->save();
 
-        return $bookmark;
+        return true;
     }
 
     public function user(): BelongsTo
