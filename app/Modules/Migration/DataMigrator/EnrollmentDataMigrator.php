@@ -2,7 +2,9 @@
 
 namespace App\Modules\Migration\DataMigrator;
 
-use App\Modules\Shop\Entities\Product;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Helper\ProgressBar;
@@ -59,7 +61,7 @@ class EnrollmentDataMigrator extends Command
             'pay_amount' => $enrollment->current_paid,
             'cart_id' => $enrollment->cart_id,
             'access_percent' => $enrollment->access_percent,
-            'progress_percent' => $this->calculateProgressPercent($enrollment->completed_count, $enrollment->main_items_count),
+            'progress_percent' => $this->calculateProgressPercent($enrollment->product_id, $enrollment->completed_count),
             'payload' => json_encode([]),
             'is_active' => $enrollment->is_active,
             'expiration_date' => $enrollment->expiration_date,
@@ -77,11 +79,27 @@ class EnrollmentDataMigrator extends Command
 
     private function convertOldType($type)
     {
-        return 1;
+        return EnrollmentType::Product->value;
     }
 
-    private function calculateProgressPercent($completedCount, $mainItemsCount)
+    private function calculateProgressPercent($productId, $completedCount)
     {
-        return 1;
+        $publishedItemsCount = Product::find($productId)->items()->where('type', ProductItemType::Video)->whereNotNull('published_at')->count();
+
+        if ($publishedItemsCount) {
+            $product = Product::find($productId);
+            if ($product->isCompleted()) {
+                $percent = ceil(($completedCount / $publishedItemsCount) * 100);
+            } else {
+                $percent = ceil(($completedCount / $product->items()->count()) * 100);
+            }
+
+            if ($percent > 100)
+                return 100;
+
+            return $percent ?? 0;
+        }
+
+        return 0;
     }
 }
