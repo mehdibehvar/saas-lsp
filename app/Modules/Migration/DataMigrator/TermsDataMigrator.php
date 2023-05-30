@@ -51,6 +51,7 @@ class TermsDataMigrator extends Command
 
     public function mapOldSchemaToNew($term, $termMeta, $termTaxonomy, $termRelationship)
     {
+        //TODO: Modules, related_keywords,
         foreach ($termTaxonomy as $taxonomy) {
             return [
                 'id' => $term->term_id,
@@ -58,6 +59,7 @@ class TermsDataMigrator extends Command
                 'slug' => $term->slug,
                 'name_en' => $term->name,
                 'name_fa' => $term->name,
+                'parent_id' => $taxonomy->parent,
             ];
         }
     }
