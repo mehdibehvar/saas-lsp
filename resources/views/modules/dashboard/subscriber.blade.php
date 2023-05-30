@@ -56,12 +56,6 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-3 col-6">
-                        <div class="card-add-section" data-jsc="modal#modal-add-section">
-                            <i class="si-plus-r"></i>
-                            <span class="title">افزودن آمار</span>
-                        </div>
-                    </div>
                 </div>
             </section>
             <section class="transparent">
@@ -158,10 +152,6 @@
                     </div>
                 </div>
             </section>
-            <div class="card-add-section justify-content-center py-5" data-jsc="modal#modal-add-section">
-                <i class="si-plus-r"></i>
-                <span class="title">افزودن آمار</span>
-            </div>
             <section class="d-none">
                 <div class="header card-info p-0">
                     <a class="item active">
@@ -812,6 +802,109 @@
                     </div>
                 </div>
             </section>
+            <section>
+                <div class="header card-info p-0">
+                    <div class="item active">
+                        <div class="text">
+                            <span class="title">آمار کاربران و لیدها</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="padding-x">
+                    <div class="col-12 pb-5">
+                        <div class="row justify-content-end">
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <select class="sm" name="">
+                                    <option value="">روزانه</option>
+                                    <option value="">ماهانه</option>
+                                    <option value="">سالانه</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div id="statistics_of_users_and_leads"></div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="header card-info p-0">
+                    <div class="item active">
+                        <div class="text">
+                            <span class="title">آمار کاربران و لیدها</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="padding-x">
+                    <div class="col-12 pb-5">
+                        <div class="row justify-content-end">
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <select class="sm" name="">
+                                    <option value="">روزانه</option>
+                                    <option value="">ماهانه</option>
+                                    <option value="">سالانه</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div id="statistics_of_users_and_leads_b"></div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="header card-info p-0">
+                    <div class="item">
+                        <div class="text">
+                            <span class="title">آمار ثبت نام دوره ها</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="padding">
+                    <div class="col-12 pb-5">
+                        <div class="row justify-content-end">
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <select class="sm" name="">
+                                    <option value="">روزانه</option>
+                                    <option value="">ماهانه</option>
+                                    <option value="">سالانه</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="card-add-section justify-content-center py-5" data-jsc="modal#modal-add-section">
+                <i class="si-plus-r"></i>
+                <span class="title">افزودن</span>
+            </div>
         </section>
     </div>
 @endsection
@@ -822,8 +915,8 @@
                 <i class="si-plus-square"></i>
                 افزودن بخش
             </div>
-            <div class="content">
-                <div class="list-row grid mb-0">
+            <div class="content p-0 gap-0">
+                <div class="list-row">
                     <div class="content">
                         <div class="scrollable">
                             <i class="icon xs si-arrows-move-2-r"></i>
@@ -832,7 +925,7 @@
                         <input type="checkbox" class="switch cursor-pointer">
                     </div>
                 </div>
-                <div class="list-row grid mb-0">
+                <div class="list-row">
                     <div class="content">
                         <div class="scrollable">
                             <i class="icon xs si-arrows-move-2-r"></i>
@@ -841,7 +934,7 @@
                         <input type="checkbox" class="switch cursor-pointer">
                     </div>
                 </div>
-                <div class="list-row grid mb-0">
+                <div class="list-row">
                     <div class="content">
                         <div class="scrollable">
                             <i class="icon xs si-arrows-move-2-r"></i>
@@ -850,7 +943,7 @@
                         <input type="checkbox" class="switch cursor-pointer">
                     </div>
                 </div>
-                <div class="list-row grid mb-0">
+                <div class="list-row">
                     <div class="content">
                         <div class="scrollable">
                             <i class="icon xs si-arrows-move-2-r"></i>
@@ -865,4 +958,199 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
+    @include('Script::apexcharts')
+    <script>
+        var statistics_of_users_and_leads_options = {
+            colors: ["#269ffb", "#26e7a5"],
+            series: [{
+                name: 'کاربر',
+                data: [
+                    @for($i=0;$i<=11;$i++)
+                        {{ rand(1,200).', ' }}
+                        @endfor
+                ]
+            }, {
+                name: 'لید',
+                data: [
+                    @for($i=0;$i<=11;$i++)
+                        {{ rand(1,200).', ' }}
+                        @endfor
+                ]
+            }],
+            chart: {
+                type: 'bar',
+                height: 350,
+                fontFamily: 'var(--base-font-family)',
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '55%',
+                    endingShape: 'rounded'
+                },
+            },
+            dataLabels: {
+                enabled: false
+            },
+            stroke: {
+                show: true,
+                width: 2,
+                colors: ['transparent']
+            },
+            xaxis: {
+                categories: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'],
+            },
+            yaxis: {
+                show: true,
+                showAlways: true,
+                showForNullSeries: true,
+                labels: {
+                    show: true,
+                    align: 'right',
+                    offsetX: -20,
+                    offsetY: 2,
+                    rotate: 0,
+                },
+            },
+            fill: {
+                type: 'gradient',
+                gradient: {
+                    shade: "light",
+                    type: "vertical",
+                    shadeIntensity: 0,
+                    opacityFrom: 1,
+                    opacityTo: 0.2,
+                    stops: [0, 100]
+                }
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return "$ " + val + " thousands"
+                    }
+                }
+            },
+            legend: {
+                show: true,
+                position: 'bottom',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                markers: {
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    fillColors: undefined,
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    horizontal: 16,
+                    vertical: 20
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            }
+        };
+        var statistics_of_users_and_leads = new ApexCharts(document.querySelector("#statistics_of_users_and_leads"), statistics_of_users_and_leads_options);
+        statistics_of_users_and_leads.render();
+
+        var statistics_of_users_and_leads_b_options = {
+            series: [
+                {
+                    name: 'Actual',
+                    data: [
+                            @for($i=0;$i<=11;$i++)
+                        {
+                            x: 'فروردین',
+                            y: {{ rand(100,1000) }},
+                            goals: [
+                                {
+                                    name: 'Expected',
+                                    value: {{ rand(100,400) }},
+                                    strokeHeight: 8,
+                                    strokeColor: '#ff6077',
+                                }
+                            ]
+                        },
+                        @endfor
+                    ]
+                }
+            ],
+            chart: {
+                height: 350,
+                type: 'bar',
+                fontFamily: 'var(--base-font-family)',
+            },
+            plotOptions: {
+                bar: {
+                    columnWidth: '60%'
+                }
+            },
+            colors: ['#269ffb'],
+            dataLabels: {
+                enabled: false
+            },
+            fill: {
+                type: 'gradient',
+                gradient: {
+                    shade: "light",
+                    type: "vertical",
+                    shadeIntensity: 0,
+                    opacityFrom: 1,
+                    opacityTo: 0.2,
+                    stops: [0, 100]
+                }
+            },
+            yaxis: {
+                show: true,
+                showAlways: true,
+                showForNullSeries: true,
+                labels: {
+                    show: true,
+                    align: 'right',
+                    offsetX: -20,
+                    offsetY: 2,
+                    rotate: 0,
+                },
+            },
+            legend: {
+                show: true,
+                showForSingleSeries: true,
+                position: 'bottom',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                customLegendItems: ['کاربران', 'لید'],
+                markers: {
+                    fillColors: ['#269ffb', '#ff6077'],
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    horizontal: 16,
+                    vertical: 20
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            }
+        };
+        var statistics_of_users_and_leads_b = new ApexCharts(document.querySelector("#statistics_of_users_and_leads_b"), statistics_of_users_and_leads_b_options);
+        statistics_of_users_and_leads_b.render();
+
+
+    </script>
 @endsection

@@ -14404,7 +14404,7 @@ a.badge-message:hover {
   background: var(--primary-7);
   border: dashed 2px var(--primary-15);
   color: var(--primary-40);
-  border-radius: calc(var(--base-radius) * 0.75);
+  border-radius: var(--base-radius);
   padding: 24px 24px;
   display: -webkit-flex;
   display: flex;
@@ -14414,10 +14414,10 @@ a.badge-message:hover {
   height: 100%;
 }
 .card-add-section i {
-  font-size: 28px;
+  font-size: 34px;
 }
 .card-add-section .title {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
 }
 .card-add-section:hover {
