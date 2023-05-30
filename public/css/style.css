@@ -17082,11 +17082,11 @@ tool-tip {
 }
 [class^=toast-].success, [class*=" toast-"].success {
   background: var(--success);
-  box-shadow: 0 0 44px rgba(43, 196, 138, 0.3), 0 0 15px rgba(43, 196, 138, 0.3);
+  box-shadow: 0 0 44px var(--success-40);
 }
 [class^=toast-].danger, [class*=" toast-"].danger {
   background: var(--danger);
-  box-shadow: 0 0 44px rgba(251, 82, 82, 0.3), 0 0 15px rgba(251, 82, 82, 0.3);
+  box-shadow: 0 0 44px var(--danger-40);
 }
 [class^=toast-].lg, [class*=" toast-"].lg {
   padding: 14px 32px;
@@ -17667,6 +17667,10 @@ tool-tip {
   flex-direction: column;
   justify-content: center;
   gap: calc(var(--base-gutter) * 1.5);
+}
+
+.phpdebugbar {
+  display: none !important;
 }
 
 .survey-screen {

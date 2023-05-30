@@ -251,12 +251,9 @@
 }
 
 .select2-container--default .select2-selection--multiple {
-  background-color: white;
-  border: 1px solid var(--secondary-10);
-  border-radius: 4px;
   cursor: text;
-  padding-bottom: 5px;
-  padding-right: 5px;
+  padding-bottom: calc(var(--input-padding-single) / 2) !important;
+  padding-right: calc(var(--input-padding-single) / 2) !important;
   position: relative;
 }
 
@@ -344,16 +341,6 @@
   float: left;
   margin-left: 10px;
   margin-right: auto;
-}
-
-.select2-container--default.select2-container--focus .select2-selection--multiple {
-  outline: solid var(--primary) 1px;
-  border: solid var(--primary) 1px;
-}
-
-.select2-container--default.select2-container--disabled .select2-selection--multiple {
-  background-color: #eee;
-  cursor: default;
 }
 
 .select2-container--default.select2-container--disabled .select2-selection__choice__remove {
