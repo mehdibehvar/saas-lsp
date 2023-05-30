@@ -823,52 +823,40 @@
                 افزودن بخش
             </div>
             <div class="content">
-                <div class="list-row sm grid cursor-pointer mb-0">
+                <div class="list-row grid mb-0">
                     <div class="content">
                         <div class="scrollable">
                             <i class="icon xs si-arrows-move-2-r"></i>
-                            <input type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
                             <span class="title md">دوره‌های ثبت نامی</span>
                         </div>
-                        <div class="d-flex align-items-center">
-                            <span class="row-icon ha-show btn-circle sm si-trash" data-tooltip="حذف ماژول" data-jsc="modal#action-modal" data-modal="{&quot;action&quot;:&quot;http://lsp.mg/hlms/module/1/delete&quot;,&quot;header&quot;:&quot;حذف ماژول&quot;,&quot;message&quot;:&quot;با حذف این ماژول تمامی درس ها و محتوای های این ماژول حذف خواهد شد. آیا اطمینان دارید؟&quot;,&quot;btn&quot;:&quot;حذف&quot;}"></span>
-                        </div>
+                        <input type="checkbox" class="switch cursor-pointer">
                     </div>
                 </div>
-                <div class="list-row sm grid cursor-pointer mb-0">
+                <div class="list-row grid mb-0">
                     <div class="content">
                         <div class="scrollable">
                             <i class="icon xs si-arrows-move-2-r"></i>
-                            <input type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
                             <span class="title md">سوالات پرسیده شده کاربر</span>
                         </div>
-                        <div class="d-flex align-items-center">
-                            <span class="row-icon ha-show btn-circle sm si-trash" data-tooltip="حذف ماژول" data-jsc="modal#action-modal" data-modal="{&quot;action&quot;:&quot;http://lsp.mg/hlms/module/1/delete&quot;,&quot;header&quot;:&quot;حذف ماژول&quot;,&quot;message&quot;:&quot;با حذف این ماژول تمامی درس ها و محتوای های این ماژول حذف خواهد شد. آیا اطمینان دارید؟&quot;,&quot;btn&quot;:&quot;حذف&quot;}"></span>
-                        </div>
+                        <input type="checkbox" class="switch cursor-pointer">
                     </div>
                 </div>
-                <div class="list-row sm grid cursor-pointer mb-0">
+                <div class="list-row grid mb-0">
                     <div class="content">
                         <div class="scrollable">
                             <i class="icon xs si-arrows-move-2-r"></i>
-                            <input type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
                             <span class="title md">نظرات نوشته شده کاربر</span>
                         </div>
-                        <div class="d-flex align-items-center">
-                            <span class="row-icon ha-show btn-circle sm si-trash" data-tooltip="حذف ماژول" data-jsc="modal#action-modal" data-modal="{&quot;action&quot;:&quot;http://lsp.mg/hlms/module/1/delete&quot;,&quot;header&quot;:&quot;حذف ماژول&quot;,&quot;message&quot;:&quot;با حذف این ماژول تمامی درس ها و محتوای های این ماژول حذف خواهد شد. آیا اطمینان دارید؟&quot;,&quot;btn&quot;:&quot;حذف&quot;}"></span>
-                        </div>
+                        <input type="checkbox" class="switch cursor-pointer">
                     </div>
                 </div>
-                <div class="list-row sm grid cursor-pointer mb-0">
+                <div class="list-row grid mb-0">
                     <div class="content">
                         <div class="scrollable">
                             <i class="icon xs si-arrows-move-2-r"></i>
-                            <input type="checkbox" class="switch ms-2 ms-sm-4 me-sm-2">
                             <span class="title md">تعداد روزهای عضویت کاربر</span>
                         </div>
-                        <div class="d-flex align-items-center">
-                            <span class="row-icon ha-show btn-circle sm si-trash" data-tooltip="حذف ماژول" data-jsc="modal#action-modal" data-modal="{&quot;action&quot;:&quot;http://lsp.mg/hlms/module/1/delete&quot;,&quot;header&quot;:&quot;حذف ماژول&quot;,&quot;message&quot;:&quot;با حذف این ماژول تمامی درس ها و محتوای های این ماژول حذف خواهد شد. آیا اطمینان دارید؟&quot;,&quot;btn&quot;:&quot;حذف&quot;}"></span>
-                        </div>
+                        <input type="checkbox" class="switch cursor-pointer">
                     </div>
                 </div>
             </div>

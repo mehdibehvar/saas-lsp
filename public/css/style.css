@@ -7017,6 +7017,10 @@ disabled,
   gap: 3rem !important;
 }
 
+.cursor-pointer {
+  cursor: pointer !important;
+}
+
 .op-0 {
   opacity: 0 !important;
 }
@@ -14398,8 +14402,8 @@ a.badge-message:hover {
 }
 .card-add-section {
   background: var(--primary-7);
-  border: dashed 2px var(--primary-20);
-  color: var(--primary-70);
+  border: dashed 2px var(--primary-15);
+  color: var(--primary-50);
   border-radius: calc(var(--base-radius) * 0.75);
   padding: 20px 24px;
   display: -webkit-flex;
