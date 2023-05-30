@@ -783,9 +783,7 @@
                     },
                 }
             };
-
             var chart_activity = new ApexCharts(document.querySelector("#chart_activity"), chart_activity_options);
-
             chart_activity.render();
         });
     </script>

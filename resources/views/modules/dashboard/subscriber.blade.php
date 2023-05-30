@@ -904,6 +904,40 @@
                     </div>
                 </div>
             </section>
+            <section>
+                <div class="header card-info p-0">
+                    <div class="item active">
+                        <div class="text">
+                            <span class="title">آمار کاربران و لیدها</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="padding-x">
+                    <div class="col-12 pb-5">
+                        <div class="row justify-content-end">
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <select class="sm" name="">
+                                    <option value="">روزانه</option>
+                                    <option value="">ماهانه</option>
+                                    <option value="">سالانه</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div id="statistics_of_users_and_leads_d"></div>
+                    </div>
+                </div>
+            </section>
             <section data-jsc="tabs">
                 <div class="header card-info p-0">
                     <a class="item active">
@@ -968,6 +1002,74 @@
                     </div>
                 </div>
             </section>
+            <section>
+                <div class="header card-info p-0">
+                    <div class="item active">
+                        <div class="text">
+                            <span class="title">گردش مالی</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="padding-x">
+                    <div class="col-12 pb-5">
+                        <div class="row justify-content-end">
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <select class="sm" name="">
+                                    <option value="">روزانه</option>
+                                    <option value="">ماهانه</option>
+                                    <option value="">سالانه</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div id="turnover"></div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="header card-info p-0">
+                    <div class="item active">
+                        <div class="text">
+                            <span class="title">زمان خرید مشتری</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="padding-x">
+                    <div class="col-12 pb-5">
+                        <div class="row justify-content-end">
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <select class="sm" name="">
+                                    <option value="">روزانه</option>
+                                    <option value="">ماهانه</option>
+                                    <option value="">سالانه</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div id="customer_purchase_time"></div>
+                    </div>
+                </div>
+            </section>
             <div class="card-add-section justify-content-center py-5" data-jsc="modal#modal-add-section">
                 <i class="si-plus-r"></i>
                 <span class="title">افزودن</span>
@@ -1028,9 +1130,9 @@
     @include('Script::apexcharts')
     <script>
         var statistics_of_users_and_leads_options = {
-            colors: ["#269ffb", "#26e7a5"],
             series: [{
                 name: 'کاربر',
+                color: "#269ffb",
                 data: [
                     @for($i=0;$i<=11;$i++)
                         {{ rand(1,200).', ' }}
@@ -1038,6 +1140,7 @@
                 ]
             }, {
                 name: 'لید',
+                color: "#26e7a5",
                 data: [
                     @for($i=0;$i<=11;$i++)
                         {{ rand(1,200).', ' }}
@@ -1091,11 +1194,19 @@
                 }
             },
             tooltip: {
-                y: {
-                    formatter: function (val) {
-                        return "$ " + val + " thousands"
+                y: [
+                    {
+                        formatter: function (val) {
+                            return ": "+ val + " نفر"
+                        }
                     }
-                }
+                    ,
+                    {
+                        formatter: function (val) {
+                            return ": "+ val
+                        }
+                    }
+                ]
             },
             legend: {
                 show: true,
@@ -1131,6 +1242,7 @@
             series: [
                 {
                     name: 'کاربر',
+                    color: "#269ffb",
                     data: [
                             @for($i=0;$i<=11;$i++)
                                 <?php
@@ -1144,7 +1256,7 @@
                                     name: 'لید',
                                     value: {{ rand(100,400) }},
                                     strokeHeight: 8,
-                                    strokeColor: '#ff6077',
+                                    strokeColor: '#ff4560'
                                 }
                             ]
                         },
@@ -1162,20 +1274,32 @@
                     columnWidth: '60%'
                 }
             },
-            colors: ['#269ffb'],
             dataLabels: {
                 enabled: false
             },
+            // fill: {
+            //     type: 'gradient',
+            //     gradient: {
+            //         shade: "light",
+            //         type: "vertical",
+            //         shadeIntensity: 0,
+            //         opacityFrom: 1,
+            //         opacityTo: 0.2,
+            //         stops: [0, 100]
+            //     }
+            // },
             fill: {
                 type: 'gradient',
                 gradient: {
-                    shade: "light",
-                    type: "vertical",
-                    shadeIntensity: 0,
+                    shade: 'dark',
+                    gradientFromColors: [ '#269ffb'],
+                    gradientToColors: [ '#26e7a5'],
+                    shadeIntensity: 1,
+                    type: 'vertical',
                     opacityFrom: 1,
-                    opacityTo: 0.2,
-                    stops: [0, 100]
-                }
+                    opacityTo: 1,
+                    stops: [0, 100, 100, 100]
+                },
             },
             yaxis: {
                 show: true,
@@ -1223,9 +1347,9 @@
 
         var statistics_of_users_and_leads_c_options = {
 
-            colors: ["#269ffb", "#26e7a5"],
             series: [{
                 name: 'کاربران',
+                color: "#269ffb",
                 data: [
                     @for($i=0;$i<=11;$i++)
                         {{ rand(1,200).', ' }}
@@ -1233,6 +1357,7 @@
                 ]
             }, {
                 name: 'لیدها',
+                color: "#26e7a5",
                 data: [
                     @for($i=0;$i<=11;$i++)
                         {{ rand(1,200).', ' }}
@@ -1300,9 +1425,78 @@
         var statistics_of_users_and_leads_c = new ApexCharts(document.querySelector("#statistics_of_users_and_leads_c"), statistics_of_users_and_leads_c_options);
         statistics_of_users_and_leads_c.render();
 
+        var statistics_of_users_and_leads_d_options = {
+            series: [
+                {
+                    name: "کاربران",
+                    color: "#269ffb",
+                    data: [
+                        @for($i=0;$i<=11;$i++)
+                            {{ rand(1,200).', ' }}
+                            @endfor
+                    ]
+                },
+                {
+                    name: "لیدها",
+                    color: "#26e7a5",
+                    data: [
+                        @for($i=0;$i<=11;$i++)
+                            {{ rand(1,200).', ' }}
+                            @endfor
+                    ]
+                }
+            ],
+            chart: {
+                height: 350,
+                type: 'line',
+                fontFamily: 'iransansx-fanum',
+            },
+            dataLabels: {
+                enabled: true,
+            },
+            stroke: {
+                curve: 'smooth'
+            },
+            markers: {
+                size: 1
+            },
+            xaxis: {
+                categories: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'],
+            },
+            legend: {
+                show: true,
+                position: 'bottom',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                markers: {
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    fillColors: undefined,
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    horizontal: 16,
+                    vertical: 20
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            }
+        };
+        var statistics_of_users_and_leads_d = new ApexCharts(document.querySelector("#statistics_of_users_and_leads_d"), statistics_of_users_and_leads_d_options);
+        statistics_of_users_and_leads_d.render();
+
         var system_registration_statistics_options = {
             series: [{
                 name: 'فروش',
+                color: "#269ffb",
                 type: 'column',
                 data: [
                     @for($i=0;$i<=11;$i++)
@@ -1311,6 +1505,7 @@
                 ]
             }, {
                 name: 'ثبت نام',
+                color: "#FEB019",
                 type: 'line',
                 data: [
                     @for($i=0;$i<=11;$i++)
@@ -1324,13 +1519,27 @@
                 fontFamily: 'iransansx-fanum',
             },
             stroke: {
-                width: [0, 4]
+                width: [0, 4],
+                curve: 'smooth'
             },
             dataLabels: {
                 enabled: true,
                 enabledOnSeries: [1]
             },
             labels: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'],
+            fill: {
+                type: 'gradient',
+                gradient: {
+                    shade: 'dark',
+                    gradientFromColors: ['#269ffb'],
+                    gradientToColors: ['#26e7a5'],
+                    shadeIntensity: 1,
+                    type: 'vertical',
+                    opacityFrom: 1,
+                    opacityTo: 1,
+                    stops: [0, 100, 100, 100]
+                },
+            },
             yaxis: [
                 {
                     show: true,
@@ -1362,13 +1571,13 @@
                 y: [
                     {
                         formatter: function (val) {
-                            return val + " میلیون"
+                            return ": "+ val + " میلیون"
                         }
                     }
                     ,
                     {
                         formatter: function (val) {
-                            return val + " نفر"
+                            return ": "+ val + " نفر"
                         }
                     }
                 ]
@@ -1406,6 +1615,7 @@
         var system_registration_statistics_harvard_options = {
             series: [{
                 name: 'فروش',
+                color: "#269ffb",
                 type: 'column',
                 data: [
                     @for($i=0;$i<=11;$i++)
@@ -1414,6 +1624,7 @@
                 ]
             }, {
                 name: 'ثبت نام',
+                color: "#26e7a5",
                 type: 'line',
                 data: [
                     @for($i=0;$i<=11;$i++)
@@ -1465,13 +1676,13 @@
                 y: [
                     {
                         formatter: function (val) {
-                            return val + " میلیون"
+                            return ": "+ val + " میلیون"
                         }
                     }
                     ,
                     {
                         formatter: function (val) {
-                            return val + " نفر"
+                            return ": "+ val + " نفر"
                         }
                     }
                 ]
@@ -1506,6 +1717,233 @@
         var system_registration_statistics_harvard = new ApexCharts(document.querySelector("#system_registration_statistics_harvard"), system_registration_statistics_harvard_options);
         system_registration_statistics_harvard.render();
 
+        var turnover_options = {
+            series: [{
+                name: 'درآمد',
+                color: "#26e7a5",
+                data: [
+                    @for($i=0;$i<=11;$i++)
+                        {{ rand(1,200).', ' }}
+                        @endfor
+                ]
+            }, {
+                name: 'هزینه',
+                color: "#FF4560",
+                data: [
+                    @for($i=0;$i<=11;$i++)
+                        {{ rand(1,200).', ' }}
+                        @endfor
+                ]
+            }],
+            chart: {
+                type: 'bar',
+                height: 350,
+                fontFamily: 'iransansx-fanum',
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '55%',
+                    endingShape: 'rounded'
+                },
+            },
+            dataLabels: {
+                enabled: false
+            },
+            stroke: {
+                show: true,
+                width: 2,
+                colors: ['transparent']
+            },
+            xaxis: {
+                categories: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'],
+            },
+            yaxis: {
+                show: true,
+                showAlways: true,
+                showForNullSeries: true,
+                labels: {
+                    show: true,
+                    align: 'right',
+                    offsetX: -20,
+                    offsetY: 2,
+                    rotate: 0,
+                },
+            },
+            fill: {
+                type: 'gradient',
+                gradient: {
+                    shade: "light",
+                    type: "vertical",
+                    shadeIntensity: 0,
+                    opacityFrom: 1,
+                    opacityTo: 0.2,
+                    stops: [0, 100]
+                }
+            },
+            tooltip: {
+                y: [
+                    {
+                        formatter: function (val) {
+                            return ": "+ val + " میلیون"
+                        }
+                    }
+                    ,
+                    {
+                        formatter: function (val) {
+                            return ": "+ val + " میلیون"
+                        }
+                    }
+                ]
+            },
+            legend: {
+                show: true,
+                position: 'bottom',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                markers: {
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    fillColors: undefined,
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    horizontal: 16,
+                    vertical: 20
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            }
+        };
+        var turnover = new ApexCharts(document.querySelector("#turnover"), turnover_options);
+        turnover.render();
+
+        var customer_purchase_time_options = {
+            // title: {
+            //     text: 'بازه زمانی گزارش از تاریخ ثبت‌نام دانشجو می‌باشد',
+            //     align: 'center',
+            //     margin: 10,
+            //     offsetX: 0,
+            //     offsetY: 0,
+            //     floating: false,
+            //     style: {
+            //         fontSize:  '14px',
+            //         fontWeight:  'bold',
+            //         fontFamily:  undefined,
+            //         color:  '#263238'
+            //     },
+            // },
+            colors: ["#2679d5", "#d9b42d", "#05e293", "#a492e0", "#ff5971"],
+            chart: {
+                fontFamily: 'iransansx-fanum',
+                type: 'scatter',
+                height: 550,
+                zoom: {
+                    enabled: false,
+                    type: "xy"
+                },
+                toolbar: {
+                    show: false
+                }
+            },
+            series: [
+                { name: 'دوره آموزشی ویدیویی', data: [7, 8, 10, 7, 6,7, 8, 10, 7, 6, 7, 6] },
+                { name: 'دوره آموزشی هاروارد', data: [12,13,16,12,15,12,13,16,12,15,12,15,] },
+                { name: 'محصول فروشگاهی', data: [17,19,16,16,19,17,19,16,16,19,17,19 ] },
+            ],
+            xaxis: {
+                type: "category",
+                categories: [
+                    "فروردین",
+                    "اردیبهشت",
+                    "خرداد",
+                    "تیر",
+                    "مرداد",
+                    "شهریور",
+                    "مهر",
+                    "آبان",
+                    "آذر",
+                    "دی",
+                    "بهمن",
+                    "اسفند"
+                ],
+                tickAmount: 12,
+                tickPlacement: 'between'
+            },
+            yaxis: {
+                show: true,
+                showAlways: true,
+                showForNullSeries: true,
+                tickAmount: 24,
+                min: 0,
+                max: 24,
+                labels: {
+                    show: true,
+                    align: 'center',
+                    offsetX: -14,
+                    offsetY: 2,
+                    rotate: 0,
+                },
+            },
+            tooltip: {
+                enabled: true,
+                shared: true,
+                followCursor: false,
+                intersect: false,
+                inverseOrder: false,
+                style: {
+                    fontSize: '12px',
+                },
+            },
+            grid: {
+                xaxis: {
+                    lines: {
+                        show: true
+                    }
+                },
+                yaxis: {
+                    lines: {
+                        show: true,
+                    },
+                },
+            },
+            legend: {
+                show: true,
+                position: 'bottom',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                markers: {
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    fillColors: undefined,
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    horizontal: 16,
+                    vertical: 14
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            }
+        };
+        var customer_purchase_time = new ApexCharts(document.querySelector("#customer_purchase_time"), customer_purchase_time_options);
+        customer_purchase_time.render();
 
     </script>
 @endsection
