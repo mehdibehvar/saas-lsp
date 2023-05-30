@@ -3,15 +3,15 @@
 namespace App\Modules\CMS\Database\factories;
 
 use App\Core\Persona\Entities\Persona;
-use App\Modules\CMS\Entities\CMSHooks;
+use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 
-class CMSHooksFactory extends Factory
+class HooksFactory extends Factory
 {
-    protected $model = CMSHooks::class;
+    protected $model = Hook::class;
 
     public function definition()
     {
