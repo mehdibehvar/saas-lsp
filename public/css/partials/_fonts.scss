@@ -9,12 +9,19 @@
 }
 @font-face {
   font-family: iransansx;
-  src: url('fonts/iransans/staticfonts/iransansx-regular.woff') format('woff');
+  src: url('fonts/iransans/staticfonts/IRANSansX-Regular.woff') format('woff');
 }
 @font-face {
   font-family: iransansx;
-  src: url('fonts/iransans/staticfonts/iransansx-bold.woff') format('woff');
+  src: url('fonts/iransans/staticfonts/IRANSansX-Bold.woff') format('woff');
   font-weight: 700;
+}
+@font-face {
+    font-family: iransansx-fanum;
+    font-style: normal;
+    font-weight: 300;
+    src: url('fonts/iransans/fa_num/IRANSansXFaNum-light.woff') format('woff'),
+    url('fonts/iransans/fa_num/IRANSansXFaNum-light.woff2') format('woff2');
 }
 body {
   font-family: var(--base-font-family);
