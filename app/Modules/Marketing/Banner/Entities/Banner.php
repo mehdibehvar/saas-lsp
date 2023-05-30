@@ -2,6 +2,7 @@
 
 namespace App\Modules\Marketing\Banner\Entities;
 
+use App\Modules\Marketing\Banner\Database\factories\BannerFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -32,8 +33,8 @@ class Banner extends Model
 
     protected $casts = [];
 
-    protected static function newFactory()
+    protected static function newFactory(): BannerFactory
     {
-
+        return BannerFactory::new();
     }
 }
