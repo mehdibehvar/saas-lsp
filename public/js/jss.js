@@ -943,6 +943,13 @@ const Utils = {
                             target.html(response.data.html);
                         }, 800);
                         break;
+                    case 'bookmark':
+                        if (tag.hasClass('si-bookmark-plus-r')) {
+                            tag.removeClass('si-bookmark-plus-r').addClass('si-bookmark-plus')
+                        } else {
+                            tag.removeClass('si-bookmark-plus').addClass('si-bookmark-plus-r')
+                        }
+                        break;
                 }
                 let removeTarget = tag.closest(tag.data('remove'));
                 if (removeTarget.length != 0) {
