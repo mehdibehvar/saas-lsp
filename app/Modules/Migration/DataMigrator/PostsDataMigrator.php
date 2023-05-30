@@ -49,11 +49,11 @@ class PostsDataMigrator extends Command
 
     public function mapOldSchemaToNew($post, $postMeta): array
     {
-        // Attach files
+        //TODO: Attach files
         //TODO: Post type,
         return [
             'id' => $post->ID,
-            'slug' => '',
+            'slug' => $post->post_name,
             'type' => PostType::Post->value,
             'author_id' => $post->post_author,
             'title' => $post->post_title,
@@ -64,10 +64,10 @@ class PostsDataMigrator extends Command
         ];
     }
 
-    public function persistDataToNewSchema($user): void
+    public function persistDataToNewSchema($post): void
     {
         try {
-            DB::table('cms_posts')->insertOrIgnore($user);
+            DB::table('cms_posts')->insertOrIgnore($post);
         }catch (\Exception $exception){
             dd($exception->getMessage());
         }
@@ -79,7 +79,7 @@ class PostsDataMigrator extends Command
 
         return match ($status) {
             'publish' => PostStatus::Published->value,
-            'draft', 'auto-draft' => PostStatus::Draft->value,
+            'draft', 'auto-draft', 'private', 'inherit', 'future' => PostStatus::Draft->value,
             'pending' => PostStatus::Pending->value,
             'trash' => PostStatus::Trash->value,
         };

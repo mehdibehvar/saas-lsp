@@ -2,7 +2,8 @@
 
 namespace App\Modules\Migration;
 
-use App\Modules\Migration\Jobs\ProductsJob;
+use App\Modules\Migration\DataMigrator\PostsDataMigrator;
+use App\Modules\Migration\DataMigrator\TermsDataMigrator;
 use Illuminate\Support\Facades\Artisan;
 
 class ExecutionOrder
@@ -15,7 +16,8 @@ class ExecutionOrder
     public function jobsInOrder(): array
     {
         return [
-            ProductsJob::class,
+            TermsDataMigrator::class,
+            PostsDataMigrator::class,
         ];
     }
 
