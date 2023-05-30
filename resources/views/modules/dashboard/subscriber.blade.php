@@ -7,7 +7,7 @@
     <div class="dash-content p-stable">
         <section class="parent">
             <section class="transparent">
-                <div class="card-info grid row row-fix mb-2 mb-sm-0">
+                <div class="card-info grid row row-fix mb-2 mb-sm-0 align-items-stretch">
                     <div class="col-xl-3 col-6">
                         <div class="item lg active"
                              style="--color-active: var(--primary)">
@@ -59,7 +59,7 @@
                     <div class="col-xl-3 col-6">
                         <div class="card-add-section" data-jsc="modal#modal-add-section">
                             <i class="si-plus-r"></i>
-                            <span class="title">افزودن بخش</span>
+                            <span class="title">افزودن آمار</span>
                         </div>
                     </div>
                 </div>
@@ -158,9 +158,9 @@
                     </div>
                 </div>
             </section>
-            <div class="card-add-section justify-content-center" data-jsc="modal#modal-add-section">
+            <div class="card-add-section justify-content-center py-5" data-jsc="modal#modal-add-section">
                 <i class="si-plus-r"></i>
-                <span class="title">افزودن بخش</span>
+                <span class="title">افزودن آمار</span>
             </div>
             <section class="d-none">
                 <div class="header card-info p-0">

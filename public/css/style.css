@@ -14403,14 +14403,15 @@ a.badge-message:hover {
 .card-add-section {
   background: var(--primary-7);
   border: dashed 2px var(--primary-15);
-  color: var(--primary-50);
+  color: var(--primary-40);
   border-radius: calc(var(--base-radius) * 0.75);
-  padding: 20px 24px;
+  padding: 24px 24px;
   display: -webkit-flex;
   display: flex;
   align-items: center;
   gap: 12px;
   cursor: pointer;
+  height: 100%;
 }
 .card-add-section i {
   font-size: 28px;
