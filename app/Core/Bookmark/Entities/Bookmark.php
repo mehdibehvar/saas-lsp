@@ -37,6 +37,7 @@ class Bookmark extends Model
         return BookmarkFactory::new();
     }
 
+    // return true for marked and false for unmark
     public static function toggle(string $entityType, int $entityId, $userId, $ip)
     {
         /* @var self $oldBookmark */
@@ -54,7 +55,7 @@ class Bookmark extends Model
             }
             $oldBookmark->delete();
 
-            return true;
+            return false;
         }
 
         $bookmark = new self();

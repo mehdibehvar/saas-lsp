@@ -2,6 +2,7 @@
 
 namespace App\Modules\HLMS\Entities;
 
+use App\Core\Bookmark\Traits\HasBookmark;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Database\Factories\LessonFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -30,7 +31,7 @@ use Illuminate\Support\Str;
  */
 class Lesson extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, HasBookmark;
 
     protected $table = 'hlms_lessons';
 

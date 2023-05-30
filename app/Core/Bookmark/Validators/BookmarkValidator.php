@@ -17,7 +17,7 @@ class BookmarkValidator extends EntityValidator
     public function hasCustomError(): bool
     {
         $entityId = $this->get('entity_id');
-        $entityType = $this->get('entity_type');
+        $entityType = base64_decode($this->get('entity_type'));
 
         if (!method_exists($entityType, 'query')) {
             $this->setError('موجودیت مورد نظر یافت نشد!');
@@ -25,7 +25,7 @@ class BookmarkValidator extends EntityValidator
             return true;
         }
         try {
-            $entity = $entityType->query()->find($entityId);
+            $entity = $entityType::query()->find($entityId);
         }catch (\Exception $e) {
             $this->setError('موجودیت مورد نظر یافت نشد!');
 

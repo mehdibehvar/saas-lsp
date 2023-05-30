@@ -7,7 +7,9 @@
             <section class="transparent">
                 <div class="header p-0 bg-transparent">
                     <span class="t-title lg">{{ $lesson->name_fa }}</span>
-                    <button type="button" class="btn-circle me-auto si-bookmark-plus-r"></button>
+                    <button type="button" data-jsc="ajax-request" data-after-success="bookmark"
+                            data-ajax='{"route": "{{ route('core.bookmark.toggle') }}","_token":"{{ csrf_token() }}","entity_type":"{{ base64_encode(\App\Modules\HLMS\Entities\Lesson::class) }}","entity_id":"{{ $lesson->id }}"}'
+                            class="btn-circle me-auto {{ $lesson->bookmarks()->where('user_id', '=', auth()->id())->exists() ? 'si-bookmark-plus' : 'si-bookmark-plus-r' }} "></button>
                 </div>
             </section>
             @foreach($sections as $section)

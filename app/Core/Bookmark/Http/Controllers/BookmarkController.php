@@ -15,8 +15,9 @@ class BookmarkController
         $validator = BookmarkValidator::validateOrFail($request->all());
         $data = $validator->only(['entity_id', 'entity_type']);
 
-        Bookmark::toggle($data['entity_type'], $data['entity_id'], UserService::userId(), $request->ip());
+        $isMarked = Bookmark::toggle(base64_decode($data['entity_type']), $data['entity_id'], UserService::userId(), $request->ip());
+        $message = $isMarked ? 'آیتم مورد نظر به لیست بوکمارک افزوده شد.' : 'آیتم مورد نظر از لیست بوکمارک حذف شد. ';
 
-        return JsonResponse::success('انجام شد.');
+        return JsonResponse::success($message);
     }
 }

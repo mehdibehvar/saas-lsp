@@ -6,4 +6,4 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('core/bookmark', [BookmarkController::class, 'toggle'])
     ->can('toggle', Bookmark::class)
-    ->name('toggle');
+    ->name('core.bookmark.toggle');
