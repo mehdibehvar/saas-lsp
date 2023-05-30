@@ -19,6 +19,11 @@ class BannerController extends Controller
         return WebResponse::view('modules.marketing.banner.list', compact('banners'));
     }
 
+    public function add()
+    {
+        return WebResponse::view('modules.marketing.banner.add');
+    }
+
     public function delete(Banner $banner)
     {
         $banner->delete();
