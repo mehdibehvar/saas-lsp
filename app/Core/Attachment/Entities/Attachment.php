@@ -25,6 +25,7 @@ use App\Core\Attachment\Database\Factories\AttachmentFactory;
  * @property int $duration
  * @property int $created_by
  * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
  * @property \Illuminate\Support\Carbon $deleted_at
  */
 class Attachment extends Model
