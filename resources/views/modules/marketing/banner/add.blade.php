@@ -21,7 +21,7 @@
                         <div class="row align-items-center">
                             <div class="col-12">
                                 <div class="input">
-                                    <input type="text" name="title_">
+                                    <input type="text" name="title">
                                     <label>عنوان</label>
                                 </div>
                             </div>
@@ -64,7 +64,7 @@
                         <div class="row mt-3">
                             <div class="col-6">
                                 <div class="input sm">
-                                    <input type="text" class="datepicker ltr" name="start_at">
+                                    <input type="text" class="datepicker ltr" name="starts_at">
                                     <label>تاریخ شروع</label>
                                 </div>
                             </div>

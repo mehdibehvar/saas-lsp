@@ -30,7 +30,19 @@ class Banner extends Model
 
     protected $table = 'marketing_banners';
 
-    protected $guarded = [];
+    protected $fillable = [
+        'title',
+        'slug',
+        'url',
+        'image',
+        'height',
+        'width',
+        'starts_at',
+        'ends_at',
+        'is_active',
+        'created_at',
+        'updated_at',
+    ];
 
     protected $casts = [];
 
