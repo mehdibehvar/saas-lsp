@@ -20,8 +20,8 @@ class PostsDataMigrator extends Command
         $this->info("Started migrating posts data\n");
         $output = new ConsoleOutput();
         $progressBar = new ProgressBar($output);
-        $progressBarStepDependsOnPostsCount = DB::connection('migration_source_db')->table('lo7l_posts')->count();
-        $progressBar->start($progressBarStepDependsOnPostsCount);
+        $postsCount = DB::connection('migration_source_db')->table('lo7l_posts')->count();
+        $progressBar->start($postsCount);
         $this->info("\n");
 
         $this->startMigration($progressBar);

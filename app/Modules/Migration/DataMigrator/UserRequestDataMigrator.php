@@ -18,8 +18,8 @@ class UserRequestDataMigrator extends Command
         $this->info("Started migrating user requests data\n");
         $output = new ConsoleOutput();
         $progressBar = new ProgressBar($output);
-        $progressBarStepDependsOnUserRequestsCount = DB::connection('migration_source_db')->table('user_requests')->count();
-        $progressBar->start($progressBarStepDependsOnUserRequestsCount);
+        $userRequestsCount = DB::connection('migration_source_db')->table('user_requests')->count();
+        $progressBar->start($userRequestsCount);
         $this->info("\n");
 
         $this->startMigration($progressBar);

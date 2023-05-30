@@ -20,8 +20,8 @@ class CommentDataMigrator extends Command
         $this->info("Started migrating comments data\n");
         $output = new ConsoleOutput();
         $progressBar = new ProgressBar($output);
-        $progressBarStepDependsOCommentsCount = DB::connection('migration_source_db')->table('lo7l_comments')->count();
-        $progressBar->start($progressBarStepDependsOCommentsCount);
+        $commentsCount = DB::connection('migration_source_db')->table('lo7l_comments')->count();
+        $progressBar->start($commentsCount);
         $this->info("\n");
 
         $this->startMigration($progressBar);

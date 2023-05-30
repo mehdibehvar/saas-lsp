@@ -18,8 +18,8 @@ class TermsDataMigrator extends Command
         $this->info("Started migrating terms data\n");
         $output = new ConsoleOutput();
         $progressBar = new ProgressBar($output);
-        $progressBarStepDependsOTermsCount = DB::connection('migration_source_db')->table('lo7l_terms')->count();
-        $progressBar->start($progressBarStepDependsOTermsCount);
+        $termsCount = DB::connection('migration_source_db')->table('lo7l_terms')->count();
+        $progressBar->start($termsCount);
         $this->info("\n");
 
         $this->startMigration($progressBar);

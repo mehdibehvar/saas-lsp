@@ -18,8 +18,8 @@ class ChapterEnrollmentDataMigrator extends Command
         $this->info("Started migrating chapter enrollments data\n");
         $output = new ConsoleOutput();
         $progressBar = new ProgressBar($output);
-        $progressBarStepDependsOnChapterEnrollmentsCount = DB::connection('migration_source_db')->table('chapter_enrollments')->count();
-        $progressBar->start($progressBarStepDependsOnChapterEnrollmentsCount);
+        $chapterEnrollmentsCount = DB::connection('migration_source_db')->table('chapter_enrollments')->count();
+        $progressBar->start($chapterEnrollmentsCount);
         $this->info("\n");
 
         $this->startMigration($progressBar);
