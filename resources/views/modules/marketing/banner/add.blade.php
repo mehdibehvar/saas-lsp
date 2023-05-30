@@ -42,7 +42,7 @@
                             <div class="col-6">
                                 <label class="btn sm w-100 position-relative" for="file-banner">
                                     <i class="si-image-upload-r"></i>
-                                    انتخاب بنر
+                                    انتخاب تصویر
                                     <input type="file" name="image" id="file-banner" class="d-none">
                                 </label>
                             </div>

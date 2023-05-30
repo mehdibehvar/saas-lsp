@@ -2,6 +2,7 @@
 
 namespace App\Modules\Marketing\Banner\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Modules\Marketing\Banner\Database\factories\BannerFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -26,7 +27,7 @@ use Illuminate\Support\Facades\Storage;
  */
 class Banner extends Model
 {
-    use HasFactory;
+    use HasFactory, HasAttachment;
 
     protected $table = 'marketing_banners';
 
