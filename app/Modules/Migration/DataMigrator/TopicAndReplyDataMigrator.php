@@ -110,12 +110,20 @@ class TopicAndReplyDataMigrator extends Command
 
     public function persistTopicDataToNewSchema($topic): void
     {
-        DB::table('support_topics')->insertOrIgnore($topic);
+        try {
+            DB::table('support_topics')->insertOrIgnore($topic);
+        } catch (\Exception $exception) {
+            dd($exception->getMessage());
+        }
     }
 
     public function persistRepliesDataToNewSchema($reply): void
     {
-        DB::table('support_replies')->insertOrIgnore($reply);
+        try {
+            DB::table('support_replies')->insertOrIgnore($reply);
+        } catch (\Exception $exception) {
+            dd($exception->getMessage());
+        }
     }
 
     private function convertTopicStatus($status)

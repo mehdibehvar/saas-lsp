@@ -49,7 +49,7 @@ class TermsDataMigrator extends Command
         });
     }
 
-    public function mapOldSchemaToNew($term, $termMeta, $termTaxonomy, $termRelationship): array
+    public function mapOldSchemaToNew($term, $termMeta, $termTaxonomy, $termRelationship)
     {
         foreach ($termTaxonomy as $taxonomy) {
             return [
@@ -64,14 +64,18 @@ class TermsDataMigrator extends Command
 
     public function persistDataToNewSchema($comment): void
     {
-        DB::table('core_terms')->insertOrIgnore($comment);
+        try {
+            DB::table('core_terms')->insertOrIgnore($comment);
+        } catch (\Exception $exception) {
+            dd($exception->getMessage());
+        }
     }
 
     public function convertWordpressTermType($type): string
     {
         //TODO: shopcats, toolcats, codecats
         return match ($type) {
-            'category', 'link_category','categ', 'dwqa-question_category' => 'category',
+            'category', 'link_category', 'categ', 'dwqa-question_category' => 'category',
             'post_tag',
             'topic-tag',
             'shopcats',
@@ -81,7 +85,7 @@ class TermsDataMigrator extends Command
             'nav_menu',
             'newscat',
             'dwqa-question_tag',
-            'qmn_log_type'=> 'tag',
+            'qmn_log_type' => 'tag',
         };
     }
 }

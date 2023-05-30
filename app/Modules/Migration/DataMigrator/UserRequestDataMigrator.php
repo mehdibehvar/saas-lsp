@@ -66,6 +66,10 @@ class UserRequestDataMigrator extends Command
 
     public function persistDataToNewSchema($product): void
     {
-        DB::table('user_requests')->insertOrIgnore($product);
+        try {
+            DB::table('user_requests')->insertOrIgnore($product);
+        } catch (\Exception $exception) {
+            dd($exception->getMessage());
+        }
     }
 }

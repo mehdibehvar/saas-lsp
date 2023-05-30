@@ -56,6 +56,10 @@ class ChapterEnrollmentDataMigrator extends Command
 
     public function persistDataToNewSchema($chapterEnrollment): void
     {
-        DB::table('lms_chapter_enrollments')->insertOrIgnore($chapterEnrollment);
+        try {
+            DB::table('lms_chapter_enrollments')->insertOrIgnore($chapterEnrollment);
+        }catch (\Exception $exception){
+            dd($exception->getMessage());
+        }
     }
 }

@@ -74,7 +74,11 @@ class EnrollmentDataMigrator extends Command
 
     public function persistDataToNewSchema($enrollment): void
     {
-        DB::table('lms_enrollments')->insertOrIgnore($enrollment);
+        try {
+            DB::table('lms_enrollments')->insertOrIgnore($enrollment);
+        } catch (\Exception $exception) {
+            dd($exception->getMessage());
+        }
     }
 
     private function convertOldType($type)

@@ -10,6 +10,7 @@ use App\Modules\Migration\DataMigrator\EnrollmentDataMigrator;
 use App\Modules\Migration\DataMigrator\PostsDataMigrator;
 use App\Modules\Migration\DataMigrator\ProductsDataMigrator;
 use App\Modules\Migration\DataMigrator\TermsDataMigrator;
+use App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator;
 use App\Modules\Migration\DataMigrator\UserDataMigrator;
 use App\Modules\Migration\DataMigrator\UserRequestDataMigrator;
 use App\Modules\Support\Listeners\CloseOldTopics;
@@ -29,6 +30,7 @@ class Kernel extends ConsoleKernel
         AttachmentDataMigrator::class,
         EnrollmentDataMigrator::class,
         CourseSessionCommentDataMigrator::class,
+        TopicAndReplyDataMigrator::class
     ];
 
     /**

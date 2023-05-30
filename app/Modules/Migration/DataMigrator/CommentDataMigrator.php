@@ -66,7 +66,11 @@ class CommentDataMigrator extends Command
 
     public function persistDataToNewSchema($comment): void
     {
-        DB::table('core_comments')->insertOrIgnore($comment);
+        try {
+            DB::table('core_comments')->insertOrIgnore($comment);
+        }catch (\Exception $exception){
+            dd($exception->getMessage());
+        }
     }
 
     private function convertWordpressCommentStatus($status): string

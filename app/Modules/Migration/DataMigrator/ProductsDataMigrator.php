@@ -119,12 +119,20 @@ class ProductsDataMigrator extends Command
 
     public function persistProductDataToNewSchema($product): void
     {
-        DB::table('lms_products')->insertOrIgnore($product);
+        try {
+            DB::table('lms_products')->insertOrIgnore($product);
+        } catch (\Exception $exception) {
+            dd($exception->getMessage());
+        }
     }
 
     public function persistProductItemDataToNewSchema($productItem): void
     {
-        DB::table('lms_product_items')->insertOrIgnore($productItem);
+        try {
+            DB::table('lms_product_items')->insertOrIgnore($productItem);
+        } catch (\Exception $exception) {
+            dd($exception->getMessage());
+        }
     }
 
     private function convertWordpressProductStatus($status): string

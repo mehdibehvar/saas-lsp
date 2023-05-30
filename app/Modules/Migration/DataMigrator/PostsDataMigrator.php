@@ -66,7 +66,11 @@ class PostsDataMigrator extends Command
 
     public function persistDataToNewSchema($user): void
     {
-        DB::table('cms_posts')->insertOrIgnore($user);
+        try {
+            DB::table('cms_posts')->insertOrIgnore($user);
+        }catch (\Exception $exception){
+            dd($exception->getMessage());
+        }
     }
 
     private function convertWordpressStatusToCmsStatus(string $status): string

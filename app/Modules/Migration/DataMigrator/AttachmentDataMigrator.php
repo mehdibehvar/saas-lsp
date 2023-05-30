@@ -85,12 +85,20 @@ class AttachmentDataMigrator extends Command
 
     public function persistAttachmentDataToNewSchema($attachment): void
     {
-        DB::table('core_attachments')->insertOrIgnore($attachment);
+        try {
+            DB::table('core_attachments')->insert($attachment);
+        } catch (\Exception $exception) {
+            dd($exception->getMessage());
+        }
     }
 
     public function persistAttachmentableDataToNewSchema($attachmentable)
     {
-        DB::table('core_entity_has_attachment')->insertOrIgnore($attachmentable);
+        try {
+            DB::table('core_entity_has_attachment')->insertOrIgnore($attachmentable);
+        } catch (\Exception $exception) {
+            dd($exception->getMessage());
+        }
     }
 
     private function convertStreamService($itemSpotId, $itemKavimoId)
