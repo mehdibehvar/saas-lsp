@@ -10,8 +10,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Storage;
 
-class CMSHooks extends Model
+class Hook extends Model
 {
     use HasFactory, SoftDeletes, HasAttachment, DatesInFa;
 
@@ -32,7 +33,7 @@ class CMSHooks extends Model
 
     protected static function newFactory()
     {
-        return \App\Modules\CMS\Database\factories\CMSHooksFactory::new();
+        return \App\Modules\CMS\Database\factories\HooksFactory::new();
     }
 
     public function terms(): MorphToMany
@@ -43,5 +44,15 @@ class CMSHooks extends Model
     public function getMainCategoryAttribute()
     {
         return $this->terms->where('pivot.is_main', true)->first() ?? null;
+    }
+
+    public function getBannerDownloadLinkAttribute()
+    {
+        return Storage::url($this->attributes['banner']);
+    }
+
+    public function getFileDownloadLinkAttribute()
+    {
+        return Storage::url($this->attributes['file']);
     }
 }

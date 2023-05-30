@@ -7,7 +7,7 @@
     <div class="dash-content p-stable">
         <section class="parent">
             <section class="transparent">
-                <div class="card-info grid row row-fix mb-2 mb-sm-0">
+                <div class="card-info grid row row-fix mb-2 mb-sm-0 align-items-stretch">
                     <div class="col-xl-3 col-6">
                         <div class="item lg active"
                              style="--color-active: var(--primary)">
@@ -54,6 +54,12 @@
                             </div>
                             <div class="overlay">۳۴۱۶ روز پیش شما به جمع ما پیوستید، از همراهی تون متشکریم
                             </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-6">
+                        <div class="card-add-section" data-jsc="modal#modal-add-section">
+                            <i class="si-plus-r"></i>
+                            <span class="title">افزودن آمار</span>
                         </div>
                     </div>
                 </div>
@@ -152,6 +158,10 @@
                     </div>
                 </div>
             </section>
+            <div class="card-add-section justify-content-center py-5" data-jsc="modal#modal-add-section">
+                <i class="si-plus-r"></i>
+                <span class="title">افزودن آمار</span>
+            </div>
             <section class="d-none">
                 <div class="header card-info p-0">
                     <a class="item active">
@@ -803,6 +813,54 @@
                 </div>
             </section>
         </section>
+    </div>
+@endsection
+@section('modals')
+    <div class="modal sm" id="modal-add-section">
+        <div class="card">
+            <div class="header">
+                <i class="si-plus-square"></i>
+                افزودن بخش
+            </div>
+            <div class="content">
+                <div class="list-row grid mb-0">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r"></i>
+                            <span class="title md">دوره‌های ثبت نامی</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer">
+                    </div>
+                </div>
+                <div class="list-row grid mb-0">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r"></i>
+                            <span class="title md">سوالات پرسیده شده کاربر</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer">
+                    </div>
+                </div>
+                <div class="list-row grid mb-0">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r"></i>
+                            <span class="title md">نظرات نوشته شده کاربر</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer">
+                    </div>
+                </div>
+                <div class="list-row grid mb-0">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r"></i>
+                            <span class="title md">تعداد روزهای عضویت کاربر</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer">
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 @endsection
 @section('footer')

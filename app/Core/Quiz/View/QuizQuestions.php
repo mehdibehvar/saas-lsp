@@ -18,6 +18,7 @@ class QuizQuestions extends Component
         $quiz = $this->quiz;
         $questions = $quiz->questions()
             ->with([
+                'attachments',
                 'answers' => function($query) {
                     $query->where('user_id', '=', UserService::userId());
                 }

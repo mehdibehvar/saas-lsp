@@ -21,6 +21,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $media
  * @property string $answer_description
  * @property integer $max_point
+ * @property boolean $is_survey
  *
  * @property array $payload
  * @property QuestionType $type
@@ -44,11 +45,29 @@ class Question extends Model
         'type' => QuestionType::class,
         'difficulty_level' => DifficultyLevel::class,
         'payload' => 'array',
+        'is_survey' => 'boolean',
     ];
 
     protected static function newFactory()
     {
         return QuestionFactory::new();
+    }
+
+    public function hasSeveralCorrectOptions(): bool
+    {
+        if (! isset($this->payload['options'])) {
+            return false;
+        }
+        $correctOptionCount = 0;
+        foreach ($this->payload['options'] as $option) {
+            if (isset($option['is_correct']) && $option['is_correct'] == 1) {
+                if (++$correctOptionCount > 1) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     public function quiz(): BelongsTo

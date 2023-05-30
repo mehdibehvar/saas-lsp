@@ -26,7 +26,7 @@
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($users as $user)
                                             <option
-                                                    value="{{ $user->id }}" {{ $employee->user_id == $user->id ? 'selected' : '' }}>{{ $user->real_name }}</option>
+                                                value="{{ $user->id }}" {{ $employee->user_id == $user->id ? 'selected' : '' }}>{{ $user->real_name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -58,13 +58,15 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>شروع همکاری</label>
-                                    <input type="text" name="starts_at" value="{{ $employee?->starts_at }}" class="ltr">
+                                    <input type="text" name="starts_at" value="{{ $employee?->starts_at }}"
+                                           class="datepicker ltr">
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>پایان همکاری</label>
-                                    <input type="text" name="ends_at" value="{{ $employee?->ends_at }}" class="ltr">
+                                    <input type="text" name="ends_at" value="{{ $employee?->ends_at }}"
+                                           class="datepicker ltr">
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -74,7 +76,7 @@
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($statuses as $name => $persianName)
                                             <option
-                                                    value="{{ $name }}" {{ $employee?->status == $name ? 'selected' : '' }}>{{ $persianName }}</option>
+                                                value="{{ $name }}" {{ $employee?->status == $name ? 'selected' : '' }}>{{ $persianName }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -103,7 +105,7 @@
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($teams as $team)
                                             <option
-                                                    value="{{ $team->id }}">{{ $team->name_fa }}</option>
+                                                value="{{ $team->id }}">{{ $team->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -115,7 +117,7 @@
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($positions as $position)
                                             <option
-                                                    value="{{ $position->id }}" {{ $employee->position_id == $position->id ? 'selected' : '' }}>{{ $position->name_fa }}</option>
+                                                value="{{ $position->id }}" {{ $employee->position_id == $position->id ? 'selected' : '' }}>{{ $position->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -133,7 +135,7 @@
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($contractTypes as $name => $persianName)
                                             <option
-                                                    value="{{ $name }}" {{ $employee?->contract_type == $name  ? 'selected' : '' }}>{{ $persianName }}</option>
+                                                value="{{ $name }}" {{ $employee?->contract_type == $name  ? 'selected' : '' }}>{{ $persianName }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -145,7 +147,7 @@
                                         <option value="">انتخاب کن ...</option>
                                         @foreach($employees as $employeeItem)
                                             <option
-                                                    value="{{ $employeeItem->id }}" {{ $employee?->id == $employeeItem->id ? 'selected' :''  }}>{{ $employeeItem->full_name }}</option>
+                                                value="{{ $employeeItem->id }}" {{ $employee?->id == $employeeItem->id ? 'selected' :''  }}>{{ $employeeItem->full_name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -165,7 +167,7 @@
                             <div class="line-separator">محاسبه میزان شایستگی</div>
                             <div class="col-12">
                                 <div
-                                        class="row justify-content-between align-items-lg-start align-items-center flex-column-reverse flex-lg-row">
+                                    class="row justify-content-between align-items-lg-start align-items-center flex-column-reverse flex-lg-row">
                                     <div class="col-xl-5 col-lg-6">
                                         <div class="row">
                                             <div class="col-lg-12 col-sm-6">
@@ -180,7 +182,7 @@
                                                                 <span>مهارت مذاکره</span>
                                                                 <div class="info">
                                                                     <output
-                                                                            class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                                     <input type="range" min="1" max="100"
                                                                            style="width: 75px" value="0"
                                                                            oninput="this.previousElementSibling.value = this.value">
@@ -190,7 +192,7 @@
                                                                 <span>مهارت فروش</span>
                                                                 <div class="info">
                                                                     <output
-                                                                            class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                                     <input type="range" min="1" max="100"
                                                                            style="width: 75px" value="0"
                                                                            oninput="this.previousElementSibling.value = this.value">
@@ -200,7 +202,7 @@
                                                                 <span>مهارت برنامه‌نویسی</span>
                                                                 <div class="info">
                                                                     <output
-                                                                            class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                                     <input type="range" min="1" max="100"
                                                                            style="width: 75px" value="0"
                                                                            oninput="this.previousElementSibling.value = this.value">
@@ -210,7 +212,7 @@
                                                                 <span>مهارت سئو</span>
                                                                 <div class="info">
                                                                     <output
-                                                                            class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                                     <input type="range" min="1" max="100"
                                                                            style="width: 75px" value="0"
                                                                            oninput="this.previousElementSibling.value = this.value">
@@ -232,7 +234,7 @@
                                                                 <span>مهارت مذاکره</span>
                                                                 <div class="info">
                                                                     <output
-                                                                            class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                                     <input type="range" min="1" max="100"
                                                                            style="width: 75px" value="0"
                                                                            oninput="this.previousElementSibling.value = this.value">
@@ -242,7 +244,7 @@
                                                                 <span>مهارت فروش</span>
                                                                 <div class="info">
                                                                     <output
-                                                                            class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                                     <input type="range" min="1" max="100"
                                                                            style="width: 75px" value="0"
                                                                            oninput="this.previousElementSibling.value = this.value">
@@ -252,7 +254,7 @@
                                                                 <span>مهارت برنامه‌نویسی</span>
                                                                 <div class="info">
                                                                     <output
-                                                                            class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                                     <input type="range" min="1" max="100"
                                                                            style="width: 75px" value="0"
                                                                            oninput="this.previousElementSibling.value = this.value">
@@ -262,7 +264,7 @@
                                                                 <span>مهارت سئو</span>
                                                                 <div class="info">
                                                                     <output
-                                                                            class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                                     <input type="range" min="1" max="100"
                                                                            style="width: 75px" value="0"
                                                                            oninput="this.previousElementSibling.value = this.value">
@@ -284,7 +286,7 @@
                                                                 <span>مهارت مذاکره</span>
                                                                 <div class="info">
                                                                     <output
-                                                                            class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                                     <input type="range" min="1" max="100"
                                                                            style="width: 75px" value="0"
                                                                            oninput="this.previousElementSibling.value = this.value">
@@ -294,7 +296,7 @@
                                                                 <span>مهارت فروش</span>
                                                                 <div class="info">
                                                                     <output
-                                                                            class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                                     <input type="range" min="1" max="100"
                                                                            style="width: 75px" value="0"
                                                                            oninput="this.previousElementSibling.value = this.value">
@@ -304,7 +306,7 @@
                                                                 <span>مهارت برنامه‌نویسی</span>
                                                                 <div class="info">
                                                                     <output
-                                                                            class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                                     <input type="range" min="1" max="100"
                                                                            style="width: 75px" value="0"
                                                                            oninput="this.previousElementSibling.value = this.value">
@@ -314,7 +316,7 @@
                                                                 <span>مهارت سئو</span>
                                                                 <div class="info">
                                                                     <output
-                                                                            class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                                     <input type="range" min="1" max="100"
                                                                            style="width: 75px" value="0"
                                                                            oninput="this.previousElementSibling.value = this.value">
@@ -336,7 +338,7 @@
                                                                 <span>مهارت مذاکره</span>
                                                                 <div class="info">
                                                                     <output
-                                                                            class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                                     <input type="range" min="1" max="100"
                                                                            style="width: 75px" value="0"
                                                                            oninput="this.previousElementSibling.value = this.value">
@@ -346,7 +348,7 @@
                                                                 <span>مهارت فروش</span>
                                                                 <div class="info">
                                                                     <output
-                                                                            class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                                     <input type="range" min="1" max="100"
                                                                            style="width: 75px" value="0"
                                                                            oninput="this.previousElementSibling.value = this.value">
@@ -356,7 +358,7 @@
                                                                 <span>مهارت برنامه‌نویسی</span>
                                                                 <div class="info">
                                                                     <output
-                                                                            class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                                     <input type="range" min="1" max="100"
                                                                            style="width: 75px" value="0"
                                                                            oninput="this.previousElementSibling.value = this.value">
@@ -366,7 +368,7 @@
                                                                 <span>مهارت سئو</span>
                                                                 <div class="info">
                                                                     <output
-                                                                            class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
+                                                                        class="fw-700 fs-15">{{ $question->point ?? '-' }}</output>
                                                                     <input type="range" min="1" max="100"
                                                                            style="width: 75px" value="0"
                                                                            oninput="this.previousElementSibling.value = this.value">
@@ -466,4 +468,5 @@
             options: options
         });
     </script>
+    @include('Script::date-picker')
 @endsection

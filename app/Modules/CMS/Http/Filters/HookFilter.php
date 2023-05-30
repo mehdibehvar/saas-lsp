@@ -3,14 +3,14 @@
 namespace App\Modules\CMS\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
-use App\Modules\CMS\Entities\CMSHooks;
+use App\Modules\CMS\Entities\Hook;
 use Illuminate\Database\Eloquent\Builder;
 
-class CMSHookFilter extends EntityFilter
+class HookFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = CMSHooks::query();
+        $this->query = Hook::query();
     }
 
     public function search(string $searchKey = null): static

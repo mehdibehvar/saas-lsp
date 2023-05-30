@@ -51,21 +51,26 @@ class UserController extends Controller
                 return JsonResponse::forbidden('لطفا تیک "با ایشان برای ساخت اکانت کاربری هماهنگ کردم" بزنید');
             }
 
-            $generatedRandomPassword = User::generateRandomPassword();
+            $password = $createUserValidator->get('password') ?? User::generateRandomPassword();
+
             $createdUser = User::create([
                 'real_name' => $createUserValidator->get('real_name'),
                 'mobile' => $createUserValidator->get('mobile'),
                 'email' => $createUserValidator->get('email'),
                 'code' => User::generateCode(),
-                'password' => Hash::make($generatedRandomPassword),
+                'password' => Hash::make($password),
             ]);
 
             if (!$createdUser) {
                 return JsonResponse::unprocessableEntity('کاربر ایجاد نشد');
             }
 
+            if ($createUserValidator->get('mobile_verified')) {
+                $createdUser->verifyMobile()->save();
+            }
+
             if ($createUserValidator->get('send_login_info')) {
-                $createdUser->notify(new UserRegistrationSMSNotification($createUserValidator->get('mobile'), $generatedRandomPassword));
+                $createdUser->notify(new UserRegistrationSMSNotification($createUserValidator->get('mobile'), $password));
             }
         } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity('لطفا مجددا تلاش نمیاید');

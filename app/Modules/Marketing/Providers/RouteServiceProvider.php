@@ -22,8 +22,13 @@ class RouteServiceProvider extends ServiceProvider
 
     protected function mapWebRoutes()
     {
-        Route::middleware('web')
-            ->group(module_path('Marketing', 'Routes/web.php'));
+        $routes = [
+            'Routes/web.php',
+            'Banner/Routes/web.php'
+        ];
+        foreach ($routes as $route)
+            Route::middleware('web')
+                ->group(module_path('Marketing', $route));
     }
 
     protected function mapApiRoutes()

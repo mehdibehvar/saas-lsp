@@ -6,17 +6,17 @@ use App\Core\Comment\Entities\Comment;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
-use App\Modules\CMS\Entities\CMSHooks;
+use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\Post;
 use Illuminate\Database\Seeder;
 
-class CMSHooksTableSeeder extends Seeder
+class HooksTableSeeder extends Seeder
 {
     public function run()
     {
         $persona_ids = Persona::take(4)->pluck('id') ?? Persona::factory()->count(4)->create()->pluck('id');
         foreach (range(1, rand(4, 7)) as $i) {
-            $hooks = CMSHooks::factory()
+            $hooks = Hook::factory()
                 ->set('persona_ids', json_encode($persona_ids->take(rand(1, 4))->toArray()))
                 ->create();
 
