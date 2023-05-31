@@ -7285,7 +7285,7 @@ disabled,
   font-family: iransansx-fanum;
   font-style: normal;
   font-weight: 300;
-  src: url("fonts/iransans/fa_num/IRANSansXFaNum-light.woff") format("woff"), url("fonts/iransans/fa_num/IRANSansXFaNum-light.woff2") format("woff2");
+  src: url("fonts/iransans/fa_num/IRANSansXFaNum-Light.woff") format("woff"), url("fonts/iransans/fa_num/IRANSansXFaNum-Light.woff2") format("woff2");
 }
 body {
   font-family: var(--base-font-family);
