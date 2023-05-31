@@ -46,7 +46,6 @@ Deployment (7Learn):
     - sed -i 's/lsp/7learn/g' .env
     - sed -i 's|http\:\/\/localhost\:8080|https\:\/\/panel\.7learn\.com|g' .env
     - sed -i 's|DB\_USERNAME\=dbuser|DB\_USERNAME\=dbuser\_7learn|g' .env
-    - sed -i 's|DB\_PASSWORD\=password|DB\_PASSWORD\=dbuser\_"$7LEARN_DB_PASSWORD"|g' .env
     - chmod +x ./entrypoint.sh
     - docker build -t 7learn_app:"$CI_PIPELINE_ID" .
     - docker tag 7learn_app:"$CI_PIPELINE_ID" 7learn_app:latest
