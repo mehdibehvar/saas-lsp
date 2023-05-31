@@ -40,19 +40,31 @@ Deployment (STG):
 ##                               Production Pipeline                            ##
 ##################################################################################
 
-Build Base-Image (Prod):
+Build Server-1 (Prod):
   stage: Build
   when: manual
   only:
     - master
   tags:
     - customer-1
-    - customer-2
   script:
     - docker build -t lsp_base_image:"$CI_PIPELINE_ID" .
     - docker tag lsp_base_image:"$CI_PIPELINE_ID" lsp_base_image:latest
     - docker image ls | grep lsp_base_image
     - docker rmi lsp_base_image:"$CI_PIPELINE_ID"   
+
+Build Server-2 (Prod):
+  stage: Build
+  when: manual
+  only:
+    - master
+  tags:
+    - customer-2
+  script:
+    - docker build -t lsp_base_image:"$CI_PIPELINE_ID" .
+    - docker tag lsp_base_image:"$CI_PIPELINE_ID" lsp_base_image:latest
+    - docker image ls | grep lsp_base_image
+    - docker rmi lsp_base_image:"$CI_PIPELINE_ID"  
 
 Deployment (7Learn):
   stage: Deploy
