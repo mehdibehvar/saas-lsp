@@ -8,58 +8,6 @@
         <section class="parent">
             <section class="transparent">
                 <div class="card-info grid row row-fix mb-2 mb-sm-0 align-items-stretch">
-                    <div class="col-xl-3 col-6">
-                        <div class="item lg active"
-                             style="--color-active: var(--primary)">
-                            <i class="icon si-video-queue"></i>
-                            <div class="text">
-                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 6)) . ' دوره' ?></span>
-                                <span class="subtitle d-none d-md-flex">ثبت نام شده</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-6">
-                        <div class="item lg active"
-                             style="--color-active: var(--warning)">
-                            <i class="icon si-comment-2-question"></i>
-                            <div class="text">
-                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 6)) . ' سوال' ?></span>
-                                <span class="subtitle d-none d-md-flex">پرسیده شده</span>
-                            </div>
-                            <div class="overlay">فعالیت بیشتر شما در بخش پرسش و پاسخ و تعامل بیشتر
-                                با منتور ها و دانشجویان دوره، به روند یادگیری شما کمک ویژه می کند.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-6">
-                        <a href="#" class="item lg active"
-                           style="--color-active: var(--success)">
-                            <i class="icon si-comment-2-text"></i>
-                            <div class="text">
-                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 6)) . ' نظر' ?></span>
-                                <span class="subtitle d-none d-md-flex">مطرح‌شده</span>
-                            </div>
-                            <div class="overlay">حتما بعد از مشاهده جلسات دوره نظر خودتون رو در مورد اون جلسه با بقیه
-                                به اشتراک بگذارید
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-xl-3 col-6">
-                        <div class="item lg active"
-                             style="--color-active: var(--danger)">
-                            <i class="icon si-heart"></i>
-                            <div class="text">
-                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 5000)) . ' روز' ?></span>
-                                <span class="subtitle d-none d-md-flex">همراهی با ما</span>
-                            </div>
-                            <div class="overlay">۳۴۱۶ روز پیش شما به جمع ما پیوستید، از همراهی تون متشکریم
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section class="transparent">
-                <div class="card-info grid row row-fix mb-2 mb-sm-0 align-items-stretch">
                     <div class="col-xl-4 col-6">
                         <div class="item lg active"
                              style="--color-active: var(--primary)">
@@ -98,118 +46,37 @@
                     </div>
                 </div>
             </section>
-            <section class="transparent">
-                <div class="row align-items-stretch">
-                    <div class="col-xxl-4 col-sm-6">
-                        <section class="h-100 gap-0">
-                            <div class="header p-0 card-info border-0 position-relative">
-                                <div class="item">
-                                    <div class="text">
-                                        <span class="title">دوره اقتصاد کلان</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="content padding-x">
-                                <div class="row justify-content-between align-items-center">
-                                    <div class="col-6">
-                                        <a href="#" class="btn-primary sm w-100">ادامه دوره</a>
-                                    </div>
-                                    <div class="col-6">
-                                        <a href="#" class="btn sm w-100">سرفصل‌ها</a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="padding-x padding-bottom">
-                                <section class="bg-secondary-85 no-header">
-                                    <div class="content padding-x bg-secondary-85">
-                                        <span class="title text-white padding-bottom">میزان پیشرفت من</span>
-                                        <div class="progress lg">
-                                            <span style="width: 57%">۵۷٪</span>
-                                        </div>
-                                    </div>
-                                    <div class="content padding-x pt-0 bg-secondary-85">
-                                        <span class="title text-white padding-bottom">میانگین پیشرفت دانش‌پذیران</span>
-                                        <div class="progress lg">
-                                            <span style="width: 78%" class="bg-success">۷۸٪</span>
-                                        </div>
-                                    </div>
-                                </section>
-                            </div>
-                        </section>
+            <section>
+                <div class="header card-info p-0">
+                    <div class="item active">
+                        <div class="text">
+                            <span class="title">فروش تجمیعی</span>
+                        </div>
                     </div>
-                    <div class="col-xxl-4 col-sm-6">
-                        <section class="h-100 gap-0">
-                            <div class="header p-0 card-info border-0 position-relative">
-                                <div class="item">
-                                    <div class="text">
-                                        <span class="title">دوره استراتژی  کسب و کار</span>
-                                    </div>
-                                </div>
+                </div>
+                <div class="padding-x">
+                    <div class="col-12 pb-5">
+                        <div class="row justify-content-end">
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <select class="sm" name="">
+                                    <option value="">روزانه</option>
+                                    <option value="">ماهانه</option>
+                                    <option value="">سالانه</option>
+                                </select>
                             </div>
-                            <div class="content padding-x">
-                                <div class="row justify-content-between align-items-center">
-                                    <div class="col-6">
-                                        <a href="#" class="btn-primary sm w-100">ادامه دوره</a>
-                                    </div>
-                                    <div class="col-6">
-                                        <a href="#" class="btn sm w-100">سرفصل‌ها</a>
-                                    </div>
-                                </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
                             </div>
-                            <div class="padding-x padding-bottom">
-                                <section class="bg-secondary-85 no-header">
-                                    <div class="content padding-x bg-secondary-85">
-                                        <span class="title text-white padding-bottom">میزان پیشرفت من</span>
-                                        <div class="progress lg">
-                                            <span style="width: 57%">۵۷٪</span>
-                                        </div>
-                                    </div>
-                                    <div class="content padding-x pt-0 bg-secondary-85">
-                                        <span class="title text-white padding-bottom">میانگین پیشرفت دانش‌پذیران</span>
-                                        <div class="progress lg">
-                                            <span style="width: 78%" class="bg-success">۷۸٪</span>
-                                        </div>
-                                    </div>
-                                </section>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
                             </div>
-                        </section>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="col-xxl-4 col-sm-6">
-                        <section class="h-100 gap-0">
-                            <div class="header p-0 card-info border-0 position-relative">
-                                <div class="item">
-                                    <div class="text">
-                                        <span class="title">دوره دیجیتال مارکتینگ</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="content padding-x">
-                                <div class="row justify-content-between align-items-center">
-                                    <div class="col-6">
-                                        <a href="#" class="btn-primary sm w-100">ادامه دوره</a>
-                                    </div>
-                                    <div class="col-6">
-                                        <a href="#" class="btn sm w-100">سرفصل‌ها</a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="padding-x padding-bottom">
-                                <section class="bg-secondary-85 no-header">
-                                    <div class="content padding-x bg-secondary-85">
-                                        <span class="title text-white padding-bottom">میزان پیشرفت من</span>
-                                        <div class="progress lg">
-                                            <span style="width: 57%">۵۷٪</span>
-                                        </div>
-                                    </div>
-                                    <div class="content padding-x pt-0 bg-secondary-85">
-                                        <span class="title text-white padding-bottom">میانگین پیشرفت دانش‌پذیران</span>
-                                        <div class="progress lg">
-                                            <span style="width: 78%" class="bg-success">۷۸٪</span>
-                                        </div>
-                                    </div>
-                                </section>
-                            </div>
-                        </section>
+                    <div class="col-12">
+                        <div id="aggregate_sales_statistics"></div>
                     </div>
                 </div>
             </section>
@@ -1165,37 +1032,170 @@
                     </div>
                 </div>
             </section>
-            <section>
-                <div class="header card-info p-0">
-                    <div class="item active">
-                        <div class="text">
-                            <span class="title">فروش تجمیعی</span>
+            <section class="transparent">
+                <div class="card-info grid row row-fix mb-2 mb-sm-0 align-items-stretch">
+                    <div class="col-xl-3 col-6">
+                        <div class="item lg active"
+                             style="--color-active: var(--primary)">
+                            <i class="icon si-video-queue"></i>
+                            <div class="text">
+                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 6)) . ' دوره' ?></span>
+                                <span class="subtitle d-none d-md-flex">ثبت نام شده</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-6">
+                        <div class="item lg active"
+                             style="--color-active: var(--warning)">
+                            <i class="icon si-comment-2-question"></i>
+                            <div class="text">
+                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 6)) . ' سوال' ?></span>
+                                <span class="subtitle d-none d-md-flex">پرسیده شده</span>
+                            </div>
+                            <div class="overlay">فعالیت بیشتر شما در بخش پرسش و پاسخ و تعامل بیشتر
+                                با منتور ها و دانشجویان دوره، به روند یادگیری شما کمک ویژه می کند.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-6">
+                        <a href="#" class="item lg active"
+                           style="--color-active: var(--success)">
+                            <i class="icon si-comment-2-text"></i>
+                            <div class="text">
+                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 6)) . ' نظر' ?></span>
+                                <span class="subtitle d-none d-md-flex">مطرح‌شده</span>
+                            </div>
+                            <div class="overlay">حتما بعد از مشاهده جلسات دوره نظر خودتون رو در مورد اون جلسه با بقیه
+                                به اشتراک بگذارید
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-xl-3 col-6">
+                        <div class="item lg active"
+                             style="--color-active: var(--danger)">
+                            <i class="icon si-heart"></i>
+                            <div class="text">
+                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 5000)) . ' روز' ?></span>
+                                <span class="subtitle d-none d-md-flex">همراهی با ما</span>
+                            </div>
+                            <div class="overlay">۳۴۱۶ روز پیش شما به جمع ما پیوستید، از همراهی تون متشکریم
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="padding-x">
-                    <div class="col-12 pb-5">
-                        <div class="row justify-content-end">
-                            <div class="col-md-2 col-sm-4 col-6">
-                                <select class="sm" name="">
-                                    <option value="">روزانه</option>
-                                    <option value="">ماهانه</option>
-                                    <option value="">سالانه</option>
-                                </select>
+            </section>
+            <section class="transparent">
+                <div class="row align-items-stretch">
+                    <div class="col-xxl-4 col-sm-6">
+                        <section class="h-100 gap-0">
+                            <div class="header p-0 card-info border-0 position-relative">
+                                <div class="item">
+                                    <div class="text">
+                                        <span class="title">دوره اقتصاد کلان</span>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="col-md-2 col-sm-4 col-6">
-                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            <div class="content padding-x">
+                                <div class="row justify-content-between align-items-center">
+                                    <div class="col-6">
+                                        <a href="#" class="btn-primary sm w-100">ادامه دوره</a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="#" class="btn sm w-100">سرفصل‌ها</a>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="col-md-2 col-sm-4 col-6">
-                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            <div class="padding-x padding-bottom">
+                                <section class="bg-secondary-85 no-header">
+                                    <div class="content padding-x bg-secondary-85">
+                                        <span class="title text-white padding-bottom">میزان پیشرفت من</span>
+                                        <div class="progress lg">
+                                            <span style="width: 57%">۵۷٪</span>
+                                        </div>
+                                    </div>
+                                    <div class="content padding-x pt-0 bg-secondary-85">
+                                        <span class="title text-white padding-bottom">میانگین پیشرفت دانش‌پذیران</span>
+                                        <div class="progress lg">
+                                            <span style="width: 78%" class="bg-success">۷۸٪</span>
+                                        </div>
+                                    </div>
+                                </section>
                             </div>
-                            <div class="col-md-2 col-sm-4">
-                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
-                            </div>
-                        </div>
+                        </section>
                     </div>
-                    <div class="col-12">
-                        <div id="aggregate_sales_statistics"></div>
+                    <div class="col-xxl-4 col-sm-6">
+                        <section class="h-100 gap-0">
+                            <div class="header p-0 card-info border-0 position-relative">
+                                <div class="item">
+                                    <div class="text">
+                                        <span class="title">دوره استراتژی  کسب و کار</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="content padding-x">
+                                <div class="row justify-content-between align-items-center">
+                                    <div class="col-6">
+                                        <a href="#" class="btn-primary sm w-100">ادامه دوره</a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="#" class="btn sm w-100">سرفصل‌ها</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="padding-x padding-bottom">
+                                <section class="bg-secondary-85 no-header">
+                                    <div class="content padding-x bg-secondary-85">
+                                        <span class="title text-white padding-bottom">میزان پیشرفت من</span>
+                                        <div class="progress lg">
+                                            <span style="width: 57%">۵۷٪</span>
+                                        </div>
+                                    </div>
+                                    <div class="content padding-x pt-0 bg-secondary-85">
+                                        <span class="title text-white padding-bottom">میانگین پیشرفت دانش‌پذیران</span>
+                                        <div class="progress lg">
+                                            <span style="width: 78%" class="bg-success">۷۸٪</span>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="col-xxl-4 col-sm-6">
+                        <section class="h-100 gap-0">
+                            <div class="header p-0 card-info border-0 position-relative">
+                                <div class="item">
+                                    <div class="text">
+                                        <span class="title">دوره دیجیتال مارکتینگ</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="content padding-x">
+                                <div class="row justify-content-between align-items-center">
+                                    <div class="col-6">
+                                        <a href="#" class="btn-primary sm w-100">ادامه دوره</a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="#" class="btn sm w-100">سرفصل‌ها</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="padding-x padding-bottom">
+                                <section class="bg-secondary-85 no-header">
+                                    <div class="content padding-x bg-secondary-85">
+                                        <span class="title text-white padding-bottom">میزان پیشرفت من</span>
+                                        <div class="progress lg">
+                                            <span style="width: 57%">۵۷٪</span>
+                                        </div>
+                                    </div>
+                                    <div class="content padding-x pt-0 bg-secondary-85">
+                                        <span class="title text-white padding-bottom">میانگین پیشرفت دانش‌پذیران</span>
+                                        <div class="progress lg">
+                                            <span style="width: 78%" class="bg-success">۷۸٪</span>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </section>
                     </div>
                 </div>
             </section>
