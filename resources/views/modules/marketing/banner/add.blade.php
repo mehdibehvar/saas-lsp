@@ -36,7 +36,7 @@
                             <div class="col-6">
                                 <div class="input sm">
                                     <input type="text" class="ltr" name="url">
-                                    <label>آدرس بنر</label>
+                                    <label>لینک بنر</label>
                                 </div>
                             </div>
                             <div class="col-6">
@@ -65,13 +65,13 @@
                             <div class="col-6">
                                 <div class="input sm">
                                     <input type="text" class="datepicker ltr" name="starts_at">
-                                    <label>تاریخ شروع</label>
+                                    <label>تاریخ شروع نمایش</label>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="input sm">
                                     <input type="text" class="datepicker ltr" name="ends_at">
-                                    <label>تاریخ پایان</label>
+                                    <label>تاریخ پایان نمایش</label>
                                 </div>
                             </div>
                         </div>
@@ -83,7 +83,7 @@
                                 <label class="ms-3">
                                     <input type="hidden" name="is_active" value="0" checked="checked">
                                     <input class="switch" type="checkbox" name="is_active" value="1" checked="checked">
-                                    فعال و غیرفعال
+                                    فعال
                                 </label>
                             </div>
                         </div>
