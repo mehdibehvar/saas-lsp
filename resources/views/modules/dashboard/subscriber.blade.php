@@ -105,7 +105,7 @@
                             <div class="header p-0 card-info border-0">
                                 <div class="item">
                                     <div class="text">
-                                        <span class="title">{{ FAKER('course') }}</span>
+                                        <span class="title">دوره اقتصاد کلان</span>
                                     </div>
                                 </div>
                             </div>
@@ -127,6 +127,12 @@
                                             <span style="width: 57%">۵۷٪</span>
                                         </div>
                                     </div>
+                                    <div class="content padding-x pt-0 bg-secondary-85">
+                                        <span class="title text-white padding-bottom">میانگین پیشرفت دانش‌پذیران</span>
+                                        <div class="progress lg">
+                                            <span style="width: 78%" class="bg-success">۷۸٪</span>
+                                        </div>
+                                    </div>
                                 </section>
                             </div>
                         </section>
@@ -136,7 +142,7 @@
                             <div class="header p-0 card-info border-0">
                                 <div class="item">
                                     <div class="text">
-                                        <span class="title">{{ FAKER('course') }}</span>
+                                        <span class="title">دوره استراتژی  کسب و کار</span>
                                     </div>
                                 </div>
                             </div>
@@ -158,6 +164,12 @@
                                             <span style="width: 57%">۵۷٪</span>
                                         </div>
                                     </div>
+                                    <div class="content padding-x pt-0 bg-secondary-85">
+                                        <span class="title text-white padding-bottom">میانگین پیشرفت دانش‌پذیران</span>
+                                        <div class="progress lg">
+                                            <span style="width: 78%" class="bg-success">۷۸٪</span>
+                                        </div>
+                                    </div>
                                 </section>
                             </div>
                         </section>
@@ -167,7 +179,7 @@
                             <div class="header p-0 card-info border-0">
                                 <div class="item">
                                     <div class="text">
-                                        <span class="title">{{ FAKER('course') }}</span>
+                                        <span class="title">دوره دیجیتال مارکتینگ</span>
                                     </div>
                                 </div>
                             </div>
@@ -187,6 +199,12 @@
                                         <span class="title text-white padding-bottom">میزان پیشرفت من</span>
                                         <div class="progress lg">
                                             <span style="width: 57%">۵۷٪</span>
+                                        </div>
+                                    </div>
+                                    <div class="content padding-x pt-0 bg-secondary-85">
+                                        <span class="title text-white padding-bottom">میانگین پیشرفت دانش‌پذیران</span>
+                                        <div class="progress lg">
+                                            <span style="width: 78%" class="bg-success">۷۸٪</span>
                                         </div>
                                     </div>
                                 </section>
@@ -849,7 +867,7 @@
                 <div class="header card-info p-0">
                     <div class="item active">
                         <div class="text">
-                            <span class="title">آمار کاربران و لیدها</span>
+                            <span class="title">کاربران و لیدها</span>
                         </div>
                     </div>
                 </div>
@@ -883,7 +901,7 @@
                 <div class="header card-info p-0">
                     <div class="item active">
                         <div class="text">
-                            <span class="title">آمار کاربران و لیدها</span>
+                            <span class="title">کاربران و لیدها</span>
                         </div>
                     </div>
                 </div>
@@ -917,7 +935,7 @@
                 <div class="header card-info p-0">
                     <div class="item active">
                         <div class="text">
-                            <span class="title">آمار پیگیری‌های crm</span>
+                            <span class="title">پیگیری‌های crm</span>
                         </div>
                     </div>
                 </div>
@@ -951,7 +969,7 @@
                 <div class="header card-info p-0">
                     <div class="item active">
                         <div class="text">
-                            <span class="title">آمار کاربران و لیدها</span>
+                            <span class="title">کاربران و لیدها</span>
                         </div>
                     </div>
                 </div>
@@ -985,12 +1003,12 @@
                 <div class="header card-info p-0">
                     <a class="item active">
                         <div class="text">
-                            <span class="title">آمار ثبت نام سیستم آموزشی ویدیویی</span>
+                            <span class="title">ثبت نام سیستم آموزشی ویدیویی</span>
                         </div>
                     </a>
                     <a class="item">
                         <div class="text">
-                            <span class="title">آمار ثبت نام سیستم آموزشی هاروارد</span>
+                            <span class="title">ثبت نام سیستم آموزشی هاروارد</span>
                         </div>
                     </a>
                 </div>
@@ -1049,7 +1067,7 @@
                 <div class="header card-info p-0">
                     <div class="item active">
                         <div class="text">
-                            <span class="title">آمار گردش مالی</span>
+                            <span class="title">گردش مالی</span>
                         </div>
                     </div>
                 </div>
@@ -1083,7 +1101,7 @@
                 <div class="header card-info p-0">
                     <div class="item active">
                         <div class="text">
-                            <span class="title">آمار زمان خرید مشتری</span>
+                            <span class="title">زمان خرید مشتری</span>
                         </div>
                     </div>
                 </div>
@@ -1117,7 +1135,7 @@
                 <div class="header card-info p-0">
                     <div class="item active">
                         <div class="text">
-                            <span class="title">آمار تاپیک‌های پشتیبانی</span>
+                            <span class="title">تاپیک‌های پشتیبانی</span>
                         </div>
                     </div>
                 </div>
@@ -1151,7 +1169,7 @@
                 <div class="header card-info p-0">
                     <div class="item active">
                         <div class="text">
-                            <span class="title">آمار فروش تجمیعی</span>
+                            <span class="title">فروش تجمیعی</span>
                         </div>
                     </div>
                 </div>
@@ -1199,8 +1217,8 @@
                 <div class="list-row">
                     <div class="content">
                         <div class="scrollable">
-                            <i class="icon xs si-arrows-move-2-r"></i>
-                            <span class="title md">آمار فعالیت کاربر</span>
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">فعالیت کاربر</span>
                         </div>
                         <input type="checkbox" class="switch cursor-pointer" checked>
                     </div>
@@ -1208,8 +1226,8 @@
                 <div class="list-row">
                     <div class="content">
                         <div class="scrollable">
-                            <i class="icon xs si-arrows-move-2-r"></i>
-                            <span class="title md">آمار کلی</span>
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">کلی</span>
                         </div>
                         <input type="checkbox" class="switch cursor-pointer" checked>
                     </div>
@@ -1217,7 +1235,7 @@
                 <div class="list-row">
                     <div class="content">
                         <div class="scrollable">
-                            <i class="icon xs si-arrows-move-2-r"></i>
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
                             <span class="title md">آخرین مشاهدات کاربر</span>
                         </div>
                         <input type="checkbox" class="switch cursor-pointer" checked>
@@ -1226,8 +1244,8 @@
                 <div class="list-row">
                     <div class="content">
                         <div class="scrollable">
-                            <i class="icon xs si-arrows-move-2-r"></i>
-                            <span class="title md">آمار پیگیری‌های crm</span>
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">پیگیری‌های crm</span>
                         </div>
                         <input type="checkbox" class="switch cursor-pointer" checked>
                     </div>
@@ -1235,8 +1253,8 @@
                 <div class="list-row">
                     <div class="content">
                         <div class="scrollable">
-                            <i class="icon xs si-arrows-move-2-r"></i>
-                            <span class="title md">آمار کاربران و لیدها</span>
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">کاربران و لیدها</span>
                         </div>
                         <input type="checkbox" class="switch cursor-pointer" checked>
                     </div>
@@ -1244,8 +1262,8 @@
                 <div class="list-row">
                     <div class="content">
                         <div class="scrollable">
-                            <i class="icon xs si-arrows-move-2-r"></i>
-                            <span class="title md">آمار ثبت نام سیستم آموزشی</span>
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">ثبت نام سیستم آموزشی</span>
                         </div>
                         <input type="checkbox" class="switch cursor-pointer" checked>
                     </div>
@@ -1253,8 +1271,8 @@
                 <div class="list-row">
                     <div class="content">
                         <div class="scrollable">
-                            <i class="icon xs si-arrows-move-2-r"></i>
-                            <span class="title md">آمار گردش مالی</span>
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">گردش مالی</span>
                         </div>
                         <input type="checkbox" class="switch cursor-pointer">
                     </div>
@@ -1262,8 +1280,8 @@
                 <div class="list-row">
                     <div class="content">
                         <div class="scrollable">
-                            <i class="icon xs si-arrows-move-2-r"></i>
-                            <span class="title md">آمار زمان خرید مشتری</span>
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">زمان خرید مشتری</span>
                         </div>
                         <input type="checkbox" class="switch cursor-pointer">
                     </div>
@@ -1271,8 +1289,8 @@
                 <div class="list-row">
                     <div class="content">
                         <div class="scrollable">
-                            <i class="icon xs si-arrows-move-2-r"></i>
-                            <span class="title md">آمار تاپیک‌های پشتیبانی</span>
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">وضعیت پشتیبانی</span>
                         </div>
                         <input type="checkbox" class="switch cursor-pointer">
                     </div>
@@ -1280,8 +1298,8 @@
                 <div class="list-row">
                     <div class="content">
                         <div class="scrollable">
-                            <i class="icon xs si-arrows-move-2-r"></i>
-                            <span class="title md">آمار فروش تجمیعی</span>
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">فروش تجمیعی</span>
                         </div>
                         <input type="checkbox" class="switch cursor-pointer">
                     </div>
@@ -1553,11 +1571,6 @@
                     rotate: 0,
                 },
             },
-            tooltip: {
-                x: {
-                    format: 'dd/MM/yy HH:mm'
-                },
-            },
             legend: {
                 show: true,
                 position: 'bottom',
@@ -1701,7 +1714,7 @@
             },
             stroke: {
                 width: [0, 4],
-                curve: 'smooth'
+                // curve: 'smooth'
             },
             dataLabels: {
                 enabled: true,
