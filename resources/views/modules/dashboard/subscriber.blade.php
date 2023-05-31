@@ -802,7 +802,7 @@
                     </div>
                 </div>
             </section>
-            <section>
+            <section class="d-none">
                 <div class="header card-info p-0">
                     <div class="item active">
                         <div class="text">
@@ -836,7 +836,7 @@
                     </div>
                 </div>
             </section>
-            <section>
+            <section class="d-none">
                 <div class="header card-info p-0">
                     <div class="item active">
                         <div class="text">
@@ -874,7 +874,7 @@
                 <div class="header card-info p-0">
                     <div class="item active">
                         <div class="text">
-                            <span class="title">آمار کاربران و لیدها</span>
+                            <span class="title">آمار پیگیری‌های crm</span>
                         </div>
                     </div>
                 </div>
@@ -900,7 +900,7 @@
                         </div>
                     </div>
                     <div class="col-12">
-                        <div id="statistics_of_users_and_leads_c"></div>
+                        <div id="crm_follow_up_statistics"></div>
                     </div>
                 </div>
             </section>
@@ -1067,6 +1067,40 @@
                     </div>
                     <div class="col-12">
                         <div id="customer_purchase_time"></div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="header card-info p-0">
+                    <div class="item active">
+                        <div class="text">
+                            <span class="title">آمار تاپیک‌های پشتیبانی</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="padding-x">
+                    <div class="col-12 pb-5">
+                        <div class="row justify-content-end">
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <select class="sm" name="">
+                                    <option value="">روزانه</option>
+                                    <option value="">ماهانه</option>
+                                    <option value="">سالانه</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div id="support_thread_statistics"></div>
                     </div>
                 </div>
             </section>
@@ -1277,17 +1311,6 @@
             dataLabels: {
                 enabled: false
             },
-            // fill: {
-            //     type: 'gradient',
-            //     gradient: {
-            //         shade: "light",
-            //         type: "vertical",
-            //         shadeIntensity: 0,
-            //         opacityFrom: 1,
-            //         opacityTo: 0.2,
-            //         stops: [0, 100]
-            //     }
-            // },
             fill: {
                 type: 'gradient',
                 gradient: {
@@ -1345,26 +1368,26 @@
         var statistics_of_users_and_leads_b = new ApexCharts(document.querySelector("#statistics_of_users_and_leads_b"), statistics_of_users_and_leads_b_options);
         statistics_of_users_and_leads_b.render();
 
-        var statistics_of_users_and_leads_c_options = {
+        var crm_follow_up_statistics_options = {
 
             series: [{
                 name: 'کاربران',
                 color: "#269ffb",
-                data: [
-                    @for($i=0;$i<=11;$i++)
-                        {{ rand(1,200).', ' }}
-                        @endfor
-                ]
+                data: generateDayWiseTimeSeries(new Date("2019-01-01").getTime(), 12, {
+                    min: 0,
+                    max: {{ rand(1,200) }}
+                })
             }, {
                 name: 'لیدها',
                 color: "#26e7a5",
-                data: [
-                    @for($i=0;$i<=11;$i++)
-                        {{ rand(1,200).', ' }}
-                        @endfor
-                ]
+                data: generateDayWiseTimeSeries(new Date("2019-01-01").getTime(), 12, {
+                    min: 0,
+                    max: {{ rand(1,200) }}
+                })
             }],
             chart: {
+                locales: [fa_local],
+                defaultLocale: 'fa',
                 height: 350,
                 type: 'area',
                 fontFamily: 'iransansx-fanum',
@@ -1376,7 +1399,16 @@
                 curve: 'smooth'
             },
             xaxis: {
-                categories: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'],
+                type: 'datetime',
+                min: new Date('2019-01-01').getTime(),
+                labels: {
+                    datetimeFormatter: {
+                        year: 'yyyy',
+                        month: 'MMM \'yy',
+                        day: 'dd MMM',
+                        hour: 'HH:mm'
+                    }
+                }
             },
             yaxis: {
                 show: true,
@@ -1422,31 +1454,31 @@
                 },
             }
         };
-        var statistics_of_users_and_leads_c = new ApexCharts(document.querySelector("#statistics_of_users_and_leads_c"), statistics_of_users_and_leads_c_options);
-        statistics_of_users_and_leads_c.render();
+        var crm_follow_up_statistics = new ApexCharts(document.querySelector("#crm_follow_up_statistics"), crm_follow_up_statistics_options);
+        crm_follow_up_statistics.render();
 
         var statistics_of_users_and_leads_d_options = {
             series: [
                 {
                     name: "کاربران",
                     color: "#269ffb",
-                    data: [
-                        @for($i=0;$i<=11;$i++)
-                            {{ rand(1,200).', ' }}
-                            @endfor
-                    ]
+                    data: generateDayWiseTimeSeries(new Date("2019-01-01").getTime(), 14, {
+                        min: 0,
+                        max: {{ rand(1,200) }}
+                    })
                 },
                 {
                     name: "لیدها",
                     color: "#26e7a5",
-                    data: [
-                        @for($i=0;$i<=11;$i++)
-                            {{ rand(1,200).', ' }}
-                            @endfor
-                    ]
+                    data: generateDayWiseTimeSeries(new Date("2019-01-01").getTime(), 14, {
+                        min: 0,
+                        max: {{ rand(1,200) }}
+                    })
                 }
             ],
             chart: {
+                locales: [fa_local],
+                defaultLocale: 'fa',
                 height: 350,
                 type: 'line',
                 fontFamily: 'iransansx-fanum',
@@ -1457,11 +1489,29 @@
             stroke: {
                 curve: 'smooth'
             },
-            markers: {
-                size: 1
-            },
             xaxis: {
-                categories: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'],
+                type: 'datetime',
+                min: new Date('2019-01-01').getTime(),
+                labels: {
+                    datetimeFormatter: {
+                        year: 'yyyy',
+                        month: 'MMM \'yy',
+                        day: 'dd MMM',
+                        hour: 'HH:mm'
+                    }
+                }
+            },
+            yaxis: {
+                show: true,
+                showAlways: true,
+                showForNullSeries: true,
+                labels: {
+                    show: true,
+                    align: 'right',
+                    offsetX: -20,
+                    offsetY: 2,
+                    rotate: 0,
+                },
             },
             legend: {
                 show: true,
@@ -1498,22 +1548,22 @@
                 name: 'فروش',
                 color: "#269ffb",
                 type: 'column',
-                data: [
-                    @for($i=0;$i<=11;$i++)
-                        {{ rand(50,200).', ' }}
-                        @endfor
-                ]
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(50,200) }}
+                })
             }, {
                 name: 'ثبت نام',
                 color: "#FEB019",
                 type: 'line',
-                data: [
-                    @for($i=0;$i<=11;$i++)
-                        {{ rand(10,70).', ' }}
-                        @endfor
-                ]
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(10,70) }}
+                })
             }],
             chart: {
+                locales: [fa_local],
+                defaultLocale: 'fa',
                 height: 350,
                 type: 'line',
                 fontFamily: 'iransansx-fanum',
@@ -1526,7 +1576,6 @@
                 enabled: true,
                 enabledOnSeries: [1]
             },
-            labels: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'],
             fill: {
                 type: 'gradient',
                 gradient: {
@@ -1539,6 +1588,18 @@
                     opacityTo: 1,
                     stops: [0, 100, 100, 100]
                 },
+            },
+            xaxis: {
+                type: 'datetime',
+                min: new Date('2023-05-31').getTime(),
+                labels: {
+                    datetimeFormatter: {
+                        year: 'yyyy',
+                        month: 'MMM \'yy',
+                        day: 'dd MMM',
+                        hour: 'HH:mm'
+                    }
+                }
             },
             yaxis: [
                 {
@@ -1617,34 +1678,59 @@
                 name: 'فروش',
                 color: "#269ffb",
                 type: 'column',
-                data: [
-                    @for($i=0;$i<=11;$i++)
-                        {{ rand(50,200).', ' }}
-                        @endfor
-                ]
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(50,200) }}
+                })
             }, {
                 name: 'ثبت نام',
-                color: "#26e7a5",
+                color: "#FEB019",
                 type: 'line',
-                data: [
-                    @for($i=0;$i<=11;$i++)
-                        {{ rand(10,70).', ' }}
-                        @endfor
-                ]
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(50,200) }}
+                })
             }],
             chart: {
+                locales: [fa_local],
+                defaultLocale: 'fa',
                 height: 350,
                 type: 'line',
                 fontFamily: 'iransansx-fanum',
             },
             stroke: {
-                width: [0, 4]
+                width: [0, 4],
+                curve: 'smooth'
             },
             dataLabels: {
                 enabled: true,
                 enabledOnSeries: [1]
             },
-            labels: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'],
+            fill: {
+                type: 'gradient',
+                gradient: {
+                    shade: 'dark',
+                    gradientFromColors: ['#269ffb'],
+                    gradientToColors: ['#26e7a5'],
+                    shadeIntensity: 1,
+                    type: 'vertical',
+                    opacityFrom: 1,
+                    opacityTo: 1,
+                    stops: [0, 100, 100, 100]
+                },
+            },
+            xaxis: {
+                type: 'datetime',
+                min: new Date('2023-05-31').getTime(),
+                labels: {
+                    datetimeFormatter: {
+                        year: 'yyyy',
+                        month: 'MMM \'yy',
+                        day: 'dd MMM',
+                        hour: 'HH:mm'
+                    }
+                }
+            },
             yaxis: [
                 {
                     show: true,
@@ -1721,21 +1807,21 @@
             series: [{
                 name: 'درآمد',
                 color: "#26e7a5",
-                data: [
-                    @for($i=0;$i<=11;$i++)
-                        {{ rand(1,200).', ' }}
-                        @endfor
-                ]
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(0,200) }}
+                })
             }, {
                 name: 'هزینه',
                 color: "#FF4560",
-                data: [
-                    @for($i=0;$i<=11;$i++)
-                        {{ rand(1,200).', ' }}
-                        @endfor
-                ]
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(0,200) }}
+                })
             }],
             chart: {
+                locales: [fa_local],
+                defaultLocale: 'fa',
                 type: 'bar',
                 height: 350,
                 fontFamily: 'iransansx-fanum',
@@ -1756,7 +1842,16 @@
                 colors: ['transparent']
             },
             xaxis: {
-                categories: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'],
+                type: 'datetime',
+                min: new Date('2023-05-31').getTime(),
+                labels: {
+                    datetimeFormatter: {
+                        year: 'yyyy',
+                        month: 'MMM \'yy',
+                        day: 'dd MMM',
+                        hour: 'HH:mm'
+                    }
+                }
             },
             yaxis: {
                 show: true,
@@ -1827,22 +1922,9 @@
         turnover.render();
 
         var customer_purchase_time_options = {
-            // title: {
-            //     text: 'بازه زمانی گزارش از تاریخ ثبت‌نام دانشجو می‌باشد',
-            //     align: 'center',
-            //     margin: 10,
-            //     offsetX: 0,
-            //     offsetY: 0,
-            //     floating: false,
-            //     style: {
-            //         fontSize:  '14px',
-            //         fontWeight:  'bold',
-            //         fontFamily:  undefined,
-            //         color:  '#263238'
-            //     },
-            // },
-            colors: ["#2679d5", "#d9b42d", "#05e293", "#a492e0", "#ff5971"],
             chart: {
+                locales: [fa_local],
+                defaultLocale: 'fa',
                 fontFamily: 'iransansx-fanum',
                 type: 'scatter',
                 height: 550,
@@ -1855,28 +1937,42 @@
                 }
             },
             series: [
-                { name: 'دوره آموزشی ویدیویی', data: [7, 8, 10, 7, 6,7, 8, 10, 7, 6, 7, 6] },
-                { name: 'دوره آموزشی هاروارد', data: [12,13,16,12,15,12,13,16,12,15,12,15,] },
-                { name: 'محصول فروشگاهی', data: [17,19,16,16,19,17,19,16,16,19,17,19 ] },
+                {
+                    name: 'دوره آموزشی ویدیویی',
+                    color: "#269ffb",
+                    data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 90, {
+                        min: 0,
+                        max: {{ rand(0,24) }}
+                    })
+                },
+                {
+                    name: 'دوره آموزشی هاروارد',
+                    color: "#26e7a5",
+                    data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 90, {
+                        min: 0,
+                        max: {{ rand(0,24) }}
+                    })
+                },
+                {
+                    name: 'محصول فروشگاهی',
+                    color: "#FEB019",
+                    data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 90, {
+                        min: 0,
+                        max: {{ rand(0,24) }}
+                    })
+                },
             ],
             xaxis: {
-                type: "category",
-                categories: [
-                    "فروردین",
-                    "اردیبهشت",
-                    "خرداد",
-                    "تیر",
-                    "مرداد",
-                    "شهریور",
-                    "مهر",
-                    "آبان",
-                    "آذر",
-                    "دی",
-                    "بهمن",
-                    "اسفند"
-                ],
-                tickAmount: 12,
-                tickPlacement: 'between'
+                type: 'datetime',
+                min: new Date('2023-05-31').getTime(),
+                labels: {
+                    datetimeFormatter: {
+                        year: 'yyyy',
+                        month: 'MMM \'yy',
+                        day: 'dd MMM',
+                        hour: 'HH:mm'
+                    }
+                }
             },
             yaxis: {
                 show: true,
@@ -1891,16 +1987,6 @@
                     offsetX: -14,
                     offsetY: 2,
                     rotate: 0,
-                },
-            },
-            tooltip: {
-                enabled: true,
-                shared: true,
-                followCursor: false,
-                intersect: false,
-                inverseOrder: false,
-                style: {
-                    fontSize: '12px',
                 },
             },
             grid: {
@@ -1940,10 +2026,143 @@
                 onItemHover: {
                     highlightDataSeries: true
                 },
+            },
+            markers: {
+                size: 6,
+                strokeColors: '#fff',
+                strokeWidth: 2,
+                strokeOpacity: 0.9,
+                strokeDashArray: 0,
+                fillOpacity: 1,
+                shape: "circle",
+                radius: 3,
+                showNullDataPoints: true,
+                hover: {
+                    size: 15
+                }
             }
         };
         var customer_purchase_time = new ApexCharts(document.querySelector("#customer_purchase_time"), customer_purchase_time_options);
         customer_purchase_time.render();
+
+        var support_thread_statistics_options = {
+            series: [{
+                name: 'تاپیک',
+                color: "#269ffb",
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(0,100) }}
+                })
+            }, {
+                name: 'کامنت',
+                color: "#26e7a5",
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(0,200) }}
+                })
+            }, {
+                name: 'لایک',
+                color: "#ff6077",
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(0,400) }}
+                })
+            }],
+            chart: {
+                locales: [fa_local],
+                defaultLocale: 'fa',
+                fontFamily: 'iransansx-fanum',
+                type: 'bar',
+                height: 350
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '55%',
+                    endingShape: 'rounded'
+                },
+            },
+            dataLabels: {
+                enabled: false
+            },
+            stroke: {
+                show: true,
+                width: 2,
+                colors: ['transparent']
+            },
+            fill: {
+                opacity: 1
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return "" + val
+                    }
+                }
+            },
+            xaxis: {
+                type: 'datetime',
+                min: new Date('2023-05-31').getTime(),
+                labels: {
+                    datetimeFormatter: {
+                        year: 'yyyy',
+                        month: 'MMM \'yy',
+                        day: 'dd MMM',
+                        hour: 'HH:mm'
+                    }
+                }
+            },
+            yaxis: {
+                show: true,
+                showAlways: true,
+                showForNullSeries: true,
+            },
+            legend: {
+                show: true,
+                position: 'bottom',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                markers: {
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    fillColors: undefined,
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    horizontal: 16,
+                    vertical: 14
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            },
+        };
+        var support_thread_statistics = new ApexCharts(document.querySelector("#support_thread_statistics"), support_thread_statistics_options);
+        support_thread_statistics.render();
+
+        function generateDayWiseTimeSeries(baseval, count, yrange) {
+            var i = 0;
+            var series = [];
+            while (i < count) {
+                var x = baseval;
+                var y =
+                    Math.floor(Math.random() * (yrange.max - yrange.min + 1)) +
+                    yrange.min;
+
+                series.push([x, y]);
+                baseval += 86400000;
+                i++;
+            }
+            console.log(series);
+            return series;
+        }
 
     </script>
 @endsection
