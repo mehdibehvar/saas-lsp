@@ -84,6 +84,10 @@ class PostsDataMigrator extends Command
 
     private function getThumbnail($postId)
     {
-        return DB::connection('migration_source_db')->table('lo7l_posts')->where('post_parent', $postId)->first()?->guid;
+        return DB::connection('migration_source_db')
+            ->table('lo7l_posts')
+            ->where('post_parent', $postId)
+            ->where('post_type', 'attachment')
+            ->first()?->guid;
     }
 }
