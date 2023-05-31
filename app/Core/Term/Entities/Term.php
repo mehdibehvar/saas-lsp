@@ -4,7 +4,7 @@ namespace App\Core\Term\Entities;
 
 use App\Core\Attribute\Entities\Attribute;
 use App\Core\Term\Enums\TermModule;
-use App\Modules\CMS\Entities\CMSHooks;
+use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Shop\Entities\Product as ShopProduct;
@@ -36,7 +36,7 @@ class Term extends Model
 
     public function hooks()
     {
-        return $this->morphedByMany(CMSHooks::class, 'entity', 'termmables');
+        return $this->morphedByMany(Hook::class, 'entity', 'termmables');
     }
 
     public function products()

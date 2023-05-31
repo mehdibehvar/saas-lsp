@@ -6,7 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>@yield('title') - {{ setting('brand_name_'.config('app.locale')) }}</title>
     <meta name="description" content="{{ setting('site_description') }}">
-    <link rel="stylesheet" href="<?=asset('css/style.css')?>">
+    <link rel="stylesheet" href="<?=asset('css/style.min.css')?>">
     <link rel="dns-prefetch" id="storage_url" href="{{ base_storage_url() }}" />
     <link rel="preconnect" href="{{ base_storage_url() }}" />
     <x-current-theme />

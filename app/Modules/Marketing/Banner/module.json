@@ -1,0 +1,1 @@
+{"type":"sub_module","name":"Banner","alias":"banner","slug":"banner","name_en":"Banner","name_fa":"بنر","description":"","icon_class":"si-emotion-wow-r","route_name":"","is_active":1,"namespace":"App\\Modules\\Marketing\\Banner","entities":{"Banner":{"name_en":"Banner","name_fa":"","icon_class":"","route_name":"","is_active":1,"alternative_names":[],"description":""}}}

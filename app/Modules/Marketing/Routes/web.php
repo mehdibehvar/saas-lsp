@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Modules\Marketing\Http\Controllers\MarketingController;
 
-Route::prefix('marketing')->group(function() {
+Route::prefix('marketing')->group(function () {
     Route::get('/', [MarketingController::class, 'index']);
 });
 
@@ -24,12 +24,6 @@ Route::prefix('marketing/page-builder')->group(function () {
     Route::get('list', function () {
         return view('modules.marketing.page-builder.list');
     })->name('marketing-page-builder-list');
-});
-
-Route::prefix('marketing/banner')->group(function () {
-    Route::get('list', function () {
-        return view('modules.marketing.banner.list');
-    })->name('marketing-banner-list');
 });
 
 Route::prefix('marketing/customer-club')->group(function () {

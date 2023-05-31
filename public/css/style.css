@@ -7017,6 +7017,10 @@ disabled,
   gap: 3rem !important;
 }
 
+.cursor-pointer {
+  cursor: pointer !important;
+}
+
 .op-0 {
   opacity: 0 !important;
 }
@@ -14396,6 +14400,36 @@ a.badge-message:hover {
   flex-direction: column;
   gap: calc(var(--base-gutter) / 1.5);
 }
+.card-add-section {
+  background: var(--primary-7);
+  border: dashed 2px var(--primary-15);
+  color: var(--primary-40);
+  border-radius: calc(var(--base-radius) * 0.75);
+  padding: 24px 24px;
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  height: 100%;
+}
+.card-add-section i {
+  font-size: 28px;
+}
+.card-add-section .title {
+  font-size: 16px;
+  font-weight: 600;
+}
+.card-add-section:hover {
+  background: var(--primary-10);
+  border-color: var(--primary-30);
+  color: var(--primary-85);
+}
+.card-add-section:focus, .card-add-section:active {
+  background: var(--primary-15);
+  border-color: var(--primary-40);
+  color: var(--primary);
+}
 
 .tab-content:not(.active) {
   display: none !important;
@@ -14478,6 +14512,9 @@ a.badge-message:hover {
 }
 .list-row > .content > .icon.sm, .list-row > .content .scrollable > .icon.sm {
   font-size: 28px;
+}
+.list-row > .content > .icon.xs, .list-row > .content .scrollable > .icon.xs {
+  font-size: 24px;
 }
 .list-row > .content img:not(.avatar) {
   width: 45px;

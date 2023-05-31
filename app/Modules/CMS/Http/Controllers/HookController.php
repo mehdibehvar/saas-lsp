@@ -9,10 +9,10 @@ use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Entities\User;
-use App\Modules\CMS\Entities\CMSHooks;
+use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Enums\HookStatus;
-use App\Modules\CMS\Http\Filters\CMSHookFilter;
-use App\Modules\CMS\Validators\CreateHookValidator;
+use App\Modules\CMS\Http\Filters\HookFilter;
+use App\Modules\CMS\Validators\CreateBannerValidator;
 use App\Modules\CMS\Validators\UpdateHookValidator;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -29,13 +29,13 @@ use App\Modules\CMS\Validators\PartialUpdatePostValidator;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response;
 
-class CMSHookController extends Controller
+class HookController extends Controller
 {
     private array $terms = [];
 
     public function list(Request $request)
     {
-        $hooks = (new CMSHookFilter)
+        $hooks = (new HookFilter)
             ->search($request->get('s'))
             ->with('terms')
             ->latest()
@@ -60,9 +60,9 @@ class CMSHookController extends Controller
 
     public function create(Request $request)
     {
-        CreateHookValidator::validateOrFail($request->all());
+        CreateBannerValidator::validateOrFail($request->all());
         list($attachmentFile, $attachmentBanner) = $this->setAttachment($request);
-        $hook = CMSHooks::create(array_merge(
+        $hook = Hook::create(array_merge(
             $request->all(),
             [
                 'file' => $attachmentFile->url,
@@ -79,7 +79,7 @@ class CMSHookController extends Controller
         ]);
     }
 
-    public function edit(CMSHooks $hook)
+    public function edit(Hook $hook)
     {
         $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
 
@@ -94,7 +94,7 @@ class CMSHookController extends Controller
 
     }
 
-    public function update(Request $request, CMSHooks $hook)
+    public function update(Request $request, Hook $hook)
     {
         UpdateHookValidator::validateOrFail($request->all());
 
@@ -116,7 +116,7 @@ class CMSHookController extends Controller
         return JsonResponse::json('قلاب با موفقیت بروز شد!', Response::HTTP_ACCEPTED);
     }
 
-    public function delete(CMSHooks $hook)
+    public function delete(Hook $hook)
     {
         $hook->delete();
         return JsonResponse::json('قلاب با موفقیت حذف شد!', Response::HTTP_ACCEPTED);
@@ -134,12 +134,12 @@ class CMSHookController extends Controller
     }
 
     /**
-     * @param CMSHooks $hook
+     * @param Hook $hook
      * @param Attachment|null $attachmentFile
      * @param Attachment|null $attachmentBanner
      * @return void
      */
-    public function syncAttachments(CMSHooks $hook, ?Attachment $attachmentFile, ?Attachment $attachmentBanner): void
+    public function syncAttachments(Hook $hook, ?Attachment $attachmentFile, ?Attachment $attachmentBanner): void
     {
         $hook->attachments()->sync($attachmentFile);
         $hook->attachments()->sync($attachmentBanner);
@@ -164,10 +164,10 @@ class CMSHookController extends Controller
 
     /**
      * @param Request $request
-     * @param CMSHooks $hook
+     * @param Hook $hook
      * @return void
      */
-    public function syncTerms(Request $request, CMSHooks $hook): void
+    public function syncTerms(Request $request, Hook $hook): void
     {
         if ($request->has('categories') and $request->has('tags')) {
             $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('main_category'));

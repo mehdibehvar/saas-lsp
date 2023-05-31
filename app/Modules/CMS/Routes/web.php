@@ -1,6 +1,6 @@
 <?php
 
-use App\Modules\CMS\Http\Controllers\CMSHookController;
+use App\Modules\CMS\Http\Controllers\HookController;
 use Illuminate\Support\Facades\Route;
 use App\Modules\CMS\Http\Controllers\PostController;
 
@@ -24,17 +24,17 @@ Route::prefix('cms/post')->name('cms.post.')->group(function () {
 
 Route::prefix('cms/hook')->name('cms.hook.')->group(function () {
 
-    Route::get('list', [CMSHookController::class, 'list'])->name('list');
+    Route::get('list', [HookController::class, 'list'])->name('list');
 
-    Route::get('add', [CMSHookController::class, 'add'])->name('add');
+    Route::get('add', [HookController::class, 'add'])->name('add');
 
-    Route::post('create', [CMSHookController::class, 'create'])->name('create');
+    Route::post('create', [HookController::class, 'create'])->name('create');
 
-    Route::get('{hook}/edit', [CMSHookController::class, 'edit'])->name('edit');
+    Route::get('{hook}/edit', [HookController::class, 'edit'])->name('edit');
 
-    Route::post('{hook}/update', [CMSHookController::class, 'update'])->name('update');
+    Route::post('{hook}/update', [HookController::class, 'update'])->name('update');
 
-    Route::post('{hook}/delete', [CMSHookController::class, 'delete'])->name('delete');
+    Route::post('{hook}/delete', [HookController::class, 'delete'])->name('delete');
 });
 
 Route::prefix('cms')->name('cms.')->group(function () {
