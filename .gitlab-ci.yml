@@ -42,11 +42,11 @@ Deployment (7Learn):
   tags:
     - customer-1
   before_script:
-    - cp .env.example .env
+    - chmod +x pre-config.sh entrypoint.sh
+    - ./pre-config.sh
     - sed -i 's/lsp/7learn/g' .env
     - sed -i 's|http\:\/\/localhost\:8080|https\:\/\/panel\.7learn\.com|g' .env
     - sed -i 's|DB\_USERNAME\=dbuser|DB\_USERNAME\=dbuser\_7learn|g' .env
-    - chmod +x ./entrypoint.sh
     - docker build -t 7learn_app:"$CI_PIPELINE_ID" .
     - docker tag 7learn_app:"$CI_PIPELINE_ID" 7learn_app:latest
     - docker image ls | grep 7learn_app
@@ -55,6 +55,7 @@ Deployment (7Learn):
     - docker rmi 7learn_app:"$CI_PIPELINE_ID" 
   after_script:
     - docker-compose exec -T app chmod -R 755 /var/www/
+    - sleep 5
     - docker-compose exec -T app /var/www/entrypoint.sh
     - chmod -R 755 storage bootstrap/cache
     - chown -R www-data:www-data storage bootstrap/cache
