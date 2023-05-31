@@ -59,94 +59,137 @@
                 </div>
             </section>
             <section class="transparent">
+                <div class="card-info grid row row-fix mb-2 mb-sm-0 align-items-stretch">
+                    <div class="col-xl-4 col-6">
+                        <div class="item lg active"
+                             style="--color-active: var(--primary)">
+                            <i class="icon si-chart-line"></i>
+                            <div class="text">
+                                <span class="title">امروز، چهارشنبه ۱۰ خرداد</span>
+                                <span class="subtitle">
+                                    {{ '۲۵ کاربر'.'، '.'۲۰ خرید'.'، '.'۳,۵ میلیون تومان' }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 col-6">
+                        <div class="item lg active"
+                             style="--color-active: var(--warning)">
+                            <i class="icon si-chart-line"></i>
+                            <div class="text">
+                                <span class="title">ماه جاری، خرداد</span>
+                                <span class="subtitle">
+                                    {{ '۲۹۷ کاربر'.'، '.'۳۴۸ خرید'.'، '.'۱۷۶ میلیون تومان' }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 col-6">
+                        <div class="item lg active"
+                             style="--color-active: var(--success)">
+                            <i class="icon si-chart-line"></i>
+                            <div class="text">
+                                <span class="title">سال جاری،۱۴۰۳ </span>
+                                <span class="subtitle">
+                                    {{ '۴۰۵۶ کاربر'.'، '.'۴۱۹۰ خرید'.'، '.'۹۷۰ میلیون تومان' }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="transparent">
                 <div class="row align-items-stretch">
                     <div class="col-xxl-4 col-sm-6">
-                        <section class="h-100">
-                            <div class="header p-0 card-info sticky-header">
+                        <section class="h-100 gap-0">
+                            <div class="header p-0 card-info border-0">
                                 <div class="item">
                                     <div class="text">
                                         <span class="title">{{ FAKER('course') }}</span>
                                     </div>
                                 </div>
                             </div>
-                            <div class="content padding">
-                                <div class="row justify-content-between align-items-center h-100">
-                                    <div class="col-12 pt-2 pb-3 mb-auto">
-                                        <div class="alert bg-transparent text-secondary-70 p-0">
-                                            <i class="icon si-play-circle"></i>
-                                            آخرین مشاهده:
-                                            {{ FAKER('lesson') }}
-                                        </div>
+                            <div class="content padding-x">
+                                <div class="row justify-content-between align-items-center">
+                                    <div class="col-6">
+                                        <a href="#" class="btn-primary sm w-100">ادامه دوره</a>
                                     </div>
                                     <div class="col-6">
-                                        <a href="#" class="btn sm">ادامه دوره</a>
+                                        <a href="#" class="btn sm w-100">سرفصل‌ها</a>
                                     </div>
-                                    <div class="col-6">
-                                        <div class="progress">
+                                </div>
+                            </div>
+                            <div class="padding-x padding-bottom">
+                                <section class="bg-secondary-85 no-header">
+                                    <div class="content padding-x bg-secondary-85">
+                                        <span class="title text-white padding-bottom">میزان پیشرفت من</span>
+                                        <div class="progress lg">
                                             <span style="width: 57%">۵۷٪</span>
                                         </div>
                                     </div>
-                                </div>
+                                </section>
                             </div>
                         </section>
                     </div>
                     <div class="col-xxl-4 col-sm-6">
-                        <section class="h-100">
-                            <div class="header p-0 card-info sticky-header">
+                        <section class="h-100 gap-0">
+                            <div class="header p-0 card-info border-0">
                                 <div class="item">
                                     <div class="text">
                                         <span class="title">{{ FAKER('course') }}</span>
                                     </div>
                                 </div>
                             </div>
-                            <div class="content padding">
-                                <div class="row justify-content-between align-items-center h-100">
-                                    <div class="col-12 pt-2 pb-3 mb-auto">
-                                        <div class="alert bg-transparent text-secondary-70 p-0">
-                                            <i class="icon si-play-circle"></i>
-                                            آخرین مشاهده:
-                                            {{ FAKER('lesson') }}
-                                        </div>
+                            <div class="content padding-x">
+                                <div class="row justify-content-between align-items-center">
+                                    <div class="col-6">
+                                        <a href="#" class="btn-primary sm w-100">ادامه دوره</a>
                                     </div>
                                     <div class="col-6">
-                                        <a href="#" class="btn sm">ادامه دوره</a>
+                                        <a href="#" class="btn sm w-100">سرفصل‌ها</a>
                                     </div>
-                                    <div class="col-6">
-                                        <div class="progress">
+                                </div>
+                            </div>
+                            <div class="padding-x padding-bottom">
+                                <section class="bg-secondary-85 no-header">
+                                    <div class="content padding-x bg-secondary-85">
+                                        <span class="title text-white padding-bottom">میزان پیشرفت من</span>
+                                        <div class="progress lg">
                                             <span style="width: 57%">۵۷٪</span>
                                         </div>
                                     </div>
-                                </div>
+                                </section>
                             </div>
                         </section>
                     </div>
                     <div class="col-xxl-4 col-sm-6">
-                        <section class="h-100">
-                            <div class="header p-0 card-info sticky-header">
+                        <section class="h-100 gap-0">
+                            <div class="header p-0 card-info border-0">
                                 <div class="item">
                                     <div class="text">
                                         <span class="title">{{ FAKER('course') }}</span>
                                     </div>
                                 </div>
                             </div>
-                            <div class="content padding">
-                                <div class="row justify-content-between align-items-center h-100">
-                                    <div class="col-12 pt-2 pb-3 mb-auto">
-                                        <div class="alert bg-transparent text-secondary-70 p-0">
-                                            <i class="icon si-play-circle"></i>
-                                            آخرین مشاهده:
-                                            {{ FAKER('lesson') }}
-                                        </div>
+                            <div class="content padding-x">
+                                <div class="row justify-content-between align-items-center">
+                                    <div class="col-6">
+                                        <a href="#" class="btn-primary sm w-100">ادامه دوره</a>
                                     </div>
                                     <div class="col-6">
-                                        <a href="#" class="btn sm">ادامه دوره</a>
+                                        <a href="#" class="btn sm w-100">سرفصل‌ها</a>
                                     </div>
-                                    <div class="col-6">
-                                        <div class="progress">
+                                </div>
+                            </div>
+                            <div class="padding-x padding-bottom">
+                                <section class="bg-secondary-85 no-header">
+                                    <div class="content padding-x bg-secondary-85">
+                                        <span class="title text-white padding-bottom">میزان پیشرفت من</span>
+                                        <div class="progress lg">
                                             <span style="width: 57%">۵۷٪</span>
                                         </div>
                                     </div>
-                                </div>
+                                </section>
                             </div>
                         </section>
                     </div>
@@ -1006,7 +1049,7 @@
                 <div class="header card-info p-0">
                     <div class="item active">
                         <div class="text">
-                            <span class="title">گردش مالی</span>
+                            <span class="title">آمار گردش مالی</span>
                         </div>
                     </div>
                 </div>
@@ -1040,7 +1083,7 @@
                 <div class="header card-info p-0">
                     <div class="item active">
                         <div class="text">
-                            <span class="title">زمان خرید مشتری</span>
+                            <span class="title">آمار زمان خرید مشتری</span>
                         </div>
                     </div>
                 </div>
@@ -1157,7 +1200,61 @@
                     <div class="content">
                         <div class="scrollable">
                             <i class="icon xs si-arrows-move-2-r"></i>
-                            <span class="title md">دوره‌های ثبت نامی</span>
+                            <span class="title md">آمار فعالیت کاربر</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer" checked>
+                    </div>
+                </div>
+                <div class="list-row">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r"></i>
+                            <span class="title md">آمار کلی</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer" checked>
+                    </div>
+                </div>
+                <div class="list-row">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r"></i>
+                            <span class="title md">آخرین مشاهدات کاربر</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer" checked>
+                    </div>
+                </div>
+                <div class="list-row">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r"></i>
+                            <span class="title md">آمار پیگیری‌های crm</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer" checked>
+                    </div>
+                </div>
+                <div class="list-row">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r"></i>
+                            <span class="title md">آمار کاربران و لیدها</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer" checked>
+                    </div>
+                </div>
+                <div class="list-row">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r"></i>
+                            <span class="title md">آمار ثبت نام سیستم آموزشی</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer" checked>
+                    </div>
+                </div>
+                <div class="list-row">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r"></i>
+                            <span class="title md">آمار گردش مالی</span>
                         </div>
                         <input type="checkbox" class="switch cursor-pointer">
                     </div>
@@ -1166,7 +1263,7 @@
                     <div class="content">
                         <div class="scrollable">
                             <i class="icon xs si-arrows-move-2-r"></i>
-                            <span class="title md">سوالات پرسیده شده کاربر</span>
+                            <span class="title md">آمار زمان خرید مشتری</span>
                         </div>
                         <input type="checkbox" class="switch cursor-pointer">
                     </div>
@@ -1175,7 +1272,7 @@
                     <div class="content">
                         <div class="scrollable">
                             <i class="icon xs si-arrows-move-2-r"></i>
-                            <span class="title md">نظرات نوشته شده کاربر</span>
+                            <span class="title md">آمار تاپیک‌های پشتیبانی</span>
                         </div>
                         <input type="checkbox" class="switch cursor-pointer">
                     </div>
@@ -1184,7 +1281,7 @@
                     <div class="content">
                         <div class="scrollable">
                             <i class="icon xs si-arrows-move-2-r"></i>
-                            <span class="title md">تعداد روزهای عضویت کاربر</span>
+                            <span class="title md">آمار فروش تجمیعی</span>
                         </div>
                         <input type="checkbox" class="switch cursor-pointer">
                     </div>
@@ -2277,23 +2374,6 @@
         };
         var aggregate_sales_statistics = new ApexCharts(document.querySelector("#aggregate_sales_statistics"), aggregate_sales_statistics_options);
         aggregate_sales_statistics.render();
-
-        function generateDayWiseTimeSeries(baseval, count, yrange) {
-            var i = 0;
-            var series = [];
-            while (i < count) {
-                var x = baseval;
-                var y =
-                    Math.floor(Math.random() * (yrange.max - yrange.min + 1)) +
-                    yrange.min;
-
-                series.push([x, y]);
-                baseval += 86400000;
-                i++;
-            }
-            console.log(series);
-            return series;
-        }
 
     </script>
 @endsection
