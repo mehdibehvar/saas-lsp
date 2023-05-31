@@ -2,7 +2,7 @@
 
 cat /dev/null > post_config_output.log
 
-for ((i=1;i<=6;i++))
+for ((i=1;i<=30;i++))
 do
         docker-compose logs db >> post_config_output.log
         grep "/usr/sbin/mysqld: ready for connections" post_config_output.log
