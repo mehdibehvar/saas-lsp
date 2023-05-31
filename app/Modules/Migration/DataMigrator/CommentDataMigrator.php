@@ -20,7 +20,7 @@ class CommentDataMigrator extends Command
         $this->info("Started migrating comments data\n");
         $output = new ConsoleOutput();
         $progressBar = new ProgressBar($output);
-        $commentsCount = DB::connection('migration_source_db')->table('lo7l_comments')->count();
+        $commentsCount = DB::connection('migration_source_db')->table('lo7l_comments')->where('comment_type', '!=', 'item-comment')->count();
         $progressBar->start($commentsCount);
         $this->info("\n");
 
@@ -34,7 +34,7 @@ class CommentDataMigrator extends Command
 
     public function startMigration(&$progressBar): void
     {
-        DB::connection('migration_source_db')->table('lo7l_comments')->orderBy('comment_ID')->chunk(100, function ($comments) use ($progressBar) {
+        DB::connection('migration_source_db')->table('lo7l_comments')->where('comment_type', '!=', 'item-comment')->orderBy('comment_ID')->chunk(100, function ($comments) use ($progressBar) {
             foreach ($comments as $comment) {
                 $commentMeta = DB::connection('migration_source_db')->table('lo7l_commentmeta')->where('comment_id', $comment->comment_ID)->get();
 
@@ -68,7 +68,7 @@ class CommentDataMigrator extends Command
     {
         try {
             DB::table('core_comments')->insertOrIgnore($comment);
-        }catch (\Exception $exception){
+        } catch (\Exception $exception) {
             dd($exception->getMessage());
         }
     }
@@ -78,7 +78,7 @@ class CommentDataMigrator extends Command
         return match ($status) {
             "0" => CommentStatus::Pending->value,
             "1" => CommentStatus::Approved->value,
-            "post-trashed" => CommentStatus::Trash->value,
+            "post-trashed", "trash" => CommentStatus::Trash->value,
             "spam" => CommentStatus::Spam->value,
         };
     }

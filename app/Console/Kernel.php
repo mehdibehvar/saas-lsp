@@ -5,7 +5,7 @@ namespace App\Console;
 use App\Modules\Migration\DataMigrator\AttachmentDataMigrator;
 use App\Modules\Migration\DataMigrator\ChapterEnrollmentDataMigrator;
 use App\Modules\Migration\DataMigrator\CommentDataMigrator;
-use App\Modules\Migration\DataMigrator\CourseSessionCommentDataMigrator;
+use App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator;
 use App\Modules\Migration\DataMigrator\EnrollmentDataMigrator;
 use App\Modules\Migration\DataMigrator\PostsDataMigrator;
 use App\Modules\Migration\DataMigrator\ProductsDataMigrator;
@@ -29,7 +29,7 @@ class Kernel extends ConsoleKernel
         CommentDataMigrator::class,
         AttachmentDataMigrator::class,
         EnrollmentDataMigrator::class,
-        CourseSessionCommentDataMigrator::class,
+        ProductItemCommentDataMigrator::class,
         TopicAndReplyDataMigrator::class
     ];
 

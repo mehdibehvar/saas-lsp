@@ -4,6 +4,7 @@ namespace App\Modules\Migration\DataMigrator;
 
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductStreamService;
+use App\Modules\LMS\Product\Enums\ProductSupportType;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Helper\ProgressBar;
@@ -54,16 +55,14 @@ class ProductsDataMigrator extends Command
                 $progressBar->advance();
             }
         });
-
-        //TODO: product_item_roots
     }
 
     public function mapOldProductSchemaToNew($product): array
     {
-        //TODO: convertWordpressProductStatus
         return [
             'id' => $product->id,
             'type' => $product->type,
+            'support_type' => ProductSupportType::Ticketing->value,
             'slug' => $product->slug,
             'title' => $product->title,
             'stream_service' => (!is_null($product->product_kavimo_id) ? ProductStreamService::Kavimo->value : ''),

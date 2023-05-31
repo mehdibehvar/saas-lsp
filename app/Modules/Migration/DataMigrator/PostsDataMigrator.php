@@ -20,7 +20,7 @@ class PostsDataMigrator extends Command
         $this->info("Started migrating posts data\n");
         $output = new ConsoleOutput();
         $progressBar = new ProgressBar($output);
-        $postsCount = DB::connection('migration_source_db')->table('lo7l_posts')->count();
+        $postsCount = DB::connection('migration_source_db')->table('lo7l_posts')->whereIn('post_type', ['post', 'page'])->count();
         $progressBar->start($postsCount);
         $this->info("\n");
 
@@ -34,7 +34,7 @@ class PostsDataMigrator extends Command
 
     public function startMigration(&$progressBar): void
     {
-        DB::connection('migration_source_db')->table('lo7l_posts')->orderBy('id')->chunk(100, function ($posts) use ($progressBar) {
+        DB::connection('migration_source_db')->table('lo7l_posts')->orderBy('id')->whereIn('post_type', ['post', 'page'])->chunk(100, function ($posts) use ($progressBar) {
             foreach ($posts as $post) {
                 $postMeta = DB::connection('migration_source_db')->table('lo7l_postmeta')->where('post_id', $post->ID)->get();
 
@@ -49,15 +49,14 @@ class PostsDataMigrator extends Command
 
     public function mapOldSchemaToNew($post, $postMeta): array
     {
-        //TODO: Attach files
-        //TODO: Post type,
         return [
             'id' => $post->ID,
             'slug' => $post->post_name,
-            'type' => PostType::Post->value,
+            'type' => $post->post_type,
             'author_id' => $post->post_author,
             'title' => $post->post_title,
             'content' => $post->post_content,
+            'thumbnail' => $this->getThumbnail($post->ID),
             'status' => $this->convertWordpressStatusToCmsStatus($post->post_status),
             'published_at' => $post->post_date,
             'updated_at' => $post->post_modified,
@@ -68,20 +67,23 @@ class PostsDataMigrator extends Command
     {
         try {
             DB::table('cms_posts')->insertOrIgnore($post);
-        }catch (\Exception $exception){
+        } catch (\Exception $exception) {
             dd($exception->getMessage());
         }
     }
 
     private function convertWordpressStatusToCmsStatus(string $status): string
     {
-        //TODO: Private, inherit, auto-draft, future,
-
         return match ($status) {
             'publish' => PostStatus::Published->value,
             'draft', 'auto-draft', 'private', 'inherit', 'future' => PostStatus::Draft->value,
             'pending' => PostStatus::Pending->value,
             'trash' => PostStatus::Trash->value,
         };
+    }
+
+    private function getThumbnail($postId)
+    {
+        return DB::connection('migration_source_db')->table('lo7l_posts')->where('post_parent', $postId)->first()?->guid;
     }
 }

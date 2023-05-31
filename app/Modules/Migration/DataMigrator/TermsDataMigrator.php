@@ -18,7 +18,7 @@ class TermsDataMigrator extends Command
         $this->info("Started migrating terms data\n");
         $output = new ConsoleOutput();
         $progressBar = new ProgressBar($output);
-        $termsCount = DB::connection('migration_source_db')->table('lo7l_terms')->count();
+        $termsCount = DB::connection('migration_source_db')->table('lo7l_term_taxonomy')->whereIn('taxonomy', ['category', 'post_tag'])->count();
         $progressBar->start($termsCount);
         $this->info("\n");
 
@@ -35,10 +35,17 @@ class TermsDataMigrator extends Command
         DB::connection('migration_source_db')->table('lo7l_terms')->orderBy('term_id')->chunk(100, function ($terms) use ($progressBar) {
             foreach ($terms as $term) {
                 $termMeta = DB::connection('migration_source_db')->table('lo7l_termmeta')->where('term_id', $term->term_id)->get();
-                $termTaxonomy = DB::connection('migration_source_db')->table('lo7l_term_taxonomy')->where('term_id', $term->term_id)->get();
+                $termTaxonomy = DB::connection('migration_source_db')->table('lo7l_term_taxonomy')
+                    ->where('term_id', $term->term_id)
+                    ->whereIn('taxonomy', ['category', 'post_tag'])
+                    ->get();
                 $termRelationship = DB::connection('migration_source_db')->table('lo7l_term_relationships')
                     ->whereIn('term_taxonomy_id', $termTaxonomy->pluck('term_taxonomy_id')->toArray())
                     ->get();
+
+                if (empty($termTaxonomy->toArray())) {
+                    continue;
+                }
 
                 $term = $this->mapOldSchemaToNew($term, $termMeta, $termTaxonomy, $termRelationship);
 
@@ -51,15 +58,15 @@ class TermsDataMigrator extends Command
 
     public function mapOldSchemaToNew($term, $termMeta, $termTaxonomy, $termRelationship)
     {
-        //TODO: Modules, related_keywords,
         foreach ($termTaxonomy as $taxonomy) {
             return [
                 'id' => $term->term_id,
                 'type' => $this->convertWordpressTermType($taxonomy->taxonomy),
                 'slug' => $term->slug,
-                'name_en' => $term->name,
+                'name_en' => str_contains($term->slug, '-') ? str_replace('-', ' ', $term->slug) : $term->slug,
                 'name_fa' => $term->name,
                 'parent_id' => $taxonomy->parent,
+                'related_keywords' => $this->convertDescriptionToRelatedKeywords($taxonomy->description),
             ];
         }
     }
@@ -75,19 +82,20 @@ class TermsDataMigrator extends Command
 
     public function convertWordpressTermType($type): string
     {
-        //TODO: shopcats, toolcats, codecats
         return match ($type) {
-            'category', 'link_category', 'categ', 'dwqa-question_category' => 'category',
-            'post_tag',
-            'topic-tag',
-            'shopcats',
-            'slide_cat',
-            'codecats',
-            'toolcats',
-            'nav_menu',
-            'newscat',
-            'dwqa-question_tag',
-            'qmn_log_type' => 'tag',
+            'category' => 'category',
+            'post_tag' => 'tag',
         };
+    }
+
+    public function convertDescriptionToRelatedKeywords($description)
+    {
+        if (is_null($description) or empty($description)) {
+            return null;
+        }
+
+        $relatedKeywords = explode('|', $description);
+
+        return json_encode($relatedKeywords);
     }
 }
