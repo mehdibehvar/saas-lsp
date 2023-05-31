@@ -1,9 +1,8 @@
 #!/bin/bash
 
 cat /dev/null > post_config_output.log
-i=1
 
-while [ $i <= 6 ]
+for ((i=1;i<=6;i++))
 do
         docker-compose logs db >> post_config_output.log
         grep "/usr/sbin/mysqld: ready for connections" post_config_output.log
@@ -19,5 +18,4 @@ do
         fi
 
         sleep 5
-        let i=$i++
 done
