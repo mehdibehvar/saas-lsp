@@ -79,8 +79,8 @@ Deployment (7Learn):
     - sed -i 's|lsp|7learn|g' .env
     - sed -i 's|http://localhost:8080|https://panel.7learn.com|g' .env
     - sed -i 's|DB_USERNAME=dbuser|DB_USERNAME=dbuser_7learn|g' .env
-    - sed -i 's|WEBSERVER_HTTP_PORT=8080|WEBSERVER_HTTP_PORT=8080|g' .env'
-    - sed -i 's|WEBSERVER_HTTPS_PORT=4433|WEBSERVER_HTTPS_PORT=4433|g' .env'
+    - sed -i 's|WEBSERVER_HTTP_PORT=8080|WEBSERVER_HTTP_PORT=8080|g' .env
+    - sed -i 's|WEBSERVER_HTTPS_PORT=4433|WEBSERVER_HTTPS_PORT=4433|g' .env
   script:
     - docker-compose up -d
   after_script:
