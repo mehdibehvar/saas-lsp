@@ -7274,12 +7274,18 @@ disabled,
 }
 @font-face {
   font-family: iransansx;
-  src: url("fonts/iransans/staticfonts/iransansx-regular.woff") format("woff");
+  src: url("fonts/iransans/staticfonts/IRANSansX-Regular.woff") format("woff");
 }
 @font-face {
   font-family: iransansx;
-  src: url("fonts/iransans/staticfonts/iransansx-bold.woff") format("woff");
+  src: url("fonts/iransans/staticfonts/IRANSansX-Bold.woff") format("woff");
   font-weight: 700;
+}
+@font-face {
+  font-family: iransansx-fanum;
+  font-style: normal;
+  font-weight: 300;
+  src: url("fonts/iransans/fa_num/IRANSansXFaNum-light.woff") format("woff"), url("fonts/iransans/fa_num/IRANSansXFaNum-light.woff2") format("woff2");
 }
 body {
   font-family: var(--base-font-family);
@@ -14404,7 +14410,7 @@ a.badge-message:hover {
   background: var(--primary-7);
   border: dashed 2px var(--primary-15);
   color: var(--primary-40);
-  border-radius: calc(var(--base-radius) * 0.75);
+  border-radius: var(--base-radius);
   padding: 24px 24px;
   display: -webkit-flex;
   display: flex;
@@ -14414,10 +14420,10 @@ a.badge-message:hover {
   height: 100%;
 }
 .card-add-section i {
-  font-size: 28px;
+  font-size: 34px;
 }
 .card-add-section .title {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
 }
 .card-add-section:hover {
@@ -17704,10 +17710,6 @@ tool-tip {
   flex-direction: column;
   justify-content: center;
   gap: calc(var(--base-gutter) * 1.5);
-}
-
-.phpdebugbar {
-  display: none !important;
 }
 
 .survey-screen {
