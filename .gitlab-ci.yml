@@ -29,6 +29,7 @@ Deployment (STG):
   before_script:
     - chmod +x pre_config.sh entrypoint.sh post_config.sh
     - ./pre_config.sh
+    - sed -i 's|http://localhost:8080|https://dev.loghman.solutions|g' .env
     - sed -i 's|DB_USERNAME=dbuser|DB_USERNAME=dbuser_lsp|g' .env
   script:
     - docker-compose up -d
