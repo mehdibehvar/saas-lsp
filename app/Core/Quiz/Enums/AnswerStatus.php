@@ -9,6 +9,7 @@ enum AnswerStatus: string
     case Incorrect = 'incorrect';
 
     case Survey = 'survey';
+    case SemiCorrect = 'semi-correct';
 
     public function toPersian()
     {
@@ -17,6 +18,7 @@ enum AnswerStatus: string
             self::Correct => 'صحیح',
             self::Incorrect => 'غلط',
             self::Survey => 'نظرسنجی',
+            self::SemiCorrect => 'نیمه صحیح',
         };
     }
 
@@ -25,6 +27,7 @@ enum AnswerStatus: string
         return match ($this) {
             self::Pending => 'text-warning',
             self::Correct => 'text-success',
+            self::SemiCorrect => 'text-success-70',
             self::Incorrect => 'text-danger',
             self::Survey => 'text-secondary',
         };

@@ -29,6 +29,21 @@ enum QuestionType: string
         return $this == self::Descriptive;
     }
 
+    public function isLikert()
+    {
+        return $this == self::Likert;
+    }
+
+    public function isRepository()
+    {
+        return $this == self::Repository;
+    }
+
+    public function isFile()
+    {
+        return $this == self::File;
+    }
+
     public function toPersian()
     {
         return match ($this) {

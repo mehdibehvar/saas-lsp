@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property integer $point
  *
  * @property array $answer
+ * @property array $corrected_answer
  * @property AnswerStatus $status
  *
  * @property Carbon $created_at
