@@ -42,8 +42,8 @@ class DatabaseSeeder extends Seeder
     {
         Cache::clear();
 
-        Artisan::call('module:persist-to-table');
-        Artisan::call('module:persist-to-table');
+        #Artisan::call('module:persist-to-table');
+        #Artisan::call('module:persist-to-table');
         Artisan::call('module:init-roles');
 
         $this->call([
@@ -57,7 +57,7 @@ class DatabaseSeeder extends Seeder
             SupportDatabaseSeeder::class,
             OKBDatabaseSeeder::class,
             BPMDatabaseSeeder::class,
-            CMSDatabaseSeeder::class,
+            #CMSDatabaseSeeder::class,
             OrganizationSeeder::class,
             UnitTableSeeder::class,
             BadgeTableSeeder::class,
@@ -71,7 +71,7 @@ class DatabaseSeeder extends Seeder
             SurveySeeder::class,
             AccountingAccountsTableSeeder::class,
             PositionSeeder::class,
-            HlmsDatabaseSeeder::class,
+            #HlmsDatabaseSeeder::class,
             QuizDatabaseSeeder::class,
             IconSeeder::class,
             QuickbarSeeder::class,
