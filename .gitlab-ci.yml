@@ -1,38 +1,70 @@
 stages:
+  - Build
   - Deploy
 
 ##################################################################################
 ##                               Staging Pipeline                               ##
 ##################################################################################
 
+Build Base-Image (STG):
+  stage: Build
+  when: manual
+  only:
+    - develop
+  tags:
+    - staging-server-1
+  script:
+    - docker build -t lsp_base_image:"$CI_PIPELINE_ID" .
+    - docker tag lsp_base_image:"$CI_PIPELINE_ID" lsp_base_image:latest
+    - docker image ls | grep lsp_base_image
+    - docker rmi lsp_base_image:"$CI_PIPELINE_ID" 
+
 Deployment (STG):
   stage: Deploy
+  when: manual
   only:
     - develop
   tags:
     - staging-server-1
   before_script:
-    - cp .env.example .env
-    - chmod +x ./entrypoint.sh
-    - docker build -t lsp_app:"$CI_PIPELINE_ID" .
-    - docker tag lsp_app:latest lsp_app:backup
-    - docker tag lsp_app:"$CI_PIPELINE_ID" lsp_app:latest
-    - docker image ls | grep lsp_app
+    - chmod +x pre_config.sh entrypoint.sh post_config.sh
+    - ./pre_config.sh
+    - sed -i 's|DB_USERNAME=dbuser|DB_USERNAME=dbuser_lsp|g' .env
   script:
     - docker-compose up -d
-    - docker rmi lsp_app:"$CI_PIPELINE_ID" 
   after_script:
-    - docker-compose exec -T app chmod -R 755 /var/www/
-    - docker-compose exec -T app /var/www/entrypoint.sh
-    - chmod -R 755 storage bootstrap/cache
-    - chown -R www-data:www-data storage bootstrap/cache
-    - docker image ls
-    - docker ps -a
+    - ./post_config.sh
     - docker-compose ps
 
 ##################################################################################
 ##                               Production Pipeline                            ##
 ##################################################################################
+
+Build Server-1 (Prod):
+  stage: Build
+  when: manual
+  only:
+    - master
+  tags:
+    - customer-1
+  script:
+    - docker build -t lsp_base_image:"$CI_PIPELINE_ID" .
+    - docker tag lsp_base_image:"$CI_PIPELINE_ID" lsp_base_image:latest
+    - docker image ls | grep lsp_base_image
+    - docker rmi lsp_base_image:"$CI_PIPELINE_ID"   
+
+Build Server-2 (Prod):
+  stage: Build
+  when: manual
+  only:
+    - master
+  tags:
+    - customer-2
+  script:
+    - docker build -t lsp_base_image:"$CI_PIPELINE_ID" .
+    - docker tag lsp_base_image:"$CI_PIPELINE_ID" lsp_base_image:latest
+    - docker image ls | grep lsp_base_image
+    - docker rmi lsp_base_image:"$CI_PIPELINE_ID"  
 
 Deployment (7Learn):
   stage: Deploy
@@ -42,25 +74,17 @@ Deployment (7Learn):
   tags:
     - customer-1
   before_script:
-    - cp .env.example .env
-    - sed -i 's/lsp/7learn/g' .env
-    - sed -i 's|http\:\/\/localhost\:8080|https\:\/\/panel\.7learn\.com|g' .env
-    - sed -i 's|DB\_USERNAME\=dbuser|DB\_USERNAME\=dbuser\_7learn|g' .env
-    - sed -i 's|DB\_PASSWORD\=password|DB\_PASSWORD\=dbuser\_"$7LEARN_DB_PASSWORD"|g' .env
-    - chmod +x ./entrypoint.sh
-    - docker build -t 7learn_app:"$CI_PIPELINE_ID" .
-    - docker tag 7learn_app:"$CI_PIPELINE_ID" 7learn_app:latest
-    - docker image ls | grep 7learn_app
+    - chmod +x pre_config.sh entrypoint.sh post_config.sh
+    - ./pre_config.sh
+    - sed -i 's|lsp|7learn|g' .env
+    - sed -i 's|http://localhost:8080|https://panel.7learn.com|g' .env
+    - sed -i 's|DB_USERNAME=dbuser|DB_USERNAME=dbuser_7learn|g' .env
+    - sed -i 's|WEBSERVER_HTTP_PORT=8080|WEBSERVER_HTTP_PORT=8080|g' .env
+    - sed -i 's|WEBSERVER_HTTPS_PORT=4433|WEBSERVER_HTTPS_PORT=4433|g' .env
   script:
     - docker-compose up -d
-    - docker rmi 7learn_app:"$CI_PIPELINE_ID" 
   after_script:
-    - docker-compose exec -T app chmod -R 755 /var/www/
-    - docker-compose exec -T app /var/www/entrypoint.sh
-    - chmod -R 755 storage bootstrap/cache
-    - chown -R www-data:www-data storage bootstrap/cache
-    - docker image ls
-    - docker ps -a
+    - ./post_config.sh
     - docker-compose ps
 
 Deployment (Customer-2):
