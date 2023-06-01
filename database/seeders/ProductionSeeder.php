@@ -31,8 +31,8 @@ class ProductionSeeder extends Seeder
         // *****
         // EVERYTHING SHOULD BE firstOrCreate
         // *****
-        #Artisan::call('module:persist-to-table');
-        #Artisan::call('module:persist-to-table');
+        Artisan::call('module:persist-to-table');
+        Artisan::call('module:persist-to-table');
         Artisan::call('module:init-roles');
 
         $this->call([
