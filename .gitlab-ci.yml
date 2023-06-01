@@ -90,7 +90,7 @@ Deployment (7Learn):
     - docker-compose up -d
   after_script:
     - ./post_config.sh
-    - docker-compose exec -T app php artisan migrate --seed --class=ProductionSeeder
+    - docker-compose exec -T app php artisan migrate --seed --seeder=ProductionSeeder
     - docker-compose ps
 
 Deployment (Customer-2):
