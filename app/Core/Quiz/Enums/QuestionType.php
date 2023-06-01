@@ -24,6 +24,11 @@ enum QuestionType: string
         return $this == self::MultiChoice;
     }
 
+    public function isDescriptive()
+    {
+        return $this == self::Descriptive;
+    }
+
     public function toPersian()
     {
         return match ($this) {
@@ -32,6 +37,17 @@ enum QuestionType: string
             self::Likert => 'طیفی',
             self::Repository => 'ریپازیتوری',
             self::File => 'فایل',
+        };
+    }
+
+    public function toIcon()
+    {
+        return match ($this) {
+            self::MultiChoice => 'si-list-unordered-3',
+            self::Descriptive => 'si-comment-2-text',
+            self::Likert => 'si-star',
+            self::Repository => 'si-git',
+            self::File => 'si-file-download',
         };
     }
 }

@@ -24,12 +24,9 @@ class AnswersheetController
             ->where('quiz_id', '=', $quiz->id)
             ->get();
 
-        /* @var Question $question*/
+        /* @var Question $question */
         foreach ($questions as $question) {
             $userAnswer = $answers[$question->id] ?? [];
-            if (!$question->is_survey) {
-                $isCorrect = $this->answerIsCorrect($question, $userAnswer);
-            }
             Answer::query()
                 ->updateOrCreate([
                     'quiz_id' => $quiz->id,
@@ -38,13 +35,13 @@ class AnswersheetController
                     'question_id' => $question->id,
                 ], [
                     'answer' => $userAnswer,
-                    'status' => !isset($isCorrect) ? AnswerStatus::Survey->value : ($isCorrect ? AnswerStatus::Correct->value : AnswerStatus::Incorrect->value),
+                    'status' => $this->getStatus($question, $userAnswer),
                     'point' => isset($isCorrect) && $isCorrect ? $question->max_point : null,
                 ]);
         }
 
         $questions->load([
-            'answers' => function($query) {
+            'answers' => function ($query) {
                 $query->where('user_id', '=', UserService::userId());
             }
         ]);
@@ -54,6 +51,23 @@ class AnswersheetController
         );
 
         return JsonResponse::success('پاسخ شما با موفقیت ذخیره شد.', compact('html'));
+    }
+
+    public function getStatus(Question $question, $answer)
+    {
+        if ($question->is_survey || $question->type == QuestionType::Likert) {
+            return AnswerStatus::Survey->value;
+        }
+
+        if (in_array($question->type, [QuestionType::File, QuestionType::Descriptive, QuestionType::Repository])) {
+            return AnswerStatus::Pending->value;
+        }
+
+        if ($this->answerIsCorrect($question, $answer)) {
+            return AnswerStatus::Correct->value;
+        }
+
+        return AnswerStatus::Incorrect->value;
     }
 
     public function answerIsCorrect(Question $question, $answer)

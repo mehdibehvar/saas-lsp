@@ -11,6 +11,11 @@ use App\Core\User\Entities\User;
 class QuestionPolicy
 {
     // AccessResponse::deny('message', 'routeName');
+    public function viewAny(User $user): AccessResponse
+    {
+        return AccessResponse::allow();
+    }
+
     public function create(User $user): AccessResponse
     {
         return AccessResponse::allow();

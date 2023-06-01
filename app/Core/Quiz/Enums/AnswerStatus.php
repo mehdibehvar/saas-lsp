@@ -20,6 +20,16 @@ enum AnswerStatus: string
         };
     }
 
+    public function toClass()
+    {
+        return match ($this) {
+            self::Pending => 'text-warning',
+            self::Correct => 'text-success',
+            self::Incorrect => 'text-danger',
+            self::Survey => 'text-secondary',
+        };
+    }
+
     public function isPending()
     {
         return $this == self::Pending;

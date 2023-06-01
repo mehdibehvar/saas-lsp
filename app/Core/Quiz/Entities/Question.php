@@ -53,9 +53,25 @@ class Question extends Model
         return QuestionFactory::new();
     }
 
+    public function correctOptions(): array
+    {
+        if (!isset($this->payload['options'])) {
+            return [];
+        }
+
+        $correctOptions = [];
+        foreach ($this->payload['options'] as $option) {
+            if (isset($option['is_correct']) && $option['is_correct'] == 1) {
+                $correctOptions[] = $option['text'];
+            }
+        }
+
+        return $correctOptions;
+    }
+
     public function hasSeveralCorrectOptions(): bool
     {
-        if (! isset($this->payload['options'])) {
+        if (!isset($this->payload['options'])) {
             return false;
         }
         $correctOptionCount = 0;
