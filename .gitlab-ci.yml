@@ -1,3 +1,6 @@
+variables:
+  GIT_CLEAN_FLAGS: none # disable git clean
+
 stages:
   - Build
   - Deploy
@@ -29,11 +32,13 @@ Deployment (STG):
   before_script:
     - chmod +x pre_config.sh entrypoint.sh post_config.sh
     - ./pre_config.sh
-    - sed -i 's|DB_USERNAME=dbuser|DB_USERNAME=dbuser_lsp|g' .env
+    - sed -i 's|http://localhost:8080|https://dev.loghman.solutions|g' .env
+    - sed -i 's|DB_USERNAME=user|DB_USERNAME=dbuser_lsp|g' .env
   script:
     - docker-compose up -d
   after_script:
     - ./post_config.sh
+    - docker-compose exec -T app php artisan migrate:fresh --seed
     - docker-compose ps
 
 ##################################################################################
@@ -78,13 +83,14 @@ Deployment (7Learn):
     - ./pre_config.sh
     - sed -i 's|lsp|7learn|g' .env
     - sed -i 's|http://localhost:8080|https://panel.7learn.com|g' .env
-    - sed -i 's|DB_USERNAME=dbuser|DB_USERNAME=dbuser_7learn|g' .env
+    - sed -i 's|DB_USERNAME=user|DB_USERNAME=dbuser_7learn|g' .env
     - sed -i 's|WEBSERVER_HTTP_PORT=8080|WEBSERVER_HTTP_PORT=8080|g' .env
     - sed -i 's|WEBSERVER_HTTPS_PORT=4433|WEBSERVER_HTTPS_PORT=4433|g' .env
   script:
     - docker-compose up -d
   after_script:
     - ./post_config.sh
+    - docker-compose exec -T app php artisan migrate --seed --class=ProductionSeeder
     - docker-compose ps
 
 Deployment (Customer-2):

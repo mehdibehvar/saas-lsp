@@ -9,11 +9,11 @@ do
 
         if [ $? -eq 0 ]
         then
+                rm -rf post_config_output.log
                 docker-compose exec -T app chmod -R 755 /var/www/
-                docker-compose exec -T app /var/www/entrypoint.sh
                 chmod -R 755 storage bootstrap/cache
                 chown -R www-data:www-data storage bootstrap/cache
-                rm -rf post_config_output.log
+                docker-compose exec -T app /var/www/entrypoint.sh
                 exit 0
         fi
 
