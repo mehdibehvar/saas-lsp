@@ -48,11 +48,10 @@ class UserDataMigrator extends Command
 
     public function mapOldSchemaToNew($user, $userMeta): array
     {
-        //TODO: Generate random password
         return [
             'id' => $user->ID,
             'email' => $user->user_email,
-//            'code' => User::generateCode(),
+            'code' => User::generateCode(),
             'display_name' => $user->display_name,
             'password' => md5($user->user_pass),
             'real_name' => sprintf("%s %s", $userMeta->where('meta_key', 'first_name')->first()?->meta_value ?? '', $userMeta->where('meta_key', 'last_name')->first()?->meta_value ?? ''),
@@ -64,9 +63,42 @@ class UserDataMigrator extends Command
     public function persistDataToNewSchema($user): void
     {
         try {
-            DB::table('users')->insertOrIgnore($user);
-        } catch (\Exception $exception) {
-            dd($exception->getMessage());
+            $userExists = DB::table('users')->where('email', $user['email'])->first();
+
+            if ($userExists) {
+                if (DB::table('users')->where('email', $user['email'])->count() > 1) {
+                    $user['email'] = $user['email'] . $user['code'];
+                }
+                DB::table('users')->where('id', $userExists->id)->update([
+                    'id' => $user['id'],
+                    'email' => $user['email'],
+                    'mobile' => $user['mobile'],
+                    'code' => $user['code'],
+                    'display_name' => $user['display_name'],
+                    'password' => $user['password'],
+                    'real_name' => $user['real_name'],
+                    'created_at' => $user['created_at'],
+                ]);
+
+            } else {
+                DB::table('users')->insert($user);
+            }
+
+        } catch (\Illuminate\Database\QueryException $e) {
+            if (DB::table('users')->where('email', $user['email'])->count() > 1) {
+                $user['email'] = $user['email'] . $user['code'];
+
+                DB::table('users')->where('id', $user['id'])->update([
+                    'id' => $user['id'],
+                    'email' => $user['email'],
+                    'mobile' => $user['mobile'],
+                    'code' => $user['code'],
+                    'display_name' => $user['display_name'],
+                    'password' => $user['password'],
+                    'real_name' => $user['real_name'],
+                    'created_at' => $user['created_at'],
+                ]);
+            }
         }
     }
 }
