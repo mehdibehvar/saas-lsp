@@ -20,7 +20,7 @@ Build Base-Image (STG):
     - docker build -t lsp_base_image:"$CI_PIPELINE_ID" .
     - docker tag lsp_base_image:"$CI_PIPELINE_ID" lsp_base_image:latest
     - docker image ls | grep lsp_base_image
-    - docker rmi lsp_base_image:"$CI_PIPELINE_ID" 
+    - docker rmi lsp_base_image:"$CI_PIPELINE_ID"
 
 Deployment (STG):
   stage: Deploy
@@ -34,8 +34,12 @@ Deployment (STG):
     - ./pre_config.sh
     - sed -i 's|http://localhost:8080|https://dev.loghman.solutions|g' .env
     - sed -i 's|DB_USERNAME=user|DB_USERNAME=dbuser_lsp|g' .env
+    - sed -i 's|WEBSERVER_HTTP_PORT=8080|WEBSERVER_HTTP_PORT=8080|g' .env
+    - sed -i 's|WEBSERVER_HTTPS_PORT=4433|WEBSERVER_HTTPS_PORT=4433|g' .env
+    - sed -i 's|PHPMYADMIN_PORT=8081|PHPMYADMIN_PORT=8081|g' .env
+    - sed -i 's|REDIS_PORT=6380|REDIS_PORT=6380|g' .env
   script:
-    - docker-compose up -d
+    - docker-compose -p lsp up -d
   after_script:
     - ./post_config.sh
     - docker-compose exec -T app php artisan migrate:fresh --seed
@@ -56,7 +60,7 @@ Build Server-1 (Prod):
     - docker build -t lsp_base_image:"$CI_PIPELINE_ID" .
     - docker tag lsp_base_image:"$CI_PIPELINE_ID" lsp_base_image:latest
     - docker image ls | grep lsp_base_image
-    - docker rmi lsp_base_image:"$CI_PIPELINE_ID"   
+    - docker rmi lsp_base_image:"$CI_PIPELINE_ID"
 
 Build Server-2 (Prod):
   stage: Build
@@ -69,7 +73,7 @@ Build Server-2 (Prod):
     - docker build -t lsp_base_image:"$CI_PIPELINE_ID" .
     - docker tag lsp_base_image:"$CI_PIPELINE_ID" lsp_base_image:latest
     - docker image ls | grep lsp_base_image
-    - docker rmi lsp_base_image:"$CI_PIPELINE_ID"  
+    - docker rmi lsp_base_image:"$CI_PIPELINE_ID"
 
 Deployment (7Learn):
   stage: Deploy
@@ -86,8 +90,10 @@ Deployment (7Learn):
     - sed -i 's|DB_USERNAME=user|DB_USERNAME=dbuser_7learn|g' .env
     - sed -i 's|WEBSERVER_HTTP_PORT=8080|WEBSERVER_HTTP_PORT=8080|g' .env
     - sed -i 's|WEBSERVER_HTTPS_PORT=4433|WEBSERVER_HTTPS_PORT=4433|g' .env
+    - sed -i 's|PHPMYADMIN_PORT=8081|PHPMYADMIN_PORT=8081|g' .env
+    - sed -i 's|REDIS_PORT=6380|REDIS_PORT=6380|g' .env
   script:
-    - docker-compose up -d
+    - docker-compose -p 7learn up -d
   after_script:
     - ./post_config.sh
     - docker-compose exec -T app php artisan migrate --seed --seeder=ProductionSeeder
@@ -108,7 +114,7 @@ Deployment (Customer-2):
     - docker image ls | grep customer_2_app
   script:
     - docker-compose up -d
-    - docker rmi customer_2_app:"$CI_PIPELINE_ID" 
+    - docker rmi customer_2_app:"$CI_PIPELINE_ID"
   after_script:
     - docker-compose exec -T app chmod -R 755 /var/www/
     - docker-compose exec -T app /var/www/entrypoint.sh
