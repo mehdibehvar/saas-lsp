@@ -39,7 +39,7 @@ Deployment (STG):
     - sed -i 's|PHPMYADMIN_PORT=8081|PHPMYADMIN_PORT=8081|g' .env
     - sed -i 's|REDIS_PORT=6380|REDIS_PORT=6380|g' .env
   script:
-    - docker-compose -p lsp up -d
+    - docker-compose -p ${container_name} up -d
   after_script:
     - ./post_config.sh
     - docker-compose -p ${container_name} exec -T app php artisan migrate:fresh --seed
@@ -93,7 +93,7 @@ Deployment (7Learn):
     - sed -i 's|PHPMYADMIN_PORT=8081|PHPMYADMIN_PORT=8081|g' .env
     - sed -i 's|REDIS_PORT=6380|REDIS_PORT=6380|g' .env
   script:
-    - docker-compose -p 7learn up -d
+    - docker-compose -p ${container_name} up -d
   after_script:
     - ./post_config.sh
     - docker-compose -p ${container_name} exec -T app php artisan migrate --seed --seeder=ProductionSeeder
