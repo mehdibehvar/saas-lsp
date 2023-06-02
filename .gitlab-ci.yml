@@ -42,7 +42,7 @@ Deployment (STG):
     - docker-compose -p lsp up -d
   after_script:
     - ./post_config.sh
-    - docker-compose exec -T app php artisan migrate:fresh --seed
+    - docker-compose -p lsp exec -T app php artisan migrate:fresh --seed
     - docker-compose ps
 
 ##################################################################################
@@ -96,7 +96,7 @@ Deployment (7Learn):
     - docker-compose -p 7learn up -d
   after_script:
     - ./post_config.sh
-    - docker-compose exec -T app php artisan migrate --seed --seeder=ProductionSeeder
+    - docker-compose -p 7learn exec -T app php artisan migrate --seed --seeder=ProductionSeeder
     - docker-compose ps
 
 Deployment (Customer-2):
