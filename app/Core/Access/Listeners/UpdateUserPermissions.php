@@ -3,6 +3,7 @@
 namespace App\Core\Access\Listeners;
 
 use App\Core\Access\Entities\Role;
+use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 
 class UpdateUserPermissions
@@ -41,7 +42,7 @@ class UpdateUserPermissions
             }
         }
 
-        $user->update([
+        User::find($user->id)->update([
             'permissions' => $permissions,
         ]);
     }

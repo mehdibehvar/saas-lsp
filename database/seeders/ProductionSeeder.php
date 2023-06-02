@@ -76,13 +76,5 @@ class ProductionSeeder extends Seeder
             EventsTableSeeder::class,
         ]);
 
-        $this->checkIfGodOfPlatformHasPermissions($god, Position::find($position->id)->roles);
-    }
-
-    private function checkIfGodOfPlatformHasPermissions($god, $roles): void
-    {
-        if (is_null($god->permissions) or empty($god->permissions)) {
-            UserPositionUpdated::dispatch($god->id, $roles);
-        }
     }
 }
