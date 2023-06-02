@@ -11,7 +11,7 @@ class HlmsAnswerFilter extends EntityFilter
     public function __construct()
     {
         $this->query = Answer::query()
-            ->with(['user', 'quiz', 'question'])
+            ->with(['user', 'quiz', 'question', 'logs'])
             ->whereHas('quiz', function (Builder $query) {
                 $query->where('entity_type', '=', 'Section');
             });

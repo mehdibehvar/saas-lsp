@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -30,6 +31,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Answersheet $answersheet
  * @property User $user
  * @property Quiz $quiz
+ * @property \Illuminate\Database\Eloquent\Collection $logs
  */
 class Answer extends Model
 {
@@ -67,5 +69,10 @@ class Answer extends Model
     public function answersheet(): BelongsTo
     {
         return $this->belongsTo(Answersheet::class, 'answersheet_id');
+    }
+
+    public function logs(): HasMany
+    {
+        return $this->hasMany(AnswerLog::class, 'answer_id');
     }
 }

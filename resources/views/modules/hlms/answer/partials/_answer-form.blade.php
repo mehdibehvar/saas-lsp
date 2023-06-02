@@ -28,11 +28,12 @@
 
                 <div class="col-12">
                     <p class="text-secondary-70 mb-3">
-                        <span>پاسخ صحیح :</span>
                         <span>
                             @if($question->type->isDescriptive() && $question->answer_description)
+                                <span>پاسخ صحیح :</span>
                                 {!! $question->answer_description !!}
                             @elseif($question->type->isMultiChoice())
+                                <span>پاسخ صحیح :</span>
                                 {{ implode(' ,', $question->correctOptions()) }}
                             @endif
                         </span>
@@ -41,16 +42,23 @@
 
                 <div class="col-12">
                     @if($question->type->isDescriptive() || $question->type->isRepository() || $question->type->isFile())
-                        <div class="col-12">
-                            <div class="row align-items-center">
-                                <div class="col-4">
-                                    <div class="input-group">
-                                        <label for="">نمره</label>
-                                        <input type="text" name="point" value="{{ $answer->point ?? null }}">
+                        <div class="row">
+                            <div class="col-6 me-auto ">
+                                <div class="row d-flex align-items-center">
+                                    <div class="col-8">
+                                        <div class="input-group">
+                                            <label style="min-width: auto;">
+                                                <i class="si-star-r"></i>
+                                                <span>نمره</span>
+                                            </label>
+                                            <input type="number" min="0" max="{{ $question->max_point ?? 10 }}"
+                                                   name="point"
+                                                   value="{{ $answer->point ?? null }}">
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-8 d-flex">
-                                    <button class="btn-primary sm me-auto">بروزرسانی پاسخ</button>
+                                    <div class="col-4 me-auto">
+                                        <button class="btn-primary w-100 me-1">بروزرسانی پاسخ</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
