@@ -43,7 +43,7 @@ Deployment (STG):
   after_script:
     - ./post_config.sh
     - docker-compose -p lsp exec -T app php artisan migrate:fresh --seed
-    - docker-compose ps
+    - docker-compose -p lsp ps
 
 ##################################################################################
 ##                               Production Pipeline                            ##
@@ -97,7 +97,7 @@ Deployment (7Learn):
   after_script:
     - ./post_config.sh
     - docker-compose -p 7learn exec -T app php artisan migrate --seed --seeder=ProductionSeeder
-    - docker-compose ps
+    - docker-compose -p 7learn ps
 
 Deployment (Customer-2):
   stage: Deploy
