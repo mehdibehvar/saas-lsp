@@ -361,6 +361,16 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $this;
     }
 
+    public function addProfileImage(Attachment $attachment): self
+    {
+        $meta = $this->getMetaAsArray();
+        $meta['profile_image'] = Storage::url($attachment->url);
+
+        $this->meta = json_encode($meta);
+
+        return $this;
+    }
+
     /*Accessors*/
     public function setOTPAttribute(int $otp): void
     {
