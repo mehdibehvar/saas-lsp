@@ -43,6 +43,7 @@ Deployment (STG):
   after_script:
     - ./post_config.sh
     - docker-compose -p lsp exec -T app php artisan migrate:fresh --seed
+    - docker-compose -p lsp exec -T app php artisan migrate:fresh --seed
     - docker-compose -p lsp ps
 
 ##################################################################################
