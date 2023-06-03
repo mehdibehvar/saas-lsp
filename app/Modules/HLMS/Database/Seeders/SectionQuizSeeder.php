@@ -2,19 +2,27 @@
 
 namespace App\Modules\HLMS\Database\Seeders;
 
+use App\Core\Quiz\Entities\Answer;
+use App\Core\Quiz\Entities\Answersheet;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
+use App\Core\Quiz\Enums\AnswersheetStatus;
+use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\Quiz\Enums\QuestionType;
 use App\Core\Quiz\Enums\QuizType;
 use App\Modules\HLMS\Entities\Section;
 use Illuminate\Database\Seeder;
 
-class SectionQuestionSeeder extends Seeder
+class SectionQuizSeeder extends Seeder
 {
     public function run()
     {
         /* @var Section $section */
         $section = Section::query()->orderBy('id')->first();
+
+        $course = $section->lesson->module->course;
+        $subscriptionUser = $course->subscriptions->first();
+
         /* @var Quiz $quiz */
         $quiz = Quiz::query()->firstOrCreate([
             'created_by' => $section->created_by,
@@ -25,7 +33,7 @@ class SectionQuestionSeeder extends Seeder
             'type' => QuizType::Hybrid,
         ]);
 
-        Question::query()->firstOrCreate([
+        $q1 = Question::query()->firstOrCreate([
             'quiz_id' => $quiz->id,
             'type' => QuestionType::MultiChoice->value,
             'question' => '<p>آیا از مطالعه تاریخچه استراتژی لذت بردی؟</p>',
@@ -38,23 +46,60 @@ class SectionQuestionSeeder extends Seeder
                 ]
             ],
             'max_point' => 3,
+            'is_survey' => 0,
         ]);
 
-        Question::query()->firstOrCreate([
+        $q2 = Question::query()->firstOrCreate([
             'quiz_id' => $quiz->id,
             'type' => QuestionType::Descriptive->value,
             'question' => '<p>بصورت خلاصه توضیح برداشت خود را از مقاله شرح دهید:</p>',
             'payload' => ['max_words' => 2500, 'min_words' => 150],
             'max_point' => 2,
+            'is_survey' => 0,
         ]);
 
-        Question::query()->firstOrCreate([
+        $q3 = Question::query()->firstOrCreate([
             'quiz_id' => $quiz->id,
             'type' => QuestionType::Likert->value,
             'question' => '<p>چقدر از کیفیفت محتوا راضی بودید؟</p>',
             'payload' => '{"left_tag": "خیلی ضعیف","max_range": "5","right_tag": "عالی"}',
-            'max_point' => 1,
+            'max_point' => 0,
+            'is_survey' => 1,
         ]);
 
+        $answersheet = Answersheet::query()->firstOrCreate([
+            'quiz_id' => $quiz->id,
+            'user_id' => $subscriptionUser->id,
+            'status' => AnswersheetStatus::AwaitingCorrection->value,
+            'starts_at' => now(),
+            'ends_at' => now()->addMinutes(15)
+        ]);
+
+        Answer::query()->firstOrCreate([
+            'quiz_id' => $quiz->id,
+            'user_id' => $subscriptionUser->id,
+            'answersheet_id' => $answersheet->id,
+            'question_id' => $q1->id,
+            'answer' => ['نخواندم هنوز'],
+            'status' => AnswerStatus::Incorrect->value,
+            'point' => 0,
+        ]);
+        Answer::query()->firstOrCreate([
+            'quiz_id' => $quiz->id,
+            'user_id' => $subscriptionUser->id,
+            'answersheet_id' => $answersheet->id,
+            'question_id' => $q2->id,
+            'answer' => 'مقاله رو هنوز نخواندم',
+            'status' => AnswerStatus::Pending->value,
+        ]);
+        Answer::query()->firstOrCreate([
+            'quiz_id' => $quiz->id,
+            'user_id' => $subscriptionUser->id,
+            'answersheet_id' => $answersheet->id,
+            'question_id' => $q3->id,
+            'answer' => 5,
+            'status' => AnswerStatus::Survey->value,
+            'point' => 0,
+        ]);
     }
 }

@@ -72,7 +72,6 @@ class DatabaseSeeder extends Seeder
             AccountingAccountsTableSeeder::class,
             PositionSeeder::class,
             HlmsDatabaseSeeder::class,
-            QuizDatabaseSeeder::class,
             IconSeeder::class,
             QuickbarSeeder::class,
             MarketingDatabaseSeeder::class,
