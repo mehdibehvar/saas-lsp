@@ -97,7 +97,7 @@ class Enrollment extends Model
         $enrollment->type = $enrollmentType;
         $enrollment->pay_amount = $payAmount;
         $enrollment->user()->associate($user);
-        $enrollment->entity_type = get_class($entity) . '::class';
+        $enrollment->entity_type = get_class($entity);
         $enrollment->entity_id = $entity->id;
         $enrollment->access_percent = 100;
         $enrollment->is_active = true;
@@ -135,10 +135,12 @@ class Enrollment extends Model
 
     public static function exists(int $userId, int $entityId, $entityType = Product::class): bool
     {
-        return self::where(['user_id' => $userId])->where([
-            'entity_type' => $entityType,
-            'entity_id' => $entityId
-        ])->whereNull('refunded_at')->count();
+        return self::query()
+            ->where('user_id', $userId)
+            ->where('entity_type', $entityType)
+            ->where('entity_id', $entityId)
+            ->whereNull('refunded_at')
+            ->count();
     }
 
     public static function findByUserAndProduct(int $user_id, int $product_id)
@@ -398,7 +400,7 @@ class Enrollment extends Model
 
     public function scopeForEntity($query, Product|ProductItem $entity)
     {
-        return $query->where('entity_id', $entity->getKey())->where('entity_type', (get_class($entity) . '::class'));
+        return $query->where('entity_id', $entity->getKey())->where('entity_type', (get_class($entity)));
     }
 
     public function scopeNotRefunded($query)

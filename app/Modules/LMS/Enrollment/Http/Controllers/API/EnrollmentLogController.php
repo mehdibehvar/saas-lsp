@@ -19,12 +19,24 @@ class EnrollmentLogController extends Controller
     public function logs(Request $request, Enrollment $enrollment)
     {
         $enrollmentLogFilter = new EnrollmentLogFilter();
-        $enrollmentLogs = $enrollmentLogFilter->user($request->user()->id)
+        $enrollmentLogs = $enrollmentLogFilter
+            ->user($request->user()->id)
             ->enrollment($enrollment->id)
             ->productItem($request->get('product_item_id'))
-            ->get()->keyBy('product_item_id');
+            ->get()
+            ->keyBy('product_item_id');
+        $latestEnrollmentLog = $enrollmentLogs->last();
 
-        return JsonResponse::success('', $enrollmentLogs->toArray());
+        $logs = $this->addNotExistedProductItemLog($enrollment, $enrollmentLogs);
+
+        $data = [
+            'logs' => $logs,
+            'progress_percent' => $enrollment->progress_percent,
+            'continue_course' => is_null($latestEnrollmentLog->last_played_at)
+                ? $latestEnrollmentLog->product_item_id
+                : $latestEnrollmentLog->product_item_id,
+        ];
+        return JsonResponse::success('', $data);
     }
 
     public function signal(Request $request, Enrollment $enrollment, $productItemId)
@@ -34,8 +46,10 @@ class EnrollmentLogController extends Controller
         }
 
         try {
-            if (!Enrollment::exists($request->user()->id, $enrollment->product->id, Product::class)
-                and !Enrollment::exists($request->user()->id, $productItemId, ProductItem::class)) {
+            if (!Enrollment::exists($request->user()->id, $enrollment->product->id, Product::class)) {
+                if (!Enrollment::exists($request->user()->id, $productItemId, ProductItem::class)) {
+                    throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
+                }
                 throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
             }
 
@@ -50,5 +64,18 @@ class EnrollmentLogController extends Controller
         }
 
         return JsonResponse::success('انجام شد');
+    }
+
+    private function addNotExistedProductItemLog(Enrollment $enrollment, $enrollmentLogs): array
+    {
+        $productItems = ProductItem::query()->where('product_id', $enrollment->product->id)->pluck('id')->toArray();
+
+        $notExistedProductItemLogs = array_diff($productItems, $enrollmentLogs->keys()->toArray());
+
+        foreach ($notExistedProductItemLogs as $log) {
+            $enrollmentLogs[$log] = [];
+        }
+
+        return $enrollmentLogs->sortKeys()->toArray();
     }
 }

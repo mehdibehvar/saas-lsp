@@ -321,17 +321,11 @@ class Product extends Model
 
     public function nextChapter(ProductItem $productItem)
     {
-        $chapters = $this->items()
+        return $this->items()
             ->where('type', ProductItemType::Chapter)
+            ->where('order', $productItem->order + 1)
             ->orderBy('order')
-            ->get();
-
-        return $chapters->where('order', $productItem->order + 1);
-//        return $this->items()
-//            ->where('type', ProductItemType::Chapter)
-//            ->where('order', $productItem->order + 1)
-//            ->orderBy('order')
-//            ->first();
+            ->first();
     }
 
     public function prevChapter(ProductItem $productItem)
@@ -345,7 +339,7 @@ class Product extends Model
 
     public function nextItem(ProductItem $productItem)
     {
-       return ProductItem::where('parent_id', $productItem->parent_id)
+        return ProductItem::where('parent_id', $productItem->parent_id)
             ->where('order', $productItem->order + 1)
             ->orderBy('order')->first();
     }
