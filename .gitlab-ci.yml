@@ -39,11 +39,11 @@ Deployment (STG):
     - sed -i 's|PHPMYADMIN_PORT=8081|PHPMYADMIN_PORT=8081|g' .env
     - sed -i 's|REDIS_PORT=6380|REDIS_PORT=6380|g' .env
   script:
-    - docker-compose -p lsp up -d
+    - docker compose up -d
   after_script:
     - ./post_config.sh
-    - docker-compose -p lsp exec -T app php artisan migrate:fresh --seed
-    - docker-compose -p lsp ps
+    - docker compose exec -T app php artisan migrate:fresh --seed
+    - docker compose ps
 
 ##################################################################################
 ##                               Production Pipeline                            ##
@@ -93,11 +93,11 @@ Deployment (7Learn):
     - sed -i 's|PHPMYADMIN_PORT=8081|PHPMYADMIN_PORT=8081|g' .env
     - sed -i 's|REDIS_PORT=6380|REDIS_PORT=6380|g' .env
   script:
-    - docker-compose -p 7learn up -d
+    - docker compose up -d
   after_script:
     - ./post_config.sh
-    - docker-compose -p 7learn exec -T app php artisan migrate --seed --seeder=ProductionSeeder
-    - docker-compose -p 7learn ps
+    - docker compose exec -T app php artisan migrate --seed --seeder=ProductionSeeder
+    - docker compose ps
 
 Deployment (Customer-2):
   stage: Deploy
@@ -113,13 +113,13 @@ Deployment (Customer-2):
     - docker tag customer_2_app:"$CI_PIPELINE_ID" customer_2_app:latest
     - docker image ls | grep customer_2_app
   script:
-    - docker-compose up -d
+    - docker compose up -d
     - docker rmi customer_2_app:"$CI_PIPELINE_ID"
   after_script:
-    - docker-compose exec -T app chmod -R 755 /var/www/
-    - docker-compose exec -T app /var/www/entrypoint.sh
+    - docker compose exec -T app chmod -R 755 /var/www/
+    - docker compose exec -T app /var/www/entrypoint.sh
     - chmod -R 755 storage bootstrap/cache
     - chown -R www-data:www-data storage bootstrap/cache
     - docker image ls
     - docker ps -a
-    - docker-compose ps
+    - docker compose ps

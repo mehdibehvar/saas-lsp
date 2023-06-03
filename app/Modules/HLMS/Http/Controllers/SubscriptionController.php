@@ -6,10 +6,12 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Core\User\Http\Filters\UsersFilter;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Subscription;
 use App\Modules\HLMS\Http\Filters\SubscriptionFilter;
 use App\Modules\HLMS\Validators\SubscriptionValidator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class SubscriptionController
@@ -29,6 +31,19 @@ class SubscriptionController
             'modules.hlms.subscription.list',
             compact('subscriptions', 'users', 'courses')
         );
+    }
+
+    public function getForSelect(Request $request)
+    {
+        $searchKey = $request->get('s');
+        $subscriptionIds = Subscription::query()
+            ->pluck('id')->toArray();
+        $query = User::query()->whereIn('id', $subscriptionIds);
+        $users = (new UsersFilter($query))
+            ->search($searchKey)
+            ->get(['id', 'email', 'display_name']);
+
+        return JsonResponse::success('', ['data' => $users]);
     }
 
     public function createOrUpdate(Request $request, Subscription $subscription)
