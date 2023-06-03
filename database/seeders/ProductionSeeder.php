@@ -75,5 +75,6 @@ class ProductionSeeder extends Seeder
             ProjectSettingsSeeder::class,
             EventsTableSeeder::class,
         ]);
+
     }
 }
