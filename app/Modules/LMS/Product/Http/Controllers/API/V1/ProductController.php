@@ -123,7 +123,18 @@ class ProductController extends Controller
             ProductItemType::Contest,
             ProductItemType::Assessment
         ]);
+
         unset($chapters['stats']);
+
+        foreach ($chapters['items'] as $key => $chapter) {
+            $productItemsCount = count($chapter['items']);
+            $chapterItemLogsCount = EnrollmentLog::query()
+                ->where('user_id', $request->user()->id)
+                ->whereIn('product_item_id', collect($chapter['items'])->pluck('id')->toArray())
+                ->count();
+
+            $chapters['items'][$key]['progress_percent'] = PercentageCalculation::twoNumber($chapterItemLogsCount, $productItemsCount);
+        }
 
         return JsonResponse::success('', $chapters);
     }
