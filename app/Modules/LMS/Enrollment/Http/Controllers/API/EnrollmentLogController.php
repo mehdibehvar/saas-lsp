@@ -25,6 +25,7 @@ class EnrollmentLogController extends Controller
             ->productItem($request->get('product_item_id'))
             ->get()
             ->keyBy('product_item_id');
+
         $latestEnrollmentLog = $enrollmentLogs->last();
 
         $logs = $this->addNotExistedProductItemLog($enrollment, $enrollmentLogs);
@@ -66,7 +67,7 @@ class EnrollmentLogController extends Controller
         return JsonResponse::success('انجام شد');
     }
 
-    private function addNotExistedProductItemLog(Enrollment $enrollment, $enrollmentLogs): array
+    public function addNotExistedProductItemLog(Enrollment $enrollment, $enrollmentLogs): array
     {
         $productItems = ProductItem::query()->where('product_id', $enrollment->product->id)->pluck('id')->toArray();
 
