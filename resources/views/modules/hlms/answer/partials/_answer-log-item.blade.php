@@ -7,7 +7,7 @@
                 <span class="title">{{ $log->user->display_name }}</span>
             </div>
             <div class="list-col xl">
-                <span class="title">{!! $log->answer !!}</span>
+                <span class="title">{!! $log->normalizeAnswer() !!}</span>
                 <span class="text-secondary-70 fa-number"></span>
             </div>
         </div>

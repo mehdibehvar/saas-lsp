@@ -51,6 +51,16 @@ class Answer extends Model
         return AnswerFactory::new();
     }
 
+    public function normalizeAnswer()
+    {
+        $answer = $this->answer;
+        if (is_array($answer)) {
+            return implode(', ', $answer);
+        }
+
+        return $answer;
+    }
+
     public function question(): BelongsTo
     {
         return $this->belongsTo(Question::class, 'question_id');
