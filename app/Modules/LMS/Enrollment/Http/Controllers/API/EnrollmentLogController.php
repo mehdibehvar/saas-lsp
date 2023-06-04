@@ -35,7 +35,7 @@ class EnrollmentLogController extends Controller
             'progress_percent' => $enrollment->progress_percent,
             'continue_course' => is_null($latestEnrollmentLog->last_played_at)
                 ? $latestEnrollmentLog->product_item_id
-                : $latestEnrollmentLog->product_item_id,
+                : $this->getTheNextKeyValue($logs),
         ];
         return JsonResponse::success('', $data);
     }
@@ -78,5 +78,16 @@ class EnrollmentLogController extends Controller
         }
 
         return $enrollmentLogs->sortKeys()->toArray();
+    }
+
+    private function getTheNextKeyValue(&$logs)
+    {
+        reset($logs);
+
+        while (key($logs) !== 5 && next($logs)) {
+        }
+
+        next($logs);
+        return key($logs);
     }
 }
