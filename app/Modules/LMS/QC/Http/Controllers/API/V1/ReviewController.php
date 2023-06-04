@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\QC\Http\Controllers\API\V1;
 
+use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
@@ -24,6 +25,24 @@ class ReviewController extends Controller
 
         return JsonResponse::success('', [$reviews->toArray()]);
     }
+
+    public function find(Request $request, $id)
+    {
+        $apiDTO = APIDTO::fromRequest($request);
+
+        $reviewFilter = new ReviewFilter();
+        $review = $reviewFilter
+            ->with($apiDTO->getWith())
+            ->cloneQuery()
+            ->find('id', $id);
+
+        if (is_null($review)) {
+            return JsonResponse::notFound('');
+        }
+
+        return JsonResponse::success('', $review->toArray());
+    }
+
 
     public function add(Request $request)
     {

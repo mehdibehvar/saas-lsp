@@ -33,4 +33,22 @@ class OKBTopicController extends Controller
         return JsonResponse::success('', $okb);
     }
 
+    public function find(Request $request, $id)
+    {
+        $customTypes = SuperType::query()
+            ->where('entity', '=', OKBTopic::class)
+            ->get();
+
+        $okbTopicFilter = new OKBTopicsFilter($customTypes);
+        $okb = $okbTopicFilter
+            ->cloneQuery()
+            ->find($id)
+            ->toArray();
+
+        if (!$okb) {
+            return JsonResponse::notFound('پیدا نشد');
+        }
+
+        return JsonResponse::success('', $okb);
+    }
 }
