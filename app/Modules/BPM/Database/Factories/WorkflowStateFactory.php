@@ -14,7 +14,7 @@ class WorkflowStateFactory extends Factory
     public function definition()
     {
         return [
-            'workflow_id' => Workflow::inRandomOrder()->first()->id,
+            'workflow_id' => 0,
             'name_en' => $this->faker->name,
             'name_fa' => $this->faker->name,
             'color' => $this->faker->colorName,

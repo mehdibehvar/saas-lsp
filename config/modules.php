@@ -237,7 +237,7 @@ return [
 
         \App\Core\General\Commands\Module\GenerateMetaDataCommand::class,
         \App\Core\General\Commands\Module\PersistModulesToTheTableCommand::class,
-        \App\Core\General\Commands\Access\InitRolesCommand::class,
+        \App\Core\Access\Commands\InitRolesCommand::class,
     ],
 
     /*

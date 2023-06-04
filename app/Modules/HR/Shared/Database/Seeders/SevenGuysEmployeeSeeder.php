@@ -2,9 +2,10 @@
 
 namespace App\Modules\HR\Shared\Database\Seeders;
 
+use App\Core\Access\Commands\InitRolesCommand;
 use App\Core\Access\Entities\Role;
 use App\Core\Access\Enums\RoleLevel;
-use App\Core\General\Commands\Access\InitRolesCommand;
+use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\DTOs\EmployeeContractType;
 use App\Modules\HR\Shared\DTOs\EmployeeStatus;
@@ -17,17 +18,17 @@ class SevenGuysEmployeeSeeder extends Seeder
     public function run()
     {
         (new InitRolesCommand())->runInline();
+        $users = SevenGuysSeeder::getAllUsers();
 
-        $position = Position::create([
+        $position = Position::query()->firstOrCreate(['name_en' => 'manager'], [
             'name_fa' => 'مدیر عامل',
-            'name_en' => 'manager',
             'is_hiring' => 0,
             'meta' => '{"min_salary": 10000, "max_salary": 10000}',
             'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
         ]);
 
-        $loghmanAvand = User::findByMobile('09129619077');
-        Employee::firstOrCreate(['user_id' => $loghmanAvand->id], [
+        $loghmanAvand = $users->where('mobile', '=', '09129619077')->first();
+        Employee::query()->firstOrCreate(['user_id' => $loghmanAvand->id], [
             'full_name' => $loghmanAvand->real_name,
             'user_id' => $loghmanAvand->id,
             'salary' => 1000000,
@@ -37,8 +38,8 @@ class SevenGuysEmployeeSeeder extends Seeder
 //            'infos' => '{"mobile":"09129619077"}',
         ]);
 
-        $amirSalehi = User::findByMobile('09392126508');
-        Employee::firstOrCreate(['user_id' => $amirSalehi->id], [
+        $amirSalehi = $users->where('mobile', '=', '09392126508')->first();
+        Employee::query()->firstOrCreate(['user_id' => $amirSalehi->id], [
             'full_name' => $amirSalehi->real_name,
             'user_id' => $amirSalehi->id,
             'salary' => 1000000,
@@ -48,8 +49,8 @@ class SevenGuysEmployeeSeeder extends Seeder
 //            'infos' => '{"mobile":"09392126508"}',
         ]);
 
-        $mohammadGazori = User::findByMobile('09125029564');
-        Employee::firstOrCreate(['user_id' => $mohammadGazori->id], [
+        $mohammadGazori = $users->where('mobile', '=', '09125029564')->first();
+        Employee::query()->firstOrCreate(['user_id' => $mohammadGazori->id], [
             'full_name' => $mohammadGazori->real_name,
             'user_id' => $mohammadGazori->id,
             'salary' => 1000000,
@@ -59,8 +60,8 @@ class SevenGuysEmployeeSeeder extends Seeder
 //            'infos' => '{"mobile":"09125029564"}',
         ]);
 
-        $miladBoshagh = User::findByMobile('09168167426');
-        Employee::firstOrCreate(['user_id' => $miladBoshagh->id], [
+        $miladBoshagh = $users->where('mobile', '=', '09168167426')->first();
+        Employee::query()->firstOrCreate(['user_id' => $miladBoshagh->id], [
             'full_name' => $miladBoshagh->real_name,
             'user_id' => $miladBoshagh->id,
             'salary' => 1000000,
@@ -69,8 +70,8 @@ class SevenGuysEmployeeSeeder extends Seeder
             'position_id' => $position->id,
         ]);
 
-        $reza = User::findByMobile('09391216509');
-        Employee::firstOrCreate(['user_id' => $reza->id], [
+        $reza = $users->where('mobile', '=', '09391216509')->first();
+        Employee::query()->firstOrCreate(['user_id' => $reza->id], [
             'full_name' => $reza->real_name,
             'user_id' => $reza->id,
             'salary' => 1000000,
@@ -79,9 +80,8 @@ class SevenGuysEmployeeSeeder extends Seeder
             'position_id' => $position->id,
         ]);
 
-
-        $aliKhosravi = User::findByMobile('09398561672');
-        Employee::firstOrCreate(['user_id' => $aliKhosravi->id], [
+        $aliKhosravi = $users->where('mobile', '=', '09398561672')->first();
+        Employee::query()->firstOrCreate(['user_id' => $aliKhosravi->id], [
             'full_name' => $aliKhosravi->real_name,
             'user_id' => $aliKhosravi->id,
             'salary' => 1000000,

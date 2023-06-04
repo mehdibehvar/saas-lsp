@@ -9,6 +9,6 @@ class WorkflowSeeder extends Seeder
 {
     public function run()
     {
-        Workflow::factory()->count(rand(5, 15))->create();
+        Workflow::factory()->count(rand(5, 7))->create();
     }
 }
