@@ -12,8 +12,6 @@ use App\Modules\LMS\QC\Enums\ReviewStatus;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Core\General\Contracts\Entities\EntityMetadata;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
  * @property int id
@@ -32,8 +30,6 @@ use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
  */
 class Review extends Model
 {
-    use EntityHasMetadataTrait;
-
     public $table = 'lms_reviews';
     const UPDATED_AT = null;
 
@@ -43,10 +39,6 @@ class Review extends Model
         'type' => ReviewType::class,
         'status' => ReviewStatus::class,
     ];
-
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
-        return new EntityMetadata('Review', 'ریویو');
-	}
 
     public static function productReviews(int $product_id, $status = null, $randomOrder = true)
     {
