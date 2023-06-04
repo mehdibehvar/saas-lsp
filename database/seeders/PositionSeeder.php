@@ -339,6 +339,15 @@ class PositionSeeder extends Seeder
             'meta' => '{"min_salary": 1000000, "max_salary": 90000000}',
             'roles' => $this->getRoleIds(['okb_author', 'bpm_editor']),
         ]);
+
+        Position::query()->firstOrCreate(['name_en' => 'user'], [
+            'name_fa' => 'کاربر عادی',
+            'name_en' => 'user',
+            'is_hiring' => 0,
+            'hidden' => false,
+            'meta' => '{"min_salary": 0, "max_salary": 0}',
+            'roles' => $this->getRoleIds([]),
+        ]);
     }
 
     public function getRoleIds(array $roleName): array
