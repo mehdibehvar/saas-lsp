@@ -14,8 +14,7 @@ class AccountingAccountsTableSeeder extends Seeder
     {
         AccountingAccount::unguard();
         AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => '11'],
+            ->firstOrCreate(['code' => '11'],
                 [
                     'title' => 'دارایی‌های جاری',
                     'editable' => 1,
@@ -25,8 +24,7 @@ class AccountingAccountsTableSeeder extends Seeder
             );
 
         AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => '12'],
+            ->firstOrCreate(['code' => '12'],
                 [
                     'title' => 'دارایی‌های غیرجاری',
                     'editable' => 1,
@@ -36,8 +34,7 @@ class AccountingAccountsTableSeeder extends Seeder
             );
 
         AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => '13'],
+            ->firstOrCreate(['code' => '13'],
                 [
                     'title' => 'بدهی‌های غیرجاری',
                     'editable' => 1,
@@ -47,8 +44,7 @@ class AccountingAccountsTableSeeder extends Seeder
             );
 
         AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => '31'],
+            ->firstOrCreate(['code' => '31'],
                 [
                     'title' => 'حقوق صاحبان سهام',
                     'editable' => 1,
@@ -57,9 +53,8 @@ class AccountingAccountsTableSeeder extends Seeder
                 ]
             );
 
-        $income = AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => 41],
+        AccountingAccount::query()
+            ->firstOrCreate(['code' => 41],
                 [
                     'title' => 'درآمدها',
                     'editable' => 1,
@@ -68,9 +63,8 @@ class AccountingAccountsTableSeeder extends Seeder
                 ]
             );
 
-        $income2 = AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => 4101],
+        AccountingAccount::query()
+            ->firstOrCreate(['code' => 4101],
                 [
                     'title' => 'درآمد فروش',
                     'editable' => 1,
@@ -80,7 +74,7 @@ class AccountingAccountsTableSeeder extends Seeder
                 ]
             );
 
-        $income3 = AccountingAccount::query()
+        AccountingAccount::query()
             ->firstOrCreate(
                 ['code' => 410101],
                 [
@@ -94,8 +88,7 @@ class AccountingAccountsTableSeeder extends Seeder
             );
 
         AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => 41010101],
+            ->firstOrCreate(['code' => 41010101],
                 [
                     'title' => 'درآمد فروش دوره تفصیلی',
                     'editable' => 1,
@@ -107,8 +100,7 @@ class AccountingAccountsTableSeeder extends Seeder
             );
 
         AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => 61],
+            ->firstOrCreate(['code' => 61],
                 [
                     'title' => 'هزینه‌ها',
                     'editable' => 1,
@@ -117,8 +109,7 @@ class AccountingAccountsTableSeeder extends Seeder
                 ]
             );
         AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => 6101],
+            ->firstOrCreate(['code' => 6101],
                 [
                     'title' => 'هزینه‌ها کل',
                     'editable' => 1,
@@ -128,8 +119,7 @@ class AccountingAccountsTableSeeder extends Seeder
                 ]
             );
         AccountingAccount::query()
-            ->firstOrCreate(
-                ['code' => 610101],
+            ->firstOrCreate(['code' => 610101],
                 [
                     'title' => 'هزینه‌ها معین',
                     'editable' => 1,

@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Core\Access\Entities\Role;
 use App\Core\Access\Enums\RoleLevel;
 use App\Modules\HR\Shared\Entities\Position;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Seeder;
 
@@ -15,18 +14,12 @@ class PositionSeeder extends Seeder
 
     public function __construct()
     {
-        $this->roles = Role::all();
+        $this->roles = Role::query()->get(['name_en', 'id']);
     }
 
-    /**
-     * Run the database seeds.
-     *
-     * @return void
-     */
     public function run()
     {
-
-        Position::firstOrCreate(['name_en' => 'manager'], [
+        Position::query()->firstOrCreate(['name_en' => 'manager'], [
             'name_fa' => 'مدیر عامل',
             'name_en' => 'manager',
             'is_hiring' => 0,
@@ -34,7 +27,7 @@ class PositionSeeder extends Seeder
             'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'system_admin'], [
+        Position::query()->firstOrCreate(['name_en' => 'system_admin'], [
             'name_fa' => 'ادمین سیستم',
             'name_en' => 'system_admin',
             'is_hiring' => 0,
@@ -43,7 +36,7 @@ class PositionSeeder extends Seeder
         ]);
 
         // blog
-        Position::firstOrCreate(['name_en' => 'content_manager'], [
+        Position::query()->firstOrCreate(['name_en' => 'content_manager'], [
             'name_fa' => 'مدیر محتوا',
             'name_en' => 'content_manager',
             'is_hiring' => 0,
@@ -52,7 +45,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['cms_manager', 'core_editor', 'support_author', 'okb_author', 'survey_editor']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'content_writer'], [
+        Position::query()->firstOrCreate(['name_en' => 'content_writer'], [
             'name_fa' => 'نویسنده مقالات',
             'name_en' => 'content_writer',
             'is_hiring' => 0,
@@ -61,7 +54,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'cms_author']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'content_editor'], [
+        Position::query()->firstOrCreate(['name_en' => 'content_editor'], [
             'name_fa' => 'ویراستار محتوا',
             'name_en' => 'content_editor',
             'is_hiring' => 0,
@@ -71,7 +64,7 @@ class PositionSeeder extends Seeder
         ]);
 
 
-        Position::firstOrCreate(['name_en' => 'graphic_expert'], [
+        Position::query()->firstOrCreate(['name_en' => 'graphic_expert'], [
             'name_fa' => 'کارشناس گرافیک',
             'name_en' => 'graphic_expert',
             'is_hiring' => 0,
@@ -80,7 +73,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'cms_reader', 'lms_reader', 'shop_reader']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'seo_manager'], [
+        Position::query()->firstOrCreate(['name_en' => 'seo_manager'], [
             'name_fa' => 'مدیر سئو',
             'name_en' => 'seo_manager',
             'is_hiring' => 0,
@@ -89,7 +82,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'cms_manager', 'support_editor', 'lms_reader', 'shop_reader', 'pageeditor_editor']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'seo_expert'], [
+        Position::query()->firstOrCreate(['name_en' => 'seo_expert'], [
             'name_fa' => 'کارشناس سئو',
             'name_en' => 'seo_expert',
             'is_hiring' => 0,
@@ -99,7 +92,7 @@ class PositionSeeder extends Seeder
         ]);
 
         // lms
-        Position::firstOrCreate(['name_en' => 'teacher'], [
+        Position::query()->firstOrCreate(['name_en' => 'teacher'], [
             'name_fa' => 'مدرس',
             'name_en' => 'teacher',
             'is_hiring' => 0,
@@ -108,7 +101,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['cms_author']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'senior_lms_support'], [
+        Position::query()->firstOrCreate(['name_en' => 'senior_lms_support'], [
             'name_fa' => 'پشتیبان ارشد آموزشی',
             'name_en' => 'senior_lms_support',
             'is_hiring' => 0,
@@ -117,7 +110,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'support_editor', 'cms_reader']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'lms_support'], [
+        Position::query()->firstOrCreate(['name_en' => 'lms_support'], [
             'name_fa' => 'پشتیبان آموزشی',
             'name_en' => 'lms_support',
             'is_hiring' => 0,
@@ -126,7 +119,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'support_author', 'cms_reader']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'supportـsupervisor'], [
+        Position::query()->firstOrCreate(['name_en' => 'supportـsupervisor'], [
             'name_fa' => 'سرپرست پشتیبانی',
             'name_en' => 'supportـsupervisor',
             'is_hiring' => 0,
@@ -135,7 +128,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'support_supervisor', 'cms_reader']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'support_manager'], [
+        Position::query()->firstOrCreate(['name_en' => 'support_manager'], [
             'name_fa' => 'مدیر پشتیبانی',
             'name_en' => 'support_manager',
             'is_hiring' => 0,
@@ -144,7 +137,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'support_manager', 'cms_author']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'educational_manager'], [
+        Position::query()->firstOrCreate(['name_en' => 'educational_manager'], [
             'name_fa' => 'مدیر آموزشی',
             'name_en' => 'educational_manager',
             'is_hiring' => 0,
@@ -153,7 +146,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'lms_manager', 'support_author', 'cms_author']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'qc_expert'], [
+        Position::query()->firstOrCreate(['name_en' => 'qc_expert'], [
             'name_fa' => 'کارشناس کنترل کیفیت',
             'name_en' => 'qc_expert',
             'is_hiring' => 0,
@@ -162,7 +155,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'lms_reader', 'qc_editor']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'talent_acquisition_expert'], [
+        Position::query()->firstOrCreate(['name_en' => 'talent_acquisition_expert'], [
             'name_fa' => 'کارشناس استعدادیابی',
             'name_en' => 'talent_acquisition_expert',
             'is_hiring' => 0,
@@ -172,7 +165,7 @@ class PositionSeeder extends Seeder
         ]);
 
         // marketing
-        Position::firstOrCreate(['name_en' => 'marketing_manager'], [
+        Position::query()->firstOrCreate(['name_en' => 'marketing_manager'], [
             'name_fa' => 'مدیر مارکتینگ',
             'name_en' => 'marketing_manager',
             'is_hiring' => 0,
@@ -181,7 +174,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'marketing_manager', 'cms_supervisor', 'lms_author', 'support_supervisor', 'survey_supervisor', 'salesflow_editor']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'marketing_expert'], [
+        Position::query()->firstOrCreate(['name_en' => 'marketing_expert'], [
             'name_fa' => 'کارشناس مارکتینگ',
             'name_en' => 'marketing_expert',
             'is_hiring' => 0,
@@ -190,7 +183,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'marketing_reader', 'cms_reader', 'lms_reader', 'support_reader']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'sales_expert'], [
+        Position::query()->firstOrCreate(['name_en' => 'sales_expert'], [
             'name_fa' => 'گارشناس فروش',
             'name_en' => 'sales_expert',
             'is_hiring' => 0,
@@ -199,7 +192,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'marketing_author', 'cms_reader', 'lms_reader', 'support_reader', 'salesflow_author']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'sales_manager'], [
+        Position::query()->firstOrCreate(['name_en' => 'sales_manager'], [
             'name_fa' => 'مدیر فروش',
             'name_en' => 'sales_manager',
             'is_hiring' => 0,
@@ -208,7 +201,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'marketing_manager', 'cms_supervisor', 'lms_author', 'support_supervisor', 'survey_supervisor', 'salesflow_editor']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'copywriter'], [
+        Position::query()->firstOrCreate(['name_en' => 'copywriter'], [
             'name_fa' => 'کپی رایتر',
             'name_en' => 'copywriter',
             'is_hiring' => 0,
@@ -217,7 +210,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'cms_editor', 'pageeditor_editor', 'support_editor']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'site_page_editor'], [
+        Position::query()->firstOrCreate(['name_en' => 'site_page_editor'], [
             'name_fa' => 'ویرایشگر صفحات سایت',
             'name_en' => 'site_page_editor',
             'is_hiring' => 0,
@@ -226,7 +219,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'pageeditor_editor']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'social_media_expert'], [
+        Position::query()->firstOrCreate(['name_en' => 'social_media_expert'], [
             'name_fa' => 'کارشناس شبکه های اجتماعی',
             'name_en' => 'social_media_expert',
             'is_hiring' => 0,
@@ -235,7 +228,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'cms_reader']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'crm_manager'], [
+        Position::query()->firstOrCreate(['name_en' => 'crm_manager'], [
             'name_fa' => 'مدیر crm',
             'name_en' => 'crm_manager',
             'is_hiring' => 0,
@@ -244,7 +237,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'cms_reader', 'support_reader', 'lms_reader', 'salesflow_reader']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'crm_expert'], [
+        Position::query()->firstOrCreate(['name_en' => 'crm_expert'], [
             'name_fa' => 'کارشناس crm',
             'name_en' => 'crm_expert',
             'is_hiring' => 0,
@@ -254,7 +247,7 @@ class PositionSeeder extends Seeder
         ]);
 
         // payment
-        Position::firstOrCreate(['name_en' => 'financial_manager'], [
+        Position::query()->firstOrCreate(['name_en' => 'financial_manager'], [
             'name_fa' => 'مدیر مالی',
             'name_en' => 'financial_manager',
             'is_hiring' => 0,
@@ -263,7 +256,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'accounting_manager']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'accountant'], [
+        Position::query()->firstOrCreate(['name_en' => 'accountant'], [
             'name_fa' => 'حسابدار',
             'name_en' => 'accountant',
             'is_hiring' => 0,
@@ -273,7 +266,7 @@ class PositionSeeder extends Seeder
         ]);
 
         // knowledge base
-        Position::firstOrCreate(['name_en' => 'okb_manager'], [
+        Position::query()->firstOrCreate(['name_en' => 'okb_manager'], [
             'name_fa' => 'مدیر پایگاه دانش',
             'name_en' => 'okb_manager',
             'is_hiring' => 0,
@@ -282,7 +275,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'okb_manager']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'okb_editor'], [
+        Position::query()->firstOrCreate(['name_en' => 'okb_editor'], [
             'name_fa' => 'وایراستار پایگاه دانش',
             'name_en' => 'okb_editor',
             'is_hiring' => 0,
@@ -292,7 +285,7 @@ class PositionSeeder extends Seeder
         ]);
 
         // human resources
-        Position::firstOrCreate(['name_en' => 'hr_manager'], [
+        Position::query()->firstOrCreate(['name_en' => 'hr_manager'], [
             'name_fa' => 'مدیر منابع انسانی',
             'name_en' => 'hr_manager',
             'is_hiring' => 0,
@@ -301,7 +294,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'hr_manager']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'hr_expert'], [
+        Position::query()->firstOrCreate(['name_en' => 'hr_expert'], [
             'name_fa' => 'کارشناس منابع انسانی',
             'name_en' => 'hr_expert',
             'is_hiring' => 0,
@@ -310,7 +303,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'hr_editor']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'pr_manager'], [
+        Position::query()->firstOrCreate(['name_en' => 'pr_manager'], [
             'name_fa' => 'مدیر روابط عمومی',
             'name_en' => 'pr_manager',
             'is_hiring' => 0,
@@ -319,7 +312,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'pr_expert'], [
+        Position::query()->firstOrCreate(['name_en' => 'pr_expert'], [
             'name_fa' => 'کارشناس روابط عمومی',
             'name_en' => 'pr_expert',
             'is_hiring' => 0,
@@ -329,7 +322,7 @@ class PositionSeeder extends Seeder
         ]);
 
         // processes
-        Position::firstOrCreate(['name_en' => 'business_process_manager'], [
+        Position::query()->firstOrCreate(['name_en' => 'business_process_manager'], [
             'name_fa' => 'مدیر فرایند',
             'name_en' => 'business_process_manager',
             'is_hiring' => 0,
@@ -338,7 +331,7 @@ class PositionSeeder extends Seeder
             'roles' => $this->getRoleIds(['okb_author', 'bpm_manager']),
         ]);
 
-        Position::firstOrCreate(['name_en' => 'task_manager'], [
+        Position::query()->firstOrCreate(['name_en' => 'task_manager'], [
             'name_fa' => 'تسک منیجر',
             'name_en' => 'task_manager',
             'is_hiring' => 0,

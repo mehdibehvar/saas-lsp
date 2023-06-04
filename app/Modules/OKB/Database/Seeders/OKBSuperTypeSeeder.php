@@ -3,7 +3,7 @@
 namespace App\Modules\OKB\Database\Seeders;
 
 use App\Core\SuperType\Entities\SuperType;
-use App\Core\User\Entities\User;
+use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Modules\OKB\Entities\OKBTopic;
 use Illuminate\Database\Seeder;
 
@@ -11,11 +11,11 @@ class OKBSuperTypeSeeder extends Seeder
 {
     public function run()
     {
-        SuperType::factory()
-            ->set('creator_id', User::query()->inRandomOrder()->first()->getKey())
-            ->count(8)
+        $usersIds = SevenGuysSeeder::getRandomUserId(5);
+        $usersIds->each(fn($userId) => SuperType::factory()
             ->create([
-                         'entity' => OKBTopic::class,
-                     ]);
+                'creator_id' => $userId,
+                'entity' => OKBTopic::class,
+            ]));
     }
 }

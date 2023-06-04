@@ -21,7 +21,6 @@ class ProductSeeder extends Seeder
     {
         $this->generatePhpExpertData();
         $this->generateJsExpertData();
-        $this->relateTermsToCreatedProducts();
     }
 
     private function generatePhpExpertData()
@@ -171,31 +170,31 @@ class ProductSeeder extends Seeder
                             ],
                         ],
                     ],
-                ]
-
+                ],
             ]
         ];
 
         $ageRange = ['all', 'kids', 'adult'];
         $supportType = ['no-support', 'forum', 'ticketing', 'ticketing-and-forum'];
 
-        $phpExpert = Product::create([
-            'type' => ProductType::OnlineCourse->value,
-            'age_range' => $ageRange[count($ageRange) - 1],
-            'support_type' => $supportType[count($supportType) - 1],
-            'slug' => 'php-expert',
-            'title' => 'متخصص php',
-            'starts_at' => '2023-04-04 10:51:28',
-            'category_id' => 1,
-            'pre_reqs' => '{}',
-            'tags' => '{}',
-            'estimated_time' => rand(1000, 9000),
-            'price' => 3200000,
-            'max_discount_percent' => 50,
-            'status' => ProductStatus::Completed->value,
-            'is_on_sale' => 1,
-            'creator_id' => 1,
-        ]);
+        $phpExpert = Product::query()
+            ->firstOrCreate(['slug' => 'php-expert'], [
+                'type' => ProductType::OnlineCourse->value,
+                'age_range' => $ageRange[count($ageRange) - 1],
+                'support_type' => $supportType[count($supportType) - 1],
+                'title' => 'متخصص php',
+                'starts_at' => '2023-04-04 10:51:28',
+                'category_id' => 1,
+                'pre_reqs' => '{}',
+                'tags' => '{}',
+                'estimated_time' => rand(1000, 9000),
+                'price' => 3200000,
+                'max_discount_percent' => 50,
+                'status' => ProductStatus::Completed->value,
+                'is_on_sale' => 1,
+                'creator_id' => 1,
+            ]);
+        $this->relateTermsToCreatedProduct($phpExpert);
 
         $this->persistToDatabase($phpExpertData, $phpExpert);
     }
@@ -327,93 +326,90 @@ class ProductSeeder extends Seeder
                             ],
                         ],
                     ],
-                ]
-
+                ],
             ]
         ];
 
         $ageRange = ['all', 'kids', 'adult'];
         $supportType = ['no-support', 'forum', 'ticketing', 'ticketing-and-forum'];
 
-        $jsExpert = Product::create([
-            'type' => ProductType::OnlineCourse->value,
-            'age_range' => $ageRange[count($ageRange) - 1],
-            'support_type' => $supportType[count($supportType) - 1],
-            'slug' => 'js-expert',
-            'title' => 'متخصص js',
-            'starts_at' => '2023-04-04 10:51:28',
-            'category_id' => 1,
-            'pre_reqs' => '{}',
-            'tags' => '{}',
-            'estimated_time' => rand(1000, 9000),
-            'price' => 3200000,
-            'max_discount_percent' => 50,
-            'status' => ProductStatus::Completed->value,
-            'is_on_sale' => 1,
-            'creator_id' => 1,
-        ]);
+        $jsExpert = Product::query()
+            ->firstOrCreate(['slug' => 'js-expert'], [
+                'type' => ProductType::OnlineCourse->value,
+                'age_range' => $ageRange[count($ageRange) - 1],
+                'support_type' => $supportType[count($supportType) - 1],
+                'title' => 'متخصص js',
+                'starts_at' => '2023-04-04 10:51:28',
+                'category_id' => 1,
+                'pre_reqs' => '{}',
+                'tags' => '{}',
+                'estimated_time' => rand(1000, 9000),
+                'price' => 3200000,
+                'max_discount_percent' => 50,
+                'status' => ProductStatus::Completed->value,
+                'is_on_sale' => 1,
+                'creator_id' => 1,
+            ]);
 
         $this->persistToDatabase($jsExpertData, $jsExpert);
     }
 
     private function persistToDatabase(array $fakeData, $product)
     {
-        foreach ($fakeData['headings'] as $headingOrder => $heading) {
-            ProductItem::create([
-                'product_id' => $product->id,
-                'teacher_id' => rand(0, Faculty::all()->count()),
-                'type' => ProductItemType::Heading->value,
-                'title' => $heading['title'],
-                'is_demo' => 0,
-                'is_wrapper' => 1,
-                'order' => $headingOrder + 1,
-                'creator_id' => $product->creator_id,
-            ]);
+        $teacherIds = Faculty::query()->pluck('id');
 
-            foreach ($heading['chapters'] as $chapterOrder => $chapter) {
-                $createdChapter = ProductItem::create([
+        foreach ($fakeData['headings'] as $headingOrder => $heading) {
+            ProductItem::query()
+                ->firstOrCreate(['title' => $heading['title']], [
                     'product_id' => $product->id,
-                    'type' => ProductItemType::Chapter->value,
-                    'title' => $chapter['title'],
+                    'teacher_id' => $teacherIds->random(),
+                    'type' => ProductItemType::Heading->value,
                     'is_demo' => 0,
                     'is_wrapper' => 1,
-                    'order' => $chapterOrder + $headingOrder + 1,
+                    'order' => $headingOrder + 1,
                     'creator_id' => $product->creator_id,
                 ]);
 
+            foreach ($heading['chapters'] as $chapterOrder => $chapter) {
+                $createdChapter = ProductItem::query()
+                    ->firstOrCreate(['title' => $chapter['title']], [
+                        'product_id' => $product->id,
+                        'type' => ProductItemType::Chapter->value,
+                        'is_demo' => 0,
+                        'is_wrapper' => 1,
+                        'order' => $chapterOrder + $headingOrder + 1,
+                        'creator_id' => $product->creator_id,
+                    ]);
+
 
                 foreach ($chapter['items'] as $itemOrder => $item) {
-                    ProductItem::create([
-                        'product_id' => $product->id,
-                        'teacher_id' => rand(0, Faculty::all()->count()),
-                        'type' => ProductItemType::Video->value,
-                        'title' => $item['title'],
-                        'creator_id' => $product->creator_id,
-                        'parent_id' => $createdChapter->id,
-                        'order' => $itemOrder + $chapterOrder + $headingOrder + 1,
-                    ]);
+                    ProductItem::query()
+                        ->firstOrCreate(['title' => $item['title']], [
+                            'product_id' => $product->id,
+                            'teacher_id' => $teacherIds->random(),
+                            'type' => ProductItemType::Video->value,
+                            'creator_id' => $product->creator_id,
+                            'parent_id' => $createdChapter->id,
+                            'order' => $itemOrder + $chapterOrder + $headingOrder + 1,
+                        ]);
                 }
             }
         }
     }
 
-    private function relateTermsToCreatedProducts()
+    private function relateTermsToCreatedProduct(Product $product)
     {
-        $products = Product::all();
-
-        $categories = Term::factory(3)->create([
+        $categories = Term::factory(rand(1, 2))->create([
             'module' => 'lms',
             'type' => 'category'
         ]);
 
-        $tags = Term::factory(3)->create([
+        $tags = Term::factory(rand(1, 2))->create([
             'module' => 'lms',
             'type' => 'tag'
         ]);
 
-        $products->each(function (Product $product) use ($categories, $tags) {
-            $product->terms()->attach($categories->take(1));
-            $product->terms()->attach($tags->take(1));
-        });
+        $terms = $categories->merge($tags);
+        $product->terms()->attach($terms);
     }
 }
