@@ -163,7 +163,34 @@ class Product extends Model
     {
         $teachers = $this->getTeachersAttribute();
 
-        return User::find(array_key_first($teachers));
+        return User::find(($teachers[array_key_first($teachers)]['id'] ?? null));
+    }
+
+    public function allFacultyMembersExceptsMainTeacher(): array
+    {
+        $teachers = $this->getTeachersAttribute();
+        $mentors = $this->getMentorsAttribute();
+
+        if (isset($teachers[array_key_first($teachers)])) {
+            unset($teachers[array_key_first($teachers)]);
+        }
+
+        $faculty = [];
+        foreach ($teachers as $teacher) {
+            if (is_null($teacher) or empty($teacher)) {
+                continue;
+            }
+            $faculty[] = User::find($teacher['id']);
+        }
+
+        foreach ($mentors as $mentor) {
+            if (is_null($mentor) or empty($mentor)) {
+                continue;
+            }
+            $faculty[] = User::find($mentor['id']);
+        }
+
+        return $faculty;
     }
 
     public function remove()
@@ -377,7 +404,7 @@ class Product extends Model
 
     public function getMentorsAttribute()
     {
-//        return Mentor::where('product_id', $this->id)->get();
+        return json_decode($this->attributes['mentors'] ?? '', true) ?? [];
     }
 
     public function getInterviewersAttribute()

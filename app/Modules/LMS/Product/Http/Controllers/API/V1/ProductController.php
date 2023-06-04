@@ -147,12 +147,10 @@ class ProductController extends Controller
             $chapters['items'][$key]['attachment_duration_sum'] = $chapterItemsAttachmentsDuration;
         }
 
-
         return JsonResponse::success('', $chapters);
     }
 
-    public
-    function getChapterStats(Request $request, Product $product, ProductItem $productItem)
+    public function getChapterStats(Request $request, Product $product, ProductItem $productItem)
     {
         try {
             $userId = $request->user()->id;
@@ -204,16 +202,14 @@ class ProductController extends Controller
      *     )
      * )
      */
-    public
-    function items(Request $request, Product $product)
+    public function items(Request $request, Product $product)
     {
         $chapters = $product->organizedChapters();
 
         return JsonResponse::success('', $chapters);
     }
 
-    public
-    function plans(Request $request)
+    public function plans(Request $request)
     {
         $user = $request->user()->id;
         if (!$user->isTeamMember()) {
@@ -356,8 +352,7 @@ class ProductController extends Controller
      *     )
      * )
      */
-    public
-    function save(Request $request)
+    public function save(Request $request)
     {
         $addProductValidator = UpdateOrCreateProductValidator::fromRequest($request->all());
         if ($addProductValidator->hasErrors() or $addProductValidator->hasCustomError()) {
@@ -401,8 +396,7 @@ class ProductController extends Controller
      *     )
      * )
      */
-    public
-    function superTypes(Request $request)
+    public function superTypes(Request $request)
     {
         try {
             $productSuperTypeSetting = SuperType::lms()?->pluck('name_en', 'id')->toArray() ?? [];
@@ -413,8 +407,7 @@ class ProductController extends Controller
         }
     }
 
-    public
-    function find(Request $request, $id)
+    public function find(Request $request, $id)
     {
         $apiDTO = APIDTO::fromRequest($request);
         $productsFilter = new ProductsFilter();
@@ -428,8 +421,7 @@ class ProductController extends Controller
         return JsonResponse::success('', ($product?->toArray() ?? []));
     }
 
-    public
-    function param(Request $request)
+    public function param(Request $request)
     {
         $products = (new ProductsFilter())
             ->with($request->get('with') ?? [])
@@ -445,8 +437,7 @@ class ProductController extends Controller
         return JsonResponse::success('', ($products?->toArray() ?? []));
     }
 
-    public
-    function getNextItem(Request $request, Product $product, $productItemId)
+    public function getNextItem(Request $request, Product $product, $productItemId)
     {
         $productItem = ProductItem::find($productItemId);
         if ($productItem->type == ProductItemType::Chapter) {
@@ -456,8 +447,7 @@ class ProductController extends Controller
         }
     }
 
-    public
-    function getPrevItem(Request $request, Product $product, $productItemId)
+    public function getPrevItem(Request $request, Product $product, $productItemId)
     {
         $productItem = ProductItem::find($productItemId);
         if ($productItem->type == ProductItemType::Chapter) {
@@ -467,8 +457,26 @@ class ProductController extends Controller
         }
     }
 
-    private
-    function updateProduct(Request $request, UpdateProductDTO $productInfo)
+    public function getFaculty(Request $request, Product $product)
+    {
+        return JsonResponse::success('', [
+            'main_teacher' => $product->mainTeacher(),
+            'others' => $product->allFacultyMembersExceptsMainTeacher(),
+        ]);
+    }
+
+    public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void
+    {
+        foreach ($terms as $term) {
+            $this->terms[] = [
+                'term_id' => $term,
+                'term_type' => $type->value,
+                'is_main' => $mainTerm == $term
+            ];
+        }
+    }
+
+    private function updateProduct(Request $request, UpdateProductDTO $productInfo)
     {
         $product = Product::find($request->get('product_id'));
         if (!$product) {
@@ -508,17 +516,5 @@ class ProductController extends Controller
             'persona_ids' => $productInfo->getPersonaIds(),
         ]);
         return $product;
-    }
-
-    public
-    function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void
-    {
-        foreach ($terms as $term) {
-            $this->terms[] = [
-                'term_id' => $term,
-                'term_type' => $type->value,
-                'is_main' => $mainTerm == $term
-            ];
-        }
     }
 }
