@@ -10,14 +10,29 @@ use Illuminate\Http\Request;
 
 class BookmarkController
 {
-    public function toggle(Request $request)
+    public function mark(Request $request)
     {
         $validator = BookmarkValidator::validateOrFail($request->all());
         $data = $validator->only(['entity_id', 'entity_type']);
 
-        $isMarked = Bookmark::toggle(base64_decode($data['entity_type']), $data['entity_id'], UserService::userId(), $request->ip());
-        $message = $isMarked ? 'آیتم مورد نظر به لیست بوکمارک افزوده شد.' : 'آیتم مورد نظر از لیست بوکمارک حذف شد. ';
+        Bookmark::withTrashed()
+            ->updateOrCreate([
+                'entity_type' => base64_decode($data['entity_type']),
+                'entity_id' => $data['entity_id'],
+                'user_id' => UserService::userId(),
+            ], [
+                'ip' => $request->ip(),
+                'note' => $request->get('note'),
+                'deleted_at' => null
+            ]);
 
-        return JsonResponse::success($message);
+        return JsonResponse::success('آیتم مورد نظر به لیست بوکمارک افزوده شد.');
+    }
+
+    public function unmark(Bookmark $bookmark)
+    {
+        $bookmark->delete();
+
+        return JsonResponse::success('آیتم مورد نظر از لیست بوکمارک حذف شد.');
     }
 }
