@@ -465,6 +465,21 @@ class ProductController extends Controller
         ]);
     }
 
+    public function getDemoVideos(Request $request, Product $product)
+    {
+        $demoVideos = $product
+            ->items()
+            ->with('attachments')
+            ->where('type', ProductItemType::Video)
+            ->where('is_demo', 1)
+            ->inRandomOrder()
+            ->take(7)
+            ->get()
+            ->toArray();
+
+        return JsonResponse::success('', $demoVideos);
+    }
+
     public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void
     {
         foreach ($terms as $term) {
