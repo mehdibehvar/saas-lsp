@@ -122,7 +122,7 @@ class ProductController extends Controller
             ProductItemType::Chapter,
             ProductItemType::Contest,
             ProductItemType::Assessment
-        ]);
+        ], true);
 
         unset($chapters['stats']);
 
