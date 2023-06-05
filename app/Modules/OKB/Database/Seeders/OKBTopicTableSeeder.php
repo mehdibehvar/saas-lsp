@@ -3,20 +3,25 @@
 namespace App\Modules\OKB\Database\Seeders;
 
 use App\Core\SuperType\Entities\SuperType;
+use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Core\User\Entities\User;
 use App\Modules\OKB\Entities\OKBTopic;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Arr;
 
 class OKBTopicTableSeeder extends Seeder
 {
     public function run()
     {
-        OKBTopic::factory()
-            ->set('creator_id', User::query()->inRandomOrder()->first()->getKey())
-            ->set('super_type_id', SuperType::query()
-                ->where('entity', '=', OKBTopic::class)
-                ->inRandomOrder()->first()->getKey())
-            ->count(15)
-            ->create();
+        $usersIds = SevenGuysSeeder::getRandomUserId(5);
+        $types = SuperType::query()
+            ->where('entity', '=', OKBTopic::class)
+            ->pluck('id')->toArray();
+
+        $usersIds->each(fn($userId) => OKBTopic::factory()
+            ->create([
+                'creator_id' => $userId,
+                'super_type_id' => Arr::random($types)
+            ]));
     }
 }

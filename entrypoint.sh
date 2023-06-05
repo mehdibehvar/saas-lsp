@@ -9,8 +9,8 @@ then
     php artisan key:generate
 fi
 
-php artisan migrate
-php artisan db:seed --class=ProductionSeeder
+#php artisan migrate
+#php artisan db:seed --class=ProductionSeeder
 
 npm install
 npm run build

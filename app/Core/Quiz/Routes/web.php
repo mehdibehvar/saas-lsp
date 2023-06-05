@@ -2,6 +2,7 @@
 
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
+use App\Core\Quiz\Http\Controllers\AnswerController;
 use App\Core\Quiz\Http\Controllers\AnswersheetController;
 use App\Core\Quiz\Http\Controllers\QuestionController;
 use App\Core\Quiz\Http\Controllers\QuizController;
@@ -22,6 +23,10 @@ Route::prefix('core/quiz')
 Route::prefix('core/quiz/question')
     ->name('core.quiz.question.')
     ->group(function () {
+        Route::get('get-for-select', [QuestionController::class, 'getForSelect'])
+            ->can('viewAny', Question::class)
+            ->name('getForSelect');
+
         Route::post('{quiz}/add', [QuestionController::class, 'createOrUpdate'])
             ->can('create', Question::class)
             ->name('store');
@@ -45,4 +50,16 @@ Route::prefix('core/quiz/answersheet')
         Route::post('{quiz}/store', [AnswersheetController::class, 'store'])
             // TODO: Add Policy for store answersheet
             ->name('store');
+    });
+
+Route::prefix('core/quiz/answer')
+    ->name('core.quiz.answer.')
+    ->group(function () {
+        Route::post('{answer}/update', [AnswerController::class, 'update'])
+            // TODO: Add Policy for update answer
+            ->name('update');
+
+        Route::post('{answer}/delete', [AnswerController::class, 'delete'])
+            // TODO: Add Policy for delete answer
+            ->name('delete');
     });

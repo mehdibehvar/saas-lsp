@@ -249,7 +249,7 @@ $(document).ready(function ($) {
         _this.closest('.input').removeClass('focus');
         if (_this.val() == '') {
             _this.closest('.input').removeClass('not_empty');
-        }else{
+        } else {
             _this.closest('.input').addClass('not_empty');
         }
     });
@@ -299,7 +299,10 @@ $(document).ready(function ($) {
     $(document).on('click', '.nestable-collapse-toggle', function (e) {
         let _this = $(this);
 
-        if ($(e.target).hasClass('row-icon') && !$(e.target).hasClass('si-arrow-bottom-circle')) {
+        if (
+            ($(e.target).hasClass('row-icon') || $(e.target).is('input') || $(e.target).is('label')) &&
+            !$(e.target).hasClass('si-arrow-bottom-circle')
+        ) {
             return;
         }
 

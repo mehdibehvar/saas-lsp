@@ -3,7 +3,6 @@
 namespace App\Core\Bank\Http\Filters;
 
 use App\Core\Bank\Entities\BankAccount;
-use App\Core\Location\Entities\Address;
 use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
 

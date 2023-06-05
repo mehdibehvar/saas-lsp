@@ -27,6 +27,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property \Illuminate\Support\Carbon $updated_at
  *
  * @property-read \Illuminate\Database\Eloquent\Collection $modules
+ * @property-read \Illuminate\Database\Eloquent\Collection $subscriptions
  * @property-read User $creator
  */
 class Course extends Model

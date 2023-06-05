@@ -7,9 +7,15 @@
             <section class="transparent">
                 <div class="header p-0 bg-transparent">
                     <span class="t-title lg">{{ $lesson->name_fa }}</span>
-                    <button type="button" data-jsc="ajax-request" data-after-success="bookmark"
-                            data-ajax='{"route": "{{ route('core.bookmark.toggle') }}","_token":"{{ csrf_token() }}","entity_type":"{{ base64_encode(\App\Modules\HLMS\Entities\Lesson::class) }}","entity_id":"{{ $lesson->id }}"}'
-                            class="btn-circle me-auto {{ $lesson->bookmarks()->where('user_id', '=', auth()->id())->exists() ? 'si-bookmark-plus' : 'si-bookmark-plus-r' }} "></button>
+                    @php($mark = $lesson->bookmarks()->where('user_id', '=', auth()->id())->first())
+                    @if($mark)
+                        <button type="button" data-jsc="modal#action-modal"
+                                data-modal='{"action":"{{ route('core.bookmark.unmark', ['bookmark' => $mark->id]) }}","header":"حذف بوکمارک","message":"آیا می خواهید این درس را از لیست بوکمارک حذف کنید؟","btn":"حذف"}'
+                                class="btn-circle me-auto si-bookmark-plus"></button>
+                    @else
+                        <button type="button" data-jsc="modal#bookmark"
+                                class="btn-circle me-auto si-bookmark-plus-r"></button>
+                    @endif
                 </div>
             </section>
             @foreach($sections as $section)
@@ -24,7 +30,31 @@
 @endsection
 
 @section('modals')
-    <form method="POST" action="{{ route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id]) }}" class="modal sm" id="next_section"
+    @include('Component::action-modal')
+    <form method="POST" class="modal md" id="bookmark" action="{{ route('core.bookmark.mark') }}"
+          data-jsc="ajax-form" data-after-success="refresh" style="display: none;">
+        @csrf
+        <input type="hidden" name="entity_type" value="{{ base64_encode(\App\Modules\HLMS\Entities\Lesson::class) }}">
+        <input type="hidden" name="entity_id" value="{{ $lesson->id }}">
+
+        <div class="card mb-0">
+            <div class="header">
+                <i class="icon si-plus-square"></i>
+                <span>افزودن این درس به لیست بوکمارک</span>
+                <i class="close si-cross-r"></i>
+            </div>
+            <div class="content">
+                <label for="note">یادداشت</label>
+                <textarea rows="2" id="note" name="note"></textarea>
+            </div>
+            <div class="footer">
+                <button class="btn-primary">ذخیره</button>
+            </div>
+        </div>
+
+    </form>
+    <form method="POST" class="modal sm" id="next_section"
+          action="{{ route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id]) }}"
           data-jsc="ajax-form" data-after-success="append" style="display: none;">
         @csrf
         <input type="hidden" name="backurl" value="">
