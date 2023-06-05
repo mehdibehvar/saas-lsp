@@ -4,7 +4,7 @@ namespace App\Core\General\Contracts;
 
 interface Translator
 {
-    public function setLanguages($from, $to): static;
+    public function setLanguage(string $to): static;
 
-    public function translate(string $text): string;
+    public function translate(string $text);
 }

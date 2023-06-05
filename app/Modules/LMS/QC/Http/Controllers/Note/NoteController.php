@@ -9,10 +9,10 @@ use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationExceptio
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\QC\Entities\Note;
+use App\Modules\LMS\QC\Exceptions\Business\NoteApplicationException;
 use App\Modules\LMS\QC\Validators\Note\CreateNoteValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use NoteApplicationException;
 
 class NoteController extends Controller
 {

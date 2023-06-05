@@ -2,25 +2,32 @@
 
 namespace App\Modules\Support\Http\Controllers;
 
-use App\Modules\Support\Events\ReplyDisliked;
-use App\Modules\Support\Events\ReplyLiked;
-use App\Core\User\Facades\UserService;
+use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\Like\StoreLike;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Attachment\Entities\Attachment;
-use App\Modules\Support\Events\ReplyDeleted;
-use Illuminate\Http\Request;
+use App\Core\User\Facades\UserService;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
+use App\Modules\Support\Events\ReplyDeleted;
+use App\Modules\Support\Events\ReplyDisliked;
+use App\Modules\Support\Events\ReplyLiked;
 use App\Modules\Support\Validators\ReplyValidator;
+use Illuminate\Http\Request;
 
 class ReplyController
 {
     public function reply(Request $request, Topic $topic)
     {
         // TODO: authorize
-        $replyValidator = ReplyValidator::validateOrFail($request->all());
+        if(!$request->is('api/*')){
+            $replyValidator = ReplyValidator::validateOrFail($request->all());
+        }else{
+            $replyValidator = ReplyValidator::fromRequest($request->all());
+            if($replyValidator->hasErrors() or $replyValidator->hasCustomError()){
+                return JsonResponse::unprocessableEntity($replyValidator->errorsForApi()[0]);
+            }
+        }
         $replier = UserService::user();
 
         $fileData = json_decode($replyValidator->get('attachment'), true);
