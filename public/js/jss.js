@@ -803,7 +803,7 @@ const Utils = {
         ajaxForm.beforeFilesUpload(function () {
             let closure = formTag.data('before-send');
             if (closure && window[closure]) {
-                window[closure]()
+                window[closure]({tag:formTag})
             }
             ajaxForm.form.find('button:not([type=button]),[type=submit]').addClass('spinner-left');
         });
