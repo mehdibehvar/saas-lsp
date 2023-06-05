@@ -30,4 +30,18 @@ class TopicController extends Controller
 
         return JsonResponse::success('', [$topics->toArray()]);
     }
+
+    public function find(Request $request, $id)
+    {
+        $topicsFilter = new TopicsFilter();
+        $topic = $topicsFilter
+            ->cloneQuery()
+            ->find($id);
+
+        if (!$topic) {
+            return JsonResponse::notFound('');
+        }
+
+        return JsonResponse::success('', $topic->toArray());
+    }
 }

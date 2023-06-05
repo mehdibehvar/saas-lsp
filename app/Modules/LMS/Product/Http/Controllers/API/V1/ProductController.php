@@ -459,6 +459,7 @@ class ProductController extends Controller
 
     public function getFaculty(Request $request, Product $product)
     {
+        //TODO: Avatar
         return JsonResponse::success('', [
             'main_teacher' => $product->mainTeacher(),
             'others' => $product->allFacultyMembersExceptsMainTeacher(),

@@ -5,8 +5,12 @@ namespace App\Modules\LMS\QC\Http\Controllers\API\V1;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Http\Controllers\Controller;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\QC\Entities\Review;
 use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
 use App\Modules\LMS\QC\Http\Controllers\Review\ReviewController as WebReviewController;
+use App\Modules\LMS\QC\Validators\API\AddReviewValidator;
 use Illuminate\Http\Request;
 
 class ReviewController extends Controller
@@ -43,13 +47,22 @@ class ReviewController extends Controller
         return JsonResponse::success('', $review->toArray());
     }
 
-
-    public function add(Request $request)
+    public function create(Request $request)
     {
-        $reviewController = new WebReviewController();
-
+        $addReviewValidator = AddReviewValidator::fromRequest($request->all());
+        if ($addReviewValidator->hasErrors() or $addReviewValidator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity($addReviewValidator->errorsForApi()[0]);
+        }
         try {
-            $reviewController->add($request);
+            $user = $request->user();
+
+            Review::newForItem(
+                (ProductItem::find($addReviewValidator->get('item_id'))),
+                $user->id,
+                $addReviewValidator->get('comment') ?? '',
+                $addReviewValidator->get('rate')
+            )->save();
+
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }

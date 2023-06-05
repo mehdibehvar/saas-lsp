@@ -31,9 +31,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Review extends Model
 {
     public $table = 'lms_reviews';
-    const UPDATED_AT = null;
 
-    protected $guarded = ['id'];
+//    protected $guarded = ['id'];
 
     protected $casts = [
         'type' => ReviewType::class,

@@ -14,6 +14,7 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Messenger\Conversation\Entities\Conversation;
 use App\Modules\Messenger\Conversation\Entities\Pivot\ConversationUserPivot;
 use App\Modules\Messenger\Message\Entities\Message;
+use Creativeorange\Gravatar\Facades\Gravatar;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -364,7 +365,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public function addProfileImage(Attachment $attachment): self
     {
         $meta = $this->getMetaAsArray();
-        $meta['profile_image'] = Storage::url($attachment->url);
+        $meta['avatar'] = Storage::url($attachment->url);
 
         $this->meta = json_encode($meta);
 
@@ -372,6 +373,18 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     }
 
     /*Accessors*/
+
+    public function getAvatarAttribute()
+    {
+        $meta = $this->getMetaAsArray();
+
+        if (isset($meta['avatar'])) {
+            return $meta['avatar'];
+        }
+
+        return Gravatar::get($this->attributes['email']);
+    }
+
     public function setOTPAttribute(int $otp): void
     {
         $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
@@ -423,14 +436,6 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
             return site_url("mentor/{$this->user_login}");
         else
             return site_url("cv/{$this->user_login}");
-    }
-
-    public function getAvatarAttribute()
-    {
-        $custom_avatar = $this->get_meta('u_avatar');
-        if (Validation::is_valid_url($custom_avatar))
-            return $custom_avatar;
-        return get_avatar_url($this->user_email);
     }
 
     public function getOTPAttribute()
