@@ -11,16 +11,9 @@ use Illuminate\Database\Seeder;
 
 class SurveySeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     *
-     * @return void
-     */
     public function run()
     {
-        $simpleForm = Survey::firstOrCreate([
-            'slug' => 'psychology-form'
-        ], [
+        $simpleForm = Survey::query()->firstOrCreate(['slug' => 'psychology-form'], [
             'type' => SurveyType::SimpleForm,
             'title' => 'فرم مشاوره',
             'content' => 'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.',
@@ -29,9 +22,7 @@ class SurveySeeder extends Seeder
             'starts_at' => now(),
             'ends_at' => now()->addYear(),
         ]);
-        $smartForm = Survey::firstOrCreate([
-            'slug' => 'talent-survey'
-        ], [
+        $smartForm = Survey::query()->firstOrCreate(['slug' => 'talent-survey'], [
             'type' => SurveyType::SmartForm,
             'title' => 'فرم هوشمند استعداد سنجی',
             'content' => 'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.',
@@ -42,12 +33,10 @@ class SurveySeeder extends Seeder
             'starts_at' => now(),
             'ends_at' => now()->addYear(),
         ]);
-        $candidates = Candidate::all()->pluck('id');
+        $candidates = Candidate::query()->pluck('id');
         $smartForm->candidates()->sync($candidates);
 
-        $quiz = Survey::firstOrCreate([
-            'slug' => 'php-quiz'
-        ], [
+        $quiz = Survey::query()->firstOrCreate(['slug' => 'php-quiz'], [
             'type' => SurveyType::Quiz,
             'title' => 'آزمون تعیین سطح PHP',
             'content' => 'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.',

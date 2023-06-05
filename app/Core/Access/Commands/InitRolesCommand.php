@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\General\Commands\Access;
+namespace App\Core\Access\Commands;
 
 use App\Core\Access\Entities\Role;
 use App\Core\Access\Enums\PermissionType;

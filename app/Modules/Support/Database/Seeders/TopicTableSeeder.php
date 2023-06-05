@@ -2,7 +2,7 @@
 
 namespace App\Modules\Support\Database\Seeders;
 
-use App\Core\User\Entities\User;
+use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Modules\Support\Entities\Topic;
 use Illuminate\Database\Seeder;
 
@@ -10,7 +10,7 @@ class TopicTableSeeder extends Seeder
 {
     public function run()
     {
-        $usersIds = User::query()->take(15)->get('id')->pluck('id');
+        $usersIds = SevenGuysSeeder::getRandomUserId(15);
 
         $usersIds->each(fn($userId) => Topic::factory()->create([
             'creator_id' => $userId

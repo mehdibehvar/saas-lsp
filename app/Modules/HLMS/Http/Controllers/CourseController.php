@@ -5,7 +5,6 @@ namespace App\Modules\HLMS\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
-use App\Modules\HLMS\Database\Seeders\SectionQuizSeeder;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Http\Filters\CourseFilter;
 use App\Modules\HLMS\Validators\CourseValidator;

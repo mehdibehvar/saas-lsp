@@ -18,7 +18,7 @@ class LessonFactory extends Factory
             'module_id' => 0,
             'name_en' => $this->faker->realText(rand(20, 40)),
             'name_fa' => $fakerFa->realText(rand(35, 50)),
-            'description' => $fakerFa->realText(rand(150, 250)),
+            'description' => $fakerFa->realText(rand(150, 200)),
             'order' => rand(1, 5),
             'is_active' => 1,
         ];

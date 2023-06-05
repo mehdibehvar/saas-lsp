@@ -249,7 +249,7 @@ $(document).ready(function ($) {
         _this.closest('.input').removeClass('focus');
         if (_this.val() == '') {
             _this.closest('.input').removeClass('not_empty');
-        }else{
+        } else {
             _this.closest('.input').addClass('not_empty');
         }
     });
@@ -299,7 +299,10 @@ $(document).ready(function ($) {
     $(document).on('click', '.nestable-collapse-toggle', function (e) {
         let _this = $(this);
 
-        if ($(e.target).hasClass('row-icon') && !$(e.target).hasClass('si-arrow-bottom-circle')) {
+        if (
+            ($(e.target).hasClass('row-icon') || $(e.target).is('input') || $(e.target).is('label')) &&
+            !$(e.target).hasClass('si-arrow-bottom-circle')
+        ) {
             return;
         }
 
@@ -798,6 +801,10 @@ const Utils = {
             return false;
         }
         ajaxForm.beforeFilesUpload(function () {
+            let closure = formTag.data('before-send');
+            if (closure && window[closure]) {
+                window[closure]({tag:formTag})
+            }
             ajaxForm.form.find('button:not([type=button]),[type=submit]').addClass('spinner-left');
         });
         ajaxForm.onFailedFileUpload(function (error) {
@@ -816,6 +823,14 @@ const Utils = {
             ajaxForm.form.find('.upload-progress').remove();
             toast(response.message)
             switch (ajaxForm.afterSuccessAction) {
+                case 'closure' :
+                    let fnName = tag.data('fn');
+                    if (fnName && window[fnName]) {
+                        window[fnName](({"tag":tag,"response":response.data}));
+                    }else {
+                        alert('تابع پاس داده شده معتبر نمی باشد.');
+                    }
+                    break;
                 case 'hide-modal':
                     setTimeout(function () {
                         ajaxForm.form.closest('.modal').modal('hide')
@@ -907,9 +922,16 @@ const Utils = {
                 }
                 tag.css('opacity', 1);
                 switch (action) {
+                    case 'closure' :
+                        let fnName = tag.data('fn');
+                        if (fnName && window[fnName]) {
+                            window[fnName](({"tag":tag,"response":response.data}));
+                        }else {
+                            alert('تابع پاس داده شده معتبر نمی باشد.');
+                        }
+                        break;
                     case 'refresh':
                         let redirect_to = window.location.href;
-
                         if (tag.data('backurl')) {
                             redirect_to = tag.data('backurl');
                         }
@@ -921,9 +943,11 @@ const Utils = {
                         }, 700);
                     case 'replace':
                         target.html(response.data.html);
+                        target.trigger('change');
                         break;
                     case 'append':
                         target.append(response.data.html);
+                        target.trigger('change');
                         break;
                     case 'like':
                         let likeCounter = tag.find('.count'),
