@@ -10,7 +10,7 @@ class NotificationMessageValidator extends EntityValidator
     {
         // TODO: require content message if channels
         return [
-            'event' => 'required|exists:events,id',
+            'event' => 'required|exists:core_events,id',
             'user_id_column' => 'required|string|max:128',
             'title' => 'required|string|max:2048',
             'channels' => 'required|array',
