@@ -1124,3 +1124,66 @@
         }
     }
 }
+
+.card-grid-info{
+    display: grid;
+    --item-w: 160px;
+    grid-template-columns: repeat(auto-fill, minmax(var(--item-w), 1fr));
+    gap: calc(var(--item-w) * 0.1);
+    > * {
+        display: -webkit-flex;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        padding: 24px 16px;
+        background: var(--secondary-2);
+        text-align: center;
+        font-size: 14px;
+        cursor: pointer;
+        border-radius: var(--base-radius);
+        transition: .2s;
+        overflow: hidden;
+        * {
+            transition: .2s;
+        }
+        .info{
+            display: -webkit-flex;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .title{
+            font-size: 16px;
+            line-height: 32px;
+            font-weight: 700;
+            width: 100%;
+            @include truncate
+        }
+        .subtitle{
+            font-size: 14px;
+            line-height: 24px;
+            color: var(--secondary-30);
+        }
+        .avatar{
+            width: 64px;
+            height: 64px;
+            transition: .4s;
+        }
+        &:hover, &.active{
+            background: var(--primary);
+            color: white;
+            .subtitle{
+                color: white;
+            }
+            .avatar{
+                box-shadow: 0 0 0 70px var(--primary-85);
+            }
+        }
+    }
+    &.content{
+        grid-column-start: 1;
+        grid-column-end: -1;
+        grid-row-start: 2;
+    }
+}

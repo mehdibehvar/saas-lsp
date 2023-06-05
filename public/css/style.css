@@ -15033,6 +15033,71 @@ a.badge-message:hover {
   border-color: var(--success);
 }
 
+.card-grid-info {
+  display: grid;
+  --item-w: 160px;
+  grid-template-columns: repeat(auto-fill, minmax(var(--item-w), 1fr));
+  gap: calc(var(--item-w) * 0.1);
+}
+.card-grid-info > * {
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 24px 16px;
+  background: var(--secondary-2);
+  text-align: center;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: var(--base-radius);
+  transition: 0.2s;
+  overflow: hidden;
+}
+.card-grid-info > * * {
+  transition: 0.2s;
+}
+.card-grid-info > * .info {
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.card-grid-info > * .title {
+  font-size: 16px;
+  line-height: 32px;
+  font-weight: 700;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-grid-info > * .subtitle {
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--secondary-30);
+}
+.card-grid-info > * .avatar {
+  width: 64px;
+  height: 64px;
+  transition: 0.4s;
+}
+.card-grid-info > *:hover, .card-grid-info > *.active {
+  background: var(--primary);
+  color: white;
+}
+.card-grid-info > *:hover .subtitle, .card-grid-info > *.active .subtitle {
+  color: white;
+}
+.card-grid-info > *:hover .avatar, .card-grid-info > *.active .avatar {
+  box-shadow: 0 0 0 70px var(--primary-85);
+}
+.card-grid-info.content {
+  grid-column-start: 1;
+  grid-column-end: -1;
+  grid-row-start: 2;
+}
+
 .dropdown {
   position: relative;
   overflow: inherit !important;
@@ -15774,6 +15839,21 @@ input[type=radio].color-check:checked {
 }
 .ratingbar input:hover, .ratingbar input:hover ~ input {
   color: var(--icon-hover-color) !important;
+}
+.ratingbar.input-lg input {
+  width: calc(var(--size) * 1.85);
+}
+.ratingbar.disable-hover {
+  --icon-color: var(--secondary-15) !important;
+}
+.ratingbar.disable-hover input:hover, .ratingbar.disable-hover input:hover ~ input {
+  cursor: inherit;
+  color: var(--icon-color) !important;
+}
+.ratingbar.disable-hover input:checked, .ratingbar.disable-hover input:checked ~ input {
+  --icon-checked-color: var(--warning);
+  --icon-color: var(--icon-checked-color);
+  --icon-hover-color: var(--icon-checked-color);
 }
 
 .list {

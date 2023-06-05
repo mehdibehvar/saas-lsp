@@ -25,9 +25,6 @@
         </section>
     </div>
 @endsection
-@section('footer')
-    {{--    @include('Script::player-videojs')--}}
-@endsection
 
 @section('modals')
     @include('Component::action-modal')
@@ -72,4 +69,174 @@
             </div>
         </div>
     </form>
+@endsection
+
+@section('footer')
+    @include('Script::apexcharts')
+    <script>
+
+        $(document).ready(function () {
+            var grid_items_gap = 16;
+            var grid_item_min_width = 160;
+            var grid_items = document.querySelector('.card-grid-info');
+            var grid_items_class = $('.card-grid-info');
+
+            check_grid_items()
+
+            window.addEventListener('resize', function(event){
+                check_grid_items()
+            });
+            document.addEventListener('click', function(event){
+                setTimeout(function() {
+                    if (event.target.classList.contains('card-grid-info') || $(event.target).parents(".card-grid-info").length) {
+
+                    } else {
+                        check_grid_items()
+                    }
+                }, 1000);
+
+            });
+
+            function check_grid_items(){
+                var width = grid_items.offsetWidth;
+                var number = Math.floor((width+grid_items_gap)/(grid_item_min_width+grid_items_gap));
+                //console.log(number);
+                grid_items_class.attr('data-size',number);
+
+                var counter = 1 ;
+                $(grid_items.children).each(function () {
+                    $(this).removeAttr('class');
+                    $(this).addClass(''+counter+'');
+                    if(counter === number ){
+                        counter = 1;
+                    }else{
+                        counter++;
+                    }
+                    //console.log($(this)); //log every element found to console output
+                });
+            }
+
+            $(grid_items).on("click", "div", function (event) {
+                $(grid_items_class).find("*").removeClass('active');
+                $(this).addClass('active');
+                $(this).closest("."+grid_items_class.data('size')).addClass('last');
+            });
+        });
+
+        var pie_chart_options = {
+            color:["#269ffb","#26e7a5","#FEB019","#FF4560"],
+            series: [44, 55, 13, 43],
+            chart: {
+                width: 500,
+                type: 'pie',
+                fontFamily: 'iransansx-fanum',
+            },
+            labels: [' صد در صد', 'هنوز تصمیم نگرفتم', 'متوجه نشدم', ' نخواندم هنوز'],
+            legend: {
+                show: true,
+                position: 'right',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                width: 200,
+                markers: {
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    fillColors: undefined,
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    vertical: 6
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            }
+        };
+        var pie_chart = new ApexCharts(document.querySelector("#pie-chart"), pie_chart_options);
+        pie_chart.render();
+
+        var bar_chart_options = {
+            series: [{
+                name: '',
+                color: '#008ffb',
+                data: ['44','5','14','89','136','54','3','52','72','13',]
+            }],
+            chart: {
+                locales: [fa_local],
+                defaultLocale: 'fa',
+                fontFamily: 'iransansx-fanum',
+                type: 'bar',
+                height: 350,
+                stacked: true,
+                toolbar: {
+                    show: false
+                }
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    dataLabels: {
+                        total: {
+                            enabled: true,
+                            offsetX: 0,
+                            offsetY: -10,
+                            style: {
+                                fontSize: '13px',
+                                fontWeight: 900,
+                                marginBottom: '20px',
+                            }
+                        }
+                    }
+                },
+            },
+            xaxis: {
+                categories: [
+                    'گزینه ۱','گزینه ۲','گزینه ۳','گزینه ۴','گزینه ۵','گزینه ۶','گزینه ۷','گزینه ۸','گزینه ۹','گزینه ۱۰'
+                ],
+            },
+            tooltip: {
+                y:{
+                    formatter: function (val) {
+                        return "انتخاب: "+ val + " نفر"
+                    }
+                }
+            },
+            legend: {
+                show: true,
+                position: 'bottom',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                markers: {
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    fillColors: undefined,
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    horizontal: 16,
+                    vertical: 14
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            },
+        };
+        var bar_chart = new ApexCharts(document.querySelector("#bar-chart"), bar_chart_options);
+        bar_chart.render();
+
+    </script>
 @endsection

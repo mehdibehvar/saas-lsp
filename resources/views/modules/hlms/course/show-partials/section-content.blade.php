@@ -24,6 +24,65 @@
                     <div class="question-box">
                         <x-quiz-questions :quiz="$quiz"></x-quiz-questions>
                     </div>
+                    <div class="col-12">
+                        <div id="pie-chart"></div>
+                    </div>
+                    <div class="col-12">
+                        <div id="bar-chart"></div>
+                    </div>
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="header bg-secondary-85 text-white">
+                                <div class="row w-100">
+                                    <div class="col-lg-5 d-flex align-items-center">
+                                        <div class="input-group border-0 sm">
+                                            <input type="text" placeholder="جستجو...">
+                                            <button class="si-search-r"></button>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 d-flex align-items-center">
+                                        <label>
+                                            <input type="checkbox" class="switch border-0">
+                                            <i class="si-star"></i>
+                                        </label>
+                                        <label>
+                                            <input type="checkbox" class="switch border-0">
+                                            <i class="si-comment-2"></i>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="content">
+                                <div class="card-grid-info">
+                                    <?php
+                                    $counter = 0;
+                                    $content = 1;
+                                    $content_responsive = 1;
+                                    ?>
+                                    @for($i=0;$i<=30;$i++)
+                                        <div data-content="">
+                                            <img src="{{ asset('img/demo/avatar').'/'.rand(1,22).'.png' }}" alt="{{ FAKER('full_name') }}" class="avatar">
+                                            <div class="info">
+                                                <span class="subtitle">
+                                                    <i class="si-star"></i>
+                                                    {{ PERSIAN_NUMBER(rand(1,30)) }}
+                                                </span>
+                                                <span class="subtitle">
+                                                    <i class="si-comment-2"></i>
+                                                    {{ PERSIAN_NUMBER(rand(1,30)) }}
+                                                </span>
+                                            </div>
+                                            <span class="title">{{ FAKER('full_name') }}</span>
+                                        </div>
+                                            <?php
+                                            $content = $content + 1;
+                                            $content_responsive = $content_responsive + 1;
+                                            ?>
+                                    @endfor
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         @endif
