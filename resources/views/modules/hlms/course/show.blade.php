@@ -98,28 +98,44 @@
             });
 
             function check_grid_items(){
+                $(grid_items_class).find(".content").remove()
                 var width = grid_items.offsetWidth;
                 var number = Math.floor((width+grid_items_gap)/(grid_item_min_width+grid_items_gap));
                 //console.log(number);
                 grid_items_class.attr('data-size',number);
 
                 var counter = 1 ;
+                var row = 1;
                 $(grid_items.children).each(function () {
                     $(this).removeAttr('class');
                     $(this).addClass(''+counter+'');
+                    $(this).attr('data-row', row);
                     if(counter === number ){
                         counter = 1;
+                        row = row+1;
                     }else{
                         counter++;
                     }
-                    //console.log($(this)); //log every element found to console output
                 });
             }
 
             $(grid_items).on("click", "div", function (event) {
-                $(grid_items_class).find("*").removeClass('active');
-                $(this).addClass('active');
-                $(this).closest("."+grid_items_class.data('size')).addClass('last');
+                $(grid_items_class).find("*").removeClass('active').removeClass('last')
+                $(grid_items_class).find(".content").remove()
+                $(this).addClass('active')
+                var row_items = $(grid_items_class).find("[data-row='"+$(this).attr('data-row')+"']")
+                row_items.last().addClass('last')
+                var last_item = $(grid_items).find('.last')
+                //console.log(row_items)
+                $("<div class='content'>" +
+                    "<span class='paragraph'>" +
+                    $(this).attr('data-content') +
+                    "</span>" +
+                    "<span class='info'>" +
+                    "<span class='subtitle'><i class='si-star'></i>"+$(this).attr('data-star')+"</span>" +
+                    "<span class='subtitle'><i class='si-comment-2'></i>"+$(this).attr('data-comment')+"</span>" +
+                    "</span>" +
+                    "</div>").insertAfter($(last_item));
             });
         });
 

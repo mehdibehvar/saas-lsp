@@ -5,7 +5,7 @@
 @endphp
 
 <section class="padding">
-    <div class="header">
+    <div class="header padding-bottom">
         <span class="t-title lg text-secondary-50">{{ $section->name_fa }}</span>
     </div>
     <div class="content padding-x">
@@ -54,13 +54,8 @@
                             </div>
                             <div class="content">
                                 <div class="card-grid-info">
-                                    <?php
-                                    $counter = 0;
-                                    $content = 1;
-                                    $content_responsive = 1;
-                                    ?>
                                     @for($i=0;$i<=30;$i++)
-                                        <div data-content="">
+                                        <div data-content="{{ FAKER('comment') }}" data-star="{{ PERSIAN_NUMBER(rand(1,30)) }}" data-comment="{{ PERSIAN_NUMBER(rand(1,30)) }}">
                                             <img src="{{ asset('img/demo/avatar').'/'.rand(1,22).'.png' }}" alt="{{ FAKER('full_name') }}" class="avatar">
                                             <div class="info">
                                                 <span class="subtitle">
@@ -74,10 +69,6 @@
                                             </div>
                                             <span class="title">{{ FAKER('full_name') }}</span>
                                         </div>
-                                            <?php
-                                            $content = $content + 1;
-                                            $content_responsive = $content_responsive + 1;
-                                            ?>
                                     @endfor
                                 </div>
                             </div>

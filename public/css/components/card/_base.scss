@@ -1164,6 +1164,11 @@
             font-size: 14px;
             line-height: 24px;
             color: var(--secondary-30);
+            display: -webkit-inline-flex;
+            display: inline-flex;
+            align-items: center;
+            flex-direction: row-reverse;
+            gap: 4px;
         }
         .avatar{
             width: 64px;
@@ -1180,10 +1185,14 @@
                 box-shadow: 0 0 0 70px var(--primary-85);
             }
         }
-    }
-    &.content{
-        grid-column-start: 1;
-        grid-column-end: -1;
-        grid-row-start: 2;
+        &.content{
+            grid-column-start: 1;
+            grid-column-end: -1;
+            background: var(--secondary-85);
+            color: var(--secondary-15);
+            padding: 34px;
+            align-items: start;
+            text-align: right;
+        }
     }
 }
