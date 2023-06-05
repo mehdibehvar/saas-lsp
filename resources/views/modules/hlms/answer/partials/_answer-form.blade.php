@@ -14,8 +14,29 @@
             <form action="{{ route('core.quiz.answer.update', $answer) }}" method="post" class="row"
                   data-jsc="ajax-form" data-after-success="refresh">
                 @csrf
-                <div class="col-6 px-3">
+                <div class="col-6 px-3 position-relative">
+                    @if($answer->answer && $question->type->isDescriptive())
+                        <i class="si-text-r fs-22 fw-700" data-tooltip="ترجمه متن"
+                           data-jsc="ajax-request" data-after-success="closure" data-fn="showResult"
+                           data-ajax='{"route":"{{ route('core.translate') }}","content":"{{ $answer->answer }}","_token":"{{ csrf_token() }}"}'
+                           style="position: absolute;left: 25px;top: 60px;z-index: 999;cursor: pointer"></i>
+                        <script>
+                            function showResult(data) {
+                                let _this = data.tag,
+                                    responseData = data.response;
+
+                                _this.parent().find('.result-box').removeClass('d-none')
+                                _this.parent().find('textarea.result').html(responseData.html)
+                                _this.parent().find('textarea.result').trigger('change')
+                            }
+                        </script>
+                    @endif
                     @include('modules.core.quiz.components._question-item', ['question' => $question, 'answer' => $answer])
+                    <div class="ltr mt-3 position-relative result-box d-none">
+                        <textarea class="border-0 result"></textarea>
+                        <i class="si-copy-r fw-500 fs-20 position-absolute" data-jsc="copy" data-value=""
+                           style="right: 10px;top: 10px;z-index: 99"></i>
+                    </div>
                 </div>
 
                 <div class="col-6 px-3">

@@ -91,6 +91,18 @@
             location.replace(baseUrl + '?' + $.param({type: values.join('-')}));
         });
 
+        $(document).on('change', 'textarea.result', function () {
+            let _this = $(this)
+
+            _this.parent().find('[data-jsc=copy]').attr('data-value', _this.val())
+        });
+
+        $(document).on('keyup', 'textarea.result', function () {
+            let _this = $(this)
+
+            _this.parent().find('[data-jsc=copy]').attr('data-value', _this.val())
+        });
+
         $(document).ready(function () {
             $('select[name=subscriber]').select2({
                 ajax: {

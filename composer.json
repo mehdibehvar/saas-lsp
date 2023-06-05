@@ -23,6 +23,7 @@
         "laravel/socialite": "^5.5",
         "laravel/tinker": "^2.7",
         "nwidart/laravel-modules": "^9.0",
+        "openai-php/laravel": "^0.5.2",
         "predis/predis": "^2.0",
         "shetabit/payment": "^5.2",
         "whichbrowser/parser": "^2.1"
@@ -80,7 +81,8 @@
         "preferred-install": "dist",
         "sort-packages": true,
         "allow-plugins": {
-            "pestphp/pest-plugin": true
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
         }
     },
     "minimum-stability": "dev",
