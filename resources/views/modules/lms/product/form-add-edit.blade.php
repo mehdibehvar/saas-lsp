@@ -248,7 +248,7 @@
                                 </div>
                                 <div class="col-xl-6">
                                     <div class="input-group">
-                                        <label>مدت زمان <span class="d-none d-sm-inline">پیشهادی برای</span>
+                                        <label>مدت زمان <span class="d-none d-sm-inline">پیشنهادی برای</span>
                                             یادگیری</label>
                                         <select name="estimated_time">
                                             <option>انتخاب کنید</option>
