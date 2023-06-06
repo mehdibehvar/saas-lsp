@@ -76,10 +76,10 @@
     <script>
 
         $(document).ready(function () {
-            var grid_items_gap = 16;
-            var grid_item_min_width = 160;
-            var grid_items = document.querySelector('.card-grid-info');
-            var grid_items_class = $('.card-grid-info');
+            let grid_items_gap = 16;
+            let grid_item_min_width = 160;
+            let grid_items = document.querySelector('.card-grid-info');
+            let grid_items_class = $('.card-grid-info');
 
             check_grid_items()
 
@@ -99,11 +99,11 @@
 
             function check_grid_items(){
                 $(grid_items_class).find(".content").remove()
-                var width = grid_items.offsetWidth;
-                var number = Math.floor((width+grid_items_gap)/(grid_item_min_width+grid_items_gap));
+                let width = grid_items.offsetWidth;
+                let number = Math.floor((width+grid_items_gap)/(grid_item_min_width+grid_items_gap));
                 grid_items_class.attr('data-row-items',number);
-                var counter = 1 ;
-                var row = 1;
+                let counter = 1 ;
+                let row = 1;
                 $(grid_items.children).each(function () {
                     $(this).removeAttr('class');
                     $(this).attr('data-row', row);
@@ -121,11 +121,11 @@
                 $(grid_items_class).find("*").removeClass('active').removeClass('last')
                 $(grid_items_class).find(".content").remove()
                 $(this).addClass('active')
-                var row_items = $(grid_items_class).find("[data-row='"+$(this).attr('data-row')+"']")
+                let row_items = $(grid_items_class).find("[data-row='"+$(this).attr('data-row')+"']")
                 row_items.last().addClass('last')
-                var last_item = $(grid_items).find('.last')
-                var item_width = last_item.outerWidth(true)
-                var triangle = (item_width * ($(this).attr('data-item') - .5)) + (grid_items_gap * ($(this).attr('data-item') - 1)) - 10
+                let last_item = $(grid_items).find('.last')
+                let item_width = last_item.outerWidth(true)
+                let triangle = (item_width * ($(this).attr('data-item') - .5)) + (grid_items_gap * ($(this).attr('data-item') - 1)) - 10
                 $("<div class='content'>" +
                     "<span class='paragraph'>" +
                     $(this).attr('data-content') +
@@ -139,7 +139,7 @@
             });
         });
 
-        var pie_chart_options = {
+        let pie_chart_options = {
             color:["#269ffb","#26e7a5","#FEB019","#FF4560"],
             series: [44, 55, 13, 43],
             chart: {
@@ -175,10 +175,10 @@
                 },
             }
         };
-        var pie_chart = new ApexCharts(document.querySelector("#pie-chart"), pie_chart_options);
+        let pie_chart = new ApexCharts(document.querySelector("#pie-chart"), pie_chart_options);
         pie_chart.render();
 
-        var bar_chart_options = {
+        let bar_chart_options = {
             series: [{
                 name: '',
                 color: '#008ffb',
@@ -251,7 +251,7 @@
                 },
             },
         };
-        var bar_chart = new ApexCharts(document.querySelector("#bar-chart"), bar_chart_options);
+        let bar_chart = new ApexCharts(document.querySelector("#bar-chart"), bar_chart_options);
         bar_chart.render();
 
     </script>
