@@ -15,6 +15,7 @@ use App\Modules\Messenger\Conversation\Entities\Conversation;
 use App\Modules\Messenger\Conversation\Entities\Pivot\ConversationUserPivot;
 use App\Modules\Messenger\Message\Entities\Message;
 use Creativeorange\Gravatar\Facades\Gravatar;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -175,6 +176,11 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     }
 
     /*Relations*/
+    public function employee(): HasOne
+    {
+        return $this->hasOne(Employee::class);
+    }
+
     public function products()
     {
         return $this->hasMany(Product::class, 'creator_id');
@@ -220,11 +226,6 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $this->hasMany(Mentor::class, 'user_id');
     }
 
-    public function employee(): HasOne
-    {
-        return $this->hasOne(Employee::class);
-    }
-
     public function posts(): HasMany
     {
         return $this->hasMany(Post::class, 'author_id');
@@ -234,7 +235,6 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     {
         return $this->hasMany(Address::class);
     }
-
 
     public function bankAccounts()
     {
