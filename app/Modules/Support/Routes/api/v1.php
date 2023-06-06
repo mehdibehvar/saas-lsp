@@ -20,5 +20,6 @@ Route::prefix('support/topic/{topic:id}/reply')->group(function () {
 });
 
 Route::prefix('support/community')->group(function () {
+    Route::get('', [CommunityController::class, 'list']);
     Route::get('stats', [CommunityController::class, 'stats']);
 });

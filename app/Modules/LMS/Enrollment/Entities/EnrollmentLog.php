@@ -8,6 +8,7 @@ use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property-read int id
@@ -137,5 +138,11 @@ class EnrollmentLog extends Model
         ]);
 
         $enrollment->updateProgressPercent()->save();
+    }
+
+
+    public function productItem(): BelongsTo
+    {
+        return $this->belongsTo(ProductItem::class, 'product_item_id');
     }
 }

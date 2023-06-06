@@ -20,6 +20,7 @@ class EnrollmentLogController extends Controller
     {
         $enrollmentLogFilter = new EnrollmentLogFilter();
         $enrollmentLogs = $enrollmentLogFilter
+            ->with(['productItem'])
             ->user($request->user()->id)
             ->enrollment($enrollment->id)
             ->productItem($request->get('product_item_id'))
