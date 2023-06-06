@@ -13,6 +13,7 @@ use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Validators\API\MobileVerificationCodeValidator;
 use App\Core\User\Validators\API\UpdateMobileNumberValidator;
 use App\Core\User\Validators\API\UpdateUserValidator;
+use App\Core\User\Validators\API\UploadProfileImageValidator;
 use App\Core\User\Validators\API\UploadResumeValidator;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -80,8 +81,11 @@ class UserController extends Controller
 
     public function me(Request $request)
     {
-        $user = $request->user()->toArray();
-        $user['avatar'] = Gravatar::get($user['email']);
+        $user = $request->user();
+        $avatar = $user->avatar;
+        $user = $user->toArray();
+        $user['avatar'] = $avatar;
+
         unset($user['password']);
 
         return JsonResponse::success('', $user);
@@ -136,6 +140,30 @@ class UserController extends Controller
             }
 
             $request->user()->addResumeBanner($attachment)->save();
+
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success('ذخیره شد');
+    }
+
+    public function uploadProfileImage(Request $request)
+    {
+        $uploadProfileImageValidator = UploadProfileImageValidator::validateOrFail($request->all());
+        try {
+
+            if ($uploadProfileImageValidator->get('attachment_id')) {
+                $attachment = Attachment::find($uploadProfileImageValidator->get('attachment_id'));
+                $fileData = json_decode($uploadProfileImageValidator->get('file'), true);
+                $attachment = Attachment::createOrUpdate($fileData, $uploadProfileImageValidator->get('title'), $attachment);
+            } else {
+                $fileData = json_decode($uploadProfileImageValidator->get('file'), true);
+                $attachment = Attachment::createOrUpdate($fileData, $uploadProfileImageValidator->get('title'));
+                $request->user()->attachments()->save($attachment);
+            }
+
+            $request->user()->addProfileImage($attachment)->save();
 
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());

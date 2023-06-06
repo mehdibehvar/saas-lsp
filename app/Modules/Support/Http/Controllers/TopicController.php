@@ -77,7 +77,15 @@ class TopicController
 
     public function createOrUpdate(Request $request, Topic $topic)
     {
-        $topicValidator = TopicValidator::validateOrFail($request->all());
+        if (!$request->is('api/*')) {
+            $topicValidator = TopicValidator::validateOrFail($request->all());
+        } else {
+            $topicValidator = TopicValidator::fromRequest($request->all());
+            if ($topicValidator->hasErrors() or $topicValidator->hasCustomError()) {
+                return JsonResponse::unprocessableEntity($topicValidator->errorsForApi()[0]);
+            }
+        }
+
         $user = UserService::user();
         $data = $topicValidator->only([
             'entity_type', 'entity_id', 'title',
@@ -99,10 +107,10 @@ class TopicController
         $topic->status = TopicStatus::OPENED;
         $topic->is_anonymous = (bool)($data['is_anonymous'] ?? null);
         $topic->section = $data['section'] ?? TopicSection::TICKETING;
-        $topic->community_id = is_numeric($data['community']) ? $data['community'] : null;
+        $topic->community_id = (isset($data['community']) and is_numeric($data['community'])) ? $data['community'] : null;
         $topic->save();
 
-        if ($data['department']) {
+        if (isset($data['department'])) {
             OrganizationResource::query()
                 ->updateOrCreate([
                     'organization_id' => $data['department'],

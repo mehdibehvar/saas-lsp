@@ -9,7 +9,7 @@ class UnitAssignmentConditionValidator extends EntityValidator
     public function rules(): array
     {
         return  [
-            'event' => 'required|exists:events,id',
+            'event' => 'required|exists:core_events,id',
             'user_id_column' => 'nullable|string|max:128',
             'count' => 'nullable|numeric',
             'condition' => 'nullable|array',

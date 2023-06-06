@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Modules\Support\Http\Controllers\API;
+
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Http\Controllers\Controller;
+use App\Modules\Support\Entities\Community;
+use App\Modules\Support\Entities\Topic;
+use App\Modules\Support\Http\Filters\CommunitiesFilter;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class CommunityController extends Controller
+{
+    public function list(Request $request)
+    {
+        $selectCommunities = Community::getForSelect(false);
+        $communities = (new CommunitiesFilter)
+            ->search($request->get('s'))
+            ->orderBy('created_at', 'DESC')
+            ->get()->toArray();
+
+        return JsonResponse::success('', $communities);
+    }
+
+    public function stats(Request $request)
+    {
+        $activeStudents = DB::table('support_topics')
+            ->join('support_communities', 'support_topics.community_id', '=', 'support_communities.id')
+            ->join('support_replies', 'support_topics.id', '=', 'support_replies.topic_id')
+            ->groupBy('support_replies.replier_id')
+            ->count('*');
+
+        $topicsCount = Topic::count();
+        $communityCount = Community::count();
+
+        return JsonResponse::success('', [
+            'active_students' => $activeStudents,
+            'topics_count' => $topicsCount,
+            'community_count' => $communityCount,
+        ]);
+    }
+}

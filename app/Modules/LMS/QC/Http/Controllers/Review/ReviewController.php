@@ -65,5 +65,4 @@ class ReviewController extends Controller
 
         return JsonResponse::success('تغیرات ثبت شد');
     }
-
 }
