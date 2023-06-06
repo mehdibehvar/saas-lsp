@@ -1185,6 +1185,9 @@
                 box-shadow: 0 0 0 70px var(--primary-85);
             }
         }
+        &.active{
+            position: relative;
+        }
         &.content{
             grid-column-start: 1;
             grid-column-end: -1;
@@ -1193,6 +1196,17 @@
             padding: 34px;
             align-items: start;
             text-align: right;
+            overflow: inherit;
+            position: relative;
+            .triangle{
+                position: absolute;
+                top: -6px;
+                width: 20px;
+                height: 20px;
+                border-radius: 4px;
+                transform: rotate(45deg);
+                background: var(--secondary-85);
+            }
         }
     }
 }

@@ -34,20 +34,20 @@
                         <div class="card">
                             <div class="header bg-secondary-85 text-white">
                                 <div class="row w-100">
-                                    <div class="col-lg-5 d-flex align-items-center">
+                                    <div class="col-xl-5 col-6 d-flex align-items-center">
                                         <div class="input-group border-0 sm">
                                             <input type="text" placeholder="جستجو...">
                                             <button class="si-search-r"></button>
                                         </div>
                                     </div>
-                                    <div class="col-lg-3 d-flex align-items-center">
+                                    <div class="col-xl-7 col-6 d-flex align-items-center me-auto ltr">
                                         <label>
-                                            <input type="checkbox" class="switch border-0">
                                             <i class="si-star"></i>
-                                        </label>
-                                        <label>
                                             <input type="checkbox" class="switch border-0">
+                                        </label>
+                                        <label class="ms-xl-4 ms-3 ps-xl-2">
                                             <i class="si-comment-2"></i>
+                                            <input type="checkbox" class="switch border-0">
                                         </label>
                                     </div>
                                 </div>

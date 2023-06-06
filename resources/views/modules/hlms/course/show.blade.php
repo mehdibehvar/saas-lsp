@@ -101,15 +101,13 @@
                 $(grid_items_class).find(".content").remove()
                 var width = grid_items.offsetWidth;
                 var number = Math.floor((width+grid_items_gap)/(grid_item_min_width+grid_items_gap));
-                //console.log(number);
-                grid_items_class.attr('data-size',number);
-
+                grid_items_class.attr('data-row-items',number);
                 var counter = 1 ;
                 var row = 1;
                 $(grid_items.children).each(function () {
                     $(this).removeAttr('class');
-                    $(this).addClass(''+counter+'');
                     $(this).attr('data-row', row);
+                    $(this).attr('data-item', counter);
                     if(counter === number ){
                         counter = 1;
                         row = row+1;
@@ -126,7 +124,8 @@
                 var row_items = $(grid_items_class).find("[data-row='"+$(this).attr('data-row')+"']")
                 row_items.last().addClass('last')
                 var last_item = $(grid_items).find('.last')
-                //console.log(row_items)
+                var item_width = last_item.outerWidth(true)
+                var triangle = (item_width * ($(this).attr('data-item') - .5)) + (grid_items_gap * ($(this).attr('data-item') - 1)) - 10
                 $("<div class='content'>" +
                     "<span class='paragraph'>" +
                     $(this).attr('data-content') +
@@ -135,6 +134,7 @@
                     "<span class='subtitle'><i class='si-star'></i>"+$(this).attr('data-star')+"</span>" +
                     "<span class='subtitle'><i class='si-comment-2'></i>"+$(this).attr('data-comment')+"</span>" +
                     "</span>" +
+                    "<span class='triangle' style='right:"+triangle+"px'></span>" +
                     "</div>").insertAfter($(last_item));
             });
         });
