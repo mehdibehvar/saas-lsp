@@ -57,7 +57,7 @@
 
                     <div class="row my-3 align-items-center">
                         <div class="col-sm-4">
-                            <label>مدت زمان پیشهادی برای یادگیری</label>
+                            <label>مدت زمان پیشنهادی برای یادگیری</label>
                         </div>
                         <div class="col-sm-4">
                             <select name="estimated_time">

@@ -323,24 +323,6 @@ class Enrollment extends Model
         return $this->must_paid - $this->current_paid;
     }
 
-//    public function getProgressPercentAttribute(): int
-//    {
-//        /*if ($this->published_items_count) {
-//            if ($this->product->isCompleted()) {
-//                $percent = ceil(($this->completed_count / $this->published_items_count) * 100);
-//            } else {
-//                $percent = ceil(($this->completed_count / $this->product->items()->count()) * 100);
-//            }
-//
-//            if ($percent > 100)
-//                return 100;
-//        }
-//
-//        return $percent ?? 0;*/
-//
-//        return $this->attributes['progress_percent'];
-//    }
-
     public function getPublishedItemsCountAttribute(): int
     {
         return $this->product->items()->where('type', ProductItemType::Video)->whereNotNull('published_at')->count();

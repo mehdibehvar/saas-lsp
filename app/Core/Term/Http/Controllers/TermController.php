@@ -30,9 +30,9 @@ class TermController extends Controller
             ->latest()
             ->paginate();
 
-        if ($request->ajax()){
-            return JsonResponse::json('',200,[
-                'terms'=> $paginateTerms,
+        if ($request->ajax()) {
+            return JsonResponse::json('', 200, [
+                'terms' => $paginateTerms,
             ]);
         }
 
@@ -62,7 +62,7 @@ class TermController extends Controller
 
     public function edit(Term $term)
     {
-        $terms = Term::where('type', $term->type)->where('module', $term->module)->select(['id', 'name_en', 'name_fa', 'type'])->latest()->get();
+        $terms = Term::where('type', $term->type)->where('module', $term->module)->where('id', '!=', $term->id)->select(['id', 'name_en', 'name_fa', 'type'])->latest()->get();
         $modules = TermModule::cases();
         return WebResponse::view('modules.core.term.edit', compact('term', 'terms', 'modules'));
     }
