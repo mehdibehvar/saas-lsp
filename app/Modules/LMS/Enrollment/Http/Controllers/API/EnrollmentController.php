@@ -41,7 +41,7 @@ class EnrollmentController extends Controller
 
     public function getEnrollments(Request $request)
     {
-        $enrollments = Enrollment::with('product')
+        $enrollments = Enrollment::with(['product.items'])
             ->where('user_id', $request->user()->id)
             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
 

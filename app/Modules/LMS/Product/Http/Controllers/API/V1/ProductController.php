@@ -492,6 +492,13 @@ class ProductController extends Controller
         }
     }
 
+    public function stats(Request $request)
+    {
+        return JsonResponse::success('', [
+            'on_sale_products_count' => Product::where('is_on_sale', 1)->count(),
+        ]);
+    }
+
     private function updateProduct(Request $request, UpdateProductDTO $productInfo)
     {
         $product = Product::find($request->get('product_id'));
