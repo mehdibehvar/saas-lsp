@@ -638,4 +638,23 @@ input[type='radio'].color-check{
             color: var(--icon-hover-color) !important;
         }
     }
+    &.input-lg{
+        input{
+            width: calc(var(--size) * 1.85);
+        }
+    }
+    &.disable-hover{
+        --icon-color: var(--secondary-15) !important;
+        input{
+            &:hover,&:hover ~ input {
+                cursor: inherit;
+                color: var(--icon-color) !important;
+            }
+            &:checked, &:checked ~ input {
+                --icon-checked-color: var(--warning);
+                --icon-color: var(--icon-checked-color);
+                --icon-hover-color: var(--icon-checked-color);
+            }
+        }
+    }
 }
