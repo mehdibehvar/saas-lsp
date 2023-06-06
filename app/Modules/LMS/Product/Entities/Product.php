@@ -4,8 +4,10 @@ namespace App\Modules\LMS\Product\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
+use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -163,7 +165,7 @@ class Product extends Model
     {
         $teachers = $this->getTeachersAttribute();
 
-        return User::find(($teachers[array_key_first($teachers)]['id'] ?? null));
+        return User::with(['employee.position'])->find(($teachers[array_key_first($teachers)]['id'] ?? null));
     }
 
     public function allFacultyMembersExceptsMainTeacher(): array
@@ -180,14 +182,14 @@ class Product extends Model
             if (is_null($teacher) or empty($teacher)) {
                 continue;
             }
-            $faculty[] = User::find($teacher['id']);
+            $faculty[] = User::with(['employee.position'])->find($teacher['id']);
         }
 
         foreach ($mentors as $mentor) {
             if (is_null($mentor) or empty($mentor)) {
                 continue;
             }
-            $faculty[] = User::find($mentor['id']);
+            $faculty[] = User::with(['employee.position'])->find($mentor['id']);
         }
 
         return $faculty;
