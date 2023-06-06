@@ -224,6 +224,9 @@
                     }
                 }
             },
+            dataLabels: {
+                enabled: false,
+            },
             legend: {
                 show: true,
                 position: 'bottom',

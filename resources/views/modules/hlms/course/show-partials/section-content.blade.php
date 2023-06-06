@@ -53,23 +53,25 @@
                                 </div>
                             </div>
                             <div class="content">
-                                <div class="card-grid-info">
-                                    @for($i=0;$i<=30;$i++)
-                                        <div data-content="{{ FAKER('comment') }}" data-star="{{ PERSIAN_NUMBER(rand(1,30)) }}" data-comment="{{ PERSIAN_NUMBER(rand(1,30)) }}">
-                                            <img src="{{ asset('img/demo/avatar').'/'.rand(1,22).'.png' }}" alt="{{ FAKER('full_name') }}" class="avatar">
-                                            <div class="info">
+                                <div class="card-grid-info-container">
+                                    <div class="card-grid-info">
+                                        @for($i=0;$i<=30;$i++)
+                                            <div data-content="{{ FAKER('comment') }}" data-star="{{ PERSIAN_NUMBER(rand(1,30)) }}" data-comment="{{ PERSIAN_NUMBER(rand(1,30)) }}">
+                                                <img src="{{ asset('img/demo/avatar').'/'.rand(1,22).'.png' }}" alt="{{ FAKER('full_name') }}" class="avatar">
+                                                <div class="info">
                                                 <span class="subtitle">
                                                     <i class="si-star"></i>
                                                     {{ PERSIAN_NUMBER(rand(1,30)) }}
                                                 </span>
-                                                <span class="subtitle">
+                                                    <span class="subtitle">
                                                     <i class="si-comment-2"></i>
                                                     {{ PERSIAN_NUMBER(rand(1,30)) }}
                                                 </span>
+                                                </div>
+                                                <span class="title">{{ FAKER('full_name') }}</span>
                                             </div>
-                                            <span class="title">{{ FAKER('full_name') }}</span>
-                                        </div>
-                                    @endfor
+                                        @endfor
+                                    </div>
                                 </div>
                             </div>
                         </div>

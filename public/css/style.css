@@ -15033,6 +15033,18 @@ a.badge-message:hover {
   border-color: var(--success);
 }
 
+.card-grid-info-container {
+  height: 602px;
+  overflow-y: scroll;
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+.card-grid-info-container::-webkit-scrollbar {
+  display: none;
+}
+
 .card-grid-info {
   display: grid;
   --item-w: 160px;

@@ -1124,7 +1124,17 @@
         }
     }
 }
-
+.card-grid-info-container{
+    height: 602px;
+    overflow-y: scroll;
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
 .card-grid-info{
     display: grid;
     --item-w: 160px;
