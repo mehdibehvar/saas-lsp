@@ -15,9 +15,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Core\General\Services\Like\Casts\LikesLogCast;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Modules\Support\Database\Factories\TopicFactory;
-use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
 
 /**
@@ -61,7 +59,6 @@ use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
 class Topic extends Model implements HasAttachmentContract
 {
     use SoftDeletes, HasAttachment, HasFactory;
-    use EntityHasMetadataTrait;
 
     protected $table = 'support_topics';
 
@@ -78,11 +75,6 @@ class Topic extends Model implements HasAttachmentContract
     protected $dates = [
         'closed_at', 'resolved_at', 'first_replied_at', 'last_replied_at',
     ];
-
-    public function metadata(): EntityMetadata
-    {
-        return new EntityMetadata('Topic', 'مبحث');
-	}
 
     protected static function newFactory()
     {
