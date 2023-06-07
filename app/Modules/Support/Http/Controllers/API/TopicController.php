@@ -11,9 +11,6 @@ use Illuminate\Http\Request;
 
 class TopicController extends Controller
 {
-    private array $mapEntityType = [
-        'product_item' => ProductItem::class,
-    ];
 
     public function list(Request $request)
     {
@@ -22,7 +19,7 @@ class TopicController extends Controller
             ->search($request->get('s'))
             ->entityItem(
                 $request->get('entity_id'),
-                ($this->mapEntityType[$request->get('entity_type')] ?? null),
+                (config('support.model_map.' . $request->get('entity_type'))['model'] ?? null),
             )
             ->creator(User::find($request->get('user_id')))
             ->status($request->get('status'))
