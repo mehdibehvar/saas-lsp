@@ -85,6 +85,6 @@ class ReviewController extends Controller
             $review = $review->where('type', ReviewType::ProductReview->value)->where('product_id', $id)->get();
         }
 
-        return JsonResponse::success('',[$review->toArray()]);
+        return JsonResponse::success('', $review->toArray());
     }
 }
