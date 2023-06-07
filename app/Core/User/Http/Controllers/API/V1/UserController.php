@@ -82,13 +82,13 @@ class UserController extends Controller
     public function me(Request $request)
     {
         $user = $request->user();
-        $avatar = $user->avatar;
-        $user = $user->toArray();
-        $user['avatar'] = $avatar;
+        if (is_null($user->avatar_url) and !is_numeric($user->email)) {
+            $user->avatar_url = Gravatar::get($user->email);
+        }
 
         unset($user['password']);
 
-        return JsonResponse::success('', $user);
+        return JsonResponse::success('', $user->toArray());
     }
 
     public function update(Request $request)

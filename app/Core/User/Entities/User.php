@@ -364,10 +364,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public function addProfileImage(Attachment $attachment): self
     {
-        $meta = $this->getMetaAsArray();
-        $meta['avatar'] = Storage::url($attachment->url);
-
-        $this->meta = json_encode($meta);
+        $this->attributes['avatar_url'] =  Storage::url($attachment->url);
 
         return $this;
     }
