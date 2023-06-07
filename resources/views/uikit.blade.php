@@ -965,7 +965,7 @@ $(<span style="background-color: #fff0f0">&quot;.select2_template_color&quot;</s
                         </div>
                         <div class="row padding">
                             <div class="col-9">
-                                <label class="fw-600">قالب اختصاصی برای آیکن‌ها</label>
+                                <label class="fw-600">قالب اختصاصی برای آیکون‌ها</label>
                             </div>
                             <div class="col-lg-3">
                                 <select name="" class="select2_template_icon"></select>
