@@ -7,7 +7,7 @@ use App\Core\Quiz\Entities\Quiz;
 use App\Core\User\Facades\UserService;
 use Illuminate\View\Component;
 
-class QuizQuestions extends Component
+class UserParticipateQuizForm extends Component
 {
     public function __construct(protected Quiz $quiz)
     {
@@ -16,18 +16,15 @@ class QuizQuestions extends Component
     public function render()
     {
         $quiz = $this->quiz;
+        $isUserParticipated = $quiz->isUserParticipated(UserService::userId());
         $questions = $quiz->questions()
-            ->with([
-                'attachments',
-                'answers' => function($query) {
-                    $query->where('user_id', '=', UserService::userId());
-                }
-            ])
-            ->orderByDesc('created_at')->get();
+            ->with(['attachments', 'answers', 'answers.user'])
+            ->orderBy('created_at')
+            ->get();
 
         return WebResponse::view(
-            'modules.core.quiz.components.questions',
-            compact('questions', 'quiz')
+            'modules.core.quiz.components.user-participate-form',
+            compact('questions', 'quiz', 'isUserParticipated')
         );
     }
 }

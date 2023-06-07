@@ -23,6 +23,7 @@ class QuestionFactory extends Factory
             'answer_description' => $faker_fa->realText(rand(50, 200)),
             'max_point' => rand(1, 10),
             'is_survey' => rand(0, 1),
+            'do_shared' => rand(0, 1),
             'type' => $this->faker->randomElement(QuestionType::cases())->value,
             'difficulty_level' => $this->faker->randomElement(DifficultyLevel::cases())->value,
             'payload' => [
