@@ -21,6 +21,7 @@ class QuestionValidator extends EntityValidator
             'answer_description' => 'nullable|string',
             'difficulty_level' => 'nullable|in:' . implode(',', array_column(DifficultyLevel::cases(), 'value')),
             'is_survey' => 'nullable|in:on',
+            'do_shared' => 'nullable|in:on',
         ];
     }
 

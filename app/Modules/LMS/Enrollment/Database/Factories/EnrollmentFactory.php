@@ -18,9 +18,9 @@ class EnrollmentFactory extends Factory
     {
         return [
             'hash' => EnrollmentHashGenerator::generate(),
-            'type' => $this->faker->randomElement(EnrollmentType::cases()),
+            'type' => EnrollmentType::Product->value,
             'user_id' => rand(1, 4),
-            'entity_type' => $this->faker->randomElement([Product::class, ProductItem::class]),
+            'entity_type' => Product::class,
             'entity_id' => rand(1, 2),
             'pay_amount' => rand(1000000, 3000000),
             'is_active' => 1,

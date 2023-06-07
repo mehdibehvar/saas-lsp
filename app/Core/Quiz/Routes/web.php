@@ -3,7 +3,7 @@
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Http\Controllers\AnswerController;
-use App\Core\Quiz\Http\Controllers\AnswersheetController;
+use App\Core\Quiz\Http\Controllers\UserParticipateQuizController;
 use App\Core\Quiz\Http\Controllers\QuestionController;
 use App\Core\Quiz\Http\Controllers\QuizController;
 use Illuminate\Support\Facades\Route;
@@ -44,14 +44,7 @@ Route::prefix('core/quiz/question')
             ->name('delete');
     });
 
-Route::prefix('core/quiz/answersheet')
-    ->name('core.quiz.answersheet.')
-    ->group(function () {
-        Route::post('{quiz}/store', [AnswersheetController::class, 'store'])
-            // TODO: Add Policy for store answersheet
-            ->name('store');
-    });
-
+// Manage user answer in panel
 Route::prefix('core/quiz/answer')
     ->name('core.quiz.answer.')
     ->group(function () {
@@ -62,4 +55,13 @@ Route::prefix('core/quiz/answer')
         Route::post('{answer}/delete', [AnswerController::class, 'delete'])
             // TODO: Add Policy for delete answer
             ->name('delete');
+    });
+
+// When user participate in the quiz
+Route::prefix('core/quiz/participate')
+    ->name('core.quiz.participate.')
+    ->group(function () {
+        Route::post('{quiz}/store', [UserParticipateQuizController::class, 'store'])
+            ->can('participate', 'quiz')
+            ->name('store');
     });

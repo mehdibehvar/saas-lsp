@@ -22,6 +22,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $answer_description
  * @property integer $max_point
  * @property boolean $is_survey
+ * @property boolean $do_shared
  *
  * @property array $payload
  * @property QuestionType $type
@@ -46,11 +47,53 @@ class Question extends Model
         'difficulty_level' => DifficultyLevel::class,
         'payload' => 'array',
         'is_survey' => 'boolean',
+        'do_shared' => 'boolean',
     ];
 
     protected static function newFactory()
     {
         return QuestionFactory::new();
+    }
+
+    public function getMultiChoiceDataChart()
+    {
+        $options = $this->payload['options'] ?? null;
+        if (!$options) {
+            return [];
+        }
+        $stats = [];
+        $optionsText = array_column($options, 'text');
+        foreach ($optionsText as $option) {
+            $stats[$option] = 0;
+        }
+        foreach ($this->answers->pluck('answer')->toArray() as $answers) {
+            $answers = (array)$answers;
+            foreach ($answers as $answer) {
+                isset($stats[$answer]) && ++$stats[$answer];
+            }
+        }
+        $totalAnswers = $this->answers->count();
+        foreach ($stats as $answer => $count) {
+            $stats[$answer] = ($count * 100) / $totalAnswers;
+        }
+
+        return $stats;
+    }
+
+    public function getLikertDataChart()
+    {
+        $stats = [];
+        $maxRang = $this->payload['max_range'] ?? 10;
+        $i = 0;
+        while ($i <= (int)$maxRang) {
+            $stats[$i] = 0;
+            ++$i;
+        }
+        foreach ($this->answers->pluck('answer')->toArray() as $answer) {
+            isset($stats[$answer]) && ++$stats[$answer];
+        }
+
+        return $stats;
     }
 
     public function correctOptions(): array

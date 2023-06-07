@@ -10,6 +10,9 @@ class TranslatorController
 {
     public function translate(Request $request)
     {
+        $request->validate([
+            'content' => 'required|string'
+        ]);
         $text = $request->get('content');
         $result = Translator::translate($text);
 

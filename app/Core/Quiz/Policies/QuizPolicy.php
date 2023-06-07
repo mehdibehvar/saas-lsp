@@ -19,4 +19,13 @@ class QuizPolicy
     {
         return AccessResponse::allow();
     }
+
+    public function participate(User $user, Quiz $quiz): AccessResponse
+    {
+        if ($quiz->entity_type == 'Section' && $quiz->isUserParticipated($user->getKey())) {
+            return AccessResponse::deny('شما قبلا پاسخ خود را ارسال کرده اید.');
+        }
+
+        return AccessResponse::allow();
+    }
 }

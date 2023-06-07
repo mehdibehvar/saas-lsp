@@ -156,10 +156,10 @@ class ProductItem extends Model
 
     public function togglePublish(): void
     {
-//        && empty($this->mainVideo()
-        if (!$this->isPublished() && $this->type == ProductItemType::Video) {
+        if (!$this->isPublished() && empty($this->mainVideo()) && $this->type == ProductItemType::Video) {
             throw ProductItemApplicationException::couldNotPublishProductItem();
         }
+
         if ($this->isPublished()) {
             $this->published_at = null;
             if ($this->type == ProductItemType::Chapter) {

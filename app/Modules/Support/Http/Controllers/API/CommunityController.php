@@ -17,9 +17,27 @@ class CommunityController extends Controller
         $communities = (new CommunitiesFilter)
             ->search($request->get('s'))
             ->orderBy('created_at', 'DESC')
-            ->get()->toArray();
+            ->get()
+            ->toArray();
 
         return JsonResponse::success('', $communities);
+    }
+
+    public function find(Request $request, Community $community)
+    {
+        if (is_null($community->parent_id)) {
+            $community = Community::query()
+                ->withCount('topics')
+                ->with(['children', 'topics'])
+                ->find($community->id);
+        } else {
+            $community = Community::query()
+                ->withCount('topics')
+                ->with(['topics'])
+                ->find($community->id);
+        }
+
+        return JsonResponse::success('', ($community?->toArray() ?? []));
     }
 
     public function stats(Request $request)
