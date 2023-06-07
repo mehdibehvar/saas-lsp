@@ -14,7 +14,6 @@ class CommunityController extends Controller
 {
     public function list(Request $request)
     {
-        $selectCommunities = Community::getForSelect(false);
         $communities = (new CommunitiesFilter)
             ->search($request->get('s'))
             ->orderBy('created_at', 'DESC')

@@ -794,6 +794,10 @@ const toFaNumber = function (number) {
     return str;
 }
 
+const dd = function (data) {
+    console.log(data);
+}
+
 const Utils = {
     handleAjaxForm: function (formTag) {
         const ajaxForm = new AjaxForm(formTag);
