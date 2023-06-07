@@ -40,11 +40,7 @@ class ReviewController extends Controller
             ->cloneQuery()
             ->find($id);
 
-        if (is_null($review)) {
-            return JsonResponse::notFound('');
-        }
-
-        return JsonResponse::success('', $review->toArray());
+        return JsonResponse::success('', ($review?->toArray() ?? []));
     }
 
     public function create(Request $request)
