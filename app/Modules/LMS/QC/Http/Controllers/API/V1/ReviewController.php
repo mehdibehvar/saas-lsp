@@ -38,7 +38,7 @@ class ReviewController extends Controller
         $review = $reviewFilter
             ->with($apiDTO->getWith())
             ->cloneQuery()
-            ->find('id', $id);
+            ->find($id);
 
         if (is_null($review)) {
             return JsonResponse::notFound('');
