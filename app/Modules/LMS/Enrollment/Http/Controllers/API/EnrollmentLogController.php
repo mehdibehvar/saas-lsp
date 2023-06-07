@@ -75,7 +75,9 @@ class EnrollmentLogController extends Controller
         $notExistedProductItemLogs = array_diff($productItems, $enrollmentLogs->keys()->toArray());
 
         foreach ($notExistedProductItemLogs as $log) {
-            $enrollmentLogs[$log] = [];
+            $enrollmentLogs[$log] = [
+                'product_item' => ProductItem::find($log),
+            ];
         }
 
         return $enrollmentLogs->sortKeys()->toArray();
