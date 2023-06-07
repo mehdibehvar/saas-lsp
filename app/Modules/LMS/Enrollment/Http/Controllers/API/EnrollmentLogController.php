@@ -34,8 +34,8 @@ class EnrollmentLogController extends Controller
         $data = [
             'logs' => $logs,
             'progress_percent' => $enrollment->progress_percent,
-            'continue_course' => is_null($latestEnrollmentLog->last_played_at)
-                ? $latestEnrollmentLog->product_item_id
+            'continue_course' => is_null($latestEnrollmentLog?->last_played_at)
+                ? $latestEnrollmentLog?->product_item_id ?? 0
                 : $this->getTheNextKeyValue($logs),
         ];
         return JsonResponse::success('', $data);
