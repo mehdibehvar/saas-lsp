@@ -1,27 +1,68 @@
 @extends('layouts.base')
-@section('title', 'مشاهده دوره')
+@section('title', 'مشاهده دوره '.$course['name_fa'])
 @section('content')
-    <div class="dash-content p-stable">
-        @relativeInclude('show-partials.accordion')
-        <section class="transparent" id="lesson_sections">
-            <section class="transparent">
-                <div class="header p-0 bg-transparent">
-                    <span class="t-title lg">{{ $lesson->name_fa }}</span>
-                    @php($mark = $lesson->bookmarks()->where('user_id', '=', auth()->id())->first())
-                    @if($mark)
-                        <button type="button" data-jsc="modal#action-modal"
-                                data-modal='{"action":"{{ route('core.bookmark.unmark', ['bookmark' => $mark->id]) }}","header":"حذف بوکمارک","message":"آیا می خواهید این درس را از لیست بوکمارک حذف کنید؟","btn":"حذف"}'
-                                class="btn-circle me-auto si-bookmark-plus"></button>
-                    @else
-                        <button type="button" data-jsc="modal#bookmark"
-                                class="btn-circle me-auto si-bookmark-plus-r"></button>
-                    @endif
+
+    <div class="dash-content flex-column p-stable">
+        <section class="transparent">
+            <section class="min-h-fit no-header">
+                <div class="header p-0 card-info">
+                    <a href="" class="item active">
+                        <i class="icon si-play-circle"></i>
+                        <span class="title">مشاهده</span>
+                    </a>
+                    <a href="#" class="item">
+                        <i class="icon si-text-block-r text-secondary-50"></i>
+                        <span class="title">واژگان</span>
+                    </a>
+                    <a href="#" class="item">
+                        <i class="icon si-bookmark-r text-secondary-50"></i>
+                        <span class="title">بوکمارک‌ها</span>
+                    </a>
+                    <a href="#" class="item">
+                        <i class="icon si-book-r text-secondary-50"></i>
+                        <span class="title">مقالات</span>
+                    </a>
+                    <a href="#" class="item">
+                        <i class="icon si-star-r text-secondary-50"></i>
+                        <span class="title">امتیازات</span>
+                    </a>
+                    <a href="#" class="item">
+                        <i class="icon si-comment-text-r text-secondary-50"></i>
+                        <span class="title">نظرات</span>
+                    </a>
                 </div>
             </section>
-            @foreach($sections as $section)
-                @relativeInclude('show-partials.section-content')
-            @endforeach
+            <section class="parent flex-row">
+                <section class="parent" id="lesson_sections">
 
+                    <section class="gap-0" style="margin-bottom: calc((var(--base-gutter) + var(--base-radius)) * -1);z-index: 1000;">
+                        <div class="header py-2 padding-left pe-0 card-info position-relative bg-white">
+                            <div class="item py-3">
+                                <div class="title padding-x">
+                                    <h3 class="t-title lg text-primary">{{ $lesson['name_fa'] }}</h3>
+                                </div>
+                            </div>
+                            <div class="item me-auto">
+                                <span class="title">۳ از ۵</span>
+                            </div>
+                            @php($mark = $lesson->bookmarks()->where('user_id', '=', auth()->id())->first())
+                            @if($mark)
+                                <button type="button" data-jsc="modal#action-modal"
+                                        data-modal='{"action":"{{ route('core.bookmark.unmark', ['bookmark' => $mark->id]) }}","header":"حذف بوکمارک","message":"آیا می خواهید این درس را از لیست بوکمارک حذف کنید؟","btn":"حذف"}'
+                                        class="btn-circle si-bookmark-plus"></button>
+                            @else
+                                <button type="button" data-jsc="modal#bookmark"
+                                        class="btn-circle si-bookmark-plus-r"></button>
+                            @endif
+                        </div>
+                    </section>
+                    @foreach($sections as $section)
+                        @relativeInclude('show-partials.section-content')
+                    @endforeach
+
+                </section>
+                @relativeInclude('show-partials.accordion')
+            </section>
         </section>
     </div>
 @endsection

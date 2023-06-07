@@ -1125,7 +1125,7 @@
     }
 }
 .card-grid-info-container{
-    height: 602px;
+    max-height: 602px;
     overflow-y: scroll;
     -ms-overflow-style: none;
     /* IE and Edge */
