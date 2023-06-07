@@ -33,7 +33,7 @@ return new class extends Migration {
             $table->foreign('cart_id')->on('salesflow_carts')->references('id')->cascadeOnDelete();
 
             $table->unsignedTinyInteger('access_percent')->nullable();
-            $table->unsignedTinyInteger('progress_percent')->nullable();
+            $table->unsignedTinyInteger('progress_percent')->default(0)->nullable();
             $table->json('payload')->nullable();
             $table->boolean('is_active');
             $table->dateTime('expiration_date')->nullable();
