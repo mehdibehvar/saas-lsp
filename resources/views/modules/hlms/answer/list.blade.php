@@ -153,5 +153,24 @@
             });
         });
 
+        function addAnswerToData(data) {
+            let _this = data.tag,
+                dataTag = JSON.parse(_this.attr('data-ajax')),
+                content = $('textarea[name^=answer]').val();
+
+            dataTag.content = content;
+            _this.attr('data-ajax', JSON.stringify(dataTag));
+        }
+
+        // for translate user answer after success use in /partials/_answer-form data-fn="showResult"
+        function showResult(data) {
+            let _this = data.tag,
+                responseData = data.response;
+
+            _this.parent().find('.result-box').removeClass('d-none')
+            _this.parent().find('textarea.result').html(responseData.html)
+            _this.parent().find('textarea.result').trigger('change')
+        }
+
     </script>
 @endsection

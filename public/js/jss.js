@@ -873,6 +873,12 @@ const Utils = {
         ajaxForm.submit();
     },
     handleAjaxRequest: function (tag) {
+        let closure = tag.data('before-send');
+
+        if (closure && window[closure]) {
+            window[closure]({tag:tag})
+        }
+
         const data = JSON.parse(tag.attr('data-ajax')),
             route = data.route,
             method = tag.data('method') ?? 'post',

@@ -44,7 +44,13 @@
         </div>
     </div>
 
-    <div class="{{ isset($isModal) ? 'footer' : 'mt-4' }}">
+    <div class="row {{ isset($isModal) ? 'footer' : 'mt-4' }}">
+        <div class="col-12 mb-3">
+            <label>
+                <input class="switch" type="checkbox" name="do_shared" {{ isset($question) && $question->do_shared ? 'checked' : '' }}>
+                <span>پاسخ سوال به اشتراک گذاشته بشود؟</span>
+            </label>
+        </div>
         <div class="col-12 mb-3">
             <label>
                 <input class="switch" type="checkbox" name="is_survey" {{ isset($question) && $question->is_survey ? 'checked' : '' }}>

@@ -34,7 +34,7 @@ class QuestionController
         $data = $validator->only([
             'max_point', 'group', 'answer_description',
             'type', 'question', 'payload', 'is_survey',
-            'media', 'difficulty_level',
+            'media', 'difficulty_level', 'do_shared',
         ]);
 
         $question->quiz_id = $quiz->id;
@@ -48,6 +48,7 @@ class QuestionController
         // [OptionsShape([['text' => 'string', 'is_correct' => 0|1], ...])]
         $question->payload = $data['payload'] ?? null;
         $question->is_survey = isset($data['is_survey']);
+        $question->do_shared = isset($data['do_shared']);
         $question->save();
 
         $fileData = json_decode($validator->get('file'), true);
