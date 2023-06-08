@@ -69,7 +69,7 @@ class ShowCourseController
         }
 
         // If the module completed we should show next module.
-        $nextModule = $course->modules()->where('order', '>', $module->order)->first();
+        $nextModule = $course->modules()->where('order', '>', ($module->order ?? 0))->first();
         /* @var Lesson $lesson */
         $lesson = $nextModule->lessons()->first();
 
