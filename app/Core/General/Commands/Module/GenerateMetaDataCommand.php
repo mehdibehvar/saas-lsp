@@ -19,7 +19,7 @@ class GenerateMetaDataCommand extends Command
         'Console', 'Database', 'Entities', 'Http', 'Resources', 'Routes', 'DTOs',
         'Enums', 'Events', 'Exception', 'Exceptions', 'Jobs', 'Listeners', 'Notifications',
         'Processors', 'Services', 'ThemeHelpers', 'Transformers', 'Validators', 'Policies',
-        'General',
+        'General', 'View'
     ];
 
     protected const CORE = 'core';
