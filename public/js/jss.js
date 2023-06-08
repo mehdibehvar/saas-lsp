@@ -794,6 +794,10 @@ const toFaNumber = function (number) {
     return str;
 }
 
+const dd = function (data) {
+    console.log(data);
+}
+
 const Utils = {
     handleAjaxForm: function (formTag) {
         const ajaxForm = new AjaxForm(formTag);
@@ -873,6 +877,12 @@ const Utils = {
         ajaxForm.submit();
     },
     handleAjaxRequest: function (tag) {
+        let closure = tag.data('before-send');
+
+        if (closure && window[closure]) {
+            window[closure]({tag:tag})
+        }
+
         const data = JSON.parse(tag.attr('data-ajax')),
             route = data.route,
             method = tag.data('method') ?? 'post',
@@ -910,7 +920,11 @@ const Utils = {
                 tag.find('.bubble').addClass("bubble-motion");
                 break;
         }
-        tag.css('opacity', 0.5)
+        tag.css('opacity', 0.5);
+
+        if (!data._token) {
+            data._token = Utils.getCsrfToken();
+        }
 
         $.ajax({
             url: route,

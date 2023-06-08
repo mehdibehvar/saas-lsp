@@ -1,5 +1,5 @@
 <form class="content row" enctype="multipart/form-data" method="post"
-      data-after-success="refresh" data-jsc="ajax-form"
+      data-after-success="replace" data-jsc="ajax-form"
       action="{{ $community ? route('support.community.update', $community->id) : route('support.community.store') }}">
     @csrf
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
@@ -42,9 +42,9 @@
         <textarea name="icon_code" rows="3" placeholder="کد آیکون">{!! $community->icon_code ?? '' !!}</textarea>
     </div>
     <div class="col-12">
-        <label class="btn px-4 full position-relative" for="icon_image">
+        <label class="btn px-4 full position-relative">
             <i class="si-paperclip-r"></i> تصویر آیکون
-            <input type="file" name="icon_image" id="icon_image" class="d-none">
+            <input type="file" name="icon_image" class="d-none">
         </label>
     </div>
     <div class="col-sm-8 col-12">

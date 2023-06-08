@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="<?=asset('css/style.min.css')?>">
     <link rel="dns-prefetch" id="storage_url" href="{{ base_storage_url() }}" />
     <link rel="preconnect" href="{{ base_storage_url() }}" />
+    <meta name="_token" content="{{ csrf_token() }}" />
     <x-current-theme />
 
     @yield('header')

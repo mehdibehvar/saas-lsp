@@ -43,7 +43,7 @@
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
-                                    <label class="min-w-fit">آیکن</label>
+                                    <label class="min-w-fit">آیکون</label>
                                     <div class="dropdown select show">
                                         <input type="text" placeholder="انتخاب کنید ...">
                                         <ul class="menu">

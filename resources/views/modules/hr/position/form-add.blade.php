@@ -56,7 +56,7 @@
                             </div>
                             <div class="col-sm-6 col-xl-3">
                                 <div class="input-group">
-                                    <label>آیکن</label>
+                                    <label>آیکون</label>
                                     <select name="icon" class="select2">
                                         @for($i=0;$i<10;$i++)
                                             <option value="{{ rand(1,100000) }}">{{ FAKER('course_icon') }}</option>

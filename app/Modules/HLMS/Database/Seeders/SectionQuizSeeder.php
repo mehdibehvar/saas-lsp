@@ -47,6 +47,7 @@ class SectionQuizSeeder extends Seeder
                 ],
                 'max_point' => 3,
                 'is_survey' => 0,
+                'do_shared' => 1,
             ]);
 
         $q2 = Question::query()
@@ -56,6 +57,7 @@ class SectionQuizSeeder extends Seeder
                 'payload' => ['max_words' => 2500, 'min_words' => 150],
                 'max_point' => 2,
                 'is_survey' => 0,
+                'do_shared' => 1,
             ]);
 
         $q3 = Question::query()
@@ -65,6 +67,7 @@ class SectionQuizSeeder extends Seeder
                 'payload' => '{"left_tag": "خیلی ضعیف","max_range": "5","right_tag": "عالی"}',
                 'max_point' => 0,
                 'is_survey' => 1,
+                'do_shared' => 1,
             ]);
 
         $answersheet = Answersheet::query()->firstOrCreate([

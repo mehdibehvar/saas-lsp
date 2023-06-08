@@ -1,27 +1,68 @@
 @extends('layouts.base')
-@section('title', 'مشاهده دوره')
+@section('title', 'مشاهده دوره '.$course['name_fa'])
 @section('content')
-    <div class="dash-content p-stable">
-        @relativeInclude('show-partials.accordion')
-        <section class="transparent" id="lesson_sections">
-            <section class="transparent">
-                <div class="header p-0 bg-transparent">
-                    <span class="t-title lg">{{ $lesson->name_fa }}</span>
-                    @php($mark = $lesson->bookmarks()->where('user_id', '=', auth()->id())->first())
-                    @if($mark)
-                        <button type="button" data-jsc="modal#action-modal"
-                                data-modal='{"action":"{{ route('core.bookmark.unmark', ['bookmark' => $mark->id]) }}","header":"حذف بوکمارک","message":"آیا می خواهید این درس را از لیست بوکمارک حذف کنید؟","btn":"حذف"}'
-                                class="btn-circle me-auto si-bookmark-plus"></button>
-                    @else
-                        <button type="button" data-jsc="modal#bookmark"
-                                class="btn-circle me-auto si-bookmark-plus-r"></button>
-                    @endif
+
+    <div class="dash-content flex-column p-stable">
+        <section class="transparent">
+            <section class="min-h-fit no-header">
+                <div class="header p-0 card-info">
+                    <a href="" class="item active">
+                        <i class="icon si-play-circle"></i>
+                        <span class="title">مشاهده</span>
+                    </a>
+                    <a href="#" class="item">
+                        <i class="icon si-text-block-r text-secondary-50"></i>
+                        <span class="title">واژگان</span>
+                    </a>
+                    <a href="#" class="item">
+                        <i class="icon si-bookmark-r text-secondary-50"></i>
+                        <span class="title">بوکمارک‌ها</span>
+                    </a>
+                    <a href="#" class="item">
+                        <i class="icon si-book-r text-secondary-50"></i>
+                        <span class="title">مقالات</span>
+                    </a>
+                    <a href="#" class="item">
+                        <i class="icon si-star-r text-secondary-50"></i>
+                        <span class="title">امتیازات</span>
+                    </a>
+                    <a href="#" class="item">
+                        <i class="icon si-comment-text-r text-secondary-50"></i>
+                        <span class="title">نظرات</span>
+                    </a>
                 </div>
             </section>
-            @foreach($sections as $section)
-                @relativeInclude('show-partials.section-content')
-            @endforeach
+            <section class="parent flex-row">
+                <section class="parent" id="lesson_sections">
 
+                    <section class="gap-0" style="margin-bottom: calc((var(--base-gutter) + var(--base-radius)) * -1);z-index: 1000;">
+                        <div class="header py-2 padding-left pe-0 card-info position-relative bg-white">
+                            <div class="item py-3">
+                                <div class="title padding-x">
+                                    <h3 class="t-title lg text-primary">{{ $lesson['name_fa'] }}</h3>
+                                </div>
+                            </div>
+                            <div class="item me-auto">
+                                <span class="title">۳ از ۵</span>
+                            </div>
+                            @php($mark = $lesson->bookmarks()->where('user_id', '=', auth()->id())->first())
+                            @if($mark)
+                                <button type="button" data-jsc="modal#action-modal"
+                                        data-modal='{"action":"{{ route('core.bookmark.unmark', ['bookmark' => $mark->id]) }}","header":"حذف بوکمارک","message":"آیا می خواهید این درس را از لیست بوکمارک حذف کنید؟","btn":"حذف"}'
+                                        class="btn-circle si-bookmark-plus"></button>
+                            @else
+                                <button type="button" data-jsc="modal#bookmark"
+                                        class="btn-circle si-bookmark-plus-r"></button>
+                            @endif
+                        </div>
+                    </section>
+                    @foreach($sections as $section)
+                        @relativeInclude('show-partials.section-content')
+                    @endforeach
+
+                </section>
+                @relativeInclude('show-partials.accordion')
+            </section>
         </section>
     </div>
 @endsection
@@ -69,193 +110,4 @@
             </div>
         </div>
     </form>
-@endsection
-
-@section('footer')
-    @include('Script::apexcharts')
-    <script>
-
-        $(document).ready(function () {
-            let grid_items_gap = 16;
-            let grid_item_min_width = 160;
-            let grid_items = document.querySelector('.card-grid-info');
-            let grid_items_class = $('.card-grid-info');
-
-            check_grid_items()
-
-            window.addEventListener('resize', function(event){
-                check_grid_items()
-            });
-            document.addEventListener('click', function(event){
-                setTimeout(function() {
-                    if (event.target.classList.contains('card-grid-info') || $(event.target).parents(".card-grid-info").length) {
-
-                    } else {
-                        check_grid_items()
-                    }
-                }, 1000);
-
-            });
-
-            function check_grid_items(){
-                $(grid_items_class).find(".content").remove()
-                let width = grid_items.offsetWidth;
-                let number = Math.floor((width+grid_items_gap)/(grid_item_min_width+grid_items_gap));
-                grid_items_class.attr('data-row-items',number);
-                let counter = 1 ;
-                let row = 1;
-                $(grid_items.children).each(function () {
-                    $(this).removeAttr('class');
-                    $(this).attr('data-row', row);
-                    $(this).attr('data-item', counter);
-                    if(counter === number ){
-                        counter = 1;
-                        row = row+1;
-                    }else{
-                        counter++;
-                    }
-                });
-            }
-
-            $(grid_items).on("click", "div", function (event) {
-                $(grid_items_class).find("*").removeClass('active').removeClass('last')
-                $(grid_items_class).find(".content").remove()
-                $(this).addClass('active')
-                let row_items = $(grid_items_class).find("[data-row='"+$(this).attr('data-row')+"']")
-                row_items.last().addClass('last')
-                let last_item = $(grid_items).find('.last')
-                let item_width = last_item.outerWidth(true)
-                let triangle = (item_width * ($(this).attr('data-item') - .5)) + (grid_items_gap * ($(this).attr('data-item') - 1)) - 10
-                $("<div class='content'>" +
-                    "<span class='paragraph'>" +
-                    $(this).attr('data-content') +
-                    "</span>" +
-                    "<span class='info'>" +
-                    "<span class='subtitle'><i class='si-star'></i>"+$(this).attr('data-star')+"</span>" +
-                    "<span class='subtitle'><i class='si-comment-2'></i>"+$(this).attr('data-comment')+"</span>" +
-                    "</span>" +
-                    "<span class='triangle' style='right:"+triangle+"px'></span>" +
-                    "</div>").insertAfter($(last_item));
-            });
-        });
-
-        let pie_chart_options = {
-            color:["#269ffb","#26e7a5","#FEB019","#FF4560"],
-            series: [44, 55, 13, 43],
-            chart: {
-                width: 500,
-                type: 'pie',
-                fontFamily: 'iransansx-fanum',
-            },
-            labels: [' صد در صد', 'هنوز تصمیم نگرفتم', 'متوجه نشدم', ' نخواندم هنوز'],
-            legend: {
-                show: true,
-                position: 'right',
-                horizontalAlign: 'center',
-                fontSize: '14px',
-                width: 200,
-                markers: {
-                    width: 12,
-                    height: 12,
-                    strokeWidth: 0,
-                    strokeColor: '#fff',
-                    fillColors: undefined,
-                    radius: 12,
-                    offsetX: 8,
-                    offsetY: 0
-                },
-                itemMargin: {
-                    vertical: 6
-                },
-                onItemClick: {
-                    toggleDataSeries: true
-                },
-                onItemHover: {
-                    highlightDataSeries: true
-                },
-            }
-        };
-        let pie_chart = new ApexCharts(document.querySelector("#pie-chart"), pie_chart_options);
-        pie_chart.render();
-
-        let bar_chart_options = {
-            series: [{
-                name: '',
-                color: '#008ffb',
-                data: ['44','5','14','89','136','54','3','52','72','13',]
-            }],
-            chart: {
-                locales: [fa_local],
-                defaultLocale: 'fa',
-                fontFamily: 'iransansx-fanum',
-                type: 'bar',
-                height: 350,
-                stacked: true,
-                toolbar: {
-                    show: false
-                }
-            },
-            plotOptions: {
-                bar: {
-                    horizontal: false,
-                    dataLabels: {
-                        total: {
-                            enabled: true,
-                            offsetX: 0,
-                            offsetY: -10,
-                            style: {
-                                fontSize: '13px',
-                                fontWeight: 900,
-                                marginBottom: '20px',
-                            }
-                        }
-                    }
-                },
-            },
-            xaxis: {
-                categories: [
-                    'گزینه ۱','گزینه ۲','گزینه ۳','گزینه ۴','گزینه ۵','گزینه ۶','گزینه ۷','گزینه ۸','گزینه ۹','گزینه ۱۰'
-                ],
-            },
-            tooltip: {
-                y:{
-                    formatter: function (val) {
-                        return "انتخاب: "+ val + " نفر"
-                    }
-                }
-            },
-            dataLabels: {
-                enabled: false,
-            },
-            legend: {
-                show: true,
-                position: 'bottom',
-                horizontalAlign: 'center',
-                fontSize: '14px',
-                markers: {
-                    width: 12,
-                    height: 12,
-                    strokeWidth: 0,
-                    strokeColor: '#fff',
-                    fillColors: undefined,
-                    radius: 12,
-                    offsetX: 8,
-                    offsetY: 0
-                },
-                itemMargin: {
-                    horizontal: 16,
-                    vertical: 14
-                },
-                onItemClick: {
-                    toggleDataSeries: true
-                },
-                onItemHover: {
-                    highlightDataSeries: true
-                },
-            },
-        };
-        let bar_chart = new ApexCharts(document.querySelector("#bar-chart"), bar_chart_options);
-        bar_chart.render();
-
-    </script>
 @endsection

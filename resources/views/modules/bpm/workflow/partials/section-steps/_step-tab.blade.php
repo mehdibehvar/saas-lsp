@@ -16,7 +16,7 @@
         </div>
         <div class="col-md-4">
             <div class="input-group">
-                <label class="w-max-content">آیکن</label>
+                <label class="w-max-content">آیکون</label>
                 <select name="icon" id=""
                         class="select-js-process-steps-icon"></select>
             </div>

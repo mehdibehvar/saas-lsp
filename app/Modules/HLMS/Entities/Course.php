@@ -6,6 +6,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Enums\CourseStatus;
 use App\Modules\HLMS\Database\Factories\CourseFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -108,7 +109,10 @@ class Course extends Model
     {
         return $this->hasMany(Subscription::class, 'course_id')
             ->where('is_active', '=', 1)
-            ->whereDate('expires_at', '>=', now());
+            ->where(function (Builder $query) {
+                $query->whereNull('expires_at')
+                    ->orWhereDate('expires_at', '>=', now());
+            });
     }
 
     public function creator(): BelongsTo

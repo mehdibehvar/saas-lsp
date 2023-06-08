@@ -10,19 +10,19 @@ use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\Quiz\Enums\QuestionType;
+use App\Core\Quiz\Validators\UserParticipateQuizValidator;
 use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
 
-class AnswersheetController
+class UserParticipateQuizController
 {
     public function store(Quiz $quiz, Request $request)
     {
+        $validator = UserParticipateQuizValidator::validateOrFail($request->all());
         $answersheet = Answersheet::init($quiz);
 
-        $answers = $request->get('answers');
-        $questions = Question::query()
-            ->where('quiz_id', '=', $quiz->id)
-            ->get();
+        $answers = $validator->get('answers');
+        $questions = $quiz->questions;
 
         /* @var Question $question */
         foreach ($questions as $question) {
@@ -45,15 +45,16 @@ class AnswersheetController
                 $query->where('user_id', '=', UserService::userId());
             }
         ]);
+        $isUserParticipated = true;
         $html = WebResponse::viewRender(
-            'modules.core.quiz.components.questions',
-            compact('quiz', 'questions')
+            'modules.core.quiz.components.user-participate-form',
+            compact('quiz', 'questions', 'isUserParticipated')
         );
 
         return JsonResponse::success('پاسخ شما با موفقیت ذخیره شد.', compact('html'));
     }
 
-    public function getStatus(Question $question, $answer)
+    private function getStatus(Question $question, $answer)
     {
         if ($question->is_survey || $question->type == QuestionType::Likert) {
             return AnswerStatus::Survey->value;
@@ -70,7 +71,7 @@ class AnswersheetController
         return AnswerStatus::Incorrect->value;
     }
 
-    public function answerIsCorrect(Question $question, $answer)
+    private function answerIsCorrect(Question $question, $answer)
     {
         if ($question->type == QuestionType::MultiChoice) {
             $options = $question->payload['options'] ?? [];

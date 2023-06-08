@@ -17,9 +17,14 @@
         <span class="text-secondary-50 fs-14">(توجه: این سوال چند گزینه صحیح دارد)</span>
     @endif
     <div class="">
-        @if(!isset($answer))
-            @php($answer = $question->answers->first())
+        @if(!isset($userAnswer))
+            @php($userAnswer = $question->answers->where('user_id', '=', auth()->id())->first())
         @endif
         @relativeInclude('types.'.$question->type->value)
     </div>
 </div>
+
+@pushif($isUserParticipated, 'scripts')
+    @include('Script::apexcharts')
+@endpushif
+

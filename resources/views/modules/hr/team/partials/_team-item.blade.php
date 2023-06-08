@@ -47,7 +47,7 @@
             </div>
             <div class="col-md-4 col-sm-6">
                 <div class="input-group">
-                    <label>آیکن</label>
+                    <label>آیکون</label>
                     <select name="meta['icon']" class="select2">
                         <option></option>
                         @for($i=0;$i<10;$i++)

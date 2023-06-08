@@ -12673,6 +12673,9 @@ body {
   font-weight: 600;
   font-size: 15px;
 }
+.accordions.hoverable-accordions .accordion > *:hover {
+  background: var(--primary-3);
+}
 
 .accordion {
   display: -webkit-flex;
@@ -12780,7 +12783,7 @@ body {
   display: flex;
 }
 .accordion.expanded > *.custom-info .info i {
-  font-size: 20px;
+  font-size: 16px;
 }
 
 .alert {
@@ -15034,15 +15037,8 @@ a.badge-message:hover {
 }
 
 .card-grid-info-container {
-  height: 602px;
-  overflow-y: scroll;
-  -ms-overflow-style: none;
-  /* IE and Edge */
-  scrollbar-width: none;
-  /* Firefox */
-}
-.card-grid-info-container::-webkit-scrollbar {
-  display: none;
+  max-height: 602px;
+  overflow-y: auto;
 }
 
 .card-grid-info {

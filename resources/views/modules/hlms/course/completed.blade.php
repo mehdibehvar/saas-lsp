@@ -3,9 +3,12 @@
 @section('content')
     <div class="dash-content">
         <section>
-            <div class="content text-center mt-5">
-                <i class="si-clipboard-check text-success mb-4" style="font-size: 65px"></i>
-                <p><span class="">{{ auth()->user()->display_name }}</span> عزیز شما با موفقیت دوره <span class="text-primary">{{ $course->name_fa }}</span> را تکمیل کردید.</p>
+            <div class="screen-alert">
+                <i class="si-check-circle text-success icon"></i>
+                <h1 class="mb-3">{{ auth()->user()->display_name.' عزیز' }}</h1>
+                <p class="text">
+                    شما با موفقیت دوره <span class="text-success">{{ $course->name_fa }}</span> را تکمیل کردید.
+                </p>
             </div>
         </section>
     </div>
