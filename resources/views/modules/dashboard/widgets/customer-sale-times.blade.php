@@ -1,0 +1,162 @@
+<section>
+    <div class="header card-info p-0">
+        <div class="item active">
+            <div class="text">
+                <span class="title">زمان خرید مشتری</span>
+            </div>
+        </div>
+    </div>
+    <div class="padding-x">
+        <div class="col-12 pb-5">
+            <div class="row justify-content-end">
+                <div class="col-md-2 col-sm-4 col-6">
+                    <select class="sm" name="">
+                        <option value="">روزانه</option>
+                        <option value="">ماهانه</option>
+                        <option value="">سالانه</option>
+                    </select>
+                </div>
+                <div class="col-md-2 col-sm-4 col-6">
+                    <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                </div>
+                <div class="col-md-2 col-sm-4 col-6">
+                    <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                </div>
+                <div class="col-md-2 col-sm-4">
+                    <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <div id="customer_purchase_time"></div>
+        </div>
+    </div>
+</section>
+
+@push('scripts')
+    <script>
+        var customer_purchase_time_options = {
+            chart: {
+                locales: [fa_local],
+                defaultLocale: 'fa',
+                fontFamily: 'iransansx-fanum',
+                type: 'scatter',
+                height: 550,
+                zoom: {
+                    enabled: false,
+                    type: "xy"
+                },
+                toolbar: {
+                    show: false
+                }
+            },
+            series: [
+                {
+                    name: 'دوره آموزشی ویدیویی',
+                    color: "#269ffb",
+                    data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 90, {
+                        min: 0,
+                        max: {{ rand(0,24) }}
+                    })
+                },
+                {
+                    name: 'دوره آموزشی هاروارد',
+                    color: "#26e7a5",
+                    data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 90, {
+                        min: 0,
+                        max: {{ rand(0,24) }}
+                    })
+                },
+                {
+                    name: 'محصول فروشگاهی',
+                    color: "#FEB019",
+                    data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 90, {
+                        min: 0,
+                        max: {{ rand(0,24) }}
+                    })
+                },
+            ],
+            xaxis: {
+                type: 'datetime',
+                min: new Date('2023-05-31').getTime(),
+                labels: {
+                    datetimeFormatter: {
+                        year: 'yyyy',
+                        month: 'MMM \'yy',
+                        day: 'dd MMM',
+                        hour: 'HH:mm'
+                    }
+                }
+            },
+            yaxis: {
+                show: true,
+                showAlways: true,
+                showForNullSeries: true,
+                tickAmount: 24,
+                min: 0,
+                max: 24,
+                labels: {
+                    show: true,
+                    align: 'center',
+                    offsetX: -14,
+                    offsetY: 2,
+                    rotate: 0,
+                },
+            },
+            grid: {
+                xaxis: {
+                    lines: {
+                        show: true
+                    }
+                },
+                yaxis: {
+                    lines: {
+                        show: true,
+                    },
+                },
+            },
+            legend: {
+                show: true,
+                position: 'bottom',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                markers: {
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    fillColors: undefined,
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    horizontal: 16,
+                    vertical: 14
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            },
+            markers: {
+                size: 6,
+                strokeColors: '#fff',
+                strokeWidth: 2,
+                strokeOpacity: 0.9,
+                strokeDashArray: 0,
+                fillOpacity: 1,
+                shape: "circle",
+                radius: 3,
+                showNullDataPoints: true,
+                hover: {
+                    size: 15
+                }
+            }
+        };
+        var customer_purchase_time = new ApexCharts(document.querySelector("#customer_purchase_time"), customer_purchase_time_options);
+        customer_purchase_time.render();
+    </script>
+@endpush
