@@ -10,7 +10,7 @@ class PersonaValidator extends EntityValidator
     {
         return [
             'name' => 'required|string|max:255',
-            'description' => 'nullable|string|max:2048',
+            'description' => 'required|string|max:2048',
             // [AnswersShape(['int' => "array|string", '21' => [1,2], '34' => "descriptive text"])]
             'answers' => 'nullable|array',
             'is_active' => 'nullable|in:on',

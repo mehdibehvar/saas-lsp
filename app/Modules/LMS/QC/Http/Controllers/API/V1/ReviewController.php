@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\QC\Entities\Review;
+use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
 use App\Modules\LMS\QC\Http\Controllers\Review\ReviewController as WebReviewController;
 use App\Modules\LMS\QC\Validators\API\AddReviewValidator;
@@ -38,13 +39,9 @@ class ReviewController extends Controller
         $review = $reviewFilter
             ->with($apiDTO->getWith())
             ->cloneQuery()
-            ->find('id', $id);
+            ->find($id);
 
-        if (is_null($review)) {
-            return JsonResponse::notFound('');
-        }
-
-        return JsonResponse::success('', $review->toArray());
+        return JsonResponse::success('', ($review?->toArray() ?? []));
     }
 
     public function create(Request $request)
@@ -68,5 +65,26 @@ class ReviewController extends Controller
         }
 
         return JsonResponse::success('ایجاد شد');
+    }
+
+    public function getByType(Request $request, $id, $type)
+    {
+        if (!in_array($type, [ReviewType::ItemReview->value, ReviewType::ProductReview->value])) {
+            return JsonResponse::notFound('');
+        }
+        $apiDTO = APIDTO::fromRequest($request);
+
+        $reviewFilter = new ReviewFilter();
+        $review = $reviewFilter
+            ->with($apiDTO->getWith())
+            ->cloneQuery();
+
+        if ($type == ReviewType::ItemReview->value) {
+            $review = $review->where('type', ReviewType::ItemReview->value)->where('item_id', $id)->get();
+        } else {
+            $review = $review->where('type', ReviewType::ProductReview->value)->where('product_id', $id)->get();
+        }
+
+        return JsonResponse::success('', $review->toArray());
     }
 }
