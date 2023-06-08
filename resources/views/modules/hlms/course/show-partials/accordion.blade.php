@@ -23,7 +23,7 @@
                             <i class="icon si-chart-bar{{ $lessonItem->id == $lesson->id ? '' : '-r' }} {{ $lessonItem->isCompleted($logs) ? 'text-primary' : '' }}"></i>
                             <span class="text">{{ $lessonItem->name_fa }}</span>
                             @if($lessonItem->id == $lesson->id)
-                                <small class="info">
+                                <small class="info pe-4 me-2">
                                     @foreach($lesson->sections as $section)
                                         <i class="sm si-record{{ !$section->isCompleted($logs) ? '-r' : '' }}"></i>
                                     @endforeach
