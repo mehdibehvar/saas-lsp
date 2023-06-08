@@ -73,7 +73,9 @@ class CommunityController extends Controller
             return JsonResponse::notFound('');
         }
 
-        $topics = Topic::with(['creator'])->where('community_id', $community->id)->paginate($request->get('per_pge') ?? config('pagination.default_per_page'));
+        $topics = Topic::with(['creator', 'community', 'last_replier', 'resolver'])
+            ->where('community_id', $community->id)
+            ->paginate($request->get('per_pge') ?? config('pagination.default_per_page'));
 
 
         return JsonResponse::success('', $topics->toArray());
