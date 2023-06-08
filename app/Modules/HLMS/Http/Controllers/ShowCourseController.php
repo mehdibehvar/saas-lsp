@@ -49,7 +49,7 @@ class ShowCourseController
 
         // If the user has already seen the course
         $lesson = $lastLog->lesson;
-        if (! $lesson->isCompleted($logs)) {
+        if ($lesson && !$lesson->isCompleted($logs)) {
             return WebResponse::redirectWithParameter(
                 'hlms.show',
                 ['course' => $course->slug, 'lesson' => $lesson->id]
@@ -58,7 +58,7 @@ class ShowCourseController
 
         // If the lesson completed we should show next lesson.
         $module = $lastLog->module;
-        if (! $module->isCompleted($logs)) {
+        if ($module && !$module->isCompleted($logs)) {
             $lesson = $module->lessons()
                 ->where('order', '>', $lesson->order)->first();
 

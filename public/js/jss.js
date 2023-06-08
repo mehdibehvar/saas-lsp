@@ -854,6 +854,10 @@ const Utils = {
                         redirect_to = response.data.backUrl
                     }
                     setTimeout(function () {
+                        if (redirect_to.split('#')[0] == window.location.href) {
+                            location.replace(redirect_to);
+                            location.reload();
+                        }
                         location.replace(redirect_to);
                     }, 700)
                     break
@@ -926,11 +930,14 @@ const Utils = {
             data._token = Utils.getCsrfToken();
         }
 
+        tag.addClass('spinner-left');
+
         $.ajax({
             url: route,
             data: data,
             method: method,
             success: function (response) {
+                tag.removeClass('spinner-left');
                 if (response.message) {
                     toast(response.message)
                 }
@@ -988,10 +995,6 @@ const Utils = {
                             tag.removeClass('si-bookmark-plus').addClass('si-bookmark-plus-r')
                         }
                         break;
-                }
-                let removeTarget = tag.closest(tag.data('remove'));
-                if (removeTarget.length != 0) {
-                    removeTarget.remove();
                 }
             },
             error: function (response) {

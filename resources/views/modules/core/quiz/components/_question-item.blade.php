@@ -24,7 +24,7 @@
     </div>
 </div>
 
-@pushif($isUserParticipated, 'scripts')
+@pushif((isset($isUserParticipated) && $isUserParticipated), 'scripts')
     @include('Script::apexcharts')
 @endpushif
 
