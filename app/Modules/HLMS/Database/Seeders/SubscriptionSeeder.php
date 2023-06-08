@@ -11,7 +11,7 @@ class SubscriptionSeeder extends Seeder
 {
     public function run()
     {
-        $users = SevenGuysSeeder::getRandomUserId(5);
+        $users = SevenGuysSeeder::getRandomUserId(-1);
         $courses = Course::query()->pluck('created_by', 'id');
         $users->each(
             fn($userId) => $courses->each(

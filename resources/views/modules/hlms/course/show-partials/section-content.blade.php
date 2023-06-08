@@ -47,8 +47,7 @@
             </div>
             <div class="col-lg-6 me-auto">
                 <button type="button" class="transparent float-start px-3" data-jsc="ajax-request"
-                        data-after-success="{{ $nextSection ? 'append' : 'refresh' }}"
-                        data-target="#lesson_sections" data-remove=".end-section"
+                        data-after-success="{{ $nextSection ? 'closure' : 'refresh' }}" data-fn="loadSection"
                         data-ajax='{"route": "{{route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id])}}","_token":"{{ csrf_token() }}"}'>
                         <span
                             data-tooltip="{{ $nextSection->name_fa ?? '' }}">{{ $nextSection ? 'ادامه' : 'رفتن به درس بعدی' }}</span>
@@ -57,4 +56,18 @@
             </div>
         </div>
     </section>
+    @push('scripts')
+        <script>
+            function loadSection(data)
+            {
+                let _this = data.tag,
+                    response = data.response;
+
+                $('.end-section').remove();
+                $('#lesson_sections').append(response.html);
+                $('.section-chapters .accordion.expanded a.active > small.info .si-record-r:first')
+                    .removeClass('si-record-r').addClass('si-record')
+            }
+        </script>
+    @endpush
 @endif

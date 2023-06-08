@@ -68,7 +68,7 @@ class SubscriptionController
 
     public function delete(Subscription $subscription)
     {
-        $subscription->delete();
+        $subscription->forceDelete();
 
         return JsonResponse::success('اشتراک مورد نظر با موفقیت حذف شد.');
     }

@@ -1,7 +1,7 @@
-<textarea class="border-0" name="answers[{{ $question->id }}]" rows="2" {{ $isUserParticipated ? 'disabled' : '' }}
+<textarea class="border-0" name="answers[{{ $question->id }}]" rows="2" {{ isset($isUserParticipated) && $isUserParticipated ? 'disabled' : '' }}
           placeholder="پاسخ خود را اینجا بنویسید...">{!! isset($userAnswer) && $userAnswer->answer ? $userAnswer->answer : '' !!}</textarea>
 
-@if($isUserParticipated && $question->do_shared)
+@if(isset($isUserParticipated) && $isUserParticipated && $question->do_shared)
     <div class="mt-3">
         <div class="card">
             <div class="header bg-secondary-85 text-white">
