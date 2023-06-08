@@ -15,6 +15,7 @@ use App\Core\Platform\Quickbar\Database\Seeders\QuickbarSeeder;
 use App\Core\Quiz\Database\Seeders\QuizDatabaseSeeder;
 use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Modules\Accounting\Database\Seeders\AccountingAccountsTableSeeder;
+use App\Modules\Dashboard\Database\Seeders\WidgetTableSeeder;
 use App\Modules\Gamification\Shared\Database\Seeders\GamificationDatabaseSeeder;
 use App\Core\Term\Database\Seeders\TermTableSeeder;
 use App\Core\User\Database\Seeders\UserSeeder;
@@ -68,6 +69,7 @@ class DatabaseSeeder extends Seeder
             IconSeeder::class,
             QuickbarSeeder::class,
             MarketingDatabaseSeeder::class,
+            WidgetTableSeeder::class,
         ]);
     }
 }

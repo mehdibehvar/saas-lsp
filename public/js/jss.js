@@ -920,7 +920,11 @@ const Utils = {
                 tag.find('.bubble').addClass("bubble-motion");
                 break;
         }
-        tag.css('opacity', 0.5)
+        tag.css('opacity', 0.5);
+
+        if (!data._token) {
+            data._token = Utils.getCsrfToken();
+        }
 
         $.ajax({
             url: route,
