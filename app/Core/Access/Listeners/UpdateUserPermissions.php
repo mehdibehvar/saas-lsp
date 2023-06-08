@@ -5,6 +5,7 @@ namespace App\Core\Access\Listeners;
 use App\Core\Access\Entities\Role;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use Illuminate\Support\Facades\DB;
 
 class UpdateUserPermissions
 {
@@ -34,16 +35,16 @@ class UpdateUserPermissions
         foreach ($roles as $role) {
             foreach ($role->permissions as $permission) {
                 $moduleName = strtolower(explode('_', $role->name_en)[0]);
-                if (in_array("$moduleName:$permission", $userPrevPermissions)) {
-                    continue;
-                }
+//                if (in_array("$moduleName:$permission", $userPrevPermissions)) {
+//                    continue;
+//                }
 
                 $permissions[] = "$moduleName:$permission";
             }
         }
 
         User::find($user->id)->update([
-            'permissions' => $permissions,
+            'permissions' => array_unique(array_merge($permissions, $userPrevPermissions)),
         ]);
     }
 }
