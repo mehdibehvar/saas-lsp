@@ -32,14 +32,14 @@ class CommunityController extends Controller
         if (is_null($community->parent_id)) {
             $community = Community::query()
                 ->withCount('topics')
-                ->with(['children', 'topics'])
+                ->with(['children']) //  'topics'
                 ->where('id', $id)
                 ->orWhere('slug', $id)
                 ->first();
         } else {
             $community = Community::query()
                 ->withCount('topics')
-                ->with(['topics'])
+//                ->with(['topics'])
                 ->where('id', $id)
                 ->orWhere('slug', $id)
                 ->first();
@@ -65,4 +65,18 @@ class CommunityController extends Controller
             'community_count' => $communityCount,
         ]);
     }
+
+    public function topics(Request $request, $id)
+    {
+        $community = Community::query()->where('id', $id)->orWhere('slug', $id)->first();
+        if (!$community) {
+            return JsonResponse::notFound('');
+        }
+
+        $topics = Topic::with(['creator'])->where('community_id', $community->id)->paginate($request->get('per_pge') ?? config('pagination.default_per_page'));
+
+
+        return JsonResponse::success('', $topics->toArray());
+    }
+
 }
