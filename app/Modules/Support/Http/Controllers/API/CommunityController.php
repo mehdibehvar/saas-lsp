@@ -73,8 +73,15 @@ class CommunityController extends Controller
             return JsonResponse::notFound('');
         }
 
+        $communityChildren = $community->children?->pluck('id')->toArray();
+        $communitiesId = [];
+        if (empty($community) or !is_null($communityChildren)) {
+            $communitiesId = array_merge($communityChildren, [$community->id]);
+        }
+
         $topics = Topic::with(['creator', 'community', 'last_replier', 'resolver'])
-            ->where('community_id', $community->id)
+            ->whereIn('community_id', $communitiesId)
+            ->orderByDesc('created_at')
             ->paginate($request->get('per_pge') ?? config('pagination.default_per_page'));
 
 
