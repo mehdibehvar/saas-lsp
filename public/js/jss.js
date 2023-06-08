@@ -855,6 +855,7 @@ const Utils = {
                     }
                     setTimeout(function () {
                         location.replace(redirect_to);
+                        location.reload();
                     }, 700)
                     break
                 case 'reset':
