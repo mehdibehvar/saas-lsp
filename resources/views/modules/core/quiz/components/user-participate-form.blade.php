@@ -1,7 +1,8 @@
-@if(!$isUserParticipated)
-    <form action="{{ route('core.quiz.participate.store', ['quiz' => $quiz->id]) }}" class="row g-4 mt-0"
-          method="post" data-jsc="ajax-form" data-after-success="replace" data-target=".question-box">
+@if(!isset($isUserParticipated) || !$isUserParticipated)
+    <form action="{{ route('core.quiz.participate.store', ['quiz' => $quiz->id]) }}" id="#quiz-{{ $quiz->id }}" class="row g-4 mt-0"
+          method="post" data-jsc="ajax-form" data-after-success="refresh">
         @csrf
+        <input type="hidden" name="backurl" value="{{ url()->current().'#quiz-'.$quiz->id }}">
 
         @foreach($questions as $question)
             @relativeInclude('_question-item')
