@@ -93,7 +93,7 @@ class SevenGuysSeeder extends Seeder
             return self::$users->random($number)->pluck('id')->first();
         }
 
-        if ($number > self::$users->count()) {
+        if ($number > self::$users->count() || $number == -1) {
             return self::$users->pluck('id');
         }
 

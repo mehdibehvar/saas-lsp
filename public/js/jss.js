@@ -930,11 +930,14 @@ const Utils = {
             data._token = Utils.getCsrfToken();
         }
 
+        tag.addClass('spinner-left');
+
         $.ajax({
             url: route,
             data: data,
             method: method,
             success: function (response) {
+                tag.removeClass('spinner-left');
                 if (response.message) {
                     toast(response.message)
                 }
