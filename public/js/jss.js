@@ -854,8 +854,11 @@ const Utils = {
                         redirect_to = response.data.backUrl
                     }
                     setTimeout(function () {
+                        if (redirect_to.split('#')[0] == window.location.href) {
+                            location.replace(redirect_to);
+                            location.reload();
+                        }
                         location.replace(redirect_to);
-                        location.reload();
                     }, 700)
                     break
                 case 'reset':
@@ -989,10 +992,6 @@ const Utils = {
                             tag.removeClass('si-bookmark-plus').addClass('si-bookmark-plus-r')
                         }
                         break;
-                }
-                let removeTarget = tag.closest(tag.data('remove'));
-                if (removeTarget.length != 0) {
-                    removeTarget.remove();
                 }
             },
             error: function (response) {
