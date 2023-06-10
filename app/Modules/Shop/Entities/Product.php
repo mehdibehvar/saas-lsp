@@ -18,7 +18,7 @@ class Product extends Model
         'recommended_products' => 'array'
     ];
 
-    public function images()
+    public function galleryImages()
     {
         return $this->morphMany(GalleryImage::class, 'entity');
     }

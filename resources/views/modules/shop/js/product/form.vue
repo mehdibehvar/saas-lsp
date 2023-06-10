@@ -120,13 +120,14 @@
                                 </div>
                             </div>
                             <div class="row mt-3">
-                                <div v-for="(image,index) in fields.images" class="col-lg-3">
-                                    <img :src="image.url" alt="" class="w-100 h-100">
+                                <div v-for="(image,index) in fields.gallery_images" class="col-lg-3">
+                                    <img :src="storage_action_url() + '/s/'+image.attachment.url" alt=""
+                                         class="w-100 h-100">
                                     <div class="d-flex justify-content-center align-items-center gap-2 mt-2">
                                         <button @click="deleteImage(index)" class="btn"><i class="si si-trash"></i>
                                         </button>
                                         <button @click="selectPrimaryImage(index)" class="btn"
-                                                :class="{'btn-primary': image.is_primary}"><i
+                                                :class="{'btn-primary': image.is_main}"><i
                                             class="si si-target"></i></button>
                                     </div>
                                 </div>
@@ -218,7 +219,7 @@ export default {
                 long_description: '',
                 status: '',
                 attributes: [],
-                images: [],
+                gallery_images: [],
                 recommended_products: [],
             }
         }
@@ -259,7 +260,9 @@ export default {
             axios.post(`/shop/product/save`, {...self.fields}).then((res) => {
                 this.toast.success(res.data.message)
                 self.isLoading = false;
-                window.location.href = '/shop/product/list'
+                /*if (this.$props.actionForm === 'create') {
+                    window.location.href = '/shop/product/list'
+                }*/
             }).catch((res) => {
                 // this.toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
                 this.isLoading = false;
@@ -339,13 +342,10 @@ export default {
             };
             const file = document.getElementById("file-input").files[0];
             const formData = new FormData();
-            const storage_action_url = (baseUrl = null) => {
-                baseUrl = baseUrl ?? $('link#storage_url').attr('href');
-                return baseUrl + '/process.php';
-            };
+            let uploadUrl = self.storage_action_url() + '/process.php';
             formData.append("file", file);
             formData.append("api_key", this.$props.storageApiKey);
-            axios.post(storage_action_url(), formData, {
+            axios.post(uploadUrl, formData, {
                 transformRequest: (data, headers) => {
                     delete headers.common['X-Requested-With'];
                     return data;
@@ -355,18 +355,27 @@ export default {
                 },
                 onUploadProgress,
             }).then(res => {
-                self.uploadPercent = 0;
-                self.fields.images.push(res.data.data.data);
+                axios.post('/shop/product/images', {
+                    file: res.data.data.data
+                }).then(res => {
+                    self.uploadPercent = 0;
+                    self.fields.gallery_images.push(res.data.data);
+                }, res => {
+                    self.uploadPercent = 0;
+                });
             });
         },
         selectPrimaryImage(index) {
-            this.fields.images.forEach(image => {
-                image.is_primary = false;
+            this.fields.gallery_images.forEach(image => {
+                image.is_main = false;
             });
-            this.fields.images[index].is_primary = true;
+            this.fields.gallery_images[index].is_main = true;
         },
         deleteImage(index) {
-            this.fields.images.splice(index, 1);
+            this.fields.gallery_images.splice(index, 1);
+        },
+        storage_action_url() {
+            return $('link#storage_url').attr('href');
         },
     }
 }
