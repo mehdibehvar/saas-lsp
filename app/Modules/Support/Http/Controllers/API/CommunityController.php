@@ -80,7 +80,7 @@ class CommunityController extends Controller
         return JsonResponse::success('', $topics->toArray());
     }
 
-    public function bestParticipants(Request $request, $id)
+    public function bestUsers(Request $request, $id)
     {
         $community = Community::query()->where('id', $id)->orWhere('slug', $id)->first();
         if (!$community) {
