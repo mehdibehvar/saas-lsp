@@ -29,21 +29,13 @@ class CommunityController extends Controller
         if (!$community) {
             return JsonResponse::notFound('');
         }
-        if (is_null($community->parent_id)) {
-            $community = Community::query()
-                ->withCount('topics')
-                ->with(['children']) //  'topics'
-                ->where('id', $id)
-                ->orWhere('slug', $id)
-                ->first();
-        } else {
-            $community = Community::query()
-                ->withCount('topics')
-//                ->with(['topics'])
-                ->where('id', $id)
-                ->orWhere('slug', $id)
-                ->first();
-        }
+
+        $community = Community::query()
+            ->withCount('topics')
+            ->with(['children'])
+            ->where('id', $id)
+            ->orWhere('slug', $id)
+            ->first();
 
         return JsonResponse::success('', ($community?->toArray() ?? []));
     }
