@@ -101,7 +101,7 @@ class CommunityController extends Controller
         return JsonResponse::success('', $bestParticipants->toArray());
     }
 
-    public function bestQuestions(Request $request, $id)
+    public function bestTopics(Request $request, $id)
     {
         $community = Community::query()->where('id', $id)->orWhere('slug', $id)->first();
         if (!$community) {
