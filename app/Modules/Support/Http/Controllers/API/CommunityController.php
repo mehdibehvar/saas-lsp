@@ -82,7 +82,7 @@ class CommunityController extends Controller
         $topics = Topic::with(['creator', 'community', 'last_replier', 'resolver'])
             ->whereIn('community_id', $communitiesId)
             ->orderByDesc('created_at')
-            ->paginate(($request->get('per_page') ?? config('pagination.default_per_page')));
+            ->paginate(($request->get('per_page') ?? config('pagination.default_per_page')), ['*'], 'page', $request->get('page'));
 
 
         return JsonResponse::success('', $topics->toArray());
