@@ -315,7 +315,11 @@ export default {
         },
         searchRecommendProduct(event) {
             let self = this;
-            axios.get(`/shop/product/list?s=${event.query}&category_id=${this.fields.category.id}`, {
+            let nti = '';
+            self.fields.recommended_products.forEach((item) => {
+                nti += `nti[]=${item.id}&`;
+            })
+            axios.get(`/shop/product/list?s=${event.query}&category_id=${this.fields.category.id}&${nti}`, {
                 headers: {
                     'Authorization': `Bearer ${self.authToken}`
                 }

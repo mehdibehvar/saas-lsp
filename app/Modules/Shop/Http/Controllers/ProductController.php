@@ -24,6 +24,7 @@ class ProductController extends Controller
         $products = (new ProductFilter)
             ->select(['*'])
             ->search($request->get('s'))
+            ->whereNotIn('id',  $request->get('nti'))
             ->with(['category'])
             ->latest()
             ->paginate();
