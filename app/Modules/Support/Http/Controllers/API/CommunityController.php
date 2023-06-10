@@ -80,4 +80,40 @@ class CommunityController extends Controller
         return JsonResponse::success('', $topics->toArray());
     }
 
+    public function bestParticipants(Request $request, $id)
+    {
+        $community = Community::query()->where('id', $id)->orWhere('slug', $id)->first();
+        if (!$community) {
+            return JsonResponse::notFound('');
+        }
+
+        $bestParticipants = DB::table('support_topics')
+            ->join('support_replies', 'support_replies.topic_id', '=', 'support_topics.id')
+            ->join('users', 'users.id', '=', 'support_replies.replier_id')
+            ->where('support_topics.community_id', '=', $community->id)
+            ->selectRaw('support_replies.replier_id as user_id, support_replies.is_verified, support_replies.likes, users.avatar_url, users.real_name, count(support_replies.replier_id) as support_replier_count')
+            ->groupBy('support_replies.replier_id', 'support_replies.is_verified', 'support_replies.likes', 'users.avatar_url', 'users.real_name')
+            ->orderByDesc('support_replier_count')
+            ->take(5)
+            ->get();
+
+        return JsonResponse::success('', $bestParticipants->toArray());
+    }
+
+    public function bestQuestions(Request $request, $id)
+    {
+        $community = Community::query()->where('id', $id)->orWhere('slug', $id)->first();
+        if (!$community) {
+            return JsonResponse::notFound('');
+        }
+
+        $topics = Topic::with(['replies'])
+            ->withCount(['replies'])
+            ->where('community_id', $community->id)
+            ->orderByDesc('replies_count')
+            ->take(5)
+            ->get();
+
+        return JsonResponse::success('', $topics->toArray());
+    }
 }
