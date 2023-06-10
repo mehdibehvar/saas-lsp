@@ -165,28 +165,28 @@
         <span class="t-subtitle align-items-start px-0">به عنوان مثال برای زبان فارسی می توان از عبارت رو به رو استفاده کرد fa_IR</span>
     </div>
     <div class="line-separator">فیلدهای مقاله</div>
-    <div class="card padding bg-secondary-3 mb-2">
-        <div class="px-0">
-            <div class="row">
-                <div class="col-xxl-6 col-lg-12 col-md-6">
-                    <div class="input-group">
-                        <label>زمان انتشار مقاله</label>
-                        <input type="text" name="seo[og][article:published_time]"
-                               class="datepicker ltr"
-                               value="{{ $post->seo['og']['article:published_time'] ?? '' }}">
-                    </div>
-                </div>
-                <div class="col-xxl-6 col-lg-12 col-md-6">
-                    <div class="input-group">
-                        <label>آخرین زمانی که مقاله را تغییر دادیم</label>
-                        <input type="text" name="seo[og][article:modified_time]"
-                               class="datepicker ltr"
-                               value="{{ $post->seo['og']['article:modified_time'] ?? '' }}">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    {{--    <div class="card padding bg-secondary-3 mb-2">--}}
+    {{--        <div class="px-0">--}}
+    {{--            <div class="row">--}}
+    {{--                <div class="col-xxl-6 col-lg-12 col-md-6">--}}
+    {{--                    <div class="input-group">--}}
+    {{--                        <label>زمان انتشار مقاله</label>--}}
+    {{--                        <input type="text" name="seo[og][article:published_time]"--}}
+    {{--                               class="datepicker ltr"--}}
+    {{--                               value="{{ $post->seo['og']['article:published_time'] ?? '' }}">--}}
+    {{--                    </div>--}}
+    {{--                </div>--}}
+    {{--                <div class="col-xxl-6 col-lg-12 col-md-6">--}}
+    {{--                    <div class="input-group">--}}
+    {{--                        <label>آخرین زمانی که مقاله را تغییر دادیم</label>--}}
+    {{--                        <input type="text" name="seo[og][article:modified_time]"--}}
+    {{--                               class="datepicker ltr"--}}
+    {{--                               value="{{ $post->seo['og']['article:modified_time'] ?? '' }}">--}}
+    {{--                    </div>--}}
+    {{--                </div>--}}
+    {{--            </div>--}}
+    {{--        </div>--}}
+    {{--    </div>--}}
     <div class="card padding bg-secondary-3 mb-2">
         <div class="px-0">
             <div class="row">
