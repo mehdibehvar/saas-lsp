@@ -106,33 +106,6 @@
     </div>
     <div class="card padding bg-secondary-3 mb-2">
         <div class="px-0">
-            <div class="input-group">
-                <label>نوع صفحه</label>
-                <select name="seo[og][type]">
-                    <option value="">انتخاب کنید</option>
-                    @foreach(\App\Modules\CMS\Enums\PostType::cases() as $postType)
-                        <label>
-                            <option value="{{ $postType }}"
-                                    @if($postType->value == ($post->seo['og']['type'] ?? '')) checked="checked" @endif>
-                                {{ $postType->toPersian() }}
-                                <i class="icon {{ $postType->icon() }} me-auto ms-0"></i>
-                        </label>
-                    @endforeach
-                </select>
-            </div>
-        </div>
-    </div>
-    <div class="card padding bg-secondary-3 mb-2">
-        <div class="px-0">
-            <div class="input-group ltr">
-                <label>Url</label>
-                <input type="text" name="seo[og][url]"
-                       value="{{ $post->seo['og']['url'] ?? '' }}">
-            </div>
-        </div>
-    </div>
-    <div class="card padding bg-secondary-3 mb-2">
-        <div class="px-0">
             <div class="input">
                 <label>تصویر شاخص (سایز استاندارد لطفا)</label>
                 <input type="text" name="seo[og][image]" class="ltr"
@@ -192,29 +165,16 @@
     <div class="card padding bg-secondary-3 mb-2">
         <div class="px-0">
             <div class="row">
-                <div class="col-xxl-6 col-lg-12 col-md-6">
+                <div class="col-xxl-12 col-lg-12 col-md-6">
                     <div class="input-group">
                         <label>نام نویسنده مقاله</label>
                         <select name="seo[og][article:author]" id="">
                             <option value="">لیست نویسنده ها</option>
                             @foreach($authors as $author)
                                 <option
-                                    @if($post->seo['og']['article:author'] ?? '' == $author->id) selected="selected"
+                                    @if($post->seo['og']['article:author'] ?? '' == $author->display_name) selected="selected"
                                     @endif
-                                    value="{{ $author->id }}">{{ $author->display_name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-                <div class="col-xxl-6 col-lg-12 col-md-6">
-                    <div class="input-group">
-                        <label>نام دسته بندی مقاله</label>
-                        <select name="seo[og][article:section]" id="">
-                            <option value="">لیست دسته بندی ها</option>
-                            @foreach($categories as $category)
-                                <option
-                                    @if($post->seo['og']['article:section'] ?? '' == $category->id) selected="selected"
-                                    @endif value="{{ $category->id }}">{{ $category->name_fa }}</option>
+                                    value="{{ $author->display_name }}">{{ $author->display_name }}</option>
                             @endforeach
                         </select>
                     </div>
