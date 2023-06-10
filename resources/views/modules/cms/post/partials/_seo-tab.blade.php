@@ -109,6 +109,7 @@
             <div class="input-group">
                 <label>نوع صفحه</label>
                 <select name="seo[og][type]">
+                    <option value="">انتخاب کنید</option>
                     @foreach(\App\Modules\CMS\Enums\PostType::cases() as $postType)
                         <label>
                             <option value="{{ $postType }}"
@@ -147,8 +148,9 @@
             <div class="input-group max-w-fit">
                 <label>زبان محلی که برای آن محتوا نوشتید</label>
                 <select name="seo[og][locale]" id="">
-                    <option @if($post->seo['og']['locale'] ?? '' == 'fa') selected="selected"
-                            @endif value="fa">FA - فارسی
+                    <option value="">انتخاب کنید</option>
+                    <option @if($post->seo['og']['locale'] ?? '' == 'fa_IR') selected="selected"
+                            @endif value="fa_IR">FA_IR - فارسی
                     </option>
                     <option @if($post->seo['og']['locale'] ?? '' == 'en') selected="selected"
                             @endif value="en">EN - انگلیسی
@@ -194,7 +196,7 @@
                     <div class="input-group">
                         <label>نام نویسنده مقاله</label>
                         <select name="seo[og][article:author]" id="">
-                            <option>لیست نویسنده ها</option>
+                            <option value="">لیست نویسنده ها</option>
                             @foreach($authors as $author)
                                 <option
                                     @if($post->seo['og']['article:author'] ?? '' == $author->id) selected="selected"
@@ -208,7 +210,7 @@
                     <div class="input-group">
                         <label>نام دسته بندی مقاله</label>
                         <select name="seo[og][article:section]" id="">
-                            <option>لیست دسته بندی ها</option>
+                            <option value="">لیست دسته بندی ها</option>
                             @foreach($categories as $category)
                                 <option
                                     @if($post->seo['og']['article:section'] ?? '' == $category->id) selected="selected"
@@ -228,6 +230,7 @@
                     <div class="input-group">
                         <label>فرمت تصویر</label>
                         <select name="seo[og][image:type]" id="" class="ltr">
+                            <option value="">انتخاب کنید</option>
                             <option
                                 @if($post->seo['og']['image:type'] ?? '' == 'image/avif') selected="selected"
                                 @endif value="image/avif">image/avif
