@@ -122,10 +122,6 @@ Route::prefix('hlms/answersheet')
         Route::get('list', [HlmsAnswersController::class, 'list'])
 //            ->can('viewAny', Persona::class)
             ->name('list');
-
-        Route::get('{answer}/history', [HlmsAnswersController::class, 'history'])
-//            ->can('history', 'answer')
-            ->name('history');
     });
 
 // Show the course to the subscriber

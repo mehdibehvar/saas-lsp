@@ -50,7 +50,7 @@ use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
  * @property Carbon|null $creator_last_seen_at
  *
  * relations
- * @property Reply[]|\Illuminate\Database\Eloquent\Collection $replies
+ * @property Reply[]|HasMany $replies
  * @property User $creator
  * @property Community $community
  * @property User|null $latestReplier

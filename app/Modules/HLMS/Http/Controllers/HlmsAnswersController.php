@@ -28,11 +28,4 @@ class HlmsAnswersController
             compact('answers', 'courses', 'types')
         );
     }
-
-    public function history()
-    {
-
-    }
-
-
 }
