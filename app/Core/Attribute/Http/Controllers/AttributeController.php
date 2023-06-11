@@ -10,6 +10,7 @@ use App\Core\Attribute\Http\Filters\AttributeFilter;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Term\Entities\Term;
+use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Enums\TermType;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -37,6 +38,7 @@ class AttributeController extends Controller
         $categories = Term::select(['id', 'name_fa', 'type'])
             ->latest()
             ->where('type', TermType::Category->value)
+            ->where('module',TermModule::Shop->value)
             ->get();
         $attributeTypes = AttributeType::persianList();
         $attributeEntities = AttributeEntity::persianList();

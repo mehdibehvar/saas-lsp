@@ -1,8 +1,8 @@
 <template>
     <section>
         <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
-                   :color="'#000'"/>
-        <div class="header p-0 card-info sticky-header d-flex justify-content-between">
+                   :color="'#1a77f3'"/>
+        <div class="header px-1 card-info sticky-header d-flex justify-content-between">
             <div class="item active">
                 <i class="icon si-box"></i>
                 <div class="text">
@@ -10,7 +10,7 @@
                     <span v-else class="title">ویرایش محصول</span>
                 </div>
             </div>
-            <div class="ml-2">
+            <div class="mx-4">
                 <button @click="save()" class="btn-primary w-100">ذخیره و ارسال</button>
             </div>
         </div>
@@ -67,11 +67,11 @@
                         </div>
                         <div class="col-12">
                             <label>توضیحات کوتاه محصول</label>
-                            <QuillEditor theme="snow" v-model:content="fields.short_description" contentType="html"/>
+                            <ckeditor :editor="editor" v-model="fields.short_description" height="100" ></ckeditor>
                         </div>
                         <div class="col-12">
                             <label>توضیحات کامل محصول</label>
-                            <QuillEditor theme="snow" v-model:content="fields.long_description" contentType="html"/>
+                            <ckeditor :editor="editor" v-model="fields.long_description" ></ckeditor>
                         </div>
                         <div class="col-12 mt-2">
                             <span><b>ویژگی های محصول</b></span>
@@ -97,6 +97,50 @@
                         </template>
                         <div class="col-12 mt-5">
                             <div class="d-flex align-items-center justify-content-between">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span><b>قیمت ها</b></span>
+                                    <div class="d-flex gap-2">
+                                        <template v-for="(attribute,index) in effectiveAttributes">
+                                            <button @click="selectAttributeVariant(index)"
+                                                    class="w-100"
+                                                    :class="selectedAttributeVariantIndex === index ? 'btn-success':'btn-warning'">
+                                                انتخاب {{ attribute.name_fa }}
+                                            </button>
+                                        </template>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button @click="createVariant" class="btn-primary w-100">افزودن قیمت جدید
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-3">
+                                <div v-for="(variant,index) in fields.variants" class="list-row sm grid ">
+                                    <div class="d-flex justify-content-between align-items-center px-2 py-1">
+                                        <div class="d-flex align-items-center justify-items-center gap-2">
+                                            <div style="width:20px;height:20px;border-radius:50%"
+                                                 :style="{backgroundColor:variant.value.color_code}"></div>
+                                            <span>{{ variant.value.value_fa }}</span>
+                                        </div>
+                                        <div class="d-flex gap-2 ">
+                                            <span> قیمت اصلی : {{ number_format(variant.price) }} تومان</span>
+                                            |
+                                            <span>قیمت با تخفیف : {{
+                                                    number_format(variant.price_percent)
+                                                }} تومان</span>
+                                        </div>
+                                        <div class="d-flex justify-items-center gap-2">
+                                            <button class="btn" @click="editVariant(variant,index)"><i
+                                                class="si si-edit-r"></i></button>
+                                            <button class="btn" @click="deleteVariant(index)"><i
+                                                class="si si-trash-r"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 mt-5">
+                            <div class="d-flex align-items-center justify-content-between">
                                 <div>
                                     <span><b>گالری تصاویر محصول</b></span>
                                 </div>
@@ -120,13 +164,14 @@
                                 </div>
                             </div>
                             <div class="row mt-3">
-                                <div v-for="(image,index) in fields.images" class="col-lg-3">
-                                    <img :src="image.url" alt="" class="w-100 h-100">
+                                <div v-for="(image,index) in fields.gallery_images" class="col-lg-3">
+                                    <img :src="storage_action_url() + '/s/'+image.attachment.url" alt=""
+                                         class="w-100 h-100">
                                     <div class="d-flex justify-content-center align-items-center gap-2 mt-2">
                                         <button @click="deleteImage(index)" class="btn"><i class="si si-trash"></i>
                                         </button>
                                         <button @click="selectPrimaryImage(index)" class="btn"
-                                                :class="{'btn-primary': image.is_primary}"><i
+                                                :class="{'btn-primary': image.is_main}"><i
                                             class="si si-target"></i></button>
                                     </div>
                                 </div>
@@ -175,22 +220,23 @@
             </div>
         </div>
     </section>
+    <cp-variant-modal ref="variant-modal"/>
 </template>
 
 <script>
-import {QuillEditor} from '@vueup/vue-quill'
-import '@vueup/vue-quill/dist/vue-quill.snow.css';
 import Loading from 'vue-loading-overlay';
 import 'vue-loading-overlay/dist/vue-loading.css';
 import Dropdown from 'primevue/dropdown';
 import AutoComplete from "primevue/autocomplete";
+import variantModal from "./components/variant-modal.vue";
+import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 
 export default {
     components: {
-        QuillEditor,
-        'v-loading': Loading,
         Dropdown,
         AutoComplete,
+        'cp-variant-modal': variantModal,
+        'v-loading': Loading,
     },
     props: {
         actionForm: String,
@@ -200,13 +246,16 @@ export default {
     },
     data() {
         return {
+            editor: ClassicEditor,
             authToken: '',
             isLoading: false,
             categories: [],
             attributes: [],
+            effectiveAttributes: [],
             brands: [],
             recommendProducts: [],
             selectedRecommendProduct: null,
+            selectedAttributeVariantIndex: undefined,
             uploadPercent: 0,
             fields: {
                 title_fa: '',
@@ -218,8 +267,9 @@ export default {
                 long_description: '',
                 status: '',
                 attributes: [],
-                images: [],
+                gallery_images: [],
                 recommended_products: [],
+                variants: [],
             }
         }
     },
@@ -232,6 +282,8 @@ export default {
                 self.isLoading = false;
                 self.fields = res.data.data.product;
                 self.attributes = res.data.data.attributes;
+                self.effectiveAttributes = res.data.data.effective_attributes;
+                self.setSelectedAttributeVariantIndex();
             }, res => {
                 self.isLoading = false;
             });
@@ -243,10 +295,12 @@ export default {
                 self.isLoading = false;
                 self.fields.category = res.data.data.category;
                 self.attributes = res.data.data.attributes;
+                self.effectiveAttributes = res.data.data.effective_attributes;
             }, res => {
                 self.isLoading = false;
             });
         }
+
     },
     methods: {
         save() {
@@ -259,10 +313,12 @@ export default {
             axios.post(`/shop/product/save`, {...self.fields}).then((res) => {
                 this.toast.success(res.data.message)
                 self.isLoading = false;
-                window.location.href = '/shop/product/list'
+                if (this.$props.actionForm === 'create') {
+                    window.location.href = '/shop/product/list'
+                }
             }).catch((res) => {
-                // this.toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
                 this.isLoading = false;
+                this.toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
                 if (res.response.status === 422) {
                     let messages = res.response.data.message;
                     console.log(messages);
@@ -312,7 +368,11 @@ export default {
         },
         searchRecommendProduct(event) {
             let self = this;
-            axios.get(`/shop/product/list?s=${event.query}&category_id=${this.fields.category.id}`, {
+            let nti = '';
+            self.fields.recommended_products.forEach((item) => {
+                nti += `nti[]=${item.id}&`;
+            })
+            axios.get(`/shop/product/list?s=${event.query}&category_id=${this.fields.category.id}&${nti}`, {
                 headers: {
                     'Authorization': `Bearer ${self.authToken}`
                 }
@@ -339,13 +399,10 @@ export default {
             };
             const file = document.getElementById("file-input").files[0];
             const formData = new FormData();
-            const storage_action_url = (baseUrl = null) => {
-                baseUrl = baseUrl ?? $('link#storage_url').attr('href');
-                return baseUrl + '/process.php';
-            };
+            let uploadUrl = self.storage_action_url() + '/process.php';
             formData.append("file", file);
             formData.append("api_key", this.$props.storageApiKey);
-            axios.post(storage_action_url(), formData, {
+            axios.post(uploadUrl, formData, {
                 transformRequest: (data, headers) => {
                     delete headers.common['X-Requested-With'];
                     return data;
@@ -355,19 +412,82 @@ export default {
                 },
                 onUploadProgress,
             }).then(res => {
-                self.uploadPercent = 0;
-                self.fields.images.push(res.data.data.data);
+                axios.post('/shop/product/images', {
+                    file: res.data.data.data
+                }).then(res => {
+                    self.uploadPercent = 0;
+                    self.fields.gallery_images.push(res.data.data);
+                }, res => {
+                    self.uploadPercent = 0;
+                });
             });
         },
         selectPrimaryImage(index) {
-            this.fields.images.forEach(image => {
-                image.is_primary = false;
+            this.fields.gallery_images.forEach(image => {
+                image.is_main = false;
             });
-            this.fields.images[index].is_primary = true;
+            this.fields.gallery_images[index].is_main = true;
         },
         deleteImage(index) {
-            this.fields.images.splice(index, 1);
+            this.fields.gallery_images.splice(index, 1);
         },
+        deleteVariant(index) {
+            this.fields.variants.splice(index, 1);
+        },
+        selectAttributeVariant(index) {
+            if (this.selectedAttributeVariantIndex !== index) {
+                this.fields.variants = [];
+            }
+            this.selectedAttributeVariantIndex = index;
+        },
+        setSelectedAttributeVariantIndex() {
+            let self = this;
+            if (self.fields.variants.length > 0) {
+                let currentAttributeId = self.fields.variants[0].attribute_id;
+                console.log(currentAttributeId, self.effectiveAttributes.findIndex(attribute => attribute.id === currentAttributeId));
+                self.selectedAttributeVariantIndex = self.effectiveAttributes.findIndex(attribute => attribute.id === currentAttributeId);
+            }
+        },
+        createVariant() {
+            if (this.selectedAttributeVariantIndex === undefined) {
+                this.toast.warning('لطفا ویژگی مورد نظر را انتخاب کنید');
+                return;
+            }
+            let attributeValues = this.effectiveAttributes[this.selectedAttributeVariantIndex]['values'];
+            let attributeId = this.effectiveAttributes[this.selectedAttributeVariantIndex]['id'];
+            this.$refs['variant-modal'].forceRender();
+            this.$refs['variant-modal'].show(attributeValues, attributeId);
+        },
+        editVariant(variant, index) {
+            this.$refs['variant-modal'].forceRender();
+            this.$refs['variant-modal'].assignEditFields(variant, index);
+        },
+        storage_action_url() {
+            return $('link#storage_url').attr('href');
+        },
+        number_format(number, decimals, dec_point, thousands_sep) {
+            // Strip all characters but numerical ones.
+            number = (number + '').replace(/[^0-9+\-Ee.]/g, '');
+            var n = !isFinite(+number) ? 0 : +number,
+                prec = !isFinite(+decimals) ? 0 : Math.abs(decimals),
+                sep = (typeof thousands_sep === 'undefined') ? ',' : thousands_sep,
+                dec = (typeof dec_point === 'undefined') ? '.' : dec_point,
+                s = '',
+                toFixedFix = function (n, prec) {
+                    var k = Math.pow(10, prec);
+                    return '' + Math.round(n * k) / k;
+                };
+            // Fix for IE parseFloat(0.55).toFixed(0) = 0;
+            s = (prec ? toFixedFix(n, prec) : '' + Math.round(n)).split('.');
+            if (s[0].length > 3) {
+                s[0] = s[0].replace(/\B(?=(?:\d{3})+(?!\d))/g, sep);
+            }
+            if ((s[1] || '').length < prec) {
+                s[1] = s[1] || '';
+                s[1] += new Array(prec - s[1].length + 1).join('0');
+            }
+            return s.join(dec);
+        }
     }
 }
 </script>
@@ -381,4 +501,7 @@ export default {
     right: unset !important;
     left: 3rem !important;
 }
+
+.ck-content { height:200px; }
+
 </style>

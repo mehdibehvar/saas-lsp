@@ -19,6 +19,7 @@ class CreateOrUpdateAttributeValidator extends EntityValidator
             'is_filterable' => 'nullable|boolean',
             'is_active' => 'nullable|boolean',
             'is_important' => 'nullable|boolean',
+            'is_effective_in_price' => 'nullable|boolean',
             'sort_order' => 'required|integer',
             'icon' => 'nullable|string',
             'categories' => 'required|array',
