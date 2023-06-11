@@ -12,6 +12,7 @@
         "vite": "^3.0.0"
     },
     "dependencies": {
+        "@coders-tm/vue-number-format": "^3.27.0",
         "@vitejs/plugin-vue": "^3.0.1",
         "@vueup/vue-quill": "^1.0.1",
         "click-outside-vue3": "^4.0.1",

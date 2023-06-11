@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 class Product extends Model
 {
     protected $table = 'shop_products';
-    protected $guarded = [];
+    protected $guarded = ['id'];
     protected $perPage = 20;
     protected $casts = [
         'recommended_products' => 'array'
@@ -38,6 +38,11 @@ class Product extends Model
         return $this->morphToMany(Attribute::class, 'entity', 'core_entity_attribute_values')->withPivot([
             'value_id',
         ]);
+    }
+
+    public function variants()
+    {
+        return $this->hasMany(Variant::class);
     }
 
 }

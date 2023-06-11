@@ -2,7 +2,7 @@
     <section>
         <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
                    :color="'#000'"/>
-        <div class="header p-0 card-info sticky-header d-flex justify-content-between">
+        <div class="header px-1 card-info sticky-header d-flex justify-content-between">
             <div class="item active">
                 <i class="icon si-box"></i>
                 <div class="text">
@@ -10,7 +10,7 @@
                     <span v-else class="title">ویرایش محصول</span>
                 </div>
             </div>
-            <div class="ml-2">
+            <div class="mx-4">
                 <button @click="save()" class="btn-primary w-100">ذخیره و ارسال</button>
             </div>
         </div>
@@ -97,6 +97,48 @@
                         </template>
                         <div class="col-12 mt-5">
                             <div class="d-flex align-items-center justify-content-between">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span><b>قیمت ها</b></span>
+                                    <div class="d-flex gap-2">
+                                        <template v-for="(attribute,index) in effectiveAttributes">
+                                            <button @click="selectAttributeVariant(index)"
+                                                    class="w-100"
+                                                    :class="selectedAttributeVariantIndex === index ? 'btn-success':'btn-warning'">
+                                                انتخاب {{ attribute.name_fa }}
+                                            </button>
+                                        </template>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button @click="createVariant" class="btn-primary w-100">افزودن قیمت جدید
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-3">
+                                <div v-for="(variant,index) in fields.variants" class="list-row sm grid ">
+                                    <div class="d-flex justify-content-between align-items-center px-2 py-1">
+                                        <div class="d-flex align-items-center justify-items-center gap-2">
+                                            <div style="width:20px;height:20px;border-radius:50%"
+                                                 :style="{backgroundColor:variant.value.color_code}"></div>
+                                            <span>{{ variant.value.value_fa }}</span>
+                                        </div>
+                                        <div class="d-flex gap-2 ">
+                                            <span> قیمت اصلی : {{ number_format(variant.price) }} تومان</span>
+                                            |
+                                            <span>قیمت با تخفیف : {{ number_format(variant.price_percent) }} تومان</span>
+                                        </div>
+                                        <div class="d-flex justify-items-center gap-2">
+                                            <button class="btn" @click="editVariant(variant,index)"><i
+                                                class="si si-edit-r"></i></button>
+                                            <button class="btn" @click="deleteVariant(index)"><i
+                                                class="si si-trash-r"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 mt-5">
+                            <div class="d-flex align-items-center justify-content-between">
                                 <div>
                                     <span><b>گالری تصاویر محصول</b></span>
                                 </div>
@@ -176,6 +218,7 @@
             </div>
         </div>
     </section>
+    <cp-variant-modal ref="variant-modal"/>
 </template>
 
 <script>
@@ -185,6 +228,7 @@ import Loading from 'vue-loading-overlay';
 import 'vue-loading-overlay/dist/vue-loading.css';
 import Dropdown from 'primevue/dropdown';
 import AutoComplete from "primevue/autocomplete";
+import variantModal from "./components/variant-modal.vue";
 
 export default {
     components: {
@@ -192,6 +236,7 @@ export default {
         'v-loading': Loading,
         Dropdown,
         AutoComplete,
+        'cp-variant-modal': variantModal,
     },
     props: {
         actionForm: String,
@@ -205,9 +250,11 @@ export default {
             isLoading: false,
             categories: [],
             attributes: [],
+            effectiveAttributes: [],
             brands: [],
             recommendProducts: [],
             selectedRecommendProduct: null,
+            selectedAttributeVariantIndex: undefined,
             uploadPercent: 0,
             fields: {
                 title_fa: '',
@@ -221,6 +268,7 @@ export default {
                 attributes: [],
                 gallery_images: [],
                 recommended_products: [],
+                variants: [],
             }
         }
     },
@@ -233,6 +281,8 @@ export default {
                 self.isLoading = false;
                 self.fields = res.data.data.product;
                 self.attributes = res.data.data.attributes;
+                self.effectiveAttributes = res.data.data.effective_attributes;
+                self.setSelectedAttributeVariantIndex();
             }, res => {
                 self.isLoading = false;
             });
@@ -244,10 +294,12 @@ export default {
                 self.isLoading = false;
                 self.fields.category = res.data.data.category;
                 self.attributes = res.data.data.attributes;
+                self.effectiveAttributes = res.data.data.effective_attributes;
             }, res => {
                 self.isLoading = false;
             });
         }
+
     },
     methods: {
         save() {
@@ -264,8 +316,8 @@ export default {
                     window.location.href = '/shop/product/list'
                 }*/
             }).catch((res) => {
-                // this.toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
                 this.isLoading = false;
+                this.toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
                 if (res.response.status === 422) {
                     let messages = res.response.data.message;
                     console.log(messages);
@@ -378,9 +430,60 @@ export default {
         deleteImage(index) {
             this.fields.gallery_images.splice(index, 1);
         },
+        deleteVariant(index) {
+            this.fields.variants.splice(index, 1);
+        },
+        selectAttributeVariant(index) {
+            this.selectedAttributeVariantIndex = index;
+        },
+        setSelectedAttributeVariantIndex() {
+            let self = this;
+            if (self.fields.variants.length > 0) {
+                let currentAttributeId = self.fields.variants[0].attribute_id;
+                console.log(currentAttributeId, self.effectiveAttributes.findIndex(attribute => attribute.id === currentAttributeId));
+                self.selectedAttributeVariantIndex = self.effectiveAttributes.findIndex(attribute => attribute.id === currentAttributeId);
+            }
+        },
+        createVariant() {
+            if (this.selectedAttributeVariantIndex === undefined) {
+                this.toast.warning('لطفا ویژگی مورد نظر را انتخاب کنید');
+                return;
+            }
+            let attributeValues = this.effectiveAttributes[this.selectedAttributeVariantIndex]['values'];
+            let attributeId = this.effectiveAttributes[this.selectedAttributeVariantIndex]['id'];
+            this.$refs['variant-modal'].forceRender();
+            this.$refs['variant-modal'].show(attributeValues, attributeId);
+        },
+        editVariant(variant, index) {
+            this.$refs['variant-modal'].forceRender();
+            this.$refs['variant-modal'].assignEditFields(variant, index);
+        },
         storage_action_url() {
             return $('link#storage_url').attr('href');
         },
+        number_format(number, decimals, dec_point, thousands_sep) {
+            // Strip all characters but numerical ones.
+            number = (number + '').replace(/[^0-9+\-Ee.]/g, '');
+            var n = !isFinite(+number) ? 0 : +number,
+                prec = !isFinite(+decimals) ? 0 : Math.abs(decimals),
+                sep = (typeof thousands_sep === 'undefined') ? ',' : thousands_sep,
+                dec = (typeof dec_point === 'undefined') ? '.' : dec_point,
+                s = '',
+                toFixedFix = function (n, prec) {
+                    var k = Math.pow(10, prec);
+                    return '' + Math.round(n * k) / k;
+                };
+            // Fix for IE parseFloat(0.55).toFixed(0) = 0;
+            s = (prec ? toFixedFix(n, prec) : '' + Math.round(n)).split('.');
+            if (s[0].length > 3) {
+                s[0] = s[0].replace(/\B(?=(?:\d{3})+(?!\d))/g, sep);
+            }
+            if ((s[1] || '').length < prec) {
+                s[1] = s[1] || '';
+                s[1] += new Array(prec - s[1].length + 1).join('0');
+            }
+            return s.join(dec);
+        }
     }
 }
 </script>
