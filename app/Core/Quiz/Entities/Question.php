@@ -32,7 +32,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Carbon $updated_at
  *
  * @property-read Quiz $quiz
- * @property-read \Illuminate\Database\Eloquent\Collection $answers
+ * @property-read HasMany $answers
  */
 class Question extends Model
 {

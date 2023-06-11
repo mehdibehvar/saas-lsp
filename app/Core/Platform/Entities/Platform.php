@@ -25,7 +25,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property \Illuminate\Support\Carbon $deleted_at
  *
  * @property self $parent
- * @property \Illuminate\Database\Eloquent\Collection $children
+ * @property HasMany|self[] $children
  */
 class Platform extends Model
 {

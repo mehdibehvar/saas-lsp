@@ -4,6 +4,7 @@ namespace App\Core\Quiz\Entities;
 
 use App\Core\Quiz\Database\Factories\AnswerFactory;
 use App\Core\Quiz\Enums\AnswerStatus;
+use App\Core\Quiz\Enums\QuestionType;
 use App\Core\User\Entities\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -31,7 +32,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Answersheet $answersheet
  * @property User $user
  * @property Quiz $quiz
- * @property \Illuminate\Database\Eloquent\Collection $logs
+ * @property HasMany $logs
  */
 class Answer extends Model
 {
@@ -49,6 +50,20 @@ class Answer extends Model
     protected static function newFactory()
     {
         return AnswerFactory::new();
+    }
+
+    public static function answerIsCorrect(Question $question, $answer)
+    {
+        if ($question->type == QuestionType::MultiChoice) {
+            $options = $question->payload['options'] ?? [];
+            foreach ($options as $option) {
+                if (isset($option['is_correct']) && $option['is_correct'] == 1 && !in_array($option['text'], $answer)) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 
     public function normalizeAnswer()

@@ -48,12 +48,12 @@ Route::prefix('core/quiz/question')
 Route::prefix('core/quiz/answer')
     ->name('core.quiz.answer.')
     ->group(function () {
-        Route::post('{answer}/update', [AnswerController::class, 'update'])
-            // TODO: Add Policy for update answer
-            ->name('update');
+        Route::post('{answer}/correcting', [AnswerController::class, 'correcting'])
+            ->can('correcting', 'answer')
+            ->name('correcting');
 
         Route::post('{answer}/delete', [AnswerController::class, 'delete'])
-            // TODO: Add Policy for delete answer
+            ->can('delete', 'answer')
             ->name('delete');
     });
 

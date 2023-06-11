@@ -27,8 +27,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property \Illuminate\Support\Carbon $updated_at
  *
  * relations
- * @property \Illuminate\Database\Eloquent\Collection $topics
  * @property self $parent
+ * @property HasMany|Topic[] $topics
+ * @property HasMany|self[] $children
  */
 class Community extends Model
 {

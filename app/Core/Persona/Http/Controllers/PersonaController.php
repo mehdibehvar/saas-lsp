@@ -6,7 +6,6 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Persona\Entities\Persona;
-use App\Core\Persona\Entities\UserQuestion;
 use App\Core\Persona\Http\Filters\PersonaFilter;
 use App\Core\Persona\Utilities\PersonaUtility;
 use App\Core\Persona\Validators\PersonaQuizValidator;
