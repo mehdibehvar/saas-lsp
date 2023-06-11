@@ -1,7 +1,7 @@
 <template>
     <section>
         <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
-                   :color="'#000'"/>
+                   :color="'#1a77f3'"/>
         <div class="header px-1 card-info sticky-header d-flex justify-content-between">
             <div class="item active">
                 <i class="icon si-box"></i>
@@ -67,11 +67,11 @@
                         </div>
                         <div class="col-12">
                             <label>توضیحات کوتاه محصول</label>
-                            <QuillEditor theme="snow" v-model:content="fields.short_description" contentType="html"/>
+                            <ckeditor :editor="editor" v-model="fields.short_description" height="100" ></ckeditor>
                         </div>
                         <div class="col-12">
                             <label>توضیحات کامل محصول</label>
-                            <QuillEditor theme="snow" v-model:content="fields.long_description" contentType="html"/>
+                            <ckeditor :editor="editor" v-model="fields.long_description" ></ckeditor>
                         </div>
                         <div class="col-12 mt-2">
                             <span><b>ویژگی های محصول</b></span>
@@ -125,7 +125,9 @@
                                         <div class="d-flex gap-2 ">
                                             <span> قیمت اصلی : {{ number_format(variant.price) }} تومان</span>
                                             |
-                                            <span>قیمت با تخفیف : {{ number_format(variant.price_percent) }} تومان</span>
+                                            <span>قیمت با تخفیف : {{
+                                                    number_format(variant.price_percent)
+                                                }} تومان</span>
                                         </div>
                                         <div class="d-flex justify-items-center gap-2">
                                             <button class="btn" @click="editVariant(variant,index)"><i
@@ -222,21 +224,19 @@
 </template>
 
 <script>
-import {QuillEditor} from '@vueup/vue-quill'
-import '@vueup/vue-quill/dist/vue-quill.snow.css';
 import Loading from 'vue-loading-overlay';
 import 'vue-loading-overlay/dist/vue-loading.css';
 import Dropdown from 'primevue/dropdown';
 import AutoComplete from "primevue/autocomplete";
 import variantModal from "./components/variant-modal.vue";
+import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 
 export default {
     components: {
-        QuillEditor,
-        'v-loading': Loading,
         Dropdown,
         AutoComplete,
         'cp-variant-modal': variantModal,
+        'v-loading': Loading,
     },
     props: {
         actionForm: String,
@@ -246,6 +246,7 @@ export default {
     },
     data() {
         return {
+            editor: ClassicEditor,
             authToken: '',
             isLoading: false,
             categories: [],
@@ -312,9 +313,9 @@ export default {
             axios.post(`/shop/product/save`, {...self.fields}).then((res) => {
                 this.toast.success(res.data.message)
                 self.isLoading = false;
-                /*if (this.$props.actionForm === 'create') {
+                if (this.$props.actionForm === 'create') {
                     window.location.href = '/shop/product/list'
-                }*/
+                }
             }).catch((res) => {
                 this.isLoading = false;
                 this.toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
@@ -434,6 +435,9 @@ export default {
             this.fields.variants.splice(index, 1);
         },
         selectAttributeVariant(index) {
+            if (this.selectedAttributeVariantIndex !== index) {
+                this.fields.variants = [];
+            }
             this.selectedAttributeVariantIndex = index;
         },
         setSelectedAttributeVariantIndex() {
@@ -497,4 +501,7 @@ export default {
     right: unset !important;
     left: 3rem !important;
 }
+
+.ck-content { height:200px; }
+
 </style>
