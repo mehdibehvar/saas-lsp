@@ -45,6 +45,15 @@ class ProductFilter extends EntityFilter
         return $this;
     }
 
+    public function whereNotIn(string $column,array $target=null): static
+    {
+        if (empty($target) && !is_array($target)){
+            return $this;
+        }
+        $this->query->whereNotIn($column, $target);
+        return $this;
+    }
+
     public function between(string $column, string $start = null, string $end = null): static
     {
         if (!empty($start))

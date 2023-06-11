@@ -37,8 +37,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read Payment $payment
  * @property-read AccountingRecord $parent
  * @property-read User $user
- * @property-read \Illuminate\Database\Eloquent\Collection $children
- * @property-read \Illuminate\Database\Eloquent\Collection $records
+ * @property-read HasMany $children
+ * @property-read HasMany $records
  */
 class AccountingDocument extends Model
 {

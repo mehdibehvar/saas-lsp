@@ -18,7 +18,7 @@ class TopicsFilter extends EntityFilter
     public function __construct()
     {
         $this->query = Topic::query()
-            ->with(['creator', 'replies', 'replies.replier', 'attachments', 'community']);
+            ->with(['creator', 'replies', 'replies.replier', 'attachments', 'community', 'last_replier', 'resolver']);
     }
 
     public function status($status): self
@@ -59,6 +59,10 @@ class TopicsFilter extends EntityFilter
     // TODO: filter for subscriber user.
     public function creator($user): self
     {
+        //TODO: Replace it with when
+        if(is_null($user) or empty($user)){
+            return $this;
+        }
         /*if ($createdByMe || $user->just_a_subscriber()) {
             $this->query->where('creator_id', $user->id);
 

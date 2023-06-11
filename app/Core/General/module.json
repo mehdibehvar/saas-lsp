@@ -1,1 +1,1 @@
-{"type":"sub_module","name":"General","alias":"general","slug":"general","name_en":"General","name_fa":"عمومی","description":"ماژول ابزارهای عمومی","namespace":"App\\Core\\General","icon_class":"si-nut-r","route_name":"","is_active":1}
+{"type":"sub_module","name":"General","alias":"general","slug":"general","name_en":"General","name_fa":"","namespace":"App\\Core\\General","icon_class":"","route_name":"","is_active":1}

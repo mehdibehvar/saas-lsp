@@ -76,4 +76,9 @@ class Quiz extends Model
     {
         return $this->hasMany(Answersheet::class, 'quiz_id');
     }
+
+    public function isUserParticipated($userId)
+    {
+        return (bool)$this->answersheets->where('user_id', '=', $userId)->first();
+    }
 }

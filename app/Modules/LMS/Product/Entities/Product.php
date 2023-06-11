@@ -4,8 +4,10 @@ namespace App\Modules\LMS\Product\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
+use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -163,7 +165,34 @@ class Product extends Model
     {
         $teachers = $this->getTeachersAttribute();
 
-        return User::find(array_key_first($teachers));
+        return User::with(['employee.position'])->find(($teachers[array_key_first($teachers)]['id'] ?? null));
+    }
+
+    public function allFacultyMembersExceptsMainTeacher(): array
+    {
+        $teachers = $this->getTeachersAttribute();
+        $mentors = $this->getMentorsAttribute();
+
+        if (isset($teachers[array_key_first($teachers)])) {
+            unset($teachers[array_key_first($teachers)]);
+        }
+
+        $faculty = [];
+        foreach ($teachers as $teacher) {
+            if (is_null($teacher) or empty($teacher)) {
+                continue;
+            }
+            $faculty[] = User::with(['employee.position'])->find($teacher['id']);
+        }
+
+        foreach ($mentors as $mentor) {
+            if (is_null($mentor) or empty($mentor)) {
+                continue;
+            }
+            $faculty[] = User::with(['employee.position'])->find($mentor['id']);
+        }
+
+        return $faculty;
     }
 
     public function remove()
@@ -321,17 +350,11 @@ class Product extends Model
 
     public function nextChapter(ProductItem $productItem)
     {
-        $chapters = $this->items()
+        return $this->items()
             ->where('type', ProductItemType::Chapter)
+            ->where('order', $productItem->order + 1)
             ->orderBy('order')
-            ->get();
-
-        return $chapters->where('order', $productItem->order + 1);
-//        return $this->items()
-//            ->where('type', ProductItemType::Chapter)
-//            ->where('order', $productItem->order + 1)
-//            ->orderBy('order')
-//            ->first();
+            ->first();
     }
 
     public function prevChapter(ProductItem $productItem)
@@ -345,7 +368,7 @@ class Product extends Model
 
     public function nextItem(ProductItem $productItem)
     {
-       return ProductItem::where('parent_id', $productItem->parent_id)
+        return ProductItem::where('parent_id', $productItem->parent_id)
             ->where('order', $productItem->order + 1)
             ->orderBy('order')->first();
     }
@@ -383,7 +406,7 @@ class Product extends Model
 
     public function getMentorsAttribute()
     {
-//        return Mentor::where('product_id', $this->id)->get();
+        return json_decode($this->attributes['mentors'] ?? '', true) ?? [];
     }
 
     public function getInterviewersAttribute()

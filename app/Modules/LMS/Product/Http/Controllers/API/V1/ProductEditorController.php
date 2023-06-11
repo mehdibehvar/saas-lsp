@@ -448,7 +448,7 @@ class ProductEditorController extends Controller
         return $items;
     }
 
-    public function getAllItemsAsFlat(Product $product, array $types = []): array
+    public function getAllItemsAsFlat(Product $product, array $types = [], $justPublished = false): array
     {
         $stats = [
             'headings_count' => $product->items()->where('type', ProductItemType::Heading)->count(),
@@ -466,28 +466,41 @@ class ProductEditorController extends Controller
             ->items()
             ->with('attachments')
             ->whereIn('type', $defaultType)
-            ->orderBy('order')
-            ->get()
-            ->each(function ($item) use ($stats) {
-                if (in_array($item->type, [ProductItemType::Chapter, ProductItemType::Contest, ProductItemType::Assessment])) {
+            ->orderBy('order');
 
-                    $item->items = $item->items()->with('attachments')->orderBy('order')->get()->each(function ($item) use ($stats) {
-                        $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : verta($item->scheduled_for?->format('Y-m-d H:i:s'))->format('Y-m-d H:i:s');
-                        $attachments = $item->attachments;
-                        $attachmentsCount = [];
-                        foreach ($attachments as $attachment) {
-                            if (!is_null($attachment->url)) {
-                                $attachment->full_url = Storage::url($attachment->url);
-                            }
-                            isset($attachmentsCount[$attachment->type->value]) ?
-                                $attachmentsCount[$attachment->type->name] += 1 :
-                                $attachmentsCount[$attachment->type->name] = 1;
-                        }
-                        $item->attachments_count = $attachmentsCount;
+        if ($justPublished) {
+            $items = $items->whereNotNull('published_at')->get();
+        } else {
+            $items = $items->get();
+        }
 
-                    })->toArray();
+
+        $items = $items->each(function ($item) use ($stats, $justPublished) {
+            if (in_array($item->type, [ProductItemType::Chapter, ProductItemType::Contest, ProductItemType::Assessment])) {
+                $items = $item->items()->with('attachments')->orderBy('order');
+                if($justPublished){
+                    $items = $items->whereNotNull('published_at')->get();
+                }else{
+                    $items = $items->get();
                 }
-            })->toArray();
+
+                $item->items = $items->each(function ($item) use ($stats) {
+                    $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : verta($item->scheduled_for?->format('Y-m-d H:i:s'))->format('Y-m-d H:i:s');
+                    $attachments = $item->attachments;
+                    $attachmentsCount = [];
+                    foreach ($attachments as $attachment) {
+                        if (!is_null($attachment->url)) {
+                            $attachment->full_url = Storage::url($attachment->url);
+                        }
+                        isset($attachmentsCount[$attachment->type->value]) ?
+                            $attachmentsCount[$attachment->type->name] += 1 :
+                            $attachmentsCount[$attachment->type->name] = 1;
+                    }
+                    $item->attachments_count = $attachmentsCount;
+
+                })->toArray();
+            }
+        })->toArray();
 
         return [
             'stats' => $stats,

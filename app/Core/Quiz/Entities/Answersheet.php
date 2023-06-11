@@ -5,10 +5,12 @@ namespace App\Core\Quiz\Entities;
 use App\Core\Quiz\Database\Factories\AnswersheetFactory;
 use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -30,6 +32,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read Quiz $quiz
  * @property-read User $user
  * @property-read User $corrector
+ * @property-read HasMany|Answer[] $answers
  */
 class Answersheet extends Model
 {
@@ -51,6 +54,18 @@ class Answersheet extends Model
         return AnswersheetFactory::new();
     }
 
+    public static function init(Quiz $quiz): self
+    {
+        return Answersheet::query()
+            ->updateOrCreate([
+                'quiz_id' => $quiz->id,
+                'user_id' => UserService::userId(),
+            ], [
+                'status' => AnswersheetStatus::Inprogress,
+                'ends_at' => now(),
+            ]);
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
@@ -64,5 +79,10 @@ class Answersheet extends Model
     public function quiz(): BelongsTo
     {
         return $this->belongsTo(Quiz::class, 'quiz_id');
+    }
+
+    public function answers(): HasMany
+    {
+        return $this->hasMany(Answer::class, 'answersheet_id');
     }
 }

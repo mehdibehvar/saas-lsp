@@ -5,7 +5,7 @@
         <section>
             <div class="header row">
                 <div class="col-xl-2 col-lg-3 col-4">
-                    <a href="#" data-jsc="modal#modal-create-user"  class="btn-success sm w-100">
+                    <a href="#" data-jsc="modal#modal-create-user" class="btn-success sm w-100">
                         <i class="si-pl us-r icon"></i>
                         افزودن
                         <span class="d-none d-sm-inline">کاربر جدید</span>
@@ -30,7 +30,8 @@
                     <div class="list-row">
                         <div class="content">
                             <div class="scrollable">
-                                <img class="avatar lg" src="{{ \Creativeorange\Gravatar\Facades\Gravatar::get($user->email) }}"
+                                <img class="avatar lg"
+                                     src="{{ !is_null($user->email) ?  \Creativeorange\Gravatar\Facades\Gravatar::get($user->email) : 'https://www.gravatar.com/avatar/03cb9a9e92b27c603bf2f87b5f4a4c66.jpg?s=80&d=mp&r=g' }}"
                                      alt="{{ $user->real_name }}">
                                 <div class="list-col">
                                     <span class="title">{{ $user->real_name }}</span>

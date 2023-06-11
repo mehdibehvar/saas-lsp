@@ -122,8 +122,30 @@ class ProductController extends Controller
             ProductItemType::Chapter,
             ProductItemType::Contest,
             ProductItemType::Assessment
-        ]);
+        ], true);
+
         unset($chapters['stats']);
+
+        foreach ($chapters['items'] as $key => $chapter) {
+            $productItemsCount = count($chapter['items']);
+            if (auth('sanctum')->user()) {
+                $chapterItemLogsCount = EnrollmentLog::query()
+                    ->where('user_id', auth('sanctum')->user()->id)
+                    ->whereIn('product_item_id', collect($chapter['items'])->pluck('id')->toArray())
+                    ->count();
+                $chapters['items'][$key]['progress_percent'] = PercentageCalculation::twoNumber($chapterItemLogsCount, $productItemsCount);
+            }
+
+            $chapterItemsAttachmentsDuration = 0;
+            collect($chapter['items'])->pluck('attachments')->each(function ($attachments) use (&$chapterItemsAttachmentsDuration) {
+                foreach ($attachments as $attachment) {
+                    $chapterItemsAttachmentsDuration += $attachment['duration'];
+                }
+            });
+
+            $chapters['items'][$key]['items_count'] = $productItemsCount;
+            $chapters['items'][$key]['attachment_duration_sum'] = $chapterItemsAttachmentsDuration;
+        }
 
         return JsonResponse::success('', $chapters);
     }
@@ -435,6 +457,48 @@ class ProductController extends Controller
         }
     }
 
+    public function getFaculty(Request $request, Product $product)
+    {
+        //TODO: Avatar
+        return JsonResponse::success('', [
+            'main_teacher' => $product->mainTeacher(),
+            'others' => $product->allFacultyMembersExceptsMainTeacher(),
+        ]);
+    }
+
+    public function getDemoVideos(Request $request, Product $product)
+    {
+        $demoVideos = $product
+            ->items()
+            ->with('attachments')
+            ->where('type', ProductItemType::Video)
+            ->where('is_demo', 1)
+            ->inRandomOrder()
+            ->take(7)
+            ->get()
+            ->toArray();
+
+        return JsonResponse::success('', $demoVideos);
+    }
+
+    public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void
+    {
+        foreach ($terms as $term) {
+            $this->terms[] = [
+                'term_id' => $term,
+                'term_type' => $type->value,
+                'is_main' => $mainTerm == $term
+            ];
+        }
+    }
+
+    public function stats(Request $request)
+    {
+        return JsonResponse::success('', [
+            'on_sale_products_count' => Product::where('is_on_sale', 1)->count(),
+        ]);
+    }
+
     private function updateProduct(Request $request, UpdateProductDTO $productInfo)
     {
         $product = Product::find($request->get('product_id'));
@@ -475,16 +539,5 @@ class ProductController extends Controller
             'persona_ids' => $productInfo->getPersonaIds(),
         ]);
         return $product;
-    }
-
-    public function prepareTerms(TermType $type, array $terms, string $mainTerm = null): void
-    {
-        foreach ($terms as $term) {
-            $this->terms[] = [
-                'term_id' => $term,
-                'term_type' => $type->value,
-                'is_main' => $mainTerm == $term
-            ];
-        }
     }
 }

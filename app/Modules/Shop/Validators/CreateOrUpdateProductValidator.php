@@ -19,13 +19,14 @@ class CreateOrUpdateProductValidator extends EntityValidator
             'slug' => 'required|regex:/^[A-Za-z0-9.-]+$/',
             'status' => ['required', Rule::in($validProductStatus)],
             'brand' => 'nullable',
-            'brand.id' => 'nullable|exists:organizations,id',
+            'brand.id' => 'nullable|exists:org_organizations,id',
             'category' => 'required',
             'category.id' => 'required|exists:core_terms,id',
             'short_description' => 'nullable|string',
             'long_description' => 'required',
             'recommended_products' => 'nullable|array',
-            'recommended_products.*.id' => 'nullable|exists:shop_products,id'
+            'recommended_products.*.id' => 'nullable|exists:shop_products,id',
+            'gallery_images' => 'nullable',
         ];
     }
 }

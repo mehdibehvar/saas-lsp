@@ -2,6 +2,7 @@
 
 namespace App\Modules\HLMS\Entities;
 
+use App\Core\Bookmark\Traits\HasBookmark;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Database\Factories\LessonFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -25,12 +26,12 @@ use Illuminate\Support\Str;
  * @property \Illuminate\Support\Carbon $updated_at
  *
  * @property-read Module $module
- * @property-read \Illuminate\Database\Eloquent\Collection $sections
  * @property-read User $creator
+ * @property-read HasMany|Section[] $sections
  */
 class Lesson extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, HasBookmark;
 
     protected $table = 'hlms_lessons';
 

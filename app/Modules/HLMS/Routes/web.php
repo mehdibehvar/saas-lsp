@@ -6,6 +6,7 @@ use App\Modules\HLMS\Entities\Module;
 use App\Modules\HLMS\Entities\Section;
 use App\Modules\HLMS\Entities\Subscription;
 use App\Modules\HLMS\Http\Controllers\CourseController;
+use App\Modules\HLMS\Http\Controllers\HlmsAnswersController;
 use App\Modules\HLMS\Http\Controllers\LessonController;
 use App\Modules\HLMS\Http\Controllers\ModuleController;
 use App\Modules\HLMS\Http\Controllers\SectionController;
@@ -89,12 +90,17 @@ Route::prefix('hlms/section')
             ->name('delete');
     });
 
+// Manage subscriber
 Route::prefix('hlms/subscription')
     ->name('hlms.subscription.')
     ->group(function () {
         Route::get('list', [SubscriptionController::class, 'list'])
             ->can('viewAny', Subscription::class)
             ->name('list');
+
+        Route::get('get-for-select', [SubscriptionController::class, 'getForSelect'])
+            ->can('viewAny', Subscription::class)
+            ->name('getForSelect');
 
         Route::post('add', [SubscriptionController::class, 'createOrUpdate'])
             ->can('create', Subscription::class)
@@ -109,17 +115,31 @@ Route::prefix('hlms/subscription')
             ->name('delete');
     });
 
-Route::get('hlms/{course}', [ShowCourseController::class, 'toShow'])
-    ->can('show', 'course')
-    ->name('hlms.toShow');
+// Manage subscriber quiz answers
+Route::prefix('hlms/answersheet')
+    ->name('hlms.answersheet.')
+    ->group(function () {
+        Route::get('list', [HlmsAnswersController::class, 'list'])
+//            ->can('viewAny', Persona::class)
+            ->name('list');
+    });
 
-Route::get('hlms/{course}/completed', [ShowCourseController::class, 'courseCompleted'])
-    ->name('hlms.completed');
+// Show the course to the subscriber
+Route::prefix('hlms')
+    ->name('hlms.')
+    ->group(function () {
+        Route::get('{course}', [ShowCourseController::class, 'toShow'])
+            ->can('show', 'course')
+            ->name('toShow');
 
-Route::get('hlms/{course}/{lesson}', [ShowCourseController::class, 'show'])
-    ->can('show', 'course')
-    ->name('hlms.show');
+        Route::get('{course}/completed', [ShowCourseController::class, 'courseCompleted'])
+            ->name('completed');
 
-Route::post('hlms/{course}/{section}', [ShowCourseController::class, 'completedSection'])
-    ->can('completed', Section::class.',section,course')
-    ->name('hlms.completedSection');
+        Route::get('{course}/{lesson}', [ShowCourseController::class, 'show'])
+            ->can('show', 'course')
+            ->name('show');
+
+        Route::post('{course}/{section}', [ShowCourseController::class, 'completedSection'])
+            ->can('completed', Section::class.',section,course')
+            ->name('completedSection');
+    });

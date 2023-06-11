@@ -44,7 +44,19 @@
         </div>
     </div>
 
-    <div class="{{ isset($isModal) ? 'footer' : 'mt-4' }}">
+    <div class="row {{ isset($isModal) ? 'footer' : 'mt-4' }}">
+        <div class="col-12 mb-3">
+            <label>
+                <input class="switch" type="checkbox" name="do_shared" {{ isset($question) && $question->do_shared ? 'checked' : '' }}>
+                <span>پاسخ سوال به اشتراک گذاشته بشود؟</span>
+            </label>
+        </div>
+        <div class="col-12 mb-3">
+            <label>
+                <input class="switch" type="checkbox" name="is_survey" {{ isset($question) && $question->is_survey ? 'checked' : '' }}>
+                <span>آیا این سوال یک نظرسنجی است؟</span>
+            </label>
+        </div>
         <div class="col-12">
             <div class="row d-flex align-items-center">
                 <div class="{{ isset($question) ? 'col-sm-6' : 'col-sm-8' }} col-12 d-flex align-items-center">
@@ -56,7 +68,8 @@
                         </label>
                     </div>
                     @if(isset($question) && $question->attachments->first())
-                        <a class="text-primary fs-14 me-2" href="{{ storage_url($question->attachments->first()->url) }}" target="_blank"
+                        <a class="text-primary fs-14 me-2"
+                           href="{{ storage_url($question->attachments->first()->url) }}" target="_blank"
                            download="download">دانلود فایل</a>
                     @endisset
                 </div>

@@ -3,10 +3,14 @@
 namespace App\Core\Quiz\Entities;
 
 use App\Core\Quiz\Database\Factories\AnswerFactory;
+use App\Core\Quiz\Enums\AnswerStatus;
+use App\Core\Quiz\Enums\QuestionType;
+use App\Core\User\Entities\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -18,12 +22,17 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property integer $point
  *
  * @property array $answer
- * @property boolean $is_correct
+ * @property array $corrected_answer
+ * @property AnswerStatus $status
  *
  * @property Carbon $created_at
  * @property Carbon $updated_at
  *
  * @property Question $question
+ * @property Answersheet $answersheet
+ * @property User $user
+ * @property Quiz $quiz
+ * @property HasMany $logs
  */
 class Answer extends Model
 {
@@ -35,7 +44,7 @@ class Answer extends Model
 
     protected $casts = [
         'answer' => 'array',
-        'is_correct' => 'boolean',
+        'status' => AnswerStatus::class,
     ];
 
     protected static function newFactory()
@@ -43,8 +52,52 @@ class Answer extends Model
         return AnswerFactory::new();
     }
 
+    public static function answerIsCorrect(Question $question, $answer)
+    {
+        if ($question->type == QuestionType::MultiChoice) {
+            $options = $question->payload['options'] ?? [];
+            foreach ($options as $option) {
+                if (isset($option['is_correct']) && $option['is_correct'] == 1 && !in_array($option['text'], $answer)) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    public function normalizeAnswer()
+    {
+        $answer = $this->answer;
+        if (is_array($answer)) {
+            return implode(', ', $answer);
+        }
+
+        return $answer;
+    }
+
     public function question(): BelongsTo
     {
         return $this->belongsTo(Question::class, 'question_id');
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function quiz(): BelongsTo
+    {
+        return $this->belongsTo(Quiz::class, 'quiz_id');
+    }
+
+    public function answersheet(): BelongsTo
+    {
+        return $this->belongsTo(Answersheet::class, 'answersheet_id');
+    }
+
+    public function logs(): HasMany
+    {
+        return $this->hasMany(AnswerLog::class, 'answer_id');
     }
 }

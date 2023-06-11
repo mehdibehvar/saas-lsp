@@ -39,9 +39,10 @@ class ActionLog extends Model
         'action' => ActionLogType::class,
     ];
 
-    public function metadata(): \App\Core\General\Contracts\Entities\EntityMetadata {
+    public function metadata(): EntityMetadata
+    {
         return new EntityMetadata('Action log', 'لاگ ها');
-	}
+    }
 
     public static function add(int $user_id, Model $model, int $action, int $value = null): self
     {

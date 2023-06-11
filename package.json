@@ -12,6 +12,9 @@
         "vite": "^3.0.0"
     },
     "dependencies": {
+        "@ckeditor/ckeditor5-build-classic": "^38.0.1",
+        "@ckeditor/ckeditor5-vue": "^5.1.0",
+        "@coders-tm/vue-number-format": "^3.27.0",
         "@vitejs/plugin-vue": "^3.0.1",
         "@vueup/vue-quill": "^1.0.1",
         "click-outside-vue3": "^4.0.1",

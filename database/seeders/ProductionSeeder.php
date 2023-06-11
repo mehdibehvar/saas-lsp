@@ -9,6 +9,7 @@ use App\Core\Platform\Database\Seeders\ProjectSettingsSeeder;
 use App\Core\Platform\Database\Seeders\SettingsTableSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\User\Entities\User;
+use App\Modules\Dashboard\Database\Seeders\WidgetTableSeeder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Artisan;
@@ -74,6 +75,8 @@ class ProductionSeeder extends Seeder
             SettingsTableSeeder::class,
             ProjectSettingsSeeder::class,
             EventsTableSeeder::class,
+            WidgetTableSeeder::class,
         ]);
+
     }
 }

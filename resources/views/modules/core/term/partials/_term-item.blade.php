@@ -11,7 +11,7 @@
                    data-after-success="refresh">حذف تنها</a>
                 <a class="text-danger hoverable" data-jsc="ajax-request"
                    data-ajax='{"route": "{{ route('core.term.delete', $term->id) }}","_token":"{{ csrf_token() }}","deleteChildren":"true"}'
-                   data-after-success="refresh">حذف با زیرمحموعه</a>
+                   data-after-success="refresh">حذف با زیرمجموعه</a>
                 <a href="#">پیش‌نمایش</a>
             </div>
         </div>

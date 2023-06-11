@@ -97,7 +97,7 @@ class Enrollment extends Model
         $enrollment->type = $enrollmentType;
         $enrollment->pay_amount = $payAmount;
         $enrollment->user()->associate($user);
-        $enrollment->entity_type = get_class($entity) . '::class';
+        $enrollment->entity_type = get_class($entity);
         $enrollment->entity_id = $entity->id;
         $enrollment->access_percent = 100;
         $enrollment->is_active = true;
@@ -135,10 +135,12 @@ class Enrollment extends Model
 
     public static function exists(int $userId, int $entityId, $entityType = Product::class): bool
     {
-        return self::where(['user_id' => $userId])->where([
-            'entity_type' => $entityType,
-            'entity_id' => $entityId
-        ])->whereNull('refunded_at')->count();
+        return self::query()
+            ->where('user_id', $userId)
+            ->where('entity_type', $entityType)
+            ->where('entity_id', $entityId)
+            ->whereNull('refunded_at')
+            ->count();
     }
 
     public static function findByUserAndProduct(int $user_id, int $product_id)
@@ -321,24 +323,6 @@ class Enrollment extends Model
         return $this->must_paid - $this->current_paid;
     }
 
-//    public function getProgressPercentAttribute(): int
-//    {
-//        /*if ($this->published_items_count) {
-//            if ($this->product->isCompleted()) {
-//                $percent = ceil(($this->completed_count / $this->published_items_count) * 100);
-//            } else {
-//                $percent = ceil(($this->completed_count / $this->product->items()->count()) * 100);
-//            }
-//
-//            if ($percent > 100)
-//                return 100;
-//        }
-//
-//        return $percent ?? 0;*/
-//
-//        return $this->attributes['progress_percent'];
-//    }
-
     public function getPublishedItemsCountAttribute(): int
     {
         return $this->product->items()->where('type', ProductItemType::Video)->whereNotNull('published_at')->count();
@@ -398,7 +382,7 @@ class Enrollment extends Model
 
     public function scopeForEntity($query, Product|ProductItem $entity)
     {
-        return $query->where('entity_id', $entity->getKey())->where('entity_type', (get_class($entity) . '::class'));
+        return $query->where('entity_id', $entity->getKey())->where('entity_type', (get_class($entity)));
     }
 
     public function scopeNotRefunded($query)

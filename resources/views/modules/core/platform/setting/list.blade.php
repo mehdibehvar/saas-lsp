@@ -64,33 +64,39 @@
                                                 class="@if(($setting->payload->is_ltr ?? false)) ltr @endif {{ ($setting->payload->is_multiple ?? false) ? 'select2' : '' }}"
                                                 {{ ($setting->payload->is_multiple ?? false) ? 'multiple="multiple"' : '' }} name="{{ $setting->key }}{{ ($setting->payload->is_multiple ?? false) ? '[]' : '' }}">
                                             <option>انتخاب کنید ...</option>
-                                            @foreach($setting->options as $key => $value)
-                                                @php($isSelected = ($setting->payload->is_multiple ?? false) && $setting->value ? in_array($key, json_decode($setting->value, true)) : $key == $setting->value)
-                                                <option value="{{$key}}" {{ $isSelected ? 'selected' : '' }}>{{ $value }}</option>
-                                            @endforeach
+                                            @if($setting->options)
+                                                @foreach($setting->options as $key => $value)
+                                                    @php($isSelected = ($setting->payload->is_multiple ?? false) && $setting->value ? in_array($key, json_decode($setting->value, true)) : $key == $setting->value)
+                                                    <option value="{{$key}}" {{ $isSelected ? 'selected' : '' }}>{{ $value }}</option>
+                                                @endforeach
+                                            @endif
                                         </select>
                                     </div>
                                 @elseif($setting->type->isRadio())
                                     <div class="col-sm-4">
-                                        @foreach($setting->options as $key => $value)
-                                            <label class="ms-3 @if($setting->payload?->is_ltr) ltr @endif">
-                                                <input type="{{$setting->type}}" name="{{ $setting->key }}"
-                                                       value="{{ $key }}"
-                                                       @if($key == $setting->value) checked="checked" @endif>
-                                                {{ $value }}
-                                            </label>
-                                        @endforeach
+                                        @if($setting->options)
+                                            @foreach($setting->options as $key => $value)
+                                                <label class="ms-3 @if($setting->payload?->is_ltr) ltr @endif">
+                                                    <input type="{{$setting->type}}" name="{{ $setting->key }}"
+                                                           value="{{ $key }}"
+                                                           @if($key == $setting->value) checked="checked" @endif>
+                                                    {{ $value }}
+                                                </label>
+                                            @endforeach
+                                        @endif
                                     </div>
                                 @elseif($setting->type->isCheckbox())
                                     <div class="col-sm-4">
-                                        @foreach($setting->options as $key => $value)
-                                            <label class="ms-3 @if($setting->payload?->is_ltr) ltr @endif">
-                                                <input type="{{$setting->type}}" name="{{ $setting->key }}[]"
-                                                       value="{{ $key }}"
-                                                       @if($setting->value && in_array($key,json_decode($setting->value, true))) checked="checked" @endif>
-                                                {{ $value }}
-                                            </label>
-                                        @endforeach
+                                        @if($setting->options)
+                                            @foreach($setting->options as $key => $value)
+                                                <label class="ms-3 @if($setting->payload?->is_ltr) ltr @endif">
+                                                    <input type="{{$setting->type}}" name="{{ $setting->key }}[]"
+                                                           value="{{ $key }}"
+                                                           @if($setting->value && in_array($key,json_decode($setting->value, true))) checked="checked" @endif>
+                                                    {{ $value }}
+                                                </label>
+                                            @endforeach
+                                        @endif
                                     </div>
                                 @elseif($setting->type->isFile())
                                     <div class="col-sm-4">

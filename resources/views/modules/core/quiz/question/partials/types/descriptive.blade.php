@@ -29,7 +29,8 @@
     <div class="col-lg-6 col-12 mt-3">
         <div class="input-group">
             <label>تاخیر زمانی نمایش پاسخ صحیح به کاربر</label>
-            <select name="correct_answer_display_time">
+            <select name="payload[correct_answer_display_time]">
+                <option value="false">عدم نمایش پاسخ به کاربر</option>
                 <option value="0">بلافاصله پس از ارسال پاسخ</option>
                 <option value="3600">یک ساعت پس از ارسال پاسخ</option>
                 <option value="10800">سه ساعت پس از ارسال پاسخ</option>

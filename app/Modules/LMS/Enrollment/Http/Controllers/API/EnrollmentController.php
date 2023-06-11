@@ -4,8 +4,10 @@ namespace App\Modules\LMS\Enrollment\Http\Controllers\API;
 
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\User\Http\Resources\Api\V1\UserEnrollmentsResource;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
 use Illuminate\Http\Request;
 
@@ -39,10 +41,10 @@ class EnrollmentController extends Controller
 
     public function getEnrollments(Request $request)
     {
-        $enrollments = Enrollment::with('product')->where('user_id', $request->user()->id)
-            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'))
-            ->toArray();
+        $enrollments = Enrollment::with(['product.items'])
+            ->where('user_id', $request->user()->id)
+            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
 
-        return JsonResponse::success('', $enrollments);
+        return JsonResponse::success('', UserEnrollmentsResource::collection($enrollments)->toArray($request));
     }
 }

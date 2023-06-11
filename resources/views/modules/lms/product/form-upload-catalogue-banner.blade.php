@@ -52,7 +52,7 @@
 
                         <div class="col-md-3">
                             <div class="card padding h-100 bg-secondary-3 gap-2">
-                                <div class="header justify-content-center mb-auto">آیکن تک‌رنگ</div>
+                                <div class="header justify-content-center mb-auto">آیکون تک‌رنگ</div>
                                 <div class="px-0">
                                     <div class="row">
                                         @if($product->icon_single_color != '')
@@ -84,7 +84,7 @@
                         </div>
                         <div class="col-md-3">
                             <div class="card padding h-100 bg-secondary-3 gap-2">
-                                <div class="header justify-content-center mb-auto">آیکن چند‌‌رنگ</div>
+                                <div class="header justify-content-center mb-auto">آیکون چند‌‌رنگ</div>
                                 <div class="px-0">
                                     <div class="row">
                                         @if($product->icon_multi_color != '')

@@ -3,6 +3,7 @@
 namespace App\Core\Quiz\Database\Factories;
 
 use App\Core\Quiz\Entities\Answer;
+use App\Core\Quiz\Enums\AnswerStatus;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class AnswerFactory extends Factory
@@ -18,7 +19,7 @@ class AnswerFactory extends Factory
             'question_id' => 0,
             'point' => rand(1, 10) * 10,
             'answer' => [],
-            'is_correct' => rand(0, 1),
+            'status' => $this->faker->randomElement(AnswerStatus::cases()),
         ];
     }
 }

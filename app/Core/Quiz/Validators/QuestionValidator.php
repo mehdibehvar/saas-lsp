@@ -20,6 +20,8 @@ class QuestionValidator extends EntityValidator
             'media' => 'nullable|string|max:256',
             'answer_description' => 'nullable|string',
             'difficulty_level' => 'nullable|in:' . implode(',', array_column(DifficultyLevel::cases(), 'value')),
+            'is_survey' => 'nullable|in:on',
+            'do_shared' => 'nullable|in:on',
         ];
     }
 
@@ -56,7 +58,7 @@ class QuestionValidator extends EntityValidator
 
             return true;
         }
-        if (! $isCorrectOptionSelected) {
+        if (! $isCorrectOptionSelected && !$this->get('is_survey')) {
             $this->setError('هیچ گزینه صحیحی را انتخاب نکرده اید!');
 
             return true;

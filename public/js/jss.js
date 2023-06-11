@@ -72,7 +72,7 @@ $(document).ready(function ($) {
     });
 
     // Dropdown
-    $(document).on('click', '[data-jsc=dropdown]', function (e) {
+    $(document).on('click', '[data-jsc=dropdown], .dropdown', function (e) {
         e.stopPropagation();
 
         $(this).toggleClass('show');
@@ -86,6 +86,12 @@ $(document).ready(function ($) {
     });
 
     $(document).on('change', '[data-jsc=ajax-request-onChange]', function (e) {
+        e.preventDefault();
+
+        Utils.handleAjaxRequest($(this));
+    });
+
+    $(document).on('keyup', '[data-jsc=ajax-request-onkeyup]', function (e) {
         e.preventDefault();
 
         Utils.handleAjaxRequest($(this));
@@ -240,10 +246,11 @@ $(document).ready(function ($) {
 
     $(document).on('focusout', '.input input, .input textarea', function () {
         let _this = $(this);
-
+        _this.closest('.input').removeClass('focus');
         if (_this.val() == '') {
-            _this.closest('.input').removeClass('focus');
             _this.closest('.input').removeClass('not_empty');
+        } else {
+            _this.closest('.input').addClass('not_empty');
         }
     });
 
@@ -292,7 +299,10 @@ $(document).ready(function ($) {
     $(document).on('click', '.nestable-collapse-toggle', function (e) {
         let _this = $(this);
 
-        if ($(e.target).hasClass('row-icon') && !$(e.target).hasClass('si-arrow-bottom-circle')) {
+        if (
+            ($(e.target).hasClass('row-icon') || $(e.target).is('input') || $(e.target).is('label')) &&
+            !$(e.target).hasClass('si-arrow-bottom-circle')
+        ) {
             return;
         }
 
@@ -784,6 +794,10 @@ const toFaNumber = function (number) {
     return str;
 }
 
+const dd = function (data) {
+    console.log(data);
+}
+
 const Utils = {
     handleAjaxForm: function (formTag) {
         const ajaxForm = new AjaxForm(formTag);
@@ -791,6 +805,10 @@ const Utils = {
             return false;
         }
         ajaxForm.beforeFilesUpload(function () {
+            let closure = formTag.data('before-send');
+            if (closure && window[closure]) {
+                window[closure]({tag:formTag})
+            }
             ajaxForm.form.find('button:not([type=button]),[type=submit]').addClass('spinner-left');
         });
         ajaxForm.onFailedFileUpload(function (error) {
@@ -809,6 +827,14 @@ const Utils = {
             ajaxForm.form.find('.upload-progress').remove();
             toast(response.message)
             switch (ajaxForm.afterSuccessAction) {
+                case 'closure' :
+                    let fnName = tag.data('fn');
+                    if (fnName && window[fnName]) {
+                        window[fnName](({"tag":tag,"response":response.data}));
+                    }else {
+                        alert('تابع پاس داده شده معتبر نمی باشد.');
+                    }
+                    break;
                 case 'hide-modal':
                     setTimeout(function () {
                         ajaxForm.form.closest('.modal').modal('hide')
@@ -828,6 +854,10 @@ const Utils = {
                         redirect_to = response.data.backUrl
                     }
                     setTimeout(function () {
+                        if (redirect_to.split('#')[0] == window.location.href) {
+                            location.replace(redirect_to);
+                            location.reload();
+                        }
                         location.replace(redirect_to);
                     }, 700)
                     break
@@ -851,6 +881,12 @@ const Utils = {
         ajaxForm.submit();
     },
     handleAjaxRequest: function (tag) {
+        let closure = tag.data('before-send');
+
+        if (closure && window[closure]) {
+            window[closure]({tag:tag})
+        }
+
         const data = JSON.parse(tag.attr('data-ajax')),
             route = data.route,
             method = tag.data('method') ?? 'post',
@@ -888,21 +924,35 @@ const Utils = {
                 tag.find('.bubble').addClass("bubble-motion");
                 break;
         }
-        tag.css('opacity', 0.5)
+        tag.css('opacity', 0.5);
+
+        if (!data._token) {
+            data._token = Utils.getCsrfToken();
+        }
+
+        tag.addClass('spinner-left');
 
         $.ajax({
             url: route,
             data: data,
             method: method,
             success: function (response) {
+                tag.removeClass('spinner-left');
                 if (response.message) {
                     toast(response.message)
                 }
                 tag.css('opacity', 1);
                 switch (action) {
+                    case 'closure' :
+                        let fnName = tag.data('fn');
+                        if (fnName && window[fnName]) {
+                            window[fnName](({"tag":tag,"response":response.data}));
+                        }else {
+                            alert('تابع پاس داده شده معتبر نمی باشد.');
+                        }
+                        break;
                     case 'refresh':
                         let redirect_to = window.location.href;
-
                         if (tag.data('backurl')) {
                             redirect_to = tag.data('backurl');
                         }
@@ -914,9 +964,11 @@ const Utils = {
                         }, 700);
                     case 'replace':
                         target.html(response.data.html);
+                        target.trigger('change');
                         break;
                     case 'append':
                         target.append(response.data.html);
+                        target.trigger('change');
                         break;
                     case 'like':
                         let likeCounter = tag.find('.count'),
@@ -936,10 +988,13 @@ const Utils = {
                             target.html(response.data.html);
                         }, 800);
                         break;
-                }
-                let removeTarget = tag.closest(tag.data('remove'));
-                if (removeTarget.length != 0) {
-                    removeTarget.remove();
+                    case 'bookmark':
+                        if (tag.hasClass('si-bookmark-plus-r')) {
+                            tag.removeClass('si-bookmark-plus-r').addClass('si-bookmark-plus')
+                        } else {
+                            tag.removeClass('si-bookmark-plus').addClass('si-bookmark-plus-r')
+                        }
+                        break;
                 }
             },
             error: function (response) {

@@ -6,7 +6,9 @@ use App\Core\General\Utilities\Ip;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property-read int id
@@ -28,6 +30,19 @@ class EnrollmentLog extends Model
     public $table = 'lms_enrollment_logs';
 
     protected $guarded = [];
+
+    public static function logs(int $enrollmentId, int $userId, int $productItemId = null): Collection
+    {
+        $query = self::query()
+            ->where('enrollment_id', $enrollmentId)
+            ->where('user_id', $userId);
+
+        if ($productItemId) {
+            $query->where('product_item_id', $productItemId);
+        }
+
+        return $query->get();
+    }
 
     public static function visited(ProductItem $productItem, Enrollment $enrollment, User $user, Ip $ip): void
     {
@@ -123,5 +138,11 @@ class EnrollmentLog extends Model
         ]);
 
         $enrollment->updateProgressPercent()->save();
+    }
+
+
+    public function productItem(): BelongsTo
+    {
+        return $this->belongsTo(ProductItem::class, 'product_item_id');
     }
 }

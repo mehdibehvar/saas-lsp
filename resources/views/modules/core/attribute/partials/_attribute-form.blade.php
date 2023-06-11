@@ -80,7 +80,15 @@
             نمایش در لیست فیلترها
         </label>
     </div>
-
+    <div class="col-lg-4 col-12">
+        <label>
+            <input type="hidden" name="is_effective_in_price" value="0"/>
+            <input class="switch" type="checkbox"
+                   value="1"
+                   name="is_effective_in_price" {{ isset($attribute) && $attribute->is_effective_in_price ? 'checked' : '' }}>
+            موثر در قیمت گذاری
+        </label>
+    </div>
     <div class="col-lg-4 col-12">
         <label>
             <input type="hidden" name="is_important" value="0"/>

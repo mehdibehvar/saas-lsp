@@ -8,9 +8,9 @@ use Illuminate\Database\Eloquent\Builder;
 
 class UsersFilter extends EntityFilter
 {
-    public function __construct()
+    public function __construct($query = null)
     {
-        $this->query = User::query();
+        $this->query = $query ?? User::query();
     }
 
     public function role(?array $role): self

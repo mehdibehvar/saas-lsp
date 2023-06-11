@@ -128,7 +128,7 @@
                         </div>
                         <div class="row mb-3 mt-5 align-items-center">
                             <div class="col-12 text-center">
-                                <button type="submit" class="btn-primary px-5">ایجاد قلاب
+                                <button type="submit" class="btn-primary px-5">ویرایش قلاب
                                     <i class="si-arrow-left-r"></i>
                                 </button>
                             </div>

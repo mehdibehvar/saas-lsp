@@ -44,12 +44,13 @@
         }
 
         function likertUpdate(_this) {
+            console.log(_this.parent().parent().parent().parent().find('.max_label'))
             let val = _this.val(),
                 i = val,
-                maxLabel = $('#max_label').val(),
-                minLabel = $('#min_label').val(),
+                maxLabel = _this.parent().parent().parent().parent().find('.max_label').val(),
+                minLabel = _this.parent().parent().parent().parent().find('.min_label').val(),
                 label = '',
-                ratingbarContent = $('#max_range_ratingbar_content');
+                ratingbarContent = _this.parent().parent().parent().parent().find('.max_range_ratingbar_content');
             ratingbarContent.html('');
 
             while (i > 0) {
@@ -66,17 +67,25 @@
         }
 
         function updateMaxLabel(_this) {
-            $('#max_range_ratingbar_content').find('input:first-of-type').attr('data-content', _this.val());
+            _this.parent().parent().parent().parent().find('.max_range_ratingbar_content input:first-of-type')
+                .attr('data-content', _this.val());
         }
 
         function updateMinLabel(_this) {
-            $('#max_range_ratingbar_content').find('input:last-of-type').attr('data-content', _this.val());
+            _this.parent().parent().parent().parent().find('.max_range_ratingbar_content input:last-of-type')
+                .attr('data-content', _this.val());
         }
 
         $(document).ready(function () {
-            likertUpdate($('#max_range_ratingbar'));
-            updateMaxLabel($('#max_label'));
-            updateMinLabel($('#min_label'));
+            $('.max_range_ratingbar').each(function (index, elm) {
+                likertUpdate($(elm));
+            });
+            $('.max_label').each(function (index, elm) {
+                updateMaxLabel($(elm));
+            });
+            $('.min_label').each(function (index, elm) {
+                updateMinLabel($(elm));
+            });
         });
 
         $(document).on('click', '.add-option', function (e) {
@@ -136,15 +145,15 @@
             $(this).parent().parent().find('.answer.d-none').removeClass('d-none');
         });
 
-        $(document).on('change', '#max_range_ratingbar', function () {
+        $(document).on('change', '.max_range_ratingbar', function () {
             likertUpdate($(this));
         });
 
-        $(document).on('change', '#max_label', function () {
+        $(document).on('change', '.max_label', function () {
             updateMaxLabel($(this));
         });
 
-        $(document).on('change', '#min_label', function () {
+        $(document).on('change', '.min_label', function () {
             updateMinLabel($(this));
         });
     </script>

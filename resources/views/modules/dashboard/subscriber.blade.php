@@ -7,148 +7,76 @@
     <div class="dash-content p-stable">
         <section class="parent">
             <section class="transparent">
-                <div class="card-info grid row row-fix mb-2 mb-sm-0">
-                    <div class="col-xl-3 col-6">
+                <div class="card-info grid row row-fix mb-2 mb-sm-0 align-items-stretch">
+                    <div class="col-xl-4 col-6">
                         <div class="item lg active"
                              style="--color-active: var(--primary)">
-                            <i class="icon si-video-queue"></i>
+                            <i class="icon si-chart-line"></i>
                             <div class="text">
-                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 6)) . ' دوره' ?></span>
-                                <span class="subtitle d-none d-md-flex">ثبت نام شده</span>
+                                <span class="title">امروز، چهارشنبه ۱۰ خرداد</span>
+                                <span class="subtitle">
+                                    {{ '۲۵ کاربر'.'، '.'۲۰ خرید'.'، '.'۳,۵ میلیون تومان' }}
+                                </span>
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-3 col-6">
+                    <div class="col-xl-4 col-6">
                         <div class="item lg active"
                              style="--color-active: var(--warning)">
-                            <i class="icon si-comment-2-question"></i>
+                            <i class="icon si-chart-line"></i>
                             <div class="text">
-                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 6)) . ' سوال' ?></span>
-                                <span class="subtitle d-none d-md-flex">پرسیده شده</span>
-                            </div>
-                            <div class="overlay">فعالیت بیشتر شما در بخش پرسش و پاسخ و تعامل بیشتر
-                                با منتور ها و دانشجویان دوره، به روند یادگیری شما کمک ویژه می کند.
+                                <span class="title">ماه جاری، خرداد</span>
+                                <span class="subtitle">
+                                    {{ '۲۹۷ کاربر'.'، '.'۳۴۸ خرید'.'، '.'۱۷۶ میلیون تومان' }}
+                                </span>
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-3 col-6">
-                        <a href="#" class="item lg active"
-                           style="--color-active: var(--success)">
-                            <i class="icon si-comment-2-text"></i>
-                            <div class="text">
-                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 6)) . ' نظر' ?></span>
-                                <span class="subtitle d-none d-md-flex">مطرح‌شده</span>
-                            </div>
-                            <div class="overlay">حتما بعد از مشاهده جلسات دوره نظر خودتون رو در مورد اون جلسه با بقیه
-                                به اشتراک بگذارید
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-xl-3 col-6">
+                    <div class="col-xl-4 col-6">
                         <div class="item lg active"
-                             style="--color-active: var(--danger)">
-                            <i class="icon si-heart"></i>
+                             style="--color-active: var(--success)">
+                            <i class="icon si-chart-line"></i>
                             <div class="text">
-                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 5000)) . ' روز' ?></span>
-                                <span class="subtitle d-none d-md-flex">همراهی با ما</span>
-                            </div>
-                            <div class="overlay">۳۴۱۶ روز پیش شما به جمع ما پیوستید، از همراهی تون متشکریم
+                                <span class="title">سال جاری،۱۴۰۳ </span>
+                                <span class="subtitle">
+                                    {{ '۴۰۵۶ کاربر'.'، '.'۴۱۹۰ خرید'.'، '.'۹۷۰ میلیون تومان' }}
+                                </span>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
-            <section class="transparent">
-                <div class="row align-items-stretch">
-                    <div class="col-xxl-4 col-sm-6">
-                        <section class="h-100">
-                            <div class="header p-0 card-info sticky-header">
-                                <div class="item">
-                                    <div class="text">
-                                        <span class="title">{{ FAKER('course') }}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="content padding">
-                                <div class="row justify-content-between align-items-center h-100">
-                                    <div class="col-12 pt-2 pb-3 mb-auto">
-                                        <div class="alert bg-transparent text-secondary-70 p-0">
-                                            <i class="icon si-play-circle"></i>
-                                            آخرین مشاهده:
-                                            {{ FAKER('lesson') }}
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        <a href="#" class="btn sm">ادامه دوره</a>
-                                    </div>
-                                    <div class="col-6">
-                                        <div class="progress">
-                                            <span style="width: 57%">۵۷٪</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
+            <section>
+                <div class="header card-info p-0">
+                    <div class="item active">
+                        <div class="text">
+                            <span class="title">فروش تجمیعی</span>
+                        </div>
                     </div>
-                    <div class="col-xxl-4 col-sm-6">
-                        <section class="h-100">
-                            <div class="header p-0 card-info sticky-header">
-                                <div class="item">
-                                    <div class="text">
-                                        <span class="title">{{ FAKER('course') }}</span>
-                                    </div>
-                                </div>
+                </div>
+                <div class="padding-x">
+                    <div class="col-12 pb-5">
+                        <div class="row justify-content-end">
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <select class="sm" name="">
+                                    <option value="">روزانه</option>
+                                    <option value="">ماهانه</option>
+                                    <option value="">سالانه</option>
+                                </select>
                             </div>
-                            <div class="content padding">
-                                <div class="row justify-content-between align-items-center h-100">
-                                    <div class="col-12 pt-2 pb-3 mb-auto">
-                                        <div class="alert bg-transparent text-secondary-70 p-0">
-                                            <i class="icon si-play-circle"></i>
-                                            آخرین مشاهده:
-                                            {{ FAKER('lesson') }}
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        <a href="#" class="btn sm">ادامه دوره</a>
-                                    </div>
-                                    <div class="col-6">
-                                        <div class="progress">
-                                            <span style="width: 57%">۵۷٪</span>
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
                             </div>
-                        </section>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="col-xxl-4 col-sm-6">
-                        <section class="h-100">
-                            <div class="header p-0 card-info sticky-header">
-                                <div class="item">
-                                    <div class="text">
-                                        <span class="title">{{ FAKER('course') }}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="content padding">
-                                <div class="row justify-content-between align-items-center h-100">
-                                    <div class="col-12 pt-2 pb-3 mb-auto">
-                                        <div class="alert bg-transparent text-secondary-70 p-0">
-                                            <i class="icon si-play-circle"></i>
-                                            آخرین مشاهده:
-                                            {{ FAKER('lesson') }}
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        <a href="#" class="btn sm">ادامه دوره</a>
-                                    </div>
-                                    <div class="col-6">
-                                        <div class="progress">
-                                            <span style="width: 57%">۵۷٪</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
+                    <div class="col-12">
+                        <div id="aggregate_sales_statistics"></div>
                     </div>
                 </div>
             </section>
@@ -802,9 +730,1663 @@
                     </div>
                 </div>
             </section>
+            <section class="d-none">
+                <div class="header card-info p-0">
+                    <div class="item active">
+                        <div class="text">
+                            <span class="title">کاربران و لیدها</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="padding-x">
+                    <div class="col-12 pb-5">
+                        <div class="row justify-content-end">
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <select class="sm" name="">
+                                    <option value="">روزانه</option>
+                                    <option value="">ماهانه</option>
+                                    <option value="">سالانه</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div id="statistics_of_users_and_leads"></div>
+                    </div>
+                </div>
+            </section>
+            <section class="d-none">
+                <div class="header card-info p-0">
+                    <div class="item active">
+                        <div class="text">
+                            <span class="title">کاربران و لیدها</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="padding-x">
+                    <div class="col-12 pb-5">
+                        <div class="row justify-content-end">
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <select class="sm" name="">
+                                    <option value="">روزانه</option>
+                                    <option value="">ماهانه</option>
+                                    <option value="">سالانه</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div id="statistics_of_users_and_leads_b"></div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="header card-info p-0">
+                    <div class="item active">
+                        <div class="text">
+                            <span class="title">پیگیری‌های crm</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="padding-x">
+                    <div class="col-12 pb-5">
+                        <div class="row justify-content-end">
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <select class="sm" name="">
+                                    <option value="">روزانه</option>
+                                    <option value="">ماهانه</option>
+                                    <option value="">سالانه</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div id="crm_follow_up_statistics"></div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="header card-info p-0">
+                    <div class="item active">
+                        <div class="text">
+                            <span class="title">کاربران و لیدها</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="padding-x">
+                    <div class="col-12 pb-5">
+                        <div class="row justify-content-end">
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <select class="sm" name="">
+                                    <option value="">روزانه</option>
+                                    <option value="">ماهانه</option>
+                                    <option value="">سالانه</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div id="statistics_of_users_and_leads_d"></div>
+                    </div>
+                </div>
+            </section>
+            <section data-jsc="tabs">
+                <div class="header card-info p-0">
+                    <a class="item active">
+                        <div class="text">
+                            <span class="title">ثبت نام سیستم آموزشی ویدیویی</span>
+                        </div>
+                    </a>
+                    <a class="item">
+                        <div class="text">
+                            <span class="title">ثبت نام سیستم آموزشی هاروارد</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="padding tab-content active">
+                    <div class="col-12 pb-5">
+                        <div class="row justify-content-end">
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <select class="sm" name="">
+                                    <option value="">روزانه</option>
+                                    <option value="">ماهانه</option>
+                                    <option value="">سالانه</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div id="system_registration_statistics"></div>
+                    </div>
+                </div>
+                <div class="padding tab-content">
+                    <div class="col-12 pb-5">
+                        <div class="row justify-content-end">
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <select class="sm" name="">
+                                    <option value="">روزانه</option>
+                                    <option value="">ماهانه</option>
+                                    <option value="">سالانه</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div id="system_registration_statistics_harvard"></div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="header card-info p-0">
+                    <div class="item active">
+                        <div class="text">
+                            <span class="title">گردش مالی</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="padding-x">
+                    <div class="col-12 pb-5">
+                        <div class="row justify-content-end">
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <select class="sm" name="">
+                                    <option value="">روزانه</option>
+                                    <option value="">ماهانه</option>
+                                    <option value="">سالانه</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div id="turnover"></div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="header card-info p-0">
+                    <div class="item active">
+                        <div class="text">
+                            <span class="title">زمان خرید مشتری</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="padding-x">
+                    <div class="col-12 pb-5">
+                        <div class="row justify-content-end">
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <select class="sm" name="">
+                                    <option value="">روزانه</option>
+                                    <option value="">ماهانه</option>
+                                    <option value="">سالانه</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div id="customer_purchase_time"></div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="header card-info p-0">
+                    <div class="item active">
+                        <div class="text">
+                            <span class="title">تاپیک‌های پشتیبانی</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="padding-x">
+                    <div class="col-12 pb-5">
+                        <div class="row justify-content-end">
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <select class="sm" name="">
+                                    <option value="">روزانه</option>
+                                    <option value="">ماهانه</option>
+                                    <option value="">سالانه</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ شروع">
+                            </div>
+                            <div class="col-md-2 col-sm-4 col-6">
+                                <input type="text" name="" class="datepicker sm" placeholder="تاریخ پایان">
+                            </div>
+                            <div class="col-md-2 col-sm-4">
+                                <button class="btn-primary sm w-100">نمایش اطلاعات</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div id="support_thread_statistics"></div>
+                    </div>
+                </div>
+            </section>
+            <section class="transparent">
+                <div class="card-info grid row row-fix mb-2 mb-sm-0 align-items-stretch">
+                    <div class="col-xl-3 col-6">
+                        <div class="item lg active"
+                             style="--color-active: var(--primary)">
+                            <i class="icon si-video-queue"></i>
+                            <div class="text">
+                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 6)) . ' دوره' ?></span>
+                                <span class="subtitle d-none d-md-flex">ثبت نام شده</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-6">
+                        <div class="item lg active"
+                             style="--color-active: var(--warning)">
+                            <i class="icon si-comment-2-question"></i>
+                            <div class="text">
+                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 6)) . ' سوال' ?></span>
+                                <span class="subtitle d-none d-md-flex">پرسیده شده</span>
+                            </div>
+                            <div class="overlay">فعالیت بیشتر شما در بخش پرسش و پاسخ و تعامل بیشتر
+                                با منتور ها و دانشجویان دوره، به روند یادگیری شما کمک ویژه می کند.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-6">
+                        <a href="#" class="item lg active"
+                           style="--color-active: var(--success)">
+                            <i class="icon si-comment-2-text"></i>
+                            <div class="text">
+                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 6)) . ' نظر' ?></span>
+                                <span class="subtitle d-none d-md-flex">مطرح‌شده</span>
+                            </div>
+                            <div class="overlay">حتما بعد از مشاهده جلسات دوره نظر خودتون رو در مورد اون جلسه با بقیه
+                                به اشتراک بگذارید
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-xl-3 col-6">
+                        <div class="item lg active"
+                             style="--color-active: var(--danger)">
+                            <i class="icon si-heart"></i>
+                            <div class="text">
+                                <span class="title"><?= PERSIAN_NUMBER(rand(1, 5000)) . ' روز' ?></span>
+                                <span class="subtitle d-none d-md-flex">همراهی با ما</span>
+                            </div>
+                            <div class="overlay">۳۴۱۶ روز پیش شما به جمع ما پیوستید، از همراهی تون متشکریم
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="transparent">
+                <div class="row align-items-stretch">
+                    <div class="col-xxl-4 col-sm-6">
+                        <section class="h-100 gap-0">
+                            <div class="header p-0 card-info border-0 position-relative">
+                                <div class="item">
+                                    <div class="text">
+                                        <span class="title">دوره اقتصاد کلان</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="content padding-x">
+                                <div class="row justify-content-between align-items-center">
+                                    <div class="col-6">
+                                        <a href="#" class="btn-primary sm w-100">ادامه دوره</a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="#" class="btn sm w-100">سرفصل‌ها</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="padding-x padding-bottom">
+                                <section class="bg-secondary-85 no-header">
+                                    <div class="content padding-x bg-secondary-85">
+                                        <span class="title text-white padding-bottom">میزان پیشرفت من</span>
+                                        <div class="progress lg">
+                                            <span style="width: 57%">۵۷٪</span>
+                                        </div>
+                                    </div>
+                                    <div class="content padding-x pt-0 bg-secondary-85">
+                                        <span class="title text-white padding-bottom">میانگین پیشرفت دانش‌پذیران</span>
+                                        <div class="progress lg">
+                                            <span style="width: 78%" class="bg-success">۷۸٪</span>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="col-xxl-4 col-sm-6">
+                        <section class="h-100 gap-0">
+                            <div class="header p-0 card-info border-0 position-relative">
+                                <div class="item">
+                                    <div class="text">
+                                        <span class="title">دوره استراتژی  کسب و کار</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="content padding-x">
+                                <div class="row justify-content-between align-items-center">
+                                    <div class="col-6">
+                                        <a href="#" class="btn-primary sm w-100">ادامه دوره</a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="#" class="btn sm w-100">سرفصل‌ها</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="padding-x padding-bottom">
+                                <section class="bg-secondary-85 no-header">
+                                    <div class="content padding-x bg-secondary-85">
+                                        <span class="title text-white padding-bottom">میزان پیشرفت من</span>
+                                        <div class="progress lg">
+                                            <span style="width: 57%">۵۷٪</span>
+                                        </div>
+                                    </div>
+                                    <div class="content padding-x pt-0 bg-secondary-85">
+                                        <span class="title text-white padding-bottom">میانگین پیشرفت دانش‌پذیران</span>
+                                        <div class="progress lg">
+                                            <span style="width: 78%" class="bg-success">۷۸٪</span>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="col-xxl-4 col-sm-6">
+                        <section class="h-100 gap-0">
+                            <div class="header p-0 card-info border-0 position-relative">
+                                <div class="item">
+                                    <div class="text">
+                                        <span class="title">دوره دیجیتال مارکتینگ</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="content padding-x">
+                                <div class="row justify-content-between align-items-center">
+                                    <div class="col-6">
+                                        <a href="#" class="btn-primary sm w-100">ادامه دوره</a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="#" class="btn sm w-100">سرفصل‌ها</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="padding-x padding-bottom">
+                                <section class="bg-secondary-85 no-header">
+                                    <div class="content padding-x bg-secondary-85">
+                                        <span class="title text-white padding-bottom">میزان پیشرفت من</span>
+                                        <div class="progress lg">
+                                            <span style="width: 57%">۵۷٪</span>
+                                        </div>
+                                    </div>
+                                    <div class="content padding-x pt-0 bg-secondary-85">
+                                        <span class="title text-white padding-bottom">میانگین پیشرفت دانش‌پذیران</span>
+                                        <div class="progress lg">
+                                            <span style="width: 78%" class="bg-success">۷۸٪</span>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+            <div class="card-add-section justify-content-center py-5" data-jsc="modal#modal-add-section">
+                <i class="si-plus-r"></i>
+                <span class="title">افزودن</span>
+            </div>
         </section>
+    </div>
+@endsection
+@section('modals')
+    <div class="modal sm" id="modal-add-section">
+        <div class="card">
+            <div class="header">
+                <i class="si-plus-square"></i>
+                افزودن بخش
+            </div>
+            <div class="content p-0 gap-0">
+                <div class="list-row">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">فعالیت کاربر</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer" checked>
+                    </div>
+                </div>
+                <div class="list-row">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">کلی</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer" checked>
+                    </div>
+                </div>
+                <div class="list-row">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">آخرین مشاهدات کاربر</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer" checked>
+                    </div>
+                </div>
+                <div class="list-row">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">پیگیری‌های crm</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer" checked>
+                    </div>
+                </div>
+                <div class="list-row">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">کاربران و لیدها</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer" checked>
+                    </div>
+                </div>
+                <div class="list-row">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">ثبت نام سیستم آموزشی</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer" checked>
+                    </div>
+                </div>
+                <div class="list-row">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">گردش مالی</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer">
+                    </div>
+                </div>
+                <div class="list-row">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">زمان خرید مشتری</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer">
+                    </div>
+                </div>
+                <div class="list-row">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">وضعیت پشتیبانی</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer">
+                    </div>
+                </div>
+                <div class="list-row">
+                    <div class="content">
+                        <div class="scrollable">
+                            <i class="icon xs si-arrows-move-2-r hoverable"></i>
+                            <span class="title md">فروش تجمیعی</span>
+                        </div>
+                        <input type="checkbox" class="switch cursor-pointer">
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 @endsection
 @section('footer')
     @include('Script::date-picker')
+    @include('Script::apexcharts')
+    <script>
+        var statistics_of_users_and_leads_options = {
+            series: [{
+                name: 'کاربر',
+                color: "#269ffb",
+                data: [
+                    @for($i=0;$i<=11;$i++)
+                        {{ rand(1,200).', ' }}
+                        @endfor
+                ]
+            }, {
+                name: 'لید',
+                color: "#26e7a5",
+                data: [
+                    @for($i=0;$i<=11;$i++)
+                        {{ rand(1,200).', ' }}
+                        @endfor
+                ]
+            }],
+            chart: {
+                type: 'bar',
+                height: 350,
+                fontFamily: 'iransansx-fanum',
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '55%',
+                    endingShape: 'rounded'
+                },
+            },
+            dataLabels: {
+                enabled: false
+            },
+            stroke: {
+                show: true,
+                width: 2,
+                colors: ['transparent']
+            },
+            xaxis: {
+                categories: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'],
+            },
+            yaxis: {
+                show: true,
+                showAlways: true,
+                showForNullSeries: true,
+                labels: {
+                    show: true,
+                    align: 'right',
+                    offsetX: -20,
+                    offsetY: 2,
+                    rotate: 0,
+                },
+            },
+            fill: {
+                type: 'gradient',
+                gradient: {
+                    shade: "light",
+                    type: "vertical",
+                    shadeIntensity: 0,
+                    opacityFrom: 1,
+                    opacityTo: 0.2,
+                    stops: [0, 100]
+                }
+            },
+            tooltip: {
+                y: [
+                    {
+                        formatter: function (val) {
+                            return ": "+ val + " نفر"
+                        }
+                    }
+                    ,
+                    {
+                        formatter: function (val) {
+                            return ": "+ val
+                        }
+                    }
+                ]
+            },
+            legend: {
+                show: true,
+                position: 'bottom',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                markers: {
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    fillColors: undefined,
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    horizontal: 16,
+                    vertical: 20
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            }
+        };
+        var statistics_of_users_and_leads = new ApexCharts(document.querySelector("#statistics_of_users_and_leads"), statistics_of_users_and_leads_options);
+        statistics_of_users_and_leads.render();
+
+        var statistics_of_users_and_leads_b_options = {
+            series: [
+                {
+                    name: 'کاربر',
+                    color: "#269ffb",
+                    data: [
+                            @for($i=0;$i<=11;$i++)
+                                <?php
+                                $y = rand(100,1000);
+                                ?>
+                        {
+                            x: 'فروردین',
+                            y: {{ $y }},
+                            goals: [
+                                {
+                                    name: 'لید',
+                                    value: {{ rand(100,400) }},
+                                    strokeHeight: 8,
+                                    strokeColor: '#ff4560'
+                                }
+                            ]
+                        },
+                        @endfor
+                    ]
+                }
+            ],
+            chart: {
+                height: 350,
+                type: 'bar',
+                fontFamily: 'iransansx-fanum',
+            },
+            plotOptions: {
+                bar: {
+                    columnWidth: '60%'
+                }
+            },
+            dataLabels: {
+                enabled: false
+            },
+            fill: {
+                type: 'gradient',
+                gradient: {
+                    shade: 'dark',
+                    gradientFromColors: [ '#269ffb'],
+                    gradientToColors: [ '#26e7a5'],
+                    shadeIntensity: 1,
+                    type: 'vertical',
+                    opacityFrom: 1,
+                    opacityTo: 1,
+                    stops: [0, 100, 100, 100]
+                },
+            },
+            yaxis: {
+                show: true,
+                showAlways: true,
+                showForNullSeries: true,
+                labels: {
+                    show: true,
+                    align: 'right',
+                    offsetX: -20,
+                    offsetY: 2,
+                    rotate: 0,
+                },
+            },
+            legend: {
+                show: true,
+                showForSingleSeries: true,
+                position: 'bottom',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                customLegendItems: ['کاربران', 'لید'],
+                markers: {
+                    fillColors: ['#269ffb', '#ff6077'],
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    horizontal: 16,
+                    vertical: 20
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            }
+        };
+        var statistics_of_users_and_leads_b = new ApexCharts(document.querySelector("#statistics_of_users_and_leads_b"), statistics_of_users_and_leads_b_options);
+        statistics_of_users_and_leads_b.render();
+
+        var crm_follow_up_statistics_options = {
+
+            series: [{
+                name: 'کاربران',
+                color: "#269ffb",
+                data: generateDayWiseTimeSeries(new Date("2019-01-01").getTime(), 12, {
+                    min: 0,
+                    max: {{ rand(1,200) }}
+                })
+            }, {
+                name: 'لیدها',
+                color: "#26e7a5",
+                data: generateDayWiseTimeSeries(new Date("2019-01-01").getTime(), 12, {
+                    min: 0,
+                    max: {{ rand(1,200) }}
+                })
+            }],
+            chart: {
+                locales: [fa_local],
+                defaultLocale: 'fa',
+                height: 350,
+                type: 'area',
+                fontFamily: 'iransansx-fanum',
+            },
+            dataLabels: {
+                enabled: false
+            },
+            stroke: {
+                curve: 'smooth'
+            },
+            xaxis: {
+                type: 'datetime',
+                min: new Date('2019-01-01').getTime(),
+                labels: {
+                    datetimeFormatter: {
+                        year: 'yyyy',
+                        month: 'MMM \'yy',
+                        day: 'dd MMM',
+                        hour: 'HH:mm'
+                    }
+                }
+            },
+            yaxis: {
+                show: true,
+                showAlways: true,
+                showForNullSeries: true,
+                labels: {
+                    show: true,
+                    align: 'right',
+                    offsetX: -20,
+                    offsetY: 2,
+                    rotate: 0,
+                },
+            },
+            legend: {
+                show: true,
+                position: 'bottom',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                markers: {
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    fillColors: undefined,
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    horizontal: 16,
+                    vertical: 20
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            }
+        };
+        var crm_follow_up_statistics = new ApexCharts(document.querySelector("#crm_follow_up_statistics"), crm_follow_up_statistics_options);
+        crm_follow_up_statistics.render();
+
+        var statistics_of_users_and_leads_d_options = {
+            series: [
+                {
+                    name: "کاربران",
+                    color: "#269ffb",
+                    data: generateDayWiseTimeSeries(new Date("2019-01-01").getTime(), 14, {
+                        min: 0,
+                        max: {{ rand(1,200) }}
+                    })
+                },
+                {
+                    name: "لیدها",
+                    color: "#26e7a5",
+                    data: generateDayWiseTimeSeries(new Date("2019-01-01").getTime(), 14, {
+                        min: 0,
+                        max: {{ rand(1,200) }}
+                    })
+                }
+            ],
+            chart: {
+                locales: [fa_local],
+                defaultLocale: 'fa',
+                height: 350,
+                type: 'line',
+                fontFamily: 'iransansx-fanum',
+            },
+            dataLabels: {
+                enabled: true,
+            },
+            stroke: {
+                curve: 'smooth'
+            },
+            xaxis: {
+                type: 'datetime',
+                min: new Date('2019-01-01').getTime(),
+                labels: {
+                    datetimeFormatter: {
+                        year: 'yyyy',
+                        month: 'MMM \'yy',
+                        day: 'dd MMM',
+                        hour: 'HH:mm'
+                    }
+                }
+            },
+            yaxis: {
+                show: true,
+                showAlways: true,
+                showForNullSeries: true,
+                labels: {
+                    show: true,
+                    align: 'right',
+                    offsetX: -20,
+                    offsetY: 2,
+                    rotate: 0,
+                },
+            },
+            legend: {
+                show: true,
+                position: 'bottom',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                markers: {
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    fillColors: undefined,
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    horizontal: 16,
+                    vertical: 20
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            }
+        };
+        var statistics_of_users_and_leads_d = new ApexCharts(document.querySelector("#statistics_of_users_and_leads_d"), statistics_of_users_and_leads_d_options);
+        statistics_of_users_and_leads_d.render();
+
+        var system_registration_statistics_options = {
+            series: [{
+                name: 'فروش',
+                color: "#269ffb",
+                type: 'column',
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(50,200) }}
+                })
+            }, {
+                name: 'ثبت نام',
+                color: "#FEB019",
+                type: 'line',
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(10,70) }}
+                })
+            }],
+            chart: {
+                locales: [fa_local],
+                defaultLocale: 'fa',
+                height: 350,
+                type: 'line',
+                fontFamily: 'iransansx-fanum',
+            },
+            stroke: {
+                width: [0, 4],
+                // curve: 'smooth'
+            },
+            dataLabels: {
+                enabled: true,
+                enabledOnSeries: [1]
+            },
+            fill: {
+                type: 'gradient',
+                gradient: {
+                    shade: 'dark',
+                    gradientFromColors: ['#269ffb'],
+                    gradientToColors: ['#26e7a5'],
+                    shadeIntensity: 1,
+                    type: 'vertical',
+                    opacityFrom: 1,
+                    opacityTo: 1,
+                    stops: [0, 100, 100, 100]
+                },
+            },
+            xaxis: {
+                type: 'datetime',
+                min: new Date('2023-05-31').getTime(),
+                labels: {
+                    datetimeFormatter: {
+                        year: 'yyyy',
+                        month: 'MMM \'yy',
+                        day: 'dd MMM',
+                        hour: 'HH:mm'
+                    }
+                }
+            },
+            yaxis: [
+                {
+                    show: true,
+                    showAlways: true,
+                    showForNullSeries: true,
+                    labels: {
+                        show: true,
+                        align: 'right',
+                        offsetX: -20,
+                        offsetY: 2,
+                        rotate: 0,
+                    },
+                },
+                {
+                    show: true,
+                    showAlways: true,
+                    showForNullSeries: true,
+                    labels: {
+                        show: true,
+                        align: 'left',
+                        offsetX: -20,
+                        offsetY: 2,
+                        rotate: 0,
+                    },
+                    opposite: true,
+                }
+            ],
+            tooltip: {
+                y: [
+                    {
+                        formatter: function (val) {
+                            return ": "+ val + " میلیون"
+                        }
+                    }
+                    ,
+                    {
+                        formatter: function (val) {
+                            return ": "+ val + " نفر"
+                        }
+                    }
+                ]
+            },
+            legend: {
+                show: true,
+                position: 'bottom',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                markers: {
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    fillColors: undefined,
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    horizontal: 16,
+                    vertical: 20
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            }
+        };
+        var system_registration_statistics = new ApexCharts(document.querySelector("#system_registration_statistics"), system_registration_statistics_options);
+        system_registration_statistics.render();
+
+        var system_registration_statistics_harvard_options = {
+            series: [{
+                name: 'فروش',
+                color: "#269ffb",
+                type: 'column',
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(50,200) }}
+                })
+            }, {
+                name: 'ثبت نام',
+                color: "#FEB019",
+                type: 'line',
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(50,200) }}
+                })
+            }],
+            chart: {
+                locales: [fa_local],
+                defaultLocale: 'fa',
+                height: 350,
+                type: 'line',
+                fontFamily: 'iransansx-fanum',
+            },
+            stroke: {
+                width: [0, 4],
+                curve: 'smooth'
+            },
+            dataLabels: {
+                enabled: true,
+                enabledOnSeries: [1]
+            },
+            fill: {
+                type: 'gradient',
+                gradient: {
+                    shade: 'dark',
+                    gradientFromColors: ['#269ffb'],
+                    gradientToColors: ['#26e7a5'],
+                    shadeIntensity: 1,
+                    type: 'vertical',
+                    opacityFrom: 1,
+                    opacityTo: 1,
+                    stops: [0, 100, 100, 100]
+                },
+            },
+            xaxis: {
+                type: 'datetime',
+                min: new Date('2023-05-31').getTime(),
+                labels: {
+                    datetimeFormatter: {
+                        year: 'yyyy',
+                        month: 'MMM \'yy',
+                        day: 'dd MMM',
+                        hour: 'HH:mm'
+                    }
+                }
+            },
+            yaxis: [
+                {
+                    show: true,
+                    showAlways: true,
+                    showForNullSeries: true,
+                    labels: {
+                        show: true,
+                        align: 'right',
+                        offsetX: -20,
+                        offsetY: 2,
+                        rotate: 0,
+                    },
+                },
+                {
+                    show: true,
+                    showAlways: true,
+                    showForNullSeries: true,
+                    labels: {
+                        show: true,
+                        align: 'left',
+                        offsetX: -20,
+                        offsetY: 2,
+                        rotate: 0,
+                    },
+                    opposite: true,
+                }
+            ],
+            tooltip: {
+                y: [
+                    {
+                        formatter: function (val) {
+                            return ": "+ val + " میلیون"
+                        }
+                    }
+                    ,
+                    {
+                        formatter: function (val) {
+                            return ": "+ val + " نفر"
+                        }
+                    }
+                ]
+            },
+            legend: {
+                show: true,
+                position: 'bottom',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                markers: {
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    fillColors: undefined,
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    horizontal: 16,
+                    vertical: 20
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            }
+        };
+        var system_registration_statistics_harvard = new ApexCharts(document.querySelector("#system_registration_statistics_harvard"), system_registration_statistics_harvard_options);
+        system_registration_statistics_harvard.render();
+
+        var turnover_options = {
+            series: [{
+                name: 'درآمد',
+                color: "#26e7a5",
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(0,200) }}
+                })
+            }, {
+                name: 'هزینه',
+                color: "#FF4560",
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(0,200) }}
+                })
+            }],
+            chart: {
+                locales: [fa_local],
+                defaultLocale: 'fa',
+                type: 'bar',
+                height: 350,
+                fontFamily: 'iransansx-fanum',
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '55%',
+                    endingShape: 'rounded'
+                },
+            },
+            dataLabels: {
+                enabled: false
+            },
+            stroke: {
+                show: true,
+                width: 2,
+                colors: ['transparent']
+            },
+            xaxis: {
+                type: 'datetime',
+                min: new Date('2023-05-31').getTime(),
+                labels: {
+                    datetimeFormatter: {
+                        year: 'yyyy',
+                        month: 'MMM \'yy',
+                        day: 'dd MMM',
+                        hour: 'HH:mm'
+                    }
+                }
+            },
+            yaxis: {
+                show: true,
+                showAlways: true,
+                showForNullSeries: true,
+                labels: {
+                    show: true,
+                    align: 'right',
+                    offsetX: -20,
+                    offsetY: 2,
+                    rotate: 0,
+                },
+            },
+            fill: {
+                type: 'gradient',
+                gradient: {
+                    shade: "light",
+                    type: "vertical",
+                    shadeIntensity: 0,
+                    opacityFrom: 1,
+                    opacityTo: 0.2,
+                    stops: [0, 100]
+                }
+            },
+            tooltip: {
+                y: [
+                    {
+                        formatter: function (val) {
+                            return ": "+ val + " میلیون"
+                        }
+                    }
+                    ,
+                    {
+                        formatter: function (val) {
+                            return ": "+ val + " میلیون"
+                        }
+                    }
+                ]
+            },
+            legend: {
+                show: true,
+                position: 'bottom',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                markers: {
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    fillColors: undefined,
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    horizontal: 16,
+                    vertical: 20
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            }
+        };
+        var turnover = new ApexCharts(document.querySelector("#turnover"), turnover_options);
+        turnover.render();
+
+        var customer_purchase_time_options = {
+            chart: {
+                locales: [fa_local],
+                defaultLocale: 'fa',
+                fontFamily: 'iransansx-fanum',
+                type: 'scatter',
+                height: 550,
+                zoom: {
+                    enabled: false,
+                    type: "xy"
+                },
+                toolbar: {
+                    show: false
+                }
+            },
+            series: [
+                {
+                    name: 'دوره آموزشی ویدیویی',
+                    color: "#269ffb",
+                    data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 90, {
+                        min: 0,
+                        max: {{ rand(0,24) }}
+                    })
+                },
+                {
+                    name: 'دوره آموزشی هاروارد',
+                    color: "#26e7a5",
+                    data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 90, {
+                        min: 0,
+                        max: {{ rand(0,24) }}
+                    })
+                },
+                {
+                    name: 'محصول فروشگاهی',
+                    color: "#FEB019",
+                    data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 90, {
+                        min: 0,
+                        max: {{ rand(0,24) }}
+                    })
+                },
+            ],
+            xaxis: {
+                type: 'datetime',
+                min: new Date('2023-05-31').getTime(),
+                labels: {
+                    datetimeFormatter: {
+                        year: 'yyyy',
+                        month: 'MMM \'yy',
+                        day: 'dd MMM',
+                        hour: 'HH:mm'
+                    }
+                }
+            },
+            yaxis: {
+                show: true,
+                showAlways: true,
+                showForNullSeries: true,
+                tickAmount: 24,
+                min: 0,
+                max: 24,
+                labels: {
+                    show: true,
+                    align: 'center',
+                    offsetX: -14,
+                    offsetY: 2,
+                    rotate: 0,
+                },
+            },
+            grid: {
+                xaxis: {
+                    lines: {
+                        show: true
+                    }
+                },
+                yaxis: {
+                    lines: {
+                        show: true,
+                    },
+                },
+            },
+            legend: {
+                show: true,
+                position: 'bottom',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                markers: {
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    fillColors: undefined,
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    horizontal: 16,
+                    vertical: 14
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            },
+            markers: {
+                size: 6,
+                strokeColors: '#fff',
+                strokeWidth: 2,
+                strokeOpacity: 0.9,
+                strokeDashArray: 0,
+                fillOpacity: 1,
+                shape: "circle",
+                radius: 3,
+                showNullDataPoints: true,
+                hover: {
+                    size: 15
+                }
+            }
+        };
+        var customer_purchase_time = new ApexCharts(document.querySelector("#customer_purchase_time"), customer_purchase_time_options);
+        customer_purchase_time.render();
+
+        var support_thread_statistics_options = {
+            series: [{
+                name: 'تاپیک',
+                color: "#269ffb",
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(0,100) }}
+                })
+            }, {
+                name: 'کامنت',
+                color: "#26e7a5",
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(0,200) }}
+                })
+            }, {
+                name: 'لایک',
+                color: "#ff6077",
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(0,400) }}
+                })
+            }],
+            chart: {
+                locales: [fa_local],
+                defaultLocale: 'fa',
+                fontFamily: 'iransansx-fanum',
+                type: 'bar',
+                height: 350
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '55%',
+                    endingShape: 'rounded'
+                },
+            },
+            dataLabels: {
+                enabled: false
+            },
+            stroke: {
+                show: true,
+                width: 2,
+                colors: ['transparent']
+            },
+            fill: {
+                opacity: 1
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return "" + val
+                    }
+                }
+            },
+            xaxis: {
+                type: 'datetime',
+                min: new Date('2023-05-31').getTime(),
+                labels: {
+                    datetimeFormatter: {
+                        year: 'yyyy',
+                        month: 'MMM \'yy',
+                        day: 'dd MMM',
+                        hour: 'HH:mm'
+                    }
+                }
+            },
+            yaxis: {
+                show: true,
+                showAlways: true,
+                showForNullSeries: true,
+            },
+            legend: {
+                show: true,
+                position: 'bottom',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                markers: {
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    fillColors: undefined,
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    horizontal: 16,
+                    vertical: 14
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            },
+        };
+        var support_thread_statistics = new ApexCharts(document.querySelector("#support_thread_statistics"), support_thread_statistics_options);
+        support_thread_statistics.render();
+
+        var aggregate_sales_statistics_options = {
+            series: [{
+                name: 'فروشگاه',
+                color: '#008ffb',
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(10,100) }}
+                })
+            }, {
+                name: 'دوره‌ آموزشی ویدیویی',
+                color: '#00e396',
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(10,100) }}
+                })
+            }, {
+                name: 'دوره‌ آموزشی هاروارد',
+                color: '#feb019',
+                data: generateDayWiseTimeSeries(new Date("2023-05-31").getTime(), 14, {
+                    min: 0,
+                    max: {{ rand(10,100) }}
+                })
+            }],
+            chart: {
+                locales: [fa_local],
+                defaultLocale: 'fa',
+                fontFamily: 'iransansx-fanum',
+                type: 'bar',
+                height: 350,
+                stacked: true,
+                toolbar: {
+                    show: true
+                },
+                zoom: {
+                    enabled: true
+                }
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    dataLabels: {
+                        total: {
+                            enabled: true,
+                            offsetX: 0,
+                            offsetY: -10,
+                            style: {
+                                fontSize: '13px',
+                                fontWeight: 900,
+                                marginBottom: '20px',
+                            }
+                        }
+                    }
+                },
+            },
+            xaxis: {
+                type: 'datetime',
+                min: new Date('2023-05-31').getTime(),
+                labels: {
+                    datetimeFormatter: {
+                        year: 'yyyy',
+                        month: 'MMM \'yy',
+                        day: 'dd MMM',
+                        hour: 'HH:mm'
+                    }
+                }
+            },
+
+            legend: {
+                show: true,
+                position: 'bottom',
+                horizontalAlign: 'center',
+                fontSize: '14px',
+                markers: {
+                    width: 12,
+                    height: 12,
+                    strokeWidth: 0,
+                    strokeColor: '#fff',
+                    fillColors: undefined,
+                    radius: 12,
+                    offsetX: 8,
+                    offsetY: 0
+                },
+                itemMargin: {
+                    horizontal: 16,
+                    vertical: 14
+                },
+                onItemClick: {
+                    toggleDataSeries: true
+                },
+                onItemHover: {
+                    highlightDataSeries: true
+                },
+            },
+        };
+        var aggregate_sales_statistics = new ApexCharts(document.querySelector("#aggregate_sales_statistics"), aggregate_sales_statistics_options);
+        aggregate_sales_statistics.render();
+
+    </script>
 @endsection

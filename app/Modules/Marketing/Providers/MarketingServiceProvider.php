@@ -14,7 +14,7 @@ class MarketingServiceProvider extends ServiceProvider
     {
         $this->registerConfig();
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
-        $this->loadMigrationsFrom(module_path($this->moduleName, 'PageEditor/Database/Migrations'));
+        $this->loadMigrations();
     }
 
     public function register()
@@ -25,11 +25,30 @@ class MarketingServiceProvider extends ServiceProvider
 
     protected function registerConfig()
     {
+        $configs = [
+            'product' => 'Banner/Config/config.php',
+        ];
+
         $this->publishes([
             module_path($this->moduleName, 'Config/config.php') => config_path($this->moduleNameLower . '.php'),
         ], 'config');
-        $this->mergeConfigFrom(
-            module_path($this->moduleName, 'Config/config.php'), $this->moduleNameLower
-        );
+
+        foreach ($configs as $name => $path) {
+            $this->mergeConfigFrom(
+                module_path($this->moduleName, $path), $name
+            );
+        }
+    }
+
+    private function loadMigrations()
+    {
+        $migrations = [
+            'PageEditor/Database/Migrations',
+            'Banner/Database/Migrations',
+        ];
+
+        foreach ($migrations as $migration) {
+            $this->loadMigrationsFrom(module_path($this->moduleName, $migration));
+        }
     }
 }

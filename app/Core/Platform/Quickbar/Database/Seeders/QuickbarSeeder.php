@@ -11,9 +11,8 @@ class QuickbarSeeder extends Seeder
     public function run()
     {
         QuickbarLink::query()
-            ->firstOrCreate([
+            ->firstOrCreate(['icon_class' => 'si-home-r'], [
                 'user_id' => null,
-                'icon_class' => Icon::query()->where('class', '=', 'si-home-r')->first()->class,
                 'title' => 'خانه',
                 'url' => url(''),
                 'order' => 1,

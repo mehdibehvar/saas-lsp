@@ -39,6 +39,8 @@ class CoreRouteServiceProvider extends ServiceProvider
             'Bank/Routes/bank.php',
             'Quiz/Routes/web.php',
             'Attribute/Routes/attribute.php',
+            'Bookmark/Routes/web.php',
+            'Translator/Routes/web.php',
         ];
         foreach ($routes as $route) {
             Route::middleware('web')
