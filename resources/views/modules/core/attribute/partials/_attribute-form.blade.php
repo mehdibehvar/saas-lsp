@@ -24,7 +24,7 @@
             <select name="categories" class="select-js-category">
                 @foreach($categories as $category)
                     <option value="{{ $category->id }}"
-                            @if(isset($attribute) && in_array($category->id,$attribute->categories()->get()->pluck('id')->toArray())) selected="selected" @endif>{{ $category->name_fa }}</option>
+                            @if(isset($attribute) && in_array($category->id,$attribute->categories()->get()->pluck('id')->toArray()) || request('category_id') == $category->id) selected="selected" @endif>{{ $category->name_fa }}</option>
                 @endforeach
             </select>
         </div>
