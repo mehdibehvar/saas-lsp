@@ -15,7 +15,7 @@ Route::prefix('core/quiz')
             ->can('manage', Quiz::class)
             ->name('manager');
 
-        Route::post('{quiz}/update', [QuizController::class, 'createOrUpdate'])
+        Route::post('{quiz}/update', [QuizController::class, 'update'])
             ->can('update', 'quiz')
             ->name('update');
     });

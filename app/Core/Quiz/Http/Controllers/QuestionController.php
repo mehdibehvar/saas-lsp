@@ -43,11 +43,11 @@ class QuestionController
         $question->max_point = $data['max_point'];
         $question->group = $data['group'] ?? null;
         $question->media = $data['media'] ?? null;
-        $question->difficulty_level = $data['difficulty_level'] ?? null;
         $question->answer_description = $data['answer_description'] ?? null;
         // [OptionsShape([['text' => 'string', 'is_correct' => 0|1], ...])]
         $question->payload = $data['payload'] ?? null;
         $question->is_survey = isset($data['is_survey']);
+        $question->difficulty_level = !$question->is_survey ? ($data['difficulty_level'] ?? null) : null;
         $question->do_shared = isset($data['do_shared']);
         $question->save();
 
