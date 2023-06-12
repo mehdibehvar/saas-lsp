@@ -129,6 +129,28 @@ class Question extends Model
         return false;
     }
 
+    public function isAnswerCorrect($answer)
+    {
+        if (!$this->type->isMultiChoice()) {
+            return false;
+        }
+
+        $options = $this->payload['options'] ?? [];
+        foreach ($options as $option) {
+            $isOptionCorrect = isset($option['is_correct']) && $option['is_correct'] == 1;
+            // If the correct option is not in the answers
+            if ($isOptionCorrect && !in_array($option['text'], (array)$answer)) {
+                return false;
+            }
+            // If the wrong option was in the answers
+            if (!$isOptionCorrect && in_array($option['text'], (array)$answer)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public function quiz(): BelongsTo
     {
         return $this->belongsTo(Quiz::class, 'quiz_id');

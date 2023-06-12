@@ -35,7 +35,7 @@ class UserParticipateQuizController
                     'question_id' => $question->id,
                 ], [
                     'answer' => $userAnswer,
-                    'status' => $this->getStatus($question, $userAnswer),
+                    'status' => $this->getAnswerStatus($question, $userAnswer),
                     'point' => isset($isCorrect) && $isCorrect ? $question->max_point : null,
                 ]);
         }
@@ -54,20 +54,17 @@ class UserParticipateQuizController
         return JsonResponse::success('پاسخ شما با موفقیت ذخیره شد.', compact('html'));
     }
 
-    private function getStatus(Question $question, $answer)
+    private function getAnswerStatus(Question $question, $answer)
     {
-        if ($question->is_survey || $question->type == QuestionType::Likert) {
+        if ($question->is_survey || $question->type->isLikert()) {
             return AnswerStatus::Survey->value;
         }
 
-        if (in_array($question->type, [QuestionType::File, QuestionType::Descriptive, QuestionType::Repository])) {
-            return AnswerStatus::Pending->value;
-        }
-
-        if (Answer::answerIsCorrect($question, $answer)) {
+        if ($question->type->isMultiChoice() && $question->isAnswerCorrect($answer)) {
             return AnswerStatus::Correct->value;
         }
 
-        return AnswerStatus::Incorrect->value;
+        // need to be corrected $question->type->needToBeCorrected()
+        return AnswerStatus::Pending->value;
     }
 }

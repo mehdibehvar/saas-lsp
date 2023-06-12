@@ -52,18 +52,35 @@ class Answer extends Model
         return AnswerFactory::new();
     }
 
-    public static function answerIsCorrect(Question $question, $answer)
+    public function setStatusAfterCorrection(int $point = null): void
     {
-        if ($question->type == QuestionType::MultiChoice) {
-            $options = $question->payload['options'] ?? [];
-            foreach ($options as $option) {
-                if (isset($option['is_correct']) && $option['is_correct'] == 1 && !in_array($option['text'], $answer)) {
-                    return false;
-                }
-            }
+        if ($this->question->type->isMultiChoice()) {
+            $this->status = $this->question->isAnswerCorrect($this->answer) ?
+                AnswerStatus::Correct : AnswerStatus::Incorrect;
+
+            return;
         }
 
-        return true;
+        if (!is_null($point) && $this->question->type->needToBeCorrected()) {
+            $earnPercent = ($point * 100) / $this->question->max_point;
+
+            if ($earnPercent >= 80) {
+                $this->status = AnswerStatus::Correct;
+            }elseif ($earnPercent >= 40) {
+                $this->status = AnswerStatus::SemiCorrect;
+            } else {
+                $this->status = AnswerStatus::Incorrect;
+            }
+
+            return;
+        }
+
+        $this->status = AnswerStatus::Survey;
+    }
+
+    public function getEarnPercent(): int|float
+    {
+        return ($this->point * 100) / $this->question->max_point;
     }
 
     public function normalizeAnswer()

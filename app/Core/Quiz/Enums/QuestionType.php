@@ -19,6 +19,11 @@ enum QuestionType: string
         };
     }
 
+    public function needToBeCorrected()
+    {
+        return in_array($this, [self::File, self::Descriptive, self::Repository]);
+    }
+
     public function isMultiChoice()
     {
         return $this == self::MultiChoice;
