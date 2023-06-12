@@ -17,8 +17,8 @@ class UserDataMigrator extends Command
 
     public function handle()
     {
-        $this->migrateProblematicUsers();
-//        $this->migrateUsers();
+//        $this->migrateProblematicUsers();
+        $this->migrateUsers();
     }
 
     public function migrateUsers()
@@ -102,8 +102,13 @@ class UserDataMigrator extends Command
             if (DB::table('users')->where('email', $user['email'])->count() >= 1) {
                 $currentUser = DB::table('users')->find($user['id']);
                 if (!$currentUser) {
-                    unset($user['mobile'], $user['email'], $user['code']);
-                    DB::table('users')->insert($user);
+                    DB::table('users')->insert([
+                        'id' => $user['id'],
+                        'display_name' => $user['display_name'],
+                        'password' => $user['password'],
+                        'real_name' => $user['real_name'],
+                        'created_at' => $user['created_at'],
+                    ]);
                 }
 
 
@@ -118,9 +123,7 @@ class UserDataMigrator extends Command
 //                    'real_name' => $user['real_name'],
 //                    'created_at' => $user['created_at'],
 //                ]);
-            }
-
-            if (DB::table('users')->where('mobile', $user['mobile'])->count() >= 1) {
+            } else if (DB::table('users')->where('mobile', $user['mobile'])->count() >= 1) {
 
                 $currentUser = DB::table('users')->find($user['id']);
                 if (!$currentUser) {
