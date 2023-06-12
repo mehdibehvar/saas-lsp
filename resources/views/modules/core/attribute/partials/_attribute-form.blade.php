@@ -2,7 +2,7 @@
       data-after-success="refresh" data-jsc="ajax-form"
       action="{{route('core.attribute.save')}}">
     @csrf
-    <input type="hidden" name="backurl" value="{{ route('core.attribute.list') }}">
+    <input type="hidden" name="backurl" value="{{ route('core.attribute.list',['entity'=> request('entity')]) }}">
     @isset($attribute)
         <input type="hidden" name="attribute_id" value="{{$attribute->id}}">
     @endisset
@@ -24,7 +24,7 @@
             <select name="categories" class="select-js-category">
                 @foreach($categories as $category)
                     <option value="{{ $category->id }}"
-                            @if(isset($attribute) && in_array($category->id,$attribute->categories()->get()->pluck('id')->toArray())) selected="selected" @endif>{{ $category->name_fa }}</option>
+                            @if(isset($attribute) && in_array($category->id,$attribute->categories()->get()->pluck('id')->toArray()) || request('category_id') == $category->id) selected="selected" @endif>{{ $category->name_fa }}</option>
                 @endforeach
             </select>
         </div>

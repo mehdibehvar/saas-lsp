@@ -38,7 +38,7 @@ class AttributeController extends Controller
         $categories = Term::select(['id', 'name_fa', 'type'])
             ->latest()
             ->where('type', TermType::Category->value)
-            ->where('module',TermModule::Shop->value)
+            ->where('module', TermModule::Shop->value)
             ->get();
         $attributeTypes = AttributeType::persianList();
         $attributeEntities = AttributeEntity::persianList();
@@ -53,6 +53,10 @@ class AttributeController extends Controller
     {
         $storeAttributeValidator = CreateOrUpdateAttributeValidator::validateOrFail($request->all());
         $attributeItem = $storeAttributeValidator->except(['_token', 'categories', 'backurl', 'attribute_id']);
+        list($exist, $message) = $this->checkEffectiveInPriceInCategory($request);
+        if ($exist) {
+            return JsonResponse::error($message);
+        }
         if ($request->filled('attribute_id')) {
             $attribute = Attribute::find($request->get('attribute_id'));
             $attribute->update($attributeItem);
@@ -71,5 +75,25 @@ class AttributeController extends Controller
         $attribute = Attribute::findOrFail($id);
         $attribute->delete();
         return JsonResponse::success('ویژگی ها با موفقیت حذف شد.');
+    }
+
+    private function checkEffectiveInPriceInCategory(Request $request)
+    {
+        $categories = $request->get('categories');
+        foreach ($categories as $categoryId) {
+            $query = Attribute::where('is_effective_in_price', true);
+            if ($request->filled('attribute_id')) {
+                $query->where('id', '!=', $request->get('attribute_id'));
+            }
+            $result = $query->whereHas('categories', function ($q) use ($categoryId) {
+                return $q->where('term_id', $categoryId);
+            })->count();
+            $category = Term::find($categoryId);
+            $categoryName = $category->name_fa;
+            if ($result > 0) {
+                return [true, "امکان افزودن بیشتر از یک ویژگی موثر در قیمت برای دسته بندی $categoryName وجود ندارد "];
+            }
+        }
+        return [false, ''];
     }
 }
