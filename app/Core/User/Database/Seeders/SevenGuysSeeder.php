@@ -14,7 +14,7 @@ class SevenGuysSeeder extends Seeder
     public function run()
     {
         self::$users = collect();
-        $user = User::query()->firstOrCreate(['mobile' => '09129619077', 'email' => 'avand.loghman@gmail.com'], [
+        $user = User::query()->firstOrCreate(['mobile' => '09129619077', 'email' => 'avand.loghman+7@gmail.com'], [
             'real_name' => 'لقمان آوند',
             'display_name' => 'لقمان آوند',
             'code' => User::generateCode(),
@@ -41,7 +41,7 @@ class SevenGuysSeeder extends Seeder
         ]);
         self::$users->push($user);
 
-        $user = User::query()->firstOrCreate(['mobile' => '09168167426', 'email' => 'milad.boshagh@gmai.com'], [
+        $user = User::query()->firstOrCreate(['mobile' => '09168167426', 'email' => 'miladboshaghh@gmail.com'], [
             'real_name' => 'میلاد بسحاق',
             'display_name' => 'میلاد مسحاق',
             'code' => User::generateCode(),
@@ -50,7 +50,7 @@ class SevenGuysSeeder extends Seeder
         ]);
         self::$users->push($user);
 
-        $user = User::query()->firstOrCreate(['mobile' => '09391216509', 'email' => 'reza.ghz@gmail.com'], [
+        $user = User::query()->firstOrCreate(['mobile' => '09391216509', 'email' => 'rezaghasemzadeh1@gmail.com'], [
             'real_name' => 'رضا',
             'display_name' => 'رضا',
             'code' => User::generateCode(),
@@ -59,7 +59,7 @@ class SevenGuysSeeder extends Seeder
         ]);
         self::$users->push($user);
 
-        $user = User::query()->firstOrCreate(['mobile' => '09398561672', 'email' => 'alikhosravi175@gmail.com'], [
+        $user = User::query()->firstOrCreate(['mobile' => '09398561672', 'email' => 'ali.khosravi15@yahoo.com'], [
             'real_name' => 'علی خسروی',
             'display_name' => 'علی خسروی',
             'code' => User::generateCode(),

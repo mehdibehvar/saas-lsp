@@ -39,6 +39,8 @@ class DashAuthMiddleware
         }
 
         if (!$isUserAnEmployee) {
+            Auth::logout();
+            Cache::delete("user_{$user->id}_is_employee");
             return redirect(route('auth.login.form'));
         }
 
