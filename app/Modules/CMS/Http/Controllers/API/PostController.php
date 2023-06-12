@@ -61,7 +61,7 @@ class PostController extends Controller
             ->queryParams($request->except(['with', 'per_page', 'page', 'order-by']) ?? []);
 
         if ($request->has('order-by')) {
-            $posts = $posts->orderBy($request->get('order-by'), $request->get('dir') ?? 'asc');
+            $posts = $posts->orderBy($request->get('order-by'), $request->get('dir') ?? 'desc');
         }
 
         $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));

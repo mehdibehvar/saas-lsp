@@ -37,7 +37,7 @@ abstract class EntityFilter
         return clone $this->query;
     }
 
-    public function orderBy($column, $direction = 'asc')
+    public function orderBy($column, $direction = 'desc')
     {
         $this->query->orderBy($column, $direction);
 
