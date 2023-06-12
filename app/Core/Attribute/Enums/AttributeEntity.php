@@ -17,7 +17,7 @@ enum AttributeEntity: string
     {
         return match ($this) {
             self::ShopProduct => 'محصول فروشگاهی',
-            self::RsFile => 'فایل',
+            self::RsFile => 'فایل املاک',
             self::CmsPost => 'مقالات',
         };
     }

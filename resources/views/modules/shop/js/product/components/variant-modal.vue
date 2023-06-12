@@ -4,16 +4,16 @@
             <div class="header text-primary">
                 <i class="icon si-plus-square"></i>
                 <span v-if="actionForm === 'create'" class="truncate">
-                افزودن قیمت</span>
+                افزودن قیمت بر اساس {{ attribute?.name_fa }}</span>
                 <span v-else class="truncate">
-                ویرایش قیمت</span>
+                ویرایش قیمت بر اساس {{ attribute?.name_fa }}</span>
                 <i class="close si-cross-r"></i>
             </div>
             <div>
                 <div class="row">
                     <div class="col-lg-6" v-if="actionForm==='create'">
                         <div class="input-group">
-                            <label>مقدار</label>
+                            <label>{{attribute?.name_fa}}</label>
                             <select v-model="fields.attribute_value_id" class="select-js-type">
                                 <template v-for="value in attribute_values">
                                     <option :value="value.id">{{ value.value_fa }} | {{ value.value_en }}</option>
@@ -63,7 +63,6 @@
 
 <script>
 import {component as VueNumber} from '@coders-tm/vue-number-format'
-
 export default {
     components: {
         VueNumber,
@@ -78,6 +77,7 @@ export default {
                     precision: 0
                 },
                 actionForm: 'create',
+                attribute: {},
                 attribute_values: [],
                 currentIndex: undefined,
                 fields: {
@@ -104,22 +104,23 @@ export default {
             }
             modal.hide();
         },
-        show(attributeValues, attributeId) {
+        show(attribute) {
             let modal = $('#variant-modal');
             if (modal.hasClass('show')) {
                 modal.removeClass('show');
             }
             modal.addClass('show');
             modal.show();
-            this.attribute_values = attributeValues;
-            this.fields.attribute_id = attributeId;
+            this.attribute_values = attribute['values'];
+            this.attribute = attribute;
+            this.fields.attribute_id = attribute.id;
         },
         async forceRender() {
             Object.assign(this.$data, this.initialState());
             await this.$nextTick();
         },
-        assignEditFields(fields, index) {
-            this.show();
+        assignEditFields(fields, index, attribute) {
+            this.show(attribute);
             this.actionForm = 'edit';
             Object.assign(this.$data.fields, fields);
             this.currentIndex = index;
