@@ -13,7 +13,7 @@ class UpdatePostValidator extends EntityValidator
         $validPostsTypes = collect(PostType::cases())->pluck('value')->toArray();
         return [
             'title' => 'required|min:2',
-            'slug' => ['required', 'regex:/^[A-Za-z0-9.-]+$/', Rule::unique('cms_posts', 'slug')->ignore($this->requestData['id'])],
+            'slug' => ['required', Rule::unique('cms_posts', 'slug')->ignore($this->requestData['id'])],
             'type' => ['required', Rule::in($validPostsTypes)],
             'content' => 'required',
             'thumbnail' => 'nullable|mimes:jpg,jpeg,png|max:20000', // max 20mb filesize

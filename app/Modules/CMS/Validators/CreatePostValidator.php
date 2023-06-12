@@ -13,7 +13,7 @@ class CreatePostValidator extends EntityValidator
         $validPostsTypes = collect(PostType::cases())->pluck('value')->toArray();
         return [
             'title' => 'required|min:2',
-            'slug' => 'required|regex:/^[A-Za-z0-9.-]+$/|unique:cms_posts,slug',
+            'slug' => 'required|unique:cms_posts,slug',
             'persona_ids' => 'required|exists:core_personas,id',
             'type' => ['required', Rule::in($validPostsTypes)],
             'deadline' => 'required|date|after_or_equal:today',

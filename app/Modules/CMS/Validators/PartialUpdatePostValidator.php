@@ -13,7 +13,7 @@ class PartialUpdatePostValidator extends EntityValidator
         $validPostsTypes = collect(PostType::cases())->pluck('value')->toArray();
         return [
             'title' => 'nullable|min:2',
-            'slug' => ['nullable', 'regex:/^[A-Za-z0-9.-]+$/', Rule::unique('cms_posts', 'slug')->ignore($this->requestData['id'])],
+            'slug' => ['nullable', Rule::unique('cms_posts', 'slug')->ignore($this->requestData['id'])],
             'type' => ['nullable', Rule::in($validPostsTypes)],
             'content' => 'nullable',
             'thumbnail' => 'nullable', // max 20mb filesize
