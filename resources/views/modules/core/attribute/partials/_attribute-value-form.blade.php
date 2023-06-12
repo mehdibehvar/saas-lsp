@@ -2,7 +2,7 @@
       data-after-success="refresh" data-jsc="ajax-form"
       action="{{route('core.attribute.value.save')}}">
     @csrf
-    <input type="hidden" name="backurl" value="{{ route('core.attribute.list') }}">
+    <input type="hidden" name="backurl" value="{{ route('core.attribute.list',['entity'=> request('entity')]) }}">
     <input type="hidden" name="attribute_id" value="{{$attribute->id}}">
     @isset($value)
         <input type="hidden" name="attribute_value_id" value="{{$value->id}}">
