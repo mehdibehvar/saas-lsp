@@ -362,7 +362,6 @@ class ProductSeeder extends Seeder
             ProductItem::query()
                 ->firstOrCreate(['title' => $heading['title']], [
                     'product_id' => $product->id,
-                    'teacher_id' => $teacherIds->random(),
                     'type' => ProductItemType::Heading->value,
                     'is_demo' => 0,
                     'is_wrapper' => 1,
@@ -386,7 +385,6 @@ class ProductSeeder extends Seeder
                     ProductItem::query()
                         ->firstOrCreate(['title' => $item['title']], [
                             'product_id' => $product->id,
-                            'teacher_id' => $teacherIds->random(),
                             'type' => ProductItemType::Video->value,
                             'creator_id' => $product->creator_id,
                             'parent_id' => $createdChapter->id,

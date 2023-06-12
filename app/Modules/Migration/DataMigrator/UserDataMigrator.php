@@ -3,6 +3,7 @@
 namespace App\Modules\Migration\DataMigrator;
 
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Helper\ProgressBar;
@@ -15,6 +16,12 @@ class UserDataMigrator extends Command
     protected $description = 'Migrate all users\' data from old schema to the new one';
 
     public function handle()
+    {
+        $this->migrateProblematicUsers();
+//        $this->migrateUsers();
+    }
+
+    public function migrateUsers()
     {
         $this->info("Started migrating users data\n");
         $output = new ConsoleOutput();
@@ -29,6 +36,33 @@ class UserDataMigrator extends Command
 
         $this->info("\n");
         $this->info("Users data migrated successfully\n");
+    }
+
+    public function migrateProblematicUsers()
+    {
+        DB::connection('migration_source_db')->table('7learn_temp_users')->orderBy('ID')->chunk(100, function ($users) {
+            foreach ($users as $user) {
+                $enrollment = Enrollment::where('user_id', $user->ID)->first();
+                if (!is_null($enrollment)) {
+                    dd($user);
+                }
+
+                $teacher = DB::connection('migration_source_db')
+                    ->table('products')
+                    ->where('teacher_id', $user->ID)
+                    ->orWhere('teacher2_id', $user->ID)
+                    ->orWhere('teacher3_id', $user->ID)
+                    ->first();
+
+                if (!is_null($teacher)) {
+                    $userMeta = DB::connection('migration_source_db')->table('lo7l_usermeta')->where('user_id', $user->ID)->get();
+
+                    $user = $this->mapOldSchemaToNew($user, $userMeta);
+
+                    $this->persistDataToNewSchema($user);
+                }
+            }
+        });
     }
 
     public function startMigration(&$progressBar): void
@@ -63,41 +97,37 @@ class UserDataMigrator extends Command
     public function persistDataToNewSchema($user): void
     {
         try {
-            $userExists = DB::table('users')->where('email', $user['email'])->first();
-
-            if ($userExists) {
-                if (DB::table('users')->where('email', $user['email'])->count() > 1) {
-                    $user['email'] = $user['email'] . $user['code'];
+            DB::table('users')->insert($user);
+        } catch (\Illuminate\Database\QueryException $e) {
+            if (DB::table('users')->where('email', $user['email'])->count() >= 1) {
+                $currentUser = DB::table('users')->find($user['id']);
+                if (!$currentUser) {
+                    unset($user['mobile'], $user['email'], $user['code']);
+                    DB::table('users')->insert($user);
                 }
-                DB::table('users')->where('id', $userExists->id)->update([
-                    'id' => $user['id'],
-                    'email' => $user['email'],
-                    'mobile' => $user['mobile'],
-                    'code' => $user['code'],
-                    'display_name' => $user['display_name'],
-                    'password' => $user['password'],
-                    'real_name' => $user['real_name'],
-                    'created_at' => $user['created_at'],
-                ]);
 
-            } else {
-                DB::table('users')->insert($user);
+
+                //TODO:Undo comments
+//                DB::table('users')->where('id', $user['id'])->update([
+//                    'id' => $user['id'],
+//                    'email' => $user['email'],
+//                    'mobile' => $user['mobile'],
+//                    'code' => $user['code'],
+//                    'display_name' => $user['display_name'],
+//                    'password' => $user['password'],
+//                    'real_name' => $user['real_name'],
+//                    'created_at' => $user['created_at'],
+//                ]);
             }
 
-        } catch (\Illuminate\Database\QueryException $e) {
-            if (DB::table('users')->where('email', $user['email'])->count() > 1) {
-                $user['email'] = $user['email'] . $user['code'];
+            if (DB::table('users')->where('mobile', $user['mobile'])->count() >= 1) {
 
-                DB::table('users')->where('id', $user['id'])->update([
-                    'id' => $user['id'],
-                    'email' => $user['email'],
-                    'mobile' => $user['mobile'],
-                    'code' => $user['code'],
-                    'display_name' => $user['display_name'],
-                    'password' => $user['password'],
-                    'real_name' => $user['real_name'],
-                    'created_at' => $user['created_at'],
-                ]);
+                $currentUser = DB::table('users')->find($user['id']);
+                if (!$currentUser) {
+                    unset($user['mobile'], $user['email'], $user['code']);
+                    DB::table('users')->insert($user);
+                }
+
             }
         }
     }

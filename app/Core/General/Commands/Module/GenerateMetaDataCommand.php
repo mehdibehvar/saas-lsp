@@ -101,6 +101,9 @@ class GenerateMetaDataCommand extends Command
         $baseModuleNamespace = config('modules.namespace');
 
         foreach ($modules as $module) {
+            if (in_array($module, $this->ignoreDirectories)) {
+                continue;
+            }
 
             $fullModulePath = sprintf("%s%s%s", $modulesPath, DIRECTORY_SEPARATOR, $module);
 

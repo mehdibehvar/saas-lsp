@@ -86,7 +86,7 @@ class AttachmentDataMigrator extends Command
     public function persistAttachmentDataToNewSchema($attachment): void
     {
         try {
-            DB::table('core_attachments')->insert($attachment);
+            DB::table('core_attachments')->insertOrIgnore($attachment);
         } catch (\Exception $exception) {
             dd($exception->getMessage());
         }
