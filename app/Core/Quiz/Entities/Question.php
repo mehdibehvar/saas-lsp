@@ -73,7 +73,13 @@ class Question extends Model
             }
         }
         $totalAnswers = $this->answers->count();
+
         foreach ($stats as $answer => $count) {
+            if ($totalAnswers == 0) {
+                $stats[$answer] = 0;
+                continue;
+            }
+
             $stats[$answer] = ($count * 100) / $totalAnswers;
         }
 

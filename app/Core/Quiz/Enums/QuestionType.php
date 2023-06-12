@@ -19,7 +19,7 @@ enum QuestionType: string
         };
     }
 
-    public function needToBeCorrected()
+    public function needToBeCorrection()
     {
         return in_array($this, [self::File, self::Descriptive, self::Repository]);
     }

@@ -20,6 +20,7 @@ class SubscriptionSeeder extends Seeder
                         'user_id' => $userId,
                         'created_by' => $creatorId,
                         'course_id' => $courseId,
+                        'is_active' => 1,
                     ])
             )
         );
