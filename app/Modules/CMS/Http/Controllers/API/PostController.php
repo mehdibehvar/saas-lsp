@@ -22,6 +22,8 @@ class PostController extends Controller
 
         if ($request->has('order_by')) {
             $posts = $posts->orderBy('id', $request->get('order_by'));
+        } else {
+            $posts = $posts->orderByDesc('id');
         }
 
         $posts = $posts->where('status', PostStatus::Published)
