@@ -31,7 +31,7 @@ class QuizController
         $title = isset($entity) ? $entity->title : EntityMap::toPersian($entityType);
 
         $quiz = Quiz::query()
-            ->firstOrCreate(
+            ->updateOrCreate(
                 ['entity_type' => $entityType, 'entity_id' => $entityId],
                 [
                     'is_wrapper' => $isWrapper ?? (!$entityId ? 1 : 0),
@@ -51,7 +51,7 @@ class QuizController
         );
     }
 
-    public function createOrUpdate(Request $request, Quiz $quiz)
+    public function update(Request $request, Quiz $quiz)
     {
         $validator = QuizValidator::validateOrFail($request->all());
         $data = $validator->only([

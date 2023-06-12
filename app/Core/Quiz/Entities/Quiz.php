@@ -22,6 +22,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property integer $max_duration
  * @property integer $max_point
+ * @property integer $passing_percent
  *
  * @property boolean $is_wrapper
  * @property boolean $is_active

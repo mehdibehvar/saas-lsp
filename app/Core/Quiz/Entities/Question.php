@@ -73,7 +73,13 @@ class Question extends Model
             }
         }
         $totalAnswers = $this->answers->count();
+
         foreach ($stats as $answer => $count) {
+            if ($totalAnswers == 0) {
+                $stats[$answer] = 0;
+                continue;
+            }
+
             $stats[$answer] = ($count * 100) / $totalAnswers;
         }
 
@@ -127,6 +133,28 @@ class Question extends Model
         }
 
         return false;
+    }
+
+    public function isAnswerCorrect($answer)
+    {
+        if (!$this->type->isMultiChoice()) {
+            return false;
+        }
+
+        $options = $this->payload['options'] ?? [];
+        foreach ($options as $option) {
+            $isOptionCorrect = isset($option['is_correct']) && $option['is_correct'] == 1;
+            // If the correct option is not in the answers
+            if ($isOptionCorrect && !in_array($option['text'], (array)$answer)) {
+                return false;
+            }
+            // If the wrong option was in the answers
+            if (!$isOptionCorrect && in_array($option['text'], (array)$answer)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public function quiz(): BelongsTo

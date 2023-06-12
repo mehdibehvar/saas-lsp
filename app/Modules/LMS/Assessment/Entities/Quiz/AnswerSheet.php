@@ -32,7 +32,7 @@ use Illuminate\Support\Carbon;
  * relations
  * @property-read User $user
  * @property-read ProductItem $quiz
- * @property-read Question[]|\Illuminate\Database\Eloquent\Collection $questions
+ * @property-read Question[]|HasMany $questions
  */
 class AnswerSheet extends Model
 {

@@ -25,23 +25,8 @@ class UpdateAnswersheet
         if (!$answersheet->corrected_at) {
             $answersheet->corrected_at = now();
         }
-        $answersheet->status = $this->getStatus($answersheet);
+        $answersheet->setStatusAfterCorrection();
         $answersheet->point = $answersheet->answers_sum_point ?? 0;
         $answersheet->save();
-    }
-
-    private function getStatus(Answersheet $answersheet)
-    {
-        // If there is an answer that has not yet been corrected
-        if ($answersheet->answers()->where('status', '=', AnswerStatus::Pending->value)->exists()) {
-            return AnswersheetStatus::AwaitingCorrection;
-        }
-
-        // If there is an answer whose status is incorrect
-        if ($answersheet->answers()->where('status', '=', AnswerStatus::Incorrect->value)->exists()) {
-            return AnswersheetStatus::Failed;
-        }
-
-        return AnswersheetStatus::Passed;
     }
 }
