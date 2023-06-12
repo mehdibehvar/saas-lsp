@@ -17,7 +17,7 @@ class UpdateProductDTO
     private string $supportType;
     private ?int $supertype;
     private Carbon $startsAt;
-    private int|null $categoryId;
+    private int $categoryId;
     private array $preReqs;
     private array $tags;
     private array $giftProducts;
