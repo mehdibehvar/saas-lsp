@@ -167,7 +167,7 @@ class PostController extends Controller
         $post->update(
             array_merge(
                 $request->all(),
-                ['thumbnail' => $attachmentThumbnail->url ?? $post->thumbnail]
+                ['thumbnail' => $thumbnailFullUrl ?? $post->thumbnail]
             )
         );
 

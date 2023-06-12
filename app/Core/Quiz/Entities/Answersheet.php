@@ -4,6 +4,7 @@ namespace App\Core\Quiz\Entities;
 
 use App\Core\Quiz\Database\Factories\AnswersheetFactory;
 use App\Core\Quiz\Enums\AnswersheetStatus;
+use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use Carbon\Carbon;
@@ -64,6 +65,40 @@ class Answersheet extends Model
                 'status' => AnswersheetStatus::Inprogress,
                 'ends_at' => now(),
             ]);
+    }
+
+    public function setStatusAfterCorrection(): void
+    {
+        if ($this->quiz->is_wrapper) {
+            $this->status = AnswersheetStatus::Survey;
+
+            return;
+        }
+        // most reload answers
+        $answers = $this->answers()->with('question')->get();
+
+        // If there is an answer that has not yet been corrected
+        if ($answers->where('status', '=', AnswerStatus::Pending->value)->first()) {
+            $this->status = AnswersheetStatus::AwaitingCorrection;
+
+            return;
+        }
+
+        $passingPercent = $this->quiz->passing_percent;
+        $sumEarnPercent = 0;
+        /* @var Answer $answer */
+        foreach ($answers as $answer) {
+            $sumEarnPercent += $answer->getEarnPercent();
+        }
+        $earnPercent = $sumEarnPercent / $answers->count();
+
+        if ($earnPercent >= $passingPercent) {
+            $this->status = AnswersheetStatus::Passed;
+
+            return;
+        }
+
+        $this->status = AnswersheetStatus::Failed;
     }
 
     public function user(): BelongsTo

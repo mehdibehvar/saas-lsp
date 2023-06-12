@@ -14,7 +14,7 @@ class UpdateHookValidator extends EntityValidator
         return [
             'title_fa' => 'required|min:2',
             'title_en' => 'required|min:2',
-            'slug' => ['required', 'regex:/^[A-Za-z0-9.-]+$/', Rule::unique('cms_hooks', 'slug')->ignore($this->requestData['id'])],
+            'slug' => ['required', Rule::unique('cms_hooks', 'slug')->ignore($this->requestData['id'])],
             'persona_ids' => 'required|exists:core_personas,id',
             'status' => ['required', Rule::in($validHookStatus)],
             'description' => 'required',

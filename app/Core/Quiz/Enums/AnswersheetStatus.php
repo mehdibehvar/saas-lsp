@@ -9,4 +9,5 @@ enum AnswersheetStatus: string
     case Failed = 'failed';
     case Passed = 'passed';
     case Canceled = 'canceled';
+    case Survey = 'survey';
 }
