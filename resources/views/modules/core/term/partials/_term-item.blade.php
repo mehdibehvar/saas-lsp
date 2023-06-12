@@ -25,5 +25,11 @@
             <a href="#"
                class="badge-message after-none">{{ \App\Core\General\Utilities\Lang::toPersian($term->posts->count()) }}</a>
         </div>
+        @if(request()->get('module') == 'shop')
+            <div class="list-col xs align-items-center me-auto">
+                <a href="{{ route('core.attribute.list', ['entity' => 'shop_product', 'category_id' => $term->id, 'menu' => 'shop']) }}"
+                   class="badge-message after-none icon si-filter-2-r"></a>
+            </div>
+        @endif
     </div>
 </div>

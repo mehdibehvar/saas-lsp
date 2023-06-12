@@ -19,7 +19,7 @@ class GenerateMetaDataCommand extends Command
         'Console', 'Database', 'Entities', 'Http', 'Resources', 'Routes', 'DTOs',
         'Enums', 'Events', 'Exception', 'Exceptions', 'Jobs', 'Listeners', 'Notifications',
         'Processors', 'Services', 'ThemeHelpers', 'Transformers', 'Validators', 'Policies',
-        'General', 'View'
+        'Migration', 'DataMigrator', 'ExecutionOrder.php', 'General', 'View'
     ];
 
     protected const CORE = 'core';
@@ -101,6 +101,9 @@ class GenerateMetaDataCommand extends Command
         $baseModuleNamespace = config('modules.namespace');
 
         foreach ($modules as $module) {
+            if (in_array($module, $this->ignoreDirectories)) {
+                continue;
+            }
 
             $fullModulePath = sprintf("%s%s%s", $modulesPath, DIRECTORY_SEPARATOR, $module);
 

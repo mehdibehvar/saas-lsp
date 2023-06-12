@@ -48,7 +48,7 @@
             <div class="col-sm-8">
                 <label>
                     <input class="switch" type="checkbox"
-                           name="is_active" {{ isset($subscription) && $subscription->is_active ? 'checked' : '' }}>
+                           name="is_active" {{ !isset($subscription) || $subscription->is_active ? 'checked' : '' }}>
                     وضعیت فعال
                 </label>
             </div>

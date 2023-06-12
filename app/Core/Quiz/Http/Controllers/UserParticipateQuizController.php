@@ -64,24 +64,10 @@ class UserParticipateQuizController
             return AnswerStatus::Pending->value;
         }
 
-        if ($this->answerIsCorrect($question, $answer)) {
+        if (Answer::answerIsCorrect($question, $answer)) {
             return AnswerStatus::Correct->value;
         }
 
         return AnswerStatus::Incorrect->value;
-    }
-
-    private function answerIsCorrect(Question $question, $answer)
-    {
-        if ($question->type == QuestionType::MultiChoice) {
-            $options = $question->payload['options'] ?? [];
-            foreach ($options as $option) {
-                if (isset($option['is_correct']) && $option['is_correct'] == 1 && !in_array($option['text'], $answer)) {
-                    return false;
-                }
-            }
-        }
-
-        return true;
     }
 }

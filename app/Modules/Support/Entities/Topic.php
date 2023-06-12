@@ -50,7 +50,7 @@ use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
  * @property Carbon|null $creator_last_seen_at
  *
  * relations
- * @property Reply[]|\Illuminate\Database\Eloquent\Collection $replies
+ * @property Reply[]|HasMany $replies
  * @property User $creator
  * @property Community $community
  * @property User|null $latestReplier
@@ -111,6 +111,12 @@ class Topic extends Model implements HasAttachmentContract
         return $this->belongsTo(User::class, 'last_replied_by');
     }
 
+    public function resolver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'resolved_by');
+    }
+
+
     public function markAsReplied(Reply $reply): self
     {
         $this->status = $reply->replier->is($this->creator) ? TopicStatus::OWNER_REPLIED : TopicStatus::OTHERS_REPLIED;
@@ -158,7 +164,7 @@ class Topic extends Model implements HasAttachmentContract
 
     public function resolve($reply): self
     {
-        if(TopicStatus::CLOSED === $this->status){
+        if (TopicStatus::CLOSED === $this->status) {
             throw new \RuntimeException('Closed topic can not be resolved!');
         }
         $this->status = TopicStatus::RESOLVED;

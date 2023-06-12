@@ -11,7 +11,7 @@
         </div>
     @else
         <div class="col-12">
-            <form action="{{ route('core.quiz.answer.update', $answer) }}" method="post" class="row"
+            <form action="{{ route('core.quiz.answer.correcting', $answer) }}" method="post" class="row"
                   data-jsc="ajax-form" data-after-success="refresh">
                 @csrf
                 <div class="col-6 px-3 position-relative">

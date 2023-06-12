@@ -79,9 +79,9 @@ class Authenticator
             throw UserApplicationException::otpIsIncorrect();
         }
 
-        if ($this->user->otp_expires_at->lt(Carbon::now())) {
-            throw UserApplicationException::otpHasExpired();
-        }
+//        if ($this->user->otp_expires_at->lt(Carbon::now())) {
+//            throw UserApplicationException::otpHasExpired();
+//        }
 
         $this->user->otp_expires_at = Carbon::now()->subSecond();
         $this->user->save();

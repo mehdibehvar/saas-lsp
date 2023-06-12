@@ -17,7 +17,6 @@ return new class extends Migration {
             $table->unsignedInteger('root_item')->nullable();
             $table->unsignedBigInteger('parent_id')->nullable();
             $table->unsignedBigInteger('product_id');
-            $table->unsignedBigInteger('teacher_id')->default(0);
             $table->unsignedTinyInteger('type');
             $table->string('title', 200);
             $table->mediumText('description')->nullable();

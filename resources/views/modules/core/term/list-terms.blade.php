@@ -40,6 +40,11 @@
                     <div class="list-col xs me-auto">
                         <span class="title justify-content-center">تعداد</span>
                     </div>
+                    @if(request()->get('module') == 'shop')
+                        <div class="list-col xs me-auto">
+                            <span class="title justify-content-center">ویژگی</span>
+                        </div>
+                    @endif
                 </div>
             </div>
             @foreach ($paginateTerms as $term)

@@ -9,6 +9,7 @@ use App\Modules\Support\Http\Controllers\ReplyController;
 Route::prefix('support/topic')->group(function () {
     Route::get('', [APITopicController::class, 'list']);
     Route::get('{id}', [APITopicController::class, 'find']);
+    Route::get('{topic:id}/related-topics', [APITopicController::class, 'relatedTopics']);
     Route::post('', [TopicController::class, 'createOrUpdate']);
 });
 
@@ -22,5 +23,8 @@ Route::prefix('support/topic/{topic:id}/reply')->group(function () {
 Route::prefix('support/community')->group(function () {
     Route::get('', [CommunityController::class, 'list']);
     Route::get('stats', [CommunityController::class, 'stats']);
-    Route::get('{community:id}', [CommunityController::class, 'find']);
+    Route::get('{id}', [CommunityController::class, 'find']);
+    Route::get('{id}/topics', [CommunityController::class, 'topics']);
+    Route::get('{id}/best-users', [CommunityController::class, 'bestUsers']);
+    Route::get('{id}/best-topics', [CommunityController::class, 'bestTopics']);
 });

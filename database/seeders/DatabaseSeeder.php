@@ -61,7 +61,7 @@ class DatabaseSeeder extends Seeder
             GamificationDatabaseSeeder::class,
             FacultySeeder::class,
             ProductSeeder::class,
-            EnrollmentSeeder::class,
+//            EnrollmentSeeder::class,
             SurveyCandidateSeeder::class,
             SurveySeeder::class,
             AccountingAccountsTableSeeder::class,

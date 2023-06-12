@@ -2,28 +2,57 @@
 
 namespace App\Console;
 
+use App\Modules\Migration\DataMigrator\AttachmentDataMigrator;
+use App\Modules\Migration\DataMigrator\ChapterEnrollmentDataMigrator;
+use App\Modules\Migration\DataMigrator\CommentDataMigrator;
+use App\Modules\Migration\DataMigrator\FAQDataMigrator;
+use App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator;
+use App\Modules\Migration\DataMigrator\EnrollmentDataMigrator;
+use App\Modules\Migration\DataMigrator\PostsDataMigrator;
+use App\Modules\Migration\DataMigrator\ProductsDataMigrator;
+use App\Modules\Migration\DataMigrator\TermsDataMigrator;
+use App\Modules\Migration\DataMigrator\TopicAndReplyDataMigrator;
+use App\Modules\Migration\DataMigrator\UserDataMigrator;
+use App\Modules\Migration\DataMigrator\UserRequestDataMigrator;
+use App\Modules\Support\Listeners\CloseOldTopics;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
-use App\Modules\Support\Listeners\CloseOldTopics;
 
 class Kernel extends ConsoleKernel
 {
+    protected $commands = [
+        PostsDataMigrator::class,
+        ProductsDataMigrator::class,
+        TermsDataMigrator::class,
+        UserDataMigrator::class,
+        UserRequestDataMigrator::class,
+        ChapterEnrollmentDataMigrator::class,
+        CommentDataMigrator::class,
+        AttachmentDataMigrator::class,
+        EnrollmentDataMigrator::class,
+        ProductItemCommentDataMigrator::class,
+        TopicAndReplyDataMigrator::class,
+        FAQDataMigrator::class,
+    ];
+
     /**
      * Define the application's command schedule.
      *
-     * @param  \Illuminate\Console\Scheduling\Schedule  $schedule
+     * @param \Illuminate\Console\Scheduling\Schedule $schedule
      * @return void
      */
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
-        $schedule->call(function () {CloseOldTopics::dispatch();})
+        $schedule->call(function () {
+            CloseOldTopics::dispatch();
+        })
             ->daily()
             ->name('CloseOldTopics')
             ->withoutOverlapping();
 
         $path = base_path();
-        $schedule->call(function() use($path) {
+        $schedule->call(function () use ($path) {
             if (file_exists($path . '/queue.pid')) {
                 $pid = file_get_contents($path . '/queue.pid');
                 $result = exec("ps -p $pid --no-heading | awk '{print $1}'");
@@ -31,8 +60,8 @@ class Kernel extends ConsoleKernel
             } else {
                 $run = true;
             }
-            if($run) {
-                $command = '/usr/bin/php -c ' . $path .'/php.ini ' . $path . '/artisan queue:listen --tries=3 > /dev/null & echo $!';
+            if ($run) {
+                $command = '/usr/bin/php -c ' . $path . '/php.ini ' . $path . '/artisan queue:listen --tries=3 > /dev/null & echo $!';
                 $number = exec($command);
                 file_put_contents($path . '/queue.pid', $number);
             }
@@ -48,7 +77,7 @@ class Kernel extends ConsoleKernel
      */
     protected function commands()
     {
-        $this->load(__DIR__.'/Commands');
+        $this->load(__DIR__ . '/Commands');
 
         require base_path('routes/console.php');
     }

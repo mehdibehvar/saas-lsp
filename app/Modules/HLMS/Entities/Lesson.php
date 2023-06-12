@@ -26,8 +26,8 @@ use Illuminate\Support\Str;
  * @property \Illuminate\Support\Carbon $updated_at
  *
  * @property-read Module $module
- * @property-read \Illuminate\Database\Eloquent\Collection $sections
  * @property-read User $creator
+ * @property-read HasMany|Section[] $sections
  */
 class Lesson extends Model
 {

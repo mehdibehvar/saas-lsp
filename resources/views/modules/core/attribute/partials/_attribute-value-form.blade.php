@@ -19,6 +19,18 @@
             <input type="text" name="value_en" class="ltr" value="{{ $value->value_en ?? '' }}">
         </div>
     </div>
+    <div class="col-lg-4 col-12">
+        <div class="input-group">
+            <label>رنگ</label>
+            <input type="color" name="color_code" value="{{ $value->color_code ?? '' }}">
+        </div>
+    </div>
+    <div class="col-lg-4 col-12">
+        <div class="input-group rtl">
+            <label>آیکن</label>
+            <input type="text" name="class_icon" class="rtl" value="{{ $value->icon_class ?? '' }}">
+        </div>
+    </div>
     <div class="col-12 col-sm-4 me-auto d-flex">
         <button type="submit" class="btn-primary px-5 me-auto">ذخیره
             <i class="si-arrow-left-r"></i>
