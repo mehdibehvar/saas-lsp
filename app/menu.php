@@ -26,7 +26,6 @@ return [
     ],
     "shop" => [
         ["icon" => "si-shopping-cart-2-r", "title" => "محصولات", "url" => route('shop.product.list')],
-        ["icon" => "si-filter-2-r", "title" => "ویژگی های محصول", "url" => route('core.attribute.list', ['entity' => 'shop_product', 'menu' => 'shop'])],
         ["icon" => "si-elements-2-r", "title" => "دسته بندی ها", "url" => route('core.term.list', ['module' => 'shop', 'type' => 'category', 'menu' => 'shop'])],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'survey', 'menu' => 'survey'])],
     ],
