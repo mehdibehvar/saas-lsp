@@ -12,6 +12,7 @@ use App\Modules\Support\Enums\CommunityTopicOrder;
 use App\Modules\Support\Http\Filters\CommunitiesFilter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Creativeorange\Gravatar\Facades\Gravatar;
 
 class CommunityController extends Controller
 {
@@ -147,14 +148,16 @@ class CommunityController extends Controller
     {
         $randomActiveCommunityUsers = Reply::query()
             ->join('support_topics', 'support_topics.id', '=', 'support_replies.topic_id')
+            ->join('users', 'users.id', '=', 'support_replies.replier_id')
+            ->selectRaw('users.real_name, users.display_name, users.avatar_url, users.slug')
             ->whereNotNull('support_topics.community_id')
+            ->whereNotNull('users.avatar_url')
             ->inRandomOrder()
             ->take(($request->get('users_count') ?? 5))
-            ->pluck('support_replies.replier_id')
+            ->groupBy('users.id')
+            ->get()
             ->toArray();
 
-        $randomActiveCommunityUsers = User::findMany($randomActiveCommunityUsers);
-
-        return JsonResponse::success('', $randomActiveCommunityUsers->toArray());
+        return JsonResponse::success('', [$randomActiveCommunityUsers]);
     }
 }
