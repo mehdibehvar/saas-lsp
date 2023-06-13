@@ -3,8 +3,10 @@
 namespace App\Modules\Support\Http\Controllers\API;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\User\Entities\User;
 use App\Http\Controllers\Controller;
 use App\Modules\Support\Entities\Community;
+use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\CommunityTopicOrder;
 use App\Modules\Support\Http\Filters\CommunitiesFilter;
@@ -139,5 +141,20 @@ class CommunityController extends Controller
             ->get();
 
         return JsonResponse::success('', $topics->toArray());
+    }
+
+    public function randomUsers(Request $request)
+    {
+        $randomActiveCommunityUsers = Reply::query()
+            ->join('support_topics', 'support_topics.id', '=', 'support_replies.topic_id')
+            ->whereNotNull('support_topics.community_id')
+            ->inRandomOrder()
+            ->take(($request->get('users_count') ?? 5))
+            ->pluck('support_replies.replier_id')
+            ->toArray();
+
+        $randomActiveCommunityUsers = User::findMany($randomActiveCommunityUsers);
+
+        return JsonResponse::success('', $randomActiveCommunityUsers->toArray());
     }
 }
