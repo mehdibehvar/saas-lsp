@@ -55,7 +55,7 @@ class Answer extends Model
         return AnswerFactory::new();
     }
 
-    public function setStatusAfterCorrection(int $point = null): void
+    public function setStatusAfterCorrection($point = null): void
     {
         if ($this->question->type->isMultiChoice()) {
             $this->status = $this->question->isAnswerCorrect($this->answer) ?
@@ -69,7 +69,7 @@ class Answer extends Model
 
             if ($earnPercent >= $this::MIN_PERCENT_CORRECT) {
                 $this->status = AnswerStatus::Correct;
-            }elseif ($earnPercent >= $this::MIN_PERCENT_SEMI_CORRECT) {
+            } elseif ($earnPercent >= $this::MIN_PERCENT_SEMI_CORRECT) {
                 $this->status = AnswerStatus::SemiCorrect;
             } else {
                 $this->status = AnswerStatus::Incorrect;
@@ -83,6 +83,11 @@ class Answer extends Model
 
     public function getEarnPercent(): int|float
     {
+        // If point zero or null
+        if (!$this->point) {
+            return 0;
+        }
+
         return ($this->point * 100) / $this->question->max_point;
     }
 

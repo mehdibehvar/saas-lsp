@@ -17,7 +17,7 @@
                 </div>
             </div>
             <div class="row padding-x pt-lg-3 justify-content-center">
-                @if(! $quiz->is_wrapper)
+                @if(!$quiz->is_wrapper)
                     <div class="col-xl-11 col-12">
                         @relativeInclude('partials._quiz-form')
                     </div>
@@ -155,6 +155,10 @@
 
         $(document).on('change', '.min_label', function () {
             updateMinLabel($(this));
+        });
+
+        $(document).on('change', 'input[name=is_survey]', function () {
+            $('.difficulty-level').toggleClass('d-none');
         });
     </script>
 @endsection

@@ -9,7 +9,7 @@ use App\Core\User\Entities\User;
 // TODO: develop AnswerPolicy.
 class AnswerPolicy
 {
-    public function correcting(User $user, Answer $answer)
+    public function correction(User $user, Answer $answer)
     {
         return AccessResponse::allow();
     }

@@ -11,7 +11,9 @@ use App\Core\Platform\Quickbar\View\QuickbarLinks;
 use App\Core\Platform\View\CurrentTheme;
 use App\Core\Platform\View\ThemeChanger;
 use App\Core\Quiz\Entities\Answer;
+use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Observers\AnswerObserver;
+use App\Core\Quiz\Observers\QuestionObserver;
 use App\Core\Quiz\View\UserParticipateQuizForm;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\Channels\DatabaseChannel;
@@ -43,6 +45,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->LoadMigrations();
         $this->commands(FetchEvents::class);
         Answer::observe(AnswerObserver::class);
+        Question::observe(QuestionObserver::class);
         Blade::component('current-theme', CurrentTheme::class);
         Blade::component('theme-changer', ThemeChanger::class);
         Blade::component('quickbar-links', QuickbarLinks::class);
