@@ -158,6 +158,6 @@ class CommunityController extends Controller
             ->get()
             ->toArray();
 
-        return JsonResponse::success('', [$randomActiveCommunityUsers]);
+        return JsonResponse::success('', $randomActiveCommunityUsers);
     }
 }
