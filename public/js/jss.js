@@ -1,4 +1,4 @@
-const $ = window.jQuery || window.$
+ $ = window.jQuery || window.$
 $(document).ready(function ($) {
 
     // $('.toPersianDigit').val().toPersianDigit();

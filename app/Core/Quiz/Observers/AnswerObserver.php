@@ -7,6 +7,11 @@ use App\Core\Quiz\Entities\AnswerLog;
 
 class AnswerObserver
 {
+    public function saved(Answer $answer)
+    {
+        AnswerLog::log($answer);
+    }
+
     public function created(Answer $answer)
     {
         AnswerLog::log($answer);

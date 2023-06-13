@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 
 class AnswerController
 {
-    public function correcting(Answer $answer, Request $request)
+    public function correction(Answer $answer, Request $request)
     {
         $validator = AnswerValidator::validateOrFail($request->all());
         $data = $validator->only(['answers', 'point', 'corrected_answer']);
@@ -23,8 +23,8 @@ class AnswerController
 
         $answer->answer = $data['answers'][$question->id];
         $answer->corrected_answer = $data['corrected_answer'] ?? null;
-        $answer->point = $data['point'] ?? null;
-        $answer->setStatusAfterCorrection((int)$answer->point);
+        $answer->setStatusAfterCorrection($data['point'] ?? null);
+        $answer->point = $data['point'] ?? ($answer->status->isCorrect() ? $question->max_point : null);
         $answer->save();
 
         event(new AnswerCorrected(UserService::user(), $answer));

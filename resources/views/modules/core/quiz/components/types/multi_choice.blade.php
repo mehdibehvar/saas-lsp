@@ -1,12 +1,13 @@
 @if(!isset($isUserParticipated) || !$isUserParticipated || !$question->do_shared)
     @isset($question->payload['options'])
         @foreach($question->payload['options'] as $key => $option)
+            @php($uniqueID = rand(100, 999))
             <div class="col-12 option">
-                <input type="checkbox" id="option_{{ $question->id }}_{{ $key }}" {{ isset($isUserParticipated) && $isUserParticipated ? 'disabled' : '' }}
+                <input type="checkbox" id="option_{{ $uniqueID }}" {{ isset($isUserParticipated) && $isUserParticipated ? 'disabled' : '' }}
                 {{ isset($userAnswer) && in_array(($option['text'] ?? ''), (array)$userAnswer->answer) ? 'checked' : '' }}
                 name="answers[{{ $question->id }}][]" value="{{ $option['text'] ?? '' }}">
                 <label style="vertical-align: 3px"
-                       for="option_{{ $question->id }}_{{ $key }}">{{ $option['text'] ?? '' }}</label>
+                       for="option_{{ $uniqueID }}">{{ $option['text'] ?? '' }}</label>
             </div>
         @endforeach
     @endisset

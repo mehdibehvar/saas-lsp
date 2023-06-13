@@ -8,20 +8,7 @@
     <input type="hidden" name="is_wrapper" value="{{ $quiz->is_wrapper }}">
 
     <div class="row mt-2 mb-3 align-items-center">
-        <div class="col-lg-3 col-sm-6">
-            <div class="input-group">
-                <label style="min-width: auto">نوع</label>
-                <select name="type" id="type">
-                    <option value="">انتخاب کنید ...</option>
-                    @foreach(\App\Core\Quiz\Enums\QuizType::cases() as $case)
-                        <option value="{{ $case->value }}"
-                            {{ old('type') == $case->value || (isset($quiz) && $quiz->type == $case)  ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
-                    @endforeach
-                </select>
-            </div>
-        </div>
-
-        <div class="col-lg-3 col-sm-6">
+        <div class="col-lg-4 col-sm-6">
             <div class="input-group">
                 <label style="min-width: auto">سختی آزمون</label>
                 <select name="difficulty_level" id="difficulty_level">
@@ -34,16 +21,16 @@
             </div>
         </div>
 
-        <div class="col-lg-3 col-sm-6">
+        <div class="col-lg-4 col-sm-6">
             <div class="input-group">
-                <label>حداکثر نمره</label>
-                <input type="number" name="max_point" value="{{ $quiz->max_point ?? '' }}">
+                <label>حداقل درصد قبولی</label>
+                <input type="number" name="passing_percent" min="0" max="100" value="{{ $quiz->passing_percent ?? 70 }}">
             </div>
         </div>
 
-        <div class="col-lg-3 col-sm-6">
+        <div class="col-lg-4 col-sm-6">
             <div class="input-group">
-                <label>فرصت (دقیقه)</label>
+                <label>محدودیت پاسخ گویی (دقیقه)</label>
                 <input type="number" name="max_duration" min="0" max="10"
                        value="{{ isset($quiz->max_duration) ? ceil($quiz->max_duration / 60) : '' }}">
             </div>

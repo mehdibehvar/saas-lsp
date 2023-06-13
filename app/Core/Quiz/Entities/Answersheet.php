@@ -75,7 +75,9 @@ class Answersheet extends Model
             return;
         }
         // most reload answers
-        $answers = $this->answers()->with('question')->get();
+        $answers = $this->answers()->with('question')
+            ->where('status', '!=', AnswerStatus::Survey->value)
+            ->get();
 
         // If there is an answer that has not yet been corrected
         if ($answers->where('status', '=', AnswerStatus::Pending->value)->first()) {

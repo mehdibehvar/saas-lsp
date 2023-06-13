@@ -48,9 +48,9 @@ Route::prefix('core/quiz/question')
 Route::prefix('core/quiz/answer')
     ->name('core.quiz.answer.')
     ->group(function () {
-        Route::post('{answer}/correcting', [AnswerController::class, 'correcting'])
-            ->can('correcting', 'answer')
-            ->name('correcting');
+        Route::post('{answer}/correcting', [AnswerController::class, 'correction'])
+            ->can('correction', 'answer')
+            ->name('correction');
 
         Route::post('{answer}/delete', [AnswerController::class, 'delete'])
             ->can('delete', 'answer')
