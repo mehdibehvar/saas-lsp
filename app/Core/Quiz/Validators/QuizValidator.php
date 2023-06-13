@@ -11,7 +11,6 @@ class QuizValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'type' => 'required|in:'.implode(',', array_column(QuizType::cases(), 'value')),
             'difficulty_level' => 'nullable|in:'.implode(',', array_column(DifficultyLevel::cases(), 'value')),
             'max_point' => 'nullable|numeric|min:0|max:10',
             'max_duration' => 'nullable|numeric',

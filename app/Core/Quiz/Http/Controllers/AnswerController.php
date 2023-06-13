@@ -23,8 +23,8 @@ class AnswerController
 
         $answer->answer = $data['answers'][$question->id];
         $answer->corrected_answer = $data['corrected_answer'] ?? null;
-        $answer->point = $data['point'] ?? null;
-        $answer->setStatusAfterCorrection((int)$answer->point);
+        $answer->setStatusAfterCorrection($data['point'] ?? null);
+        $answer->point = $data['point'] ?? ($answer->status->isCorrect() ? $question->max_point : null);
         $answer->save();
 
         event(new AnswerCorrected(UserService::user(), $answer));

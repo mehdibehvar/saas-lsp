@@ -64,7 +64,7 @@
                 <div class="{{ isset($question) ? 'col-sm-8' : 'col-sm-9' }} col-12 d-flex align-items-center">
                     <div class="row justify-content-end">
                         <div class="col-lg-5 col-12">
-                            <div class="input-group ms-3">
+                            <div class="input-group">
                                 <label style="min-width: auto">سختی سوال</label>
                                 <select name="difficulty_level">
                                     <option value="">انتخاب کنید ...</option>
