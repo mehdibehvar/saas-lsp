@@ -158,7 +158,7 @@
         });
 
         $(document).on('change', 'input[name=is_survey]', function () {
-            $('.difficulty-level').toggleClass('d-none');
+            $('.difficulty-level, .max-point').toggleClass('d-none');
         });
     </script>
 @endsection

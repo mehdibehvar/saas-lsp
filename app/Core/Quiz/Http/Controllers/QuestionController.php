@@ -40,7 +40,6 @@ class QuestionController
         $question->quiz_id = $quiz->id;
         $question->type = $data['type'];
         $question->question = $data['question'];
-        $question->max_point = $data['max_point'];
         $question->group = $data['group'] ?? null;
         $question->media = $data['media'] ?? null;
         $question->answer_description = $data['answer_description'] ?? null;
@@ -48,6 +47,7 @@ class QuestionController
         $question->payload = $data['payload'] ?? null;
         $question->is_survey = isset($data['is_survey']);
         $question->difficulty_level = !$question->is_survey ? ($data['difficulty_level'] ?? null) : null;
+        $question->max_point = !$question->is_survey ? $data['max_point'] : 0;
         $question->do_shared = isset($data['do_shared']);
         $question->save();
 

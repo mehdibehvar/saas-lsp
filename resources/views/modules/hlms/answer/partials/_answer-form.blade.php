@@ -64,9 +64,11 @@
                                                 <span>نمره</span>
                                             </label>
                                             <input type="number" min="0" max="{{ $question->max_point ?? 10 }}"
-                                                   name="point"
-                                                   value="{{ $answer->point ?? null }}">
+                                                   name="point" value="{{ $answer->point ?? null }}">
                                         </div>
+                                        @isset($question->max_point)
+                                            <span class="fs-13 text-warning-85">حداکثر نمره {{ $question->max_point }} می باشد</span>
+                                        @endisset
                                     </div>
                                     <div class="col-4 me-auto">
                                         <button class="btn-primary w-100 me-1">بروزرسانی پاسخ</button>
