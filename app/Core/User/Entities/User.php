@@ -364,7 +364,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public function addProfileImage(Attachment $attachment): self
     {
-        $this->attributes['avatar_url'] =  Storage::url($attachment->url);
+        $this->attributes['avatar_url'] = Storage::url($attachment->url);
 
         return $this;
     }
@@ -483,6 +483,15 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         $year = Lang::toPersian($createdAtInPersian->format('%Y'));
 
         return sprintf("%s %s %s", $day, $month, $year);
+    }
+
+    public function getAvatarUrlAttribute($value)
+    {
+        if (is_null($value)) {
+            return is_null($this->attributes['email']) ? $value : Gravatar::get($this->attributes['email']);
+        }
+
+        return $value;
     }
 
     private function getMetaAsArray(): array

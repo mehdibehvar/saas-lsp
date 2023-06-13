@@ -8,7 +8,8 @@
                     {{ $attribute->name_fa }}</span>
                 </div>
                 <div class="list-col md">
-                    <span class="title fw-700">دسته بندی : {{ $attribute->categories()->pluck('name_fa')->implode('-') }}</span>
+                    <span
+                        class="title fw-700">دسته بندی : {{ $attribute->categories()->pluck('name_fa')->implode('-') }}</span>
                 </div>
             </div>
             @if($attribute->values()->count() > 0)
@@ -19,7 +20,7 @@
             <button class="row-icon btn-circle sm si-plus-circle" data-jsc="footer.attribute-value-form"></button>
             <button class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form"></button>
             <a href="" class="row-icon btn-circle sm si-trash-2" data-jsc="modal#action-modal"
-               data-modal='{"action":"{{ route('core.attribute.delete', $attribute->id) }}","backurl":"{{ route('core.attribute.list') }}","header":"حذف فیلتر","message":"آیا قصد دارید این فیلتر را حذف کنید؟","btn":"حذف"}'></a>
+               data-modal='{"action":"{{ route('core.attribute.delete', $attribute->id) }}","backurl":"{{ route('core.attribute.list',['entity'=> request('entity')]) }}","header":"حذف فیلتر","message":"آیا قصد دارید این فیلتر را حذف کنید؟","btn":"حذف"}'></a>
         </div>
         <div class="footer edit-form" style="display: none;">
             <div class="mt-3">

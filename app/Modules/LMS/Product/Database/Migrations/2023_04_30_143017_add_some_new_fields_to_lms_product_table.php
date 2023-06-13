@@ -18,7 +18,7 @@ return new class extends Migration {
             $table->dropColumn('requires_crm');
             $table->dropColumn('access_type');
 
-            $table->json('free_access')->nullable()->after('period_months');
+            $table->json('free_access')->nullable()->after('interviewer_ids');
             $table->boolean('required_interview')->default(0)->after('free_access');
             $table->boolean('is_downloadable')->default(0)->after('required_interview');
             $table->unsignedSmallInteger('sale_days')->nullable()->after('is_downloadable');

@@ -11,7 +11,7 @@ class UpdateCategoryValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'slug' => ['required', 'alpha_dash', Rule::unique('core_terms')->where('type', TermType::Category->value)->ignore($this->requestData['id'])],
+            'slug' => ['required', Rule::unique('core_terms')->where('type', TermType::Category->value)->ignore($this->requestData['id'])],
             'name_en' => 'required|min:2',
             'name_fa' => 'required|min:2',
             'related_keywords' => 'nullable',

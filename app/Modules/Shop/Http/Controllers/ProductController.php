@@ -44,8 +44,8 @@ class ProductController extends Controller
         if ($request->ajax()) {
             return JsonResponse::json('', 200, [
                 'category' => $category,
-                'attributes' => $category->attributes()->with('values')->get(),
-                'effective_attributes' => $category->attributes()->with('values')->where('is_effective_in_price', true)->get(),
+                'attributes' => $category->attributes()->with('values')->where('is_effective_in_price', false)->get(),
+                'effective_attribute' => $category->attributes()->with('values')->where('is_effective_in_price', true)->first(),
             ]);
         }
         $statuses = ProductStatus::persianListWithLabelValues();
@@ -89,8 +89,8 @@ class ProductController extends Controller
             $product->attributes = $values;
             return JsonResponse::json('', 200, [
                 'product' => $product,
-                'attributes' => $product->category->attributes()->with('values')->get(),
-                'effective_attributes' => $product->category->attributes()->with('values')->where('is_effective_in_price', true)->get(),
+                'attributes' => $product->category->attributes()->with('values')->where('is_effective_in_price', false)->get(),
+                'effective_attribute' => $product->category->attributes()->with('values')->where('is_effective_in_price', true)->first(),
             ]);
         }
         $statuses = ProductStatus::persianListWithLabelValues();

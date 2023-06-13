@@ -22,6 +22,8 @@ class PostController extends Controller
 
         if ($request->has('order_by')) {
             $posts = $posts->orderBy('id', $request->get('order_by'));
+        } else {
+            $posts = $posts->orderByDesc('id');
         }
 
         $posts = $posts->where('status', PostStatus::Published)
@@ -56,10 +58,10 @@ class PostController extends Controller
     {
         $posts = (new PostFilter())
             ->with($request->get('with') ?? [])
-            ->queryParams($request->except(['with', 'per_page', 'page', 'order-by']) ?? []);
+            ->queryParams($request->except(['with', 'per_page', 'page', 'order-by', 'dir']) ?? []);
 
         if ($request->has('order-by')) {
-            $posts = $posts->orderBy($request->get('order-by'), $request->get('dir') ?? 'asc');
+            $posts = $posts->orderBy($request->get('order-by'), ($request->get('dir') ?? 'desc'));
         }
 
         $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));

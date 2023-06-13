@@ -1,5 +1,6 @@
 <template>
     <section>
+        <ConfirmDialog/>
         <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
                    :color="'#1a77f3'"/>
         <div class="header px-1 card-info sticky-header d-flex justify-content-between">
@@ -67,11 +68,11 @@
                         </div>
                         <div class="col-12">
                             <label>توضیحات کوتاه محصول</label>
-                            <ckeditor :editor="editor" v-model="fields.short_description" height="100" ></ckeditor>
+                            <ckeditor :editor="editor" v-model="fields.short_description" height="100"></ckeditor>
                         </div>
                         <div class="col-12">
                             <label>توضیحات کامل محصول</label>
-                            <ckeditor :editor="editor" v-model="fields.long_description" ></ckeditor>
+                            <ckeditor :editor="editor" v-model="fields.long_description"></ckeditor>
                         </div>
                         <div class="col-12 mt-2">
                             <span><b>ویژگی های محصول</b></span>
@@ -99,18 +100,11 @@
                             <div class="d-flex align-items-center justify-content-between">
                                 <div class="d-flex align-items-center gap-2">
                                     <span><b>قیمت ها</b></span>
-                                    <div class="d-flex gap-2">
-                                        <template v-for="(attribute,index) in effectiveAttributes">
-                                            <button @click="selectAttributeVariant(index)"
-                                                    class="w-100"
-                                                    :class="selectedAttributeVariantIndex === index ? 'btn-success':'btn-warning'">
-                                                انتخاب {{ attribute.name_fa }}
-                                            </button>
-                                        </template>
-                                    </div>
                                 </div>
                                 <div class="d-flex gap-2">
-                                    <button @click="createVariant" class="btn-primary w-100">افزودن قیمت جدید
+                                    <button @click="createVariant"
+                                            class="w-100 btn-primary">
+                                        افزودن قیمت بر اساس {{ effectiveAttribute?.name_fa }}
                                     </button>
                                 </div>
                             </div>
@@ -230,11 +224,13 @@ import Dropdown from 'primevue/dropdown';
 import AutoComplete from "primevue/autocomplete";
 import variantModal from "./components/variant-modal.vue";
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
+import ConfirmDialog from "primevue/confirmdialog";
 
 export default {
     components: {
         Dropdown,
         AutoComplete,
+        ConfirmDialog,
         'cp-variant-modal': variantModal,
         'v-loading': Loading,
     },
@@ -251,11 +247,10 @@ export default {
             isLoading: false,
             categories: [],
             attributes: [],
-            effectiveAttributes: [],
+            effectiveAttribute: {},
             brands: [],
             recommendProducts: [],
             selectedRecommendProduct: null,
-            selectedAttributeVariantIndex: undefined,
             uploadPercent: 0,
             fields: {
                 title_fa: '',
@@ -282,8 +277,7 @@ export default {
                 self.isLoading = false;
                 self.fields = res.data.data.product;
                 self.attributes = res.data.data.attributes;
-                self.effectiveAttributes = res.data.data.effective_attributes;
-                self.setSelectedAttributeVariantIndex();
+                self.effectiveAttribute = res.data.data.effective_attribute;
             }, res => {
                 self.isLoading = false;
             });
@@ -295,7 +289,8 @@ export default {
                 self.isLoading = false;
                 self.fields.category = res.data.data.category;
                 self.attributes = res.data.data.attributes;
-                self.effectiveAttributes = res.data.data.effective_attributes;
+                self.effectiveAttribute = res.data.data.effective_attribute;
+                self.fields.status = self.$props.statuses[0].value;
             }, res => {
                 self.isLoading = false;
             });
@@ -429,38 +424,37 @@ export default {
             this.fields.gallery_images[index].is_main = true;
         },
         deleteImage(index) {
-            this.fields.gallery_images.splice(index, 1);
+            this.$confirm.require({
+                message: 'آیا از حذف این تصویر مطمئنید ؟',
+                header: 'تاییدیه حذف',
+                acceptLabel: 'بلی',
+                rejectLabel: 'نه',
+                accept: () => {
+                    this.fields.gallery_images.splice(index, 1);
+                },
+            });
         },
         deleteVariant(index) {
-            this.fields.variants.splice(index, 1);
-        },
-        selectAttributeVariant(index) {
-            if (this.selectedAttributeVariantIndex !== index) {
-                this.fields.variants = [];
-            }
-            this.selectedAttributeVariantIndex = index;
-        },
-        setSelectedAttributeVariantIndex() {
-            let self = this;
-            if (self.fields.variants.length > 0) {
-                let currentAttributeId = self.fields.variants[0].attribute_id;
-                console.log(currentAttributeId, self.effectiveAttributes.findIndex(attribute => attribute.id === currentAttributeId));
-                self.selectedAttributeVariantIndex = self.effectiveAttributes.findIndex(attribute => attribute.id === currentAttributeId);
-            }
+            this.$confirm.require({
+                message: `آیا از حذف این قیمت بر اساس ${this.effectiveAttribute.name_fa} مطمئنید ؟`,
+                header: 'تاییدیه حذف',
+                acceptLabel: 'بلی',
+                rejectLabel: 'نه',
+                accept: () => {
+                    this.fields.variants.splice(index, 1);
+                },
+            });
+
         },
         createVariant() {
-            if (this.selectedAttributeVariantIndex === undefined) {
-                this.toast.warning('لطفا ویژگی مورد نظر را انتخاب کنید');
-                return;
-            }
-            let attributeValues = this.effectiveAttributes[this.selectedAttributeVariantIndex]['values'];
-            let attributeId = this.effectiveAttributes[this.selectedAttributeVariantIndex]['id'];
+            let attribute = this.effectiveAttribute;
             this.$refs['variant-modal'].forceRender();
-            this.$refs['variant-modal'].show(attributeValues, attributeId);
+            this.$refs['variant-modal'].show(attribute);
         },
         editVariant(variant, index) {
+            let attribute = this.effectiveAttribute;
             this.$refs['variant-modal'].forceRender();
-            this.$refs['variant-modal'].assignEditFields(variant, index);
+            this.$refs['variant-modal'].assignEditFields(variant, index, attribute);
         },
         storage_action_url() {
             return $('link#storage_url').attr('href');
@@ -502,6 +496,8 @@ export default {
     left: 3rem !important;
 }
 
-.ck-content { height:200px; }
+.ck-content {
+    height: 200px;
+}
 
 </style>
