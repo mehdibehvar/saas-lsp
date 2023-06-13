@@ -15,7 +15,7 @@
         <div class="list-col sm fs-14 {{ $answer->status->toClass() }}">
             <span>{{ $answer->status->toPersian() }}</span>
             @if($answer->question->max_point)
-                <span class="fs-13 text-secondary-70">{{ $answer->point ?? 0 }} از {{ $answer->question->max_point  }}</span>
+                <span class="fs-13 text-secondary-70">{{ $answer->point ?? 0 }} از {{ $answer->question->max_point  }} نمره</span>
             @endif
         </div>
         <div class="d-flex align-items-center">
