@@ -34,13 +34,15 @@
     <div class="row {{ isset($isModal) ? 'footer' : 'mt-4' }}">
         <div class="col-12 mb-2">
             <label>
-                <input class="switch" type="checkbox" name="do_shared" {{ isset($question) && $question->do_shared ? 'checked' : '' }}>
+                <input class="switch" type="checkbox"
+                       name="do_shared" {{ isset($question) && $question->do_shared ? 'checked' : '' }}>
                 <span>پاسخ سوال به اشتراک گذاشته بشود؟</span>
             </label>
         </div>
         <div class="col-12 mb-3">
             <label>
-                <input class="switch" type="checkbox" name="is_survey" {{ isset($question) && $question->is_survey ? 'checked' : '' }}>
+                <input class="switch" type="checkbox"
+                       name="is_survey" {{ isset($question) && $question->is_survey ? 'checked' : '' }}>
                 <span>آیا این سوال یک نظرسنجی است؟</span>
             </label>
         </div>
@@ -62,29 +64,34 @@
                 </div>
 
                 <div class="{{ isset($question) ? 'col-sm-8' : 'col-sm-9' }} col-12 d-flex align-items-center">
-                    <div class="row justify-content-end">
-                        <div class="col-lg-5 col-12">
-                            <div class="input-group">
-                                <label style="min-width: auto">سختی سوال</label>
-                                <select name="difficulty_level">
-                                    <option value="">انتخاب کنید ...</option>
-                                    @foreach(\App\Core\Quiz\Enums\DifficultyLevel::cases() as $case)
-                                        <option value="{{ $case->value }}"
-                                            {{ old('type') == $case->value || (isset($question) && $question->difficulty_level == $case)  ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
-                                    @endforeach
-                                </select>
+                    <div class="row justify-content-end me-auto">
+                        @if($type != \App\Core\Quiz\Enums\QuestionType::Likert)
+                            <div class="col-lg-5 col-12 difficulty-level {{ isset($question) && $question->is_survey ? 'd-none' : '' }}">
+                                <div class="input-group">
+                                    <label style="min-width: auto">سختی سوال</label>
+                                    <select name="difficulty_level">
+                                        <option value="">انتخاب کنید ...</option>
+                                        @foreach(\App\Core\Quiz\Enums\DifficultyLevel::cases() as $case)
+                                            <option value="{{ $case->value }}"
+                                                {{ old('type') == $case->value || (isset($question) && $question->difficulty_level == $case)  ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
-                        </div>
+                        @endif
+
                         <div class="col-lg-4 col-12">
                             <div class="input-group">
                                 <label style="min-width: auto;">
                                     <i class="si-star-r"></i>
                                     <span>نمره</span>
                                 </label>
-                                <input type="number" name="max_point" min="0" max="10" value="{{ $question->max_point ?? '' }}">
+                                <input type="number" name="max_point" min="0" max="10"
+                                       value="{{ $question->max_point ?? '' }}">
                             </div>
+                            <span class="fs-13 text-warning-85">حداکثر نمره {{ $quiz->max_point }} می باشد</span>
                         </div>
-                        <div class="col-lg-2 col-12">
+                        <div class="col-lg-3 col-12">
                             <button type="submit" class="btn-primary px-5 me-auto">ذخیره
                                 <i class="si-arrow-left-r"></i>
                             </button>

@@ -12,7 +12,12 @@
                 <span class="text-secondary-70 fa-number">{{ verta($answer->created_at)->format('Y-m-d') }}</span>
             </div>
         </div>
-        <div class="list-col sm fs-14 {{ $answer->status->toClass() }}">{{ $answer->status->toPersian() }}</div>
+        <div class="list-col sm fs-14 {{ $answer->status->toClass() }}">
+            <span>{{ $answer->status->toPersian() }}</span>
+            @if($answer->question->max_point)
+                <span class="fs-13 text-secondary-70">{{ $answer->point ?? 0 }} از {{ $answer->question->max_point  }}</span>
+            @endif
+        </div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-history-r" data-jsc="footer.history"></span>
             <span data-jsc="footer.edit-form" class="row-icon btn-circle sm si-edit-3"></span>

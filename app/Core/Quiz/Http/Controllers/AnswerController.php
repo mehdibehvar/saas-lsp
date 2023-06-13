@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 
 class AnswerController
 {
-    public function correcting(Answer $answer, Request $request)
+    public function correction(Answer $answer, Request $request)
     {
         $validator = AnswerValidator::validateOrFail($request->all());
         $data = $validator->only(['answers', 'point', 'corrected_answer']);

@@ -156,5 +156,9 @@
         $(document).on('change', '.min_label', function () {
             updateMinLabel($(this));
         });
+
+        $(document).on('change', 'input[name=is_survey]', function () {
+            $('.difficulty-level').toggleClass('d-none');
+        });
     </script>
 @endsection

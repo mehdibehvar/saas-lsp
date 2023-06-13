@@ -54,10 +54,11 @@ class QuizController
     {
         $validator = QuizValidator::validateOrFail($request->all());
         $data = $validator->only([
-            'difficulty_level', 'max_point',
+            'difficulty_level', 'max_point', 'passing_percent',
             'max_duration', 'is_active',
         ]);
 
+        $quiz->passing_percent = $data['passing_percent'] ?? null;
         $quiz->difficulty_level = $data['difficulty_level'] ?? null;
         $quiz->max_point = $data['max_point'] ?? null;
         $quiz->max_duration = isset($data['max_duration']) ? $data['max_duration'] * 60 : null;

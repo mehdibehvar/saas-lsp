@@ -24,7 +24,7 @@
         <div class="col-lg-4 col-sm-6">
             <div class="input-group">
                 <label>حداقل درصد قبولی</label>
-                <input type="number" name="passing_percent" value="{{ $quiz->passing_percent ?? 70 }}">
+                <input type="number" name="passing_percent" min="0" max="100" value="{{ $quiz->passing_percent ?? 70 }}">
             </div>
         </div>
 
