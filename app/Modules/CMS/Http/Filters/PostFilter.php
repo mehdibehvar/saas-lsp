@@ -88,4 +88,11 @@ class PostFilter extends EntityFilter
             $this->query->where($column, '<=', $end);
         return $this;
     }
+
+    public function take(int $count): self
+    {
+        $this->query->take($count);
+
+        return $this;
+    }
 }

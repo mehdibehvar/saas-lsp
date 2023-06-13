@@ -15,7 +15,7 @@ class QuestionValidator extends EntityValidator
             'question' => 'required|string',
             'payload' => 'nullable|array',
             'payload.max_range' => 'nullable|numeric|min:3|max:10',
-            'max_point' => 'required|numeric|min:0|max:10',
+            'max_point' => 'nullable|numeric|min:0|max:10',
             'group' => 'nullable|string|max:128',
             'media' => 'nullable|string|max:256',
             'answer_description' => 'nullable|string',
@@ -41,6 +41,13 @@ class QuestionValidator extends EntityValidator
         if ($this->get('type') != QuestionType::MultiChoice->value) {
             return false;
         }
+        $hasError = false;
+
+        if (!$this->get('max_point') && !$this->get('is_survey')) {
+            $this->setError('نمره وارد نشده است.');
+
+            $hasError = true;
+        }
 
         $options = $this->get('payload')['options'] ?? null;
         $isOptionTextFilled = false;
@@ -48,22 +55,22 @@ class QuestionValidator extends EntityValidator
         foreach ($options as $option) {
             $textFilled = isset($option['text']) && $option['text'];
             $isOptionTextFilled = $isOptionTextFilled || $textFilled;
-            if (! $textFilled) {
+            if (!$textFilled) {
                 continue;
             }
             $isCorrectOptionSelected = $isCorrectOptionSelected || isset($option['is_correct']) && $option['is_correct'] != 0;
         }
-        if (! $isOptionTextFilled) {
+        if (!$isOptionTextFilled) {
             $this->setError('گزینه های سوال را وارد کنید.');
 
-            return true;
+            $hasError = true;
         }
-        if (! $isCorrectOptionSelected && !$this->get('is_survey')) {
+        if (!$isCorrectOptionSelected && !$this->get('is_survey')) {
             $this->setError('هیچ گزینه صحیحی را انتخاب نکرده اید!');
 
-            return true;
+            $hasError = true;
         }
 
-        return false;
+        return $hasError;
     }
 }

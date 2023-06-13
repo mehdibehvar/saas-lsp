@@ -60,7 +60,7 @@ class TopicsFilter extends EntityFilter
     public function creator($user): self
     {
         //TODO: Replace it with when
-        if(is_null($user) or empty($user)){
+        if (is_null($user) or empty($user)) {
             return $this;
         }
         /*if ($createdByMe || $user->just_a_subscriber()) {

@@ -114,6 +114,7 @@ class Post extends Model
 
     public function getDeadlineInPersianAttribute(): string
     {
+        if (is_null($this->attributes['deadline'])) return '';
         return DateTime::toJalaliWithPersianNumber($this->attributes['deadline']);
     }
 
