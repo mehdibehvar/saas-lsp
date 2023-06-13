@@ -222,7 +222,12 @@
       > .header, > .content{
         position: relative;
       }
-      > .header{
+        > .header {
+            &:not(.row){
+                padding: calc(var(--base-gutter) * 1.5) calc(var(--base-gutter) * 1.5) 0;
+            }
+        }
+      > .header, &.simple{
         border-radius: var(--base-radius) var(--base-radius) 0 0;
         padding: calc(var(--base-gutter) * 1.25) var(--base-gutter) 0;
         margin-right: 0;
@@ -234,9 +239,6 @@
         display: flex;
         align-items: center;
         z-index: 100;
-        &:not(.row){
-          padding: calc(var(--base-gutter)*1.5) calc(var(--base-gutter)*1.5) 0;
-        }
         .search-box{
           overflow: hidden;
           .close-btn{
@@ -279,6 +281,12 @@
           }
         }
       }
+        &.simple, .simple{
+            padding: calc(var(--base-gutter) * .75) calc(var(--base-gutter) * 1.5);
+            flex-direction: row;
+            position: relative;
+            top: 0 !important;
+        }
       > .content{
         background: var(--section-bg);
         flex-grow: 1;

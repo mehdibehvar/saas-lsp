@@ -12349,7 +12349,10 @@ body {
 .dash-content section > .header, .dash-content section > .content {
   position: relative;
 }
-.dash-content section > .header {
+.dash-content section > .header:not(.row) {
+  padding: calc(var(--base-gutter) * 1.5) calc(var(--base-gutter) * 1.5) 0;
+}
+.dash-content section > .header, .dash-content section.simple {
   border-radius: var(--base-radius) var(--base-radius) 0 0;
   padding: calc(var(--base-gutter) * 1.25) var(--base-gutter) 0;
   margin-right: 0;
@@ -12362,36 +12365,33 @@ body {
   align-items: center;
   z-index: 100;
 }
-.dash-content section > .header:not(.row) {
-  padding: calc(var(--base-gutter) * 1.5) calc(var(--base-gutter) * 1.5) 0;
-}
-.dash-content section > .header .search-box {
+.dash-content section > .header .search-box, .dash-content section.simple .search-box {
   overflow: hidden;
 }
-.dash-content section > .header .search-box .close-btn {
+.dash-content section > .header .search-box .close-btn, .dash-content section.simple .search-box .close-btn {
   display: none;
 }
-.dash-content section > .header .title {
+.dash-content section > .header .title, .dash-content section.simple .title {
   font-size: 16px;
   font-weight: 600;
   line-height: 35px;
 }
-.dash-content section > .header .subtitle {
+.dash-content section > .header .subtitle, .dash-content section.simple .subtitle {
   color: var(--secondary-70);
 }
-.dash-content section > .header .subtitle i {
+.dash-content section > .header .subtitle i, .dash-content section.simple .subtitle i {
   font-size: 18px;
 }
-.dash-content section > .header .title, .dash-content section > .header .subtitle {
+.dash-content section > .header .title, .dash-content section > .header .subtitle, .dash-content section.simple .title, .dash-content section.simple .subtitle {
   display: -webkit-inline-flex;
   display: inline-flex;
   align-items: center;
   gap: 4px;
 }
-.dash-content section > .header a.title:hover, .dash-content section > .header a.subtitle:hover {
+.dash-content section > .header a.title:hover, .dash-content section > .header a.subtitle:hover, .dash-content section.simple a.title:hover, .dash-content section.simple a.subtitle:hover {
   opacity: 0.7;
 }
-.dash-content section > .header .separator {
+.dash-content section > .header .separator, .dash-content section.simple .separator {
   width: 1px;
   height: 20px;
   background: var(--base-color);
@@ -12399,8 +12399,14 @@ body {
   display: inline-block;
   opacity: 0.15;
 }
-.dash-content section > .header .search .close {
+.dash-content section > .header .search .close, .dash-content section.simple .search .close {
   display: none;
+}
+.dash-content section.simple, .dash-content section .simple {
+  padding: calc(var(--base-gutter) * 0.75) calc(var(--base-gutter) * 1.5);
+  flex-direction: row;
+  position: relative;
+  top: 0 !important;
 }
 .dash-content section > .content {
   background: var(--section-bg);
