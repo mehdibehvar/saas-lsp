@@ -4,6 +4,7 @@ namespace App\Modules\LMS\Product\Entities;
 
 use App\Modules\LMS\Assessment\Entities\Kata\Question as KataQuestion;
 use App\Modules\LMS\Assessment\Entities\Quiz\Question as QuizQuestion;
+use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
 use App\Modules\LMS\QC\Entities\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -347,6 +348,11 @@ class ProductItem extends Model
     public function parent(): BelongsTo
     {
         return $this->belongsTo(ProductItem::class, 'parent_id');
+    }
+
+    public function log(): HasOne
+    {
+        return $this->hasOne(EnrollmentLog::class, 'product_item_id', 'id');
     }
 
     public function rootItem(): BelongsTo
