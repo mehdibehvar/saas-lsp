@@ -4,6 +4,33 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use App\Core\Access\Enums\RoleLevel;
 
+
+if (!function_exists('convert_byte')) {
+    function convert_byte($bytes, $decimals = 2)
+    {
+        $units = ['B', 'KB', 'MB', 'GB', 'TB'];
+        $persianUnits = ['بایت', 'کیلوبایت', 'مگابایت', 'گیگابایت', 'ترابایت'];
+
+        $kilobytes = $bytes / 1024;
+        $megabytes = $kilobytes / 1024;
+
+        $selectedUnit = 0;
+        $formattedValue = $bytes;
+
+        if ($bytes >= 1024) {
+            while ($kilobytes >= 1024 && $selectedUnit < count($units) - 1) {
+                $kilobytes /= 1024;
+                $megabytes /= 1024;
+                $selectedUnit++;
+            }
+
+            $formattedValue = $selectedUnit === 1 ? round($kilobytes, $decimals) : round($megabytes, $decimals);
+        }
+
+        return sprintf("%s %s", $persianUnits[$selectedUnit], \App\Core\General\Utilities\Lang::toPersian($formattedValue));
+    }
+}
+
 if (!function_exists('convert_seconds_to_persian_time')) {
     function convert_seconds_to_persian_time($seconds)
     {
