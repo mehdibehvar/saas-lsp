@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Enrollment\Http\Controllers;
 
+use App\Core\User\Facades\UserService;
+use App\Core\User\Http\Resources\Api\V1\UserEnrollmentsResource;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Http\Controllers\API\V1\ProductController as ApiProductController;
 use App\Modules\LMS\QC\Http\Controllers\API\V1\ReviewController as APIReviewController;
@@ -17,6 +19,8 @@ class UserEnrollmentController
         $enrollments = Enrollment::with(['product.items'])
             ->where('user_id', $request->user()->id)
             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
+
+        $enrollments = UserEnrollmentsResource::collection($enrollments);
 
         return WebResponse::view('modules.me.enrollment.list', compact('enrollments'));
     }
