@@ -102,7 +102,10 @@
         }
 
         .icon {
-            font-size: 40px;
+            --size: 60px;
+            width: var(--size);
+            height: var(--size);
+            font-size: var(--size);
             color: var(--theme);
         }
 

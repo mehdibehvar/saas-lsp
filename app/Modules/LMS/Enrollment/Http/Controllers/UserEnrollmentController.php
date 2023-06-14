@@ -22,7 +22,7 @@ class UserEnrollmentController
 
         $enrollments = UserEnrollmentsResource::collection($enrollments);
 
-        return WebResponse::view('modules.me.enrollment.list', compact('enrollments'));
+        return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments'));
     }
 
     public function screen(Request $request, Product $product)

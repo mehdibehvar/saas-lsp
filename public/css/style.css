@@ -14160,7 +14160,10 @@ a.badge-message:hover {
   line-height: 35px;
 }
 .card-course .icon {
-  font-size: 40px;
+  --size: 60px;
+  width: var(--size);
+  height: var(--size);
+  font-size: var(--size);
   color: var(--theme);
 }
 .card-course .progress {
@@ -18042,7 +18045,7 @@ tool-tip {
     line-height: 27px;
   }
   .card-course .icon {
-    font-size: 32px;
+    --size: 45px;
   }
 }
 @media (max-width: 991.98px) {
