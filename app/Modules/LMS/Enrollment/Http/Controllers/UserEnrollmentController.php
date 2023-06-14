@@ -32,7 +32,7 @@ class UserEnrollmentController
         $product = $enrollment->product;
         $chapter = ProductItem::with(['items', 'items.attachments', 'attachments'])->find($chapterId);
         $chapter = $this->addProgressPercentToChapter($chapter, $enrollment);
-        $item = ProductItem::find($itemId);
+        $item = ProductItem::with('attachments')->find($itemId);
         $chapters = $product
             ->items()
             ->where('type', ProductItemType::Chapter)
