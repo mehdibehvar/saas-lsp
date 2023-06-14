@@ -33,8 +33,7 @@ class UserEnrollmentController
 
         $chapterId = $request->get('chapter');
         if ($chapterId) {
-            $search = array_search($chapterId, array_column($chapters->toArray(), 'id'));
-            $chapter = ($search !== false ? $chapters[$search] : null);
+            $chapter = ProductItem::with('items')->find($chapterId)->toArray();
         } else {
             $chapter = $chapters->first();
         }
@@ -45,8 +44,7 @@ class UserEnrollmentController
 
         $itemId = $request->get('item');
         if ($itemId) {
-            $search = array_search($itemId, array_column($chapter['items'], 'id'));
-            $item = ($search !== false ? $chapter['items'][$search] : null);
+            $item = ProductItem::find($itemId);
         } else {
             $item = $chapter['items'][0];
         }
