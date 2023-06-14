@@ -8,8 +8,8 @@
             <img class="icon" src="{{ $enrollment->product->icon_multi_color }}">
             @endif
         <span class="progress bg-white">
-                                    <span style="width: {{ $enrollment->progress_percent }}%"></span>
+                                    <span style="width: {{ $enrollment->progress_percent.'%' }}"></span>
                                 </span>
-        <span class="side-badge">{{ $enrollment->progress_percent }}٪</span>
+        <span class="side-badge">{{ $enrollment->progress_percent_in_persian.'٪' }}</span>
     </a>
 </div>
