@@ -38,7 +38,6 @@ class UserEnrollmentController
             $chapter = $chapters->first();
         }
 
-
         if ($request->has('item')) {
             $item = ProductItem::find($request->get('item'))->toArray();
         } else {
@@ -61,6 +60,6 @@ class UserEnrollmentController
 
         $topics = '';
 
-        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'chapterStats', 'nextItem', 'prevItem', 'nextChapter', 'prevChapter', 'reviews', 'topics'));
+        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'topics'));
     }
 }
