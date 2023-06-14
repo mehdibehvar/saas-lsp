@@ -27,19 +27,6 @@
                         <span class="title">نظرات</span>
                     </div>
                 </div>
-                @include('Component::progress-circle', ['percent' => rand(1,100)])
-                <div class="item tab sm d-none d-sm-flex">
-                    <i class="icon si-chevron-right-r"></i>
-                    <div class="text">
-                        <span class="subtitle">جلسه قبل</span>
-                    </div>
-                </div>
-                <div class="item tab sm d-none d-sm-flex">
-                    <div class="text">
-                        <span class="subtitle">جلسه بعد</span>
-                    </div>
-                    <i class="icon si-chevron-left-r"></i>
-                </div>
             </div>
             @relativeInclude('partials.tab-video.index')
             @relativeInclude('partials.tab-topic.index')

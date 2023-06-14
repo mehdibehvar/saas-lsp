@@ -39,7 +39,7 @@
         color: var(--secondary-70);
     }
 </style>
-<div class="emoji-rate-chart">
+<div class="emoji-rate-chart padding mb-5">
     <div class="full">
         <span class="t-title md">امتیازهای کاربران</span>
         <small class="t-subtitle">تاکنون {{ PERSIAN_NUMBER(rand(1,10000)) }} کاربر امتیاز ثبت

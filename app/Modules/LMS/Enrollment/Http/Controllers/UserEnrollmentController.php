@@ -26,7 +26,6 @@ class UserEnrollmentController
     public function screen(Request $request, Product $product)
     {
         $chapters = $product->items()->with(['attachments', 'items', 'items.attachments'])->where('type', ProductItemType::Chapter)->get();
-
         return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters'));
     }
 }

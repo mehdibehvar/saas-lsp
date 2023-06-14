@@ -1,5 +1,7 @@
-<div class="tab-content padding-bottom active">
+<div class="tab-content active">
     @relativeInclude('partials._video')
-    @relativeInclude('partials._content')
-    @relativeInclude('partials._attachment')
+    <div class="padding">
+        @relativeInclude('partials._content')
+        @relativeInclude('partials._attachment')
+    </div>
 </div>
