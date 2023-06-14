@@ -14,6 +14,15 @@ class Authenticate extends Middleware
      */
     protected function redirectTo($request)
     {
+        $routePrefix = $request->route()->getPrefix();
+
+        if ($routePrefix && str_contains($routePrefix, 'api')) {
+            abort(response()->json([
+                'message' => 'You are not logged in.',
+                'status' => 403,
+            ], 403));
+        }
+
         if (!$request->expectsJson()) {
             setcookie('token', '', time() - 3600);
 

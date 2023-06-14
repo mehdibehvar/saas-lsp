@@ -105,11 +105,11 @@
             </section>
         </section>
         <section class="parent radius sm drawer-lg drawer-section">
-            <section style="padding: calc(var(--gutter) * 1.25) calc(var(--gutter) * 1.5) !important;">
-                <div class="row g-0 p-3">
+            <section style="padding: calc(var(--base-gutter) * 1.25) calc(var(--base-gutter) * 1.5) !important;">
+                <div class="row g-0">
                     <div class="col-4">
                         <span
-                                class="t-subtitle fw-700 text-primary">{{ $post->status->toPersian() }}</span>
+                            class="t-subtitle fw-700 text-primary">{{ $post->status->toPersian() }}</span>
                     </div>
                     <div class="col-8 me-auto text-start">
                         <span class="t-subtitle sm">
@@ -117,6 +117,12 @@
                         </span>
                     </div>
                 </div>
+            </section>
+            <section class="simple p-0">
+                <label class="title w-100 simple">
+                    <input type="checkbox" class="switch ms-2" name="is_featured">
+                    مقاله ویژه
+                </label>
             </section>
             <section class="collapse collapsed">
                 <div class="header">
@@ -251,8 +257,8 @@
                         <input type="hidden" name="backurl" value="">
 
                         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-                        <div id="thumbnail-container">
-                            <img class="mt-3 radius-3" width="250"
+                        <div id="thumbnail-container" class="d-flex">
+                            <img class="radius-3" width="250"
                                  src="{{ \Illuminate\Support\Facades\Storage::url($post->thumbnail) }}" alt="">
                         </div>
 

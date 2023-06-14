@@ -12,6 +12,7 @@ use App\Modules\Marketing\PageEditor\Validators\FormMetaValidator;
 use App\Modules\Marketing\PageEditor\Validators\PageMetaValidator;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Response as StatusCode;
 
 class PageMetaController
 {
@@ -27,7 +28,11 @@ class PageMetaController
 
     public function updateForm(Request $request)
     {
-        $validator = FormMetaValidator::validateOrFail($request->all());
+        $validator = FormMetaValidator::fromRequest($request->all());
+        if ($validator->hasErrors() or $validator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
+        }
+
         $data = $validator->only([
                                      'route_name', 'entity_type', 'entity_id',
                                      'meta_type', 'key', 'default_value',
@@ -50,7 +55,10 @@ class PageMetaController
 
     public function createOrUpdate(Request $request, PageMeta $pageMeta)
     {
-        $validator = PageMetaValidator::validateOrFail($request->all());
+        $validator = PageMetaValidator::fromRequest($request->all());
+        if ($validator->hasErrors() or $validator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
+        }
         $data = $validator->only(['route_name', 'meta_type', 'entity_type', 'entity_id', 'meta_key']);
 
         $column = $pageMeta->exists ? 'updated_by' : 'created_by';

@@ -24,6 +24,15 @@ class IconControllers
         );
     }
 
+    public function getForSelect(Request $request)
+    {
+        $data = (new IconFilter())
+            ->search($request->get('s'))
+            ->get(['class', 'id']);
+
+        return JsonResponse::success('', compact('data'));
+    }
+
     public function edit(Icon $icon)
     {
         return WebResponse::view(
