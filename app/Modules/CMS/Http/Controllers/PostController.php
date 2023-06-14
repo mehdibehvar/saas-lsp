@@ -128,7 +128,6 @@ class PostController extends Controller
     public function edit(Post $post)
     {
         $post->load('terms');
-
         $terms = Term::select(['id', 'name_fa', 'type', 'parent_id'])->latest()->get();
         $categories = $terms->where('type', TermType::Category->value);
         $tags = $terms->where('type', TermType::Tag->value);
@@ -196,5 +195,13 @@ class PostController extends Controller
                 'is_main' => $mainTerm == $term
             ];
         }
+    }
+
+    public function featuredPost(Request $request, Post $post)
+    {
+        $meta = json_decode($post->meta, true);
+        $meta['is_featured'] = $request->get('is_featured');
+        $post->update(['meta' => json_encode($meta)]);
+        return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED);
     }
 }
