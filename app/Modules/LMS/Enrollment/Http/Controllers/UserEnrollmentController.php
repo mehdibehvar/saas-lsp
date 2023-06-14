@@ -36,7 +36,7 @@ class UserEnrollmentController
             $search = array_search($chapterId, array_column($chapters->toArray(), 'id'));
             $chapter = ($search !== false ? $chapters[$search] : null);
         } else {
-            $chapter = $chapters->first;
+            $chapter = $chapters->first();
         }
 
         $chapterStats = collect($apiProductController
