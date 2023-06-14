@@ -106,7 +106,7 @@
     }
 
     &.show {
-        background-color: rgba(60, 64, 67, 0.08);
+        background-color: var(--primary-30);
         z-index: 1025;
 
         .menu {

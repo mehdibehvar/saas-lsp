@@ -18,7 +18,7 @@ class UserEnrollmentController
             ->where('user_id', $request->user()->id)
             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
 
-        return WebResponse::view('modules.me.enrollment.list', compact('enrollments'));
+        return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments'));
     }
 
     public function screen(Request $request, Product $product)
