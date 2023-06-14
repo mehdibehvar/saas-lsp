@@ -27,15 +27,16 @@ class UserEnrollmentController
         return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments'));
     }
 
-    public function screen(Request $request, Enrollment $enrollment, $chapterId, $itemId)
+    public function screen(Request $request, Product $product, $chapterId, $itemId)
     {
-        $product = $enrollment->product;
-        $chapter = ProductItem::with(['items', 'items.attachments', 'attachments'])->find($chapterId);
+        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        $chapter = ProductItem::with(['items', 'items.attachments', 'attachments'])->orderBy('order')->find($chapterId);
         $chapter = $this->addProgressPercentToChapter($chapter, $enrollment);
         $item = ProductItem::with('attachments')->find($itemId);
         $chapters = $product
             ->items()
             ->where('type', ProductItemType::Chapter)
+            ->orderBy('order')
             ->get()
             ->each(function ($chapter) use ($enrollment) {
                 return $this->addProgressPercentToChapter($chapter, $enrollment);

@@ -1,10 +1,21 @@
 <?php
 
-use App\Modules\HR\Shared\Entities\Employee;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
-use Laravel\Sanctum\PersonalAccessToken;
 use App\Core\Access\Enums\RoleLevel;
+
+if (!function_exists('convert_seconds_to_persian_time')) {
+    function convert_seconds_to_persian_time($seconds)
+    {
+        $hours = floor($seconds / 3600);
+        $minutes = floor(($seconds % 3600) / 60);
+        $remainingSeconds = $seconds % 60;
+
+        $time = Carbon\Carbon::createFromTime($hours, $minutes, $remainingSeconds, 'Asia/Tehran')->isoFormat('HH:mm:ss');
+
+        return \App\Core\General\Utilities\Lang::toPersian($time);
+    }
+}
 
 if (!function_exists('has_min_access')) {
     function has_min_access(RoleLevel $roleLevel, string $module): bool
@@ -744,14 +755,14 @@ if (!function_exists('setting')) {
     }
 }
 
-if (! function_exists('storage_url')) {
+if (!function_exists('storage_url')) {
     function storage_url($uri)
     {
         return Storage::url($uri);
     }
 }
 
-if (! function_exists('base_storage_url')) {
+if (!function_exists('base_storage_url')) {
     function base_storage_url()
     {
         return config('filesystems.disks.uploader.base_url');
