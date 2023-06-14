@@ -115,23 +115,32 @@ class ProductItem extends Model
 
     public function next()
     {
-        $ignore_types = [ProductItemType::Chapter, ProductItemType::Heading];
+        $ignoreTypes = ($this->type != ProductItemType::Chapter) ?
+            [ProductItemType::Chapter, ProductItemType::Heading] :
+            [ProductItemType::Heading];
 
-        return self::where('product_id', $this->product_id)
-            ->whereNotIn('type', $ignore_types)
-            ->where('published_at', '!=', null)
+        return self::query()
+            ->where('product_id', $this->product_id)
+            ->whereNotIn('type', $ignoreTypes)
+            ->whereNotNull('published_at')
             ->where('order', '>', $this->order)
-            ->orderBy('order')->first();
+            ->orderBy('order')
+            ->first();
     }
 
     public function prev()
     {
-        $ignore_types = [ProductItemType::Chapter, ProductItemType::Heading];
-        return self::where('product_id', $this->product_id)
-            ->whereNotIn('type', $ignore_types)
-            ->where('published_at', '!=', null)
+        $ignoreTypes = ($this->type != ProductItemType::Chapter) ?
+            [ProductItemType::Chapter, ProductItemType::Heading] :
+            [ProductItemType::Heading];
+
+        return self::query()
+            ->where('product_id', $this->product_id)
+            ->whereNotIn('type', $ignoreTypes)
+            ->whereNotNull('published_at')
             ->where('order', '<', $this->order)
-            ->orderByDesc('order')->first();
+            ->orderByDesc('order')
+            ->first();
     }
 
     public function noneVideoAttachments()
