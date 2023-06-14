@@ -37,7 +37,7 @@ class UserEnrollmentController
         }
 
         $chapter = $this->addProgressPercentToChapter($chapter, $enrollment);
-        $item = ProductItem::with('attachments')->find($itemId)->whereNotNull('published_at');
+        $item = ProductItem::with('attachments')->whereNotNull('published_at')->find($itemId);
         $chapters = $product
             ->items()
             ->whereNotNull('published_at')
