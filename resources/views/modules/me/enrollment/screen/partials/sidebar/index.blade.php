@@ -9,6 +9,7 @@
                             </span>
                 <span class="subtitle me-auto d-none d-lg-flex">دیگر سرفصل‌ها</span>
                 <i class="icon si-chevron-down-r"></i>
+                @include('Component::progress-circle', ['percent' => rand(1,100)])
             </a>
         </div>
         @relativeInclude('partials._chapters-list')

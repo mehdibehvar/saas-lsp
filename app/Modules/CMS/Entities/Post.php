@@ -154,4 +154,12 @@ class Post extends Model
         });
         return CommentResource::collection($comments);
     }
+
+    public function getIsFeaturedAttribute(): bool
+    {
+        $postMeta = json_decode($this->attributes['meta'], true);
+        if (isset($postMeta['is_featured']) and $postMeta['is_featured'] == 'true')
+            return true;
+        return false;
+    }
 }

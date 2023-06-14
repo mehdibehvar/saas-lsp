@@ -1,4 +1,4 @@
-<video class="video-js app-product-video w-100" controls preload="auto" data-setup="{}">
+<video class="video-js app-product-video w-100 d-flex" controls preload="auto" data-setup="{}">
     <source
         src="https://up.7learn.com/academy/content/2020-02/888/UWw6g4p0ebUwRHTLKzPlwklv9JP1x6XyyaLyAfPx.mp4"
         type="video/mp4"/>
