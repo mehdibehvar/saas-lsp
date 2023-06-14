@@ -2,7 +2,12 @@
 
 namespace App\Modules\LMS\Enrollment\Http\Controllers;
 
+use App\Core\General\Utilities\PercentageCalculation;
+use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Resources\Api\V1\UserEnrollmentsResource;
+use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
+use App\Modules\LMS\Enrollment\Http\Resources\ChapterResources;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -22,11 +27,38 @@ class UserEnrollmentController
         return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments'));
     }
 
-
-    public function screen(Request $request, Product $product)
+    public function screen(Request $request, Enrollment $enrollment, $chapterId, $itemId)
     {
-        $chapters = $product->items()->with(['attachments', 'items', 'items.attachments'])->where('type', ProductItemType::Chapter)->get();
+        $product = $enrollment->product;
+        $chapter = ProductItem::with(['items', 'items.attachments', 'attachments'])->find($chapterId);
+        $chapter = $this->addProgressPercentToChapter($chapter, $enrollment);
+        $item = ProductItem::find($itemId);
+        $chapters = $product
+            ->items()
+            ->where('type', ProductItemType::Chapter)
+            ->get()
+            ->each(function ($chapter) use ($enrollment) {
+                return $this->addProgressPercentToChapter($chapter, $enrollment);
+            });
 
-        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters'));
+        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'chapter', 'item', 'enrollment'));
+    }
+
+    private function addProgressPercentToChapter($chapter, $enrollment)
+    {
+        $chapterItemsLog = collect();
+        foreach ($chapter->items as $item) {
+            $log = EnrollmentLog::where('user_id', UserService::userId())
+                ->where('product_item_id', $item->id)
+                ->where('enrollment_id', $enrollment->id)
+                ->first();
+
+            if (!is_null($log)) {
+                $chapterItemsLog->push($log);
+            }
+        }
+        $chapter->progress_percent = PercentageCalculation::twoNumber($chapterItemsLog->count(), $chapter->items->count());
+
+        return $chapter;
     }
 }
