@@ -32,7 +32,7 @@ class QuickbarLinkControllers
             'menu_item', 'icon_class',
             'title', 'url', 'is_external',
         ]);
-        $menuItem = $data['menu_item'];
+        $menuItem = $data['menu_item'] ?? false;
         if ($menuItem) {
             [$class, $title, $url] = explode('_', $menuItem);
         } else {

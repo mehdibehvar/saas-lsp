@@ -198,20 +198,25 @@
         $('#nestable2').nestable({maxDepth: 1});
 
         $(document).ready(function () {
-            var data_template_icon = {!! json_encode($icons) !!};
             $(".select2_template_icon").select2({
-                selected: function (data) {
-                    console.log(data)
-                },
-                data: data_template_icon,
-                escapeMarkup: function (markup) {
-                    return markup;
-                },
-                templateResult: function (data) {
-                    return data.result;
-                },
-                templateSelection: function (data) {
-                    return data.selection;
+                ajax: {
+                    url: '{{ route('platform.icon.getForSelect') }}',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.class,
+                            };
+                        });
+
+                        return {results: results};
+                    }
                 }
             });
         });

@@ -11,6 +11,10 @@ Route::prefix('platform/icon')
             ->can('viewAny', Icon::class)
             ->name('list');
 
+        Route::get('get-for-select', [IconControllers::class, 'getForSelect'])
+            ->can('viewAny', Icon::class)
+            ->name('getForSelect');
+
         Route::post('fetch', [IconControllers::class, 'fetch'])
             ->can('fetch', Icon::class)
             ->name('fetch');
