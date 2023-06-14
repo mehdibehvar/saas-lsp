@@ -9,7 +9,6 @@ Route::prefix('me/enrollment')->name('me.enrollment.')->group(function () {
     Route::get('{product:id}/screen', [UserEnrollmentController::class, 'screen'])->name('screen');
 });
 
-
 Route::prefix('lms/assessment')->name('lms.enrollment.')->group(function () {
     Route::get('list', [EnrollmentController::class, 'index'])->name('list');
     Route::put('{enrollment:id}/update-activation', [EnrollmentController::class, 'updateActivation'])->name('update-activation');
