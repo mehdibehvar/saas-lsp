@@ -14,6 +14,18 @@ $(document).ready(function ($) {
         $(elm).text(toFaNumber($(elm).text()))
     });
 
+    $('[data-ajs=countdown]').each(function (index, elm) {
+        let _elm = $(elm);
+        let countdown = setInterval(function () {
+            let val = parseInt(_elm.text())
+
+            if (val <= 1) {
+                clearInterval(countdown);
+            }
+            _elm.text(val - 1)
+        }, 1000)
+    });
+
     $(document).on('change', '.en-number', function (e) {
         $(this).text(toEnNumber($(this).text()));
     });

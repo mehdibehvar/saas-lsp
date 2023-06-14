@@ -169,7 +169,7 @@ class AuthenticationController extends Controller
                 setcookie('token', '', time() - 3600, '/');
             }
 
-            return JsonResponse::success('');
+            return JsonResponse::success('', ['success' => true]);
         } catch (\Exception $exception) {
             return JsonResponse::serviceUnavailable($exception->getMessage());
         }
