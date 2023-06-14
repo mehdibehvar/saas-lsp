@@ -1,9 +1,9 @@
-<div class="list inline hoverable-list borderable">
-    @foreach($chapter->items as $item)
-        <a class="padding-x" href="{{ route('me.enrollment.screen',[$product->id,$chapter->id,$item->id]) }}">
+<div class="list inline hoverable-list borderable padding-bottom">
+    @foreach($chapterItems as $chapterItem)
+        <a class="padding-x {{ $chapterItem->id == $item->id ? 'active' : '' }}" href="{{ route('me.enrollment.screen',[$product->id,$chapter->id,$chapterItem->id]) }}">
             <?php
                 $itemIcon = '';
-                $itemType = $item->type->value;
+                $itemType = $chapterItem->type->value;
                 if($itemType == 2){
                     $itemIcon = 'si-play-circle';
                 }
@@ -20,9 +20,9 @@
                     $itemIcon = 'si-elements-2';
                 }
                 ?>
-            <i class="icon md responsive {{ $itemIcon }} {{ rand(0,1) == 0 ? 'text-success-70' : 'text-secondary-15' }}"></i>
-            <span class="truncate">{{ $item->title }}</span>
-            @foreach($item->attachments as $attachment)
+            <i class="icon md responsive {{ $itemIcon }} {{ request()->url() == route('me.enrollment.screen',[$product->id,$chapter->id,$chapterItem->id]) ? 'text-primary-70' : (rand(0,1) == 0 ? 'text-success-70' : 'text-secondary-15') }}"></i>
+            <span class="truncate">{{ $chapterItem->title }}</span>
+            @foreach($chapterItem->attachments as $attachment)
                 @if($attachment->type == \App\Core\Attachment\Enums\AttachmentType::MAIN_VIDEO)
                     <span class="info d-none d-lg-flex">
                             <span>{{ convert_seconds_to_persian_time($attachment->duration) }}<i class="si-time-r position-relative top-neg-2"></i></span>

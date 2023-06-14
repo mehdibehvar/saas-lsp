@@ -9,6 +9,6 @@
             </a>
         </div>
         @relativeInclude('partials._chapters-list')
-        @relativeInclude('partials._session-list')
+        @relativeInclude('partials._chapter-items')
     </section>
 </section>
