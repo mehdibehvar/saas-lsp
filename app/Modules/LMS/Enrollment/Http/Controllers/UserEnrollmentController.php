@@ -16,9 +16,9 @@ class UserEnrollmentController
 {
     public function list(Request $request)
     {
-        $enrollments = Enrollment::with(['product.items'])
+        $enrollments = Enrollment::with(['product'])
             ->where('user_id', $request->user()->id)
-            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
+            ->get();
 
         $enrollments = UserEnrollmentsResource::collection($enrollments);
 
