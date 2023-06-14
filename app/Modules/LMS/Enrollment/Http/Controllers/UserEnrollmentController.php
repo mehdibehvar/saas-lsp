@@ -60,6 +60,6 @@ class UserEnrollmentController
         $reviews = collect($apiReviewController->getByType($request, $item['id'], 'item')->getData(true)['data']);
         $topics = '';
 
-        return WebResponse::view('modules.me.enrollment.screen', compact('product', 'chapters', 'chapterStats', 'nextItem', 'prevItem', 'nextChapter', 'prevChapter', 'reviews', 'topics'));
+        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'chapterStats', 'nextItem', 'prevItem', 'nextChapter', 'prevChapter', 'reviews', 'topics'));
     }
 }
