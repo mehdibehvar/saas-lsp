@@ -48,7 +48,7 @@
             <div class="col-lg-6 me-auto">
                 <button type="button" class="transparent float-start px-3" data-jsc="ajax-request"
                         data-after-success="{{ $nextSection ? 'closure' : 'refresh' }}" data-fn="loadSection"
-                        data-ajax='{"route": "{{route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id])}}","_token":"{{ csrf_token() }}"}'>
+                        data-ajax='{"route": "{{route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id])}}"}'>
                         <span
                             data-tooltip="{{ $nextSection->name_fa ?? '' }}">{{ $nextSection ? 'ادامه' : 'رفتن به درس بعدی' }}</span>
                     <i class="si-arrow-left-r"></i>

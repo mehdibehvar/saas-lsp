@@ -18,63 +18,8 @@
                                 </div>
                             </a>
                         </div>
-                        <form class="content tab-content active ajax-form" action="{{ route('auth.login') }}"
-                              method="post" data-jsc="ajax-form" data-after-success="refresh">
-                            @csrf
-                            <i class="icon si-tablet-r"></i>
-                            <input type="hidden" name="auth_method" value="PasswordBased">
-                            <h3 class="title"> ورود با رمز عبور </h3>
-                            <div class="inputs">
-                                <div class="input lg">
-                                    <input type="text" name="input" class="ltr">
-                                    <label>شماره موبایل یا ایمیل</label>
-                                </div>
-                            </div>
-
-                            <div class="inputs">
-                                <div class="input lg">
-                                    <input type="password" name="password" class="ltr">
-                                    <label>رمز عبور</label>
-                                </div>
-                            </div>
-
-                            <button class="btn-primary w-100">
-                                ورود
-                                <i class="si-arrow-left-r"></i>
-                            </button>
-                        </form>
-                        <form class="content tab-content ajax-form" action="{{ route('auth.register') }}"
-                              method="post" data-jsc="ajax-form" data-after-success="refresh">
-                            @csrf
-                            <input type="hidden" name="auth_method" value="PasswordBased">
-                            <input type="hidden" name="backurl" value="{{ route('auth.verify-form') }}">
-                            <i class="icon si-tablet-r"></i>
-                            <div class="inputs">
-                                <div class="input lg">
-                                    <input type="text" name="input" class="ltr">
-                                    <label>موبایل یا ایمیل</label>
-                                </div>
-                            </div>
-
-                            <div class="inputs">
-                                <div class="input lg">
-                                    <input type="password" name="password" class="ltr">
-                                    <label>رمز عبور</label>
-                                </div>
-                            </div>
-
-                            <div class="inputs">
-                                <div class="input lg">
-                                    <input type="password" name="password_confirmation" class="ltr">
-                                    <label>تکرار رمز عبور</label>
-                                </div>
-                            </div>
-
-                            <button class="btn-primary w-100">
-                                ثبت نام
-                                <i class="si-arrow-left-r"></i>
-                            </button>
-                        </form>
+                        @relativeInclude('partials.login-form')
+                        @relativeInclude('partials.register-form')
                     </div>
 
                 </div>
@@ -92,5 +37,15 @@
         $(".item.left").click(function () {
             $('.section-auth').addClass('bg-left').removeClass('bg-right');
         });
+
+        function addInputValue(data)
+        {
+            let _this = data.tag,
+                dataTag = JSON.parse(_this.attr('data-ajax')),
+                input = $('input[name=input]').val();
+
+            dataTag.input = input;
+            _this.attr('data-ajax', JSON.stringify(dataTag));
+        }
     </script>
 @endsection

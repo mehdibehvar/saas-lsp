@@ -18,7 +18,7 @@
             <div class="d-flex align-items-center">
                 <label class="btn btn-rounded  sm ms-2">
                     <input type="checkbox" name="current_light" {{ $quickbarLink->is_active ? 'checked' : '' }}
-                    data-ajax='{"route":"{{ route('platform.quickbar.toggleStatus', $quickbarLink->id) }}","_token":"{{ csrf_token() }}"}'
+                    data-ajax='{"route":"{{ route('platform.quickbar.toggleStatus', $quickbarLink->id) }}"}'
                            data-jsc="ajax-request-onChange" data-after-success="refresh"><span>فعال</span>
                 </label>
                 <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form"></span>
