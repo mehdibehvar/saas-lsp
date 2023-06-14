@@ -44,7 +44,7 @@ class UserEnrollmentController
             $item = ProductItem::find($itemId);
         }
 
-        if (!empty($chapters->toArray()) or (empty($chapter) or is_null($chapter))) {
+        if (!empty($chapters->toArray()) or (!empty($chapter) or !is_null($chapter))) {
             $chapterStats = collect($apiProductController
                 ->getChapterStats($request, $product, ProductItem::find($chapter['id']))
                 ->getData(true)['data']);
