@@ -1,5 +1,10 @@
 @extends('layouts.base')
 @section('title', 'دوره‌های من')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [route('me.enrollment.list') => 'دوره‌های من','دوره'])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content section-enrollment-screen">
         <section class="gap-0" data-jsc="tabs">
