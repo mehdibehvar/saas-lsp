@@ -56,10 +56,9 @@ class UserEnrollmentController
             $prevItem = collect($apiProductController->getPrevItem($request, $product, ProductItem::find($item['id']))->getData(true)['data']);
             $nextChapter = collect($apiProductController->getNextItem($request, $product, ProductItem::find($item['id']))->getData(true)['data']);
             $prevChapter = collect($apiProductController->getPrevItem($request, $product, ProductItem::find($item['id']))->getData(true)['data']);
+            $reviews = collect($apiReviewController->getByType($request, $item['id'], 'item')->getData(true)['data']);
         }
 
-
-        $reviews = collect($apiReviewController->getByType($request, $item['id'], 'item')->getData(true)['data']);
         $topics = '';
 
         return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'chapterStats', 'nextItem', 'prevItem', 'nextChapter', 'prevChapter', 'reviews', 'topics'));
