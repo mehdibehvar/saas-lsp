@@ -40,7 +40,6 @@ class UserEnrollmentController
             ->each(function ($chapter) use ($enrollment) {
                 return $this->addProgressPercentToChapter($chapter, $enrollment);
             });
-
         return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'chapter', 'item', 'enrollment'));
     }
 
