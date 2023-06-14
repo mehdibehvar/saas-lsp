@@ -1,12 +1,11 @@
 <div class="list inline hoverable-list borderable d-none bg-primary-10" id="chapters">
-    @for($i=0;$i<=5;$i++)
-        <a class="padding-x" href="#">
+    @foreach($chapters as $chapter)
+        <a class="padding-x" href="{{ route('me.enrollment.screen',[1,$chapter->id,$chapter->items[0]->id]) }}">
             <i class="icon si-chart-bar"></i>
-            <span class="truncate">{{ FAKER('lesson') }}</span>
+            <span class="truncate">{{ $chapter->title }}</span>
             <span class="info">
                                     <span>{{ PERSIAN_NUMBER(rand(1,100)).'٪' }}</span>
-                                    <span>{{ PERSIAN_NUMBER(rand(1,50)).' جلسه' }}</span>
                                 </span>
         </a>
-    @endfor
+    @endforeach
 </div>
