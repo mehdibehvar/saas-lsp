@@ -30,7 +30,7 @@ class UserEnrollmentController
     public function screen(Request $request, Product $product, $chapterId, $itemId)
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
-        $chapter = ProductItem::with(['items', 'items.attachments', 'attachments'])->orderBy('order')->find($chapterId);
+        $chapter = ProductItem::with(['items', 'items.attachments', 'attachments', 'log'])->orderBy('order')->find($chapterId);
         $chapter = $this->addProgressPercentToChapter($chapter, $enrollment);
         $item = ProductItem::with('attachments')->find($itemId);
         $chapters = $product
