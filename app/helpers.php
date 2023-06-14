@@ -11,7 +11,11 @@ if (!function_exists('convert_seconds_to_persian_time')) {
         $minutes = floor(($seconds % 3600) / 60);
         $remainingSeconds = $seconds % 60;
 
-        $time = Carbon\Carbon::createFromTime($hours, $minutes, $remainingSeconds, 'Asia/Tehran')->isoFormat('HH:mm:ss');
+        if ($hours > 0) {
+            $time = \Carbon\Carbon::createFromTime($hours, $minutes, $remainingSeconds, 'Asia/Tehran')->isoFormat('HH:mm:ss');
+        } else {
+            $time = \Carbon\Carbon::createFromTime(0, $minutes, $remainingSeconds, 'Asia/Tehran')->isoFormat('mm:ss');
+        }
 
         return \App\Core\General\Utilities\Lang::toPersian($time);
     }
