@@ -38,17 +38,20 @@ class UserEnrollmentController
             $chapter = $chapters->first();
         }
 
-        if (!empty($chapters->toArray())) {
-            $chapterStats = collect($apiProductController
-                ->getChapterStats($request, $product, ProductItem::find($chapter['id']))
-                ->getData(true)['data']);
-        }
 
         $itemId = $request->get('item');
         if ($itemId) {
             $item = ProductItem::find($itemId);
-        } else {
-            $item = $chapter['items'][0];
+        }
+
+        if (!empty($chapters->toArray()) or (empty($chapter) or is_null($chapter))) {
+            $chapterStats = collect($apiProductController
+                ->getChapterStats($request, $product, ProductItem::find($chapter['id']))
+                ->getData(true)['data']);
+
+            if (!$itemId) {
+                $item = $chapter['items'][0];
+            }
         }
 
         $nextItem = collect($apiProductController->getNextItem($request, $product, $item['id'])->getData(true)['data']);
