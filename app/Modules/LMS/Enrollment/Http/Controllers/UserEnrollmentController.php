@@ -22,7 +22,7 @@ class UserEnrollmentController
 
         $enrollments = UserEnrollmentsResource::collection($enrollments);
 
-        return WebResponse::view('modules.me.enrollment.list', compact('enrollments'));
+        return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments'));
     }
 
     public function screen(Request $request, Product $product)
@@ -60,6 +60,6 @@ class UserEnrollmentController
         $reviews = collect($apiReviewController->getByType($request, $item['id'], 'item')->getData(true)['data']);
         $topics = '';
 
-        return WebResponse::view('modules.me.enrollment.screen', compact('product', 'chapters', 'chapterStats', 'nextItem', 'prevItem', 'nextChapter', 'prevChapter', 'reviews', 'topics'));
+        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'chapterStats', 'nextItem', 'prevItem', 'nextChapter', 'prevChapter', 'reviews', 'topics'));
     }
 }

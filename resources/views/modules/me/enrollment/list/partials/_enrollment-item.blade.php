@@ -1,13 +1,15 @@
 <div class="col-xxl-4 col-sm-6">
-    <a href="{{ route('me.enrollment.screen', $enrollment['product']['id']) }}" class="card-course" style="--theme: <?=COLOR_MAKER() ?>">
+    <a href="{{ route('me.enrollment.screen', $enrollment->product->id) }}" class="card-course" style="--theme: {{ $enrollment->product->color != '' ? $enrollment->product->color : 'var(--primary)' }}">
                             <span class="text">
-                                <span class="title lg">{{ $enrollment['product']['title'] }}</span>
-                            <small class="subtitle"><?= 'مدرس: ' . FAKER('full_name') ?></small>
+                                <span class="title lg">{{ $enrollment->product->title }}</span>
+                            <small class="subtitle">{{ 'مدرس: ' . $enrollment->product->mainTeacher()?->real_name }}</small>
                             </span>
-        <i class="icon si-paypal {{ $enrollment['product']['title'] }}>"></i>
+        @if($enrollment->product->icon_single_color != '')
+            <img class="icon" src="{{ $enrollment->product->icon_multi_color }}">
+            @endif
         <span class="progress bg-white">
-                                    <span style="width: <?=rand(0,100)?>%"></span>
+                                    <span style="width: {{ $enrollment->progress_percent.'%' }}"></span>
                                 </span>
-        <span class="side-badge"><?= PERSIAN_NUMBER(rand(0, 100)) ?>٪</span>
+        <span class="side-badge">{{ $enrollment->progress_percent_in_persian.'٪' }}</span>
     </a>
 </div>
