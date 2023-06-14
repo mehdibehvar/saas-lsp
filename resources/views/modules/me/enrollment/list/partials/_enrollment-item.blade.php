@@ -1,10 +1,10 @@
-<div class="col-xl-4 col-md-6">
-    <a href="{{ route('me.enrollment.screen', rand(1,100)) }}" class="card-course" style="--theme: <?=COLOR_MAKER() ?>">
+<div class="col-xxl-4 col-sm-6">
+    <a href="{{ route('me.enrollment.screen', $enrollment['product']['id']) }}" class="card-course" style="--theme: <?=COLOR_MAKER() ?>">
                             <span class="text">
-                                <span class="title lg"><?= FAKER('course') ?></span>
+                                <span class="title lg">{{ $enrollment['product']['title'] }}</span>
                             <small class="subtitle"><?= 'مدرس: ' . FAKER('full_name') ?></small>
                             </span>
-        <i class="icon <?=FAKER('course_icon') ?>"></i>
+        <i class="icon si-paypal {{ $enrollment['product']['title'] }}>"></i>
         <span class="progress bg-white">
                                     <span style="width: <?=rand(0,100)?>%"></span>
                                 </span>
