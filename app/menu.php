@@ -2,6 +2,8 @@
 
 use App\Core\Access\Enums\RoleLevel;
 
+$lmsSuperType = \App\Core\SuperType\Entities\SuperType::where('entity', \App\Modules\LMS\Product\Entities\Product::class)->count();
+
 return [
     "core" => [
         ["icon" => "si-user-r", "title" => "کاربران", "url" => route('core.user.list'), 'sub_module' => 'user', 'min_access' => RoleLevel::Manager],
@@ -31,7 +33,7 @@ return [
     ],
     "lms" => [
         ["icon" => "si-video-queue-r", "title" => "محصولات", "url" => route('lms.product.list'), 'sub_module' => 'product', 'min_access' => RoleLevel::Manager],
-        ["icon" => "si-route-r", "title" => "مسیر شغلی", "url" => route('lms.career-path.list'), 'sub_module' => 'product', 'min_access' => RoleLevel::Manager],
+        ($lmsSuperType > 0 ? ["icon" => "si-route-r", "title" => "مسیر شغلی", "url" => route('lms.career-path.list'), 'sub_module' => 'product', 'min_access' => RoleLevel::Manager] : []),
         ["icon" => "si-user-square-r", "title" => "دانشجویان", "url" => route('lms.enrollment.list'), 'sub_module' => 'assessment'],
         ["icon" => "si-comments-2-r", "title" => "پاسخ نامه‌ها", "url" => route('lms.kata.list'), 'sub_module' => 'assessment'],
         ["icon" => "si-globe-r", "title" => "هیئت علمی", "url" => route('lms.teacher.list'), 'sub_module' => 'faculty'],
