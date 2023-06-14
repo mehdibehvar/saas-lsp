@@ -345,6 +345,11 @@ class ProductItem extends Model
         return $this->hasMany(ProductItem::class, 'parent_id');
     }
 
+    public function publishedItems(): HasMany
+    {
+        return $this->hasMany(ProductItem::class, 'parent_id')->whereNotNull('published_at')->orderBy('order');
+    }
+
     public function parent(): BelongsTo
     {
         return $this->belongsTo(ProductItem::class, 'parent_id');
