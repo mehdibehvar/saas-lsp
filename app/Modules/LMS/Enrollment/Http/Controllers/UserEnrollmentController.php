@@ -38,9 +38,11 @@ class UserEnrollmentController
             $chapter = $chapters->first();
         }
 
-        $chapterStats = collect($apiProductController
-            ->getChapterStats($request, $product, ProductItem::find($chapter['id']))
-            ->getData(true)['data']);
+        if (!empty($chapters->toArray())) {
+            $chapterStats = collect($apiProductController
+                ->getChapterStats($request, $product, ProductItem::find($chapter['id']))
+                ->getData(true)['data']);
+        }
 
         $itemId = $request->get('item');
         if ($itemId) {
