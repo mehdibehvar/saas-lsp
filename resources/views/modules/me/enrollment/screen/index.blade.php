@@ -40,7 +40,7 @@
             @relativeInclude('partials.tab-topic.index')
             @relativeInclude('partials.tab-review.index')
         </section>
-        @relativeInclude('partials._sidebar')
+        @relativeInclude('partials.sidebar.index')
     </div>
 @endsection
 @section('footer')
