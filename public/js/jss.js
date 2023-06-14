@@ -14,7 +14,7 @@ $(document).ready(function ($) {
         $(elm).text(toFaNumber($(elm).text()))
     });
 
-    $('[data-ajs=countdown]').each(function (index, elm) {
+    $('[data-jsc=countdown]').each(function (index, elm) {
         let _elm = $(elm);
         let countdown = setInterval(function () {
             let val = parseInt(_elm.text())
@@ -320,7 +320,48 @@ $(document).ready(function ($) {
 
         _this.toggleClass('active').closest('.nestable').children('.nestable').toggleClass('active');
         _this.closest('.nestable').toggleClass('active-nestable');
-    })
+    });
+
+    $(document).on('keyup', '.jump-next-input', function (e) {
+        e.preventDefault();
+
+        let _this = $(this),
+            val = _this.val();
+
+        //shift was down when tab was pressed
+        if (e.shiftKey && e.keyCode == 9) {
+            _this.val('')
+            updateOtpInput();
+            return;
+        }
+
+        // backspace
+        if (e.which == 8) {
+            let prev = _this.prev('.jump-next-input');
+            if (prev.length > 0) {
+                prev.focus().val('');
+            } else {
+                _this.prevUntil('.jump-next-input').prev('.jump-next-input').focus().val('');
+            }
+
+            updateOtpInput();
+            return;
+        }
+
+        if (!$.isNumeric(val)) {
+            _this.val('');
+            return false;
+        }
+
+        let next = $(this).next('.jump-next-input');
+        if (next.length > 0) {
+            next.focus();
+        } else {
+            _this.nextUntil('.jump-next-input').next('.jump-next-input').focus();
+        }
+        updateOtpInput();
+    });
+
 });
 
 class AjaxForm {
@@ -806,6 +847,17 @@ const toFaNumber = function (number) {
     return str;
 }
 
+ const updateOtpInput = function () {
+     let otpInput = $('input[name=otp]');
+     otpInput.val('');
+
+     $('form input.jump-next-input').each(function (index, elm) {
+         if (elm.value) {
+             otpInput.val(otpInput.val()+elm.value)
+         }
+     })
+ }
+
 const dd = function (data) {
     console.log(data);
 }
@@ -884,6 +936,12 @@ const Utils = {
                 case 'append':
                     Utils.closeAllModals();
                     $(formTag.data('target')).css('opacity', 1).append(response.data.html);
+                    break;
+                case 'wizard':
+                    formTag.closest('.wizard-item').hide().fadeOut();
+                    let wizard = formTag.attr("data-wizard");
+                    $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
+                    $('[data-ajs=countdown]').text(parseInt($('[data-ajs=countdown]').data('start')))
                     break;
             }
             if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
@@ -1006,6 +1064,12 @@ const Utils = {
                         } else {
                             tag.removeClass('si-bookmark-plus').addClass('si-bookmark-plus-r')
                         }
+                        break;
+                    case 'wizard':
+                        tag.closest('.wizard-item').hide().fadeOut();
+                        let wizard = tag.attr("data-wizard");
+                        $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
+                        $('[data-ajs=countdown]').text(parseInt($('[data-ajs=countdown]').data('start')))
                         break;
                 }
             },
