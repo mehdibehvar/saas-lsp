@@ -39,25 +39,24 @@ class UserEnrollmentController
         }
 
 
-        $itemId = $request->get('item');
-        if ($itemId) {
-            $item = ProductItem::find($itemId);
+        if ($request->has('item')) {
+            $item = ProductItem::find($request->get('item'))->toArray();
+        } else {
+            $item = $chapter['items'][0] ?? [];
         }
 
         if (!empty($chapters->toArray()) or (!empty($chapter) and !is_null($chapter))) {
             $chapterStats = collect($apiProductController
                 ->getChapterStats($request, $product, ProductItem::find($chapter['id']))
                 ->getData(true)['data']);
-
-            if (!$itemId) {
-                $item = $chapter['items'][0];
-            }
         }
 
-        $nextItem = collect($apiProductController->getNextItem($request, $product, $item['id'])->getData(true)['data']);
-        $prevItem = collect($apiProductController->getPrevItem($request, $product, $item['id'])->getData(true)['data']);
-        $nextChapter = collect($apiProductController->getNextItem($request, $product, $chapter['id'])->getData(true)['data']);
-        $prevChapter = collect($apiProductController->getPrevItem($request, $product, $chapter['id'])->getData(true)['data']);
+        if (isset($item['id'])) {
+            $nextItem = collect($apiProductController->getNextItem($request, $product, ProductItem::find($item['id']))->getData(true)['data']);
+            $prevItem = collect($apiProductController->getPrevItem($request, $product, ProductItem::find($item['id']))->getData(true)['data']);
+            $nextChapter = collect($apiProductController->getNextItem($request, $product, ProductItem::find($item['id']))->getData(true)['data']);
+            $prevChapter = collect($apiProductController->getPrevItem($request, $product, ProductItem::find($item['id']))->getData(true)['data']);
+        }
 
 
         $reviews = collect($apiReviewController->getByType($request, $item['id'], 'item')->getData(true)['data']);
