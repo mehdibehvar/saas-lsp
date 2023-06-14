@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('me/enrollment')->name('me.enrollment.')->group(function () {
     Route::get('list', [UserEnrollmentController::class, 'list'])->name('list');
-    Route::get('{enrollment:id}/chapter/{chapterId}/item/{itemId}/screen', [UserEnrollmentController::class, 'screen'])->name('screen');
+    Route::get('{product:id}/chapter/{chapterId}/item/{itemId}/screen', [UserEnrollmentController::class, 'screen'])->name('screen');
 });
 
 Route::prefix('lms/assessment')->name('lms.enrollment.')->group(function () {
