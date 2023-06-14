@@ -66,15 +66,6 @@ Route::prefix('core')->name('core.')->group(function () {
 //    })->name('setting');
 });
 
-Route::prefix('me/enrollment')->name('me.enrollment.')->group(function () {
-    Route::get('list', function () {
-        return view('modules.me.enrollment.list');
-    })->name('list');
-    Route::get('/{id}/screen', function () {
-        return view('modules.me.enrollment.screen');
-    })->name('screen');
-});
-
 Route::prefix('me/income')->name('me.income.')->group(function () {
     Route::get('list', function () {
         return view('modules.me.income.list');

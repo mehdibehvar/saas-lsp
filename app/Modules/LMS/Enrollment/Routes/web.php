@@ -1,7 +1,14 @@
 <?php
 
 use App\Modules\LMS\Enrollment\Http\Controllers\EnrollmentController;
+use App\Modules\LMS\Enrollment\Http\Controllers\UserEnrollmentController;
 use Illuminate\Support\Facades\Route;
+
+Route::prefix('me/enrollment')->name('me.enrollment.')->group(function () {
+    Route::get('list', [UserEnrollmentController::class, 'list'])->name('list');
+    Route::get('{product:id}/screen', [UserEnrollmentController::class, 'screen'])->name('screen');
+});
+
 
 Route::prefix('lms/assessment')->name('lms.enrollment.')->group(function () {
     Route::get('list', [EnrollmentController::class, 'index'])->name('list');
