@@ -6,7 +6,6 @@ use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Resources\Api\V1\UserEnrollmentsResource;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
-use App\Modules\LMS\Enrollment\Http\Resources\ChapterResources;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -22,7 +21,10 @@ class UserEnrollmentController
             ->where('user_id', $request->user()->id)
             ->get();
 
-        $enrollments = UserEnrollmentsResource::collection($enrollments);
+        $enrollments->each(function ($enrollment) {
+            $enrollment->last_visited_item = $this->getLastVisitedItem($enrollment->id, $enrollment->user_id);
+            $enrollment->last_visited_chapter = $this->getLastVisitedChapter($enrollment->id, $enrollment->user_id);
+        });
 
         return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments'));
     }
@@ -72,4 +74,45 @@ class UserEnrollmentController
 
         return $chapter;
     }
+
+    private function getLastVisitedItem($enrollmentId, $userId)
+    {
+        $lastVisitedItem = EnrollmentLog::where('enrollment_id', $enrollmentId)->where('user_id', $userId)->orderByDesc('id')->first();
+
+        if (!$lastVisitedItem) {
+            $enrollment = Enrollment::find($enrollmentId);
+
+            $lastVisitedItem = $enrollment->product->items()->orderBy('order')->whereNotNull('published_at')->first();
+        }
+
+        return $lastVisitedItem;
+    }
+
+    private function getLastVisitedChapter($enrollmentId, $userId)
+    {
+
+        $enrollmentLogs = EnrollmentLog::where('enrollment_id', $enrollmentId)
+            ->where('user_id', $userId)
+            ->orderByDesc('id')
+            ->get();
+
+        foreach ($enrollmentLogs as $enrollmentLog) {
+            $item = ProductItem::find($enrollmentLog->product_item_id);
+            if ($item->type == ProductItemType::Chapter) {
+                return $item;
+            }
+        }
+
+
+        $enrollment = Enrollment::find($enrollmentId);
+
+        return $enrollment
+            ->product
+            ->items()
+            ->where('type', ProductItemType::Chapter)
+            ->orderBy('order')
+            ->whereNotNull('published_at')
+            ->first();
+    }
+
 }
