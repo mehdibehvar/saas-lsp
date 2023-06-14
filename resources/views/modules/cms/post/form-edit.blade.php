@@ -119,20 +119,15 @@
                 </div>
             </section>
             <section class="simple p-0">
-                <label class="title w-100 simple">
-                    <input type="checkbox" class="switch ms-2" name="is_featured">
-                    مقاله ویژه
-                </label>
-            </section>
-            <section class="collapse collapsed">
-                <div class="header">
-                    <span class="title">راهنمای نویسنده</span>
-                    <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                          onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
-                </div>
-                <div class="content collapse-content">
-                    <p class="padding-x t-subtitle lh-1-75">{{ $post->note }}</p>
-                </div>
+                <form action="{{ route('cms.post.featured', $post->id) }}" class="w-100" data-jsc="ajax-form-onChange"
+                      method="post">
+                    <label class="title w-100 simple justify-content-between">
+                        مقاله ویژه
+                        <input type="hidden" class="switch me-2" name="is_featured" value="false">
+                        <input type="checkbox" class="switch me-2" name="is_featured" value="true"
+                               @if($post->is_featured) checked="checked" @endif>
+                    </label>
+                </form>
             </section>
             <section class="collapse @if(!is_null($post->type)) collapsed @endif">
                 <div class="header">
@@ -177,8 +172,8 @@
                             دسته‌بندی
                             @if($post->terms->where('type','category')->count() != 0)
                                 <span
-                                        class="badge-primary-light sm me-2"
-                                        title="{{ implode(' | ', $post->terms->where('type', 'category')->pluck('name_fa')->toArray()) }}">{{ $post->terms->where('type','category')->count() }} عدد</span>
+                                    class="badge-primary-light sm me-2"
+                                    title="{{ implode(' | ', $post->terms->where('type', 'category')->pluck('name_fa')->toArray()) }}">{{ $post->terms->where('type','category')->count() }} عدد</span>
                             @endif
                         </span>
                         <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
@@ -211,8 +206,8 @@
                             برچسب‌ها
                             @if($post->terms->where('type','tag')->count() != 0)
                                 <span
-                                        class="badge-primary-light sm me-2"
-                                        title="{{ implode(' | ', $post->terms->where('type', 'tag')->pluck('name_fa')->toArray()) }}">{{ $post->terms->where('type','tag')->count() }} عدد</span>
+                                    class="badge-primary-light sm me-2"
+                                    title="{{ implode(' | ', $post->terms->where('type', 'tag')->pluck('name_fa')->toArray()) }}">{{ $post->terms->where('type','tag')->count() }} عدد</span>
                             @endif
                         </span>
                         <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
@@ -258,8 +253,9 @@
 
                         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                         <div id="thumbnail-container" class="d-flex">
-                            <img class="radius-3" width="250"
-                                 src="{{ \Illuminate\Support\Facades\Storage::url($post->thumbnail) }}" alt="">
+                            @if(isset($post->thumbnail))
+                                <img class="radius-3" width="250" src="{{ $post->thumbnail }}" alt="">
+                            @endif
                         </div>
 
                         <div class="padding-y">
@@ -274,10 +270,20 @@
                     </form>
                 </div>
             </section>
-            <span class="t-subtitle pb-4 pb-md-5 pe-3 pe-sm-0">
-                <i class="si-arrow-swap-r" style="transform: rotate(90deg)"></i>
-                می‌توانید سکشن‌های بالا را جابجا کنید
-            </span>
+            {{--            <span class="t-subtitle pb-4 pb-md-5 pe-3 pe-sm-0">--}}
+            {{--                <i class="si-arrow-swap-r" style="transform: rotate(90deg)"></i>--}}
+            {{--                می‌توانید سکشن‌های بالا را جابجا کنید--}}
+            {{--            </span>--}}
+            <section class="collapse">
+                <div class="header">
+                    <span class="title">راهنمای نویسنده</span>
+                    <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
+                          onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                </div>
+                <div class="content collapse-content">
+                    <p class="padding-x t-subtitle lh-1-75">{{ $post->note }}</p>
+                </div>
+            </section>
         </section>
     </div>
 @endsection
