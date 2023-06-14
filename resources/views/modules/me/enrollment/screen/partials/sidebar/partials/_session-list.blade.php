@@ -3,9 +3,21 @@
         <a class="padding-x" href="#">
             <?php
                 $itemIcon = '';
-                $itemType = $item->type;
-                if($itemType == 1){
+                $itemType = $item->type->value;
+                if($itemType == 2){
                     $itemIcon = 'si-play-circle';
+                }
+                if($itemType == 3){
+                    $itemIcon = 'si-mic';
+                }
+                if($itemType == 4){
+                    $itemIcon = 'si-note-text';
+                }
+                if($itemType == 5){
+                    $itemIcon = 'si-question';
+                }
+                if($itemType == 7){
+                    $itemIcon = 'si-elements-2';
                 }
                 ?>
             <i class="icon bigger responsive {{ $itemIcon }} {{ rand(0,1) == 0 ? 'text-success-70' : 'text-secondary-15' }}"></i>
