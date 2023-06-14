@@ -30,18 +30,29 @@ class UserEnrollmentController
     public function screen(Request $request, Product $product, $chapterId, $itemId)
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
-        $chapter = ProductItem::with(['items', 'items.attachments', 'attachments', 'log'])->orderBy('order')->find($chapterId);
+        $chapterItems = ProductItem::where('parent_id', $chapterId)->whereNotNull('published_at')->orderBy('order')->get();
+        $chapter = ProductItem::whereNotNull('published_at')->find($chapterId);
+        if (!$chapter) {
+            abort(404);
+        }
+
         $chapter = $this->addProgressPercentToChapter($chapter, $enrollment);
-        $item = ProductItem::with('attachments')->find($itemId);
+        $item = ProductItem::with('attachments')->find($itemId)->whereNotNull('published_at');
         $chapters = $product
             ->items()
+            ->whereNotNull('published_at')
             ->where('type', ProductItemType::Chapter)
             ->orderBy('order')
             ->get()
             ->each(function ($chapter) use ($enrollment) {
                 return $this->addProgressPercentToChapter($chapter, $enrollment);
             });
-        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'chapter', 'item', 'enrollment'));
+
+        if (!$item) {
+            abort(404);
+        }
+
+        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'chapter', 'chapterItems', 'item', 'enrollment'));
     }
 
     private function addProgressPercentToChapter($chapter, $enrollment)
