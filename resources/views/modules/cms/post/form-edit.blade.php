@@ -119,7 +119,8 @@
                 </div>
             </section>
             <section class="simple p-0">
-                <form action="{{ route('cms.post.featured', $post->id) }}" class="w-100" data-jsc="ajax-form-onChange"
+                <form action="{{ route('cms.post.featured', $post->id) }}" class="w-100 cursor-pointer"
+                      data-jsc="ajax-form-onChange"
                       method="post">
                     <label class="title w-100 simple justify-content-between">
                         مقاله ویژه
