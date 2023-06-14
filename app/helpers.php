@@ -27,7 +27,10 @@ if (!function_exists('convert_byte')) {
             $formattedValue = $selectedUnit === 1 ? round($kilobytes, $decimals) : round($megabytes, $decimals);
         }
 
-        return sprintf("%s %s", $persianUnits[$selectedUnit], \App\Core\General\Utilities\Lang::toPersian($formattedValue));
+        return [
+            'unit' => $persianUnits[$selectedUnit],
+            'size' => \App\Core\General\Utilities\Lang::toPersian($formattedValue),
+        ];
     }
 }
 
