@@ -2,6 +2,8 @@
     @relativeInclude('partials._video')
     <div class="padding">
         @relativeInclude('partials._content')
-        @relativeInclude('partials._attachment')
+        @if(!empty($item->attachments->whereNotIn('type', [\App\Core\Attachment\Enums\AttachmentType::MAIN_VIDEO])->toArray()))
+            @relativeInclude('partials._attachment')
+            @endif
     </div>
 </div>

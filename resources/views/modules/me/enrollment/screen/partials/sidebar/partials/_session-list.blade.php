@@ -1,6 +1,6 @@
 <div class="list inline hoverable-list borderable">
     @foreach($chapter->items as $item)
-        <a class="padding-x" href="#">
+        <a class="padding-x" href="{{ route('me.enrollment.screen',[$product->id,$chapter->id,$item->id]) }}">
             <?php
                 $itemIcon = '';
                 $itemType = $item->type->value;
@@ -20,7 +20,7 @@
                     $itemIcon = 'si-elements-2';
                 }
                 ?>
-            <i class="icon bigger responsive {{ $itemIcon }} {{ rand(0,1) == 0 ? 'text-success-70' : 'text-secondary-15' }}"></i>
+            <i class="icon md responsive {{ $itemIcon }} {{ rand(0,1) == 0 ? 'text-success-70' : 'text-secondary-15' }}"></i>
             <span class="truncate">{{ $item->title }}</span>
             @foreach($item->attachments as $attachment)
                 @if($attachment->type == \App\Core\Attachment\Enums\AttachmentType::MAIN_VIDEO)
