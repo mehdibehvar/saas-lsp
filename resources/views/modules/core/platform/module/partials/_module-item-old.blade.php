@@ -13,12 +13,12 @@
             <div class="options ha-show">
                 <a href="{{ route('platform.module.edit', $module->id) }}">ویرایش</a>
                 <a class="text-secondary" data-jsc="ajax-request" data-after-success="refresh"
-                   data-ajax='{"route":"{{ route('platform.module.update', ["module" => $module->id]) }}","_token":"{{ csrf_token() }}","is_active":"{{$module->is_active == '1' ? '0' : '1'}}"}'>
+                   data-ajax='{"route":"{{ route('platform.module.update', ["module" => $module->id]) }}","is_active":"{{$module->is_active == '1' ? '0' : '1'}}"}'>
                     تغییر وضعیت
                 </a>
                 <a class="text-danger" href="#"
                    data-jsc="ajax-request" data-after-success="refresh"
-                   data-ajax='{"route": "{{ route('platform.module.delete', ["module" => $module->id]) }}","_token":"{{ csrf_token() }}"}'>
+                   data-ajax='{"route": "{{ route('platform.module.delete', ["module" => $module->id]) }}"}'>
                     زباله‌دان
                 </a>
             </div>

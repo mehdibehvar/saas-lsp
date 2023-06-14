@@ -254,7 +254,7 @@
                             <!-- action: [replace, refresh]-->
                             <a href="#" class="btn btn-primary sm ms-auto" data-jsc="ajax-request"
                                data-after-success="replace" data-target="#request-content"
-                               data-ajax='{"route": "{{ route('uikit.response') }}","_token":"{{ csrf_token() }}"}'>Run</a>
+                               data-ajax='{"route": "{{ route('uikit.response') }}"}'>Run</a>
                         </div>
                         <div id="request-content">
                             <div class="screen-alert">

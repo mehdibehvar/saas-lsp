@@ -19,7 +19,7 @@
                         <i class="si-text-r fs-22 fw-700" data-tooltip="ترجمه متن"
                            data-jsc="ajax-request" data-after-success="closure" data-fn="showResult"
                            data-before-send="addAnswerToData"
-                           data-ajax='{"route":"{{ route('core.translate') }}","_token":"{{ csrf_token() }}"}'
+                           data-ajax='{"route":"{{ route('core.translate') }}"}'
                            style="position: absolute;left: 25px;top: 60px;z-index: 999;cursor: pointer"></i>
                     @endif
                     @include('modules.core.quiz.components._question-item', ['question' => $question, 'answer' => $answer])

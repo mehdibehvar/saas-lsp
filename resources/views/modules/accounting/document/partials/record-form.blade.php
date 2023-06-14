@@ -7,7 +7,7 @@
     <td>
         <select name="records[{{ $row }}][account_id]" id="account_id{{ $row }}"
                 data-jsc="ajax-request-onChange" data-after-success="replace" data-target="#related_id{{ $row }}"
-                data-ajax='{"route":"{{ route('accounting.document.getRelatedEntities') }}","_token":"{{ csrf_token() }}"}'
+                data-ajax='{"route":"{{ route('accounting.document.getRelatedEntities') }}"}'
                 class="sm account_id">
             <option value="">نامشخص</option>
             @foreach($accounts as $code => $title)

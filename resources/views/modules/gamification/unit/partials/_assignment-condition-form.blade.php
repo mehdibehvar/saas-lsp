@@ -9,7 +9,7 @@
             <div class="input-group">
                 <label>رویداد</label>
                 <select name="event" id="event" data-jsc="ajax-request-onChange" data-after-success="replace" data-target="#unitAssignmentConditionForm"
-                        data-ajax='{"route":"{{ route('gamification.unitAssignmentCondition.updateForm', ['unit' => $unit->id]) }}","_token":"{{ csrf_token() }}"}'>
+                        data-ajax='{"route":"{{ route('gamification.unitAssignmentCondition.updateForm', ['unit' => $unit->id]) }}"}'>
                     <option value="">انتخاب رویداد</option>
                     @foreach($events as $id => $name_fa)
                         <option
