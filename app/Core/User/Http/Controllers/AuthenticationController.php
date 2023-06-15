@@ -128,11 +128,6 @@ class AuthenticationController extends Controller
         }
     }
 
-    public function loginForm(Request $request)
-    {
-        return WebResponse::view('pages.auth.login-password');
-    }
-
     /**
      *
      * @OA\Get(

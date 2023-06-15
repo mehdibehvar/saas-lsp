@@ -14,63 +14,12 @@
                             </a>
                             <a class="item left">
                                 <div class="text d-flex">
-                                    <span class="title">کد احراز هویت</span>
+                                    <span class="title">ثبت نام</span>
                                 </div>
                             </a>
                         </div>
-                        <form class="content tab-content active ajax-form" action="{{ route('auth.login') }}"
-                              method="post" data-jsc="ajax-form" data-after-success="refresh">
-                            @csrf
-                            <input type="hidden" name="auth_method" value="OtpBased">
-                            <i class="icon si-tablet-r"></i>
-                            <h3 class="title"> ورود با شماره موبایل یا ایمیل </h3>
-                            <span class="subtitle"> برای ادامه شماره موبایل خود را وارد کنید. </span>
-                            <div class="inputs">
-                                <div class="input lg">
-                                    <input type="text" name="input" class="ltr">
-                                    <label>شماره موبایل یا ایمیل</label>
-                                </div>
-                            </div>
-
-                            <button class="btn-primary w-100">
-                                تایید و دریافت کد
-                                <i class="si-arrow-left-r"></i>
-                            </button>
-                        </form>
-                        <form class="content tab-content ajax-form" action="{{ route('auth.verify-otp') }}"
-                              method="post" data-jsc="ajax-form" data-after-success="refresh">
-                            @csrf
-                            <input type="hidden" name="auth_method" value="OtpBased">
-                            <input type="hidden" name="input" value="{{ $_COOKIE['user-authentication-input'] ?? '' }}">
-                            <i class="icon si-comment-text-r"></i>
-                            <h3 class="title">کد تایید را وارد کنید</h3>
-                            <span class="subtitle mb-0">کد ۶ رقمی به {{ is_valid_mobile($_COOKIE['user-authentication-input'] ?? '') ? 'موبایل' :'ایمیل'  }} {{ isset($_COOKIE['user-authentication-input']) ? to_persian($_COOKIE['user-authentication-input']) : '' }} ارسال شد.</span>
-                            <a href="{{ route('auth.login.form') }}" class="badge-primary-light hoverable mx-auto mb-4">اصلاح {{ is_valid_mobile($_COOKIE['user-authentication-input'] ?? '') ? 'شماره موبایل' : 'ایمیل'}}</a>
-                            <div class="inputs number">
-                                <div class="input lg">
-                                    <input type="text" name="otp_1">
-                                </div>
-                                <div class="input lg">
-                                    <input type="text" name="otp_2">
-                                </div>
-                                <div class="input lg">
-                                    <input type="text" name="otp_3">
-                                </div>
-                                <div class="input lg">
-                                    <input type="text" name="otp_4">
-                                </div>
-                                <div class="input lg">
-                                    <input type="text" name="otp_5">
-                                </div>
-                                <div class="input lg">
-                                    <input type="text" name="otp_6">
-                                </div>
-                            </div>
-                            <button class="btn-primary w-100">
-                                تایید و ادامه
-                                <i class="si-arrow-left-r"></i>
-                            </button>
-                        </form>
+                        @relativeInclude('partials.login')
+                        @relativeInclude('partials._register-form')
                     </div>
 
                 </div>
@@ -81,12 +30,43 @@
 @section('modals')
 @endsection
 @section('footer')
+    <style>
+        .card-wizard > * {
+            display: flex;
+        }
+        .card-wizard > :not(.active) {
+            display: none;
+        }
+    </style>
     <script>
-        $(".item.right").click(function () {
+        $(document).on('click', '.item.right', function () {
             $('.section-auth').addClass('bg-right').removeClass('bg-left');
         });
-        $(".item.left").click(function () {
+        $(document).on('click', '.item.left', function () {
             $('.section-auth').addClass('bg-left').removeClass('bg-right');
         });
+
+        $(document).on('click', '.wizard-cta', function () {
+            $(this).closest('.wizard-item').hide().fadeOut();
+            var wizard = $(this).attr("data-wizard");
+            $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
+        });
+
+        $(document).ready(function () {
+            $('.card-verification input[name=input]').val($('.card-login input[name=input]').val())
+        })
+        $(document).on('keyup', '.card-login input[name=input]', function () {
+            $('.card-verification input[name=input]').val($(this).val())
+        })
+
+        function addInputValue(data)
+        {
+            let _this = data.tag,
+                dataTag = JSON.parse(_this.attr('data-ajax')),
+                input = $('input[name=input]').val();
+
+            dataTag.input = input;
+            _this.attr('data-ajax', JSON.stringify(dataTag));
+        }
     </script>
 @endsection
