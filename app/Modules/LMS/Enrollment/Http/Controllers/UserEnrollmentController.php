@@ -12,6 +12,7 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\QC\Entities\Review;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use Illuminate\Http\Request;
 
@@ -57,12 +58,14 @@ class UserEnrollmentController
         }
 
         $topics = (new TopicsFilter())
-            ->entityItem($item->id, 'lms_product_items')
+            ->entityItem($item->id, ProductItem::class)
             ->get();
+
+        $reviews = Review::itemReviews($item->id, null, ['user'])->groupBy('rate');
 
         EnrollmentLog::visited($item, $enrollment, UserService::user(), new Ip($request->ip()));
 
-        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics'));
+        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews'));
     }
 
     public function home(Request $request, Product $product)
