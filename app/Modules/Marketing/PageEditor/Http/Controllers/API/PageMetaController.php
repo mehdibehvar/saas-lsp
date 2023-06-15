@@ -12,18 +12,19 @@ use App\Modules\Marketing\PageEditor\Validators\FormMetaValidator;
 use App\Modules\Marketing\PageEditor\Validators\PageMetaValidator;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\Response as StatusCode;
 
 class PageMetaController
 {
     public function getMetadata(Request $request)
     {
-        return PageMeta::query()
+        $data = PageMeta::query()
             ->where('route_name', '=', $request->get('route_name'))
             ->where('entity_type', '=', $request->get('entity_type'))
             ->where('entity_id', '=', $request->get('entity_id'))
             ->pluck('meta_value', 'meta_key')
             ->toArray();
+
+        return JsonResponse::json('', Response::HTTP_OK, $data);
     }
 
     public function updateForm(Request $request)
