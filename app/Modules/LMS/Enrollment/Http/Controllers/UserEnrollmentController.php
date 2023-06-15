@@ -31,7 +31,7 @@ class UserEnrollmentController
     public function screen(Request $request, Product $product, $chapterId, $itemId)
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
-        $chapterItems = ProductItem::where('parent_id', $chapterId)->whereNotNull('published_at')->orderBy('order')->get();
+        $chapterItems = ProductItem::with(['log'])->where('parent_id', $chapterId)->whereNotNull('published_at')->orderBy('order')->get();
         $chapter = ProductItem::whereNotNull('published_at')->find($chapterId);
         if (!$chapter) {
             abort(404);
@@ -62,8 +62,8 @@ class UserEnrollmentController
         $chapters = $product
             ->items()
             ->with(['items'])
-            ->whereNotNull('published_at')
             ->where('type', ProductItemType::Chapter)
+            ->whereNotNull('published_at')
             ->orderBy('order')
             ->get()
             ->each(function ($chapter) use ($enrollment) {
