@@ -36,15 +36,17 @@
                 </section>
             @else
                 <section>
-                    kirrrr
-                </section>
+                    <div class="screen-alert">
+                        <i class="si-alert-circle-r icon"></i>
+                        <p class="text">{{ 'برای دوره '.$enrollment->product->title.' سرفصلی یافت نشد' }}</p>
+                    </div>        </section>
             @endisset
             @relativeInclude('partials.sidebar.index')
         @else
             <section>
                 <div class="screen-alert">
                     <i class="si-alert-circle-r icon"></i>
-                    <p class="text">{{ 'برای دوره '.$enrollment->product->title.' سرفصلی یافت نشد' }}</p>
+                    <p class="text">{{ 'برای دوره '.$enrollment->product->title.' محتوا یافت نشد' }}</p>
                 </div>        </section>
         @endisset
     </div>
