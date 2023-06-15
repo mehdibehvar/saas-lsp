@@ -8,11 +8,17 @@ use App\Core\General\Services\Authentication\Enums\AuthType;
 use App\Core\General\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Core\General\Services\Authentication\Utilities\Response;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use App\Core\User\Validators\AuthenticationMethodValidator;
+use App\Core\User\Validators\ResetPasswordValidator;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Laravel\Socialite\Facades\Socialite;
+use Symfony\Component\HttpFoundation\Response as StatusCode;
 
 class AuthenticationController extends Controller
 {
@@ -69,7 +75,7 @@ class AuthenticationController extends Controller
             $response = $this->authenticationService->register($request);
 
             return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return JsonResponse::serviceUnavailable($exception->getMessage());
         }
     }
@@ -123,9 +129,44 @@ class AuthenticationController extends Controller
             $response = $this->authenticationService->login($request);
 
             return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return JsonResponse::serviceUnavailable($exception->getMessage());
         }
+    }
+
+    public function passwordResetForm()
+    {
+        /* @var User $user*/
+        $user = UserService::user();
+        if (!$user->canResetPassword()) {
+            abort(403);
+        }
+
+        return view('pages.auth.password-reset-form');
+    }
+
+    public function doReset(Request $request)
+    {
+        /* @var User $user*/
+        $user = UserService::user();
+        if (!$user->canResetPassword()) {
+            abort(403);
+        }
+
+        $validator = ResetPasswordValidator::fromRequest($request->all());
+        if($validator->hasErrors() or $validator->hasCustomError()){
+            return Response::send($validator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        try {
+            $user->password = Hash::make($validator->get('password'));
+            $user->disallowToPasswordReset();
+            $user->save();
+        } catch (Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success('رمزعبور بروزرسانی شد');
     }
 
     /**
@@ -165,7 +206,7 @@ class AuthenticationController extends Controller
             }
 
             return JsonResponse::success('', ['success' => true]);
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return JsonResponse::serviceUnavailable($exception->getMessage());
         }
     }
@@ -232,7 +273,7 @@ class AuthenticationController extends Controller
             $response = $this->authenticationService->verify($request);
 
             return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return JsonResponse::serviceUnavailable($exception->getMessage());
         }
     }
@@ -276,7 +317,7 @@ class AuthenticationController extends Controller
             $response = $this->authenticationService->send($request);
 
             return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return JsonResponse::serviceUnavailable($exception->getMessage());
         }
     }

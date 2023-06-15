@@ -18,7 +18,14 @@
                                 </div>
                             </a>
                         </div>
-                        @relativeInclude('partials.login')
+
+                        <div class="content tab-content active">
+                            <div class="card-wizard">
+                                @relativeInclude('partials._login-form')
+                                @relativeInclude('partials._verification-form')
+                            </div>
+                        </div>
+
                         @relativeInclude('partials._register-form')
                     </div>
 
@@ -26,8 +33,6 @@
             </div>
         </div>
     </div>
-@endsection
-@section('modals')
 @endsection
 @section('footer')
     <style>
@@ -54,10 +59,13 @@
 
         $(document).ready(function () {
             $('.card-verification input[name=input]').val($('.card-login input[name=input]').val())
-        })
+        });
         $(document).on('keyup', '.card-login input[name=input]', function () {
             $('.card-verification input[name=input]').val($(this).val())
-        })
+        });
+        $(document).on('change', '.card-login input[name=input]', function () {
+            $('.card-verification input[name=input]').val($(this).val())
+        });
 
         function addInputValue(data)
         {

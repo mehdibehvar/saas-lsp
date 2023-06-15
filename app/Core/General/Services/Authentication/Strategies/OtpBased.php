@@ -9,9 +9,7 @@ use App\Core\General\Services\Authentication\Utilities\Response;
 use App\Core\General\Services\Authentication\Validators\OtpBased\LoginValidator;
 use App\Core\General\Services\Authentication\Validators\OtpBased\RegisterValidator;
 use App\Core\General\Services\Authentication\Validators\OtpBased\SendOtpValidator;
-use App\Core\General\Services\Authentication\Validators\OtpBased\VerifyOtpValidator;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 
 class OtpBased extends AuthBasic implements WithOtp

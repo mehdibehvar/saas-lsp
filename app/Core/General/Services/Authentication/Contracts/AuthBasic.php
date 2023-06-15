@@ -63,17 +63,20 @@ abstract class AuthBasic
             }
 
             $user = $authenticator->user();
-            if (!$request->is('api/*')) {
-                Auth::loginUsingId($user->id);
-
-                $token = $user->createToken(config('sanctum.token_name'));
-
-                setcookie($this->authTokenCookieName, $token->plainTextToken, $this->authTokenCookieExpirationTime, '/');
-            } else {
+            if ($request->has('password-reset')) {
+                $user->allowToPasswordReset();
+                $user->save();
+            }
+            if ($request->is('api/*')) {
                 $token = $user->createToken(config('sanctum.token_name'));
 
                 return Response::send('', StatusCode::HTTP_OK, ['token' => $token->plainTextToken]);
             }
+
+            Auth::loginUsingId($user->id);
+            $token = $user->createToken(config('sanctum.token_name'));
+            setcookie($this->authTokenCookieName, $token->plainTextToken, $this->authTokenCookieExpirationTime, '/');
+
         } catch (UserApplicationException $exception) {
             return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }

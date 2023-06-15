@@ -352,6 +352,27 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return Carbon::parse($this->getMetaAsArray()['otp_expires_at'])->lt(Carbon::now());
     }
 
+    public function canResetPassword()
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+
+        return isset($meta['allow_to_password_reset']) && Carbon::parse($meta['allow_to_password_reset']) >= now();
+    }
+
+    public function allowToPasswordReset()
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+        $meta['allow_to_password_reset'] = now()->addHour()->format('Y-m-d h:i:s');
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
+    public function disallowToPasswordReset()
+    {
+        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
+        unset($meta['allow_to_password_reset']);
+        $this->attributes['meta'] = json_encode($meta);
+    }
+
     public function addResumeBanner(Attachment $attachment): self
     {
         $meta = $this->getMetaAsArray();
