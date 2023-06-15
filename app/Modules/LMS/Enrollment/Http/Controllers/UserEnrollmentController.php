@@ -4,7 +4,6 @@ namespace App\Modules\LMS\Enrollment\Http\Controllers;
 
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Facades\UserService;
-use App\Core\User\Http\Resources\Api\V1\UserEnrollmentsResource;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -77,12 +76,22 @@ class UserEnrollmentController
 
     private function getLastVisitedItem($enrollmentId, $userId)
     {
-        $lastVisitedItem = EnrollmentLog::where('enrollment_id', $enrollmentId)->where('user_id', $userId)->orderByDesc('id')->first();
+        $lastVisitedItem = EnrollmentLog::query()
+            ->where('enrollment_id', $enrollmentId)
+            ->where('user_id', $userId)
+            ->orderByDesc('id')
+            ->first();
 
         if (!$lastVisitedItem) {
             $enrollment = Enrollment::find($enrollmentId);
 
-            $lastVisitedItem = $enrollment->product->items()->orderBy('order')->whereNotNull('published_at')->first();
+            $lastVisitedItem = $enrollment
+                ->product
+                ->items()
+                ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                ->orderBy('order')
+                ->whereNotNull('published_at')
+                ->first();
         }
 
         return $lastVisitedItem;
@@ -90,8 +99,8 @@ class UserEnrollmentController
 
     private function getLastVisitedChapter($enrollmentId, $userId)
     {
-
-        $enrollmentLogs = EnrollmentLog::where('enrollment_id', $enrollmentId)
+        $enrollmentLogs = EnrollmentLog::query()
+            ->where('enrollment_id', $enrollmentId)
             ->where('user_id', $userId)
             ->orderByDesc('id')
             ->get();
@@ -102,7 +111,6 @@ class UserEnrollmentController
                 return $item;
             }
         }
-
 
         $enrollment = Enrollment::find($enrollmentId);
 
