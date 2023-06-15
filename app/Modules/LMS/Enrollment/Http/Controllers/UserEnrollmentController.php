@@ -49,9 +49,9 @@ class UserEnrollmentController
                 return $this->addProgressPercentToChapter($chapter, $enrollment);
             });
 
-        if (!$item) {
-            abort(404);
-        }
+//        if (!$item) {
+//            abort(404);
+//        }
 
         return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'chapter', 'chapterItems', 'item', 'enrollment'));
     }
