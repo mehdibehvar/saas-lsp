@@ -14,7 +14,6 @@
             <div class="content tab-content active">
                 <div class="row row-lg row-fix-m">
                     @foreach($enrollments as $enrollment)
-                        {{ dd() }}
                         @relativeInclude('partials._enrollment-item')
                     @endforeach
                 </div>

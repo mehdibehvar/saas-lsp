@@ -1,5 +1,5 @@
 <div class="col-xxl-4 col-sm-6">
-    <a href="{{ route('me.enrollment.screen', $enrollment->product->id) }}" class="card-course" style="--theme: {{ $enrollment->product->color != '' ? $enrollment->product->color : 'var(--primary)' }}">
+    <a href="{{ route('me.enrollment.screen', [$enrollment->product->id,$enrollment->last_visited_chapter->id,$enrollment->last_visited_item->id]) }}" class="card-course" style="--theme: {{ $enrollment->product->color != '' ? $enrollment->product->color : 'var(--primary)' }}">
                             <span class="text">
                                 <span class="title lg">{{ $enrollment->product->title }}</span>
                             <small class="subtitle">{{ 'مدرس: ' . $enrollment->product->mainTeacher()?->real_name }}</small>
