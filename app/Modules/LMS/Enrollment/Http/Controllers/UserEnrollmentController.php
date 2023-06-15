@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Enrollment\Http\Controllers;
 
+use App\Core\General\Utilities\Ip;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
@@ -53,6 +54,8 @@ class UserEnrollmentController
             abort(404);
         }
 
+        EnrollmentLog::visited($item, $enrollment, UserService::user(), new Ip($request->ip()));
+
         return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'chapter', 'chapterItems', 'item', 'enrollment'));
     }
 
@@ -71,6 +74,15 @@ class UserEnrollmentController
             });
 
         return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'enrollment'));
+    }
+
+    public function completeItem(Request $request, Product $product, ProductItem $productItem)
+    {
+        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+
+        EnrollmentLog::completed($productItem, $enrollment, UserService::user(), new Ip($request->ip()));
+
+        return redirect()->back();
     }
 
     private function addProgressPercentToChapter($chapter, $enrollment)
@@ -139,5 +151,4 @@ class UserEnrollmentController
             ->whereNotNull('published_at')
             ->first();
     }
-
 }
