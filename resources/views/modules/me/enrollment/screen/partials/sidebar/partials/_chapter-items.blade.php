@@ -20,7 +20,7 @@
                     $itemIcon = 'si-elements-2';
                 }
                 ?>
-            <i class="icon md responsive {{ $itemIcon }} {{ request()->url() == route('me.enrollment.screen',[$product->id,$chapter->id,$chapterItem->id]) ? 'text-primary-70' : (rand(0,1) == 0 ? 'text-success-70' : 'text-secondary-15') }}"></i>
+            <i class="icon md responsive {{ $itemIcon }} {{ request()->url() == route('me.enrollment.screen',[$product->id,$chapter->id,$chapterItem->id]) ? 'text-primary-70' : (!is_null($chapterItem->log) ? 'text-success-70' : 'text-secondary-15') }}"></i>
             <span class="truncate">{{ $chapterItem->title }}</span>
             @foreach($chapterItem->attachments as $attachment)
                 @if($attachment->type == \App\Core\Attachment\Enums\AttachmentType::MAIN_VIDEO)

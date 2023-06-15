@@ -1,9 +1,13 @@
 <div class="row align-items-center padding">
     <div class="col-lg-3">
-        <a href="#" class="btn-outline-primary">
-            تکمیل جلسه
-            <i class="si-check-r"></i>
-        </a>
+        <form method="post" action="{{ route('me.enrollment.complete-item', [$product->id, $item->id]) }}" class="ajax-form" data-jsc="ajax-form" data-after-success="refresh">
+            @csrf
+            @method('put')
+            <button type="submit" class="btn-outline-primary">
+                تکمیل جلسه
+                <i class="si-check-r"></i>
+            </button>
+        </form>
     </div>
     <div class="col-lg-9 d-flex justify-content-end">
         @if(!is_null($item->prev()))
