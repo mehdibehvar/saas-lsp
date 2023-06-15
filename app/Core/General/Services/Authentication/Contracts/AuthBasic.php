@@ -25,8 +25,6 @@ abstract class AuthBasic
 
     abstract public function login(Request $request): Response;
 
-    abstract public function register(Request $request): Response;
-
     public function logout(): Response
     {
         Auth::user()->tokens()->delete();
@@ -64,8 +62,7 @@ abstract class AuthBasic
 
             $user = $authenticator->user();
             if ($request->has('password-reset')) {
-                $user->allowToPasswordReset();
-                $user->save();
+                $user->allowToPasswordReset()->save();
             }
             if ($request->is('api/*')) {
                 $token = $user->createToken(config('sanctum.token_name'));

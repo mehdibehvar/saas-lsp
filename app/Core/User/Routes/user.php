@@ -18,11 +18,15 @@ Route::prefix('core/user')->name('core.user.')->group(function () {
     Route::put('update-info', [UserController::class, 'updateInfo'])->name('update-info');
 });
 
-Route::view('login', 'pages.auth.login')->name('auth.login.form')->middleware('guest');
-Route::get('verify', [AuthenticationController::class, 'verifyForm'])->name('auth.verify-form')->middleware('guest');
+Route::view('login', 'pages.auth.login')
+    ->name('auth.login.form')->middleware('guest');
+
+Route::view('verify', 'pages.auth.verify')
+    ->name('auth.verify-form')->middleware('auth');
+
 Route::view('password-reset', 'pages.auth.reset')
-    ->withoutMiddleware(DashAuthMiddleware::class)
     ->middleware('guest')->name('auth.reset.password');
+
 Route::get('password-reset-form', [AuthenticationController::class, 'passwordResetForm'])
     ->middleware('auth')->name('auth.reset.form');
 

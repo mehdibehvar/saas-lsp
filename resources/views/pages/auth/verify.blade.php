@@ -9,7 +9,7 @@
                         <div class="card-info flex-row justify-content-center">
                             <a class="item left active">
                                 <div class="text d-flex">
-                                    <span class="title">کد احراز هویت</span>
+                                    <span class="title"></span>
                                 </div>
                             </a>
                         </div>

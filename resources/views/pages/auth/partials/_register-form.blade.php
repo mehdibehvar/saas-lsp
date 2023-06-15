@@ -1,26 +1,35 @@
-<form class="content tab-content ajax-form" action="{{ route('auth.register') }}"
+<form class="content tab-content " action="{{ route('auth.register') }}" autocomplete="off"
       method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
-    <input type="hidden" name="auth_method" value="PasswordBased">
     <input type="hidden" name="backurl" value="{{ route('auth.verify-form') }}">
+
     <i class="icon si-tablet-r"></i>
+    <h3 class="title">ثبت نام</h3>
+
     <div class="inputs">
         <div class="input lg">
-            <input type="text" name="input" class="ltr">
-            <label>شماره موبایل یا ایمیل</label>
+            <input type="email" name="email" class="ltr" autocomplete="new">
+            <label>ایمیل</label>
         </div>
     </div>
 
     <div class="inputs">
         <div class="input lg">
-            <input type="password" name="password" class="ltr">
+            <input type="text" name="mobile" class="ltr" autocomplete="new">
+            <label>شماره موبایل</label>
+        </div>
+    </div>
+
+    <div class="inputs">
+        <div class="input lg">
+            <input type="password" name="password" class="ltr" autocomplete="new-password">
             <label>رمز عبور</label>
         </div>
     </div>
 
     <div class="inputs">
         <div class="input lg">
-            <input type="password" name="password_confirmation" class="ltr">
+            <input type="password" name="password_confirmation" class="ltr" autocomplete="new-password">
             <label>تکرار رمز عبور</label>
         </div>
     </div>

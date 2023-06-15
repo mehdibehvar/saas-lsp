@@ -7,7 +7,6 @@ use App\Core\General\Services\Authentication\Contracts\WithOtp;
 use App\Core\General\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Core\General\Services\Authentication\Utilities\Response;
 use App\Core\General\Services\Authentication\Validators\OtpBased\LoginValidator;
-use App\Core\General\Services\Authentication\Validators\OtpBased\RegisterValidator;
 use App\Core\General\Services\Authentication\Validators\OtpBased\SendOtpValidator;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
@@ -25,10 +24,6 @@ class OtpBased extends AuthBasic implements WithOtp
             $authenticator = Authenticator::data($loginValidator->all());
             $user = $authenticator->user();
 
-            if (!$user) {
-                return $this->register($request);
-            }
-
             if (!$user->otpExpired()) {
                 throw UserApplicationException::otpHasSent();
             }
@@ -43,29 +38,6 @@ class OtpBased extends AuthBasic implements WithOtp
         }
 
         return Response::send('کد احراز هویت ارسال شد', StatusCode::HTTP_OK, []);
-    }
-
-    public function register(Request $request): Response
-    {
-        $registerValidator = RegisterValidator::fromRequest($request->all());
-        if($registerValidator->hasErrors() or $registerValidator->hasCustomError()){
-            return Response::send($registerValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
-        }
-
-        try {
-            $authenticator = Authenticator::data($registerValidator->all());
-            $user = $authenticator->user();
-            if ($user and $user->otpExpired()) {
-                $authenticator->sendOtpNotification($authenticator->setOtpForUser());
-                return Response::send('کد احراز هویت ارسال شد', StatusCode::HTTP_OK);
-            }
-
-            $authenticator->register()->sendOtpNotification($authenticator->setOtpForUser());
-        } catch (UserApplicationException $exception) {
-            return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
-        }
-
-        return Response::send('کد احراز هویت ارسال شد', StatusCode::HTTP_OK);
     }
 
     public function send(Request $request): Response

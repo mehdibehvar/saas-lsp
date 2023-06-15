@@ -42,13 +42,8 @@ class Authenticator
         }
 
         $userRegistrationData = [];
-        if (is_valid_mobile($this->validatedData['input'])) {
-            $userRegistrationData['mobile'] = $this->validatedData['input'];
-        }
-
-        if (is_valid_email($this->validatedData['input'])) {
-            $userRegistrationData['email'] = $this->validatedData['input'];
-        }
+        $userRegistrationData['mobile'] = $this->validatedData['mobile'];
+        $userRegistrationData['email'] = $this->validatedData['email'];
 
         if (!is_null($this->validatedData['display_name'] ?? null)) {
             $userRegistrationData['display_name'] = $this->validatedData['display_name'];
@@ -64,7 +59,7 @@ class Authenticator
 
         $userRegistrationData['code'] = User::generateCode();
 
-        $this->user = User::create($userRegistrationData);
+        $this->user = User::query()->create($userRegistrationData);
 
         return $this;
     }
@@ -129,7 +124,8 @@ class Authenticator
 
     public function user(): ?User
     {
-        return User::where('mobile', $this->validatedData['input'] ?? '')
+        return User::query()
+            ->where('mobile', $this->validatedData['input'] ?? '')
             ->orWhere('email', $this->validatedData['input'] ?? '')
             ->first();
     }

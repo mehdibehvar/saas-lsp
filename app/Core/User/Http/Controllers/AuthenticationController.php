@@ -2,7 +2,7 @@
 
 namespace App\Core\User\Http\Controllers;
 
-use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\Authentication\Strategies\Authenticator;
 use App\Core\General\Services\Authentication\AuthenticationService;
 use App\Core\General\Services\Authentication\Enums\AuthType;
 use App\Core\General\Services\Authentication\Exceptions\Business\UserApplicationException;
@@ -11,6 +11,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Validators\AuthenticationMethodValidator;
+use App\Core\User\Validators\RegisterValidator;
 use App\Core\User\Validators\ResetPasswordValidator;
 use Exception;
 use Illuminate\Http\Request;
@@ -26,58 +27,25 @@ class AuthenticationController extends Controller
     {
     }
 
-    /**
-     *
-     * @OA\Post(
-     *     path="/api/v1/auth/register",
-     *     tags={"Authentication"},
-     *     summary="Register a new user",
-     *     description="Register a new user with the given authentication method.",
-     *     @OA\RequestBody(
-     *         @OA\MediaType(
-     *             mediaType="application/json",
-     *             @OA\Schema(
-     *                 required={"auth_method"},
-     *                 @OA\Property(property="auth_method", type="string", example="OtpBased"),
-     *                 @OA\Property(property="input", type="string", example="09121231234|test@gmail.com"),
-     *                 @OA\Property(property="password", type="string", example="It's neccessey when the auth_method is PasswordBased"),
-     *             )
-     *         )
-     *     ),
-     *     @OA\Response(
-     *         response=200,
-     *         description="User registered successfully.",
-     *         @OA\JsonContent(
-     *             @OA\Property(property="message", type="string", example="User registered successfully."),
-     *             @OA\Property(property="data", type="object")
-     *         )
-     *     ),
-     *     @OA\Response(
-     *         response=400,
-     *         description="Bad Request: Invalid authentication method.",
-     *         @OA\JsonContent(
-     *             @OA\Property(property="error", type="string", example="Invalid authentication method.")
-     *         )
-     *     )
-     * )
-     *
-     */
     public function register(Request $request)
     {
-        try {
-            $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
-            if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
-                return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
-            }
-
-            $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
-
-            $response = $this->authenticationService->register($request);
-
-            return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
-        } catch (Exception $exception) {
-            return JsonResponse::serviceUnavailable($exception->getMessage());
+        $validator = RegisterValidator::fromRequest($request->all());
+        if ($validator->hasErrors() or $validator->hasCustomError()) {
+            return JsonResponse::error($validator->errorsForApi()[0]);
         }
+
+        try {
+            $authenticator = Authenticator::data($validator->all());
+            $authenticator->register();
+            $user = $authenticator->user();
+            Auth::loginUsingId($user->id);
+            $token = $user->createToken(config('sanctum.token_name'));
+            setcookie($this->authTokenCookieName, $token->plainTextToken, $this->authTokenCookieExpirationTime, '/');
+        } catch (UserApplicationException $exception) {
+            return JsonResponse::error($exception->getMessage());
+        }
+
+        return JsonResponse::success('شما با موفقیت ثبت نام شدید.');
     }
 
     /**
@@ -160,8 +128,7 @@ class AuthenticationController extends Controller
 
         try {
             $user->password = Hash::make($validator->get('password'));
-            $user->disallowToPasswordReset();
-            $user->save();
+            $user->disallowToPasswordReset()->save();
         } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
@@ -209,18 +176,6 @@ class AuthenticationController extends Controller
         } catch (Exception $exception) {
             return JsonResponse::serviceUnavailable($exception->getMessage());
         }
-    }
-
-    public function verifyForm(Request $request)
-    {
-        $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
-        if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
-            return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
-        }
-
-        $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
-
-        return WebResponse::view('pages.auth.verify');
     }
 
     /**

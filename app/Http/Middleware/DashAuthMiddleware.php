@@ -57,6 +57,7 @@ class DashAuthMiddleware
             route('auth.verify-form'),
             route('auth.verify-otp'),
             route('auth.send-otp'),
+            route('auth.reset.password'),
             route('auth.redirect'),
             route('auth.github-redirect'),
             route('auth.google-redirect'),
