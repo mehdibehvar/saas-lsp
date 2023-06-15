@@ -3,7 +3,7 @@
         @relativeInclude('partials._header')
         @relativeInclude('partials._form-add')
     </div>
-    @for($i=0;$i<=30;$i++)
+    @foreach($topics as $topic)
         @relativeInclude('partials._topic-item')
-    @endfor
+    @endforeach
 </div>
