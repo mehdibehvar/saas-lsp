@@ -42,23 +42,27 @@
 <div class="emoji-rate-chart padding mb-5">
     <div class="full">
         <span class="t-title md">امتیازهای کاربران</span>
-        <small class="t-subtitle">تاکنون {{ PERSIAN_NUMBER(rand(1,10000)) }} کاربر امتیاز ثبت
+        <small class="t-subtitle">تاکنون {{ !is_null($reviews) ? to_persian(sizeof($reviews)) : '' }} کاربر امتیاز ثبت
             کرده‌اند</small>
     </div>
     <div>
         <i class="icon si-emotion-happy-r"></i>
-        <span class="count">{{ PERSIAN_NUMBER(rand(1,100)) }}</span>
+        <span class="count">{{ isset($reviewsCount[1]) ? to_persian($reviewsCount[1]->count()) : '' }}</span>
     </div>
     <div>
         <i class="icon si-emotion-smile-r"></i>
-        <span class="count">{{ PERSIAN_NUMBER(rand(1,100)) }}</span>
+        <span class="count">{{ isset($reviewsCount[2]) ? to_persian($reviewsCount[2]->count()) : '' }}</span>
     </div>
     <div>
         <i class="icon si-emotion-sad-r"></i>
-        <span class="count">{{ PERSIAN_NUMBER(rand(1,100)) }}</span>
+        <span class="count">{{ isset($reviewsCount[3]) ? to_persian($reviewsCount[3]->count()) : '' }}</span>
     </div>
     <div>
         <i class="icon si-emotion-neutral-r"></i>
-        <span class="count">{{ PERSIAN_NUMBER(rand(1,100)) }}</span>
+        <span class="count">{{ isset($reviewsCount[4]) ? to_persian($reviewsCount[4]->count()) : '' }}</span>
+    </div>
+    <div>
+        <i class="icon si-emotion-neutral-r"></i>
+        <span class="count">{{ isset($reviewsCount[5]) ? to_persian($reviewsCount[5]->count()) : '' }}</span>
     </div>
 </div>
