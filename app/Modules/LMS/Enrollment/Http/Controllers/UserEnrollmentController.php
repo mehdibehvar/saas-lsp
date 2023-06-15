@@ -12,6 +12,7 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\Support\Http\Filters\TopicsFilter;
 use Illuminate\Http\Request;
 
 class UserEnrollmentController
@@ -55,9 +56,13 @@ class UserEnrollmentController
             abort(404);
         }
 
+        $topics = (new TopicsFilter())
+            ->entityItem($item->id, 'lms_product_items')
+            ->get();
+
         EnrollmentLog::visited($item, $enrollment, UserService::user(), new Ip($request->ip()));
 
-        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'chapter', 'chapterItems', 'item', 'enrollment'));
+        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics'));
     }
 
     public function home(Request $request, Product $product)
