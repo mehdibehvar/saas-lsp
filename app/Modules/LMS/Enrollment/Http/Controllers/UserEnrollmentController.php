@@ -49,11 +49,28 @@ class UserEnrollmentController
                 return $this->addProgressPercentToChapter($chapter, $enrollment);
             });
 
-//        if (!$item) {
-//            abort(404);
-//        }
+        if (!$item) {
+            abort(404);
+        }
 
         return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'chapter', 'chapterItems', 'item', 'enrollment'));
+    }
+
+    public function home(Request $request, Product $product)
+    {
+        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        $chapters = $product
+            ->items()
+            ->with(['items'])
+            ->whereNotNull('published_at')
+            ->where('type', ProductItemType::Chapter)
+            ->orderBy('order')
+            ->get()
+            ->each(function ($chapter) use ($enrollment) {
+                return $this->addProgressPercentToChapter($chapter, $enrollment);
+            });
+
+        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'enrollment'));
     }
 
     private function addProgressPercentToChapter($chapter, $enrollment)
