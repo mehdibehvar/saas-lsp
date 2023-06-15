@@ -3,13 +3,12 @@
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 
-$pageMeta = Http::withToken(\Illuminate\Support\Facades\Cookie::get('token'))
-    ->get(url('api/v1/marketing/page-meta/getMetadata'), [
-        'route_name' => Route::current()->getName(),
-        'entity_type' => null,
-        'entity_id' => null,
-    ]);
-$pageMeta = json_decode($pageMeta->body(), true);
+$pageMeta = Http::get(url('api/v1/marketing/page-meta/getMetadata'), [
+    'route_name' => Route::current()->getName(),
+    'entity_type' => null,
+    'entity_id' => null,
+]);
+$pageMeta = json_decode($pageMeta->body(), true)['data'];
 $inEditMode = request('mode') == 'edit';
 ?>
     <!doctype html>
@@ -21,9 +20,9 @@ $inEditMode = request('mode') == 'edit';
     <title>@yield('title') - {{ setting('brand_name_'.config('app.locale')) }}</title>
     <meta name="description" content="{{ setting('site_description') }}">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    <link rel="dns-prefetch" id="storage_url" href="{{ base_storage_url() }}" />
-    <link rel="preconnect" href="{{ base_storage_url() }}" />
-    <link rel="stylesheet" href="{{ asset('css/page-editor.css') }}" />
+    <link rel="dns-prefetch" id="storage_url" href="{{ base_storage_url() }}"/>
+    <link rel="preconnect" href="{{ base_storage_url() }}"/>
+    <link rel="stylesheet" href="{{ asset('css/page-editor.css') }}"/>
 
 </head>
 <body>
