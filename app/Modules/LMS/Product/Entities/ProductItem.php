@@ -120,6 +120,17 @@ class ProductItem extends Model
             [ProductItemType::Chapter, ProductItemType::Heading] :
             [ProductItemType::Heading];
 
+        if ($this->type == ProductItemType::Chapter) {
+            return self::query()
+                ->where('product_id', $this->product_id)
+                ->whereNotIn('type', $ignoreTypes)
+                ->whereIn('type', [ProductItemType::Chapter])
+                ->whereNotNull('published_at')
+                ->where('order', '>', $this->order)
+                ->orderBy('order')
+                ->first();
+        }
+
         return self::query()
             ->where('product_id', $this->product_id)
             ->whereNotIn('type', $ignoreTypes)
@@ -134,6 +145,17 @@ class ProductItem extends Model
         $ignoreTypes = ($this->type != ProductItemType::Chapter) ?
             [ProductItemType::Chapter, ProductItemType::Heading] :
             [ProductItemType::Heading];
+
+        if ($this->type == ProductItemType::Chapter) {
+            return self::query()
+                ->where('product_id', $this->product_id)
+                ->whereNotIn('type', $ignoreTypes)
+                ->whereIn('type', [ProductItemType::Chapter])
+                ->whereNotNull('published_at')
+                ->where('order', '<', $this->order)
+                ->orderByDesc('order')
+                ->first();
+        }
 
         return self::query()
             ->where('product_id', $this->product_id)
