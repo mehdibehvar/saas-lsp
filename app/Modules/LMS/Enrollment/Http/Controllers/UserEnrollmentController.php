@@ -61,7 +61,7 @@ class UserEnrollmentController
             ->entityItem($item->id, ProductItem::class)
             ->get();
 
-        $reviews = Review::itemReviews($item->id, null, ['user'])->groupBy('rate');
+        $reviews = Review::itemReviews($item->id, null, ['user']);
 
         EnrollmentLog::visited($item, $enrollment, UserService::user(), new Ip($request->ip()));
 
