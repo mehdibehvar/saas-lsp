@@ -89,7 +89,7 @@ class UserEnrollmentController
 
         EnrollmentLog::completed($productItem, $enrollment, UserService::user(), new Ip($request->ip()));
 
-        $chapter = ProductItem::where('parent_id', $productItem->parent_id)->first();
+        $chapter = ProductItem::where('id', $productItem->parent_id)->first();
         $nextItem = $productItem->next();
         if ($nextItem->parent_id != $chapter->id) {
             $chapter = $chapter->next();
