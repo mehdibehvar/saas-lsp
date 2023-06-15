@@ -62,10 +62,11 @@ class UserEnrollmentController
             ->get();
 
         $reviews = Review::itemReviews($item->id, null, ['user']);
+        $reviewsCount = $reviews->groupBy('rate');
 
         EnrollmentLog::visited($item, $enrollment, UserService::user(), new Ip($request->ip()));
 
-        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews'));
+        return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'chapter', 'chapterItems', 'item', 'enrollment', 'topics', 'reviews', 'reviewsCount'));
     }
 
     public function home(Request $request, Product $product)
