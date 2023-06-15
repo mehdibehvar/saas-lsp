@@ -95,7 +95,7 @@ class UserEnrollmentController
             $chapter = $chapter->next();
         }
 
-        return JsonResponse::success('انجام شد', ['backurl' => route('me.enrollment.screen', [$product->id, $chapter->id, $nextItem->id])]);
+        return JsonResponse::success('انجام شد', ['backUrl' => route('me.enrollment.screen', [$product->id, $chapter->id, $nextItem->id])]);
     }
 
     private function addProgressPercentToChapter($chapter, $enrollment)
