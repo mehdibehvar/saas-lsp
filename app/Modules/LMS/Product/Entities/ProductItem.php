@@ -166,6 +166,19 @@ class ProductItem extends Model
             ->first();
     }
 
+    public function firstItemOfChapter(): ?self
+    {
+        if ($this->type == ProductItemType::Chapter) {
+            self::query()
+                ->where('parent_id', $this->id)
+                ->orderBy('order')
+                ->whereNotNull('published_at')
+                ->first();
+        }
+
+        return null;
+    }
+
     public function noneVideoAttachments()
     {
         return $this->attachments()->where('type', '<>', AttachmentType::MAIN_VIDEO)->get();
