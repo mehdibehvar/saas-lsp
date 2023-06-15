@@ -169,7 +169,7 @@ class ProductItem extends Model
     public function firstItemOfChapter(): ?self
     {
         if ($this->type == ProductItemType::Chapter) {
-            self::query()
+            return self::query()
                 ->where('parent_id', $this->id)
                 ->orderBy('order')
                 ->whereNotNull('published_at')
