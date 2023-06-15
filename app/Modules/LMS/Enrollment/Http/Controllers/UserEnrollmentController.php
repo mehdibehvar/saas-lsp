@@ -77,13 +77,14 @@ class UserEnrollmentController
         return WebResponse::view('modules.me.enrollment.screen.index', compact('product', 'chapters', 'enrollment'));
     }
 
-    public function completeItem(Request $request, Product $product, ProductItem $productItem)
+    public function completeItem(Request $request, Product $product, $itemId)
     {
+        $productItem = ProductItem::find($itemId);
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
 
         EnrollmentLog::completed($productItem, $enrollment, UserService::user(), new Ip($request->ip()));
 
-        return JsonResponse::success('');
+        return JsonResponse::success('انجام شد');
     }
 
     private function addProgressPercentToChapter($chapter, $enrollment)

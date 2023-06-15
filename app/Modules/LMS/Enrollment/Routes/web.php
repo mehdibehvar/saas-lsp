@@ -8,7 +8,7 @@ Route::prefix('me/enrollment')->name('me.enrollment.')->group(function () {
     Route::get('list', [UserEnrollmentController::class, 'list'])->name('list');
     Route::get('{product:slug}', [UserEnrollmentController::class, 'home'])->name('home');
     Route::get('{product:id}/chapter/{chapterId}/item/{itemId}/screen', [UserEnrollmentController::class, 'screen'])->name('screen');
-    Route::put('{product:id}/complete/{productItem:id}', [UserEnrollmentController::class , 'completeItem'])->name('complete-item');
+    Route::put('{product:id}/complete/{itemId}', [UserEnrollmentController::class , 'completeItem'])->name('complete-item');
 });
 
 Route::prefix('lms/assessment')->name('lms.enrollment.')->group(function () {
