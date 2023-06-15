@@ -4,7 +4,7 @@
             <i class="icon si-chart-bar"></i>
             <span class="truncate">{{ $chapterItem->title }}</span>
             <span class="info">
-                                    <span>{{ PERSIAN_NUMBER(rand(1,100)).'٪' }}</span>
+                                    <span>{{ $chapterItem->progress_percent.'٪' }}</span>
                                 </span>
         </a>
     @endforeach
