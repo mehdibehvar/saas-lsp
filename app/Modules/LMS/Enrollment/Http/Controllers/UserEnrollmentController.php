@@ -89,13 +89,13 @@ class UserEnrollmentController
 
         EnrollmentLog::completed($productItem, $enrollment, UserService::user(), new Ip($request->ip()));
 
-        $chapter = ProductItem::where('parent_id', $productItem->id)->first();
+        $chapter = ProductItem::where('parent_id', $productItem->parent_id)->first();
         $nextItem = $productItem->next();
         if ($nextItem->parent_id != $chapter->id) {
             $chapter = $chapter->next();
         }
 
-        return JsonResponse::success('انجام شد', ['backurl' => route('me.enrollment.screen', [$product->id, $chapter->id, $nextItem->id])]);
+        return JsonResponse::success('انجام شد', ['backUrl' => route('me.enrollment.screen', [$product->id, $chapter->id, $nextItem->id])]);
     }
 
     private function addProgressPercentToChapter($chapter, $enrollment)
