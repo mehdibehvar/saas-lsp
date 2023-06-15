@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Enrollment\Http\Controllers;
 
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Ip;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Facades\UserService;
@@ -82,7 +83,7 @@ class UserEnrollmentController
 
         EnrollmentLog::completed($productItem, $enrollment, UserService::user(), new Ip($request->ip()));
 
-        return redirect()->back();
+        return JsonResponse::success('');
     }
 
     private function addProgressPercentToChapter($chapter, $enrollment)
