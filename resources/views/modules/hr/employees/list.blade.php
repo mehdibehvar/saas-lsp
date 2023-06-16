@@ -18,7 +18,7 @@
                 @endforeach
                 <div class="row row-fix-m">
                     <div class="col-12 pt-4">
-                        @include('Component::pagination', ['paginator' => $employees])
+                        {{ $employees->appends(request()->all())->links('Component::pagination') }}
                     </div>
                 </div>
             </div>
