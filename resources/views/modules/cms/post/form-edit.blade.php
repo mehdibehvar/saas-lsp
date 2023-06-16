@@ -119,9 +119,10 @@
                 </div>
             </section>
             <section class="simple p-0">
-                <form action="{{ route('cms.post.featured', $post->id) }}" class="w-100" data-jsc="ajax-form-onChange"
+                <form action="{{ route('cms.post.featured', $post->id) }}" class="w-100"
+                      data-jsc="ajax-form-onChange"
                       method="post">
-                    <label class="title w-100 simple justify-content-between">
+                    <label class="title w-100 simple justify-content-between cursor-pointer">
                         مقاله ویژه
                         <input type="hidden" class="switch me-2" name="is_featured" value="false">
                         <input type="checkbox" class="switch me-2" name="is_featured" value="true"
