@@ -24,6 +24,14 @@
                 <input type="password" name="password" class="ltr">
                 <label>پسورد کاربر</label>
             </div>
+            <div class="input">
+                <label>افزودن پوزیشن به کاربر</label>
+                <select name="position" class="select2">
+                    @foreach($positions as $position)
+                        <option value="{{ $position->id }}">{{ $position->name_fa }}</option>
+                    @endforeach
+                </select>
+            </div>
             <label class="mt-3">
                 <input type="checkbox" name="got_acceptance_to_create_user">
                 با ایشان برای ساخت اکانت کاربری هماهنگ کردم
@@ -31,6 +39,10 @@
             <label>
                 <input type="checkbox" name="mobile_verified">
                 شماره موبایل تایید شده هست
+            </label>
+            <label>
+                <input type="checkbox" name="email_verified">
+                ایمیل تایید شده هست
             </label>
             <label class="mb-2">
                 <input type="checkbox" name="send_login_info">
