@@ -62,7 +62,7 @@ class UpdateProductDTO
         $updateProduct->installmentCount = $data['installment_count'] ?? null;
         $updateProduct->isOnSale = isset($data['is_on_sale']) ? 1 : 0;
         $updateProduct->isProtected = isset($data['is_protected']) ? 1 : 0;
-        $updateProduct->freeAccess = $data['free_access'] ?? null;
+        $updateProduct->freeAccess = $data['free_access'] ?? [];
         $updateProduct->streamService = $data['stream_service'] ?? null;
         $updateProduct->streamId = $data['stream_id'] ?? null;
         $updateProduct->isDownloadable = $data['is_downloadable'] ?? 0;
