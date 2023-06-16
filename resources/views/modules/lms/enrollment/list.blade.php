@@ -41,9 +41,9 @@
                 @foreach($enrollments as $enrollment)
                     @relativeInclude('partials._enrollment-item')
                 @endforeach
-            </div>
-            {{ $enrollments->appends(request()->all())->links('Component::pagination') }}
 
+                    {{ $enrollments->appends(request()->all())->links('Component::pagination') }}
+            </div>
         </section>
     </div>
 @endsection
