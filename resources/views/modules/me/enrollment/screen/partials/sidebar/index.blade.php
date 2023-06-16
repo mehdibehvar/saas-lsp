@@ -4,11 +4,13 @@
             <a class="item shadow-action padding-x min-w-100 w-100 py-3 py-md-4"
                onclick="toggleClass(this, '#chapters', 'd-none');$(this).toggleClass('active')">
                 <span class="text d-inline-flex">
-                                <span class="title">{{ $chapter->title }}</span>
+                                <span class="title">{{ isset($chapter) ? $chapter->title : 'سرفصل‌ها' }}</span>
                             </span>
             </a>
         </div>
         @relativeInclude('partials._chapters-list')
-        @relativeInclude('partials._chapter-items')
+        @isset($chapter)
+            @relativeInclude('partials._chapter-items')
+        @endisset
     </section>
 </section>
