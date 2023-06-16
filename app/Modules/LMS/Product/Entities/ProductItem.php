@@ -176,7 +176,12 @@ class ProductItem extends Model
                 ->first();
         }
 
-        return null;
+        return self::query()
+            ->where('product_id', $this->product_id)
+            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+            ->orderBy('order')
+            ->whereNotNull('published_at')
+            ->first();
     }
 
     public function noneVideoAttachments()

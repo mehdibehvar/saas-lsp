@@ -102,6 +102,20 @@ class UserEnrollmentController
         return JsonResponse::success('انجام شد', ['backUrl' => route('me.enrollment.screen', [$product->id, $chapter->id, $nextItem->id])]);
     }
 
+    public function stats(Request $request)
+    {
+        $user = UserService::user();
+
+        return WebResponse::view('');
+    }
+
+    public function invoice(Request $request)
+    {
+        $enrollments = Enrollment::with(['product'])->where('user_id', UserService::user()->id)->get();
+
+        return WebResponse::view('modules.me.income.list', compact('enrollments'));
+    }
+
     private function addProgressPercentToChapter($chapter, $enrollment)
     {
         $chapterItemsLog = collect();
