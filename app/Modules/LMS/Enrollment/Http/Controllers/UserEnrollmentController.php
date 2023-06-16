@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Enrollment\Http\Controllers;
 
+use App\Core\Comment\Entities\Comment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Ip;
 use App\Core\General\Utilities\PercentageCalculation;
@@ -13,7 +14,9 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\QC\Entities\Review;
+use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Http\Filters\TopicsFilter;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class UserEnrollmentController
@@ -106,14 +109,19 @@ class UserEnrollmentController
     {
         $user = UserService::user();
 
-        return WebResponse::view('');
+        $coursesCount = Enrollment::where('user_id', $user->id)->count();
+        $questionsCount = Topic::where('creator_id', $user->id)->count();
+        $commentsCount = Comment::where('author_id', $user->id)->count();
+        $daysWith7learn = Carbon::parse($user->created_at)->diffInDays(Carbon::now());
+
+        return WebResponse::view('', compact('coursesCount', 'questionsCount', 'commentsCount', 'daysWith7learn'));
     }
 
     public function invoice(Request $request)
     {
         $enrollments = Enrollment::with(['product'])->where('user_id', UserService::user()->id)->get();
 
-        return WebResponse::view('modules.me.income.list', compact('enrollments'));
+        return WebResponse::view('modules.me.invoice.list', compact('enrollments'));
     }
 
     private function addProgressPercentToChapter($chapter, $enrollment)
