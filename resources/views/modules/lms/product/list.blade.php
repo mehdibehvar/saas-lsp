@@ -23,14 +23,13 @@
                 @foreach($products as $product)
                     @relativeInclude('partials._product-item')
                 @endforeach
-
-                    {{ $products->appends(request()->all())->links('Component::pagination') }}
-            </div>
-
-            <div class="row row-fix-m">
-                <div class="col-12 pt-4">
+                <div class="row row-fix-m">
+                    <div class="col-12 pt-4">
+                        {{ $products->appends(request()->all())->links('Component::pagination') }}
+                    </div>
                 </div>
             </div>
+
         </section>
     </div>
 @endsection

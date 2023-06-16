@@ -17,7 +17,11 @@
                     @relativeInclude('partials._employees-item')
                 @endforeach
 
-                {{ $employees->appends(request()->all())->links('Component::pagination') }}
+                <div class="row row-fix-m">
+                    <div class="col-12 pt-4">
+                        {{ $employees->appends(request()->all())->links('Component::pagination') }}
+                    </div>
+                </div>
             </div>
         </section>
     </div>

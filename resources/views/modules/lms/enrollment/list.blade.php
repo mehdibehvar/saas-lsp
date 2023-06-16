@@ -42,7 +42,11 @@
                     @relativeInclude('partials._enrollment-item')
                 @endforeach
 
-                    {{ $enrollments->appends(request()->all())->links('Component::pagination') }}
+                <div class="row row-fix-m">
+                    <div class="col-12 pt-4">
+                        {{ $enrollments->appends(request()->all())->links('Component::pagination') }}
+                    </div>
+                </div>
             </div>
         </section>
     </div>
