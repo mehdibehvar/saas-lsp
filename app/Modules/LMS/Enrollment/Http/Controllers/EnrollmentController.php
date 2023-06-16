@@ -46,9 +46,8 @@ class EnrollmentController extends Controller
         $onSaleProducts = Product::getOnSaleProducts();
         $onSaleProductsAndChapter = Product::getOnSaleProductAndChapters();
         $enrollmentTypes = EnrollmentType::persianList();
-        $users = User::all();
 
-        return WebResponse::view('modules.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes', 'users', 'onSaleProductsAndChapter'));
+        return WebResponse::view('modules.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes', 'onSaleProductsAndChapter'));
     }
 
     public function updateActivation(Request $request, Enrollment $enrollment)
