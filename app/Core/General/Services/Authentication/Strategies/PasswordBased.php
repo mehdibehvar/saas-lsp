@@ -35,7 +35,7 @@ class PasswordBased extends AuthBasic implements WithOtp
             if (!$request->is('api/*')) {
                 Auth::loginUsingId($user->id);
 
-                setcookie($this->authTokenCookieName, $token->plainTextToken, $this->authTokenCookieExpirationTime, '/');
+                setcookie(static::AuthTokenCookieName, $token->plainTextToken, static::authTokenCookieExpirationTime(), '/');
             }
 
         } catch (UserApplicationException $exception) {

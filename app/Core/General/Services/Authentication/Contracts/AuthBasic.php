@@ -12,15 +12,19 @@ use Symfony\Component\HttpFoundation\Response as StatusCode;
 
 abstract class AuthBasic
 {
-    protected string $userInputCookieName = 'user-authentication-input';
-    protected int $userInputExpirationTimeForCookie;
-    protected string $authTokenCookieName = 'token';
-    protected int $authTokenCookieExpirationTime;
+    const UserInputCookieName = 'user-authentication-input';
+    const AuthTokenCookieName = 'token';
+    const UserInputExpirationTimeForCookie = 7200; // Two minute
+    const AuthTokenCookieExpirationTime = 604800; // One week
 
-    public function __construct()
+    public static function userInputExpirationTimeForCookie()
     {
-        $this->userInputExpirationTimeForCookie = time() + (3600 * 2);
-        $this->authTokenCookieExpirationTime = time() + ((((60 * 60) * 24) * 7) * 1); // one week
+        return time() + static::UserInputExpirationTimeForCookie;
+    }
+
+    public static function authTokenCookieExpirationTime()
+    {
+        return time() + static::AuthTokenCookieExpirationTime;
     }
 
     abstract public function login(Request $request): Response;
@@ -64,16 +68,12 @@ abstract class AuthBasic
             if ($request->has('password-reset')) {
                 $user->allowToPasswordReset()->save();
             }
+            $token = $user->createToken(config('sanctum.token_name'));
             if ($request->is('api/*')) {
-                $token = $user->createToken(config('sanctum.token_name'));
-
                 return Response::send('', StatusCode::HTTP_OK, ['token' => $token->plainTextToken]);
             }
-
             Auth::loginUsingId($user->id);
-            $token = $user->createToken(config('sanctum.token_name'));
-            setcookie($this->authTokenCookieName, $token->plainTextToken, $this->authTokenCookieExpirationTime, '/');
-
+            setcookie(static::AuthTokenCookieName, $token->plainTextToken, static::authTokenCookieExpirationTime(), '/');
         } catch (UserApplicationException $exception) {
             return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }

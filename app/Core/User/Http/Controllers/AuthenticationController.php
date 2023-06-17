@@ -2,6 +2,7 @@
 
 namespace App\Core\User\Http\Controllers;
 
+use App\Core\General\Services\Authentication\Contracts\AuthBasic;
 use App\Core\General\Services\Authentication\Strategies\Authenticator;
 use App\Core\General\Services\Authentication\AuthenticationService;
 use App\Core\General\Services\Authentication\Enums\AuthType;
@@ -40,12 +41,15 @@ class AuthenticationController extends Controller
             $user = $authenticator->user();
             Auth::loginUsingId($user->id);
             $token = $user->createToken(config('sanctum.token_name'));
-            setcookie($this->authTokenCookieName, $token->plainTextToken, $this->authTokenCookieExpirationTime, '/');
+            if ($request->is('api/*')) {
+                return JsonResponse::success('', ['token' => $token->plainTextToken]);
+            }
+            setcookie(AuthBasic::AuthTokenCookieName, $token->plainTextToken, AuthBasic::authTokenCookieExpirationTime(), '/');
         } catch (UserApplicationException $exception) {
             return JsonResponse::error($exception->getMessage());
         }
 
-        return JsonResponse::success('شما با موفقیت ثبت نام شدید.');
+        return JsonResponse::success('شما با موفقیت ثبت نام شدید.', ['backUrl' => url('')]);
     }
 
     /**

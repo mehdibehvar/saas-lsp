@@ -34,14 +34,20 @@ class DashAuthMiddleware
         $user = Auth::user();
         $isUserAnEmployee = Cache::get("user_{$user->id}_is_employee");
         if (is_null($isUserAnEmployee)) {
-            $isUserAnEmployee = Employee::where('user_id', $user->id)->count();
+            $isUserAnEmployee = Employee::query()->where('user_id', $user->id)->count();
             Cache::put("user_{$user->id}_is_employee", $isUserAnEmployee, now()->addMinutes(10));
         }
 
         if (!$isUserAnEmployee) {
             Auth::logout();
             Cache::delete("user_{$user->id}_is_employee");
-            return redirect(route('auth.login.form'));
+
+            $clientUrl = setting('client_url');
+            if (!$clientUrl) {
+                abort(403);
+            }
+
+            return redirect($clientUrl);
         }
 
         return $next($request);

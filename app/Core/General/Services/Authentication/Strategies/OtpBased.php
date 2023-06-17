@@ -31,7 +31,7 @@ class OtpBased extends AuthBasic implements WithOtp
             $authenticator->sendOtpNotification($authenticator->setOtpForUser());
 
             if (!$request->is('api/*')) {
-                setcookie($this->userInputCookieName, $loginValidator->get('input'), $this->userInputExpirationTimeForCookie, '/');
+                setcookie(static::UserInputCookieName, $loginValidator->get('input'), static::userInputExpirationTimeForCookie(), '/');
             }
         } catch (UserApplicationException $exception) {
             return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);

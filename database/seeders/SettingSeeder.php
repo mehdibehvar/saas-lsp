@@ -17,7 +17,7 @@ class SettingSeeder extends Seeder
     {
         // Core
         // Core - User
-        Setting::firstOrCreate(['key' => 'default_user_role'], [
+        Setting::query()->firstOrCreate(['key' => 'default_user_role'], [
             'module' => 'core',
             'sub_module' => 'user',
             'title' => 'نقش کاربری پیشفرض',
@@ -31,7 +31,7 @@ class SettingSeeder extends Seeder
             'hidden' => '1'
         ]);
 
-        Setting::firstOrCreate(['key' => 'user_login_fields'], [
+        Setting::query()->firstOrCreate(['key' => 'user_login_fields'], [
             'module' => 'core',
             'sub_module' => 'user',
             'title' => 'فیلدهای لاگین',
@@ -45,7 +45,7 @@ class SettingSeeder extends Seeder
             "hidden" => "1"
         ]);
 
-        Setting::firstOrCreate(['key' => 'social_auth_info'], [
+        Setting::query()->firstOrCreate(['key' => 'social_auth_info'], [
             "module" => "core",
             "sub_module" => "user",
             "title" => "اطلاعات لاگین با شبکه های اجتماعی",
@@ -59,7 +59,7 @@ class SettingSeeder extends Seeder
             "hidden" => "1",
         ]);
 
-        Setting::firstOrCreate(['key' => 'is_registration_active'], [
+        Setting::query()->firstOrCreate(['key' => 'is_registration_active'], [
             "module" => "core",
             "sub_module" => "user",
             "title" => "امکان عضویت کاربر",
@@ -73,7 +73,7 @@ class SettingSeeder extends Seeder
             "hidden" => "0"
         ]);
 
-        Setting::firstOrCreate(['key' => 'max_simultaneous_logins'], [
+        Setting::query()->firstOrCreate(['key' => 'max_simultaneous_logins'], [
             "module" => "core",
             "sub_module" => "user",
             "title" => "حداکثر تعداد لاگین همزمان",
@@ -87,7 +87,7 @@ class SettingSeeder extends Seeder
             "hidden" => "0"
         ]);
 
-        Setting::firstOrCreate(['key' => 'must_verified_fields'], [
+        Setting::query()->firstOrCreate(['key' => 'must_verified_fields'], [
             "module" => "core",
             "sub_module" => "user",
             "title" => "فیلدهایی که باید اعتبارسنجی شوند",

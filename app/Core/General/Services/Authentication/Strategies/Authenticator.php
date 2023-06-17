@@ -124,9 +124,12 @@ class Authenticator
 
     public function user(): ?User
     {
-        return User::query()
-            ->where('mobile', $this->validatedData['input'] ?? '')
-            ->orWhere('email', $this->validatedData['input'] ?? '')
+        $mobile = $this->validatedData['mobile'] ?? ($this->validatedData['input'] ?? '');
+        $email = $this->validatedData['email'] ?? ($this->validatedData['input'] ?? '');
+
+        return $this->user ?? User::query()
+            ->where('mobile', $mobile)
+            ->orWhere('email', $email)
             ->first();
     }
 
