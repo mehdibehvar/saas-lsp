@@ -40,7 +40,7 @@ class ProductionSeeder extends Seeder
             PositionSeeder::class,
         ]);
 
-        $god = User::firstOrCreate(['mobile' => '09129619077', 'email' => 'god@loghman.solutions',], [
+        $god = User::firstOrCreate(['mobile' => '09129619077'], [
             'real_name' => 'خدای پلتفرم',
             'display_name' => 'خدای پلتفرم',
             'code' => User::generateCode(),
