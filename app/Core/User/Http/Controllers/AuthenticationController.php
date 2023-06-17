@@ -38,7 +38,9 @@ class AuthenticationController extends Controller
         try {
             $authenticator = Authenticator::data($validator->all());
             $authenticator->register();
+            /* @var User $user*/
             $user = $authenticator->user();
+            $user->assignDefaultPosition();
             Auth::loginUsingId($user->id);
             $token = $user->createToken(config('sanctum.token_name'));
             if ($request->is('api/*')) {

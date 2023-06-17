@@ -7,6 +7,8 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Bank\Entities\BankAccount;
 use App\Core\Location\Entities\Address;
+use App\Modules\HR\Shared\DTOs\EmployeeContractType;
+use App\Modules\HR\Shared\DTOs\EmployeeStatus;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -172,6 +174,21 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public static function getForSelect()
     {
         return self::query()->select('id', 'email', 'display_name')->get()->toArray();
+    }
+
+    public function assignDefaultPosition()
+    {
+        $defaultPosition = setting('default_position', 'user');
+        $position = Position::query()
+            ->where('name_en', '=', $defaultPosition)
+            ->first();
+        Employee::query()->updateOrCreate(['user_id' => $this->id], [
+            'full_name' => $this->real_name,
+            'salary' => 1000000,
+            'contract_type' => EmployeeContractType::FullTime->value,
+            'status' => EmployeeStatus::Hired->value,
+            'position_id' => $position->id,
+        ]);
     }
 
     /*Scopes*/

@@ -4,6 +4,7 @@ namespace App\Core\Platform\Database\Seeders;
 
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Enums\SettingType;
+use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Seeder;
 
 class ProjectSettingsSeeder extends Seeder
@@ -131,6 +132,23 @@ class ProjectSettingsSeeder extends Seeder
             'options' => ['mobile' => 'شماره تماس', 'email' => 'ایمیل', 'username' => 'نام کاربری'],
             'payload' => ['is_multiple' => 1],
             'value' => json_encode(['mobile', 'email']),
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'default_position'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::Select,
+            'title' => 'نقش کاربری پیشفرض',
+            'options' => Position::getForSelect(),
+            'value' => "user",
+        ]);
+
+        Setting::query()->firstOrCreate(['key' => 'user_have_access_to_panel'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::Radio,
+            'title' => 'آیا کاربر عادی به پنل دسترسی داشته باشد؟',
+            'options' => ['0' => 'خیر', '1' => 'بله'],
+            'value' => "0",
         ]);
     }
 }

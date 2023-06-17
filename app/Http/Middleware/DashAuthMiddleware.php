@@ -38,7 +38,7 @@ class DashAuthMiddleware
             Cache::put("user_{$user->id}_is_employee", $isUserAnEmployee, now()->addMinutes(10));
         }
 
-        if (!$isUserAnEmployee) {
+        if (!$isUserAnEmployee && !setting('user_have_access_to_panel')) {
             Auth::logout();
             Cache::delete("user_{$user->id}_is_employee");
 

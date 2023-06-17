@@ -12,8 +12,7 @@
                 <div class="item active">
                     <i class="icon si-gear-2"></i>
                     <div class="text">
-                        <span
-                                class="title">تنظیمات ماژول {{ $modules[$module] ?? '' }}</span>
+                        <span class="title">تنظیمات ماژول {{ $modules[$module] ?? '' }}</span>
                     </div>
                 </div>
             </div>
