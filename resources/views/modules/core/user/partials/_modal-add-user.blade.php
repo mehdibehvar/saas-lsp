@@ -25,7 +25,7 @@
                 <input type="password" name="password" class="ltr">
             </div>
             <div class="input-group">
-                <label>افزودن پوزیشن به کاربر</label>
+                <label>نقش کاربر</label>
                 <select name="position" class="select2">
                     @foreach($positions as $position)
                         <option value="{{ $position->id }}"
