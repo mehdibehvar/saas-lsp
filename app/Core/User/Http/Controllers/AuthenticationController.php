@@ -46,7 +46,7 @@ class AuthenticationController extends Controller
             if ($request->is('api/*')) {
                 return JsonResponse::success('', ['token' => $token->plainTextToken]);
             }
-            setcookie(AuthBasic::AuthTokenCookieName, $token->plainTextToken, AuthBasic::authTokenCookieExpirationTime(), '/');
+            setcookie(AuthBasic::AuthTokenCookieName, $token->plainTextToken, AuthBasic::authTokenCookieExpirationTime(), '/', ($domain = get_cookie_domain()), (bool) $domain);
         } catch (UserApplicationException $exception) {
             return JsonResponse::error($exception->getMessage());
         }
@@ -174,11 +174,9 @@ class AuthenticationController extends Controller
                 Auth::logout();
             }
 
-            if (isset($_COOKIE['token'])) {
-                setcookie('token', '', time() - 3600, '/');
-            }
+            setcookie(AuthBasic::AuthTokenCookieName, '', time() - 3600, '/', ($domain = get_cookie_domain()), (bool) $domain);
 
-            return JsonResponse::success('', ['success' => true]);
+            return JsonResponse::success('خارج شدید', ['success' => true]);
         } catch (Exception $exception) {
             return JsonResponse::serviceUnavailable($exception->getMessage());
         }

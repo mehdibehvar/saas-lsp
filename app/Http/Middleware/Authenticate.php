@@ -24,7 +24,7 @@ class Authenticate extends Middleware
         }
 
         if (!$request->expectsJson()) {
-            setcookie('token', '', time() - 3600);
+            setcookie(AuthBasic::AuthTokenCookieName, '', time() - 3600, '/', ($domain = get_cookie_domain()), (bool) $domain);
 
             return route('auth.login.form');
         }

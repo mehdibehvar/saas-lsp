@@ -73,7 +73,7 @@ abstract class AuthBasic
                 return Response::send('', StatusCode::HTTP_OK, ['token' => $token->plainTextToken]);
             }
             Auth::loginUsingId($user->id);
-            setcookie(static::AuthTokenCookieName, $token->plainTextToken, static::authTokenCookieExpirationTime(), '/');
+            setcookie(static::AuthTokenCookieName, $token->plainTextToken, static::authTokenCookieExpirationTime(), '/', ($domain = get_cookie_domain()), (bool) $domain);
         } catch (UserApplicationException $exception) {
             return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
