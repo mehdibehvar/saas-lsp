@@ -9,6 +9,7 @@ class RegisterValidator extends EntityValidator
     public function rules(): array
     {
         return [
+            'display_name' => 'required|string|min:3',
             'email' => 'required|email|unique:users,email',
             'mobile' => ['required', 'unique:users,mobile', 'regex:/^((\+98|0)?9\d{9})|((\+)?\d{10,12})/'],
             'password' => 'required|confirmed',

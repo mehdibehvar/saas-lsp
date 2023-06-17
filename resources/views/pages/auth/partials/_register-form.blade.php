@@ -7,6 +7,13 @@
 
     <div class="inputs">
         <div class="input lg">
+            <input type="display_name" name="display_name" autocomplete="new">
+            <label>نام و نام خانوادگی</label>
+        </div>
+    </div>
+
+    <div class="inputs">
+        <div class="input lg">
             <input type="email" name="email" class="ltr" autocomplete="new">
             <label>ایمیل</label>
         </div>

@@ -183,7 +183,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
             ->where('name_en', '=', $defaultPosition)
             ->first();
         Employee::query()->updateOrCreate(['user_id' => $this->id], [
-            'full_name' => $this->real_name,
+            'full_name' => $this->real_name ?? $this->display_name,
             'salary' => 1000000,
             'contract_type' => EmployeeContractType::FullTime->value,
             'status' => EmployeeStatus::Hired->value,
