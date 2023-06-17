@@ -30,7 +30,7 @@ class UpdateProductDTO
     private int $isOnSale;
     private array $interviewerIds;
     private bool $isProtected;
-    private array $freeAccess;
+    private ?array $freeAccess;
     private ?int $streamService;
     private ?string $streamId;
     private bool $isDownloadable;
@@ -193,7 +193,7 @@ class UpdateProductDTO
         return $this->isProtected;
     }
 
-    public function getFreeAccess(): array
+    public function getFreeAccess(): array|null
     {
         return $this->freeAccess;
     }
