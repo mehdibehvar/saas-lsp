@@ -166,14 +166,19 @@ class ProductItem extends Model
             ->first();
     }
 
-    public function firstItemOfChapter(): ?self
+    public function firstItemOfChapter(): self
     {
         if ($this->type == ProductItemType::Chapter) {
-            return self::query()
+            $firstItemOfChapter = self::query()
                 ->where('parent_id', $this->id)
                 ->orderBy('order')
                 ->whereNotNull('published_at')
                 ->first();
+
+            if (is_null($firstItemOfChapter)) {
+                return $this;
+            }
+            return $firstItemOfChapter;
         }
 
         return self::query()
