@@ -11,6 +11,8 @@ use App\Core\Term\Enums\TermType;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\CMS\Events\PostCreated;
+use App\Modules\CMS\Events\PostDeleted;
+use App\Modules\CMS\Events\PostUpdated;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use App\Modules\CMS\DTOs\CreatePostDTO;
@@ -179,6 +181,8 @@ class PostController extends Controller
             $this->prepareTerms(TermType::Tag, $request->get('tags'));
             $post->terms()->sync($this->terms);
         }
+
+        event(new PostUpdated($post));
         // TODO featured image
         return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED, $returnHtml ?? []);
     }
@@ -186,7 +190,7 @@ class PostController extends Controller
     public function delete(Post $post)
     {
         $post->delete();
-
+        event(new PostDeleted($post));
         return JsonResponse::json('پست با موفقیت  حذف شد!', Response::HTTP_ACCEPTED);
     }
 
