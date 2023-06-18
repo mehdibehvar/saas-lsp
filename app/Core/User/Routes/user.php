@@ -18,7 +18,7 @@ Route::prefix('core/user')->name('core.user.')->group(function () {
     Route::put('update-info', [UserController::class, 'updateInfo'])->name('update-info');
 });
 
-Route::view('login', 'pages.auth.login')
+Route::view('login', 'pages.auth.index')
     ->name('auth.login.form')->middleware('guest');
 
 Route::view('verify', 'pages.auth.verify')

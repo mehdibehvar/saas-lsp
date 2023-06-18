@@ -8,10 +8,12 @@
     <input type="hidden" name="auth_method" value="OtpBased">
     <input type="hidden" name="password-reset" value="1">
 
-    <button type="button" class="icon sm lg white wizard-cta" data-wizard="{{ $isReset ? '.card-reset' : '.card-login' }}">
-        <i class="si-arrow-right-r"></i>
-    </button>
-    <h3 class="title">ثبت کد تایید</h3>
+    <div class="header">
+        <button type="button" class="icon sm lg white btn-circle wizard-cta" data-wizard="{{ $isReset ? '.card-reset' : '.card-login' }}">
+            <i class="si-arrow-right-r"></i>
+        </button>
+        <h3 class="title">ثبت کد تایید</h3>
+    </div>
 
     <div class="">
         <small class="t-small mt-neg-12">کد فرستاده شده برای

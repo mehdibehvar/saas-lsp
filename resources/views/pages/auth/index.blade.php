@@ -21,6 +21,7 @@
 
                         <div class="content tab-content active">
                             <div class="card-wizard">
+                                @relativeInclude('partials._auth-form')
                                 @relativeInclude('partials._login-form')
                                 @relativeInclude('partials._verification-form')
                             </div>
@@ -58,14 +59,20 @@
         });
 
         $(document).ready(function () {
-            $('.card-verification input[name=input]').val($('.card-login input[name=input]').val())
+            updateInputs($('.card-auth input[name=input]').val());
         });
-        $(document).on('keyup', '.card-login input[name=input]', function () {
-            $('.card-verification input[name=input]').val($(this).val())
+        $(document).on('keyup', '.card-auth input[name=input]', function () {
+            updateInputs($(this).val());
         });
-        $(document).on('change', '.card-login input[name=input]', function () {
-            $('.card-verification input[name=input]').val($(this).val())
+        $(document).on('change', '.card-auth input[name=input]', function () {
+            updateInputs($(this).val());
         });
+
+        function updateInputs(input)
+        {
+            $('.card-verification input[name=input]').val(input)
+            $('.card-login input[name=input]').val(input)
+        }
 
         function addInputValue(data)
         {
