@@ -75,36 +75,36 @@ Build Server-2 (Prod):
     - docker image ls | grep lsp_base_image
     - docker rmi lsp_base_image:"$CI_PIPELINE_ID"
 
-Deployment (7Learn):
-  stage: Deploy
-  when: manual
-  only:
-    - master
-  tags:
-    - customer-1
-  before_script:
-    - chmod +x pre_config.sh entrypoint.sh post_config.sh
-    - ./pre_config.sh
-    - sed -i 's|lsp|7learn|g' .env
-    - sed -i 's|http://localhost:8080|https://panel.7learn.com|g' .env
-    - sed -i 's|DB_USERNAME=user|DB_USERNAME=dbuser_7learn|g' .env
-    - sed -i 's|WEBSERVER_HTTP_PORT=8080|WEBSERVER_HTTP_PORT=8080|g' .env
-    - sed -i 's|WEBSERVER_HTTPS_PORT=4433|WEBSERVER_HTTPS_PORT=4433|g' .env
-    - sed -i 's|PHPMYADMIN_PORT=8081|PHPMYADMIN_PORT=8081|g' .env
-    - sed -i 's|REDIS_PORT=6380|REDIS_PORT=6380|g' .env
-  script:
-    - docker compose up -d
-  after_script:
-    - ./post_config.sh
-    - docker compose exec -T app php artisan migrate --seed --seeder=ProductionSeeder
-    - docker compose ps
+#Deployment (7Learn):
+#  stage: Deploy
+#  when: manual
+#  only:
+#    - master
+#  tags:
+#    - customer-1
+#  before_script:
+#    - chmod +x pre_config.sh entrypoint.sh post_config.sh
+#    - ./pre_config.sh
+#    - sed -i 's|lsp|7learn|g' .env
+#    - sed -i 's|http://localhost:8080|https://panel.7learn.com|g' .env
+#    - sed -i 's|DB_USERNAME=user|DB_USERNAME=dbuser_7learn|g' .env
+#    - sed -i 's|WEBSERVER_HTTP_PORT=8080|WEBSERVER_HTTP_PORT=8080|g' .env
+#    - sed -i 's|WEBSERVER_HTTPS_PORT=4433|WEBSERVER_HTTPS_PORT=4433|g' .env
+#    - sed -i 's|PHPMYADMIN_PORT=8081|PHPMYADMIN_PORT=8081|g' .env
+#    - sed -i 's|REDIS_PORT=6380|REDIS_PORT=6380|g' .env
+#  script:
+#    - docker compose up -d
+#  after_script:
+#    - ./post_config.sh
+#    - docker compose exec -T app php artisan migrate --seed --seeder=ProductionSeeder
+#    - docker compose ps
 
 Deployment (MLS):
   stage: Deploy
   only:
     - master
   tags:
-    - customer-3
+    - customer-1
   before_script:
     - chmod +x pre_config.sh entrypoint.sh post_config.sh
     - ./pre_config.sh
