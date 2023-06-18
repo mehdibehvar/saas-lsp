@@ -10,11 +10,10 @@
         <div>
             <div class="input-group">
                 <label>کاربر</label>
-                <select name="user_id" class="select2">
-                    <option></option>
-                    @foreach($users as $user)
-                        <option value="{{ $user->id }}">{{ $user->real_name }}</option>
-                    @endforeach
+                <select name="user_id" class="select2" id="users_list">
+{{--                    @foreach($users as $user)--}}
+{{--                        <option value="{{ $user->id }}">{{ $user->real_name }}</option>--}}
+{{--                    @endforeach--}}
                 </select>
             </div>
             <div class="input-group">

@@ -19,21 +19,20 @@ class EmployeeController extends Controller
 {
     public function index(Request $request)
     {
-        $employees = Employee::all();
+        $employees = Employee::paginate(config('pagination.default_per_page'));
 
         return WebResponse::view('modules.hr.employees.list', compact('employees'));
     }
 
     public function addOrEditForm(Request $request, Employee $employee)
     {
-        $users = User::all();
         $teams = Team::all();
         $positions = Position::all();
         $contractTypes = EmployeeContractType::persianList();
         $employees = Employee::all();
         $statuses = EmployeeStatus::persianList();
 
-        return WebResponse::view('modules.hr.employees.form-add', compact('users', 'teams', 'positions', 'contractTypes', 'employees', 'statuses', 'employee'));
+        return WebResponse::view('modules.hr.employees.form-add', compact('teams', 'positions', 'contractTypes', 'employees', 'statuses', 'employee'));
     }
 
     public function createOrUpdate(Request $request)

@@ -16,9 +16,10 @@
                 @foreach($employees as $employee)
                     @relativeInclude('partials._employees-item')
                 @endforeach
+
                 <div class="row row-fix-m">
                     <div class="col-12 pt-4">
-                        {{--@include('Component::pagination')--}}
+                        {{ $employees->appends(request()->all())->links('Component::pagination') }}
                     </div>
                 </div>
             </div>
@@ -67,7 +68,7 @@
                     labels: {
                         show: true,
                         style: {
-                            colors: ["var(--secondary)","var(--secondary)","var(--secondary)","var(--secondary)"],
+                            colors: ["var(--secondary)", "var(--secondary)", "var(--secondary)", "var(--secondary)"],
                             fontSize: "16px",
                             fontWeight: 700,
                             cssClass: 'apexcharts-radar-xaxis-label',

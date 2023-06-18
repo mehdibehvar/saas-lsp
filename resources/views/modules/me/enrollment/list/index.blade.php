@@ -4,25 +4,18 @@
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
-                <a href="index.php" class="item active">
-                    <i class="icon si-box"></i>
-                    <div class="text d-none d-sm-flex">
-                        <span class="title">دوره های جامع</span>
+                <div class="item active">
+                    <i class="icon si-play-circle"></i>
+                    <div class="text">
+                        <span class="title">دوره‌های من</span>
                     </div>
-                </a>
-                <a class="item">
-                    <i class="icon si-list-ordered-r"></i>
-                    <div class="text d-none d-sm-flex">
-                        <span class="title">خرید های سرفصلی</span>
-                    </div>
-                </a>
-                @include('Component::search-box', ['parent_class' => 'item py-0 ps-3 me-auto','input_class' => ''])
+                </div>
             </div>
             <div class="content tab-content active">
                 <div class="row row-lg row-fix-m">
-                    @for($i=1;$i<=6;$i++)
+                    @foreach($enrollments as $enrollment)
                         @relativeInclude('partials._enrollment-item')
-                    @endfor
+                    @endforeach
                 </div>
             </div>
             <div class="content tab-content">

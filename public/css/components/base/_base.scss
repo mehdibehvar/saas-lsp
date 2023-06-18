@@ -124,10 +124,17 @@
   }
   &-navbar, &-sidebar{
     .btn-circle{
-      --btn-bg: transparent;
-      --btn-bg-hover: white;
-      --btn-border: transparent;
-      --btn-border-hover: white;
+        --btn-color: var(--stickybar-item-color);
+        --btn-bg: transparent;
+        --btn-border: transparent;
+
+        --btn-color-hover: var(--stickybar-item-color);
+        --btn-bg-hover: white;
+        --btn-border-hover: white;
+
+        --btn-color-focus: var(--stickybar-item-color-hover);
+        --btn-bg-focus: var(--stickybar-item-bg-hover);
+        --btn-border-focus: var(--stickybar-item-bg-hover);
     }
   }
   &-sidebar{

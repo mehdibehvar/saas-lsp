@@ -22,12 +22,7 @@
                             <div class="col-sm-6">
                                 <div class="input-group">
                                     <label>انتخاب کاربر</label>
-                                    <select name="user_id" id="" class="select2">
-                                        <option value="">انتخاب کن ...</option>
-                                        @foreach($users as $user)
-                                            <option
-                                                value="{{ $user->id }}" {{ $employee->user_id == $user->id ? 'selected' : '' }}>{{ $user->real_name }}</option>
-                                        @endforeach
+                                    <select name="user_id" id="users_list" class="select2">
                                     </select>
                                 </div>
                             </div>
@@ -396,6 +391,7 @@
     </div>
 @endsection
 @section('footer')
+    @include('Script::select2')
     @include('Script::chartjs')
     <script>
         var ctx = $("#canvas");
@@ -466,6 +462,32 @@
             type: 'radar',
             data: data,
             options: options
+        });
+
+        $(document).ready(function () {
+            $('#users_list').select2({
+                ajax: {
+                    url: '<?= route('api.users.list') ?>',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                            with_chapter: true,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.real_name + " - " + item.email,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
         });
     </script>
     @include('Script::date-picker')
