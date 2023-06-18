@@ -73,7 +73,7 @@ class TopicAndReplyDataMigrator extends Command
             'second' => $topic->second,
             'views' => $topic->views,
             'likes' => 0,
-            'like_logs' => null,
+            'likes_log' => null,
             'reply_count' => $topic->reply_count,
             'is_anonymous' => $topic->is_anonymous,
             'closed_at' => $topic->closed_at,
@@ -87,7 +87,7 @@ class TopicAndReplyDataMigrator extends Command
             'creator_last_seen_at' => $topic->creator_last_seen_at,
             'deleted_by' => $topic->deleted_by,
             'deleted_at' => $topic->deleted_at,
-            'created_at' => $topic->created_at,
+            'created_at' => $topic->opened_at,
             'updated_at' => $topic->updated_at,
         ];
     }
@@ -100,10 +100,10 @@ class TopicAndReplyDataMigrator extends Command
             'topic_id' => $reply->topic_id,
             'content' => $reply->content,
             'is_verified' => $reply->is_verified,
-            'like' => '',
-            'like_logs' => '',
+            'likes' => 0,
+            'likes_log' => null,
             'deleted_at' => $reply->deleted_at,
-            'created_at' => $reply->created_at,
+            'created_at' => $reply->replied_at,
             'updated_at' => $reply->updated_at,
         ];
     }
