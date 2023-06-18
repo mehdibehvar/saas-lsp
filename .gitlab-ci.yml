@@ -24,7 +24,7 @@ Build Base-Image (STG):
 
 Deployment (STG):
   stage: Deploy
-  when: manual
+  #  when: manual
   only:
     - develop
   tags:
