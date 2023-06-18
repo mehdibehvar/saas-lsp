@@ -89,7 +89,7 @@
                                                  alt="">
                                             <span class="title">{{ $persona->name }}</span>
                                         </div>
-                                        <p class="text">{{ $persona->description }}</p>
+                                        <p class="text">{{ strip_tags($persona->description) }}</p>
                                         <input class="hide" type="checkbox" name="persona_ids[]"
                                                value="{{ $persona->id }}"
                                                @if(!empty(old('persona_ids')) && in_array($persona->id, old('persona_ids'))) checked="checked" @endif>

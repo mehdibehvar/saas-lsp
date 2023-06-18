@@ -1,29 +1,29 @@
-name: Deployment Workflow
-on:
-  push:
-    branches: [develop]
-jobs:
-    job_one:
-      name: Deploy
-      runs-on: ubuntu-latest
-      steps:
-        - name: deployment
-          uses: appleboy/ssh-action@master
-          with:
-            host: 46.4.96.12
-            username: root
-            key: ${{ secrets.ADA_PRIVATE }}
-            port: 3031
-            script: |
-              cd /var/projects/7learn
-              git reset --hard
-              git pull origin develop
-              sudo chmod -R 777 /var/projects/7learn/
-              docker compose exec -T app composer install
-              docker compose exec -T app php artisan migrate:fresh --seed
-              docker compose exec -T app php artisan module:persist-to-table
-              docker compose exec -T app php artisan module:persist-to-table
-              docker compose exec -T app php artisan l5-swagger:generate
-              docker compose exec -T app npm install
-              docker compose exec -T app npm run build
-              
+#name: Deployment Workflow
+#on:
+#  push:
+#    branches: [develop]
+#jobs:
+#    job_one:
+#      name: Deploy
+#      runs-on: ubuntu-latest
+#      steps:
+#        - name: deployment
+#          uses: appleboy/ssh-action@master
+#          with:
+#            host: 46.4.96.12
+#            username: root
+#            key: ${{ secrets.ADA_PRIVATE }}
+#            port: 3031
+#            script: |
+#              cd /var/projects/7learn
+#              git reset --hard
+#              git pull origin develop
+#              sudo chmod -R 777 /var/projects/7learn/
+#              docker compose exec -T app composer install
+#              docker compose exec -T app php artisan migrate:fresh --seed
+#              docker compose exec -T app php artisan module:persist-to-table
+#              docker compose exec -T app php artisan module:persist-to-table
+#              docker compose exec -T app php artisan l5-swagger:generate
+#              docker compose exec -T app npm install
+#              docker compose exec -T app npm run build
+#
