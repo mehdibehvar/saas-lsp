@@ -9,6 +9,8 @@ use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
+use App\Modules\CMS\Events\PostCreated;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use App\Modules\CMS\DTOs\CreatePostDTO;
@@ -119,6 +121,8 @@ class PostController extends Controller
         $this->prepareTerms(TermType::Category, $createPostDTO->getCategories(), $createPostDTO->getMainCategory());
         $this->prepareTerms(TermType::Tag, $createPostDTO->getTags());
         $post->terms()->sync($this->terms);
+
+        event(new PostCreated($post, UserService::find($post->author_id)));
 
         return JsonResponse::json('پست با موفقیت ایجاد شد!', Response::HTTP_ACCEPTED, [
             'backUrl' => route('cms.post.edit', $post->id)
