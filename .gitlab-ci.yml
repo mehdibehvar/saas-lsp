@@ -104,7 +104,7 @@ Deployment (MLS):
   only:
     - master
   tags:
-    - customer-1
+    - customer-3
   before_script:
     - chmod +x pre_config.sh entrypoint.sh post_config.sh
     - ./pre_config.sh
