@@ -23,7 +23,8 @@ class PostTableSeeder extends Seeder
         collect(range(0, 10))->each(function ($i) use ($categories, $tags, $usersIds) {
             $post = Post::factory()
                 ->create([
-                    'author_id' => Arr::random($usersIds)
+                    'author_id' => Arr::random($usersIds),
+                    'creator_id' => Arr::random($usersIds),
                 ]);
 
             CMSDatabaseSeeder::syncTerms($post, $categories, $tags);

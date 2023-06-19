@@ -11,7 +11,7 @@ use Illuminate\Queue\SerializesModels;
 
 class PostCreated extends BaseBusinessEvent
 {
-    use SerializesModels;
+    use SerializesModels, PostCustomVariables;
 
     public User $creator;
 
@@ -31,11 +31,6 @@ class PostCreated extends BaseBusinessEvent
     }
 
     public static function conditions(): array
-    {
-        return [];
-    }
-
-    public static function customVariables(): array
     {
         return [];
     }
