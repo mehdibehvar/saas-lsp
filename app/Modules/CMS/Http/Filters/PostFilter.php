@@ -95,4 +95,15 @@ class PostFilter extends EntityFilter
 
         return $this;
     }
+
+    public function isFeatured(?bool $isFeatured = false): self
+    {
+        if (is_null($isFeatured)) {
+            return $this;
+        }
+
+        $this->query->whereJsonContains('meta->is_featured', $isFeatured);
+
+        return $this;
+    }
 }
