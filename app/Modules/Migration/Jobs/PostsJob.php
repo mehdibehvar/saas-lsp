@@ -19,6 +19,6 @@ class PostsJob implements ShouldQueue
 
     public function handle()
     {
-
+        Artisan::call('migrate:posts');
     }
 }

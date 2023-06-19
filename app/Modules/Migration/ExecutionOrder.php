@@ -2,11 +2,17 @@
 
 namespace App\Modules\Migration;
 
-use App\Modules\Migration\DataMigrator\CommentDataMigrator;
-use App\Modules\Migration\DataMigrator\PostsDataMigrator;
-use App\Modules\Migration\DataMigrator\ProductItemCommentDataMigrator;
-use App\Modules\Migration\DataMigrator\ProductsDataMigrator;
-use App\Modules\Migration\DataMigrator\TermsDataMigrator;
+use App\Modules\Migration\Jobs\AttachmentsJob;
+use App\Modules\Migration\Jobs\ChapterEnrollmentsJob;
+use App\Modules\Migration\Jobs\CommentsJob;
+use App\Modules\Migration\Jobs\EnrollmentsJob;
+use App\Modules\Migration\Jobs\FAQsJob;
+use App\Modules\Migration\Jobs\PostsJob;
+use App\Modules\Migration\Jobs\ProductItemCommentsJob;
+use App\Modules\Migration\Jobs\ProductsJob;
+use App\Modules\Migration\Jobs\TermsJob;
+use App\Modules\Migration\Jobs\TopicsAndRepliesJob;
+use App\Modules\Migration\Jobs\UserRequestsJob;
 use Illuminate\Support\Facades\Artisan;
 
 class ExecutionOrder
@@ -19,11 +25,17 @@ class ExecutionOrder
     public function jobsInOrder(): array
     {
         return [
-            TermsDataMigrator::class,
-            PostsDataMigrator::class,
-            CommentDataMigrator::class,
-            ProductsDataMigrator::class,
-            ProductItemCommentDataMigrator::class,
+            TermsJob::class,
+            PostsJob::class,
+            CommentsJob::class,
+            ProductsJob::class,
+            ProductItemCommentsJob::class,
+            AttachmentsJob::class,
+            EnrollmentsJob::class,
+            ChapterEnrollmentsJob::class,
+            TopicsAndRepliesJob::class,
+            UserRequestsJob::class,
+            FAQsJob::class,
         ];
     }
 
