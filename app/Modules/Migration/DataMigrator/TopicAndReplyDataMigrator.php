@@ -115,7 +115,7 @@ class TopicAndReplyDataMigrator extends Command
     public function persistTopicDataToNewSchema($topic): void
     {
         try {
-            DB::table('support_topics')->insert($topic);
+            DB::table('support_topics')->insertOrIgnore($topic);
         } catch (\Exception $exception) {
             dd($exception->getMessage());
         }
@@ -124,7 +124,7 @@ class TopicAndReplyDataMigrator extends Command
     public function persistRepliesDataToNewSchema($reply): void
     {
         try {
-            DB::table('support_replies')->insert($reply);
+            DB::table('support_replies')->insertOrIgnore($reply);
         } catch (\Exception $exception) {
             dd($exception->getMessage());
         }
