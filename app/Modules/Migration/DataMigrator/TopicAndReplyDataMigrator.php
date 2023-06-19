@@ -3,6 +3,9 @@
 namespace App\Modules\Migration\DataMigrator;
 
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\Support\Entities\Community;
+use App\Modules\Support\Enums\TopicSection;
 use App\Modules\Support\Enums\TopicStatus;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -35,6 +38,8 @@ class TopicAndReplyDataMigrator extends Command
 
     public function startMigration(&$progressBar): void
     {
+        $this->createCommunities();
+
         DB::connection('migration_source_db')->table('topics')->orderBy('id')->chunk(100, function ($topics) use ($progressBar) {
             foreach ($topics as $topic) {
                 $topic = $this->mapOldTopicSchemaToNew($topic);
@@ -62,13 +67,12 @@ class TopicAndReplyDataMigrator extends Command
         return [
             'id' => $topic->id,
             'creator_id' => $topic->creator_id,
-            'community_id' => '',
-            'section' => '',
-            'hide_in_community' => null,
+            'community_id' => Community::where('slug', Product::find($topic->product_id)->slug)->first()?->id,
+            'section' => TopicSection::TICKETING->value,
             'title' => $topic->title,
             'content' => $topic->content,
-            'entity_type' => '',
-            'entity_id' => '',
+            'entity_type' => ProductItem::class,
+            'entity_id' => $topic->product_item_id,
             'status' => $this->convertTopicStatus($topic->status),
             'second' => $topic->second,
             'views' => $topic->views,
@@ -123,6 +127,20 @@ class TopicAndReplyDataMigrator extends Command
             DB::table('support_replies')->insertOrIgnore($reply);
         } catch (\Exception $exception) {
             dd($exception->getMessage());
+        }
+    }
+
+    public function createCommunities(): void
+    {
+        $products = Product::all();
+        foreach ($products as $product) {
+            Community::query()->firstOrCreate([
+                'slug' => strtolower($product->slug),
+            ], [
+                'name_en' => str_replace('-', ' ', $product->slug),
+                'name_fa' => $product->title,
+                'is_active' => 1,
+            ]);
         }
     }
 
