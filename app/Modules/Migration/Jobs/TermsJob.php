@@ -15,6 +15,7 @@ class TermsJob implements ShouldQueue
 
     public function __construct()
     {
+        $this->onQueue('migrate_terms');
     }
 
     public function handle()

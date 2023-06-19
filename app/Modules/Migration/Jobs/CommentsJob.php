@@ -15,6 +15,7 @@ class CommentsJob implements ShouldQueue
 
     public function __construct()
     {
+        $this->onQueue('migrate_comments');
     }
 
     public function handle()

@@ -15,6 +15,7 @@ class TopicsAndRepliesJob  implements ShouldQueue
 
     public function __construct()
     {
+        $this->onQueue('migrate_topics_and_replies');
     }
 
     public function handle()

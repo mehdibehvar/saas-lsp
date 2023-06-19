@@ -15,6 +15,7 @@ class PostsJob implements ShouldQueue
 
     public function __construct()
     {
+        $this->onQueue('migrate_posts');
     }
 
     public function handle()

@@ -15,6 +15,7 @@ class FAQsJob implements ShouldQueue
 
     public function __construct()
     {
+        $this->onQueue('migrate_faqs');
     }
 
     public function handle()

@@ -15,6 +15,7 @@ class ProductItemCommentsJob implements ShouldQueue
 
     public function __construct()
     {
+        $this->onQueue('migrate_product_item_comments');
     }
 
     public function handle()
