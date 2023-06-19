@@ -7,6 +7,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Artisan;
 
 class TermsJob implements ShouldQueue
 {
@@ -14,10 +15,11 @@ class TermsJob implements ShouldQueue
 
     public function __construct()
     {
+        $this->onQueue('migrate_terms');
     }
 
     public function handle()
     {
-
+        Artisan::call('migrate:terms');
     }
 }
