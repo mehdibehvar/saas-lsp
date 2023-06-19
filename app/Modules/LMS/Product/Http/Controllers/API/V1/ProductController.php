@@ -91,8 +91,20 @@ class ProductController extends Controller
             $products = $products->orderBy('id', $request->get('order_by'));
         }
 
-        $products = $products->where('status', ProductStatus::Completed)
-            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDto->getColumns());
+        $products = $products->where('status', ProductStatus::Completed);
+
+        if ($request->has('count') and !is_null($request->get('count'))) {
+            $products = $products->take($request->get('count'))->get();
+        } else {
+            $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDto->getColumns());
+        }
+
+        $products = $products->each(function ($product) {
+            $product->total_duration = $product->total_attachments_durations;
+            $product->overall_review = ceil($product->overall_review);
+
+            return $product;
+        });
 
         return JsonResponse::success('', ($products?->toArray() ?? []));
     }
