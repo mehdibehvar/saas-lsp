@@ -40,48 +40,10 @@
         .card-wizard > * {
             display: flex;
         }
+
         .card-wizard > :not(.active) {
             display: none;
         }
     </style>
-    <script>
-        $(document).on('click', '.item.right', function () {
-            $('.section-auth').addClass('bg-right').removeClass('bg-left');
-        });
-        $(document).on('click', '.item.left', function () {
-            $('.section-auth').addClass('bg-left').removeClass('bg-right');
-        });
-
-        $(document).on('click', '.wizard-cta', function () {
-            $(this).closest('.wizard-item').hide().fadeOut();
-            var wizard = $(this).attr("data-wizard");
-            $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
-        });
-
-        $(document).ready(function () {
-            updateInputs($('.card-auth input[name=input]').val());
-        });
-        $(document).on('keyup', '.card-auth input[name=input]', function () {
-            updateInputs($(this).val());
-        });
-        $(document).on('change', '.card-auth input[name=input]', function () {
-            updateInputs($(this).val());
-        });
-
-        function updateInputs(input)
-        {
-            $('.card-verification input[name=input]').val(input)
-            $('.card-login input[name=input]').val(input)
-        }
-
-        function addInputValue(data)
-        {
-            let _this = data.tag,
-                dataTag = JSON.parse(_this.attr('data-ajax')),
-                input = $('input[name=input]').val();
-
-            dataTag.input = input;
-            _this.attr('data-ajax', JSON.stringify(dataTag));
-        }
-    </script>
+    @include('Script::auth')
 @endsection

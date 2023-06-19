@@ -9,6 +9,7 @@ use App\Core\General\Services\Authentication\Enums\AuthType;
 use App\Core\General\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Core\General\Services\Authentication\Utilities\Response;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Validators\AuthenticationMethodValidator;
@@ -38,7 +39,7 @@ class AuthenticationController extends Controller
         try {
             $authenticator = Authenticator::data($validator->all());
             $authenticator->register();
-            /* @var User $user*/
+            /* @var User $user */
             $user = $authenticator->user();
             $user->assignDefaultPosition();
             Auth::loginUsingId($user->id);
@@ -110,9 +111,9 @@ class AuthenticationController extends Controller
 
     public function passwordResetForm()
     {
-        /* @var User $user*/
+        /* @var User $user */
         $user = UserService::user();
-        if (!$user->canResetPassword()) {
+        if (! $user->canResetPassword()) {
             abort(403);
         }
 
@@ -121,14 +122,14 @@ class AuthenticationController extends Controller
 
     public function doReset(Request $request)
     {
-        /* @var User $user*/
+        /* @var User $user */
         $user = UserService::user();
-        if (!$user->canResetPassword()) {
+        if (! $user->canResetPassword()) {
             abort(403);
         }
 
         $validator = ResetPasswordValidator::fromRequest($request->all());
-        if($validator->hasErrors() or $validator->hasCustomError()){
+        if ($validator->hasErrors() or $validator->hasCustomError()) {
             return Response::send($validator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
@@ -182,11 +183,22 @@ class AuthenticationController extends Controller
         }
     }
 
+    public function verifyForm()
+    {
+        /* @var User $user */
+        $user = UserService::user();
+        if ($user->emailVerified() && $user->mobileVerified()) {
+            return WebResponse::redirect('dashboard');
+        }
+
+        return WebResponse::view('pages.auth.verify', compact('user'));
+    }
+
     /**
      * Register a new user.
      *
      * @OA\Post(
-     *     path="/api/v1/auth/verify-otp",
+     *     path="/api/v1/auth/verify/otp",
      *     tags={"Authentication"},
      *     summary="Verify otp",
      *     description="Verify otp",
@@ -237,10 +249,52 @@ class AuthenticationController extends Controller
         }
     }
 
+    public function mobileUpdate(Request $request)
+    {
+        /* @var User $user */
+        $user = UserService::user();
+        $request->validate(
+            [
+                'input' => [
+                    'required',
+                    'regex:/^((\+98|0)?9\d{9})|((\+)?\d{10,12})/',
+                    'unique:users,mobile,'.$user->id,
+                ],
+            ],
+            [
+                'input.required' => 'شماره موبایل الزامی است.',
+                'input.regex' => 'شماره موبایل نادرست است.',
+                'input.unique' => 'شماره موبایل قبلا استفاده شده است.',
+            ]
+        );
+        $user->mobile = $request->get('input');
+        $user->unVerifyMobile()->save();
+
+        return JsonResponse::success('شماره موبایل موفقیت ذخیره شد.');
+    }
+
+    public function emailUpdate(Request $request)
+    {
+        /* @var User $user */
+        $user = UserService::user();
+        $request->validate(
+            ['input' => 'required|email|unique:users,email,'.$user->id],
+            [
+                'input.required' => 'ایمیل الزامی است.',
+                'input.email' => 'ایمیل نادرست است.',
+                'input.unique' => 'ایمیل قبلا استفاده شده است.',
+            ]
+        );
+        $user->email = $request->get('input');
+        $user->unVerifyEmail()->save();
+
+        return JsonResponse::success('ایمیل موفقیت ذخیره شد.');
+    }
+
     /**
      *
      * @OA\Get(
-     *      path="api/v1/auth/send-otp",
+     *      path="api/v1/auth/send/otp",
      *      tags={"Authentication"},
      *      summary="Send otp to user",
      *      description="Send otp to user",
@@ -328,6 +382,7 @@ class AuthenticationController extends Controller
     {
         $githubUser = Socialite::driver('github')->user();
         $response = $this->handleSocialCallback($request, $githubUser);
+
         return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
@@ -335,6 +390,7 @@ class AuthenticationController extends Controller
     {
         $googleUser = Socialite::driver('google')->user();
         $response = $this->handleSocialCallback($request, $googleUser);
+
         return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
@@ -342,6 +398,7 @@ class AuthenticationController extends Controller
     {
         $linkedinUser = Socialite::driver('linkedin')->user();
         $response = $this->handleSocialCallback($request, $linkedinUser);
+
         return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
     }
 
@@ -350,9 +407,9 @@ class AuthenticationController extends Controller
         $this->authenticationService->setAuthType(AuthType::SocialBased);
 
         $request->request->add([
-            'email' => $user->getEmail(),
-            'name' => $user->getName(),
-        ]);
+                                   'email' => $user->getEmail(),
+                                   'name' => $user->getName(),
+                               ]);
 
         try {
             $response = $this->authenticationService->register($request);

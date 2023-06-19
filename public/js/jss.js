@@ -892,9 +892,9 @@ const Utils = {
             toast(response.message)
             switch (ajaxForm.afterSuccessAction) {
                 case 'closure' :
-                    let fnName = tag.data('fn');
+                    let fnName = formTag.data('fn');
                     if (fnName && window[fnName]) {
-                        window[fnName](({"tag":tag,"response":response.data}));
+                        window[fnName](({"tag":formTag,"response":response.data}));
                     }else {
                         alert('تابع پاس داده شده معتبر نمی باشد.');
                     }

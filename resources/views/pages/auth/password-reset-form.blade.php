@@ -26,7 +26,7 @@
                                 <div class="">
                                     <div class="inputs">
                                         <div class="input-group">
-                                            <label>رمز عبور</label>
+                                            <label>رمز عبور جدید</label>
                                             <input type="password" name="password">
                                         </div>
                                     </div>

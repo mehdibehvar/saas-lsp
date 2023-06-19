@@ -32,6 +32,10 @@ class DashAuthMiddleware
         }
 
         $user = Auth::user();
+        if (!$user->emailVerified() || !$user->mobileVerified()) {
+            return redirect()->route('auth.verify.form');
+        }
+
         $isUserAnEmployee = Cache::get("user_{$user->id}_is_employee");
         if (is_null($isUserAnEmployee)) {
             $isUserAnEmployee = Employee::query()->where('user_id', $user->id)->count();
@@ -39,7 +43,6 @@ class DashAuthMiddleware
         }
 
         if (!$isUserAnEmployee && !setting('user_have_access_to_panel')) {
-            Auth::logout();
             Cache::delete("user_{$user->id}_is_employee");
 
             $clientUrl = setting('client_url');
@@ -59,11 +62,16 @@ class DashAuthMiddleware
             url('api/documentation'),
             route('auth.login.form'),
             route('auth.login'),
+            route('auth.logout'),
             route('auth.register'),
-            route('auth.verify-form'),
-            route('auth.verify-otp'),
-            route('auth.send-otp'),
+            route('auth.verify.form'),
+            route('auth.verify.otp'),
+            route('auth.send.otp'),
+            route('auth.mobile.update'),
+            route('auth.email.update'),
             route('auth.reset.password'),
+            route('auth.reset.form'),
+            route('auth.do-reset'),
             route('auth.redirect'),
             route('auth.github-redirect'),
             route('auth.google-redirect'),

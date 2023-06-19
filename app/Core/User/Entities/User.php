@@ -348,9 +348,23 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return $this;
     }
 
+    public function unVerifyEmail()
+    {
+        $this->unsetMeta('email_verified');
+
+        return $this;
+    }
+
     public function verifyMobile()
     {
         $this->addMeta('mobile_verified', true);
+
+        return $this;
+    }
+
+    public function unVerifyMobile()
+    {
+        $this->unsetMeta('mobile_verified');
 
         return $this;
     }
@@ -513,7 +527,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public function addMeta($key, $value)
     {
-        $meta = $this->meta;
+        $meta = $this->meta ?? [];
         $meta = array_merge($meta, [$key => $value]);
         $this->meta = $meta;
     }

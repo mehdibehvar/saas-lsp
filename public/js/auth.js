@@ -1,0 +1,130 @@
+// Global
+$(document).on('click', '.wizard-cta', function () {
+    let wizard = $(this).attr("data-wizard");
+
+    $(this).closest('.wizard-item').hide().fadeOut();
+    $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
+});
+
+// Auth
+$(document).on('click', '.item.right', function () {
+    $('.section-auth').addClass('bg-right').removeClass('bg-left');
+});
+
+$(document).on('click', '.item.left', function () {
+    $('.section-auth').addClass('bg-left').removeClass('bg-right');
+});
+
+$(document).ready(function () {
+    updateInputs($('.card-auth input[name=input]').val());
+});
+
+$(document).on('keyup', '.card-auth input[name=input]', function () {
+    updateInputs($(this).val());
+});
+
+$(document).on('change', '.card-auth input[name=input]', function () {
+    updateInputs($(this).val());
+});
+
+function updateInputs(input) {
+    $('.card-verification input[name=input]').val(input);
+    $('.card-login input[name=input]').val(input);
+    $('.user-login').text(input)
+}
+
+function addInputValue(data) {
+    let _this = data.tag,
+        dataTag = JSON.parse(_this.attr('data-ajax')),
+        input = $('input[name=input]').val();
+
+    dataTag.input = input;
+    _this.attr('data-ajax', JSON.stringify(dataTag));
+}
+
+// Reset
+$(document).ready(function () {
+    $('.card-verification input[name=input]').val($('.card-reset input[name=input]').val());
+});
+
+$(document).on('keyup', '.card-reset input[name=input]', function () {
+    $('.card-verification input[name=input]').val($(this).val());
+});
+
+$(document).on('change', '.card-reset input[name=input]', function () {
+    $('.card-verification input[name=input]').val($(this).val());
+});
+
+// Verify
+$(document).on('keyup', '.verify-email #email', function () {
+    onChangeInputUpdate($(this))
+});
+
+$(document).on('change', '.verify-email #email', function () {
+    onChangeInputUpdate($(this))
+});
+
+$(document).on('keyup', '.verify-mobile #mobile', function () {
+    onChangeInputUpdate($(this))
+});
+
+$(document).on('change', '.verify-mobile #mobile', function () {
+    onChangeInputUpdate($(this))
+});
+
+$(document).on('click', '.input-edit', function () {
+    let group = $(this).parent();
+
+    group.find('input').attr('disabled', false);
+    group.find('button[type=submit]').removeClass('d-none');
+    group.find('button[type=button]').addClass('d-none');
+});
+
+function onChangeInputUpdate(_this) {
+    _this.parent().parent().parent().find('input[type=hidden][name=input]').val(_this.val())
+}
+
+// user below function in before or after success action ajax form.
+function addInputValue(data) {
+    let _this = data.tag,
+        dataTag = JSON.parse(_this.attr('data-ajax')),
+        input = _this.parent().find('input[name=input]').val();
+
+    dataTag.input = input;
+    _this.attr('data-ajax', JSON.stringify(dataTag));
+}
+
+function inputUpdate(data) {
+    let _this = data.tag;
+
+    _this.find('input').attr('disabled', 'disabled');
+    _this.find('button[type=submit]').addClass('d-none');
+    _this.find('button[type=button]').removeClass('d-none');
+}
+
+function afterSentToken(data) {
+    let _this = data.tag,
+        form = _this.parent().parent().parent().find('form.verify');
+
+    form.removeClass('d-none');
+    form.find('[data-jsc=countdown]').text(120);
+}
+
+function verifyAction(data) {
+    let _form = data.tag;
+
+    _form.parent().find('.input-group button').remove();
+    _form.parent().find('.input-group').append('<span class="btn text-success fw-700"><i class="si-check-r"></i></span>');
+    _form.remove();
+
+    if ($('.verify-mobile > form button[data-jsc=ajax-request]').length == 0 &&
+        $('.verify-email > form button[data-jsc=ajax-request]').length == 0) {
+        location.reload();
+    }
+}
+
+function resendVerificationCode(data) {
+    let _this = data.tag;
+
+    _this.find('[data-jsc=countdown]').text(120);
+}

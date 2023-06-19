@@ -4,8 +4,8 @@
     <input type="hidden" name="auth_method" value="PasswordBased">
     <input type="hidden" name="input" value="">
 
-    <div class="header">
-        <button type="button" class="icon sm lg white btn-circle wizard-cta" data-wizard=".card-auth">
+    <div class="header d-flex align-items-center">
+        <button type="button" class="icon sm lg white btn-circle wizard-cta m-0" data-wizard=".card-auth">
             <i class="si-arrow-right-r"></i>
         </button>
         <h3 class="card-heading">ورود به وبسایت</h3>
@@ -24,7 +24,7 @@
 
         <button type="button" class="btn-outline-primary w-100" data-jsc="ajax-request"
                 data-before-send="addInputValue" data-after-success="wizard" data-wizard=".card-verification"
-                data-ajax='{"route":"{{ route('auth.send-otp') }}", "auth_method":"OtpBased"}'>
+                data-ajax='{"route":"{{ route('auth.send.otp') }}", "auth_method":"OtpBased"}'>
             <i class="si-comment-text-r"></i>
             <span>ورود با کد یکبار مصرف</span>
         </button>

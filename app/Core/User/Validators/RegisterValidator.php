@@ -15,4 +15,14 @@ class RegisterValidator extends EntityValidator
             'password' => 'required|confirmed',
         ];
     }
+
+    public function attributes(): array
+    {
+        return [
+            'display_name' => 'نام و نام خانوادگی',
+            'email' => 'ایمیل',
+            'mobile' => 'شماره موبایل',
+            'password' => 'رمز عبور',
+        ];
+    }
 }

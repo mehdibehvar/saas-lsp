@@ -33,25 +33,10 @@
         .card-wizard > * {
             display: flex;
         }
+
         .card-wizard > :not(.active) {
             display: none;
         }
     </style>
-    <script>
-        $(document).on('click', '.wizard-cta', function () {
-            $(this).closest('.wizard-item').hide().fadeOut();
-            var wizard = $(this).attr("data-wizard");
-            $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
-        });
-
-        $(document).ready(function () {
-            $('.card-verification input[name=input]').val($('.card-reset input[name=input]').val())
-        })
-        $(document).on('keyup', '.card-reset input[name=input]', function () {
-            $('.card-verification input[name=input]').val($(this).val())
-        })
-        $(document).on('change', '.card-reset input[name=input]', function () {
-            $('.card-verification input[name=input]').val($(this).val())
-        })
-    </script>
+    @include('Script::auth')
 @endsection
