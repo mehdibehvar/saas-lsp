@@ -41,6 +41,12 @@
                 @foreach($enrollments as $enrollment)
                     @relativeInclude('partials._enrollment-item')
                 @endforeach
+
+                <div class="row row-fix-m">
+                    <div class="col-12 pt-4">
+                        {{ $enrollments->appends(request()->all())->links('Component::pagination') }}
+                    </div>
+                </div>
             </div>
         </section>
     </div>
@@ -53,4 +59,33 @@
     @relativeInclude('partials._modal-add-free-registration')
 @endsection
 @section('footer')
+    @include('Script::select2')
+
+    <script>
+        $(document).ready(function () {
+            $('#users_list').select2({
+                ajax: {
+                    url: '<?= route('api.users.list') ?>',
+                    dataType: 'json',
+                    data: function (params) {
+                        return {
+                            s: params.term,
+                            with_chapter: true,
+                        };
+                    },
+                    processResults: function (data) {
+                        let results = data.data.data.map(item => {
+                            return {
+                                id: item.id,
+                                text: item.real_name + " - " + item.email,
+                            };
+                        });
+                        return {
+                            results: results,
+                        };
+                    }
+                }
+            });
+        });
+    </script>
 @endsection

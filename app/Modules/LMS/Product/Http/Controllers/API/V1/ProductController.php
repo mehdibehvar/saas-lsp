@@ -6,22 +6,18 @@ use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
 use App\Core\General\Utilities\PercentageCalculation;
-use App\Core\Platform\Entities\Setting;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Enums\TermType;
-use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Product\DTOs\UpdateProductDTO;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
-use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
-use App\Modules\LMS\Product\Http\Filters\ChaptersFilter;
 use App\Modules\LMS\Product\Http\Filters\ProductItemsFilter;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
@@ -95,8 +91,20 @@ class ProductController extends Controller
             $products = $products->orderBy('id', $request->get('order_by'));
         }
 
-        $products = $products->where('status', ProductStatus::Completed)
-            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDto->getColumns());
+        $products = $products->where('status', ProductStatus::Completed);
+
+        if ($request->has('count') and !is_null($request->get('count'))) {
+            $products = $products->take($request->get('count'))->get();
+        } else {
+            $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDto->getColumns());
+        }
+
+        $products = $products->each(function ($product) {
+            $product->total_duration = $product->total_attachments_durations;
+            $product->overall_review = ceil($product->overall_review);
+
+            return $product;
+        });
 
         return JsonResponse::success('', ($products?->toArray() ?? []));
     }

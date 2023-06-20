@@ -15,6 +15,7 @@ class ChapterEnrollmentsJob  implements ShouldQueue
 
     public function __construct()
     {
+        $this->onQueue('migrate_chapter_enrollments');
     }
 
     public function handle()

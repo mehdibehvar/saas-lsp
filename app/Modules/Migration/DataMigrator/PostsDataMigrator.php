@@ -51,7 +51,7 @@ class PostsDataMigrator extends Command
     {
         return [
             'id' => $post->ID,
-            'slug' => $post->post_name,
+            'slug' => str_replace('-', ' ', urldecode($post->post_name)),
             'type' => $post->post_type,
             'author_id' => $post->post_author,
             'title' => $post->post_title,

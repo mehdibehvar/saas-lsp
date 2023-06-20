@@ -15,6 +15,7 @@ class UserRequestsJob implements ShouldQueue
 
     public function __construct()
     {
+        $this->onQueue('migrate_user_requests');
     }
 
     public function handle()

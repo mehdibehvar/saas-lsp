@@ -12257,10 +12257,15 @@ body {
   flex-shrink: 0;
 }
 .dash-navbar .btn-circle, .dash-sidebar .btn-circle {
+  --btn-color: var(--stickybar-item-color);
   --btn-bg: transparent;
-  --btn-bg-hover: white;
   --btn-border: transparent;
+  --btn-color-hover: var(--stickybar-item-color);
+  --btn-bg-hover: white;
   --btn-border-hover: white;
+  --btn-color-focus: var(--stickybar-item-color-hover);
+  --btn-bg-focus: var(--stickybar-item-bg-hover);
+  --btn-border-focus: var(--stickybar-item-bg-hover);
 }
 .dash-sidebar {
   height: calc(100vh - var(--navbar-height));
@@ -14155,7 +14160,10 @@ a.badge-message:hover {
   line-height: 35px;
 }
 .card-course .icon {
-  font-size: 40px;
+  --size: 60px;
+  width: var(--size);
+  height: var(--size);
+  font-size: var(--size);
   color: var(--theme);
 }
 .card-course .progress {
@@ -15222,7 +15230,7 @@ a.badge-message:hover {
   bottom: calc(100% - 4px);
 }
 .dropdown.show {
-  background-color: rgba(60, 64, 67, 0.08);
+  background-color: var(--primary-30);
   z-index: 1025;
 }
 .dropdown.show .menu {
@@ -18037,7 +18045,7 @@ tool-tip {
     line-height: 27px;
   }
   .card-course .icon {
-    font-size: 32px;
+    --size: 45px;
   }
 }
 @media (max-width: 991.98px) {

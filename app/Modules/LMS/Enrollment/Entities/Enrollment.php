@@ -373,6 +373,11 @@ class Enrollment extends Model
         return $this->payload['inactivation_description'] ?? '';
     }
 
+    public function getProgressPercentInPersianAttribute()
+    {
+        return Lang::toPersian(($this->attributes['progress_percent'] ?? 0));
+    }
+
     /*Relations*/
 
     public function scopeForUser($query, User $user)

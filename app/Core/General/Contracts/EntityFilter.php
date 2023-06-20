@@ -3,6 +3,7 @@
 namespace App\Core\General\Contracts;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Str;
 
 abstract class EntityFilter
 {
@@ -51,7 +52,11 @@ abstract class EntityFilter
         }
 
         foreach ($keyValues as $column => $value) {
-            $this->query->where($column, $value);
+            if(method_exists($this, Str::camel($column))){
+                $this->{Str::camel($column)}($value);
+            }else{
+                $this->query->where($column, $value);
+            }
         }
 
         return $this;
