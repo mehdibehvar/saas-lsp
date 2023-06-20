@@ -66,6 +66,12 @@ $secondary-colors: (
   .bg-#{$color-name}-30{
     background-color: #{mix($code, white, 30%)} !important;
   }
+  .bg-#{$color-name}-25{
+    background-color: #{mix($code, white, 25%)} !important;
+  }
+  .bg-#{$color-name}-20{
+    background-color: #{mix($code, white, 20%)} !important;
+  }
   .bg-#{$color-name}-15{
     background-color: #{mix($code, white, 15%)} !important;
   }
@@ -104,6 +110,12 @@ $secondary-colors: (
   }
   .text-#{$color-name}-30{
     color: #{mix($code, white, 30%)} !important;
+  }
+  .text-#{$color-name}-25{
+    color: #{mix($code, white, 25%)} !important;
+  }
+  .text-#{$color-name}-20{
+    color: #{mix($code, white, 20%)} !important;
   }
   .text-#{$color-name}-15{
     color: #{mix($code, white, 15%)} !important;

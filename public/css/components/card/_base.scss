@@ -64,89 +64,89 @@
         display: -webkit-flex;
         display: flex;
         justify-content: space-between;
-        align-items: center;
-        padding: 32px 40px 36px 40px;
+        flex-direction: column;
+        padding: 24px 34px;
         gap: 24px;
-
-        > * {
-            z-index: 1;
-        }
-
+        border-radius: var(--base-radius);
+        overflow: hidden;
+        background: var(--secondary-5);
         &:before {
+            display: none;
             content: '';
             position: absolute;
             inset: 0;
             background: var(--theme);
-            opacity: .15;
+            opacity: .1;
         }
-
-        .text {
-            overflow: hidden;
-
-            > * {
-                display: block;
-                @include truncate;
+        .row{
+            --base-gutter: .5rem !important;
+        }
+        .btn-theme-outline{
+            --btn-bg: white;
+            --btn-bg-hover: var(--theme);
+            --btn-bg-focus: var(--theme);
+            --btn-color: var(--theme);
+            --btn-color-hover: white;
+            --btn-color-focus: white;
+            --btn-border: var(--theme);
+            --btn-border-hover: var(--theme);
+            --btn-border-focus: var(--theme);
+        }
+        .btn-theme{
+            --btn-bg: var(--theme);
+            --btn-bg-hover: white;
+            --btn-bg-focus: white;
+            --btn-color: white;
+            --btn-color-hover: var(--theme);
+            --btn-color-focus: var(--theme);
+            --btn-border: var(--theme);
+            --btn-border-hover: var(--theme);
+            --btn-border-focus: var(--theme);
+        }
+        .btn-theme, .btn-theme-outline{
+            &:focus{
+                opacity: .7;
             }
         }
 
+        .content{
+            width: 100%;
+            display: -webkit-flex;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
         .title {
+            display: block;
             font-size: 18px;
             font-weight: 700;
             line-height: 40px;
-        }
-
-        .subtitle {
-            @include typography('fs', '');
-            @include typography('fw', '');
-            @include typography('lh', '');
-        }
-
-        .icon {
-            --size: 60px;
-            width: var(--size);
-            height: var(--size);
-            font-size: var(--size);
-            color: var(--theme);
+            font-variation-settings: "dots" 4;
+            @include truncate;
         }
 
         .progress {
-            position: absolute;
-            bottom: 0;
-            right: 0;
             width: 100%;
             border-radius: 0;
-            height: 4px;
-            overflow: unset;
-
             &:before {
                 content: '';
                 position: absolute;
                 inset: 0;
-                background: var(--theme);
-                opacity: .3;
+                background: var(--secondary-15);
             }
 
             > * {
                 border-radius: 0;
-                background: var(--theme);
+                background: var(--secondary-50);
             }
         }
 
         .side-badge {
-            opacity: .5;
             font-size: 12px;
             line-height: 1;
             font-weight: 700;
-            color: var(--theme);
-            position: absolute;
-            left: 12px;
-            bottom: 12px;
-        }
-
-        &:hover, &.active {
-            &:before {
-                opacity: .25;
-            }
         }
     }
 
