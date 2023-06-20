@@ -2,7 +2,6 @@
 
 namespace App\Modules\CMS\Events;
 
-use App\Core\Access\Entities\Role;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
