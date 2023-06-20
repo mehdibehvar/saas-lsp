@@ -2,6 +2,7 @@
 
 namespace App\Core\Comment\Http\Controllers;
 
+use App\Core\Comment\Events\CommentCreated;
 use App\Core\Comment\Validators\CreateCommentValidator;
 use App\Core\Comment\Validators\PartialUpdateCommentValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -46,12 +47,15 @@ class CommentController extends Controller
     public function create(Request $request)
     {
         CreateCommentValidator::validateOrFail($request->all());
-        Comment::create(
+        $comment = Comment::create(
             array_merge($request->all(), [
                 'entity_id' => $request->get('ei'),
                 'entity_type' => modules($request->get('et'))->namespace
             ])
         );
+
+        event(new CommentCreated($comment));
+
         return JsonResponse::json('کامنت با موفقیت ثبت شد!', Response::HTTP_ACCEPTED);
     }
 
