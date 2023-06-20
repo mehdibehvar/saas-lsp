@@ -22,6 +22,7 @@ use App\Modules\LMS\Product\Http\Filters\ProductItemsFilter;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 
@@ -505,6 +506,37 @@ class ProductController extends Controller
         return JsonResponse::success('', [
             'on_sale_products_count' => Product::where('is_on_sale', 1)->count(),
         ]);
+    }
+
+    public function bestSell(Request $request)
+    {
+        $bestSell = Enrollment::query()
+            ->join('lms_products', 'lms_products.id', '=', 'lms_enrollments.entity_id')
+            ->where('lms_enrollments.entity_type', Product::class)
+            ->selectRaw('lms_enrollments.entity_id, count(lms_enrollments.entity_id) as product_enrollment_count')
+            ->orderBy('product_enrollment_count', 'desc')
+            ->groupBy('lms_enrollments.entity_id')
+            ->get()
+            ->toArray();
+
+        $productsByBestSellOrder = collect();
+        foreach ($bestSell as $item) {
+            $productsByBestSellOrder->push(Product::find($item['entity_id']));
+        }
+
+        $perPage = $request->get('per_page') ?? config('pagination.default_per_page');
+        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+
+        $pagedData = $productsByBestSellOrder->slice(($currentPage - 1) * $perPage)->take($perPage);
+        $paginator = new LengthAwarePaginator(
+            $pagedData,
+            $productsByBestSellOrder->count(),
+            $perPage,
+            $currentPage,
+            ['path' => LengthAwarePaginator::resolveCurrentPath()]
+        );
+
+        return JsonResponse::success('', $paginator->toArray());
     }
 
     private function updateProduct(Request $request, UpdateProductDTO $productInfo)

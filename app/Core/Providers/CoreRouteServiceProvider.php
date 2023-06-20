@@ -80,6 +80,10 @@ class CoreRouteServiceProvider extends ServiceProvider
 
         Route::prefix('api/v1')
             ->middleware('api')
+            ->group(core_path('Persona/Routes/api/v1.php'));
+
+        Route::prefix('api/v1')
+            ->middleware('api')
             ->withoutMiddleware(EnsureFrontendRequestsAreStateful::class)
             ->group(core_path('Attachment/Routes/api/v1.php'));
     }
