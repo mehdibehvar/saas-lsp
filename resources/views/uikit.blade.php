@@ -192,7 +192,7 @@
                             <label class="fw-600">برای تولید toast با زمینه دلخواه، کافیست از کلاس‌های سری <span
                                     class="text-primary">bg</span> استفاده کنید یا رنگ background را بصورت <span
                                     class="text-primary">inline</span> وارد کنید</label>
-                            <label class="fw-600">دقت داشته باشید برای افزودن toast به درخواست های ajax نیازی به اضافه کردن تگی به فورم ندارید.</label>
+                            <label class="fw-600">دقت داشته باشید برای افزودن toast به درخواست های ajax نیازی به اضافه کردن تگی به فرم ندارید.</label>
                         </div>
                     </div>
                 </section>

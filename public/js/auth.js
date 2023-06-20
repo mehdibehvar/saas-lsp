@@ -30,7 +30,15 @@ $(document).on('change', '.card-auth input[name=input]', function () {
 function updateInputs(input) {
     $('.card-verification input[name=input]').val(input);
     $('.card-login input[name=input]').val(input);
-    $('.user-login').text(input)
+    $('.user-login').text(input);
+
+    $('button.send-code').each(function (i, elm) {
+        let _verificationBtn = $(elm),
+            dataTag = JSON.parse(_verificationBtn.attr('data-ajax'));
+
+        dataTag.input = input;
+        _verificationBtn.attr('data-ajax', JSON.stringify(dataTag));
+    });
 }
 
 function addInputValue(data) {

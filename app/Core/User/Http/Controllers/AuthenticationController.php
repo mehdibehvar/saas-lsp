@@ -178,7 +178,6 @@ class AuthenticationController extends Controller
             } else {
                 Auth::logout();
             }
-
             setcookie(AuthBasic::AuthTokenCookieName, '', time() - 3600, '/', ($domain = get_cookie_domain()), (bool) $domain);
 
             return JsonResponse::success('خارج شدید', ['success' => true]);
@@ -193,8 +192,8 @@ class AuthenticationController extends Controller
         $user = UserService::user();
         $verificationFields = json_decode(setting('verification_fields', "[]"), true);
         if (
-            (!in_array('email', $verificationFields) || $user->emailVerified()) &&
-            (!in_array('mobile', $verificationFields) || $user->mobileVerified())
+            (! in_array('email', $verificationFields) || $user->emailVerified()) &&
+            (! in_array('mobile', $verificationFields) || $user->mobileVerified())
         ) {
             return WebResponse::redirect('dashboard');
         }

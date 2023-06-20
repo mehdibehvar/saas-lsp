@@ -952,7 +952,6 @@ const Utils = {
     },
     handleAjaxRequest: function (tag) {
         let closure = tag.data('before-send');
-
         if (closure && window[closure]) {
             window[closure]({tag:tag})
         }
