@@ -61,7 +61,6 @@ class UserController extends Controller
                 'real_name' => $createUserValidator->get('real_name'),
                 'mobile' => $createUserValidator->get('mobile'),
                 'email' => $createUserValidator->get('email'),
-                'code' => User::generateCode(),
                 'password' => Hash::make($password),
             ]);
 

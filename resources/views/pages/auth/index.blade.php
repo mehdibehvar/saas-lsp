@@ -22,7 +22,9 @@
                         <div class="content tab-content active">
                             <div class="card-wizard">
                                 @relativeInclude('partials._auth-form')
-                                @relativeInclude('partials._login-form')
+                                @if(setting('can_user_logged_in_with_password'))
+                                    @relativeInclude('partials._login-form')
+                                @endif
                                 @relativeInclude('partials._verification-form')
                             </div>
                         </div>

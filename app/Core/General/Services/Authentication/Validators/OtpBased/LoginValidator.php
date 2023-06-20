@@ -17,24 +17,60 @@ class LoginValidator extends EntityValidator
     public function hasCustomError(): bool
     {
         $input = $this->get('input');
-        if (!is_valid_email($input) && !is_valid_mobile($input)) {
-            $this->setError('موبایل یا ایمیل وارد شده نامعتبر است');
+        $userLoginFields = json_decode(setting('user_login_fields', "[]"), true);
+        $trans = count($userLoginFields) > 2 ? 'مشخصات' : $this->transFields($userLoginFields);
+        $userFound = false;
 
-            return true;
+        if (in_array('email', $userLoginFields) && is_valid_email($input)) {
+            $userFound = User::query()->where('email', '=', $input)->exists();
+            if (! $userFound) {
+                $this->setError("کاربری با این $trans یافت نشد!");
+
+                return true;
+            }
         }
 
-        if (is_valid_email($input) && !User::query()->where('email', '=', $input)->exists()) {
-            $this->setError('کاربری با این مشخصات یافت نشد!');
+        if (in_array('mobile', $userLoginFields) && is_valid_mobile($input)) {
+            $userFound = $userFound || User::query()->where('mobile', '=', $input)->exists();
+            if (! $userFound) {
+                $this->setError("کاربری با این $trans یافت نشد!");
 
-            return true;
+                return true;
+            }
         }
 
-        if (is_valid_mobile($input) && !User::query()->where('mobile', '=', $input)->exists()) {
-            $this->setError('کاربری با این مشخصات یافت نشد!');
+        if (in_array('username', $userLoginFields) || in_array('national_code', $userLoginFields)) {
+            $userFound = $userFound || User::query()->where('username', '=', $input)
+                    ->orWhere('national_code', '=', $input)->exists();
+            if (! $userFound) {
+                $this->setError("کاربری با این $trans یافت نشد!");
+
+                return true;
+            }
+        }
+
+        if (! $userFound) {
+            $this->setError("$trans وارد شده نامعتبر است.");
 
             return true;
         }
 
         return false;
+    }
+
+    public function transFields($userLoginFields)
+    {
+        $availableUserLoginFields = config('platform.available_user_login_fields');
+        $text = '';
+        foreach ($userLoginFields as $field) {
+            $trans = $availableUserLoginFields[$field] ?? $field;
+            if (empty($text)) {
+                $text .= $trans;
+                continue;
+            }
+            $text .= "یا $trans";
+        }
+
+        return $text;
     }
 }

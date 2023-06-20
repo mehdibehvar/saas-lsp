@@ -124,15 +124,6 @@ class ProjectSettingsSeeder extends Seeder
             'description' => 'Sample: {"telegram": "https://telegram.com/your-account-id", "facebook":"https://facebook.com/your-slug"}',
             'value' => json_encode(['instagram' => 'https://www.instagram.com/7learn', 'telegram' => 'https://t.me/web7Learn'])
         ]);
-        Setting::query()->firstOrCreate(['key' => 'user_login_fields'], [
-            'module' => 'platform',
-            'hidden' => 1,
-            'type' => SettingType::Select,
-            'title' => 'فیلدهایی که کاربر می تواند با آن لاگین کند',
-            'options' => ['mobile' => 'شماره تماس', 'email' => 'ایمیل', 'username' => 'نام کاربری'],
-            'payload' => ['is_multiple' => 1],
-            'value' => json_encode(['mobile', 'email']),
-        ]);
         Setting::query()->firstOrCreate(['key' => 'default_position'], [
             'module' => 'platform',
             'hidden' => 1,
@@ -141,7 +132,42 @@ class ProjectSettingsSeeder extends Seeder
             'options' => Position::getForSelect(),
             'value' => "user",
         ]);
-
+        Setting::query()->firstOrCreate(['key' => 'user_login_fields'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::CheckBox,
+            'title' => 'فیلدهایی که کاربر می تواند با آن لاگین کند',
+            'options' => config('platform.available_user_login_fields'),
+            'payload' => ['is_multiple' => 1],
+            'value' => json_encode(['mobile', 'email']),
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'registration_fields'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::CheckBox,
+            'title' => 'فیلد های فورم ثبت نام کاربر',
+            'options' => config('platform.available_registration_fields'),
+            'payload' => ['is_multiple' => 1],
+            'value' => json_encode(['display_name', 'email', 'mobile', 'password']),
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'required_registration_fields'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::CheckBox,
+            'title' => 'فیلد های اجباری فورم ثبت نام کاربر',
+            'options' => config('platform.available_registration_fields'),
+            'payload' => ['is_multiple' => 1],
+            'value' => json_encode(['display_name', 'email', 'mobile', 'password']),
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'verification_fields'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::CheckBox,
+            'title' => 'فیلد های نیازمند اعتبار سنجی',
+            'options' => config('platform.available_verification_fields'),
+            'payload' => ['is_multiple' => 1],
+            'value' => json_encode(['email', 'mobile']),
+        ]);
         Setting::query()->firstOrCreate(['key' => 'user_have_access_to_panel'], [
             'module' => 'platform',
             'hidden' => 1,
@@ -149,6 +175,14 @@ class ProjectSettingsSeeder extends Seeder
             'title' => 'آیا کاربر عادی به پنل دسترسی داشته باشد؟',
             'options' => ['0' => 'خیر', '1' => 'بله'],
             'value' => "0",
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'can_user_logged_in_with_password'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::Radio,
+            'title' => 'امکان ورود با رمز عبور',
+            'options' => ['0' => 'خیر', '1' => 'بله'],
+            'value' => "1",
         ]);
     }
 }

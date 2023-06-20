@@ -42,42 +42,44 @@ use App\Modules\Messenger\React\Traits\Reacts as MessengerReacts;
 use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
 
 /**
- * @property-read int id
- * @property string email
- * @property string password
- * @property string mobile
- * @property string slug
- * @property string code
- * @property string real_name
- * @property string display_name
- * @property array roles
- * @property boolean is_blocked
- * @property FunnelStatus funnel_status
- * @property FunnelMeta funnel_meta
- * @property Badge badges
+ * @property-read int $id
+ * @property string $email
+ * @property string $username
+ * @property string $national_code
+ * @property string $password
+ * @property string $mobile
+ * @property string $slug
+ * @property string $code
+ * @property string $real_name
+ * @property string $display_name
+ * @property array $roles
+ * @property boolean $is_blocked
+ * @property FunnelStatus $funnel_status
+ * @property FunnelMeta $funnel_meta
+ * @property Badge $badges
  * @property UserAnswers $user_answer
  * @property \App\Core\User\Entities\Casts\PersonaMatch $persona_match
- * @property int wallet_balance
- * @property string gender
- * @property Carbon birth_date
- * @property int city
- * @property string activation_key
+ * @property int $wallet_balance
+ * @property string $gender
+ * @property Carbon $birth_date
+ * @property int $city
+ * @property string $activation_key
  * @property array $meta
- * @property int payment_count
- * @property int payment_sum
- * @property int payment_avg
- * @property Carbon last_payment_at
- * @property Carbon last_enrollment_at
- * @property Carbon last_login_at
- * @property Carbon created_at_fa
- * @property Carbon created_at
- * @property Carbon updated_at
+ * @property int $payment_count
+ * @property int $payment_sum
+ * @property int $payment_avg
+ * @property Carbon $last_payment_at
+ * @property Carbon $last_enrollment_at
+ * @property Carbon $last_login_at
+ * @property Carbon $created_at_fa
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * accessor
- * @property-read array permissions
- * @property-read int total_spent
- * @property-read string aff_id
- * @property-read string avatar
+ * @property-read array $permissions
+ * @property-read int $total_spent
+ * @property-read string $aff_id
+ * @property-read string $avatar
  */
 class User extends Authenticatable implements MessengerReactsInterface, MessengerReportsInterface
 {
@@ -147,16 +149,6 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
         return User::findByRole('crm_manager', 'crm_member');
     }
 
-    public static function generateCode(): string
-    {
-        $randomGeneratedCode = Str::random(6);
-        if (self::findByCode($randomGeneratedCode)) {
-            self::generateCode();
-        }
-
-        return $randomGeneratedCode;
-    }
-
     public static function updateUserRolesWhoHasThePosition(Position $position, $roles): void
     {
         $employees = Employee::with('user')->where('position_id', $position->id)->get();
@@ -174,6 +166,26 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     public static function getForSelect()
     {
         return self::query()->select('id', 'email', 'display_name')->get()->toArray();
+    }
+
+    public static function generateCodeWithId(int $id)
+    {
+        return strtolower(Str::random(4)).$id.strtolower(Str::random(6));
+    }
+
+    public function generateCode()
+    {
+        return static::generateCodeWithId($this->id);
+    }
+
+    public function getDefaultUsername()
+    {
+        return $this->id;
+    }
+
+    public function getDefaultDisplayName()
+    {
+        return "کاربر $this->id";
     }
 
     public function assignDefaultPosition()
@@ -418,7 +430,6 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
     }
 
     /*Accessors*/
-
     public function getAvatarAttribute()
     {
         if (isset($this->meta['avatar'])) {

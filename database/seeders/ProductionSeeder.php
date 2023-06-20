@@ -43,7 +43,6 @@ class ProductionSeeder extends Seeder
         $god = User::firstOrCreate(['mobile' => '09129619077'], [
             'real_name' => 'خدای پلتفرم',
             'display_name' => 'خدای پلتفرم',
-            'code' => User::generateCode(),
             'email' => 'god@loghman.solutions',
             'mobile' => '09129619077',
             'password' => Hash::make('password'),

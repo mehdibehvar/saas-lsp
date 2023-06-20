@@ -12,7 +12,7 @@
 
     <div class="header d-flex align-items-center">
         <button type="button" class="icon sm lg white btn-circle wizard-cta m-0"
-                data-wizard="{{ $isReset ? '.card-reset' : '.card-login' }}">
+                data-wizard="{{ $isReset ? '.card-reset' : '.card-auth' }}">
             <i class="si-arrow-right-r"></i>
         </button>
         <h3 class="title">ثبت کد تایید</h3>

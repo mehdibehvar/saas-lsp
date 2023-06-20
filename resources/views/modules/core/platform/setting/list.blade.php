@@ -88,7 +88,7 @@
                                     <div class="col-sm-4">
                                         @if($setting->options)
                                             @foreach($setting->options as $key => $value)
-                                                <label class="ms-3 @if($setting->payload?->is_ltr) ltr @endif">
+                                                <label class="ms-3 @if($setting->payload->is_ltr ?? false) ltr @endif">
                                                     <input type="{{$setting->type}}" name="{{ $setting->key }}[]"
                                                            value="{{ $key }}"
                                                            @if($setting->value && in_array($key,json_decode($setting->value, true))) checked="checked" @endif>

@@ -14,19 +14,21 @@ use App\Core\User\Entities\User;
 class Authenticator
 {
     private array $validatedData;
+
     public ?User $user;
 
     public static function data(array $data): self
     {
-        $authenticator = new self();
+        $authenticator = new self;
         $authenticator->validatedData = $data;
         $authenticator->user = $authenticator->user();
+
         return $authenticator;
     }
 
     public function login(): string
     {
-        if (!$this->user) {
+        if (! $this->user) {
             throw UserApplicationException::userDoesNotExist();
         }
 
@@ -41,32 +43,24 @@ class Authenticator
             throw UserApplicationException::userExists();
         }
 
-        $userRegistrationData = [];
-        $userRegistrationData['mobile'] = $this->validatedData['mobile'];
-        $userRegistrationData['email'] = $this->validatedData['email'];
+        $data = $this->validatedData;
 
-        if (!is_null($this->validatedData['display_name'] ?? null)) {
-            $userRegistrationData['display_name'] = $this->validatedData['display_name'];
-        }
-
-        if (!is_null($this->validatedData['password'] ?? null)) {
-            $userRegistrationData['password'] = Hash::make($this->validatedData['password']);
-        }
-
-        if (!is_null($this->validatedData['name'] ?? null)) {
-            $userRegistrationData['display_name'] = $this->validatedData['name'];
-        }
-
-        $userRegistrationData['code'] = User::generateCode();
-
-        $this->user = User::query()->create($userRegistrationData);
+        $user = new User;
+        $user->mobile = $data['mobile'] ?? null;
+        $user->email = $data['email'] ?? null;
+        $user->national_code = $data['national_code'] ?? null;
+        $user->username = $data['username'] ?? null;
+        $user->display_name = $data['name'] ?? ($data['display_name'] ?? null);
+        $user->password = isset($data['password']) ? Hash::make($data['password']) : null;
+        $user->save();
+        $this->user = $user;
 
         return $this;
     }
 
     public function verifyOtp(): bool
     {
-        if (!$this->user) {
+        if (! $this->user) {
             throw UserApplicationException::userDoesNotExist();
         }
 
@@ -100,7 +94,7 @@ class Authenticator
 
     public function passwordMatches(): self
     {
-        if (!Hash::check($this->validatedData['password'], $this->user->password)) {
+        if (! Hash::check($this->validatedData['password'], $this->user->password)) {
             throw UserApplicationException::mobileOrPasswordIsIncorrect();
         }
 
@@ -109,7 +103,7 @@ class Authenticator
 
     public function sendOtpNotification(string|int $otp): void
     {
-        if (!$this->user) {
+        if (! $this->user) {
             throw UserApplicationException::userDoesNotExist();
         }
 
@@ -126,16 +120,20 @@ class Authenticator
     {
         $mobile = $this->validatedData['mobile'] ?? ($this->validatedData['input'] ?? '');
         $email = $this->validatedData['email'] ?? ($this->validatedData['input'] ?? '');
+        $username = $this->validatedData['username'] ?? ($this->validatedData['input'] ?? '');
+        $nationalCode = $this->validatedData['national_code'] ?? ($this->validatedData['input'] ?? '');
 
         return $this->user ?? User::query()
             ->where('mobile', $mobile)
             ->orWhere('email', $email)
+            ->orWhere('username', $username)
+            ->orWhere('national_code', $nationalCode)
             ->first();
     }
 
     public function latestOtpMustNotBeExpired(): self
     {
-        if ($this->user and !$this->user->otpExpired()) {
+        if ($this->user and ! $this->user->otpExpired()) {
             throw UserApplicationException::otpHasSent();
         }
 
@@ -164,6 +162,7 @@ class Authenticator
     public function setUser(User $user): self
     {
         $this->user = $user;
+
         return $this;
     }
 }

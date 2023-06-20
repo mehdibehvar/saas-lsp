@@ -37,7 +37,11 @@ class AuthenticationController extends Controller
         }
 
         try {
-            $authenticator = Authenticator::data($validator->all());
+            $data = $validator->only([
+                                         'name', 'national_code', 'username', 'display_name',
+                                         'email', 'mobile', 'password',
+                                     ]);
+            $authenticator = Authenticator::data($data);
             $authenticator->register();
             /* @var User $user */
             $user = $authenticator->user();
@@ -187,7 +191,11 @@ class AuthenticationController extends Controller
     {
         /* @var User $user */
         $user = UserService::user();
-        if ($user->emailVerified() && $user->mobileVerified()) {
+        $verificationFields = json_decode(setting('verification_fields', "[]"), true);
+        if (
+            (!in_array('email', $verificationFields) || $user->emailVerified()) &&
+            (!in_array('mobile', $verificationFields) || $user->mobileVerified())
+        ) {
             return WebResponse::redirect('dashboard');
         }
 
