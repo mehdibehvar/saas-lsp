@@ -2,6 +2,7 @@
 
 namespace App\Modules\CMS\DTOs;
 
+use App\Core\User\Facades\UserService;
 use Illuminate\Support\Carbon;
 use App\Modules\CMS\Enums\PostType;
 
@@ -45,6 +46,7 @@ class CreatePostDTO
             'deadline' => $this->getDeadline(),
             'author_id' => $this->getAuthorId(),
             'note' => $this->getNote(),
+            'creator_id' => $this->getCreatorId()
         ];
     }
 
@@ -99,5 +101,10 @@ class CreatePostDTO
     public function getNote(): string
     {
         return $this->note;
+    }
+
+    public function getCreatorId(): int
+    {
+        return UserService::user();
     }
 }

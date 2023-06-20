@@ -15,6 +15,7 @@ class ProductsJob implements ShouldQueue
 
     public function __construct()
     {
+        $this->onQueue('migrate_products');
     }
 
     public function handle()

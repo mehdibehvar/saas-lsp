@@ -11,7 +11,7 @@ use Illuminate\Queue\SerializesModels;
 
 class PostDeleted extends BaseBusinessEvent
 {
-    use SerializesModels;
+    use SerializesModels, PostCustomVariables;
 
     public User $user;
 
@@ -31,11 +31,6 @@ class PostDeleted extends BaseBusinessEvent
     }
 
     public static function conditions(): array
-    {
-        return [];
-    }
-
-    public static function customVariables(): array
     {
         return [];
     }
