@@ -45,6 +45,7 @@ Route::prefix('auth')->name('api.auth.')->group(function () {
     Route::post('register', [AuthenticationController::class, 'register'])->name('register')->middleware('guest');
     Route::post('verify-otp', [AuthenticationController::class, 'verifyOTP'])->name('verify-otp')->middleware('guest');
     Route::post('send-otp', [AuthenticationController::class, 'sendOTP'])->name('send-otp')->middleware('guest');
+    Route::post('reset-password', [AuthenticationController::class, 'doReset'])->name('reset-password')->middleware('auth:sanctum');
     Route::get('logout', [AuthenticationController::class, 'logout'])->name('logout')->middleware('auth:sanctum');
     Route::get('methods', [AuthenticationController::class, 'getAuthMethod'])->name('auth-methods');
 });

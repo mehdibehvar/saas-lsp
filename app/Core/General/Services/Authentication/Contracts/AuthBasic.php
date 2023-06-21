@@ -51,7 +51,7 @@ abstract class AuthBasic
             }
 
             $user = $authenticator->user();
-            if ($request->has('password-reset')) {
+            if ($request->has('password-reset') && $request->get('password-reset') == 1) {
                 $user->allowToPasswordReset()->save();
             }
             $token = $user->createToken(config('sanctum.token_name'));

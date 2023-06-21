@@ -129,7 +129,7 @@ class AuthenticationController extends Controller
         /* @var User $user */
         $user = UserService::user();
         if (! $user->canResetPassword()) {
-            abort(403);
+            return JsonResponse::error('شما دسترسی لازم را ندارید.');
         }
 
         $validator = ResetPasswordValidator::fromRequest($request->all());
