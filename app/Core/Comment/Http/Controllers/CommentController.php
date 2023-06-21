@@ -2,6 +2,10 @@
 
 namespace App\Core\Comment\Http\Controllers;
 
+use App\Core\Comment\Events\CommentApproved;
+use App\Core\Comment\Events\CommentCreated;
+use App\Core\Comment\Events\CommentDeleted;
+use App\Core\Comment\Events\CommentUpdated;
 use App\Core\Comment\Validators\CreateCommentValidator;
 use App\Core\Comment\Validators\PartialUpdateCommentValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -46,12 +50,15 @@ class CommentController extends Controller
     public function create(Request $request)
     {
         CreateCommentValidator::validateOrFail($request->all());
-        Comment::create(
+        $comment = Comment::create(
             array_merge($request->all(), [
                 'entity_id' => $request->get('ei'),
                 'entity_type' => modules($request->get('et'))->namespace
             ])
         );
+
+        event(new CommentCreated($comment));
+
         return JsonResponse::json('کامنت با موفقیت ثبت شد!', Response::HTTP_ACCEPTED);
     }
 
@@ -59,12 +66,20 @@ class CommentController extends Controller
     {
         PartialUpdateCommentValidator::validateOrFail($request->all());
         $comment->update($request->all());
+
+        event(new CommentUpdated($comment));
+
+        if ($comment->status == 'approved') return event(new CommentApproved($comment));
+
         return JsonResponse::json('کامنت با موفقیت بروز شد!', Response::HTTP_ACCEPTED);
     }
 
     public function delete(Comment $comment)
     {
         $comment->delete();
+
+        event(new CommentDeleted($comment));
+
         return JsonResponse::json('کامنت با موفقیت حذف شد!', Response::HTTP_ACCEPTED);
     }
 }

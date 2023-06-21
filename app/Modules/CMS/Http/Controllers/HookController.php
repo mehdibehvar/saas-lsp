@@ -11,6 +11,10 @@ use App\Core\Term\Enums\TermType;
 use App\Core\User\Entities\User;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Enums\HookStatus;
+use App\Modules\CMS\Events\Hooks\HookCreated;
+use App\Modules\CMS\Events\Hooks\HookDeleted;
+use App\Modules\CMS\Events\Hooks\HookPublished;
+use App\Modules\CMS\Events\Hooks\HookUpdated;
 use App\Modules\CMS\Http\Filters\HookFilter;
 use App\Modules\CMS\Validators\CreateBannerValidator;
 use App\Modules\CMS\Validators\UpdateHookValidator;
@@ -74,6 +78,8 @@ class HookController extends Controller
 
         $this->syncTerms($request, $hook);
 
+        event(new HookCreated($hook));
+
         return JsonResponse::json('قلاب با موفقیت ابجاد شد!', Response::HTTP_ACCEPTED, [
             'backUrl' => route('cms.hook.edit', $hook->id),
         ]);
@@ -113,12 +119,19 @@ class HookController extends Controller
 
         $this->syncTerms($request, $hook);
 
+        event(new HookUpdated($hook));
+
+        if ($hook->status->value == 'published') event(new HookPublished($hook));
+
         return JsonResponse::json('قلاب با موفقیت بروز شد!', Response::HTTP_ACCEPTED);
     }
 
     public function delete(Hook $hook)
     {
         $hook->delete();
+
+        event(new HookDeleted($hook));
+
         return JsonResponse::json('قلاب با موفقیت حذف شد!', Response::HTTP_ACCEPTED);
     }
 
