@@ -27,13 +27,9 @@
             <i class="icon si-comment-text"></i>
             پشتیبانی
         </a>
-        <a href="">
-            <i class="icon si-invoice"></i>
-            فاکتورهای مالی
-        </a>
-        <a href="{{ route('me.income.list') }}">
+        <a href="{{ route('me.enrollment.stats') }}">
             <i class="icon si-chart-column"></i>
-            درآمدهای من
+            آمار و فاکتورها
         </a>
         @if(session()->has('login_as_yourself'))
             <a href="{{ route('core.user.login-as-yourself') }}" class="text-danger">

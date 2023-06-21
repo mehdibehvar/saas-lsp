@@ -6,27 +6,21 @@
     @endcomponent
 @endsection
 @section('content')
-    <div class="dash-content section-enrollment-screen">
+    <div class="dash-content p-stable section-enrollment-screen position-relative">
         @if(isset($chapter))
             <section class="gap-0" data-jsc="tabs">
-                <div class="header p-0 card-info sticky-top bg-white" id="header">
+                <div class="header p-0 card-info" id="header">
                     <div class="item tab active">
-                        <i class="icon si-play d-flex d-md-none"></i>
-                        <div class="text">
-                            <span class="title">ویدیو</span>
-                        </div>
+                        <span class="title">ویدیو</span>
                     </div>
                     <div class="item tab">
-                        <i class="icon si-question d-flex d-md-none"></i>
-                        <div class="text">
-                            <span class="title">سوالات</span>
-                        </div>
+                        <span class="title">سوالات</span>
                     </div>
                     <div class="item tab ms-auto">
-                        <i class="icon si-comment-text d-flex d-md-none"></i>
-                        <div class="text">
-                            <span class="title">نظرات</span>
-                        </div>
+                        <span class="title">نظرات</span>
+                    </div>
+                    <div class="tab p-0 ps-2 d-flex d-xl-none">
+                        <button class="btn-circle sm si-menu-r" onclick="toggleClass(this, '.section-chapters', 'show')"></button>
                     </div>
                 </div>
                 @relativeInclude('partials.tab-video.index')

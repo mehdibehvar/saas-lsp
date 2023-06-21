@@ -1,0 +1,7 @@
+.section-enrollment-screen{
+    .section-chapters{
+        min-width: calc(100vw - (var(--base-gutter) * 2)) !important;
+        max-width: calc(100vw - (var(--base-gutter) * 2)) !important;
+        left: calc((100vw + (var(--base-gutter) * 2)) * -1);
+    }
+}
