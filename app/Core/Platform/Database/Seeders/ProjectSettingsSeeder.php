@@ -132,6 +132,13 @@ class ProjectSettingsSeeder extends Seeder
             'options' => Position::getForSelect(),
             'value' => "user",
         ]);
+        Setting::query()->firstOrCreate(['key' => 'username_label'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::Text,
+            'title' => 'لیبل نام کاربری',
+            'value' => "نام کاربری",
+        ]);
         Setting::query()->firstOrCreate(['key' => 'user_login_fields'], [
             'module' => 'platform',
             'hidden' => 1,

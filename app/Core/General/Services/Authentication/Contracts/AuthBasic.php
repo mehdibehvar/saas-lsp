@@ -5,7 +5,7 @@ namespace App\Core\General\Services\Authentication\Contracts;
 use App\Core\General\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Core\General\Services\Authentication\Strategies\Authenticator;
 use App\Core\General\Services\Authentication\Utilities\Response;
-use App\Core\General\Services\Authentication\Validators\PasswordBased\VerifyOtpValidator;
+use App\Core\General\Services\Authentication\Validators\VerifyOtpValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
@@ -38,24 +38,10 @@ abstract class AuthBasic
 
     public function verify(Request $request): Response
     {
-        if ($request->has('otp_1')) {
-            $otp = sprintf("%s%s%s%s%s%s",
-                $request->get('otp_6'),
-                $request->get('otp_5'),
-                $request->get('otp_4'),
-                $request->get('otp_3'),
-                $request->get('otp_2'),
-                $request->get('otp_1'),
-            );
-
-            $request->request->add(['otp' => $otp]);
-        }
-
         $verifyOtpValidator = VerifyOtpValidator::validateOrFail($request->all());
 
         try {
             $authenticator = Authenticator::data($verifyOtpValidator->all());
-
             $authenticator->verifyOtp();
 
             if (is_valid_mobile($verifyOtpValidator->get('input'))) {
@@ -78,6 +64,6 @@ abstract class AuthBasic
             return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        return Response::send('در حال ورود ...', StatusCode::HTTP_OK);
+        return Response::send('تایید شد.', StatusCode::HTTP_OK);
     }
 }

@@ -19,11 +19,11 @@ $(document).ready(function () {
     updateInputs($('.card-auth input[name=input]').val());
 });
 
-$(document).on('keyup', '.card-auth input[name=input]', function () {
+$(document).on('keyup', '.card-auth input[name=input], .card-reset input[name=input]', function () {
     updateInputs($(this).val());
 });
 
-$(document).on('change', '.card-auth input[name=input]', function () {
+$(document).on('change', '.card-auth input[name=input], .card-reset input[name=input]', function () {
     updateInputs($(this).val());
 });
 
