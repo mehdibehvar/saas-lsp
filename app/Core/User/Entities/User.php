@@ -395,9 +395,7 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public function canResetPassword()
     {
-        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
-
-        return isset($meta['allow_to_password_reset']) && Carbon::parse($meta['allow_to_password_reset'])
+        return isset($this->meta['allow_to_password_reset']) && Carbon::parse($this->meta['allow_to_password_reset'])
                 ->gt(Carbon::now());
     }
 

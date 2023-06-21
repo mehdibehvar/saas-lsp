@@ -1,4 +1,4 @@
-<div class="ajax-form card card-auth wizard-item active">
+<div class="card card-auth wizard-item active">
 
     <i class="icon si-tablet-r"></i>
     <h3 class="title">اگر حساب کاربری دارید، وارد شوید:</h3>

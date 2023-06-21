@@ -1,4 +1,4 @@
-<form class="ajax-form card card-reset wizard-item active" action="{{ route('auth.send.otp') }}"
+<form class="card card-reset wizard-item active" action="{{ route('auth.send.otp') }}"
       method="post" data-jsc="ajax-form" data-after-success="wizard" data-wizard=".card-verification">
     @csrf
     <input type="hidden" name="auth_method" value="OtpBased">
