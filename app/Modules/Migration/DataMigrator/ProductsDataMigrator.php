@@ -5,6 +5,7 @@ namespace App\Modules\Migration\DataMigrator;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductStreamService;
 use App\Modules\LMS\Product\Enums\ProductSupportType;
+use App\Modules\LMS\Product\Enums\ProductType;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Helper\ProgressBar;
@@ -61,7 +62,7 @@ class ProductsDataMigrator extends Command
     {
         return [
             'id' => $product->id,
-            'type' => $product->type,
+            'type' => $this->convertOldProductTypeToNewOne($product->type),
             'support_type' => ProductSupportType::Ticketing->value,
             'slug' => $product->slug,
             'title' => $product->title,
@@ -139,6 +140,18 @@ class ProductsDataMigrator extends Command
             3 => ProductStatus::InProgress->value,
             4 => ProductStatus::Completed->value,
             6 => ProductStatus::Archived->value
+        };
+    }
+
+    private function convertOldProductTypeToNewOne($type)
+    {
+
+        return match ($type) {
+            1, 6 => ProductType::OnlineCourse->value,
+            2, 3 => ProductType::OnlineWebinar->value,
+            4 => ProductType::OnlineAssessment->value,
+            5 => ProductType::OnlineContest->value,
+            7 => ProductType::SubscriptionChannel->value
         };
     }
 }
