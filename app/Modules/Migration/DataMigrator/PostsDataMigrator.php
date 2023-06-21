@@ -83,21 +83,30 @@ class PostsDataMigrator extends Command
         };
     }
 
-    private function getThumbnail($postMeta)
+    private function getThumbnail($postId)
     {
 //        $metaValue = $postMeta->where('meta_key', '_wp_attachment_metadata')->first();
 
+        $attachment = DB::connection('migration_source_db')->table('lo7l_posts')
+            ->where('post_parent', $postId)
+            ->where('post_type', 'attachment')
+            ->orderByDesc('ID')
+            ->first();
+
+        if (is_null($attachment)) {
+            return null;
+        }
+
         $metaValue = DB::connection('migration_source_db')
             ->table('lo7l_postmeta')
-            ->where('parent_id', $postMeta->ID)
+            ->where('post_id', $attachment->ID)
             ->where('meta_key', '_wp_attachment_metadata')
-            ->orderByDesc('ID')
             ->first();
 
         if (is_null($metaValue)) {
             return null;
         }
 
-        return unserialize($metaValue->meta_value)['file'];
+        return unserialize($metaValue->meta_value)['file'] ?? null;
     }
 }
