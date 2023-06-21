@@ -38,7 +38,10 @@ abstract class AuthBasic
 
     public function verify(Request $request): Response
     {
-        $verifyOtpValidator = VerifyOtpValidator::validateOrFail($request->all());
+        $verifyOtpValidator = VerifyOtpValidator::fromRequest($request->all());
+        if ($verifyOtpValidator->hasErrors() or $verifyOtpValidator->hasCustomError()) {
+            return Response::send($verifyOtpValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
+        }
 
         try {
             $authenticator = Authenticator::data($verifyOtpValidator->all());
