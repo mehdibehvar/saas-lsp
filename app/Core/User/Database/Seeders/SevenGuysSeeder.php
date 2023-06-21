@@ -59,7 +59,7 @@ class SevenGuysSeeder extends Seeder
         self::$users->push($user);
 
         $user = User::query()
-            ->firstOrCreate(['mobile' => '09398561672', 'email' => 'alikhosravi175@yahoo.com'], [
+            ->firstOrCreate(['mobile' => '09398561672', 'email' => 'alikhosravi175@gmail.com'], [
                 'real_name' => 'علی خسروی',
                 'display_name' => 'علی خسروی',
                 'password' => Hash::make('password'),

@@ -10,7 +10,19 @@
         <div class="inputs">
             <div class="input lg">
                 <input type="text" name="input" class="ltr">
-                <label>شماره موبایل یا ایمیل</label>
+                @if($userLoginFields = setting('user_login_fields'))
+                    <label>
+                        @php($available = config('platform.available_user_login_fields'))
+                        @foreach(json_decode($userLoginFields, true) as $field)
+                            <span>{{ isset($available[$field]) ? $available[$field] : $field }}</span>
+                            @if(!$loop->last)
+                                <span>یا</span>
+                            @endif
+                        @endforeach
+                    </label>
+                @else
+                    <label>شماره موبایل</label>
+                @endif
             </div>
         </div>
 

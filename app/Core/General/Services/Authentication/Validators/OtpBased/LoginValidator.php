@@ -14,11 +14,21 @@ class LoginValidator extends EntityValidator
         ];
     }
 
+    public function attributes(): array
+    {
+        $userLoginFields = json_decode(setting('user_login_fields', "[]"), true);
+        $trans = LoginValidator::transFields($userLoginFields);
+
+        return [
+            'input' => $trans
+        ];
+    }
+
     public function hasCustomError(): bool
     {
         $input = $this->get('input');
         $userLoginFields = json_decode(setting('user_login_fields', "[]"), true);
-        $trans = count($userLoginFields) > 2 ? 'مشخصات' : $this->transFields($userLoginFields);
+        $trans = count($userLoginFields) > 2 ? 'مشخصات' : self::transFields($userLoginFields);
         $userFound = false;
 
         if (in_array('email', $userLoginFields) && is_valid_email($input)) {
@@ -58,7 +68,7 @@ class LoginValidator extends EntityValidator
         return false;
     }
 
-    public function transFields($userLoginFields)
+    public static function transFields($userLoginFields)
     {
         $availableUserLoginFields = config('platform.available_user_login_fields');
         $text = '';
@@ -68,7 +78,7 @@ class LoginValidator extends EntityValidator
                 $text .= $trans;
                 continue;
             }
-            $text .= "یا $trans";
+            $text .= " یا $trans";
         }
 
         return $text;

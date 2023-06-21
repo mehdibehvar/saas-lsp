@@ -42,7 +42,7 @@ class OtpBased extends AuthBasic implements WithOtp
 
     public function send(Request $request): Response
     {
-        $sendOtpValidator = SendOtpValidator::fromRequest($request->all());
+        $sendOtpValidator = LoginValidator::fromRequest($request->all());
         if($sendOtpValidator->hasErrors() or $sendOtpValidator->hasCustomError()){
             return Response::send($sendOtpValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
