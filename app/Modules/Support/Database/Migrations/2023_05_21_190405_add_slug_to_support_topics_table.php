@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up()
     {
-        Schema::table('support_replies', function (Blueprint $table) {
+        Schema::table('support_topics', function (Blueprint $table) {
             $table->string('slug')->after('title')->nullable();
         });
     }
@@ -19,7 +19,7 @@ return new class extends Migration {
      */
     public function down()
     {
-        Schema::table('support_replies', function (Blueprint $table) {
+        Schema::table('support_topics', function (Blueprint $table) {
             $table->dropColumn('slug');
         });
     }
