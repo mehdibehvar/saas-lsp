@@ -105,6 +105,7 @@ class ProductController extends Controller
             $product->total_duration = $product->total_attachments_durations;
             $product->overall_review = ceil($product->overall_review);
             $product->enrollments_count = $product->enrollments_count;
+            $product->persona = $product->personas_detail;
 
             return $product;
         });

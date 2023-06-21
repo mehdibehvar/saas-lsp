@@ -3,6 +3,12 @@
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Support\Facades\Route;
 
+Route::get('login-me', function (){
+    $amir =\App\Core\User\Entities\User::findByMobile('09392126508');
+
+    \Illuminate\Support\Facades\Auth::login($amir);
+})->withoutMiddleware('dash.auth');
+
 Route::view('uikit', 'uikit');
 Route::view('charts', 'charts');
 

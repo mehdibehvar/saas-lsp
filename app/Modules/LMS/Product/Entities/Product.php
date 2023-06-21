@@ -5,6 +5,7 @@ namespace App\Modules\LMS\Product\Entities;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
+use App\Core\Persona\Entities\Persona;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
 use App\Modules\LMS\QC\Entities\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -382,6 +383,13 @@ class Product extends Model
     }
 
     /*Accessors*/
+    public function getPersonasDetailAttribute()
+    {
+        $personaIds = $this->attributes['persona_ids'] ?? [];
+
+        return Persona::findMany($personaIds)->toArray();
+    }
+
     public function getTotalAttachmentsDurationsAttribute($value)
     {
         $itemIds = $this->items()->whereNotNull('published_at')->pluck('id')->toArray();
