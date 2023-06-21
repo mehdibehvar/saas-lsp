@@ -37,6 +37,7 @@ class EnrollmentController extends Controller
             ->search($request->get('s'))
             ->product($request->get('product'))
             ->type($request->get('type'))
+            ->orderBy('id', 'desc')
             ->paginate(config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
 
         $products = Product::query()->select(['id', 'title'])->get()->map(function ($item) {
@@ -46,9 +47,8 @@ class EnrollmentController extends Controller
         $onSaleProducts = Product::getOnSaleProducts();
         $onSaleProductsAndChapter = Product::getOnSaleProductAndChapters();
         $enrollmentTypes = EnrollmentType::persianList();
-        $users = User::all();
 
-        return WebResponse::view('modules.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes', 'users', 'onSaleProductsAndChapter'));
+        return WebResponse::view('modules.lms.enrollment.list', compact('enrollments', 'products', 'onSaleProducts', 'enrollmentTypes', 'onSaleProductsAndChapter'));
     }
 
     public function updateActivation(Request $request, Enrollment $enrollment)
@@ -105,7 +105,7 @@ class EnrollmentController extends Controller
     {
         $enrollFreelyValidator = EnrollFreelyValidator::validateOrFail($request->all());
 
-        $user = User::find($enrollFreelyValidator->get('user_id')[0]);
+        $user = User::find($enrollFreelyValidator->get('user_id'));
 
         $subscription = Enrollment::direct($enrollFreelyValidator->getEntity(), $user, $enrollFreelyValidator->enrollmentType, $enrollFreelyValidator->get('pay_amount'));
         $subscription->description = "ثبت نام توسط " . UserService::user()->display_name . "<br>" . $enrollFreelyValidator->get('description');
@@ -174,7 +174,7 @@ class EnrollmentController extends Controller
         $courseName = Product::find($addCertificationValidator->get('product_id')[0])->title;
 
         Certification::create([
-            'user_id' => $addCertificationValidator->get('user_id')[0],
+            'user_id' => $addCertificationValidator->get('user_id'),
             'username' => $addCertificationValidator->get('fullname'),
             'course_name' => $courseName,
             'grade' => $grade ?? 'B',
@@ -185,7 +185,7 @@ class EnrollmentController extends Controller
 
         $link = "https://7Learn.com/crt?h=$hash";
 
-        $user = User::find($addCertificationValidator->get('user_id')[0]);
+        $user = User::find($addCertificationValidator->get('user_id'));
 
         return JsonResponse::success(sprintf("آدرس گواهی صادر شده: %s", $link));
     }

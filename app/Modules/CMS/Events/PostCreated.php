@@ -2,7 +2,6 @@
 
 namespace App\Modules\CMS\Events;
 
-use App\Core\Access\Entities\Role;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
@@ -11,7 +10,7 @@ use Illuminate\Queue\SerializesModels;
 
 class PostCreated extends BaseBusinessEvent
 {
-    use SerializesModels;
+    use SerializesModels, PostCustomVariables;
 
     public User $creator;
 
@@ -31,11 +30,6 @@ class PostCreated extends BaseBusinessEvent
     }
 
     public static function conditions(): array
-    {
-        return [];
-    }
-
-    public static function customVariables(): array
     {
         return [];
     }

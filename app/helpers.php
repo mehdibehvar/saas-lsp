@@ -1,10 +1,55 @@
 <?php
 
-use App\Modules\HR\Shared\Entities\Employee;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
-use Laravel\Sanctum\PersonalAccessToken;
 use App\Core\Access\Enums\RoleLevel;
+
+
+if (!function_exists('convert_byte')) {
+    function convert_byte($bytes, $decimals = 2)
+    {
+        $units = ['B', 'KB', 'MB', 'GB', 'TB'];
+        $persianUnits = ['بایت', 'کیلوبایت', 'مگابایت', 'گیگابایت', 'ترابایت'];
+
+        $kilobytes = $bytes / 1024;
+        $megabytes = $kilobytes / 1024;
+
+        $selectedUnit = 0;
+        $formattedValue = $bytes;
+
+        if ($bytes >= 1024) {
+            while ($kilobytes >= 1024 && $selectedUnit < count($units) - 1) {
+                $kilobytes /= 1024;
+                $megabytes /= 1024;
+                $selectedUnit++;
+            }
+
+            $formattedValue = $selectedUnit === 1 ? round($kilobytes, $decimals) : round($megabytes, $decimals);
+        }
+
+        return [
+            'unit' => $persianUnits[$selectedUnit],
+            'size' => \App\Core\General\Utilities\Lang::toPersian($formattedValue),
+        ];
+    }
+}
+
+if (!function_exists('convert_seconds_to_persian_time')) {
+    function convert_seconds_to_persian_time($seconds)
+    {
+        $hours = floor($seconds / 3600);
+        $minutes = floor(($seconds % 3600) / 60);
+        $remainingSeconds = $seconds % 60;
+
+        if ($hours > 0) {
+            $time = \Carbon\Carbon::createFromTime($hours, $minutes, $remainingSeconds, 'Asia/Tehran')->isoFormat('HH:mm:ss');
+        } else {
+            $time = \Carbon\Carbon::createFromTime(0, $minutes, $remainingSeconds, 'Asia/Tehran')->isoFormat('mm:ss');
+        }
+
+        return \App\Core\General\Utilities\Lang::toPersian($time);
+    }
+}
 
 if (!function_exists('has_min_access')) {
     function has_min_access(RoleLevel $roleLevel, string $module): bool
@@ -744,16 +789,24 @@ if (!function_exists('setting')) {
     }
 }
 
-if (! function_exists('storage_url')) {
+if (!function_exists('storage_url')) {
     function storage_url($uri)
     {
         return Storage::url($uri);
     }
 }
 
-if (! function_exists('base_storage_url')) {
+if (!function_exists('base_storage_url')) {
     function base_storage_url()
     {
         return config('filesystems.disks.uploader.base_url');
+    }
+}
+
+if (! function_exists('get_cookie_domain')) {
+    function get_cookie_domain() {
+        $domain = config('app.url');
+
+        return parse_url($domain)['host'] ?? null;
     }
 }

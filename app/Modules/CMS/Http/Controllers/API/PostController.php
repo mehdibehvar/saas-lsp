@@ -18,7 +18,8 @@ class PostController extends Controller
     {
         $apiDTO = APIDTO::fromRequest($request);
 
-        $posts = $apiDTO->filterInstance(new PostFilter());
+        $postsFilter = (new PostFilter());
+        $posts = $apiDTO->filterInstance($postsFilter);
 
         if ($request->has('order_by')) {
             $posts = $posts->orderBy('id', $request->get('order_by'));

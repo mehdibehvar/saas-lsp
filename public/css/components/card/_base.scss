@@ -102,7 +102,10 @@
         }
 
         .icon {
-            font-size: 40px;
+            --size: 60px;
+            width: var(--size);
+            height: var(--size);
+            font-size: var(--size);
             color: var(--theme);
         }
 
@@ -1018,7 +1021,6 @@
         border-radius: calc(var(--base-radius) / 2);
     }
 }
-
 .list-row-simple {
     background: var(--list-row-simple-bg);
     padding: calc(var(--base-gutter) * 2);

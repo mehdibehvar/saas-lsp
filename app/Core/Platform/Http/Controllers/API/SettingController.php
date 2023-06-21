@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 
 class SettingController
 {
-    public function get(Request $request)
+    public function list(Request $request)
     {
         $validator = ApiSettingValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
@@ -18,7 +18,6 @@ class SettingController
         $keys = $validator->get('keys');
         $settings = Setting::query()
             ->whereIn('key', $keys)
-            ->where('hidden', '=', 0)
             ->get(['key', 'value']);
 
         return JsonResponse::success('', ($settings?->toArray() ?? []));
