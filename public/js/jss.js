@@ -914,7 +914,7 @@ const Utils = {
                     if (Utils.isURL(customUrl)) {
                         redirect_to = customUrl
                     }
-                    if (response.data.backUrl) {
+                    if (response.data && response.data.backUrl) {
                         redirect_to = response.data.backUrl
                     }
                     setTimeout(function () {
