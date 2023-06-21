@@ -107,6 +107,8 @@ class PostsDataMigrator extends Command
             return null;
         }
 
-        return unserialize($metaValue->meta_value)['file'] ?? null;
+        $unserializedMetaValue = unserialize($metaValue->meta_value);
+
+        return isset($unserializedMetaValue['file']) ? ("https://s.7learn.com/uploads/" . $unserializedMetaValue['file']) : null;
     }
 }
