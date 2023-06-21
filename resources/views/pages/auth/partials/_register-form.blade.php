@@ -6,7 +6,7 @@
     <h3 class="title">ثبت نام</h3>
 
     @php($availableRegistrationFields = config('platform.available_registration_fields'))
-    @php($registrationFields = json_decode(setting('registration_fields', "[]"), true))
+    @php($registrationFields = json_decode(setting('registration_fields', "[]"), true) ?? [])
     @php(sort($registrationFields))
     @if(count($registrationFields) > 0)
         @foreach($registrationFields as $field)

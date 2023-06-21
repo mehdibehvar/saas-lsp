@@ -18,7 +18,7 @@
                             <div class="card">
                                 <div class="card-body">
                                     <p class="text-warning">کاربر گرامی قبل از ورود باید اطلاعات حساب کاربری خود را تایید کنید.</p>
-                                    @php($verificationFields = json_decode(setting('verification_fields', "[]"), true))
+                                    @php($verificationFields = json_decode(setting('verification_fields', "[]"), true) ?? [])
 
                                     @if(in_array('mobile', $verificationFields))
                                         <div class="verify-mobile mb-3">

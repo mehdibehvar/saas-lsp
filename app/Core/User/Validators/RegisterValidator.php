@@ -9,7 +9,7 @@ class RegisterValidator extends EntityValidator
 {
     public function rules(): array
     {
-        $userLoginFields = json_decode(setting('required_registration_fields', "[]"), true);
+        $userLoginFields = json_decode(setting('required_registration_fields', "[]"), true) ?? [];
 
         return [
             'name' => ['nullable', 'string', 'min:3'],

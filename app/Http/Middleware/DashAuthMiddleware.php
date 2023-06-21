@@ -33,7 +33,7 @@ class DashAuthMiddleware
         }
 
         $user = Auth::user();
-        $verificationFields = json_decode(setting('verification_fields', "[]"), true);
+        $verificationFields = json_decode(setting('verification_fields', "[]"), true) ?? [];
         if (
             (in_array('email', $verificationFields) && ! $user->emailVerified()) ||
             (in_array('mobile', $verificationFields) && ! $user->mobileVerified())
