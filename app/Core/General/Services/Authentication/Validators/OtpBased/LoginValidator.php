@@ -3,6 +3,7 @@
 namespace App\Core\General\Services\Authentication\Validators\OtpBased;
 
 use App\Core\General\Contracts\EntityValidator;
+use App\Core\General\Services\Authentication\Utilities\Fields;
 use App\Core\User\Entities\User;
 
 class LoginValidator extends EntityValidator
@@ -16,11 +17,8 @@ class LoginValidator extends EntityValidator
 
     public function attributes(): array
     {
-        $userLoginFields = json_decode(setting('user_login_fields', "[]"), true);
-        $trans = LoginValidator::transFields($userLoginFields);
-
         return [
-            'input' => $trans
+            'input' => Fields::authLabel()
         ];
     }
 
@@ -28,7 +26,7 @@ class LoginValidator extends EntityValidator
     {
         $input = $this->get('input');
         $userLoginFields = json_decode(setting('user_login_fields', "[]"), true);
-        $trans = count($userLoginFields) > 2 ? 'مشخصات' : self::transFields($userLoginFields);
+        $trans = count($userLoginFields) > 2 ? 'مشخصات' : Fields::authLabel();
         $userFound = false;
 
         if (in_array('email', $userLoginFields) && is_valid_email($input)) {
@@ -66,21 +64,5 @@ class LoginValidator extends EntityValidator
         }
 
         return false;
-    }
-
-    public static function transFields($userLoginFields)
-    {
-        $availableUserLoginFields = config('platform.available_user_login_fields');
-        $text = '';
-        foreach ($userLoginFields as $field) {
-            $trans = $availableUserLoginFields[$field] ?? $field;
-            if (empty($text)) {
-                $text .= $trans;
-                continue;
-            }
-            $text .= " یا $trans";
-        }
-
-        return $text;
     }
 }
