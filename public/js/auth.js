@@ -6,6 +6,18 @@ $(document).on('click', '.wizard-cta', function () {
     $(wizard).hide().fadeIn().css('display', '-webkit-flex').css('display', 'flex');
 });
 
+$(document).on('click', '.toggle-password', function () {
+    let _this = $(this);
+
+    _this.find('i').toggleClass('si-eye si-eye-slash');
+    let input = _this.siblings('input');
+    if (input.attr('type') == 'password') {
+        input.attr('type', 'text');
+    } else {
+        input.attr('type', 'password');
+    }
+});
+
 // Auth
 $(document).on('click', '.item.right', function () {
     $('.section-auth').addClass('bg-right').removeClass('bg-left');
