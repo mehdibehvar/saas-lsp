@@ -57,7 +57,7 @@ class PostsDataMigrator extends Command
             'author_id' => $post->post_author,
             'title' => $post->post_title,
             'content' => $post->post_content,
-            'thumbnail' => $this->getThumbnail($postMeta),
+            'thumbnail' => $this->getThumbnail($post->ID),
             'status' => $this->convertWordpressStatusToCmsStatus($post->post_status),
             'published_at' => $post->post_date,
             'updated_at' => $post->post_modified,
@@ -85,7 +85,14 @@ class PostsDataMigrator extends Command
 
     private function getThumbnail($postMeta)
     {
-        $metaValue = $postMeta->where('meta_key', '_wp_attachment_metadata')->first();
+//        $metaValue = $postMeta->where('meta_key', '_wp_attachment_metadata')->first();
+
+        $metaValue = DB::connection('migration_source_db')
+            ->table('lo7l_postmeta')
+            ->where('parent_id', $postMeta->ID)
+            ->where('meta_key', '_wp_attachment_metadata')
+            ->orderByDesc('ID')
+            ->first();
 
         if (is_null($metaValue)) {
             return null;
