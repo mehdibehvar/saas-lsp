@@ -6,11 +6,14 @@ use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Enums\SettingType;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Cache;
 
 class ProjectSettingsSeeder extends Seeder
 {
     public function run()
     {
+        Cache::forget('settings.all:'.App::getLocale());
         Setting::query()->firstOrCreate(['key' => 'business_type'], [
             'module' => 'platform',
             'hidden' => 1,
