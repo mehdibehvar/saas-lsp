@@ -100,7 +100,7 @@ class AuthenticationController extends Controller
         try {
             $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
             if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
-                return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+                return JsonResponse::json($authMethodValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
             }
 
             $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
@@ -134,7 +134,7 @@ class AuthenticationController extends Controller
 
         $validator = ResetPasswordValidator::fromRequest($request->all());
         if ($validator->hasErrors() or $validator->hasCustomError()) {
-            return Response::send($validator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
+            return JsonResponse::json($validator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         try {
@@ -243,7 +243,7 @@ class AuthenticationController extends Controller
         try {
             $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
             if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
-                return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+                return JsonResponse::json($authMethodValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
             }
 
             $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
@@ -329,7 +329,7 @@ class AuthenticationController extends Controller
         try {
             $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
             if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
-                return JsonResponse::json($authMethodValidator->errorsForApi()[0], 402);
+                return JsonResponse::json($authMethodValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
             }
 
             $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
