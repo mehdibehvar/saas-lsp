@@ -118,7 +118,7 @@ class AuthenticationController extends Controller
         /* @var User $user */
         $user = UserService::user();
         if (! $user->canResetPassword()) {
-            abort(403);
+            return WebResponse::redirect('dashboard');
         }
 
         return view('pages.auth.password-reset-form');
