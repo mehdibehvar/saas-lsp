@@ -25,6 +25,8 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->tinyInteger('is_active')->default(0)->index();
 
+            $table->json('related_entities')->nullable();
+
             $table->softDeletes();
             $table->timestamps();
         });

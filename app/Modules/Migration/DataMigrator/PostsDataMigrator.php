@@ -51,12 +51,13 @@ class PostsDataMigrator extends Command
     {
         return [
             'id' => $post->ID,
-            'slug' => str_replace('-', ' ', urldecode($post->post_name)),
+            'slug' => urldecode($post->post_name),
+            'wp_slug' => $post->post_name,
             'type' => $post->post_type,
             'author_id' => $post->post_author,
             'title' => $post->post_title,
             'content' => $post->post_content,
-            'thumbnail' => $this->getThumbnail($post->ID),
+            'thumbnail' => $this->getThumbnail($postMeta),
             'status' => $this->convertWordpressStatusToCmsStatus($post->post_status),
             'published_at' => $post->post_date,
             'updated_at' => $post->post_modified,
@@ -82,12 +83,14 @@ class PostsDataMigrator extends Command
         };
     }
 
-    private function getThumbnail($postId)
+    private function getThumbnail($postMeta)
     {
-        return DB::connection('migration_source_db')
-            ->table('lo7l_posts')
-            ->where('post_parent', $postId)
-            ->where('post_type', 'attachment')
-            ->first()?->guid;
+        $metaValue = $postMeta->where('meta_key', '_wp_attachment_metadata')->first();
+
+        if (is_null($metaValue)) {
+            return null;
+        }
+
+        return unserialize($metaValue->meta_value)['file'];
     }
 }

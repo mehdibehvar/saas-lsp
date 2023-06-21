@@ -86,7 +86,8 @@ class ProductController extends Controller
     public function list(Request $request)
     {
         $apiDto = APIDTO::fromRequest($request);
-        $products = $apiDto->filterInstance(new ProductsFilter());
+        $productsFilter = new ProductsFilter();
+        $products = $apiDto->filterInstance($productsFilter);
 
         if ($request->has('order_by')) {
             $products = $products->orderBy('id', $request->get('order_by'));
@@ -103,6 +104,7 @@ class ProductController extends Controller
         $products = $products->each(function ($product) {
             $product->total_duration = $product->total_attachments_durations;
             $product->overall_review = ceil($product->overall_review);
+            $product->enrollments_count = $product->enrollments_count;
 
             return $product;
         });
@@ -508,7 +510,7 @@ class ProductController extends Controller
         ]);
     }
 
-    public function bestSell(Request $request)
+    public function byHighestStudentAmount(Request $request)
     {
         $bestSell = Enrollment::query()
             ->join('lms_products', 'lms_products.id', '=', 'lms_enrollments.entity_id')

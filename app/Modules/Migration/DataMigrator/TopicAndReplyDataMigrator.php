@@ -38,8 +38,6 @@ class TopicAndReplyDataMigrator extends Command
 
     public function startMigration(&$progressBar): void
     {
-        $this->createCommunities();
-
         DB::connection('migration_source_db')->table('topics')->orderBy('id')->chunk(100, function ($topics) use ($progressBar) {
             foreach ($topics as $topic) {
                 $topic = $this->mapOldTopicSchemaToNew($topic);
@@ -67,8 +65,8 @@ class TopicAndReplyDataMigrator extends Command
         return [
             'id' => $topic->id,
             'creator_id' => $topic->creator_id,
-            'community_id' => Community::where('slug', Product::find($topic->product_id)->slug)->first()?->id,
-            'section' => TopicSection::TICKETING->value,
+            'community_id' => null,
+            'section' => TopicSection::COMMUNITY->value,
             'title' => $topic->title,
             'content' => $topic->content,
             'entity_type' => ProductItem::class,
@@ -127,20 +125,6 @@ class TopicAndReplyDataMigrator extends Command
             DB::table('support_replies')->insertOrIgnore($reply);
         } catch (\Exception $exception) {
             dd($exception->getMessage());
-        }
-    }
-
-    public function createCommunities(): void
-    {
-        $products = Product::all();
-        foreach ($products as $product) {
-            Community::query()->firstOrCreate([
-                'slug' => strtolower($product->slug),
-            ], [
-                'name_en' => str_replace('-', ' ', $product->slug),
-                'name_fa' => $product->title,
-                'is_active' => 1,
-            ]);
         }
     }
 
