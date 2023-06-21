@@ -13,37 +13,26 @@ class Accessors
     {
     }
 
-    public function setOTPAttribute(int $otp)
+    public function setOtpAttribute(int $otp)
     {
-        $meta = json_decode($this->user->attributes['meta'] ?? '', true) ?? [];
-
-        $meta['otp'] = $otp;
-
-        $this->attributes['meta'] = json_encode($meta);
+        $this->user->meta['otp'] = $otp;
     }
 
     public function setOTPExpiresAtAttribute(Carbon $otpExpiresAt)
     {
-        $meta = json_decode($this->attributes['meta'] ?? '', true) ?? [];
-
-        $meta['otp_expires_at'] = $otpExpiresAt->format('Y-m-d h:i:s');
-
-        $this->attributes['meta'] = json_encode($meta);
+        $this->user->meta['otp_expires_at'] = $otpExpiresAt->format('Y-m-d h:i:s');
     }
 
     public function setMobileVerifiedAttribute(bool $verified)
     {
-        $meta = $this->getMetaAsArray();
-        $meta['mobile_verified'] = $verified;
-
-        $this->attributes['meta'] = json_encode($meta);
+        $this->user->meta['mobile_verified'] = $verified;
     }
 
     public function setRoles(array $newRoles): self
     {
         $roles = $this->roles;
         foreach ($newRoles as $role) {
-            if (!Role::where('name', $role)->first()) {
+            if (!Role::query()->where('name', $role)->first()) {
                 throw RoleApplicationException::roleDoesNotExist();
             }
             if (!in_array($role, $roles)) {
@@ -76,12 +65,12 @@ class Accessors
 
     public function getOTPAttribute()
     {
-        return $this->getMetaAsArray()['otp'] ?? '';
+        return $this->user->meta['otp'] ?? null;
     }
 
     public function getOTPExpiresAtAttribute(): Carbon
     {
-        return Carbon::parse($this->getMetaAsArray()['otp_expires_at']);
+        return isset($this->user->meta['otp_expires_at']) ? Carbon::parse($this->user->meta['otp_expires_at']) : now()->subSecond();
     }
 
     public function getTotalSpentAttribute(): int
@@ -142,10 +131,5 @@ class Accessors
         $year = Lang::toPersian($createdAtInPersian->format('%Y'));
 
         return sprintf("%s %s %s", $day, $month, $year);
-    }
-
-    private function getMetaAsArray(): array
-    {
-        return json_decode($this->attributes['meta'] ?? '', true) ?? [];
     }
 }

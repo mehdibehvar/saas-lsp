@@ -17,7 +17,8 @@
                     </div>
                 </div>
             </div>
-            <form class="content" enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form"
+            <form class="content" enctype="multipart/form-data" method="post" data-after-success="refresh"
+                  data-jsc="ajax-form"
                   action="{{ isset($persona) ? route('core.persona.update', $persona->id) : route('core.persona.store') }}">
                 @csrf
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
@@ -34,7 +35,8 @@
                             </div>
                             <div class="col-lg-6 col-12">
                                 <div class="input-group">
-                                    <label style="min-width: auto">{!! isset($persona->image) ? '<img style="height:60%" src="'.Storage::url($persona->image).'" alt="'.$persona->name.'" />' : 'تصویر' !!}</label>
+                                    <label
+                                        style="min-width: auto">{!! isset($persona->image) ? '<img style="height:60%" src="'.Storage::url($persona->image).'" alt="'.$persona->name.'" />' : 'تصویر' !!}</label>
                                     <label class="btn primary full position-relative" for="file-image">
                                         <i class="si-user-circle"></i>انتخاب تصویر پروفایل <span
                                             class="d-none d-sm-inline-flex"> پرسونا</span>
@@ -43,7 +45,7 @@
                                 </div>
                             </div>
                             <div class="col-12 mt-xxl-4">
-                                <textarea name="description" class="mini-editor" data-et="" data-ei=""
+                                <textarea name="description" data-et="" data-ei=""
                                           placeholder=" در حداکثر صد کلمه شخصیت این پرسونا را تعریف کنید">{!! $persona->description ?? '' !!}</textarea>
                             </div>
                             <div class="col-sm-8">
@@ -54,7 +56,7 @@
                                 </label>
                             </div>
                             <div class="col-sm-4">
-                                <button type="submit" class="btn-primary w-100">ایجاد پرسونا
+                                <button type="submit" class="btn-primary w-100">ذخیره پرسونا
                                     <i class="si-arrow-left-r"></i>
                                 </button>
                             </div>

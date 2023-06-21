@@ -15,6 +15,8 @@ use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Observers\AnswerObserver;
 use App\Core\Quiz\Observers\QuestionObserver;
 use App\Core\Quiz\View\UserParticipateQuizForm;
+use App\Core\User\Entities\User;
+use App\Core\User\Observers\UserObserver;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\Channels\DatabaseChannel;
 use Illuminate\Support\Facades\Blade;
@@ -44,6 +46,7 @@ class CoreServiceProvider extends ServiceProvider
     {
         $this->LoadMigrations();
         $this->commands(FetchEvents::class);
+        User::observe(UserObserver::class);
         Answer::observe(AnswerObserver::class);
         Question::observe(QuestionObserver::class);
         Blade::component('current-theme', CurrentTheme::class);

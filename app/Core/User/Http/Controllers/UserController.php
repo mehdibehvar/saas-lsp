@@ -2,6 +2,7 @@
 
 namespace App\Core\User\Http\Controllers;
 
+use App\Core\Access\Events\UserPositionUpdated;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Validators\CreateUserValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -12,6 +13,8 @@ use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Notifications\UserRegistrationSMSNotification;
 use App\Core\User\Validators\UpdatePasswordValidator;
 use App\Core\User\Validators\UpdateUserInfoValidator;
+use App\Modules\HR\Shared\Entities\Employee;
+use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -38,8 +41,9 @@ class UserController extends Controller
             ->paginate($paginatePerPage);
 
         $roles = Role::all();
+        $positions = Position::all();
 
-        return WebResponse::view('modules.core.user.list', compact('users', 'roles'));
+        return WebResponse::view('modules.core.user.list', compact('users', 'roles', 'positions'));
     }
 
     public function create(Request $request)
@@ -57,7 +61,6 @@ class UserController extends Controller
                 'real_name' => $createUserValidator->get('real_name'),
                 'mobile' => $createUserValidator->get('mobile'),
                 'email' => $createUserValidator->get('email'),
-                'code' => User::generateCode(),
                 'password' => Hash::make($password),
             ]);
 
@@ -67,6 +70,14 @@ class UserController extends Controller
 
             if ($createUserValidator->get('mobile_verified')) {
                 $createdUser->verifyMobile()->save();
+            }
+
+            if ($createUserValidator->get('email_verified')) {
+                $createdUser->verifyEmail()->save();
+            }
+
+            if ($createUserValidator->get('position')) {
+                $this->addPositionToUser($createdUser, $createUserValidator->get('position'));
             }
 
             if ($createUserValidator->get('send_login_info')) {
@@ -137,5 +148,18 @@ class UserController extends Controller
         }
 
         return JsonResponse::success('ذخیره شد');
+    }
+
+    private function addPositionToUser(User $user, string $position)
+    {
+        Employee::create([
+            'user_id' => $user->id,
+            'full_name' => $user->real_name,
+            'salary' => 0,
+            'contract_type' => 'full_time',
+            'status' => 'hired',
+            'position_id' => $position
+        ]);
+        UserPositionUpdated::dispatch($user->id, Position::find($position)->roles);
     }
 }

@@ -52,7 +52,7 @@ class CoreRouteServiceProvider extends ServiceProvider
     {
         Route::prefix('api/v1')
             ->middleware('api')
-            ->group(core_path('User/Routes/api/v1/user.php'));
+            ->group(core_path('User/Routes/api/v1.php'));
 
         Route::prefix('api/v1')
             ->middleware('api')
@@ -77,6 +77,10 @@ class CoreRouteServiceProvider extends ServiceProvider
         Route::prefix('api/v1')
             ->middleware('api')
             ->group(core_path('Platform/Routes/api/v1.php'));
+
+        Route::prefix('api/v1')
+            ->middleware('api')
+            ->group(core_path('Persona/Routes/api/v1.php'));
 
         Route::prefix('api/v1')
             ->middleware('api')

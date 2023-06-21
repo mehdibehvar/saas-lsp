@@ -18,8 +18,18 @@
                                 </div>
                             </a>
                         </div>
-                        @relativeInclude('partials.login-form')
-                        @relativeInclude('partials.register-form')
+
+                        <div class="content tab-content active">
+                            <div class="card-wizard">
+                                @relativeInclude('partials._auth-form')
+                                @if(setting('can_user_logged_in_with_password'))
+                                    @relativeInclude('partials._login-form')
+                                @endif
+                                @relativeInclude('partials._verification-form')
+                            </div>
+                        </div>
+
+                        @relativeInclude('partials._register-form')
                     </div>
 
                 </div>
@@ -27,25 +37,15 @@
         </div>
     </div>
 @endsection
-@section('modals')
-@endsection
 @section('footer')
-    <script>
-        $(".item.right").click(function () {
-            $('.section-auth').addClass('bg-right').removeClass('bg-left');
-        });
-        $(".item.left").click(function () {
-            $('.section-auth').addClass('bg-left').removeClass('bg-right');
-        });
-
-        function addInputValue(data)
-        {
-            let _this = data.tag,
-                dataTag = JSON.parse(_this.attr('data-ajax')),
-                input = $('input[name=input]').val();
-
-            dataTag.input = input;
-            _this.attr('data-ajax', JSON.stringify(dataTag));
+    <style>
+        .card-wizard > * {
+            display: flex;
         }
-    </script>
+
+        .card-wizard > :not(.active) {
+            display: none;
+        }
+    </style>
+    @include('Script::auth')
 @endsection

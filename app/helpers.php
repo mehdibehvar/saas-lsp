@@ -802,3 +802,11 @@ if (!function_exists('base_storage_url')) {
         return config('filesystems.disks.uploader.base_url');
     }
 }
+
+if (! function_exists('get_cookie_domain')) {
+    function get_cookie_domain() {
+        $domain = config('app.url');
+
+        return parse_url($domain)['host'] ?? null;
+    }
+}

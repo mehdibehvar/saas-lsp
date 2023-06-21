@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Modules\HR\Shared\Entities\Employee;
 use Closure;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -13,8 +14,8 @@ class DashAuthMiddleware
     /**
      * Handle an incoming request.
      *
-     * @param \Illuminate\Http\Request $request
-     * @param \Closure(\Illuminate\Http\Request): (\Illuminate\Http\Response|\Illuminate\Http\RedirectResponse) $next
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \Closure(\Illuminate\Http\Request): (\Illuminate\Http\Response|\Illuminate\Http\RedirectResponse)  $next
      * @return \Illuminate\Http\Response|\Illuminate\Http\RedirectResponse
      */
     public function handle(Request $request, Closure $next)
@@ -27,21 +28,40 @@ class DashAuthMiddleware
             return $next($request);
         }
 
-        if (!Auth::check()) {
+        if (! Auth::check()) {
             return redirect(route('auth.login.form'));
         }
 
         $user = Auth::user();
+        $verificationFields = json_decode(setting('verification_fields', "[]"), true) ?? [];
+        if (
+            (in_array('email', $verificationFields) && ! $user->emailVerified()) ||
+            (in_array('mobile', $verificationFields) && ! $user->mobileVerified())
+        ) {
+            return redirect()->route('auth.verify.form');
+        }
+
         $isUserAnEmployee = Cache::get("user_{$user->id}_is_employee");
         if (is_null($isUserAnEmployee)) {
-            $isUserAnEmployee = Employee::where('user_id', $user->id)->count();
+            $isUserAnEmployee = Employee::query()
+                ->whereHas('position', function (Builder $query) {
+                    $query->where('name_en', '!=', 'user');
+                })
+                ->where('user_id', $user->id)
+                ->count();
             Cache::put("user_{$user->id}_is_employee", $isUserAnEmployee, now()->addMinutes(10));
         }
 
-        if (!$isUserAnEmployee) {
-            Auth::logout();
+        if (! $isUserAnEmployee && ! setting('user_have_access_to_panel')) {
             Cache::delete("user_{$user->id}_is_employee");
-            return redirect(route('auth.login.form'));
+            Auth::logout();
+
+            $clientUrl = setting('client_url');
+            if (! $clientUrl) {
+                abort(403);
+            }
+
+            return redirect($clientUrl);
         }
 
         return $next($request);
@@ -53,10 +73,16 @@ class DashAuthMiddleware
             url('api/documentation'),
             route('auth.login.form'),
             route('auth.login'),
+            route('auth.logout'),
             route('auth.register'),
-            route('auth.verify-form'),
-            route('auth.verify-otp'),
-            route('auth.send-otp'),
+            route('auth.verify.form'),
+            route('auth.verify.otp'),
+            route('auth.send.otp'),
+            route('auth.mobile.update'),
+            route('auth.email.update'),
+            route('auth.reset.password'),
+            route('auth.reset.form'),
+            route('auth.do-reset'),
             route('auth.redirect'),
             route('auth.github-redirect'),
             route('auth.google-redirect'),

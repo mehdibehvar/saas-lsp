@@ -8,21 +8,30 @@
             <i class="close si-cross-r"></i>
         </div>
         <div>
-            <div class="input">
-                <input type="text" name="real_name">
+            <div class="input-group">
                 <label>نام کاربر</label>
+                <input type="text" name="real_name">
             </div>
-            <div class="input">
-                <input type="text" name="mobile" class="ltr">
+            <div class="input-group">
                 <label>شماره موبایل</label>
+                <input type="text" name="mobile" class="ltr">
             </div>
-            <div class="input">
-                <input type="text" name="email" class="ltr">
+            <div class="input-group">
                 <label>ایمیل کاربر</label>
+                <input type="text" name="email" class="ltr">
             </div>
-            <div class="input">
-                <input type="password" name="password" class="ltr">
+            <div class="input-group">
                 <label>پسورد کاربر</label>
+                <input type="password" name="password" class="ltr">
+            </div>
+            <div class="input-group">
+                <label>نقش کاربر</label>
+                <select name="position" class="select2">
+                    @foreach($positions as $position)
+                        <option value="{{ $position->id }}"
+                                @if($position->name_en == 'user') selected="selected" @endif>{{ $position->name_fa }}</option>
+                    @endforeach
+                </select>
             </div>
             <label class="mt-3">
                 <input type="checkbox" name="got_acceptance_to_create_user">
@@ -31,6 +40,10 @@
             <label>
                 <input type="checkbox" name="mobile_verified">
                 شماره موبایل تایید شده هست
+            </label>
+            <label>
+                <input type="checkbox" name="email_verified">
+                ایمیل تایید شده هست
             </label>
             <label class="mb-2">
                 <input type="checkbox" name="send_login_info">

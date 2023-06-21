@@ -4,15 +4,14 @@ namespace Database\Seeders;
 
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\Access\Events\UserPositionUpdated;
-use App\Core\Platform\Database\Seeders\PlatformDatabaseSeeder;
 use App\Core\Platform\Database\Seeders\ProjectSettingsSeeder;
 use App\Core\Platform\Database\Seeders\SettingsTableSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\User\Entities\User;
 use App\Modules\Dashboard\Database\Seeders\WidgetTableSeeder;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
@@ -29,6 +28,7 @@ class ProductionSeeder extends Seeder
      */
     public function run()
     {
+        Cache::clear();
         // *****
         // EVERYTHING SHOULD BE firstOrCreate
         // *****
@@ -40,10 +40,9 @@ class ProductionSeeder extends Seeder
             PositionSeeder::class,
         ]);
 
-        $god = User::firstOrCreate(['mobile' => '09129619077', 'email' => 'god@loghman.solutions',], [
+        $god = User::firstOrCreate(['mobile' => '09129619077'], [
             'real_name' => 'خدای پلتفرم',
             'display_name' => 'خدای پلتفرم',
-            'code' => User::generateCode(),
             'email' => 'god@loghman.solutions',
             'mobile' => '09129619077',
             'password' => Hash::make('password'),

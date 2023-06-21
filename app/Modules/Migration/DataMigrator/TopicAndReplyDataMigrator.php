@@ -3,6 +3,9 @@
 namespace App\Modules\Migration\DataMigrator;
 
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\Support\Entities\Community;
+use App\Modules\Support\Enums\TopicSection;
 use App\Modules\Support\Enums\TopicStatus;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -62,18 +65,18 @@ class TopicAndReplyDataMigrator extends Command
         return [
             'id' => $topic->id,
             'creator_id' => $topic->creator_id,
-            'community_id' => '',
-            'section' => '',
-            'hide_in_community' => null,
+            'community_id' => null,
+            'section' => TopicSection::COMMUNITY->value,
             'title' => $topic->title,
+            'slug' => slugify($topic->title),
             'content' => $topic->content,
-            'entity_type' => '',
-            'entity_id' => '',
+            'entity_type' => ProductItem::class,
+            'entity_id' => $topic->product_item_id,
             'status' => $this->convertTopicStatus($topic->status),
             'second' => $topic->second,
             'views' => $topic->views,
             'likes' => 0,
-            'like_logs' => null,
+            'likes_log' => null,
             'reply_count' => $topic->reply_count,
             'is_anonymous' => $topic->is_anonymous,
             'closed_at' => $topic->closed_at,
@@ -87,7 +90,7 @@ class TopicAndReplyDataMigrator extends Command
             'creator_last_seen_at' => $topic->creator_last_seen_at,
             'deleted_by' => $topic->deleted_by,
             'deleted_at' => $topic->deleted_at,
-            'created_at' => $topic->created_at,
+            'created_at' => $topic->opened_at,
             'updated_at' => $topic->updated_at,
         ];
     }
@@ -100,10 +103,10 @@ class TopicAndReplyDataMigrator extends Command
             'topic_id' => $reply->topic_id,
             'content' => $reply->content,
             'is_verified' => $reply->is_verified,
-            'like' => '',
-            'like_logs' => '',
+            'likes' => 0,
+            'likes_log' => null,
             'deleted_at' => $reply->deleted_at,
-            'created_at' => $reply->created_at,
+            'created_at' => $reply->replied_at,
             'updated_at' => $reply->updated_at,
         ];
     }

@@ -2,12 +2,13 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
-use App\Modules\HR\Shared\Entities\Employee;
+use App\Core\Persona\Entities\Persona;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
+use App\Modules\LMS\QC\Entities\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -26,6 +27,7 @@ use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
+use App\Core\Attachment\Entities\HasAttachment as HasAttachmentEntity;
 
 /**
  * @property int id
@@ -381,6 +383,34 @@ class Product extends Model
     }
 
     /*Accessors*/
+    public function getPersonasDetailAttribute()
+    {
+        $personaIds = $this->attributes['persona_ids'] ?? [];
+
+        return Persona::findMany($personaIds)->toArray();
+    }
+
+    public function getTotalAttachmentsDurationsAttribute($value)
+    {
+        $itemIds = $this->items()->whereNotNull('published_at')->pluck('id')->toArray();
+
+        $attachmentIds = HasAttachmentEntity::query()
+            ->where('entity_type', ProductItem::class)
+            ->whereIn('entity_id', $itemIds)
+            ->pluck('attachment_id');
+
+        return Attachment::findMany($attachmentIds)->sum('duration');
+    }
+
+    public function getOverallReviewAttribute($value)
+    {
+        $itemIds = $this->items()->whereNotNull('published_at')->pluck('id')->toArray();
+
+        $rate = Review::query()->where('product_id', $this->id)->whereIn('item_id', $itemIds)->avg('rate');
+
+        return round($rate, 1);
+    }
+
     public function getGiftProductsIdsAttribute(): array
     {
         return array_merge($this->gift_products['products'] ?? [], $this->gift_products['product_item'] ?? []);
@@ -688,11 +718,6 @@ class Product extends Model
     {
         return $this->morphToMany(Term::class, 'entity', 'termmables')->withPivot(['is_main', 'term_type']);
     }
-
-    /* public function category(): HasOneThrough
-     {
-         return $this->hasOneThrough(Term::class, \App\Modules\LMS\Entities\Product\Taxonomy::class, 'term_id', 'term_id', 'category_id', 'term_id');
-     }*/
 
     public function assessment(): HasOne
     {

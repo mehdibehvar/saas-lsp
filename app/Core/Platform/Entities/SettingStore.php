@@ -18,7 +18,7 @@ class SettingStore implements ArrayAccess
 
     public function get($key, $default = null)
     {
-        return $this->settings->get($key) ? $this->settings->get($key) : $default;
+        return $this->settings->get($key) ?? $default;
     }
 
     public function set($settings = [])

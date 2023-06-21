@@ -67,7 +67,7 @@ class ProductItemCommentDataMigrator extends Command
             'parent_id' => $review->comment_parent,
             'status' => $this->convertWordpressCommentStatus($review->comment_approved),
             'created_at' => $review->comment_date,
-            'updated_at' => null,
+            'updated_at' => $review->comment_date,
         ];
     }
 

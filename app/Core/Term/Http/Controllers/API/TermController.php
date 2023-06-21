@@ -13,7 +13,12 @@ class TermController extends Controller
     public function list(Request $request)
     {
         $apiDto = APIDTO::fromRequest($request);
-        $terms = $apiDto->filterInstance(new TermFilter());
+        $termsFilter = (new TermFilter())
+            ->withCount('posts')
+            ->byType($request->get('type'))
+            ->byModule($request->get('module'));
+
+        $terms = $apiDto->filterInstance($termsFilter);
 
         if ($request->has('order_by')) {
             $terms = $terms->orderBy('id', $request->get('order_by'));
