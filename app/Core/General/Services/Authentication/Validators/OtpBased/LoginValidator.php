@@ -25,7 +25,7 @@ class LoginValidator extends EntityValidator
     public function hasCustomError(): bool
     {
         $input = $this->get('input');
-        $userLoginFields = json_decode(setting('user_login_fields', "[]"), true);
+        $userLoginFields = json_decode(setting('user_login_fields', "[]"), true) ?? [];
         $trans = count($userLoginFields) > 2 ? 'مشخصات' : Fields::authLabel();
         $userFound = false;
 
