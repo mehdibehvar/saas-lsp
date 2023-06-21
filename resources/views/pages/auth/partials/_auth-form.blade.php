@@ -16,7 +16,7 @@
                 <span>ورود</span><i class="si-arrow-left-r"></i>
             </button>
         @else
-            @php($userLoginFields = json_decode(setting('user_login_fields', "[]"), true))
+            @php($userLoginFields = json_decode(setting('user_login_fields', "[]"), true) ?? [])
             @if (in_array('email', $userLoginFields) || in_array('mobile', $userLoginFields))
                 <button type="button" class="btn-outline-primary w-100 send-code" data-jsc="ajax-request"
                         data-after-success="wizard" data-wizard=".card-verification"
