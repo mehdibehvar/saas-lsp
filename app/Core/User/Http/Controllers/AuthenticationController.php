@@ -133,8 +133,8 @@ class AuthenticationController extends Controller
         }
 
         $validator = ResetPasswordValidator::fromRequest($request->all());
-        if ($validator->hasErrors() or $validator->hasCustomError()) {
-            return JsonResponse::json($validator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
+        if ($validator->hasErrors() || $validator->hasCustomError()) {
+            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
 
         try {
