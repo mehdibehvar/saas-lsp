@@ -68,6 +68,7 @@ class TopicAndReplyDataMigrator extends Command
             'community_id' => null,
             'section' => TopicSection::COMMUNITY->value,
             'title' => $topic->title,
+            'slug' => slugify($topic->title),
             'content' => $topic->content,
             'entity_type' => ProductItem::class,
             'entity_id' => $topic->product_item_id,
