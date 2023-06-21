@@ -4,6 +4,7 @@ namespace App\Core\Platform\Database\Seeders;
 
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Enums\SettingType;
+use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Seeder;
 
 class ProjectSettingsSeeder extends Seeder
@@ -123,14 +124,72 @@ class ProjectSettingsSeeder extends Seeder
             'description' => 'Sample: {"telegram": "https://telegram.com/your-account-id", "facebook":"https://facebook.com/your-slug"}',
             'value' => json_encode(['instagram' => 'https://www.instagram.com/7learn', 'telegram' => 'https://t.me/web7Learn'])
         ]);
-        Setting::query()->firstOrCreate(['key' => 'user_login_fields'], [
+        Setting::query()->firstOrCreate(['key' => 'default_position'], [
             'module' => 'platform',
             'hidden' => 1,
             'type' => SettingType::Select,
+            'title' => 'نقش کاربری پیشفرض',
+            'options' => Position::getForSelect(),
+            'value' => "user",
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'username_label'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::Text,
+            'title' => 'لیبل نام کاربری',
+            'value' => "نام کاربری",
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'user_login_fields'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::CheckBox,
             'title' => 'فیلدهایی که کاربر می تواند با آن لاگین کند',
-            'options' => ['mobile' => 'شماره تماس', 'email' => 'ایمیل', 'username' => 'نام کاربری'],
+            'options' => config('platform.available_user_login_fields'),
             'payload' => ['is_multiple' => 1],
             'value' => json_encode(['mobile', 'email']),
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'registration_fields'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::CheckBox,
+            'title' => 'فیلد های فرم ثبت نام کاربر',
+            'options' => config('platform.available_registration_fields'),
+            'payload' => ['is_multiple' => 1],
+            'value' => json_encode(['display_name', 'email', 'mobile', 'password']),
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'required_registration_fields'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::CheckBox,
+            'title' => 'فیلد های اجباری فرم ثبت نام کاربر',
+            'options' => config('platform.available_registration_fields'),
+            'payload' => ['is_multiple' => 1],
+            'value' => json_encode(['display_name', 'email', 'mobile', 'password']),
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'verification_fields'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::CheckBox,
+            'title' => 'فیلد های نیازمند اعتبار سنجی',
+            'options' => config('platform.available_verification_fields'),
+            'payload' => ['is_multiple' => 1],
+            'value' => json_encode(['email', 'mobile']),
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'user_have_access_to_panel'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::Radio,
+            'title' => 'آیا کاربر عادی به پنل دسترسی داشته باشد؟',
+            'options' => ['0' => 'خیر', '1' => 'بله'],
+            'value' => "0",
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'can_user_logged_in_with_password'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::Radio,
+            'title' => 'امکان ورود با رمز عبور',
+            'options' => ['0' => 'خیر', '1' => 'بله'],
+            'value' => "1",
         ]);
     }
 }

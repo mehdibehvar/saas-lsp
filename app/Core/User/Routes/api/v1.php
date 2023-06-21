@@ -36,8 +36,8 @@ Route::prefix('app')->group(function () {
 });
 
 Route::prefix('users')->group(function () {
-    Route::get('', [\App\Core\User\Http\Controllers\API\V1\UserController::class, 'list'])->name('api.users.list');
-    Route::get('{id}', [\App\Core\User\Http\Controllers\API\V1\UserController::class, 'find']);
+    Route::get('', [ApiUserController::class, 'list'])->name('api.users.list');
+    Route::get('{id}', [ApiUserController::class, 'find']);
 });
 
 Route::prefix('auth')->name('api.auth.')->group(function () {
@@ -45,6 +45,7 @@ Route::prefix('auth')->name('api.auth.')->group(function () {
     Route::post('register', [AuthenticationController::class, 'register'])->name('register')->middleware('guest');
     Route::post('verify-otp', [AuthenticationController::class, 'verifyOTP'])->name('verify-otp')->middleware('guest');
     Route::post('send-otp', [AuthenticationController::class, 'sendOTP'])->name('send-otp')->middleware('guest');
+    Route::post('reset-password', [AuthenticationController::class, 'doReset'])->name('reset-password')->middleware('auth:sanctum');
     Route::get('logout', [AuthenticationController::class, 'logout'])->name('logout')->middleware('auth:sanctum');
     Route::get('methods', [AuthenticationController::class, 'getAuthMethod'])->name('auth-methods');
 });

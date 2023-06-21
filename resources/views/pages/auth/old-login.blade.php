@@ -37,7 +37,7 @@
                                 <i class="si-arrow-left-r"></i>
                             </button>
                         </form>
-                        <form class="content tab-content ajax-form" action="{{ route('auth.verify-otp') }}"
+                        <form class="content tab-content ajax-form" action="{{ route('auth.verify.otp') }}"
                               method="post" data-jsc="ajax-form" data-after-success="refresh">
                             @csrf
                             <input type="hidden" name="auth_method" value="OtpBased">

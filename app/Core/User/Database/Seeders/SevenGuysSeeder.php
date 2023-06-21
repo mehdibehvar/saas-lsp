@@ -14,58 +14,57 @@ class SevenGuysSeeder extends Seeder
     public function run()
     {
         self::$users = collect();
-        $user = User::query()->firstOrCreate(['mobile' => '09129619077', 'email' => 'avand.loghman+7@gmail.com'], [
-            'real_name' => 'لقمان آوند',
-            'display_name' => 'لقمان آوند',
-            'code' => User::generateCode(),
-            'password' => Hash::make('password'),
-            'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true,"email_verified": true}'
-        ]);
+        $user = User::query()
+            ->firstOrCreate(['mobile' => '09129619077', 'email' => 'avand.loghman+7@gmail.com'], [
+                'real_name' => 'لقمان آوند',
+                'display_name' => 'لقمان آوند',
+                'password' => Hash::make('password'),
+                'meta' => ['mobile_verified' => true, 'email_verified' => true],
+            ]);
         self::$users->push($user);
 
-        $user = User::query()->firstOrCreate(['mobile' => '09392126508', 'email' => 'isamirsalehi@gmail.com'], [
-            'real_name' => 'امیر صالحی',
-            'display_name' => 'امیر صالحی',
-            'code' => User::generateCode(),
-            'password' => Hash::make('password'),
-            'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true,"email_verified": true}'
-        ]);
+        $user = User::query()
+            ->firstOrCreate(['mobile' => '09392126508', 'email' => 'isamirsalehi@gmail.com'], [
+                'real_name' => 'امیر صالحی',
+                'display_name' => 'امیر صالحی',
+                'password' => Hash::make('password'),
+                'meta' => ['mobile_verified' => true, 'email_verified' => true],
+            ]);
         self::$users->push($user);
 
-        $user = User::query()->firstOrCreate(['mobile' => '09125029564', 'email' => 'mgazorii@gmail.com'], [
+        $user = User::query()->firstOrCreate(['mobile' => '09125029564', 'email' => 'mgazori@gmai.com'], [
             'real_name' => 'محمد گازری',
             'display_name' => 'محمد گازری',
-            'code' => User::generateCode(),
             'password' => Hash::make('password'),
-            'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true,"email_verified": true}'
+            'meta' => ['mobile_verified' => true, 'email_verified' => true],
         ]);
         self::$users->push($user);
 
-        $user = User::query()->firstOrCreate(['mobile' => '09168167426', 'email' => 'miladboshaghh@gmail.com'], [
-            'real_name' => 'میلاد بسحاق',
-            'display_name' => 'میلاد مسحاق',
-            'code' => User::generateCode(),
-            'password' => Hash::make('password'),
-            'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true,"email_verified": true}'
-        ]);
+        $user = User::query()
+            ->firstOrCreate(['mobile' => '09168167426', 'email' => 'miladboshaghh@gmail.com'], [
+                'real_name' => 'میلاد بسحاق',
+                'display_name' => 'میلاد مسحاق',
+                'password' => Hash::make('password'),
+                'meta' => ['mobile_verified' => true, 'email_verified' => true],
+            ]);
         self::$users->push($user);
 
-        $user = User::query()->firstOrCreate(['mobile' => '09391216509', 'email' => 'rezaghasemzadeh1@gmail.com'], [
-            'real_name' => 'رضا',
-            'display_name' => 'رضا',
-            'code' => User::generateCode(),
-            'password' => Hash::make('password'),
-            'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true,"email_verified": true}'
-        ]);
+        $user = User::query()
+            ->firstOrCreate(['mobile' => '09391216509', 'email' => 'rezaghasemzadeh1@gmail.com'], [
+                'real_name' => 'رضا',
+                'display_name' => 'رضا',
+                'password' => Hash::make('password'),
+                'meta' => ['mobile_verified' => true, 'email_verified' => true],
+            ]);
         self::$users->push($user);
 
-        $user = User::query()->firstOrCreate(['mobile' => '09398561672', 'email' => 'ali.khosravi15@yahoo.com'], [
-            'real_name' => 'علی خسروی',
-            'display_name' => 'علی خسروی',
-            'code' => User::generateCode(),
-            'password' => Hash::make('password'),
-            'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true,"email_verified": true}'
-        ]);
+        $user = User::query()
+            ->firstOrCreate(['mobile' => '09398561672', 'email' => 'alikhosravi175@gmail.com'], [
+                'real_name' => 'علی خسروی',
+                'display_name' => 'علی خسروی',
+                'password' => Hash::make('password'),
+                'meta' => ['mobile_verified' => true, 'email_verified' => true],
+            ]);
         self::$users->push($user);
     }
 

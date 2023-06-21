@@ -12,8 +12,7 @@
                 <div class="item active">
                     <i class="icon si-gear-2"></i>
                     <div class="text">
-                        <span
-                                class="title">تنظیمات ماژول {{ $modules[$module] ?? '' }}</span>
+                        <span class="title">تنظیمات ماژول {{ $modules[$module] ?? '' }}</span>
                     </div>
                 </div>
             </div>
@@ -89,7 +88,7 @@
                                     <div class="col-sm-4">
                                         @if($setting->options)
                                             @foreach($setting->options as $key => $value)
-                                                <label class="ms-3 @if($setting->payload?->is_ltr) ltr @endif">
+                                                <label class="ms-3 @if($setting->payload->is_ltr ?? false) ltr @endif">
                                                     <input type="{{$setting->type}}" name="{{ $setting->key }}[]"
                                                            value="{{ $key }}"
                                                            @if($setting->value && in_array($key,json_decode($setting->value, true))) checked="checked" @endif>

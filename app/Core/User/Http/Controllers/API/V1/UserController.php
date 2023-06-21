@@ -20,6 +20,7 @@ use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\Support\Entities\Topic;
 use Carbon\Carbon;
 use Creativeorange\Gravatar\Facades\Gravatar;
+use Exception;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
@@ -82,7 +83,7 @@ class UserController extends Controller
     public function me(Request $request)
     {
         $user = $request->user();
-        if (is_null($user->avatar_url) and !is_numeric($user->email)) {
+        if (is_null($user->avatar_url) && $user->email && !is_numeric($user->email)) {
             $user->avatar_url = Gravatar::get($user->email);
         }
 
@@ -103,7 +104,7 @@ class UserController extends Controller
             if (!$updatedUser) {
                 throw new \InvalidArgumentException('لطفا دوباره تلاش کنید');
             }
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
@@ -141,7 +142,7 @@ class UserController extends Controller
 
             $request->user()->addResumeBanner($attachment)->save();
 
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
@@ -165,7 +166,7 @@ class UserController extends Controller
 
             $request->user()->addProfileImage($attachment)->save();
 
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
@@ -180,7 +181,7 @@ class UserController extends Controller
             $authenticator = Authenticator::data($updateMobileNumberValidator->all());
             $authenticator->setUser($request->user());
             $authenticator->sendOtpNotification($authenticator->setOtpForUser());
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
@@ -206,7 +207,7 @@ class UserController extends Controller
             }
 
             throw new \InvalidArgumentException('شماره موبایل نادرست میباشد');
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
     }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Core\General\Services\Authentication\Contracts\AuthBasic;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Providers\RouteServiceProvider;
 use Closure;
@@ -29,7 +30,7 @@ class RedirectIfAuthenticated
                 return redirect(RouteServiceProvider::HOME);
             }
         }
-        setcookie('token', '', time() - 3600);
+        setcookie(AuthBasic::AuthTokenCookieName, '', time() - 3600, '/', ($domain = get_cookie_domain()), (bool) $domain);
 
 //        if (isset($_COOKIE['token'])) {
 //            if (PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable) {
