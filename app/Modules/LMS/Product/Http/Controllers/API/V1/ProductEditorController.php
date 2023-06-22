@@ -24,7 +24,7 @@ class ProductEditorController extends Controller
 {
     public function rich(Request $request, Product $product)
     {
-        $allItems = $this->getAllItemsAsFlat($product);
+        $allItems = $this->getAllItemsAsFlat($product, [], false, ['attachments']);
         $assessment = $this->getAssessment($product);
         $allItems['items_type'] = ProductItemType::casesWithName();
         $allItems['items_type_in_persian'] = [
@@ -448,7 +448,7 @@ class ProductEditorController extends Controller
         return $items;
     }
 
-    public function getAllItemsAsFlat(Product $product, array $types = [], $justPublished = false): array
+    public function getAllItemsAsFlat(Product $product, array $types = [], $justPublished = false, array $with = []): array
     {
         $stats = [
             'headings_count' => $product->items()->where('type', ProductItemType::Heading)->count(),
@@ -459,12 +459,11 @@ class ProductEditorController extends Controller
             'videos_count' => $product->items()->where('type', ProductItemType::Video)->count(),
         ];
 
-
         $defaultType = !empty($types) ? $types : [ProductItemType::Chapter, ProductItemType::Heading, ProductItemType::Contest, ProductItemType::Assessment];
 
         $items = $product
             ->items()
-            ->with('attachments')
+            ->with($with)
             ->whereIn('type', $defaultType)
             ->orderBy('order');
 
@@ -475,28 +474,30 @@ class ProductEditorController extends Controller
         }
 
 
-        $items = $items->each(function ($item) use ($stats, $justPublished) {
+        $items = $items->each(function ($item) use ($stats, $justPublished, $with) {
             if (in_array($item->type, [ProductItemType::Chapter, ProductItemType::Contest, ProductItemType::Assessment])) {
-                $items = $item->items()->with('attachments')->orderBy('order');
-                if($justPublished){
+                $items = $item->items()->with($with)->orderBy('order');
+                if ($justPublished) {
                     $items = $items->whereNotNull('published_at')->get();
-                }else{
+                } else {
                     $items = $items->get();
                 }
 
-                $item->items = $items->each(function ($item) use ($stats) {
+                $item->items = $items->each(function ($item) use ($stats, $with) {
                     $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : verta($item->scheduled_for?->format('Y-m-d H:i:s'))->format('Y-m-d H:i:s');
-                    $attachments = $item->attachments;
-                    $attachmentsCount = [];
-                    foreach ($attachments as $attachment) {
-                        if (!is_null($attachment->url)) {
-                            $attachment->full_url = Storage::url($attachment->url);
+                    if (!empty($with) and !is_null($with)) {
+                        $attachments = $item->attachments;
+                        $attachmentsCount = [];
+                        foreach ($attachments as $attachment) {
+                            if (!is_null($attachment->url)) {
+                                $attachment->full_url = Storage::url($attachment->url);
+                            }
+                            isset($attachmentsCount[$attachment->type->value]) ?
+                                $attachmentsCount[$attachment->type->name] += 1 :
+                                $attachmentsCount[$attachment->type->name] = 1;
                         }
-                        isset($attachmentsCount[$attachment->type->value]) ?
-                            $attachmentsCount[$attachment->type->name] += 1 :
-                            $attachmentsCount[$attachment->type->name] = 1;
+                        $item->attachments_count = $attachmentsCount;
                     }
-                    $item->attachments_count = $attachmentsCount;
 
                 })->toArray();
             }

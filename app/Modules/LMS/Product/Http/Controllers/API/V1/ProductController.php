@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
@@ -135,7 +137,7 @@ class ProductController extends Controller
             ProductItemType::Chapter,
             ProductItemType::Contest,
             ProductItemType::Assessment
-        ], true);
+        ], true, ($request->get('with') ?? []));
 
         unset($chapters['stats']);
 
@@ -148,13 +150,15 @@ class ProductController extends Controller
                     ->count();
                 $chapters['items'][$key]['progress_percent'] = PercentageCalculation::twoNumber($chapterItemLogsCount, $productItemsCount);
             }
-
             $chapterItemsAttachmentsDuration = 0;
-            collect($chapter['items'])->pluck('attachments')->each(function ($attachments) use (&$chapterItemsAttachmentsDuration) {
-                foreach ($attachments as $attachment) {
-                    $chapterItemsAttachmentsDuration += $attachment['duration'];
-                }
-            });
+
+            foreach ($chapter['items'] as $item) {
+                $attachmentIds = \App\Core\Attachment\Entities\HasAttachment::where('entity_type', ProductItem::class)
+                    ->where('entity_id', $item['id'])
+                    ->pluck('attachment_id')->toArray();
+
+                $chapterItemsAttachmentsDuration += Attachment::findMany($attachmentIds)->sum('duration');
+            }
 
             $chapters['items'][$key]['items_count'] = $productItemsCount;
             $chapters['items'][$key]['attachment_duration_sum'] = $chapterItemsAttachmentsDuration;
