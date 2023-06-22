@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
+use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
@@ -104,10 +105,8 @@ class PostController extends Controller
     {
         $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
 
-        $terms = Term::select(['id', 'name_fa', 'type'])->latest()->get();
-
-        $categories = $terms->where('type', TermType::Category->value);
-        $tags = $terms->where('type', TermType::Tag->value);
+        $categories = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Category->value)->where('module', TermModule::CMS->value)->latest()->get();
+        $tags = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Tag->value)->where('module', TermModule::General->value)->latest()->get();
 
         $authors = User::select(['id', 'display_name'])->latest()->get();
 
@@ -135,9 +134,10 @@ class PostController extends Controller
     public function edit(Post $post)
     {
         $post->load('terms');
-        $terms = Term::select(['id', 'name_fa', 'type', 'parent_id'])->latest()->get();
-        $categories = $terms->where('type', TermType::Category->value);
-        $tags = $terms->where('type', TermType::Tag->value);
+
+        $categories = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Category->value)->where('module', TermModule::CMS->value)->latest()->get();
+        $tags = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Tag->value)->where('module', TermModule::General->value)->latest()->get();
+
         $authors = User::select(['id', 'display_name'])->latest()->get();
 
         return WebResponse::view('modules.cms.post.form-edit', compact('post', 'categories', 'tags', 'authors'));
@@ -186,7 +186,7 @@ class PostController extends Controller
         event(new PostUpdated($post));
 
         if ($post->status->value == 'published') event(new PostPublished($post));
-        
+
         // TODO featured image
         return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED, $returnHtml ?? []);
     }
