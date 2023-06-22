@@ -149,7 +149,7 @@ class ProjectSettingsSeeder extends Seeder
             'title' => 'فیلدهایی که کاربر می تواند با آن لاگین کند',
             'options' => config('platform.available_user_login_fields'),
             'payload' => ['is_multiple' => 1],
-            'value' => json_encode(['mobile', 'email']),
+            'value' => json_encode(config('platform.default_user_login_fields')),
         ]);
         Setting::query()->firstOrCreate(['key' => 'registration_fields'], [
             'module' => 'platform',
@@ -158,7 +158,7 @@ class ProjectSettingsSeeder extends Seeder
             'title' => 'فیلد های فرم ثبت نام کاربر',
             'options' => config('platform.available_registration_fields'),
             'payload' => ['is_multiple' => 1],
-            'value' => json_encode(['display_name', 'email', 'mobile', 'password']),
+            'value' => json_encode(config('platform.default_registration_fields')),
         ]);
         Setting::query()->firstOrCreate(['key' => 'required_registration_fields'], [
             'module' => 'platform',
@@ -167,7 +167,7 @@ class ProjectSettingsSeeder extends Seeder
             'title' => 'فیلد های اجباری فرم ثبت نام کاربر',
             'options' => config('platform.available_registration_fields'),
             'payload' => ['is_multiple' => 1],
-            'value' => json_encode(['display_name', 'email', 'mobile', 'password']),
+            'value' => json_encode(config('platform.default_required_registration_fields')),
         ]);
         Setting::query()->firstOrCreate(['key' => 'verification_fields'], [
             'module' => 'platform',
@@ -176,7 +176,7 @@ class ProjectSettingsSeeder extends Seeder
             'title' => 'فیلد های نیازمند اعتبار سنجی',
             'options' => config('platform.available_verification_fields'),
             'payload' => ['is_multiple' => 1],
-            'value' => json_encode(['email', 'mobile']),
+            'value' => json_encode(config('platform.default_verification_fields')),
         ]);
         Setting::query()->firstOrCreate(['key' => 'user_have_access_to_panel'], [
             'module' => 'platform',

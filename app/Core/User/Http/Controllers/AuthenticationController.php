@@ -33,7 +33,7 @@ class AuthenticationController extends Controller
     {
         $validator = RegisterValidator::fromRequest($request->all());
         if ($validator->hasErrors() or $validator->hasCustomError()) {
-            return JsonResponse::error($validator->errorsForApi()[0]);
+            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
 
         try {
@@ -46,14 +46,14 @@ class AuthenticationController extends Controller
             /* @var User $user */
             $user = $authenticator->user();
             $user->assignDefaultPosition();
-            Auth::loginUsingId($user->id);
             $token = $user->createToken(config('sanctum.token_name'));
             if ($request->is('api/*')) {
-                return JsonResponse::success('', ['token' => $token->plainTextToken]);
+                return JsonResponse::success('شما با موفقیت ثبت نام شدید.', ['token' => $token->plainTextToken]);
             }
+            Auth::loginUsingId($user->id);
             setcookie(AuthBasic::AuthTokenCookieName, $token->plainTextToken, AuthBasic::authTokenCookieExpirationTime(), '/', ($domain = get_cookie_domain()), (bool) $domain);
         } catch (UserApplicationException $exception) {
-            return JsonResponse::error($exception->getMessage());
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
         return JsonResponse::success('شما با موفقیت ثبت نام شدید.', ['backUrl' => url('')]);
@@ -100,7 +100,7 @@ class AuthenticationController extends Controller
         try {
             $authMethodValidator = AuthenticationMethodValidator::fromRequest($request->all());
             if ($authMethodValidator->hasErrors() or $authMethodValidator->hasCustomError()) {
-                return JsonResponse::json($authMethodValidator->errorsForApi()[0], StatusCode::HTTP_UNPROCESSABLE_ENTITY);
+                return JsonResponse::unprocessableEntity($authMethodValidator->errorsForApi()[0]);
             }
 
             $this->authenticationService->setAuthType($authMethodValidator->getAuthMethod());
@@ -109,7 +109,7 @@ class AuthenticationController extends Controller
 
             return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
         } catch (Exception $exception) {
-            return JsonResponse::serviceUnavailable($exception->getMessage());
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
     }
 
@@ -129,7 +129,7 @@ class AuthenticationController extends Controller
         /* @var User $user */
         $user = UserService::user();
         if (! $user->canResetPassword()) {
-            return JsonResponse::error('شما دسترسی لازم را ندارید.');
+            return JsonResponse::unprocessableEntity('شما دسترسی لازم را ندارید.');
         }
 
         $validator = ResetPasswordValidator::fromRequest($request->all());
@@ -182,7 +182,7 @@ class AuthenticationController extends Controller
 
             return JsonResponse::success('خارج شدید', ['success' => true]);
         } catch (Exception $exception) {
-            return JsonResponse::serviceUnavailable($exception->getMessage());
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
     }
 
@@ -190,7 +190,7 @@ class AuthenticationController extends Controller
     {
         /* @var User $user */
         $user = UserService::user();
-        $verificationFields = json_decode(setting('verification_fields', "[]"), true) ?? [];
+        $verificationFields = get_verification_fields();
         if (
             (! in_array('email', $verificationFields) || $user->emailVerified()) &&
             (! in_array('mobile', $verificationFields) || $user->mobileVerified())
@@ -252,7 +252,7 @@ class AuthenticationController extends Controller
 
             return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
         } catch (Exception $exception) {
-            return JsonResponse::serviceUnavailable($exception->getMessage());
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
     }
 
@@ -338,7 +338,7 @@ class AuthenticationController extends Controller
 
             return JsonResponse::json($response->getMsg(), $response->getStatusCode(), $response->getData());
         } catch (Exception $exception) {
-            return JsonResponse::serviceUnavailable($exception->getMessage());
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
     }
 
