@@ -143,12 +143,12 @@ class Enrollment extends Model
             ->count();
     }
 
-    public static function findByUserAndProduct(int $user_id, int $product_id)
+    public static function findByUserAndProduct(int $userId, int $productId)
     {
         return Enrollment::query()
-            ->where('user_id', $user_id)
+            ->where('user_id', $userId)
             ->where('entity_type', Product::class)
-            ->where('entity_id', $product_id)
+            ->where('entity_id', $productId)
             ->where('refunded_at', null)
             ->first();
     }
