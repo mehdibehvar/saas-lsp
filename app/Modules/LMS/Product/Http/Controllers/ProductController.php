@@ -69,9 +69,8 @@ class ProductController extends Controller
         $productStatuses = ProductStatus::persianList();
         $ageRange = ProductAgeRange::persianList();
         $supportType = ProductSupportType::persianList();
-        $terms = Term::where('module', 'lms')->latest()->get();
-        $categories = $terms->where('type', 'category');
-        $tags = $terms->where('type', 'tag');
+        $categories = Term::where('type', 'category')->where('module', 'lms')->latest()->get();
+        $tags = Term::where('type', 'tag')->where('module', 'general')->latest()->get();
         $careerPositions = Position::all();
         $productStreamService = ProductStreamService::persianList();
         $productCycleDays = ProductCycleDays::persianList();
