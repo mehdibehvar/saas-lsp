@@ -43,10 +43,10 @@ Route::prefix('core/auth')->name('auth.')
             ->name('verify.otp');
 
         Route::post('mobile/update', [AuthenticationController::class, 'mobileUpdate'])
-            ->name('mobile.update');
+            ->name('mobile.update')->middleware('auth');
 
         Route::post('email/update', [AuthenticationController::class, 'emailUpdate'])
-            ->name('email.update');
+            ->name('email.update')->middleware('auth');
 
         Route::post('send/otp', [AuthenticationController::class, 'sendOTP'])
             ->name('send.otp');
