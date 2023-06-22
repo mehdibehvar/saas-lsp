@@ -17,9 +17,9 @@
 
                             <div class="card">
                                 <div class="card-body">
-                                    <p class="text-warning">کاربر گرامی قبل از ورود باید اطلاعات حساب کاربری خود را تایید کنید.</p>
-                                    @php($verificationFields = get_verification_fields())
+                                    <p class="text-warning">کاربر گرامی جهت استفاده از خدمات باید اطلاعات حساب کاربری خود را تایید کنید.</p>
 
+                                    @php($verificationFields = get_verification_fields())
                                     @if(in_array('mobile', $verificationFields))
                                         <div class="verify-mobile mb-3">
                                             <form action="{{ route('auth.mobile.update') }}" method="post" class="mt-3"
@@ -77,7 +77,7 @@
 
                                                 <div class="input-group">
                                                     <label for="email">تایید ایمیل</label>
-                                                    @if(!$user->mobileVerified())
+                                                    @if(!$user->emailVerified())
                                                         <button type="button" class="btn input-edit"><i class="si-edit"></i></button>
                                                     @endif
                                                     <input id="email" type="text" name="input" style="background-color: #fff !important;"
