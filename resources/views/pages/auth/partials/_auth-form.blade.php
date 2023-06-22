@@ -7,16 +7,16 @@
         <div class="inputs">
             <div class="input lg">
                 <input type="text" name="input" class="ltr">
-                <label>{{ \App\Core\General\Services\Authentication\Utilities\Fields::authLabel() }}</label>
+                <label>{{ auth_label() }}</label>
             </div>
         </div>
 
-        @if(setting('can_user_logged_in_with_password'))
+        @if(setting('can_user_logged_in_with_password', true))
             <button class="btn-primary w-100 wizard-cta" data-wizard=".card-login">
                 <span>ورود</span><i class="si-arrow-left-r"></i>
             </button>
         @else
-            @php($userLoginFields = json_decode(setting('user_login_fields', "[]"), true) ?? [])
+            @php($userLoginFields = get_user_login_fields())
             @if (in_array('email', $userLoginFields) || in_array('mobile', $userLoginFields))
                 <button type="button" class="btn-outline-primary w-100 send-code" data-jsc="ajax-request"
                         data-after-success="wizard" data-wizard=".card-verification"

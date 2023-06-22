@@ -190,7 +190,7 @@ class AuthenticationController extends Controller
     {
         /* @var User $user */
         $user = UserService::user();
-        $verificationFields = json_decode(setting('verification_fields', "[]"), true) ?? [];
+        $verificationFields = get_verification_fields();
         if (
             (! in_array('email', $verificationFields) || $user->emailVerified()) &&
             (! in_array('mobile', $verificationFields) || $user->mobileVerified())
