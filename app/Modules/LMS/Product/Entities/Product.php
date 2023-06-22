@@ -383,6 +383,11 @@ class Product extends Model
     }
 
     /*Accessors*/
+    public function getPublishedItemsCountAttribute()
+    {
+        return $this->items()->whereNotNull('published_at')->count();
+    }
+
     public function getPersonasDetailAttribute()
     {
         $personaIds = $this->attributes['persona_ids'] ?? [];
