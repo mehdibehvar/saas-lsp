@@ -46,11 +46,11 @@ class AuthenticationController extends Controller
             /* @var User $user */
             $user = $authenticator->user();
             $user->assignDefaultPosition();
-            Auth::loginUsingId($user->id);
             $token = $user->createToken(config('sanctum.token_name'));
             if ($request->is('api/*')) {
-                return JsonResponse::success('', ['token' => $token->plainTextToken]);
+                return JsonResponse::success('شما با موفقیت ثبت نام شدید.', ['token' => $token->plainTextToken]);
             }
+            Auth::loginUsingId($user->id);
             setcookie(AuthBasic::AuthTokenCookieName, $token->plainTextToken, AuthBasic::authTokenCookieExpirationTime(), '/', ($domain = get_cookie_domain()), (bool) $domain);
         } catch (UserApplicationException $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
