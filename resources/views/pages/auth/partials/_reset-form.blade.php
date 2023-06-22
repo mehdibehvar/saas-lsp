@@ -10,7 +10,7 @@
         <div class="inputs">
             <div class="input lg">
                 <input type="text" name="input" class="ltr">
-                <label>{{ \App\Core\General\Services\Authentication\Utilities\Fields::authLabel() }}</label>
+                <label>{{ auth_label() }}</label>
             </div>
         </div>
 

@@ -15,21 +15,21 @@
         <div class="col-12">
             <textarea class="mini-editor" name="content"></textarea>
         </div>
-        <div class="col-12 mb-3">
+        <div class="col-12 mb-1 mb-sm-3">
             <label>
                 <input type="checkbox" class="switch" name="is_anonymous">
                 ناشناس
             </label>
         </div>
-        <div class="col-lg-6">
+        <div class="col-sm-6 mb-3 mb-sm-0">
             <label class="btn primary" for="attachment">
                 <i class="si-user-circle"></i> آپلود فایل
                 <input type="file" name="attachment" id="attachment" class="d-none">
             </label>
             <label class="t-subtitle me-3">حداکثر ۲ مگابایت</label>
         </div>
-        <div class="col-lg-6">
-            <button class="btn-primary float-start" type="submit">
+        <div class="col-sm-6">
+            <button class="btn-primary float-start w-100 w-sm-fit" type="submit">
                 ارسال
                 <i class="si-arrow-left-r"></i>
             </button>

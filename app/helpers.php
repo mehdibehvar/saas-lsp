@@ -810,3 +810,70 @@ if (! function_exists('get_cookie_domain')) {
         return parse_url($domain)['host'] ?? null;
     }
 }
+
+if (! function_exists('get_user_login_fields')) {
+    function get_user_login_fields()
+    {
+        $userLoginFields = json_decode(setting('user_login_fields'), true);
+
+        return ! is_array($userLoginFields) || empty($userLoginFields)
+            ? config('platform.default_user_login_fields') : $userLoginFields;
+    }
+}
+
+if (! function_exists('get_registration_fields')) {
+    function get_registration_fields()
+    {
+        $registrationFields = json_decode(setting('registration_fields'), true);
+        if (! is_array($registrationFields) || empty($registrationFields)) {
+            $registrationFields = config('platform.default_registration_fields');
+        }
+        sort($registrationFields);
+
+        return $registrationFields;
+    }
+}
+
+if (! function_exists('get_required_registration_fields')) {
+    function get_required_registration_fields()
+    {
+        $requiredRegistrationFields = json_decode(setting('required_registration_fields'), true);
+
+        return ! is_array($requiredRegistrationFields) || empty($requiredRegistrationFields) ?
+            config('platform.default_required_registration_fields') : $requiredRegistrationFields;
+    }
+}
+
+if (! function_exists('get_verification_fields')) {
+    function get_verification_fields()
+    {
+        $verificationFields = json_decode(setting('verification_fields'), true);
+
+        return ! is_array($verificationFields) || empty($verificationFields)
+            ? config('platform.default_verification_fields') : $verificationFields;
+    }
+}
+
+if (! function_exists('auth_label')) {
+    function auth_label()
+    {
+        $userLoginFields = get_user_login_fields();
+        $usernameLabel = setting('username_label');
+        $availableUserLoginFields = config('platform.available_user_login_fields');
+        $text = '';
+        foreach ($userLoginFields as $field) {
+            if ($field == 'username') {
+                $trans = $usernameLabel ?? ($availableUserLoginFields[$field] ?? $field);
+            } else {
+                $trans = $availableUserLoginFields[$field] ?? $field;
+            }
+            if (empty($text)) {
+                $text .= $trans;
+                continue;
+            }
+            $text .= " یا $trans";
+        }
+
+        return $text;
+    }
+}

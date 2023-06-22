@@ -1,16 +1,19 @@
-<section class="md parent sticky-top">
-    <section class="section-chapters sticky-top scrollable">
-        <div class="card-info sticky-top bg-white w-100">
-            <a class="item shadow-action padding-x min-w-100 w-100 py-3 py-md-4"
-               onclick="toggleClass(this, '#chapters', 'd-none');$(this).toggleClass('active')">
-                <span class="text d-inline-flex">
-                                <span class="title">{{ isset($chapter) ? $chapter->title : 'سرفصل‌ها' }}</span>
-                            </span>
-            </a>
+<section class="section-chapters scrollable top-0">
+
+    <div class="header p-0 card-info position-sticky sticky-top">
+        <div class="item w-100 ps-2">
+            <span class="title">{{ isset($chapter) ? $chapter->title : 'سرفصل‌ها' }}</span>
+            <button class="btn-circle sm si-menu-r mt-neg-10 mb-neg-10 me-auto d-flex d-xl-none" onclick="toggleClass(this, '.section-chapters', 'show')"></button>
         </div>
-        @relativeInclude('partials._chapters-list')
+    </div>
+
+
+
+    <div class="content pb-0">
+        @relativeInclude('partials._chapter-progress')
         @isset($chapter)
             @relativeInclude('partials._chapter-items')
         @endisset
-    </section>
+        @relativeInclude('partials._chapters-list')
+    </div>
 </section>

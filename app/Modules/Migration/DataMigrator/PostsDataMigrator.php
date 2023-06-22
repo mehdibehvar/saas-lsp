@@ -51,7 +51,8 @@ class PostsDataMigrator extends Command
     {
         return [
             'id' => $post->ID,
-            'slug' => str_replace('-', ' ', urldecode($post->post_name)),
+            'slug' => urldecode($post->post_name),
+            'wp_slug' => $post->post_name,
             'type' => $post->post_type,
             'author_id' => $post->post_author,
             'title' => $post->post_title,
@@ -84,10 +85,30 @@ class PostsDataMigrator extends Command
 
     private function getThumbnail($postId)
     {
-        return DB::connection('migration_source_db')
-            ->table('lo7l_posts')
+//        $metaValue = $postMeta->where('meta_key', '_wp_attachment_metadata')->first();
+
+        $attachment = DB::connection('migration_source_db')->table('lo7l_posts')
             ->where('post_parent', $postId)
             ->where('post_type', 'attachment')
-            ->first()?->guid;
+            ->orderByDesc('ID')
+            ->first();
+
+        if (is_null($attachment)) {
+            return null;
+        }
+
+        $metaValue = DB::connection('migration_source_db')
+            ->table('lo7l_postmeta')
+            ->where('post_id', $attachment->ID)
+            ->where('meta_key', '_wp_attachment_metadata')
+            ->first();
+
+        if (is_null($metaValue)) {
+            return null;
+        }
+
+        $unserializedMetaValue = unserialize($metaValue->meta_value);
+
+        return isset($unserializedMetaValue['file']) ? ("https://s.7learn.com/uploads/" . $unserializedMetaValue['file']) : null;
     }
 }

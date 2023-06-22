@@ -114,14 +114,9 @@ class UserEnrollmentController
         $commentsCount = Comment::where('author_id', $user->id)->count();
         $daysWith7learn = Carbon::parse($user->created_at)->diffInDays(Carbon::now());
 
-        return WebResponse::view('', compact('coursesCount', 'questionsCount', 'commentsCount', 'daysWith7learn'));
-    }
-
-    public function invoice(Request $request)
-    {
         $enrollments = Enrollment::with(['product'])->where('user_id', UserService::user()->id)->get();
 
-        return WebResponse::view('modules.me.invoice.list', compact('enrollments'));
+        return WebResponse::view('modules.me.stats.index', compact('coursesCount', 'questionsCount', 'commentsCount', 'daysWith7learn','enrollments'));
     }
 
     private function addProgressPercentToChapter($chapter, $enrollment)

@@ -3,7 +3,6 @@
 namespace App\Core\General\Services\Authentication\Validators\OtpBased;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Core\General\Services\Authentication\Utilities\Fields;
 use App\Core\User\Entities\User;
 
 class LoginValidator extends EntityValidator
@@ -18,15 +17,15 @@ class LoginValidator extends EntityValidator
     public function attributes(): array
     {
         return [
-            'input' => Fields::authLabel()
+            'input' => auth_label()
         ];
     }
 
     public function hasCustomError(): bool
     {
         $input = $this->get('input');
-        $userLoginFields = json_decode(setting('user_login_fields', "[]"), true) ?? [];
-        $trans = count($userLoginFields) > 2 ? 'مشخصات' : Fields::authLabel();
+        $userLoginFields = get_user_login_fields();
+        $trans = count($userLoginFields) > 2 ? 'مشخصات' : auth_label();
         $userFound = false;
 
         if (in_array('email', $userLoginFields) && is_valid_email($input)) {
