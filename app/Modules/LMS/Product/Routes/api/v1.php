@@ -30,7 +30,7 @@ Route::prefix('v1/lms/product')->name('api.lms.product.')->group(function () {
     Route::post('save', [ProductController::class, 'save'])->name('save');
     Route::get('super-types', [ProductController::class, 'superTypes'])->name('super-types');
     Route::get('param', [ProductController::class, 'param']);
-    Route::get('best-sell', [ProductController::class, 'bestSell']);
+    Route::get('by-highest-student-amount', [ProductController::class, 'byHighestStudentAmount']);
     Route::get('', [ProductController::class, 'list']);
     Route::get('{id}', [ProductController::class, 'find']);
 });

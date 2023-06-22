@@ -57,6 +57,11 @@
         --btn-border-hover: transparent !important;
         --btn-border-focus: transparent !important;
         --btn-color-hover: var(--secondary-70) !important;
+        &.light{
+            --btn-color: var(--secondary-50) !important;
+            --btn-color-hover: var(--btn-color-hover) !important;
+            --btn-color-focus: var(--btn-color-hover) !important;
+        }
     }
 
     i.square {

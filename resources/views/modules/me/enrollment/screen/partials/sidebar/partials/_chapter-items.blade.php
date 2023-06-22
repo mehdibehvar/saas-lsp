@@ -1,6 +1,6 @@
-<div class="list inline hoverable-list borderable padding-bottom">
+<div class="list inline hoverable-list padding-bottom p-sm sm mb-3 sidebar-chapter-items">
     @foreach($chapterItems as $chapterItem)
-        <a class="padding-x {{ $chapterItem->id == $item->id ? 'active' : '' }}" href="{{ route('me.enrollment.screen',[$product->id,$chapter->id,$chapterItem->id]) }}">
+        <a class="padding-x {{ $chapterItem->id == $item->id ? 'active fw-700' : '' }}" href="{{ route('me.enrollment.screen',[$product->id,$chapter->id,$chapterItem->id]) }}">
             <?php
                 $itemIcon = '';
                 $itemType = $chapterItem->type->value;
@@ -20,12 +20,12 @@
                     $itemIcon = 'si-elements-2';
                 }
                 ?>
-            <i class="icon md responsive {{ $itemIcon }} {{ request()->url() == route('me.enrollment.screen',[$product->id,$chapter->id,$chapterItem->id]) ? 'text-primary-70' : (!is_null($chapterItem->log) && (!is_null($chapterItem->log->completed_at)) ? 'text-success-70' : 'text-secondary-15') }}"></i>
-            <span class="truncate">{{ $chapterItem->title }}</span>
+            <i class="icon sm {{ $itemIcon }} {{ request()->url() == route('me.enrollment.screen',[$product->id,$chapter->id,$chapterItem->id]) ? 'text-primary-70' : (!is_null($chapterItem->log) && (!is_null($chapterItem->log->completed_at)) ? 'text-success-70' : 'text-secondary-30') }}"></i>
+            <span class="truncate text-secondary">{{ $chapterItem->title }}</span>
             @foreach($chapterItem->attachments as $attachment)
                 @if($attachment->type == \App\Core\Attachment\Enums\AttachmentType::MAIN_VIDEO)
                     <span class="info d-none d-lg-flex">
-                            <span>{{ convert_seconds_to_persian_time($attachment->duration) }}<i class="si-time-r position-relative top-neg-2"></i></span>
+                            <span>{{ convert_seconds_to_persian_time($attachment->duration) }}</span>
                         </span>
                     @endif
             @endforeach

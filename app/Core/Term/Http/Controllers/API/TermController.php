@@ -14,6 +14,7 @@ class TermController extends Controller
     {
         $apiDto = APIDTO::fromRequest($request);
         $termsFilter = (new TermFilter())
+            ->withCount('posts')
             ->byType($request->get('type'))
             ->byModule($request->get('module'));
 

@@ -287,6 +287,10 @@
             display: none;
           }
         }
+          &.border-bottom{
+              padding-bottom: calc(var(--base-gutter)*.75) !important;
+              border-bottom-color: var(--card-info-border-bottom) !important;
+          }
       }
         &.simple, .simple{
             padding: calc(var(--base-gutter) * .75) calc(var(--base-gutter) * 1.5);
