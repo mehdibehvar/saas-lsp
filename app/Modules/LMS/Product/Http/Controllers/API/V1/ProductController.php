@@ -447,6 +447,16 @@ class ProductController extends Controller
 
         $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
 
+        $products = $products->each(function ($product) {
+            $product->total_duration = $product->total_attachments_durations;
+            $product->overall_review = ceil($product->overall_review);
+            $product->enrollments_count = $product->enrollments_count;
+            $product->persona = $product->personas_detail;
+            $product->items_count = $product->published_items_count;
+
+            return $product;
+        });
+
         return JsonResponse::success('', ($products?->toArray() ?? []));
     }
 
