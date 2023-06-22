@@ -501,7 +501,7 @@ class ProductController extends Controller
             ->where('type', ProductItemType::Video)
             ->where('is_demo', 1)
             ->inRandomOrder()
-            ->take(7)
+            ->take(($request->get('count') ?? 7))
             ->get()
             ->toArray();
 
