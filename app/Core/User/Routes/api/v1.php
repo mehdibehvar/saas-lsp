@@ -41,11 +41,30 @@ Route::prefix('users')->group(function () {
 });
 
 Route::prefix('auth')->name('api.auth.')->group(function () {
-    Route::post('login', [AuthenticationController::class, 'login'])->name('login')->middleware('guest');
-    Route::post('register', [AuthenticationController::class, 'register'])->name('register')->middleware('guest');
-    Route::post('verify-otp', [AuthenticationController::class, 'verifyOTP'])->name('verify-otp')->middleware('guest');
-    Route::post('send-otp', [AuthenticationController::class, 'sendOTP'])->name('send-otp')->middleware('guest');
-    Route::post('reset-password', [AuthenticationController::class, 'doReset'])->name('reset-password')->middleware('auth:sanctum');
-    Route::get('logout', [AuthenticationController::class, 'logout'])->name('logout')->middleware('auth:sanctum');
-    Route::get('methods', [AuthenticationController::class, 'getAuthMethod'])->name('auth-methods');
+    Route::post('login', [AuthenticationController::class, 'login'])
+        ->name('login')->middleware('guest');
+
+    Route::post('register', [AuthenticationController::class, 'register'])
+        ->name('register')->middleware('guest');
+
+    Route::post('mobile-update', [AuthenticationController::class, 'mobileUpdate'])
+        ->name('mobile-update')->middleware('auth:sanctum');
+
+    Route::post('email-update', [AuthenticationController::class, 'emailUpdate'])
+        ->name('email-update')->middleware('auth:sanctum');
+
+    Route::post('verify-otp', [AuthenticationController::class, 'verifyOTP'])
+        ->name('verify-otp')->middleware('guest');
+
+    Route::post('send-otp', [AuthenticationController::class, 'sendOTP'])
+        ->name('send-otp')->middleware('guest');
+
+    Route::post('reset-password', [AuthenticationController::class, 'doReset'])
+        ->name('reset-password')->middleware('auth:sanctum');
+
+    Route::get('logout', [AuthenticationController::class, 'logout'])
+        ->name('logout')->middleware('auth:sanctum');
+
+    Route::get('methods', [AuthenticationController::class, 'getAuthMethod'])
+        ->name('auth-methods');
 });
