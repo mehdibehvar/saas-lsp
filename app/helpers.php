@@ -805,9 +805,10 @@ if (!function_exists('base_storage_url')) {
 
 if (! function_exists('get_cookie_domain')) {
     function get_cookie_domain() {
-        $domain = config('app.url');
+        $host = parse_url(config('app.url'))['host'] ?? null;
+        $array = explode(".", $host);
 
-        return parse_url($domain)['host'] ?? null;
+        return (array_key_exists(count($array) - 2, $array) ? $array[count($array) - 2] : "").".".$array[count($array) - 1];
     }
 }
 
