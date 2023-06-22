@@ -11,7 +11,7 @@
                         <span class="title">دسته بندی‌ها</span>
                     </div>
                 </a>
-                <a href="{{ route('core.term.list', ['type' => 'tag', 'module' => request()->get('module'), 'menu' => request()->get('menu')]) }}"
+                <a href="{{ route('core.term.list', ['type' => 'tag', 'menu' => request()->get('menu')]) }}"
                    class="item @if(request()->get('type') == 'tag') active @endif">
                     <i class="icon si-tag-2"></i>
                     <div class="text">
