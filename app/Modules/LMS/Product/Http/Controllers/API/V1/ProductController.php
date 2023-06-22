@@ -137,7 +137,7 @@ class ProductController extends Controller
             ProductItemType::Chapter,
             ProductItemType::Contest,
             ProductItemType::Assessment
-        ], true, ($request->get('with') ?? []));
+        ], true, ($request->has('with') ? json_decode($request->get('with')) : []));
 
         unset($chapters['stats']);
 
