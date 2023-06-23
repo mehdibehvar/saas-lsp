@@ -9,6 +9,7 @@ use App\Core\General\Services\Authentication\Utilities\Response;
 use App\Core\General\Services\Authentication\Validators\PasswordBased\LoginValidator;
 use App\Core\General\Services\Authentication\Validators\PasswordBased\SendOtpValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 
