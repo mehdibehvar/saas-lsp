@@ -46,7 +46,7 @@ class ProductionSeeder extends Seeder
             'email' => 'god@loghman.solutions',
             'mobile' => '09129619077',
             'password' => Hash::make('password'),
-            'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true}'
+            'meta' => '{"otp": 168295,"otp_expires_at": "2023-03-16 10:41:17","mobile_verified": true,"email_verified": true}'
         ]);
 
         $position = Position::firstOrCreate(['name_en' => 'platform_owner'], [

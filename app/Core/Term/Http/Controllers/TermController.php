@@ -22,7 +22,7 @@ class TermController extends Controller
 
     public function list(Request $request)
     {
-        if (!$request->has('type') || !$request->has('module'))
+        if (!$request->has('type') || ($request->get('type') != 'tag' && !$request->has('module')))
             abort(401);
 
         $paginateTerms = (new TermFilter)
@@ -56,6 +56,8 @@ class TermController extends Controller
         $createTermValidator = CreateTermValidator::validateOrFail($request->all())->all();
         $createTermValidator['meta'] = json_encode([]); // TODO complete this later
         $createTermValidator['parent_id'] = empty($createTermValidator['parent_id']) ? null : $createTermValidator['parent_id'];
+
+        if ($createTermValidator['type'] == 'tag') $createTermValidator['module'] = TermModule::General->value;
 
         $term = Term::create($createTermValidator);
 
