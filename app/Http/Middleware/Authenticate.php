@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Core\General\Services\Authentication\Contracts\AuthBasic;
 use Illuminate\Auth\Middleware\Authenticate as Middleware;
+use Illuminate\Support\Facades\App;
 
 class Authenticate extends Middleware
 {
