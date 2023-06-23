@@ -9,6 +9,7 @@ use App\Core\General\Services\Authentication\Utilities\Response;
 use App\Core\General\Services\Authentication\Validators\OtpBased\LoginValidator;
 use App\Core\General\Services\Authentication\Validators\OtpBased\SendOtpValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 
 class OtpBased extends AuthBasic implements WithOtp
@@ -31,7 +32,7 @@ class OtpBased extends AuthBasic implements WithOtp
             $authenticator->sendOtpNotification($authenticator->setOtpForUser());
 
             if (!$request->is('api/*')) {
-                setcookie(static::UserInputCookieName, $loginValidator->get('input'), static::userInputExpirationTimeForCookie(), '/');
+                setcookie(static::UserInputCookieName, $loginValidator->get('input'), static::userInputExpirationTimeForCookie(), '/', get_cookie_domain(), App::isProduction());
             }
         } catch (UserApplicationException $exception) {
             return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);

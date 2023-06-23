@@ -30,13 +30,7 @@ class RedirectIfAuthenticated
                 return redirect(RouteServiceProvider::HOME);
             }
         }
-        setcookie(AuthBasic::AuthTokenCookieName, '', time() - 3600, '/', ($domain = get_cookie_domain()), (bool) $domain);
-
-//        if (isset($_COOKIE['token'])) {
-//            if (PersonalAccessToken::findToken($_COOKIE['token'])?->tokenable) {
-//                return redirect(RouteServiceProvider::HOME);
-//            }
-//        }
+        setcookie(AuthBasic::AuthTokenCookieName, '', time() - 3600, '/', get_cookie_domain(), App::isProduction());
 
         return $next($request);
     }
