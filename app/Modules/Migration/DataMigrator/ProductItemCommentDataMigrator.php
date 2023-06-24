@@ -59,7 +59,6 @@ class ProductItemCommentDataMigrator extends Command
             'product_id' => ProductItem::find($review->comment_post_ID)?->product_id ?? null,
             'item_id' => $review->comment_post_ID,
             'comment' => $review->comment_content,
-            'teachers_comment' => null,
             'criticism' => null,
             'audio_url' => null,
             'video_url' => null,
