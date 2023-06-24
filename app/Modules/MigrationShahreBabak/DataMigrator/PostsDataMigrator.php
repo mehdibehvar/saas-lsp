@@ -2,6 +2,7 @@
 
 namespace App\Modules\MigrationShahreBabak\DataMigrator;
 
+use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Enums\PostStatus;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -33,7 +34,7 @@ class PostsDataMigrator extends Command
 
     public function startMigration(&$progressBar): void
     {
-        DB::connection('wpbp-2')->table('wp_posts')->orderBy('id')->whereIn('post_type', ['post', 'page'])->chunk(100, function ($posts) use ($progressBar) {
+        DB::connection('wpbp-2')->table('wp_posts')->orderBy('id')->whereIn('post_type', ['post'])->chunk(100, function ($posts) use ($progressBar) {
             foreach ($posts as $post) {
                 $postMeta = DB::connection('wpbp-2')->table('wp_postmeta')->where('post_id', $post->ID)->get();
 
@@ -58,6 +59,7 @@ class PostsDataMigrator extends Command
             'content' => $post->post_content,
             'thumbnail' => $this->getThumbnail($post->ID),
             'status' => $this->convertWordpressStatusToCmsStatus($post->post_status),
+            'creator_id' => 2,
             'published_at' => $post->post_date,
             'updated_at' => $post->post_modified,
         ];
@@ -67,6 +69,14 @@ class PostsDataMigrator extends Command
     {
         try {
             DB::table('cms_posts')->insertOrIgnore($post);
+
+            DB::table('termmables')->insertOrIgnore([
+                'entity_id' => $post['id'],
+                'entity_type' => Post::class,
+                'term_id' => 11,
+                'term_type' => 'category',
+                'is_main' => 1,
+            ]);
         } catch (\Exception $exception) {
             dd($exception->getMessage());
         }
