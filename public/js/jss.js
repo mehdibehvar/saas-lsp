@@ -962,7 +962,7 @@ const Utils = {
             method = tag.data('method') ?? 'post',
             action = tag.data('after-success');
 
-        if (tag.data('jsc') == 'ajax-request-onChange') {
+        if (tag.data('jsc') == 'ajax-request-onChange' || tag.data('jsc') == 'ajax-request-onkeyup') {
             let name = tag.attr('name');
             data[name] = tag.val();
         }
