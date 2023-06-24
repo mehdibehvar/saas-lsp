@@ -462,8 +462,10 @@ class TopicAndReplyDataMigrator extends Command
 
             'ui-expert-1403',
             'ui-expert',
-            'web-design-expert',
             => Community::findBySlug('ui-ux')->id,
+
+            // 'web-design-expert',
+            // => Community::findBySlug('html-css')->id,
 
             'business-plan',
             'partnership-in-business',
@@ -489,9 +491,11 @@ class TopicAndReplyDataMigrator extends Command
             => Community::findBySlug('kotlin')->id,
 
             'Web-Scraping',
-            'ASP.NET-learning-roadmap',
             'progressive-web-apps',
             'graphql',
+            => Community::findBySlug('web-programming')->id,
+
+            'ASP.NET-learning-roadmap',
             'asp-net-expert',
             => Community::findBySlug('web-programming')->id,
 
