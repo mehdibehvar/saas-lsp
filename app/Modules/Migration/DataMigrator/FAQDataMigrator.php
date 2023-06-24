@@ -56,6 +56,8 @@ class FAQDataMigrator extends Command
             'is_public' => 1,
             'views' => $faq->views,
             'likes' => 0,
+            'entity_type'=> '',
+            'entity_id'=> '',
             'deleted_at' => $faq->deleted_at,
             'created_at' => $faq->created_at,
             'updated_at' => $faq->updated_at,
@@ -91,5 +93,14 @@ class FAQDataMigrator extends Command
         ]);
 
         return $okbSuperType->id;
+    }
+
+
+    private function mapOldPostTypeToEntityType()
+    {
+        // POst => post entity
+        // course => lms prduct entity
+        
+
     }
 }
