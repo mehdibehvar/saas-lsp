@@ -389,6 +389,25 @@ class TopicAndReplyDataMigrator extends Command
             'description' => 'گولنگ',
             'is_active' => 1,
         ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'asp-net',
+        ], [
+            'parent_id' => $webProgramming->id,
+            'name_en' => 'ASP.NET',
+            'name_fa' => 'ASP.NET',
+            'description' => 'ASP.NET',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'programming-basics',
+        ], [
+            'name_en' => 'Programming Basics',
+            'name_fa' => 'مبانی و اصول برنامه نویسی',
+            'description' => 'مبانی و اصول برنامه نویسی',
+            'is_active' => 1,
+        ]);
     }
 
     private function convertTopicStatus($status)
@@ -431,13 +450,15 @@ class TopicAndReplyDataMigrator extends Command
             'airflow introductory',
             'Career-path-of-product-management',
             'writing-winning-resume',
-            'scrum-expert',
-            'asp-net-expert',
             'experts-channel',
-            'programming-alphabet',
-            'product-design-expert',
+            'tax-for-online-business',
+            'eop-elementary',
             => Community::findBySlug('general-skills')->id,
 
+            'programming-alphabet'
+            => Community::findBySlug('programming-basics')->id,
+
+            'python-beginner',
             'machine-learning-and-data-mining-for-teenagers',
             'data-science-expert',
             'machine-learning-roadmap',
@@ -460,14 +481,16 @@ class TopicAndReplyDataMigrator extends Command
 
             'ui-expert-1403',
             'ui-expert',
-            'web-design-expert',
+            'product-design-expert',
             => Community::findBySlug('ui-ux')->id,
+
+            'web-design-expert',
+            => Community::findBySlug('html-css')->id,
 
             'business-plan',
             'partnership-in-business',
             'market-research-webinar',
-            'tax-for-online-business',
-            'eop-elementary',
+
             => Community::findBySlug('business')->id,
 
             'nodejs-expert-2023',
@@ -487,10 +510,13 @@ class TopicAndReplyDataMigrator extends Command
             => Community::findBySlug('kotlin')->id,
 
             'Web-Scraping',
-            'ASP.NET-learning-roadmap',
             'progressive-web-apps',
             'graphql',
             => Community::findBySlug('web-programming')->id,
+
+            'ASP.NET-learning-roadmap',
+            'asp-net-expert',
+            => Community::findBySlug('asp-net')->id,
 
             'effective-feedback',
             'essential-soft-skills',
@@ -515,9 +541,9 @@ class TopicAndReplyDataMigrator extends Command
             'test-with-taste-of-software-architucture-expert',
             'design-patterns-pro-in-typescript',
             'design-patterns-pro-in-php',
+            'scrum-expert',
             => Community::findBySlug('software-engineering')->id,
 
-            'python-beginner',
             'python-web-expert',
             => Community::findBySlug('python-web')->id,
 
