@@ -432,7 +432,6 @@ class TopicAndReplyDataMigrator extends Command
             'Career-path-of-product-management',
             'writing-winning-resume',
             'experts-channel',
-            'product-design-expert',
             => Community::findBySlug('general-skills')->id,
 
             'programming-alphabet'
@@ -464,6 +463,7 @@ class TopicAndReplyDataMigrator extends Command
             => Community::findBySlug('ui-ux')->id,
 
             'web-design-expert',
+            'product-design-expert',
             => Community::findBySlug('html-css')->id,
 
             'business-plan',
