@@ -439,6 +439,7 @@ class TopicAndReplyDataMigrator extends Command
             'programming-alphabet'
             => Community::findBySlug('programming-basics')->id,
 
+            'python-beginner',
             'machine-learning-and-data-mining-for-teenagers',
             'data-science-expert',
             'machine-learning-roadmap',
@@ -519,7 +520,6 @@ class TopicAndReplyDataMigrator extends Command
             'design-patterns-pro-in-php',
             => Community::findBySlug('software-engineering')->id,
 
-            'python-beginner',
             'python-web-expert',
             => Community::findBySlug('python-web')->id,
 
