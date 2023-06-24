@@ -47,6 +47,7 @@ class Post extends Model
         'note',
         'deadline',
         'persona_ids',
+        'creator_id'
     ];
 
     protected static function newFactory()
