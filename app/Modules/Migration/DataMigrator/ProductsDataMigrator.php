@@ -4,6 +4,8 @@ namespace App\Modules\Migration\DataMigrator;
 
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Faculty\Entities\Faculty;
+use App\Modules\LMS\Faculty\Enums\Status;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductStreamService;
@@ -60,10 +62,30 @@ class ProductsDataMigrator extends Command
                 $progressBar->advance();
             }
         });
+
+        DB::connection('migration_source_db')->table('mentors')->orderBy('id')->chunk(100, function ($mentors) use ($progressBar) {
+            foreach ($mentors as $mentor) {
+                $mentor = $this->mapOldMentorSchemaToNew($mentor);
+
+                $this->persistMentorToFaculty($mentor);
+
+                $progressBar->advance();
+            }
+        });
     }
 
     public function mapOldProductSchemaToNew($product): array
     {
+        $teachers = [
+            ['id' => $product->teacher_id, 'share' => $product->teacher_share],
+            ['id' => $product->teacher2_id, 'share' => $product->teacher2_share],
+            ['id' => $product->teacher3_id, 'share' => $product->teacher3_share],
+        ];
+
+        $this->persistTeachersToFaculty($teachers, $product->id);
+
+        $mentors = $this->getMentorsOfProduct($product->id);
+
         return [
             'id' => $product->id,
             'type' => $this->convertOldProductTypeToNewOne($product->type),
@@ -79,11 +101,8 @@ class ProductsDataMigrator extends Command
             'tags' => $product->tags,
             'gift_products' => $product->gift_products,
             'estimated_time' => $product->estimated_time,
-            'teachers' => json_encode([
-                ['id' => $product->teacher_id, 'share' => $product->teacher_share],
-                ['id' => $product->teacher2_id, 'share' => $product->teacher2_share],
-                ['id' => $product->teacher3_id, 'share' => $product->teacher3_share],
-            ]),
+            'teachers' => json_encode($teachers),
+            'mentors' => json_encode($mentors),
             'price' => $product->price,
             'max_discount_percent' => $product->max_discount_percent,
             'status' => $this->convertWordpressProductStatus($product->status),
@@ -120,6 +139,19 @@ class ProductsDataMigrator extends Command
         ];
     }
 
+    public function mapOldMentorSchemaToNew($mentor): array
+    {
+        return [
+            'id' => $mentor->id,
+            'user_id' => $mentor->user_id,
+            'type' => $mentor->is_assistant == 1 ? 'assistant' : 'mentor',
+            'level' => $this->convertOldMentorLevelToNewOne($mentor->level),
+            'status' => Status::Active->value,
+            'created_at' => $mentor->created_at,
+            'updated_at' => $mentor->updated_at,
+        ];
+    }
+
     public function persistProductDataToNewSchema($product): void
     {
         try {
@@ -135,6 +167,30 @@ class ProductsDataMigrator extends Command
             DB::table('lms_product_items')->insertOrIgnore($productItem);
         } catch (\Exception $exception) {
             dd($exception->getMessage());
+        }
+    }
+
+    public function persistMentorToFaculty($mentor)
+    {
+        try {
+            DB::table('lms_faculty')->insertOrIgnore($mentor);
+        } catch (\Exception $exception) {
+            dd($exception->getMessage());
+        }
+    }
+
+    public function persistTeachersToFaculty($teachers)
+    {
+        foreach ($teachers as $teacher) {
+            if (!is_null($teacher['id'])) {
+                Faculty::query()->firstOrCreate([
+                    'user_id' => $teacher['id']
+                ], [
+                    'type' => 'teacher',
+                    'level' => 'senior',
+                    'status' => Status::Active->value,
+                ]);
+            }
         }
     }
 
@@ -157,6 +213,15 @@ class ProductsDataMigrator extends Command
             4 => ProductType::OnlineAssessment->value,
             5 => ProductType::OnlineContest->value,
             7 => ProductType::SubscriptionChannel->value
+        };
+    }
+
+    private function convertOldMentorLevelToNewOne($level)
+    {
+        return match ($level) {
+            1 => 'junior',
+            2 => 'medior',
+            3 => 'senior',
         };
     }
 
@@ -294,5 +359,10 @@ class ProductsDataMigrator extends Command
             'description' => 'مهارت های کاربردی',
             'payload' => '{"icon": null,"color": "#000000"}'
         ]);
+    }
+
+    private function getMentorsOfProduct($productId): ?array
+    {
+        return DB::connection('migration_source_db')->table('mentors')->where('product_id', $productId)->pluck('id')->toArray();
     }
 }
