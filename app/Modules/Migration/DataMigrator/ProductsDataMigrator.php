@@ -2,6 +2,9 @@
 
 namespace App\Modules\Migration\DataMigrator;
 
+use App\Core\SuperType\Entities\SuperType;
+use App\Core\User\Entities\User;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductStreamService;
 use App\Modules\LMS\Product\Enums\ProductSupportType;
@@ -27,6 +30,7 @@ class ProductsDataMigrator extends Command
         $progressBar->start(($productsCount + $productItemsCount));
         $this->info("\n");
 
+        $this->initSuperTypes();
         $this->startMigration($progressBar);
 
         $progressBar->finish();
@@ -63,6 +67,7 @@ class ProductsDataMigrator extends Command
         return [
             'id' => $product->id,
             'type' => $this->convertOldProductTypeToNewOne($product->type),
+            'supertype' => $this->getSupperTypeIdForProduct($product->slug),
             'support_type' => ProductSupportType::Ticketing->value,
             'slug' => $product->slug,
             'title' => $product->title,
@@ -153,5 +158,141 @@ class ProductsDataMigrator extends Command
             5 => ProductType::OnlineContest->value,
             7 => ProductType::SubscriptionChannel->value
         };
+    }
+
+    private function getSupperTypeIdForProduct($productSlug)
+    {
+        return match ($productSlug) {
+            'js-expert',
+            'typescript-expert',
+            'advanced-filtering-for-financial-market',
+            'angular-expert',
+            'js-shop-project',
+            'js-messenger-project',
+            'electron-js',
+            'react-native',
+            'vanilla-javascript',
+            'kids-game-developement-scratch-and-unity',
+            'kids-webmastery',
+            'kids-flutter-mobile-programming',
+            'scratch-junior-for-kids',
+            'scratch-programming-for-kids',
+            'machine-learning-and-data-mining-for-teenagers',
+            'data-science-expert',
+            'machine-learning-roadmap',
+            'Interpretability-of-machine-learning-models',
+            'machine-learning',
+            'statistics-pre-ai',
+            'big-data-engineer-expert',
+            'data-science-expert-old',
+            'kubernetes-roadmap',
+            'kubernetes-structure',
+            'kubernetes',
+            'SSH-Certificates',
+            'agile-devops-webinar',
+            'docker-for-development',
+            'devops-expert',
+            'linux-expert',
+            'ui-expert-1403',
+            'ui-expert',
+            'web-design-expert',
+            'nodejs-expert-2023',
+            'nodejs-expert-1401',
+            'nodejs-expert',
+            'game-developer-expert',
+            'game-developer-expert-old',
+            'android-kotlin-expert',
+            'php-plus',
+            'build-composer-package',
+            'php-expert',
+            'flutter-expert',
+            'react-expert',
+            'web-master-expert',
+            'wordpress-expert',
+            'wordpress-expert-old',
+            'Web-Scraping',
+            'ASP.NET-learning-roadmap',
+            'progressive-web-apps',
+            'graphql',
+            'state-machine-design-pattern',
+            'refactoring',
+            'the-art-of-oop',
+            'test-with-taste-of-software-architucture-expert',
+            'design-patterns-pro-in-typescript',
+            'design-patterns-pro-in-php',
+            'practical-laravel',
+            'laravel-expert',
+            'python-beginner',
+            'python-web-expert',
+            'golang-expert',
+            'java-roadmap-webinar',
+            'android-expert',
+            'vuejs-expert',
+            'java-expert',
+            => SuperType::where('entity', Product::class)->where('name_en', 'technical skills')->first()->id,
+
+            'effective-feedback',
+            'essential-soft-skills',
+            'Soft-skills',
+            'tech-leadership',
+            'learning-skills',
+            => SuperType::where('entity', Product::class)->where('name_en', 'soft skills')->first()->id,
+
+            'video-content-for-programmers',
+            'Intermediate-level',
+            'golden-experience-rop',
+            'journey-from-academia-to-industry',
+            'airflow introductory',
+            'Career-path-of-product-management',
+            'writing-winning-resume',
+            'scrum-expert',
+            'asp-net-expert',
+            'experts-channel',
+            'programming-alphabet',
+            'product-design-expert',
+            'business-plan',
+            'partnership-in-business',
+            'market-research-webinar',
+            'tax-for-online-business',
+            'eop-elementary',
+            'seo-expert',
+            'content-marketing-webinar-intro',
+            => SuperType::where('entity', Product::class)->where('name_en', 'functional skills')->first()->id,
+
+            default => null,
+        };
+    }
+
+    private function initSuperTypes()
+    {
+        SuperType::query()->firstOrCreate([
+            'entity' => Product::class,
+            'name_en' => 'technical skills',
+        ], [
+            'creator_id' => User::findByEmail('god@loghman.solutions')?->id ?? 5510,
+            'name_fa' => 'مهارت های تخصصی',
+            'description' => 'مهارت های تخصصی',
+            'payload' => '{"icon": null,"color": "#000000"}'
+        ]);
+
+        SuperType::query()->firstOrCreate([
+            'entity' => Product::class,
+            'name_en' => 'soft skills',
+        ], [
+            'creator_id' => User::findByEmail('god@loghman.solutions')?->id ?? 5510,
+            'name_fa' => 'مهارت های نرم',
+            'description' => 'مهارت های نرم',
+            'payload' => '{"icon": null,"color": "#ee8af0"}'
+        ]);
+
+        SuperType::query()->firstOrCreate([
+            'entity' => Product::class,
+            'name_en' => 'functional skills',
+        ], [
+            'creator_id' => User::findByEmail('god@loghman.solutions')?->id ?? 5510,
+            'name_fa' => 'مهارت های کاربردی',
+            'description' => 'مهارت های کاربردی',
+            'payload' => '{"icon": null,"color": "#000000"}'
+        ]);
     }
 }
