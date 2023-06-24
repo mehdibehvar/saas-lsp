@@ -2,13 +2,13 @@
 
 namespace App\Modules\Migration\DataMigrator;
 
-use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Enums\TopicSection;
 use App\Modules\Support\Enums\TopicStatus;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\ConsoleOutput;
 
@@ -28,6 +28,7 @@ class TopicAndReplyDataMigrator extends Command
         $progressBar->start($topicsCount + $repliesCount);
         $this->info("\n");
 
+        $this->initCommunities();
         $this->startMigration($progressBar);
 
         $progressBar->finish();
@@ -65,10 +66,10 @@ class TopicAndReplyDataMigrator extends Command
         return [
             'id' => $topic->id,
             'creator_id' => $topic->creator_id,
-            'community_id' => null,
+            'community_id' => $this->getCommunityIdForProduct($topic->product_item_id),
             'section' => TopicSection::COMMUNITY->value,
             'title' => $topic->title,
-            'slug' => slugify($topic->title),
+            'slug' => Str::slug($topic->title),
             'content' => $topic->content,
             'entity_type' => ProductItem::class,
             'entity_id' => $topic->product_item_id,
@@ -129,6 +130,267 @@ class TopicAndReplyDataMigrator extends Command
         }
     }
 
+    private function initCommunities()
+    {
+        $webProgramming = Community::query()->firstOrCreate([
+            'slug' => 'web-programming',
+        ], [
+            'name_en' => 'Web Programming',
+            'name_fa' => 'برنامه نویسی وب',
+            'description' => 'برنامه نویسی وب',
+            'is_active' => 1,
+        ]);
+
+        $mobileProgramming = Community::query()->firstOrCreate([
+            'slug' => 'mobile-programming',
+        ], [
+            'name_en' => 'Mobile Programming',
+            'name_fa' => 'برنامه نویسی موبایل',
+            'description' => 'برنامه نویسی موبایل',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'artificial-intelligence',
+        ], [
+            'name_en' => 'Artificial intelligence',
+            'name_fa' => 'هوش مصنوعی',
+            'description' => 'هوش مصنوعی',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'ui-ux',
+        ], [
+            'name_en' => 'UI/UX',
+            'name_fa' => 'طراحی رابط و تجربه کاربری',
+            'description' => 'طراحی رابط و تجربه کاربری',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'linux-devops',
+        ], [
+            'name_en' => 'Linux & Devops',
+            'name_fa' => 'لینوکس و دواپس',
+            'description' => 'لینوکس و دواپس',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'game-development',
+        ], [
+            'name_en' => 'Game Development',
+            'name_fa' => 'توسعه بازی',
+            'description' => 'توسعه بازی',
+            'is_active' => 1,
+        ]);
+
+        $softwareEngineering = Community::query()->firstOrCreate([
+            'slug' => 'software-engineering',
+        ], [
+            'name_en' => 'Software Engineering',
+            'name_fa' => 'مهندسی نرم افزار',
+            'description' => 'مهندسی نرم افزار',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'soft-skills',
+        ], [
+            'name_en' => 'Soft Skills',
+            'name_fa' => 'مهارت های نرم',
+            'description' => 'مهارت های نرم',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'digital-marketing',
+        ], [
+            'name_en' => 'Digital Marketing',
+            'name_fa' => 'دیجیتال مارکتینگ',
+            'description' => 'دیجیتال مارکتینگ',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'general-skills',
+        ], [
+            'name_en' => 'General Skills',
+            'name_fa' => 'مهارت های عمومی',
+            'description' => 'مهارت های عمومی',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'business',
+        ], [
+            'name_en' => 'Business',
+            'name_fa' => 'کسب و کار و استارتاپ',
+            'description' => 'کسب و کار و استارتاپ',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'flutter',
+        ], [
+            'parent_id' => $mobileProgramming->id,
+            'name_en' => 'Flutter',
+            'name_fa' => 'فلاتر',
+            'description' => 'فلاتر',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'kotlin',
+        ], [
+            'parent_id' => $mobileProgramming->id,
+            'name_en' => 'Kotlin',
+            'name_fa' => 'کاتلین',
+            'description' => 'کاتلین',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'java-android',
+        ], [
+            'parent_id' => $mobileProgramming->id,
+            'name_en' => 'Java (Android)',
+            'name_fa' => 'جاوا (اندروید)',
+            'description' => 'جاوا (اندروید)',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'design-patterns',
+        ], [
+            'parent_id' => $softwareEngineering->id,
+            'name_en' => 'Design Patterns',
+            'name_fa' => 'الگوهای طراحی',
+            'description' => 'الگوهای طراحی',
+            'is_active' => 1,
+        ]);
+
+        $php = Community::query()->firstOrCreate([
+            'slug' => 'php',
+        ], [
+            'parent_id' => $webProgramming->id,
+            'name_en' => 'PHP',
+            'name_fa' => 'پی اچ پی',
+            'description' => 'پی اچ پی',
+            'is_active' => 1,
+        ]);
+
+        $javascript = Community::query()->firstOrCreate([
+            'slug' => 'javascript',
+        ], [
+            'parent_id' => $webProgramming->id,
+            'name_en' => 'Javascript',
+            'name_fa' => 'جاوا اسکریپت',
+            'description' => 'جاوا اسکریپت',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'nodejs',
+        ], [
+            'parent_id' => $javascript->id,
+            'name_en' => 'Nodejs',
+            'name_fa' => 'نود جی اس',
+            'description' => 'نود جی اس',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'react',
+        ], [
+            'parent_id' => $javascript->id,
+            'name_en' => 'React',
+            'name_fa' => 'ری اکت',
+            'description' => 'ری اکت',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'vue-js',
+        ], [
+            'parent_id' => $javascript->id,
+            'name_en' => 'Vue JS',
+            'name_fa' => 'ویو جی اس',
+            'description' => 'ویو جی اس',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'html-css',
+        ], [
+            'parent_id' => $webProgramming->id,
+            'name_en' => 'Html & CSS',
+            'name_fa' => 'Html & CSS',
+            'description' => 'Html & CSS',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'python-web',
+        ], [
+            'parent_id' => $webProgramming->id,
+            'name_en' => 'Python (Web)',
+            'name_fa' => 'پایتون (وب)',
+            'description' => 'پایتون (وب)',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'laravel',
+        ], [
+            'parent_id' => $php->id,
+            'name_en' => 'Laravel',
+            'name_fa' => 'لاراول',
+            'description' => 'لاراول',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'wordpress',
+        ], [
+            'parent_id' => $php->id,
+            'name_en' => 'Wordpress',
+            'name_fa' => 'وردپرس (برنامه نویسی)',
+            'description' => 'وردپرس (برنامه نویسی)',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'java-web-desktop',
+        ], [
+            'parent_id' => $webProgramming->id,
+            'name_en' => 'Java (Web & Desktop)',
+            'name_fa' => 'جاوا (وب و دسکتاپ)',
+            'description' => 'جاوا (وب و دسکتاپ)',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'kids',
+        ], [
+            'name_en' => 'Kids',
+            'name_fa' => 'کودک و نوجوان',
+            'description' => 'کودک و نوجوان',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'golang',
+        ], [
+            'parent_id' => $webProgramming->id,
+            'name_en' => 'Golang',
+            'name_fa' => 'گولنگ',
+            'description' => 'گولنگ',
+            'is_active' => 1,
+        ]);
+    }
+
     private function convertTopicStatus($status)
     {
         return match ($status) {
@@ -137,6 +399,152 @@ class TopicAndReplyDataMigrator extends Command
             3 => TopicStatus::OTHERS_REPLIED->value,
             4 => TopicStatus::CLOSED->value,
             5 => TopicStatus::RESOLVED->value,
+        };
+    }
+
+    private function getCommunityIdForProduct(int $productItemId)
+    {
+        $productSlug = ProductItem::find($productItemId)?->product?->slug ?? null;
+        return match ($productSlug) {
+            'js-expert',
+            'typescript-expert',
+            'advanced-filtering-for-financial-market',
+            'angular-expert',
+            'js-shop-project',
+            'js-messenger-project',
+            'electron-js',
+            'react-native',
+            'vanilla-javascript',
+            => Community::findBySlug('javascript')->id,
+
+            'kids-game-developement-scratch-and-unity',
+            'kids-webmastery',
+            'kids-flutter-mobile-programming',
+            'scratch-junior-for-kids',
+            'scratch-programming-for-kids',
+            => Community::findBySlug('kids')->id,
+
+            'video-content-for-programmers',
+            'Intermediate-level',
+            'golden-experience-rop',
+            'journey-from-academia-to-industry',
+            'airflow introductory',
+            'Career-path-of-product-management',
+            'writing-winning-resume',
+            'scrum-expert',
+            'asp-net-expert',
+            'experts-channel',
+            'programming-alphabet',
+            'product-design-expert',
+            => Community::findBySlug('general-skills')->id,
+
+            'machine-learning-and-data-mining-for-teenagers',
+            'data-science-expert',
+            'machine-learning-roadmap',
+            'Interpretability-of-machine-learning-models',
+            'machine-learning',
+            'statistics-pre-ai',
+            'big-data-engineer-expert',
+            'data-science-expert-old',
+            => Community::findBySlug('artificial-intelligence')->id,
+
+            'kubernetes-roadmap',
+            'kubernetes-structure',
+            'kubernetes',
+            'SSH-Certificates',
+            'agile-devops-webinar',
+            'docker-for-development',
+            'devops-expert',
+            'linux-expert',
+            => Community::findBySlug('linux-devops')->id,
+
+            'ui-expert-1403',
+            'ui-expert',
+            'web-design-expert',
+            => Community::findBySlug('ui-ux')->id,
+
+            'business-plan',
+            'partnership-in-business',
+            'market-research-webinar',
+            'tax-for-online-business',
+            'eop-elementary',
+            => Community::findBySlug('business')->id,
+
+            'nodejs-expert-2023',
+            'nodejs-expert-1401',
+            'nodejs-expert',
+            => Community::findBySlug('nodejs')->id,
+
+            'seo-expert',
+            'content-marketing-webinar-intro',
+            => Community::findBySlug('digital-marketing')->id,
+
+            'game-developer-expert',
+            'game-developer-expert-old',
+            => Community::findBySlug('game-development')->id,
+
+            'android-kotlin-expert'
+            => Community::findBySlug('kotlin')->id,
+
+            'Web-Scraping',
+            'ASP.NET-learning-roadmap',
+            'progressive-web-apps',
+            'graphql',
+            => Community::findBySlug('web-programming')->id,
+
+            'effective-feedback',
+            'essential-soft-skills',
+            'Soft-skills',
+            'tech-leadership',
+            'learning-skills',
+            => Community::findBySlug('soft-skills')->id,
+
+            'php-plus',
+            'build-composer-package',
+            'php-expert',
+            => Community::findBySlug('php')->id,
+
+            'web-master-expert',
+            'wordpress-expert',
+            'wordpress-expert-old',
+            => Community::findBySlug('wordpress')->id,
+
+            'state-machine-design-pattern',
+            'refactoring',
+            'the-art-of-oop',
+            'test-with-taste-of-software-architucture-expert',
+            'design-patterns-pro-in-typescript',
+            'design-patterns-pro-in-php',
+            => Community::findBySlug('software-engineering')->id,
+
+            'python-beginner',
+            'python-web-expert',
+            => Community::findBySlug('python-web')->id,
+
+            'golang-expert'
+            => Community::findBySlug('golang')->id,
+
+            'java-roadmap-webinar',
+            'android-expert',
+            => Community::findBySlug('java-android')->id,
+
+            'vuejs-expert'
+            => Community::findBySlug('vue-js')->id,
+
+            'java-expert'
+            => Community::findBySlug('java-web-desktop')->id,
+
+            'practical-laravel',
+            'laravel-expert',
+            => Community::findBySlug('laravel')->id,
+
+            'react-expert'
+            => Community::findBySlug('react')->id,
+
+            'flutter-expert'
+            => Community::findBySlug('flutter')->id,
+
+            default => null,
         };
     }
 }
