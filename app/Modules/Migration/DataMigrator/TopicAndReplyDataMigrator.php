@@ -2,13 +2,13 @@
 
 namespace App\Modules\Migration\DataMigrator;
 
-use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Enums\TopicSection;
 use App\Modules\Support\Enums\TopicStatus;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\ConsoleOutput;
 
@@ -66,10 +66,10 @@ class TopicAndReplyDataMigrator extends Command
         return [
             'id' => $topic->id,
             'creator_id' => $topic->creator_id,
-            'community_id' => null,
+            'community_id' => $this->getCommunityIdForProduct($topic->product_item_id),
             'section' => TopicSection::COMMUNITY->value,
             'title' => $topic->title,
-            'slug' => slugify($topic->title),
+            'slug' => Str::slug($topic->title),
             'content' => $topic->content,
             'entity_type' => ProductItem::class,
             'entity_id' => $topic->product_item_id,
@@ -399,6 +399,152 @@ class TopicAndReplyDataMigrator extends Command
             3 => TopicStatus::OTHERS_REPLIED->value,
             4 => TopicStatus::CLOSED->value,
             5 => TopicStatus::RESOLVED->value,
+        };
+    }
+
+    private function getCommunityIdForProduct(int $productItemId)
+    {
+        $productSlug = ProductItem::find($productItemId)?->product?->slug ?? null;
+        return match ($productSlug) {
+            'js-expert',
+            'typescript-expert',
+            'advanced-filtering-for-financial-market',
+            'angular-expert',
+            'js-shop-project',
+            'js-messenger-project',
+            'electron-js',
+            'react-native',
+            'vanilla-javascript',
+            => Community::findBySlug('javascript')->id,
+
+            'kids-game-developement-scratch-and-unity',
+            'kids-webmastery',
+            'kids-flutter-mobile-programming',
+            'scratch-junior-for-kids',
+            'scratch-programming-for-kids',
+            => Community::findBySlug('kids')->id,
+
+            'video-content-for-programmers',
+            'Intermediate-level',
+            'golden-experience-rop',
+            'journey-from-academia-to-industry',
+            'airflow introductory',
+            'Career-path-of-product-management',
+            'writing-winning-resume',
+            'scrum-expert',
+            'asp-net-expert',
+            'experts-channel',
+            'programming-alphabet',
+            'product-design-expert',
+            => Community::findBySlug('general-skills')->id,
+
+            'machine-learning-and-data-mining-for-teenagers',
+            'data-science-expert',
+            'machine-learning-roadmap',
+            'Interpretability-of-machine-learning-models',
+            'machine-learning',
+            'statistics-pre-ai',
+            'big-data-engineer-expert',
+            'data-science-expert-old',
+            => Community::findBySlug('artificial-intelligence')->id,
+
+            'kubernetes-roadmap',
+            'kubernetes-structure',
+            'kubernetes',
+            'SSH-Certificates',
+            'agile-devops-webinar',
+            'docker-for-development',
+            'devops-expert',
+            'linux-expert',
+            => Community::findBySlug('linux-devops')->id,
+
+            'ui-expert-1403',
+            'ui-expert',
+            'web-design-expert',
+            => Community::findBySlug('ui-ux')->id,
+
+            'business-plan',
+            'partnership-in-business',
+            'market-research-webinar',
+            'tax-for-online-business',
+            'eop-elementary',
+            => Community::findBySlug('business')->id,
+
+            'nodejs-expert-2023',
+            'nodejs-expert-1401',
+            'nodejs-expert',
+            => Community::findBySlug('nodejs')->id,
+
+            'seo-expert',
+            'content-marketing-webinar-intro',
+            => Community::findBySlug('digital-marketing')->id,
+
+            'game-developer-expert',
+            'game-developer-expert-old',
+            => Community::findBySlug('game-development')->id,
+
+            'android-kotlin-expert'
+            => Community::findBySlug('kotlin')->id,
+
+            'Web-Scraping',
+            'ASP.NET-learning-roadmap',
+            'progressive-web-apps',
+            'graphql',
+            => Community::findBySlug('web-programming')->id,
+
+            'effective-feedback',
+            'essential-soft-skills',
+            'Soft-skills',
+            'tech-leadership',
+            'learning-skills',
+            => Community::findBySlug('soft-skills')->id,
+
+            'php-plus',
+            'build-composer-package',
+            'php-expert',
+            => Community::findBySlug('php')->id,
+
+            'web-master-expert',
+            'wordpress-expert',
+            'wordpress-expert-old',
+            => Community::findBySlug('wordpress')->id,
+
+            'state-machine-design-pattern',
+            'refactoring',
+            'the-art-of-oop',
+            'test-with-taste-of-software-architucture-expert',
+            'design-patterns-pro-in-typescript',
+            'design-patterns-pro-in-php',
+            => Community::findBySlug('software-engineering')->id,
+
+            'python-beginner',
+            'python-web-expert',
+            => Community::findBySlug('python-web')->id,
+
+            'golang-expert'
+            => Community::findBySlug('golang')->id,
+
+            'java-roadmap-webinar',
+            'android-expert',
+            => Community::findBySlug('java-android')->id,
+
+            'vuejs-expert'
+            => Community::findBySlug('vue-js')->id,
+
+            'java-expert'
+            => Community::findBySlug('java-web-desktop')->id,
+
+            'practical-laravel',
+            'laravel-expert',
+            => Community::findBySlug('laravel')->id,
+
+            'react-expert'
+            => Community::findBySlug('react')->id,
+
+            'flutter-expert'
+            => Community::findBySlug('flutter')->id,
+
+            default => null,
         };
     }
 }
