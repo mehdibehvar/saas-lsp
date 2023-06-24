@@ -1,4 +1,5 @@
- $ = window.jQuery || window.$
+$ = window.jQuery || window.$
+
 $(document).ready(function ($) {
 
     // $('.toPersianDigit').val().toPersianDigit();
@@ -961,7 +962,7 @@ const Utils = {
             method = tag.data('method') ?? 'post',
             action = tag.data('after-success');
 
-        if (tag.data('jsc') == 'ajax-request-onChange') {
+        if (tag.data('jsc') == 'ajax-request-onChange' || tag.data('jsc') == 'ajax-request-onkeyup') {
             let name = tag.attr('name');
             data[name] = tag.val();
         }
@@ -993,7 +994,10 @@ const Utils = {
                 tag.find('.bubble').addClass("bubble-motion");
                 break;
         }
-        tag.css('opacity', 0.5);
+
+        if (tag.attr('data-stable') !== 'true') {
+            tag.css('opacity', 0.5);
+        }
 
         if (!data._token) {
             data._token = Utils.getCsrfToken();
