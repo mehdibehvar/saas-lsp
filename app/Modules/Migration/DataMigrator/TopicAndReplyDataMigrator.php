@@ -28,6 +28,7 @@ class TopicAndReplyDataMigrator extends Command
         $progressBar->start($topicsCount + $repliesCount);
         $this->info("\n");
 
+        $this->initCommunities();
         $this->startMigration($progressBar);
 
         $progressBar->finish();
@@ -127,6 +128,267 @@ class TopicAndReplyDataMigrator extends Command
         } catch (\Exception $exception) {
             dd($exception->getMessage());
         }
+    }
+
+    private function initCommunities()
+    {
+        $webProgramming = Community::query()->firstOrCreate([
+            'slug' => 'web-programming',
+        ], [
+            'name_en' => 'Web Programming',
+            'name_fa' => 'برنامه نویسی وب',
+            'description' => 'برنامه نویسی وب',
+            'is_active' => 1,
+        ]);
+
+        $mobileProgramming = Community::query()->firstOrCreate([
+            'slug' => 'mobile-programming',
+        ], [
+            'name_en' => 'Mobile Programming',
+            'name_fa' => 'برنامه نویسی موبایل',
+            'description' => 'برنامه نویسی موبایل',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'artificial-intelligence',
+        ], [
+            'name_en' => 'Artificial intelligence',
+            'name_fa' => 'هوش مصنوعی',
+            'description' => 'هوش مصنوعی',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'ui-ux',
+        ], [
+            'name_en' => 'UI/UX',
+            'name_fa' => 'طراحی رابط و تجربه کاربری',
+            'description' => 'طراحی رابط و تجربه کاربری',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'linux-devops',
+        ], [
+            'name_en' => 'Linux & Devops',
+            'name_fa' => 'لینوکس و دواپس',
+            'description' => 'لینوکس و دواپس',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'game-development',
+        ], [
+            'name_en' => 'Game Development',
+            'name_fa' => 'توسعه بازی',
+            'description' => 'توسعه بازی',
+            'is_active' => 1,
+        ]);
+
+        $softwareEngineering = Community::query()->firstOrCreate([
+            'slug' => 'software-engineering',
+        ], [
+            'name_en' => 'Software Engineering',
+            'name_fa' => 'مهندسی نرم افزار',
+            'description' => 'مهندسی نرم افزار',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'soft-skills',
+        ], [
+            'name_en' => 'Soft Skills',
+            'name_fa' => 'مهارت های نرم',
+            'description' => 'مهارت های نرم',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'digital-marketing',
+        ], [
+            'name_en' => 'Digital Marketing',
+            'name_fa' => 'دیجیتال مارکتینگ',
+            'description' => 'دیجیتال مارکتینگ',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'general-skills',
+        ], [
+            'name_en' => 'General Skills',
+            'name_fa' => 'مهارت های عمومی',
+            'description' => 'مهارت های عمومی',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'business',
+        ], [
+            'name_en' => 'Business',
+            'name_fa' => 'کسب و کار و استارتاپ',
+            'description' => 'کسب و کار و استارتاپ',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'flutter',
+        ], [
+            'parent_id' => $mobileProgramming->id,
+            'name_en' => 'Flutter',
+            'name_fa' => 'فلاتر',
+            'description' => 'فلاتر',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'kotlin',
+        ], [
+            'parent_id' => $mobileProgramming->id,
+            'name_en' => 'Kotlin',
+            'name_fa' => 'کاتلین',
+            'description' => 'کاتلین',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'java-android',
+        ], [
+            'parent_id' => $mobileProgramming->id,
+            'name_en' => 'Java (Android)',
+            'name_fa' => 'جاوا (اندروید)',
+            'description' => 'جاوا (اندروید)',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'design-patterns',
+        ], [
+            'parent_id' => $softwareEngineering->id,
+            'name_en' => 'Design Patterns',
+            'name_fa' => 'الگوهای طراحی',
+            'description' => 'الگوهای طراحی',
+            'is_active' => 1,
+        ]);
+
+        $php = Community::query()->firstOrCreate([
+            'slug' => 'php',
+        ], [
+            'parent_id' => $webProgramming->id,
+            'name_en' => 'PHP',
+            'name_fa' => 'پی اچ پی',
+            'description' => 'پی اچ پی',
+            'is_active' => 1,
+        ]);
+
+        $javascript = Community::query()->firstOrCreate([
+            'slug' => 'javascript',
+        ], [
+            'parent_id' => $webProgramming->id,
+            'name_en' => 'Javascript',
+            'name_fa' => 'جاوا اسکریپت',
+            'description' => 'جاوا اسکریپت',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'nodejs',
+        ], [
+            'parent_id' => $javascript->id,
+            'name_en' => 'Nodejs',
+            'name_fa' => 'نود جی اس',
+            'description' => 'نود جی اس',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'react',
+        ], [
+            'parent_id' => $javascript->id,
+            'name_en' => 'React',
+            'name_fa' => 'ری اکت',
+            'description' => 'ری اکت',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'vue-js',
+        ], [
+            'parent_id' => $javascript->id,
+            'name_en' => 'Vue JS',
+            'name_fa' => 'ویو جی اس',
+            'description' => 'ویو جی اس',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'html-css',
+        ], [
+            'parent_id' => $webProgramming->id,
+            'name_en' => 'Html & CSS',
+            'name_fa' => 'Html & CSS',
+            'description' => 'Html & CSS',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'python-web',
+        ], [
+            'parent_id' => $webProgramming->id,
+            'name_en' => 'Python (Web)',
+            'name_fa' => 'پایتون (وب)',
+            'description' => 'پایتون (وب)',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'laravel',
+        ], [
+            'parent_id' => $php->id,
+            'name_en' => 'Laravel',
+            'name_fa' => 'لاراول',
+            'description' => 'لاراول',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'wordpress',
+        ], [
+            'parent_id' => $php->id,
+            'name_en' => 'Wordpress',
+            'name_fa' => 'وردپرس (برنامه نویسی)',
+            'description' => 'وردپرس (برنامه نویسی)',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'java-web-desktop',
+        ], [
+            'parent_id' => $webProgramming->id,
+            'name_en' => 'Java (Web & Desktop)',
+            'name_fa' => 'جاوا (وب و دسکتاپ)',
+            'description' => 'جاوا (وب و دسکتاپ)',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'kids',
+        ], [
+            'name_en' => 'Kids',
+            'name_fa' => 'کودک و نوجوان',
+            'description' => 'کودک و نوجوان',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'golang',
+        ], [
+            'parent_id' => $webProgramming->id,
+            'name_en' => 'Golang',
+            'name_fa' => 'گولنگ',
+            'description' => 'گولنگ',
+            'is_active' => 1,
+        ]);
     }
 
     private function convertTopicStatus($status)

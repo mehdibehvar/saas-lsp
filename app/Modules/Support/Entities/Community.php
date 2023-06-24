@@ -46,6 +46,11 @@ class Community extends Model
         return CommunityFactory::new();
     }
 
+    public static function findBySlug(string $slug): ?Community
+    {
+        return self::where('slug', $slug)->first();
+    }
+
     public static function getForSelect($justActive = true): array
     {
         return Community::query()
