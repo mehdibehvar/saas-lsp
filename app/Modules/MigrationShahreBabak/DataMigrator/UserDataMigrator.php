@@ -11,7 +11,7 @@ use Symfony\Component\Console\Output\ConsoleOutput;
 
 class UserDataMigrator extends Command
 {
-    protected $signature = 'migrate:users';
+    protected $signature = 'shahrebabak:migrate:users';
 
     protected $description = 'Migrate all users\' data from old schema to the new one';
 

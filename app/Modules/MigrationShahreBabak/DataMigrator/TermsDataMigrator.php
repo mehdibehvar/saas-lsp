@@ -9,7 +9,7 @@ use Symfony\Component\Console\Output\ConsoleOutput;
 
 class TermsDataMigrator extends Command
 {
-    protected $signature = 'migrate:terms';
+    protected $signature = 'shahrebabak:migrate:terms';
 
     protected $description = 'Migrate all terms\' data from old schema to the new one ';
 

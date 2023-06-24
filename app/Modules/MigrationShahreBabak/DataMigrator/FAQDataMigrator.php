@@ -12,7 +12,7 @@ use Symfony\Component\Console\Output\ConsoleOutput;
 
 class FAQDataMigrator extends Command
 {
-    protected $signature = 'migrate:faqs';
+    protected $signature = 'shahrebabak:migrate:faqs';
 
     protected $description = 'Migrate all faqs\' data from old schema to the new one';
 
