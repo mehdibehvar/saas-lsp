@@ -82,7 +82,7 @@ class FAQDataMigrator extends Command
         }
 
         $okbSuperType = SuperType::create([
-            'creator_id' => User::findByEmail('god@loghman.solutions')?->id ?? 1,
+            'creator_id' => User::findByEmail('god@loghman.solutions')?->id ?? 5510,
             'entity' => OKBTopic::class,
             'name_en' => 'faq',
             'name_fa' => 'سوالات متداول',
