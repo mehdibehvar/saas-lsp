@@ -33,6 +33,7 @@ class Kernel extends ConsoleKernel
         ProductItemCommentDataMigrator::class,
         TopicAndReplyDataMigrator::class,
         FAQDataMigrator::class,
+        \App\Modules\MigrationShahreBabak\DataMigrator\PostsDataMigrator::class,
     ];
 
     /**

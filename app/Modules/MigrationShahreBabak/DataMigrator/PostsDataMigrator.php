@@ -3,7 +3,6 @@
 namespace App\Modules\MigrationShahreBabak\DataMigrator;
 
 use App\Modules\CMS\Enums\PostStatus;
-use App\Modules\CMS\Enums\PostType;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Helper\ProgressBar;
@@ -11,7 +10,7 @@ use Symfony\Component\Console\Output\ConsoleOutput;
 
 class PostsDataMigrator extends Command
 {
-    protected $signature = 'migrate:posts';
+    protected $signature = 'shahrebabak:migrate:posts';
 
     protected $description = 'Migrate all posts\'s data from old schema to the new one ';
 
@@ -20,7 +19,7 @@ class PostsDataMigrator extends Command
         $this->info("Started migrating posts data\n");
         $output = new ConsoleOutput();
         $progressBar = new ProgressBar($output);
-        $postsCount = DB::connection('migration_source_db')->table('lo7l_posts')->whereIn('post_type', ['post', 'page'])->count();
+        $postsCount = DB::connection('wpbp-2')->table('wp_posts')->whereIn('post_type', ['post', 'page'])->count();
         $progressBar->start($postsCount);
         $this->info("\n");
 
@@ -34,9 +33,9 @@ class PostsDataMigrator extends Command
 
     public function startMigration(&$progressBar): void
     {
-        DB::connection('migration_source_db')->table('lo7l_posts')->orderBy('id')->whereIn('post_type', ['post', 'page'])->chunk(100, function ($posts) use ($progressBar) {
+        DB::connection('wpbp-2')->table('wp_posts')->orderBy('id')->whereIn('post_type', ['post', 'page'])->chunk(100, function ($posts) use ($progressBar) {
             foreach ($posts as $post) {
-                $postMeta = DB::connection('migration_source_db')->table('lo7l_postmeta')->where('post_id', $post->ID)->get();
+                $postMeta = DB::connection('wpbp-2')->table('wp_postmeta')->where('post_id', $post->ID)->get();
 
                 $post = $this->mapOldSchemaToNew($post, $postMeta);
 
@@ -85,9 +84,7 @@ class PostsDataMigrator extends Command
 
     private function getThumbnail($postId)
     {
-//        $metaValue = $postMeta->where('meta_key', '_wp_attachment_metadata')->first();
-
-        $attachment = DB::connection('migration_source_db')->table('lo7l_posts')
+        $attachment = DB::connection('wpbp-2')->table('wp_posts')
             ->where('post_parent', $postId)
             ->where('post_type', 'attachment')
             ->orderByDesc('ID')
@@ -97,8 +94,8 @@ class PostsDataMigrator extends Command
             return null;
         }
 
-        $metaValue = DB::connection('migration_source_db')
-            ->table('lo7l_postmeta')
+        $metaValue = DB::connection('wpbp-2')
+            ->table('wp_postmeta')
             ->where('post_id', $attachment->ID)
             ->where('meta_key', '_wp_attachment_metadata')
             ->first();
@@ -109,6 +106,6 @@ class PostsDataMigrator extends Command
 
         $unserializedMetaValue = unserialize($metaValue->meta_value);
 
-        return isset($unserializedMetaValue['file']) ? ("https://s.7learn.com/uploads/" . $unserializedMetaValue['file']) : null;
+        return isset($unserializedMetaValue['file']) ? ("http://shahrbabak.online/wp-content/uploads/" . $unserializedMetaValue['file']) : null;
     }
 }
