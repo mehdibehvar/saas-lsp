@@ -464,13 +464,13 @@ class TopicAndReplyDataMigrator extends Command
             'ui-expert',
             => Community::findBySlug('ui-ux')->id,
 
-            // 'web-design-expert',
-            // => Community::findBySlug('html-css')->id,
+            'web-design-expert',
+            => Community::findBySlug('html-css')->id,
 
             'business-plan',
             'partnership-in-business',
             'market-research-webinar',
-            'tax-for-online-business',
+            'tax-for-online-business', // general
             'eop-elementary',
             => Community::findBySlug('business')->id,
 
