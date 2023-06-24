@@ -3,6 +3,7 @@
 namespace App\Modules\Migration\DataMigrator;
 
 use App\Core\SuperType\Entities\SuperType;
+use App\Core\User\Entities\User;
 use App\Modules\OKB\Entities\OKBTopic;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -72,6 +73,23 @@ class FAQDataMigrator extends Command
 
     private function getFAQSuperTypeId()
     {
-        return SuperType::where('entity', OKBTopic::class)->first()?->id;
+        $okbSuperType = SuperType::query()
+            ->where('entity', OKBTopic::class)
+            ->where('name_en', 'faq')
+            ->first();
+        if (!is_null($okbSuperType)) {
+            return $okbSuperType->id;
+        }
+
+        $okbSuperType = SuperType::create([
+            'creator_id' => User::findByEmail('god@loghman.solutions')?->id ?? 1,
+            'entity' => OKBTopic::class,
+            'name_en' => 'faq',
+            'name_fa' => 'سوالات متداول',
+            'description' => 'سوالات متداول',
+            'payload' => json_encode(['icon' => null, 'color' => '#0a78cd']),
+        ]);
+
+        return $okbSuperType->id;
     }
 }
