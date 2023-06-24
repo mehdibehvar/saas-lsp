@@ -216,7 +216,7 @@
                     </div>
                     <div class="content collapse-content padding-x pb-0">
                         <div class="input-group">
-                            <select name="tags" class="select2">
+                            <select name="tags[]" class="select2" multiple="multiple">
                                 @foreach($tags as $tag)
                                     <option value="{{ $tag->id }}"
                                             @if((in_array($tag->id, $post->terms->pluck('id')->all()))) selected="selected" @endif>{{ $tag->name_fa }}</option>
@@ -282,7 +282,7 @@
                           onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                 </div>
                 <div class="content collapse-content">
-                    <p class="padding-x t-subtitle lh-1-75">{{ $post->note }}</p>
+                    <p class="padding-x t-subtitle lh-1-75">{{ strip_tags($post->note) }}</p>
                 </div>
             </section>
         </section>
