@@ -18,7 +18,7 @@ class TermsDataMigrator extends Command
         $this->info("Started migrating terms data\n");
         $output = new ConsoleOutput();
         $progressBar = new ProgressBar($output);
-        $termsCount = DB::connection('migration_source_db')->table('lo7l_term_taxonomy')->whereIn('taxonomy', ['category', 'post_tag'])->count();
+        $termsCount = DB::connection('wpbp-2')->table('wp_term_taxonomy')->whereIn('taxonomy', ['category', 'post_tag'])->count();
         $progressBar->start($termsCount);
         $this->info("\n");
 
@@ -32,14 +32,14 @@ class TermsDataMigrator extends Command
 
     public function startMigration(&$progressBar): void
     {
-        DB::connection('migration_source_db')->table('lo7l_terms')->orderBy('term_id')->chunk(100, function ($terms) use ($progressBar) {
+        DB::connection('wpbp-2')->table('wp_terms')->orderBy('term_id')->chunk(100, function ($terms) use ($progressBar) {
             foreach ($terms as $term) {
-                $termMeta = DB::connection('migration_source_db')->table('lo7l_termmeta')->where('term_id', $term->term_id)->get();
-                $termTaxonomy = DB::connection('migration_source_db')->table('lo7l_term_taxonomy')
+                $termMeta = DB::connection('wpbp-2')->table('wp_termmeta')->where('term_id', $term->term_id)->get();
+                $termTaxonomy = DB::connection('wpbp-2')->table('wp_term_taxonomy')
                     ->where('term_id', $term->term_id)
                     ->whereIn('taxonomy', ['category', 'post_tag'])
                     ->get();
-                $termRelationship = DB::connection('migration_source_db')->table('lo7l_term_relationships')
+                $termRelationship = DB::connection('wpbp-2')->table('wp_term_relationships')
                     ->whereIn('term_taxonomy_id', $termTaxonomy->pluck('term_taxonomy_id')->toArray())
                     ->get();
 
