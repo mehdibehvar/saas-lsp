@@ -431,7 +431,6 @@ class TopicAndReplyDataMigrator extends Command
             'airflow introductory',
             'Career-path-of-product-management',
             'writing-winning-resume',
-            'scrum-expert',
             'experts-channel',
             'product-design-expert',
             => Community::findBySlug('general-skills')->id,
@@ -471,7 +470,7 @@ class TopicAndReplyDataMigrator extends Command
             'partnership-in-business',
             'market-research-webinar',
             'tax-for-online-business', // general
-            'eop-elementary',
+            'eop-elementary', // general
             => Community::findBySlug('business')->id,
 
             'nodejs-expert-2023',
@@ -497,7 +496,7 @@ class TopicAndReplyDataMigrator extends Command
 
             'ASP.NET-learning-roadmap',
             'asp-net-expert',
-            => Community::findBySlug('web-programming')->id,
+            => Community::findBySlug('asp-net')->id,
 
             'effective-feedback',
             'essential-soft-skills',
@@ -522,6 +521,7 @@ class TopicAndReplyDataMigrator extends Command
             'test-with-taste-of-software-architucture-expert',
             'design-patterns-pro-in-typescript',
             'design-patterns-pro-in-php',
+            'scrum-expert',
             => Community::findBySlug('software-engineering')->id,
 
             'python-web-expert',
