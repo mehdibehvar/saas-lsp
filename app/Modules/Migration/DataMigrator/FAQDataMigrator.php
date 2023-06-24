@@ -2,7 +2,9 @@
 
 namespace App\Modules\Migration\DataMigrator;
 
+use App\Core\SuperType\Entities\SuperType;
 use App\Core\User\Entities\User;
+use App\Modules\OKB\Entities\OKBTopic;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\Console\Helper\ProgressBar;
@@ -36,9 +38,8 @@ class FAQDataMigrator extends Command
         DB::connection('migration_source_db')->table('lo7l_faqs')->orderBy('id')->chunk(100, function ($faqs) use ($progressBar) {
             foreach ($faqs as $faq) {
                 $okbTopic = $this->mapOldSchemaToNewOKBTopic($faq);
-                $tkbReply = $this->mapOldSchemaToNewOKBReply($faq);
 
-                $this->persistDataToNewSchema($okbTopic, $tkbReply);
+                $this->persistDataToNewSchema($okbTopic);
 
                 $progressBar->advance();
             }
@@ -48,33 +49,47 @@ class FAQDataMigrator extends Command
     public function mapOldSchemaToNewOKBTopic($faq): array
     {
         return [
-//            'super_type_id' => null,
+            'super_type_id' => $this->getFAQSuperTypeId(),
             'creator_id' => $faq->created_by,
             'title' => $faq->question,
-            'content' => $faq->question,
+            'content' => $faq->answer,
             'is_public' => 1,
             'views' => $faq->views,
             'likes' => 0,
             'deleted_at' => $faq->deleted_at,
+            'created_at' => $faq->created_at,
+            'updated_at' => $faq->updated_at,
         ];
     }
 
-    public function mapOldSchemaToNewOKBReply($faq, $okbTopicId): array
-    {
-        return [
-
-        ];
-    }
-
-    public function persistDataToNewSchema($okbTopic, $tkbReply): void
+    public function persistDataToNewSchema($okbTopic): void
     {
         try {
-            DB::table('okb_topic')->insertOrIgnore($okbTopic);
-            DB::table('okb_reply')->insertOrIgnore($tkbReply);
+            DB::table('okb_topics')->insertOrIgnore($okbTopic);
         } catch (\Exception $exception) {
             dd($exception->getMessage());
         }
     }
 
+    private function getFAQSuperTypeId()
+    {
+        $okbSuperType = SuperType::query()
+            ->where('entity', OKBTopic::class)
+            ->where('name_en', 'faq')
+            ->first();
+        if (!is_null($okbSuperType)) {
+            return $okbSuperType->id;
+        }
 
+        $okbSuperType = SuperType::create([
+            'creator_id' => User::findByEmail('god@loghman.solutions')?->id ?? 1,
+            'entity' => OKBTopic::class,
+            'name_en' => 'faq',
+            'name_fa' => 'سوالات متداول',
+            'description' => 'سوالات متداول',
+            'payload' => json_encode(['icon' => null, 'color' => '#0a78cd']),
+        ]);
+
+        return $okbSuperType->id;
+    }
 }

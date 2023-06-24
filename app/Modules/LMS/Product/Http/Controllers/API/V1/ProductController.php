@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
@@ -135,7 +137,7 @@ class ProductController extends Controller
             ProductItemType::Chapter,
             ProductItemType::Contest,
             ProductItemType::Assessment
-        ], true);
+        ], true, ($request->has('with') ? json_decode($request->get('with')) : []));
 
         unset($chapters['stats']);
 
@@ -148,13 +150,15 @@ class ProductController extends Controller
                     ->count();
                 $chapters['items'][$key]['progress_percent'] = PercentageCalculation::twoNumber($chapterItemLogsCount, $productItemsCount);
             }
-
             $chapterItemsAttachmentsDuration = 0;
-            collect($chapter['items'])->pluck('attachments')->each(function ($attachments) use (&$chapterItemsAttachmentsDuration) {
-                foreach ($attachments as $attachment) {
-                    $chapterItemsAttachmentsDuration += $attachment['duration'];
-                }
-            });
+
+            foreach ($chapter['items'] as $item) {
+                $attachmentIds = \App\Core\Attachment\Entities\HasAttachment::where('entity_type', ProductItem::class)
+                    ->where('entity_id', $item['id'])
+                    ->pluck('attachment_id')->toArray();
+
+                $chapterItemsAttachmentsDuration += Attachment::findMany($attachmentIds)->sum('duration');
+            }
 
             $chapters['items'][$key]['items_count'] = $productItemsCount;
             $chapters['items'][$key]['attachment_duration_sum'] = $chapterItemsAttachmentsDuration;
@@ -447,6 +451,16 @@ class ProductController extends Controller
 
         $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
 
+        $products = $products->each(function ($product) {
+            $product->total_duration = $product->total_attachments_durations;
+            $product->overall_review = ceil($product->overall_review);
+            $product->enrollments_count = $product->enrollments_count;
+            $product->persona = $product->personas_detail;
+            $product->items_count = $product->published_items_count;
+
+            return $product;
+        });
+
         return JsonResponse::success('', ($products?->toArray() ?? []));
     }
 
@@ -487,7 +501,7 @@ class ProductController extends Controller
             ->where('type', ProductItemType::Video)
             ->where('is_demo', 1)
             ->inRandomOrder()
-            ->take(7)
+            ->take(($request->get('count') ?? 7))
             ->get()
             ->toArray();
 

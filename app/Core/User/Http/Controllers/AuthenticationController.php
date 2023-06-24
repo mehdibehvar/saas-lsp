@@ -18,6 +18,7 @@ use App\Core\User\Validators\ResetPasswordValidator;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Socialite\Facades\Socialite;
@@ -51,7 +52,7 @@ class AuthenticationController extends Controller
                 return JsonResponse::success('شما با موفقیت ثبت نام شدید.', ['token' => $token->plainTextToken]);
             }
             Auth::loginUsingId($user->id);
-            setcookie(AuthBasic::AuthTokenCookieName, $token->plainTextToken, AuthBasic::authTokenCookieExpirationTime(), '/', ($domain = get_cookie_domain()), (bool) $domain);
+            setcookie(AuthBasic::AuthTokenCookieName, $token->plainTextToken, AuthBasic::authTokenCookieExpirationTime(), '/', get_cookie_domain(), App::isProduction());
         } catch (UserApplicationException $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
@@ -178,7 +179,7 @@ class AuthenticationController extends Controller
             } else {
                 Auth::logout();
             }
-            setcookie(AuthBasic::AuthTokenCookieName, '', time() - 3600, '/', ($domain = get_cookie_domain()), (bool) $domain);
+            setcookie(AuthBasic::AuthTokenCookieName, '', time() - 3600, '/', get_cookie_domain(), App::isProduction());
 
             return JsonResponse::success('خارج شدید', ['success' => true]);
         } catch (Exception $exception) {

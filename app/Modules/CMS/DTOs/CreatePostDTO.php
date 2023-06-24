@@ -105,6 +105,6 @@ class CreatePostDTO
 
     public function getCreatorId(): int
     {
-        return UserService::user();
+        return UserService::user()->id;
     }
 }

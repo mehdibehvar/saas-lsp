@@ -7,6 +7,7 @@ use App\Core\General\Services\Authentication\Strategies\Authenticator;
 use App\Core\General\Services\Authentication\Utilities\Response;
 use App\Core\General\Services\Authentication\Validators\VerifyOtpValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 
@@ -62,7 +63,7 @@ abstract class AuthBasic
                 return Response::send('', StatusCode::HTTP_OK, ['token' => $token->plainTextToken]);
             }
             Auth::loginUsingId($user->id);
-            setcookie(static::AuthTokenCookieName, $token->plainTextToken, static::authTokenCookieExpirationTime(), '/', ($domain = get_cookie_domain()), (bool) $domain);
+            setcookie(static::AuthTokenCookieName, $token->plainTextToken, static::authTokenCookieExpirationTime(), '/', get_cookie_domain(), App::isProduction());
         } catch (UserApplicationException $exception) {
             return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);
         }

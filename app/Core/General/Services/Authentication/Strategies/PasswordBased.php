@@ -9,6 +9,7 @@ use App\Core\General\Services\Authentication\Utilities\Response;
 use App\Core\General\Services\Authentication\Validators\PasswordBased\LoginValidator;
 use App\Core\General\Services\Authentication\Validators\PasswordBased\SendOtpValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response as StatusCode;
 
@@ -35,7 +36,7 @@ class PasswordBased extends AuthBasic implements WithOtp
             if (! $request->is('api/*')) {
                 Auth::loginUsingId($user->id);
 
-                setcookie(static::AuthTokenCookieName, $token->plainTextToken, static::authTokenCookieExpirationTime(), '/', ($domain = get_cookie_domain()), (bool) $domain);
+                setcookie(static::AuthTokenCookieName, $token->plainTextToken, static::authTokenCookieExpirationTime(), '/', get_cookie_domain(), App::isProduction());
             }
         } catch (UserApplicationException $exception) {
             return Response::send($exception->getMessage(), StatusCode::HTTP_UNPROCESSABLE_ENTITY);

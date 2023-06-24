@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Core\General\Services\Authentication\Contracts\AuthBasic;
 use Illuminate\Auth\Middleware\Authenticate as Middleware;
+use Illuminate\Support\Facades\App;
 
 class Authenticate extends Middleware
 {
@@ -25,7 +26,7 @@ class Authenticate extends Middleware
         }
 
         if (!$request->expectsJson()) {
-            setcookie(AuthBasic::AuthTokenCookieName, '', time() - 3600, '/', ($domain = get_cookie_domain()), (bool) $domain);
+            setcookie(AuthBasic::AuthTokenCookieName, '', time() - 3600, '/', get_cookie_domain(), App::isProduction());
 
             return route('auth.login.form');
         }
