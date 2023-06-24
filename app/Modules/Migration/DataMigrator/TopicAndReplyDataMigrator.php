@@ -389,6 +389,25 @@ class TopicAndReplyDataMigrator extends Command
             'description' => 'گولنگ',
             'is_active' => 1,
         ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'asp-net',
+        ], [
+            'parent_id' => $webProgramming->id,
+            'name_en' => 'ASP.NET',
+            'name_fa' => 'ASP.NET',
+            'description' => 'ASP.NET',
+            'is_active' => 1,
+        ]);
+
+        Community::query()->firstOrCreate([
+            'slug' => 'programming-basics',
+        ], [
+            'name_en' => 'Programming Basics',
+            'name_fa' => 'مبانی و اصول برنامه نویسی',
+            'description' => 'مبانی و اصول برنامه نویسی',
+            'is_active' => 1,
+        ]);
     }
 
     private function convertTopicStatus($status)
@@ -432,6 +451,8 @@ class TopicAndReplyDataMigrator extends Command
             'Career-path-of-product-management',
             'writing-winning-resume',
             'experts-channel',
+            'tax-for-online-business',
+            'eop-elementary',
             => Community::findBySlug('general-skills')->id,
 
             'programming-alphabet'
@@ -469,8 +490,7 @@ class TopicAndReplyDataMigrator extends Command
             'business-plan',
             'partnership-in-business',
             'market-research-webinar',
-            'tax-for-online-business', // general
-            'eop-elementary', // general
+
             => Community::findBySlug('business')->id,
 
             'nodejs-expert-2023',

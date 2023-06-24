@@ -4,6 +4,8 @@ namespace App\Modules\Migration\DataMigrator;
 
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\User\Entities\User;
+use App\Modules\CMS\Entities\Post;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\OKB\Entities\OKBTopic;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -56,8 +58,8 @@ class FAQDataMigrator extends Command
             'is_public' => 1,
             'views' => $faq->views,
             'likes' => 0,
-            'entity_type'=> '',
-            'entity_id'=> '',
+            'entity_type' => $this->mapOldPostTypeToEntityType($faq->pagetype),
+            'entity_id' => $this->mapPageIdToEntityId($faq->pagetype, $faq->pageid),
             'deleted_at' => $faq->deleted_at,
             'created_at' => $faq->created_at,
             'updated_at' => $faq->updated_at,
@@ -96,11 +98,21 @@ class FAQDataMigrator extends Command
     }
 
 
-    private function mapOldPostTypeToEntityType()
+    private function mapOldPostTypeToEntityType($postType)
     {
-        // POst => post entity
-        // course => lms prduct entity
-        
+        return match ($postType) {
+            'post' => Post::class,
+            'course' => Product::class,
+            default => null,
+        };
+    }
 
+    private function mapPageIdToEntityId($postType, $pageId)
+    {
+        if (in_array($postType, ['post', 'course'])) {
+            return $pageId;
+        }
+
+        return null;
     }
 }

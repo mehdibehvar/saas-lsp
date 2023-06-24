@@ -294,6 +294,9 @@ class ProductsDataMigrator extends Command
             'android-expert',
             'vuejs-expert',
             'java-expert',
+            'programming-alphabet',
+            'product-design-expert',
+            'seo-expert',
             => SuperType::where('entity', Product::class)->where('name_en', 'technical skills')->first()->id,
 
             'effective-feedback',
@@ -313,14 +316,11 @@ class ProductsDataMigrator extends Command
             'scrum-expert',
             'asp-net-expert',
             'experts-channel',
-            'programming-alphabet', //technical
-            'product-design-expert', //technical
             'business-plan',
             'partnership-in-business',
             'market-research-webinar',
             'tax-for-online-business',
             'eop-elementary',
-            'seo-expert', //technical
             'content-marketing-webinar-intro',
             => SuperType::where('entity', Product::class)->where('name_en', 'functional skills')->first()->id,
 
