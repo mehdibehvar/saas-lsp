@@ -432,11 +432,12 @@ class TopicAndReplyDataMigrator extends Command
             'Career-path-of-product-management',
             'writing-winning-resume',
             'scrum-expert',
-            'asp-net-expert',
             'experts-channel',
-            'programming-alphabet',
             'product-design-expert',
             => Community::findBySlug('general-skills')->id,
+
+            'programming-alphabet'
+            => Community::findBySlug('programming-basics')->id,
 
             'machine-learning-and-data-mining-for-teenagers',
             'data-science-expert',
@@ -490,6 +491,7 @@ class TopicAndReplyDataMigrator extends Command
             'ASP.NET-learning-roadmap',
             'progressive-web-apps',
             'graphql',
+            'asp-net-expert',
             => Community::findBySlug('web-programming')->id,
 
             'effective-feedback',
