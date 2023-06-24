@@ -62,7 +62,7 @@ class CreatePostDTO
 
     public function getMainCategory(): string
     {
-        return $this->mainCategory[0];
+        return $this->mainCategory;
     }
 
     public function getTitle(): string

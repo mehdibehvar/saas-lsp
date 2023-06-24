@@ -70,7 +70,7 @@
                                         <option></option>
                                         @foreach($categories as $category)
                                             <option value="{{ $category->id }}"
-                                                    @if(!empty(old('main_category')) && in_array($category->id,old('main_category'))) selected="selected" @endif>{{ $category->name_fa }}</option>
+                                                    selected="selected">{{ $category->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -117,8 +117,7 @@
                                 </div>
                             </div>
                             <div class="col-12 mb-3">
-                                <textarea class="mini-editor" name="note"
-                                          placeholder="نکات مهم برای نویسنده مقاله">{{ old('note') ?? '' }}</textarea>
+                                <textarea name="note" placeholder="نکات مهم برای نویسنده مقاله"></textarea>
                             </div>
                             <div class="col-12 text-center">
                                 <button type="submit" class="btn-primary px-5">ایجاد مقاله
