@@ -460,10 +460,10 @@ class TopicAndReplyDataMigrator extends Command
 
             'ui-expert-1403',
             'ui-expert',
+            'product-design-expert',
             => Community::findBySlug('ui-ux')->id,
 
             'web-design-expert',
-            'product-design-expert',
             => Community::findBySlug('html-css')->id,
 
             'business-plan',
