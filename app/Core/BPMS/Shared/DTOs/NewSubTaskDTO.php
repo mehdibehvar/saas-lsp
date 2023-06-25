@@ -2,9 +2,9 @@
 
 namespace App\Core\BPMS\Shared\DTOs;
 
+use App\Core\BPMS\Shared\Entities\Workflow\Workflow;
+use App\Core\BPMS\Shared\Enums\EntranceChannelType;
 use Illuminate\Support\Carbon;
-use BPM\Shared\Entities\Workflow\Workflow;
-use BPM\Shared\Enums\EntranceChannelType;
 
 class NewSubTaskDTO
 {

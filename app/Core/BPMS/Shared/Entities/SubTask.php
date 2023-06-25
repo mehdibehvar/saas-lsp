@@ -2,15 +2,14 @@
 
 namespace App\Core\BPMS\Shared\Entities;
 
+use App\Core\BPMS\Shared\Enums\EntranceChannelType;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\User\Entities\User;
-use BPM\Shared\Entities\Task;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
-use BPM\Shared\Enums\EntranceChannelType;
 
 /**
  * @property int $id

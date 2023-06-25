@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::table('bpm_tasks', function (Blueprint $table) {
+        Schema::table('bpms_tasks', function (Blueprint $table) {
             $table->json('switches_log')->after('next_action_date')->nullable();
         });
     }

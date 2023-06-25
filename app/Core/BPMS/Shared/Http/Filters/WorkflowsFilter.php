@@ -2,8 +2,8 @@
 
 namespace App\Core\BPMS\Shared\Http\Filters;
 
+use App\Core\BPMS\Shared\Entities\Workflow\Workflow;
 use App\Core\General\Contracts\EntityFilter;
-use BPM\Shared\Entities\Workflow\Workflow;
 
 class WorkflowsFilter extends EntityFilter
 {

@@ -2,8 +2,8 @@
 
 namespace App\Core\BPMS\Shared\DTOs;
 
+use App\Core\BPMS\Shared\Entities\Workflow\Workflow;
 use Carbon\Carbon;
-use BPM\Shared\Entities\Workflow\Workflow;
 
 class TransferTasksDTO
 {

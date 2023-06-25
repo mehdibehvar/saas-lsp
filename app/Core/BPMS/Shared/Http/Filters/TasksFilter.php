@@ -2,12 +2,12 @@
 
 namespace App\Core\BPMS\Shared\Http\Filters;
 
-use App\Core\User\Entities\User;
-use BPM\Shared\Entities\Task;
-use BPM\Shared\Entities\Workflow\WorkflowState;
-use BPM\Shared\Enums\FailureReason;
+use App\Core\BPMS\Shared\Entities\Task;
+use App\Core\BPMS\Shared\Entities\Workflow\WorkflowState;
+use App\Core\BPMS\Shared\Enums\FailureReason;
 use App\Core\BPMS\Shared\Enums\WorkflowStatePositionStatusType;
 use App\Core\General\Contracts\EntityFilter;
+use App\Core\User\Entities\User;
 
 class TasksFilter extends EntityFilter
 {
@@ -85,8 +85,12 @@ class TasksFilter extends EntityFilter
         return $this;
     }
 
-    public function workflow(int $workflow): self
+    public function workflow(?int $workflow = null): self
     {
+        if(is_null($workflow)){
+            return $this;
+        }
+
         $this->query->where('workflow_id', $workflow);
 
         return $this;

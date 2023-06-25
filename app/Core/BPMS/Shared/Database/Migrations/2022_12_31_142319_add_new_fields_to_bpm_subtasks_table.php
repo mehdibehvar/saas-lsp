@@ -12,7 +12,7 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::table('bpm_subtasks', function (Blueprint $table) {
+        Schema::table('bpms_subtasks', function (Blueprint $table) {
             $table->renameColumn('owner_id', 'creator_id');
             $table->dropColumn('is_done');
             $table->dropColumn('next_workflow_state');

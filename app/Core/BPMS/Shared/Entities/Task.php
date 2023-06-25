@@ -2,30 +2,28 @@
 
 namespace App\Core\BPMS\Shared\Entities;
 
-use App\Modules\BPM\Entities\UserInfo;
+use App\Core\BPMS\Shared\Entities\Workflow\Workflow;
+use App\Core\BPMS\Shared\Entities\Workflow\WorkflowState;
+use App\Core\BPMS\Shared\Enums\FailureReason;
+use App\Core\BPMS\Shared\Enums\Source;
+use App\Core\BPMS\Shared\Enums\SuccessProbability;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
-use BPM\Shared\Entities\SubTask;
-use Product;
-use Enrollment;
+use Database\Factories\TaskFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
-use BPM\Shared\Enums\Source;
 use App\Core\General\Utilities\Lang;
 use App\Core\BPMS\Shared\Enums\TaskPriority;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Utilities\DateTime;
-use BPM\Shared\Enums\FailureReason;
-use BPM\Shared\Enums\SuccessProbability;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use BPM\Shared\Entities\Workflow\Workflow;
 use App\Core\BPMS\Shared\Enums\WorkflowStateActionType;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use BPM\Shared\Database\Factories\TaskFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use BPM\Shared\Entities\Workflow\WorkflowState;
 use App\Core\BPMS\Shared\Processors\TaskActionsProcessor;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\BPMS\Shared\Enums\WorkflowStatePositionStatusType;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
@@ -72,7 +70,7 @@ class Task extends Model
 
     protected $guarded = [];
     protected $dates = ['last_action_date', 'next_action_date', 'paid_at'];
-    public $table = 'bpm_tasks';
+    public $table = 'bpms_tasks';
     protected $casts = [
         'source' => Source::class,
         'priority' => TaskPriority::class,

@@ -12,9 +12,9 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::create('bpm_workflows', function (Blueprint $table) {
+        Schema::create('bpms_workflows', function (Blueprint $table) {
             $table->id();
-            $table->enum('type', ['sale', 'process', 'work', 'automation', 'general'])->default('general');
+            $table->enum('type', ['crm', 'sale', 'task', 'project', 'request'])->default('crm');
             $table->string('name_en');
             $table->string('name_fa');
             $table->json('properties')->nullable();

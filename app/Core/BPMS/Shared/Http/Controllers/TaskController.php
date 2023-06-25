@@ -1,7 +1,13 @@
 <?php
 
-namespace BPM\Shared\Http\Controllers;
+namespace App\Core\BPMS\Shared\Http\Controllers;
 
+use App\Core\BPMS\Shared\DTOs\MyTasksDTO;
+use App\Core\BPMS\Shared\DTOs\TransferTasksDTO;
+use App\Core\BPMS\Shared\Entities\Task;
+use App\Core\BPMS\Shared\Entities\Workflow\Workflow;
+use App\Core\BPMS\Shared\Entities\Workflow\WorkflowState;
+use App\Core\BPMS\Shared\Enums\Source;
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\Authentication\Exceptions\Business\UserApplicationException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -10,12 +16,6 @@ use App\Core\General\Contracts\Exceptions\BusinessException;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
-use BPM\Shared\DTOs\MyTasksDTO;
-use BPM\Shared\DTOs\TransferTasksDTO;
-use BPM\Shared\Entities\Task;
-use BPM\Shared\Entities\Workflow\Workflow;
-use BPM\Shared\Entities\Workflow\WorkflowState;
-use BPM\Shared\Enums\Source;
 use App\Core\BPMS\Shared\Enums\WorkflowStatePositionStatusType;
 use App\Core\BPMS\Shared\Exception\Business\TaskApplicationException;
 use App\Core\BPMS\Shared\Http\Filters\TasksFilter;
@@ -30,6 +30,11 @@ class TaskController extends Controller
     public function myTasks(Request $request)
     {
         try {
+            $workflow = null;
+            if ($request->has('type')) {
+                $workflow = Workflow::where('type', $request->get('type'))->first();
+            }
+
             $currentUser = UserService::user();
             $tasksFilter = new TasksFilter();
             $tasksFilter->applyWorkflowAndWorkflowState($request->get('workflow_state'))
@@ -40,14 +45,15 @@ class TaskController extends Controller
                 ->product($request->get('product_id'))
                 ->failureReason($request->get('failure_reason'))
                 ->source($request->get('source'))
+                ->workflow($workflow?->id)
                 ->owner($request->get('owner'), $currentUser->isAManager());
 
             $myTasksDTO = new MyTasksDTO($tasksFilter);
         } catch (TaskApplicationException $exception) {
-            return WebResponse::redirect('bpm.workflow.add-form');
+            return WebResponse::redirect('bpms.workflow.add-form');
         }
 
-        return WebResponse::view('modules.bpm.tasks.list', compact('myTasksDTO'));
+        return WebResponse::view('modules.bpms.tasks.list', compact('myTasksDTO'));
     }
 
     public function create(Request $request)

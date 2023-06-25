@@ -12,7 +12,7 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::table('bpm_workflows', function (Blueprint $table) {
+        Schema::table('bpms_workflows', function (Blueprint $table) {
             $table->json('failure_reason')->after('allowed_initiators')->nullable();
             $table->json('allowed_subtask_types')->after('failure_reason')->nullable();
         });

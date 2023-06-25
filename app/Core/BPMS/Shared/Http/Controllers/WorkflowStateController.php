@@ -2,11 +2,11 @@
 
 namespace App\Core\BPMS\Shared\Http\Controllers;
 
+use App\Core\BPMS\Shared\Entities\Workflow\Workflow;
+use App\Core\BPMS\Shared\Entities\Workflow\WorkflowState;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use BPM\Shared\Entities\Workflow\Workflow;
-use BPM\Shared\Entities\Workflow\WorkflowState;
 use App\Core\BPMS\Shared\Validators\Workflow\CreateActionValidator;
 use App\Core\BPMS\Shared\Validators\Workflow\CreateWorkflowStateValidator;
 

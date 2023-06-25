@@ -12,7 +12,7 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::table('bpm_tasks', function (Blueprint $table) {
+        Schema::table('bpms_tasks', function (Blueprint $table) {
             $table->dropColumn('success_probability'); // must be moved to meta
             $table->dropColumn('awareness_method'); // must be moved to meta
             $table->dropColumn('failure_reason'); // moved to workflow

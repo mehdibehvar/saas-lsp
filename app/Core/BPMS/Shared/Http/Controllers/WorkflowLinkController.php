@@ -2,14 +2,14 @@
 
 namespace App\Core\BPMS\Shared\Http\Controllers;
 
+use App\Core\BPMS\Shared\DTOs\NewWorkflowLinkDTO;
+use App\Core\BPMS\Shared\Entities\Task;
+use App\Core\BPMS\Shared\Entities\Workflow\Workflow;
+use App\Core\BPMS\Shared\Enums\Source;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
-use BPM\Shared\DTOs\NewWorkflowLinkDTO;
-use BPM\Shared\Entities\Task;
-use BPM\Shared\Entities\Workflow\Workflow;
-use BPM\Shared\Enums\Source;
 use App\Core\BPMS\Shared\Enums\WorkflowStateActionType;
 use App\Core\BPMS\Shared\Http\Requests\Web\Workflow\Front\StoreRequest;
 use App\Core\BPMS\Shared\Validators\Workflow\CreateWorkflowLinkValidator;

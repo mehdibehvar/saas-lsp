@@ -2,18 +2,18 @@
 
 namespace App\Core\BPMS\Shared\Http\Controllers;
 
+use App\Core\BPMS\Shared\Entities\Workflow\Workflow;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use BPM\Shared\Entities\Workflow\Workflow;
 use App\Core\BPMS\Shared\Validators\Workflow\CreateReportValidator;
 
 class ReportController extends Controller
 {
     public function index(Request $request)
     {
-        return WebResponse::view('modules.bpm.reports');
+        return WebResponse::view('modules.bpms.reports');
     }
 
     public function save(Request $request, Workflow $workflow)

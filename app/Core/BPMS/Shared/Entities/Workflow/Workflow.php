@@ -2,15 +2,12 @@
 
 namespace App\Core\BPMS\Shared\Entities\Workflow;
 
+use App\Core\BPMS\Shared\Database\Factories\WorkflowFactory;
 use App\Core\General\Utilities\Lang;
-use BPM\Shared\Entities\Workflow\AllowedRoles;
-use BPM\Shared\Entities\Workflow\Properties;
-use BPM\Shared\Entities\Workflow\WorkflowState;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Core\General\Contracts\Entities\EntityMetadata;
-use BPM\Shared\Database\Factories\WorkflowFactory;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
@@ -32,7 +29,7 @@ class Workflow extends Model
     use HasFactory;
     use EntityHasMetadataTrait;
 
-    public $table = 'bpm_workflows';
+    public $table = 'bpms_workflows';
     protected $guarded = [];
 
     public function metadata(): EntityMetadata

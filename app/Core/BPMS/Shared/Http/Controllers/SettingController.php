@@ -10,6 +10,6 @@ class SettingController extends Controller
 {
     public function index(Request $request)
     {
-        return WebResponse::view('modules.bpm.setting');
+        return WebResponse::view('modules.bpms.setting');
     }
 }

@@ -1,18 +1,17 @@
 <?php
 
-namespace BPM\Shared\Http\Controllers;
+namespace App\Core\BPMS\Shared\Http\Controllers;
 
 use App\Core\Access\Facades\AccessService;
-use App\Core\NotificationTemplate\Entities\NotificationTemplate;
+use App\Core\BPMS\Shared\Entities\Workflow\Workflow;
+use App\Core\BPMS\Shared\Entities\Workflow\WorkflowState;
+use App\Core\BPMS\Shared\Enums\ChartEntities;
+use App\Core\BPMS\Shared\Enums\ReportType;
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use BPM\Shared\Entities\Workflow\Workflow;
-use BPM\Shared\Entities\Workflow\WorkflowState;
-use BPM\Shared\Enums\ChartEntities;
-use BPM\Shared\Enums\ReportType;
 use App\Core\BPMS\Shared\Enums\WorkflowStateActionType;
 use App\Core\BPMS\Shared\Enums\WorkflowStateEventSendTo;
 use App\Core\BPMS\Shared\Enums\WorkflowStateEventType;
@@ -32,14 +31,14 @@ class WorkflowController extends Controller
             ->search($request->get('search-keyword'))
             ->paginate(config('pagination.default_per_page'));
 
-        return WebResponse::view('modules.bpm.workflow.list', compact('workflows'));
+        return WebResponse::view('modules.bpms.workflow.list', compact('workflows'));
     }
 
     public function addForm(Request $request)
     {
         $roles = AccessService::roles();
 
-        return WebResponse::view('modules.bpm.workflow.form-add', compact('roles'));
+        return WebResponse::view('modules.bpms.workflow.form-add', compact('roles'));
     }
 
     public function createOrUpdate(Request $request)
@@ -90,7 +89,7 @@ class WorkflowController extends Controller
 
         $notificationTemplates = NotificationTemplate::all();
 
-        return WebResponse::view('modules.bpm.workflow.form-edit', compact(
+        return WebResponse::view('modules.bpms.workflow.form-edit', compact(
                 'workflow',
                 'roles',
                 'workflowStatePositionStatuses',

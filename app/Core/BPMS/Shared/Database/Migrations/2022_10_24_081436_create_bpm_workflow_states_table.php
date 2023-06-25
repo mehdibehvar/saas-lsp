@@ -14,7 +14,7 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::create('bpm_workflow_states', function (Blueprint $table) {
+        Schema::create('bpms_workflow_states', function (Blueprint $table) {
             $table->id();
             $table->unsignedInteger('workflow_id');
             $table->string('name_en');

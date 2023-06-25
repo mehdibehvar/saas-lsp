@@ -2,9 +2,9 @@
 
 namespace App\Core\BPMS\Shared\DTOs;
 
-use BPM\Shared\Entities\Workflow\Workflow;
-use BPM\Shared\Entities\Workflow\WorkflowState;
-use BPM\Shared\Enums\Source;
+use App\Core\BPMS\Shared\Entities\Workflow\Workflow;
+use App\Core\BPMS\Shared\Entities\Workflow\WorkflowState;
+use App\Core\BPMS\Shared\Enums\Source;
 use App\Core\User\Entities\User;
 
 class NewTaskDTO

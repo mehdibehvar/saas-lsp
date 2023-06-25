@@ -2,13 +2,12 @@
 
 namespace App\Core\BPMS\Shared\Entities\Workflow;
 
+use App\Core\BPMS\Shared\Database\Factories\WorkflowStateFactory;
 use App\Core\General\Utilities\Lang;
-use BPM\Shared\Entities\Workflow\Actions;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\BPMS\Shared\Enums\WorkflowStatePositionStatusType;
-use BPM\Shared\Database\Factories\WorkflowStateFactory;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
 
 /**
@@ -30,7 +29,7 @@ class WorkflowState extends Model
     use HasFactory;
     use EntityHasMetadataTrait;
 
-    public $table = 'bpm_workflow_states';
+    public $table = 'bpms_workflow_states';
     protected $guarded = [];
 
     protected $casts = [

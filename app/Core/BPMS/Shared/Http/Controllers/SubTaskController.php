@@ -1,22 +1,20 @@
 <?php
 
-namespace BPM\Shared\Http\Controllers;
+namespace App\Core\BPMS\Shared\Http\Controllers;
 
+use App\Core\BPMS\Shared\DTOs\NewSubTaskDTO;
+use App\Core\BPMS\Shared\Entities\SubTask;
+use App\Core\BPMS\Shared\Entities\Task;
+use App\Core\BPMS\Shared\Enums\FailureReason;
 use App\Core\User\Entities\UserRequest;
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\User\Entities\User;
-use App\Modules\BPM\Http\Controllers\PaymentPlan;
-use App\Modules\BPM\Http\Controllers\UserRequestType;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
-use BPM\Shared\DTOs\NewSubTaskDTO;
-use BPM\Shared\Entities\SubTask;
-use BPM\Shared\Entities\Task;
-use BPM\Shared\Enums\FailureReason;
 use App\Core\BPMS\Shared\Exception\Business\TaskApplicationException;
 use App\Core\BPMS\Shared\Validators\Tasks\CreateSubTaskValidator;
 

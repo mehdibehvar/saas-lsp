@@ -6,8 +6,8 @@ require('laravel-mix-merge-manifest');
 
 mix.setPublicPath('../../public').mergeManifest();
 
-mix.js(__dirname + '/Resources/assets/js/app.js', 'js/bpm.js')
-    .sass( __dirname + '/Resources/assets/sass/app.scss', 'css/bpm.css');
+mix.js(__dirname + '/Resources/assets/js/app.js', 'js/bpms.js')
+    .sass( __dirname + '/Resources/assets/sass/app.scss', 'css/bpms.css');
 
 if (mix.inProduction()) {
     mix.version();

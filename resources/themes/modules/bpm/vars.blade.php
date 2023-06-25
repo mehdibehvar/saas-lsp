@@ -11,7 +11,7 @@
 
 @if(!empty($workflow->vars))
 
-    <form action="{{ route('bpm.workflow.tasks.vars.save', $workflow->id) }}" method="post">
+    <form action="{{ route('bpms.workflow.tasks.vars.save', $workflow->id) }}" method="post">
         @method('post')
         @csrf
         @foreach($workflow->vars as $var)

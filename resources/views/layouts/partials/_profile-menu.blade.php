@@ -15,10 +15,10 @@
             <i class="icon si-dashboard"></i>
             داشبورد
         </a>
-        <a href="{{ route('bpm.task.list') }}">
-            <i class="icon si-chart-bar"></i>
-            وظایف من
-        </a>
+{{--        <a href="{{ route('bpms.task.list') }}">--}}
+{{--            <i class="icon si-chart-bar"></i>--}}
+{{--            وظایف من--}}
+{{--        </a>--}}
         <a href="{{ route('me.enrollment.list') }}">
             <i class="icon si-video-queue"></i>
             دوره‌های من

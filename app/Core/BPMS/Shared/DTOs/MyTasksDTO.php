@@ -2,11 +2,11 @@
 
 namespace App\Core\BPMS\Shared\DTOs;
 
+use App\Core\BPMS\Shared\Entities\Task;
+use App\Core\BPMS\Shared\Entities\Workflow\Workflow;
+use App\Core\BPMS\Shared\Enums\EntranceChannelType;
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
-use BPM\Shared\Entities\Task;
-use BPM\Shared\Entities\Workflow\Workflow;
-use BPM\Shared\Enums\EntranceChannelType;
 use App\Core\BPMS\Shared\Enums\TaskPriority;
 use App\Core\BPMS\Shared\Enums\WorkflowStatePositionStatusType;
 use App\Core\BPMS\Shared\Exception\Business\TaskApplicationException;
@@ -37,17 +37,21 @@ class MyTasksDTO
 
     public function tasksCount(): string
     {
-        return Lang::toPersian(number_format($this->tasks->count()));
+//        return Lang::toPersian(number_format($this->tasks->count()));
+    return '۰';
     }
 
     public function wonTasks(): string
     {
-        return Lang::toPersian(number_format($this->wonTasksStatistics->total));
+//        return Lang::toPersian(number_format($this->wonTasksStatistics->total));
+        return '۰';
     }
 
     public function wonTasksIncome(): string
     {
-        return Lang::toPersian(number_format($this->wonTasksStatistics->sumIncome));
+//        return Lang::toPersian(number_format($this->wonTasksStatistics->sumIncome));
+        return '۰';
+
     }
 
     public function crmUsers(): Collection
@@ -91,14 +95,14 @@ class MyTasksDTO
 
         $this->tasks = Task::paginate(20); // $tasksFilter->paginate(20);
 
-        $saleWorkflow = Workflow::find(1);
+/*        $saleWorkflow = Workflow::find(1);
         if(!$saleWorkflow){
             throw TaskApplicationException::createASaleWorkflow();
         }
         $this->wonTasksStatistics = $clonedQuery->selectRaw('count(*) total,sum(income) sumIncome')
             ->where('workflow_id', $saleWorkflow->id)
             ->where('workflow_state_id', $saleWorkflow->states()->where('position_status', WorkflowStatePositionStatusType::FINAL_SUCCESS)->first()->id)
-            ->first();
+            ->first();*/
 
         $this->crmUsers = User::getCrmUsers();
 

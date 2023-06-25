@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('bpm_tasks', function (Blueprint $table) {
+        Schema::create('bpms_tasks', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('creator_id')->nullable();
             $table->unsignedBigInteger('owner_id');
