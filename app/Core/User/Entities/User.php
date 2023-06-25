@@ -146,7 +146,9 @@ class User extends Authenticatable implements MessengerReactsInterface, Messenge
 
     public static function getCrmUsers()
     {
-        return User::findByRole('crm_manager', 'crm_member');
+        $position = Position::where('name_en', 'crm_manager')->first();
+        $employeeIds = Employee::where('position_id', $position->id)->pluck('id');
+        return User::findMany($employeeIds);
     }
 
     public static function updateUserRolesWhoHasThePosition(Position $position, $roles): void

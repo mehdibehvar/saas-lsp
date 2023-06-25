@@ -11,7 +11,8 @@
                     </div>
                 </div>
             </div>
-            <form class="content padding ajax-form" method="post" action="{{ route('bpms.workflow.save') }}">
+            <form class="content padding ajax-form" data-jsc="ajax-form" data-after-success="refresh" method="post"
+                  action="{{ route('bpms.workflow.save') }}">
                 @csrf
                 <div class="row pt-0 pt-md-4">
                     <div class="col-12 padding-x">

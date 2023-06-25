@@ -61,7 +61,11 @@ class TaskController extends Controller
         $createTaskValidator = CreateTaskValidator::validateOrFail($request->all());
 
         try {
-            $saleWorkflow = Workflow::find(1);
+            if (!$request->has('type')) {
+                return JsonResponse::unprocessableEntity('نوع باید مشخص شود');
+            }
+
+            $saleWorkflow = Workflow::where('type', $request->get('type'));
             $startSalePositionStatus = $saleWorkflow->states()->where('position_status', WorkflowStatePositionStatusType::START->value)->first();
 
             $creator = UserService::user();
@@ -76,7 +80,7 @@ class TaskController extends Controller
                 throw TaskApplicationException::theSameTaskAlreadyExists($oldTask);
             }
 
-            $deadline = is_null($createTaskValidator->get('deadline')) ?: Carbon::parse($createTaskValidator->get('deadline'));
+            $deadline = is_null($createTaskValidator->get('deadline')) ? null : Carbon::parse($createTaskValidator->get('deadline'));
             Task::new($user, Source::Manual, $createTaskValidator->get('product_id'), $owner->id, $creator->id, $saleWorkflow, $startSalePositionStatus, $deadline);
 
         } catch (\Exception $exception) {
