@@ -132,7 +132,7 @@ class Post extends Model
     public function getReadingTimeAttribute(): int
     {
         $wordPerMinute = 200;
-        return ceil(StringUtility::wordCount($this->attributes['content']) / $wordPerMinute);
+        return ceil(StringUtility::wordCount($this->attributes['content'] ?? '') / $wordPerMinute);
     }
 
     public function getMetaAsArray(): array
