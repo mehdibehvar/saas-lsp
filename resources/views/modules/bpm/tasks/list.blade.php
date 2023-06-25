@@ -60,15 +60,15 @@
                                 <div class="separator"></div>
                                 <div class="list-col">
                                 <span class="title"><i
-                                            class="si-check-circle text-primary"></i>{{ $task->full_name }}</span>
+                                        class="si-check-circle text-primary"></i>{{ $task->full_name }}</span>
                                     <small class="subtitle">{{ $task->email }}</small>
                                     <a href="tell:{{ $task->mobile }}" class="subtitle">{{ $task->mobile }}</a>
                                 </div>
                                 <div class="list-col lg">
                                     <span class="title">سبد رها شده <span
-                                                class="badge-primary sm">{{ $task->priority_in_persian }}</span></span>
+                                            class="badge-primary sm">{{ $task->priority_in_persian }}</span></span>
                                     <small
-                                            class="subtitle">{{ 'سبد خرید نقدی با مبلغ ' . $task->income . ' تومان'}}</small>
+                                        class="subtitle">{{ 'سبد خرید نقدی با مبلغ ' . $task->income . ' تومان'}}</small>
                                 </div>
                             </div>
                             <div class="list-col d-none d-lg-flex">
@@ -156,7 +156,7 @@
                                                     <select name="owner_id">
                                                         @foreach($myTasksDTO->crmUsers() as $user)
                                                             <option
-                                                                    value="{{ $user->id }}">{{ $user->real_name }}</option>
+                                                                value="{{ $user->id }}">{{ $user->real_name }}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -174,7 +174,7 @@
                                                     <select name="priority">
                                                         @foreach($myTasksDTO->taskPriorities() as $taskPriority)
                                                             <option
-                                                                    value="{{ $taskPriority->value }}" {{ $taskPriority == $task->priority ? 'selected' : '' }}>{{ $taskPriority->toPersian() }}</option>
+                                                                value="{{ $taskPriority->value }}" {{ $taskPriority == $task->priority ? 'selected' : '' }}>{{ $taskPriority->toPersian() }}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -286,30 +286,30 @@
                                                 <label class="ms-5">کانال پیگیری:</label>
                                                 <label class="ms-3" style="color:#333333"><input type="radio"
                                                                                                  name="entrance_channel_type"
-                                                                                                 value="{{ \App\Modules\BPM\Enums\EntranceChannelType::Call->value }}"
-                                                                                                 checked="">{{ \App\Modules\BPM\Enums\EntranceChannelType::Call->toPersian() }}
+                                                                                                 value="{{ \BPM\Shared\Enums\EntranceChannelType::Call->value }}"
+                                                                                                 checked="">{{ \BPM\Shared\Enums\EntranceChannelType::Call->toPersian() }}
                                                 </label>
                                                 <label class="ms-3" style="color:#08b147"><input type="radio"
                                                                                                  name="entrance_channel_type"
-                                                                                                 value="{{ \App\Modules\BPM\Enums\EntranceChannelType::Whatsapp->value }}">{{ \App\Modules\BPM\Enums\EntranceChannelType::Whatsapp->toPersian() }}
+                                                                                                 value="{{ \BPM\Shared\Enums\EntranceChannelType::Whatsapp->value }}">{{ \BPM\Shared\Enums\EntranceChannelType::Whatsapp->toPersian() }}
                                                 </label>
                                                 <label class="ms-3" style="color:#555"><input type="radio"
                                                                                               name="entrance_channel_type"
-                                                                                              value="{{ \App\Modules\BPM\Enums\EntranceChannelType::Website->value }}">{{ \App\Modules\BPM\Enums\EntranceChannelType::Website->toPersian()  }}
+                                                                                              value="{{ \BPM\Shared\Enums\EntranceChannelType::Website->value }}">{{ \BPM\Shared\Enums\EntranceChannelType::Website->toPersian()  }}
                                                 </label>
                                                 <label class="ms-3" style="color:#7e15cb"
                                                        title="جلسه حضوری یا آنلاین"><input type="radio"
                                                                                            name="entrance_channel_type"
-                                                                                           value="{{ \App\Modules\BPM\Enums\EntranceChannelType::Meeting->value }}"> {{ \App\Modules\BPM\Enums\EntranceChannelType::Meeting->toPersian() }}
+                                                                                           value="{{ \BPM\Shared\Enums\EntranceChannelType::Meeting->value }}"> {{ \BPM\Shared\Enums\EntranceChannelType::Meeting->toPersian() }}
                                                 </label>
                                                 <label class="ms-3" style="color:#e40c73"><input type="radio"
                                                                                                  name="entrance_channel_type"
-                                                                                                 value="{{ \App\Modules\BPM\Enums\EntranceChannelType::Instagram->value }}">
-                                                    {{ \App\Modules\BPM\Enums\EntranceChannelType::Instagram->toPersian() }}
+                                                                                                 value="{{ \BPM\Shared\Enums\EntranceChannelType::Instagram->value }}">
+                                                    {{ \BPM\Shared\Enums\EntranceChannelType::Instagram->toPersian() }}
                                                 </label>
                                                 <label style="color:#0ca2e4"><input type="radio"
                                                                                     name="entrance_channel_type"
-                                                                                    value="{{ \App\Modules\BPM\Enums\EntranceChannelType::Telegram->value }}">{{ \App\Modules\BPM\Enums\EntranceChannelType::Telegram->toPersian() }}
+                                                                                    value="{{ \BPM\Shared\Enums\EntranceChannelType::Telegram->value }}">{{ \BPM\Shared\Enums\EntranceChannelType::Telegram->toPersian() }}
                                                 </label>
                                             </div>
                                             <div class="col-12">
@@ -332,7 +332,7 @@
                                                         <option value="">نوع تسک</option>
                                                         @foreach($myTasksDTO->workflows() as $workflow)
                                                             <option
-                                                                    value="{{ $workflow->id }}">{{ $workflow->name_fa }}</option>
+                                                                value="{{ $workflow->id }}">{{ $workflow->name_fa }}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -354,7 +354,7 @@
                                                     <select name="refer_to">
                                                         @foreach($myTasksDTO->crmUsers() as $user)
                                                             <option
-                                                                    value="{{ $user->id }}">{{ $user->real_name }}</option>
+                                                                value="{{ $user->id }}">{{ $user->real_name }}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -365,7 +365,7 @@
                                                     <select name="priority">
                                                         @foreach($myTasksDTO->taskPriorities() as $taskPriority)
                                                             <option
-                                                                    value="{{ $taskPriority->value }}" {{ $taskPriority == $task->priority ? 'selected' : '' }}>{{ $taskPriority->toPersian() }}</option>
+                                                                value="{{ $taskPriority->value }}" {{ $taskPriority == $task->priority ? 'selected' : '' }}>{{ $taskPriority->toPersian() }}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -376,7 +376,7 @@
                                                     <select name="failure_reason">
                                                         @foreach($task->workflow->failure_reason as $failureReason)
                                                             <option
-                                                                    value="{{ $failureReason['id'] }}">{{ $failureReason['value'] }}</option>
+                                                                value="{{ $failureReason['id'] }}">{{ $failureReason['value'] }}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>

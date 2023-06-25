@@ -12,29 +12,30 @@
                     <label class="ms-5">کانال پیگیری:</label>
                     <label class="ms-3" style="color:#333333"><input type="radio"
                                                                      name="entrance_channel_type"
-                                                                     value="{{ \App\Modules\BPM\Enums\EntranceChannelType::Call->value }}"
-                                                                     checked="">{{ \App\Modules\BPM\Enums\EntranceChannelType::Call->toPersian() }}
+                                                                     value="{{ \BPM\Shared\Enums\EntranceChannelType::Call->value }}"
+                                                                     checked="">{{ \BPM\Shared\Enums\EntranceChannelType::Call->toPersian() }}
                     </label>
                     <label class="ms-3" style="color:#08b147"><input type="radio"
                                                                      name="entrance_channel_type"
-                                                                     value="{{ \App\Modules\BPM\Enums\EntranceChannelType::Whatsapp->value }}">{{ \App\Modules\BPM\Enums\EntranceChannelType::Whatsapp->toPersian() }}
+                                                                     value="{{ \BPM\Shared\Enums\EntranceChannelType::Whatsapp->value }}">{{ \BPM\Shared\Enums\EntranceChannelType::Whatsapp->toPersian() }}
                     </label>
                     <label class="ms-3" style="color:#555"><input type="radio"
                                                                   name="entrance_channel_type"
-                                                                  value="{{ \App\Modules\BPM\Enums\EntranceChannelType::Website->value }}">{{ \App\Modules\BPM\Enums\EntranceChannelType::Website->toPersian()  }}</label>
+                                                                  value="{{ \BPM\Shared\Enums\EntranceChannelType::Website->value }}">{{ \BPM\Shared\Enums\EntranceChannelType::Website->toPersian()  }}
+                    </label>
                     <label class="ms-3" style="color:#7e15cb"
                            title="جلسه حضوری یا آنلاین"><input type="radio"
                                                                name="entrance_channel_type"
-                                                               value="{{ \App\Modules\BPM\Enums\EntranceChannelType::Meeting->value }}"> {{ \App\Modules\BPM\Enums\EntranceChannelType::Meeting->toPersian() }}
+                                                               value="{{ \BPM\Shared\Enums\EntranceChannelType::Meeting->value }}"> {{ \BPM\Shared\Enums\EntranceChannelType::Meeting->toPersian() }}
                     </label>
                     <label class="ms-3" style="color:#e40c73"><input type="radio"
                                                                      name="entrance_channel_type"
-                                                                     value="{{ \App\Modules\BPM\Enums\EntranceChannelType::Instagram->value }}">
-                        {{ \App\Modules\BPM\Enums\EntranceChannelType::Instagram->toPersian() }}
+                                                                     value="{{ \BPM\Shared\Enums\EntranceChannelType::Instagram->value }}">
+                        {{ \BPM\Shared\Enums\EntranceChannelType::Instagram->toPersian() }}
                     </label>
                     <label style="color:#0ca2e4"><input type="radio"
                                                         name="entrance_channel_type"
-                                                        value="{{ \App\Modules\BPM\Enums\EntranceChannelType::Telegram->value }}">{{ \App\Modules\BPM\Enums\EntranceChannelType::Telegram->toPersian() }}
+                                                        value="{{ \BPM\Shared\Enums\EntranceChannelType::Telegram->value }}">{{ \BPM\Shared\Enums\EntranceChannelType::Telegram->toPersian() }}
                     </label>
                 </div>
                 <div class="col-md-6">
@@ -52,9 +53,9 @@
                     <div class="input-group">
                         <label class="min-w-fit">مسئول پیگیری:</label>
                         <select name="owner_id">
-                           @foreach($myTasksDTO->crmUsers() as $user)
+                            @foreach($myTasksDTO->crmUsers() as $user)
                                 <option value="{{ $user->id }}">{{ $user->real_name }}</option>
-                           @endforeach
+                            @endforeach
                         </select>
                     </div>
                 </div>

@@ -30,7 +30,7 @@ use App\Modules\Support\Database\Seeders\SupportDatabaseSeeder;
 use App\Modules\Survey\Database\Seeders\SurveyCandidateSeeder;
 use App\Modules\Survey\Database\Seeders\SurveySeeder;
 use Illuminate\Database\Seeder;
-use App\Modules\BPM\Database\Seeders\BPMDatabaseSeeder;
+use BPM\Shared\Database\Seeders\BPMDatabaseSeeder;
 use App\Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
 use App\Modules\Organization\Database\Seeders\OrganizationSeeder;
 use Illuminate\Support\Facades\Cache;

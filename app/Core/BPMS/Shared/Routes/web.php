@@ -1,0 +1,45 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use BPM\Shared\Http\Controllers\WorkflowController;
+use BPM\Shared\Http\Controllers\TaskController;
+use App\Core\BPMS\Shared\Http\Controllers\ReportController;
+use App\Core\BPMS\Shared\Http\Controllers\SettingController;
+use BPM\Shared\Http\Controllers\SubTaskController;
+use App\Core\BPMS\Shared\Http\Controllers\WorkflowStateController;
+
+Route::prefix('bpm/task')->group(function () {
+    Route::get('list', [TaskController::class, 'myTasks'])->name('bpm.task.list');
+    Route::post('create', [TaskController::class, 'create'])->name('bpm.task.create');
+    Route::post('{task}/update', [TaskController::class, 'update'])->name('bpm.task.update');
+    Route::delete('{task}/delete', [TaskController::class, 'delete'])->name('bpm.task.delete');
+    Route::get('{task}/change-state/{workflowState}', [TaskController::class, 'changeTaskState'])->name('bpm.task.change-state');
+});
+
+Route::prefix('bpm/sub-task')->group(function () {
+    Route::post('{task:id}/add', [SubTaskController::class, 'create'])->name('bpm.sub-task.save');
+});
+
+Route::prefix('bpm/workflow')->group(function () {
+    Route::get('list', [WorkflowController::class, 'list'])->name('bpm.workflow.list');
+    Route::get('add', [WorkflowController::class, 'addForm'])->name('bpm.workflow.add-form');
+    Route::match(['put', 'post'],'add', [WorkflowController::class, 'createOrUpdate'])->name('bpm.workflow.save');
+    Route::get('{workflow:id}/edit', [WorkflowController::class, 'editForm'])->name('bpm.workflow.edit');
+    Route::get('{workflow:id}/report', [ReportController::class, 'getReport'])->name('bpm.workflow.report');
+    Route::post('{workflow:id}/report', [ReportController::class, 'save'])->name('bpm.workflow.report.save');
+});
+
+Route::prefix('bpm/workflow-state')->group(function () {
+    Route::get('{workflowState:id}', [WorkflowStateController::class, 'show'])->name('bpm.workflow.state.show');
+    Route::post('{workflow:id}/state', [WorkflowStateController::class, 'save'])->name('bpm.workflow.state.save');
+    Route::get('{workflowState:id}/add-action', [WorkflowStateController::class, 'addAction'])->name('bpm.workflow.state.action.save');
+});
+
+Route::prefix('bpm/vars')->group(function () {
+    Route::post('{workflow:id}/add', [WorkflowController::class, 'addVar'])->name('bpm.workflow.var.save');
+});
+
+Route::prefix('bpm')->group(function () {
+    Route::get('reports', [ReportController::class, 'index'])->name('bpm.reports');
+    Route::get('setting', [SettingController::class, 'index'])->name('bpm.setting');
+});
