@@ -14,7 +14,7 @@
                 <div class="col-xl-9 col-lg-8 col-sm-9 d-none d-xl-inline filter-content">
                     <div class="row align-items-center">
                         <div class="col-xl-2 col-lg-2 col-md-4 col-sm-4">
-                            <a href="#" class="btn-success sm w-100">
+                            <a href="#" data-jsc="modal#modal-add-task" class="btn-success sm w-100">
                                 <i class="si-plus-r icon"></i>
                                 <span class="d-lg-none d-xl-inline-flex">تسک</span> جدید
                             </a>

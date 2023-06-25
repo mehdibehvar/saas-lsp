@@ -1,4 +1,4 @@
-<form class="modal lg" method="post" action="{{ route('bpms.task.create') }}">
+<form class="modal lg" id="modal-add-task" method="post" action="{{ route('bpms.task.create') }}"  data-after-success="refresh" data-jsc="ajax-form">
     @csrf
     <div class="card">
         <div class="header">

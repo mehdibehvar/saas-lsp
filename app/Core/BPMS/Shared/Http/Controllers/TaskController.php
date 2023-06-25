@@ -50,7 +50,7 @@ class TaskController extends Controller
 
             $myTasksDTO = new MyTasksDTO($tasksFilter);
         } catch (TaskApplicationException $exception) {
-            return WebResponse::redirect('bpms.workflow.add-form');
+            return WebResponse::redirect('bpms.workflow.add-form', ['type' => $request->get('type')]);
         }
 
         return WebResponse::view('modules.bpms.tasks.list', compact('myTasksDTO'));
