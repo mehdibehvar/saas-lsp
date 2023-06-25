@@ -60,6 +60,8 @@ class PostsDataMigrator extends Command
             'thumbnail' => $this->getThumbnail($post->ID),
             'status' => $this->convertWordpressStatusToCmsStatus($post->post_status),
             'published_at' => $post->post_date,
+            'deadline' => $post->post_date,
+            'created_at' => $post->post_date,
             'updated_at' => $post->post_modified,
         ];
     }
