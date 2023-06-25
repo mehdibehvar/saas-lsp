@@ -31,19 +31,19 @@ class SettingSeeder extends Seeder
             'hidden' => '1'
         ]);
 
-        Setting::query()->firstOrCreate(['key' => 'user_login_fields'], [
-            'module' => 'core',
-            'sub_module' => 'user',
-            'title' => 'فیلدهای لاگین',
-            'type' => 'select',
-            'payload' => '',
-            "key" => "user_login_fields",
-            "value" => "['username','email','mobile']",
-            "options" => '{ "email": "ایمیل", "mobile": "شماره تماس", "username": "نام کاربری" }',
-            "description" => "کاربران با این فیلدها قابلیت لاگین در سایت را دارند",
-            'meta' => '{"is_multiple":1}',
-            "hidden" => "1"
-        ]);
+//        Setting::query()->firstOrCreate(['key' => 'user_login_fields'], [
+//            'module' => 'core',
+//            'sub_module' => 'user',
+//            'title' => 'فیلدهای لاگین',
+//            'type' => 'select',
+//            'payload' => '',
+//            "key" => "user_login_fields",
+//            "value" => "['username','email','mobile']",
+//            "options" => '{ "email": "ایمیل", "mobile": "شماره تماس", "username": "نام کاربری" }',
+//            "description" => "کاربران با این فیلدها قابلیت لاگین در سایت را دارند",
+//            'meta' => '{"is_multiple":1}',
+//            "hidden" => "1"
+//        ]);
 
         Setting::query()->firstOrCreate(['key' => 'social_auth_info'], [
             "module" => "core",
