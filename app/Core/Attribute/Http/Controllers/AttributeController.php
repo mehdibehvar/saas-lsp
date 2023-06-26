@@ -80,19 +80,22 @@ class AttributeController extends Controller
     private function checkEffectiveInPriceInCategory(Request $request)
     {
         $categories = $request->get('categories');
-        foreach ($categories as $categoryId) {
-            $query = Attribute::where('is_effective_in_price', true);
-            if ($request->filled('attribute_id')) {
-                $query->where('id', '!=', $request->get('attribute_id'));
+        if ($request->filled('is_effective_in_price') && (bool) $request->get('is_effective_in_price')){
+            foreach ($categories as $categoryId) {
+                $query = Attribute::where('is_effective_in_price', true);
+                if ($request->filled('attribute_id')) {
+                    $query->where('id', '!=', $request->get('attribute_id'));
+                }
+                $result = $query->whereHas('categories', function ($q) use ($categoryId) {
+                    return $q->where('term_id', $categoryId);
+                })->count();
+                $category = Term::find($categoryId);
+                $categoryName = $category->name_fa;
+                if ($result > 0) {
+                    return [true, "امکان افزودن بیشتر از یک ویژگی موثر در قیمت برای دسته بندی $categoryName وجود ندارد "];
+                }
             }
-            $result = $query->whereHas('categories', function ($q) use ($categoryId) {
-                return $q->where('term_id', $categoryId);
-            })->count();
-            $category = Term::find($categoryId);
-            $categoryName = $category->name_fa;
-            if ($result > 0) {
-                return [true, "امکان افزودن بیشتر از یک ویژگی موثر در قیمت برای دسته بندی $categoryName وجود ندارد "];
-            }
+            return [false, ''];
         }
         return [false, ''];
     }
