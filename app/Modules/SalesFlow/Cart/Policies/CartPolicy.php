@@ -14,6 +14,16 @@ class CartPolicy
         return AccessResponse::allow();
     }
 
+    public function view(User $user): AccessResponse
+    {
+        return AccessResponse::allow();
+    }
+
+    public function add(User $user): AccessResponse
+    {
+        return AccessResponse::allow();
+    }
+
     public function delete(User $user, Cart $cart): AccessResponse
     {
         return AccessResponse::allow();

@@ -2,12 +2,17 @@
 
 namespace App\Modules\SalesFlow\Cart\Listeners;
 
+use App\Modules\SalesFlow\Cart\Entities\Cart;
+
 class UpdateCartPricing
 {
     public function handle($event)
     {
-        $event->cart->total_price = $event->cart->calculateTotalPrice();
-        $event->cart->final_price = $event->cart->calculateFinalPrice();
-        $event->cart->save();
+        /* @var Cart $cart*/
+        $cart = $event->cart;
+
+        $cart->total_price = $cart->calculateTotalPrice();
+        $cart->final_price = $cart->calculateFinalPrice();
+        $cart->save();
     }
 }
