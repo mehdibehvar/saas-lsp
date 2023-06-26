@@ -1,0 +1,13 @@
+{
+    "type": "sub_module",
+    "name": "Seo",
+    "alias": "seo",
+    "slug": "seo",
+    "name_en": "Seo",
+    "name_fa": "سئو",
+    "description": "ماژول مدیریت سئو که میتواند در هرجایی در برنامه ایحاد وظیفه کند",
+    "namespace": "App\\Modules\\Marketing\\Seo",
+    "icon_class": "si-rocket-r",
+    "route_name": "",
+    "is_active": 1
+}

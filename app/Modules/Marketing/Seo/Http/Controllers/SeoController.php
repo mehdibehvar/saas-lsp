@@ -27,4 +27,5 @@ class SeoController extends Controller
 
         return JsonResponse::successfullyCreated('سئو با موفقت بروز شد!');
     }
+
 }
