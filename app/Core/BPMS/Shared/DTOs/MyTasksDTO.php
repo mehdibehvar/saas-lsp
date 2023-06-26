@@ -5,11 +5,8 @@ namespace App\Core\BPMS\Shared\DTOs;
 use App\Core\BPMS\Shared\Entities\Task;
 use App\Core\BPMS\Shared\Entities\Workflow\Workflow;
 use App\Core\BPMS\Shared\Enums\EntranceChannelType;
-use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
 use App\Core\BPMS\Shared\Enums\TaskPriority;
-use App\Core\BPMS\Shared\Enums\WorkflowStatePositionStatusType;
-use App\Core\BPMS\Shared\Exception\Business\TaskApplicationException;
 use App\Core\BPMS\Shared\Http\Filters\TasksFilter;
 use App\Modules\LMS\Product\Facades\ProductService;
 use Illuminate\Database\Eloquent\Collection;
@@ -38,7 +35,7 @@ class MyTasksDTO
     public function tasksCount(): string
     {
 //        return Lang::toPersian(number_format($this->tasks->count()));
-    return '۰';
+        return '۰';
     }
 
     public function wonTasks(): string
@@ -93,16 +90,17 @@ class MyTasksDTO
     {
         $clonedQuery = $this->tasksFilter->cloneQuery();
 
-        $this->tasks = Task::paginate(20); // $tasksFilter->paginate(20);
+//        $this->tasks = Task::paginate(20); // $tasksFilter->paginate(20);
+        $this->tasks = $this->tasksFilter->paginate(20);
 
-/*        $saleWorkflow = Workflow::find(1);
-        if(!$saleWorkflow){
-            throw TaskApplicationException::createASaleWorkflow();
-        }
-        $this->wonTasksStatistics = $clonedQuery->selectRaw('count(*) total,sum(income) sumIncome')
-            ->where('workflow_id', $saleWorkflow->id)
-            ->where('workflow_state_id', $saleWorkflow->states()->where('position_status', WorkflowStatePositionStatusType::FINAL_SUCCESS)->first()->id)
-            ->first();*/
+        /*        $saleWorkflow = Workflow::find(1);
+                if(!$saleWorkflow){
+                    throw TaskApplicationException::createASaleWorkflow();
+                }
+                $this->wonTasksStatistics = $clonedQuery->selectRaw('count(*) total,sum(income) sumIncome')
+                    ->where('workflow_id', $saleWorkflow->id)
+                    ->where('workflow_state_id', $saleWorkflow->states()->where('position_status', WorkflowStatePositionStatusType::FINAL_SUCCESS)->first()->id)
+                    ->first();*/
 
         $this->crmUsers = User::getCrmUsers();
 

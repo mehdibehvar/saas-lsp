@@ -95,17 +95,19 @@ class Task extends Model
         $newTask->source = $source;
         $newTask->owner_id = $ownerId;
         $newTask->creator_id = $creatorId;
-        $newTask->product_id = $productId;
+        $newTask->entity_type = Product::class;
+        $newTask->entity_id = $productId;
         $newTask->user_id = $user->id;
         $newTask->email = $user->email;
         $newTask->mobile = $user->mobile;
         $newTask->full_name = $user->real_name;
         if (!is_null($workflowState)) {
             $newTask->workflow_state_id = $workflowState->id;
+            $nextStateTimeout = Carbon::now()->addSeconds($workflowState->timeout)?->format('Y-m-d H:i:s');
             $newTask->addSwitchStateLog([
                 'source_id' => '',
                 'to_id' => $workflowState->id,
-                'next_state_timeout' => Carbon::now()->addSeconds($workflowState->timeout)->format('Y-m-d H:i:s'),
+                'next_state_timeout' => $nextStateTimeout,
             ]);
         }
         if (!is_null($deadline)) {
@@ -371,7 +373,7 @@ class Task extends Model
         $states['states'][] = [
             'source_id' => $data['source_id'],
             'to_id' => $data['to_id'],
-            'current_deadline' => $this->deadline->format('Y-m-d H:i:s'),
+            'current_deadline' => $this->deadline?->format('Y-m-d H:i:s'),
             'current_state_timeout' => $this->workflowState->deadline,
             'next_state_timeout' => $data['next_state_timeout'],
             'seconds_to_deadline' => $secondsToDeadline,

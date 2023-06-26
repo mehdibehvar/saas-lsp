@@ -7,9 +7,11 @@ use App\Core\BPMS\Shared\Entities\Workflow\Workflow;
 use App\Core\BPMS\Shared\Entities\Workflow\WorkflowState;
 use App\Core\BPMS\Shared\Enums\ChartEntities;
 use App\Core\BPMS\Shared\Enums\ReportType;
+use App\Core\BPMS\Shared\Enums\WorkflowType;
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Core\BPMS\Shared\Enums\WorkflowStateActionType;
@@ -36,9 +38,10 @@ class WorkflowController extends Controller
 
     public function addForm(Request $request)
     {
-        $roles = AccessService::roles();
+        $roles = Position::all();
+        $workflowType = WorkflowType::persianList();
 
-        return WebResponse::view('modules.bpms.workflow.form-add', compact('roles'));
+        return WebResponse::view('modules.bpms.workflow.form-add', compact('roles', 'workflowType'));
     }
 
     public function createOrUpdate(Request $request)
@@ -48,6 +51,7 @@ class WorkflowController extends Controller
         $timeout = is_null($createWorkflowValidator->get('timeout')) ?: $createWorkflowValidator->get('timeout') * 3600;
 
         $data = [
+            'type'=> $createWorkflowValidator->get('workflow'),
             'name_fa' => $createWorkflowValidator->get('name_fa'),
             'name_en' => $createWorkflowValidator->get('name_en'),
             'allowed_roles' => json_encode($createWorkflowValidator->get('allowed_roles')),
@@ -78,7 +82,7 @@ class WorkflowController extends Controller
 
     public function editForm(Request $request, Workflow $workflow)
     {
-        $roles = AccessService::roles();
+        $roles = Position::all();
 
         $workflowStatePositionStatuses = WorkflowStatePositionStatusType::cases();
         $workflowStateEventsType = WorkflowStateEventType::cases();
@@ -87,7 +91,7 @@ class WorkflowController extends Controller
         $reportTypes = ReportType::cases();
         $chartEntities = ChartEntities::cases();
 
-        $notificationTemplates = NotificationTemplate::all();
+//        $notificationTemplates = NotificationTemplate::all();
 
         return WebResponse::view('modules.bpms.workflow.form-edit', compact(
                 'workflow',
@@ -96,7 +100,7 @@ class WorkflowController extends Controller
                 'workflowStateEventsType',
                 'workflowStateActionsType',
                 'workflowStateEventSendTo',
-                'notificationTemplates',
+//                'notificationTemplates',
                 'reportTypes',
                 'chartEntities'
             )

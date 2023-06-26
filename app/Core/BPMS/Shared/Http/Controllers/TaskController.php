@@ -30,9 +30,9 @@ class TaskController extends Controller
     public function myTasks(Request $request)
     {
         try {
-            $workflow = null;
+            $workflows = null;
             if ($request->has('type')) {
-                $workflow = Workflow::where('type', $request->get('type'))->first();
+                $workflows = Workflow::where('type', $request->get('type'))->get();
             }
 
             $currentUser = UserService::user();
@@ -45,7 +45,7 @@ class TaskController extends Controller
                 ->product($request->get('product_id'))
                 ->failureReason($request->get('failure_reason'))
                 ->source($request->get('source'))
-                ->workflow($workflow?->id)
+                ->workflowIn($workflows?->pluck('id')->toArray())
                 ->owner($request->get('owner'), $currentUser->isAManager());
 
             $myTasksDTO = new MyTasksDTO($tasksFilter);
@@ -53,7 +53,7 @@ class TaskController extends Controller
             return WebResponse::redirect('bpms.workflow.add-form', ['type' => $request->get('type')]);
         }
 
-        return WebResponse::view('modules.bpms.tasks.list', compact('myTasksDTO'));
+        return WebResponse::view('modules.bpms.tasks.list', compact('myTasksDTO', 'workflows'));
     }
 
     public function create(Request $request)
@@ -65,9 +65,11 @@ class TaskController extends Controller
                 return JsonResponse::unprocessableEntity('نوع باید مشخص شود');
             }
 
-            $saleWorkflow = Workflow::where('type', $request->get('type'));
-            $startSalePositionStatus = $saleWorkflow->states()->where('position_status', WorkflowStatePositionStatusType::START->value)->first();
-
+            $workflow = Workflow::find($request->get('workflow'));
+            $workflowPositionStatus = $workflow?->states()->where('position_status', WorkflowStatePositionStatusType::START->value)->first();
+            if(is_null($workflowPositionStatus)){
+                return JsonResponse::unprocessableEntity('فرایند مراحلی ندارد');
+            }
             $creator = UserService::user();
             $owner = UserService::find($createTaskValidator->get('owner_id'));
             $user = UserService::findByMobileAndEmail($createTaskValidator->get('mobile'), $createTaskValidator->get('email'));
@@ -75,13 +77,13 @@ class TaskController extends Controller
                 throw UserApplicationException::userDoesNotExist();
             }
 
-            $oldTask = Task::alreadyExists($createTaskValidator->get('product_id'), $user, $saleWorkflow);
+            $oldTask = Task::alreadyExists($createTaskValidator->get('product_id'), $user, $workflow);
             if ($oldTask) {
                 throw TaskApplicationException::theSameTaskAlreadyExists($oldTask);
             }
 
             $deadline = is_null($createTaskValidator->get('deadline')) ? null : Carbon::parse($createTaskValidator->get('deadline'));
-            Task::new($user, Source::Manual, $createTaskValidator->get('product_id'), $owner->id, $creator->id, $saleWorkflow, $startSalePositionStatus, $deadline);
+            Task::new($user, Source::Manual, $createTaskValidator->get('product_id'), $owner->id, $creator->id, $workflow, $workflowPositionStatus, $deadline)->save();
 
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());

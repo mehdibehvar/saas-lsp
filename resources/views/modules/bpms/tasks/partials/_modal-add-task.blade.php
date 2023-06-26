@@ -1,5 +1,7 @@
-<form class="modal lg" id="modal-add-task" method="post" action="{{ route('bpms.task.create') }}"  data-after-success="refresh" data-jsc="ajax-form">
+<form class="modal lg" id="modal-add-task" method="post" action="{{ route('bpms.task.create') }}"
+      data-after-success="refresh" data-jsc="ajax-form">
     @csrf
+    <input type="hidden" name="type" value="{{ request()->get('type') }}">
     <div class="card">
         <div class="header">
             <i class="icon si-plus-square"></i>
@@ -40,6 +42,16 @@
                 </div>
                 <div class="col-md-6">
                     <div class="input-group">
+                        <label>فرایند</label>
+                        <select name="workflow">
+                            @foreach($workflows as $workflow)
+                                <option value="{{ $workflow->id }}">{{ $workflow->name_fa }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-group">
                         <label>دوره</label>
                         <select name="product_id">
                             {{--                                                        @foreach($myTasksDTO->courses() ?? [] as $course)--}}
@@ -49,7 +61,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="col-sm-6">
+                <div class="col-sm-12">
                     <div class="input-group">
                         <label class="min-w-fit">مسئول پیگیری:</label>
                         <select name="owner_id">

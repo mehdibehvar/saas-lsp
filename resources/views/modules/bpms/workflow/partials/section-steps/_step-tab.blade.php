@@ -1,6 +1,6 @@
-<form class="col-lg-9" method="post" action="{{ route('bpms.workflow.state.save', $workflow->id) }}">
+<form class="col-lg-9 ajax-form" method="post" data-jsc="ajax-form" data-after-success="refresh" action="{{ route('bpms.workflow.state.save', $workflow->id) }}">
     @csrf
-    @if($errors->any()) @dd($errors->all()) @endif
+{{--    @if($errors->any()) @dd($errors->all()) @endif--}}
     <div class="row align-items-center padding bg-secondary-3">
         <div class="col-md-4">
             <div class="input">
@@ -18,7 +18,9 @@
             <div class="input-group">
                 <label class="w-max-content">آیکون</label>
                 <select name="icon" id=""
-                        class="select-js-process-steps-icon"></select>
+                        class="select-js-process-steps-icon">
+                    <option value="test">test</option>
+                </select>
             </div>
         </div>
         <div class="col-12">
@@ -115,9 +117,9 @@
                     <div class="input-group">
                         <label>تمپلیت</label>
                         <select name="template" id="" class="select-js-process-steps-template">
-                            @foreach($notificationMessages as $template)
-                                <option value="{{ $template->id }}">{{ $template->event_fa }}</option>
-                            @endforeach
+{{--                            @foreach($notificationMessages as $template)--}}
+{{--                                <option value="{{ $template->id }}">{{ $template->event_fa }}</option>--}}
+{{--                            @endforeach--}}
                         </select>
                     </div>
                 </div>

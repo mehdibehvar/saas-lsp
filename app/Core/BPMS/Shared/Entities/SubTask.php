@@ -30,7 +30,7 @@ class SubTask extends Model
     use EntityHasMetadataTrait;
 
     protected $dates = ['next_action_date'];
-    protected $table = 'bpm_subtasks';
+    protected $table = 'bpms_subtasks';
     protected $casts = [
         'type' => EntranceChannelType::class,
         'deadline' => Carbon::class,

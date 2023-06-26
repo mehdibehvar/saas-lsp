@@ -32,13 +32,24 @@
                                     <input class="ltr" type="text" name="name_en">
                                 </div>
                             </div>
-                            <div class="col-lg-4">
+                            <div class="col-lg-6">
                                 <div class="input-group">
                                     <label>حداکثر زمان انجام (ساعت)</label>
                                     <input type="text" class="ltr" placeholder="به ساعت،‌ برای مثال: 2" name="timeout">
                                 </div>
                             </div>
-                            <div class="col-lg-4">
+                            <div class="col-lg-6">
+                                <div class="input-group">
+                                    <label>نوع فرایند</label>
+                                    <select name="workflow" id="" class="select2">
+                                        <option></option>
+                                        @foreach($workflowType as $enName => $faName)
+                                            <option value="{{ $enName }}">{{ $faName }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
                                 <div class="input-group">
                                     <label>ایجاد کنندگان مجاز</label>
                                     <select name="allowed_initiators[]" id="" class="select2">
@@ -49,7 +60,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-lg-4">
+                            <div class="col-lg-6">
                                 <div class="input-group">
                                     <label>مدیران این فرایند</label>
                                     <select name="allowed_roles[]" id="" class="select2">

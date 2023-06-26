@@ -26,9 +26,9 @@ class WorkflowStateController extends Controller
             'name_en' => $createWorkflowStateValidator->get('name_en'),
             'name_fa' => $createWorkflowStateValidator->get('name_fa'),
             'color' => $createWorkflowStateValidator->get('color'),
-            'icon' => implode(',', $createWorkflowStateValidator->get('icon')),
+            'icon' => $createWorkflowStateValidator->get('icon'),
             'allowed_owners' => json_encode($createWorkflowStateValidator->get('allowed_roles')),
-            'position_status' => $createWorkflowStateValidator->get('position_status')[0],
+            'position_status' => $createWorkflowStateValidator->get('position_status'),
             'css_classes' => $createWorkflowStateValidator->get('css_classes'),
             'is_active' => $createWorkflowStateValidator->get('is_active') == 'on',
             'timeout' => $timeout,
@@ -47,7 +47,7 @@ class WorkflowStateController extends Controller
 
         try {
             $workflowState->addAction($createActionValidator->all())->save();
-        }catch (\Exception $exception){
+        } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 

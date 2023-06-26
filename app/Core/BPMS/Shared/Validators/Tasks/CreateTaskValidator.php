@@ -20,6 +20,7 @@ class CreateTaskValidator extends EntityValidator
             'next_action_date' => 'required_without:need_tracking',
             'failure_reason' => 'nullable',
             'deadline' => 'nullable|date',
+            'workflow' => 'required|exists:bpms_workflows,id',
         ];
     }
 }

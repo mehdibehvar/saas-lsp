@@ -8,6 +8,7 @@ use App\Core\BPMS\Shared\Enums\FailureReason;
 use App\Core\BPMS\Shared\Enums\WorkflowStatePositionStatusType;
 use App\Core\General\Contracts\EntityFilter;
 use App\Core\User\Entities\User;
+use App\Modules\Shop\Entities\Product;
 
 class TasksFilter extends EntityFilter
 {
@@ -27,7 +28,7 @@ class TasksFilter extends EntityFilter
 
     public function orderBy($column, $direction = 'asc', bool $all = true): self
     {
-        if(is_null($column)){
+        if (is_null($column)) {
             $column = $all ? 'created_at' : 'next_action_date';
         }
         if ($column == 'next_action_date') {
@@ -87,11 +88,22 @@ class TasksFilter extends EntityFilter
 
     public function workflow(?int $workflow = null): self
     {
-        if(is_null($workflow)){
+        if (is_null($workflow)) {
             return $this;
         }
 
         $this->query->where('workflow_id', $workflow);
+
+        return $this;
+    }
+
+    public function workflowIn(?array $ids = null): self
+    {
+        if (is_null($ids)) {
+            return $this;
+        }
+
+        $this->query->whereIn('workflow_id', $ids);
 
         return $this;
     }
@@ -123,7 +135,7 @@ class TasksFilter extends EntityFilter
         if (is_null($productId)) {
             return $this;
         }
-        $this->query->where('product_id', $productId);
+        $this->query->where('entity_type', Product::class)->where('entity_id', $productId);
 
         return $this;
     }
