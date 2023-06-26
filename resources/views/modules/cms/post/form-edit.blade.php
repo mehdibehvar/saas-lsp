@@ -49,12 +49,12 @@
                                     <label class="ltr">slug</label>
                                 </div>
                             </div>
-                            {{--                            <div class="col-12 mt-4">--}}
-                            {{--                                <textarea name="content" class="editor" cols="30" rows="10"--}}
-                            {{--                                          style="min-height: 650px">--}}
-                            {{--                                    {{ $post->content }}--}}
-                            {{--                                </textarea>--}}
-                            {{--                            </div>--}}
+                            <div class="col-12 mt-4">
+                                <textarea name="content" class="editor" cols="30" rows="10"
+                                          style="min-height: 650px">
+                                    {{ $post->content }}
+                                </textarea>
+                            </div>
                         </div>
                     </div>
                 </section>
