@@ -93,6 +93,7 @@ class CoreServiceProvider extends ServiceProvider
             'Quiz/Database/Migrations',
             'GalleryImage/Database/Migrations',
             'Bookmark/Database/Migrations',
+            'BPMS/Shared/Database/Migrations'
         ];
         foreach ($migrations as $migration) {
             $this->loadMigrationsFrom(core_path($migration));

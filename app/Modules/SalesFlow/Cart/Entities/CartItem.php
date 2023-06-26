@@ -8,6 +8,7 @@ use App\Modules\SalesFlow\Cart\Utilities\CartUtil;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
  * @property-read int $id
@@ -38,7 +39,7 @@ class CartItem extends Model
         return CartItemFactory::new();
     }
 
-    public static function newItem(Cart $cart, Model $entity, ?Coupon $coupon, $quantity): self
+    public static function newItem(Cart $cart, Model $entity, ?Coupon $coupon = null, $quantity = 1): self
     {
         $item = new CartItem();
         $item->cart_id = $cart->id;
@@ -55,9 +56,9 @@ class CartItem extends Model
         return $item;
     }
 
-    public function entity()
+    public function entity(): MorphTo
     {
-        return $this->morphTo(self::class, 'entity_type', 'entity_id');
+        return $this->morphTo('entity');
     }
 
     public function cart(): BelongsTo

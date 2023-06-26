@@ -32,7 +32,7 @@
                     </div>
                     <div class="text">
                         <span class="title">{{ $topic->creator->display_name }}</span>
-                        <span class="subtitle">{{ $topic->updated_at ? $topic->updated_at->diffForHumans() : '' }}</span>
+                        <span class="subtitle">{{ $topic->updated_at?->diffForHumans() }}</span>
                     </div>
                 </div>
             </div>

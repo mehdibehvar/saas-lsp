@@ -59,21 +59,23 @@ class PostController extends Controller
     {
         $posts = (new PostFilter())
             ->with($request->get('with') ?? [])
-            ->queryParams($request->except(['with', 'per_page', 'page', 'order-by', 'dir', 'count']) ?? []);
+            ->queryParams($request->except(['with', 'per_page', 'page', 'order-by', 'dir', 'count', 'custom_params']) ?? []);
 
         if ($request->has('order-by')) {
             $posts = $posts->orderBy($request->get('order-by'), ($request->get('dir') ?? 'desc'));
         }
+        $customParams = $request->get('custom_params');
+        $columns = $customParams['columns'] ?? ['*'];
 
         if ($request->has('count') and is_numeric($request->get('count'))) {
             $posts = $posts->take($request->get('count'))->get();
         } else {
-            $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
+            $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $columns, 'page', $request->get('page'));
         }
 
-        PostResource::collection($posts);
+        $posts = PostResource::collection($posts);
 
-        return JsonResponse::success('', ($posts?->toArray() ?? []));
+        return JsonResponse::success('', ($posts?->toArray($request) ?? []));
     }
 
     public function signal(Request $request, Post $post)

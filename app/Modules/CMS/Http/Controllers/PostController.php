@@ -177,9 +177,9 @@ class PostController extends Controller
             )
         );
 
-        if ($request->has('categories') and $request->has('tags')) {
-            $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('main_category'));
-            $this->prepareTerms(TermType::Tag, $request->get('tags'));
+        if ($request->has('categories') || $request->has('tags')) {
+            $this->prepareTerms(TermType::Category, $request->get('categories') ?? [], $request->get('main_category'));
+            $this->prepareTerms(TermType::Tag, $request->get('tags') ?? []);
             $post->terms()->sync($this->terms);
         }
 

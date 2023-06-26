@@ -4,6 +4,8 @@ namespace App\Modules\SalesFlow\Cart\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\SalesFlow\Cart\Database\Factories\CouponFactory;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Illuminate\Database\Eloquent\Model;
@@ -28,6 +30,7 @@ use Illuminate\Support\Str;
  * @property array $must_have_entities
  *
  * @property boolean $is_grouped
+ * @property boolean $apply_separately_to_all
  *
  * @property \Illuminate\Support\Carbon $expires_at
  * @property \Illuminate\Support\Carbon $created_at
@@ -42,6 +45,10 @@ class Coupon extends Model
 {
     use HasFactory, HasAttachment, SoftDeletes;
 
+    public static array $tableEntityMap = [
+        'lms_products' => Product::class,
+    ];
+
     protected $table = 'salesflow_coupons';
 
     protected $guarded = ['id'];
@@ -49,6 +56,7 @@ class Coupon extends Model
     protected $casts = [
         'type' => CouponType::class,
         'is_grouped' => 'boolean',
+        'apply_separately_to_all' => 'boolean',
         'applicable_entities' => 'array',
         'must_have_entities' => 'array',
         'applicable_users' => 'array',
@@ -68,7 +76,98 @@ class Coupon extends Model
 
     public function isActive()
     {
-        return $this->expires_at > now() && $this->available_count > 0;
+        return (! $this->expires_at || $this->expires_at > now()) && $this->available_count > 0;
+    }
+
+    public function isApplicableUser(User $user): bool
+    {
+        return ! $this->applicable_users || in_array($user->id, $this->applicable_users);
+    }
+
+    public function isApplicableCartEntities(Cart $cart): bool
+    {
+        if ($this->isEmptyApplicableEntities()) {
+            return true;
+        }
+
+        $map = self::$tableEntityMap;
+        foreach ($this->applicable_entities as $table => $ids) {
+            if (!$ids) {
+                continue;
+            }
+
+            if (! in_array($table, array_keys($map))) {
+                continue;
+            }
+
+            if (! $cart->items()
+                ->where('entity_type', '=', $map[$table])
+                ->whereIn('entity_id', $ids)
+                ->exists()) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public function isEmptyApplicableEntities()
+    {
+        if (! $this->applicable_entities) {
+            return true;
+        }
+
+        foreach ($this->applicable_entities as $ids) {
+            if (is_array($ids) && ! empty($ids)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public function haveUserEntities(User $user): bool
+    {
+        if ($this->isEmptyMostHaveEntities()) {
+            return true;
+        }
+
+        $map = self::$tableEntityMap;
+        foreach ($this->must_have_entities as $table => $ids) {
+            if (!$ids) {
+                continue;
+            }
+
+            if (! in_array($table, array_keys($map))) {
+                continue;
+            }
+
+            // TODO: check ignore refunded enrollment
+            if (! Enrollment::query()
+                ->where('user_id', '=', $user->id)
+                ->whereIn('entity_id', $ids)
+                ->where('entity_type', $map[$table])
+                ->exists()) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public function isEmptyMostHaveEntities()
+    {
+        if (! $this->must_have_entities) {
+            return true;
+        }
+
+        foreach ($this->must_have_entities as $ids) {
+            if (is_array($ids) && ! empty($ids)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public function user(): BelongsTo

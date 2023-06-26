@@ -35,7 +35,7 @@ class RouteServiceProvider extends ServiceProvider
     {
         Route::prefix('api')
             ->middleware('api')
-            ->group(module_path('Marketing', '/Routes/api.php'));
+            ->group(module_path('Marketing', '/Routes/web.php'));
 
         Route::prefix('api/v1')
             ->middleware('api')

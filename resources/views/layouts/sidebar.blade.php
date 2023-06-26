@@ -4,23 +4,24 @@
         <a href="" class="navbar-brand"></a>
     </div>
     @foreach(routes() as $menuTitle => $subMenus)
+        @php($item = modules($menuTitle))
         <div
             class="accordion @if(
                                 !request()->has('module') && !request()->has('menu') && request()->segment(1) == ($menuTitle ?? '') ||
                                 request()->get('module') == ($menuTitle ?? '') ||
                                 request()->get('menu') == ($menuTitle ?? '') ||
-                                modules($menuTitle)->is_expanded) expanded @endif">
+                                ($item && $item->is_expanded)) expanded @endif">
             <!-- expanded -->
             {{--            @if(isset($subMenus[0]['module']))--}}
             @if(
-                has_access('menu', $menuTitle) and
-                !is_null(modules($menuTitle)) and
-                modules($menuTitle)->is_active
+                has_access('menu', $menuTitle) &&
+                !is_null($item) &&
+                $item->is_active
                 )
 
                 <div class="label">
                     <i class="icon {{ FAKER('icon').'-r' }}"></i>
-                    <span class="text"><?= modules($menuTitle)->name_fa ?></span>
+                    <span class="text"><?= $item->name_fa ?></span>
                 </div>
 
                 @foreach($subMenus as $menu)

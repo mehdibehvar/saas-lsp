@@ -5,6 +5,7 @@ namespace App\Modules\SalesFlow\Cart\Entities;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
+use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -47,6 +48,24 @@ class Cart extends Model
         return CartFactory::new();
     }
 
+    public static function init(User $user, $ip): self
+    {
+        $cart = self::query()
+            ->where('user_id', '=', $user->id)
+            ->whereIn('status', [CartStatus::DRAFT->value, CartStatus::PENDING->value])
+            ->first();
+
+        if (! $cart) {
+            $cart = new self;
+            $cart->user_id = $user->id;
+            $cart->ip = $ip;
+            $cart->status = CartStatus::DRAFT;
+            $cart->save();
+        }
+
+        return $cart;
+    }
+
     public function findItem(Model $entity): ?CartItem
     {
         return $this->items()
@@ -84,8 +103,18 @@ class Cart extends Model
 
     public function calculateFinalPrice(): float|int
     {
-        return $this->items->sum(function ($item) {
+        $finalItemsPrice = $this->items->sum(function ($item) {
             return $item->quantity * $item->final_price;
         });
+
+        if (! $this->coupon) {
+            return $finalItemsPrice;
+        }
+
+        if ($this->coupon->type == CouponType::PERCENT) {
+            return floor($finalItemsPrice - (($finalItemsPrice * $this->coupon->value) / 100));
+        }
+
+        return $finalItemsPrice - $this->coupon->value;
     }
 }
