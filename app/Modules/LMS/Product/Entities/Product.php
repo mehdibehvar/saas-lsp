@@ -390,7 +390,7 @@ class Product extends Model
 
     public function getPersonasDetailAttribute()
     {
-        $personaIds = $this->attributes['persona_ids'] ?? [];
+        $personaIds = json_decode($this->attributes['persona_ids'] ?? '', true) ?? [];
 
         return Persona::findMany($personaIds)->toArray();
     }
