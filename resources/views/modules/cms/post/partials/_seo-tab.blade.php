@@ -1,4 +1,4 @@
-<form action="{{route('core.seo.create')}}" method="post"
+<form action="{{route('marketing.seo.create')}}" method="post"
       data-jsc="ajax-form">
     @csrf
     <input type="hidden" name="et" value="post">
