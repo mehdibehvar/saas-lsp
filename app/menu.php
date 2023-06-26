@@ -14,6 +14,7 @@ return [
         ["icon" => "si-map-view-r", "title" => "آدرس ها", "url" => route('core.location.address.list'), 'sub_module' => 'location', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-credit-card-r", "title" => "حساب های بانکی", "url" => route('core.bank.account.list'), 'sub_module' => 'bank', 'min_access' => RoleLevel::Manager],
         ["icon" => "si-megaphone-r", "title" => "اطلاع رسانی", "url" => route('core.notificationMessage.list'), 'sub_module' => 'notification', 'min_access' => RoleLevel::Supervisor],
+        ["icon" => "si-chart-line-r", "title" => "مدیریت فرایند", "url" => route('bpms.workflow.list'), 'min_access' => RoleLevel::Manager],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('core.reports'), 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'core', 'menu' => 'core']), 'min_access' => RoleLevel::Manager],
     ],
@@ -103,11 +104,18 @@ return [
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('hr-reports')],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'hr', 'menu' => 'hr'])],
     ],
-    "bpm" => [
-        ["icon" => "si-stack-r", "title" => "کارهای من", "url" => route('bpm.task.list')],
-        ["icon" => "si-route-r", "title" => "فرایندها", "url" => route('bpm.workflow.list')],
-        ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('bpm.reports')],
-        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'bpm', 'menu' => 'bpm'])],
+    "crm" => [
+        ["icon" => "si-users-r", "title" => "پیگیری CRM ها", "url" => route('bpms.task.list', ['type' => 'crm'])],
+        ["icon" => "si-users-r", "title" => "پیگیری فروش", "url" => route('bpms.task.list', ['type' => 'sale'])],
+        ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('gamification-reports')],
+        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'crm'])],
+    ],
+    "taskmanager" => [
+        ["icon" => "si-users-r", "title" => "کارهای من", "url" => route('bpms.task.list', ['type' => 'task'])],
+        ["icon" => "si-users-r", "title" => "پروژه های من", "url" => route('bpms.task.list', ['type' => 'project'])],
+        ["icon" => "si-users-r", "title" => "درخواست های من", "url" => route('bpms.task.list', ['type' => 'request'])],
+        ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('gamification-reports')],
+        ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'taskmanager'])],
     ],
     "gamification" => [
         ["icon" => "si-star-r", "title" => "واحد‌های امتیازی", "url" => route('gamification.unit.list'), 'sub_module' => 'unit'],

@@ -1,0 +1,1 @@
+{"name":"TaskManager","alias":"taskmanager","description":"ماژول مدیریت تسک","keywords":[],"priority":0,"providers":["App\\Modules\\TaskManager\\Providers\\TaskManagerServiceProvider"],"files":[],"type":"module","slug":"taskmanager","name_en":"TaskManager","name_fa":"مدیریت تسک","namespace":"App\\Modules\\TaskManager","icon_class":"","route_name":"","is_active":1}
