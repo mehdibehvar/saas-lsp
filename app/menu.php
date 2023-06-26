@@ -63,6 +63,7 @@ return [
         ["icon" => "si-crosshair-r", "title" => "کمپین ها", "url" => route('marketing-campaign-list')],
         ["icon" => "si-image-3-r", "title" => "مدیریت بنرها", "url" => route('marketing.banner.list')],
         ["icon" => "si-user-circle-r", "title" => "باشگاه مشتریان", "url" => route('marketing-customer-club-list')],
+        ["icon" => "si-google", "title" => "مدیریت سئو", "url" => route('marketing.seo.dashboard')],
         ["icon" => "si-chart-line-r", "title" => "گزارشات", "url" => route('marketing-reports')],
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'cms', 'menu' => 'marketing'])],
     ],
