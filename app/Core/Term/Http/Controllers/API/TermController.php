@@ -24,7 +24,7 @@ class TermController extends Controller
             $terms = $terms->orderBy('id', $request->get('order_by'));
         }
 
-        $terms = $terms->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDto->getColumns());
+        $terms = $terms->get($apiDto->getColumns());
 
         return JsonResponse::success('', $terms->toArray());
     }
