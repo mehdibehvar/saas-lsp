@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Core\Comment\Database\Factories\CommentFactory;
 use App\Core\General\Contracts\Entities\EntityMetadata;
 use App\Core\General\Contracts\Entities\EntityHasMetadataTrait;
+use Creativeorange\Gravatar\Facades\Gravatar;
 
 class Comment extends Model
 {
