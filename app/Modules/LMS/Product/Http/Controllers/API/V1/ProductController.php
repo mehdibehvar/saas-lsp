@@ -152,12 +152,15 @@ class ProductController extends Controller
             }
             $chapterItemsAttachmentsDuration = 0;
 
-            foreach ($chapter['items'] as $item) {
+            foreach ($chapter['items'] as $itemKey => $item) {
+
                 $attachmentIds = \App\Core\Attachment\Entities\HasAttachment::where('entity_type', ProductItem::class)
                     ->where('entity_id', $item['id'])
                     ->pluck('attachment_id')->toArray();
 
-                $chapterItemsAttachmentsDuration += Attachment::findMany($attachmentIds)->sum('duration');
+                $currentItemAttachmentDuration = Attachment::findMany($attachmentIds)->sum('duration');
+                $chapterItemsAttachmentsDuration += $currentItemAttachmentDuration;
+                $chapter['items'][$itemKey]['attachment_duration_sum'] = $currentItemAttachmentDuration;
             }
 
             $chapters['items'][$key]['items_count'] = $productItemsCount;
