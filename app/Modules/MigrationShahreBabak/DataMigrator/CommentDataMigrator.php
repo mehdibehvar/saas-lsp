@@ -11,7 +11,7 @@ use Illuminate\Console\Command;
 
 class CommentDataMigrator extends Command
 {
-    protected $signature = 'migrate:comments';
+    protected $signature = 'shahrebabak:migrate:comments';
 
     protected $description = 'Migrate all comment\'s data from old schema to the new one ';
 
