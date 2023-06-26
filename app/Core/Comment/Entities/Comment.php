@@ -39,7 +39,7 @@ class Comment extends Model
 
     public function commentable()
     {
-        return $this->morphTo(Comment::class, 'entity_type', 'entity_id');
+        return $this->morphTo('entity');
     }
 
     public function user()

@@ -8,8 +8,6 @@ use Illuminate\Support\Facades\Route;
 class SalesFlowRouteServiceProvider extends ServiceProvider
 {
 
-    private string $cartNamespace = 'modules\SalesFlow\Cart\Http\Controllers';
-
     public function boot()
     {
         parent::boot();
@@ -34,7 +32,6 @@ class SalesFlowRouteServiceProvider extends ServiceProvider
     {
         Route::prefix('api')
             ->middleware('api')
-            ->namespace($this->cartNamespace)
             ->group(module_path('SalesFlow', 'Cart/Routes/api/v1.php'));
     }
 }
