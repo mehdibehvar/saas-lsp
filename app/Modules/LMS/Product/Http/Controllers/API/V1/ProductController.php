@@ -449,7 +449,9 @@ class ProductController extends Controller
             $products = $products->orderBy($request->get('order-by'), $request->get('dir') ?? 'asc');
         }
 
-        $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
+        $products = $products->cloneQuery()
+            ->where('is_on_sale', 1)
+            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
 
         $products = $products->each(function ($product) {
             $product->total_duration = $product->total_attachments_durations;
