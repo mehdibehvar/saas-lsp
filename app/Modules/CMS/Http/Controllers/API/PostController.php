@@ -73,9 +73,9 @@ class PostController extends Controller
             $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $columns, 'page', $request->get('page'));
         }
 
-        PostResource::collection($posts);
+        $posts = PostResource::collection($posts);
 
-        return JsonResponse::success('', ($posts?->toArray() ?? []));
+        return JsonResponse::success('', ($posts?->toArray($request) ?? []));
     }
 
     public function signal(Request $request, Post $post)
