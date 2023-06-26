@@ -160,7 +160,7 @@ class ProductController extends Controller
 
                 $currentItemAttachmentDuration = Attachment::findMany($attachmentIds)->sum('duration');
                 $chapterItemsAttachmentsDuration += $currentItemAttachmentDuration;
-                $chapter['items'][$itemKey]['attachment_duration_sum'] = $currentItemAttachmentDuration;
+                $chapters['items'][$key]['items'][$itemKey]['attachment_duration_sum'] = $currentItemAttachmentDuration;
             }
 
             $chapters['items'][$key]['items_count'] = $productItemsCount;
