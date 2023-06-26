@@ -23,6 +23,11 @@ class Product extends Model
         return $this->morphMany(GalleryImage::class, 'entity');
     }
 
+    public function images()
+    {
+        return $this->morphMany(GalleryImage::class, 'entity');
+    }
+
     public function category()
     {
         return $this->belongsTo(Term::class, 'category_id');
