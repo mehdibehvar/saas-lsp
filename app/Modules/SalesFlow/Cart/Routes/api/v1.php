@@ -1,6 +1,8 @@
 <?php
 
 use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Http\Controllers\API\CouponController;
 use Illuminate\Support\Facades\Route;
 use App\Modules\SalesFlow\Cart\Http\Controllers\API\CartController;
 
@@ -19,9 +21,11 @@ Route::prefix('v1/cart')
         //Route::get('{id}', [CartController::class, 'find']);
     });
 
-/*Route::prefix('v1/coupon')
+Route::prefix('v1/coupon')
     ->middleware('auth:sanctum')
     ->group(function () {
-        Route::get('', [CouponController::class, 'list']);
-        Route::get('{id}', [CouponController::class, 'find']);
-    });*/
+        Route::post('apply/{cart}', [CouponController::class, 'apply']);
+
+        Route::delete('unapply/{cart}/{coupon}', [CouponController::class, 'unapply'])
+            ->can('unapply', Coupon::class.',coupon,cart');
+    });

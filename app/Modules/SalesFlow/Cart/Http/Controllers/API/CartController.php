@@ -43,7 +43,7 @@ class CartController extends Controller
         $ip = $request->get('ip');
         $user = UserService::user();
 
-        $cart = $this->initCart($user, $ip);
+        $cart = Cart::init($user, $ip);
         $entity = $et::query()->find($ei);
         $cartItem = CartItem::newItem($cart, $entity);
 
@@ -58,23 +58,5 @@ class CartController extends Controller
         event(new CartItemDeleted($cartItem, $cartItem->cart, UserService::user()));
 
         return JsonResponse::success('آیتم مورد نظر حذف شد.');
-    }
-
-    private function initCart($user, mixed $ip)
-    {
-        $cart = Cart::query()
-            ->where('user_id', '=', $user->id)
-            ->whereIn('status', [CartStatus::DRAFT->value, CartStatus::PENDING->value])
-            ->first();
-
-        if (! $cart) {
-            $cart = new Cart;
-            $cart->user_id = $user->id;
-            $cart->ip = $ip;
-            $cart->status = CartStatus::DRAFT;
-            $cart->save();
-        }
-
-        return $cart;
     }
 }
