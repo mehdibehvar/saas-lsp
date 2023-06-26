@@ -138,10 +138,7 @@ class PostController extends Controller
         $categories = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Category->value)->where('module', TermModule::CMS->value)->latest()->get();
         $tags = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Tag->value)->where('module', TermModule::General->value)->latest()->get();
 
-//        $authors = User::select(['id', 'display_name'])->latest()->get();
-
-        $authors = [];
-        return WebResponse::view('modules.cms.post.form-edit', compact('post', 'categories', 'tags', 'authors'));
+        return WebResponse::view('modules.cms.post.form-edit', compact('post', 'categories', 'tags'));
     }
 
     public function update(Request $request, Post $post)
