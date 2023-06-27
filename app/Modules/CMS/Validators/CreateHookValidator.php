@@ -20,19 +20,19 @@ class CreateHookValidator extends EntityValidator
             'description' => 'required',
             'file' => 'required',
             'banner' => 'required',
-            'tags' => 'required|exists:core_terms,id',
-            'categories' => 'required|exists:core_terms,id',
+            'tags' => 'nullable|exists:core_terms,id',
+            'categories' => 'nullable|exists:core_terms,id',
             'main_category' => 'required|exists:core_terms,id',
         ];
     }
 
     public function hasCustomError(): bool
     {
-        if (!in_array($this->requestData['main_category'], $this->requestData['categories'])) {
-            $this->setError('دسته بندی اصلی باید در لیست دسته بندی انتخابی باشد!');
-
-            return true;
-        }
+//        if (!in_array($this->requestData['main_category'], $this->requestData['categories'])) {
+//            $this->setError('دسته بندی اصلی باید در لیست دسته بندی انتخابی باشد!');
+//
+//            return true;
+//        }
 
         return false;
     }

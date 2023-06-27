@@ -52,9 +52,10 @@
                                 <div class="input-group">
                                     <label>دسته‌بندی اصلی</label>
                                     <select name="main_category" class="select2">
+                                        <option value="">انتخاب کنید</option>
                                         @foreach($categories as $category)
                                             <option
-                                                @if($category->id == $hook->mainCategory->id) selected="selected"
+                                                @if($category->id == $hook->mainCategory?->id) selected="selected"
                                                 @endif value="{{ $category->id }}">{{ $category->name_fa }}</option>
                                         @endforeach
                                     </select>
