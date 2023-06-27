@@ -41,12 +41,4 @@ Route::prefix('salesflow/payment')
         Route::get('list', [PaymentController::class, 'list'])
             ->can('viewAny', Payment::class)
             ->name('list');
-
-        // Request to gateway
-        Route::get('request/{cart}', [PaymentController::class, 'payRequest'])
-            ->name('request');
-
-        // Response Gateway
-        Route::get('response/{payment}', [PaymentController::class, 'payResponse'])
-            ->name('response');
     });

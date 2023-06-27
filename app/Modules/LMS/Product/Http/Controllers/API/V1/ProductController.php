@@ -3,7 +3,6 @@
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Core\Attachment\Entities\Attachment;
-use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
@@ -438,15 +437,24 @@ class ProductController extends Controller
             ->orWhere('id', $id)
             ->first();
 
+        $product->total_duration = $product->total_attachments_durations;
+        $product->overall_review = ceil($product->overall_review);
+        $product->enrollments_count = $product->enrollments_count;
+        $product->persona = $product->personas_detail;
+        $product->items_count = $product->published_items_count;
+
         return JsonResponse::success('', ($product?->toArray() ?? []));
     }
 
     public function param(Request $request)
     {
+        $exceptList = ['with', 'per_page', 'page', 'categories', 'order-by', 'persona', 'product_type', 's'];
         $products = (new ProductsFilter())
             ->with($request->get('with') ?? [])
-            ->queryParams($request->except(['with', 'per_page', 'page', 'categories', 'order-by']) ?? [])
-            ->terms($request->get('categories'));
+            ->search($request->get('s'))
+            ->queryParams($request->except($exceptList) ?? [])
+            ->terms($request->get('categories'))
+            ->filter(['persona' => $request->get('persona'), 'product_type' => $request->get('product_type')]);
 
         if ($request->has('order-by')) {
             $products = $products->orderBy($request->get('order-by'), $request->get('dir') ?? 'asc');
@@ -544,7 +552,10 @@ class ProductController extends Controller
 
         $productsByBestSellOrder = collect();
         foreach ($bestSell as $item) {
-            $productsByBestSellOrder->push(Product::find($item['entity_id']));
+            $product = Product::find($item['entity_id']);
+            $product->total_duration = $product->total_attachments_durations;
+
+            $productsByBestSellOrder->push($product);
         }
 
         $perPage = $request->get('per_page') ?? config('pagination.default_per_page');

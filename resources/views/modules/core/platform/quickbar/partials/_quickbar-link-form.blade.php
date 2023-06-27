@@ -10,7 +10,7 @@
 
             <select name="menu_item" class="select2">
                 @foreach(routes() as $key => $items)
-                    <optgroup label="{{ modules($key)->name_fa }}">
+                    <optgroup label="{{ modules($key) ? modules($key)->name_fa : '' }}">
                         @foreach($items as $id => $item)
                             @if(!isset($item['url']))
                                 @continue

@@ -6,6 +6,7 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
 use App\Core\Persona\Entities\Persona;
+use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
 use App\Modules\LMS\QC\Entities\Review;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -191,7 +192,7 @@ class Product extends Model
             if (is_null($mentor) or empty($mentor)) {
                 continue;
             }
-            $faculty[] = User::with(['employee.position'])->find($mentor['id']);
+            $faculty[] = Faculty::with(['user'])->find($mentor);
         }
 
         return $faculty;

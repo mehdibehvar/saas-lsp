@@ -54,7 +54,8 @@ class PostController extends Controller
     {
         $posts = (new PostFilter())
             ->with($request->get('with') ?? [])
-            ->queryParams($request->except(['with', 'per_page', 'page', 'order-by', 'dir', 'count', 'custom_params']) ?? []);
+            ->byCategory($request->get('by_category'))
+            ->queryParams($request->except(['with', 'per_page', 'page', 'order-by', 'dir', 'count', 'custom_params', 'by_category']) ?? []);
 
         if ($request->has('order-by')) {
             $posts = $posts->orderBy($request->get('order-by'), ($request->get('dir') ?? 'desc'));

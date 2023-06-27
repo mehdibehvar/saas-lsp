@@ -70,6 +70,9 @@ abstract class EntityFilter
         }
 
         foreach ($params as $param => $value) {
+            if (method_exists($this, Str::camel($param))) {
+                $this->{Str::camel($param)}($value);
+            }
             if ($param == 's') {
                 $this->search($value);
             } elseif (is_array($value)) {
