@@ -142,7 +142,8 @@
                           onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                 </div>
                 <div class="content collapse-content pb-0">
-                    <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form">
+                    <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form"
+                          data-after-success="replace" data-target="#type-response">
                         @csrf
                         <input type="hidden" name="id" value="{{ $post->id }}">
                         <div class="list hoverable-list p-sm">
@@ -154,6 +155,8 @@
                                     <i class="icon {{ $postType->icon() }} me-auto ms-0"></i>
                                 </label>
                             @endforeach
+                        </div>
+                        <div id="type-response" class="pe-4 text-primary">
                         </div>
                         <div class="padding">
                             <button class="btn-primary sm w-100">

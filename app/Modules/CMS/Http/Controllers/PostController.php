@@ -168,6 +168,12 @@ class PostController extends Controller
             $returnHtml = ['html' => "<img class='mt-3 radius-3' width='250' src='$thumbnailFullUrl'>"];
             $post->attachments()->sync($attachmentThumbnail);
         }
+
+        if (in_array($request->get('type'), [PostType::Video->value, PostType::Podcast->value])) {
+            $text = sprintf('فایل %s خود را از بخش "مدیای اختصاصی" آپلود کنید', PostType::tryFrom($request->get('type'))->toPersian());
+            $returnHtml = ['html' => "<span class='pt-3'>$text</span>"];
+        }
+
         $post->update(
             array_merge(
                 $request->all(),
