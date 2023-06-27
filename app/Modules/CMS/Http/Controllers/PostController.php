@@ -3,6 +3,7 @@
 namespace App\Modules\CMS\Http\Controllers;
 
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Persona\Entities\Persona;
@@ -138,10 +139,11 @@ class PostController extends Controller
 
         $categories = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Category->value)->where('module', TermModule::CMS->value)->latest()->get();
         $tags = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Tag->value)->where('module', TermModule::General->value)->latest()->get();
-        $mediaAttachments = $post->attachments()->latest()->get();
+        $podcastVideoAttachments = $post->attachments()->whereIn('type', [AttachmentType::VIDEO, AttachmentType::AUDIO])->latest()->get();
+        $galleryAttachments = $post->attachments()->whereIn('type', [AttachmentType::ATTACHMENT, AttachmentType::IMAGE])->latest()->get();
         $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
 
-        return WebResponse::view('modules.cms.post.form-edit', compact('post', 'categories', 'tags', 'mediaAttachments', 'personas'));
+        return WebResponse::view('modules.cms.post.form-edit', compact('post', 'categories', 'tags', 'podcastVideoAttachments', 'galleryAttachments', 'personas'));
     }
 
     public function update(Request $request, Post $post)
@@ -229,9 +231,40 @@ class PostController extends Controller
     public function uploadMedia(Post $post, Request $request)
     {
         $media = json_decode($request->get('media'), true);
+        $types = [AttachmentType::ATTACHMENT, AttachmentType::IMAGE];
+        if (in_array($media['extension'], ['mp3', 'm4a', 'flac', 'wav', 'wma', 'aac', 'ogg']))
+            $media['type'] = 'audio';
+        if (in_array($media['extension'], ['mp4', 'mkv', 'mov', 'wmv', 'avi', 'webm', 'flv']))
+            $media['type'] = 'video';
+        if (in_array($media['extension'], ['jpg', 'jpeg', 'png', 'gif', 'svg', 'bmp', 'tiff']))
+            $media['type'] = 'image';
+
+
+        if (in_array($media['type'], ['video', 'audio']))
+            $types = [AttachmentType::VIDEO, AttachmentType::AUDIO];
+
+        $media['payload'] = [
+            'is_displayed' => filter_var($request->get('is_displayed') ?? false, FILTER_VALIDATE_BOOLEAN),
+            'is_gallery_item' => filter_var($request->get('is_gallery_item') ?? false, FILTER_VALIDATE_BOOLEAN),
+        ];
+
         $attachmentMedia = Attachment::createOrUpdate($media, $request->get('title'));
         $post->attachments()->attach($attachmentMedia);
-        $returnHtml = WebResponse::view('modules.cms.post.upload-media', ['attachments' => $post->attachments()->latest()->get(), 'post' => $post])->render();
-        return JsonResponse::json('مدیا با موفقیت قرار گرفت!', Response::HTTP_ACCEPTED, ['html' => $returnHtml ?? '']);
+        $attachments = $post->attachments()->whereIn('type', $types)->latest()->get();
+        $returnHtml = WebResponse::view('modules.cms.post.upload-media', ['attachments' => $attachments, 'post' => $post])->render();
+        return JsonResponse::json('مدیا با موفقیت آپلود شد!', Response::HTTP_ACCEPTED, ['html' => $returnHtml ?? '']);
+    }
+
+    public function updateMediaStatus(Attachment $attachment, Request $request)
+    {
+        $payload = json_decode($attachment->payload, true);
+        $mediaStatus = [
+            'is_displayed' => filter_var($request->get('is_displayed') ?? $payload['is_displayed'], FILTER_VALIDATE_BOOLEAN),
+            'is_gallery_item' => filter_var($request->get('is_gallery_item') ?? $payload['is_gallery_item'], FILTER_VALIDATE_BOOLEAN),
+        ];
+        $attachment->update([
+            'payload' => json_encode(array_merge($payload, $mediaStatus))
+        ]);
+        return JsonResponse::json('وضعیت با موفقیت بروز!', Response::HTTP_ACCEPTED);
     }
 }

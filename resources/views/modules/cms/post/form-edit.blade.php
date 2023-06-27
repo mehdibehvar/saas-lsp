@@ -120,7 +120,7 @@
                 </div>
                 <div class="content padding-x tab-content">
                     <form method="post" action="{{ route('cms.post.upload.media', $post->id) }}" data-jsc="ajax-form"
-                          data-after-success="replace" data-target="#post-media-section">
+                          data-after-success="replace" data-target="#podcast-video-section">
                         @csrf
                         <input type="hidden" name="backurl" value="">
                         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
@@ -138,10 +138,10 @@
                             </label>
                             <button type="submit" class="text-primary">آپلود</button>
                         </div>
-                        <div id="post-media-section">
-                            @relativeInclude('upload-media', ['attachments' => $mediaAttachments])
-                        </div>
                     </form>
+                    <div id="podcast-video-section">
+                        @relativeInclude('upload-media', ['attachments' => $podcastVideoAttachments])
+                    </div>
                 </div>
                 <div class="content padding-x tab-content">
                     <form method="post" action="{{ route('cms.post.upload.media', $post->id) }}" data-jsc="ajax-form"
@@ -152,9 +152,9 @@
                         <div class="input-group mt-2">
                             <input type="text" name="title" placeholder="عنوان">
                             <label class="bg-white cursor-pointer">
-                                نمایش در مقاله
-                                <input type="hidden" class="switch me-2" name="is_displayed" value="false">
-                                <input type="checkbox" class="switch me-2" name="is_displayed" value="true">
+                                نمایش در گالری
+                                <input type="hidden" class="switch me-2" name="is_gallery_item" value="false">
+                                <input type="checkbox" class="switch me-2" name="is_gallery_item" value="true">
                             </label>
                             <label class="btn sm position-relative">
                                 <i class="si-file-upload"></i>
@@ -163,10 +163,10 @@
                             </label>
                             <button type="submit" class="text-primary">آپلود</button>
                         </div>
-                        <div id="post-media-section">
-                            @relativeInclude('upload-media', ['attachments' => $mediaAttachments])
-                        </div>
                     </form>
+                    <div id="post-media-section">
+                        @relativeInclude('upload-media', ['attachments' => $galleryAttachments])
+                    </div>
                 </div>
                 {{--                <div class="content tab-content">--}}
                 {{--                    <div class="list hoverable-list">--}}

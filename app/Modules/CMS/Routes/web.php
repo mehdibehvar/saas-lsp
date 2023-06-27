@@ -21,6 +21,8 @@ Route::prefix('cms/post')->name('cms.post.')->group(function () {
 
     Route::post('{post}/uploadMedia', [PostController::class, 'uploadMedia'])->name('upload.media');
 
+    Route::post('{attachment}/updateMediaStatus', [PostController::class, 'updateMediaStatus'])->name('update.media.status');
+
     Route::post('{post}/partialUpdate', [PostController::class, 'partialUpdate'])->name('partial.update');
 
     Route::post('{post}/delete', [PostController::class, 'delete'])->name('delete');

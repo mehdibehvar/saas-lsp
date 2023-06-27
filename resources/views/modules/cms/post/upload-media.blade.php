@@ -51,11 +51,25 @@
             </span>
                     </div>
                     <div class="list-col align-items-end">
-                        <span class="subtitle"><?= verta($attachment->created_at)->format('h:i:s Y-m-d') ?></span>
-                        @if($attachment->creator)
-                            <a href="#"
-                               class="subtitle text-primary-dark">{{ $attachment->creator->display_name }}</a>
-                        @endif
+                        <form action="{{ route('cms.post.update.media.status', $attachment->id) }}" method="post"
+                              data-jsc="ajax-form-onChange">
+                            @csrf
+                            <label class="title cursor-pointer">
+                                @if(in_array($attachment->type, [\App\Core\Attachment\Enums\AttachmentType::VIDEO, \App\Core\Attachment\Enums\AttachmentType::AUDIO]))
+                                    نمایش در مقاله
+                                    <input type="hidden" class="switch me-2" name="is_displayed" value="false">
+                                    <input type="checkbox" class="switch me-2" name="is_displayed" value="true"
+                                           @if(json_decode($attachment->payload,true)['is_displayed'] ?? false) checked="checked" @endif>
+                                @elseif(in_array($attachment->type, [\App\Core\Attachment\Enums\AttachmentType::IMAGE]))
+                                    نمایش در گالری
+                                    <input type="hidden" class="switch me-2" name="is_gallery_item" value="false">
+                                    <input type="checkbox" class="switch me-2" name="is_gallery_item" value="true"
+                                           @if(json_decode($attachment->payload,true)['is_gallery_item'] ?? false) checked="checked" @endif>
+                                @else
+                                    ----
+                                @endif
+                            </label>
+                        </form>
                     </div>
                 </div>
             </div>
