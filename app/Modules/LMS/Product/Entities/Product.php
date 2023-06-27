@@ -191,7 +191,7 @@ class Product extends Model
             if (is_null($mentor) or empty($mentor)) {
                 continue;
             }
-            $faculty[] = User::with(['employee.position'])->find($mentor['id']);
+            $faculty[] = User::with(['employee.position'])->find($mentor);
         }
 
         return $faculty;
