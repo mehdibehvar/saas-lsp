@@ -138,9 +138,7 @@ class PostController extends Controller
         $categories = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Category->value)->where('module', TermModule::CMS->value)->latest()->get();
         $tags = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Tag->value)->where('module', TermModule::General->value)->latest()->get();
 
-        $authors = User::select(['id', 'display_name'])->latest()->get();
-
-        return WebResponse::view('modules.cms.post.form-edit', compact('post', 'categories', 'tags', 'authors'));
+        return WebResponse::view('modules.cms.post.form-edit', compact('post', 'categories', 'tags'));
     }
 
     public function update(Request $request, Post $post)
@@ -177,9 +175,9 @@ class PostController extends Controller
             )
         );
 
-        if ($request->has('categories') and $request->has('tags')) {
-            $this->prepareTerms(TermType::Category, $request->get('categories'), $request->get('main_category'));
-            $this->prepareTerms(TermType::Tag, $request->get('tags'));
+        if ($request->has('categories') || $request->has('tags')) {
+            $this->prepareTerms(TermType::Category, $request->get('categories') ?? [], $request->get('main_category'));
+            $this->prepareTerms(TermType::Tag, $request->get('tags') ?? []);
             $post->terms()->sync($this->terms);
         }
 

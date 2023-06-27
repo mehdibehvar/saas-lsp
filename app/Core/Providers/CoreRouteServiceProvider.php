@@ -33,7 +33,6 @@ class CoreRouteServiceProvider extends ServiceProvider
             'Platform/Event/Routes/event.php',
             'Platform/Icon/Routes/web.php',
             'Platform/Quickbar/Routes/web.php',
-            'Seo/Routes/seo.php',
             'Notification/Routes/web.php',
             'Location/Routes/location.php',
             'Bank/Routes/bank.php',

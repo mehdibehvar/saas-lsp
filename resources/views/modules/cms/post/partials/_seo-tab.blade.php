@@ -1,4 +1,4 @@
-<form action="{{route('core.seo.create')}}" method="post"
+<form action="{{route('marketing.seo.create')}}" method="post"
       data-jsc="ajax-form">
     @csrf
     <input type="hidden" name="et" value="post">
@@ -139,7 +139,7 @@
         </div>
         <span class="t-subtitle align-items-start px-0">به عنوان مثال برای زبان فارسی می توان از عبارت رو به رو استفاده کرد fa_IR</span>
     </div>
-    <div class="line-separator">فیلدهای مقاله</div>
+    {{--    <div class="line-separator">فیلدهای مقاله</div>--}}
     {{--    <div class="card padding bg-secondary-3 mb-2">--}}
     {{--        <div class="px-0">--}}
     {{--            <div class="row">--}}
@@ -162,26 +162,26 @@
     {{--            </div>--}}
     {{--        </div>--}}
     {{--    </div>--}}
-    <div class="card padding bg-secondary-3 mb-2">
-        <div class="px-0">
-            <div class="row">
-                <div class="col-xxl-12 col-lg-12 col-md-6">
-                    <div class="input-group">
-                        <label>نام نویسنده مقاله</label>
-                        <select name="seo[og][article:author]" id="">
-                            <option value="">لیست نویسنده ها</option>
-                            @foreach($authors as $author)
-                                <option
-                                    @if($post->seo['og']['article:author'] ?? '' == $author->display_name) selected="selected"
-                                    @endif
-                                    value="{{ $author->display_name }}">{{ $author->display_name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    {{--    <div class="card padding bg-secondary-3 mb-2">--}}
+    {{--        <div class="px-0">--}}
+    {{--            <div class="row">--}}
+    {{--                <div class="col-xxl-12 col-lg-12 col-md-6">--}}
+    {{--                    <div class="input-group">--}}
+    {{--                        <label>نام نویسنده مقاله</label>--}}
+    {{--                        <select name="seo[og][article:author]" id="">--}}
+    {{--                            <option value="">لیست نویسنده ها</option>--}}
+    {{--                            @foreach($authors as $author)--}}
+    {{--                                <option--}}
+    {{--                                    @if($post->seo['og']['article:author'] ?? '' == $author->display_name) selected="selected"--}}
+    {{--                                    @endif--}}
+    {{--                                    value="{{ $author->display_name }}">{{ $author->display_name }}</option>--}}
+    {{--                            @endforeach--}}
+    {{--                        </select>--}}
+    {{--                    </div>--}}
+    {{--                </div>--}}
+    {{--            </div>--}}
+    {{--        </div>--}}
+    {{--    </div>--}}
     <div class="line-separator">فیلدهای تصویر مقاله</div>
     <div class="card padding bg-secondary-3 mb-2">
         <div class="px-0">

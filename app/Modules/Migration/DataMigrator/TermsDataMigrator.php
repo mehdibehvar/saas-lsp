@@ -65,7 +65,7 @@ class TermsDataMigrator extends Command
                 'slug' => $term->slug,
                 'name_en' => str_contains($term->slug, '-') ? str_replace('-', ' ', $term->slug) : $term->slug,
                 'name_fa' => $term->name,
-                'parent_id' => $taxonomy->parent,
+                'parent_id' => ($taxonomy->parent == 0) ? null : $taxonomy->parent,
                 'related_keywords' => $this->convertDescriptionToRelatedKeywords($taxonomy->description),
             ];
         }

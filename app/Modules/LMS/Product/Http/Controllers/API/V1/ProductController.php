@@ -95,7 +95,7 @@ class ProductController extends Controller
             $products = $products->orderBy('id', $request->get('order_by'));
         }
 
-        $products = $products->where('status', ProductStatus::Completed);
+        $products = $products->where('status', ProductStatus::Completed)->where('is_on_sale', 1);
 
         if ($request->has('count') and !is_null($request->get('count'))) {
             $products = $products->take($request->get('count'))->get();
@@ -152,12 +152,15 @@ class ProductController extends Controller
             }
             $chapterItemsAttachmentsDuration = 0;
 
-            foreach ($chapter['items'] as $item) {
+            foreach ($chapter['items'] as $itemKey => $item) {
+
                 $attachmentIds = \App\Core\Attachment\Entities\HasAttachment::where('entity_type', ProductItem::class)
                     ->where('entity_id', $item['id'])
                     ->pluck('attachment_id')->toArray();
 
-                $chapterItemsAttachmentsDuration += Attachment::findMany($attachmentIds)->sum('duration');
+                $currentItemAttachmentDuration = Attachment::findMany($attachmentIds)->sum('duration');
+                $chapterItemsAttachmentsDuration += $currentItemAttachmentDuration;
+                $chapters['items'][$key]['items'][$itemKey]['attachment_duration_sum'] = $currentItemAttachmentDuration;
             }
 
             $chapters['items'][$key]['items_count'] = $productItemsCount;
@@ -449,7 +452,9 @@ class ProductController extends Controller
             $products = $products->orderBy($request->get('order-by'), $request->get('dir') ?? 'asc');
         }
 
-        $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
+        $products = $products->cloneQuery()
+            ->where('is_on_sale', 1)
+            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
 
         $products = $products->each(function ($product) {
             $product->total_duration = $product->total_attachments_durations;

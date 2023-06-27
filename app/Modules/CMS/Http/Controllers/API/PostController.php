@@ -19,13 +19,8 @@ class PostController extends Controller
         $apiDTO = APIDTO::fromRequest($request);
 
         $postsFilter = (new PostFilter());
+        $postsFilter->customOrderBy($request->get('order_by'));
         $posts = $apiDTO->filterInstance($postsFilter);
-
-        if ($request->has('order_by')) {
-            $posts = $posts->orderBy('id', $request->get('order_by'));
-        } else {
-            $posts = $posts->orderByDesc('id');
-        }
 
         $posts = $posts->where('status', PostStatus::Published)
             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $apiDTO->getColumns());
@@ -73,9 +68,9 @@ class PostController extends Controller
             $posts = $posts->paginate($request->get('per_page') ?? config('pagination.default_per_page'), $columns, 'page', $request->get('page'));
         }
 
-        PostResource::collection($posts);
+        $posts = PostResource::collection($posts);
 
-        return JsonResponse::success('', ($posts?->toArray() ?? []));
+        return JsonResponse::success('', ($posts?->toArray($request) ?? []));
     }
 
     public function signal(Request $request, Post $post)
