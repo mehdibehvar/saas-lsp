@@ -265,6 +265,6 @@ class PostController extends Controller
         $attachment->update([
             'payload' => json_encode(array_merge($payload, $mediaStatus))
         ]);
-        return JsonResponse::json('وضعیت با موفقیت بروز!', Response::HTTP_ACCEPTED);
+        return JsonResponse::json('وضعیت با موفقیت بروز شد', Response::HTTP_ACCEPTED);
     }
 }
