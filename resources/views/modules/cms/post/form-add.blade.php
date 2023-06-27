@@ -42,19 +42,18 @@
                             </div>
                             <div class="col-sm-6">
                                 <div class="input-group">
-                                    <label>برچسب ها</label>
-                                    <select name="tags[]" class="select2" multiple>
-                                        <option></option>
-                                        @foreach($tags as $tag)
-                                            <option value="{{ $tag->id }}"
-                                                    @if(!empty(old('tag')) && in_array($tag, old('tag'))) selected="selected" @endif>{{ $tag->name_fa }}</option>
+                                    <label>دسته‌بندی اصلی</label>
+                                    <select name="main_category" class="select2">
+                                        <option value="" selected="selected">انتخاب کنید</option>
+                                        @foreach($categories as $category)
+                                            <option value="{{ $category->id }}">{{ $category->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-6">
+                            <div class="col-sm-12">
                                 <div class="input-group">
-                                    <label>دسته‌بندی</label>
+                                    <label>سایر دسته‌بندی ها</label>
                                     <select name="categories[]" class="select2" multiple>
                                         @foreach($categories as $category)
                                             <option value="{{ $category->id }}"
@@ -63,14 +62,14 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-6">
+                            <div class="col-sm-12">
                                 <div class="input-group">
-                                    <label>دسته‌بندی اصلی</label>
-                                    <select name="main_category" class="select2">
+                                    <label>برچسب ها</label>
+                                    <select name="tags[]" class="select2" multiple>
                                         <option></option>
-                                        @foreach($categories as $category)
-                                            <option value="{{ $category->id }}"
-                                                    selected="selected">{{ $category->name_fa }}</option>
+                                        @foreach($tags as $tag)
+                                            <option value="{{ $tag->id }}"
+                                                    @if(!empty(old('tag')) && in_array($tag, old('tag'))) selected="selected" @endif>{{ $tag->name_fa }}</option>
                                         @endforeach
                                     </select>
                                 </div>
