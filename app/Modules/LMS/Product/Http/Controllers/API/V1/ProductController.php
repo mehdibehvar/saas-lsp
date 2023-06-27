@@ -3,7 +3,6 @@
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Core\Attachment\Entities\Attachment;
-use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
@@ -443,10 +442,12 @@ class ProductController extends Controller
 
     public function param(Request $request)
     {
+        $exceptList = ['with', 'per_page', 'page', 'categories', 'order-by', 'persona', 'product_type'];
         $products = (new ProductsFilter())
             ->with($request->get('with') ?? [])
-            ->queryParams($request->except(['with', 'per_page', 'page', 'categories', 'order-by']) ?? [])
-            ->terms($request->get('categories'));
+            ->queryParams($request->except($exceptList) ?? [])
+            ->terms($request->get('categories'))
+            ->filter(['persona' => $request->get('persona'), 'product_type' => $request->get('product_type')]);
 
         if ($request->has('order-by')) {
             $products = $products->orderBy($request->get('order-by'), $request->get('dir') ?? 'asc');

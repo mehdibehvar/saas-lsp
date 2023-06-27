@@ -6,13 +6,13 @@ use App\Core\General\Contracts\EntityFilter;
 use App\Core\Term\Entities\Term;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Http\Request;
+use function PHPUnit\Framework\exactly;
 
 class ProductsFilter extends EntityFilter
 {
     public function __construct()
     {
         $this->query = Product::query();
-//        $this->query->with('items');
     }
 
     public function search(?string $keyword): self
@@ -65,6 +65,28 @@ class ProductsFilter extends EntityFilter
 
         $this->query->join('termmables', 'termmables.entity_id', '=', 'lms_products.id')
             ->whereIn('term_id', $terms);
+
+        return $this;
+    }
+
+    public function persona($value): self
+    {
+        if (empty($value) or is_null($value)) {
+            return $this;
+        }
+
+        $this->query->whereJsonContains('persona_ids', $value);
+
+        return $this;
+    }
+
+    public function productType($value): self
+    {
+        if (is_null($value) or empty($value)) {
+            return $this;
+        }
+
+        $this->query->where('type', $value);
 
         return $this;
     }
