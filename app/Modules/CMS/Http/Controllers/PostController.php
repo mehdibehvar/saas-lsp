@@ -241,6 +241,7 @@ class PostController extends Controller
     {
         $media = json_decode($request->get('media'), true);
         $types = [AttachmentType::ATTACHMENT, AttachmentType::IMAGE];
+        $infoTitle = 'نمایش در گالری';
         if (in_array($media['extension'], ['mp3', 'm4a', 'flac', 'wav', 'wma', 'aac', 'ogg']))
             $media['type'] = 'audio';
         if (in_array($media['extension'], ['mp4', 'mkv', 'mov', 'wmv', 'avi', 'webm', 'flv']))
@@ -249,8 +250,10 @@ class PostController extends Controller
             $media['type'] = 'image';
 
 
-        if (in_array($media['type'], ['video', 'audio']))
+        if (in_array($media['type'], ['video', 'audio'])) {
             $types = [AttachmentType::VIDEO, AttachmentType::AUDIO];
+            $infoTitle = 'نمایش در مقاله';
+        }
 
         $media['payload'] = [
             'is_displayed' => filter_var($request->get('is_displayed') ?? false, FILTER_VALIDATE_BOOLEAN),
@@ -260,7 +263,7 @@ class PostController extends Controller
         $attachmentMedia = Attachment::createOrUpdate($media, $request->get('title'));
         $post->attachments()->attach($attachmentMedia);
         $attachments = $post->attachments()->whereIn('type', $types)->latest()->get();
-        $returnHtml = WebResponse::view('modules.cms.post.upload-media', ['attachments' => $attachments, 'post' => $post])->render();
+        $returnHtml = WebResponse::view('modules.cms.post.upload-media', compact('attachments', 'post', 'infoTitle'))->render();
         return JsonResponse::json('مدیا با موفقیت آپلود شد!', Response::HTTP_ACCEPTED, ['html' => $returnHtml ?? '']);
     }
 

@@ -130,7 +130,7 @@
                         </div>
                     </form>
                     <div id="podcast-video-section">
-                        @relativeInclude('upload-media', ['attachments' => $podcastVideoAttachments])
+                        @relativeInclude('upload-media', ['attachments' => $podcastVideoAttachments, 'infoTitle' => 'نمایش در مقاله'])
                     </div>
                 </div>
                 <div class="content padding-x tab-content">
@@ -155,7 +155,7 @@
                         </div>
                     </form>
                     <div id="post-media-section">
-                        @relativeInclude('upload-media', ['attachments' => $galleryAttachments])
+                        @relativeInclude('upload-media', ['attachments' => $galleryAttachments , 'infoTitle' => 'نمایش در گالری'])
                     </div>
                 </div>
                 {{--                <div class="content tab-content">--}}

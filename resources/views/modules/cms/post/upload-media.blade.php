@@ -9,7 +9,7 @@
                     <span class="title">حجم</span>
                 </div>
                 <div class="list-col align-items-end">
-                    <span class="title">اطلاعات</span>
+                    <span class="title">{{ $infoTitle ?? 'اطلاعات' }}</span>
                 </div>
             </div>
         </div>
@@ -56,12 +56,10 @@
                             @csrf
                             <label class="title cursor-pointer">
                                 @if(in_array($attachment->type, [\App\Core\Attachment\Enums\AttachmentType::VIDEO, \App\Core\Attachment\Enums\AttachmentType::AUDIO]))
-                                    نمایش در مقاله
                                     <input type="hidden" class="switch me-2" name="is_displayed" value="false">
                                     <input type="checkbox" class="switch me-2" name="is_displayed" value="true"
                                            @if(json_decode($attachment->payload,true)['is_displayed'] ?? false) checked="checked" @endif>
                                 @elseif(in_array($attachment->type, [\App\Core\Attachment\Enums\AttachmentType::IMAGE]))
-                                    نمایش در گالری
                                     <input type="hidden" class="switch me-2" name="is_gallery_item" value="false">
                                     <input type="checkbox" class="switch me-2" name="is_gallery_item" value="true"
                                            @if(json_decode($attachment->payload,true)['is_gallery_item'] ?? false) checked="checked" @endif>
