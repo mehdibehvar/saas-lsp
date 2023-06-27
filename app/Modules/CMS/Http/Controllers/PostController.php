@@ -166,6 +166,7 @@ class PostController extends Controller
         PartialUpdatePostValidator::validateOrFail($request->all());
         if ($request->has('thumbnail')) {
             $thumbnail = json_decode($request->get('thumbnail'), true);
+            $thumbnail['type'] = 'thumbnail';
             $attachmentThumbnail = Attachment::createOrUpdate($thumbnail);
             $thumbnailFullUrl = Storage::url($attachmentThumbnail->url);
             $returnHtml = ['html' => "<img class='mt-3 radius-3' width='250' src='$thumbnailFullUrl'>"];

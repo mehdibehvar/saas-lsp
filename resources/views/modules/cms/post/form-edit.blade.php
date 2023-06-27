@@ -351,16 +351,18 @@
             {{--                <i class="si-arrow-swap-r" style="transform: rotate(90deg)"></i>--}}
             {{--                می‌توانید سکشن‌های بالا را جابجا کنید--}}
             {{--            </span>--}}
-            <section class="collapse">
-                <div class="header">
-                    <span class="title">راهنمای نویسنده</span>
-                    <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                          onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
-                </div>
-                <div class="content collapse-content">
-                    <p class="padding-x t-subtitle lh-1-75">{{ strip_tags($post->note) }}</p>
-                </div>
-            </section>
+            @if(strlen(strip_tags($post->note)) > 10)
+                <section class="collapse">
+                    <div class="header">
+                        <span class="title">راهنمای نویسنده</span>
+                        <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
+                              onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                    </div>
+                    <div class="content collapse-content">
+                        <p class="padding-x t-subtitle lh-1-75">{{ strip_tags($post->note) }}</p>
+                    </div>
+                </section>
+            @endif
         </section>
     </div>
 @endsection
