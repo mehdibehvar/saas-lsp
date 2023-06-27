@@ -69,12 +69,6 @@
                             <span class="title">سئو</span>
                         </div>
                     </a>
-                    {{--                    <a class="item">--}}
-                    {{--                        <i class="icon si-users"></i>--}}
-                    {{--                        <div class="text">--}}
-                    {{--                            <span class="title">پرسونا</span>--}}
-                    {{--                        </div>--}}
-                    {{--                    </a>--}}
                     <a class="item">
                         <i class="icon si-anchor"></i>
                         <div class="text">
@@ -104,7 +98,7 @@
                     @relativeInclude('partials._seo-tab')
                 </div>
                 <div class="content tab-content padding">
-
+                    @relativeInclude('partials._hooks-tab', ['hooks' => $relatedHooks])
                 </div>
                 <div class="content padding-x tab-content">
                     <form method="post" action="{{ route('cms.post.upload.media', $post->id) }}" data-jsc="ajax-form"

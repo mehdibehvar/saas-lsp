@@ -12,6 +12,7 @@ use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Events\PostCreated;
 use App\Modules\CMS\Events\PostDeleted;
 use App\Modules\CMS\Events\PostPublished;
@@ -142,8 +143,16 @@ class PostController extends Controller
         $podcastVideoAttachments = $post->attachments()->whereIn('type', [AttachmentType::VIDEO, AttachmentType::AUDIO])->latest()->get();
         $galleryAttachments = $post->attachments()->whereIn('type', [AttachmentType::ATTACHMENT, AttachmentType::IMAGE])->latest()->get();
         $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
-
-        return WebResponse::view('modules.cms.post.form-edit', compact('post', 'categories', 'tags', 'podcastVideoAttachments', 'galleryAttachments', 'personas'));
+        $postTerms = $post->terms->pluck('id')->toArray();
+        $relatedHooks = DB::table('cms_hooks')
+            ->select('cms_hooks.*')
+            ->join('termmables', 'cms_hooks.id', '=', 'termmables.entity_id')
+            ->whereIn('termmables.term_id', $postTerms)
+            ->where('termmables.entity_type', Hook::class)
+            ->groupBy('cms_hooks.id')
+            ->orderBy('created_at', 'DESC')
+            ->get();
+        return WebResponse::view('modules.cms.post.form-edit', compact('post', 'categories', 'tags', 'podcastVideoAttachments', 'galleryAttachments', 'personas', 'relatedHooks'));
     }
 
     public function update(Request $request, Post $post)
