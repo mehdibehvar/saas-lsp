@@ -59,19 +59,22 @@ class ShowCourseController
         // If the lesson completed we should show next lesson.
         $module = $lastLog->module;
         if ($module && !$module->isCompleted($logs)) {
-            $lesson = $module->lessons()
-                ->where('order', '>', $lesson->order)->first();
+            /* @var Lesson $lesson */
+            $lesson = $module->lessons->where('order', '>', $lesson->order)->first();
 
-            return WebResponse::redirectWithParameter(
-                'hlms.show',
-                ['course' => $course->slug, 'lesson' => $lesson->id]
-            );
+            if ($lesson) {
+                return WebResponse::redirectWithParameter(
+                    'hlms.show',
+                    ['course' => $course->slug, 'lesson' => $lesson->id]
+                );
+            }
         }
 
         // If the module completed we should show next module.
+        /* @var Module $nextModule */
         $nextModule = $course->modules()->where('order', '>', ($module->order ?? 0))->first();
         /* @var Lesson $lesson */
-        $lesson = $nextModule->lessons()->first();
+        $lesson = $nextModule->lessons->first();
 
         return WebResponse::redirectWithParameter(
             'hlms.show',
