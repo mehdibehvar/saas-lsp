@@ -109,8 +109,9 @@ class PostController extends Controller
         $tags = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Tag->value)->where('module', TermModule::General->value)->latest()->get();
 
         $authors = User::select(['id', 'display_name'])->latest()->get();
+        $currentUser = UserService::user();
 
-        return WebResponse::view('modules.cms.post.form-add', compact('personas', 'categories', 'tags', 'authors'));
+        return WebResponse::view('modules.cms.post.form-add', compact('personas', 'categories', 'tags', 'authors', 'currentUser'));
     }
 
     public function create(Request $request)

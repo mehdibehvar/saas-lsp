@@ -18,15 +18,15 @@
                     <div class="col-xl-7 col-lg-9">
                         <div class="row align-items-center">
                             <div class="col-12">
-                                <div class="input">
-                                    <input type="text" name="title" value="{{ old('title') ?? '' }}">
+                                <div class="input-group">
                                     <label>عنوان</label>
+                                    <input type="text" name="title" value="{{ old('title') ?? '' }}">
                                 </div>
                             </div>
                             <div class="col-12">
-                                <div class="input ltr">
-                                    <input type="text" name="slug" value="{{ old('slug') ?? '' }}">
+                                <div class="input-group ltr">
                                     <label>slug</label>
+                                    <input type="text" name="slug" value="{{ old('slug') ?? '' }}">
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -75,6 +75,29 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="row mt-3 align-items-center">
+                            <div class="col-sm-6">
+                                <div class="input-group">
+                                    <label>نویسنده مقاله</label>
+                                    <select name="author_id" id="" class="select2">
+                                        @foreach($authors as $author)
+                                            <option value="{{ $author->id }}"
+                                                    @if($author->id == $currentUser->id) selected="selected" @endif>{{ $author->display_name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="input-group">
+                                    <label>تاریخ انتشار</label>
+                                    <input type="text" class="datepicker ltr" name="deadline"
+                                           value="{{ old('deadline') ?? '' }}">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <textarea name="note" placeholder="نکات مهم برای نویسنده مقاله" rows="5"></textarea>
+                            </div>
+                        </div>
                         <div class="line-separator">
                             این مقاله برای کدام پرسونا مناسب است؟
                         </div>
@@ -96,33 +119,10 @@
                                 </div>
                             @endforeach
                         </div>
-                        <div class="row mb-3 mt-5 align-items-center">
-                            <div class="col-sm-6">
-                                <div class="input">
-                                    <input type="text" class="datepicker ltr" name="deadline"
-                                           value="{{ old('deadline') ?? '' }}">
-                                    <label>ددلاین پروژه</label>
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="input-group">
-                                    <label>نویسنده مقاله</label>
-                                    <select name="author_id" id="" class="select2">
-                                        @foreach($authors as $author)
-                                            <option value="{{ $author->id }}"
-                                                    @if($author->id == old('author_id')) selected="selected" @endif>{{ $author->display_name }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-12 mb-3">
-                                <textarea name="note" placeholder="نکات مهم برای نویسنده مقاله"></textarea>
-                            </div>
-                            <div class="col-12 text-center">
-                                <button type="submit" class="btn-primary px-5">ایجاد مقاله
-                                    <i class="si-arrow-left-r"></i>
-                                </button>
-                            </div>
+                        <div class="col-12 text-center mb-3">
+                            <button type="submit" class="btn-primary px-5">ایجاد مقاله
+                                <i class="si-arrow-left-r"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
