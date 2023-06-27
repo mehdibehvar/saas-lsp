@@ -70,26 +70,26 @@
                     <a class="item">
                         <i class="icon si-chart-bar"></i>
                         <div class="text">
-                            <span class="title">مقالات مرتبط</span>
-                        </div>
-                    </a>
-                    <a class="item">
-                        <i class="icon si-chart-bar"></i>
-                        <div class="text">
                             <span class="title">مدیای اختصاصی</span>
                         </div>
                     </a>
+                    {{--                    <a class="item">--}}
+                    {{--                        <i class="icon si-chart-bar"></i>--}}
+                    {{--                        <div class="text">--}}
+                    {{--                            <span class="title">مقالات مرتبط</span>--}}
+                    {{--                        </div>--}}
+                    {{--                    </a>--}}
                 </div>
                 <div class="content padding-x tab-content active" data-jsc="tabs">
                     @relativeInclude('partials._seo-tab')
                 </div>
-                <div class="content tab-content">
-                    <div class="list hoverable-list">
-                        @for($i = 1; $i <= 6; $i++)
-                            <a href="#"><i class="si-chart-bar-r icon"></i><?= FAKER('article') ?></a>
-                        @endfor
-                    </div>
-                </div>
+                {{--                <div class="content tab-content">--}}
+                {{--                    <div class="list hoverable-list">--}}
+                {{--                        @for($i = 1; $i <= 6; $i++)--}}
+                {{--                            <a href="#"><i class="si-chart-bar-r icon"></i><?= FAKER('article') ?></a>--}}
+                {{--                        @endfor--}}
+                {{--                    </div>--}}
+                {{--                </div>--}}
                 <div class="content padding-x tab-content">
                     <div class="input-group mt-2">
                         <select name="" id="" class="max-w-fit">

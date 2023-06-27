@@ -170,7 +170,7 @@ class PostController extends Controller
         }
 
         if (in_array($request->get('type'), [PostType::Video->value, PostType::Podcast->value])) {
-            $text = sprintf('فایل %s خود را از بخش "مدیای اختصاصی" آپلود کنید!', PostType::tryFrom($request->get('type'))->toPersian());
+            $text = sprintf('فایل %s خود را از بخش "مدیای اختصاصی" آپلود نمایید!', PostType::tryFrom($request->get('type'))->toPersian());
             $returnHtml = ['html' => "<div class='alert bg-danger-85 mb-2'><i class='si-info'></i>$text</div>"];
         }
 
