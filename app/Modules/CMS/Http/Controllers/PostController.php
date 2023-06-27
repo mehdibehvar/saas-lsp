@@ -137,8 +137,9 @@ class PostController extends Controller
 
         $categories = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Category->value)->where('module', TermModule::CMS->value)->latest()->get();
         $tags = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Tag->value)->where('module', TermModule::General->value)->latest()->get();
+        $mediaAttachments = $post->attachments()->latest()->get();
 
-        return WebResponse::view('modules.cms.post.form-edit', compact('post', 'categories', 'tags'));
+        return WebResponse::view('modules.cms.post.form-edit', compact('post', 'categories', 'tags', 'mediaAttachments'));
     }
 
     public function update(Request $request, Post $post)
@@ -166,7 +167,7 @@ class PostController extends Controller
             $attachmentThumbnail = Attachment::createOrUpdate($thumbnail);
             $thumbnailFullUrl = Storage::url($attachmentThumbnail->url);
             $returnHtml = ['html' => "<img class='mt-3 radius-3' width='250' src='$thumbnailFullUrl'>"];
-            $post->attachments()->sync($attachmentThumbnail);
+            $post->attachments()->attach($attachmentThumbnail);
         }
 
         if (in_array($request->get('type'), [PostType::Video->value, PostType::Podcast->value])) {
@@ -219,5 +220,15 @@ class PostController extends Controller
         $meta['is_featured'] = $request->get('is_featured');
         $post->update(['meta' => json_encode($meta)]);
         return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED);
+    }
+
+
+    public function uploadMedia(Post $post, Request $request)
+    {
+        $media = json_decode($request->get('media'), true);
+        $attachmentMedia = Attachment::createOrUpdate($media, $request->get('title'));
+        $post->attachments()->attach($attachmentMedia);
+        $returnHtml = WebResponse::view('modules.cms.post.upload-media', ['attachments' => $post->attachments()->latest()->get(), 'post' => $post])->render();
+        return JsonResponse::json('مدیا با موفقیت قرار گرفت!', Response::HTTP_ACCEPTED, ['html' => $returnHtml ?? '']);
     }
 }

@@ -80,7 +80,7 @@
                     {{--                        </div>--}}
                     {{--                    </a>--}}
                 </div>
-                <div class="content padding-x tab-content active" data-jsc="tabs">
+                <div class="content padding-x tab-content" data-jsc="tabs">
                     @relativeInclude('partials._seo-tab')
                 </div>
                 {{--                <div class="content tab-content">--}}
@@ -90,17 +90,30 @@
                 {{--                        @endfor--}}
                 {{--                    </div>--}}
                 {{--                </div>--}}
-                <div class="content padding-x tab-content">
-                    <div class="input-group mt-2">
-                        <select name="" id="" class="max-w-fit">
-                            <option value="">فرمت</option>
-                            <option value="">فایل ویدیویی</option>
-                            <option value="">فایل صوتی</option>
-                        </select>
-                        <input type="text" name="" placeholder="اسم فایل" class="max-w-fit">
-                        <input type="text" name="" class="ltr" placeholder="https://...">
-                        <a class="btn si-export-r" href="https://7learn.com/uploader/" target="_blank"></a>
-                    </div>
+                <div class="content padding-x tab-content active">
+                    <form method="post" action="{{ route('cms.post.upload.media', $post->id) }}" data-jsc="ajax-form"
+                          data-after-success="replace" data-target="#post-media-section">
+                        @csrf
+                        <input type="hidden" name="backurl" value="">
+                        <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
+                        <div class="input-group mt-2">
+                            <input type="text" name="title" placeholder="عنوان">
+                            <label class="bg-white">
+                                نمایش در مقاله
+                                <input type="hidden" class="switch me-2" name="is_published" value="false">
+                                <input type="checkbox" class="switch me-2" name="is_published" value="true">
+                            </label>
+                            <label class="btn sm position-relative">
+                                <i class="si-file-upload"></i>
+                                انتخاب فایل
+                                <input type="file" name="media" class="d-none">
+                            </label>
+                            <button type="submit" class="text-primary">آپلود</button>
+                        </div>
+                        <div id="post-media-section">
+                            @relativeInclude('upload-media', ['attachments' => $mediaAttachments])
+                        </div>
+                    </form>
                 </div>
             </section>
         </section>
@@ -294,4 +307,7 @@
 @section('footer')
     @include('Script::date-picker')
     @include('Script::ckeditor')
+@endsection
+@section('modals')
+    @include('Component::action-modal')
 @endsection
