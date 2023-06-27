@@ -72,19 +72,27 @@
                     <a class="item">
                         <i class="icon si-anchor"></i>
                         <div class="text">
-                            <span class="title">قلاب</span>
+                            <span class="title">قلاب
+                            <span class="badge-primary sm me-2 fa-number">{{ count($relatedHooks) }}</span>
+                            </span>
                         </div>
                     </a>
                     <a class="item">
                         <i class="icon si-video-queue"></i>
                         <div class="text">
-                            <span class="title">پادکست / ویدیو</span>
+                            <span class="title">پادکست / ویدیو
+                                <span
+                                    class="badge-primary sm me-2 fa-number">{{ count($podcastVideoAttachments) }}</span>
+                            </span>
                         </div>
                     </a>
                     <a class="item">
                         <i class="icon si-image-check"></i>
                         <div class="text">
-                            <span class="title">گالری / پیوست ها</span>
+                            <span class="title">گالری / پیوست ها
+                                <span
+                                    class="badge-primary sm me-2 fa-number">{{ count($galleryAttachments) }}</span>
+                            </span>
                         </div>
                     </a>
                     {{--                    <a class="item">--}}
