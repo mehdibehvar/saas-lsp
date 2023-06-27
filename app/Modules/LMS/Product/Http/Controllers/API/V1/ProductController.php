@@ -551,7 +551,10 @@ class ProductController extends Controller
 
         $productsByBestSellOrder = collect();
         foreach ($bestSell as $item) {
-            $productsByBestSellOrder->push(Product::find($item['entity_id']));
+            $product = Product::find($item['entity_id']);
+            $product->total_duration = $product->total_attachments_durations;
+
+            $productsByBestSellOrder->push($product);
         }
 
         $perPage = $request->get('per_page') ?? config('pagination.default_per_page');
