@@ -7,6 +7,7 @@ use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
+use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -52,7 +53,7 @@ class Cart extends Model
     {
         $cart = self::query()
             ->where('user_id', '=', $user->id)
-            ->whereIn('status', [CartStatus::DRAFT->value, CartStatus::PENDING->value])
+            ->whereIn('status', [CartStatus::DRAFT->value, CartStatus::PENDING->value, CartStatus::FAILED->value])
             ->first();
 
         if (! $cart) {
@@ -72,6 +73,48 @@ class Cart extends Model
             ->where('entity_type', '=', get_class($entity))
             ->where('entity_id', '=', $entity->id)
             ->first();
+    }
+
+    /**
+     * @throws CartException
+     */
+    public function pending()
+    {
+        if ($this->status->isLocked()) {
+            CartException::cartCannotBePaid();
+        }
+
+        $this->status = CartStatus::PENDING;
+
+        return $this;
+    }
+
+    /**
+     * @throws CartException
+     */
+    public function paid()
+    {
+        if ($this->status->isLocked()) {
+            CartException::cartCannotBePaid();
+        }
+
+        $this->status = CartStatus::PAID;
+
+        return $this;
+    }
+
+    /**
+     * @throws CartException
+     */
+    public function failed()
+    {
+        if ($this->status->isLocked()) {
+            CartException::cartCannotBeFailed();
+        }
+
+        $this->status = CartStatus::FAILED;
+
+        return $this;
     }
 
     public function user(): BelongsTo

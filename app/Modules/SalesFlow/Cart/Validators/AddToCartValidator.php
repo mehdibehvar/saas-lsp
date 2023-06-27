@@ -3,10 +3,6 @@
 namespace App\Modules\SalesFlow\Cart\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Core\User\Facades\UserService;
-use App\Modules\LMS\Product\Entities\Product;
-use App\Modules\SalesFlow\Cart\Entities\CartItem;
-use Illuminate\Database\Eloquent\Builder;
 
 class AddToCartValidator extends EntityValidator
 {
@@ -43,18 +39,6 @@ class AddToCartValidator extends EntityValidator
         $entity = $et::query()->find($this->get('entity_id'));
         if (! $entity) {
             $this->setError('آيتم مورد نظر یافت نشد.');
-
-            return true;
-        }
-
-        if ($et == Product::class && CartItem::query()
-                ->whereHas('cart', function (Builder $query) {
-                    $query->where('user_id', '=', UserService::userId());
-                })
-                ->where('entity_type', '=', $et)
-                ->where('entity_id', '=', $entity->id)
-                ->exists()) {
-            $this->setError('این محصول در سبد شما وجود دارد.');
 
             return true;
         }

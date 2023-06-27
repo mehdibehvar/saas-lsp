@@ -2,6 +2,8 @@
 
 namespace App\Modules\SalesFlow\Cart\Entities;
 
+use App\Modules\HLMS\Entities\Course;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartItemFactory;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Utilities\CartUtil;
@@ -25,6 +27,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  *
  * @property Cart $cart
  * @property Coupon $coupon
+ * @property MorphTo $entity
  */
 class CartItem extends Model
 {

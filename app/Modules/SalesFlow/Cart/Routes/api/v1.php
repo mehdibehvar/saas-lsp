@@ -6,14 +6,13 @@ use App\Modules\SalesFlow\Cart\Http\Controllers\API\CouponController;
 use Illuminate\Support\Facades\Route;
 use App\Modules\SalesFlow\Cart\Http\Controllers\API\CartController;
 
-Route::prefix('v1/cart')
+Route::prefix('cart')
     ->middleware('auth:sanctum')
     ->group(function () {
         Route::get('screen', [CartController::class, 'screen'])
             ->can('view', Cart::class);
 
-        Route::post('add', [CartController::class, 'addItem'])
-            ->can('add', Cart::class);
+        Route::post('add', [CartController::class, 'addItem']);
 
         Route::delete('delete/{cartItem}', [CartController::class, 'deleteItem'])
             ->can('delete', 'cartItem');
@@ -21,7 +20,7 @@ Route::prefix('v1/cart')
         //Route::get('{id}', [CartController::class, 'find']);
     });
 
-Route::prefix('v1/coupon')
+Route::prefix('coupon')
     ->middleware('auth:sanctum')
     ->group(function () {
         Route::post('apply/{cart}', [CouponController::class, 'apply']);
