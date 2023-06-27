@@ -2,11 +2,9 @@
 
 namespace App\Modules\SalesFlow\Payment\Entities;
 
-use App\Modules\SalesFlow\Payment\Entities\Payment as PaymentModel;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
-use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use Illuminate\Database\Eloquent\Model;
 
@@ -44,20 +42,24 @@ class Payment extends Model
 
     public static function init(Cart $cart, Gateway $gateway, $ip)
     {
-        $payment = new PaymentModel;
-        $payment->cart_id = $cart->id;
-        $payment->gateway_id = $gateway->id;
-        $payment->amount = $cart->final_price;
-        $payment->status = PaymentStatus::UNPAID;
-        $payment->ip = $ip;
-        $payment->save();
-
-        return $payment;
+        return self::query()
+            ->firstOrCreate(
+                [
+                    'cart_id' => $cart->id,
+                    'gateway_id' => $gateway->id,
+                    'amount' => $cart->final_price,
+                    'status' => PaymentStatus::UNPAID->value,
+                ],
+                ['ip' => $ip]
+            );
     }
 
+    /**
+     * @throws PaymentException
+     */
     public function paid()
     {
-        if (PaymentStatus::PAID === $this->status) {
+        if ($this->status->isPaid()) {
             PaymentException::paymentCannotBePaid();
         }
 

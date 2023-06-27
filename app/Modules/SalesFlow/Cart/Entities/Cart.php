@@ -53,7 +53,7 @@ class Cart extends Model
     {
         $cart = self::query()
             ->where('user_id', '=', $user->id)
-            ->whereIn('status', [CartStatus::DRAFT->value, CartStatus::PENDING->value])
+            ->whereIn('status', [CartStatus::DRAFT->value, CartStatus::PENDING->value, CartStatus::FAILED->value])
             ->first();
 
         if (! $cart) {
@@ -75,13 +75,12 @@ class Cart extends Model
             ->first();
     }
 
+    /**
+     * @throws CartException
+     */
     public function pending()
     {
-        if (
-            $this->status->is(CartStatus::CANCELED) ||
-            $this->status->is(CartStatus::EXPIRED) ||
-            $this->status->is(CartStatus::PAID)
-        ) {
+        if ($this->status->isLocked()) {
             CartException::cartCannotBePaid();
         }
 
@@ -90,13 +89,12 @@ class Cart extends Model
         return $this;
     }
 
+    /**
+     * @throws CartException
+     */
     public function paid()
     {
-        if (
-            $this->status === CartStatus::PAID ||
-            $this->status === CartStatus::EXPIRED ||
-            $this->status === CartStatus::CANCELED
-        ) {
+        if ($this->status->isLocked()) {
             CartException::cartCannotBePaid();
         }
 
@@ -105,13 +103,12 @@ class Cart extends Model
         return $this;
     }
 
+    /**
+     * @throws CartException
+     */
     public function failed()
     {
-        if (
-            $this->status === CartStatus::PAID ||
-            $this->status === CartStatus::EXPIRED ||
-            $this->status === CartStatus::CANCELED
-        ) {
+        if ($this->status->isLocked()) {
             CartException::cartCannotBeFailed();
         }
 

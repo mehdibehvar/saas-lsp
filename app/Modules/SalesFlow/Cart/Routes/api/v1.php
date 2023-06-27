@@ -12,8 +12,7 @@ Route::prefix('cart')
         Route::get('screen', [CartController::class, 'screen'])
             ->can('view', Cart::class);
 
-        Route::post('add', [CartController::class, 'addItem'])
-            ->can('add', Cart::class);
+        Route::post('add', [CartController::class, 'addItem']);
 
         Route::delete('delete/{cartItem}', [CartController::class, 'deleteItem'])
             ->can('delete', 'cartItem');
