@@ -113,7 +113,7 @@
                                     <p class="text">{{ strip_tags($persona->description) }}</p>
                                     <input class="hide" type="checkbox" name="persona_ids[]"
                                            value="{{ $persona->id }}"
-                                           @if(in_array($persona->id, json_decode($post->persona_ids,true))) checked="checked" @endif>
+                                           @if(in_array($persona->id, json_decode($post->persona_ids ?? [],true))) checked="checked" @endif>
                                 </div>
                             </div>
                         @endforeach
