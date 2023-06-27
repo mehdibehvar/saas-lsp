@@ -22,7 +22,7 @@ Route::prefix('v1/lms/product')->name('api.lms.product.')->group(function () {
     Route::get('stats', [ProductController::class, 'stats']);
     Route::get('{product:id}/faculty', [ProductController::class, 'getFaculty']);
     Route::get('{product:id}/demo', [ProductController::class, 'getDemoVideos']);
-    Route::get('{product:id}/chapters', [ProductController::class, 'ch  apters']);
+    Route::get('{product:id}/chapters', [ProductController::class, 'chapters']);
     Route::get('{product:id}/item/{id}/next', [ProductController::class, 'getNextItem']);
     Route::get('{product:id}/item/{id}/prev', [ProductController::class, 'getPrevItem']);
     Route::get('search', [ProductController::class, 'search'])->name('search');
