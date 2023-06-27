@@ -156,9 +156,9 @@
                                 </label>
                             @endforeach
                         </div>
-                        <div id="type-response" class="pe-4 text-primary">
-                        </div>
                         <div class="padding">
+                            <div id="type-response">
+                            </div>
                             <button class="btn-primary sm w-100">
                                 <i class="si-diskette d-none d-sm-inline-flex"></i>
                                 ذخیره
