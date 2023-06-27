@@ -437,6 +437,12 @@ class ProductController extends Controller
             ->orWhere('id', $id)
             ->first();
 
+        $product->total_duration = $product->total_attachments_durations;
+        $product->overall_review = ceil($product->overall_review);
+        $product->enrollments_count = $product->enrollments_count;
+        $product->persona = $product->personas_detail;
+        $product->items_count = $product->published_items_count;
+
         return JsonResponse::success('', ($product?->toArray() ?? []));
     }
 
