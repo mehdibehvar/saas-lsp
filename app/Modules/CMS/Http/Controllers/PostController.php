@@ -139,8 +139,9 @@ class PostController extends Controller
         $categories = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Category->value)->where('module', TermModule::CMS->value)->latest()->get();
         $tags = Term::select(['id', 'name_fa', 'type'])->where('type', TermType::Tag->value)->where('module', TermModule::General->value)->latest()->get();
         $mediaAttachments = $post->attachments()->latest()->get();
+        $personas = Persona::select(['id', 'name', 'image', 'description'])->latest()->get();
 
-        return WebResponse::view('modules.cms.post.form-edit', compact('post', 'categories', 'tags', 'mediaAttachments'));
+        return WebResponse::view('modules.cms.post.form-edit', compact('post', 'categories', 'tags', 'mediaAttachments', 'personas'));
     }
 
     public function update(Request $request, Post $post)
@@ -172,8 +173,8 @@ class PostController extends Controller
         }
 
         if (in_array($request->get('type'), [PostType::Video->value, PostType::Podcast->value])) {
-            $text = sprintf('فایل %s خود را از بخش "مدیای اختصاصی" آپلود نمایید!', PostType::tryFrom($request->get('type'))->toPersian());
-            $returnHtml = ['html' => "<div class='alert bg-danger-85 mb-2'><i class='si-info'></i>$text</div>"];
+            $text = sprintf('فایل %s خود را از بخش "پادکست / ویدیو" آپلود نمایید!', PostType::tryFrom($request->get('type'))->toPersian());
+            $returnHtml = ['html' => "<div class='alert bg-secondary-85 mb-2'><i class='si-info'></i>$text</div>"];
         }
 
         $post->update(

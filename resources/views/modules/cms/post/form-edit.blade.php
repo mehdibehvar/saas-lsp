@@ -62,15 +62,27 @@
             <section style="margin-bottom: calc(var(--gutter) * 15)" data-jsc="tabs">
                 <div class="header p-0 card-info ">
                     <a class="item active">
-                        <i class="icon si-chart-bar"></i>
+                        <i class="icon si-google"></i>
                         <div class="text">
                             <span class="title">سئو</span>
                         </div>
                     </a>
                     <a class="item">
-                        <i class="icon si-chart-bar"></i>
+                        <i class="icon si-users"></i>
                         <div class="text">
-                            <span class="title">مدیای اختصاصی</span>
+                            <span class="title">پرسونا</span>
+                        </div>
+                    </a>
+                    <a class="item">
+                        <i class="icon si-video-queue"></i>
+                        <div class="text">
+                            <span class="title">پادکست / ویدیو</span>
+                        </div>
+                    </a>
+                    <a class="item">
+                        <i class="icon si-image-check"></i>
+                        <div class="text">
+                            <span class="title">گالری / پیوست ها</span>
                         </div>
                     </a>
                     {{--                    <a class="item">--}}
@@ -80,17 +92,33 @@
                     {{--                        </div>--}}
                     {{--                    </a>--}}
                 </div>
-                <div class="content padding-x tab-content" data-jsc="tabs">
+                <div class="content padding-x tab-content active" data-jsc="tabs">
                     @relativeInclude('partials._seo-tab')
                 </div>
-                {{--                <div class="content tab-content">--}}
-                {{--                    <div class="list hoverable-list">--}}
-                {{--                        @for($i = 1; $i <= 6; $i++)--}}
-                {{--                            <a href="#"><i class="si-chart-bar-r icon"></i><?= FAKER('article') ?></a>--}}
-                {{--                        @endfor--}}
-                {{--                    </div>--}}
-                {{--                </div>--}}
-                <div class="content padding-x tab-content active">
+                <div class="content tab-content padding">
+                    <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form">
+                        @csrf
+                        <input type="hidden" name="id" value="{{ $post->id }}">
+                        @foreach($personas as $persona)
+                            <div class="col-12 mb-2">
+                                <div class="card-checked">
+                                    <div class="header">
+                                        <img class="avatar lg"
+                                             src="{{ \Illuminate\Support\Facades\Storage::url($persona->image ?? '') }}"
+                                             alt="">
+                                        <span class="title">{{ $persona->name }}</span>
+                                    </div>
+                                    <p class="text">{{ strip_tags($persona->description) }}</p>
+                                    <input class="hide" type="checkbox" name="persona_ids[]"
+                                           value="{{ $persona->id }}"
+                                           @if(in_array($persona->id, json_decode($post->persona_ids,true))) checked="checked" @endif>
+                                </div>
+                            </div>
+                        @endforeach
+                        <button type="submit" class="btn-primary sm">ذخیره</button>
+                    </form>
+                </div>
+                <div class="content padding-x tab-content">
                     <form method="post" action="{{ route('cms.post.upload.media', $post->id) }}" data-jsc="ajax-form"
                           data-after-success="replace" data-target="#post-media-section">
                         @csrf
@@ -98,10 +126,10 @@
                         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                         <div class="input-group mt-2">
                             <input type="text" name="title" placeholder="عنوان">
-                            <label class="bg-white">
+                            <label class="bg-white cursor-pointer">
                                 نمایش در مقاله
-                                <input type="hidden" class="switch me-2" name="is_published" value="false">
-                                <input type="checkbox" class="switch me-2" name="is_published" value="true">
+                                <input type="hidden" class="switch me-2" name="is_displayed" value="false">
+                                <input type="checkbox" class="switch me-2" name="is_displayed" value="true">
                             </label>
                             <label class="btn sm position-relative">
                                 <i class="si-file-upload"></i>
@@ -115,6 +143,38 @@
                         </div>
                     </form>
                 </div>
+                <div class="content padding-x tab-content">
+                    <form method="post" action="{{ route('cms.post.upload.media', $post->id) }}" data-jsc="ajax-form"
+                          data-after-success="replace" data-target="#post-media-section">
+                        @csrf
+                        <input type="hidden" name="backurl" value="">
+                        <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
+                        <div class="input-group mt-2">
+                            <input type="text" name="title" placeholder="عنوان">
+                            <label class="bg-white cursor-pointer">
+                                نمایش در مقاله
+                                <input type="hidden" class="switch me-2" name="is_displayed" value="false">
+                                <input type="checkbox" class="switch me-2" name="is_displayed" value="true">
+                            </label>
+                            <label class="btn sm position-relative">
+                                <i class="si-file-upload"></i>
+                                انتخاب فایل
+                                <input type="file" name="media" class="d-none">
+                            </label>
+                            <button type="submit" class="text-primary">آپلود</button>
+                        </div>
+                        <div id="post-media-section">
+                            @relativeInclude('upload-media', ['attachments' => $mediaAttachments])
+                        </div>
+                    </form>
+                </div>
+                {{--                <div class="content tab-content">--}}
+                {{--                    <div class="list hoverable-list">--}}
+                {{--                        @for($i = 1; $i <= 6; $i++)--}}
+                {{--                            <a href="#"><i class="si-chart-bar-r icon"></i><?= FAKER('article') ?></a>--}}
+                {{--                        @endfor--}}
+                {{--                    </div>--}}
+                {{--                </div>--}}
             </section>
         </section>
         <section class="parent radius sm drawer-lg drawer-section">
