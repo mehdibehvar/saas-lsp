@@ -69,10 +69,16 @@
                             <span class="title">سئو</span>
                         </div>
                     </a>
+                    {{--                    <a class="item">--}}
+                    {{--                        <i class="icon si-users"></i>--}}
+                    {{--                        <div class="text">--}}
+                    {{--                            <span class="title">پرسونا</span>--}}
+                    {{--                        </div>--}}
+                    {{--                    </a>--}}
                     <a class="item">
-                        <i class="icon si-users"></i>
+                        <i class="icon si-anchor"></i>
                         <div class="text">
-                            <span class="title">پرسونا</span>
+                            <span class="title">قلاب</span>
                         </div>
                     </a>
                     <a class="item">
@@ -98,27 +104,7 @@
                     @relativeInclude('partials._seo-tab')
                 </div>
                 <div class="content tab-content padding">
-                    <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form">
-                        @csrf
-                        <input type="hidden" name="id" value="{{ $post->id }}">
-                        @foreach($personas as $persona)
-                            <div class="col-12 mb-2">
-                                <div class="card-checked">
-                                    <div class="header">
-                                        <img class="avatar lg"
-                                             src="{{ \Illuminate\Support\Facades\Storage::url($persona->image ?? '') }}"
-                                             alt="">
-                                        <span class="title">{{ $persona->name }}</span>
-                                    </div>
-                                    <p class="text">{{ strip_tags($persona->description) }}</p>
-                                    <input class="hide" type="checkbox" name="persona_ids[]"
-                                           value="{{ $persona->id }}"
-                                           @if(in_array($persona->id, json_decode($post->persona_ids ?? '[]',true))) checked="checked" @endif>
-                                </div>
-                            </div>
-                        @endforeach
-                        <button type="submit" class="btn-primary sm">ذخیره</button>
-                    </form>
+
                 </div>
                 <div class="content padding-x tab-content">
                     <form method="post" action="{{ route('cms.post.upload.media', $post->id) }}" data-jsc="ajax-form"
@@ -349,10 +335,34 @@
                     </form>
                 </div>
             </section>
-            {{--            <span class="t-subtitle pb-4 pb-md-5 pe-3 pe-sm-0">--}}
-            {{--                <i class="si-arrow-swap-r" style="transform: rotate(90deg)"></i>--}}
-            {{--                می‌توانید سکشن‌های بالا را جابجا کنید--}}
-            {{--            </span>--}}
+            <section class="collapse @if(!is_null($post->persona_ids)) collapsed @endif">
+                <div class="header">
+                    <span class="title">پرسونا</span>
+                    <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
+                          onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                </div>
+                <div class="content collapse-content">
+                    <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form">
+                        @csrf
+                        <input type="hidden" name="id" value="{{ $post->id }}">
+                        @foreach($personas as $persona)
+                            <div class="list hoverable-list p-xs t-sm scrollable">
+                                {{--                                <div class="card-checked">--}}
+                                <label data-tooltip="{{ $persona->description }}">
+                                    <input class="hide" type="checkbox" name="persona_ids[]"
+                                           value="{{ $persona->id }}"
+                                           @if(in_array($persona->id, json_decode($post->persona_ids ?? '[]',true))) checked="checked" @endif>
+                                    <span class="fw-700">{{ $persona->name }}</span>
+                                </label>
+                                {{--                                </div>--}}
+                            </div>
+                        @endforeach
+                        <div class="padding">
+                            <button type="submit" class="btn-primary sm w-100">ذخیره</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
             @if(strlen(strip_tags($post->note)) > 10)
                 <section class="collapse">
                     <div class="header">
@@ -365,6 +375,10 @@
                     </div>
                 </section>
             @endif
+            {{--            <span class="t-subtitle pb-4 pb-md-5 pe-3 pe-sm-0">--}}
+            {{--                <i class="si-arrow-swap-r" style="transform: rotate(90deg)"></i>--}}
+            {{--                می‌توانید سکشن‌های بالا را جابجا کنید--}}
+            {{--            </span>--}}
         </section>
     </div>
 @endsection
