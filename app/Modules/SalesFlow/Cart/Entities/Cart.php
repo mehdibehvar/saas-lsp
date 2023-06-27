@@ -92,7 +92,11 @@ class Cart extends Model
 
     public function paid()
     {
-        if ($this->status !== CartStatus::PENDING) {
+        if (
+            $this->status === CartStatus::PAID ||
+            $this->status === CartStatus::EXPIRED ||
+            $this->status === CartStatus::CANCELED
+        ) {
             CartException::cartCannotBePaid();
         }
 
@@ -103,6 +107,14 @@ class Cart extends Model
 
     public function failed()
     {
+        if (
+            $this->status === CartStatus::PAID ||
+            $this->status === CartStatus::EXPIRED ||
+            $this->status === CartStatus::CANCELED
+        ) {
+            CartException::cartCannotBeFailed();
+        }
+
         $this->status = CartStatus::FAILED;
 
         return $this;

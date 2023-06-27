@@ -24,7 +24,7 @@ class CartController extends Controller
                        'items.entity.items',
                    ])
             ->where('user_id', '=', UserService::userId())
-            ->whereIn('status', [CartStatus::DRAFT->value, CartStatus::PENDING->value])
+            ->whereIn('status', [CartStatus::DRAFT->value, CartStatus::PENDING->value, CartStatus::FAILED->value])
             ->orderBy('created_at', 'DESC')
             ->first();
 

@@ -8,10 +8,10 @@ Route::prefix('payment')
     ->name('salesflow.payment.')
     ->group(function () {
         // Request to gateway
-        Route::get('request/{cart}', [PaymentController::class, 'payRequest'])
+        Route::post('request/{cart}', [PaymentController::class, 'payRequest'])
             ->name('request');
 
         // Response Gateway
-        Route::get('response/{payment}', [PaymentController::class, 'payResponse'])
+        Route::post('response/{payment}', [PaymentController::class, 'payResponse'])
             ->name('response');
     });

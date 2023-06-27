@@ -57,7 +57,7 @@ class Payment extends Model
 
     public function paid()
     {
-        if (PaymentStatus::UNPAID !== $this->status) {
+        if (PaymentStatus::PAID === $this->status) {
             PaymentException::paymentCannotBePaid();
         }
 

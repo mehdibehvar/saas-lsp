@@ -2,7 +2,7 @@
 
 namespace App\Modules\SalesFlow\Payment\Http\Controllers\API;
 
-use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Events\CartFailed;
@@ -11,7 +11,6 @@ use App\Modules\SalesFlow\Payment\Entities\Payment as PaymentModel;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
-use App\Modules\SalesFlow\Payment\Exceptions\Technical\GatewayException;
 use Exception;
 use Illuminate\Http\Request;
 use Shetabit\Multipay\Exceptions\InvalidPaymentException;
@@ -31,14 +30,19 @@ class PaymentController
             $payment->save();
         };
 
+        $callbackUrl = $request->get('callbackUrl');
+        $callbackUrl = str_replace('###payment_id###', $payment->id, $callbackUrl);
+
         try {
-            return Payment::via($gateway->driver)
+            $response = Payment::via($gateway->driver)
                 ->config($gateway->auth_info)
-                ->callbackUrl(route('salesflow.payment.response', $payment->id))
+                ->callbackUrl($callbackUrl)
                 ->purchase((new Invoice)->amount($payment->amount), $callback)
                 ->pay()->render();
+
+            return JsonResponse::success('', ['html' => $response]);
         }catch (Exception $e) {
-            GatewayException::communicationFailed();
+            return JsonResponse::unprocessableEntity('مشکل رخ داده است، لطفا مجددا تلاش کنید.');
         }
     }
 
@@ -59,7 +63,7 @@ class PaymentController
             $payment->cart->failed()->save();
             event(new CartFailed($payment->cart, $user));
 
-            return WebResponse::redirectFailed('salesflow.cart.list', $exception->getMessage());
+            return JsonResponse::unprocessableEntity($exception->getMessage(), ['cart' => $payment->cart_id]);
         }
 
         $payment->ref_id = $receipt->getReferenceId();
@@ -70,6 +74,6 @@ class PaymentController
         $payment->cart->paid()->save();
         event(new CartPaid($payment->cart, $user));
 
-        return WebResponse::redirectSuccess('salesflow.cart.list', 'پرداخت با موفقیت انجام شد.');
+        return JsonResponse::success('پرداخت با موفقیت انجام شد.');
     }
 }
