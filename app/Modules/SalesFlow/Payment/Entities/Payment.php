@@ -62,6 +62,8 @@ class Payment extends Model
         }
 
         $this->status = PaymentStatus::PAID;
+
+        return $this;
     }
 
     public function cart(): BelongsTo

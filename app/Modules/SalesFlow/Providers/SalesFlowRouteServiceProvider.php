@@ -30,8 +30,12 @@ class SalesFlowRouteServiceProvider extends ServiceProvider
 
     protected function mapApiRoutes()
     {
-        Route::prefix('api')
+        Route::prefix('api/v1')
             ->middleware('api')
             ->group(module_path('SalesFlow', 'Cart/Routes/api/v1.php'));
+
+        Route::prefix('api/v1')
+            ->middleware('api')
+            ->group(module_path('SalesFlow', 'Payment/Routes/api/v1.php'));
     }
 }

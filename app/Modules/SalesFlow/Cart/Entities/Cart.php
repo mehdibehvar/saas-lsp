@@ -86,20 +86,26 @@ class Cart extends Model
         }
 
         $this->status = CartStatus::PENDING;
+
+        return $this;
     }
 
     public function paid()
     {
-        if ($this->status !== CartStatus::PENDING){
+        if ($this->status !== CartStatus::PENDING) {
             CartException::cartCannotBePaid();
         }
 
         $this->status = CartStatus::PAID;
+
+        return $this;
     }
 
     public function failed()
     {
         $this->status = CartStatus::FAILED;
+
+        return $this;
     }
 
     public function user(): BelongsTo
