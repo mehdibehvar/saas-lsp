@@ -1,4 +1,5 @@
 :root {
+  --base-gutter: 1rem !important;
   --page-editor-color-primary: #1273EB;
   --page-editor-color-primary-85: #3688ee;
   --page-editor-color-primary-70: #599df1;
