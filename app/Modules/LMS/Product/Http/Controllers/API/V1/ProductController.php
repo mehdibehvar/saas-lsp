@@ -448,9 +448,10 @@ class ProductController extends Controller
 
     public function param(Request $request)
     {
-        $exceptList = ['with', 'per_page', 'page', 'categories', 'order-by', 'persona', 'product_type'];
+        $exceptList = ['with', 'per_page', 'page', 'categories', 'order-by', 'persona', 'product_type', 's'];
         $products = (new ProductsFilter())
             ->with($request->get('with') ?? [])
+            ->search($request->get('s'))
             ->queryParams($request->except($exceptList) ?? [])
             ->terms($request->get('categories'))
             ->filter(['persona' => $request->get('persona'), 'product_type' => $request->get('product_type')]);
