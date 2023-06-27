@@ -13,7 +13,6 @@ use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
-use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
 use App\Modules\SalesFlow\Payment\Exceptions\Technical\GatewayException;
 use App\Modules\SalesFlow\Payment\Http\Filters\PaymentFilter;
 use Exception;
@@ -37,23 +36,11 @@ class PaymentController
 
     public function payRequest(Cart $cart, Request $request)
     {
-        if ($cart->status->is(CartStatus::CANCELED) || $cart->status->is(CartStatus::EXPIRED)
-            || $cart->status->is(CartStatus::PAID)) {
-            PaymentException::notPossiblePayThisCart();
-        }
-
-        $cart->status = CartStatus::PENDING;
+        $cart->pending();
         $cart->save();
 
         $gateway = Gateway::getCurrent($request->get('gateway'));
-
-        $payment = new PaymentModel;
-        $payment->cart_id = $cart->getKey();
-        $payment->gateway_id = $gateway->getKey();
-        $payment->amount = $cart->final_price;
-        $payment->status = PaymentStatus::UNPAID;
-        $payment->ip = $request->ip();
-        $payment->save();
+        $payment = PaymentModel::init($cart, $gateway, $request->ip());
 
         $callback = function ($driver, $transactionId) use ($payment) {
             $payment->transaction_id = $transactionId;
@@ -85,7 +72,7 @@ class PaymentController
             $payment->error_message = $exception->getMessage();
             event(new PaymentFailed($payment, $user));
 
-            $payment->cart->status = CartStatus::FAILED;
+            $payment->cart->failed();
             $payment->cart->save();
             event(new CartFailed($payment->cart, $user));
 
@@ -94,11 +81,11 @@ class PaymentController
 
         $payment->ref_id = $receipt->getReferenceId();
         $payment->authority = $request->get('Authority');
-        $payment->status = PaymentStatus::PAID;
+        $payment->paid();
         $payment->save();
         event(new PaymentPaid($payment, $user));
 
-        $payment->cart->status = CartStatus::PAID;
+        $payment->cart->paid();
         $payment->cart->save();
         event(new CartPaid($payment->cart, $user));
 

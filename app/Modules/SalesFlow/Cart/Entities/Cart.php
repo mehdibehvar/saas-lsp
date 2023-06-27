@@ -7,6 +7,7 @@ use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
+use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -72,6 +73,33 @@ class Cart extends Model
             ->where('entity_type', '=', get_class($entity))
             ->where('entity_id', '=', $entity->id)
             ->first();
+    }
+
+    public function pending()
+    {
+        if (
+            $this->status->is(CartStatus::CANCELED) ||
+            $this->status->is(CartStatus::EXPIRED) ||
+            $this->status->is(CartStatus::PAID)
+        ) {
+            CartException::cartCannotBePaid();
+        }
+
+        $this->status = CartStatus::PENDING;
+    }
+
+    public function paid()
+    {
+        if ($this->status !== CartStatus::PENDING){
+            CartException::cartCannotBePaid();
+        }
+
+        $this->status = CartStatus::PAID;
+    }
+
+    public function failed()
+    {
+        $this->status = CartStatus::FAILED;
     }
 
     public function user(): BelongsTo
