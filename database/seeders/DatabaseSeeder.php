@@ -10,6 +10,7 @@ use App\Core\Comment\Database\Seeders\CommentTableSeeder;
 use App\Core\General\Database\Seeders\PersistToTableSeeder;
 use App\Core\Persona\Database\Seeders\PersonaTableSeeder;
 use App\Core\Platform\Database\Seeders\PlatformDatabaseSeeder;
+use App\Core\Platform\Database\Seeders\ServicesSettingsSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\Platform\Icon\Database\Seeders\IconSeeder;
 use App\Core\Platform\Quickbar\Database\Seeders\QuickbarSeeder;
@@ -70,6 +71,7 @@ class DatabaseSeeder extends Seeder
             QuickbarSeeder::class,
             MarketingDatabaseSeeder::class,
             WidgetTableSeeder::class,
+            ServicesSettingsSeeder::class,
         ]);
     }
 }
