@@ -198,7 +198,7 @@
                     <span class="title">
                         نوع مقاله
                         @if(!is_null($post->type))
-                            <span class="badge-primary-light sm me-2">{{ $post->type->toPersian() }}</span>
+                            <span class="badge-primary-light sm me-2 fa-number">{{ $post->type->toPersian() }}</span>
                         @endif
                     </span>
                     <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
@@ -239,7 +239,7 @@
                             دسته‌بندی
                             @if($post->terms->where('type','category')->count() != 0)
                                 <span
-                                    class="badge-primary-light sm me-2"
+                                    class="badge-primary-light sm me-2 fa-number"
                                     title="{{ implode(' | ', $post->terms->where('type', 'category')->pluck('name_fa')->toArray()) }}">{{ $post->terms->where('type','category')->count() }} عدد</span>
                             @endif
                         </span>
@@ -273,7 +273,7 @@
                             برچسب‌ها
                             @if($post->terms->where('type','tag')->count() != 0)
                                 <span
-                                    class="badge-primary-light sm me-2"
+                                    class="badge-primary-light sm me-2 fa-number"
                                     title="{{ implode(' | ', $post->terms->where('type', 'tag')->pluck('name_fa')->toArray()) }}">{{ $post->terms->where('type','tag')->count() }} عدد</span>
                             @endif
                         </span>
@@ -298,6 +298,39 @@
                     </div>
                 </section>
             </form>
+            <section class="collapse @if(!is_null($post->persona_ids)) collapsed @endif">
+                <div class="header">
+                    <span class="title">پرسونا
+                    @if(sizeof(json_decode($post->persona_ids ?? '[]')) != 0)
+                            <span
+                                class="badge-primary-light sm me-2 fa-number">{{ sizeof(json_decode($post->persona_ids ?? '[]')) }} عدد</span>
+                        @endif
+                    </span>
+                    <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
+                          onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                </div>
+                <div class="content collapse-content">
+                    <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form">
+                        @csrf
+                        <input type="hidden" name="id" value="{{ $post->id }}">
+                        @foreach($personas as $persona)
+                            <div class="list hoverable-list p-xs t-sm scrollable">
+                                {{--                                <div class="card-checked">--}}
+                                <label data-tooltip="{{ $persona->description }}">
+                                    <input class="hide" type="checkbox" name="persona_ids[]"
+                                           value="{{ $persona->id }}"
+                                           @if(in_array($persona->id, json_decode($post->persona_ids ?? '[]',true))) checked="checked" @endif>
+                                    <span class="fw-700">{{ $persona->name }}</span>
+                                </label>
+                                {{--                                </div>--}}
+                            </div>
+                        @endforeach
+                        <div class="padding">
+                            <button type="submit" class="btn-primary sm w-100">ذخیره</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
             <section class="collapse @if(!is_null($post->thumbnail)) collapsed @endif">
                 <div class="header">
                     <span class="title">تصویر شاخص</span>
@@ -334,34 +367,6 @@
                         {{--                                                     حداکثر اندازه پرونده برای بارگذاری: 500 مگابایت.--}}
                         {{--                        </span>--}}
 
-                    </form>
-                </div>
-            </section>
-            <section class="collapse @if(!is_null($post->persona_ids)) collapsed @endif">
-                <div class="header">
-                    <span class="title">پرسونا</span>
-                    <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                          onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
-                </div>
-                <div class="content collapse-content">
-                    <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form">
-                        @csrf
-                        <input type="hidden" name="id" value="{{ $post->id }}">
-                        @foreach($personas as $persona)
-                            <div class="list hoverable-list p-xs t-sm scrollable">
-                                {{--                                <div class="card-checked">--}}
-                                <label data-tooltip="{{ $persona->description }}">
-                                    <input class="hide" type="checkbox" name="persona_ids[]"
-                                           value="{{ $persona->id }}"
-                                           @if(in_array($persona->id, json_decode($post->persona_ids ?? '[]',true))) checked="checked" @endif>
-                                    <span class="fw-700">{{ $persona->name }}</span>
-                                </label>
-                                {{--                                </div>--}}
-                            </div>
-                        @endforeach
-                        <div class="padding">
-                            <button type="submit" class="btn-primary sm w-100">ذخیره</button>
-                        </div>
                     </form>
                 </div>
             </section>
