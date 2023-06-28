@@ -4,6 +4,7 @@ namespace App\Core\Term\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Term\Enums\TermModule;
+use App\Core\Term\Enums\TermType;
 use App\Core\Term\Events\TermCreated;
 use App\Core\Term\Events\TermDeleted;
 use App\Core\Term\Events\TermUpdated;
@@ -25,9 +26,11 @@ class TermController extends Controller
         if (!$request->has('type') || ($request->get('type') != 'tag' && !$request->has('module')))
             abort(401);
 
+        $module = $request->get('type') == TermType::Tag->value ? '' : $request->get('module');
+
         $paginateTerms = (new TermFilter)
             ->byType($request->get('type'))
-            ->byModule($request->get('module'))
+            ->byModule($module)
             ->search($request->get('s'))
             ->with(['posts', 'term'])
             ->latest()

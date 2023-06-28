@@ -51,7 +51,9 @@
                             </div>
                             <div class="col-12 mt-4">
                                 <textarea name="content" class="editor" cols="30" rows="10"
-                                          style="min-height: 650px">
+                                          style="min-height: 650px"
+                                          data-et="{{ \App\Modules\CMS\Entities\Post::class }}"
+                                          data-ei="{{ $post->id }}">
                                     {{ $post->content }}
                                 </textarea>
                             </div>
@@ -62,46 +64,107 @@
             <section style="margin-bottom: calc(var(--gutter) * 15)" data-jsc="tabs">
                 <div class="header p-0 card-info ">
                     <a class="item active">
-                        <i class="icon si-chart-bar"></i>
+                        <i class="icon si-google"></i>
                         <div class="text">
                             <span class="title">سئو</span>
                         </div>
                     </a>
                     <a class="item">
-                        <i class="icon si-chart-bar"></i>
+                        <i class="icon si-anchor"></i>
                         <div class="text">
-                            <span class="title">مقالات مرتبط</span>
+                            <span class="title">قلاب
+                            <span class="badge-primary sm me-2 fa-number">{{ count($relatedHooks) }}</span>
+                            </span>
                         </div>
                     </a>
                     <a class="item">
-                        <i class="icon si-chart-bar"></i>
+                        <i class="icon si-video-queue"></i>
                         <div class="text">
-                            <span class="title">مدیای اختصاصی</span>
+                            <span class="title">پادکست / ویدیو
+                                <span
+                                    class="badge-primary sm me-2 fa-number">{{ count($podcastVideoAttachments) }}</span>
+                            </span>
                         </div>
                     </a>
+                    <a class="item">
+                        <i class="icon si-image-check"></i>
+                        <div class="text">
+                            <span class="title">گالری / پیوست ها
+                                <span
+                                    class="badge-primary sm me-2 fa-number">{{ count($galleryAttachments) }}</span>
+                            </span>
+                        </div>
+                    </a>
+                    {{--                    <a class="item">--}}
+                    {{--                        <i class="icon si-chart-bar"></i>--}}
+                    {{--                        <div class="text">--}}
+                    {{--                            <span class="title">مقالات مرتبط</span>--}}
+                    {{--                        </div>--}}
+                    {{--                    </a>--}}
                 </div>
                 <div class="content padding-x tab-content active" data-jsc="tabs">
                     @relativeInclude('partials._seo-tab')
                 </div>
-                <div class="content tab-content">
-                    <div class="list hoverable-list">
-                        @for($i = 1; $i <= 6; $i++)
-                            <a href="#"><i class="si-chart-bar-r icon"></i><?= FAKER('article') ?></a>
-                        @endfor
+                <div class="content tab-content padding">
+                    @relativeInclude('partials._hooks-tab', ['hooks' => $relatedHooks])
+                </div>
+                <div class="content padding-x tab-content">
+                    <form method="post" action="{{ route('cms.post.upload.media', $post->id) }}" data-jsc="ajax-form"
+                          data-after-success="replace" data-target="#podcast-video-section">
+                        @csrf
+                        <input type="hidden" name="backurl" value="">
+                        <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
+                        <div class="input-group mt-2">
+                            <input type="text" name="title" placeholder="عنوان">
+                            <label class="bg-white cursor-pointer">
+                                نمایش در مقاله
+                                <input type="hidden" class="switch me-2" name="is_displayed" value="false">
+                                <input type="checkbox" class="switch me-2" name="is_displayed" value="true">
+                            </label>
+                            <label class="btn sm position-relative">
+                                <i class="si-file-upload"></i>
+                                انتخاب فایل
+                                <input type="file" name="media" class="d-none">
+                            </label>
+                            <button type="submit" class="text-primary">آپلود</button>
+                        </div>
+                    </form>
+                    <div id="podcast-video-section">
+                        @relativeInclude('upload-media', ['attachments' => $podcastVideoAttachments, 'infoTitle' => 'نمایش در مقاله'])
                     </div>
                 </div>
                 <div class="content padding-x tab-content">
-                    <div class="input-group mt-2">
-                        <select name="" id="" class="max-w-fit">
-                            <option value="">فرمت</option>
-                            <option value="">فایل ویدیویی</option>
-                            <option value="">فایل صوتی</option>
-                        </select>
-                        <input type="text" name="" placeholder="اسم فایل" class="max-w-fit">
-                        <input type="text" name="" class="ltr" placeholder="https://...">
-                        <a class="btn si-export-r" href="https://7learn.com/uploader/" target="_blank"></a>
+                    <form method="post" action="{{ route('cms.post.upload.media', $post->id) }}" data-jsc="ajax-form"
+                          data-after-success="replace" data-target="#post-media-section">
+                        @csrf
+                        <input type="hidden" name="backurl" value="">
+                        <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
+                        <div class="input-group mt-2">
+                            <input type="text" name="title" placeholder="عنوان">
+                            <label class="bg-white cursor-pointer">
+                                نمایش در گالری
+                                <input type="hidden" class="switch me-2" name="is_gallery_item" value="false">
+                                <input type="checkbox" class="switch me-2" name="is_gallery_item" value="true">
+                            </label>
+                            <label class="btn sm position-relative">
+                                <i class="si-file-upload"></i>
+                                انتخاب فایل
+                                <input type="file" name="media" class="d-none">
+                            </label>
+                            <button type="submit" class="text-primary">آپلود</button>
+                        </div>
+                    </form>
+                    <div id="post-media-section">
+                        @relativeInclude('upload-media', ['attachments' => $galleryAttachments , 'infoTitle' => 'نمایش در گالری'])
                     </div>
                 </div>
+                {{--                <div class="content tab-content">--}}
+                {{--                    <div class="list hoverable-list">--}}
+                {{--                        @for($i = 1; $i <= 6; $i++)--}}
+                {{--                            <a href="#"><i class="si-chart-bar-r icon"></i><?= FAKER('article') ?></a>--}}
+                {{--                        @endfor--}}
+                {{--                    </div>--}}
+                {{--                </div>--}}
             </section>
         </section>
         <section class="parent radius sm drawer-lg drawer-section">
@@ -135,14 +198,15 @@
                     <span class="title">
                         نوع مقاله
                         @if(!is_null($post->type))
-                            <span class="badge-primary-light sm me-2">{{ $post->type->toPersian() }}</span>
+                            <span class="badge-primary-light sm me-2 fa-number">{{ $post->type->toPersian() }}</span>
                         @endif
                     </span>
                     <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
                           onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                 </div>
                 <div class="content collapse-content pb-0">
-                    <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form">
+                    <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form"
+                          data-after-success="replace" data-target="#type-response">
                         @csrf
                         <input type="hidden" name="id" value="{{ $post->id }}">
                         <div class="list hoverable-list p-sm">
@@ -156,6 +220,8 @@
                             @endforeach
                         </div>
                         <div class="padding">
+                            <div id="type-response">
+                            </div>
                             <button class="btn-primary sm w-100">
                                 <i class="si-diskette d-none d-sm-inline-flex"></i>
                                 ذخیره
@@ -173,7 +239,7 @@
                             دسته‌بندی
                             @if($post->terms->where('type','category')->count() != 0)
                                 <span
-                                    class="badge-primary-light sm me-2"
+                                    class="badge-primary-light sm me-2 fa-number"
                                     title="{{ implode(' | ', $post->terms->where('type', 'category')->pluck('name_fa')->toArray()) }}">{{ $post->terms->where('type','category')->count() }} عدد</span>
                             @endif
                         </span>
@@ -207,7 +273,7 @@
                             برچسب‌ها
                             @if($post->terms->where('type','tag')->count() != 0)
                                 <span
-                                    class="badge-primary-light sm me-2"
+                                    class="badge-primary-light sm me-2 fa-number"
                                     title="{{ implode(' | ', $post->terms->where('type', 'tag')->pluck('name_fa')->toArray()) }}">{{ $post->terms->where('type','tag')->count() }} عدد</span>
                             @endif
                         </span>
@@ -232,6 +298,39 @@
                     </div>
                 </section>
             </form>
+            <section class="collapse @if(!is_null($post->persona_ids)) collapsed @endif">
+                <div class="header">
+                    <span class="title">پرسونا
+                    @if(sizeof(json_decode($post->persona_ids ?? '[]')) != 0)
+                            <span
+                                class="badge-primary-light sm me-2 fa-number">{{ sizeof(json_decode($post->persona_ids ?? '[]')) }} عدد</span>
+                        @endif
+                    </span>
+                    <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
+                          onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                </div>
+                <div class="content collapse-content">
+                    <form action="{{ route('cms.post.partial.update', $post->id) }}" method="post" data-jsc="ajax-form">
+                        @csrf
+                        <input type="hidden" name="id" value="{{ $post->id }}">
+                        @foreach($personas as $persona)
+                            <div class="list hoverable-list p-xs t-sm scrollable">
+                                {{--                                <div class="card-checked">--}}
+                                <label data-tooltip="{{ $persona->description }}">
+                                    <input class="hide" type="checkbox" name="persona_ids[]"
+                                           value="{{ $persona->id }}"
+                                           @if(in_array($persona->id, json_decode($post->persona_ids ?? '[]',true))) checked="checked" @endif>
+                                    <span class="fw-700">{{ $persona->name }}</span>
+                                </label>
+                                {{--                                </div>--}}
+                            </div>
+                        @endforeach
+                        <div class="padding">
+                            <button type="submit" class="btn-primary sm w-100">ذخیره</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
             <section class="collapse @if(!is_null($post->thumbnail)) collapsed @endif">
                 <div class="header">
                     <span class="title">تصویر شاخص</span>
@@ -271,24 +370,29 @@
                     </form>
                 </div>
             </section>
+            @if(strlen(strip_tags($post->note)) > 10)
+                <section class="collapse">
+                    <div class="header">
+                        <span class="title">راهنمای نویسنده</span>
+                        <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
+                              onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                    </div>
+                    <div class="content collapse-content">
+                        <p class="padding-x t-subtitle lh-1-75">{{ strip_tags($post->note) }}</p>
+                    </div>
+                </section>
+            @endif
             {{--            <span class="t-subtitle pb-4 pb-md-5 pe-3 pe-sm-0">--}}
             {{--                <i class="si-arrow-swap-r" style="transform: rotate(90deg)"></i>--}}
             {{--                می‌توانید سکشن‌های بالا را جابجا کنید--}}
             {{--            </span>--}}
-            <section class="collapse">
-                <div class="header">
-                    <span class="title">راهنمای نویسنده</span>
-                    <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                          onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
-                </div>
-                <div class="content collapse-content">
-                    <p class="padding-x t-subtitle lh-1-75">{{ strip_tags($post->note) }}</p>
-                </div>
-            </section>
         </section>
     </div>
 @endsection
 @section('footer')
     @include('Script::date-picker')
     @include('Script::ckeditor')
+@endsection
+@section('modals')
+    @include('Component::action-modal')
 @endsection

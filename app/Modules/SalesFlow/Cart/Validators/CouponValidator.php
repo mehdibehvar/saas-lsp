@@ -25,6 +25,7 @@ class CouponValidator extends EntityValidator
             'min_cart_price' => 'nullable|numeric',
             'expires_at' => 'nullable',
             'is_grouped' => 'nullable|in:on',
+            'apply_separately_to_all' => 'nullable|in:on',
         ];
     }
 }

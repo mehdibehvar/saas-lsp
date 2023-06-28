@@ -10,6 +10,7 @@ use App\Modules\CMS\Enums\PostType;
 use App\Core\General\Utilities\Lang;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Core\Comment\Entities\Comment;
+use Creativeorange\Gravatar\Facades\Gravatar;
 use Illuminate\Database\Eloquent\Model;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\StringUtility;
@@ -132,7 +133,7 @@ class Post extends Model
     public function getReadingTimeAttribute(): int
     {
         $wordPerMinute = 200;
-        return ceil(StringUtility::wordCount($this->attributes['content']) / $wordPerMinute);
+        return ceil(StringUtility::wordCount($this->attributes['content'] ?? '') / $wordPerMinute);
     }
 
     public function getMetaAsArray(): array
@@ -149,6 +150,7 @@ class Post extends Model
     public function findChildren($comments)
     {
         $comments->each(function ($comment) {
+            $comment->avatar_url = asset('img/gravatar.jpeg');
             $children = $this->comments->where('parent_id', $comment->id);
             $children = $this->findChildren($children);
             $comment['children'] = $children;

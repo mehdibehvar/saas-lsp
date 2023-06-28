@@ -28,11 +28,11 @@ class PartialUpdatePostValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        if (!empty($this->requestData['main_category']) and !empty($this->requestData['categories']) and !in_array($this->requestData['main_category'], $this->requestData['categories'])) {
-            $this->setError('دسته بندی اصلی باید در لیست دسته بندی انتخابی باشد!');
-
-            return true;
-        }
+//        if (!empty($this->requestData['main_category']) and !empty($this->requestData['categories']) and !in_array($this->requestData['main_category'], $this->requestData['categories'])) {
+//            $this->setError('دسته بندی اصلی باید در لیست دسته بندی انتخابی باشد!');
+//
+//            return true;
+//        }
 
         return false;
     }

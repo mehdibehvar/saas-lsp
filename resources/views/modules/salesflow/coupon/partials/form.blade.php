@@ -38,7 +38,7 @@
         <div class="col-12">
             <div class="input-group">
                 <label for="applicable_users">فقط برای کاربران خاص</label>
-                <select name="applicable_users" id="applicable_users" class="select2">
+                <select name="applicable_users[]" multiple id="applicable_users" class="select2">
                     <option></option>
                     @foreach($users as $user)
                         <option {{ isset($coupon->applicable_users) && in_array($user['id'], $coupon->applicable_users) ? 'selected' : '' }}
@@ -50,7 +50,7 @@
         <div class="col-12">
             <div class="input-group">
                 <label for="applicable_products">فقط برای محصولات خاص</label>
-                <select name="applicable_entities[lms_products]" id="applicable_products" class="select2">
+                <select name="applicable_entities[lms_products][]" multiple id="applicable_products" class="select2">
                     <option></option>
                     @foreach($products as $id => $title)
                         <option {{ isset($coupon->applicable_entities['lms_products']) && in_array($id, $coupon->applicable_entities['lms_products']) ? 'selected' : '' }}
@@ -62,7 +62,7 @@
         <div class="col-12">
             <div class="input-group">
                 <label for="must_have_products">فقط برای کاربران دارنده این محصولات</label>
-                <select name="must_have_entities[lms_products]" id="must_have_products" class="select2">
+                <select name="must_have_entities[lms_products][]" multiple id="must_have_products" class="select2">
                     <option></option>
                     @foreach($products as $id => $title)
                         <option {{ isset($coupon->must_have_entities['lms_products']) && in_array($id, $coupon->must_have_entities['lms_products']) ? 'selected' : '' }}
@@ -96,7 +96,17 @@
     </div>
 
     <div class="col-12 {{ ! $coupon ? 'mb-5 mt-4' : '' }}">
-        <button class="btn-primary px-5">ذخیره</button>
+        <div class="row d-flex align-items-center">
+            <div class="col-sm-8">
+                <label>
+                    <input class="switch" type="checkbox" name="apply_separately_to_all">
+                    روی هر محصول در سبد خرید جداگانه اعمال شود
+                </label>
+            </div>
+            <div class="col-4 d-flex">
+                <button type="submit" class="btn-primary px-5 me-auto">ذخیره</button>
+            </div>
+        </div>
     </div>
     @if(! $coupon)
         <div class="mb-5"></div>

@@ -3,7 +3,6 @@
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Core\Attachment\Entities\Attachment;
-use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
@@ -95,7 +94,7 @@ class ProductController extends Controller
             $products = $products->orderBy('id', $request->get('order_by'));
         }
 
-        $products = $products->where('status', ProductStatus::Completed);
+        $products = $products->where('status', ProductStatus::Completed)->where('is_on_sale', 1);
 
         if ($request->has('count') and !is_null($request->get('count'))) {
             $products = $products->take($request->get('count'))->get();
@@ -152,12 +151,15 @@ class ProductController extends Controller
             }
             $chapterItemsAttachmentsDuration = 0;
 
-            foreach ($chapter['items'] as $item) {
+            foreach ($chapter['items'] as $itemKey => $item) {
+
                 $attachmentIds = \App\Core\Attachment\Entities\HasAttachment::where('entity_type', ProductItem::class)
                     ->where('entity_id', $item['id'])
                     ->pluck('attachment_id')->toArray();
 
-                $chapterItemsAttachmentsDuration += Attachment::findMany($attachmentIds)->sum('duration');
+                $currentItemAttachmentDuration = Attachment::findMany($attachmentIds)->sum('duration');
+                $chapterItemsAttachmentsDuration += $currentItemAttachmentDuration;
+                $chapters['items'][$key]['items'][$itemKey]['attachment_duration_sum'] = $currentItemAttachmentDuration;
             }
 
             $chapters['items'][$key]['items_count'] = $productItemsCount;
@@ -435,21 +437,32 @@ class ProductController extends Controller
             ->orWhere('id', $id)
             ->first();
 
+        $product->total_duration = $product->total_attachments_durations;
+        $product->overall_review = ceil($product->overall_review);
+        $product->enrollments_count = $product->enrollments_count;
+        $product->persona = $product->personas_detail;
+        $product->items_count = $product->published_items_count;
+
         return JsonResponse::success('', ($product?->toArray() ?? []));
     }
 
     public function param(Request $request)
     {
+        $exceptList = ['with', 'per_page', 'page', 'categories', 'order-by', 'persona', 'product_type', 's'];
         $products = (new ProductsFilter())
             ->with($request->get('with') ?? [])
-            ->queryParams($request->except(['with', 'per_page', 'page', 'categories', 'order-by']) ?? [])
-            ->terms($request->get('categories'));
+            ->search($request->get('s'))
+            ->queryParams($request->except($exceptList) ?? [])
+            ->terms($request->get('categories'))
+            ->filter(['persona' => $request->get('persona'), 'product_type' => $request->get('product_type')]);
 
         if ($request->has('order-by')) {
             $products = $products->orderBy($request->get('order-by'), $request->get('dir') ?? 'asc');
         }
 
-        $products = $products->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
+        $products = $products->cloneQuery()
+            ->where('is_on_sale', 1)
+            ->paginate($request->get('per_page') ?? config('pagination.default_per_page'), ['*'], 'page', $request->get('page'));
 
         $products = $products->each(function ($product) {
             $product->total_duration = $product->total_attachments_durations;
@@ -539,7 +552,10 @@ class ProductController extends Controller
 
         $productsByBestSellOrder = collect();
         foreach ($bestSell as $item) {
-            $productsByBestSellOrder->push(Product::find($item['entity_id']));
+            $product = Product::find($item['entity_id']);
+            $product->total_duration = $product->total_attachments_durations;
+
+            $productsByBestSellOrder->push($product);
         }
 
         $perPage = $request->get('per_page') ?? config('pagination.default_per_page');

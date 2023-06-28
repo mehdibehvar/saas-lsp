@@ -1,6 +1,7 @@
 <?php
 
 use App\Core\Platform\Entities\Theme;
+use App\Core\Platform\Http\Controllers\ServicesSettingController;
 use App\Core\Platform\Http\Controllers\ThemeController;
 use Illuminate\Support\Facades\Route;
 use App\Core\Platform\Http\Controllers\PlatformController;
@@ -83,3 +84,6 @@ Route::prefix('platform/module')
 Route::prefix('platform/monitoring')->name('platform.monitoring.')->group(function () {
     Route::get('manage', [MonitoringController::class, 'management'])->name('management');
 });
+
+Route::get('platform/services/setting', [ServicesSettingController::class, 'list'])
+    ->name('platform.services.setting');

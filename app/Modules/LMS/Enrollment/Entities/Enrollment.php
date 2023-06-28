@@ -3,6 +3,7 @@
 namespace App\Modules\LMS\Enrollment\Entities;
 
 use App\Core\General\Utilities\PercentageCalculation;
+use App\Modules\HLMS\Entities\Course as HlmsCourse;
 use App\Modules\LMS\Enrollment\Database\Factories\EnrollmentFactory;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -83,7 +84,7 @@ class Enrollment extends Model
         return EnrollmentFactory::new();
     }
 
-    public static function direct(Product|ProductItem $entity, User $user, EnrollmentType $enrollmentType, int $payAmount = 0, $forceFree = false): Enrollment
+    public static function direct(Product|ProductItem|HlmsCourse $entity, User $user, EnrollmentType $enrollmentType, int $payAmount = 0, $forceFree = false): Enrollment
     {
         if (self::haveAlreadyEnrolled($entity, $user)) {
             throw EnrollmentApplicationException::alreadyEnrolled();
@@ -128,7 +129,7 @@ class Enrollment extends Model
         return $enrollment;
     }
 
-    public static function haveAlreadyEnrolled(Product|ProductItem $entity, User $user): bool
+    public static function haveAlreadyEnrolled(Product|ProductItem|HlmsCourse $entity, User $user): bool
     {
         return Enrollment::notRefunded()->forEntity($entity)->forUser($user)->exists();
     }
@@ -385,7 +386,7 @@ class Enrollment extends Model
         return $query->where('user_id', $user->getKey());
     }
 
-    public function scopeForEntity($query, Product|ProductItem $entity)
+    public function scopeForEntity($query, Product|ProductItem|HlmsCourse $entity)
     {
         return $query->where('entity_id', $entity->getKey())->where('entity_type', (get_class($entity)));
     }

@@ -26,13 +26,15 @@ class CreatePostDTO
         $newCreatePostDTO->title = $data['title'];
         $newCreatePostDTO->slug = $data['slug'];
         $newCreatePostDTO->type = PostType::tryFrom($data['type']) ?? '';
-        $newCreatePostDTO->categories = $data['categories'];
-        $newCreatePostDTO->tags = $data['tags'];
+        $newCreatePostDTO->categories = $data['categories'] ?? [];
+        $newCreatePostDTO->tags = $data['tags'] ?? [];
         $newCreatePostDTO->mainCategory = $data['main_category'];
-        $newCreatePostDTO->persona_ids = $data['persona_ids'];
+        $newCreatePostDTO->persona_ids = $data['persona_ids'] ?? [];
         $newCreatePostDTO->deadline = Carbon::parse($data['deadline']);
         $newCreatePostDTO->author_id = $data['author_id'];
-        $newCreatePostDTO->note = $data['note'];
+        $newCreatePostDTO->note = $data['note'] ?? '';
+        if (!in_array($newCreatePostDTO->mainCategory, $newCreatePostDTO->categories))
+            $newCreatePostDTO->categories[] = $newCreatePostDTO->mainCategory;
         return $newCreatePostDTO;
     }
 

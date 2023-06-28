@@ -3,8 +3,12 @@
 namespace App\Exceptions;
 
 use App\Core\General\Contracts\Exceptions\ValidateException;
+use App\Core\General\Services\ResponseFactory\JsonResponse;
+use Core\Http\Responses\ApiResponse;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Throwable;
+use Sentry\Laravel\Integration;
 
 class Handler extends ExceptionHandler
 {
@@ -45,7 +49,7 @@ class Handler extends ExceptionHandler
     public function register()
     {
         $this->reportable(function (Throwable $e) {
-            //
+            Integration::captureUnhandledException($e);
         });
     }
 
@@ -61,6 +65,13 @@ class Handler extends ExceptionHandler
             }
 
             return back()->withErrors($e->getErrors());
+        }
+
+        if ($e instanceof ModelNotFoundException) {
+            $routePrefix = $request->route()->getPrefix();
+            if ($routePrefix && str_contains($routePrefix, 'api')) {
+                return JsonResponse::notFound('آیتم مورد نظر یافت نشد!');
+            }
         }
 
         return parent::render($request, $e);

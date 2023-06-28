@@ -33,7 +33,6 @@ class CoreRouteServiceProvider extends ServiceProvider
             'Platform/Event/Routes/event.php',
             'Platform/Icon/Routes/web.php',
             'Platform/Quickbar/Routes/web.php',
-            'Seo/Routes/seo.php',
             'Notification/Routes/web.php',
             'Location/Routes/location.php',
             'Bank/Routes/bank.php',
@@ -41,6 +40,7 @@ class CoreRouteServiceProvider extends ServiceProvider
             'Attribute/Routes/attribute.php',
             'Bookmark/Routes/web.php',
             'Translator/Routes/web.php',
+            'BPMS/Shared/Routes/web.php'
         ];
         foreach ($routes as $route) {
             Route::middleware('web')
@@ -86,5 +86,9 @@ class CoreRouteServiceProvider extends ServiceProvider
             ->middleware('api')
             ->withoutMiddleware(EnsureFrontendRequestsAreStateful::class)
             ->group(core_path('Attachment/Routes/api/v1.php'));
+
+        Route::prefix('api/v1')
+            ->middleware('api')
+            ->group(core_path('BPMS/Shared/Routes/api/v1.php'));
     }
 }

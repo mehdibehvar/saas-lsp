@@ -21,6 +21,7 @@ use App\Core\Attachment\Database\Factories\AttachmentFactory;
  * @property string $stream_service
  * @property string $stream_id
  * @property string $url
+ * @property string $payload
  * @property int $size
  * @property int $duration
  * @property int $created_by
@@ -60,6 +61,7 @@ class Attachment extends Model
         $object->stream_id = $data['stream_id'];
         $object->type = AttachmentType::getTypeByName(strtoupper($data['type']));
         $object->created_by = $data['user_id'] ?? UserService::userId();
+        $object->payload = json_encode($data['payload'] ?? []);
         $object->save();
 
         return $object;
@@ -105,7 +107,8 @@ class Attachment extends Model
     {
         return $this->isMP4() &&
             ($this->type->is(AttachmentType::MAIN_VIDEO)
-                || $this->type->is(AttachmentType::ANSWER));
+                || $this->type->is(AttachmentType::ANSWER)
+                || $this->type->is(AttachmentType::VIDEO));
     }
 
     public function isMp4(): bool

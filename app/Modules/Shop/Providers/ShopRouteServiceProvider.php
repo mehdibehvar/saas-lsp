@@ -61,9 +61,9 @@ class ShopRouteServiceProvider extends ServiceProvider
      */
     protected function mapApiRoutes()
     {
-        Route::prefix('api')
+        Route::prefix('api/v1')
             ->middleware('api')
             ->namespace($this->moduleNamespace)
-            ->group(module_path('Shop', '/Routes/api.php'));
+            ->group(module_path('Shop', '/Routes/api/v1.php'));
     }
 }

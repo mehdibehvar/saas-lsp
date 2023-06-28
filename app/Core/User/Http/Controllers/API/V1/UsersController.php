@@ -14,7 +14,7 @@ use App\Core\User\Http\Requests\API\V1\SetRolesRequest;
 use App\Core\User\Http\Requests\API\V1\VerifyMobileRequest;
 use App\Core\User\Http\Requests\Web\CreateNewRequest;
 use Illuminate\Routing\Controller;
-use App\Modules\BPM\Entities\Task;
+use BPM\Shared\Entities\Task;
 use Symfony\Component\HttpFoundation\Response;
 
 class UsersController extends Controller

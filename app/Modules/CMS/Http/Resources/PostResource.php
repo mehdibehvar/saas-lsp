@@ -22,7 +22,7 @@ class PostResource extends JsonResource
                 'readingTime' => $this->readingTime,
                 'commentsCount' => $this->comments->count(),
                 'comments' => $this->commentsWithChildren,
-                'author' => UserService::find($this->author_id)
+                'author' => UserService::find($this->author_id ?? 0),
             ]
         );
     }
