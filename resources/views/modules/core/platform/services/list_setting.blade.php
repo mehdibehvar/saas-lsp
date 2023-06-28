@@ -9,25 +9,25 @@
     <div class="dash-content p-stable">
         <section data-jsc="tabs">
             <div class="header p-0 card-info sticky-header">
-                <div class="item active">
+                <div class="tab item active">
                     <i class="icon si-comment-text"></i>
                     <div class="text">
                         <span class="title">سرویس دهنده پیامک</span>
                     </div>
                 </div>
-                <div class="item">
+                <div class="tab item">
                     <i class="icon si-email"></i>
                     <div class="text">
                         <span class="title">سرویس دهنده ایمیل</span>
                     </div>
                 </div>
-                <div class="item">
+                <div class="tab item">
                     <i class="icon si-link-1-r"></i>
                     <div class="text">
                         <span class="title">کوتاه کننده لینک</span>
                     </div>
                 </div>
-                <div class="item">
+                <div class="tab item">
                     <i class="icon si-bug"></i>
                     <div class="text">
                         <span class="title">سنتری</span>
