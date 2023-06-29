@@ -141,6 +141,10 @@ class CommunityController extends Controller
             ->take(5)
             ->get();
 
+        $topics->each(function ($topic) {
+            $topic->uri = $topic->uri;
+        });
+
         return JsonResponse::success('', $topics->toArray());
     }
 
