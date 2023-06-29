@@ -5,7 +5,6 @@ namespace App\Modules\Support\Http\Controllers\API;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use App\Http\Controllers\Controller;
-use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use Illuminate\Http\Request;
@@ -25,6 +24,10 @@ class TopicController extends Controller
             ->status($request->get('status'))
             ->paginate($request->get('per_page') ?? config('pagination.default_per_page'));
 
+        $topics->each(function ($topic) {
+            $topic->uri = $topic->uri;
+        });
+
         return JsonResponse::success('', [$topics->toArray()]);
     }
 
@@ -38,6 +41,8 @@ class TopicController extends Controller
         if (!$topic) {
             return JsonResponse::notFound('');
         }
+
+        $topic->uri = $topic->uri;
 
         return JsonResponse::success('', $topic->toArray());
     }
