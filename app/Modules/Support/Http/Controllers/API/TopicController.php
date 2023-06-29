@@ -51,6 +51,10 @@ class TopicController extends Controller
     {
         $relatedTopics = Topic::where('community_id', $topic->community_id)->take(5)->get();
 
+        $relatedTopics->each(function ($topic) {
+            $topic->uri = $topic->uri;
+        });
+
         return JsonResponse::success('', $relatedTopics->toArray());
     }
 }
