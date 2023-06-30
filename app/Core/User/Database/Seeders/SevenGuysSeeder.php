@@ -15,11 +15,13 @@ class SevenGuysSeeder extends Seeder
     {
         self::$users = collect();
         $user = User::query()
-            ->firstOrCreate(['mobile' => '09129619077', 'email' => 'avand.loghman+7@gmail.com'], [
-                'real_name' => 'لقمان آوند',
-                'display_name' => 'لقمان آوند',
+            ->firstOrCreate(['mobile' => '09129619077'], [
+                'real_name' => 'خدای پلتفرم',
+                'display_name' => 'خدای پلتفرم',
+                'email' => 'god@loghman.solutions',
+                'mobile' => '09129619077',
                 'password' => Hash::make('password'),
-                'meta' => ['mobile_verified' => true, 'email_verified' => true],
+                'meta' => ['mobile_verified' => true, 'email_verified' => true]
             ]);
         self::$users->push($user);
 

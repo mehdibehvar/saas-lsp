@@ -27,15 +27,23 @@ class SevenGuysEmployeeSeeder extends Seeder
             'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
         ]);
 
-        $loghmanAvand = $users->where('mobile', '=', '09129619077')->first();
-        Employee::query()->firstOrCreate(['user_id' => $loghmanAvand->id], [
-            'full_name' => $loghmanAvand->real_name,
-            'user_id' => $loghmanAvand->id,
+        $god = $users->where('mobile', '=', '09129619077')->first();
+        $position = Position::firstOrCreate(['name_en' => 'platform_owner'], [
+            'name_fa' => 'مالک پلتفرم',
+            'name_en' => 'platform_owner',
+            'is_hiring' => 0,
+            'hidden' => true,
+            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
+            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+        ]);
+
+        Employee::firstOrCreate(['user_id' => $god->id], [
+            'full_name' => $god->real_name,
+            'user_id' => $god->id,
             'salary' => 1000000,
             'contract_type' => EmployeeContractType::FullTime->value,
             'status' => EmployeeStatus::Hired->value,
             'position_id' => $position->id,
-//            'infos' => '{"mobile":"09129619077"}',
         ]);
 
         $amirSalehi = $users->where('mobile', '=', '09392126508')->first();

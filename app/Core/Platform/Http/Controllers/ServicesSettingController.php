@@ -19,20 +19,20 @@ class ServicesSettingController extends Controller
 {
     public function list(Request $request)
     {
+        $smsSettingKeys = ['_env_sms_provider', '_env_sms_api_key', '_env_sms_sender', '_env_sms_verification_code_pattern_key', '_env_sms_verification_code_length'];
+        $mailSettingKeys = ['_env_mail_provider', '_env_mail_host', '_env_mail_port', '_env_mail_username', '_env_mail_password', '_env_mail_encryption', '_env_mail_from_address', '_env_mail_from_name'];
+        $linkShortenerSettingKeys = ['_env_link_shortener_provider', '_env_link_shortener_api_key', '_env_link_shortener_default_short_domain'];
+        $sentrySettingKeys = ['_env_sentry_dsn'];
+
         $settings = Setting::query()
             ->where('module', 'platform')
-            ->whereIn('key', [
-                'sms_provider', 'sms_api_key', 'sms_sender', 'sms_verification_code_pattern_key', 'sms_verification_code_length',
-                'mail_provider', 'mail_host', 'mail_port', 'mail_username', 'mail_password', 'mail_encryption', 'mail_from_address', 'mail_from_name',
-                'link_shortener_provider', 'link_shortener_api_key', 'link_shortener_default_short_domain',
-                'sentry_dsn',
-            ])
+            ->whereIn('key', array_merge($smsSettingKeys, $mailSettingKeys, $linkShortenerSettingKeys, $sentrySettingKeys))
             ->get();
 
-        $smsSettings = $settings->whereIn('key', ['sms_provider', 'sms_api_key', 'sms_sender', 'sms_verification_code_pattern_key', 'sms_verification_code_length']);
-        $mailSettings = $settings->whereIn('key', ['mail_provider', 'mail_host', 'mail_port', 'mail_username', 'mail_password', 'mail_encryption', 'mail_from_address', 'mail_from_name']);
-        $linkShortenerSettings = $settings->whereIn('key', ['link_shortener_provider', 'link_shortener_api_key', 'link_shortener_default_short_domain']);
-        $sentrySettings = $settings->whereIn('key', ['sentry_dsn']);
+        $smsSettings = $settings->whereIn('key', $smsSettingKeys);
+        $mailSettings = $settings->whereIn('key', $mailSettingKeys);
+        $linkShortenerSettings = $settings->whereIn('key', $linkShortenerSettingKeys);
+        $sentrySettings = $settings->whereIn('key', $sentrySettingKeys);
         $module = 'platform';
         return WebResponse::view(
             'modules.core.platform.services.list_setting',
