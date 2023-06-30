@@ -6,7 +6,7 @@
         </span>
     @endforeach
     @if(sizeof($hooks) == 0)
-        <span class="text-danger justify-content-center">
+        <span class="text-secondary-30 justify-content-center">
             <span>هیچ قلاب مرتبطی یافت نشد!</span>
         </span>
     @endif
