@@ -39,6 +39,22 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'شماره ارسال کننده',
             'value' => env('SMS_SENDER'),
         ]);
+        Setting::query()->firstOrCreate(['key' => 'sms_verification_code_pattern_key'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'payload' => ['is_ltr' => 1],
+            'type' => SettingType::Text,
+            'title' => 'کلید اعتبارسنجی پیامک',
+            'value' => null,
+        ]);
+        Setting::query()->firstOrCreate(['key' => 'sms_verification_code_length'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'payload' => ['is_ltr' => 1],
+            'type' => SettingType::Number,
+            'title' => 'کد اعتیارسنجی چند رقمی باشد؟',
+            'value' => 4,
+        ]);
 
         // MAIL
         Setting::query()->firstOrCreate(['key' => 'mail_provider'], [

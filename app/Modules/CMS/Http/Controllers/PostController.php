@@ -146,6 +146,7 @@ class PostController extends Controller
         $postTerms = $post->terms->pluck('id')->toArray();
         $relatedHooks = DB::table('cms_hooks')
             ->select('cms_hooks.*')
+            ->where('cms_hooks.deleted_at', null)
             ->join('termmables', 'cms_hooks.id', '=', 'termmables.entity_id')
             ->whereIn('termmables.term_id', $postTerms)
             ->where('termmables.entity_type', Hook::class)
