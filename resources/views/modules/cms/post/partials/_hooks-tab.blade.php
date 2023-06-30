@@ -1,8 +1,13 @@
-<div class="list hoverable-list">
+<div class="list lg inline border-0 hoverable-list padding-top">
     @foreach($hooks as $hook)
-        <span class="cursor-pointer"><i class="si-anchor icon"></i>{{ $hook->title_fa }}</span>
+        <span>
+            <i class="icon si-anchor"></i>
+            <span>{{ $hook->title_fa }}</span>
+        </span>
     @endforeach
     @if(sizeof($hooks) == 0)
-        <span class="text-danger text-center d-block">هیچ قلاب مرتبطی یافت نشد!</span>
+        <span class="text-danger justify-content-center">
+            <span>هیچ قلاب مرتبطی یافت نشد!</span>
+        </span>
     @endif
 </div>

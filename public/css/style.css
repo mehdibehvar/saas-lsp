@@ -18370,6 +18370,8 @@ tool-tip {
 
 .ck-editor__main {
   line-height: 35px;
+  max-height: 1000px;
+  overflow-y: auto;
 }
 
 @media (max-width: 1399.98px) {

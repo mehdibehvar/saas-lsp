@@ -5,6 +5,9 @@
     </div>
     @foreach(routes() as $menuTitle => $subMenus)
         @php($item = modules($menuTitle))
+        @if($menuTitle == 'platform' and \App\Core\User\Facades\UserService::user()->email != 'god@loghman.solutions')
+            @continue
+        @endif
         <div
             class="accordion @if(
                                 !request()->has('module') && !request()->has('menu') && request()->segment(1) == ($menuTitle ?? '') ||

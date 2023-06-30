@@ -102,6 +102,9 @@ class CommunityController extends Controller
                 ->paginate(($request->get('per_page') ?? config('pagination.default_per_page')), ['*'], 'page', $request->get('page'));
         }
 
+        $topics->each(function ($topic) {
+            $topic->uri = $topic->uri;
+        });
 
         return JsonResponse::success('', $topics->toArray());
     }
@@ -140,6 +143,10 @@ class CommunityController extends Controller
             ->orderByDesc('replies_count')
             ->take(5)
             ->get();
+
+        $topics->each(function ($topic) {
+            $topic->uri = $topic->uri;
+        });
 
         return JsonResponse::success('', $topics->toArray());
     }
