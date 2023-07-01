@@ -2,6 +2,7 @@
 
 namespace App\Modules\CMS\Entities;
 
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Http\Resources\CommentResource;
 use App\Core\Term\Entities\Term;
@@ -178,6 +179,17 @@ class Post extends Model
         if (isset($postMeta['is_featured']) and $postMeta['is_featured'] == 'true')
             return true;
         return false;
+    }
+
+    public function getPostAttachmentsAttribute()
+    {
+        $attachments = $this->attachments()->whereIn('type', [
+            AttachmentType::AUDIO,
+            AttachmentType::VIDEO,
+            AttachmentType::IMAGE,
+            AttachmentType::ATTACHMENT,
+        ])->toBase()->latest()->get();
+        return $attachments->groupBy('type');
     }
 
     public function getMetaAsArray(): array
