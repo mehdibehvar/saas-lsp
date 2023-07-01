@@ -40,6 +40,12 @@
                                             <input type="number" name="max_recommendations">
                                         </div>
                                     </div>
+                                    <div class="col-xl-8">
+                                        <div class="input-group">
+                                            <label>تعداد کاندید های قابل انتخاب توسط کاربر</label>
+                                            <input type="number" name="max_selected_candidates">
+                                        </div>
+                                    </div>
                                     <div class="col-xl-5">
                                         <div class="input-group">
                                             <label>تاخیر در نمایش کاندیدا</label>
@@ -76,7 +82,7 @@
                                     <div class="col-lg-12">
                                         <div class="input-group">
                                             <label>کاندیدا</label>
-                                            <select name="candidates[]" class="select2">
+                                            <select name="candidates[]" multiple class="select2">
                                                 <option></option>
                                                 @foreach($candidates as $candidate)
                                                     <option

@@ -25,7 +25,7 @@ class SurveyController extends Controller
             $surveyItemType = SurveyItemType::englishList();
             return WebResponse::view('pages.survey.form', get_defined_vars());
         }
-        $survey->load('itemsSortByOrd.options');
+        $survey->load(['itemsSortByOrd.options', 'candidates']);
         return SurveyResource::make($survey);
     }
 
