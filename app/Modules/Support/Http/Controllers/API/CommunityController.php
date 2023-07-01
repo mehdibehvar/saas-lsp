@@ -16,6 +16,11 @@ use Creativeorange\Gravatar\Facades\Gravatar;
 
 class CommunityController extends Controller
 {
+    public function rich()
+    {
+
+    }
+
     public function list(Request $request)
     {
         $communities = (new CommunitiesFilter)
