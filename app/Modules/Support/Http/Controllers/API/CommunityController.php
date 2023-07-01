@@ -3,22 +3,38 @@
 namespace App\Modules\Support\Http\Controllers\API;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Entities\User;
 use App\Http\Controllers\Controller;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\CommunityTopicOrder;
 use App\Modules\Support\Http\Filters\CommunitiesFilter;
+use App\Modules\Support\Services\CommunityService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Creativeorange\Gravatar\Facades\Gravatar;
+use Illuminate\Support\Str;
 
 class CommunityController extends Controller
 {
-    public function rich()
+    public function rich(Request $request)
     {
+        $communityService = new CommunityService();
 
+        $methods = $request->get('methods');
+
+        if (is_null($methods)) {
+            return JsonResponse::notFound('هیچ متدی انتخاب نشده است');
+        }
+
+        foreach ($methods as $method) {
+            $methodName = is_string($method) ? $method : $method[0];
+            $methodArgs = (isset($method[1]) and !is_string($method[1])) ? $method[1] : null;
+            if (method_exists($communityService, Str::camel($methodName))) {
+                $communityService->{Str::camel($methodName)}($methodArgs);
+            }
+        }
+
+        return JsonResponse::success('', $communityService->result());
     }
 
     public function list(Request $request)
