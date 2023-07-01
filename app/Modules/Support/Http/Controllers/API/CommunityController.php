@@ -26,11 +26,13 @@ class CommunityController extends Controller
             return JsonResponse::notFound('هیچ متدی انتخاب نشده است');
         }
 
-        foreach ($methods as $method) {
-            $methodName = is_string($method) ? $method : $method[0];
-            $methodArgs = (isset($method[1]) and !is_string($method[1])) ? $method[1] : null;
+        foreach ($methods as $methodName => $methodArgs) {
+            if (method_exists($communityService, Str::camel($methodArgs))) {
+                $communityService->{Str::camel($methodArgs)}();
+            }
+
             if (method_exists($communityService, Str::camel($methodName))) {
-                $communityService->{Str::camel($methodName)}($methodArgs);
+                $communityService->{Str::camel($methodName)}(json_decode($methodArgs, true));
             }
         }
 
