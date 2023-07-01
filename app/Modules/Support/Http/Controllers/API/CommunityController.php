@@ -5,7 +5,6 @@ namespace App\Modules\Support\Http\Controllers\API;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Http\Controllers\Controller;
 use App\Modules\Support\Entities\Community;
-use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\CommunityTopicOrder;
 use App\Modules\Support\Http\Filters\CommunitiesFilter;
@@ -42,6 +41,8 @@ class CommunityController extends Controller
     public function list(Request $request)
     {
         $communities = (new CommunitiesFilter)
+            ->withCount($request->get('withCount'))
+            ->with($request->get('with'))
             ->search($request->get('s'))
             ->orderBy('created_at', 'DESC')
             ->get()
@@ -176,18 +177,11 @@ class CommunityController extends Controller
 
     public function randomUsers(Request $request)
     {
-        $randomActiveCommunityUsers = Reply::query()
-            ->join('support_topics', 'support_topics.id', '=', 'support_replies.topic_id')
-            ->join('users', 'users.id', '=', 'support_replies.replier_id')
-            ->selectRaw('users.real_name, users.display_name, users.avatar_url, users.slug')
-            ->whereNotNull('support_topics.community_id')
-            ->whereNotNull('users.avatar_url')
-            ->inRandomOrder()
-            ->take(($request->get('users_count') ?? 5))
-            ->groupBy('users.id')
-            ->get()
-            ->toArray();
+        $communityService = new CommunityService();
+        $communityService->randomUsers([
+            'users_count' => $request->get('users_count') ?? 5,
+        ]);
 
-        return JsonResponse::success('', $randomActiveCommunityUsers);
+        return JsonResponse::success('', $communityService->result());
     }
 }
