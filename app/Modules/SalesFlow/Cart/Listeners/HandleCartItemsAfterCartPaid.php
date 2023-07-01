@@ -8,7 +8,6 @@ use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Product\Entities\Product as LMSProduct;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Events\CartPaid;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
@@ -31,15 +30,15 @@ class HandleCartItemsAfterCartPaid
         foreach ($cart->items as $item) {
             $entity = $item->entity;
             if (get_class($entity) == LMSProduct::class) {
-                $this->handleLMSProduct($cart, $entity, $event->user);
+                $this->handleLMSProduct($item, $entity, $event->user);
             }
 
             if (get_class($entity) == HLMSCourse::class) {
-                $this->handleHLMSCourse($cart, $entity, $event->user);
+                $this->handleHLMSCourse($item, $entity, $event->user);
             }
 
             if (get_class($entity) == ShopProduct::class) {
-                $this->handleShopProduct($cart, $entity, $event->user);
+                $this->handleShopProduct($item, $entity, $event->user);
             }
         }
     }
@@ -47,20 +46,20 @@ class HandleCartItemsAfterCartPaid
     /**
      * @throws EnrollmentApplicationException
      */
-    private function handleLMSProduct(Cart $cart, LMSProduct $entity, User $user)
+    private function handleLMSProduct(CartItem $item, LMSProduct $entity, User $user)
     {
-        Enrollment::direct($entity, $user, EnrollmentType::Product, $cart->final_price)->save();
+        Enrollment::direct($entity, $user, EnrollmentType::Product, $item->final_price)->save();
     }
 
     /**
      * @throws EnrollmentApplicationException
      */
-    private function handleHLMSCourse(Cart $cart, HLMSCourse $entity, User $user)
+    private function handleHLMSCourse(CartItem $item, HLMSCourse $entity, User $user)
     {
-        Enrollment::direct($entity, $user, EnrollmentType::HlmsCourse, $cart->final_price)->save();
+        Enrollment::direct($entity, $user, EnrollmentType::HlmsCourse, $item->final_price)->save();
     }
 
-    private function handleShopProduct(Cart $cart, ShopProduct $entity, User $user)
+    private function handleShopProduct(CartItem $item, ShopProduct $entity, User $user)
     {
         // TODO: Handle shop product
     }
