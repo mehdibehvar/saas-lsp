@@ -7,7 +7,6 @@ use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Http\Filters\CommunitiesFilter;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Http\Request;
 
 class CommunityService
 {
@@ -35,6 +34,8 @@ class CommunityService
     public function list($args = []): void
     {
         $this->data['list'] = (new CommunitiesFilter)
+            ->with($args['with'] ?? [])
+            ->withCount($args['withCount'] ?? [])
             ->search($args['s'] ?? null)
             ->orderBy('created_at', 'DESC')
             ->get()
