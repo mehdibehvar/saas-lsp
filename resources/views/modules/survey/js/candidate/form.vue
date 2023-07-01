@@ -1,7 +1,7 @@
 <template>
     <section>
         <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
-                   :color="'#000'"/>
+                   :color="'#2196f3'"/>
         <div class="header p-0 card-info sticky-header">
             <div class="item active">
                 <i class="icon si-box"></i>
@@ -147,12 +147,18 @@ export default {
             // updating...
             if (this.$props.actionForm === 'update' && this.$props.candidate) {
                 axios.post(`/survey/candidate/${this.fields.id}/update`, {...this.fields}).then((res) => {
-                    // this.toast.success(res.data.message)
+                    this.toast.success(res.data.message)
                     this.isLoading = false;
                     window.location.href = '/survey/candidate/list'
                 }).catch((res) => {
-                    //this._handleValidationErrors(res);
-                    // this.toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
+                    if (res.response.data.status === 422) {
+                        let messages = res.response.data.message;
+                        for (const index in messages) {
+                            this.toast.error(messages[index][0]);
+                        }
+                    } else {
+                        this.toast.error('خطایی رخ داده است');
+                    }
                     this.isLoading = false;
                 })
 
@@ -160,12 +166,18 @@ export default {
             }
             // inserting...
             axios.post('/survey/candidate/create', {...this.fields}).then((res) => {
-                //this.toast.success(res.data.message)
+                this.toast.success(res.data.message)
                 this.isLoading = false;
                 window.location.href = '/survey/candidate/list'
             }).catch((res) => {
-                //this._handleValidationErrors(res);
-                //this.toast.error(res.response.data.message ?? __('general.messages.errors.error_occurred'))
+                if (res.response.data.status === 422) {
+                    let messages = res.response.data.message;
+                    for (const index in messages) {
+                        this.toast.error(messages[index][0]);
+                    }
+                } else {
+                    this.toast.error('خطایی رخ داده است');
+                }
                 this.isLoading = false;
             })
         },

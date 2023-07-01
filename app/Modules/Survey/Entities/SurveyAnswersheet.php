@@ -31,14 +31,22 @@ class SurveyAnswersheet extends Model
         return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
     }
 
-    public function getStartsAtInPersianAttribute(): string
+    public function getStartsAtInPersianAttribute(): ?string
     {
-        return DateTime::toPersianDate($this->attributes['starts_at'], 'Y-m-d H:i:s');
+        $startsAt = $this->attributes['starts_at'];
+        if (is_null($startsAt)){
+            return null;
+        }
+        return DateTime::toPersianDate($startsAt, 'Y-m-d H:i:s');
     }
 
-    public function getEndsAtInPersianAttribute(): string
+    public function getEndsAtInPersianAttribute(): ?string
     {
-        return DateTime::toPersianDate($this->attributes['ends_at'], 'Y-m-d H:i:s');
+        $endAt = $this->attributes['ends_at'];
+        if (is_null($endAt)){
+            return null;
+        }
+        return DateTime::toPersianDate($endAt, 'Y-m-d H:i:s');
     }
 
     public function getRealAnswersAttribute(): array
